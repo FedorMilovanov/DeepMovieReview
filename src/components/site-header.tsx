@@ -22,7 +22,7 @@ export function SiteHeader() {
   const hydrated = useHydrated();
   const { reducedMotion, forcedColors, experienceMode, documentVisible } = useExperienceQuality();
   const emblemVideoRef = useRef<HTMLVideoElement>(null);
-  const emblemSession = useRef(0);
+  const emblemSession = useRef({ generation: 0 });
   const emblemFailed = useRef(false);
   const emblemAllowed = hydrated && !reducedMotion && !forcedColors && experienceMode !== "lite" && documentVisible;
 
@@ -30,21 +30,22 @@ export function SiteHeader() {
   // leaves the actual decoded frame on screen, with no image substitution.
   useEffect(() => {
     const video = emblemVideoRef.current;
+    const session = emblemSession.current;
     if (!emblemAllowed) {
-      emblemSession.current++;
+      emblemSession.current.generation++;
       video?.pause();
     }
-    return () => { emblemSession.current++; video?.pause(); };
+    return () => { session.generation++; video?.pause(); };
   }, [emblemAllowed, pathname]);
 
   function endEmblemHover() {
-    emblemSession.current++;
+    emblemSession.current.generation++;
     emblemVideoRef.current?.pause();
   }
 
   function restoreEmblemPoster(video: HTMLVideoElement) {
     emblemFailed.current = true;
-    emblemSession.current++;
+    emblemSession.current.generation++;
     video.pause();
     video.removeAttribute("src");
     video.load();
@@ -151,11 +152,11 @@ export function SiteHeader() {
           if (connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType ?? "")) return;
           const video = emblemVideoRef.current;
           if (!video || emblemFailed.current) return;
-          const session = ++emblemSession.current;
+          const session = ++emblemSession.current.generation;
           video.muted = true;
           if (!video.getAttribute("src")) video.src = "/art/deep-waters-hover.mp4";
           void video.play().catch((error: unknown) => {
-            if (session !== emblemSession.current || (error instanceof DOMException && error.name === "AbortError")) return;
+            if (session !== emblemSession.current.generation || (error instanceof DOMException && error.name === "AbortError")) return;
             restoreEmblemPoster(video);
           });
         }}

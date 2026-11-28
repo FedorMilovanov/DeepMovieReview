@@ -51,7 +51,6 @@ export function ObservatoryHero({artwork}:{artwork:ObservatoryArtwork}) {
       <picture className="observatoryPicture">
         {artwork.mobile?<source media="(max-width:760px)" srcSet={artwork.mobile} sizes="100vw"/>:null}
         {/* Native art direction: each WebP is already encoded and sized; do not generate a second optimization or preload both crops. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={artwork.src} srcSet={artwork.desktop} sizes="100vw" alt="" fetchPriority="high" decoding="async"/>
       </picture>
       {videoSources?<video ref={videoRef} className="observatoryVideo" muted loop playsInline preload="none" aria-hidden="true"
