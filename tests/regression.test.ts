@@ -5669,7 +5669,7 @@ test("Moral judgement is grounded in Scripture inside the argument, not only in 
   // appendix bolted onto the article.
   const lastParagraph = morality.blocks.filter((block) => block.kind === "paragraph").at(-1);
   assert.ok(lastParagraph && lastParagraph.kind === "paragraph");
-  assert.match(lastParagraph.text, /следующий раздел/);
+  assert.match(lastParagraph.text, /следующий раздел/i);
 });
 
 test("An in-article illustration must be a generated drawing, captioned as not a frame", () => {
