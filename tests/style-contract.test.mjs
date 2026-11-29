@@ -1211,3 +1211,16 @@ test("cold-anchor diagnostic rejects late drift, missing samples and non-finite 
   assert.equal(anchorSamplesWithinTolerance([sample], -1), false);
   assert.equal(anchorSamplesWithinTolerance([sample], Infinity), false);
 });
+
+test("audit DevTools discovery accepts only an owned loopback browser identity", async () => {
+  const { parseDevToolsActivePort, assertOwnedDevToolsVersion } = await import("../scripts/lib/audit-devtools.mjs");
+  const endpoint = parseDevToolsActivePort("39123\r\n/devtools/browser/abc-123\r\n");
+  assert.equal(endpoint.base, "http://127.0.0.1:39123");
+  assert.doesNotThrow(() => assertOwnedDevToolsVersion({ webSocketDebuggerUrl: "ws://127.0.0.1:39123/devtools/browser/abc-123" }, endpoint));
+  for (const text of ["0\n/devtools/browser/a", "65536\n/devtools/browser/a", "9222\nhttps://example.test/", "9222\n/devtools/page/a", "9222\n/devtools/browser/a\nextra", "9222"]) {
+    assert.throws(() => parseDevToolsActivePort(text));
+  }
+  for (const url of ["ws://127.0.0.1:9222/devtools/browser/abc-123", "ws://127.0.0.1:39123/devtools/browser/other", "wss://127.0.0.1:39123/devtools/browser/abc-123"]) {
+    assert.throws(() => assertOwnedDevToolsVersion({ webSocketDebuggerUrl: url }, endpoint));
+  }
+});

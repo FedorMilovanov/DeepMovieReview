@@ -1,19 +1,21 @@
+import { assertOwnedDevToolsVersion, parseDevToolsActivePort } from "./lib/audit-devtools.mjs";
 import { hiddenInteractiveNodes } from "./lib/hidden-interactive.mjs";
 import { expectedDocument404Log } from "./lib/browser-audit-exceptions.mjs";
 import { failureMessage, workflowError } from "./lib/audit-report.mjs";
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:3212";
 const outDir = resolve(process.env.BROWSER_AUDIT_DIR ?? "browser-audit");
-const debuggingPort = 9222;
-const debuggingBase = "http://127.0.0.1:" + debuggingPort;
-const profileDir = resolve(process.env.BROWSER_AUDIT_PROFILE_DIR ?? join(tmpdir(), "dmr-chrome-profile"));
+const chromeBinary = findChrome();
+const profileRoot = resolve(process.env.BROWSER_AUDIT_PROFILE_DIR ?? tmpdir());
+mkdirSync(profileRoot, { recursive: true });
+const profileDir = mkdtempSync(join(profileRoot, "dmr-chrome-profile-"));
+let ownedEndpoint;
 
 mkdirSync(outDir, { recursive: true });
-rmSync(profileDir, { recursive: true, force: true });
 
 function sleep(ms) {
   return new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
@@ -50,20 +52,26 @@ function findChrome() {
   throw new Error("No Chrome/Chromium binary is available on this runner.");
 }
 
-async function waitForJson(url, attempts = 160) {
-  for (let attempt = 0; attempt < attempts; attempt += 1) {
-    try {
-      const response = await fetch(url);
-      if (response.ok) return await response.json();
-    } catch {
-      // Chrome is still starting.
+async function waitForOwnedEndpoint() {
+  const deadline = Date.now() + 40000;
+  let lastError;
+  while (Date.now() < deadline) {
+    if (chromeSpawnError) throw chromeSpawnError;
+    if (chrome.exitCode !== null || chrome.signalCode !== null) {
+      throw new Error(`Owned Chrome exited before debugger readiness: ${chrome.exitCode}/${chrome.signalCode}; ${chromeStderr}`);
     }
+    try {
+      const endpoint = parseDevToolsActivePort(readFileSync(join(profileDir, "DevToolsActivePort"), "utf8"));
+      const response = await fetch(endpoint.base + "/json/version", { signal: AbortSignal.timeout(1500) });
+      if (!response.ok) throw new Error(`Chrome version status ${response.status}`);
+      assertOwnedDevToolsVersion(await response.json(), endpoint);
+      return endpoint;
+    } catch (error) { lastError = error; }
     await sleep(250);
   }
-  throw new Error("Chrome DevTools endpoint did not become ready: " + url);
+  throw new Error(`Owned Chrome DevTools did not become ready: ${lastError?.message}`);
 }
 
-const chromeBinary = findChrome();
 const chrome = spawn(
   chromeBinary,
   [
@@ -72,7 +80,7 @@ const chrome = spawn(
     "--disable-dev-shm-usage",
     "--disable-background-networking",
     "--remote-debugging-address=127.0.0.1",
-    "--remote-debugging-port=" + debuggingPort,
+    "--remote-debugging-port=0",
     "--user-data-dir=" + profileDir,
     "--window-size=1440,1000",
     "about:blank",
@@ -80,9 +88,10 @@ const chrome = spawn(
   { stdio: ["ignore", "ignore", "pipe"] },
 );
 
-let chromeStderr = "";
+let chromeStderr = "", chromeSpawnError;
+chrome.on("error", error => { chromeSpawnError = error; });
 chrome.stderr.on("data", (chunk) => {
-  chromeStderr += String(chunk);
+  chromeStderr = (chromeStderr + String(chunk)).slice(-12000);
 });
 
 const checks = [];
@@ -102,7 +111,8 @@ function assertCheck(name, condition, details = undefined) {
 }
 
 try {
-  await waitForJson(debuggingBase + "/json/version");
+  ownedEndpoint = await waitForOwnedEndpoint();
+  const debuggingBase = ownedEndpoint.base;
   const targetResponse = await fetch(debuggingBase + "/json/new?about:blank", { method: "PUT" });
   if (!targetResponse.ok) throw new Error("Could not create a browser target.");
   const target = await targetResponse.json();
@@ -1568,6 +1578,7 @@ try {
   const report = {
     baseUrl,
     chromeBinary,
+    browserProcess: { pid: chrome.pid, profileDir, endpoint: ownedEndpoint },
     passed: checks.every((check) => check.passed),
     checks,
     browserErrors,
@@ -1586,7 +1597,14 @@ try {
   }
   chrome.kill("SIGTERM");
   await sleep(200);
-  if (!chrome.killed) chrome.kill("SIGKILL");
+  if (chrome.exitCode === null && chrome.signalCode === null) {
+    chrome.kill("SIGKILL");
+    await sleep(200);
+  }
+  // Remove only our generated child profile, never the caller's parent.
+  if (chrome.exitCode !== null || chrome.signalCode !== null) {
+    rmSync(profileDir, { recursive: true, force: true });
+  }
 
   const failed = checks.filter((check) => !check.passed);
   for (const check of checks) {
