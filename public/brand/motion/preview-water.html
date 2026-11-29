@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caustics — вода на обложке, три оживления</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; background: #080706; color: #f2eee6; font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 1280px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+  h1 { font-size: 0.95rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #b0aba2; margin: 0 0 0.4rem; }
+  .lede { font-size: 0.85rem; line-height: 1.6; color: #b0aba2; max-width: 68ch; margin: 0 0 2rem; }
+  .grid { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  figure { margin: 0; }
+  .plate { position: relative; border: 1px solid rgba(242,238,230,0.12); }
+  video { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 0.7rem; font-size: 0.78rem; line-height: 1.6; color: #b0aba2; }
+  figcaption b { color: #f2eee6; font-weight: 500; }
+  table { border-collapse: collapse; width: 100%; margin-top: 2.6rem; font-size: 0.78rem; }
+  th, td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid rgba(242,238,230,0.12); }
+  th { color: #8f897f; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.66rem; }
+  td code { color: #c7a46a; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Вода на обложке · три оживления</h1>
+  <p class="lede">
+    Один и тот же кадр, три способа дать ему жизнь. Все три уже приведены к 1200×630, грейжены одним
+    и тем же кодом (<code>kb 0.55 / kg 0.72 / desat 0.35 / gain 1.03</code>) и зациклены. Смотри на
+    петлю: у A камера стоит, у B и C камера очень медленно наезжает и отъезжает — это вдох, но это и
+    движение композиции.
+  </p>
+
+  <div class="grid">
+    <figure>
+      <div class="plate">
+        <video poster="/brand/motion/cover-water-full.jpg" autoplay muted loop playsinline preload="metadata">
+          <source src="/brand/motion/cover-water-full.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption><b>A · наш рендер</b><br>Стоит кадр, двигается свет. 462 КБ, 8,0 с, 30 fps.<br>
+      Шаг между кадрами 0,11 · шов 0,72 (0,3 % яркости). Фон под текстом ровный: 5,9 → 5,9.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="plate">
+        <video poster="/brand/motion/cover-water-seedance.jpg" autoplay muted loop playsinline preload="metadata">
+          <source src="/brand/motion/cover-water-seedance-8s.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption><b>B · Dreamina / Seedance, 8 с</b><br>Петля «вперёд-назад»: 4 с наезд, 4 с отъезд. 696 КБ, 24 fps.<br>
+      Шаг 1,88 · шов 2,34 (≈ один шаг). Фон под текстом 3,7 → 10,2 — левый низ светлеет почти втрое.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="plate">
+        <video poster="/brand/motion/cover-water-seedance.jpg" autoplay muted loop playsinline preload="metadata">
+          <source src="/brand/motion/cover-water-seedance-4s.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption><b>C · то же, но 4 с</b><br>Короткий вдох: 2 с вперёд, 2 с назад. 335 КБ.<br>
+      Шаг 1,72 · шов 2,32. Фон под текстом 3,7 → 6,0 — наезд вдвое меньше, тексту спокойнее.</figcaption>
+    </figure>
+  </div>
+
+  <table>
+    <tr><th>Что</th><th>Вес</th><th>Длина</th><th>Камера</th><th>Шаг / шов</th><th>Фон под текстом</th></tr>
+    <tr><td><code>cover-water-full.mp4</code> A</td><td>462 КБ</td><td>8,0 с · 30 fps</td><td>стоит</td><td>0,11 / 0,72</td><td>5,9 → 5,9</td></tr>
+    <tr><td><code>cover-water-seedance-8s.mp4</code> B</td><td>696 КБ</td><td>8,0 с · 24 fps</td><td>вдох 4 с</td><td>1,88 / 2,34</td><td>3,7 → 10,2</td></tr>
+    <tr><td><code>cover-water-seedance-4s.mp4</code> C</td><td>335 КБ</td><td>4,0 с · 24 fps</td><td>вдох 2 с</td><td>1,72 / 2,32</td><td>3,7 → 6,0</td></tr>
+    <tr><td><code>cover-water-seedance-8s-lite.mp4</code> B-лёгкий</td><td>334 КБ</td><td>8,0 с · 24 fps</td><td>вдох 4 с</td><td>1,64 / 2,61</td><td>3,7 → 10,1</td></tr>
+  </table>
+
+  <p class="lede" style="margin-top:2rem">
+    Исходник Dreamina: 12,67 МБ, 1280×720, 10,08 с, со звуковой дорожкой, без петли — шов 34,5 при шаге
+    3,3. В таком виде в репозиторий он не идёт: 26 бюджетов веса. B и C собраны из него: центр-кроп,
+    грейд, палиндром, CRF 26.
+  </p>
+</main>
+</body>
+</html>
