@@ -103,14 +103,17 @@ export function SiteHeader() {
 
   return (
     <header className="siteHeader" data-scrolled={scrolled || undefined}>
-      {/* The monogram is decoration: it is drawn by CSS, so the link's visible
-          text is exactly "Deep Waters" and its accessible name can contain that
-          text verbatim (WCAG 2.5.3, label in name). A text node here would put
-          "DW" into the name or, worse, leave the name saying something the
-          visible label does not. */}
-      <Link className="brand" href="/" aria-label="Deep Waters — на главную">
+      {/* The seal is decoration: it is painted by CSS from a transparent PNG,
+          so the link's visible text is exactly "Caustics" and its accessible
+          name can contain that text verbatim (WCAG 2.5.3, label in name). The
+          tagline is a slogan, not the label — it is hidden from assistive tech
+          so the name stays one word and one link target. */}
+      <Link className="brand" href="/" aria-label="Caustics — на главную">
         <span className="brandMark" aria-hidden="true" />
-        <span className="brandText">Deep Waters</span>
+        <span className="brandWord">
+          <span className="brandText">Caustics</span>
+          <span className="brandTagline" aria-hidden="true">Beyond the frame</span>
+        </span>
       </Link>
       <nav className="siteNav" aria-label="Основная навигация">
         {NAV_LINKS.map((link) => (

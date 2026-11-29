@@ -12,7 +12,7 @@ export function SiteFooter() {
     <footer className="siteFooter">
       <div className="footerBrand">
         <p>
-          <strong>Deep Waters</strong> · Сначала фильм. Доказательства — потом вердикт.
+          <strong>Caustics</strong> · Beyond the frame · Сначала фильм. Доказательства — потом вердикт.
         </p>
         <p>
           Исследование кино через библейскую картину мира: история, люди, смысл,
@@ -26,7 +26,7 @@ export function SiteFooter() {
       </nav>
       <div className="footerMeta">
         <p>Опубликовано: {publishedCount} {pluralRu(publishedCount, "разбор", "разбора", "разборов")}</p>
-        <p>© 2026 Deep Waters · Черновики не являются опубликованными суждениями.</p>
+        <p>© 2026 Caustics · Черновики не являются опубликованными суждениями.</p>
       </div>
       <ExperienceControls />
     </footer>

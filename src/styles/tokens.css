@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Bodoni Moda Local";
+  src: url("/fonts/bodoni-moda.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Surfaces */
   --surface-canvas: #030303;
@@ -39,6 +47,9 @@
   --amber: var(--accent-restoration);
 
   /* Typography roles */
+  /* Wordmark face: self-hosted Bodoni Moda (OFL), subset to Latin-1. Only the
+     brand lockup uses it — a Didone at body sizes is unreadable. */
+  --font-wordmark: "Bodoni Moda Local", "Bodoni MT", Didot, Georgia, serif;
   --font-display: "Oswald Variable", "Arial Narrow", "Aptos Narrow", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Inter Variable", Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-meta: "JetBrains Mono Variable", ui-monospace, "Cascadia Mono", "Segoe UI Mono", Roboto Mono, monospace;

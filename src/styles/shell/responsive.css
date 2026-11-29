@@ -1,5 +1,6 @@
 @media (max-width: 900px) {
-  .brandText {
+  .brandText,
+  .brandTagline {
     display: none;
   }
 
