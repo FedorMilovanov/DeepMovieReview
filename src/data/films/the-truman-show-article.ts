@@ -24,7 +24,7 @@ export const theTrumanShowArticle: FilmArticle = {
   kicker: "Разбор / залоченное издание",
   title: "Шоу Трумана: человек, который заметил камеру",
   standfirst:
-    "Первый разбор «Глубоких вод» опирается на предоставленные измерения, отдельные кадры и субтитры. В реестре указан материал проверки или отмечено, что он не записан.",
+    "Первый разбор Caustics опирается на предоставленные измерения, отдельные кадры и субтитры. В реестре указан материал проверки или отмечено, что он не записан.",
   // The headline above already fits a tab; the standfirst does not fit a
   // snippet, so the visible standfirst stays long and the snippet says the same
   // thing shorter. Both are the article's own words, not a summary of it.
@@ -32,7 +32,7 @@ export const theTrumanShowArticle: FilmArticle = {
   seoDescription:
     "Разбор «Шоу Трумана» по предоставленным измерениям, кадрам и субтитрам — с указанием оснований и границ проверки.",
   byline: {
-    author: "Редакция «Глубоких вод»",
+    author: "Редакция Caustics",
     editorialRevision: "article-v2",
     draftedAt: "2026-10-28",
     // Signed on delegated authority: the editor authorised the date in advance

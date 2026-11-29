@@ -59,6 +59,11 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # The name is a decision (docs/DECISIONS.md, D1), not an opinion: this
+      # branch is clean outside comments, and must stay that way.
+      - name: Legacy name is gone
+        run: node scripts/brand/rename-legacy-name.mjs --check
+
       - name: Style contract
         run: node scripts/style-contract.mjs
 
