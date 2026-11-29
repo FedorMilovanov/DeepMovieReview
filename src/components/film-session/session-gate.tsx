@@ -67,7 +67,7 @@ export function SessionGate({
             {chapterClosed ? "Открыть главу и сеанс" : `Открыть сеанс: ${requiredLabel}`}
           </Link>
           <Link className={styles.secondaryAction} href={backHref}>
-            Остаться на уровне «{levelLabel}»
+            Вернуться к разбору на уровне «{levelLabel}»
           </Link>
         </div>
         <p className={styles.gateFootnote}>

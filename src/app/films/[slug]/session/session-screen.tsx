@@ -88,7 +88,7 @@ export async function SessionScreen({
         requiredLabel={levelNames[definition.minSpoilerLevel]}
         chapterClosed={back.raised}
         unlockHref={unlockHref}
-        backHref={back.href}
+        backHref={withSpoilerQuery(`/films/${slug}`, spoilerLevel)}
       />
     );
   }
