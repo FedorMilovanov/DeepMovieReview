@@ -178,25 +178,22 @@ export function SiteHeader() {
           onPlay={() => setEmblemPlaying(true)}
           onPause={() => setEmblemPlaying(false)}
           onError={event => { if (event.currentTarget.getAttribute("src")) restoreEmblemPoster(event.currentTarget); }} />
-          {/* Idle face: a caustic aperture — two pairs of refracted-light arcs
-              converging on a focal point inside a lens ring. No waterline
-              strokes: the mark reads as focused light, the namesake of the
-              journal, and stays crisp at 34px. The arcs counter-rotate slowly
-              like a lens gathering light; the owner's hover film cross-fades
-              in over it. */}
+          {/* Idle face: the letter C of CAUSTICS drawn as a lens — an open ring
+              with light rays focusing through its aperture onto a focal point.
+              The mark reads first as the initial C, then as the journal's
+              namesake (refracted, focused light), and stays crisp at 34px. A
+              glint travels the arc and the rays shimmer; the owner's hover film
+              cross-fades in over it. */}
           <svg className="brandEmblem" viewBox="0 0 48 48" fill="none" aria-hidden="true"
             data-animated={emblemAllowed || undefined} data-hidden={emblemPlaying || undefined}>
-            <circle cx="24" cy="24" r="21.5" stroke="currentColor" strokeWidth="1.5" opacity="0.85" />
-            <circle className="brandEmblemGlint" cx="24" cy="24" r="21.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="7 128" />
-            <g className="brandEmblemCaustic" strokeLinecap="round">
-              <path d="M15 24 C15 18 19 14 24 14" stroke="currentColor" strokeWidth="1.5" opacity="0.8" />
-              <path d="M33 24 C33 30 29 34 24 34" stroke="currentColor" strokeWidth="1.5" opacity="0.8" />
-            </g>
-            <g className="brandEmblemCausticOuter" strokeLinecap="round">
-              <path d="M10 21 C12 13 18 8 26 9" stroke="currentColor" strokeWidth="1.2" opacity="0.4" />
-              <path d="M38 27 C36 35 30 40 22 39" stroke="currentColor" strokeWidth="1.2" opacity="0.4" />
+            <path d="M38.7 13.7 A18 18 0 1 0 38.7 34.3" stroke="currentColor" strokeWidth="3" strokeLinecap="round" opacity="0.92" />
+            <g className="brandEmblemRays" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" opacity="0.55">
+              <path d="M24 24 L34.5 18.5" />
+              <path d="M24 24 L36.5 24" />
+              <path d="M24 24 L34.5 29.5" />
             </g>
             <circle cx="24" cy="24" r="2.6" fill="currentColor" />
+            <path className="brandEmblemGlint" d="M38.7 13.7 A18 18 0 1 0 38.7 34.3" stroke="#f5dfb3" strokeWidth="3" strokeLinecap="round" strokeDasharray="8 130" />
           </svg></span>
         <span className="brandText"><strong lang="en">CAUSTICS</strong>{" "}<small lang="en">Beyond the frame</small></span>
       </Link>

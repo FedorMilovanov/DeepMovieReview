@@ -56,6 +56,7 @@ export function ObservatoryHero({artwork}:{artwork:ObservatoryArtwork}) {
           </g>
         </svg>
         <div className="observatoryCaustics"/>
+        <div className="observatoryCaustics2"/>
       </div>:null}
       <div className="observatoryShade"/>
     </div>
