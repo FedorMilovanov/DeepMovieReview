@@ -143,9 +143,15 @@ test("the published film's stated confidence is measured against its own registe
   assert.equal(audit.register.withBasis, audit.register.total);
   assert.deepEqual(audit.register.dangling, [], "a claim may not cite a record the register lacks");
 
-  // The three records the analysis carries but never leans on. Listed, not
-  // forbidden: an unused record is a loose end, not an error.
-  assert.equal(audit.register.uncited.length, 3);
+  // Records the analysis carries but never leans on. Listed, not forbidden: an
+  // unused record is a loose end, not an error — so this too is a ratchet.
+  // Three on this branch; one of them, `truman-ev-tools-subtitles`, is already
+  // cited on the app-shell branch, and a test that failed because somebody
+  // tied up a loose end would be a tripwire, not a guard.
+  assert.ok(
+    audit.register.uncited.length <= 3,
+    `uncited records must not grow beyond the 3 measured on 4aa3a4d, found ${audit.register.uncited.length}`,
+  );
 });
 
 test("a film may not be published while the records behind its claims are unexamined", () => {
