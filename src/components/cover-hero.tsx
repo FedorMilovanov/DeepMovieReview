@@ -43,6 +43,13 @@ const SMALL_POSTER = FULL_POSTER;
 /** Below this width the phone cut wins even when the tier says otherwise. */
 const NARROW_VIEWPORT = 760;
 
+/**
+ * The length of the loop, printed on the band. It is a constant because the
+ * sentence under the plate is a promise: a five-second loop that says "eight
+ * seconds" is the kind of small lie a reader never reports but always notices.
+ */
+const LOOP_SECONDS = 8;
+
 type NetworkInformation = { saveData?: boolean; effectiveType?: string };
 
 const SLOW_NETWORKS = new Set(["slow-2g", "2g", "3g"]);
@@ -112,7 +119,7 @@ export function CoverHero() {
       <span className="coverHeroShade" aria-hidden="true" />
       <div className="coverHeroFurniture sectionShell" aria-hidden="true">
         <span>Обложка · выпуск 01</span>
-        <span className="coverHeroFurnitureNote">Свет движется · 8 секунд</span>
+        <span className="coverHeroFurnitureNote">Свет движется · {LOOP_SECONDS} секунд</span>
       </div>
       <div className="coverHeroCopy sectionShell">
         {/* The lockup is the header's own vector mark, painted by CSS, so the
