@@ -849,16 +849,58 @@ test("a stored identifier the page prints does not carry the publication's name"
  * notes is the contract ENG asked MAX1/SUPER for, and `--strict` must not
  * decide an open editorial question. What a test can do is hold the number.
  */
-const articleSurfacePrintsReadings = (): boolean =>
-  [...globSync("src/components/film-article/**/*.tsx"), ...globSync("src/app/films/[slug]/article/**/*.tsx")]
-    .some((file) => {
-      // Comments discuss the component on purpose — the import list and the
-      // prose above it both name it — so what counts is a render.
-      const source = readFileSync(file, "utf8")
-        .replace(/\/\*[\s\S]*?\*\//g, "")
-        .replace(/^\s*\/\/.*$/gm, "");
-      return /<ClaimLedgerNote\b/.test(source);
-    });
+const stripComments = (text: string) =>
+  text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+
+/**
+ * Mounts on the article surface that are wired to print a reading.
+ *
+ * The first version of this walk globbed `src/components/film-article/**` and
+ * missed the case that matters, which the merge with `arena/e81caa50` then
+ * demonstrated: the article mounts `DecisionModuleView`, and that component
+ * lives in `src/components/film-modules/module-components.tsx`. A
+ * directory-scoped walk never sees it.
+ *
+ * Presence is still not printing. `ClaimLedgerNote` returns null without an
+ * evidence register, so the same mount prints a reading or nothing depending
+ * on one prop — `<DecisionModuleView module={module} />` here against
+ * `<DecisionModuleView module={module} context={{ evidenceById }} />` on
+ * `9a652a0`, which is the whole difference between 0 readings in this article
+ * and 1. So what is counted is the wiring: a mount of a reading-capable
+ * component that is handed the register.
+ */
+const articleReadingCapableMounts = (): string[] => {
+  const entry = [
+    ...globSync("src/app/films/[slug]/article/**/*.tsx"),
+    ...globSync("src/components/film-article/**/*.tsx"),
+  ];
+  const sources = new Map(entry.map((file) => [file, stripComments(readFileSync(file, "utf8"))]));
+
+  // One hop out of the article's own directory is enough to reach the module
+  // views it composes; anything deeper is not mounted by this surface.
+  const printsReading = new Set<string>();
+  for (const [, source] of sources) {
+    for (const match of source.matchAll(/import \{([^}]*)\} from "@\/(components\/[^"]+)"/g)) {
+      const file = `src/${match[2]}.tsx`;
+      if (!globSync(file).length) continue;
+      if (!/<ClaimLedgerNote\b/.test(stripComments(readFileSync(file, "utf8")))) continue;
+      for (const name of match[1].split(",")) printsReading.add(name.trim());
+    }
+    if (/<ClaimLedgerNote\b/.test(source)) printsReading.add("ClaimLedgerNote");
+  }
+
+  const wired: string[] = [];
+  for (const [file, source] of sources) {
+    for (const name of printsReading) {
+      for (const mount of source.matchAll(new RegExp(`<${name}\\b([^>]*)>`, "g"))) {
+        if (/\b(context|evidenceById)=/.test(mount[1]) || name === "ClaimLedgerNote") {
+          wired.push(`${file}: <${name}>`);
+        }
+      }
+    }
+  }
+  return wired;
+};
 
 test("a claim published in the article is counted against the reading the article prints", () => {
   const pkg = requireFilmPackageBySlug("the-truman-show");
@@ -896,16 +938,26 @@ test("a claim published in the article is counted against the reading the articl
     assert.ok(reach.supported >= byLevel[index].supported, `${reach.level} reveals fewer regions than ${byLevel[index].level}`);
   }
 
-  if (articleSurfacePrintsReadings()) {
+  const wired = articleReadingCapableMounts();
+  if (wired.length > 0) {
     // The day the article starts rendering the note, the measurement above is
     // stale. The test cannot re-measure itself — a component renders nothing
     // for a claim that cites nothing, so only a rendered page can be counted —
     // so it says so instead of passing quietly on an assumption.
     assert.fail(
-      "a component under film-article now renders ClaimLedgerNote: re-measure the rendered article and set readingsRendered, this ceiling was taken when it rendered none",
+      `the article now mounts a reading with the register attached (${wired.join(", ")}): re-measure the rendered page and set readingsRendered — the 0 above was taken when no mount was wired`,
     );
   } else {
-    assert.equal(full.withReading, 0, "no component under film-article renders a reading");
+    assert.equal(full.withReading, 0, "no mount on this surface is wired to print a reading");
+    // The mount exists; only the register is missing. Naming that here keeps
+    // the finding from being re-derived: the article already composes a module
+    // view that can print, so the contract MAX1/SUPER owe an answer to costs
+    // one prop on this surface, not a redesign.
+    assert.match(
+      stripComments(readFileSync("src/components/film-article/article-view.tsx", "utf8")),
+      /<DecisionModuleView module=\{module\} \/>/,
+      "the article mounts a reading-capable module view without the register",
+    );
     // And the reason the overstatements are still exempt is the *other*
     // surface. Naming it here is the point: if the dossier ever stops printing
     // grades too, round 17's gate fires and this one explains where it went.

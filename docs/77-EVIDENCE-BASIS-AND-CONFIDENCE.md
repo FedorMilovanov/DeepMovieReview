@@ -120,6 +120,32 @@ here. The merge needs one decision and three test edits, not seven code
 conflicts; the three tests are where the two readings of the ruling are
 written down.
 
+### The article's missing reading costs one prop
+
+Validated against MAX2's current head `9a652a0` in a merge worktree (resolved,
+built, rendered, then discarded). The merged page at FULL prints 46 readings,
+0 grades, 45 `read` + 1 `unrecorded` — unchanged by the rebrand. The article
+surface there prints **1** reading, where this branch prints 0, and the whole
+difference is a single prop:
+
+```
+this branch   <DecisionModuleView module={module} />
+9a652a0       <DecisionModuleView module={module} context={{ evidenceById }} />
+```
+
+`ClaimLedgerNote` returns null without the register, so the mount exists on
+both branches and prints on one. Two consequences. First, the contract ENG
+asked MAX1/SUPER for is cheaper than the debate suggests on at least one
+surface: the article already composes a reading-capable module view. Second —
+and this is a defect in the previous round's test, not in anyone's branch —
+the staleness tripwire walked `src/components/film-article/**` only, and
+`DecisionModuleView` lives in `src/components/film-modules/module-components.tsx`.
+A directory-scoped walk cannot see the component the article imports.
+
+The walk now follows the article's imports one hop and counts *wired* mounts,
+not mentions. Proved by applying MAX2's one-line change here: the suite fails
+and asks for a re-measurement rather than passing on a premise that has moved.
+
 ### Two surfaces, and the exemption lives on only one of them
 
 ENG confirmed (7258619791) that the closed appendix is deliberate: the article
