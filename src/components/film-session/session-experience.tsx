@@ -88,7 +88,7 @@ export function SessionExperience({
   skipHref: string;
   filmSlug: string;
   sectionLevels: Record<string, FilmSessionProjection["spoilerLevel"]>;
-  nextSession?: { href: string; label: string };
+  nextSession?: { href: string; label: string; raisesTo?: string };
 }) {
   const [activeMarker, setActiveMarker] = useState<string | null>(session.plate.markers[0]?.id ?? null);
   const masthead = useRef<HTMLHeadingElement>(null);
@@ -276,6 +276,11 @@ export function SessionExperience({
           <span>{nextSession ? nextSession.label : session.protocol.nextSession.label}</span>
           <p>{session.protocol.nextSession.text}</p>
           {nextSession ? <Link href={nextSession.href}>Перейти к сеансу →</Link> : null}
+          {nextSession?.raisesTo ? (
+            <small className={styles.nextSessionNote}>
+              Ссылка поднимает уровень до «{nextSession.raisesTo}» — это ваш выбор, а не переход в пустоту.
+            </small>
+          ) : null}
         </aside>
       </section>
     </div>

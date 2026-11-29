@@ -148,7 +148,8 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   await page.waitForTimeout(500);
   const cleared = (await page.locator('#plate p[aria-live]').innerText()).trim();
   const nextSession = (await page.locator('aside a:has-text("Перейти к сеансу")').last().getAttribute("href")) ?? "";
-  result.levels = { sweep, marked, cleared, nextSession, errors };
+  const asideText = (await page.locator("aside").last().innerText()).replace(/\s+/g, " ");
+  result.levels = { sweep, marked, cleared, nextSession, asideText, errors };
   await context.close();
 
   for (const [key, value] of Object.entries(sweep)) {
@@ -157,6 +158,7 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check("levels: a mark can be set", marked.includes("1"), marked);
   check("levels: the reset clears the instrument", cleared.includes("0"), cleared);
   check("levels: the protocol names the next session", nextSession.includes("truman-session-02"), nextSession || "none");
+  check("levels: a next session behind a level says which one", /откроется на уровне/i.test(asideText), asideText.slice(0, 80));
   check("levels: no script errors", errors.length === 0, errors.join(" | "));
 }
 

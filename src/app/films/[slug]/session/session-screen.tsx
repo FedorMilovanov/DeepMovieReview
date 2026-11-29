@@ -100,13 +100,19 @@ export async function SessionScreen({
   });
   const articleLink = resolveReadingLink(slug, chapterAnchor, spoilerLevel, sectionLevels);
   const sibling = getFilmSessions(slug).find((candidate) => candidate.id !== definition.id);
+  const siblingOpen = sibling ? canRevealSpoiler(spoilerLevel, sibling.minSpoilerLevel) : false;
   const nextSession = sibling
     ? {
         href: withSpoilerQuery(
           `/films/${slug}/session/${sibling.id}`,
-          canRevealSpoiler(spoilerLevel, sibling.minSpoilerLevel) ? spoilerLevel : sibling.minSpoilerLevel,
+          siblingOpen ? spoilerLevel : sibling.minSpoilerLevel,
         ),
-        label: `${sibling.number} · ${sibling.title}`,
+        label: siblingOpen
+          ? `${sibling.number} · ${sibling.title}`
+          : `${sibling.number} · ${sibling.title} — откроется на уровне «${levelNames[sibling.minSpoilerLevel]}»`,
+        // A link that raises the reader's level has to say so, the same way the
+        // gate does; otherwise the next session looks like a free move.
+        raisesTo: siblingOpen ? undefined : levelNames[sibling.minSpoilerLevel],
       }
     : undefined;
 

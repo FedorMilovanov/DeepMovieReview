@@ -1291,6 +1291,14 @@ p.thresholdQuestion {
   min-height: 44px;
 }
 
+.nextSessionNote {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--session-mute);
+}
+
 .invitationLink {
   display: inline-flex;
   align-items: center;
