@@ -160,17 +160,17 @@
 .siteHeader .brandEmblemVideo[data-playing] { opacity:1; }
 .siteHeader .brandEmblem { position:absolute; inset:0; width:100%; height:100%; color:#d9c193; pointer-events:none; transition:opacity .35s ease; }
 .siteHeader .brandEmblem[data-hidden] { opacity:0; }
-.siteHeader .brandEmblemGlint { opacity:0; }
-.siteHeader .brandEmblem[data-animated] .brandEmblemGlint { opacity:.95; animation:brandEmblemGlint 7s linear infinite; }
-.siteHeader .brandEmblem[data-animated] .brandEmblemRays { animation:brandEmblemRays 4.5s ease-in-out infinite alternate; }
-@keyframes brandEmblemGlint { to { stroke-dashoffset:-138; } }
-@keyframes brandEmblemRays { from { opacity:.3; } to { opacity:.75; } }
-@media (prefers-reduced-motion:reduce) { .siteHeader .brandEmblemGlint,.siteHeader .brandEmblemRays { animation:none; } }
+.siteHeader .brandEmblemGlint { color:#f5dfb3; opacity:0; transform-box:fill-box; transform-origin:center; }
+.siteHeader .brandEmblem[data-animated] .brandEmblemGlint { opacity:.9; animation:brandEmblemGlint 14s linear infinite; }
+.siteHeader .brandEmblem[data-animated] .brandEmblemEcho { animation:brandEmblemEcho 5s ease-in-out infinite alternate; }
+@keyframes brandEmblemGlint { to { transform:rotate(360deg); } }
+@keyframes brandEmblemEcho { from { opacity:.35; } to { opacity:.6; } }
+@media (prefers-reduced-motion:reduce) { .siteHeader .brandEmblemGlint,.siteHeader .brandEmblemEcho { animation:none; } }
 @media (forced-colors:active) { .siteHeader .brandEmblem { color:CanvasText; } .siteHeader .brandEmblemGlint { opacity:0; } }
 @media (forced-colors:active) { .siteHeader .brandMark { outline:1px solid CanvasText; outline-offset:1px; } }
-.siteHeader .brandText { display:grid; gap:.3rem; }
-.siteHeader .brandText strong { font:500 1.06rem/1 var(--font-display); letter-spacing:.34em; text-transform:uppercase; white-space:nowrap; color:var(--ink-1); }
-.siteHeader .brandText small { display:flex; align-items:center; gap:.5em; font:400 .5rem/1 var(--font-meta); letter-spacing:.3em; text-transform:uppercase; color:var(--ink-3); white-space:nowrap; }
+.siteHeader .brandText { display:grid; gap:.3rem; justify-items:center; }
+.siteHeader .brandText strong { font:500 1.06rem/1 var(--font-display); letter-spacing:.22em; text-indent:.22em; text-transform:uppercase; white-space:nowrap; color:var(--ink-1); }
+.siteHeader .brandText small { display:flex; align-items:center; gap:.5em; font:400 .5rem/1 var(--font-meta); letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); white-space:nowrap; }
 .siteHeader .brandText small::before,.siteHeader .brandText small::after { content:""; width:1.1em; height:1px; flex:none; background:currentColor; opacity:.55; }
 .menuButton,.siteMenuFallback summary { border-radius:5px; background:var(--instrument-base); border-color:var(--instrument-line-strong); color:var(--instrument-text); }
 .menuButton svg { width:18px; height:18px; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; flex:none; }
@@ -179,15 +179,15 @@
 .siteMenu a:hover,.siteMenuFallback a:hover { background:var(--instrument-raised); }
 @media (min-width:721px) and (max-width:1020px) {
  /* The publication name is never hidden: on a narrow shell it shrinks instead. */
- .siteHeader:not([data-observatory]) .brandText strong { font-size:.92rem; letter-spacing:.26em; }
- .siteHeader:not([data-observatory]) .brandText small { font-size:.46rem; letter-spacing:.24em; }
+ .siteHeader:not([data-observatory]) .brandText strong { font-size:.92rem; letter-spacing:.2em; text-indent:.2em; }
+ .siteHeader:not([data-observatory]) .brandText small { font-size:.46rem; letter-spacing:.15em; }
 }
 @media (max-width:720px) {
  /* Explicit display beats the shared `.brandText { display:none }` primitive:
     the name stays on screen at phone widths, only the type gets smaller. */
- .siteHeader .brandText { display:grid; gap:.24rem; }
- .siteHeader .brandText strong { font-size:.86rem; letter-spacing:.22em; }
- .siteHeader .brandText small { font-size:.44rem; letter-spacing:.22em; gap:.4em; }
+ .siteHeader .brandText { display:grid; gap:.24rem; justify-items:center; }
+ .siteHeader .brandText strong { font-size:.86rem; letter-spacing:.2em; text-indent:.2em; }
+ .siteHeader .brandText small { font-size:.44rem; letter-spacing:.15em; gap:.4em; }
  .siteHeader .brandText small::before,.siteHeader .brandText small::after { width:.8em; }
  .siteHeader .brandMark { inline-size:40px; block-size:40px; }
  .siteHeader .menuButton { display:inline-flex; align-items:center; gap:.4rem; padding:.55rem .65rem; }
@@ -196,8 +196,9 @@
 }
 @media (max-width:360px) {
  .siteHeader .brandMark { inline-size:34px; block-size:34px; }
- .siteHeader .brandText strong { font-size:.78rem; letter-spacing:.18em; }
- .siteHeader .brandText small { font-size:.4rem; letter-spacing:.18em; }
+ .siteHeader .brandEmblemEcho { display:none; }
+ .siteHeader .brandText strong { font-size:.78rem; letter-spacing:.18em; text-indent:.18em; }
+ .siteHeader .brandText small { font-size:.4rem; letter-spacing:.14em; }
  .siteHeader .menuButton { font-size:.66rem; padding:.5rem; gap:.25rem; }
  .siteHeader .menuButton svg { width:14px; }
 }

@@ -4,9 +4,9 @@
 .siteHeader[data-observatory] .brand { gap:12px; }
 .siteHeader[data-observatory] .brandMark { border:0; padding:0; display:flex; }
 .siteHeader[data-observatory] .brandMark::before { content:none; }
-.siteHeader[data-observatory] .brandText { display:grid; gap:.32rem; color:#f1eee8; }
-.siteHeader[data-observatory] .brandText strong { font:500 1.12rem/1 var(--font-display); letter-spacing:.34em; text-transform:uppercase; }
-.siteHeader[data-observatory] .brandText small { display:flex; align-items:center; gap:.5em; font:400 .52rem/1 var(--font-meta); letter-spacing:.3em; text-transform:uppercase; color:#d5d5d5; }
+.siteHeader[data-observatory] .brandText { display:grid; gap:.32rem; justify-items:center; color:#f1eee8; }
+.siteHeader[data-observatory] .brandText strong { font:500 1.12rem/1 var(--font-display); letter-spacing:.22em; text-indent:.22em; text-transform:uppercase; }
+.siteHeader[data-observatory] .brandText small { display:flex; align-items:center; gap:.5em; font:400 .52rem/1 var(--font-meta); letter-spacing:.16em; text-transform:uppercase; color:#d5d5d5; }
 .siteHeader[data-observatory] .brandText small::before,.siteHeader[data-observatory] .brandText small::after { content:""; width:1.1em; height:1px; flex:none; background:currentColor; opacity:.55; }
 .siteHeader[data-observatory] .siteNav { text-transform:none; letter-spacing:.025em; color:#ececec; font-size:.84rem; align-items:center; }
 .siteHeader[data-observatory] .siteNav a { min-height:44px; display:inline-flex; align-items:center; }
@@ -94,8 +94,8 @@
   .siteHeader[data-observatory] { min-height:62px; }
   .siteHeader[data-observatory] .brand { gap:9px; }
   .siteHeader[data-observatory] .brandMark { inline-size:38px; block-size:38px; }
-  .siteHeader[data-observatory] .brandText strong { font-size:.9rem; letter-spacing:.24em; }
-  .siteHeader[data-observatory] .brandText small { font-size:.46rem; letter-spacing:.24em; gap:.4em; }
+  .siteHeader[data-observatory] .brandText strong { font-size:.9rem; letter-spacing:.2em; text-indent:.2em; }
+  .siteHeader[data-observatory] .brandText small { font-size:.46rem; letter-spacing:.15em; gap:.4em; }
   .siteHeader[data-observatory] .brandText small::before,.siteHeader[data-observatory] .brandText small::after { width:.8em; }
   .observatoryPicture img { object-position:50% 60%; }
   .observatoryShade { background:linear-gradient(180deg,rgba(4,13,22,.86) 0%,rgba(4,15,24,.68) 27%,rgba(4,14,23,.32) 48%,transparent 66%,#041019eb 100%); }
@@ -178,8 +178,8 @@
 
 /* The home wordmark keeps both lines at every width; only the type shrinks. */
 @media (max-width:360px) {
- .siteHeader[data-observatory] .brandText strong { font-size:.8rem; letter-spacing:.18em; }
- .siteHeader[data-observatory] .brandText small { font-size:.42rem; letter-spacing:.18em; }
+ .siteHeader[data-observatory] .brandText strong { font-size:.8rem; letter-spacing:.18em; text-indent:.18em; }
+ .siteHeader[data-observatory] .brandText small { font-size:.42rem; letter-spacing:.14em; }
 }
 
 /* Match the original state selectors so stillness wins without force priority. */

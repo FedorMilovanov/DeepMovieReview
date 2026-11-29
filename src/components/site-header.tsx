@@ -178,22 +178,19 @@ export function SiteHeader() {
           onPlay={() => setEmblemPlaying(true)}
           onPause={() => setEmblemPlaying(false)}
           onError={event => { if (event.currentTarget.getAttribute("src")) restoreEmblemPoster(event.currentTarget); }} />
-          {/* Idle face: the letter C of CAUSTICS drawn as a lens — an open ring
-              with light rays focusing through its aperture onto a focal point.
-              The mark reads first as the initial C, then as the journal's
-              namesake (refracted, focused light), and stays crisp at 34px. A
-              glint travels the arc and the rays shimmer; the owner's hover film
-              cross-fades in over it. */}
+          {/* Idle face: the original porthole ring outside, a neat letter C of
+              CAUSTICS inside with a concentric caustic echo arc and a focal
+              point — the owner's lockup (outer circle as before, inner C with
+              the caustic circles). A lens glint circles the outer ring (the
+              approved 14s etalon); the echo shimmers softly. Crisp at 34px (the
+              echo drops on the smallest shell); the hover film cross-fades in. */}
           <svg className="brandEmblem" viewBox="0 0 48 48" fill="none" aria-hidden="true"
             data-animated={emblemAllowed || undefined} data-hidden={emblemPlaying || undefined}>
-            <path d="M38.7 13.7 A18 18 0 1 0 38.7 34.3" stroke="currentColor" strokeWidth="3" strokeLinecap="round" opacity="0.92" />
-            <g className="brandEmblemRays" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" opacity="0.55">
-              <path d="M24 24 L34.5 18.5" />
-              <path d="M24 24 L36.5 24" />
-              <path d="M24 24 L34.5 29.5" />
-            </g>
-            <circle cx="24" cy="24" r="2.6" fill="currentColor" />
-            <path className="brandEmblemGlint" d="M38.7 13.7 A18 18 0 1 0 38.7 34.3" stroke="#f5dfb3" strokeWidth="3" strokeLinecap="round" strokeDasharray="8 130" />
+            <circle cx="24" cy="24" r="21.5" stroke="currentColor" strokeWidth="1.5" opacity="0.85" />
+            <circle className="brandEmblemGlint" cx="24" cy="24" r="21.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="7 128" />
+            <path d="M31.7 17.6 A10 10 0 1 0 31.7 30.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" opacity="0.9" />
+            <path className="brandEmblemEcho" d="M28.6 19.4 A6.5 6.5 0 1 0 28.6 28.6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.5" />
+            <circle cx="24" cy="24" r="1.7" fill="currentColor" />
           </svg></span>
         <span className="brandText"><strong lang="en">CAUSTICS</strong>{" "}<small lang="en">Beyond the frame</small></span>
       </Link>
