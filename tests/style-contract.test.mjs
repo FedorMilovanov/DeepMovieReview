@@ -1198,3 +1198,16 @@ test("hidden-interactive diagnostic exempts only explicitly decorative non-contr
   assert.deepEqual(hiddenInteractiveNodes({ querySelectorAll: () => [decorative, controls, tabbable, hiddenLink, hiddenSelfButton, hiddenDiv, visible] }),
     [controls, tabbable, hiddenLink, hiddenSelfButton, hiddenDiv]);
 });
+
+test("cold-anchor diagnostic rejects late drift, missing samples and non-finite geometry", async () => {
+  const { anchorSamplesWithinTolerance } = await import("../scripts/lib/reader-anchor-samples.mjs");
+  const sample = { top: 194.03, expected: 194, fonts: "loaded" };
+  assert.equal(anchorSamplesWithinTolerance([sample, sample, sample]), true);
+  assert.equal(anchorSamplesWithinTolerance([sample, { ...sample, top: 205.03 }]), false,
+    "an initially correct landing must not hide late drift");
+  for (const samples of [[], [null], [{ ...sample, top: NaN }], [{ ...sample, expected: Infinity }], [{ ...sample, fonts: "loading" }]]) {
+    assert.equal(anchorSamplesWithinTolerance(samples), false);
+  }
+  assert.equal(anchorSamplesWithinTolerance([sample], -1), false);
+  assert.equal(anchorSamplesWithinTolerance([sample], Infinity), false);
+});
