@@ -99,6 +99,74 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check(`${width}: no script errors`, flow.errors.length === 0, flow.errors.join(" | "));
 }
 
+// 0b. The shape a screen reader walks first: headings without a skip, every
+// landmark named, and a 200% text resize that does not push the page sideways.
+{
+  const context = await browser.newContext({ viewport: { width: 320, height: 700 } });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/films/the-truman-show/session?spoilers=minor`, { waitUntil: "networkidle" });
+  const headings = await page.evaluate(() => [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].map((node) => Number(node.tagName[1])));
+  const navs = await page.evaluate(() => [...document.querySelectorAll("nav")].map((node) => node.getAttribute("aria-label") ?? node.getAttribute("aria-labelledby") ?? ""));
+  const skips = headings.filter((level, index) => index > 0 && level > headings[index - 1] + 1).length;
+  await page.addStyleTag({ content: "html{font-size:200% !important}" });
+  await page.waitForTimeout(400);
+  const sized = await page.evaluate(() => ({
+    sideways: document.documentElement.scrollWidth > window.innerWidth + 1,
+    // Only the most shrinking control: a tap target may not fall under 24 px
+    // when the reader sets the text twice as large.
+    smallest: Math.round(Math.min(...[...document.querySelectorAll("#plate button, #threshold button, #vantage button, a[href]")]
+      .filter((node) => node.getBoundingClientRect().width > 0)
+      .map((node) => node.getBoundingClientRect().height))),
+  }));
+  result.structure = { headings, navs, skips, sized };
+  await context.close();
+
+  check("structure: headings start at h1 and never skip a level", headings[0] === 1 && skips === 0, headings.join(","));
+  check("structure: every navigation landmark has a name", navs.length > 0 && navs.every(Boolean), navs.join(" | "));
+  check("structure: at 200% text the page does not scroll sideways", sized.sideways === false, String(sized.sideways));
+  check("structure: at 200% text no control shrinks under 24 px", sized.smallest >= 24, `${sized.smallest} px`);
+}
+
+// 0c. Walking the session with Tab alone: every stop is named, every stop shows
+// the ring, and the walk ends where the page ends instead of circling inside a
+// control.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/films/the-truman-show/session?spoilers=minor`, { waitUntil: "networkidle" });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const walk = [];
+  for (let index = 0; index < 26; index += 1) {
+    await page.keyboard.press("Tab");
+    await page.waitForTimeout(320);
+    const read = () => page.evaluate(() => {
+      const element = document.activeElement;
+      if (!element || element === document.body) return null;
+      const style = getComputedStyle(element);
+      return {
+        name: (element.innerText || element.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 30),
+        ring: (style.outlineStyle !== "none" && Number.parseFloat(style.outlineWidth) > 0) || style.boxShadow !== "none",
+        onScreen: element.getBoundingClientRect().bottom > 0 && element.getBoundingClientRect().top < window.innerHeight,
+      };
+    });
+    let stop = await read();
+    if (stop && !stop.onScreen) {
+      // The page scrolls to the focused control smoothly on purpose, and a long
+      // jump takes longer than one frame: give it the second it asks for.
+      await page.waitForTimeout(700);
+      stop = await read();
+    }
+    if (!stop) break;
+    walk.push(stop);
+  }
+  result.keyboard = walk;
+  await context.close();
+
+  check("keyboard: every stop carries a name", walk.length >= 20 && walk.every((stop) => stop.name), `${walk.length} stops`);
+  check("keyboard: every stop shows where the focus is", walk.every((stop) => stop.ring), walk.filter((stop) => !stop.ring).map((stop) => stop.name).join(","));
+  check("keyboard: every stop is scrolled into view", walk.every((stop) => stop.onScreen), walk.filter((stop) => !stop.onScreen).map((stop) => stop.name).join(","));
+}
+
 // 1a. Each witness stands in one zone out of three: a radio group per witness,
 // chosen by the arrow keys, and a verdict that says the answer in words.
 {
