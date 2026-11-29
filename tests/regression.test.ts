@@ -1,3 +1,4 @@
+import { ArticleContextSources } from "../src/components/film-article/article-context-sources";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ArticleTable } from "../src/components/film-article/article-table";
@@ -7521,4 +7522,21 @@ test("journal catalogue projects zero, one and two published entries without lea
   assert.equal(preview[0].published,false);
   assert.equal(preview[0].teaser,undefined);
   assert.equal(projectFilmIndex([film, {...second,film:{...second.film,catalogTeaser:undefined,premise:"PROTECTED TEST CONTENT"}}])[1].teaser,undefined);
+});
+
+
+test("article contextual bibliography is visible, resolved and not scene-proof disclosure content", () => {
+  const source = theTrumanShowProductionDossier.sources.find(source => source.id === "src-lozier")!;
+  assert.ok(source);
+  const sources = new Map([[source.id, source]]);
+  const html = renderToStaticMarkup(createElement(ArticleContextSources, { ids: [source.id, source.id, "missing"], sources }));
+  assert.match(html, /Контекстный источник, не экранная опора:/);
+  assert.ok(html.includes(source.url)); assert.ok(html.includes(source.publisher));
+  assert.equal((html.match(/<a /g) ?? []).length, 1);
+  assert.doesNotMatch(html, /<details|hidden=|missing/);
+  assert.equal(renderToStaticMarkup(createElement(ArticleContextSources, { ids: ["missing"], sources })), "");
+  assert.equal(renderToStaticMarkup(createElement(ArticleContextSources, { ids: [source.id] })), "");
+  const view = readFileSync("src/components/film-article/article-view.tsx", "utf8");
+  assert.match(view, /<\/details>\s*\) : null}\s*<ArticleContextSources ids={block.contextSourceIds}/,
+    "contextual source stays outside the scene-proof disclosure");
 });

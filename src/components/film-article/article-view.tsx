@@ -3,6 +3,7 @@ import { EvidenceBasisLine } from "@/components/evidence-basis";
 import { ReadingOutline } from "./reading-outline";
 import { DiveEntry } from "./dive-entry";
 import { ArticleTable } from "./article-table";
+import { ArticleContextSources } from "./article-context-sources";
 import { ArticleCorrectionTable } from "./article-correction-table";
 import Link from "next/link";
 import type {
@@ -184,7 +185,7 @@ function ArticleBlockView({
       return (
         <>
           <p id={block.id} data-reading-block className="articleParagraph">{block.text}</p>
-          {supports.length || counter.length || block.contextSourceIds?.length ? (
+          {supports.length || counter.length ? (
             <details className="articleSupport">
               <summary>Сцена и источники</summary>
               <ul>
@@ -200,17 +201,9 @@ function ArticleBlockView({
                   </li>
                 ))}
               </ul>
-              {block.contextSourceIds?.length ? (
-                <div className="articleContextSources">
-                  <strong>Контекст, не экранное доказательство:</strong>{" "}
-                  {block.contextSourceIds.flatMap((id) => {
-                    const source = contextSourcesById?.get(id);
-                    return source ? [<a key={id} href={source.url}>{source.label} · {source.publisher}</a>] : [];
-                  })}
-                </div>
-              ) : null}
             </details>
           ) : null}
+          <ArticleContextSources ids={block.contextSourceIds} sources={contextSourcesById} />
         </>
       );
     }

@@ -191,6 +191,13 @@ try {
               .getAttribute("href"),
             `/films/the-truman-show/dive${level === "NONE" ? "" : `?act=sirius&spoilers=${level.toLowerCase()}`}`,
           );
+          const contextSources = page.locator(".articleContextSources");
+          for (const source of await contextSources.all()) {
+            assert.ok(await source.isVisible(), "contextual bibliography is visible without opening proof details");
+            assert.ok(await source.locator("a[href]").count() > 0, "context source resolves to a real bibliography link");
+            assert.equal(await source.evaluate(element => Boolean(element.closest("details"))), false,
+              "context is separate from collapsed scene evidence");
+          }
           const raw = await response.text();
           const hasKitchen = ["MAJOR", "ENDING", "FULL"].includes(level);
           const hasEnding = ["ENDING", "FULL"].includes(level);
