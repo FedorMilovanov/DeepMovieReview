@@ -502,13 +502,16 @@ try {
         const artSrc=await page.locator(".observatoryPicture img").evaluate(img=>img.currentSrc);
         assert.ok(artSrc.includes(viewport.width<=760?"observatory-mobile-":"observatory-"),"responsive artwork selected");
         assert.ok(await entry.evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),"primary CTA remains above fold");
-        const video=page.locator(".observatoryVideo");
-        assert.equal(await video.count(),1,"local background video is present");
-        assert.equal(await video.evaluate(el=>el.muted&&el.loop&&el.playsInline),true,"muted inline loop");
-        // Native video playback is independent of the 3D graphics tier. The
-        // chosen source must match the viewport when playback is permitted.
-        const videoSrc=await video.getAttribute("src");
-        if(videoSrc) assert.equal(videoSrc,viewport.width<=760?"/art/observatory-mobile.mp4":"/art/observatory-desktop.mp4");
+        // The owner's contract: the entrance is a still plate — the whale and
+        // the figure must not swim. Motion is programmatic light (caustic rays,
+        // surface glow, suspended motes), never a drifting video or a scaling
+        // plate. This is lighter than the image itself: zero extra bytes, and
+        // every layer loops on an even alternate.
+        assert.equal(await page.locator(".observatoryVideo").count(),0,"no background video: the plate stays still, motion is programmatic");
+        const plateAnim=await page.locator(".observatoryPicture img").evaluate(img=>getComputedStyle(img).animationName);
+        assert.equal(plateAnim,"none","the artwork plate is never animated: the whale must not drift");
+        assert.equal(await page.locator(".observatoryCaustics").count(),1,"programmatic caustic light is present");
+        assert.equal(await page.locator(".observatoryLight").count(),1,"programmatic surface glow is present");
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true,"hero fits viewport");
         await assertNeutralSurface(page.locator(".siteHeader"), "observatory header");
         await assertNeutralSurface(entry, "observatory primary action");
@@ -726,6 +729,24 @@ try {
       // Position may differ in preview, but the same projected copy is used.
       assert.equal(await catalogueCard.locator(".filmRowTeaser").innerText(), jacket);
       return {jacket};
+    }));
+  // The hero motion contract is proven with motion ON (the reader journey above
+  // runs under reduced motion, where the plate is still by definition). Here the
+  // caustic light must animate while the plate itself never does: a scaling or
+  // translating plate would make the whale swim, the exact regression the owner
+  // rejected. No background video is shipped — motion is lighter than the image.
+  await check("hero motion contract: still plate, programmatic light, no video", () =>
+    withPage({ viewport: { width: 1440, height: 900 }, reducedMotion:"no-preference" }, "hero-motion", async page => {
+      await page.goto(base, { waitUntil:"load" });
+      await page.locator(".observatoryHero[data-motion='on']").waitFor();
+      assert.equal(await page.locator(".observatoryVideo").count(),0,"no background video: the plate stays still, motion is programmatic");
+      const plateAnim=await page.locator(".observatoryPicture img").evaluate(img=>getComputedStyle(img).animationName);
+      assert.equal(plateAnim,"none","the artwork plate is never animated: the whale must not drift");
+      assert.equal(await page.locator(".observatoryCaustics").count(),1,"programmatic caustic light is present");
+      assert.equal(await page.locator(".observatoryLight").count(),1,"programmatic surface glow is present");
+      const causticAnim=await page.locator(".observatoryCaustics").evaluate(el=>getComputedStyle(el).animationName);
+      assert.notEqual(causticAnim,"none","programmatic caustic light animates when motion is on");
+      return {plateAnim,causticAnim};
     }));
   await check("journal emblem is a single frozen video surface with natural playback", () =>
     withPage({ viewport: { width: 1440, height: 900 }, reducedMotion:"no-preference" }, "emblem-hover", async page => {

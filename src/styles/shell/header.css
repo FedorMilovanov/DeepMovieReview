@@ -161,17 +161,19 @@
 .siteHeader .brandEmblem { position:absolute; inset:0; width:100%; height:100%; color:#d9c193; pointer-events:none; transition:opacity .35s ease; }
 .siteHeader .brandEmblem[data-hidden] { opacity:0; }
 .siteHeader .brandEmblemGlint { color:#f5dfb3; opacity:0; transform-box:fill-box; transform-origin:center; }
+.siteHeader .brandEmblemCaustic,.siteHeader .brandEmblemCausticOuter { transform-box:fill-box; transform-origin:center; }
 .siteHeader .brandEmblem[data-animated] .brandEmblemGlint { opacity:.9; animation:brandEmblemGlint 14s linear infinite; }
-.siteHeader .brandEmblem[data-animated] .brandEmblemWave { animation:brandEmblemWave 9s linear infinite; }
-.siteHeader .brandEmblem[data-animated] .brandEmblemWave2 { animation:brandEmblemWave 13s linear infinite reverse; }
+.siteHeader .brandEmblem[data-animated] .brandEmblemCaustic { animation:brandEmblemCaustic 40s linear infinite; }
+.siteHeader .brandEmblem[data-animated] .brandEmblemCausticOuter { animation:brandEmblemCaustic 60s linear infinite reverse; }
 @keyframes brandEmblemGlint { to { transform:rotate(360deg); } }
-@keyframes brandEmblemWave { to { transform:translateX(-24px); } }
-@media (prefers-reduced-motion:reduce) { .siteHeader .brandEmblemGlint,.siteHeader .brandEmblemWave,.siteHeader .brandEmblemWave2 { animation:none; } }
+@keyframes brandEmblemCaustic { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .siteHeader .brandEmblemGlint,.siteHeader .brandEmblemCaustic,.siteHeader .brandEmblemCausticOuter { animation:none; } }
 @media (forced-colors:active) { .siteHeader .brandEmblem { color:CanvasText; } .siteHeader .brandEmblemGlint { opacity:0; } }
 @media (forced-colors:active) { .siteHeader .brandMark { outline:1px solid CanvasText; outline-offset:1px; } }
-.siteHeader .brandText { display:grid; gap:.2rem; }
-.siteHeader .brandText strong { font:400 1rem/1.1 Georgia,"Times New Roman",serif; letter-spacing:.12em; white-space:nowrap; }
-.siteHeader .brandText small { font-size:.65rem; font-weight:400; color:var(--ink-3); letter-spacing:.025em; }
+.siteHeader .brandText { display:grid; gap:.3rem; }
+.siteHeader .brandText strong { font:500 1.06rem/1 var(--font-display); letter-spacing:.34em; text-transform:uppercase; white-space:nowrap; color:var(--ink-1); }
+.siteHeader .brandText small { display:flex; align-items:center; gap:.5em; font:400 .5rem/1 var(--font-meta); letter-spacing:.3em; text-transform:uppercase; color:var(--ink-3); white-space:nowrap; }
+.siteHeader .brandText small::before,.siteHeader .brandText small::after { content:""; width:1.1em; height:1px; flex:none; background:currentColor; opacity:.55; }
 .menuButton,.siteMenuFallback summary { border-radius:5px; background:var(--instrument-base); border-color:var(--instrument-line-strong); color:var(--instrument-text); }
 .menuButton svg { width:18px; height:18px; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; flex:none; }
 .menuButton[aria-expanded="true"] { border-color:var(--instrument-gold); background:var(--instrument-selected); }
@@ -179,13 +181,16 @@
 .siteMenu a:hover,.siteMenuFallback a:hover { background:var(--instrument-raised); }
 @media (min-width:721px) and (max-width:1020px) {
  /* The publication name is never hidden: on a narrow shell it shrinks instead. */
- .siteHeader:not([data-observatory]) .brandText strong { font-size:.86rem; letter-spacing:.08em; }
+ .siteHeader:not([data-observatory]) .brandText strong { font-size:.92rem; letter-spacing:.26em; }
+ .siteHeader:not([data-observatory]) .brandText small { font-size:.46rem; letter-spacing:.24em; }
 }
 @media (max-width:720px) {
  /* Explicit display beats the shared `.brandText { display:none }` primitive:
     the name stays on screen at phone widths, only the type gets smaller. */
- .siteHeader .brandText { display:grid; }
- .siteHeader .brandText strong { font-size:.82rem; letter-spacing:.07em; }
+ .siteHeader .brandText { display:grid; gap:.24rem; }
+ .siteHeader .brandText strong { font-size:.86rem; letter-spacing:.22em; }
+ .siteHeader .brandText small { font-size:.44rem; letter-spacing:.22em; gap:.4em; }
+ .siteHeader .brandText small::before,.siteHeader .brandText small::after { width:.8em; }
  .siteHeader .brandMark { inline-size:40px; block-size:40px; }
  .siteHeader .menuButton { display:inline-flex; align-items:center; gap:.4rem; padding:.55rem .65rem; }
  .siteHeader .readingOutlineSlot:not(:empty) { min-width:0; }
@@ -193,6 +198,8 @@
 }
 @media (max-width:360px) {
  .siteHeader .brandMark { inline-size:34px; block-size:34px; }
+ .siteHeader .brandText strong { font-size:.78rem; letter-spacing:.18em; }
+ .siteHeader .brandText small { font-size:.4rem; letter-spacing:.18em; }
  .siteHeader .menuButton { font-size:.66rem; padding:.5rem; gap:.25rem; }
  .siteHeader .menuButton svg { width:14px; }
 }

@@ -12,9 +12,9 @@ export function ObservatoryHero({artwork}:{artwork:ObservatoryArtwork}) {
   const [paused,setPaused]=useState(false);
   const [visible,setVisible]=useState(true);
   const root=useRef<HTMLElement>(null);
-  const videoRef=useRef<HTMLVideoElement>(null);
-  const [videoReady,setVideoReady]=useState(false);
-  // A hardware-decoded MP4 does not need the GPU tier used by the 3D scenes.
+  // Motion is programmatic light over a still plate — no decoded video, so the
+  // whale never swims and there is no loop seam. These CSS layers do not need
+  // the GPU tier used by the 3D scenes.
   const canMove=hydrated&&!reducedMotion&&experienceMode!=="lite"&&!forcedColors;
   const motion=canMove&&!paused;
   useEffect(()=>{
@@ -23,29 +23,6 @@ export function ObservatoryHero({artwork}:{artwork:ObservatoryArtwork}) {
     observer.observe(root.current);
     return ()=>observer.disconnect();
   },[]);
-  const videoSources=artwork.video;
-  const [videoAtSeam,setVideoAtSeam]=useState(true);
-  useEffect(()=>{
-    const video=videoRef.current;
-    if(!video||!videoSources)return;
-    const connection=(navigator as Navigator & {connection?:{saveData?:boolean;effectiveType?:string}}).connection;
-    const dataSaver=connection?.saveData||["slow-2g","2g"].includes(connection?.effectiveType??"");
-    const allowed=motion&&visible&&documentVisible&&!dataSaver;
-    if(!allowed){video.pause();return;}
-    const media=window.matchMedia("(max-width:760px)");
-    let active=true;
-    function playSelected(){
-      if(!video||!videoSources||!active)return;
-      const src=media.matches?videoSources.mobile:videoSources.desktop;
-      if(video.getAttribute("src")!==src){setVideoAtSeam(true);video.setAttribute("src",src);video.load();}
-      if(video.error)return;
-      video.muted=true;
-      void video.play().catch((error: unknown)=>{if(active && !(error instanceof DOMException && error.name==="AbortError"))setVideoReady(false);});
-    }
-    playSelected();
-    media.addEventListener("change",playSelected);
-    return ()=>{active=false;media.removeEventListener("change",playSelected);video.pause();};
-  },[motion,visible,documentVisible,videoSources]);
   // Navigation fix adapted from GM-02 bc5c4f7; retain the current artwork.
   const journalFocusFrame=useRef<number|null>(null);
   useEffect(()=>()=>{if(journalFocusFrame.current!==null)cancelAnimationFrame(journalFocusFrame.current);},[]);
@@ -64,18 +41,13 @@ export function ObservatoryHero({artwork}:{artwork:ObservatoryArtwork}) {
     };
     journalFocusFrame.current=requestAnimationFrame(attempt);
   }
-  return <section ref={root} className="observatoryHero" data-art={artwork.original?"observatory":"fallback"} data-motion={motion?"on":"off"} data-visible={visible&&documentVisible} data-video-ready={videoReady&&canMove} data-video-seam={videoAtSeam} aria-labelledby="hero-title">
+  return <section ref={root} className="observatoryHero" data-art={artwork.original?"observatory":"fallback"} data-motion={motion?"on":"off"} data-visible={visible&&documentVisible} aria-labelledby="hero-title">
     <div className="observatoryScene" aria-hidden="true">
       <picture className="observatoryPicture">
         {artwork.mobile?<source media="(max-width:760px)" srcSet={artwork.mobile} sizes="100vw"/>:null}
         {/* Native art direction: each WebP is already encoded and sized; do not generate a second optimization or preload both crops. */}
         <img src={artwork.src} srcSet={artwork.desktop} sizes="100vw" alt="" fetchPriority="high" decoding="async"/>
       </picture>
-      {videoSources?<video ref={videoRef} className="observatoryVideo" muted loop playsInline preload="none" aria-hidden="true"
-        disablePictureInPicture disableRemotePlayback
-        onLoadStart={()=>{setVideoReady(false);setVideoAtSeam(true);}} onPlaying={()=>setVideoReady(true)}
-        onTimeUpdate={event=>{const video=event.currentTarget;setVideoAtSeam(Number.isFinite(video.duration)&&(video.currentTime<.45||video.duration-video.currentTime<1.15));}}
-        onError={()=>setVideoReady(false)}/>:null}
       <div className="observatoryLight"/>
       {artwork.original?<div className="observatoryWater">
         <svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" className="observatorySuspension" aria-hidden="true">
