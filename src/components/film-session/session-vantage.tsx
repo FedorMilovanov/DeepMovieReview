@@ -2,6 +2,7 @@
 
 import type { FilmSessionProjection, SessionWitnessId, SessionZoneId } from "@/lib/film-session";
 import styles from "./session.module.css";
+import { stepChoiceIndex } from "./step-choice";
 
 function formatTime(seconds: number) {
   const values = [Math.floor(seconds / 3600), Math.floor((seconds % 3600) / 60), Math.floor(seconds % 60)];
@@ -123,13 +124,29 @@ export function SessionVantage({
                 <span className={styles.witnessName}>{witness.label}</span>
                 <span className={styles.witnessQuestion}>{witness.question}</span>
               </legend>
-              <div className={styles.zoneRow}>
-                {vantage.zones.map((zone) => (
+              {/* One zone out of three for this witness: a radio group, so a
+                  screen reader hears the position and the arrow keys move it. */}
+              <div
+                className={styles.zoneRow}
+                role="radiogroup"
+                aria-label={witness.question}
+                onKeyDown={(event) => {
+                  const current = vantage.zones.findIndex((zone) => zone.id === selected);
+                  const index = stepChoiceIndex(vantage.zones.length, current, event.key);
+                  if (index < 0) return;
+                  event.preventDefault();
+                  const next = vantage.zones[index];
+                  if (next) onAssign(witness.id, next.id);
+                }}
+              >
+                {vantage.zones.map((zone, zoneIndex) => (
                   <button
                     key={zone.id}
                     type="button"
+                    role="radio"
                     className={styles.zoneButton}
-                    aria-pressed={selected === zone.id}
+                    aria-checked={selected === zone.id}
+                    tabIndex={selected === zone.id || (!selected && zoneIndex === 0) ? 0 : -1}
                     onClick={() => onAssign(witness.id, zone.id)}
                   >
                     <span>{zone.label}</span>

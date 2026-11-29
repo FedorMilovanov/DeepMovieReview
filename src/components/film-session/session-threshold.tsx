@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { FilmSessionProjection } from "@/lib/film-session";
 import { canRevealSpoiler, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
 import styles from "./session.module.css";
+import { stepChoiceIndex } from "./step-choice";
 
 const levelNames: Record<SpoilerLevel, string> = {
   NONE: "без спойлеров",
@@ -45,12 +46,11 @@ export function SessionThreshold({
         role="radiogroup"
         aria-label="Три вопроса фильма"
         onKeyDown={(event) => {
-          const step = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1
-            : event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : 0;
-          if (step === 0) return;
-          event.preventDefault();
           const current = threshold.questions.findIndex((question) => question.id === selected);
-          const next = threshold.questions[(current + step + threshold.questions.length) % threshold.questions.length];
+          const index = stepChoiceIndex(threshold.questions.length, current, event.key);
+          if (index < 0) return;
+          event.preventDefault();
+          const next = threshold.questions[index];
           if (next) onSelect(next.id);
         }}
       >

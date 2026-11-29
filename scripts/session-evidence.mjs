@@ -50,7 +50,7 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   for (let index = 0; index < dotCount; index += 1) await dots.nth(index).click({ force: true });
   flow.plate = { markers: dotCount, progress: (await page.locator("#plate p[aria-live]").innerText()).trim() };
   for (const [witness, zone] of [["Труман", "Внутри"], ["Аудитория", "На границе"], ["Зритель", "За аппаратом"]]) {
-    await page.locator("#vantage fieldset", { hasText: witness }).getByRole("button", { name: new RegExp(zone) }).first().click();
+    await page.locator("#vantage fieldset", { hasText: witness }).getByRole("radio", { name: new RegExp(zone) }).first().click();
   }
   flow.vantage = { diagram: await page.locator("#vantage figure:visible").count() };
   // Question 2 points at a chapter that is still closed on MINOR: that is the
@@ -99,6 +99,33 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check(`${width}: no script errors`, flow.errors.length === 0, flow.errors.join(" | "));
 }
 
+// 1a. Each witness stands in one zone out of three: a radio group per witness,
+// chosen by the arrow keys, and a verdict that says the answer in words.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto(`${BASE}/films/the-truman-show/session?spoilers=minor`, { waitUntil: "networkidle" });
+  const groups = page.locator('#vantage [role="radiogroup"]');
+  const names = await groups.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-label")));
+  const stops = await page.locator('#vantage [role="radio"]').evaluateAll((nodes) => nodes.map((node) => node.tabIndex));
+  const first = groups.first().locator('[role="radio"]');
+  await first.nth(0).focus();
+  await page.keyboard.press("ArrowDown");
+  await page.waitForTimeout(300);
+  const checked = await first.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-checked")));
+  const verdict = ((await page.locator("#vantage").innerText()).match(/Ваш выбор:[^\n]*/) ?? [""])[0];
+  result.vantage = { names, stops, checked, verdict, errors };
+  await context.close();
+
+  check("vantage: one radio group per witness", names.length === 3 && names.every(Boolean), names.join(" | "));
+  check("vantage: one tab stop per witness", stops.filter((value) => value === 0).length === 3, JSON.stringify(stops));
+  check("vantage: the arrow key picks the zone", checked[0] === "true" && checked.filter((value) => value === "true").length === 1, JSON.stringify(checked));
+  check("vantage: the verdict says the choice in words", /Ваш выбор: .+Опора ведёт сюда: /.test(verdict), verdict.slice(0, 80));
+  check("vantage: no script errors", errors.length === 0, errors.join(" | "));
+}
+
 // 1b. The three questions are one answer out of three, so the arrow keys must
 // move the choice instead of three independent toggles.
 {
@@ -107,8 +134,8 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(`${BASE}/films/the-truman-show/session?spoilers=minor`, { waitUntil: "networkidle" });
-  const radios = page.locator('[role="radio"]');
-  const group = await page.locator('[role="radiogroup"]').count();
+  const radios = page.locator('#threshold [role="radio"]');
+  const group = await page.locator('#threshold [role="radiogroup"]').count();
   const count = await radios.count();
   const stops = await radios.evaluateAll((nodes) => nodes.map((node) => node.tabIndex));
   await radios.nth(0).focus();
