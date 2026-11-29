@@ -481,6 +481,12 @@ try {
   const message = inspect(error, { depth: 8, maxStringLength: 16000 });
   report.failures.push(message);
   console.error(workflowError(`${name}: ${message}`));
+  // Preserve the original failure and spoken output. This observes DOM only
+  // after failure; it never moves the AT cursor, retries input or accepts a link.
+  if (safari && report.failedPhase.startsWith("mobile evidence link in scene")) {
+    try { report.failedSceneSupport = await safari.sceneSupportDiagnostics(); }
+    catch (diagnosticError) { report.failedSceneSupport = { diagnosticError: diagnosticError.message }; }
+  }
   if (safari || page) await screenshot("failure").catch(() => {});
   report.results.push({ browser: name, version: report.browser?.version ?? "not-started", width: 0,
     route: "/films/the-truman-show?spoilers=full", state: "failure", scope: "desktop OS", file: "actual-at.json" });

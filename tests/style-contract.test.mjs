@@ -1131,3 +1131,32 @@ test("reader time gate rejects frozen duration, missing projections and dishones
   const staticChapters = samples.map(sample => ({ ...sample, sections: 1 }));
   assert.throws(() => validateProjectedReadingTimes(staticChapters), /additional consent must admit more chapters/);
 });
+
+
+test("failed native scene-link context is bounded, read-only and survives serialization", async () => {
+  const { sceneSupportSnapshot } = await import("../scripts/lib/scene-support-snapshot.mjs");
+  const { safariProbe } = await import("../scripts/lib/safari-desktop.mjs");
+  const { runInNewContext } = await import("node:vm");
+  const rect = { x: 1, y: 2, width: 30, height: 10 };
+  const link = {
+    getAttribute: key => key === "href" ? "#evidence-test" : "День 10 909 — опора",
+    getBoundingClientRect: () => rect, getClientRects: () => [rect],
+  };
+  const details = Object.freeze({ open: true, getBoundingClientRect: () => rect,
+    querySelector: () => ({ textContent: "Опоры · 6" }), querySelectorAll: () => Array(15).fill(link) });
+  const document = { querySelector: () => details };
+  const actual = sceneSupportSnapshot(document);
+  assert.equal(actual.open, true); assert.equal(actual.linkCount, 15);
+  assert.equal(actual.links.length, 12); assert.equal(actual.links[0].clientRects, 1);
+  assert.equal(actual.links[0].href, "#evidence-test");
+  assert.equal(JSON.stringify(actual), runInNewContext(safariProbe("sceneSupportDiagnostics"), { document }));
+  assert.deepEqual(sceneSupportSnapshot({ querySelector: () => null }), { present: false });
+  assert.equal(sceneSupportSnapshot({ querySelector: () => ({ ...details, open: false }) }).open, false);
+  const oversized = { ...link, getAttribute: () => "x".repeat(500), getClientRects: () => [] };
+  const clipped = sceneSupportSnapshot({ querySelector: () => ({ ...details, querySelectorAll: () => [oversized] }) });
+  assert.equal(clipped.links[0].href.length, 240); assert.equal(clipped.links[0].name.length, 240);
+  assert.equal(clipped.links[0].clientRects, 0);
+  const audit = readFileSync("scripts/assistive-audit.mjs", "utf8");
+  assert.ok(audit.indexOf("report.failedSceneSupport = await") > audit.indexOf("report.failures.push(message)"));
+  assert.ok(audit.includes('[/день\\s*10\\s*909/i, /link|ссылк/i]'), "native spoken-link assertion remains mandatory");
+});
