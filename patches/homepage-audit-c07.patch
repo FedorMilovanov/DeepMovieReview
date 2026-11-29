@@ -1,8 +1,6 @@
 --- a/scripts/homepage-audit.mjs
 +++ b/scripts/homepage-audit.mjs
-@@ -249,7 +249,13 @@
- 
- check("COMPAT", "C07", "все шрифты локальные, без сетевых запросов", () => {
+@@ -251,3 +251,9 @@
    const layout = read("src/app/layout.tsx");
 -  return !/fonts\.googleapis|@import url\(http/.test(layout) && layout.includes("@fontsource-variable/inter");
 +  // Fonts may arrive through the package import or through the repository's own
@@ -13,5 +11,3 @@
 +  const importsPackage = layout.includes("@fontsource-variable/inter");
 +  return !/fonts\.googleapis|@import url\(http/.test(layout) && (importsPackage || declaresFaces);
  });
- 
- check("COMPAT", "C08", "next/image используется на главной, а не сырые img с абсолютными путями", () => {

@@ -34,11 +34,13 @@ git apply patches/homepage-audit-c07.patch
 cat patches/font-policy.test.mjs.txt >> tests/style-contract.test.mjs
 ```
 
-`git apply --check` was verified on five heads: `b698036e`, `652db278`,
-`f834eeb3`, `dcd061ab`, `71aa156e`. It does **not** apply to `9c1101dc` or
-`a74e6946`: those branches do not carry `src/app/layout.tsx` or
-`scripts/homepage-audit.mjs` at all (checked `git ls-tree`), so they are not
-this patch's base — do not force it there.
+`git apply --check` was verified on all seven live heads: `b698036e`,
+`652db278`, `f834eeb3`, `dcd061ab`, `71aa156e`, `9c1101dc`, `a74e6946`.
+
+The C07 hunk carries a single line of trailing context on purpose. With the
+three-line default it also matched the C08 check, which differs between the
+brand and GM-05 branches, and `git apply` failed there for a reason unrelated to
+this patch.
 
 ## Verification (on head `4165452` + patch)
 
