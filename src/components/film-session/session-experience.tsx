@@ -273,6 +273,13 @@ export function SessionExperience({
             <button type="button" className={styles.secondaryAction} onClick={reset}>
               Начать сеанс заново
             </button>
+            <button
+              type="button"
+              className={styles.printAction}
+              onClick={() => window.print()}
+            >
+              Распечатать протокол
+            </button>
           </div>
         </div>
         <aside className={styles.nextSession} aria-label="Следующий сеанс">

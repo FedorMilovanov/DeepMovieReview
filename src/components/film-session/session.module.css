@@ -1291,6 +1291,25 @@ p.thresholdQuestion {
   min-height: 44px;
 }
 
+.printAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: 1px solid var(--session-line-strong);
+  color: inherit;
+  padding: 0.65rem 0.9rem;
+  min-height: 44px;
+  font: inherit;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.printAction:hover,
+.printAction:focus-visible {
+  border-color: #fff;
+}
+
 .nextSessionNote {
   display: block;
   margin-top: 0.35rem;
@@ -1653,12 +1672,35 @@ p.thresholdQuestion {
 }
 
 @media print {
+  /* Paper is not a second screen: the instrument does not print, the reader's
+     own protocol does. The frame stays off the page on purpose — the right to
+     publish a still is checked separately from the right to read it. */
+  :global(html),
+  :global(body) {
+    background: #fff !important;
+  }
+
+  :global(.siteHeader),
+  :global(.siteFooter),
+  :global(.siteMenu),
+  :global(.skipLink),
   .topBar,
   .movements,
   .durationLine,
   .marker,
   .clearButton,
-  .secondaryAction {
+  .secondaryAction,
+  .printAction,
+  .protocolActions,
+  .nextSession,
+  .instrumentStrip,
+  .exitLink,
+  .crumb,
+  /* Ids live in the page, not in this module: without :global() the bundler
+     hashes them into selectors that match nothing. */
+  :global(#plate),
+  :global(#vantage),
+  :global(#threshold) {
     display: none;
   }
 
@@ -1669,6 +1711,20 @@ p.thresholdQuestion {
     padding: 0;
   }
 
+  /* The reading surface is light-on-dark by design; paper has no dark mode, so
+     every inherited colour has to be forced rather than trusted. */
+  .session,
+  .session * {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .session {
+    background: #fff !important;
+  }
+
   .plateFrame {
     border-color: #000;
   }
@@ -1676,5 +1732,22 @@ p.thresholdQuestion {
   .movement {
     break-inside: avoid;
     padding-inline: 0;
+  }
+
+  .protocolSheet {
+    border-color: #000;
+    background: #fff;
+    box-shadow: none;
+    padding: 8mm 9mm;
+  }
+
+  /* Paper sets its own margins instead of trusting the browser default, so the
+     sheet never starts flush with the edge of the page. */
+  .session {
+    padding: 0 8mm;
+  }
+
+  .title {
+    font-size: 1.6rem;
   }
 }

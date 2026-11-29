@@ -99,6 +99,50 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check(`${width}: no script errors`, flow.errors.length === 0, flow.errors.join(" | "));
 }
 
+// 0. Paper is the reader's copy: the protocol prints, the instrument does not.
+{
+  const context = await browser.newContext({ viewport: { width: 794, height: 1123 } });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/films/the-truman-show/session?spoilers=major`, { waitUntil: "networkidle" });
+  await page.locator("#plate ol button").nth(0).click();
+  await page.locator("#vantage fieldset").nth(0).getByRole("radio").nth(1).click();
+  await page.locator('#threshold [role="radio"]').nth(0).click();
+  const button = page.locator('button:has-text("Распечатать протокол")');
+  const buttonBox = await button.boundingBox();
+  await page.emulateMedia({ media: "print" });
+  await page.waitForTimeout(300);
+  const paper = await page.evaluate(() => {
+    const shown = (selector) => {
+      const element = document.querySelector(selector);
+      if (!element) return false;
+      const style = getComputedStyle(element);
+      return style.display !== "none" && style.visibility !== "hidden";
+    };
+    const text = document.body.innerText;
+    return {
+      background: getComputedStyle(document.body).backgroundColor,
+      instrument: shown("#plate") || shown("#vantage") || shown("#threshold"),
+      protocol: shown("#protocol"),
+      chrome: /Меню|Перейти к содержимому/.test(text),
+      counts: text.includes("1 из 5") && text.includes("1 из 3"),
+      height: Math.round(document.documentElement.scrollHeight),
+      textColor: getComputedStyle(document.querySelector("#protocol dd")).color,
+    };
+  });
+  const pdf = await page.pdf({ format: "A4", printBackground: true }).catch(() => null);
+  result.paper = { ...paper, button: buttonBox ? Math.round(buttonBox.height) : 0, pdfBytes: pdf?.length ?? 0 };
+  await context.close();
+
+  check("paper: the page prints white, not black", paper.background === "rgb(255, 255, 255)", paper.background);
+  check("paper: the instrument stays off the page", paper.instrument === false, String(paper.instrument));
+  check("paper: the protocol is on the page", paper.protocol === true, String(paper.protocol));
+  check("paper: no menu or skip link on paper", paper.chrome === false, String(paper.chrome));
+  check("paper: the reader's own counts are printed", paper.counts === true, String(paper.counts));
+  check("paper: the ink is dark on white", /rgb\(0, 0, 0\)|rgb\(2[0-9], /.test(paper.textColor), paper.textColor);
+  check("paper: the protocol fits one sheet", paper.height < 1400, `${paper.height} px`);
+  check("paper: the print button is a real target", (result.paper.button ?? 0) >= 44 && (result.paper.pdfBytes ?? 0) > 20000, `${result.paper.button} px, ${result.paper.pdfBytes} B`);
+}
+
 // 0a. The session names the instrument, not the publication: the masthead sits
 // in the site header, and a rename must not have to find this file.
 {
