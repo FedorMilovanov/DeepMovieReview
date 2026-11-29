@@ -55,6 +55,26 @@ const MATERIALS: EvidenceReviewBasis["material"][] = [
 const OUTCOMES: EvidenceReviewBasis["outcome"][] = ["seen", "subtitle", "refused", "pending"];
 
 /** A complete basis: the ledger names a material, a conclusion and nothing missing. */
+/** Every module view this suite can mount, rendered with whatever context it is given. */
+const renderModuleView = (item: FilmModule, ctx?: FilmModuleRenderContext): string | null => {
+  switch (item.kind) {
+    case "family-youth": return renderToStaticMarkup(createElement(FamilyYouthModuleView, { module: item, context: ctx }));
+    case "teaching-signals": return renderToStaticMarkup(createElement(TeachingSignalsModuleView, { module: item, context: ctx }));
+    case "craft": return renderToStaticMarkup(createElement(CraftModuleView, { module: item, context: ctx }));
+    case "meaning": return renderToStaticMarkup(createElement(MeaningModuleView, { module: item, context: ctx }));
+    case "decision": return renderToStaticMarkup(createElement(DecisionModuleView, { module: item, context: ctx }));
+    case "moral-analysis": return renderToStaticMarkup(createElement(MoralAnalysisModuleView, { module: item, context: ctx }));
+    case "characters": return renderToStaticMarkup(createElement(CharactersModuleView as never, { module: item, context: ctx }));
+    case "relationship": return renderToStaticMarkup(createElement(RelationshipModuleView as never, { module: item, context: ctx }));
+    case "story": return renderToStaticMarkup(createElement(StoryModuleView as never, { module: item, context: ctx }));
+    case "permission": return renderToStaticMarkup(createElement(PermissionModuleView as never, { module: item, context: ctx }));
+    case "autopsy": return renderToStaticMarkup(createElement(AutopsyModuleView as never, { module: item, context: ctx }));
+    case "biblical-synthesis": return renderToStaticMarkup(createElement(BiblicalSynthesisModuleView as never, { module: item, context: ctx }));
+    case "sources-method": return renderToStaticMarkup(createElement(SourcesMethodModuleView as never, { module: item, context: ctx }));
+    default: return null;
+  }
+};
+
 const basis = (overrides: Partial<EvidenceReviewBasis> = {}): EvidenceReviewBasis => ({
   material: "frames",
   observations: 1,
@@ -864,6 +884,47 @@ export function Page() { return (<details open><summary>Приложение</su
     ["app/page.tsx: <FilmModuleList"],
   );
   assert.deepEqual(mountsBehindClosedDisclosure(new Map([["app/open.tsx", opened]]), ["<FilmModuleList"]), []);
+
+  // The source walk answers for the mounts it can see. What the reader meets
+  // is the rendered tree, where a note can end up inside a disclosure that
+  // another component opened — the craft module prints its note and *then* a
+  // `<details>`, and one reordering would swap that without touching a route.
+  // So ask the same question of the markup, with a stack rather than a count:
+  // sibling disclosures balance out, nested ones do not.
+  const pkg = requireFilmPackageBySlug("the-truman-show");
+  const context: FilmModuleRenderContext = {
+    evidenceById: new Map((pkg.evidence ?? []).map((record) => [record.id, record])),
+    spoilerLevel: "FULL",
+  };
+  const readingsBehindAClosedDisclosure = (html: string): number => {
+    const stack: boolean[] = [];
+    let hidden = 0;
+    for (const match of html.matchAll(/<details\b([^>]*)>|<\/details>|class="claimLedger"/g)) {
+      const token = match[0];
+      if (token.startsWith("</details")) stack.pop();
+      else if (token.startsWith("<details")) stack.push(/\bopen\b/.test(match[1] ?? ""));
+      else if (stack.length > 0 && !stack.every(Boolean)) hidden += 1;
+    }
+    return hidden;
+  };
+  let rendered = 0;
+  for (const moduleItem of pkg.modules ?? []) {
+    const html = renderModuleView(moduleItem, context);
+    if (!html?.includes("claimLedger")) continue;
+    rendered += 1;
+    assert.equal(
+      readingsBehindAClosedDisclosure(html),
+      0,
+      `${moduleItem.kind}: a reading is rendered inside a closed <details>, so the reader meets it only after a click`,
+    );
+  }
+  assert.ok(rendered > 0, "sanity: no module rendered a reading, so nothing was walked");
+
+  // And the walk must be able to fail: the same markup with the note moved
+  // one level in.
+  assert.equal(readingsBehindAClosedDisclosure('<details><summary>s</summary><p class="claimLedger">x</p></details>'), 1);
+  assert.equal(readingsBehindAClosedDisclosure('<details open><p class="claimLedger">x</p></details>'), 0);
+  assert.equal(readingsBehindAClosedDisclosure('<details><summary>s</summary></details><p class="claimLedger">x</p>'), 0);
 });
 
 /**
