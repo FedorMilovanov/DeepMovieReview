@@ -89,6 +89,37 @@ it passed. That mislabelled 135 rows across the registry and printed
 positional — only a direct child of `pkg.modules` names a module — and a test
 asserts that every reported kind is a module that exists.
 
+### The derived grade is a grade — and it has left the page elsewhere
+
+`arena/e81caa50` (`957bcb0`) took the primitive built here and removed the
+stored grade from the film page entirely, printing what the ledger holds
+instead: «опоры прочитаны: 2 записи», «основа проверки не записана в журнале»,
+«на этом таймкоде проверка не записана: 1 из 6 записей». It also stopped
+printing the derived grade, on the ground that «проверки дают: низкая» rebuilds
+the scale the change exists to remove.
+
+That reading is right, and this document accepts it. Ruling 7256944353 asked
+for «нейтральная строка («проверка не записана») без красного и без иконки
+тревоги» — an address, not a score — and its fourth answer refuses to turn
+reading into a dashboard. A derived grade is a grade: it is the same word in
+the same vocabulary, merely computed by a different author.
+
+Accepting it has a consequence that the ruling makes explicit elsewhere, and
+it is the reason this file does not simply defer. The 43 overstatements are
+exempt from `--strict` **because they are published** — «разрыв, видимый
+только в приложении на 42 строках, для читателя не существует». A page that
+prints no stated grade publishes nothing, so the exemption lapses the moment
+the last grade leaves the page. `overstatementsAreHiddenFromReaders` checks
+exactly that, and `--strict` then reports the 43 rows as a defect with the two
+ways out: fix the stored grades, or print them again.
+
+Measured on a merge of both branches, resolved and built: 200/200 tests,
+`npm run build` 18/18, and the film page prints **46 readings and zero
+grades** at `FULL` (45 read, 1 unrecorded) — against 37 readings and 37 grades
+here. The merge needs one decision and three test edits, not seven code
+conflicts; the three tests are where the two readings of the ruling are
+written down.
+
 ### What a reader can actually reach
 
 A stated grade reaches the reader only if the spoiler level reveals its module

@@ -51,7 +51,9 @@ const { filmPackages } = await import("../.audit-build/src/data/film-registry.js
 const { auditEvidenceBasis, auditFilmEvidence, formatEvidenceAudit } = await import(
   "../.audit-build/src/lib/evidence-audit.js"
 );
-const { statedConfidenceReach } = await import("../.audit-build/src/lib/stated-confidence-reach.js");
+const { overstatementsAreHiddenFromReaders, statedConfidenceReach } = await import(
+  "../.audit-build/src/lib/stated-confidence-reach.js"
+);
 
 const audits = filmPackages.map((filmPackage) => ({
   ...auditFilmEvidence(filmPackage),
@@ -166,21 +168,37 @@ if (asJson) {
 // `truman-ev-boat`, whose ledger records no check at that second; the page
 // now prints «проверка не записана» there, which is the true thing to print,
 // not a defect to fail on.
+//
+// The first paragraph has a hinge, and it is load-bearing: the overstatements
+// are spared *because they are published*. A surface that stops printing
+// stated grades — a defensible design, argued for on `arena/e81caa50` — ends
+// that exemption on the spot, because the same rows are then visible to
+// nobody. So the exemption is checked against the page, not assumed.
 const uncitedInPrint = (audit) => (audit.status === "published" ? audit.register.uncited : []);
+const buriedGap = (audit, index) =>
+  audit.status === "published" &&
+  audit.counts.overstated > 0 &&
+  overstatementsAreHiddenFromReaders(filmPackages[index]);
 const defective = audits.filter(
-  (audit) =>
+  (audit, index) =>
     audit.status === "published" &&
     (audit.counts.ungradable > 0 ||
       audit.register.dangling.length > 0 ||
       audit.basisFindings.length > 0 ||
+      buriedGap(audit, index) ||
       uncitedInPrint(audit).length > 0),
 );
 if (strict && defective.length > 0) {
   for (const audit of defective) {
+    const index = audits.indexOf(audit);
     const reasons = [
       audit.counts.ungradable > 0 ? `${audit.counts.ungradable} claims cite an unexamined record` : "",
       audit.register.dangling.length > 0 ? `${audit.register.dangling.length} ids absent from the register` : "",
       audit.basisFindings.length > 0 ? `${audit.basisFindings.length} incoherent bases` : "",
+      buriedGap(audit, index)
+        ? `${audit.counts.overstated} overstated claims and no stated grade left on the page — the gap is now`
+          + " hidden rather than published, so fix the stored grades or print them again"
+        : "",
       uncitedInPrint(audit).length > 0
         ? `${uncitedInPrint(audit).length} published records nothing cites (${uncitedInPrint(audit).join(", ")}) — move to the research layer or declare them held in reserve`
         : "",

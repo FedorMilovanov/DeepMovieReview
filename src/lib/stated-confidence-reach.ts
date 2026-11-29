@@ -42,6 +42,24 @@ export type StatedConfidenceReach = {
   longestRun: { length: number; stated: Confidence; from: string; to: string } | null;
 };
 
+/**
+ * Whether the distance between stated and supported grades has left the page.
+ *
+ * Ruling 7256944353 kept the stored grades in place for one reason: the gap
+ * must be *visible* — «разрыв, видимый только в приложении на 42 строках, для
+ * читателя не существует». The report therefore refuses to treat 43
+ * overstatements as a failure: they are published, not hidden.
+ *
+ * That reasoning has a hinge. If a surface stops printing stated grades
+ * altogether — a defensible design, and the one `arena/e81caa50` argues for —
+ * then nothing is published any more, and the same 43 rows become a silent
+ * data defect. The gate has to move the moment the surface does, or the
+ * decision to show the gap quietly becomes a decision to bury it.
+ */
+export function overstatementsAreHiddenFromReaders(pkg: FilmPackage): boolean {
+  return statedConfidenceReach(pkg, "FULL").printed === 0;
+}
+
 export function statedConfidenceReach(pkg: FilmPackage, level: SpoilerLevel): StatedConfidenceReach {
   const modules = projectFilmModules(pkg.modules ?? [], level);
   const claims = auditFilmEvidence({ ...pkg, modules }).claims;

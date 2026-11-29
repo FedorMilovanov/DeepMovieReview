@@ -31,6 +31,7 @@ import {
 } from "../src/components/film-modules/module-components";
 import {
   moduleKindsWithoutPrintedConfidence,
+  overstatementsAreHiddenFromReaders,
   statedConfidenceReach,
 } from "../src/lib/stated-confidence-reach";
 import { auditFilmEvidence } from "../src/lib/evidence-audit";
@@ -650,4 +651,20 @@ test("what a reader reaches is counted from the page, not from the package", () 
     (whole.longestRun?.length ?? 0) >= 10,
     `the longest stretch of identical stated grades is ${whole.longestRun?.length}`,
   );
+});
+
+test("when the page stops printing grades, the gap becomes a defect instead of a disclosure", () => {
+  // The report refuses to fail on 43 overstatements because the ruling calls
+  // them published. Remove the last printed grade and that sentence stops
+  // being true, so the gate has to notice. This is the hinge between the two
+  // readings of the ruling that are live on two branches at once.
+  const pkg = requireFilmPackageBySlug("the-truman-show");
+  assert.equal(overstatementsAreHiddenFromReaders(pkg), false, "today every stated grade is printed beside its claim");
+
+  // A package whose only graded module is one no view prints: the same rows,
+  // no reader.
+  const silent = { ...pkg, modules: (pkg.modules ?? []).filter((item) => item.kind === "permission") };
+  assert.ok(statedConfidenceReach(silent, "FULL").claims > 0, "the fixture still states grades");
+  assert.equal(statedConfidenceReach(silent, "FULL").printed, 0);
+  assert.equal(overstatementsAreHiddenFromReaders(silent), true, "nothing reaches the reader, so nothing is published");
 });
