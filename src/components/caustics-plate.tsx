@@ -1,21 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore, type RefObject } from "react";
 import { useExperienceQuality } from "@/components/experience/experience-quality-provider";
 
 /**
  * The journal cover, played as light rather than as a picture.
  *
- * The same eight seconds exist in two weights. A phone gets the 900 px, 24 fps
- * cut where the grain is off: the noise is what the codec pays for, and on a
- * 390 pt screen nobody sees the difference. A desktop gets 1200 px at 60 fps
- * with the grain left in, because that is where the texture is legible.
+ * The same eight seconds exist in two weights. A phone gets the 24 fps cut where
+ * the grain is off: noise is what the codec pays for, and on a 390 pt screen
+ * nobody sees the difference. A desktop gets 1200 px at 60 fps with the grain
+ * left in, because that is where the texture is legible.
  *
  * Nothing is decided on the server. The first paint is a single poster frame,
  * which is also the answer for anyone with reduced motion on, for Save-Data
  * requests and for browsers without an intersection observer. Video only
- * arrives once the plate is near the viewport, and it stops playing when it
- * leaves or the tab goes to the background.
+ * arrives once the plate is near the viewport, and it stops when it leaves or
+ * when the tab goes to the background.
  */
 type Source = { src: string; type: string };
 
@@ -32,81 +32,92 @@ const LITE_SOURCES: Source[] = [
 const SMALL_POSTER = "/brand/motion/cover-v6-lite.jpg";
 const FULL_POSTER = "/brand/motion/cover-v6.jpg";
 
+const NEAR_VIEWPORT = "240px 0px";
+const NARROW_VIEWPORT = 760;
+
 type NetworkInformation = { saveData?: boolean; effectiveType?: string };
 
 const SLOW_NETWORKS = new Set(["slow-2g", "2g", "3g"]);
+const hasObserver = typeof IntersectionObserver !== "undefined";
+
+function connectionInfo(): NetworkInformation | undefined {
+  return (navigator as Navigator & { connection?: NetworkInformation }).connection;
+}
+
+/**
+ * Visibility, read as an external store rather than copied into state: the
+ * observer already is the source of truth, and copying it would mean writing
+ * state from an effect on every scroll tick.
+ */
+function useNearViewport(ref: RefObject<HTMLVideoElement | null>) {
+  const visible = useRef(false);
+
+  return useSyncExternalStore(
+    (notify) => {
+      const element = ref.current;
+      if (!element || !hasObserver) return () => {};
+      const observer = new IntersectionObserver(
+        (entries) => {
+          visible.current = entries.some((entry) => entry.isIntersecting);
+          notify();
+        },
+        { rootMargin: NEAR_VIEWPORT },
+      );
+      observer.observe(element);
+      return () => observer.disconnect();
+    },
+    () => (hasObserver ? visible.current : true),
+    () => false,
+  );
+}
 
 export function CausticsPlate({ className }: { className?: string }) {
-  const { tier, reducedMotion } = useExperienceQuality();
+  const { tier, reducedMotion, viewportWidth } = useExperienceQuality();
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [loaded, setLoaded] = useState(false);
-  const [inView, setInView] = useState(false);
-  /**
-   * The tier alone is not the answer. A phone reports MEDIUM on the WebGPU
-   * branch of the quality ladder, so width and network decide the cut too.
-   */
-  const [lightCut, setLightCut] = useState(false);
+  const attached = useRef(false);
+  const inView = useNearViewport(videoRef);
+
+  // A phone reports MEDIUM on the WebGPU branch of the quality ladder, so width
+  // decides the cut as well as the tier does.
+  const lightCut = tier === "LITE" || (viewportWidth > 0 && viewportWidth < NARROW_VIEWPORT);
 
   useEffect(() => {
-    const connection = (navigator as Navigator & { connection?: NetworkInformation }).connection;
-    const narrow = window.innerWidth < 760;
-    const slow = connection?.effectiveType ? SLOW_NETWORKS.has(connection.effectiveType) : false;
-    setLightCut(tier === "LITE" || narrow || slow);
-  }, [tier]);
-
-  useEffect(() => {
-    if (reducedMotion) return;
-    const connection = (navigator as Navigator & { connection?: NetworkInformation }).connection;
-    if (connection?.saveData) return;
-
     const element = videoRef.current;
     if (!element) return;
 
-    if (typeof IntersectionObserver === "undefined") {
-      setInView(true);
+    const stop = () => element.pause();
+    const connection = connectionInfo();
+    if (reducedMotion || connection?.saveData || !inView) {
+      stop();
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => setInView(entries.some((entry) => entry.isIntersecting)),
-      { rootMargin: "240px 0px" },
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [reducedMotion]);
-
-  useEffect(() => {
-    const element = videoRef.current;
-    if (!element || !inView || loaded || reducedMotion) return;
-
-    for (const source of lightCut ? LITE_SOURCES : FULL_SOURCES) {
-      const node = document.createElement("source");
-      node.src = source.src;
-      node.type = source.type;
-      element.append(node);
-    }
-    element.load();
-    setLoaded(true);
-  }, [inView, loaded, lightCut, reducedMotion]);
-
-  useEffect(() => {
-    const element = videoRef.current;
-    if (!element || !loaded) return;
-
-    const sync = () => {
-      if (document.visibilityState !== "visible" || !inView) {
-        element.pause();
-        return;
+    if (!attached.current) {
+      const slow = connection?.effectiveType ? SLOW_NETWORKS.has(connection.effectiveType) : false;
+      for (const source of lightCut || slow ? LITE_SOURCES : FULL_SOURCES) {
+        const node = document.createElement("source");
+        node.src = source.src;
+        node.type = source.type;
+        element.append(node);
       }
-      void element.play().catch(() => {
-        /* Autoplay refused: the poster stays, and that is a complete picture. */
-      });
+      attached.current = true;
+      element.load();
+    }
+
+    const resume = () => {
+      if (document.visibilityState === "visible") {
+        void element.play().catch(() => {
+          /* Autoplay refused: the poster stays, and that is a complete picture. */
+        });
+      } else {
+        stop();
+      }
     };
 
-    sync();
-    document.addEventListener("visibilitychange", sync);
-    return () => document.removeEventListener("visibilitychange", sync);
-  }, [loaded, inView]);
+    resume();
+    document.addEventListener("visibilitychange", resume);
+    return () => document.removeEventListener("visibilitychange", resume);
+  }, [inView, lightCut, reducedMotion]);
 
   return (
     <figure className={className ? `coverPlate ${className}` : "coverPlate"}>
