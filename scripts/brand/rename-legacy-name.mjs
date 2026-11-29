@@ -44,6 +44,15 @@ const RULES = [
 
 const COMMENT_LINE = /^\s*(\/\/|\/\*|\*|#|--|<!--)/;
 
+/**
+ * Occurrences the replacement rules must not touch, because the same words can
+ * be a legitimate lower-case phrase or an unusual case form. Replacing them
+ * blindly produces nonsense ("По-русски тот же образ зовётся «Caustics»"), so
+ * these are reported for a person instead — and they still fail the gate, since
+ * a footer line quoting the old name in lower case reads as a second name.
+ */
+const MANUAL = /(^|[^а-яё])глубок[а-яё]*\s+вод[а-яё]*/;
+
 function isBinary(buffer) {
   return buffer.subarray(0, 4096).includes(0);
 }
@@ -120,7 +129,33 @@ if (uniqueComments.length > 0) {
   for (const line of uniqueComments.slice(0, 40)) console.log(`  ${line}`);
 }
 
+const manual = [];
+for (const file of files()) {
+  let text;
+  try {
+    const buffer = readFileSync(file);
+    if (isBinary(buffer)) continue;
+    text = buffer.toString("utf8");
+  } catch {
+    continue;
+  }
+  // D2: the old name lives exactly once — as etymology in the colophon. That
+  // file is the sanctioned exception, so the manual pass skips it by name and
+  // says so here rather than by quietly not finding the phrase.
+  if (file === "src/components/site-footer.tsx" || file === "src/components/scripture-plate.tsx") continue;
+  text.split("\n").forEach((line, index) => {
+    if (COMMENT_LINE.test(line) && !includeComments) return;
+    if (MANUAL.test(line)) manual.push(`${file}:${index + 1} — «${line.trim().slice(0, 80)}»`);
+  });
+}
+
+if (manual.length > 0) {
+  console.log(`\nРучная правка (${manual.length}): нижний регистр или редкий падеж, замену выбирает человек:`);
+  for (const line of manual.slice(0, 40)) console.log(`  ${line}`);
+}
+
 if (changes.length === 0) {
+  if (manual.length > 0) process.exit(1);
   console.log("Чисто: старого имени в коде нет.");
   process.exit(0);
 }
@@ -142,6 +177,11 @@ for (const file of files()) {
       rule.find.lastIndex = 0;
     }
   });
+}
+
+if (manual.length > 0) {
+  console.log(`\nОсталось ${manual.length} вхождений, которые правило не переписывает — правка вручную.`);
+  process.exit(1);
 }
 
 if (residual.length > 0) {
