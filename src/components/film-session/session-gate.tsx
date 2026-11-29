@@ -32,7 +32,7 @@ export function SessionGate({
   backHref: string;
 }) {
   return (
-    <main className={styles.gate} id="session-gate">
+    <div className={styles.gate} id="session-gate">
       <div className={styles.gateInner}>
         <p className={styles.eyebrow}>
           {session.number} · {session.chapterLabel}
@@ -74,6 +74,6 @@ export function SessionGate({
           Уровень спойлеров сохраняется в адресе страницы. Его можно изменить в любой момент.
         </p>
       </div>
-    </main>
+    </div>
   );
 }

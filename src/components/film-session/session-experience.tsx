@@ -158,7 +158,7 @@ export function SessionExperience({
   const zoneLabel = (id: SessionZoneId) => session.vantage.zones.find((zone) => zone.id === id)?.label ?? id;
 
   return (
-    <main className={styles.session} id="session-top">
+    <div className={styles.session} id="session-top">
       <div className={styles.topBar}>
         <nav className={styles.crumb} aria-label="Навигация по сеансу">
           <Link href={backHref}>{session.filmTitle}</Link>
@@ -274,6 +274,6 @@ export function SessionExperience({
           {nextSession ? <Link href={nextSession.href}>Перейти к сеансу →</Link> : null}
         </aside>
       </section>
-    </main>
+    </div>
   );
 }
