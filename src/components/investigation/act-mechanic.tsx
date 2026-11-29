@@ -326,11 +326,22 @@ export function ActMechanic({
     }
     case "battle-arena": {
       const comparison = m.comparison;
-      const pair = progress?.comparedBattlePair ?? m.defaultPair;
+      const pairIsAvailable = (candidate: readonly string[]) =>
+        candidate.length === 2 &&
+        candidate[0] !== candidate[1] &&
+        candidate.every((id) =>
+          comparison?.sides.some((side) => side.id === id),
+        );
+      const defaultPair: [string, string] = pairIsAvailable(m.defaultPair)
+        ? m.defaultPair
+        : [comparison?.sides[0]?.id ?? "", comparison?.sides[1]?.id ?? ""];
+      const savedPair = progress?.comparedBattlePair;
+      const stalePair = Boolean(savedPair && !pairIsAvailable(savedPair));
+      const pair = savedPair && !stalePair ? savedPair : defaultPair;
       return (
         <section className={styles.section} aria-labelledby="mechanic-title">
           <h2 id="mechanic-title">Сравнение без победителя</h2>
-          {comparison ? (
+          {comparison && pairIsAvailable(pair) ? (
             <>
               <p>{comparison.introduction}</p>
               <p className={styles.limit}>{comparison.limitation}</p>
@@ -344,6 +355,7 @@ export function ActMechanic({
                       <input
                         type="radio"
                         name={`battle-${index}`}
+                        value={side.id}
                         checked={pair[index] === side.id}
                         disabled={side.id === pair[1 - index]}
                         onChange={() => {
@@ -358,6 +370,32 @@ export function ActMechanic({
                   ))}
                 </fieldset>
               ))}
+              <button
+                type="button"
+                disabled={!loaded}
+                onClick={() =>
+                  update({ comparedBattlePair: [pair[1], pair[0]] })
+                }
+              >
+                Поменять позиции местами
+              </button>
+              {stalePair ? (
+                <p className={styles.limit} data-battle-recovery>
+                  Ранее сохранённые стороны больше не доступны в этом сравнении.
+                  Открыта исходная пара; остальные записи исследования
+                  сохранены.
+                </p>
+              ) : null}
+              <p role="status" data-battle-pair>
+                Сравниваются:{" "}
+                {pair
+                  .map(
+                    (id) =>
+                      comparison.sides.find((side) => side.id === id)?.name,
+                  )
+                  .join(" и ")}
+                .
+              </p>
               {COMPARISON_DIMENSIONS.map((dimension) => (
                 <details key={dimension} className={styles.panel}>
                   <summary>{dimensions[dimension]}</summary>
@@ -368,6 +406,24 @@ export function ActMechanic({
                         <h3>{side.name}</h3>
                         <p>{side.cells[dimension].text}</p>
                         {evidence(side.cells[dimension].evidenceIds)}
+                        {side.cells[dimension].sourceIds?.length ? (
+                          <ul
+                            aria-label={`Источники: ${side.name} · ${dimensions[dimension]}`}
+                          >
+                            {side.cells[dimension].sourceIds.flatMap((id) => {
+                              const source = comparison.sources.find(
+                                (item) => item.id === id,
+                              );
+                              return source ? (
+                                <li key={source.id}>
+                                  <a href={source.url}>{source.label}</a>
+                                </li>
+                              ) : (
+                                []
+                              );
+                            })}
+                          </ul>
+                        ) : null}
                       </div>
                     ) : null;
                   })}

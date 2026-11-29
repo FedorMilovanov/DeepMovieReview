@@ -132,11 +132,112 @@ try {
           [],
         );
       }
+      if (act === "battle") {
+        await page.getByRole("textbox").fill("BATTLE KEEP NOTE");
+        for (const stalePair of [
+          ["retired-side-one", "retired-side-two"],
+          ["truman", "retired-side-two"],
+        ]) {
+          await page.evaluate((pair) => {
+            const key = "dmr:investigation:v1:the-truman-show";
+            const state = JSON.parse(localStorage.getItem(key));
+            state.acts["truman-act-battle"].comparedBattlePair = pair;
+            localStorage.setItem(key, JSON.stringify(state));
+          }, stalePair);
+          await page.reload({ waitUntil: "networkidle" });
+          await page.locator("[data-battle-recovery]").waitFor();
+          assert.equal(
+            await page.getByRole("textbox").inputValue(),
+            "BATTLE KEEP NOTE",
+          );
+          assert.deepEqual(
+            await page
+              .locator('input[name^="battle-"]:checked')
+              .evaluateAll((els) => els.map((el) => el.value)),
+            ["truman", "havel"],
+          );
+          assert.match(
+            await page.locator("[data-battle-pair]").innerText(),
+            /Труман.*Вацлав Гавел/,
+          );
+        }
+        await page.getByText("Знание", { exact: true }).click();
+        const knowledge = page
+          .locator("details")
+          .filter({ has: page.locator("summary", { hasText: /^Знание$/ }) });
+        assert.equal(await knowledge.getByRole("heading").count(), 2);
+        assert.equal(
+          await knowledge
+            .getByRole("list", {
+              name: "Источники: Вацлав Гавел · Знание",
+              exact: true,
+            })
+            .getByRole("link")
+            .count(),
+          2,
+        );
+        const swap = page.getByRole("button", {
+          name: "Поменять позиции местами",
+          exact: true,
+        });
+        await swap.focus();
+        await page.keyboard.press("Space");
+        await page.waitForFunction(() =>
+          document
+            .querySelector("[data-battle-pair]")
+            ?.textContent?.includes("Вацлав Гавел и Труман"),
+        );
+        assert.equal(await page.locator("[data-battle-recovery]").count(), 0);
+        assert.deepEqual(
+          await knowledge.getByRole("heading").allTextContents(),
+          ["Вацлав Гавел", "Труман Бёрбанк"],
+        );
+        await page.reload({ waitUntil: "networkidle" });
+        await page.waitForFunction(() =>
+          document
+            .querySelector("[data-battle-pair]")
+            ?.textContent?.includes("Вацлав Гавел и Труман"),
+        );
+        assert.equal(
+          await page.getByRole("textbox").inputValue(),
+          "BATTLE KEEP NOTE",
+        );
+        await page.getByText("Знание", { exact: true }).click();
+        await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+        assert.deepEqual(
+          await page.evaluate(async () =>
+            (await window.axe.run()).violations.map((v) => v.id),
+          ),
+          [],
+        );
+        assert.equal(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth > innerWidth,
+          ),
+          false,
+        );
+        if (width === 390 || width === 1440) {
+          await page.locator("[data-battle-pair]").scrollIntoViewIfNeeded();
+          await page.screenshot({ path: `${out}/battle-reading-${width}.png` });
+        }
+      }
       if (width === 390 || width === 1440) {
         await page.locator("#mechanic-title").scrollIntoViewIfNeeded();
         await page.screenshot({ path: `${out}/${act}-${width}.png` });
       }
-      results.push({ width, height, act, axe });
+      results.push({
+        width,
+        height,
+        act,
+        axe,
+        ...(act === "battle"
+          ? {
+              stalePairRecovery: "both and one retired side passed",
+              keyboardSwapAndReload: "passed",
+              cellSources: "passed",
+            }
+          : {}),
+      });
     }
     assert.deepEqual(errors, []);
     await context.close();
@@ -177,6 +278,35 @@ try {
         mode: "no-js",
         decisionAvailabilityAndEvidence: "passed",
       });
+      await page.goto(base + path + "?spoilers=ending&act=battle", {
+        waitUntil: "load",
+      });
+      assert.match(
+        await page.locator("[data-battle-pair]").innerText(),
+        /Труман.*Вацлав Гавел/,
+      );
+      assert.equal(
+        await page
+          .getByRole("button", {
+            name: "Поменять позиции местами",
+            exact: true,
+          })
+          .isDisabled(),
+        true,
+      );
+      await page.getByText("Знание", { exact: true }).click();
+      assert.equal(
+        await page
+          .getByRole("list", {
+            name: "Источники: Вацлав Гавел · Знание",
+            exact: true,
+          })
+          .getByRole("link")
+          .first()
+          .isVisible(),
+        true,
+      );
+      results.push({ width, mode: "no-js", battlePairAndCellSource: "passed" });
     } finally {
       await noJs.close();
     }

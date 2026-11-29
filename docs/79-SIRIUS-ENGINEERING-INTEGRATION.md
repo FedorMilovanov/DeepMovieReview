@@ -82,3 +82,20 @@ Both production browser runners reran successfully after the final numbered-link
 Retained final screenshots: `assets/previews/investigation/decision-reading-{390,1440}.png`; report `decision-acts-report.json`. Directly inspected the preceding same-layout captures: mobile result legible, evidence links and disclosure stack naturally; desktop result readable, no added visual language or global CSS. Final change only numbers the two otherwise-identically-labelled external evidence links. These are functional screenshots, not final SUPER cinematic acceptance. Native AT and upstream reader CI remain unresolved as documented in docs/80.
 
 Kitchen still not connected: ARCHITECT mapping remains pending. Latest GM-04 update distinguishing spatial object markers from subtitle-list evidence has been read; no prototype routes or unsynchronized markers applied.
+
+## BATTLE: stale state recovery and source proximity
+
+Reproduced on production before the fix: saved `comparedBattlePair = ["retired-side-one", "retired-side-two"]` survives shape parsing but matches no current projected sides. Result: **zero checked radios and zero headings inside the opened knowledge dimension**, while the private note remains present. This is a real product defect after editorial side IDs change, not a stale test expectation.
+
+The dispatcher now validates saved pair membership against current projected sides, uses the current default pair (or first two available sides) when stale, and explains recovery without erasing notes or other act records. A comparison with fewer than two valid distinct sides remains unavailable instead of rendering empty dimensions. Valid saved pairs remain untouched. A keyboard-operable swap button changes both sides atomically and a status line identifies the compared pair. The current source IDs are also resolved beside their individual comparison cells, rather than leaving historical statements separated from their citations in the general source list. No new sources or factual claims authored; no winner/score.
+
+Production acceptance after final changes:
+
+- Both investigation runners PASS: SIRIUS at seven widths; five further acts × seven widths; existing consent, downgrade/restore, reset-only-act, same-tick save, legacy MEMORY and FULL return checks retained.
+- BATTLE at each width: inject both-stale and one-stale pairs; default radios/content recover and private note survives; open knowledge dimension with two participant headings and Havel's two canonical source links; keyboard Space swaps; actual dimension order changes; reload retains reversed pair and note. Expanded comparison axe0 and no overflow; no page errors.
+- Seven additional no-JS BATTLE cases at ENDING: default pair and historical cell sources readable via native disclosure; swap disabled before hydration. Existing seven no-JS DECISION cases also pass.
+- Node24 typecheck/lint/style, 144 infrastructure + 180 domain tests and build PASS. Native AT not executed or certified.
+
+Directly inspected final phone390/desktop1440 screenshots: status and source links readable, comparison stacks without horizontal squeeze; this preserves the existing visual system and does not claim SUPER art acceptance. Evidence: `assets/previews/investigation/battle-reading-{390,1440}.png` and `battle-acts-report.json`.
+
+Kitchen remains blocked on the explicit ARCHITECT mapping, not on these independent robustness fixes. No new route, schema, source database, shared article edits or Observatory/emblem changes.
