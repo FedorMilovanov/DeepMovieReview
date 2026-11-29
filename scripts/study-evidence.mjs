@@ -197,6 +197,38 @@ await tapTargets(320, 1, "none", "320-gate");
   await ctx.close();
 }
 
+// Browser assert: a hover video that fails must leave a readable mark. The
+// media load algorithm drops the queued `pause` event, so a handler that trusts
+// `onPause` keeps the playing state set: the video has no source and the vector
+// idle face stays hidden, and the header shows an empty circle.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
+  const page = await ctx.newPage();
+  try {
+    await page.route("**/deep-waters-hover.mp4", route => route.abort());
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.waitForSelector(".siteHeader .brand", { timeout: 10000 });
+    await page.locator(".siteHeader .brand").hover();
+    await page.waitForTimeout(1200);
+    const state = await page.evaluate(() => {
+      const video = document.querySelector(".brandEmblemVideo");
+      const idle = document.querySelector(".brandEmblem");
+      return {
+        src: video?.getAttribute("src") ?? null,
+        playing: video?.hasAttribute("data-playing") ?? false,
+        idleHidden: idle?.hasAttribute("data-hidden") ?? true,
+        idleBox: idle ? Math.round(idle.getBoundingClientRect().width) : 0,
+      };
+    });
+    record("a failed emblem video leaves the idle face visible",
+      !state.src && !state.playing && !state.idleHidden && state.idleBox > 0,
+      `src=${state.src} playing=${state.playing} idleHidden=${state.idleHidden} idleWidth=${state.idleBox}`);
+  } catch (e) {
+    record("a failed emblem video leaves the idle face visible", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
 await browser.close();
 const failed = results.filter(r => !r.ok);
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ base: BASE, generatedAt: new Date().toISOString(), results }, null, 2));

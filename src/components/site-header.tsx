@@ -43,14 +43,21 @@ export function SiteHeader() {
     emblemVideoRef.current?.pause();
   }
 
+  const [emblemPlaying, setEmblemPlaying] = useState(false);
+
   function restoreEmblemPoster(video: HTMLVideoElement) {
     emblemFailed.current = true;
     emblemSession.current.generation++;
     video.pause();
     video.removeAttribute("src");
     video.load();
+    // `load()` runs the media load algorithm, which drops the queued `pause`
+    // event — so `onPause` never fires and the playing state would stay set.
+    // The video then has no source while the vector idle face is still hidden,
+    // and the mark becomes an empty circle. Clear the state here instead of
+    // trusting an event the load algorithm is allowed to cancel.
+    setEmblemPlaying(false);
   }
-  const [emblemPlaying, setEmblemPlaying] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuPathname, setMenuPathname] = useState(pathname);
