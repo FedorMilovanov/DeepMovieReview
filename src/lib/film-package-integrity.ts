@@ -9,6 +9,10 @@ import type {
   SourcesMethodModule,
 } from "@/lib/film-package";
 import { validateFilmArticle } from "./film-article-integrity";
+import {
+  validateFilmInvestigation,
+  type ProductionClaimValidationMeta,
+} from "./film-investigation-integrity";
 import { COMPARISON_DIMENSIONS } from "./film-package";
 import { canRevealSpoiler, type SpoilerLevel } from "./spoilers";
 
@@ -151,6 +155,14 @@ export type FilmPackageValidationOptions = {
   resolveIllustration?: (assetId: string) =>
     | { alt: string; sourceKind: string; role: string }
     | undefined;
+  /**
+   * Resolves production dossier claim status and source tiers per film so
+   * `FilmInvestigation` productionContext links stay fail-closed without
+   * coupling schema modules to data registries.
+   */
+  resolveProductionClaims?: (
+    slug: string,
+  ) => ReadonlyMap<string, ProductionClaimValidationMeta> | undefined;
 };
 
 export function validateFilmPackage(
@@ -972,6 +984,26 @@ export function validateFilmPackage(
       // Illustrations are declared once, in their own registry: the package only
       // points at them by id, so a picture can never be invented inline.
       resolveIllustration: options.resolveIllustration,
+    }),
+  );
+
+  errors.push(
+    ...validateFilmInvestigation(filmPackage.investigation, {
+      evidenceById,
+      sceneById: scenesById,
+      moduleLevels: new Map(filmPackage.modules.map((filmModule) => [filmModule.id, filmModule.spoilerLevel])),
+      article: filmPackage.article,
+      comparison: filmPackage.comparison,
+      edition: filmPackage.ingest?.edition,
+      realFilm,
+      published,
+      research,
+      resolveMeasurement: options.resolveArticleMeasurement
+        ? (ref) => options.resolveArticleMeasurement!(ref, filmPackage.film.slug)
+        : undefined,
+      measuredValues: options.articleMeasuredValues,
+      resolveIllustration: options.resolveIllustration,
+      productionClaimsById: options.resolveProductionClaims?.(filmPackage.film.slug),
     }),
   );
 
