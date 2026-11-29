@@ -51,7 +51,7 @@ const { filmPackages } = await import("../.audit-build/src/data/film-registry.js
 const { auditEvidenceBasis, auditFilmEvidence, formatEvidenceAudit } = await import(
   "../.audit-build/src/lib/evidence-audit.js"
 );
-const { overstatementsAreHiddenFromReaders, statedConfidenceReach } = await import(
+const { articleSurfaceReach, overstatementsAreHiddenFromReaders, statedConfidenceReach } = await import(
   "../.audit-build/src/lib/stated-confidence-reach.js"
 );
 
@@ -90,6 +90,24 @@ if (asJson) {
         `  stated grades a reader reaches: ${reach.map((row) => `${row.level} ${row.printed}`).join(" · ")}`
           + ` (of ${reach[4].claims} claims; ${reach[4].claims - reach[4].printed} state a grade no view prints)`,
       );
+      // The dossier page is not the only surface, and the two disagree. The
+      // article publishes claims with no reading beside them; that is reported
+      // here and nowhere gated, because whether the article should carry a
+      // neutral note is the contract ENG asked MAX1/SUPER for (7258619791) and
+      // `--strict` may not decide an open editorial question. Counted with a
+      // rendered measurement of 0 readings on that surface — see
+      // `tests/evidence-reliability.test.ts`, which fails if that stops being
+      // true.
+      const articleReadingsRendered = 0;
+      const article = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"].map((level) =>
+        articleSurfaceReach(pkg, level, articleReadingsRendered),
+      );
+      if (article[4].supported > 0) {
+        console.log(
+          `  article surface: ${article.map((row) => `${row.level} ${row.unaccompanied}`).join(" · ")}`
+            + ` claims published with no reading printed beside them (of ${article[4].supported} citing evidence)`,
+        );
+      }
       const whole = reach[4];
       console.log(
         `  of the ${whole.printed} printed: the ledger contradicts ${whole.contradicted}, confirms ${whole.agreeing}`

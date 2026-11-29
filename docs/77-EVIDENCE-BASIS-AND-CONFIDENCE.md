@@ -120,6 +120,43 @@ here. The merge needs one decision and three test edits, not seven code
 conflicts; the three tests are where the two readings of the ruling are
 written down.
 
+### Two surfaces, and the exemption lives on only one of them
+
+ENG confirmed (7258619791) that the closed appendix is deliberate: the article
+is the reader's surface, the dossier is an appendix behind a summary. That
+splits a question rounds 17 and 18 had been answering with one number. A claim
+can be published on one surface while its reading is printed on another.
+
+Measured on this branch, `/films/the-truman-show/article`, `next start` with
+`<script>` stripped:
+
+| level | paragraphs rendered | readings printed | stated grades |
+|---|---|---|---|
+| NONE | 5 | 0 | 0 |
+| MAJOR | 35 | 0 | 0 |
+| FULL | 84 | 0 | 0 |
+
+Against that, the dossier page prints 37 readings at FULL. So «the grades are
+published», the sentence round 17 leaned on to spare 43 overstatements, is
+true of the package and false of the surface a reader is sent to. The article
+publishes **4 / 18 / 49 / 103 / 115** evidence-citing regions as the spoiler
+level rises, and the reader is told nothing about any of them; their computed
+reading is 78 LOW and 37 MEDIUM.
+
+`articleSurfaceReach(pkg, level, readingsRendered)` records this, and the
+third argument is a measured count rather than a flag on purpose: the first
+version took «does the article render the note component» and set coverage to
+100% when true — a mutant inserting one `<ClaimLedgerNote>` into the verdict
+passed. A component present in a tree says nothing about how many claims it
+accompanies, since it renders nothing for a claim that cites none.
+
+This is a ratchet, not a gate, and the report prints it without failing:
+whether the article should carry neutral notes is the contract ENG asked
+MAX1/SUPER for, and `--strict` may not decide an open editorial question. What
+the suite holds is the number, per level, so the count cannot grow quietly —
+and an `assert.fail` fires the day a component under `src/components/film-article`
+starts rendering a reading, because the measurement behind the 0 is then stale.
+
 ### A stored identifier is reader-facing text
 
 `SourcesMethodModuleView` prints four stored strings verbatim —
@@ -140,7 +177,8 @@ the next rename. The published packages now carry `editorial-method-v1` — the
 documented meaning of the field (`docs/24`: editorial/rubric rules), with the
 `-v1` lineage intact — and the test in `tests/evidence-reliability.test.ts`
 bans *any* publication name in those four printed fields, reading `SITE_NAME`
-from `src/data/site-identity.ts` when a merge brings that module in, so
+from the identity module a merge brings in (src/data/site-identity.ts on
+`arena/e81caa50`, absent here), so
 `caustics-method-v1` fails too.
 
 Scope stops at `filmPackages`. The frozen research draft keeps

@@ -14,7 +14,7 @@
 import { auditFilmEvidence } from "@/lib/evidence-audit";
 import { projectFilmModules } from "@/lib/film-module-projection";
 import type { Confidence, FilmPackage } from "@/lib/film-package";
-import type { SpoilerLevel } from "@/lib/spoilers";
+import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
 
 /**
  * Module kinds whose claims state a confidence their view never prints.
@@ -27,6 +27,65 @@ import type { SpoilerLevel } from "@/lib/spoilers";
  * Proven by `tests/evidence-reliability.test.ts`, not by inspection.
  */
 export const moduleKindsWithoutPrintedConfidence: ReadonlySet<string> = new Set(["permission", "autopsy"]);
+
+/**
+ * What the article surface publishes, and what it says about it.
+ *
+ * The counts above describe the dossier page. ENG's reader rewrite (`d25774b`,
+ * confirmed deliberate in 7258619791) makes the article the main reader
+ * surface and files the dossier in an appendix, which splits a question this
+ * module had been answering with one number: a claim can be published on one
+ * surface while its reading is printed on another. Measured on this branch,
+ * the article page renders 0 readings and 0 grades at every spoiler level,
+ * while the dossier page renders 37 — so «the grades are published» is true of
+ * the package and false of the surface a reader is sent to.
+ *
+ * `supported` counts article regions that cite evidence: a paragraph, or an
+ * item inside one. They state no confidence of their own — the ruling forbids
+ * the article carrying a grade — so what is at stake is not a badge but
+ * whether the reader is told that a check behind the sentence reads LOW.
+ */
+export type ArticleSurfaceReach = {
+  level: SpoilerLevel;
+  /** Article regions citing evidence that this level reveals. */
+  supported: number;
+  /** Of those, the ones the surface accompanies with a reading. */
+  withReading: number;
+  /** Published here, read elsewhere or nowhere. */
+  unaccompanied: number;
+};
+
+/**
+ * `readingsRendered` is a measured count, not a flag, and the distinction cost
+ * a mutant: the first version of this function took a boolean «does the
+ * article render the note component» and set coverage to 100% when it was
+ * true. That is the same error this file was written against — a component
+ * that exists somewhere in a tree says nothing about how many claims it
+ * actually accompanies, because it returns null for a claim that cites
+ * nothing. So the caller must count what a *rendered page* shows and pass the
+ * number; the library refuses to infer it.
+ */
+export function articleSurfaceReach(
+  pkg: FilmPackage,
+  level: SpoilerLevel,
+  readingsRendered: number,
+): ArticleSurfaceReach {
+  // Counted from the audit's own walk rather than a second traversal of the
+  // article tree. Evidence hangs off five different block shapes — paragraph,
+  // pullquote, measurement, timeline items, correction rows — and an inventory
+  // that re-enumerated them would be wrong the first time a sixth appears.
+  // `ungraded` is the whole population here: no article region states a
+  // confidence, because the ruling forbids the article carrying a grade.
+  const sections = pkg.article?.sections ?? [];
+  const supported = auditFilmEvidence(pkg)
+    .ungraded.filter((row) => {
+      const index = Number(/^article\.sections\[(\d+)\]/.exec(row.path)?.[1] ?? NaN);
+      const section = sections[index];
+      return section ? canRevealSpoiler(level, section.spoilerLevel) : false;
+    }).length;
+  const withReading = Math.min(Math.max(readingsRendered, 0), supported);
+  return { level, supported, withReading, unaccompanied: supported - withReading };
+}
 
 export type StatedConfidenceReach = {
   level: SpoilerLevel;

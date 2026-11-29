@@ -30,6 +30,7 @@ import {
   TeachingSignalsModuleView,
 } from "../src/components/film-modules/module-components";
 import {
+  articleSurfaceReach,
   moduleKindsWithoutPrintedConfidence,
   overstatementsAreHiddenFromReaders,
   statedConfidenceReach,
@@ -827,4 +828,91 @@ test("a stored identifier the page prints does not carry the publication's name"
   const withIdentity = namesTheEditionHasUsed('export const SITE_NAME = "CAUSTICS";');
   assert.ok(withIdentity.includes("CAUSTICS"), "a merged identity module extends the ban to the current name");
   assert.equal(publicationNameIn("caustics-method-v2", withIdentity), "CAUSTICS", "the next rename is covered in advance");
+});
+
+/**
+ * The surface that publishes a claim is the surface that owes it a reading.
+ *
+ * Round 17 spared the 43 overstatements because the ruling calls them
+ * published; round 18 asked whether a grade is reachable at all. Both asked
+ * the question of *the package*. ENG's reply (7258619791) splits it: the
+ * article is the reader's surface by design, the dossier is an appendix, and
+ * a claim can therefore be published on one surface while its reading is
+ * printed on another.
+ *
+ * Rendered on this branch, the article prints 0 readings and 0 grades at every
+ * spoiler level while the dossier page prints 37. So the exemption round 17
+ * granted is held up by a surface the reader of the article never sees. This
+ * test refuses to let that stay unnamed, and refuses to let it grow.
+ *
+ * It is a ratchet, not a failure: whether the article should carry neutral
+ * notes is the contract ENG asked MAX1/SUPER for, and `--strict` must not
+ * decide an open editorial question. What a test can do is hold the number.
+ */
+const articleSurfacePrintsReadings = (): boolean =>
+  [...globSync("src/components/film-article/**/*.tsx"), ...globSync("src/app/films/[slug]/article/**/*.tsx")]
+    .some((file) => {
+      // Comments discuss the component on purpose — the import list and the
+      // prose above it both name it — so what counts is a render.
+      const source = readFileSync(file, "utf8")
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .replace(/^\s*\/\/.*$/gm, "");
+      return /<ClaimLedgerNote\b/.test(source);
+    });
+
+test("a claim published in the article is counted against the reading the article prints", () => {
+  const pkg = requireFilmPackageBySlug("the-truman-show");
+  // Measured, not inferred: `next start` on this commit, `<script>` stripped,
+  // /films/the-truman-show/article at NONE, MAJOR and FULL — 0 elements with
+  // class `claimLedger`, 0 occurrences of «Достоверность», against 5 / 35 / 84
+  // rendered paragraphs. A count from the component tree would have said
+  // something else, which is the whole reason this is a number.
+  const readingsRendered = 0;
+  const byLevel = (["NONE", "MINOR", "MAJOR", "ENDING", "FULL"] as const).map((level) =>
+    articleSurfaceReach(pkg, level, readingsRendered),
+  );
+
+  // Measured 2026-11-29: 4 / 18 / 49 / 103 / 115 supported regions, none
+  // accompanied. The ceiling may fall, never rise — a new evidence-citing
+  // paragraph that arrives without a reading has to be a decision, not a drift.
+  // Per level, not only at FULL: a spoiler gate that stopped working would
+  // hand a reader at NONE all 115 at once while the FULL number never moved.
+  // (A mutant that dropped the gate survived a FULL-only ceiling.)
+  const ceilings: Record<string, number> = { NONE: 4, MINOR: 18, MAJOR: 49, ENDING: 103, FULL: 115 };
+  for (const reach of byLevel) {
+    assert.ok(
+      reach.unaccompanied <= ceilings[reach.level],
+      `${reach.level}: ${reach.unaccompanied} article claims with no reading on this surface (ceiling ${ceilings[reach.level]})`,
+    );
+  }
+
+  const full = byLevel.at(-1)!;
+  assert.ok(
+    full.unaccompanied <= 115,
+    `article claims published with no reading on that surface: ${full.unaccompanied} (was 115). ${byLevel.map((reach) => `${reach.level}=${reach.unaccompanied}`).join(" ")}`,
+  );
+  // Monotonic by construction: a higher level reveals a superset of sections.
+  for (const [index, reach] of byLevel.slice(1).entries()) {
+    assert.ok(reach.supported >= byLevel[index].supported, `${reach.level} reveals fewer regions than ${byLevel[index].level}`);
+  }
+
+  if (articleSurfacePrintsReadings()) {
+    // The day the article starts rendering the note, the measurement above is
+    // stale. The test cannot re-measure itself — a component renders nothing
+    // for a claim that cites nothing, so only a rendered page can be counted —
+    // so it says so instead of passing quietly on an assumption.
+    assert.fail(
+      "a component under film-article now renders ClaimLedgerNote: re-measure the rendered article and set readingsRendered, this ceiling was taken when it rendered none",
+    );
+  } else {
+    assert.equal(full.withReading, 0, "no component under film-article renders a reading");
+    // And the reason the overstatements are still exempt is the *other*
+    // surface. Naming it here is the point: if the dossier ever stops printing
+    // grades too, round 17's gate fires and this one explains where it went.
+    assert.equal(
+      overstatementsAreHiddenFromReaders(pkg),
+      false,
+      "the exemption rests on the dossier page, which still prints grades",
+    );
+  }
 });
