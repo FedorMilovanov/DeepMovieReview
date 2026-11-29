@@ -1,9 +1,17 @@
+// Report independent observations, but keep acceptance as their conjunction.
+// Neither a loaded font set nor correct geometry alone establishes a pass.
+export function assessAnchorSamples(samples, tolerance = 3) {
+  const present = Array.isArray(samples) && samples.length > 0;
+  const geometryPass = Number.isFinite(tolerance) && tolerance >= 0 && present &&
+    samples.every(sample => Number.isFinite(sample?.top) && Number.isFinite(sample?.expected) &&
+      Math.abs(sample.top - sample.expected) <= tolerance);
+  const fontsLoaded = present && samples.every(sample => sample?.fonts === "loaded");
+  return { geometryPass, fontsLoaded, pass: geometryPass && fontsLoaded };
+}
+
 // A diagnostic series must not hide late movement behind a green first frame.
 export function anchorSamplesWithinTolerance(samples, tolerance = 3) {
-  return Number.isFinite(tolerance) && tolerance >= 0 &&
-    Array.isArray(samples) && samples.length > 0 && samples.every(sample =>
-      Number.isFinite(sample?.top) && Number.isFinite(sample?.expected) &&
-      sample.fonts === "loaded" && Math.abs(sample.top - sample.expected) <= tolerance);
+  return assessAnchorSamples(samples, tolerance).pass;
 }
 
 export function anchorComparisonSettings(env = process.env) {

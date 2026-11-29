@@ -1212,6 +1212,30 @@ test("cold-anchor diagnostic rejects late drift, missing samples and non-finite 
   assert.equal(anchorSamplesWithinTolerance([sample], Infinity), false);
 });
 
+test("anchor geometry and font diagnostics stay independent without weakening strict acceptance", async () => {
+  const { assessAnchorSamples, anchorSamplesWithinTolerance } = await import("../scripts/lib/reader-anchor-samples.mjs");
+  const good = { top: 194, expected: 194, fonts: "loaded" };
+  assert.deepEqual(assessAnchorSamples([good]), { geometryPass: true, fontsLoaded: true, pass: true });
+  assert.deepEqual(assessAnchorSamples([good, { ...good, fonts: "loading" }]),
+    { geometryPass: true, fontsLoaded: false, pass: false });
+  assert.deepEqual(assessAnchorSamples([good, { ...good, top: 205 }]),
+    { geometryPass: false, fontsLoaded: true, pass: false });
+  assert.deepEqual(assessAnchorSamples([{ ...good, top: 205, fonts: "loading" }]),
+    { geometryPass: false, fontsLoaded: false, pass: false });
+  const series = [undefined, null, {}, [], [null], [good], [good, { ...good, top: 197 }],
+    [good, { ...good, top: 197.01 }], [good, { ...good, fonts: "loading" }],
+    [{ ...good, top: NaN }], [{ ...good, expected: Infinity }], [{ ...good, fonts: undefined }]];
+  for (const samples of series) for (const tolerance of [undefined, 0, 3, -1, NaN, Infinity]) {
+    const limit = tolerance === undefined ? 3 : tolerance;
+    // Preserve the previous strict predicate independently, not as a call to the new helper.
+    const previous = Number.isFinite(limit) && limit >= 0 && Array.isArray(samples) && samples.length > 0 &&
+      samples.every(sample => Number.isFinite(sample?.top) && Number.isFinite(sample?.expected) &&
+        sample.fonts === "loaded" && Math.abs(sample.top - sample.expected) <= limit);
+    assert.equal(assessAnchorSamples(samples, tolerance).pass, previous);
+    assert.equal(anchorSamplesWithinTolerance(samples, tolerance), previous);
+  }
+});
+
 test("audit DevTools discovery accepts only an owned loopback browser identity", async () => {
   const { parseDevToolsActivePort, assertOwnedDevToolsVersion } = await import("../scripts/lib/audit-devtools.mjs");
   const endpoint = parseDevToolsActivePort("39123\r\n/devtools/browser/abc-123\r\n");

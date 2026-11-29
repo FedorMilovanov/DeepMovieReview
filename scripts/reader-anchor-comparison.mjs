@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
-import { anchorSamplesWithinTolerance, anchorComparisonSettings } from "./lib/reader-anchor-samples.mjs";
+import { anchorSamplesWithinTolerance, assessAnchorSamples, anchorComparisonSettings } from "./lib/reader-anchor-samples.mjs";
 
 const [baseline, candidate] = process.argv.slice(2);
 assert.ok(baseline && candidate, "Usage: node scripts/reader-anchor-comparison.mjs BASELINE_URL CANDIDATE_URL");
@@ -52,7 +52,7 @@ try {
           }
           report.results.push({ round, width, variant, delayedFonts, beforeFontWait, samples,
             initialPass: anchorSamplesWithinTolerance(samples.slice(0, 1), report.tolerancePx),
-            pass: anchorSamplesWithinTolerance(samples, report.tolerancePx) });
+            ...assessAnchorSamples(samples, report.tolerancePx) });
           save();
         } finally { await context.close(); }
       }
@@ -63,5 +63,6 @@ try {
 finally { save(); await browser.close(); }
 const failures = report.results.filter(result => !result.pass);
 console.log(JSON.stringify({ completed: report.completed, cases: report.results.length,
-  failures: failures.map(({ round, width, variant, samples }) => ({ round, width, variant, samples })) }, null, 2));
+  failures: failures.map(({ round, width, variant, geometryPass, fontsLoaded, samples }) =>
+    ({ round, width, variant, geometryPass, fontsLoaded, samples })) }, null, 2));
 if (failures.length) process.exitCode = 1;
