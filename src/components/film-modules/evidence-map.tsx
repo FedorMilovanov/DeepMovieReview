@@ -240,6 +240,14 @@ export function FilmEvidenceMap({
           ? `; ${hiddenRecordCount} ${pluralRu(hiddenRecordCount, "запись", "записи", "записей")} скрыто до выбранного уровня спойлеров`
           : ""}
         .
+        {/* The same fact is on every card, but inside a collapsed disclosure.
+            Said once, in the open, it is a property of the ledger rather than
+            a footnote the reader has to assemble from 53 cards. */}
+        {tally.unsigned > 0
+          ? ` ${tally.unsigned === tally.records - tally.unrecorded
+              ? "Ни в одной записи"
+              : `В ${tally.unsigned} ${pluralRu(tally.unsigned, "записи", "записях", "записях")}`} журнал не указывает, кто проверял и когда: основа без подписи не может читаться как самая надёжная.`
+          : ""}
       </p>
       <div className="evidenceMapList">
         {entries.map((entry, index) => (

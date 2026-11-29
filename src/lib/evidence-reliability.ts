@@ -68,6 +68,27 @@ const INFORMATION_BY_OUTCOME: Record<EvidenceReviewBasis["outcome"], EvidenceInf
   pending: 3,
 };
 
+/**
+ * What an unsigned check costs: one step down, never a drop to the floor.
+ *
+ * The ledger has never recorded who reviewed a record or when, so
+ * `evidence-review.ts` marks every basis it builds with
+ * `unrecorded: ["reviewer", "date"]`. A penalty that sent all of them to `3`
+ * would read 53 of Film 001's 53 records as LOW — the same dead scale as the
+ * 40-HIGH-out-of-44 it replaced, only pointing the other way.
+ *
+ * One step says the true thing instead: a missing signature cannot tell a good
+ * check from no check at all, so it cannot leave a result at the top — but it
+ * also does not turn a frame somebody looked at into a subtitle nobody read,
+ * or a subtitle into a refusal. The gap between outcomes survives the penalty;
+ * only the top of the scale closes until the ledger starts signing.
+ */
+const UNSIGNED_INFORMATION: Record<EvidenceInformationLevel, EvidenceInformationLevel> = {
+  1: 2,
+  2: 3,
+  3: 3,
+};
+
 const CONFIDENCE_BY_INFORMATION: Record<EvidenceInformationLevel, Confidence> = {
   1: "HIGH",
   2: "MEDIUM",
@@ -82,16 +103,19 @@ const CONFIDENCE_BY_INFORMATION: Record<EvidenceInformationLevel, Confidence> = 
  * check must stay visible as missing instead of being guessed into the middle
  * of the scale.
  *
- * A non-empty `unrecorded` drops the information axis to `3` whatever the
- * outcome says: a result nobody is recorded as having produced, on no recorded
- * date, is not a signed check. The source axis is untouched by it — who filled
- * the ledger in does not move the material closer to or further from the film.
+ * A non-empty `unrecorded` costs the information axis exactly one step: a
+ * result nobody is recorded as having produced, on no recorded date, is not a
+ * signed check and cannot stand at the top — but it is still the check it was,
+ * and an unsigned look at the picture is not the same thing as a refusal. The
+ * source axis is untouched by it: who filled the ledger in does not move the
+ * material closer to or further from the film.
  */
 export function evidenceReliability(basis?: EvidenceReviewBasis): EvidenceReliability | null {
   if (!basis) return null;
+  const recorded = INFORMATION_BY_OUTCOME[basis.outcome];
   return {
     source: SOURCE_BY_MATERIAL[basis.material],
-    information: basis.unrecorded?.length ? 3 : INFORMATION_BY_OUTCOME[basis.outcome],
+    information: basis.unrecorded?.length ? UNSIGNED_INFORMATION[recorded] : recorded,
   };
 }
 
@@ -104,6 +128,10 @@ export function evidenceReliability(basis?: EvidenceReviewBasis): EvidenceReliab
  *
  * Nothing in the data is rewritten by this function yet — the stored values are
  * still hand-written, and recomputing them is a separate, reviewable commit.
+ * On Film 001 as it stands that recomputation would read 30 records MEDIUM and
+ * 23 LOW, with no HIGH at all: not a verdict on the analysis, but on a ledger
+ * that signs nothing. The scale starts separating again the day a check
+ * records who ran it and when.
  */
 export function deriveConfidence(basis?: EvidenceReviewBasis): Confidence | null {
   const reliability = evidenceReliability(basis);

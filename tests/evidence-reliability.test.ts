@@ -1,12 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import {
   deriveConfidence,
   evidenceReliability,
   type EvidenceInformationLevel,
   type EvidenceSourceClass,
 } from "../src/lib/evidence-reliability";
-import type { EvidenceReviewBasis } from "../src/lib/film-package";
+import { tallyReviewBasis } from "../src/lib/evidence-review";
+import { FilmEvidenceMap } from "../src/components/film-modules/evidence-map";
+import type { EvidenceRecord, EvidenceReviewBasis } from "../src/lib/film-package";
 
 const MATERIALS: EvidenceReviewBasis["material"][] = [
   "frames",
@@ -48,17 +52,35 @@ test("a subtitle check can never read as the strongest confidence", () => {
   assert.equal(deriveConfidence(basis({ outcome: "seen" })), "HIGH");
 });
 
-test("an unrecorded reviewer or date lowers any outcome to LOW", () => {
+test("an unrecorded reviewer or date costs exactly one step, never the floor", () => {
+  // One step, not a floor: an unsigned check cannot stand at the top, but a
+  // frame somebody looked at is still not a subtitle nobody read. A penalty
+  // that sent everything to 3 would read all 53 Film 001 records as LOW — the
+  // dead scale of 40-HIGH-out-of-44, pointing the other way.
+  const UNSIGNED: Record<EvidenceReviewBasis["outcome"], { information: 1 | 2 | 3; confidence: string }> = {
+    seen: { information: 2, confidence: "MEDIUM" },
+    subtitle: { information: 3, confidence: "LOW" },
+    refused: { information: 3, confidence: "LOW" },
+    pending: { information: 3, confidence: "LOW" },
+  };
+
   for (const material of MATERIALS) {
     for (const outcome of OUTCOMES) {
       for (const unrecorded of [["reviewer"], ["date"], ["reviewer", "date"]] as EvidenceReviewBasis["unrecorded"][]) {
         const incomplete = basis({ material, outcome, unrecorded });
+        const signed = evidenceReliability(basis({ material, outcome }))!;
         assert.equal(
           evidenceReliability(incomplete)?.information,
-          3,
-          `${material}/${outcome}/${unrecorded?.join("+")}: an unsigned check is not a settled one`,
+          UNSIGNED[outcome].information,
+          `${material}/${outcome}/${unrecorded?.join("+")}: an unsigned check drops one step, no more`,
         );
-        assert.equal(deriveConfidence(incomplete), "LOW", `${material}/${outcome}: unrecorded fields must read as LOW`);
+        assert.equal(
+          evidenceReliability(incomplete)!.information,
+          Math.min(3, signed.information + 1),
+          `${material}/${outcome}: the step is always exactly one`,
+        );
+        assert.equal(deriveConfidence(incomplete), UNSIGNED[outcome].confidence, `${material}/${outcome}: wrong confidence without a signature`);
+        assert.notEqual(deriveConfidence(incomplete), "HIGH", `${material}/${outcome}: an unsigned check never reads as HIGH`);
       }
 
       // The completeness penalty touches the information axis only: who filled
@@ -73,9 +95,33 @@ test("an unrecorded reviewer or date lowers any outcome to LOW", () => {
   }
 });
 
+test("a seen check with no signature reads as MEDIUM — neither HIGH nor LOW", () => {
+  // The case the whole penalty exists for. Film 001's ledger signs nothing, so
+  // this is what every observed record will read as until it does.
+  const unsignedSeen = basis({ outcome: "seen", unrecorded: ["reviewer", "date"] });
+  assert.equal(deriveConfidence(unsignedSeen), "MEDIUM");
+  assert.notEqual(deriveConfidence(unsignedSeen), "HIGH", "an unsigned check is not a settled one");
+  assert.notEqual(deriveConfidence(unsignedSeen), "LOW", "a missing signature does not undo the observation");
+  assert.equal(evidenceReliability(unsignedSeen)?.information, 2);
+  assert.equal(evidenceReliability(unsignedSeen)?.source, "direct", "the material was still the film");
+
+  // …and the step below it stays below it: an unsigned subtitle is LOW, so the
+  // penalty keeps the distance between outcomes instead of flattening them.
+  const unsignedSubtitle = basis({ material: "subtitle-track", outcome: "subtitle", unrecorded: ["reviewer", "date"] });
+  assert.equal(deriveConfidence(unsignedSubtitle), "LOW");
+  assert.equal(evidenceReliability(unsignedSubtitle)?.information, 3);
+  assert.notEqual(deriveConfidence(unsignedSubtitle), deriveConfidence(unsignedSeen), "a watched frame and a read cue are not one grade");
+
+  // A signature is the only difference between these two, and it is worth
+  // exactly one grade — not none, not everything.
+  assert.equal(deriveConfidence(basis({ outcome: "seen" })), "HIGH");
+  assert.equal(deriveConfidence(basis({ outcome: "pending", unrecorded: ["date"] })), "LOW");
+});
+
 test("a record with no basis has no reliability and no confidence", () => {
-  // 38 of 54 registry records carry no ledger entry. Missing stays missing:
-  // no exception, no invented middle of the scale.
+  // Every Film 001 record carries a basis: the-truman-show-canonical.ts fills
+  // it in from the ledger. The null path is the fixtures and the F&F draft —
+  // and it stays missing: no exception, no invented middle of the scale.
   assert.doesNotThrow(() => evidenceReliability(undefined));
   assert.doesNotThrow(() => deriveConfidence(undefined));
   assert.equal(evidenceReliability(undefined), null);
@@ -140,4 +186,40 @@ test("every material by outcome combination resolves without an exception", () =
   assert.equal(combinations, 24, "6 materials × 4 outcomes");
   assert.deepEqual([...seenSources].sort(), ["direct", "mediated", "reported"], "every source class is reachable");
   assert.deepEqual([...seenLevels].sort(), [1, 2, 3], "every information level is reachable");
+});
+
+test("the register states in the open that no check is signed", () => {
+  // The grade the rule hands out is only honest if the reader can see why.
+  // Every card already says «не записано: кто проверял, когда» — inside a
+  // collapsed disclosure, once per record. The count says it once, in the open.
+  const record = (id: string, unrecorded?: EvidenceReviewBasis["unrecorded"]): EvidenceRecord => ({
+    id,
+    label: `Запись ${id}`,
+    observation: `Наблюдение ${id}`,
+    spoilerLevel: "NONE",
+    timestampSeconds: 10,
+    basis: basis({ outcome: "seen", unrecorded }),
+  });
+
+  const allUnsigned = [record("a", ["reviewer", "date"]), record("b", ["reviewer", "date"])];
+  assert.equal(tallyReviewBasis(allUnsigned).unsigned, 2);
+  assert.equal(tallyReviewBasis([record("a"), record("b", ["date"])]).unsigned, 1);
+  assert.equal(tallyReviewBasis([record("a"), record("b", [])]).unsigned, 0, "an explicit «nothing missing» is a signature, not a gap");
+  assert.equal(tallyReviewBasis([{}]).unsigned, 0, "a record with no basis is unrecorded, not unsigned");
+
+  const props = { modules: [], scenes: [], sources: [], researchDraft: false, spoilerLevel: "FULL" as const };
+  const html = renderToStaticMarkup(createElement(FilmEvidenceMap, { ...props, evidence: allUnsigned }));
+  assert.match(html, /Ни в одной записи журнал не указывает, кто проверял и когда/);
+  assert.match(html, /не может читаться как самая надёжная/);
+
+  const mixed = renderToStaticMarkup(
+    createElement(FilmEvidenceMap, { ...props, evidence: [record("a"), record("b", ["reviewer"])] }),
+  );
+  assert.match(mixed, /В 1 записи журнал не указывает, кто проверял и когда/);
+  assert.doesNotMatch(mixed, /Ни в одной записи/, "a partial gap must not read as a total one");
+
+  const signed = renderToStaticMarkup(
+    createElement(FilmEvidenceMap, { ...props, evidence: [record("a"), record("b")] }),
+  );
+  assert.doesNotMatch(signed, /журнал не указывает, кто проверял/, "the sentence disappears the day the ledger signs");
 });
