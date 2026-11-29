@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { filmPackages, getFilmPackageBySlug } from "@/data/film-registry";
+import { getFilmPackageBySlug } from "@/data/film-registry";
 import {
   filmStillsServable,
   isPreviewContentEnabled,
@@ -8,13 +8,10 @@ import {
 import { siteIndexingEnabled } from "@/lib/site-indexing";
 import { getDiveFear, getDiveMemory, getDiveOpening } from "@/lib/dive-opening";
 import { parseSpoilerLevel, withSpoilerQuery } from "@/lib/spoilers";
-import { projectFilmInvestigation } from "@/lib/film-investigation";
-import { getProductionDossier } from "@/data/films/production-dossiers";
-import { illustrationView } from "@/data/film-illustrations";
 import {
-  describeTrumanMeasurement,
-  trumanMeasurementMetadata,
-} from "@/data/films/the-truman-show-master-windows";
+  listInvestigatableFilmSlugs,
+  projectFilmInvestigationForSlug,
+} from "@/data/investigation-registry";
 import { FilmQuestEngine } from "@/components/investigation/film-quest-engine";
 import { DiveExperience } from "@/components/film-article/dive-experience";
 
@@ -29,14 +26,9 @@ type DivePageProps = {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  const preview = isPreviewContentEnabled();
-  return filmPackages
-    .filter(
-      (pkg) =>
-        (preview || pkg.film.status === "published") &&
-        (pkg.investigation || getDiveOpening(pkg)),
-    )
-    .map((pkg) => ({ slug: pkg.film.slug }));
+  return listInvestigatableFilmSlugs({
+    includePreview: isPreviewContentEnabled(),
+  }).map((slug) => ({ slug }));
 }
 
 // The article remains the canonical indexed research edition while DIVE is a pilot.
@@ -72,15 +64,10 @@ export default async function FilmDivePage({
   if (!pkg || (pkg.film.status !== "published" && !isPreviewContentEnabled()))
     notFound();
   const level = parseSpoilerLevel(query.spoilers);
-  const investigation = projectFilmInvestigation(pkg, level, {
+  const investigation = projectFilmInvestigationForSlug(slug, level, {
     requestedActSlug: query.act,
     stills: filmStillsServable(),
-    productionDossier: getProductionDossier(slug),
-    resolveIllustrationView: illustrationView,
-    resolveMeasurementMetadata:
-      slug === "the-truman-show" ? trumanMeasurementMetadata : undefined,
-    resolveMeasurementView:
-      slug === "the-truman-show" ? describeTrumanMeasurement : undefined,
+    includePreview: isPreviewContentEnabled(),
   });
   if (investigation && query.legacy !== "1")
     return (
@@ -89,7 +76,10 @@ export default async function FilmDivePage({
         investigation={investigation}
         legacyHref={
           getDiveOpening(pkg)
-            ? `/films/${slug}/dive?legacy=1&spoilers=minor`
+            ? withSpoilerQuery(
+                `/films/${slug}/dive?legacy=1`,
+                level === "NONE" ? "MINOR" : level,
+              )
             : undefined
         }
       />
@@ -99,7 +89,11 @@ export default async function FilmDivePage({
   const fear = getDiveFear(pkg, level);
   return (
     <DiveExperience
-      startAtSirius={(Array.isArray(query.act) ? query.act[0] : query.act)?.trim().toLowerCase() === "sirius"}
+      startAtSirius={
+        (Array.isArray(query.act) ? query.act[0] : query.act)
+          ?.trim()
+          .toLowerCase() === "sirius"
+      }
       title={pkg.film.title}
       articleHref={withSpoilerQuery(`/films/${slug}`, level)}
       journeyHref={`/films/${slug}/dive`}

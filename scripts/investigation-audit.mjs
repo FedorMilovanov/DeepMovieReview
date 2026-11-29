@@ -3,8 +3,13 @@ import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 
+async function revealSpoilers(page) {
+  const settings = page.locator("[data-investigation-settings]");
+  if (!(await settings.evaluate((el) => el.open)))
+    await settings.locator(":scope > summary").click();
+}
 const base = process.argv[2] ?? "http://127.0.0.1:3000";
-const out = "assets/previews/investigation";
+const out = process.env.DMR_INVESTIGATION_AUDIT_OUT ?? "browser-audit/investigation";
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_BIN,
@@ -75,6 +80,9 @@ try {
       true,
       "initial hypothesis persists across reading",
     );
+    await page
+      .getByText("Карта исследования · 01 / SIRIUS", { exact: true })
+      .click();
     await page.getByRole("link", { name: "01 / SIRIUS", exact: true }).click();
     const note = page.getByRole("textbox", {
       name: "Моя опора и оставшийся вопрос",
@@ -92,10 +100,16 @@ try {
       await note.inputValue(),
       "Локальная заметка: проверить независимость источника.",
     );
+    await revealSpoilers(page);
     await page.getByRole("link", { name: "Ранние", exact: true }).click();
+    await page.waitForURL(
+      (url) => url.searchParams.get("spoilers") === "minor",
+    );
+    await revealSpoilers(page);
     await page
       .getByRole("link", { name: "Без спойлеров", exact: true })
       .click();
+    await page.waitForURL((url) => !url.searchParams.has("spoilers"));
     await page.waitForFunction(
       () => !document.querySelector("textarea")?.disabled,
     );

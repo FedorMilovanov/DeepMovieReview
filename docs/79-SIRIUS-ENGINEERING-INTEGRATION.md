@@ -52,3 +52,17 @@ No native iOS Safari, macOS VoiceOver, Windows NVDA, production device performan
 3. Agree architect-owned FEAR/MEMORY contracts before migrating them; do not extend the compatibility layer.
 4. Fix and regression-test Observatory cold reduced-motion request race in the shared owner-approved files.
 5. Native AT/Safari failures need actual platform evidence, not larger timeouts or green receipt checks.
+
+## Wave 2 — registry integration (2026-11-28)
+
+Supersedes the single-act limitations above. Merged PR `06c699a` and ARCHITECT `47a638b`. The existing dive route now uses the registry facade and an exhaustive projected-mechanic dispatcher: triangulation, craft factors, relationships/duels, knowledge fog/decision, battle dimensions and moral synthesis. No alternate engine or route added. Legacy FEAR and MEMORY (including evidence reordering) remain reachable; FULL is preserved on return.
+
+State writes use an atomic current-state reference; same-tick channel/lens updates survive. Per-act reset retains other acts. Spoiler downgrade hides but does not delete deeper saved notes. Locked-act entry requires explicit consent; service settings and act navigation are native disclosures. Diagram rendering follows the projected diagram key. Relationships include before/after dimension shifts; battle cannot compare one side with itself.
+
+Final executed gates: Node 24 typecheck, lint, 144 infrastructure tests, 180 domain tests and production build PASS. Both browser runners executed against the production build: seven sizes (320, 390, 430, 768, 1280, 1440, 1920), SIRIUS journey plus five further acts (35 act/viewport combinations), axe zero, no overflow or page errors. Explicit MAJOR consent, downgrade/restore hidden note, same-tick updates, act-only reset retaining SIRIUS, legacy MEMORY and FULL return passed. One added test initially expected an empty SIRIUS note after deliberately saving one; corrected to assert its retention, then reran both runners successfully. Audit defaults now write disposable outputs to browser-audit rather than overwrite wave-1 evidence.
+
+Retained wave-2 evidence: `assets/previews/investigation/wave2-*` (390/1440 openings and evidence dialogs, both JSON reports). Openings inspected directly: readable responsive layout and compact disclosures; phone still delays imagery below introductory copy, desktop has substantial service-header whitespace. Functional integration is NOT cinematic/art acceptance; SUPER owns that decision. Observatory/video/emblem sources unchanged.
+
+Kitchen remains pending ARCHITECT mapping. Read GM-02 revision 2 and GM-04 W02 updates: useful decisive gesture, defensive-barrier objection and source limits, but their separate study/session routes are not adopted. GM-02's third position is control room rather than Weir-film viewer; mapping must settle this before integration. No invented kitchen IDs or duplicate canonical source.
+
+Existing upstream CI run 46216501707 remains distinct from these local passes: app-shell, macOS VoiceOver and native iOS failed (coordinator update); no native AT certification claimed. Reader assertions need owner review, not silent removal; local Chromium cannot replace native acceptance.

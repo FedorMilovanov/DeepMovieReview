@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { withInvestigationQuery } from "@/lib/film-investigation";
+import {
+  INVESTIGATION_SPOILER_LABELS_RU,
+  withInvestigationQuery,
+} from "@/lib/film-investigation";
 import { useEffect, useRef, useState } from "react";
 import type {
   ProjectedFilmInvestigation,
@@ -10,12 +13,14 @@ import type {
 } from "@/lib/film-investigation";
 import { LENS_LABELS } from "@/lib/content";
 import { useHydrated } from "@/lib/use-hydrated";
+import { ActMechanic } from "./act-mechanic";
 import { EvidencePanel } from "./evidence-panel";
 import {
   createEmptyInvestigationState,
   loadInvestigationState,
   saveInvestigationState,
   clearInvestigationState,
+  resetActProgress,
   upsertActProgress,
   projectSessionStateForSpoilerLevel,
   type ActProgressPatch,
@@ -37,8 +42,9 @@ export function FilmQuestEngine({
 }) {
   const hydrated = useHydrated();
   const [state, setState] = useState(() =>
-    createEmptyInvestigationState(data.filmSlug, ""),
+    createEmptyInvestigationState(data.filmSlug, "1970-01-01T00:00:00.000Z"),
   );
+  const stateRef = useRef(state);
   const [loaded, setLoaded] = useState(false);
   const [storageWarning, setStorageWarning] = useState("");
   const [selected, setSelected] = useState<ProjectedEvidenceCard | null>(null);
@@ -52,6 +58,7 @@ export function FilmQuestEngine({
           window.localStorage,
           data.filmSlug,
         );
+        stateRef.current = result.state;
         setState(result.state);
         if (result.recoveredFromError)
           setStorageWarning(
@@ -79,12 +86,13 @@ export function FilmQuestEngine({
     patch: Omit<ActProgressPatch, "actId" | "actSlug" | "recordedSpoilerLevel">,
   ) {
     if (!act || !loaded) return;
-    const next = upsertActProgress(state, {
+    const next = upsertActProgress(stateRef.current, {
       ...patch,
       actId: act.id,
       actSlug: act.slug,
       recordedSpoilerLevel: act.spoilerLevel,
     });
+    stateRef.current = next;
     setState(next);
     try {
       if (!saveInvestigationState(window.localStorage, next).ok)
@@ -134,40 +142,50 @@ export function FilmQuestEngine({
           ← Вернуться к чтению
         </Link>
         <h1 id="investigation-title">{data.filmTitle}</h1>
-        <details>
-          <summary>Как устроено исследование</summary>
-          <p>{data.lead}</p>
-        </details>
-        <details>
-          <summary>Границы исследования и личные данные</summary>
-          <p>{data.editorialStanceNote}</p>
-          <p>
-            Заметки и выборы сохраняются только на этом устройстве. Они не
-            отправляются на сервер и не попадают в адрес страницы.
-          </p>
-        </details>
-        <nav aria-label="Уровень спойлеров" className={styles.actions}>
-          {Object.entries(data.contextNavigation.spoilerLevelLinks).map(
-            ([level, href]) => (
-              <Link
-                key={level}
-                href={href}
-                aria-current={level === data.spoilerLevel ? "page" : undefined}
-              >
-                {
+        <details data-investigation-settings>
+          <summary>
+            Настройки исследования ·{" "}
+            {INVESTIGATION_SPOILER_LABELS_RU[data.spoilerLevel]}
+          </summary>
+          <details>
+            <summary>Как устроено исследование</summary>
+            <p>{data.lead}</p>
+          </details>
+          <details>
+            <summary>Границы исследования и личные данные</summary>
+            <p>{data.editorialStanceNote}</p>
+            <p>
+              Заметки и выборы сохраняются только на этом устройстве. Они не
+              отправляются на сервер и не попадают в адрес страницы.
+            </p>
+          </details>
+          <nav aria-label="Уровень спойлеров" className={styles.actions}>
+            {Object.entries(data.contextNavigation.spoilerLevelLinks).map(
+              ([level, href]) => (
+                <Link
+                  key={level}
+                  href={href}
+                  aria-current={
+                    level === data.spoilerLevel ? "page" : undefined
+                  }
+                >
                   {
-                    NONE: "Без спойлеров",
-                    MINOR: "Ранние",
-                    MAJOR: "Сюжетные",
-                    ENDING: "Финал",
-                    FULL: "Полный разбор",
-                  }[level]
-                }
-              </Link>
-            ),
-          )}
-        </nav>
+                    INVESTIGATION_SPOILER_LABELS_RU[
+                      level as keyof typeof INVESTIGATION_SPOILER_LABELS_RU
+                    ]
+                  }
+                </Link>
+              ),
+            )}
+          </nav>{" "}
+        </details>
       </header>
+      {session.hiddenHigherLevelActCount > 0 ? (
+        <p role="status">
+          Сохранённые исследования более глубоких уровней скрыты, но не удалены:{" "}
+          {session.hiddenHigherLevelActCount}.
+        </p>
+      ) : null}
       {storageWarning ? <p role="status">{storageWarning}</p> : null}
       {data.requestedActStatus === "unknown" ? (
         <p role="status">Такого акта нет. Показано доступное исследование.</p>
@@ -176,33 +194,50 @@ export function FilmQuestEngine({
         <aside className={styles.panel}>
           <h2>Этот акт закрыт выбранным уровнем</h2>
           <p>
-            Переход разрешит уровень {data.lockedRequest.requiredSpoilerLevel}.
+            Переход разрешит уровень{" "}
+            {
+              INVESTIGATION_SPOILER_LABELS_RU[
+                data.lockedRequest.requiredSpoilerLevel
+              ]
+            }
+            .
           </p>
           <Link href={data.lockedRequest.unlockHref}>
             Разрешить и открыть акт
           </Link>
         </aside>
       ) : null}
-      <nav aria-label="Акты исследования" className={styles.actions}>
-        {data.visibleActs.map((item) => (
-          <Link
-            key={item.id}
-            href={withInvestigationQuery(
-              `/films/${data.filmSlug}/dive`,
-              data.spoilerLevel,
-              item.slug,
-            )}
-            aria-current={act?.id === item.id ? "step" : undefined}
-          >
-            {item.code}
-          </Link>
-        ))}
-        {data.lockedActs.map((item) => (
-          <span key={item.id}>
-            {item.code} · закрыто ({item.requiredSpoilerLevel})
-          </span>
-        ))}
-      </nav>
+      <details>
+        <summary>Карта исследования · {act?.code ?? "Выбрать акт"}</summary>
+        <nav aria-label="Акты исследования" className={styles.actions}>
+          {data.visibleActs.map((item) => (
+            <Link
+              key={item.id}
+              href={withInvestigationQuery(
+                `/films/${data.filmSlug}/dive`,
+                data.spoilerLevel,
+                item.slug,
+              )}
+              aria-current={act?.id === item.id ? "step" : undefined}
+            >
+              {item.code}
+            </Link>
+          ))}
+          {data.lockedActs.map((item) => (
+            <Link
+              key={item.id}
+              href={withInvestigationQuery(
+                `/films/${data.filmSlug}/dive`,
+                data.spoilerLevel,
+                item.slug,
+              )}
+            >
+              {item.code} · закрыто (
+              {INVESTIGATION_SPOILER_LABELS_RU[item.requiredSpoilerLevel]})
+            </Link>
+          ))}
+        </nav>
+      </details>
       {act ? (
         <>
           <section className={styles.opening} aria-labelledby="act-title">
@@ -264,11 +299,15 @@ export function FilmQuestEngine({
                 ) : (
                   <details key={visual.id}>
                     <summary>{visual.label}</summary>
-                    <ol className={styles.diagram}>
-                      {Object.values(kinds).map((label) => (
-                        <li key={label}>{label}</li>
-                      ))}
-                    </ol>
+                    {visual.diagramKey === "sirius-epistemic-field" ? (
+                      <ol className={styles.diagram}>
+                        {Object.values(kinds).map((label) => (
+                          <li key={label}>{label}</li>
+                        ))}
+                      </ol>
+                    ) : (
+                      <p>{visual.alt}</p>
+                    )}
                     <p>{visual.provenanceNote}</p>
                   </details>
                 ),
@@ -295,93 +334,107 @@ export function FilmQuestEngine({
               ))}
             </fieldset>
           </section>
-          <section className={styles.section}>
-            <h2>02 / Три канала проверки</h2>
-            <p>
-              Откройте канал, отделите опору от предположения, затем сопоставьте
-              улики.
-            </p>
-            <div className={styles.grid}>
-              {act.mechanic.channels.map((channel) => (
-                <details
-                  key={channel.id}
-                  className={styles.panel}
-                  onToggle={(e) => {
-                    if (
-                      e.currentTarget.open &&
-                      loaded &&
-                      !progress?.exploredChannelIds.includes(channel.id)
-                    )
-                      update({ addExploredChannelId: channel.id });
-                  }}
-                >
-                  <summary>{channel.title}</summary>
-                  <p>{channel.summary}</p>
-                  {channel.isThoughtExperiment ? (
-                    <p className={styles.eyebrow}>
-                      Мысленный эксперимент, не сцена фильма
-                    </p>
-                  ) : null}
-                  <h3>{channel.depthReveal.heading}</h3>
-                  {channel.depthReveal.layers.map((layer) => (
-                    <div className={styles.layer} key={layer.id}>
-                      <h4>{layer.label}</h4>
-                      <p>{layer.claim}</p>
-                      <p className={styles.limit}>{layer.statusNote}</p>
-                    </div>
-                  ))}
-                  <p>{channel.verificationNote}</p>
-                  {evidence(channel.evidenceIds)}
-                </details>
-              ))}
-            </div>
-          </section>
-          <section className={styles.section}>
-            <h2>03 / Проверка языка</h2>
-            <p>
-              Не оценка согласия с редакцией: попробуйте различить типы
-              утверждений.
-            </p>
-            {act.mechanic.classificationCards.map((card) => (
-              <fieldset
-                key={card.id}
-                className={styles.panel}
-                disabled={!loaded}
-              >
-                <legend>{card.statement}</legend>
-                <div className={styles.actions}>
-                  {Object.entries(kinds).map(([kind, label]) => (
-                    <label key={kind}>
-                      <input
-                        type="radio"
-                        name={card.id}
-                        checked={progress?.classifiedCards[card.id] === kind}
-                        onChange={() =>
-                          update({
-                            classifyCard: {
-                              cardId: card.id,
-                              kind: kind as keyof typeof kinds,
-                            },
-                          })
-                        }
-                      />
-                      {label}
-                    </label>
+          {act.mechanic.kind === "evidence-triangulation" ? (
+            <>
+              <section className={styles.section}>
+                <h2>02 / Три канала проверки</h2>
+                <p>
+                  Откройте канал, отделите опору от предположения, затем
+                  сопоставьте улики.
+                </p>
+                <div className={styles.grid}>
+                  {act.mechanic.channels.map((channel) => (
+                    <details
+                      key={channel.id}
+                      className={styles.panel}
+                      onToggle={(e) => {
+                        if (
+                          e.currentTarget.open &&
+                          loaded &&
+                          !progress?.exploredChannelIds.includes(channel.id)
+                        )
+                          update({ addExploredChannelId: channel.id });
+                      }}
+                    >
+                      <summary>{channel.title}</summary>
+                      <p>{channel.summary}</p>
+                      {channel.isThoughtExperiment ? (
+                        <p className={styles.eyebrow}>
+                          Мысленный эксперимент, не сцена фильма
+                        </p>
+                      ) : null}
+                      <h3>{channel.depthReveal.heading}</h3>
+                      {channel.depthReveal.layers.map((layer) => (
+                        <div className={styles.layer} key={layer.id}>
+                          <h4>{layer.label}</h4>
+                          <p>{layer.claim}</p>
+                          <p className={styles.limit}>{layer.statusNote}</p>
+                        </div>
+                      ))}
+                      <p>{channel.verificationNote}</p>
+                      {evidence(channel.evidenceIds)}
+                    </details>
                   ))}
                 </div>
-                {progress?.classifiedCards[card.id] ? (
-                  <div>
-                    <p>
-                      Редакционная классификация: {kinds[card.epistemicKind]}.{" "}
-                      {card.rationale}
-                    </p>
-                    <p className={styles.limit}>{card.boundaryNote}</p>
-                  </div>
-                ) : null}
-                {evidence(card.evidenceIds)}
-              </fieldset>
-            ))}
-          </section>
+              </section>
+              <section className={styles.section}>
+                <h2>03 / Проверка языка</h2>
+                <p>
+                  Не оценка согласия с редакцией: попробуйте различить типы
+                  утверждений.
+                </p>
+                {act.mechanic.classificationCards.map((card) => (
+                  <fieldset
+                    key={card.id}
+                    className={styles.panel}
+                    disabled={!loaded}
+                  >
+                    <legend>{card.statement}</legend>
+                    <div className={styles.actions}>
+                      {Object.entries(kinds).map(([kind, label]) => (
+                        <label key={kind}>
+                          <input
+                            type="radio"
+                            name={card.id}
+                            checked={
+                              progress?.classifiedCards[card.id] === kind
+                            }
+                            onChange={() =>
+                              update({
+                                classifyCard: {
+                                  cardId: card.id,
+                                  kind: kind as keyof typeof kinds,
+                                },
+                              })
+                            }
+                          />
+                          {label}
+                        </label>
+                      ))}
+                    </div>
+                    {progress?.classifiedCards[card.id] ? (
+                      <div>
+                        <p>
+                          Редакционная классификация:{" "}
+                          {kinds[card.epistemicKind]}. {card.rationale}
+                        </p>
+                        <p className={styles.limit}>{card.boundaryNote}</p>
+                      </div>
+                    ) : null}
+                    {evidence(card.evidenceIds)}
+                  </fieldset>
+                ))}
+              </section>
+            </>
+          ) : (
+            <ActMechanic
+              mechanic={act.mechanic}
+              progress={progress}
+              update={update}
+              loaded={loaded}
+              evidence={evidence}
+            />
+          )}
           <section className={styles.section}>
             <h2>04 / Одна сцена — шесть линз</h2>
             {act.scenes.map((scene) => (
@@ -541,8 +594,9 @@ export function FilmQuestEngine({
               <details>
                 <summary>Следующие комнаты · прежняя версия</summary>
                 <p>
-                  FEAR / MEMORY пока не перенесены на новый контракт. Переход
-                  разрешает ранние спойлеры; прогресс этих комнат ещё не
+                  Прежние механики FEAR и перестановки MEMORY сохранены
+                  отдельно. Переход разрешает как минимум ранние спойлеры и не
+                  понижает текущий уровень; прогресс этих комнат ещё не
                   сохраняется. SIRIUS сохранится отдельно.
                 </p>
                 <Link href={legacyHref}>
@@ -550,6 +604,26 @@ export function FilmQuestEngine({
                 </Link>
               </details>
             ) : null}
+            <details>
+              <summary>Начать текущий акт заново</summary>
+              <button
+                type="button"
+                disabled={!loaded}
+                onClick={() => {
+                  const next = resetActProgress(stateRef.current, act.id);
+                  stateRef.current = next;
+                  setState(next);
+                  try {
+                    if (!saveInvestigationState(window.localStorage, next).ok)
+                      setStorageWarning("Сброс не удалось сохранить.");
+                  } catch {
+                    setStorageWarning("Сброс не удалось сохранить.");
+                  }
+                }}
+              >
+                Удалить только выборы и заметку текущего акта
+              </button>
+            </details>
             <details>
               <summary>Удалить локальный прогресс</summary>
               <button
@@ -563,7 +637,9 @@ export function FilmQuestEngine({
                       data.filmSlug,
                     ).ok;
                   } catch {}
-                  setState(createEmptyInvestigationState(data.filmSlug));
+                  const empty = createEmptyInvestigationState(data.filmSlug);
+                  stateRef.current = empty;
+                  setState(empty);
                   if (!ok)
                     setStorageWarning(
                       "Не удалось удалить сохранение из хранилища браузера.",

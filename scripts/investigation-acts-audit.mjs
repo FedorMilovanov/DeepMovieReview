@@ -1,0 +1,198 @@
+/** Contract mechanics acceptance against a running build. No native AT claim. */
+import assert from "node:assert/strict";
+import { chromium } from "playwright-core";
+import { mkdirSync, writeFileSync } from "node:fs";
+async function revealSpoilers(page) {
+  const settings = page.locator("[data-investigation-settings]");
+  if (!(await settings.evaluate((el) => el.open)))
+    await settings.locator(":scope > summary").click();
+}
+const base = process.argv[2] ?? "http://127.0.0.1:3000";
+const path = "/films/the-truman-show/dive";
+const out = "browser-audit/investigation-acts";
+mkdirSync(out, { recursive: true });
+const browser = await chromium.launch({
+  executablePath: process.env.CHROME_BIN,
+  args: ["--no-sandbox"],
+});
+const results = [];
+try {
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [430, 932],
+    [768, 1024],
+    [1280, 800],
+    [1440, 900],
+    [1920, 1080],
+  ]) {
+    const context = await browser.newContext({
+      viewport: { width, height },
+      reducedMotion: "reduce",
+    });
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    for (const [act, heading] of [
+      ["craft-fear", "Форма, память и условие выбора"],
+      ["bonds", "Отношения: событие и прочтение"],
+      ["decision-fog", "Кто что знает в момент решения?"],
+      ["battle", "Сравнение без победителя"],
+      ["synthesis", "От наблюдения к нравственному суждению"],
+    ]) {
+      await page.goto(base + path + `?spoilers=full&act=${act}`, {
+        waitUntil: "networkidle",
+      });
+      await page.getByRole("heading", { name: heading, exact: true }).waitFor();
+      await page.waitForFunction(
+        () => !document.querySelector("textarea")?.disabled,
+      );
+      assert.equal(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth > innerWidth,
+        ),
+        false,
+      );
+      await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+      const axe = await page.evaluate(async () =>
+        (await window.axe.run()).violations.map((v) => ({
+          id: v.id,
+          nodes: v.nodes.length,
+        })),
+      );
+      assert.deepEqual(axe, [], `${act}: axe`);
+      if (act === "craft-fear")
+        await page
+          .locator("#mechanic-title")
+          .locator("..")
+          .locator("input[type=radio]")
+          .first()
+          .check();
+      if (act === "decision-fog")
+        await page.locator('input[name="decision-option"]').first().check();
+      if (width === 390 || width === 1440) {
+        await page.locator("#mechanic-title").scrollIntoViewIfNeeded();
+        await page.screenshot({ path: `${out}/${act}-${width}.png` });
+      }
+      results.push({ width, height, act, axe });
+    }
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+  });
+  const page = await context.newPage();
+  await page.goto(base + path, { waitUntil: "networkidle" });
+  await page.waitForFunction(
+    () => !document.querySelector("textarea")?.disabled,
+  );
+  await page.getByRole("textbox").fill("SIRIUS KEEP NOTE");
+  await page.evaluate(() => {
+    for (const details of document.querySelectorAll("details")) {
+      if (
+        details
+          .querySelector(":scope > summary")
+          ?.textContent?.includes("Канал 01") ||
+        details.querySelector(":scope > summary")?.textContent === "История"
+      )
+        details.open = true;
+    }
+  });
+  await page.waitForFunction(() => {
+    const state = JSON.parse(
+      localStorage.getItem("dmr:investigation:v1:the-truman-show"),
+    );
+    const act = state.acts["truman-act-sirius"];
+    return (
+      act.exploredChannelIds.includes("channel-object") &&
+      act.inspectedLensKeys.includes("story")
+    );
+  });
+  await page.goto(base + path + "?act=bonds", { waitUntil: "networkidle" });
+  await page
+    .getByRole("heading", { name: "Этот акт закрыт выбранным уровнем" })
+    .waitFor();
+  assert.equal(
+    await page
+      .getByRole("heading", { name: "Отношения: событие и прочтение" })
+      .count(),
+    0,
+  );
+  assert.equal(new URL(page.url()).searchParams.has("spoilers"), false);
+  await page
+    .getByRole("link", { name: "Разрешить и открыть акт", exact: true })
+    .click();
+  await page
+    .getByRole("heading", { name: "Отношения: событие и прочтение" })
+    .waitFor();
+  assert.equal(new URL(page.url()).searchParams.get("spoilers"), "major");
+  await page.waitForFunction(
+    () => !document.querySelector("textarea")?.disabled,
+  );
+  await page.getByRole("textbox").fill("BONDS PRIVATE NOTE");
+  await revealSpoilers(page);
+  await page.getByRole("link", { name: "Без спойлеров", exact: true }).click();
+  await page
+    .getByText(/Сохранённые исследования более глубоких уровней скрыты/)
+    .waitFor();
+  assert.equal(await page.getByRole("textbox").inputValue(), "SIRIUS KEEP NOTE");
+  assert.equal(
+    await page.getByText("BONDS PRIVATE NOTE", { exact: true }).count(),
+    0,
+  );
+  await page.goto(base + path + "?spoilers=full&act=bonds", {
+    waitUntil: "networkidle",
+  });
+  await page.waitForFunction(
+    () => document.querySelector("textarea")?.value === "BONDS PRIVATE NOTE",
+  );
+  await page.getByText("Начать текущий акт заново", { exact: true }).click();
+  await page
+    .getByRole("button", {
+      name: "Удалить только выборы и заметку текущего акта",
+      exact: true,
+    })
+    .click();
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForFunction(
+    () => !document.querySelector("textarea")?.disabled,
+  );
+  assert.equal(await page.getByRole("textbox").inputValue(), "");
+  assert.equal(
+    await page.evaluate(
+      () =>
+        JSON.parse(localStorage.getItem("dmr:investigation:v1:the-truman-show"))
+          .acts["truman-act-sirius"].personalNote,
+    ),
+    "SIRIUS KEEP NOTE",
+  );
+  await page.goto(base + path + "?legacy=1&spoilers=full", {
+    waitUntil: "networkidle",
+  });
+  await page
+    .getByRole("button", { name: /MEMORY/ })
+    .first()
+    .click();
+  assert.equal(
+    new URL(
+      await page
+        .getByRole("link", { name: /Читать статью вместо/ })
+        .getAttribute("href"),
+      base,
+    ).searchParams.get("spoilers"),
+    "full",
+  );
+  results.push({
+    consent: "passed",
+    downgradePreservesHiddenNotes: "passed",
+    resetAct: "passed; other act retained",
+    sameTickUpdates: "channel and lens both retained",
+    legacyMemoryAccess: "passed",
+  });
+  await context.close();
+} finally {
+  writeFileSync(`${out}/report.json`, JSON.stringify(results, null, 2));
+  await browser.close();
+}
+console.log(JSON.stringify(results, null, 2));
