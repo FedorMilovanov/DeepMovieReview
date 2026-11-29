@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { auditEvidenceBasis, auditFilmEvidence, formatEvidenceAudit } from "../src/lib/evidence-audit";
 import { requireFilmPackageBySlug } from "../src/data/film-registry";
+import { trumanCanonicalEvidenceSummary } from "../src/data/films/the-truman-show-canonical-evidence";
 import type { EvidenceRecord, EvidenceReviewBasis, FilmPackage } from "../src/lib/film-package";
 
 const basis = (overrides: Partial<EvidenceReviewBasis> = {}): EvidenceReviewBasis => ({
@@ -147,9 +148,15 @@ test("the published film's stated confidence is measured against its own registe
   assert.equal(audit.claims.length, 44);
   assert.equal(audit.counts.ungradable, 0, "every claim in the published film cites an examined record");
   assert.equal(audit.counts.understated, 0);
+  // Re-based from 42 to 43 when the rulings in 7256944353 were applied: an
+  // approximate anchor is now a ceiling of LOW, which moves three claims one
+  // step weaker and turns one of the two agreements into an overstatement.
+  // The ratchet still forbids what it was written to forbid — a new claim
+  // typed HIGH over records that do not carry it — and the number only moves
+  // again when a decision moves it.
   assert.ok(
-    audit.counts.overstated <= 42,
-    `overstated claims must not grow beyond the 42 measured on 2fc444b, found ${audit.counts.overstated}`,
+    audit.counts.overstated <= 43,
+    `overstated claims must not grow beyond the 43 measured on 8a6bbda, found ${audit.counts.overstated}`,
   );
   assert.equal(audit.register.withBasis, audit.register.total);
   assert.deepEqual(audit.register.dangling, [], "a claim may not cite a record the register lacks");
@@ -163,10 +170,18 @@ test("the published film's stated confidence is measured against its own registe
     audit.ungraded.length > audit.claims.length,
     `most supported statements state no confidence — ${audit.ungraded.length} against ${audit.claims.length}`,
   );
-  assert.equal(
-    audit.ungraded.filter((row) => !row.derived).length,
-    0,
-    "a published statement may not lean on an unexamined record, graded or not",
+
+  // Every record in the register was examined (`withBasis === total`, above),
+  // so nothing here rests on an unexamined record. One statement still has no
+  // derivable reading: the ENDING beat `truman-story-exit` cites six records,
+  // and `truman-ev-boat` is `pending` — the ledger recorded no check at that
+  // second. Since 7256944353 that reads «не записана» instead of «низкая», so
+  // the count is a named ratchet rather than a zero.
+  const unreadable = audit.ungraded.filter((row) => !row.derived);
+  assert.deepEqual(unreadable.map((row) => row.path), ["modules[0].beats[7]"]);
+  assert.ok(
+    unreadable.length <= 1,
+    `unreadable supported statements must not grow beyond the 1 pending record, found ${unreadable.length}`,
   );
 
   // Records the analysis carries but never leans on. Listed, not forbidden: an
@@ -198,9 +213,9 @@ test("a film may not be published while the records behind its claims are unexam
       `${slug} is published, so every claim must cite a record a reviewer examined`,
     );
     assert.equal(
-      audit.ungraded.filter((row) => !row.derived).length,
-      0,
-      `${slug} is published, so the rule must reach its ungraded statements too`,
+      audit.register.withBasis,
+      audit.register.total,
+      `${slug} is published, so every record behind a statement must have been examined`,
     );
   }
 });
@@ -292,6 +307,32 @@ test("the published register is coherent", () => {
   const boat = records.find((item) => item.id === "truman-ev-boat");
   assert.equal(boat?.basis?.inheritedFrom, "truman-ev-boat");
   assert.equal(boat?.basis?.outcome, "pending");
+
+  // The exemption is only as good as the declaration it rests on, so the
+  // declaration is checked here (requested in 7256944353, question 6). A
+  // self-reference whose split disappeared would be the cycle the removed
+  // code was looking for, and the same shape would then be a hiding place.
+  const ids = new Set(records.map((item) => item.id));
+  const split: Readonly<Record<string, readonly string[]>> = trumanCanonicalEvidenceSummary.split;
+  for (const record of records) {
+    const parent = record.basis?.inheritedFrom;
+    if (parent === undefined) continue;
+    assert.ok(ids.has(parent), `${record.id}: inherits from ${parent}, which the register does not contain`);
+    if (parent !== record.id) continue;
+    assert.ok(
+      split[parent]?.includes(record.id),
+      `${record.id}: names itself as its own basis without a declared split`,
+    );
+  }
+
+  // And the declaration itself may not outlive its records: a split pointing
+  // at a parent or a replacement nobody publishes is a dangling edge.
+  for (const [parent, replacements] of Object.entries(split)) {
+    assert.ok(ids.has(parent), `split declares ${parent}, which the register does not contain`);
+    for (const id of replacements) {
+      assert.ok(ids.has(id), `split ${parent} names ${id}, which the register does not contain`);
+    }
+  }
 
   // Not a finding, and deliberately so: the refused formulation behind
   // `truman-ev-rain` is absent from the register because it was refused.

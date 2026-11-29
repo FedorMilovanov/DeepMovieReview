@@ -154,6 +154,16 @@
   text-transform: uppercase;
 }
 
+/* The ledger's reading of a claim, printed beside the stated one.
+   Deliberately plain: the surrounding micro-label is uppercase and tracked,
+   which would turn a note about an unrecorded check into a shout. No colour
+   and no icon either — the line is an address, not an alarm. */
+.claimLedger {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  color: var(--ink-3);
+}
+
 .filmCounterevidence {
   margin-top: 1.25rem;
   padding-top: 1rem;

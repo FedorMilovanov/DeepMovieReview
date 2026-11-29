@@ -129,29 +129,37 @@ if (asJson) {
 
 // What `--strict` refuses is a defect, not a disagreement.
 //
-// The 42 overstated claims are the open editorial question: until it is
-// answered, failing on them would only mean «the question is still open»,
-// which no exit code should say. A supported statement resting on a record
-// nobody examined, an id the register does not contain, or a basis that
-// contradicts itself are different — each is wrong under every answer, and
-// each is fixable by the person who owns the data.
+// The 43 overstated claims are the editorial reading, now answered by showing
+// the derived grade beside the stored one rather than by rewriting it: the
+// gap is published, not hidden, so it is not an exit code's business. A claim
+// citing a record nobody examined, an id the register does not contain, a
+// basis that contradicts itself, or — since the ruling in 7256944353,
+// question 5 — a published record no statement cites, are different. Each is
+// wrong under every answer, and each is fixable by the person who owns the
+// data.
+//
+// An unread statement is not on this list. `truman-story-exit` cites
+// `truman-ev-boat`, whose ledger records no check at that second; the page
+// now prints «проверка не записана» there, which is the true thing to print,
+// not a defect to fail on.
+const uncitedInPrint = (audit) => (audit.status === "published" ? audit.register.uncited : []);
 const defective = audits.filter(
   (audit) =>
     audit.status === "published" &&
     (audit.counts.ungradable > 0 ||
-      audit.ungraded.some((row) => !row.derived) ||
       audit.register.dangling.length > 0 ||
-      audit.basisFindings.length > 0),
+      audit.basisFindings.length > 0 ||
+      uncitedInPrint(audit).length > 0),
 );
 if (strict && defective.length > 0) {
   for (const audit of defective) {
     const reasons = [
       audit.counts.ungradable > 0 ? `${audit.counts.ungradable} claims cite an unexamined record` : "",
-      audit.ungraded.some((row) => !row.derived)
-        ? `${audit.ungraded.filter((row) => !row.derived).length} ungraded statements cite an unexamined record`
-        : "",
       audit.register.dangling.length > 0 ? `${audit.register.dangling.length} ids absent from the register` : "",
       audit.basisFindings.length > 0 ? `${audit.basisFindings.length} incoherent bases` : "",
+      uncitedInPrint(audit).length > 0
+        ? `${uncitedInPrint(audit).length} published records nothing cites (${uncitedInPrint(audit).join(", ")}) — move to the research layer or declare them held in reserve`
+        : "",
     ].filter(Boolean);
     console.error(`${audit.slug}: ${reasons.join("; ")}`);
   }

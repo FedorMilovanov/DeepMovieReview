@@ -4,11 +4,13 @@
 to follow: *confidence depends on evidence clarity, not editor intensity.*
 Until the review basis existed there was no way to check that statement, so
 nobody did. Now there is, and on the published film the rule currently fails
-in 42 of 44 claims.
+in 43 of 44 claims.
 
-This document records what is measured, how to reproduce it, and which
-question is open. It decides nothing about the data: no stored value has been
-rewritten.
+This document records what is measured, how to reproduce it, and what was
+decided about it. Since 2026-11-29 the six open questions have answers
+(comment 7256944353); §8 lists them and what each one changed. It still
+decides nothing about the data: no stored value has been rewritten, and the
+gap is published beside the stored grade rather than typed over it.
 
 ## 1. Two axes, because one word carried two answers
 
@@ -28,9 +30,17 @@ stranger's retelling are both weaker, and not in the same way. A missing
 signature costs exactly one step and never the floor — an unsigned look at the
 picture is still a look at the picture.
 
-No basis recorded yields `null`, never `LOW`. An unexamined record is unknown,
-not weak, and reading «we did not look» as «we looked and it was poor» is the
-same lie in the other direction.
+An **approximate anchor is a ceiling, not a step**: if the examined second may
+not be the cited second, the record cannot read better than `LOW`, however
+well signed the check was. Under today's unsigned ledger the ceiling and a
+step give the same answer; they part company the day the ledger starts
+signing.
+
+No basis recorded yields `null`, never `LOW`, and so does `pending` — a result
+the ledger never recorded. An unexamined record is unknown, not weak, and
+reading «we did not look» as «we looked and it was poor» is the same lie in
+the other direction. `refused` is not in that company: a refusal is a result,
+and it sits at the bottom of the scale rather than off it.
 
 ## 2. Claims are graded by their weakest record
 
@@ -49,14 +59,15 @@ Reproduce with `npm run audit:evidence` (add `--claims` for every row,
 
 | Package | Status | Claims | Register | Verdict |
 | --- | --- | --- | --- | --- |
-| `the-truman-show` | published | 44 | 53 records, 53 examined | 42 overstated, 2 agree, 0 ungradable |
+| `the-truman-show` | published | 44 | 53 records, 53 examined | 43 overstated, 1 agrees, 0 ungradable |
 | `the-fast-and-the-furious` | draft | 44 | 32 records, 0 examined | 44 ungradable; 42 of the 44 claims are typed `HIGH` |
 | `pilot-film` | fixture | 17 | 6 records, 0 examined | 17 ungradable |
 | `second-fixture` | fixture | 1 | no register | 1 ungradable |
 
-The 42 overstatements on the published film are 23 `HIGH → LOW`,
-17 `HIGH → MEDIUM` and 2 `MEDIUM → LOW`. They are spread across every module
-kind that carries a claim, so this is not one author's habit.
+The 43 overstatements on the published film are 25 `HIGH → LOW`,
+15 `HIGH → MEDIUM` and 3 `MEDIUM → LOW`. They are spread across every module
+kind that carries a claim, so this is not one author's habit. (Before the
+approximate-anchor ceiling the same register read 42: 23 / 17 / 2.)
 
 One record in the published film is cited by nobody — `truman-ev-ferry` — and
 three in Film 002. A loose end, not an error, and listed rather than
@@ -69,7 +80,10 @@ of them and **194 further statements that cite evidence and state no
 confidence at all**: 115 in the article, 15 relationship events, 14 comparison
 cells, 12 character profiles, 11 decision facts and goods, 9 story beats, 6
 scene readings, 4 autopsy anchors and a scattering of module summaries. Read
-by the same rule they would come out 103 `LOW` and 91 `MEDIUM`.
+by the same rule they come out 131 `LOW`, 62 `MEDIUM` and **one that cannot be
+read at all**: the ENDING story beat `truman-story-exit` cites six records,
+and `truman-ev-boat` is `pending` — the ledger recorded no check at that
+second.
 
 Counting them requires reading every shape a citation is written in. There are
 five — `support`, a named `…Support` beside it, a bare `evidenceIds` on an
@@ -81,24 +95,45 @@ were leaning on two of them.
 They are not defects — nobody decided these surfaces should be graded. But a
 report that counted only the graded claims would be describing a third of the
 building, and the prose the reader actually reads is the part left out. The
-audit therefore counts them, and the guard that matters applies to all 148: on
+audit therefore counts them, and the guard that matters applies to all 238: on
 a published film no supported statement may rest on a record nobody examined.
+Every one of the 53 records has been examined, so that holds literally; the
+one statement with no readable grade rests on a record that *was* examined and
+found to hold no check at the cited second, which is a different sentence and
+is printed as one.
 
-## 4. The open question
+## 4. The question, and the answer it got
 
-The gap can be closed in one of two ways, and the choice is editorial:
+The gap could be closed in one of two ways, and the choice was editorial:
 
 - **Replace.** Rewrite the stored values from the derived ones. The published
-  film then reads 25 `LOW` / 19 `MEDIUM` / 0 `HIGH`, and Film 002 has nothing
-  to write at all until its 32 records are examined.
+  film would then read 28 `LOW` / 16 `MEDIUM` / 0 `HIGH`, and Film 002 would
+  have nothing to write at all until its 32 records are examined.
 - **Show beside.** Keep the stated value and publish the derived one next to
   it. The distance stays visible per row and closes by itself the day checks
   start recording who ran them and when.
 
-Neither is implemented. `tests/evidence-audit.test.ts` holds a ratchet instead:
-the number of overstated claims on a published film may fall but not grow.
+**Answered on 2026-11-29: show beside** (7256944353). Replacement would be a
+change of editorial policy wearing the clothes of a data cleanup — the derived
+values are not a re-measurement, they are this module's reading. And beside is
+not enough on its own: a gap visible only in an appendix does not exist for
+the reader, who reads the thesis and not the register. So
+`src/components/claim-ledger-note.tsx` prints the reading next to the stated
+grade at the claim itself, in the same neutral type, with no colour and no
+alarm icon. On the published film that is 37 printed readings — every stated
+confidence the page shows.
+
+Seven of the 44 graded claims never print their grade at all (six permission
+assessments and the autopsy module), so there is nothing to print a reading
+beside; the gap those seven carry is invisible to the reader in both
+directions.
+
+`tests/evidence-audit.test.ts` keeps the ratchet: the number of overstated
+claims on a published film may fall but not grow.
 Both answers make it fall, so the guard is neutral between them; what it
-forbids is a new `HIGH` typed over records that do not carry it.
+forbids is a new `HIGH` typed over records that do not carry it. It was
+re-based from 42 to 43 when the approximate-anchor ceiling arrived: a decision
+may move the number, a drift may not.
 
 A second guard ties coherence to the publication status rather than to a film:
 a published package may not carry a claim whose records nobody examined. Film
@@ -135,9 +170,11 @@ for two commits before the data was read properly:
 One type comment is narrower than the data. `windowApproximate` is documented
 as a derived clip's manifest detail, but seven records carry it and three of
 those examined master frames on a nominal grid second whose exact PTS was
-never established. All seven state the reason in `note`. Whether an
-approximate anchor should also cost a step of `information` is an open
-question; today it costs nothing.
+never established. All seven state the reason in `note`. Since 7256944353
+(question 2) an approximate anchor caps the record at `LOW` and says so at the
+thesis — «момент указан приблизительно, не отдельным кадром» — instead of
+hiding in a disclosure. The price: three claims moved one step weaker, one of
+which had been among the two that agreed.
 
 ## 6. Where the guard lives today, and where it stops
 
@@ -164,19 +201,49 @@ scene — but they are not re-checked, because a second gate saying the same
 thing is a second gate to keep in sync.
 
 `npm run audit:evidence --strict` refuses a defect, not a disagreement: a
-supported statement resting on an unexamined record, an id the register lacks,
-or a basis that contradicts itself. The 42 overstated claims are deliberately
-not in that list — until the question in §4 is answered, failing on them would
-only mean «the question is still open», which no exit code should say. Today
-it reports nothing and exits 0 — the four published packages hold no defect
-under that definition, and the 42 overstated claims remain the open question
-they always were.
+claim citing an unexamined record, an id the register lacks, a basis that
+contradicts itself, or a published record no statement cites. The 43
+overstated claims are deliberately not in that list — the answer in §4
+publishes that gap instead of hiding it, and an exit code should not argue
+with an editorial reading. Neither is the one unreadable statement: «проверка
+не записана» is the true thing to print, not a failure.
+
+Today it exits 1 with one line:
+
+```
+the-truman-show: 1 published records nothing cites (truman-ev-ferry) — move to the research layer or declare them held in reserve
+```
+
+That is a data change, in a file this lane does not write.
 
 ## 7. What is not decided here
 
 - No value in `src/data/films/**` is rewritten.
+- `truman-ev-ferry` is still published and still cited by nobody, which is now
+  a `--strict` defect by ruling rather than a loose end.
 - `reviewer` and `date` are still not recorded for new checks; every one of the
   53 bases reports both as unrecorded, which is why no claim can reach `HIGH`
   honestly today.
 - The publish gate in `src/lib/film-package-integrity.ts` is untouched. The
   status-bound guard lives in the test suite instead.
+
+## 8. The six questions, answered
+
+Ruling 7256944353, with what each answer cost when it was applied.
+
+| # | Question | Answer | What changed |
+| --- | --- | --- | --- |
+| 1 | Replace the stored grades, or show the derived one beside them? | Show beside — and at the claim, not in an appendix | 37 readings now printed on the page; no stored value touched |
+| 2 | Should an approximate anchor cost a step? | A ceiling of `LOW`, not a step, and named at the thesis | 3 claims moved one step weaker; overstated 42 → 43 |
+| 3 | Is `pending` weak or unknown? | Unknown — `null`, not `LOW` | 1 statement now reads «проверка не записана»; the price was not zero, as I had reported |
+| 4 | Should the article carry grades? | No; the guard holds the line instead | nothing to build; 115 article paragraphs stay ungraded by design |
+| 5 | What about records nothing cites? | Out of the published package, or declared reserve in the data | `--strict` now fails on `truman-ev-ferry` |
+| 6 | `inherited-from-self` | Already withdrawn in `8a6bbda`; add a test for a split that loses its parent | the declaration behind the exemption is now checked |
+
+Question 3 deserves its own line, because I got it wrong twice. I reported
+that `pending` cost nothing because `truman-ev-boat` was cited by no graded
+claim. It is cited — by the published story beat `truman-story-exit`, which
+states no confidence, which is exactly why it never appeared in the claims
+table I was reading. «Cited by no graded claim» and «cited by nobody» are not
+the same sentence, and the audit had been printing both numbers since
+`bdeaa0a`.

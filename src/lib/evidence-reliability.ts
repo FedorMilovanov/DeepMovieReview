@@ -37,7 +37,17 @@ export type EvidenceInformationLevel = 1 | 2 | 3;
 
 export type EvidenceReliability = {
   source: EvidenceSourceClass;
-  information: EvidenceInformationLevel;
+  /**
+   * `null` when the ledger holds no result to read at all. Unknown is not a
+   * weak answer, and a scale that prints «низкая» for «мы не смотрели» is the
+   * lie this module exists to remove.
+   */
+  information: EvidenceInformationLevel | null;
+  /**
+   * The examined second is approximate: the check covers a nominal grid
+   * second whose exact position was never established.
+   */
+  approximate: boolean;
 };
 
 /**
@@ -57,15 +67,25 @@ const SOURCE_BY_MATERIAL: Record<EvidenceReviewBasis["material"], EvidenceSource
  * Information axis, before the completeness penalty.
  *
  * `subtitle` is never `1`: the text of a cue is evidence that the words exist,
- * not that anybody saw the shot or heard the line. `refused` and `pending` sit
- * at `3` together because neither of them is a result a claim may lean on —
- * though they remain different answers, and `outcome` keeps saying which.
+ * not that anybody saw the shot or heard the line.
+ *
+ * `refused` and `pending` are not the same answer and no longer share a step.
+ * A refusal is a result — somebody looked and the thing was not there — so it
+ * sits at the bottom of the scale, `3`. `pending` is the absence of a result:
+ * the ledger never recorded a check at that second. That is `null`, not `3`.
+ *
+ * This is the ruling in 7256944353 (question 3), and it is what the type
+ * comment in `film-package.ts` has said all along; only this table disagreed.
+ * It is not free, contrary to what I reported in 7256535244: `truman-ev-boat`
+ * is `pending`, and the published story beat `truman-story-exit` cites it
+ * among six records. That beat states no confidence, so no grade moves — but
+ * its reading goes from «низкая» to «не записана», which is the true thing.
  */
-const INFORMATION_BY_OUTCOME: Record<EvidenceReviewBasis["outcome"], EvidenceInformationLevel> = {
+const INFORMATION_BY_OUTCOME: Record<EvidenceReviewBasis["outcome"], EvidenceInformationLevel | null> = {
   seen: 1,
   subtitle: 2,
   refused: 3,
-  pending: 3,
+  pending: null,
 };
 
 /**
@@ -109,14 +129,23 @@ const CONFIDENCE_BY_INFORMATION: Record<EvidenceInformationLevel, Confidence> = 
  * and an unsigned look at the picture is not the same thing as a refusal. The
  * source axis is untouched by it: who filled the ledger in does not move the
  * material closer to or further from the film.
+ *
+ * An approximate anchor is a ceiling, not a step (ruling 7256944353, question
+ * 2). If the examined second may not be the cited second, the record cannot
+ * read better than LOW, however well-signed the check was. Under today's
+ * unsigned ledger a ceiling and a step give the same answer — every candidate
+ * is already at `2` — so the two readings only part company on the day the
+ * ledger starts signing, and the ruling's reason («если секунда может быть не
+ * той секундой, тезис не имеет права на MEDIUM») is what picks the ceiling.
  */
 export function evidenceReliability(basis?: EvidenceReviewBasis): EvidenceReliability | null {
   if (!basis) return null;
+  const source = SOURCE_BY_MATERIAL[basis.material];
+  const approximate = basis.windowApproximate === true;
   const recorded = INFORMATION_BY_OUTCOME[basis.outcome];
-  return {
-    source: SOURCE_BY_MATERIAL[basis.material],
-    information: basis.unrecorded?.length ? UNSIGNED_INFORMATION[recorded] : recorded,
-  };
+  if (recorded === null) return { source, information: null, approximate };
+  const signed = basis.unrecorded?.length ? UNSIGNED_INFORMATION[recorded] : recorded;
+  return { source, information: approximate ? 3 : signed, approximate };
 }
 
 /**
@@ -134,8 +163,8 @@ export function evidenceReliability(basis?: EvidenceReviewBasis): EvidenceReliab
  * records who ran it and when.
  */
 export function deriveConfidence(basis?: EvidenceReviewBasis): Confidence | null {
-  const reliability = evidenceReliability(basis);
-  return reliability ? CONFIDENCE_BY_INFORMATION[reliability.information] : null;
+  const information = evidenceReliability(basis)?.information;
+  return information ? CONFIDENCE_BY_INFORMATION[information] : null;
 }
 
 /** How far from the film a claim stands: its furthest cited material. */
@@ -149,6 +178,8 @@ export type ClaimReliability = {
   source: EvidenceSourceClass;
   /** How many supporting records were read to get here. */
   records: number;
+  /** At least one cited record is anchored approximately. */
+  approximate: boolean;
   /**
    * Cited counter-records. Counted and handed back, never folded into the
    * grade: what a contradiction does to a claim is an editorial judgement, and
@@ -170,10 +201,12 @@ export type ClaimReliability = {
  *
  * - the claim cites nothing — there is no evidence to read, and LOW would be a
  *   statement about the evidence rather than about its absence;
- * - a cited id is not in the register, or the record it names has no basis.
- *   An unexamined record is unknown, not weak, and a scale that quietly reads
- *   «we did not look» as «we looked and it was poor» is the same lie as the
- *   one this module exists to remove.
+ * - a cited id is not in the register, the record it names has no basis, or
+ *   its basis records no result at that second (`pending`). An unexamined
+ *   record is unknown, not weak, and a scale that quietly reads «we did not
+ *   look» as «we looked and it was poor» is the same lie as the one this
+ *   module exists to remove. One unknown leg is enough: the grade a claim can
+ *   draw is a floor, and the floor of these six records is «не записано».
  *
  * Pure: the caller supplies the records, so the function stays out of the
  * registry and can be run over any package, fixture or hypothetical.
@@ -186,11 +219,13 @@ export function claimReliability(
 
   let information: EvidenceInformationLevel = 1;
   let source: EvidenceSourceClass = "direct";
+  let approximate = false;
   for (const id of support.evidenceIds) {
     const reliability = evidenceReliability(recordsById.get(id)?.basis);
-    if (!reliability) return null;
+    if (!reliability || reliability.information === null) return null;
     if (reliability.information > information) information = reliability.information;
     if (SOURCE_DISTANCE[reliability.source] > SOURCE_DISTANCE[source]) source = reliability.source;
+    if (reliability.approximate) approximate = true;
   }
 
   return {
@@ -198,6 +233,7 @@ export function claimReliability(
     information,
     source,
     records: support.evidenceIds.length,
+    approximate,
     counterevidence: support.counterevidenceIds?.length ?? 0,
   };
 }

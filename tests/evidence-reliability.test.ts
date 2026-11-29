@@ -10,8 +10,20 @@ import {
   type EvidenceSourceClass,
 } from "../src/lib/evidence-reliability";
 import { tallyReviewBasis } from "../src/lib/evidence-review";
+import { ClaimLedgerNote } from "../src/components/claim-ledger-note";
 import { FilmEvidenceMap } from "../src/components/film-modules/evidence-map";
-import type { EvidenceRecord, EvidenceReviewBasis } from "../src/lib/film-package";
+import {
+  CraftModuleView,
+  DecisionModuleView,
+  FamilyYouthModuleView,
+  type FilmModuleRenderContext,
+  MeaningModuleView,
+  MoralAnalysisModuleView,
+  TeachingSignalsModuleView,
+} from "../src/components/film-modules/module-components";
+import { auditFilmEvidence } from "../src/lib/evidence-audit";
+import { requireFilmPackageBySlug } from "../src/data/film-registry";
+import type { EvidenceRecord, EvidenceReviewBasis, FilmModule } from "../src/lib/film-package";
 
 const MATERIALS: EvidenceReviewBasis["material"][] = [
   "frames",
@@ -58,11 +70,14 @@ test("an unrecorded reviewer or date costs exactly one step, never the floor", (
   // frame somebody looked at is still not a subtitle nobody read. A penalty
   // that sent everything to 3 would read all 53 Film 001 records as LOW — the
   // dead scale of 40-HIGH-out-of-44, pointing the other way.
-  const UNSIGNED: Record<EvidenceReviewBasis["outcome"], { information: 1 | 2 | 3; confidence: string }> = {
+  // `pending` is the one outcome with nothing to step down from: the ledger
+  // recorded no result at that second, so an unsigned «no result» is still no
+  // result rather than a weak one.
+  const UNSIGNED: Record<EvidenceReviewBasis["outcome"], { information: 1 | 2 | 3 | null; confidence: string | null }> = {
     seen: { information: 2, confidence: "MEDIUM" },
     subtitle: { information: 3, confidence: "LOW" },
     refused: { information: 3, confidence: "LOW" },
-    pending: { information: 3, confidence: "LOW" },
+    pending: { information: null, confidence: null },
   };
 
   for (const material of MATERIALS) {
@@ -77,7 +92,7 @@ test("an unrecorded reviewer or date costs exactly one step, never the floor", (
         );
         assert.equal(
           evidenceReliability(incomplete)!.information,
-          Math.min(3, signed.information + 1),
+          signed.information === null ? null : Math.min(3, signed.information + 1),
           `${material}/${outcome}: the step is always exactly one`,
         );
         assert.equal(deriveConfidence(incomplete), UNSIGNED[outcome].confidence, `${material}/${outcome}: wrong confidence without a signature`);
@@ -116,7 +131,10 @@ test("a seen check with no signature reads as MEDIUM — neither HIGH nor LOW", 
   // A signature is the only difference between these two, and it is worth
   // exactly one grade — not none, not everything.
   assert.equal(deriveConfidence(basis({ outcome: "seen" })), "HIGH");
-  assert.equal(deriveConfidence(basis({ outcome: "pending", unrecorded: ["date"] })), "LOW");
+  assert.equal(deriveConfidence(basis({ outcome: "refused", unrecorded: ["date"] })), "LOW");
+
+  // And a missing signature on a missing result is still a missing result.
+  assert.equal(deriveConfidence(basis({ outcome: "pending", unrecorded: ["date"] })), null);
 });
 
 test("a record with no basis has no reliability and no confidence", () => {
@@ -170,16 +188,25 @@ test("every material by outcome combination resolves without an exception", () =
       const reliability = evidenceReliability(basis({ material, outcome }));
       assert.ok(reliability, `${material}/${outcome}: a present basis always resolves`);
       assert.ok(["direct", "mediated", "reported"].includes(reliability.source), `${material}/${outcome}: unknown source class`);
-      assert.ok([1, 2, 3].includes(reliability.information), `${material}/${outcome}: unknown information level`);
-      assert.ok(["HIGH", "MEDIUM", "LOW"].includes(deriveConfidence(basis({ material, outcome })) ?? ""), `${material}/${outcome}: a present basis always has a confidence`);
-
-      // The two axes agree, in one direction only: the confidence word is the
-      // information level and nothing else.
       const confidence = deriveConfidence(basis({ material, outcome }));
-      assert.equal(confidence, { 1: "HIGH", 2: "MEDIUM", 3: "LOW" }[reliability.information]);
+
+      // A present basis always resolves to a source — the material was always
+      // something — but not always to an information level: `pending` records
+      // that no check happened at that second, and the honest answer is none.
+      if (outcome === "pending") {
+        assert.equal(reliability.information, null, `${material}/pending: no result is not a weak result`);
+        assert.equal(confidence, null, `${material}/pending: unknown must not print as LOW`);
+      } else {
+        assert.ok([1, 2, 3].includes(reliability.information!), `${material}/${outcome}: unknown information level`);
+        assert.ok(["HIGH", "MEDIUM", "LOW"].includes(confidence ?? ""), `${material}/${outcome}: a recorded result always has a confidence`);
+
+        // The two axes agree, in one direction only: the confidence word is the
+        // information level and nothing else.
+        assert.equal(confidence, { 1: "HIGH", 2: "MEDIUM", 3: "LOW" }[reliability.information!]);
+        seenLevels.add(reliability.information!);
+      }
 
       seenSources.add(reliability.source);
-      seenLevels.add(reliability.information);
       combinations += 1;
     }
   }
@@ -232,6 +259,7 @@ test("a claim is only as strong as the weakest record it cites", () => {
     ["seen", { basis: basis({ outcome: "seen" }) }],
     ["seen-unsigned", { basis: basis({ outcome: "seen", unrecorded: ["reviewer", "date"] }) }],
     ["subtitle", { basis: basis({ material: "subtitle-track", outcome: "subtitle" }) }],
+    ["refused", { basis: basis({ outcome: "refused" }) }],
     ["pending", { basis: basis({ outcome: "pending" }) }],
     ["reported", { basis: basis({ material: "secondary", outcome: "seen" }) }],
     ["no-basis", {}],
@@ -247,7 +275,7 @@ test("a claim is only as strong as the weakest record it cites", () => {
   // Several: the weakest decides, in both orders — not the best, not an average.
   assert.equal(claim(["seen", "subtitle"])?.confidence, "MEDIUM");
   assert.equal(claim(["subtitle", "seen"])?.confidence, "MEDIUM");
-  assert.equal(claim(["seen", "subtitle", "pending"])?.confidence, "LOW");
+  assert.equal(claim(["seen", "subtitle", "refused"])?.confidence, "LOW");
   assert.equal(claim(["seen", "seen"])?.confidence, "HIGH");
   assert.equal(claim(["seen", "subtitle"])?.information, 2);
   assert.equal(claim(["seen", "subtitle"])?.records, 2);
@@ -266,6 +294,18 @@ test("a claim is only as strong as the weakest record it cites", () => {
   assert.equal(claim(["no-basis"]), null);
   assert.equal(claim(["seen", "truman-ev-does-not-exist"]), null);
   assert.notEqual(claim(["seen", "no-basis"]), "LOW");
+
+  // The same for a record whose ledger holds no result at that second. This is
+  // the published case: `truman-story-exit` cites six records, five of them
+  // seen and `truman-ev-boat` pending, and the floor of that set is «не
+  // записано» rather than «низкая» (ruling 7256944353, question 3).
+  assert.equal(claim(["pending"]), null, "pending is the absence of a result, not a weak one");
+  assert.equal(claim(["seen", "seen", "pending"]), null, "one unknown leg is enough");
+  assert.equal(
+    claim(["seen"], ["pending"])?.confidence,
+    "HIGH",
+    "an unknown counter-record is counted, not folded into the grade",
+  );
   assert.equal(claim([]), null, "a claim that cites nothing cannot be graded");
   assert.equal(claimReliability(undefined, records), null);
 
@@ -273,6 +313,119 @@ test("a claim is only as strong as the weakest record it cites", () => {
   // what a contradiction does to a claim is an editorial judgement.
   assert.equal(claim(["seen"], ["subtitle", "pending"])?.counterevidence, 2);
   assert.equal(claim(["seen"], ["subtitle", "pending"])?.confidence, "HIGH");
+
+  // An approximate anchor is a ceiling, not a step: the claim cannot read
+  // better than LOW however well the rest of the check is recorded.
+  const approximate = new Map<string, { basis?: EvidenceReviewBasis }>([
+    ["signed-approx", { basis: basis({ outcome: "seen", windowApproximate: true }) }],
+    ["signed-exact", { basis: basis({ outcome: "seen" }) }],
+  ]);
+  assert.equal(claimReliability({ evidenceIds: ["signed-exact"] }, approximate)?.confidence, "HIGH");
+  assert.equal(claimReliability({ evidenceIds: ["signed-approx"] }, approximate)?.confidence, "LOW");
+  assert.equal(claimReliability({ evidenceIds: ["signed-approx"] }, approximate)?.approximate, true);
+  assert.equal(
+    claimReliability({ evidenceIds: ["signed-exact", "signed-approx"] }, approximate)?.approximate,
+    true,
+    "one approximate record is enough for the claim to say so",
+  );
+  assert.equal(claimReliability({ evidenceIds: ["signed-exact"] }, approximate)?.approximate, false);
   assert.equal(claim(["seen"])?.counterevidence, 0);
   assert.equal(claim(["seen"], ["no-basis"])?.confidence, "HIGH", "an unexamined counter-record cannot silently grade a claim");
+});
+
+test("the reader sees what the records give, beside what the claim states", () => {
+  // The whole point of the ruling in 7256944353 (question 1): a gap visible
+  // only in an appendix does not exist for the reader. These are the three
+  // things the line may say, and the one case where it must stay silent.
+  const records = new Map<string, { basis?: EvidenceReviewBasis }>([
+    ["seen-unsigned", { basis: basis({ outcome: "seen", unrecorded: ["reviewer", "date"] }) }],
+    ["subtitle-unsigned", { basis: basis({ material: "subtitle-track", outcome: "subtitle", unrecorded: ["date"] }) }],
+    ["approx", { basis: basis({ outcome: "seen", windowApproximate: true }) }],
+    ["pending", { basis: basis({ outcome: "pending" }) }],
+    ["unexamined", {}],
+  ]);
+  const note = (stated: "HIGH" | "MEDIUM" | "LOW", evidenceIds: string[], evidenceById = records) =>
+    renderToStaticMarkup(
+      createElement(ClaimLedgerNote, { stated, support: { evidenceIds }, evidenceById }),
+    );
+
+  assert.match(note("HIGH", ["seen-unsigned"]), /проверки дают: средняя/);
+  assert.match(note("HIGH", ["subtitle-unsigned"]), /проверки дают: низкая/);
+  assert.match(note("MEDIUM", ["seen-unsigned"]), /проверки это подтверждают/);
+  assert.doesNotMatch(note("MEDIUM", ["seen-unsigned"]), /проверки дают:/, "agreement is not a correction");
+
+  // Unknown is printed as unknown. Neither «низкая» nor a silent omission:
+  // the first is a lie about the check, the second hides that there is none.
+  assert.match(note("HIGH", ["pending"]), /проверка не записана/);
+  assert.match(note("HIGH", ["unexamined"]), /проверка не записана/);
+  assert.match(note("HIGH", ["seen-unsigned", "pending"]), /проверка не записана/);
+  assert.doesNotMatch(note("HIGH", ["pending"]), /низкая/);
+
+  // The approximate anchor is named at the thesis, not left in a disclosure.
+  assert.match(note("HIGH", ["approx"]), /момент указан приблизительно, не отдельным кадром/);
+  assert.doesNotMatch(note("HIGH", ["seen-unsigned"]), /приблизительно/);
+
+  // Silence, not a guess: no citation, or no register to read.
+  assert.equal(note("HIGH", []), "");
+  assert.equal(
+    renderToStaticMarkup(createElement(ClaimLedgerNote, { stated: "HIGH", support: undefined, evidenceById: records })),
+    "",
+  );
+  assert.equal(
+    renderToStaticMarkup(createElement(ClaimLedgerNote, { stated: "HIGH", support: { evidenceIds: ["seen-unsigned"] } })),
+    "",
+    "a renderer without the register must not invent a reading",
+  );
+});
+
+test("every stated confidence on the published film carries its ledger reading", () => {
+  // The wiring, measured on real data rather than asserted in prose: render
+  // the real modules with the real register, and require one printed reading
+  // for every claim the audit can see inside them.
+  //
+  // `final-synthesis` is wired the same way but cannot be rendered here — it
+  // pulls in the WebGPU verdict core, which the test compiler cannot build —
+  // so its single claim is verified against the production HTML instead.
+  const pkg = requireFilmPackageBySlug("the-truman-show");
+  const evidenceById = new Map((pkg.evidence ?? []).map((record) => [record.id, record]));
+  const context: FilmModuleRenderContext = { evidenceById, spoilerLevel: "FULL" };
+  const audit = auditFilmEvidence(pkg);
+
+  const render = (module: FilmModule, ctx?: FilmModuleRenderContext): string | null => {
+    switch (module.kind) {
+      case "family-youth": return renderToStaticMarkup(createElement(FamilyYouthModuleView, { module, context: ctx }));
+      case "teaching-signals": return renderToStaticMarkup(createElement(TeachingSignalsModuleView, { module, context: ctx }));
+      case "craft": return renderToStaticMarkup(createElement(CraftModuleView, { module, context: ctx }));
+      case "meaning": return renderToStaticMarkup(createElement(MeaningModuleView, { module, context: ctx }));
+      case "decision": return renderToStaticMarkup(createElement(DecisionModuleView, { module, context: ctx }));
+      case "moral-analysis": return renderToStaticMarkup(createElement(MoralAnalysisModuleView, { module, context: ctx }));
+      default: return null;
+    }
+  };
+
+  let checked = 0;
+  let notes = 0;
+  pkg.modules.forEach((module, index) => {
+    const html = render(module, context);
+    if (html === null) return;
+    const claims = audit.claims.filter((claim) => claim.path.startsWith(`modules[${index}]`)).length;
+    const printed = (html.match(/class="claimLedger"/g) ?? []).length;
+    assert.equal(printed, claims, `${module.kind}: ${claims} graded claims, ${printed} readings printed`);
+    checked += claims;
+    notes += printed;
+  });
+
+  assert.ok(checked >= 36, `the wired modules hold ${checked} of the film's ${audit.claims.length} graded claims`);
+  assert.equal(notes, checked);
+
+  // Both the words the reader actually gets, on the real register.
+  const familyYouth = pkg.modules.find((module) => module.kind === "family-youth")!;
+  assert.match(render(familyYouth, context)!, /Достоверность \/ высокая/);
+  assert.match(render(familyYouth, context)!, /проверки дают: низкая/);
+
+  // Without the register the page degrades to what it said before this
+  // commit, instead of rendering an empty or invented reading.
+  const bare = render(familyYouth, {})!;
+  assert.match(bare, /Достоверность/);
+  assert.doesNotMatch(bare, /claimLedger/);
 });

@@ -36,6 +36,8 @@ export type ClaimConfidenceRow = {
   /** How many records the claim cites. `0` means it cites nothing at all. */
   records: number;
   source: EvidenceSourceClass | null;
+  /** At least one cited record is anchored on an approximate second. */
+  approximate: boolean;
   counterevidence: number;
 };
 
@@ -65,6 +67,7 @@ export type UngradedSupportRow = {
   /** What the same rule would say, if anybody asked it. */
   derived: Confidence | null;
   source: EvidenceSourceClass | null;
+  approximate: boolean;
 };
 
 export type FilmEvidenceAudit = {
@@ -192,6 +195,7 @@ export function auditFilmEvidence(pkg: FilmPackage): FilmEvidenceAudit {
         verdict: verdictFor(claim.confidence, reliability?.confidence ?? null),
         records: primary?.support.evidenceIds.length ?? 0,
         source: reliability?.source ?? null,
+        approximate: reliability?.approximate ?? false,
         counterevidence: reliability?.counterevidence ?? 0,
       });
     }
@@ -210,6 +214,7 @@ export function auditFilmEvidence(pkg: FilmPackage): FilmEvidenceAudit {
         records: citation.support.evidenceIds.length,
         derived: reliability?.confidence ?? null,
         source: reliability?.source ?? null,
+        approximate: reliability?.approximate ?? false,
       });
     }
 
