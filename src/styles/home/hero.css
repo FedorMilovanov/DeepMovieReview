@@ -248,3 +248,70 @@
 
 .heroFilmSection { min-height: 0; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 6vw, 5rem); }
 .heroFilmSection .heroCopy { padding-top: 0; }
+
+/* ── Hero Film Navigator ─────────────────────────────────────────────────── */
+
+.heroFilmNavigator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.heroFilmTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--stroke-default);
+  background: var(--surface-1);
+  color: var(--ink-2);
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.heroFilmTabActive {
+  background: var(--surface-2);
+  border-color: var(--accent-restoration);
+  color: var(--ink-1);
+  font-weight: 600;
+}
+
+.heroFilmTabUpcoming {
+  color: var(--ink-3);
+  border-style: dashed;
+}
+
+.heroFilmTabUpcoming:hover {
+  background: var(--surface-2);
+  color: var(--ink-1);
+  border-color: var(--stroke-strong);
+}
+
+.heroUpcomingBadge {
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-restoration);
+  background: rgb(185 146 91 / 0.12);
+  padding: 0.15rem 0.4rem;
+  border-radius: 3px;
+}
+
+.heroFilmTabAll {
+  margin-left: auto;
+  font-size: 0.74rem;
+  color: var(--accent-restoration);
+  text-decoration: none;
+  padding: 0.4rem 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+.heroFilmTabAll:hover {
+  text-decoration: underline;
+}

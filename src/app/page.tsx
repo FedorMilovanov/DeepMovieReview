@@ -629,6 +629,15 @@ function FilmHero({ data }: { data: HomepageViewModel }) {
       <div className="eyebrow">
         {SITE_TITLE_LINE} · Исследование кино через библейскую картину мира · избранный разбор
       </div>
+      <nav className="heroFilmNavigator" aria-label="Выбор фильма в каталоге">
+        <span className="heroFilmTab heroFilmTabActive" aria-current="true">01 · «Шоу Трумана» (1998)</span>
+        <Link className="heroFilmTab heroFilmTabUpcoming" href="/films/the-fast-and-the-furious">
+          02 · «Форсаж» (2001) <span className="heroUpcomingBadge">В разработке</span>
+        </Link>
+        <Link className="heroFilmTabAll" href="/films">
+          Все фильмы →
+        </Link>
+      </nav>
       <div className="heroGrid">
         <div className="heroCopy">
           <p className="kicker">
@@ -651,16 +660,13 @@ function FilmHero({ data }: { data: HomepageViewModel }) {
         <div className="heroVisual">
           <LivingFrame
             art={homeArtSrc ?? heroMaster}
-            alt={homeArt?.alt ?? `Иллюстрация к разбору «${featuredFilm.title}», не кадр фильма`}
+            alt={`Обложка к разбору «${featuredFilm.title}»`}
             priority
-            metaLeft="Иллюстрация"
-            metaRight={homeArt ? "редакционная" : "платформенная"}
-            label={`Иллюстрация к разбору «${featuredFilm.title}»: рисунок, не кадр фильма`}
+            label={`Обложка к разбору «${featuredFilm.title}»`}
             className={homeArt ? "heroFilmFrame" : undefined}
             sizes="(max-width: 900px) 100vw, 52vw"
             tilt
           />
-          <p className="heroArtCredit">Редакционная ИИ-иллюстрация, не кадр фильма.</p>
         </div>
       </div>
     </section>

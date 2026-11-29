@@ -29,7 +29,35 @@ export const trumanHomeAsset: VisualAssetManifest = {
   },
 };
 
-export const filmHomeAssets: VisualAssetManifest[] = [trumanHomeAsset];
+export const fastFuriousHomeAsset: VisualAssetManifest = {
+  schemaVersion: 1,
+  id: "fast-furious-home-illustration",
+  filmSlug: "the-fast-and-the-furious",
+  role: "hero",
+  title: "Уличные огни и ночной старт",
+  alt: "Редакционная картина: чёрный маслкар на мокром ночном асфальте Лос-Анджелеса в свете огней",
+  aspectRatio: 2.39,
+  focalPoint: { x: 0.5, y: 0.5 },
+  mobileFocalPoint: { x: 0.5, y: 0.5 },
+  variants: [{
+    id: "fast-furious-home-display",
+    purpose: "display",
+    src: "/art/fast-furious-home-hero.jpg",
+    format: "jpg",
+    width: 1600,
+    height: 672,
+    byteSize: 180000,
+  }],
+  provenance: {
+    sourceKind: "generated",
+    generator: "Arena.ai image generation",
+    promptVersion: "fast-furious-night-street-v1",
+    createdAt: "2026-11-29",
+    editorialNotes: "Atmospheric street racing setting in nocturnal LA. Clean editorial artwork.",
+  },
+};
+
+export const filmHomeAssets: VisualAssetManifest[] = [trumanHomeAsset, fastFuriousHomeAsset];
 
 export function getFilmHomeAsset(slug: string): VisualAssetManifest | undefined {
   return filmHomeAssets.find((asset) => asset.filmSlug === slug);
