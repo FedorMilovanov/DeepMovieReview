@@ -15,6 +15,7 @@ import type {
   StoryModule,
   TeachingSignalsModule,
 } from "@/lib/film-package";
+import { ClaimLedgerNote } from "@/components/claim-ledger-note";
 import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
 import { illustrationView } from "@/data/film-illustrations";
 import {
@@ -110,16 +111,20 @@ function ModuleHeader({ eyebrow, heading }: { eyebrow?: string; heading: string 
   );
 }
 
-export function StoryModuleView({ module }: { module: StoryModule }) {
+export function StoryModuleView({ module, context }: { module: StoryModule; context?: FilmModuleRenderContext }) {
   return (
     <section id={module.id} className="sectionShell sectionRule filmModule filmModuleStory">
       <ModuleHeader eyebrow={module.eyebrow} heading={module.heading} />
       <p className="sectionIntro">{module.summary}</p>
+      <ClaimLedgerNote support={module.summarySupport} evidenceById={context?.evidenceById} />
       <ol className="storyTrack">
         {module.beats.map((beat, index) => (
           <li key={beat.id}>
             <span>{String(index + 1).padStart(2, "0")}</span>
-            <div><strong>{beat.label}</strong><p>{beat.summary}</p></div>
+            <div>
+              <strong>{beat.label}</strong><p>{beat.summary}</p>
+              <ClaimLedgerNote support={beat.support} evidenceById={context?.evidenceById} />
+            </div>
           </li>
         ))}
       </ol>
@@ -250,7 +255,7 @@ export function RelationshipModuleView({ module, context }: { module: Relationsh
   );
 }
 
-export function FamilyYouthModuleView({ module }: { module: FamilyYouthModule }) {
+export function FamilyYouthModuleView({ module, context }: { module: FamilyYouthModule; context?: FilmModuleRenderContext }) {
   return (
     <section id={module.id} className="sectionShell sectionRule filmModule filmFormation">
       <ModuleHeader eyebrow={module.eyebrow} heading={module.heading} />
@@ -260,6 +265,11 @@ export function FamilyYouthModuleView({ module }: { module: FamilyYouthModule })
           <article key={observation.id}>
             <div className="filmObservationMeta">
               <span>{socialFormationLabels[observation.domain]}</span>
+              <ClaimLedgerNote
+                stated={observation.confidence}
+                support={observation.support}
+                evidenceById={context?.evidenceById}
+              />
             </div>
             <h3>{observation.subject}</h3>
             <p>{observation.claim}</p>
@@ -273,7 +283,7 @@ export function FamilyYouthModuleView({ module }: { module: FamilyYouthModule })
   );
 }
 
-export function MeaningModuleView({ module }: { module: MeaningModule }) {
+export function MeaningModuleView({ module, context }: { module: MeaningModule; context?: FilmModuleRenderContext }) {
   return (
     <section id={module.id} className="sectionShell sectionRule filmModule meaningSection">
       <ModuleHeader eyebrow={module.eyebrow} heading={module.heading} />
@@ -285,11 +295,12 @@ export function MeaningModuleView({ module }: { module: MeaningModule }) {
         <div><span>Другая перспектива</span><strong>{module.counterevidence}</strong></div>
         {module.additionalReading ? <div><span>После просмотра · контрдовод</span><strong>{module.additionalReading.text}</strong></div> : null}
       </div>
+      <ClaimLedgerNote stated={module.confidence} support={module.support} evidenceById={context?.evidenceById} />
     </section>
   );
 }
 
-export function TeachingSignalsModuleView({ module }: { module: TeachingSignalsModule }) {
+export function TeachingSignalsModuleView({ module, context }: { module: TeachingSignalsModule; context?: FilmModuleRenderContext }) {
   return (
     <section id={module.id} className="sectionShell sectionRule filmModule filmTeachingSignals">
       <ModuleHeader eyebrow={module.eyebrow} heading={module.heading} />
@@ -299,6 +310,7 @@ export function TeachingSignalsModuleView({ module }: { module: TeachingSignalsM
             <span className="filmSignalIndex">{String(index + 1).padStart(2, "0")}</span>
             <div>
               <span className="microLabel">{teachingSignalLabels[signal.type]}</span>
+              <ClaimLedgerNote stated={signal.confidence} support={signal.support} evidenceById={context?.evidenceById} />
               <h3>{signal.subject}</h3>
               <p>{signal.interpretation}</p>
               {signal.counterevidence ? (
@@ -339,6 +351,7 @@ export function CraftModuleView({ module, context }: { module: CraftModule; cont
           <article key={observation.id}>
             <div className="filmObservationMeta">
               <span>{craftMechanismLabels[observation.mechanism]}</span>
+              <ClaimLedgerNote stated={observation.confidence} support={observation.support} evidenceById={context?.evidenceById} />
             </div>
             <p>{observation.observation}</p>
             <strong>{observation.interpretiveEffect}</strong>
@@ -369,6 +382,7 @@ export function CraftModuleView({ module, context }: { module: CraftModule; cont
             <article key={assessment.id}>
               <span className="microLabel">{pressureKindLabels[assessment.kind]} давление{assessment.level ? ` / ${pressureStrengthLabels[assessment.level]}` : ""}</span>
               <p>{assessment.rationale}</p>
+              <ClaimLedgerNote stated={assessment.confidence} support={assessment.support} evidenceById={context?.evidenceById} />
             </article>
           ))}
         </div>
@@ -401,7 +415,7 @@ export function AutopsyModuleView({ module }: { module: AutopsyModule }) {
   );
 }
 
-export function DecisionModuleView({ module }: { module: DecisionModule }) {
+export function DecisionModuleView({ module, context }: { module: DecisionModule; context?: FilmModuleRenderContext }) {
   const knownFacts = module.facts.filter(
     (fact) => fact.knowledgeState === "KNOWN_TO_CHARACTER" || fact.knowledgeState === "REASONABLY_INFERABLE",
   );
@@ -445,6 +459,7 @@ export function DecisionModuleView({ module }: { module: DecisionModule }) {
       {module.editorialJudgment ? (
         <article className="filmDecisionJudgment">
           <span className="microLabel">Позиция редакции</span>
+          <ClaimLedgerNote stated={module.editorialJudgment.confidence} support={module.editorialJudgment.support} evidenceById={context?.evidenceById} />
           <p>{module.editorialJudgment.claim}</p>
           {module.editorialJudgment.qualification ? <p className="filmCounterevidence">{module.editorialJudgment.qualification}</p> : null}
         </article>
@@ -453,7 +468,7 @@ export function DecisionModuleView({ module }: { module: DecisionModule }) {
   );
 }
 
-export function MoralAnalysisModuleView({ module }: { module: MoralAnalysisModule }) {
+export function MoralAnalysisModuleView({ module, context }: { module: MoralAnalysisModule; context?: FilmModuleRenderContext }) {
   const wrongdoingCount = module.events.filter((event) => event.valence === "WRONGDOING").length;
 
   return (
@@ -472,6 +487,7 @@ export function MoralAnalysisModuleView({ module }: { module: MoralAnalysisModul
               <span>{String(index + 1).padStart(2, "0")}</span>
               <span>{event.category}</span>
               <span>{moralValenceLabels[event.valence]}</span>
+              <ClaimLedgerNote stated={event.confidence} support={event.support} evidenceById={context?.evidenceById} />
             </div>
             <h3>{event.act}</h3>
             <dl className="filmMoralEventGrid">

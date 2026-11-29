@@ -447,7 +447,7 @@ export function ArticleView({
           {decisions.filter(module => section.moduleIds?.includes(module.id)).map(module => (
             <details className="articleAnalysis articleVerdictContext" key={module.id}>
               <summary>Карта решения: варианты, знание, давление</summary>
-              <DecisionModuleView module={module} />
+              <DecisionModuleView module={module} context={{ evidenceById }} />
             </details>
           ))}
           <div className="articleBody">

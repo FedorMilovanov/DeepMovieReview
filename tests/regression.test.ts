@@ -7508,15 +7508,24 @@ test("continuing past the spoiler break opens one level at a time", () => {
   assert.equal(nextSpoilerLevel("FULL"), "FULL", "a full reader has nothing left to open");
 });
 
-test("the reader-facing layer carries no confidence score", () => {
+test("the reader-facing layer prints the ledger, not a confidence grade", () => {
   // 40 of 44 stored assessments are HIGH and the audit found them overstated.
-  // Transparency is the basis of each claim, not a grade printed next to it.
+  // Ruling 7256944353 keeps that visible beside the claim and bans the grade:
+  // a badge teaches the reader to scan by colour instead of by meaning.
   const source = readFileSync("src/components/film-modules/module-components.tsx", "utf8");
   assert.ok(!source.includes("confidenceLabels"), "module views must not print a confidence label");
-  assert.ok(!/Достоверность\s*\//.test(source), "no «Достоверность / высокая» badge in the reader layer");
+  assert.ok(!/Достоверность\s*[\/·]/.test(source), "no «Достоверность / высокая» badge in the reader layer");
+  assert.ok(source.includes("ClaimLedgerNote"), "the ledger fact must stand where the grade used to");
 
   const synthesis = readFileSync("src/components/film-modules/final-synthesis-view.tsx", "utf8");
   assert.ok(!synthesis.includes("confidenceLabels"), "the synthesis header must not grade its own certainty");
+
+  // The note itself may report whether records were read and how many were
+  // not. It may not bring a second grade back under a new name.
+  const note = readFileSync("src/components/claim-ledger-note.tsx", "utf8")
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/^\s*\/\/.*$/gm, "");
+  assert.ok(!/проверки дают|низкая|средняя|высокая/i.test(note), "the note must not print a derived grade");
 });
 
 test("the published verdict does not tell the reader what to do", () => {
