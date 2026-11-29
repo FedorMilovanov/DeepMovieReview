@@ -132,7 +132,38 @@ never established. All seven state the reason in `note`. Whether an
 approximate anchor should also cost a step of `information` is an open
 question; today it costs nothing.
 
-## 6. What is not decided here
+## 6. Where the guard lives today, and where it stops
+
+`src/lib/film-package-integrity.ts` is the publish gate, and it is stricter
+than one might assume. It already refuses a package whose evidence cites an
+unknown source id, whose record names a scene the registry does not contain,
+whose real-film record has no canonical `sceneId`, and whose published
+permission assessment or autopsy carries no confidence at all.
+
+What it never does is look at the review basis. The words `basis`, `material`,
+`outcome` and `unrecorded` do not appear in that file. So the gate asks whether
+a confidence **exists**; nothing asks whether it is **earned**. That is the
+whole of the gap this document describes, stated as a boundary:
+
+| Already gated | Not gated by anything |
+| --- | --- |
+| a record cites a known source | the check behind the record is coherent |
+| a record names a real scene | the stated grade matches what the records carry |
+| a published autopsy has *a* confidence | that confidence is the right one |
+
+Nothing here is duplicated into the audit. Scene and source coherence are
+measured and found clean — 53 records, 21 scenes, no record outside its
+scene — but they are not re-checked, because a second gate saying the same
+thing is a second gate to keep in sync.
+
+`npm run audit:evidence --strict` refuses a defect, not a disagreement: a
+supported statement resting on an unexamined record, an id the register lacks,
+or a basis that contradicts itself. The 42 overstated claims are deliberately
+not in that list — until the question in §4 is answered, failing on them would
+only mean «the question is still open», which no exit code should say. Today
+the only thing it reports is `truman-ev-boat`.
+
+## 7. What is not decided here
 
 - No value in `src/data/films/**` is rewritten.
 - `reviewer` and `date` are still not recorded for new checks; every one of the

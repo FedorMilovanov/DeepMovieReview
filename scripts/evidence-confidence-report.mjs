@@ -14,9 +14,8 @@
  *   node scripts/evidence-confidence-report.mjs            per-film summary
  *   node scripts/evidence-confidence-report.mjs --claims   every claim, one per line
  *   node scripts/evidence-confidence-report.mjs --json     machine-readable
- *   node scripts/evidence-confidence-report.mjs --strict   exit 1 if a published
- *                                                          film has a claim that
- *                                                          cannot be graded
+ *   node scripts/evidence-confidence-report.mjs --strict   exit 1 on a defect, not
+ *                                                          on the open question
  */
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -128,18 +127,33 @@ if (asJson) {
   }
 }
 
-// A published film whose claims cannot be graded is the one failure worth an
-// exit code: it means the page states a certainty the ledger cannot back. Even
-// that stays opt-in, because the editorial answer to the gap is not this
-// script's to impose.
-const unpublishable = audits.filter(
+// What `--strict` refuses is a defect, not a disagreement.
+//
+// The 42 overstated claims are the open editorial question: until it is
+// answered, failing on them would only mean «the question is still open»,
+// which no exit code should say. A supported statement resting on a record
+// nobody examined, an id the register does not contain, or a basis that
+// contradicts itself are different — each is wrong under every answer, and
+// each is fixable by the person who owns the data.
+const defective = audits.filter(
   (audit) =>
     audit.status === "published" &&
-    (audit.counts.ungradable > 0 || audit.register.dangling.length > 0 || audit.basisFindings.length > 0),
+    (audit.counts.ungradable > 0 ||
+      audit.ungraded.some((row) => !row.derived) ||
+      audit.register.dangling.length > 0 ||
+      audit.basisFindings.length > 0),
 );
-if (strict && unpublishable.length > 0) {
-  console.error(
-    `a published film states more than its register supports: ${unpublishable.map((audit) => audit.slug).join(", ")}`,
-  );
+if (strict && defective.length > 0) {
+  for (const audit of defective) {
+    const reasons = [
+      audit.counts.ungradable > 0 ? `${audit.counts.ungradable} claims cite an unexamined record` : "",
+      audit.ungraded.some((row) => !row.derived)
+        ? `${audit.ungraded.filter((row) => !row.derived).length} ungraded statements cite an unexamined record`
+        : "",
+      audit.register.dangling.length > 0 ? `${audit.register.dangling.length} ids absent from the register` : "",
+      audit.basisFindings.length > 0 ? `${audit.basisFindings.length} incoherent bases` : "",
+    ].filter(Boolean);
+    console.error(`${audit.slug}: ${reasons.join("; ")}`);
+  }
   process.exitCode = 1;
 }
