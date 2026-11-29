@@ -178,19 +178,33 @@ export function SiteHeader() {
           onPlay={() => setEmblemPlaying(true)}
           onPause={() => setEmblemPlaying(false)}
           onError={event => { if (event.currentTarget.getAttribute("src")) restoreEmblemPoster(event.currentTarget); }} />
-          {/* Idle face: the original porthole ring outside, a neat letter C of
-              CAUSTICS inside with a concentric caustic echo arc and a focal
-              point — the owner's lockup (outer circle as before, inner C with
-              the caustic circles). A lens glint circles the outer ring (the
-              approved 14s etalon); the echo shimmers softly. Crisp at 34px (the
-              echo drops on the smallest shell); the hover film cross-fades in. */}
+          {/* Idle face: the owner chose the first variant — the caustic vortex —
+              drawn richer: two counter-rotating fields of refracted-light strands
+              (three outer arcs + two faint whispers; three inner arcs + a core
+              arc) converging on a glowing focal star inside the porthole ring.
+              A lens glint circles the outer ring (the approved 14s etalon); the
+              inner field shimmers softly and drops on the smallest shell so the
+              mark stays crisp at 30px. The hover film cross-fades in over it. */}
           <svg className="brandEmblem" viewBox="0 0 48 48" fill="none" aria-hidden="true"
             data-animated={emblemAllowed || undefined} data-hidden={emblemPlaying || undefined}>
             <circle cx="24" cy="24" r="21.5" stroke="currentColor" strokeWidth="1.5" opacity="0.85" />
             <circle className="brandEmblemGlint" cx="24" cy="24" r="21.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="7 128" />
-            <path d="M31.7 17.6 A10 10 0 1 0 31.7 30.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" opacity="0.9" />
-            <path className="brandEmblemEcho" d="M28.6 19.4 A6.5 6.5 0 1 0 28.6 28.6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.5" />
-            <circle cx="24" cy="24" r="1.7" fill="currentColor" />
+            <g className="brandEmblemVortexA">
+              <path d="M22.6 7.6 A16.5 16.5 0 0 1 39.9 28.3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" opacity="0.95" />
+              <path d="M22.6 7.6 A16.5 16.5 0 0 1 39.9 28.3" transform="rotate(120 24 24)" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" opacity="0.55" />
+              <path d="M22.6 7.6 A16.5 16.5 0 0 1 39.9 28.3" transform="rotate(240 24 24)" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.75" />
+              <path d="M36.7 28.6 A13.5 13.5 0 0 1 28.6 36.7" transform="rotate(150 24 24)" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.35" />
+              <path d="M36.7 28.6 A13.5 13.5 0 0 1 28.6 36.7" transform="rotate(270 24 24)" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.3" />
+            </g>
+            <g className="brandEmblemVortexB brandEmblemEcho">
+              <path d="M16 17.2 A10.5 10.5 0 0 1 33.9 20.4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" opacity="0.8" />
+              <path d="M16 17.2 A10.5 10.5 0 0 1 33.9 20.4" transform="rotate(120 24 24)" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.5" />
+              <path d="M16 17.2 A10.5 10.5 0 0 1 33.9 20.4" transform="rotate(240 24 24)" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" opacity="0.65" />
+              <path d="M22.8 30.9 A7 7 0 0 1 17.4 21.6" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" opacity="0.55" />
+            </g>
+            <circle cx="24" cy="24" r="4.8" fill="currentColor" opacity="0.16" />
+            <path d="M24 17.9v2.3M24 27.8v2.3M17.9 24h2.3M27.8 24h2.3" stroke="currentColor" strokeWidth="0.9" strokeLinecap="round" opacity="0.7" />
+            <circle cx="24" cy="24" r="2.1" fill="currentColor" />
           </svg></span>
         <span className="brandText"><strong lang="en">CAUSTICS</strong>{" "}<small lang="en">Beyond the frame</small></span>
       </Link>

@@ -3,18 +3,21 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useExperienceQuality } from "@/components/experience/experience-quality-provider";
+import { CoverReel } from "@/components/home/cover-reel";
 import { useHydrated } from "@/lib/use-hydrated";
 import type { ObservatoryArtwork } from "@/data/observatory-artwork";
+import type { CoverReelEntry } from "@/data/cover-reel";
 
-export function ObservatoryHero({artwork}:{artwork:ObservatoryArtwork}) {
+export function ObservatoryHero({artwork,films}:{artwork:ObservatoryArtwork;films:CoverReelEntry[]}) {
   const hydrated=useHydrated();
   const {reducedMotion,experienceMode,documentVisible,forcedColors}=useExperienceQuality();
   const [paused,setPaused]=useState(false);
   const [visible,setVisible]=useState(true);
   const root=useRef<HTMLElement>(null);
-  // Motion is programmatic light over a still plate — no decoded video, so the
-  // whale never swims and there is no loop seam. These CSS layers do not need
-  // the GPU tier used by the 3D scenes.
+  // Motion is programmatic light over a still cover plate — the plate itself
+  // never drifts and there is no loop seam. These CSS layers do not need the
+  // GPU tier used by the 3D scenes. The cover reel below plays the owner's
+  // loops only while motion is allowed and a card is actually on screen.
   const canMove=hydrated&&!reducedMotion&&experienceMode!=="lite"&&!forcedColors;
   const motion=canMove&&!paused;
   useEffect(()=>{
@@ -80,10 +83,11 @@ export function ObservatoryHero({artwork}:{artwork:ObservatoryArtwork}) {
         </div>
       </div>
     </div>
+    {films.length?<CoverReel films={films} motion={motion&&documentVisible}/>:null}
     <div className="observatoryFeature">
       <div className="observatoryFeatureTitle"><div><small>CAUSTICS · ЖУРНАЛ</small><p>История. Человек. Смысл.</p></div></div>
-      {canMove?<button type="button" className="observatoryPause" aria-label={paused?"Оживить фон":"Остановить фон"} onClick={()=>setPaused(v=>!v)}>
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">{paused?<path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/>:<><path d="M9 5v14M15 5v14"/></>}</svg><span>{paused?"Оживить фон":"Остановить фон"}</span>
+      {canMove?<button type="button" className="observatoryPause" aria-label={paused?"Оживить движение":"Остановить движение"} onClick={()=>setPaused(v=>!v)}>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">{paused?<path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/>:<><path d="M9 5v14M15 5v14"/></>}</svg><span>{paused?"Оживить движение":"Остановить движение"}</span>
       </button>:null}
     </div>
   </section>;
