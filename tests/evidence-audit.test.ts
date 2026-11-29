@@ -51,6 +51,10 @@ test("the audit reports the distance between a stated and a supported grade", ()
             { confidence: "HIGH", support: { evidenceIds: ["ghost"] } },
             // Stated HIGH over two records: the subtitle track is the weakest.
             { confidence: "HIGH", support: { evidenceIds: ["signed", "subtitle"] } },
+            // Cites evidence, states nothing: counted apart, never graded.
+            { support: { evidenceIds: ["subtitle"] } },
+            // Neither evidence nor confidence: not a supported statement at all.
+            { prose: "а это просто текст" },
           ],
         },
       ],
@@ -74,6 +78,13 @@ test("the audit reports the distance between a stated and a supported grade", ()
   assert.equal(audit.claims[0].moduleKind, "craft");
 
   // Register-side facts the claim loop cannot see.
+  assert.deepEqual(
+    audit.ungraded.map((row) => `${row.path}:${row.derived}`),
+    ["modules[0].observations[7]:MEDIUM"],
+    "a statement with support and no confidence is reported, with the grade nobody asked for",
+  );
+  assert.equal(audit.claims.length, 7, "an ungraded statement is not a claim");
+
   assert.equal(audit.register.total, 5);
   assert.equal(audit.register.withBasis, 4);
   assert.deepEqual(audit.register.uncited, ["nobody-cites-me"]);
@@ -143,6 +154,21 @@ test("the published film's stated confidence is measured against its own registe
   assert.equal(audit.register.withBasis, audit.register.total);
   assert.deepEqual(audit.register.dangling, [], "a claim may not cite a record the register lacks");
 
+  // The graded claims are the smaller half. Article paragraphs, story beats,
+  // decision facts and scene readings cite records and state no confidence at
+  // all, and the same rule must be able to speak about every one of them: on a
+  // published film there is no supported statement resting on a record nobody
+  // examined.
+  assert.ok(
+    audit.ungraded.length > audit.claims.length,
+    `most supported statements state no confidence — ${audit.ungraded.length} against ${audit.claims.length}`,
+  );
+  assert.equal(
+    audit.ungraded.filter((row) => !row.derived).length,
+    0,
+    "a published statement may not lean on an unexamined record, graded or not",
+  );
+
   // Records the analysis carries but never leans on. Listed, not forbidden: an
   // unused record is a loose end, not an error — so this too is a ratchet.
   // Three on this branch; one of them, `truman-ev-tools-subtitles`, is already
@@ -171,6 +197,11 @@ test("a film may not be published while the records behind its claims are unexam
       0,
       `${slug} is published, so every claim must cite a record a reviewer examined`,
     );
+    assert.equal(
+      audit.ungraded.filter((row) => !row.derived).length,
+      0,
+      `${slug} is published, so the rule must reach its ungraded statements too`,
+    );
   }
 });
 
@@ -178,6 +209,7 @@ test("the report line a human reads is produced by the audited numbers", () => {
   const line = formatEvidenceAudit(auditFilmEvidence(requireFilmPackageBySlug("the-truman-show")));
 
   assert.match(line, /^the-truman-show \(published\): 44 claims —/);
+  assert.match(line, /supported statements state no confidence/);
   assert.match(line, /register 53\/53 examined/);
   assert.match(line, /0 dangling$/);
 });

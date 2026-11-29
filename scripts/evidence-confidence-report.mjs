@@ -83,6 +83,30 @@ if (asJson) {
           .join(", ")}`,
       );
     }
+    if (audit.ungraded.length > 0) {
+      const wouldBe = audit.ungraded.reduce((tally, row) => {
+        const key = row.derived ?? "не выводится";
+        tally[key] = (tally[key] ?? 0) + 1;
+        return tally;
+      }, {});
+      const byRegion = audit.ungraded.reduce((tally, row) => {
+        const region = row.path.startsWith("article") ? "article" : row.path.startsWith("scenes") ? "scenes" : row.moduleKind;
+        tally[region] = (tally[region] ?? 0) + 1;
+        return tally;
+      }, {});
+      console.log(
+        `  no stated confidence: ${Object.entries(byRegion)
+          .sort((left, right) => right[1] - left[1])
+          .slice(0, 6)
+          .map(([region, count]) => `${count}× ${region}`)
+          .join(", ")}`,
+      );
+      console.log(
+        `  the same rule would read them: ${Object.entries(wouldBe)
+          .map(([grade, count]) => `${count} ${grade}`)
+          .join(", ")}`,
+      );
+    }
     if (audit.register.uncited.length > 0) {
       console.log(`  cited by nobody: ${audit.register.uncited.join(", ")}`);
     }
@@ -93,7 +117,7 @@ if (asJson) {
       console.log(`  ${finding.recordId}: ${finding.code} — ${finding.detail}`);
     }
     if (withClaims) {
-      for (const claim of audit.claims) {
+      for (const claim of [...audit.claims, ...audit.ungraded.map((row) => ({ ...row, verdict: "no grade", stored: "—" }))]) {
         const grade = claim.derived ? `${claim.stored} → ${claim.derived}` : `${claim.stored} → (не выводится)`;
         console.log(
           `    ${claim.verdict.padEnd(11)} ${grade.padEnd(26)} ${String(claim.records)} rec ${(claim.source ?? "-").padEnd(8)} ${claim.path}`,

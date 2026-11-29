@@ -61,6 +61,20 @@ kind that carries a claim, so this is not one author's habit.
 Three records in each real film are cited by nobody — a loose end, not an
 error, and listed rather than forbidden.
 
+### The graded claims are the smaller half
+
+A claim is an object that states a confidence. The published film contains 44
+of them and **104 further statements that cite evidence and state no
+confidence at all**: 61 in the article, 12 relationship events, 11 decision
+facts and goods, 8 story beats, 6 scene readings, 1 additional reading. Read
+by the same rule they would come out 59 `LOW` and 45 `MEDIUM`.
+
+They are not defects — nobody decided these surfaces should be graded. But a
+report that counted only the graded claims would be describing a third of the
+building, and the prose the reader actually reads is the part left out. The
+audit therefore counts them, and the guard that matters applies to all 148: on
+a published film no supported statement may rest on a record nobody examined.
+
 ## 4. The open question
 
 The gap can be closed in one of two ways, and the choice is editorial:

@@ -49,11 +49,31 @@ export type EvidenceRegisterAudit = {
   dangling: string[];
 };
 
+/**
+ * A statement that cites evidence and states no confidence at all.
+ *
+ * Article paragraphs, story beats, decision facts, scene readings: all of them
+ * lean on named records, and none of them carries a grade. They are not
+ * defects — nobody decided they should be graded — but they are the larger
+ * half of the registry's evidential surface, and a report that counted only
+ * the graded claims would describe a third of the building.
+ */
+export type UngradedSupportRow = {
+  path: string;
+  moduleKind: string;
+  records: number;
+  /** What the same rule would say, if anybody asked it. */
+  derived: Confidence | null;
+  source: EvidenceSourceClass | null;
+};
+
 export type FilmEvidenceAudit = {
   slug: string;
   status: FilmPackage["film"]["status"];
   claims: ClaimConfidenceRow[];
   counts: Record<ClaimConfidenceVerdict, number>;
+  /** Supported statements carrying no stated confidence. */
+  ungraded: UngradedSupportRow[];
   register: EvidenceRegisterAudit;
 };
 
@@ -85,6 +105,7 @@ export function auditFilmEvidence(pkg: FilmPackage): FilmEvidenceAudit {
   const records: EvidenceRecord[] = pkg.evidence ?? [];
   const byId = new Map(records.map((record) => [record.id, record]));
   const claims: ClaimConfidenceRow[] = [];
+  const ungraded: UngradedSupportRow[] = [];
   const cited = new Set<string>();
   const dangling = new Set<string>();
   const visited = new Set<object>();
@@ -120,6 +141,18 @@ export function auditFilmEvidence(pkg: FilmPackage): FilmEvidenceAudit {
         source: reliability?.source ?? null,
         counterevidence: reliability?.counterevidence ?? claim.support?.counterevidenceIds?.length ?? 0,
       });
+    } else if (claim.support?.evidenceIds.length) {
+      // Cites evidence, states no confidence. Counted, never graded here: what
+      // a paragraph of prose should claim about its own certainty is an
+      // editorial decision, and this module does not get to make it quietly.
+      const reliability = claimReliability(claim.support, byId);
+      ungraded.push({
+        path,
+        moduleKind: kind,
+        records: claim.support.evidenceIds.length,
+        derived: reliability?.confidence ?? null,
+        source: reliability?.source ?? null,
+      });
     }
 
     for (const [key, value] of Object.entries(node)) walk(value, path ? `${path}.${key}` : key, kind);
@@ -142,6 +175,7 @@ export function auditFilmEvidence(pkg: FilmPackage): FilmEvidenceAudit {
     status: pkg.film.status,
     claims,
     counts,
+    ungraded,
     register: {
       total: records.length,
       withBasis: records.filter((record) => record.basis).length,
@@ -291,6 +325,7 @@ export function formatEvidenceAudit(audit: FilmEvidenceAudit): string {
     `${counts.understated} understated,`,
     `${counts.agrees} agree,`,
     `${counts.ungradable} ungradable;`,
+    `${audit.ungraded.length} supported statements state no confidence;`,
     `register ${register.withBasis}/${register.total} examined,`,
     `${register.uncited.length} uncited,`,
     `${register.dangling.length} dangling`,
