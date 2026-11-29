@@ -18,6 +18,13 @@ export function SiteFooter() {
           Исследование кино через библейскую картину мира: история, люди, смысл,
           моральная аргументация и синтез.
         </p>
+        {/* Why the journal is called that, in the one place where the answer
+            belongs. The phrase is etymology here, not a second name: it never
+            appears in the tab, the share card or the wordmark. */}
+        <p className="footerEtymology">
+          Имя — каустика: свет, который вода рисует на дне. По-русски тот же образ
+          зовётся «глубокие воды».
+        </p>
       </div>
       <nav className="footerNav" aria-label="Карта сайта">
         <Link href="/films">Фильмы</Link>

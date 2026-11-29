@@ -77,13 +77,18 @@
 
 /* The wordmark is vector, not type: eight letters did not justify a fourth
    font family in the shell (TY05) or a 41 KB request behind them. The outlined
-   SVG keeps the Didone exactly where it was drawn. */
+   SVG keeps the Didone exactly where it was drawn.
+
+   The box is sized so the WORD — not the box — carries the name: the letters
+   occupy 662.6 of the lockup's 761.1 units, so 164 px of box is 143 px of
+   Caustics. The previous 123 px box gave 107 px of word, which read smaller
+   than the eleven-letter name it replaced. */
 .brandLockup {
   display: block;
-  height: 26px;
+  height: 35px;
+  width: 164px;
   /* Aspect ratio of the outlined lockup; contain keeps the hairline serifs
      from being cropped if the ratio ever drifts. */
-  width: 123px;
   background: url("/brand/lockup.svg") left center / contain no-repeat;
 }
 

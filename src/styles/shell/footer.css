@@ -21,6 +21,14 @@
   font-weight: 600;
 }
 
+/* Etymology, not a slogan: it answers "why the name" once, in the smallest
+   voice on the page, and never repeats in the tab, the card or the wordmark. */
+.footerEtymology {
+  max-width: 40ch;
+  font-size: 0.66rem;
+  line-height: 1.55;
+}
+
 .footerNav {
   display: grid;
   gap: 0.4rem;
