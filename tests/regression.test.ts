@@ -66,7 +66,7 @@ import {
 import { validateVisualAssetManifest } from "../src/lib/visual-assets";
 import { downgradeTier, lowerOfTier, selectInitialTier } from "../src/lib/experience-quality";
 import { continueIntervalBenchmark, intervalP95, validInterval } from "../src/lib/interval-benchmark";
-import { canRevealSpoiler, filterBySpoilerLevel, parseSpoilerLevel, withSpoilerQuery } from "../src/lib/spoilers";
+import { canRevealSpoiler, filterBySpoilerLevel, nextSpoilerLevel, parseSpoilerLevel, withSpoilerQuery } from "../src/lib/spoilers";
 import { filterFilmIndex, filmIndexStatusLabel } from "../src/lib/film-index";
 import { pluralRu } from "../src/lib/plural-ru";
 import { COMPARISON_DIMENSIONS, type ArticleBlock, type EvidenceRecord, type FilmPackage, type CharactersModule } from "../src/lib/film-package";
@@ -7496,4 +7496,34 @@ test("atomic FilmPackage promotion delegates verifiedAt validity to the canonica
     ),
   );
   assert.equal(source.ingest?.edition.state, "MASTER_IDENTIFIED");
+});
+
+test("continuing past the spoiler break opens one level at a time", () => {
+  // A reader who clicks "continue" at NONE asked to keep reading, not to jump to
+  // the ending. One step per click keeps MAJOR from revealing the finale.
+  assert.equal(nextSpoilerLevel("NONE"), "MINOR");
+  assert.equal(nextSpoilerLevel("MINOR"), "MAJOR");
+  assert.equal(nextSpoilerLevel("MAJOR"), "ENDING");
+  assert.equal(nextSpoilerLevel("ENDING"), "FULL");
+  assert.equal(nextSpoilerLevel("FULL"), "FULL", "a full reader has nothing left to open");
+});
+
+test("the reader-facing layer carries no confidence score", () => {
+  // 40 of 44 stored assessments are HIGH and the audit found them overstated.
+  // Transparency is the basis of each claim, not a grade printed next to it.
+  const source = readFileSync("src/components/film-modules/module-components.tsx", "utf8");
+  assert.ok(!source.includes("confidenceLabels"), "module views must not print a confidence label");
+  assert.ok(!/Достоверность\s*\//.test(source), "no «Достоверность / высокая» badge in the reader layer");
+
+  const synthesis = readFileSync("src/components/film-modules/final-synthesis-view.tsx", "utf8");
+  assert.ok(!synthesis.includes("confidenceLabels"), "the synthesis header must not grade its own certainty");
+});
+
+test("the published verdict does not tell the reader what to do", () => {
+  // "Обязательный просмотр" is the recommendation-service tone the brief bans.
+  const canonical = readFileSync("src/data/films/the-truman-show-canonical.ts", "utf8");
+  const legacy = readFileSync("src/data/films/the-truman-show.ts", "utf8");
+  for (const [name, source] of [["canonical", canonical], ["legacy", legacy]] as const) {
+    assert.ok(!/Обязательный просмотр/i.test(source), `${name}: the verdict must leave the decision to the reader`);
+  }
 });

@@ -19,7 +19,8 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { illustrationView } from "@/data/film-illustrations";
 import type { ArticleMeasurementView, ArticleProjection } from "@/lib/film-article";
 import { articleReadingMinutes } from "@/lib/film-article";
-import { withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
+import { pluralRu } from "@/lib/plural-ru";
+import { nextSpoilerLevel, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
 import { evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels } from "@/lib/presentation-labels";
 
 type ArticleViewProps = {
@@ -407,15 +408,9 @@ export function ArticleView({
 
       <ReadingOutline sections={readingSections} />
 
-      {hiddenSections > 0 ? (
-        <p className="sectionShell spoilerOmissionNotice" aria-live="polite">
-          Скрыто разделов: {hiddenSections}
-          {nextHiddenLevel ? ` — следующий требует уровня «${levelLabels[nextHiddenLevel]}»` : ""}.
-          Текст обрывается на том месте, где начинаются спойлеры, а не в случайной точке.
-        </p>
-      ) : null}
-
-      {visibleSections.map((section) => (
+      {visibleSections.map((section, index) => {
+        const isBreak = index === visibleSections.length - 1 && hiddenSections > 0;
+        return (
         <section
           key={section.id}
           id={section.id}
@@ -471,8 +466,23 @@ export function ArticleView({
               />
             ))}
           </div>
+          {isBreak ? (
+            <div className="articleBreak" id="article-break" aria-live="polite">
+              <p className="articleBreakNote">
+                Здесь текст обрывается на том месте, где начинаются спойлеры, а не в случайной
+                точке{hiddenSections > 1 ? `: далее ${hiddenSections} ${pluralRu(hiddenSections, "раздел", "раздела", "разделов")}` : ""}.
+              </p>
+              <a
+                className="articleBreakContinue"
+                href={withSpoilerQuery(`/films/${filmSlug}/article`, nextSpoilerLevel(spoilerLevel))}
+              >
+                Читать дальше: {levelLabels[nextSpoilerLevel(spoilerLevel)]}
+              </a>
+            </div>
+          ) : null}
         </section>
-      ))}
+        );
+      })}
 
       {complete && synthesis ? (
         <section id="article-verdict" className="sectionShell sectionRule articleSection articleVerdict" aria-labelledby="article-verdict-title">

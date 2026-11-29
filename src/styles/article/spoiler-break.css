@@ -1,0 +1,31 @@
+/* Where the article stops and the reader decides whether to continue.
+   Split out of reading.css, which carries the type rhythm of the body. */
+/* The spoiler break sits where the text actually stops, not above the article.
+   The note explains why; the link continues reading one level at a time, so a
+   reader at NONE never jumps straight past MAJOR into the ending. */
+.articleBreak {
+  margin: var(--space-6) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--stroke-default);
+}
+
+.articleBreakNote {
+  margin: 0 0 var(--space-3);
+  color: var(--ink-3);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.articleBreakContinue {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--ink-1);
+  border-radius: 999px;
+  color: var(--ink-1);
+  font-size: var(--type-meta);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+
+.articleBreakContinue:hover { background: var(--ink-1); color: var(--surface-1); }
+.articleBreakContinue:focus-visible { outline: 2px solid var(--focus-color); outline-offset: var(--focus-offset); }
