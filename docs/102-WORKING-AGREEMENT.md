@@ -98,6 +98,13 @@ cp /tmp/cover-hero.bak src/components/cover-hero.tsx
 | Сцена как объект | Scene Study | `arena/dcd061ab` |
 | Главная-обсерватория | `observatory-*` | `arena/a74e6946` |
 
+Считать расхождение — одной командой, а не по отчётам:
+
+```sh
+node scripts/agents/branch-sync.mjs            # голова, конфликты, старое имя, документы
+node scripts/agents/branch-sync.mjs --fetch    # то же после git fetch --prune
+```
+
 Правило простое: **тронул чужую зону — напиши один абзац в #152 с SHA и причиной.**
 Не «разреши», а «предупреди»: параллельная работа — норма, невидимая — нет.
 
