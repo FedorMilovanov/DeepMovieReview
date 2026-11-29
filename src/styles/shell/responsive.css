@@ -1,6 +1,10 @@
 @media (max-width: 900px) {
+  /* The wordmark stays on phones: the seal alone does not say the name, and
+     the lockup plus the menu button still fit inside a 360 px gutter. Only the
+     type size steps down, so the tracking survives. */
   .brandLockup {
-    display: none;
+    height: 21px;
+    width: 100px;
   }
 
   .siteFooter {
