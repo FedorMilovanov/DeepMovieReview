@@ -1,0 +1,109 @@
+/**
+ * Stated confidence against supported confidence, film by film.
+ *
+ * The regression suite holds the rule; this script shows the consequence. Every
+ * claim in the registry states a confidence by hand, and every claim cites
+ * records whose review basis now says what those records actually settle. This
+ * prints the distance between the two so the decision about what to do with it
+ * — rewrite the stored values, or publish the derived one beside them — is made
+ * over the rows, not over a summary somebody typed into an issue.
+ *
+ * Nothing is written. The script reads the registry and prints.
+ *
+ * Usage:
+ *   node scripts/evidence-confidence-report.mjs            per-film summary
+ *   node scripts/evidence-confidence-report.mjs --claims   every claim, one per line
+ *   node scripts/evidence-confidence-report.mjs --json     machine-readable
+ *   node scripts/evidence-confidence-report.mjs --strict   exit 1 if a published
+ *                                                          film has a claim that
+ *                                                          cannot be graded
+ */
+import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
+import { resolve } from "node:path";
+
+const require = createRequire(import.meta.url);
+const tsc = resolve("node_modules", "@typescript", "native", "bin", "tsc");
+const args = new Set(process.argv.slice(2));
+const asJson = args.has("--json");
+const withClaims = args.has("--claims");
+const strict = args.has("--strict");
+
+const compiled = spawnSync(process.execPath, [tsc, "-p", "tsconfig.audit.json"], { stdio: "inherit" });
+if (compiled.status !== 0) {
+  console.error("audit compile failed");
+  process.exit(2);
+}
+
+// The compiled registry still imports through the `@/` alias, which plain Node
+// does not know. Teaching the resolver is eight lines; rewriting every data
+// file to relative imports to satisfy one report would not be worth it.
+const Module = require("node:module");
+const sourceRoot = resolve(".audit-build", "src");
+const resolveFilename = Module._resolveFilename;
+Module._resolveFilename = function resolveWithAlias(request, parent, isMain, options) {
+  if (typeof request === "string" && request.startsWith("@/")) {
+    return resolveFilename.call(this, resolve(sourceRoot, request.slice(2)), parent, isMain, options);
+  }
+  return resolveFilename.call(this, request, parent, isMain, options);
+};
+
+const { filmPackages } = await import("../.audit-build/src/data/film-registry.js");
+const { auditFilmEvidence, formatEvidenceAudit } = await import("../.audit-build/src/lib/evidence-audit.js");
+
+const audits = filmPackages.map((filmPackage) => auditFilmEvidence(filmPackage));
+
+/** Claims whose stored grade is stronger than the records behind it. */
+const movesOf = (audit) => {
+  const moves = {};
+  for (const claim of audit.claims) {
+    if (claim.verdict !== "overstated") continue;
+    const key = `${claim.stored}->${claim.derived}`;
+    moves[key] = (moves[key] ?? 0) + 1;
+  }
+  return moves;
+};
+
+if (asJson) {
+  console.log(JSON.stringify({ audits: audits.map((audit) => ({ ...audit, moves: movesOf(audit) })) }, null, 2));
+} else {
+  for (const audit of audits) {
+    console.log(formatEvidenceAudit(audit));
+    const moves = movesOf(audit);
+    if (Object.keys(moves).length > 0) {
+      console.log(
+        `  overstated: ${Object.entries(moves)
+          .sort((left, right) => right[1] - left[1])
+          .map(([move, count]) => `${count}× ${move}`)
+          .join(", ")}`,
+      );
+    }
+    if (audit.register.uncited.length > 0) {
+      console.log(`  cited by nobody: ${audit.register.uncited.join(", ")}`);
+    }
+    if (audit.register.dangling.length > 0) {
+      console.log(`  cited but absent from the register: ${audit.register.dangling.join(", ")}`);
+    }
+    if (withClaims) {
+      for (const claim of audit.claims) {
+        const grade = claim.derived ? `${claim.stored} → ${claim.derived}` : `${claim.stored} → (не выводится)`;
+        console.log(
+          `    ${claim.verdict.padEnd(11)} ${grade.padEnd(26)} ${String(claim.records)} rec ${(claim.source ?? "-").padEnd(8)} ${claim.path}`,
+        );
+      }
+    }
+    console.log("");
+  }
+}
+
+// A published film whose claims cannot be graded is the one failure worth an
+// exit code: it means the page states a certainty the ledger cannot back. Even
+// that stays opt-in, because the editorial answer to the gap is not this
+// script's to impose.
+const unpublishable = audits.filter(
+  (audit) => audit.status === "published" && (audit.counts.ungradable > 0 || audit.register.dangling.length > 0),
+);
+if (strict && unpublishable.length > 0) {
+  console.error(`ungradable claims in a published film: ${unpublishable.map((audit) => audit.slug).join(", ")}`);
+  process.exitCode = 1;
+}

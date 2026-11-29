@@ -30,6 +30,7 @@ try {
       // A TypeScript test that compiles but is never executed is a silent pass.
       // Every new tests/*.test.ts belongs in this list.
       buildDir + "/tests/evidence-reliability.test.js",
+      buildDir + "/tests/evidence-audit.test.js",
     ]);
   }
 } finally {
