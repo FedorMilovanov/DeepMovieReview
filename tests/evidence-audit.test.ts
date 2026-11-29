@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { auditFilmEvidence, formatEvidenceAudit } from "../src/lib/evidence-audit";
+import { auditEvidenceBasis, auditFilmEvidence, formatEvidenceAudit } from "../src/lib/evidence-audit";
 import { requireFilmPackageBySlug } from "../src/data/film-registry";
 import type { EvidenceRecord, EvidenceReviewBasis, FilmPackage } from "../src/lib/film-package";
 
@@ -174,4 +174,95 @@ test("the report line a human reads is produced by the audited numbers", () => {
   assert.match(line, /^the-truman-show \(published\): 44 claims —/);
   assert.match(line, /register 53\/53 examined/);
   assert.match(line, /0 dangling$/);
+});
+
+test("a basis that contradicts itself is reported before anything is graded", () => {
+  const findings = auditEvidenceBasis([
+    { ...record("ok", basis({ observations: 2, window: { from: 10, to: 20 }, observationTimes: [10, 20] })), timestampSeconds: 10 },
+    { ...record("no-observations", basis({ observations: 0 })), timestampSeconds: 5 },
+    { ...record("reversed", basis({ window: { from: 90, to: 10 } })), timestampSeconds: 90 },
+    { ...record("miscount", basis({ observations: 3, observationTimes: [10, 20] })), timestampSeconds: 10 },
+    { ...record("stray-time", basis({ observations: 2, window: { from: 10, to: 20 }, observationTimes: [10, 99] })), timestampSeconds: 10 },
+    { ...record("cited-outside", basis({ window: { from: 10, to: 20 } })), timestampSeconds: 40 },
+    { ...record("self", basis({ inheritedFrom: "self" })), timestampSeconds: 1 },
+    { ...record("read-not-seen", basis({ material: "secondary", outcome: "seen" })), timestampSeconds: 1 },
+    { ...record("seen-not-read", basis({ material: "frames", outcome: "subtitle" })), timestampSeconds: 1 },
+    { ...record("approx", basis({ windowApproximate: true })), timestampSeconds: 1 },
+  ] as unknown as EvidenceRecord[]);
+
+  assert.deepEqual(
+    findings.map((finding) => `${finding.recordId}:${finding.code}`),
+    [
+      "no-observations:observations-not-positive",
+      "reversed:window-reversed",
+      "miscount:observation-times-mismatch",
+      "stray-time:observation-time-outside-window",
+      "cited-outside:timestamp-outside-window",
+      "self:inherited-from-self",
+      "read-not-seen:outcome-material-mismatch",
+      "seen-not-read:outcome-material-mismatch",
+      "approx:approximate-without-note",
+    ],
+    "a coherent record produces nothing; every incoherent one is named once",
+  );
+  assert.match(findings[2].detail, /2 times listed, 3 observations claimed/);
+});
+
+test("a declared anchor relation must agree with the times that were recorded", () => {
+  const anchored = (id: string, overrides: Partial<EvidenceReviewBasis>, second: number) =>
+    ({ ...record(id, basis({ window: { from: 100, to: 200 }, observations: 2, observationTimes: [100, 200], ...overrides })), timestampSeconds: second }) as unknown as EvidenceRecord;
+
+  // Honest declarations: nothing reported.
+  assert.deepEqual(auditEvidenceBasis([anchored("a", { anchorRelation: "listed" }, 100)]), []);
+  assert.deepEqual(auditEvidenceBasis([anchored("b", { anchorRelation: "between" }, 150)]), []);
+  assert.deepEqual(
+    auditEvidenceBasis([anchored("c", { anchorRelation: "outside", window: { from: 100, to: 120 }, observationTimes: [100, 120] }, 300)]),
+    [{ recordId: "c", code: "timestamp-outside-window", detail: "300 outside 100–120" }],
+    "an outside anchor is still an outside anchor; only the window check speaks",
+  );
+
+  // «listed» for a second nobody listed is the claim that matters most here:
+  // it is how an unverified moment acquires the look of a verified one.
+  const lie = auditEvidenceBasis([anchored("d", { anchorRelation: "listed" }, 150)]);
+  assert.deepEqual(lie.map((finding) => finding.code), ["anchor-relation-contradicted"]);
+  assert.match(lie[0].detail, /declared listed, the recorded times imply between/);
+});
+
+test("the published register is coherent, with one reported exception", () => {
+  const findings = auditEvidenceBasis(requireFilmPackageBySlug("the-truman-show").evidence ?? []);
+
+  // `truman-ev-boat` declares itself split from `truman-ev-boat`. Either the
+  // id is wrong or the research register reuses the published id, and nothing
+  // in the code can tell those apart — so it is reported, not silently
+  // tolerated. When the data answers, this exemption goes and the assertion
+  // below is the only line that needs deleting.
+  assert.deepEqual(
+    findings.map((finding) => `${finding.recordId}:${finding.code}`),
+    ["truman-ev-boat:inherited-from-self"],
+  );
+
+  // Not a finding, and deliberately so: the refused formulation behind
+  // `truman-ev-rain` is absent from the register because it was refused.
+  const rain = (requireFilmPackageBySlug("the-truman-show").evidence ?? []).find((item) => item.id === "truman-ev-rain");
+  assert.equal(rain?.basis?.refusedAncestor, "truman-ev-raincloud");
+  assert.equal(
+    (requireFilmPackageBySlug("the-truman-show").evidence ?? []).some((item) => item.id === "truman-ev-raincloud"),
+    false,
+    "a refused record stays out of the published register",
+  );
+});
+
+test("every approximate time in the published register says why it is approximate", () => {
+  // Seven records anchor on a nominal grid second rather than a measured one.
+  // Three of them examined master frames, so the field is not clip-only, and
+  // the type comment that calls it a clip manifest detail is too narrow.
+  const records = requireFilmPackageBySlug("the-truman-show").evidence ?? [];
+  const approximate = records.filter((item) => item.basis?.windowApproximate);
+
+  assert.equal(approximate.length, 7);
+  assert.equal(approximate.filter((item) => item.basis?.material === "clip-frames").length, 4);
+  assert.equal(approximate.filter((item) => item.basis?.material === "frames").length, 3);
+  for (const item of approximate) {
+    assert.ok(item.basis?.note, `${item.id}: an approximation without a stated reason is an unexplained one`);
+  }
 });

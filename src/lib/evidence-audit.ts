@@ -152,6 +152,131 @@ export function auditFilmEvidence(pkg: FilmPackage): FilmEvidenceAudit {
 }
 
 /**
+ * Ways a single basis can contradict itself.
+ *
+ * Every one of these is a statement the ledger makes about its own check, set
+ * against another statement the same ledger makes. No external truth is
+ * consulted: the registry is only asked to mean one thing at a time.
+ */
+export type BasisFindingCode =
+  /** A check with no observations behind it. */
+  | "observations-not-positive"
+  /** The examined window ends before it starts. */
+  | "window-reversed"
+  /** The listed frame times do not number as many as the observations claim. */
+  | "observation-times-mismatch"
+  /** A listed frame time sits outside the window it supposedly came from. */
+  | "observation-time-outside-window"
+  /** The second the record cites is outside the window that was examined. */
+  | "timestamp-outside-window"
+  /** `anchorRelation` says one thing, the recorded times say another. */
+  | "anchor-relation-contradicted"
+  /** A record split from itself. */
+  | "inherited-from-self"
+  /** `seen` on something that is not a picture, or `subtitle` on something that is. */
+  | "outcome-material-mismatch"
+  /** An approximate time with no recorded reason for the approximation. */
+  | "approximate-without-note";
+
+export type BasisFinding = {
+  recordId: string;
+  code: BasisFindingCode;
+  detail: string;
+};
+
+const PICTURE_MATERIALS = new Set(["frames", "clip-frames"]);
+
+/**
+ * The register read against itself.
+ *
+ * `auditFilmEvidence` asks whether a claim deserves its grade. This asks
+ * something earlier and cheaper: whether the check behind it is internally
+ * coherent. A record that says it watched two frames and lists three, or cites
+ * a second outside the window it examined, is not weak evidence — it is a
+ * typo wearing the clothes of evidence, and the grade computed from it means
+ * nothing at all.
+ *
+ * Not checked on purpose: `refusedAncestor` pointing outside the register. A
+ * refused formulation is refused precisely so that it is not published, so the
+ * dangling reference is the design working, not failing.
+ */
+export function auditEvidenceBasis(records: readonly EvidenceRecord[]): BasisFinding[] {
+  const findings: BasisFinding[] = [];
+  const report = (recordId: string, code: BasisFindingCode, detail: string) =>
+    findings.push({ recordId, code, detail });
+
+  for (const record of records) {
+    const basis = record.basis;
+    if (!basis) continue;
+    const { window, observationTimes, observations } = basis;
+
+    if (!(observations >= 1)) {
+      report(record.id, "observations-not-positive", `observations = ${observations}`);
+    }
+    const reversed = Boolean(window && window.from > window.to);
+    if (window && reversed) {
+      report(record.id, "window-reversed", `${window.from} → ${window.to}`);
+    }
+    // Once the window is reversed every second lies outside it, so the
+    // containment checks below would only repeat the same defect in three
+    // more voices. One record, one finding.
+    const bounds = window && !reversed ? window : undefined;
+    if (observationTimes && observationTimes.length !== observations) {
+      report(
+        record.id,
+        "observation-times-mismatch",
+        `${observationTimes.length} times listed, ${observations} observations claimed`,
+      );
+    }
+    if (bounds && observationTimes) {
+      const strays = observationTimes.filter((time) => time < bounds.from || time > bounds.to);
+      if (strays.length > 0) {
+        report(
+          record.id,
+          "observation-time-outside-window",
+          `${strays.join(", ")} outside ${bounds.from}–${bounds.to}`,
+        );
+      }
+    }
+
+    const second = record.timestampSeconds;
+    if (bounds && second !== undefined && (second < bounds.from || second > bounds.to)) {
+      report(record.id, "timestamp-outside-window", `${second} outside ${bounds.from}–${bounds.to}`);
+    }
+
+    if (basis.anchorRelation && second !== undefined) {
+      const listed = observationTimes?.includes(second) ?? false;
+      const inside = bounds ? second >= bounds.from && second <= bounds.to : undefined;
+      const implied = listed ? "listed" : inside === false ? "outside" : inside === true ? "between" : undefined;
+      if (implied && implied !== basis.anchorRelation) {
+        report(
+          record.id,
+          "anchor-relation-contradicted",
+          `declared ${basis.anchorRelation}, the recorded times imply ${implied}`,
+        );
+      }
+    }
+
+    if (basis.inheritedFrom === record.id) {
+      report(record.id, "inherited-from-self", "a record cannot be split from itself");
+    }
+
+    if (basis.outcome === "subtitle" && basis.material !== "subtitle-track") {
+      report(record.id, "outcome-material-mismatch", `read as subtitle, examined ${basis.material}`);
+    }
+    if (basis.outcome === "seen" && !PICTURE_MATERIALS.has(basis.material)) {
+      report(record.id, "outcome-material-mismatch", `recorded as seen, examined ${basis.material}`);
+    }
+
+    if (basis.windowApproximate && !basis.note) {
+      report(record.id, "approximate-without-note", "approximate time with no recorded reason");
+    }
+  }
+
+  return findings;
+}
+
+/**
  * One line per audited film, for a report a person reads rather than parses.
  *
  * Kept next to the audit so the numbers in a commit message, a test failure and

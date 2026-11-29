@@ -49,9 +49,14 @@ Module._resolveFilename = function resolveWithAlias(request, parent, isMain, opt
 };
 
 const { filmPackages } = await import("../.audit-build/src/data/film-registry.js");
-const { auditFilmEvidence, formatEvidenceAudit } = await import("../.audit-build/src/lib/evidence-audit.js");
+const { auditEvidenceBasis, auditFilmEvidence, formatEvidenceAudit } = await import(
+  "../.audit-build/src/lib/evidence-audit.js"
+);
 
-const audits = filmPackages.map((filmPackage) => auditFilmEvidence(filmPackage));
+const audits = filmPackages.map((filmPackage) => ({
+  ...auditFilmEvidence(filmPackage),
+  basisFindings: auditEvidenceBasis(filmPackage.evidence ?? []),
+}));
 
 /** Claims whose stored grade is stronger than the records behind it. */
 const movesOf = (audit) => {
@@ -84,6 +89,9 @@ if (asJson) {
     if (audit.register.dangling.length > 0) {
       console.log(`  cited but absent from the register: ${audit.register.dangling.join(", ")}`);
     }
+    for (const finding of audit.basisFindings) {
+      console.log(`  ${finding.recordId}: ${finding.code} — ${finding.detail}`);
+    }
     if (withClaims) {
       for (const claim of audit.claims) {
         const grade = claim.derived ? `${claim.stored} → ${claim.derived}` : `${claim.stored} → (не выводится)`;
@@ -101,9 +109,13 @@ if (asJson) {
 // that stays opt-in, because the editorial answer to the gap is not this
 // script's to impose.
 const unpublishable = audits.filter(
-  (audit) => audit.status === "published" && (audit.counts.ungradable > 0 || audit.register.dangling.length > 0),
+  (audit) =>
+    audit.status === "published" &&
+    (audit.counts.ungradable > 0 || audit.register.dangling.length > 0 || audit.basisFindings.length > 0),
 );
 if (strict && unpublishable.length > 0) {
-  console.error(`ungradable claims in a published film: ${unpublishable.map((audit) => audit.slug).join(", ")}`);
+  console.error(
+    `a published film states more than its register supports: ${unpublishable.map((audit) => audit.slug).join(", ")}`,
+  );
   process.exitCode = 1;
 }
