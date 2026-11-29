@@ -7,8 +7,8 @@ import http from "node:http";
 import { once } from "node:events";
 import { noneArticleProjectionReached } from "./ios-spoiler-observation.mjs";
 
-export const nativeArticlePath = "/films/the-truman-show/article";
 export const nativeScenePath = "/films/the-truman-show";
+export const nativeArticlePath = nativeScenePath;
 export const nativeMenuRoutes = Object.freeze(["/", "/films", `${nativeArticlePath}?spoilers=full`, `${nativeScenePath}/making`]);
 export const nativeMenuStages = Object.freeze(["menu-home", "menu-films", "menu-article", "menu-making"]);
 const scriptPath = "/__dmr_native_ios_observer.js";
@@ -44,7 +44,7 @@ export function nativeObservationScript(token, { spoilerLastSectionId = null } =
       const rect = nav.getBoundingClientRect();
       return { ...box(button), expanded: button.getAttribute('aria-expanded'),
         navVisible: getComputedStyle(nav).display !== 'none' && rect.width > 0 && rect.height > 0,
-        navInert: nav.inert, labels: Array.from(nav.querySelectorAll('a'), el => el.textContent.trim()) };
+        navInert: nav.inert, links: Array.from(nav.querySelectorAll('a'), el => ({ label: el.textContent.trim(), href: el.getAttribute('href') })) };
     }
     function spoilerState() {
       const options = document.querySelectorAll('.spoilerOption');
@@ -122,6 +122,7 @@ export function nativeObservationScript(token, { spoilerLastSectionId = null } =
     }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['aria-expanded', 'open'] });
     let reportedMenu = false, reportedContent = false;
     function whenReady(remaining) {
+      const sceneDocument = location.pathname === ${JSON.stringify(nativeScenePath)} && location.hash === '#scene-truman-sc-day-10909';
       const menu = menuState();
       if (!reportedMenu && menu && menu.rect.width > 0 && menu.rect.height > 0) {
         record('menu-ready'); reportedMenu = true;
@@ -130,16 +131,16 @@ export function nativeObservationScript(token, { spoilerLastSectionId = null } =
       // The server now renders a hidden inert control alongside an in-flow
       // fallback. Do not declare readiness until the hydrated control is truly
       // visible, closed and hit-contained in the header.
-      if (!reportedContent && rail?.expanded === 'false' && rail.hitContained && rail.rect.width > 0 && rail.rect.height > 0 &&
+      if (!reportedContent && !sceneDocument && rail?.expanded === 'false' && rail.hitContained && rail.rect.width > 0 && rail.rect.height > 0 &&
           rail.rect.left >= 0 && rail.rect.top >= 0 && rail.rect.right <= innerWidth && rail.rect.bottom <= innerHeight &&
           document.querySelector('.articleSection')) {
         record('ready'); reportedContent = true;
       }
       const scene = sceneState();
-      if (!reportedContent && scene && scene.support?.hitContained && scene.support.rect.top >= 60 && scene.support.rect.bottom <= innerHeight) {
+      if (!reportedContent && sceneDocument && scene && scene.support?.hitContained && scene.support.rect.top >= 60 && scene.support.rect.bottom <= innerHeight) {
         record('scene-ready'); reportedContent = true;
       }
-      const needsContent = location.pathname === ${JSON.stringify(nativeArticlePath)} || location.pathname === ${JSON.stringify(nativeScenePath)};
+      const needsContent = location.pathname === ${JSON.stringify(nativeArticlePath)};
       if ((!reportedMenu || (needsContent && !reportedContent)) && remaining > 0) setTimeout(() => whenReady(remaining - 1), 100);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => whenReady(100), { once: true });
@@ -206,7 +207,7 @@ export async function startNativeObservationProxy({ upstream = "http://127.0.0.1
     const upstreamRequest = http.request({ protocol: origin.protocol, hostname: origin.hostname, port: origin.port,
       path: request.url, method: request.method, headers }, upstreamResponse => {
       const outgoing = forwardedHeaders(upstreamResponse.headers);
-      const isObservedPage = ["/", "/films", nativeArticlePath, nativeScenePath, `${nativeScenePath}/making`].includes(url.pathname) && request.method === "GET" &&
+      const isObservedPage = ["/", "/films", nativeArticlePath, `${nativeScenePath}/making`].includes(url.pathname) && request.method === "GET" &&
         /^text\/html\b/i.test(String(outgoing["content-type"] ?? ""));
       if (!isObservedPage) { response.writeHead(upstreamResponse.statusCode, outgoing); upstreamResponse.pipe(response); return; }
       const chunks = []; let size = 0;
@@ -260,7 +261,8 @@ export function validateNativeMenuTrace(events, baseUrl, route, { afterTimestamp
   "Each menu must start on a fresh Russian mobile document near the top");
   const closedState = state => state?.expanded === "false" && state.navVisible === false && state.navInert === true;
   const openState = state => state?.expanded === "true" && state.navVisible === true && state.navInert === false &&
-    ["Фильмы", "Обзор", "Методология"].every(label => state.labels?.includes(label));
+    [["Фильмы", "/#films"], ["О журнале", "/methodology"]].every(([label, href]) =>
+      state.links?.some(link => link.label === label && link.href === href));
   assert.ok(closedState(ready.menu) && inViewport(ready.menu, ready), "The menu must initially be closed, visible and hit-contained");
   const next = (after, predicate, message) => {
     const found = trace.find(event => event.seq > after.seq && predicate(event));
