@@ -167,6 +167,12 @@ export function SceneStudy({ study }: { study: ProjectedSceneStudy }) {
 
         <div className="studyReadoutColumn">
           <div className="studyReadout">
+            {/* One atomic live region for the whole statement: switching a beat
+                must announce which second is cited, whether its binding is
+                approximate and whether the check was recorded — not only the
+                prose. A reader who cannot see the ≈ would otherwise hear a new
+                reading with no idea that its support changed precision. */}
+            <div className="studyReadoutLive" aria-live="polite" aria-atomic="true">
             <div className="studyReadoutHead">
               <span className="studyTimecode" data-approximate={beat.timecodeApproximate || undefined}>
                 {beat.timecodeApproximate ? <span className="studyTimecodeApprox" aria-hidden="true">≈ </span> : null}
@@ -189,9 +195,10 @@ export function SceneStudy({ study }: { study: ProjectedSceneStudy }) {
                   : "Проверка не записана в журнале."}
               </p>
             ) : null}
-            <div className="studyReading" aria-live="polite" aria-atomic="true">
+            <div className="studyReading">
               <p className="studyReadingPosition">{position.label} · {position.role}</p>
               <p className="studyReadingText">{reading.text}</p>
+            </div>
             </div>
             <p className="studyDelta"><span aria-hidden="true">⇄</span> {beat.delta}</p>
             {beat.counter ? (

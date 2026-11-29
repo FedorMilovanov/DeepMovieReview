@@ -225,6 +225,13 @@
   background: var(--surface-1);
 }
 
+/* The live wrapper keeps the readout's own rhythm: same grid gap as the parent,
+   so grouping the statement for assistive tech changes no spacing. */
+.studyReadoutLive {
+  display: grid;
+  gap: var(--space-4);
+}
+
 .studyReadoutHead {
   display: flex;
   flex-wrap: wrap;

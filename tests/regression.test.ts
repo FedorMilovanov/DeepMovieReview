@@ -7849,3 +7849,26 @@ test("scene study addresses an unrecorded or pending check beside the claim, not
   assert.match(view, /Проверка не записана в журнале/);
   assert.match(view, /На этом таймкоде проверка не записана/);
 });
+
+test("scene study announces the whole statement, not only the prose, when the beat changes", () => {
+  const view = readFileSync("src/components/film-study/scene-study.tsx", "utf8");
+  const liveAt = view.indexOf('className="studyReadoutLive" aria-live="polite" aria-atomic="true"');
+  const headAt = view.indexOf('className="studyReadoutHead"');
+  const timecodeAt = view.indexOf('className="studyTimecode"');
+  const addressAt = view.indexOf('className="studyVerification"');
+  const readingAt = view.indexOf('className="studyReading"');
+  const deltaAt = view.indexOf('className="studyDelta"');
+  assert.ok(liveAt > 0, "the readout declares one atomic live region");
+  assert.ok(liveAt < headAt && liveAt < timecodeAt && liveAt < addressAt && liveAt < readingAt,
+    "timecode, approximation, verification address and prose all sit inside the live region");
+  assert.ok(deltaAt > readingAt, "the delta and counter stay outside the announced statement");
+  // The prose must not keep its own live region inside the wrapper: nesting
+  // double-announces. The coverage panel keeps its separate region.
+  assert.doesNotMatch(view, /className="studyReading" aria-live/,
+    "the prose no longer declares a nested live region");
+  const readoutSlice = view.slice(liveAt, deltaAt);
+  assert.equal((readoutSlice.match(/aria-live=/g) ?? []).length, 1,
+    "exactly one live region spans the statement");
+  assert.match(view, /className="studyCoverage" aria-live="polite"/,
+    "the coverage panel keeps its own separate announcement");
+});

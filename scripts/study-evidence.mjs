@@ -166,6 +166,31 @@ await tapTargets(320, 1, "none", "320-gate");
     // exercised in the domain suite, where a record can be constructed.)
     const alarms = await page.locator(".studyVerification").count();
     record("verified support raises no unrecorded-check address", alarms === 0, `addresses=${alarms}`);
+
+    // The announced statement must carry the cited second and its precision,
+    // not only the prose: a screen-reader user switching beats has to hear that
+    // the support changed. Verify the live region actually contains both and
+    // that its text follows the selected beat.
+    const live = await page.evaluate(() => {
+      const el = document.querySelector(".studyReadoutLive");
+      const tc = document.querySelector(".studyTimecode");
+      const prose = document.querySelector(".studyReadingText");
+      return {
+        atomic: el?.getAttribute("aria-atomic") === "true",
+        polite: el?.getAttribute("aria-live") === "polite",
+        hasTimecode: !!(el && tc && el.contains(tc)),
+        hasProse: !!(el && prose && el.contains(prose)),
+        nested: el ? el.querySelectorAll("[aria-live]").length : -1,
+        text: (el?.textContent || "").replace(/\s+/g, " ").trim(),
+      };
+    });
+    const before = live.text;
+    await page.locator('.studyBeat').first().click();
+    await page.waitForTimeout(200);
+    const after = await page.evaluate(() => (document.querySelector(".studyReadoutLive")?.textContent || "").replace(/\s+/g, " ").trim());
+    const liveOk = live.atomic && live.polite && live.hasTimecode && live.hasProse && live.nested === 0 && after !== before;
+    record("live statement carries the timecode and follows the beat", liveOk,
+      `atomic=${live.atomic} timecode=${live.hasTimecode} prose=${live.hasProse} nested=${live.nested} changed=${after !== before}`);
   } catch (e) {
     record("approximate timecode states its limit while basis stays closed", false, String(e).split("\n")[0]);
   }
