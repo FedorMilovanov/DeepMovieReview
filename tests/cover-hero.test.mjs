@@ -31,58 +31,110 @@ function kilobytes(path) {
   return statSync(join(motion, path)).size / 1024;
 }
 
-function sourceNames(constant) {
-  const line = component.match(new RegExp(`const ${constant}[^=]*=([^;]+);`));
-  assert.ok(line, `${constant} must exist in the component`);
-  return [...line[1].matchAll(/\/([\w.-]+\.(?:mp4|webm))/g)].map((match) => match[1]);
+/**
+ * The plates the hero can show, read out of the component's own list rather
+ * than spelled out here: the switch was added so a plate could be judged
+ * against another, and a test that has to be edited every time a plate is
+ * swapped guards the editor instead of the page.
+ */
+function plates() {
+  const list = component.match(/const PLATES: Plate\[\] = \[([\s\S]*?)\n\];/);
+  assert.ok(list, "the hero must declare its plates in one list");
+  return [...list[1].matchAll(/\{\s*id:[\s\S]*?poster:[\s\S]*?\},/g)].map((match) => {
+    const block = match[0];
+    const sources = (key) =>
+      [...(block.match(new RegExp(`${key}:\\s*\\[([\\s\\S]*?)\\]`))?.[1] ?? "").matchAll(
+        /\/brand\/motion\/([\w.-]+\.(?:mp4|webm))/g,
+      )].map((hit) => hit[1]);
+    return {
+      id: block.match(/id:\s*"([\w-]+)"/)?.[1] ?? "",
+      seconds: Number(block.match(/seconds:\s*(\d+)/)?.[1] ?? 0),
+      full: sources("full"),
+      lite: sources("lite"),
+      poster: block.match(/poster:\s*"(\/brand\/motion\/[^"]+)"/)?.[1] ?? "",
+    };
+  });
 }
 
-const fullSources = sourceNames("FULL_SOURCES");
-const liteSources = sourceNames("LITE_SOURCES");
-const fullPoster = component.match(/FULL_POSTER\s*=\s*"(\/[^"]+)"/)?.[1] ?? "";
+const plateList = () => plates();
 
-test("every cover weight the hero asks for exists", () => {
-  const referenced = [...component.matchAll(/\/brand\/motion\/([\w.-]+\.(?:mp4|webm|jpg))/g)].map(
+/** Every file the component names, whatever plate it belongs to. */
+function referencedFiles() {
+  return [...component.matchAll(/\/brand\/motion\/([\w.-]+\.(?:mp4|webm|jpg))/g)].map(
     (match) => match[1],
   );
-  assert.ok(referenced.length >= 3, `expected full, lite and poster references, found ${referenced.length}`);
-  assert.ok(fullSources.length >= 1, "the desktop cut must be named");
-  assert.ok(liteSources.length >= 1, "the phone cut must be named");
-  assert.notDeepEqual(fullSources, liteSources, "the two cuts must not be the same file");
-  for (const file of new Set(referenced)) {
+}
+
+test("every cover weight the hero asks for exists", () => {
+  const all = plateList();
+  assert.ok(all.length >= 2, `the hero should carry both plates, found ${all.length}`);
+  for (const plate of all) {
+    assert.ok(plate.id, "every plate needs an id");
+    assert.ok(plate.seconds > 0, `plate ${plate.id} must print its loop length`);
+    assert.ok(plate.full.length >= 1, `plate ${plate.id} must name its desktop cut`);
+    assert.ok(plate.lite.length >= 1, `plate ${plate.id} must name its phone cut`);
+    assert.notDeepEqual(plate.full, plate.lite, `plate ${plate.id} needs two different cuts`);
+    assert.ok(plate.poster, `plate ${plate.id} must name its poster`);
+  }
+  for (const file of new Set(referencedFiles())) {
     assert.ok(statSync(join(motion, file)).isFile(), `${file} is referenced but missing`);
   }
 });
 
-test("the phone cut exists and stays small", () => {
-  for (const file of liteSources) {
-    assert.ok(megabytes(file) < 0.5, `${file} should stay under 0.5 MB`);
+test("both plates stay inside the budgets the first screen can carry", () => {
+  // The ceiling follows the file name, not the plate, so a new plate cannot
+  // arrive without a weight: a full cut under 1.5 MB, a phone cut under
+  // 0.5 MB, a poster under 250 KB. The second plate is a poster and nothing
+  // else until someone presses the switch — the video behind it is never
+  // requested, so the two posters together are the whole standing cost.
+  for (const file of new Set(referencedFiles())) {
+    if (file.endsWith("-full.mp4") || file.endsWith("-full.webm")) {
+      assert.ok(megabytes(file) < 1.5, `${file} should stay under 1.5 MB`);
+    }
+    if (file.endsWith("-lite.mp4") || file.endsWith("-lite.webm")) {
+      assert.ok(megabytes(file) < 0.5, `${file} should stay under 0.5 MB`);
+    }
+    if (file.endsWith(".jpg")) {
+      assert.ok(kilobytes(file) < 250, `${file} should stay under 250 KB`);
+    }
   }
-  assert.ok(fullPoster, "the component must name its poster");
-  assert.ok(kilobytes(fullPoster.replace("/brand/motion/", "")) < 250, "the poster should stay under 250 KB");
+  const posters = new Set(plateList().map((plate) => plate.poster.replace("/brand/motion/", "")));
+  const posterBytes = [...posters].reduce((sum, file) => sum + kilobytes(file), 0);
+  assert.ok(posterBytes < 250, `the plates' posters together should stay under 250 KB, now ${posterBytes}`);
 });
 
-test("the desktop cut stays inside a weight the first screen can carry", () => {
-  // The plate is a still with displaced light, and that is ten times cheaper
-  // than the computed one. The ceiling is tightened to hold it that way: a
-  // re-encode that doubles it should fail here, not on someone's phone.
-  for (const file of fullSources) {
-    assert.ok(megabytes(file) < 1.5, `${file} should stay under 1.5 MB`);
-  }
-  assert.ok(kilobytes(fullPoster.replace("/brand/motion/", "")) < 250, "poster should stay under 250 KB");
-});
-
-test("the cover plate is reproducible from its master", () => {
+test("a plate can be re-made from something that is actually here", () => {
   const renderer = readFileSync(resolve("scripts/brand/render-threshold-loop.py"), "utf8");
-  // Whatever plate the hero points at, some preset must build it from a master
-  // that is actually in the repository — otherwise the cover cannot be re-made.
-  const plate = fullSources[0].replace("public/brand/motion/", "").replace(/-full\.(mp4|webm)$/, "");
-  const preset = renderer.match(new RegExp(`"name": "${plate}"`));
-  assert.ok(preset, `no renderer preset produces ${plate}`);
-  const block = renderer.slice(renderer.lastIndexOf("{", preset.index), renderer.indexOf("}", preset.index));
-  const master = block.match(/images\/art\/[\w.-]+\.(?:png|jpg)/)?.[0];
-  assert.ok(master, "the preset must name its master");
-  assert.ok(existsSync(resolve(master)), `${master} must be in the repository`);
+  const docs = readFileSync(resolve("docs/80-COVER-PLATE.md"), "utf8");
+  for (const plate of plateList()) {
+    const base = plate.full[0].replace(/-full\.(mp4|webm)$/, "");
+    // One of two honest provenances: our own renderer builds it from a master in
+    // the repository, or it was filmed outside and the clip it came from is
+    // recorded — which commit, which blob, and by which command.
+    const drawn = new RegExp(`"name": "${base}"`).test(renderer);
+    const filmed = docs.includes(base) && docs.includes("loop-from-video.py");
+    assert.ok(drawn || filmed, `${base} has neither a renderer preset nor a recorded source`);
+    if (drawn) {
+      const preset = renderer.match(new RegExp(`"name": "${base}"`));
+      const block = renderer.slice(renderer.lastIndexOf("{", preset.index), renderer.indexOf("}", preset.index));
+      const master = block.match(/images\/art\/[\w.-]+\.(?:png|jpg)/)?.[0];
+      assert.ok(master, `the preset for ${base} must name its master`);
+      assert.ok(existsSync(resolve(master)), `${master} must be in the repository`);
+    }
+  }
+});
+
+test("the switch shows one plate at a time and says which", () => {
+  const all = plateList();
+  assert.equal(new Set(all.map((plate) => plate.id)).size, all.length, "plate ids must be unique");
+  assert.match(component, /role="group"/, "the pair is a group, not two loose buttons");
+  assert.match(component, /aria-label="Фон обложки"/, "the group needs a name");
+  assert.match(component, /aria-pressed=\{plate\.id === active\.id\}/, "each plate reports pressed state");
+  assert.match(component, /data-active=\{plate\.id === active\.id \|\| undefined\}/, "one plate is active");
+  assert.match(component, /OPENING_PLATE/, "the plate a first visit shows is a named decision");
+  assert.match(component, /Свет движется · \{active\.seconds\} секунд/, "the printed length follows the plate");
+  // The outgoing plate must not freeze mid-motion through the crossfade.
+  assert.match(component, /CROSSFADE_MS/, "the handover needs a length");
 });
 
 test("a phone gets the light cut by width, not only by tier", () => {

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Обложка — две плиты и переключатель</title>
+<style>
+  /* The band, reproduced with the same numbers as src/styles/home/hero.css:
+     same heights, same gradients, same type, same 700 ms crossfade. This file
+     exists to judge the switch by hand before trusting it in the page — the
+     markup below mirrors src/components/cover-hero.tsx, and neither is the
+     source of truth for the other. */
+  :root { color-scheme: dark; --ink-1: #f2eee6; --ink-2: #b0aba2; --accent-restoration: #c7a46a; }
+  html, body { margin: 0; background: #070605; color: var(--ink-1); font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif; }
+  .note { max-width: 1280px; margin: 0 auto; padding: 1.6rem 1.2rem 0; color: var(--ink-2); font-size: 0.8rem; line-height: 1.6; }
+  .note code { color: var(--accent-restoration); }
+
+  .coverHero { position: relative; display: grid; align-content: end; min-height: clamp(420px, 68vh, 720px); overflow: hidden; border-bottom: 1px solid rgb(242 238 230 / 0.12); background: #070605; isolation: isolate; margin-top: 1.4rem; }
+  .coverHeroMedia { position: absolute; inset: 0; z-index: -3; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 700ms ease; }
+  .coverHeroMedia[data-active] { z-index: -2; opacity: 1; }
+  .coverHeroShade { position: absolute; inset: 0; z-index: -1; background:
+      linear-gradient(90deg, rgb(6 6 5 / 0.94) 0%, rgb(6 6 5 / 0.62) 34%, rgb(6 6 5 / 0.06) 68%),
+      linear-gradient(0deg, rgb(6 6 5 / 0.9) 0%, rgb(6 6 5 / 0.1) 42%, transparent 70%); }
+  .shell { padding-inline: clamp(1rem, 4vw, 3rem); }
+
+  .coverHeroPlates { position: absolute; inset: clamp(0.65rem, 1.6vw, 1rem) clamp(0.65rem, 1.6vw, 1rem) auto auto; z-index: 2; display: flex; padding: 0.15rem; border: 1px solid rgb(242 238 230 / 0.16); background: rgb(8 7 6 / 0.42); backdrop-filter: blur(7px); }
+  .coverHeroPlate { min-height: 34px; padding: 0 0.72rem; border: 0; background: transparent; color: rgb(237 233 225 / 0.55); font: inherit; font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: color 220ms ease, background-color 220ms ease; }
+  .coverHeroPlate + .coverHeroPlate { box-shadow: inset 1px 0 0 rgb(242 238 230 / 0.14); }
+  .coverHeroPlate:hover { color: var(--ink-1); }
+  .coverHeroPlate[aria-pressed="true"] { background: rgb(242 238 230 / 0.1); color: var(--ink-1); }
+  .coverHeroPlate:focus-visible { outline: 2px solid var(--accent-restoration); outline-offset: -2px; }
+
+  .coverHeroFurniture { position: absolute; inset: clamp(1rem, 2.4vw, 1.6rem) 0 auto; display: flex; gap: 0.55rem; align-items: baseline; color: rgb(237 233 225 / 0.62); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; }
+  .coverHeroFurnitureNote { position: relative; padding-left: 0.9rem; }
+  .coverHeroFurnitureNote::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 1px; background: currentColor; opacity: 0.5; }
+
+  .coverHeroCopy { position: relative; display: grid; gap: clamp(0.8rem, 1.6vw, 1.15rem); justify-items: start; padding-block: clamp(2.2rem, 5vw, 3.6rem); }
+  .coverHeroLockup { display: block; width: min(360px, 66vw); aspect-ratio: 761 / 161.5; background: url("/brand/lockup.svg") left center / contain no-repeat; }
+  .coverHeroLine { max-width: 34ch; margin: 0; color: var(--ink-2); font-size: clamp(0.92rem, 1.15vw, 1.06rem); line-height: 1.55; }
+  .coverHeroActions { display: flex; flex-wrap: wrap; gap: 0.4rem 1.9rem; align-items: center; }
+  .coverHeroCue { display: inline-flex; gap: 0.45em; align-items: center; min-height: 44px; color: var(--ink-1); font-size: 0.7rem; letter-spacing: 0.14em; text-decoration: none; text-transform: uppercase; }
+  .coverHeroToggle { min-height: 44px; padding: 0 0.85rem; border: 1px solid rgb(242 238 230 / 0.2); background: rgb(8 7 6 / 0.5); color: var(--ink-2); font: inherit; font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .coverHeroToggle:hover { color: var(--ink-1); border-color: rgb(242 238 230 / 0.38); }
+
+  @media (max-width: 720px) {
+    .coverHero { min-height: clamp(380px, 62vh, 520px); }
+    .coverHeroMedia[data-plate="arch"] { object-position: 84% center; }
+    .coverHeroMedia[data-plate="water"] { object-position: 74% center; }
+    .coverHeroShade { background:
+      linear-gradient(0deg, rgb(6 6 5 / 0.94) 0%, rgb(6 6 5 / 0.5) 46%, rgb(6 6 5 / 0.2) 74%),
+      linear-gradient(90deg, rgb(6 6 5 / 0.7) 0%, rgb(6 6 5 / 0.1) 60%); }
+  }
+  @media (prefers-reduced-motion: reduce) { .coverHeroMedia, .coverHeroPlate { transition: none; } }
+</style>
+</head>
+<body>
+<p class="note">
+  Обложка с двумя плитами. Вода открывает выпуск; «Камень» — вторая. Кроссфейд 700 мс, уходящая плита
+  играет до конца перехода и только потом встаёт. Второй ролик не запрашивается, пока его не включили:
+  в сети видно только постер, 80 КБ. Проверить подпись и длину петли — <code>5</code> у воды, <code>8</code> у камня.
+</p>
+
+<section class="coverHero" aria-label="Обложка выпуска">
+  <video class="coverHeroMedia" data-plate="water" data-active poster="/brand/motion/cover-kling-full.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <video class="coverHeroMedia" data-plate="arch" poster="/brand/motion/cover-arch-full.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <span class="coverHeroShade" aria-hidden="true"></span>
+
+  <div class="coverHeroPlates" role="group" aria-label="Фон обложки">
+    <button type="button" class="coverHeroPlate" aria-pressed="true">Вода</button>
+    <button type="button" class="coverHeroPlate" aria-pressed="false">Камень</button>
+  </div>
+
+  <div class="coverHeroFurniture shell" aria-hidden="true">
+    <span>Обложка · выпуск 01</span>
+    <span class="coverHeroFurnitureNote">Свет движется · <span id="seconds">5</span> секунд</span>
+  </div>
+
+  <div class="coverHeroCopy shell">
+    <span class="coverHeroLockup" aria-hidden="true"></span>
+    <p class="coverHeroLine">Исследование кино через библейскую картину мира. Сначала фильм, доказательства — потом вердикт.</p>
+    <div class="coverHeroActions">
+      <a class="coverHeroCue" href="#top">Избранный разбор <span aria-hidden="true">↓</span></a>
+      <button type="button" class="coverHeroToggle" aria-pressed="false">Остановить свет</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Mirrors the component: one source list per plate, attached on first
+  // activation, the outgoing plate paused only after the crossfade.
+  const files = {
+    water: { full: "/brand/motion/cover-kling-full.mp4", seconds: 5 },
+    arch: { full: "/brand/motion/cover-arch-full.mp4", seconds: 8 },
+  };
+  const videos = [...document.querySelectorAll(".coverHeroMedia")];
+  const buttons = [...document.querySelectorAll(".coverHeroPlate")];
+  const pauseButton = document.querySelector(".coverHeroToggle");
+  const seconds = document.getElementById("seconds");
+  let paused = false;
+  let current = "water";
+
+  const attach = (element) => {
+    const plate = element.dataset.plate;
+    if (element.dataset.attached) return;
+    const source = document.createElement("source");
+    source.src = files[plate].full;
+    source.type = "video/mp4";
+    element.append(source);
+    element.dataset.attached = "true";
+    element.load();
+  };
+
+  const play = (element) => { if (!paused) element.play().catch(() => {}); };
+
+  const opening = videos.find((video) => video.dataset.plate === current);
+  attach(opening);
+  play(opening);
+
+  buttons.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      const plate = index === 0 ? "water" : "arch";
+      if (plate === current) return;
+      const incoming = videos.find((video) => video.dataset.plate === plate);
+      const outgoing = videos.find((video) => video.dataset.plate === current);
+      attach(incoming);
+      play(incoming);
+      current = plate;
+      videos.forEach((video) => video.toggleAttribute("data-active", video === incoming));
+      buttons.forEach((item, position) => item.setAttribute("aria-pressed", String(position === index)));
+      seconds.textContent = String(files[plate].seconds);
+      setTimeout(() => { if (current !== outgoing.dataset.plate) outgoing.pause(); }, 700);
+    });
+  });
+
+  pauseButton.addEventListener("click", () => {
+    paused = !paused;
+    pauseButton.setAttribute("aria-pressed", String(paused));
+    pauseButton.textContent = paused ? "Оживить свет" : "Остановить свет";
+    const active = videos.find((video) => video.hasAttribute("data-active"));
+    if (paused) active.pause(); else play(active);
+  });
+</script>
+</body>
+</html>

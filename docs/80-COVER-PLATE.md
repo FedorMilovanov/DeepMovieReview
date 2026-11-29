@@ -167,6 +167,28 @@ python3 scripts/brand/loop-from-video.py --in=clip.mp4 --name=cover-water-ai --s
 
 Печатает вес против бюджета (1,5 МБ / 0,5 МБ / 250 КБ), шаг, шов, сколько кадра живёт и что происходит в зоне под текстом. Если шов выше трёх шагов — скажет сам.
 
+### Для арки: боевой промт (2 284 знака)
+
+Арка — это image-to-video: первым кадром идёт `images/art/` мастер, тот же, из которого собран `cover-arch-full.jpg`. Поэтому в промте нет сцены, только движение. Главный риск здесь не вода, а камень: модель обожает осыпать арку крошкой и пылью. Это запрещено отдельным абзацем, как и в воде.
+
+```text
+Image-to-video from this exact first frame. Eight seconds, 24 fps, locked-off tripod shot. Nothing is added to the composition: the arch, the pillars, the reflection and the black void on the left are already where they belong.
+
+Motion, and only this motion: the golden caustic net on the arch's inner surface slides along the stone — filaments thickening and thinning, the weave rearranging itself — while the arch's silhouette stays exactly where it is. The reflected light in the still water shivers with fine ripples travelling slowly outward, and the reflection stays attached to the stone: same shape, same place, only the surface texture moving. The warm haze behind the arch breathes — dust drifting through the light, the glow brightening and dimming by a few percent, slowly. Everything else holds still.
+
+What must not happen: no stone falls, crumbles, chips, cracks or detaches — not one grain, flake or pebble, from the arch, the pillars or the ceiling. No rubble, dust chunks, debris or sand dropping into the water, no drips, no falling stalactites. The water makes no splash, spray, foam or wave crest, and does not flood or rush. The arch does not rotate, swell, bend, melt or change proportion; the pillars stay vertical. No new objects: no people, figures, animals, boats, doors or statues. No text, logo, watermark or interface.
+
+Camera: absolutely fixed. No push-in, no zoom, no pan, no tilt, no roll, no parallax, no handheld drift, no rack focus, no cuts, no orbit around the ring.
+
+Composition and light: the black void at the left edge stays black and empty — text sits there. The warm glow behind the arch keeps its hue within a few percent; it must not bloom into white nor drift to teal, cyan or blue. Shadows stay warm-neutral and deep.
+
+Look: photorealistic, 35 mm film grain, natural volumetric light, subtle chromatic dispersion along the caustic lines, high dynamic range, deep blacks, amber highlights. Perfect temporal consistency: identical framing and grain in every frame — no flicker, no strobing, no banding, no texture boiling on the stone.
+
+Mood: sacred, silent, timeless — a doorway that has stood longer than anyone remembers. The last frame should feel identical to the first, so the shot can be played forward and back as a seamless loop.
+```
+
+Негатив — тот же, что у воды, плюс `crumbling stone, chips, pebbles, falling dust, stalactites, dripping water, reflection detaching, orbit around the ring`.
+
 ### Негативный промт
 
 > camera movement, zoom, pan, dolly, parallax, handheld, push-in, morphing, melting, rubber, liquid net, pattern swimming, water flooding the frame, wave crash, waterfall, blue, cyan, teal, colour shift, flicker, strobing, cuts, scene change, text, watermark, logo, people, fish, shark, bubbles in streams, first frame not matching last
@@ -216,3 +238,39 @@ python3 scripts/brand/loop-from-video.py --in=clip.mp4 --name=cover-arch-ai --se
 Проверено на клипе Dreamina из §9 (4 с, палиндром, 8 с петля): **653 КБ** полный, **318 КБ** лёгкий, постер 80 КБ, шаг 1,81, шов 2,27 (≈ один шаг), за 2,5 с меняется **52,9 %** кадра, зона под текстом 3,7 → 10,1. Против нашего рендера это в 3,7 раза больше движения и в 1,3 раза больше веса — вот и вся сделка.
 
 Промт для арки — §8. Порядок такой: промт → Dreamina/Veo/Kling на 8 с → файл в `/tmp` → команда выше → смотреть отчёт и `preview-water.html` → только потом решать, менять ли плиту.
+
+### Вода от Kling: что теперь стоит на первом экране
+
+Третий внешний клип владельца, и единственный из трёх, который годится в обложку. Ветка `FedorMilovanov-patch-4`, коммит `3107427`, файл `kling-v3_a_Hypnotic_cinematic_c.mp4`, blob `aa30b6cbd81663c7082953c877b9e81bfb9d71b1`: 1904×1088, 5,04 с, 2,33 МБ, без звука. Пересобрать производные — двумя командами:
+
+```bash
+git cat-file blob aa30b6cbd81663c7082953c877b9e81bfb9d71b1 > /tmp/kling.mp4
+python3 scripts/brand/loop-from-video.py --in=/tmp/kling.mp4 --name=cover-kling --seconds=2.5 --grade=warm
+```
+
+| файл | вес | зачем |
+|---|---|---|
+| `cover-kling-full.mp4` | **345 КБ** | 1200×630, 5,0 с, палиндром 2,5 + 2,5 |
+| `cover-kling-lite.mp4` | **187 КБ** | тот же кадр, CRF 30, для телефона и медленной сети |
+| `cover-kling-full.jpg` | **73 КБ** | постер, он же первый кадр |
+
+Замеры против арки: шаг **0,73** против 0,13, шов 1,96, за 2,5 с меняется **45,1 %** кадра против 15,3 %, зона под текстом 3,6 → 4,3 против 5,9 → 5,9. То есть втрое больше движения при втрое более ровном фоне под текстом — ровно то, чего не хватало. Шов 1,96 при шаге 0,73 — это 2,7 шага, скрипт печатает предупреждение, и оно честное: на глаз шва не видно, но если кто-то будет искать — вот он.
+
+Два других клипа из того же коммита на первый экран не идут: `truman-motion` — дневная улица, текст на ней не читается; `nocturnal-light` — 651 КБ в лёгком весе, это бюджет страницы фильма, а не обложки. Оба отданы Агенту 2, разбор — в `docs/HANDOFF-TO-AGENT-2.md`.
+
+### Переключатель: две плиты вместо выбора
+
+Владелец не стал выбирать между аркой и водой — он попросил оставить обе и переключать кнопкой. Так и сделано: в правом верхнем углу обложки стоит пара `Вода · Камень`, `role="group"`, `aria-pressed` на каждой, и первый визит открывает воду (`OPENING_PLATE`), потому что в сомнении именно она.
+
+Что это стоит читателю:
+
+* **Простаивающая плита — это один постер, 80 КБ.** Видео за ней не запрашивается вообще: `preload="none"`, а `<source>` вставляется в DOM только в момент, когда плиту впервые включили.
+* **Нажатие — 345 КБ** (187 КБ на телефоне), уже из кеша после первого раза.
+* **Кроссфейд 700 мс**, и уходящая плита все эти 700 мс продолжает играть: заморозить её в середине движения — единственное, что было бы видно в такой короткой склейке.
+* **`prefers-reduced-motion`** убирает и переход, и воспроизведение: переключатель остаётся, но превращается в смену постера, без движения.
+* **Save-Data и медленная сеть** выбирают лёгкий вес для той плиты, которая играет, — как и раньше.
+
+Убрать одну из плит — это удалить её объект из `PLATES` в `src/components/cover-hero.tsx` и три файла из `public/brand/motion/`. Больше ничего не знает о том, что плит две: оба веса, постер, подпись с длиной петли и кнопка берутся из этого объекта. Тест `tests/cover-hero.test.mjs` проверяет бюджеты по именам файлов, а не по списку, поэтому новая плита не может приехать без веса.
+
+Если арку всё-таки оживят снаружи (§8, промт для арки), она меняется тем же способом, что и вода: новый клип → `loop-from-video.py --name=cover-arch` → заменить два `<source>` и постер у объекта `arch`. Переключатель и вёрстка при этом не трогаются.
+
