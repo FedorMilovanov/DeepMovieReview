@@ -197,6 +197,34 @@ await tapTargets(320, 1, "none", "320-gate");
   await ctx.close();
 }
 
+// Browser assert: the publication name stays on screen at phone widths. The
+// owner rejected hiding it to save room; a `display:none` inherited from a
+// shared primitive is invisible in source review and obvious here.
+for (const width of [390, 320]) {
+  const ctx = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: "reduce", isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/films/the-truman-show", { waitUntil: "networkidle" });
+    await page.waitForSelector(".siteHeader .brand", { timeout: 10000 });
+    const name = await page.evaluate(() => {
+      const el = document.querySelector(".siteHeader .brandText");
+      const box = el?.getBoundingClientRect();
+      const style = el ? getComputedStyle(el) : null;
+      return {
+        text: (el?.textContent || "").replace(/\s+/g, " ").trim(),
+        w: Math.round(box?.width || 0), h: Math.round(box?.height || 0),
+        display: style?.display, visibility: style?.visibility,
+      };
+    });
+    record(`publication name stays visible at ${width}px`,
+      name.display !== "none" && name.visibility !== "hidden" && name.w > 10 && name.h > 5 && /CAUSTICS/i.test(name.text),
+      `text="${name.text}" ${name.w}x${name.h} display=${name.display}`);
+  } catch (e) {
+    record(`publication name stays visible at ${width}px`, false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
 // Browser assert: a hover video that fails must leave a readable mark. The
 // media load algorithm drops the queued `pause` event, so a handler that trusts
 // `onPause` keeps the playing state set: the video has no source and the vector

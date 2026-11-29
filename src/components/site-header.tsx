@@ -153,7 +153,7 @@ export function SiteHeader() {
 
   return (
     <header className="siteHeader" data-scrolled={scrolled || undefined} data-observatory={observatory || undefined}>
-      <Link className="brand" href="/" aria-label="DEEP WATERS Глубокие воды — на главную"
+      <Link className="brand" href="/" aria-label="CAUSTICS — на главную"
         onPointerEnter={event => {
           if (event.pointerType !== "mouse" || !emblemAllowed || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
           const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
@@ -194,7 +194,7 @@ export function SiteHeader() {
               <path className="brandEmblemWave2" d="M-24 34.5 q6 -2 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" stroke="currentColor" strokeWidth="1.1" opacity="0.35" />
             </g>
           </svg></span>
-        <span className="brandText"><strong lang="en">DEEP WATERS</strong>{" "}<small>Глубокие воды</small></span>
+        <span className="brandText"><strong lang="en">CAUSTICS</strong></span>
       </Link>
       <nav className="siteNav" aria-label="Основная навигация">
         {navLinks.map((link) => (

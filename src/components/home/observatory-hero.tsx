@@ -108,7 +108,7 @@ export function ObservatoryHero({artwork}:{artwork:ObservatoryArtwork}) {
       </div>
     </div>
     <div className="observatoryFeature">
-      <div className="observatoryFeatureTitle"><div><small>DEEP WATERS · ЖУРНАЛ</small><p>История. Человек. Смысл.</p></div></div>
+      <div className="observatoryFeatureTitle"><div><small>CAUSTICS · ЖУРНАЛ</small><p>История. Человек. Смысл.</p></div></div>
       {canMove?<button type="button" className="observatoryPause" aria-label={paused?"Оживить фон":"Остановить фон"} onClick={()=>setPaused(v=>!v)}>
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">{paused?<path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/>:<><path d="M9 5v14M15 5v14"/></>}</svg><span>{paused?"Оживить фон":"Остановить фон"}</span>
       </button>:null}

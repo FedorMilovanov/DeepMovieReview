@@ -5937,6 +5937,26 @@ test("the page survives paper, anchors and the sticky header", () => {
     !/clip-path|position:\s*absolute|width:\s*1px/.test(brandTextRule),
     "the wordmark must not be clipped: it is the only visible name the header carries",
   );
+  // The owner's canon: the publication is CAUSTICS, and the retired name must
+  // not come back in shipped text. The shell is checked as source because a
+  // renamed header can still leave the old name on the first screen below it.
+  for (const file of ["src/components/site-header.tsx", "src/components/home/observatory-hero.tsx"]) {
+    const source = readFileSync(file, "utf8");
+    assert.ok(
+      !/DEEP WATERS|Deep Waters|Глубокие воды/.test(source),
+      `${file}: the retired publication name must not return to shipped text`,
+    );
+  }
+  // The name is never hidden to save room: a narrow shell shrinks the type.
+  // `display:none` on the wordmark is the exact regression the owner rejected.
+  // Comments are stripped first: a comment explaining the rejected rule would
+  // otherwise be reported as the rule itself.
+  const shellCss = readStylesheet("src/styles/shell/header.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const hidden = shellCss
+    .split("\n")
+    .map((line, index) => ({ line: line.trim(), index: index + 1 }))
+    .filter(({ line }) => /\.brandText\b[^{]*\{[^}]*display:\s*none/.test(line));
+  assert.deepEqual(hidden, [], "the publication name must stay visible at every width");
   assert.match(
     header,
     /className="brandMark" aria-hidden="true"><video[\s\S]*?poster="\/art\/deep-waters-emblem\.png"/,

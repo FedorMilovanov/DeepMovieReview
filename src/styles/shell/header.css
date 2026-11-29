@@ -173,10 +173,14 @@
 .siteMenu a[aria-current="page"],.siteMenuFallback a[aria-current="page"] { color:var(--instrument-gold); box-shadow:inset 2px 0 var(--instrument-gold); }
 .siteMenu a:hover,.siteMenuFallback a:hover { background:var(--instrument-raised); }
 @media (min-width:721px) and (max-width:1020px) {
- .siteHeader:not([data-observatory]) .brandText { display:none; }
+ /* The publication name is never hidden: on a narrow shell it shrinks instead. */
+ .siteHeader:not([data-observatory]) .brandText strong { font-size:.86rem; letter-spacing:.08em; }
 }
 @media (max-width:720px) {
- .siteHeader .brandText { display:none; }
+ /* Explicit display beats the shared `.brandText { display:none }` primitive:
+    the name stays on screen at phone widths, only the type gets smaller. */
+ .siteHeader .brandText { display:grid; }
+ .siteHeader .brandText strong { font-size:.82rem; letter-spacing:.07em; }
  .siteHeader .brandMark { inline-size:40px; block-size:40px; }
  .siteHeader .menuButton { display:inline-flex; align-items:center; gap:.4rem; padding:.55rem .65rem; }
  .siteHeader .readingOutlineSlot:not(:empty) { min-width:0; }
