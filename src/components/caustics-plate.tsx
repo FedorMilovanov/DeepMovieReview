@@ -124,6 +124,8 @@ export function CausticsPlate({ className }: { className?: string }) {
       <figcaption className="coverPlateCaption">
         <span className="coverPlateRule" aria-hidden="true" />
         Обложка Caustics · каустики, 8 секунд
+        {/* The headline is painted into the frame, so it is announced here instead. */}
+        <span className="visuallyHidden">На обложке: исследование кино через библейскую картину мира.</span>
       </figcaption>
     </figure>
   );
