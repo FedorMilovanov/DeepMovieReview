@@ -103,6 +103,9 @@ import {
 } from "../src/data/films/the-truman-show-canonical-evidence";
 import { theTrumanShowCanonicalPackage } from "../src/data/films/the-truman-show-canonical";
 import { theTrumanShowArticle } from "../src/data/films/the-truman-show-article";
+import { projectSceneStudy, isStudySynthesisUnlocked, EPISTEMIC_LABELS, type SceneStudyConfig } from "../src/lib/scene-study";
+import { trumanKitchenStudy } from "../src/data/films/the-truman-show-scene-studies";
+import { formatTimecode } from "../src/lib/timecode";
 import {
   filmShareAssets,
   getFilmShareAsset,
@@ -7579,4 +7582,133 @@ test("early reader anchor bootstrap runs after load and fonts, but never overrid
   const complete = setup({ state: "complete" }); await complete.finish(); assert.equal(complete.calls.length, 1);
   assert.ok(!readerInitialAnchorScript.includes("</script"), "static inline script cannot terminate its own element");
   assert.ok(!readerInitialAnchorScript.includes("history.")); assert.ok(!readerInitialAnchorScript.includes(".focus("));
+});
+
+// --- Scene Study: the double-exposure research instrument -------------------
+
+function studyContext(overrides: Partial<Parameters<typeof projectSceneStudy>[3]> = {}) {
+  return {
+    formatTimecode,
+    stillsEnabled: true,
+    stillsByKey: trumanArticleStills,
+    resolveIllustration: illustrationView,
+    articleHref: "/films/the-truman-show",
+    evidenceHrefBase: "/films/the-truman-show",
+    ...overrides,
+  };
+}
+
+test("scene study resolves every beat from canonical evidence at its ceiling", () => {
+  const projection = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "MAJOR", studyContext());
+  assert.equal(projection.state, "ready");
+  if (projection.state !== "ready") return;
+  const { study } = projection;
+  assert.equal(study.beats.length, trumanKitchenStudy.beats.length);
+  assert.equal(study.positions.length, 3);
+  assert.equal(study.sceneId, "truman-sc-mococoa");
+  const evidenceById = new Map((theTrumanShowCanonicalPackage.evidence ?? []).map(r => [r.id, r]));
+  for (const beat of study.beats) {
+    const evidence = evidenceById.get(beat.evidenceId);
+    assert.ok(evidence, `beat ${beat.id} must cite canonical evidence`);
+    assert.equal(beat.timestampSeconds, evidence!.timestampSeconds);
+    assert.equal(beat.timecode, formatTimecode(evidence!.timestampSeconds));
+    assert.equal(beat.observation, evidence!.observation);
+    for (const position of study.positions) {
+      assert.ok(beat.readings[position.id]?.text.trim(), `beat ${beat.id} needs a ${position.id} reading`);
+    }
+  }
+  // The two still-bearing beats resolve their frames only because rights allow.
+  assert.ok(study.beats.find(b => b.id === "kitchen-tools")?.still);
+  assert.ok(study.beats.find(b => b.id === "kitchen-held")?.still);
+  assert.ok(study.illustration, "the authorial anchor illustration resolves");
+});
+
+test("scene study gates below its ceiling and never sends protected beats", () => {
+  for (const level of ["NONE", "MINOR"] as const) {
+    const projection = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, level, studyContext());
+    assert.equal(projection.state, "gated", `level ${level} must gate`);
+    if (projection.state === "gated") assert.equal(projection.requiredLevel, "MAJOR");
+  }
+  const full = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "FULL", studyContext());
+  assert.equal(full.state, "ready");
+});
+
+test("scene study fails closed on broken references and spoiler downgrades", () => {
+  const badEvidence: SceneStudyConfig = { ...trumanKitchenStudy, beats: trumanKitchenStudy.beats.map((b, i) => i === 0 ? { ...b, evidenceId: "truman-ev-does-not-exist" } : b) };
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, badEvidence, "MAJOR", studyContext()).state, "missing");
+  const badScene: SceneStudyConfig = { ...trumanKitchenStudy, sceneId: "truman-sc-nope" };
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, badScene, "MAJOR", studyContext()).state, "missing");
+  // A beat that cites more-revealing evidence than the study ceiling must not leak.
+  const downgrade: SceneStudyConfig = { ...trumanKitchenStudy, beats: trumanKitchenStudy.beats.map((b, i) => i === 0 ? { ...b, evidenceId: "truman-ev-escape" } : b) };
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, downgrade, "MAJOR", studyContext()).state, "missing");
+  // A missing position reading fails closed rather than rendering a partial bench.
+  const missingReading: SceneStudyConfig = { ...trumanKitchenStudy, beats: trumanKitchenStudy.beats.map((b, i) => i === 0 ? { ...b, readings: { truman: b.readings.truman, viewer: b.readings.viewer } } : b) };
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, missingReading, "MAJOR", studyContext()).state, "missing");
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, undefined, "MAJOR", studyContext()).state, "missing");
+});
+
+test("scene study respects the stills rights switch and the discovery rule", () => {
+  const off = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "MAJOR", studyContext({ stillsEnabled: false }));
+  assert.equal(off.state, "ready");
+  if (off.state === "ready") {
+    assert.ok(off.study.beats.every(b => !b.still), "no film frame may be sent when stills are disabled");
+    assert.ok(off.study.illustration, "the authorial drawing remains as the anchor");
+  }
+  const ready = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "MAJOR", studyContext());
+  assert.equal(ready.state, "ready");
+  if (ready.state !== "ready") return;
+  const { study } = ready;
+  const divergence = study.divergenceBeatId;
+  assert.equal(isStudySynthesisUnlocked(study, new Set([`${divergence}:truman`])), false);
+  assert.equal(isStudySynthesisUnlocked(study, new Set([`${divergence}:truman`, `${divergence}:viewer`])), true);
+  assert.equal(isStudySynthesisUnlocked(study, new Set(["kitchen-held:truman", "kitchen-held:viewer"])), false, "other beats do not unlock the divergence discovery");
+});
+
+test("scene study configuration stays anchored to the signed article", () => {
+  const blockIds = new Set(theTrumanShowArticle.sections.flatMap(s => s.blocks.map(b => b.id)));
+  const sectionIds = new Set(theTrumanShowArticle.sections.map(s => s.id));
+  assert.ok(trumanKitchenStudy.articleAnchorBlockId && blockIds.has(trumanKitchenStudy.articleAnchorBlockId));
+  assert.ok(sectionIds.has(trumanKitchenStudy.synthesis.articleSectionId));
+  for (const beat of trumanKitchenStudy.beats) {
+    if (beat.articleBlockId) assert.ok(blockIds.has(beat.articleBlockId), `beat ${beat.id} links to a real article block`);
+  }
+});
+
+test("scene study projection fails closed on dead article anchors", () => {
+  const badEntry: SceneStudyConfig = { ...trumanKitchenStudy, articleAnchorBlockId: "truman-article-nope" };
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, badEntry, "MAJOR", studyContext()).state, "missing");
+  const badBeat: SceneStudyConfig = { ...trumanKitchenStudy, beats: trumanKitchenStudy.beats.map((b, i) => i === 0 ? { ...b, articleBlockId: "truman-article-nope" } : b) };
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, badBeat, "MAJOR", studyContext()).state, "missing");
+  const badSynthesis: SceneStudyConfig = { ...trumanKitchenStudy, synthesis: { ...trumanKitchenStudy.synthesis, articleSectionId: "truman-article-nope" } };
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, badSynthesis, "MAJOR", studyContext()).state, "missing");
+  // The signed kitchen configuration still resolves after the anchor guard.
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "MAJOR", studyContext()).state, "ready");
+});
+
+test("observatory journal CTA routes through Next Link so back/forward restoration survives", () => {
+  const source = readFileSync("src/components/home/observatory-hero.tsx", "utf8");
+  // A bare <a href="#films"> creates a history entry with null state and breaks
+  // App Router back-restoration; the CTA must stay a router Link with focus move.
+  assert.ok(/<Link[^>]*href="#films"/.test(source), "journal CTA must be a Next Link to #films");
+  assert.ok(!/<a[^>]*href="#films"/.test(source), "no bare anchor to #films may reintroduce the null-state history entry");
+  assert.ok(source.includes("focusJournal"), "focus must move to the journal on arrival");
+});
+
+test("scene study decisive gesture carries the strongest counter-argument and source limit", () => {
+  const projection = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "MAJOR", studyContext());
+  assert.equal(projection.state, "ready");
+  if (projection.state !== "ready") return;
+  const { study } = projection;
+  assert.equal(study.decisiveBeatId, "kitchen-tools");
+  const decisive = study.beats.find(b => b.id === study.decisiveBeatId);
+  assert.ok(decisive, "the decisive gesture is a projected beat");
+  assert.ok(decisive!.counter?.text.trim(), "the decisive gesture carries a counter-argument");
+  assert.ok(decisive!.counter!.status in EPISTEMIC_LABELS, "the counter-argument is status-marked, not a verdict");
+  assert.ok(decisive!.sourceLimit?.trim(), "the decisive gesture states what the source cannot establish");
+  assert.ok(decisive!.articleBlockId, "the counter-argument leads back to a concrete article paragraph");
+});
+
+test("scene study projection fails closed on an unknown decisive gesture", () => {
+  const badDecisive: SceneStudyConfig = { ...trumanKitchenStudy, decisiveBeatId: "kitchen-nope" };
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, badDecisive, "MAJOR", studyContext()).state, "missing");
 });

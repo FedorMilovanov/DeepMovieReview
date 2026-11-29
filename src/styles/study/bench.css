@@ -1,0 +1,380 @@
+/* The optical bench: a porthole stage on the left, the knowledge readout on the
+   right. The porthole quotes the Observatory window and the bronze emblem. */
+
+.studyBench {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: var(--space-6) var(--space-7);
+  align-items: start;
+}
+
+.studyStageColumn {
+  display: grid;
+  gap: var(--space-5);
+  position: sticky;
+  top: calc(var(--space-6) + 3.5rem);
+}
+
+.studyStage {
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+}
+
+.studyPorthole {
+  position: relative;
+  width: min(100%, 26rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  /* Deep-water glow behind the glass: the one place the abyss shows through. */
+  background: radial-gradient(circle at 50% 42%, #0d2431 0%, #07131c 46%, #030303 78%);
+  box-shadow: 0 30px 90px rgb(0 0 0 / 0.6);
+}
+
+.studyPortholeRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--study-ring);
+  box-shadow:
+    inset 0 0 0 6px rgb(0 0 0 / 0.55),
+    inset 0 0 0 7px color-mix(in srgb, var(--study-ring) 55%, transparent),
+    inset 0 2px 18px rgb(0 0 0 / 0.7);
+  pointer-events: none;
+}
+
+/* Rivets around the ring, like the emblem's porthole. */
+.studyPortholeRing::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 0%, var(--study-ring) 0 2.5px, transparent 3px),
+    radial-gradient(circle at 100% 50%, var(--study-ring) 0 2.5px, transparent 3px),
+    radial-gradient(circle at 50% 100%, var(--study-ring) 0 2.5px, transparent 3px),
+    radial-gradient(circle at 0% 50%, var(--study-ring) 0 2.5px, transparent 3px);
+  opacity: 0.8;
+}
+
+.studyPortholeGlass {
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #04101a;
+}
+
+.studyStageMedia {
+  position: absolute;
+  inset: 0;
+}
+
+.studyStageMedia picture,
+.studyStageMedia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.studyStage[data-kind="illustration"] .studyStageMedia img { object-position: 62% 38%; }
+
+.studyShell[data-motion="on"] .studyStageMedia {
+  animation: study-media-in var(--duration-slow) var(--ease-quiet);
+}
+
+@keyframes study-media-in {
+  from { opacity: 0.25; transform: scale(1.035); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* A light sweep crosses the glass when the knowledge position changes. */
+.studyLightSweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--study-accent) 30%, transparent) 48%, transparent 66%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.studyShell[data-motion="on"] .studyLightSweep {
+  animation: study-sweep 900ms var(--ease-quiet);
+}
+
+@keyframes study-sweep {
+  0% { opacity: 0; transform: translateX(-60%); }
+  35% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateX(60%); }
+}
+
+.studyPortholeCaustics {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 40% at 30% 18%, color-mix(in srgb, var(--study-accent) 16%, transparent), transparent 70%),
+    radial-gradient(50% 30% at 72% 80%, rgb(185 226 242 / 0.08), transparent 70%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.studyStageCaption {
+  display: grid;
+  gap: var(--space-1);
+  text-align: center;
+  max-width: 30rem;
+}
+
+.studyStageCaption span {
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.studyStageCaption small { color: var(--ink-4); font-size: 0.72rem; line-height: 1.5; }
+
+/* The knowledge shutter. */
+.studyShutter {
+  display: grid;
+  gap: var(--space-3);
+  width: min(100%, 26rem);
+  margin-inline: auto;
+}
+
+.studyShutterLabel {
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.studyShutterControls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.studyPosition {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding: var(--space-3);
+  border: 1px solid var(--stroke-default);
+  background: var(--surface-1);
+  color: var(--ink-2);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard);
+}
+
+.studyPosition:hover { border-color: var(--stroke-strong); }
+
+.studyPosition[aria-pressed="true"] {
+  border-color: var(--study-accent);
+  background: color-mix(in srgb, var(--study-accent) 10%, var(--surface-1));
+  color: var(--ink-1);
+}
+
+.studyPositionDot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--study-lamp-0);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--study-lamp-0) 60%, transparent);
+}
+
+.studyPositionDot[data-lamp="1"] { background: var(--study-lamp-1); box-shadow: 0 0 10px color-mix(in srgb, var(--study-lamp-1) 60%, transparent); }
+.studyPositionDot[data-lamp="2"] { background: var(--study-lamp-2); box-shadow: 0 0 10px color-mix(in srgb, var(--study-lamp-2) 60%, transparent); }
+
+.studyPositionCopy { display: grid; gap: 0.15rem; }
+.studyPositionCopy strong { font-family: var(--font-display); font-size: 1.02rem; line-height: 1.1; }
+.studyPositionCopy small { color: var(--ink-4); font-size: 0.72rem; line-height: 1.35; }
+
+.studyPositionQuestion {
+  font-size: var(--type-body);
+  color: var(--ink-3);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* The readout column. */
+.studyReadoutColumn { display: grid; gap: var(--space-4); align-content: start; }
+
+.studyReadout {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--stroke-default);
+  border-top: 2px solid var(--study-accent);
+  background: var(--surface-1);
+}
+
+.studyReadoutHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+}
+
+.studyTimecode {
+  font-family: var(--font-meta);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--study-accent);
+}
+
+.studyBeatLabel {
+  font-family: var(--font-display);
+  font-size: var(--type-display-3);
+  line-height: 1.1;
+  flex: 1 1 auto;
+}
+
+.studyStatus {
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--stroke-default);
+  color: var(--ink-3);
+}
+
+.studyStatus[data-status="OBSERVED"] { color: var(--study-lamp-2); border-color: color-mix(in srgb, var(--study-lamp-2) 45%, transparent); }
+.studyStatus[data-status="INFERRED"] { color: var(--study-lamp-0); border-color: color-mix(in srgb, var(--study-lamp-0) 45%, transparent); }
+.studyStatus[data-status="REPORTED"] { color: var(--study-lamp-1); border-color: color-mix(in srgb, var(--study-lamp-1) 45%, transparent); }
+.studyStatus[data-status="UNVERIFIED"] { color: var(--instrument-warning); border-color: color-mix(in srgb, var(--instrument-warning) 45%, transparent); }
+
+.studyReading { display: grid; gap: var(--space-2); }
+
+.studyReadingPosition {
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.studyReadingText {
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  line-height: 1.62;
+  color: var(--ink-1);
+}
+
+.studyDelta {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-left: 2px solid var(--study-accent);
+  background: color-mix(in srgb, var(--study-accent) 7%, transparent);
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.studyDelta span { color: var(--study-accent); }
+
+/* The strongest counter-argument sits beside the decisive gesture. It is a
+   challenge to the dominant reading, so it carries the caution tone; the source
+   limit below it states plainly what the material cannot establish. */
+.studyCounter {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-left: 2px solid var(--instrument-warning);
+  background: color-mix(in srgb, var(--instrument-warning) 6%, transparent);
+}
+
+.studyCounterLabel {
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--instrument-warning);
+}
+
+.studyCounterText { color: var(--ink-2); font-size: 0.92rem; line-height: 1.6; }
+
+.studySourceLimit { display: grid; gap: var(--space-1); color: var(--ink-3); font-size: 0.85rem; line-height: 1.55; }
+
+.studySourceLimitLabel {
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.studyBasis { border-top: 1px solid var(--stroke-subtle); padding-top: var(--space-3); }
+
+.studyBasis summary {
+  cursor: pointer;
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.studyBasis summary:hover { color: var(--ink-1); }
+
+.studyObservation {
+  margin-top: var(--space-3);
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.studyLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.studyLinks a {
+  color: var(--ink-2);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  border-bottom: 1px solid var(--stroke-warm);
+}
+
+.studyLinks a:hover,
+.studyLinks a:focus-visible { color: var(--ink-1); }
+
+.studyCoverage {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--stroke-subtle);
+  background: var(--surface-2);
+}
+
+.studyCoverageLabel {
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.studyCoverageValue { font-size: 0.9rem; color: var(--ink-2); }
+
+.studyCoverageBar {
+  display: block;
+  height: 2px;
+  background: var(--stroke-subtle);
+}
+
+.studyCoverageBar i {
+  display: block;
+  height: 100%;
+  background: var(--study-accent);
+  transition: width var(--duration-standard) var(--ease-standard);
+}

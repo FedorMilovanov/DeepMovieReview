@@ -94,8 +94,12 @@ export function ObservatoryHero({artwork}:{artwork:ObservatoryArtwork}) {
         <p className="observatoryPromise">Здесь кино становится исследованием.</p>
         <p className="observatoryIntro">Мы разбираем, как устроена сцена, почему мы верим герою и какой нравственный вопрос фильм оставляет зрителю.</p>
         <div className="observatoryActions">
+          {/* A Next Link, not a bare anchor: a native fragment navigation would
+              leave a null-state history entry that the App Router cannot restore
+              when the reader returns from a film. Routing it through the router
+              keeps back/forward restoration intact; focus lands on the journal. */}
           <Link className="buttonPrimary observatoryCta" href="#films" onClick={focusJournal}>
-            <span className="observatoryCtaIcon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" opacity=".32"/><circle cx="24" cy="24" r="15"/><path d="m24 9 8.7 5L37 22l-5 9-9 5-9-5-4-9 5-9z" opacity=".55"/><path d="m24 13 8 14-8 9-8-9z"/><path d="M24 13v23m-8-9h16" opacity=".55"/><path d="M24 2v3m22 19h-3M24 46v-3M2 24h3"/></svg></span>
+            <span className="observatoryCtaIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="2.6"/></svg></span>
             <span className="observatoryCtaCopy"><strong>Выбрать фильм</strong><small lang="en">EXPLORE THE JOURNAL</small></span>
             <svg className="observatoryCtaArrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5"/></svg>
           </Link>

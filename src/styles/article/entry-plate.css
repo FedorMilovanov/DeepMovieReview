@@ -1,0 +1,99 @@
+/* The film's opening plate: a cinematic image that carries the reader down from
+   the journal Observatory into the film's world. Bronze porthole grammar,
+   obsidian shade, thesis question set in the display face. */
+
+.filmEntryPlate {
+  position: relative;
+  width: min(calc(100% - 2 * max(var(--gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))), var(--container-max));
+  margin: var(--space-5) auto 0;
+  aspect-ratio: 16 / 7;
+  min-height: 18rem;
+  overflow: hidden;
+  border: 1px solid var(--stroke-warm);
+  border-radius: var(--radius-panel);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-dmr-depth, 0 34px 110px rgb(0 0 0 / 0.58));
+}
+
+.filmEntryPlateMedia { position: absolute; inset: 0; }
+
+.filmEntryPlateMedia img { object-fit: cover; object-position: 62% 42%; }
+
+.filmEntryPlateShade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgb(3 3 3 / 0.92) 0%, rgb(3 3 3 / 0.55) 34%, rgb(3 3 3 / 0.12) 62%, rgb(3 3 3 / 0.28) 100%),
+    radial-gradient(120% 90% at 50% 0%, transparent 55%, rgb(3 3 3 / 0.5) 100%);
+}
+
+/* A thin bronze porthole hairline inside the plate edge. The inner radius is
+   the outer radius minus the inset, so the two frames stay parallel and the
+   hairline gap is uniform — concentric rounded rects with a mismatched radius
+   bulge at the corners and read as crooked. */
+.filmEntryPlateRing {
+  position: absolute;
+  inset: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--accent-restoration-soft) 42%, transparent);
+  border-radius: calc(var(--radius-panel) - 0.5rem);
+  pointer-events: none;
+}
+
+.filmEntryPlateCopy {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: grid;
+  gap: var(--space-2);
+  padding: clamp(var(--space-4), 4vw, var(--space-6));
+}
+
+.filmEntryPlateKicker {
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--instrument-gold);
+}
+
+.filmEntryPlateQuestion {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.6vw, 2.2rem);
+  line-height: 1.16;
+  letter-spacing: var(--tracking-display);
+  color: var(--ink-1);
+  max-width: 30ch;
+  text-wrap: balance;
+}
+
+.filmEntryPlateMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+
+/* Arrival choreography: the words rise into the frame. The image itself is
+   owned by the shared-element transition when navigating from the index. */
+.filmEntryPlateCopy > * {
+  animation: film-plate-rise var(--duration-slow) var(--ease-quiet) backwards;
+}
+
+.filmEntryPlateCopy > *:nth-child(2) { animation-delay: 90ms; }
+.filmEntryPlateCopy > *:nth-child(3) { animation-delay: 180ms; }
+
+@keyframes film-plate-rise {
+  from { opacity: 0; transform: translateY(0.9rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 720px) {
+  .filmEntryPlate { aspect-ratio: 4 / 3; min-height: 16rem; }
+  .filmEntryPlateQuestion { max-width: 24ch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filmEntryPlateCopy > * { animation: none; }
+}

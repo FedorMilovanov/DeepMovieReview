@@ -50,6 +50,7 @@ export function SiteHeader() {
     video.removeAttribute("src");
     video.load();
   }
+  const [emblemPlaying, setEmblemPlaying] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuPathname, setMenuPathname] = useState(pathname);
@@ -166,7 +167,26 @@ export function SiteHeader() {
         <span className="brandMark" aria-hidden="true"><video ref={emblemVideoRef} className="brandEmblemVideo"
           poster="/art/deep-waters-emblem.png" width={144} height={144} muted loop playsInline preload="none"
           disablePictureInPicture disableRemotePlayback tabIndex={-1} aria-hidden="true"
-          onError={event => { if (event.currentTarget.getAttribute("src")) restoreEmblemPoster(event.currentTarget); }} /></span>
+          data-playing={emblemPlaying || undefined}
+          onPlay={() => setEmblemPlaying(true)}
+          onPause={() => setEmblemPlaying(false)}
+          onError={event => { if (event.currentTarget.getAttribute("src")) restoreEmblemPoster(event.currentTarget); }} />
+          {/* Idle face: a crisp vector porthole — eye, iris, waterline and a
+              travelling lens glint — legible at 34px where the raster poster
+              muddied. The owner's hover video cross-fades in over it. */}
+          <svg className="brandEmblem" viewBox="0 0 48 48" fill="none" aria-hidden="true"
+            data-animated={emblemAllowed || undefined} data-hidden={emblemPlaying || undefined}>
+            <defs><clipPath id="dw-emblem-clip"><circle cx="24" cy="24" r="20" /></clipPath></defs>
+            <circle cx="24" cy="24" r="21.5" stroke="currentColor" strokeWidth="1.6" opacity="0.9" />
+            <circle className="brandEmblemGlint" cx="24" cy="24" r="21.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeDasharray="7 128" />
+            <path d="M7 24 Q24 11 41 24 Q24 37 7 24 Z" stroke="currentColor" strokeWidth="1.4" />
+            <circle cx="24" cy="24" r="5" stroke="currentColor" strokeWidth="1.3" />
+            <circle cx="24" cy="24" r="1.9" fill="currentColor" />
+            <g clipPath="url(#dw-emblem-clip)">
+              <path className="brandEmblemWave" d="M-24 31 q6 -2.5 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" stroke="currentColor" strokeWidth="1.2" opacity="0.7" />
+              <path className="brandEmblemWave2" d="M-24 34.5 q6 -2 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" stroke="currentColor" strokeWidth="1.1" opacity="0.35" />
+            </g>
+          </svg></span>
         <span className="brandText"><strong lang="en">DEEP WATERS</strong>{" "}<small>Глубокие воды</small></span>
       </Link>
       <nav className="siteNav" aria-label="Основная навигация">

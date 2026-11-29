@@ -1,12 +1,14 @@
 import { readerInitialAnchorScript } from "@/lib/reader-initial-anchor";
 import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/film-article/article-view";
+import { FilmEntryPlate } from "@/components/film-article/film-entry-plate";
 import { getArticleMeasurementBundle } from "@/data/article-measurements";
 import { getProductionDossier } from "@/data/films/production-dossiers";
+import { listSceneStudies } from "@/data/scene-studies";
 import { filmStillsServable } from "@/data/site-config";
 import { projectFilmModule } from "@/lib/film-module-projection";
 import { projectArticleSections } from "@/lib/film-article";
-import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
+import { canRevealSpoiler, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
 import type { FilmPackage } from "@/lib/film-package";
 
 export function FilmArticleReading({ filmPackage, spoilerLevel }: { filmPackage: FilmPackage; spoilerLevel: SpoilerLevel }) {
@@ -21,6 +23,15 @@ export function FilmArticleReading({ filmPackage, spoilerLevel }: { filmPackage:
   });
   const finalModule = filmPackage.modules.find(module => module.kind === "final-synthesis");
   const finalProjection = finalModule ? projectFilmModule(finalModule, spoilerLevel) : null;
+  const primaryStudy = listSceneStudies(filmPackage.film.slug)[0];
+  const sceneStudyEntry = primaryStudy
+    ? {
+        href: withSpoilerQuery(`/films/${filmPackage.film.slug}/study/${primaryStudy.id}`, spoilerLevel),
+        title: primaryStudy.title,
+        standfirst: primaryStudy.standfirst,
+        anchorBlockId: primaryStudy.articleAnchorBlockId,
+      }
+    : undefined;
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -54,6 +65,8 @@ export function FilmArticleReading({ filmPackage, spoilerLevel }: { filmPackage:
         moduleHeadings={Object.fromEntries(
           filmPackage.modules.map((filmModule) => [filmModule.id, filmModule.heading]),
         )}
+        entryPlate={<FilmEntryPlate filmPackage={filmPackage} />}
+        sceneStudyEntry={sceneStudyEntry}
       />
     </>
   );
