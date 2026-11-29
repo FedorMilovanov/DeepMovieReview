@@ -14,22 +14,29 @@
   z-index: -2;
   width: 100%;
   height: min(62vh, 520px);
-  /* Plate plus grain in one layer: two backgrounds on one element cost one
-     paint and keep the DOM free of decoration nodes. */
-  background-image: var(--section-grain), var(--section-art);
-  background-position: left top, center 35%;
-  background-size: 512px auto, cover;
-  background-repeat: repeat, no-repeat;
+  /* Three backgrounds on one element cost one paint and keep the DOM free of
+     decoration nodes: an edge fade painted *over* the plate, the grain, and the
+     plate itself. The fade is first because background layers paint top-down —
+     it dissolves the plate into the canvas where the section's 1440 px band
+     ends, instead of leaving the straight edge of a photograph. */
+  background-image:
+    linear-gradient(90deg, var(--surface-canvas) 0%, transparent 11%, transparent 86%, var(--surface-canvas) 100%),
+    var(--section-grain),
+    var(--section-art);
+  background-position: left top, left top, center 35%;
+  background-size: 100% 100%, 512px auto, cover;
+  background-repeat: no-repeat, repeat, no-repeat;
   /* The plate is atmosphere, not a picture: a light blur and a desaturating
-     filter keep a recognisable room or curtain from reading as a strays
+     filter keep a recognisable room or curtain from reading as a stray
      photograph behind the text. */
   filter: saturate(0.8) blur(1.5px);
   transform: scale(1.02);
   transform-origin: center top;
   /* Fade in after the section rule and out before the next one, so the plate
      never touches a border or a heading's baseline. */
-  mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 54%, transparent 100%);
-  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 62%, transparent 100%);
+  opacity: 0.66;
 }
 
 /* Text safety first: the scrim is what allows the plate to be anything. */
@@ -41,27 +48,45 @@
   width: 100%;
   height: min(62vh, 520px);
   background:
-    linear-gradient(90deg, rgb(6 6 5 / 0.9) 0%, rgb(6 6 5 / 0.62) 46%, rgb(6 6 5 / 0.3) 100%),
-    linear-gradient(180deg, rgb(6 6 5 / 0.55) 0%, transparent 42%, rgb(6 6 5 / 0.7) 100%);
+    linear-gradient(90deg, rgb(6 6 5 / 0.87) 0%, rgb(6 6 5 / 0.52) 46%, rgb(6 6 5 / 0.18) 100%),
+    linear-gradient(180deg, rgb(6 6 5 / 0.5) 0%, transparent 42%, rgb(6 6 5 / 0.68) 100%);
   pointer-events: none;
 }
 
 @media (max-width: 720px) {
   .sectionArt::before {
     height: min(46vh, 340px);
-    opacity: 0.3;
+    opacity: 0.38;
   }
 
   .sectionArt::after {
     height: min(46vh, 340px);
     background:
-      linear-gradient(90deg, rgb(6 6 5 / 0.92) 0%, rgb(6 6 5 / 0.74) 60%, rgb(6 6 5 / 0.5) 100%),
-      linear-gradient(180deg, rgb(6 6 5 / 0.5) 0%, transparent 40%, rgb(6 6 5 / 0.72) 100%);
+      linear-gradient(90deg, rgb(6 6 5 / 0.9) 0%, rgb(6 6 5 / 0.7) 60%, rgb(6 6 5 / 0.42) 100%),
+      linear-gradient(180deg, rgb(6 6 5 / 0.5) 0%, transparent 40%, rgb(6 6 5 / 0.7) 100%);
   }
 }
 
+/* A printed page cannot host a layer this subtle: it would either vanish or
+   print as a grey rectangle under the text. The section keeps its rule. */
+@media print {
+  .sectionArt::before,
+  .sectionArt::after {
+    display: none;
+  }
+}
+
+/* Lite is a request, not a hint: the plate is the first thing to go. The site's
+   own quality tier is used rather than `prefers-reduced-data`, because Chromium
+   never shipped that query — a rule nobody can trigger is not a courtesy. */
+html[data-quality-tier="lite"] .sectionArt::before,
+html[data-quality-tier="lite"] .sectionArt::after {
+  display: none;
+}
+
 @media (prefers-reduced-data: reduce) {
-  .sectionArt::before {
+  .sectionArt::before,
+  .sectionArt::after {
     display: none;
   }
 }
