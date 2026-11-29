@@ -2,9 +2,13 @@
   /* The wordmark stays on phones: the seal alone does not say the name, and
      the lockup plus the menu button still fit inside a 360 px gutter. Only the
      type size steps down, so the tracking survives. */
+  /* Below 900px the slogan would render at a 6px cap height — texture, not
+     text. It is dropped from the lockup instead of being shrunk into a smear,
+     so the name stays legible and the seal keeps its air. */
   .brandLockup {
-    height: 21px;
-    width: 100px;
+    height: 11px;
+    width: 102px;
+    background-image: url("/brand/lockup-compact.svg");
   }
 
   .siteFooter {
