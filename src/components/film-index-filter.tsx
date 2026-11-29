@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { filterFilmIndex, type FilmIndexEntry } from "@/lib/film-index";
 import { useHydrated } from "@/lib/use-hydrated";
+import { NavigationStatus } from "@/components/film-transition-link";
 
 export type { FilmIndexEntry } from "@/lib/film-index";
 
@@ -52,6 +53,7 @@ export function FilmIndexFilter({ films }: { films: FilmIndexEntry[] }) {
             <span className="filmRowMeta">
               <span className="filmRowYear">{film.year}</span>{!film.published ? <span className="filmRowStatus">{film.status}</span>:null}<span className="filmRowRead">{film.published ? "Читать разбор" : "Предпросмотр"} <span aria-hidden="true">→</span></span>
             </span>
+            <NavigationStatus manualPending={false} />
           </Link>
         ))}
       </div>
