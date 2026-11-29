@@ -1,0 +1,96 @@
+// GM-02 study evidence capture — runs in CI to publish auditor-accessible
+// artifacts (screenshots + browser asserts + manifest) instead of relying on
+// ephemeral sandbox URLs. Uses the playwright-core chromium installed by CI.
+// Local override: CHROMIUM_PATH=/path/to/chrome BASE_URL=http://127.0.0.1:3000
+import { chromium } from "playwright-core";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const BASE = process.env.BASE_URL || "http://127.0.0.1:3000";
+const OUT = process.env.EVIDENCE_DIR || "study-evidence";
+mkdirSync(OUT, { recursive: true });
+const exe = process.env.CHROMIUM_PATH || undefined;
+const browser = await chromium.launch({ executablePath: exe, headless: true, args: ["--no-sandbox"] });
+const results = [];
+const record = (name, ok, detail = "") => { results.push({ name, ok, detail }); console.log(`${ok ? "PASS" : "FAIL"} ${name}${detail ? " — " + detail : ""}`); };
+
+async function shot(path, w, h, mobile, name, actions) {
+  const ctx = await browser.newContext({ colorScheme: "dark", reducedMotion: "reduce", viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + path, { waitUntil: "networkidle", timeout: 60000 });
+    for (const a of actions || []) {
+      if (a.click) await page.locator(a.click).first().click({ timeout: 8000 });
+      if (a.eval) await page.evaluate(a.eval);
+      if (a.waitMs) await page.waitForTimeout(a.waitMs);
+    }
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.waitForTimeout(300);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+    await page.screenshot({ path: join(OUT, name + ".png"), fullPage: false });
+    record(`capture ${name}`, overflow, `${w}x${h} overflowOK=${overflow}`);
+  } catch (e) {
+    record(`capture ${name}`, false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
+// Core views (new emblem + viewfinder CTA + concentric entry-plate ring).
+await shot("/", 1440, 900, false, "home-1440");
+await shot("/", 390, 844, true, "home-390");
+await shot("/films/the-truman-show", 1440, 900, false, "film-entry-1440");
+await shot("/films/the-truman-show", 390, 844, true, "film-entry-390");
+const unlock = [
+  { click: '.studyBeat[data-divergence="true"]', waitMs: 200 },
+  { click: '.studyPosition[aria-pressed="false"]' },
+  { click: '.studyPosition[aria-pressed="false"]', waitMs: 200 },
+];
+await shot("/films/the-truman-show/study/kitchen?spoilers=major", 1440, 900, false, "study-after-1440", unlock);
+await shot("/films/the-truman-show/study/kitchen?spoilers=major", 390, 844, true, "study-after-390", unlock);
+await shot("/films/the-truman-show/study/kitchen?spoilers=major", 1440, 900, false, "study-counter-1440", [{ click: '.studyBeat[data-decisive="true"]', waitMs: 300 }, { eval: "document.querySelector('.studyReadout')?.scrollIntoView({block:'center'})" }]);
+
+// Browser assert: back from film restores the journal #films (GM-02 fix).
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.locator(".observatoryCta").click();
+    await page.waitForSelector("#films", { timeout: 8000 });
+    await page.locator('#films a[href*="/films/the-truman-show"]').first().click();
+    await page.waitForURL("**/films/the-truman-show**", { timeout: 8000 });
+    await page.waitForSelector(".articleShell", { timeout: 8000 });
+    await page.goBack();
+    await page.waitForTimeout(800);
+    const films = await page.locator("#films").count();
+    const cards = await page.locator('#films a[href*="/films/the-truman-show"]').count();
+    const article = await page.locator(".articleShell").count();
+    const title = await page.title();
+    record("back-nav restores #films", films === 1 && cards >= 1 && article === 0 && !/Шоу Трумана/.test(title), `films=${films} cards=${cards} article=${article}`);
+  } catch (e) {
+    record("back-nav restores #films", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
+// Browser assert: NONE kitchen renders no MAJOR text (case-insensitive).
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/films/the-truman-show/study/kitchen?spoilers=none", { waitUntil: "networkidle" });
+    const text = (await page.evaluate(() => document.body.innerText)).toLowerCase();
+    const majorNeedles = ["мэрил держит инструменты", "разворот инструмента к камере не доказывает", "выборка кадров и субтитры не устанавливают"];
+    const leaked = majorNeedles.filter(n => text.includes(n));
+    record("NONE kitchen has no MAJOR text", leaked.length === 0, leaked.length ? "leaked: " + leaked.join("; ") : "gate only");
+  } catch (e) {
+    record("NONE kitchen has no MAJOR text", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
+await browser.close();
+const failed = results.filter(r => !r.ok);
+writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ base: BASE, generatedAt: new Date().toISOString(), results }, null, 2));
+console.log(`STUDY_EVIDENCE ${failed.length === 0 ? "OK" : "FAILURES=" + failed.length} (${results.length} checks)`);
+process.exit(failed.length === 0 ? 0 : 1);

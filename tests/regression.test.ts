@@ -7712,3 +7712,39 @@ test("scene study projection fails closed on an unknown decisive gesture", () =>
   const badDecisive: SceneStudyConfig = { ...trumanKitchenStudy, decisiveBeatId: "kitchen-nope" };
   assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, badDecisive, "MAJOR", studyContext()).state, "missing");
 });
+
+test("NONE kitchen study contains no MAJOR text (case-insensitive leak guard)", () => {
+  const none = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "NONE", studyContext());
+  assert.equal(none.state, "gated", "NONE must gate the kitchen study");
+  // Structural proof: the gated payload carries only gate metadata, no study content.
+  assert.deepEqual(Object.keys(none).sort(), ["filmTitle", "requiredLevel", "state", "title"]);
+
+  const major = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "MAJOR", studyContext());
+  assert.equal(major.state, "ready");
+  if (major.state !== "ready" || none.state !== "gated") return;
+
+  // Collect every distinctive protected string from the MAJOR content (readings,
+  // counter-argument, source limit, synthesis) and assert none survives into NONE.
+  const strings = new Set<string>();
+  const walk = (value: unknown) => {
+    if (typeof value === "string") { if (value.trim().length >= 16) strings.add(value.trim()); return; }
+    if (Array.isArray(value)) { value.forEach(walk); return; }
+    if (value && typeof value === "object") Object.values(value).forEach(walk);
+  };
+  walk(major.study.beats);
+  walk(major.study.synthesis);
+  // The gate legitimately shows the study title and film title; a protected
+  // string that is part of those titles (e.g. the synthesis heading echoes the
+  // title) is not a leak. Anything else must be absent from the NONE payload.
+  const gateTitle = none.title.toLowerCase();
+  const gateFilm = none.filmTitle.toLowerCase();
+  const noneBlob = JSON.stringify(none).toLowerCase();
+  let checked = 0;
+  for (const s of strings) {
+    const needle = s.toLowerCase();
+    if (gateTitle.includes(needle) || gateFilm.includes(needle)) continue;
+    assert.ok(!noneBlob.includes(needle), `NONE leaks MAJOR text: «${s.slice(0, 70)}»`);
+    checked++;
+  }
+  assert.ok(checked >= 10, `the leak guard must inspect protected MAJOR strings (checked ${checked})`);
+});

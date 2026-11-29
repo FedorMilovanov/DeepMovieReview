@@ -1,0 +1,78 @@
+name: Study evidence (GM-02)
+
+# Publishes auditor-accessible scene-study evidence (screenshots + browser
+# asserts + the W01 patch) as GitHub Actions artifacts, so delivery does not
+# depend on ephemeral sandbox URLs. Runs on the GM-02 branch and on demand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/dcd061ab-deepmoviereview]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: study-evidence-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  study-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DMR_PREVIEW_CONTENT_ENABLED: "true"
+      DMR_SITE_INDEXING_ENABLED: "false"
+      DMR_SITE_URL: "https://deepwaters.example.test"
+    steps:
+      - name: Checkout (with parent for the patch)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        run: npm run build
+
+      - name: Install chromium for evidence capture
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Capture study evidence and run browser asserts
+        shell: bash
+        run: |
+          set -euo pipefail
+          PORT=3210 npm run start -- -p 3210 > /tmp/study-evidence-next.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=false
+          for _ in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3210/ > /dev/null; then ready=true; break; fi
+            sleep 1
+          done
+          if [[ "$ready" != "true" ]]; then echo "server not ready"; cat /tmp/study-evidence-next.log; exit 1; fi
+          BASE_URL=http://127.0.0.1:3210 EVIDENCE_DIR=study-evidence node scripts/study-evidence.mjs
+
+      - name: Generate the W01 patch against the wave base
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p study-evidence
+          git format-patch -1 HEAD --stdout > study-evidence/gm-02-w01.patch || true
+          echo "patch bytes: $(wc -c < study-evidence/gm-02-w01.patch)"
+
+      - name: Upload study evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gm02-study-evidence-${{ github.sha }}
+          path: study-evidence/
+          if-no-files-found: warn
+          retention-days: 14
