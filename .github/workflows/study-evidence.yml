@@ -48,6 +48,22 @@ jobs:
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
 
+      # Code-correctness gates BEFORE the build: a green Next build does not
+      # prove strict TypeScript compiles or that the domain contract holds
+      # (MAX AGENT 2 audit №4 §3; AGENTS.md "Quality gates"). Mirrors the
+      # GM-04 session-evidence gate. If typecheck is red, fix it — never skip.
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Style contract
+        run: node scripts/style-contract.mjs
+
+      - name: Domain regression tests
+        run: node scripts/run-regression-tests.mjs
+
       - name: Build
         run: npm run build
 
