@@ -452,14 +452,14 @@ test("the reading tells the reader how strong the records are, not how many", ()
   const weak = register(basis({ material: "secondary", outcome: "subtitle", unrecorded: ["reviewer", "date"] }));
   assert.ok(ids.length > 0, "sanity: the published film has a register to read");
 
-  const render = (module: FilmModule, ctx: FilmModuleRenderContext): string | null => {
-    switch (module.kind) {
-      case "family-youth": return renderToStaticMarkup(createElement(FamilyYouthModuleView, { module, context: ctx }));
-      case "teaching-signals": return renderToStaticMarkup(createElement(TeachingSignalsModuleView, { module, context: ctx }));
-      case "craft": return renderToStaticMarkup(createElement(CraftModuleView, { module, context: ctx }));
-      case "meaning": return renderToStaticMarkup(createElement(MeaningModuleView, { module, context: ctx }));
-      case "decision": return renderToStaticMarkup(createElement(DecisionModuleView, { module, context: ctx }));
-      case "moral-analysis": return renderToStaticMarkup(createElement(MoralAnalysisModuleView, { module, context: ctx }));
+  const render = (item: FilmModule, ctx: FilmModuleRenderContext): string | null => {
+    switch (item.kind) {
+      case "family-youth": return renderToStaticMarkup(createElement(FamilyYouthModuleView, { module: item, context: ctx }));
+      case "teaching-signals": return renderToStaticMarkup(createElement(TeachingSignalsModuleView, { module: item, context: ctx }));
+      case "craft": return renderToStaticMarkup(createElement(CraftModuleView, { module: item, context: ctx }));
+      case "meaning": return renderToStaticMarkup(createElement(MeaningModuleView, { module: item, context: ctx }));
+      case "decision": return renderToStaticMarkup(createElement(DecisionModuleView, { module: item, context: ctx }));
+      case "moral-analysis": return renderToStaticMarkup(createElement(MoralAnalysisModuleView, { module: item, context: ctx }));
       default: return null;
     }
   };
@@ -469,15 +469,15 @@ test("the reading tells the reader how strong the records are, not how many", ()
       .join(" | ");
 
   let checked = 0;
-  for (const module of pkg.modules ?? []) {
-    const strongHtml = render(module, strong);
+  for (const moduleItem of pkg.modules ?? []) {
+    const strongHtml = render(moduleItem, strong);
     const strongReadings = readingsIn(strongHtml);
     if (!strongReadings) continue; // this view prints no reading; round 17 counts that separately
     checked += 1;
     assert.notEqual(
       strongReadings,
-      readingsIn(render(module, weak)),
-      `${module.kind}: the reading is identical for a register of frames and a register of second-hand mentions. `
+      readingsIn(render(moduleItem, weak)),
+      `${moduleItem.kind}: the reading is identical for a register of frames and a register of second-hand mentions. `
         + "It is telling the reader how many supports there are, not how strong they are — print the reading's "
         + "grade, or keep the stated grade beside it, so the gap the ruling put on the page can be seen.",
     );
