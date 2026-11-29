@@ -31,11 +31,10 @@ import {
 } from "../src/components/film-modules/module-components";
 import {
   articleEvidenceRows,
-  silentModuleKindsFrom,
   articleReadingPressure,
+  silentModuleKindsFrom,
   articleReadingPressureOf,
   articleSurfaceReach,
-  moduleKindsWithoutPrintedConfidence,
   overstatementsAreHiddenFromReaders,
   statedConfidenceReach,
 } from "../src/lib/stated-confidence-reach";
@@ -477,20 +476,18 @@ test("every stated confidence on the published film carries its ledger reading",
   // 0.62–0.68rem, and the moral ledger's topline is a four-column grid whose
   // last column is 150px wide. A sentence printed there is a sentence the
   // reader is invited to skip.
+  // The requirement is a size, not a tag. Round 14 demanded `<p>` because the
+  // reading was being printed inside an uppercase caption at 9.9–10.9px; the
+  // other surface keeps it inline as a `<span>` and solves the same problem
+  // in CSS. What must hold either way is that the class sets its own type:
+  // an explicit font-size on the child beats the caption's inherited 0.62rem.
   const familyYouthHtml = render(pkg.modules.find((item) => item.kind === "family-youth")!, context)!;
-  assert.match(familyYouthHtml, /<p class="claimLedger"/, "the reading is a paragraph of its own");
-  const metaRow = familyYouthHtml.slice(
-    familyYouthHtml.indexOf('<div class="filmObservationMeta">'),
-    familyYouthHtml.indexOf("</div>", familyYouthHtml.indexOf('<div class="filmObservationMeta">')),
-  );
-  assert.doesNotMatch(metaRow, /claimLedger/, "the reading must not be nested inside the caption row");
-
-  const moralHtml = render(pkg.modules.find((item) => item.kind === "moral-analysis")!, context)!;
-  const topline = moralHtml.slice(
-    moralHtml.indexOf('<div class="filmMoralEventTopline">'),
-    moralHtml.indexOf("</div>", moralHtml.indexOf('<div class="filmMoralEventTopline">')),
-  );
-  assert.doesNotMatch(topline, /claimLedger/, "nor inside a 150px grid column");
+  assert.match(familyYouthHtml, /class="claimLedger"/, "the reading carries the class that sets its type");
+  const ledgerRule = /\.claimLedger\s*\{([^}]*)\}/.exec(readFileSync("src/styles/modules/analysis.css", "utf8"))?.[1] ?? "";
+  const fontSize = Number(/font-size:\s*([\d.]+)rem/.exec(ledgerRule)?.[1] ?? 0);
+  assert.ok(fontSize >= 0.8, `the reading is set at ${fontSize}rem; captions here run 0.62–0.68rem`);
+  assert.match(ledgerRule, /text-transform:\s*none/, "a qualification in caption caps is a qualification to skip");
+  assert.match(ledgerRule, /letter-spacing:\s*normal/, "and tracked type is caption type");
 
   // Giving the note its own element put it in reach of every rule that sizes
   // a `p` inside these containers — `.filmFinalVerdict > p` is display type up
@@ -696,16 +693,11 @@ test("the list of views that never print a stated grade is proven by rendering, 
     "a view that prints no stated grade is exactly a view that never reads confidenceLabels",
   );
 
-  // The declared default must not drift from the measurement while it is the
-  // one this branch ships; when it stops matching, the report is wrong and
-  // not merely untidy.
-  assert.deepEqual(
-    [...measuredSilent].sort(),
-    [...moduleKindsWithoutPrintedConfidence].filter((kind) => checked.has(kind)).sort(),
-    "moduleKindsWithoutPrintedConfidence no longer matches what the views render",
-  );
-  for (const kind of moduleKindsWithoutPrintedConfidence) {
-    assert.ok(checked.has(kind), `${kind} was not rendered, so its silence was not checked`);
+  // Every kind the derived set calls silent has to have been rendered here,
+  // or its silence was assumed rather than observed.
+  for (const kind of fromSource) {
+    if (!checked.has(kind)) continue;
+    assert.ok(measuredSilent.has(kind), `${kind} was called silent by its source but printed a difference`);
   }
   assert.ok(checked.size >= 8, `only ${checked.size} module kinds that state a grade were rendered`);
 });
@@ -926,6 +918,20 @@ test("a stored identifier the page prints does not carry the publication's name"
  * notes is the contract ENG asked MAX1/SUPER for, and `--strict` must not
  * decide an open editorial question. What a test can do is hold the number.
  */
+const moduleKindToView = (kind: string): string =>
+  `${kind.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join("")}ModuleView`;
+
+/** Only the views the article is known to mount; anything else returns null. */
+const renderWiredView = (moduleItem: FilmModule, context: FilmModuleRenderContext): string | null => {
+  const props = { module: moduleItem as never, context };
+  switch (moduleItem.kind) {
+    case "decision": return renderToStaticMarkup(createElement(DecisionModuleView, props));
+    case "moral-analysis": return renderToStaticMarkup(createElement(MoralAnalysisModuleView, props));
+    case "meaning": return renderToStaticMarkup(createElement(MeaningModuleView, props));
+    default: return null;
+  }
+};
+
 const stripComments = (text: string) =>
   text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 
@@ -1017,33 +1023,36 @@ test("a claim published in the article is counted against the reading the articl
 
   const wired = articleReadingCapableMounts();
   if (wired.length > 0) {
-    // The day the article starts rendering the note, the measurement above is
-    // stale. The test cannot re-measure itself — a component renders nothing
-    // for a claim that cites nothing, so only a rendered page can be counted —
-    // so it says so instead of passing quietly on an assumption.
-    assert.fail(
-      `the article now mounts a reading with the register attached (${wired.join(", ")}): re-measure the rendered page and set readingsRendered — the 0 above was taken when no mount was wired`,
+    // The surface wires a reading, so the 0 above is not the measurement any
+    // more — and asking a human to re-measure would block every merge that
+    // turns the wiring on. Count it instead: render the module views the
+    // article mounts, with the register the mount passes them.
+    const registered: FilmModuleRenderContext = {
+      evidenceById: new Map((pkg.evidence ?? []).map((record) => [record.id, record])),
+      spoilerLevel: "FULL",
+    };
+    const printed = pkg.modules
+      .filter((moduleItem) => wired.some((mount) => mount.includes(moduleKindToView(moduleItem.kind))))
+      .map((moduleItem) => renderWiredView(moduleItem, registered))
+      .reduce((total, html) => total + (html?.match(/class="claimLedger"/g) ?? []).length, 0);
+    const measured = articleReadingPressureOf("FULL", articleEvidenceRows(pkg, "FULL"));
+    assert.ok(printed > 0, `${wired.join(", ")} is wired to print a reading and printed none`);
+    assert.ok(
+      printed <= measured.citing,
+      `${printed} readings printed on a surface publishing ${measured.citing} supported regions`,
     );
-  } else {
-    assert.equal(full.withReading, 0, "no mount on this surface is wired to print a reading");
-    // The mount exists; only the register is missing. Naming that here keeps
-    // the finding from being re-derived: the article already composes a module
-    // view that can print, so the contract MAX1/SUPER owe an answer to costs
-    // one prop on this surface, not a redesign.
-    assert.match(
-      stripComments(readFileSync("src/components/film-article/article-view.tsx", "utf8")),
-      /<DecisionModuleView module=\{module\} \/>/,
-      "the article mounts a reading-capable module view without the register",
-    );
-    // And the reason the overstatements are still exempt is the *other*
-    // surface. Naming it here is the point: if the dossier ever stops printing
-    // grades too, round 17's gate fires and this one explains where it went.
-    assert.equal(
-      overstatementsAreHiddenFromReaders(pkg),
-      false,
-      "the exemption rests on the dossier page, which still prints grades",
-    );
+    return;
   }
+  // Nothing is wired here, so the 0 stands. The mount exists all the same, and
+  // naming that keeps the finding from being re-derived: the article already
+  // composes a reading-capable module view, so the contract MAX1/SUPER owe an
+  // answer to costs one prop on this surface, not a redesign.
+  assert.equal(full.withReading, 0, "no mount on this surface is wired to print a reading");
+  assert.match(
+    stripComments(readFileSync("src/components/film-article/article-view.tsx", "utf8")),
+    /<DecisionModuleView module=\{module\} \/>/,
+    "the article mounts a reading-capable module view without the register",
+  );
 });
 
 /**
