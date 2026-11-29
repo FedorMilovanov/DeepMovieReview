@@ -99,6 +99,37 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check(`${width}: no script errors`, flow.errors.length === 0, flow.errors.join(" | "));
 }
 
+// 1b. The three questions are one answer out of three, so the arrow keys must
+// move the choice instead of three independent toggles.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto(`${BASE}/films/the-truman-show/session?spoilers=minor`, { waitUntil: "networkidle" });
+  const radios = page.locator('[role="radio"]');
+  const group = await page.locator('[role="radiogroup"]').count();
+  const count = await radios.count();
+  const stops = await radios.evaluateAll((nodes) => nodes.map((node) => node.tabIndex));
+  await radios.nth(0).focus();
+  // The first arrow press chooses the first answer, the second moves on: the
+  // group starts with nothing chosen rather than pretending a default.
+  await page.keyboard.press("ArrowDown");
+  await page.waitForTimeout(200);
+  await page.keyboard.press("ArrowDown");
+  await page.waitForTimeout(250);
+  const checked = await radios.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-checked")));
+  const answer = (await page.locator("#threshold a").last().innerText()).trim().slice(0, 40);
+  result.questions = { group, count, stops, checked, answer, errors };
+  await context.close();
+
+  check("questions: one radio group of three", group === 1 && count === 3, `${group}/${count}`);
+  check("questions: only the chosen one is in the tab order", stops.filter((value) => value === 0).length === 1, JSON.stringify(stops));
+  check("questions: the arrow key moves the answer", checked[1] === "true" && checked.filter((value) => value === "true").length === 1, JSON.stringify(checked));
+  check("questions: the answer names a chapter", answer.includes("Глава"), answer);
+  check("questions: no script errors", errors.length === 0, errors.join(" | "));
+}
+
 // 2a. The instrument remembers a reader, but only their own session at their own
 // level, and only in this tab: no cookie, no durable storage.
 {

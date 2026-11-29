@@ -38,13 +38,30 @@ export function SessionThreshold({
         <p className={styles.movementIntro}>{threshold.intro}</p>
       </header>
 
-      <div className={styles.questionList} role="group" aria-label="Три вопроса фильма">
+      {/* One answer out of three: a radio group, not three toggles, so a screen
+          reader hears "1 of 3" and the arrow keys move the choice. */}
+      <div
+        className={styles.questionList}
+        role="radiogroup"
+        aria-label="Три вопроса фильма"
+        onKeyDown={(event) => {
+          const step = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1
+            : event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : 0;
+          if (step === 0) return;
+          event.preventDefault();
+          const current = threshold.questions.findIndex((question) => question.id === selected);
+          const next = threshold.questions[(current + step + threshold.questions.length) % threshold.questions.length];
+          if (next) onSelect(next.id);
+        }}
+      >
         {threshold.questions.map((question, index) => (
           <button
             key={question.id}
             type="button"
+            role="radio"
             className={styles.questionRow}
-            aria-pressed={selected === question.id}
+            aria-checked={selected === question.id}
+            tabIndex={selected === question.id || (selected === null && index === 0) ? 0 : -1}
             onClick={() => onSelect(question.id)}
           >
             <span className={styles.questionNumber} aria-hidden="true">
