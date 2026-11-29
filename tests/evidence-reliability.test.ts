@@ -14,14 +14,25 @@ import { tallyReviewBasis } from "../src/lib/evidence-review";
 import { ClaimLedgerNote } from "../src/components/claim-ledger-note";
 import { FilmEvidenceMap } from "../src/components/film-modules/evidence-map";
 import {
+  AutopsyModuleView,
+  BiblicalSynthesisModuleView,
+  CharactersModuleView,
   CraftModuleView,
   DecisionModuleView,
   FamilyYouthModuleView,
   type FilmModuleRenderContext,
   MeaningModuleView,
   MoralAnalysisModuleView,
+  PermissionModuleView,
+  RelationshipModuleView,
+  SourcesMethodModuleView,
+  StoryModuleView,
   TeachingSignalsModuleView,
 } from "../src/components/film-modules/module-components";
+import {
+  moduleKindsWithoutPrintedConfidence,
+  statedConfidenceReach,
+} from "../src/lib/stated-confidence-reach";
 import { auditFilmEvidence } from "../src/lib/evidence-audit";
 import { requireFilmPackageBySlug } from "../src/data/film-registry";
 import type { EvidenceRecord, EvidenceReviewBasis, FilmModule } from "../src/lib/film-package";
@@ -540,4 +551,103 @@ test("every stated confidence on the published film carries its ledger reading",
   const bare = render(familyYouth, {})!;
   assert.match(bare, /Достоверность/);
   assert.doesNotMatch(bare, /claimLedger/);
+});
+
+test("the list of views that never print a stated grade is proven by rendering, not by reading", () => {
+  // Review has now twice counted grades the reader cannot see: a claim is
+  // reachable only if its view prints it. Rather than trust a list, render
+  // every module twice with every stated confidence set first to HIGH and
+  // then to LOW, strip the ledger's own notes, and diff. A view that prints
+  // the grade cannot render identically for both.
+  const pkg = requireFilmPackageBySlug("the-truman-show");
+  const context: FilmModuleRenderContext = {
+    evidenceById: new Map((pkg.evidence ?? []).map((record) => [record.id, record])),
+    spoilerLevel: "FULL",
+  };
+
+  const renderAnyKind = (module: FilmModule): string | null => {
+    const props = { module: module as never, context };
+    switch (module.kind) {
+      case "story": return renderToStaticMarkup(createElement(StoryModuleView, props));
+      case "characters": return renderToStaticMarkup(createElement(CharactersModuleView, props));
+      case "relationship": return renderToStaticMarkup(createElement(RelationshipModuleView, props));
+      case "family-youth": return renderToStaticMarkup(createElement(FamilyYouthModuleView, props));
+      case "meaning": return renderToStaticMarkup(createElement(MeaningModuleView, props));
+      case "teaching-signals": return renderToStaticMarkup(createElement(TeachingSignalsModuleView, props));
+      case "permission": return renderToStaticMarkup(createElement(PermissionModuleView, props));
+      case "craft": return renderToStaticMarkup(createElement(CraftModuleView, props));
+      case "autopsy": return renderToStaticMarkup(createElement(AutopsyModuleView, props));
+      case "decision": return renderToStaticMarkup(createElement(DecisionModuleView, props));
+      case "moral-analysis": return renderToStaticMarkup(createElement(MoralAnalysisModuleView, props));
+      case "biblical-synthesis": return renderToStaticMarkup(createElement(BiblicalSynthesisModuleView, props));
+      case "sources-method": return renderToStaticMarkup(createElement(SourcesMethodModuleView, props));
+      // `final-synthesis` pulls in VerdictCore and cannot be imported here.
+      default: return null;
+    }
+  };
+
+  // A module that states no confidence anywhere renders identically for both
+  // values for a trivial reason, and counting it as "silent" would be a free
+  // pass. Report how many grades were actually set.
+  const graded = (module: FilmModule, value: string): { module: FilmModule; set: number } => {
+    const clone = structuredClone(module);
+    let set = 0;
+    const walk = (node: unknown): void => {
+      if (!node || typeof node !== "object") return;
+      if (Array.isArray(node)) { node.forEach(walk); return; }
+      const record = node as Record<string, unknown>;
+      if (typeof record.confidence === "string") { record.confidence = value; set += 1; }
+      Object.values(record).forEach(walk);
+    };
+    walk(clone);
+    return { module: clone, set };
+  };
+
+  const withoutNotes = (html: string) => html.replace(/<p class="claimLedger"[\s\S]*?<\/p>/g, "");
+  const checked = new Set<string>();
+
+  for (const moduleItem of pkg.modules ?? []) {
+    const strong = graded(moduleItem, "HIGH");
+    if (strong.set === 0) continue;
+    const high = renderAnyKind(strong.module);
+    const low = renderAnyKind(graded(moduleItem, "LOW").module);
+    if (high === null || low === null) continue;
+    checked.add(moduleItem.kind);
+    const printsGrade = withoutNotes(high) !== withoutNotes(low);
+    assert.equal(
+      printsGrade,
+      !moduleKindsWithoutPrintedConfidence.has(moduleItem.kind),
+      printsGrade
+        ? `${moduleItem.kind} prints the stated grade, so it must not be listed as silent`
+        : `${moduleItem.kind} renders the same for HIGH and LOW: it prints no stated grade, and the list must say so`,
+    );
+  }
+
+  // The silent kinds are the point of the list: if they stop being rendered
+  // here the test would pass by checking nothing.
+  for (const kind of moduleKindsWithoutPrintedConfidence) {
+    assert.ok(checked.has(kind), `${kind} was not rendered, so its silence was not checked`);
+  }
+  assert.ok(checked.size >= 8, `only ${checked.size} module kinds that state a grade were rendered`);
+});
+
+test("what a reader reaches is counted from the page, not from the package", () => {
+  const pkg = requireFilmPackageBySlug("the-truman-show");
+  const opening = statedConfidenceReach(pkg, "NONE");
+  const whole = statedConfidenceReach(pkg, "FULL");
+
+  assert.equal(whole.claims, auditFilmEvidence(pkg).claims.length, "the last stop reveals every claim");
+  assert.equal(
+    whole.printed + 7,
+    whole.claims,
+    "seven claims state a grade no view prints: permission 6, autopsy 1",
+  );
+  assert.ok(opening.printed <= 2, `the opening page prints ${opening.printed} stated grades`);
+  assert.equal(whole.contradicted + whole.agreeing, whole.printed, "every printed grade is read, one way or the other");
+  // The run is the part of this a reader feels: the page asserting the same
+  // grade over and over while its own ledger disagrees underneath.
+  assert.ok(
+    (whole.longestRun?.length ?? 0) >= 10,
+    `the longest stretch of identical stated grades is ${whole.longestRun?.length}`,
+  );
 });

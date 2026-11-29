@@ -91,11 +91,31 @@ asserts that every reported kind is a module that exists.
 
 ### What a reader can actually reach
 
-The stated grades are not all on one page. Counting the claims inside the
-modules each spoiler level reveals: **NONE 1**, MINOR 7, MAJOR 18, ENDING 39,
-FULL 44. A reader who has not seen the film meets one stated confidence, not a
-wall of them; the report prints this line so the number is read off the
-registry rather than estimated.
+A stated grade reaches the reader only if the spoiler level reveals its module
+*and* that module's view prints it. Both halves have been miscounted in review,
+so both are now computed by `statedConfidenceReach` and printed by the report:
+
+| Level | Grades printed |
+| --- | --- |
+| `NONE` | **1** |
+| `MINOR` | 7 |
+| `MAJOR` | 17 |
+| `ENDING` | 33 |
+| `FULL` | 37 |
+
+Of the 44 claims, **7 state a grade no view prints** — `permission` 6 and
+`autopsy` 1, whose views show a narrative state and a set of anchors instead.
+That list is not maintained by hand: the regression suite renders every module
+twice, once with every confidence set to `HIGH` and once to `LOW`, strips the
+ledger's own notes and diffs the markup. A view that prints the grade cannot
+render identically for both.
+
+Of the 37 printed grades the ledger **contradicts 36 and confirms 1**. The
+shape of it matters as much as the count: in reading order the page states the
+same grade **15 times in a row** (from `craft` through `final-synthesis`), each
+time with the ledger disagreeing underneath. Verified against the rendered
+page, not only the data — 37 notes, 33 `высокая` and 4 `средняя`, longest run
+15.
 
 ### The graded claims are the smaller half
 

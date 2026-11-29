@@ -51,7 +51,7 @@ const { filmPackages } = await import("../.audit-build/src/data/film-registry.js
 const { auditEvidenceBasis, auditFilmEvidence, formatEvidenceAudit } = await import(
   "../.audit-build/src/lib/evidence-audit.js"
 );
-const { projectFilmModules } = await import("../.audit-build/src/lib/film-module-projection.js");
+const { statedConfidenceReach } = await import("../.audit-build/src/lib/stated-confidence-reach.js");
 
 const audits = filmPackages.map((filmPackage) => ({
   ...auditFilmEvidence(filmPackage),
@@ -83,11 +83,18 @@ if (asJson) {
     // with undefined and silently returns the first fixture.
     if (audit.status === "published") {
       const pkg = filmPackages[index];
-      const reach = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"].map((level) => {
-        const visible = auditFilmEvidence({ ...pkg, modules: projectFilmModules(pkg.modules ?? [], level) });
-        return `${level} ${visible.claims.length}`;
-      });
-      console.log(`  stated grades inside the modules each level reveals: ${reach.join(" · ")}`);
+      const reach = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"].map((level) => statedConfidenceReach(pkg, level));
+      console.log(
+        `  stated grades a reader reaches: ${reach.map((row) => `${row.level} ${row.printed}`).join(" · ")}`
+          + ` (of ${reach[4].claims} claims; ${reach[4].claims - reach[4].printed} state a grade no view prints)`,
+      );
+      const whole = reach[4];
+      console.log(
+        `  of the ${whole.printed} printed: the ledger contradicts ${whole.contradicted}, confirms ${whole.agreeing}`
+          + (whole.longestRun
+            ? `; longest run of the same stated grade in reading order ${whole.longestRun.length}× ${whole.longestRun.stated} (${whole.longestRun.from} → ${whole.longestRun.to})`
+            : ""),
+      );
     }
     if (Object.keys(moves).length > 0) {
       console.log(
