@@ -1041,3 +1041,19 @@ test("browser audit exempts only the console log correlated to the requested 404
   assert.equal(expectedDocument404Log({ ...log, url: "https://example.test/missing.js" }, [response], path), false);
   assert.equal(expectedDocument404Log(log, [{ ...response, type: "Script" }], path), false);
 });
+
+test("axe CI gate is independent of reader and native observer failures", () => {
+  const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
+  const axeJob = workflow.match(/^  accessibility-axe:\n([\s\S]*?)(?=^  [\w-]+:|$(?![\s\S]))/m)?.[1];
+  assert.ok(axeJob, "dedicated accessibility job must exist");
+  assert.doesNotMatch(axeJob, /^    needs:|continue-on-error:|ios-observer-smoke|reader-regression/m);
+  assert.match(axeJob, /ref: \$\{\{ github.event.pull_request.head.sha \|\| github.sha \}\}/);
+  assert.match(axeJob, /install --with-deps chromium firefox webkit/);
+  assert.match(axeJob, /npm run test:a11y/);
+  assert.match(axeJob, /publish-a11y-evidence.mjs a11y-report axe/);
+  assert.match(axeJob, /if: always\(\)/);
+  const appJob = workflow.split("  app-shell:\n")[1].split(/^  [\w-]+:/m)[0];
+  assert.match(appJob, /ios-observer-smoke.mjs/);
+  assert.match(appJob, /reader-regression.mjs/);
+  assert.doesNotMatch(appJob, /npm run test:a11y/);
+});
