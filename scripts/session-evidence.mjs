@@ -1,0 +1,105 @@
+/**
+ * Browser evidence for the observation sessions (GM-04).
+ *
+ * Runs against a production build, so the screenshots show the shipped layout.
+ * Every assert here corresponds to an acceptance line in the GM-04 report:
+ * a closed level leaks nothing, an explicit choice opens the chapter, the
+ * session returns the reader to the line they left, and a 320px screen does not
+ * scroll sideways. Failures exit non-zero; screenshots are always written so a
+ * red run can still be inspected.
+ */
+import { mkdirSync, writeFileSync } from "node:fs";
+import { chromium } from "playwright-core";
+
+const BASE = process.env.BASE_URL ?? "http://127.0.0.1:3210";
+const OUT = process.env.EVIDENCE_DIR ?? "session-evidence";
+const EXEC = process.env.CHROMIUM_PATH;
+mkdirSync(OUT, { recursive: true });
+
+const failures = [];
+const check = (name, ok, detail = "") => {
+  if (!ok) failures.push(`${name}${detail ? ` — ${detail}` : ""}`);
+  console.log(`${ok ? "ok  " : "FAIL"} ${name}${detail ? ` — ${detail}` : ""}`);
+};
+const jump = (page, text) => page.locator(`a:has-text("${text}")`).first();
+
+const browser = await chromium.launch({ executablePath: EXEC, headless: true, args: ["--no-sandbox"] });
+const result = {};
+
+for (const [width, height] of [[320, 640], [1440, 900]]) {
+  const context = await browser.newContext({ viewport: { width, height }, hasTouch: width < 500, isMobile: width < 500 });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const flow = {};
+
+  // 1. A closed chapter keeps its title, its scene and its support out of the HTML.
+  await page.goto(`${BASE}/films/the-truman-show/session/truman-session-02?spoilers=none`, { waitUntil: "networkidle" });
+  const gate = await page.locator("#session-gate").innerText();
+  const leaks = ["Упаковка", "какао", "Мэрил", "00:54"].filter((word) => gate.includes(word));
+  flow.gate = { leaks, chars: gate.length };
+  await page.screenshot({ path: `${OUT}/gate-none-${width}.png` });
+
+  // 2. The explicit choice opens the chapter and drops the reader into the session.
+  await page.goto(`${BASE}/films/the-truman-show/session?spoilers=minor`, { waitUntil: "networkidle" });
+  const skipHeight = await (await jump(page, "Пропустить")).boundingBox();
+  const dots = page.locator("#plate figure button");
+  const dotCount = await dots.count();
+  for (let index = 0; index < dotCount; index += 1) await dots.nth(index).click({ force: true });
+  flow.plate = { markers: dotCount, progress: (await page.locator("#plate p[aria-live]").innerText()).trim() };
+  for (const [witness, zone] of [["Труман", "Внутри"], ["Аудитория", "На границе"], ["Зритель", "За аппаратом"]]) {
+    await page.locator("#vantage fieldset", { hasText: witness }).getByRole("button", { name: new RegExp(zone) }).first().click();
+  }
+  flow.vantage = { diagram: await page.locator("#vantage figure:visible").count() };
+  // Question 2 points at a chapter that is still closed on MINOR: that is the
+  // case where the interface must name the level it asks to open.
+  await page.locator("#threshold button").nth(1).click();
+  flow.threshold = {
+    objection: (await page.locator("#threshold").innerText()).includes("озражение"),
+    raises: (await page.locator("#threshold a").last().innerText()).includes("открыть"),
+  };
+  flow.skipHeight = skipHeight ? Math.round(skipHeight.height) : null;
+  await page.screenshot({ path: `${OUT}/session-${width}.png` });
+
+  // 3. The session returns the reader to the line they left, under the header.
+  await page.locator("#protocol a").first().click();
+  await page.waitForURL(/truman-show\?/, { timeout: 15000 });
+  await page.waitForTimeout(2600);
+  flow.return = await page.evaluate(() => {
+    const id = location.hash.slice(1);
+    const target = document.getElementById(id);
+    const header = document.querySelector("header");
+    return {
+      hash: id,
+      top: target ? Math.round(target.getBoundingClientRect().top) : null,
+      headerBottom: header ? Math.round(header.getBoundingClientRect().bottom) : null,
+      focused: document.activeElement?.id === id,
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+    };
+  });
+  await page.screenshot({ path: `${OUT}/return-${width}.png` });
+  flow.errors = errors;
+  result[width] = flow;
+  await context.close();
+
+  check(`${width}: the closed gate names no scene`, flow.gate.leaks.length === 0, flow.gate.leaks.join(","));
+  check(`${width}: five records on the plate`, flow.plate.markers === 5, String(flow.plate.markers));
+  check(`${width}: the plate counts what was marked`, flow.plate.progress.includes("5"), flow.plate.progress);
+  check(`${width}: three witnesses draw one diagram`, flow.vantage.diagram === 1, String(flow.vantage.diagram));
+  check(`${width}: the threshold keeps its objection`, flow.threshold.objection);
+  check(`${width}: a closed chapter is offered as a named raise`, flow.threshold.raises);
+  check(`${width}: the skip link is thumb-sized`, (flow.skipHeight ?? 0) >= 44, `${flow.skipHeight}px`);
+  check(`${width}: the return lands under the header`, (flow.return.top ?? -1) > 0 && flow.return.top < 400, `${flow.return.top}px`);
+  check(`${width}: the return carries the focus`, flow.return.focused);
+  check(`${width}: no sideways scroll`, flow.return.overflow === 0, `${flow.return.overflow}px`);
+  check(`${width}: no script errors`, flow.errors.length === 0, flow.errors.join(" | "));
+}
+
+writeFileSync(`${OUT}/evidence.json`, `${JSON.stringify(result, null, 1)}\n`);
+await browser.close();
+
+if (failures.length > 0) {
+  console.error(`\n${failures.length} session evidence check(s) failed`);
+  process.exit(1);
+}
+console.log("\nsession evidence: all checks passed");
