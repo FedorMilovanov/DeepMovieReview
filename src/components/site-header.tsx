@@ -114,7 +114,10 @@ export function SiteHeader() {
           Waters» in the one place nobody greps for words. */}
       <Link className="brand" href="/" aria-label="CAUSTICS — на главную">
         <span className="brandMark" aria-hidden="true" />
-        <span className="brandText">CAUSTICS</span>
+        <span className="brandLockup">
+          <span className="brandText">CAUSTICS</span>
+          <span className="brandTagline">-beyond the frame-</span>
+        </span>
       </Link>
       <nav className="siteNav" aria-label="Основная навигация">
         {NAV_LINKS.map((link) => (
