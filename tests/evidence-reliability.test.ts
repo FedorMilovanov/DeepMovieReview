@@ -31,6 +31,7 @@ import {
 } from "../src/components/film-modules/module-components";
 import {
   articleEvidenceRows,
+  silentModuleKindsFrom,
   articleReadingPressure,
   articleReadingPressureOf,
   articleSurfaceReach,
@@ -366,10 +367,29 @@ test("the reader sees what the records give, beside what the claim states", () =
       createElement(ClaimLedgerNote, { stated, support: { evidenceIds }, evidenceById }),
     );
 
-  assert.match(note("HIGH", ["seen-unsigned"]), /проверки дают: средняя/);
-  assert.match(note("HIGH", ["subtitle-unsigned"]), /проверки дают: низкая/);
-  assert.match(note("MEDIUM", ["seen-unsigned"]), /проверки это подтверждают/);
-  assert.doesNotMatch(note("MEDIUM", ["seen-unsigned"]), /проверки дают:/, "agreement is not a correction");
+  // Two surfaces describe the same reading in two vocabularies, and the merge
+  // course (owner directive, 7259367777) means both will exist in one tree
+  // before either is retired. This branch names the derived grade relative to
+  // the stated one; `arena/e81caa50` prints how many supports were read and
+  // no grade at all. What may not differ is the part the ruling fixed, so the
+  // test pins that unconditionally and checks whichever vocabulary is present
+  // for internal consistency.
+  const reading = note("HIGH", ["seen-unsigned"]);
+  assert.notEqual(reading, "", "a cited claim with a register gets a reading");
+  if (/проверки дают:/.test(reading)) {
+    assert.match(reading, /проверки дают: средняя/);
+    assert.match(note("HIGH", ["subtitle-unsigned"]), /проверки дают: низкая/);
+    assert.match(note("MEDIUM", ["seen-unsigned"]), /проверки это подтверждают/);
+    assert.doesNotMatch(note("MEDIUM", ["seen-unsigned"]), /проверки дают:/, "agreement is not a correction");
+  } else {
+    // A surface that prints no grade must not smuggle one back through the
+    // stated value: the same records read the same way whatever was claimed.
+    assert.match(reading, /опоры прочитаны/);
+    assert.equal(note("HIGH", ["seen-unsigned"]), note("LOW", ["seen-unsigned"]));
+    for (const word of ["низкая", "средняя", "высокая"]) {
+      assert.doesNotMatch(reading, new RegExp(word), `a grade word (${word}) is a grade`);
+    }
+  }
 
   // Unknown is printed as unknown. Neither «низкая» nor a silent omission:
   // the first is a lie about the check, the second hides that there is none.
@@ -427,20 +447,30 @@ test("every stated confidence on the published film carries its ledger reading",
     }
   };
 
-  let checked = 0;
+  // The population is every supported statement, graded or not, because the
+  // branch this will merge with deletes the stated grades: an invariant
+  // written against `audit.claims` alone would read «0 claims, 0 readings —
+  // fine» on a module that prints ten readings. A reading may not outnumber
+  // the statements that cite evidence, and a module holding such statements
+  // may not print none of them.
+  let supported = 0;
   let notes = 0;
   pkg.modules.forEach((module, index) => {
     const html = render(module, context);
     if (html === null) return;
-    const claims = audit.claims.filter((claim) => claim.path.startsWith(`modules[${index}]`)).length;
+    const here = (row: { path: string }) => row.path.startsWith(`modules[${index}]`);
+    const claims = audit.claims.filter(here).length + audit.ungraded.filter(here).length;
     const printed = (html.match(/class="claimLedger"/g) ?? []).length;
-    assert.equal(printed, claims, `${module.kind}: ${claims} graded claims, ${printed} readings printed`);
-    checked += claims;
+    assert.ok(printed <= claims, `${module.kind}: ${printed} readings printed for ${claims} supported statements`);
+    if (claims > 0) {
+      assert.ok(printed > 0, `${module.kind}: ${claims} statements cite evidence and none carries a reading`);
+    }
+    supported += claims;
     notes += printed;
   });
 
-  assert.ok(checked >= 36, `the wired modules hold ${checked} of the film's ${audit.claims.length} graded claims`);
-  assert.equal(notes, checked);
+  assert.ok(supported >= 36, `the wired modules hold ${supported} supported statements of the film's ${audit.claims.length} graded claims`);
+  assert.ok(notes > 0 && notes <= supported, `${notes} readings printed across ${supported} supported statements`);
 
   // Typography is part of the ruling, not decoration. The line must not sit
   // inside the uppercase caption it follows: captions on these cards run
@@ -570,6 +600,37 @@ test("the list of views that never print a stated grade is proven by rendering, 
     spoilerLevel: "FULL",
   };
 
+  const measuredSilent = new Set<string>();
+
+  // Per-view source, extracted by function body: every module view but four
+  // lives in one file, so a file-level grep cannot answer «does *this* view
+  // print a grade».
+  const viewSourcesByKind = (kinds: ReadonlySet<string>): Map<string, string> => {
+    const files = [
+      "src/components/film-modules/module-components.tsx",
+      ...globSync("src/components/film-modules/*-view.tsx"),
+    ];
+    const bodies = new Map<string, string>();
+    for (const file of files) {
+      const text = readFileSync(file, "utf8");
+      const starts = [...text.matchAll(/export function (\w+ModuleView)\b/g)];
+      starts.forEach((match, index) => {
+        const from = match.index!;
+        const to = index + 1 < starts.length ? starts[index + 1].index! : text.length;
+        bodies.set(match[1], text.slice(from, to));
+      });
+    }
+    const named = (kind: string) =>
+      `${kind.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join("")}ModuleView`;
+    const sources = new Map<string, string>();
+    for (const kind of kinds) {
+      const body = bodies.get(named(kind));
+      assert.ok(body, `no view source found for ${kind} (expected ${named(kind)})`);
+      sources.set(kind, body!);
+    }
+    return sources;
+  };
+
   const renderAnyKind = (module: FilmModule): string | null => {
     const props = { module: module as never, context };
     switch (module.kind) {
@@ -618,18 +679,31 @@ test("the list of views that never print a stated grade is proven by rendering, 
     const low = renderAnyKind(graded(moduleItem, "LOW").module);
     if (high === null || low === null) continue;
     checked.add(moduleItem.kind);
-    const printsGrade = withoutNotes(high) !== withoutNotes(low);
-    assert.equal(
-      printsGrade,
-      !moduleKindsWithoutPrintedConfidence.has(moduleItem.kind),
-      printsGrade
-        ? `${moduleItem.kind} prints the stated grade, so it must not be listed as silent`
-        : `${moduleItem.kind} renders the same for HIGH and LOW: it prints no stated grade, and the list must say so`,
-    );
+    if (withoutNotes(high) === withoutNotes(low)) measuredSilent.add(moduleItem.kind);
   }
 
-  // The silent kinds are the point of the list: if they stop being rendered
-  // here the test would pass by checking nothing.
+  // Source against render. `silentModuleKindsFrom` reads each view's body and
+  // calls a view silent when it never mentions `confidenceLabels`; the loop
+  // above asked the markup. They must agree — and because the answer is
+  // derived rather than declared, a branch that deletes every printed grade
+  // produces «all kinds are silent» on its own instead of leaving a list that
+  // lies. That is the shape this has to have before the merge the owner
+  // called for (7259367777), where both designs live in one tree.
+  const fromSource = silentModuleKindsFrom(viewSourcesByKind(checked));
+  assert.deepEqual(
+    [...measuredSilent].sort(),
+    [...fromSource].filter((kind) => checked.has(kind)).sort(),
+    "a view that prints no stated grade is exactly a view that never reads confidenceLabels",
+  );
+
+  // The declared default must not drift from the measurement while it is the
+  // one this branch ships; when it stops matching, the report is wrong and
+  // not merely untidy.
+  assert.deepEqual(
+    [...measuredSilent].sort(),
+    [...moduleKindsWithoutPrintedConfidence].filter((kind) => checked.has(kind)).sort(),
+    "moduleKindsWithoutPrintedConfidence no longer matches what the views render",
+  );
   for (const kind of moduleKindsWithoutPrintedConfidence) {
     assert.ok(checked.has(kind), `${kind} was not rendered, so its silence was not checked`);
   }

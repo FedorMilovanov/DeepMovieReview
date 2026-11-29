@@ -29,6 +29,30 @@ import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
 export const moduleKindsWithoutPrintedConfidence: ReadonlySet<string> = new Set(["permission", "autopsy"]);
 
 /**
+ * The same question, answered from the views instead of from a list.
+ *
+ * A hard-coded set is right until a surface changes, and one is changing:
+ * `arena/e81caa50` deletes every printed grade, after which «permission and
+ * autopsy are the silent ones» becomes «all of them are» — and a stale list
+ * makes the report claim 37 grades reach a reader who meets none. The merge
+ * would be green and the number wrong, which is worse than a failing test.
+ *
+ * So the caller supplies each view's source and the answer is derived: a view
+ * that never mentions `confidenceLabels` cannot print a stated grade. Proven
+ * against rendering in `tests/evidence-reliability.test.ts`, which renders
+ * every module twice with different grades and diffs the markup — source
+ * says what is intended, the render says what happens, and the test requires
+ * them to agree.
+ */
+export function silentModuleKindsFrom(viewSources: ReadonlyMap<string, string>): ReadonlySet<string> {
+  const silent = new Set<string>();
+  for (const [kind, source] of viewSources) {
+    if (!/confidenceLabels\[/.test(source)) silent.add(kind);
+  }
+  return silent;
+}
+
+/**
  * What the article surface publishes, and what it says about it.
  *
  * The counts above describe the dossier page. ENG's reader rewrite (`d25774b`,
@@ -186,14 +210,21 @@ export type StatedConfidenceReach = {
  * data defect. The gate has to move the moment the surface does, or the
  * decision to show the gap quietly becomes a decision to bury it.
  */
-export function overstatementsAreHiddenFromReaders(pkg: FilmPackage): boolean {
-  return statedConfidenceReach(pkg, "FULL").printed === 0;
+export function overstatementsAreHiddenFromReaders(
+  pkg: FilmPackage,
+  silentKinds: ReadonlySet<string> = moduleKindsWithoutPrintedConfidence,
+): boolean {
+  return statedConfidenceReach(pkg, "FULL", silentKinds).printed === 0;
 }
 
-export function statedConfidenceReach(pkg: FilmPackage, level: SpoilerLevel): StatedConfidenceReach {
+export function statedConfidenceReach(
+  pkg: FilmPackage,
+  level: SpoilerLevel,
+  silentKinds: ReadonlySet<string> = moduleKindsWithoutPrintedConfidence,
+): StatedConfidenceReach {
   const modules = projectFilmModules(pkg.modules ?? [], level);
   const claims = auditFilmEvidence({ ...pkg, modules }).claims;
-  const printed = claims.filter((row) => !moduleKindsWithoutPrintedConfidence.has(row.moduleKind));
+  const printed = claims.filter((row) => !silentKinds.has(row.moduleKind));
 
   // A run is counted across sections on purpose: the reader scrolls, and
   // eleven identical grades split over three modules still read as a wall.

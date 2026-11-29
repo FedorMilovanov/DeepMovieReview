@@ -17,6 +17,7 @@
  *   node scripts/evidence-confidence-report.mjs --strict   exit 1 on a defect, not
  *                                                          on the open question
  */
+import { readFileSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
@@ -51,7 +52,7 @@ const { filmPackages } = await import("../.audit-build/src/data/film-registry.js
 const { auditEvidenceBasis, auditFilmEvidence, formatEvidenceAudit } = await import(
   "../.audit-build/src/lib/evidence-audit.js"
 );
-const { articleReadingPressure, articleSurfaceReach, overstatementsAreHiddenFromReaders, statedConfidenceReach } = await import(
+const { articleReadingPressure, articleSurfaceReach, overstatementsAreHiddenFromReaders, silentModuleKindsFrom, statedConfidenceReach } = await import(
   "../.audit-build/src/lib/stated-confidence-reach.js"
 );
 
@@ -71,6 +72,26 @@ const movesOf = (audit) => {
   return moves;
 };
 
+// Which views print a stated grade is read off the views, not remembered. A
+// branch that deletes the printed grades changes this answer by itself, which
+// is the difference between a report that is late and one that is wrong.
+const viewSources = new Map();
+for (const file of [
+  "src/components/film-modules/module-components.tsx",
+  ...readdirSync("src/components/film-modules")
+    .filter((name) => name.endsWith("-view.tsx"))
+    .map((name) => `src/components/film-modules/${name}`),
+]) {
+  const text = readFileSync(file, "utf8");
+  const starts = [...text.matchAll(/export function (\w+)ModuleView\b/g)];
+  starts.forEach((match, index) => {
+    const to = index + 1 < starts.length ? starts[index + 1].index : text.length;
+    const kind = match[1].replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+    viewSources.set(kind, text.slice(match.index, to));
+  });
+}
+const silentKinds = silentModuleKindsFrom(viewSources);
+
 if (asJson) {
   console.log(JSON.stringify({ audits: audits.map((audit) => ({ ...audit, moves: movesOf(audit) })) }, null, 2));
 } else {
@@ -85,7 +106,7 @@ if (asJson) {
     // with undefined and silently returns the first fixture.
     if (audit.status === "published") {
       const pkg = filmPackages[index];
-      const reach = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"].map((level) => statedConfidenceReach(pkg, level));
+      const reach = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"].map((level) => statedConfidenceReach(pkg, level, silentKinds));
       console.log(
         `  stated grades a reader reaches: ${reach.map((row) => `${row.level} ${row.printed}`).join(" · ")}`
           + ` (of ${reach[4].claims} claims; ${reach[4].claims - reach[4].printed} state a grade no view prints)`,
@@ -207,7 +228,7 @@ const uncitedInPrint = (audit) => (audit.status === "published" ? audit.register
 const buriedGap = (audit, index) =>
   audit.status === "published" &&
   audit.counts.overstated > 0 &&
-  overstatementsAreHiddenFromReaders(filmPackages[index]);
+  overstatementsAreHiddenFromReaders(filmPackages[index], silentKinds);
 const defective = audits.filter(
   (audit, index) =>
     audit.status === "published" &&
