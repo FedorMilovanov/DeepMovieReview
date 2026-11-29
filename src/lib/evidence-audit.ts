@@ -82,6 +82,46 @@ const RANK: Record<Confidence, number> = { HIGH: 1, MEDIUM: 2, LOW: 3 };
 
 type ClaimNode = { confidence?: Confidence; support?: ClaimSupport; kind?: string };
 
+/** `support`, and every `…Support` beside it. */
+const isSupportKey = (key: string): boolean => key === "support" || key.endsWith("Support");
+
+const isStringArray = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.every((item) => typeof item === "string");
+
+/**
+ * Every way this object cites the register.
+ *
+ * Five shapes exist in the data and all of them mean the same thing — these
+ * records stand behind this statement. Reading one of them and calling the
+ * result an audit is how `truman-ev-quota` came to be reported as cited by
+ * nobody while a module summary leaned on it.
+ */
+function citationsOf(node: object): Array<{ key: string; support: ClaimSupport }> {
+  const citations: Array<{ key: string; support: ClaimSupport }> = [];
+
+  for (const [key, value] of Object.entries(node)) {
+    if (!isSupportKey(key) || !value || typeof value !== "object") continue;
+    const support = value as ClaimSupport;
+    if (isStringArray(support.evidenceIds) && support.evidenceIds.length > 0) citations.push({ key, support });
+  }
+
+  const record = node as { evidenceIds?: unknown; counterevidenceIds?: unknown; evidenceId?: unknown };
+  if (isStringArray(record.evidenceIds) && record.evidenceIds.length > 0) {
+    citations.push({
+      key: "evidenceIds",
+      support: {
+        evidenceIds: record.evidenceIds,
+        counterevidenceIds: isStringArray(record.counterevidenceIds) ? record.counterevidenceIds : undefined,
+      },
+    });
+  }
+  if (typeof record.evidenceId === "string") {
+    citations.push({ key: "evidenceId", support: { evidenceIds: [record.evidenceId] } });
+  }
+
+  return citations;
+}
+
 function verdictFor(stored: Confidence, derived: Confidence | null): ClaimConfidenceVerdict {
   if (!derived) return "ungradable";
   if (derived === stored) return "agrees";
@@ -97,9 +137,14 @@ function verdictFor(stored: Confidence, derived: Confidence | null): ClaimConfid
  * of shapes that must be kept in sync by hand is exactly how a value ends up
  * unexamined for a year.
  *
- * A claim is any object carrying a `confidence`; the `support` beside it names
- * the records it leans on. Both are read where they sit, so the reported path
- * points at the object an editor would open.
+ * A claim is any object carrying a `confidence`; the citation beside it names
+ * the records it leans on. There is more than one way to write that citation —
+ * `support`, `summarySupport`, `profileSupport`, `interpretiveSupport`, a bare
+ * `evidenceIds` on an article row, a singular `evidenceId` on an anchor or a
+ * legacy correction — and an audit that knew only `support` reported three
+ * records as cited by nobody while the article and a module summary were
+ * leaning on two of them. Every shape is read, wherever it sits, and the
+ * reported path points at the object an editor would open.
  */
 export function auditFilmEvidence(pkg: FilmPackage): FilmEvidenceAudit {
   const records: EvidenceRecord[] = pkg.evidence ?? [];
@@ -123,39 +168,57 @@ export function auditFilmEvidence(pkg: FilmPackage): FilmEvidenceAudit {
 
     const claim = node as ClaimNode;
     const kind = typeof claim.kind === "string" ? claim.kind : moduleKind;
+    const citations = citationsOf(node);
 
-    for (const id of [...(claim.support?.evidenceIds ?? []), ...(claim.support?.counterevidenceIds ?? [])]) {
-      cited.add(id);
-      if (!byId.has(id)) dangling.add(id);
+    for (const citation of citations) {
+      for (const id of [...citation.support.evidenceIds, ...(citation.support.counterevidenceIds ?? [])]) {
+        cited.add(id);
+        if (!byId.has(id)) dangling.add(id);
+      }
     }
 
+    // The primary citation is the one a stated confidence refers to; any other
+    // on the same object — a module summary beside its observations — is a
+    // separate statement with its own evidence.
+    const primary = citations.find((citation) => citation.key === "support") ?? citations[0];
+
     if (claim.confidence) {
-      const reliability = claimReliability(claim.support, byId);
+      const reliability = claimReliability(primary?.support, byId);
       claims.push({
         path,
         moduleKind: kind,
         stored: claim.confidence,
         derived: reliability?.confidence ?? null,
         verdict: verdictFor(claim.confidence, reliability?.confidence ?? null),
-        records: claim.support?.evidenceIds.length ?? 0,
+        records: primary?.support.evidenceIds.length ?? 0,
         source: reliability?.source ?? null,
-        counterevidence: reliability?.counterevidence ?? claim.support?.counterevidenceIds?.length ?? 0,
+        counterevidence: reliability?.counterevidence ?? 0,
       });
-    } else if (claim.support?.evidenceIds.length) {
-      // Cites evidence, states no confidence. Counted, never graded here: what
-      // a paragraph of prose should claim about its own certainty is an
-      // editorial decision, and this module does not get to make it quietly.
-      const reliability = claimReliability(claim.support, byId);
+    }
+
+    // Cites evidence, states no confidence. Counted, never graded here: what a
+    // paragraph of prose should claim about its own certainty is an editorial
+    // decision, and this module does not get to make it quietly.
+    for (const citation of citations) {
+      if (claim.confidence && citation === primary) continue;
+      const reliability = claimReliability(citation.support, byId);
       ungraded.push({
-        path,
+        path: citation.key === "support" || citation.key === "evidenceIds" || citation.key === "evidenceId"
+          ? path
+          : `${path}.${citation.key}`,
         moduleKind: kind,
-        records: claim.support.evidenceIds.length,
+        records: citation.support.evidenceIds.length,
         derived: reliability?.confidence ?? null,
         source: reliability?.source ?? null,
       });
     }
 
-    for (const [key, value] of Object.entries(node)) walk(value, path ? `${path}.${key}` : key, kind);
+    for (const [key, value] of Object.entries(node)) {
+      // A citation container is a leaf: descending into it would count the
+      // same statement a second time, as a row of its own.
+      if (isSupportKey(key)) continue;
+      walk(value, path ? `${path}.${key}` : key, kind);
+    }
   };
 
   // The whole package, not only `modules`: an article or a scene registry cites

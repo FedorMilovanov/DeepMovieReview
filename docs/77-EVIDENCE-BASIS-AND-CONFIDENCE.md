@@ -58,16 +58,25 @@ The 42 overstatements on the published film are 23 `HIGH → LOW`,
 17 `HIGH → MEDIUM` and 2 `MEDIUM → LOW`. They are spread across every module
 kind that carries a claim, so this is not one author's habit.
 
-Three records in each real film are cited by nobody — a loose end, not an
-error, and listed rather than forbidden.
+One record in the published film is cited by nobody — `truman-ev-ferry` — and
+three in Film 002. A loose end, not an error, and listed rather than
+forbidden.
 
 ### The graded claims are the smaller half
 
 A claim is an object that states a confidence. The published film contains 44
-of them and **104 further statements that cite evidence and state no
-confidence at all**: 61 in the article, 12 relationship events, 11 decision
-facts and goods, 8 story beats, 6 scene readings, 1 additional reading. Read
-by the same rule they would come out 59 `LOW` and 45 `MEDIUM`.
+of them and **194 further statements that cite evidence and state no
+confidence at all**: 115 in the article, 15 relationship events, 14 comparison
+cells, 12 character profiles, 11 decision facts and goods, 9 story beats, 6
+scene readings, 4 autopsy anchors and a scattering of module summaries. Read
+by the same rule they would come out 103 `LOW` and 91 `MEDIUM`.
+
+Counting them requires reading every shape a citation is written in. There are
+five — `support`, a named `…Support` beside it, a bare `evidenceIds` on an
+article row, a singular `evidenceId` on an anchor or legacy correction, and
+`counterevidenceIds` — and an audit that knew only the first reported three
+records as cited by nobody while a module summary and an article correction
+were leaning on two of them.
 
 They are not defects — nobody decided these surfaces should be graded. But a
 report that counted only the graded claims would be describing a third of the

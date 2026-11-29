@@ -304,3 +304,76 @@ test("every approximate time in the published register says why it is approximat
     assert.ok(item.basis?.note, `${item.id}: an approximation without a stated reason is an unexplained one`);
   }
 });
+
+test("every shape a citation is written in is read", () => {
+  // Five shapes mean the same thing in this data. An audit that knew only
+  // `support` reported records as cited by nobody while a module summary and
+  // an article row were leaning on them.
+  const audit = auditFilmEvidence(
+    packageOf(
+      [
+        record("by-support", basis()),
+        record("by-summary", basis()),
+        record("by-profile", basis()),
+        record("by-ids", basis()),
+        record("by-id", basis()),
+        record("by-counter", basis()),
+      ],
+      [
+        {
+          kind: "family-youth",
+          summarySupport: { evidenceIds: ["by-summary"] },
+          profileSupport: { evidenceIds: ["by-profile"] },
+          observations: [{ confidence: "HIGH", support: { evidenceIds: ["by-support"], counterevidenceIds: ["by-counter"] } }],
+          corrections: [{ evidenceIds: ["by-ids"] }],
+          anchors: [{ evidenceId: "by-id" }],
+        },
+      ],
+    ),
+  );
+
+  assert.deepEqual(audit.register.uncited, [], "every record is cited through some shape");
+  assert.equal(audit.claims.length, 1, "only the object stating a confidence is a claim");
+  assert.deepEqual(
+    audit.ungraded.map((row) => row.path).sort(),
+    ["modules[0].anchors[0]", "modules[0].corrections[0]", "modules[0].profileSupport", "modules[0].summarySupport"],
+    "a named support beside a claim is a statement of its own, at its own path",
+  );
+
+  // A support object is a leaf: descending into it would count the same
+  // statement twice, once as the claim and once as a bare `evidenceIds`.
+  assert.equal(audit.claims.length + audit.ungraded.length, 5);
+
+  // A stated confidence is graded by whichever citation the object carries,
+  // even when that citation is not spelled `support`. Otherwise a module whose
+  // only evidence is its summary reads as ungradable — unknown — when it is
+  // nothing of the kind.
+  const bySummaryOnly = auditFilmEvidence(
+    packageOf([record("by-summary", basis({ material: "subtitle-track", outcome: "subtitle" }))], [
+      { kind: "family-youth", confidence: "HIGH", summarySupport: { evidenceIds: ["by-summary"] } },
+    ]),
+  );
+  assert.equal(bySummaryOnly.claims.length, 1);
+  assert.equal(bySummaryOnly.claims[0].derived, "MEDIUM", "a signed subtitle reading settles less than a frame, not nothing");
+  assert.equal(bySummaryOnly.claims[0].verdict, "overstated");
+  assert.equal(bySummaryOnly.ungraded.length, 0, "the citation a claim was graded by is not also a separate statement");
+});
+
+test("a dangling id is caught in any shape, not only under support", () => {
+  const audit = auditFilmEvidence(
+    packageOf(
+      [record("real", basis())],
+      [
+        {
+          kind: "autopsy",
+          support: { evidenceIds: ["real"] },
+          anchors: [{ evidenceId: "ghost-anchor" }],
+          corrections: [{ evidenceIds: ["ghost-row"] }],
+          summarySupport: { evidenceIds: ["ghost-summary"] },
+        },
+      ],
+    ),
+  );
+
+  assert.deepEqual(audit.register.dangling, ["ghost-anchor", "ghost-row", "ghost-summary"]);
+});
