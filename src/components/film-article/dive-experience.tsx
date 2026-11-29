@@ -16,10 +16,11 @@ const roomDescriptions = {
   memory:"Соберите два фрагмента прошлого и измените их смысловое соседство. Как семейные истории и личные воспоминания участвуют в понимании себя?",
 } as const;
 
-export function DiveExperience({title,articleHref,journeyHref,observation,report,fear,memory}: {title:string;articleHref:string;journeyHref:string;observation:string;report:string;fear?:DiveFearData;memory?:DiveMemoryData}) {
+export function DiveExperience({title,articleHref,journeyHref,observation,report,fear,memory,startAtSirius=false}: {title:string;articleHref:string;journeyHref:string;observation:string;report:string;fear?:DiveFearData;memory?:DiveMemoryData;startAtSirius?:boolean}) {
   const router = useRouter();
   const [selected,setSelected] = useState<DiveRoomId|null>(null);
-  const room = selected === "memory" && memory ? "memory" : selected === "fear" && fear ? "fear" : selected === "sirius" ? "sirius" : fear ? "fear" : "sirius";
+  const defaultRoom = fear && !startAtSirius ? "fear" : "sirius";
+  const room = selected === "memory" && memory ? "memory" : selected === "fear" && fear ? "fear" : selected === "sirius" ? "sirius" : defaultRoom;
   const [discoveries,setDiscoveries] = useState<Partial<Record<DiveRoomId,DiveDiscovery>>>({});
   const titleRef = useRef<HTMLDivElement>(null);
   const lastRoom = useRef(room);

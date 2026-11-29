@@ -33,8 +33,9 @@ function trace() {
 
 function menuTrace(route = "/", id = "menu-1", start = 100) {
   const control = { hitContained: true, rect: { left: 305, top: 10, right: 385, bottom: 60, width: 80, height: 50 } };
-  const closed = { ...control, expanded: "false", navVisible: false, navInert: true, labels: ["Фильмы", "Обзор", "Методология"] };
-  const opened = { ...control, expanded: "true", navVisible: true, navInert: false, labels: closed.labels };
+  const links = [{ label: "Фильмы", href: "/#films" }, { label: "О журнале", href: "/methodology" }];
+  const closed = { ...control, expanded: "false", navVisible: false, navInert: true, links };
+  const opened = { ...control, expanded: "true", navVisible: true, navInert: false, links };
   const base = { pageId: id, url: new URL(route, origin).href, width: 390, height: 714, lang: "ru", scrollY: 0, targetMenu: false };
   const row = (seq, kind, extra = {}) => ({ ...base, seq, timestamp: start + seq, kind, ...extra });
   return [row(1, "menu-ready", { menu: closed }),
@@ -231,7 +232,10 @@ test("four native menus require distinct ordered documents and uninterrupted tru
     ["repeated touch inside gesture", list => { list.splice(3, 0, { ...list[1], seq: 3.5, timestamp: 103.5 }); }],
     ["navigation never visibly opens", list => { list[4].menu = { ...list[4].menu, navVisible: false }; }],
     ["navigation remains inert", list => { list[4].menu = { ...list[4].menu, navInert: true }; }],
-    ["missing navigation link", list => { list[4].menu = { ...list[4].menu, labels: ["Фильмы"] }; }],
+    ["missing navigation link", list => { list[4].menu = { ...list[4].menu, links: list[4].menu.links.slice(0, 1) }; }],
+    ["correct label leads to the wrong page", list => {
+      list[4].menu = { ...list[4].menu, links: [list[4].menu.links[0], { label: "О журнале", href: "/films" }] };
+    }],
     ["closing touch cancelled", list => { list[6].kind = "touchcancel"; }],
     ["untrusted closing click", list => { list[7].trusted = false; }],
     ["navigation never closes", list => { list[8].menu = list[4].menu; }],

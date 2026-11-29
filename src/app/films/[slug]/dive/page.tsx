@@ -99,6 +99,7 @@ export default async function FilmDivePage({
   const fear = getDiveFear(pkg, level);
   return (
     <DiveExperience
+      startAtSirius={(Array.isArray(query.act) ? query.act[0] : query.act)?.trim().toLowerCase() === "sirius"}
       title={pkg.film.title}
       articleHref={withSpoilerQuery(`/films/${slug}`, level)}
       journeyHref={`/films/${slug}/dive`}
