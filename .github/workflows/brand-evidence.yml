@@ -1,0 +1,75 @@
+name: Brand evidence (652db278)
+
+# PRE-INTEGRATION EVIDENCE ONLY — DELETE AT MERGE TO main.
+#
+# This branch had no machine check of its own: the only thing GitHub reported
+# for its commits was "Vercel Preview Comments", which proves a deployment, not
+# a tree. Twenty-nine commits of brand, shell and cover work were therefore
+# verified on one laptop and nowhere else.
+#
+# The job below is deliberately narrow: what can be proven without a browser
+# (strict types, lint, the node test suite, a production build). The browser
+# audits stay local because the sandbox recipe in docs/78 is not installable in
+# CI, and a gate that silently skips is worse than no gate.
+#
+# Like the GM-02 study-evidence workflow, this file is bound to an Arena branch
+# name. It is inert outside that branch and must be deleted when the work lands
+# on main, so it can never render a confusing green there.
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/652db278-deepmoviereview]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brand-evidence-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  brand-evidence:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      DMR_PREVIEW_CONTENT_ENABLED: "true"
+      DMR_SITE_INDEXING_ENABLED: "false"
+      DMR_SITE_URL: "https://caustics.example.test"
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      # A green Next build does not prove strict TypeScript compiles or that the
+      # style contract holds. Types and lint run first, on purpose.
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Style contract
+        run: node scripts/style-contract.mjs
+
+      # The cover guard is the one test that carries this branch's product
+      # decision (the hero opens the page, the plate is gone, phones get the
+      # light cut). Run it by name so its absence would be loud.
+      - name: Cover guard
+        run: node --test tests/cover-hero.test.mjs
+
+      - name: Domain regressions
+        run: node scripts/run-regression-tests.mjs
+
+      - name: Production build
+        run: npm run build
