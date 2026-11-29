@@ -12,6 +12,16 @@ Before changing product behavior, data contracts or visual language, read:
 8. `docs/29-FILM-001-INGEST-STATUS.md`
 9. `docs/30-FILM-001-SECONDARY-RESEARCH.md`
 
+## Running a browser in the Arena sandbox
+
+Visual work needs a browser, and the sandbox does not have one: Playwright's CDN
+is outside the allowed egress, `playwright install` only fails, and Debian's
+libraries do not satisfy a stock Chromium. The working recipe — `@sparticuz/chromium`
+plus Playwright, its AlmaLinux libraries unpacked into `/tmp` — lives in
+`docs/78-ARENA-SANDBOX-BROWSER.md`. Install it under `/tmp`, never into this
+repository, and state in the result that Chromium is not WebKit, Firefox or a
+physical device.
+
 ## Current implementation phase
 
 Phase 1 — Film 001 vertical slice / canonical analysis.

@@ -73,27 +73,30 @@
   line-height: 1;
 }
 
-/* Didone at a single size, wide tracking: the wordmark is a mark, not a font
-   choice for the interface. */
-.brandText {
-  font-family: var(--font-wordmark);
-  font-size: 1.02rem;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--ink-1);
-  padding-left: 0.06em;
+/* The wordmark is vector, not type: eight letters did not justify a fourth
+   font family in the shell (TY05) or a 41 KB request behind them. The outlined
+   SVG keeps the Didone exactly where it was drawn. */
+.brandLockup {
+  display: block;
+  height: 26px;
+  /* Aspect ratio of the outlined lockup; contain keeps the hairline serifs
+     from being cropped if the ratio ever drifts. */
+  width: 123px;
+  background: url("/brand/lockup.svg") left center / contain no-repeat;
 }
 
-/* The slogan echoes the hero headline on purpose; it is set in the same face at
-   a much smaller size so the two never compete for the same attention. */
-.brandTagline {
-  font-family: var(--font-wordmark);
-  font-size: 0.64rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ink-4);
+/* Search engines and the label-in-name rule still need the readable word; the
+   letters themselves are paths now, so this node is clipped, not deleted. */
+.brandText {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
+  border: 0;
 }
 
 .siteNav {

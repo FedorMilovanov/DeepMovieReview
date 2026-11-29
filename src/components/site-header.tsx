@@ -103,17 +103,15 @@ export function SiteHeader() {
 
   return (
     <header className="siteHeader" data-scrolled={scrolled || undefined}>
-      {/* The seal is decoration: it is painted by CSS from a transparent PNG,
-          so the link's visible text is exactly "Caustics" and its accessible
-          name can contain that text verbatim (WCAG 2.5.3, label in name). The
-          tagline is a slogan, not the label — it is hidden from assistive tech
-          so the name stays one word and one link target. */}
+      {/* The seal and the wordmark are decoration, painted by CSS from a PNG and
+          an outlined SVG. Both nodes stay empty on purpose, so the link's
+          accessible name is exactly the label below (WCAG 2.5.3, label in
+          name). The clipped span keeps the readable word for search and for
+          that name check. */}
       <Link className="brand" href="/" aria-label="Caustics — на главную">
         <span className="brandMark" aria-hidden="true" />
-        <span className="brandWord">
-          <span className="brandText">Caustics</span>
-          <span className="brandTagline" aria-hidden="true">Beyond the frame</span>
-        </span>
+        <span className="brandText">Caustics</span>
+        <span className="brandLockup" aria-hidden="true" />
       </Link>
       <nav className="siteNav" aria-label="Основная навигация">
         {NAV_LINKS.map((link) => (
