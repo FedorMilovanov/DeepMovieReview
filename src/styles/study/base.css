@@ -79,9 +79,15 @@
 }
 
 .studyMeta a {
+  /* WCAG 2.5.8: the header cross-link is a standalone action; give it a 24px
+     hit area and keep the underline tight to the text via text-decoration. */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--ink-2);
-  text-decoration: none;
-  border-bottom: 1px solid var(--stroke-warm);
+  text-decoration: underline;
+  text-decoration-color: var(--stroke-warm);
+  text-underline-offset: 0.25em;
 }
 
 .studyMeta a:hover,
@@ -109,17 +115,23 @@
 }
 
 .studySecondary {
+  /* WCAG 2.5.8: secondary gate/synthesis action — 24px hit area, underline kept
+     tight to the text via text-decoration (hover recolours the underline). */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--ink-2);
   font-family: var(--font-meta);
   font-size: var(--type-meta);
   letter-spacing: var(--tracking-meta);
   text-transform: uppercase;
-  text-decoration: none;
-  border-bottom: 1px solid var(--stroke-default);
+  text-decoration: underline;
+  text-decoration-color: var(--stroke-default);
+  text-underline-offset: 0.25em;
 }
 
 .studySecondary:hover,
-.studySecondary:focus-visible { color: var(--ink-1); border-bottom-color: var(--stroke-warm); }
+.studySecondary:focus-visible { color: var(--ink-1); text-decoration-color: var(--stroke-warm); }
 
 /* Synthesis: the payoff. Quiet until unlocked, then a lit instrument panel. */
 .studySynthesis {

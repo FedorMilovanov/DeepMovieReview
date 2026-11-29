@@ -325,6 +325,11 @@
 
 .studyBasis summary {
   cursor: pointer;
+  /* WCAG 2.5.8 Target Size (Minimum): the disclosure header is a standalone
+     control, so its hit area must reach 24x24 CSS px. Padding grows the box
+     while keeping the native list-item marker and the meta typography. */
+  min-height: 24px;
+  padding-block: 6px;
   font-family: var(--font-meta);
   font-size: var(--type-meta);
   letter-spacing: var(--tracking-meta);
@@ -349,12 +354,19 @@
 }
 
 .studyLinks a {
+  /* WCAG 2.5.8: cross-links to the article/registry are standalone actions.
+     inline-flex + min-height gives a 24px-tall hit area; the underline moves
+     to text-decoration so it stays tight to the text instead of the box edge. */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--ink-2);
   font-family: var(--font-meta);
   font-size: var(--type-meta);
   letter-spacing: 0.06em;
-  text-decoration: none;
-  border-bottom: 1px solid var(--stroke-warm);
+  text-decoration: underline;
+  text-decoration-color: var(--stroke-warm);
+  text-underline-offset: 0.25em;
 }
 
 .studyLinks a:hover,

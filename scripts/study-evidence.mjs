@@ -89,6 +89,38 @@ await shot("/films/the-truman-show/study/kitchen?spoilers=major", 1440, 900, fal
   await ctx.close();
 }
 
+// Browser assert: GM-02 study controls meet WCAG 2.5.8 Target Size (Minimum) —
+// every visible study-owned control is >=24x24 CSS px at narrow width and at 2x
+// zoom. Scoped to the study surface; the global experience panel and the shared
+// breadcrumbs belong to other owners and are deliberately not asserted here.
+const STUDY_CONTROLS = ".studyLinks a, .studyMeta a, .studyBasis summary, .studyPosition, .studyPrimary, .studyGateActions a";
+async function tapTargets(w, dsf, level, name) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: dsf, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(`${BASE}/films/the-truman-show/study/kitchen?spoilers=${level}`, { waitUntil: "networkidle" });
+    await page.waitForSelector(".studyShell, .studyGate", { timeout: 10000 });
+    const small = await page.evaluate((sel) => {
+      const out = [];
+      for (const el of document.querySelectorAll(sel)) {
+        const r = el.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) continue;
+        const cs = getComputedStyle(el);
+        if (cs.visibility === "hidden" || cs.display === "none") continue;
+        if (r.width < 24 || r.height < 24) out.push(`${el.tagName.toLowerCase()}.${(el.className || "").toString().split(" ")[0]} ${Math.round(r.width)}x${Math.round(r.height)}`);
+      }
+      return out;
+    }, STUDY_CONTROLS);
+    record(`study tap targets >=24px ${name}`, small.length === 0, small.length ? "small: " + small.join("; ") : `${w}@${dsf} ${level}`);
+  } catch (e) {
+    record(`study tap targets >=24px ${name}`, false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+await tapTargets(320, 1, "major", "320");
+await tapTargets(640, 2, "major", "640@2");
+await tapTargets(320, 1, "none", "320-gate");
+
 await browser.close();
 const failed = results.filter(r => !r.ok);
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ base: BASE, generatedAt: new Date().toISOString(), results }, null, 2));
