@@ -96,7 +96,10 @@ jobs:
           # that base from the public wave ref so the artifact is self-contained.
           git fetch --no-tags --depth=50 origin arena/b698036e-deepmoviereview
           base=$(git merge-base HEAD FETCH_HEAD)
-          git diff "$base" HEAD > study-evidence/gm-02-w01.patch
+          # --binary keeps the artifact self-contained when the slice adds,
+          # renames or deletes binary assets (e.g. the retired hero MP4s); a
+          # plain diff emits "Binary files differ" lines git apply cannot use.
+          git diff --binary "$base" HEAD > study-evidence/gm-02-w01.patch
           {
             echo "base: $base"
             echo "head: $(git rev-parse HEAD)"
