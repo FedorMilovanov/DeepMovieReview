@@ -169,6 +169,18 @@ rejects("style imports reject cycles", ({ write }) => {
   write("src/styles/article/body.css", '@import "../film-article.css";');
 }, /CSS import cycle/);
 
+// The study surface once sat outside both guards: its entry was not checked
+// for appended rules and its parts were not checked for force-priority. These
+// two cases keep it inside the same contract as every other owner (MAX1
+// review, 7258669579 §4).
+rejects("study entry cannot become a catch-all stylesheet", ({ write }) => {
+  write("src/styles/study.css", '@import "./study/base.css";\n.siteHeader { display: none; }');
+}, /put rules in the responsible file/);
+
+rejects("study parts obey the same force-priority budget", ({ write }) => {
+  write("src/styles/study/base.css", ".studyBench { color: red !important; }");
+}, /do not resolve cascade conflicts by force/);
+
 rejects("style imports reject missing owners", ({ write }) => {
   write("src/styles/article/body.css", '@import "./missing.css";');
 }, /ENOENT/);
@@ -207,9 +219,13 @@ test("import reader preserves declarations in cascade order", () => fixture(({ r
     .map((name) => readFileSync(join(root, `src/styles/article/${name}.css`), "utf8")).join("");
   const rules = (text) => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s/g, "");
   // The scene-study surface is composed into the film-article entry; its rules
-  // are the study owner's, appended after the article's own cascade.
-  const study = readStylesheet(join(root, "src/styles/study.css"));
-  assert.equal(rules(surface), rules(expected) + rules(study));
+  // are the study owner's, appended after the article's own cascade. The study
+  // side is enumerated part by part, exactly like the article side: reading
+  // study.css back would compare the surface with itself and accept any rule
+  // smuggled into the entry (MAX1 review, 7258669579 §4).
+  const studyExpected = ["base", "bench", "timeline", "responsive"]
+    .map((name) => readFileSync(join(root, `src/styles/study/${name}.css`), "utf8")).join("");
+  assert.equal(rules(surface), rules(expected) + rules(studyExpected));
 }));
 
 rejects("shell entry cannot become a new catch-all stylesheet", ({ write }) => {
