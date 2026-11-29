@@ -1224,3 +1224,16 @@ test("audit DevTools discovery accepts only an owned loopback browser identity",
     assert.throws(() => assertOwnedDevToolsVersion({ webSocketDebuggerUrl: url }, endpoint));
   }
 });
+
+test("cold-anchor stress configuration is explicit, bounded and does not relax geometry", async () => {
+  const { anchorComparisonSettings, anchorSamplesWithinTolerance } = await import("../scripts/lib/reader-anchor-samples.mjs");
+  assert.deepEqual(anchorComparisonSettings({}), { rounds: 3, fontDelayMs: 700, cpuRate: 1, widths: [320,390,430,768,1280,1440,1920] });
+  assert.deepEqual(anchorComparisonSettings({ ANCHOR_FONT_DELAY_MS: "300", ANCHOR_CPU_RATE: "4", ANCHOR_WIDTHS: "768,1440", ANCHOR_ROUNDS: "2" }),
+    { rounds: 2, fontDelayMs: 300, cpuRate: 4, widths: [768,1440] });
+  for (const env of [{ ANCHOR_CPU_RATE: "NaN" }, { ANCHOR_CPU_RATE: "0" }, { ANCHOR_CPU_RATE: "9" },
+    { ANCHOR_FONT_DELAY_MS: "-1" }, { ANCHOR_FONT_DELAY_MS: "3001" }, { ANCHOR_WIDTHS: "" },
+    { ANCHOR_WIDTHS: "768,768" }, { ANCHOR_WIDTHS: "100" }, { ANCHOR_ROUNDS: "0" }]) {
+    assert.throws(() => anchorComparisonSettings(env), /Invalid cold-anchor/);
+  }
+  assert.equal(anchorSamplesWithinTolerance([{ top: 204, expected: 194, fonts: "loaded" }]), false);
+});

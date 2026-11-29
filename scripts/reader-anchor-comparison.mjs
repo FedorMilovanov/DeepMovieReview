@@ -2,22 +2,22 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
-import { anchorSamplesWithinTolerance } from "./lib/reader-anchor-samples.mjs";
+import { anchorSamplesWithinTolerance, anchorComparisonSettings } from "./lib/reader-anchor-samples.mjs";
 
 const [baseline, candidate] = process.argv.slice(2);
 assert.ok(baseline && candidate, "Usage: node scripts/reader-anchor-comparison.mjs BASELINE_URL CANDIDATE_URL");
 for (const url of [baseline, candidate]) assert.ok(["http:", "https:"].includes(new URL(url).protocol));
-const rounds = Number(process.env.ANCHOR_ROUNDS ?? 3);
-assert.ok(Number.isInteger(rounds) && rounds >= 1 && rounds <= 10);
+const settings = anchorComparisonSettings();
+const { rounds, widths, fontDelayMs, cpuRate } = settings;
 const directory = process.env.ANCHOR_COMPARISON_DIR ?? "browser-audit/anchor-comparison";
 mkdirSync(directory, { recursive: true });
-const report = { baseline, candidate, rounds, tolerancePx: 3, completed: false, results: [], errors: [] };
+const report = { baseline, candidate, ...settings, tolerancePx: 3, completed: false, results: [], errors: [] };
 const save = () => writeFileSync(`${directory}/report.json`, JSON.stringify(report, null, 2));
 const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, args: ["--no-sandbox"] });
 save();
 try {
   for (let round = 1; round <= rounds; round++) {
-    for (const width of [320, 390, 430, 768, 1280, 1440, 1920]) {
+    for (const width of widths) {
       // Alternate order to avoid always giving the same server the colder host.
       const variants = round % 2 ? [["baseline", baseline], ["candidate", candidate]] : [["candidate", candidate], ["baseline", baseline]];
       for (const [variant, base] of variants) {
@@ -26,13 +26,18 @@ try {
         try {
           await context.route("**/*.woff2", async route => {
             delayedFonts++;
-            await new Promise(resolve => setTimeout(resolve, 700));
+            await new Promise(resolve => setTimeout(resolve, fontDelayMs));
             await route.continue();
           });
           const page = await context.newPage();
+          const cdp = await context.newCDPSession(page);
+          await cdp.send("Emulation.setCPUThrottlingRate", { rate: cpuRate });
           const target = "truman-article-camera-film";
           const response = await page.goto(`${base.replace(/\/$/, "")}/films/the-truman-show?spoilers=full#${target}`, { waitUntil: "load" });
           assert.equal(response.status(), 200);
+          const beforeFontWait = await page.locator(`#${target}`).evaluate(element => ({
+            top: element.getBoundingClientRect().top, scrollY, fonts: document.fonts.status,
+          }));
           await page.evaluate(() => document.fonts.ready);
           await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
           assert.ok(delayedFonts > 0, "actual fonts must be delayed");
@@ -45,7 +50,7 @@ try {
               fonts: document.fonts.status,
             }), delayMs));
           }
-          report.results.push({ round, width, variant, delayedFonts, samples,
+          report.results.push({ round, width, variant, delayedFonts, beforeFontWait, samples,
             initialPass: anchorSamplesWithinTolerance(samples.slice(0, 1), report.tolerancePx),
             pass: anchorSamplesWithinTolerance(samples, report.tolerancePx) });
           save();
