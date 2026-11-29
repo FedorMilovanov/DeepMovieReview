@@ -228,7 +228,7 @@ rejects("compatibility aliases cannot acquire per-component overrides", ({ root,
 for (const path of [
   "src/styles/methodology.css",
   "src/components/experience/verdict-core.module.css",
-  "src/styles/home/hero.css",
+  "src/styles/home/observatory.css",
 ]) {
   rejects(`${path}: migrated styles reject legacy tokens`, ({ write }) => {
     write(path, ".shared { color: var(--text); }");

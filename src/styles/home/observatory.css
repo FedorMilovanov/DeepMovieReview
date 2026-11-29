@@ -1,0 +1,379 @@
+/* ── Обсерватория: вход в журнал ─────────────────────────────────────────── */
+/* One moment of spectacle; everything after it is reading. The poster is the
+   artifact; the video is only its motion. */
+
+.observatory {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: max(36rem, calc(100svh - 78px));
+  background: var(--surface-canvas);
+  isolation: isolate;
+}
+
+.observatoryBackdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.observatoryPlate,
+.observatoryPlate img,
+.observatoryWater {
+  position: absolute;
+  inset: 0;
+}
+
+.observatoryPlate {
+  margin: 0;
+}
+
+.observatoryPlate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 34%;
+}
+
+.observatoryWater {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 34%;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-standard);
+}
+
+.observatory[data-video-live="true"] .observatoryWater {
+  opacity: 1;
+}
+
+/* Legibility is painted as a stage: text side dark, horizon open, waterline
+   settled — never a flat veil over the whole scene. */
+.observatoryGrade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(3, 3, 3, 0.82) 0%, rgba(3, 3, 3, 0.55) 34%, rgba(3, 3, 3, 0.05) 62%),
+    linear-gradient(0deg, rgba(3, 3, 3, 0.88) 0%, rgba(3, 3, 3, 0.25) 30%, rgba(3, 3, 3, 0) 55%),
+    linear-gradient(180deg, rgba(3, 3, 3, 0.6) 0%, rgba(3, 3, 3, 0) 22%);
+}
+
+.observatoryCopy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: min(46rem, 100%);
+  padding: calc(78px + var(--space-5)) var(--gutter) var(--space-5);
+}
+
+.observatoryKicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  color: var(--ink-2);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.observatoryKicker::before {
+  content: "";
+  width: 2.4rem;
+  height: 1px;
+  background: var(--accent-restoration);
+}
+
+.observatoryTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.75rem, 8vw, 5.35rem);
+  line-height: 0.96;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: var(--ink-1);
+  text-wrap: balance;
+}
+
+.observatoryTitle span {
+  display: block;
+  color: var(--accent-restoration);
+}
+
+.observatoryTitle em {
+  display: block;
+  font-style: normal;
+  color: var(--ink-1);
+}
+
+.observatoryLede {
+  margin: var(--space-5) 0 0;
+  max-width: 44ch;
+  color: var(--ink-2);
+  font-size: var(--type-lede);
+  line-height: 1.42;
+}
+
+.observatoryActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.observatoryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.85rem 1.35rem 0.85rem 0.95rem;
+  border: 1px solid var(--accent-restoration);
+  border-radius: var(--radius-control);
+  background: var(--accent-restoration);
+  color: #141007;
+  transition: transform var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
+}
+
+.observatoryCta:hover {
+  background: #cba76b;
+  transform: translateY(-1px);
+}
+
+.observatoryCta:focus-visible,
+.observatoryGhost:focus-visible,
+.observatoryStill:focus-visible,
+.observatoryCue:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+.observatoryCtaMark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-right: 1px solid rgba(20, 16, 7, 0.35);
+  padding-right: var(--space-3);
+}
+
+.observatoryCtaMark svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.observatoryCta strong {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 650;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+}
+
+.observatoryCta small {
+  display: block;
+  margin-top: 0.1rem;
+  font-family: var(--font-meta);
+  font-size: 0.6rem;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.observatoryGhost {
+  color: var(--ink-1);
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+  text-decoration-color: var(--stroke-strong);
+  transition: text-decoration-color var(--duration-fast) var(--ease-standard);
+}
+
+.observatoryGhost:hover {
+  text-decoration-color: var(--accent-restoration);
+}
+
+.observatoryRail {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--gutter);
+  border-top: 1px solid rgba(242, 238, 230, 0.12);
+  background: linear-gradient(0deg, rgba(3, 3, 3, 0.72), rgba(3, 3, 3, 0));
+}
+
+.observatoryRailNote {
+  margin: 0;
+  color: var(--ink-3);
+  font-family: var(--font-meta);
+  font-size: 0.62rem;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.observatoryStill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--stroke-default);
+  border-radius: 999px;
+  background: rgba(3, 3, 3, 0.55);
+  color: var(--ink-1);
+  font-family: var(--font-meta);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.observatoryStill:hover {
+  border-color: var(--accent-restoration);
+  color: var(--accent-restoration);
+}
+
+.observatoryStill svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.observatoryCue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-2);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-family: var(--font-meta);
+}
+
+.observatoryCueLine {
+  width: 2.75rem;
+  height: 1px;
+  background: var(--accent-restoration);
+  display: inline-block;
+}
+
+.observatoryCue:hover {
+  color: var(--ink-1);
+}
+
+@media (max-width: 47.5rem) {
+  .observatory {
+    min-height: max(34rem, 100svh);
+    align-items: flex-end;
+  }
+
+  .observatoryPlate img,
+  .observatoryWater {
+    object-position: 50% 16%;
+  }
+
+  .observatoryGrade {
+    background:
+      linear-gradient(0deg, rgba(3, 3, 3, 0.92) 0%, rgba(3, 3, 3, 0.45) 42%, rgba(3, 3, 3, 0.05) 70%),
+      linear-gradient(180deg, rgba(3, 3, 3, 0.55) 0%, rgba(3, 3, 3, 0) 18%);
+  }
+
+  .observatoryCopy {
+    padding-top: calc(78px + var(--space-4));
+    padding-bottom: var(--space-5);
+  }
+
+  .observatoryLede {
+    font-size: 1rem;
+    margin-top: var(--space-4);
+  }
+
+  .observatoryKicker {
+    gap: 0.6rem;
+    letter-spacing: 0.1em;
+    flex-wrap: wrap;
+  }
+
+  .observatoryKickerEst {
+    display: none;
+  }
+
+  .observatoryTitle {
+    font-size: clamp(2.5rem, 12vw, 3.4rem);
+  }
+
+  .observatoryRailNote {
+    display: none;
+  }
+
+  .observatoryActions {
+    align-items: stretch;
+  }
+
+  .observatoryCta {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .observatoryCue {
+    font-size: 0.7rem;
+  }
+}
+
+@media print {
+  .observatory {
+    min-height: 0;
+  }
+
+  .observatoryWater,
+  .observatoryRail,
+  .observatoryActions {
+    display: none;
+  }
+
+  .observatoryGrade {
+    background: none;
+  }
+}
+
+
+@media (max-width: 47.5rem) and (max-height: 37.5rem) {
+  .observatory {
+    min-height: 0;
+  }
+
+  .observatoryCopy {
+    padding-top: calc(64px + var(--space-2));
+    padding-bottom: var(--space-5);
+  }
+
+  .observatoryKicker {
+    gap: 0.4rem 0.6rem;
+    letter-spacing: 0.08em;
+    font-size: 0.58rem;
+  }
+
+  .observatoryTitle {
+    font-size: 2.05rem;
+  }
+
+  .observatoryLede {
+    margin-top: var(--space-2);
+    font-size: 0.85rem;
+    line-height: 1.32;
+  }
+
+  .observatoryActions {
+    margin-top: var(--space-3);
+  }
+
+  .observatoryRail {
+    padding-block: var(--space-2);
+  }
+}

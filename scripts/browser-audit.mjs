@@ -467,118 +467,82 @@ try {
   );
   if (finePointerAvailable) {
     await evaluate(
-      "(() => { const n=document.querySelector('.heroCopy'); if(!n) return false; const r=n.getBoundingClientRect(); n.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,pointerType:'mouse',clientX:r.left+20,clientY:r.top+20})); return true; })()"
+      "(() => { const n=document.querySelector('.observatoryCopy'); if(!n) return false; const r=n.getBoundingClientRect(); n.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,pointerType:'mouse',clientX:r.left+20,clientY:r.top+20})); return true; })()"
     );
     await sleep(100);
-    const plainCursorState = JSON.parse(await evaluate(
-      "JSON.stringify((() => { const n=document.querySelector('.heroCopy'); const lens=document.querySelector('[data-moral-lens-cursor]'); return {cursor:n?getComputedStyle(n).cursor:null,lensVisible:lens?.dataset.visible??null,lensState:lens?.dataset.state??null}; })())"
+    const copyCursorState = JSON.parse(await evaluate(
+      "JSON.stringify((() => { const n=document.querySelector('.observatoryCopy'); return {cursor:n?getComputedStyle(n).cursor:null}; })())"
     ));
     assertCheck(
-      "home moral lens: ordinary copy keeps the native cursor",
-      plainCursorState.cursor !== "none" && plainCursorState.lensVisible !== "true" && plainCursorState.lensState === "default",
-      plainCursorState,
+      "home observatory: ordinary copy keeps the native cursor",
+      copyCursorState.cursor !== "none",
+      copyCursorState,
     );
 
-    await evaluate(
-      "(() => { const n=document.querySelector('[data-lens-cursor=\"examine\"]'); if(!n) return false; const r=n.getBoundingClientRect(); n.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,pointerType:'mouse',clientX:r.left+r.width/2,clientY:r.top+r.height/2})); return true; })()"
-    );
-    await sleep(100);
-    const instrumentCursorState = JSON.parse(await evaluate(
-      "JSON.stringify((() => { const n=document.querySelector('[data-lens-cursor=\"examine\"]'); const lens=document.querySelector('[data-moral-lens-cursor]'); return {cursor:n?getComputedStyle(n).cursor:null,lensVisible:lens?.dataset.visible??null,lensState:lens?.dataset.state??null}; })())"
+    // The rail's pause control is the one interactive surface in the hero: it
+    // must actually stop the water, not just restyle itself.
+    await evaluate("document.querySelector('.observatoryStill')?.click()");
+    await sleep(120);
+    const pausedState = JSON.parse(await evaluate(
+      "JSON.stringify((() => { const b=document.querySelector('.observatoryStill'); return {pressed:b?.getAttribute('aria-pressed'),motion:document.querySelector('.observatory')?.dataset.motion}; })())"
     ));
     assertCheck(
-      "home moral lens: instrument surface owns the custom cursor",
-      instrumentCursorState.cursor === "none" && instrumentCursorState.lensVisible === "true" && instrumentCursorState.lensState === "examine",
-      instrumentCursorState,
+      "home observatory: pausing the water flips the control and the hero state",
+      pausedState.pressed === "true" && pausedState.motion === "off",
+      pausedState,
     );
-
-    await evaluate(
-      "(() => { const n=document.querySelector('.heroCopy'); if(!n) return false; const r=n.getBoundingClientRect(); n.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,pointerType:'mouse',clientX:r.left+20,clientY:r.top+20})); return true; })()"
-    );
-    await sleep(100);
-    const restoredCursorState = JSON.parse(await evaluate(
-      "JSON.stringify((() => { const n=document.querySelector('.heroCopy'); const lens=document.querySelector('[data-moral-lens-cursor]'); return {cursor:n?getComputedStyle(n).cursor:null,lensVisible:lens?.dataset.visible??null,lensState:lens?.dataset.state??null}; })())"
-    ));
-    assertCheck(
-      "home moral lens: leaving an instrument restores native cursor behavior",
-      restoredCursorState.cursor !== "none" && restoredCursorState.lensVisible !== "true" && restoredCursorState.lensState === "default",
-      restoredCursorState,
-    );
+    await evaluate("document.querySelector('.observatoryStill')?.click()");
+    await sleep(120);
   } else {
-    record("home moral lens: fine pointer unavailable in audit browser", true);
+    record("home observatory: fine pointer unavailable in audit browser", true);
   }
 
-  const workbenchState = JSON.parse(await evaluate(
+  const publishedHome = JSON.parse(await evaluate(
     "JSON.stringify((() => {" +
-      "const root=document.querySelector('[data-analysis-workbench]');" +
-      "const tabs=root?[...root.querySelectorAll('[role=tab]')]:[];" +
-      "return {exists:Boolean(root),tabs:tabs.length,selected:tabs.filter(t=>t.getAttribute('aria-selected')==='true').length,panel:Boolean(root?.querySelector('[role=tabpanel]')),mode:root?.querySelector('[data-workbench-mode]')?.dataset.workbenchMode};" +
+      "const hero=document.querySelector('.observatory');" +
+      "const title=document.querySelector('#observatory-title')?.textContent?.replace(/\\s+/g, ' ').trim() ?? '';" +
+      "const issues=document.querySelector('#issues');" +
+      "const cards=[...document.querySelectorAll('.issueCard')];" +
+      "const cta=issues?.querySelector('.issueCardCta')?.getAttribute('href') ?? null;" +
+      "const dive=issues?.querySelector('.issueCardDive')?.getAttribute('href') ?? null;" +
+      "const ledger=issues?.querySelector('.issueCardLedger')?.textContent?.trim() ?? '';" +
+      "const plate=issues?.querySelector('.issueCardPlate img');" +
+      "return {hero:Boolean(hero),title,cards:cards.length,cta,dive,ledger,plateAlt:plate?(plate.getAttribute('alt') ?? null):undefined};" +
     "})())"
   ));
-  // The analysis workbench belongs to the prelaunch platform surface. Once the
-  // featured film is published the homepage renders the film hero instead, so the
-  // audit states which homepage it is looking at and checks that one: asserting a
-  // component that is not on the page is how a real regression hides behind six
-  // vacuous failures.
-  if (workbenchState.exists) {
-    assertCheck("home workbench: production demo exists", workbenchState.exists, workbenchState);
-    assertCheck("home workbench: three semantic tabs", workbenchState.tabs === 3, workbenchState);
-    assertCheck("home workbench: exactly one selected tab", workbenchState.selected === 1, workbenchState);
-    assertCheck("home workbench: labelled tabpanel exists", workbenchState.panel, workbenchState);
-    assertCheck("home workbench: autopsy is the initial mode", workbenchState.mode === "autopsy", workbenchState);
-    await inspectMinimumTargetSize("home workbench tabs", "[data-analysis-workbench] [role=tab]");
-    await inspectMinimumTargetSize("home workbench evidence anchors", "[data-analysis-workbench] [aria-label='Точки доказательств'] button");
+  assertCheck("published home: the observatory hero is on the page", publishedHome.hero, publishedHome);
+  assertCheck(
+    "published home: the hero names the platform, not a film",
+    /THE FILM/i.test(publishedHome.title) && /NEVER ONLY/i.test(publishedHome.title) && /A FILM/i.test(publishedHome.title),
+    publishedHome.title,
+  );
+  assertCheck("published home: exactly one issue card is on the front page", publishedHome.cards === 1, publishedHome);
+  assertCheck("published home: the issue card opens the film page", publishedHome.cta === "/films/the-truman-show", publishedHome);
+  assertCheck(
+    "published home: the card links the spoiler-free investigation",
+    publishedHome.dive === "/films/the-truman-show/investigation",
+    publishedHome,
+  );
+  assertCheck(
+    "published home: the ledger cites scenes and evidence against the LOCKED edition",
+    /сцен/.test(publishedHome.ledger) && /опор/.test(publishedHome.ledger),
+    publishedHome.ledger,
+  );
+  assertCheck(
+    "published home: the cover illustration declares its own alt text",
+    typeof publishedHome.plateAlt === "string" && publishedHome.plateAlt.length > 0,
+    publishedHome.plateAlt,
+  );
+  await inspectMinimumTargetSize("home issues CTA", "#issues .issueCardCta");
 
-    await evaluate("document.querySelector('[data-analysis-workbench] [role=tab]')?.focus()");
-    await send("Input.dispatchKeyEvent", { type: "keyDown", key: "ArrowRight", code: "ArrowRight" });
-    await send("Input.dispatchKeyEvent", { type: "keyUp", key: "ArrowRight", code: "ArrowRight" });
-    await sleep(120);
-    const workbenchKeyboard = JSON.parse(await evaluate(
-      "JSON.stringify((() => {" +
-        "const root=document.querySelector('[data-analysis-workbench]');" +
-        "const tabs=[...root.querySelectorAll('[role=tab]')];" +
-        "return {selected:tabs[1]?.getAttribute('aria-selected'),focused:document.activeElement===tabs[1],mode:root.querySelector('[data-workbench-mode]')?.dataset.workbenchMode};" +
-      "})())"
-    ));
-    assertCheck("home workbench: ArrowRight activates relationship mode", workbenchKeyboard.selected === "true" && workbenchKeyboard.focused && workbenchKeyboard.mode === "relationship", workbenchKeyboard);
-
-    await evaluate("document.querySelectorAll('[data-analysis-workbench] [role=tab]')[2]?.click()");
-    await waitForExpression("Boolean(document.querySelector('[data-analysis-workbench] [data-workbench-mode=decision]'))");
-    const revealBefore = await evaluate("document.querySelector('[data-analysis-workbench] button[aria-expanded]')?.getAttribute('aria-expanded')");
-    assertCheck("home workbench: later knowledge starts concealed", revealBefore === "false", revealBefore);
-    await evaluate("document.querySelector('[data-analysis-workbench] button[aria-expanded]')?.click()");
-    await waitForExpression("document.querySelector('[data-analysis-workbench] button[aria-expanded]')?.getAttribute('aria-expanded') === 'true'");
-    await waitForExpression("Boolean(document.querySelector('[data-analysis-workbench] [data-state=later]'))");
-    const revealAfter = JSON.parse(await evaluate(
-      "JSON.stringify((() => { const root=document.querySelector('[data-analysis-workbench]'); const b=root.querySelector('button[aria-expanded]'); return {expanded:b?.getAttribute('aria-expanded'),later:Boolean(root.querySelector('[data-state=later]'))}; })())"
-    ));
-    assertCheck("home workbench: Knowledge Fog reveal exposes later facts", revealAfter.expanded === "true" && revealAfter.later, revealAfter);
-    await capture("home-workbench", true);
-  } else {
-    const publishedHome = JSON.parse(await evaluate(
-      "JSON.stringify((() => {" +
-        "const hero=document.querySelector('.heroSection');" +
-        "const title=document.querySelector('#hero-title')?.textContent?.trim() ?? '';" +
-        "const links=[...document.querySelectorAll('.heroActions a')].map(a=>a.getAttribute('href'));" +
-        "const stand=document.querySelector('#structural-stand');" +
-        "return {hero:Boolean(hero),title,links,stand:Boolean(stand)};" +
-      "})())"
-    ));
-    assertCheck("published home: the film hero replaces the prelaunch workbench", publishedHome.hero && !workbenchState.exists, publishedHome);
-    assertCheck("published home: the hero names the featured film", publishedHome.title.length > 0, publishedHome);
-    assertCheck(
-      "published home: the hero opens the film page",
-      publishedHome.links.some((href) => typeof href === "string" && /^\/films\/[a-z0-9-]+$/.test(href)),
-      publishedHome,
-    );
-    assertCheck("published home: the analysed material follows the hero", publishedHome.stand, publishedHome);
-  }
-
-  const lensTransition = JSON.parse(await evaluate(
-    "JSON.stringify((() => { const n=document.querySelector('.lensReading[data-lens=story]'); const s=n?getComputedStyle(n):null; return s ? {display:s.display,opacity:s.opacity,transition:s.transitionProperty} : null; })())"
+  const issuesSection = JSON.parse(await evaluate(
+    "JSON.stringify((() => { const el=document.querySelector('#issues'); return el ? {labelledby:el.getAttribute('aria-labelledby'), title:el.querySelector('#issues-title')?.textContent?.trim() ?? ''} : null; })())"
   ));
-  assertCheck("home lenses: active reading uses opacity transition instead of display snapping", lensTransition?.display === "block" && lensTransition?.opacity === "1" && lensTransition?.transition.includes("opacity"), lensTransition);
-  if (workbenchState.exists) await capture("home-workbench", true);
+  assertCheck(
+    "home issues: the section is labelled by its own heading",
+    issuesSection?.labelledby === "issues-title" && (issuesSection?.title?.length ?? 0) > 0,
+    issuesSection,
+  );
   await capture("home-desktop", true);
 
   await navigate("/", 390, 844);
@@ -595,39 +559,22 @@ try {
     mobileMenuOpened.expanded === "true" && mobileMenuOpened.inert === false && mobileMenuOpened.open === "true",
     mobileMenuOpened,
   );
-  await evaluate("document.querySelector('#site-menu a[href=\"/#lenses\"]')?.click()");
-  await waitForExpression("window.location.hash === '#lenses'");
+  await evaluate("document.querySelector('#site-menu a[href=\"/#issues\"]')?.click()");
+  await waitForExpression("window.location.hash === '#issues'");
   await waitForExpression("document.querySelector('.menuButton')?.getAttribute('aria-expanded') === 'false'");
-  await waitForExpression("document.activeElement === document.getElementById('lenses')");
+  await waitForExpression("document.activeElement === document.getElementById('issues')");
   const mobileMenuAfterHashNavigation = JSON.parse(await evaluate(
-    "JSON.stringify((() => { const button=document.querySelector('.menuButton'); const menu=document.querySelector('#site-menu'); return {hash:location.hash,expanded:button?.getAttribute('aria-expanded'),inert:menu?.inert??null,open:menu?.dataset.open??null,focusAtTarget:document.activeElement===document.getElementById('lenses')}; })())"
+    "JSON.stringify((() => { const button=document.querySelector('.menuButton'); const menu=document.querySelector('#site-menu'); return {hash:location.hash,expanded:button?.getAttribute('aria-expanded'),inert:menu?.inert??null,open:menu?.dataset.open??null,focusAtTarget:document.activeElement===document.getElementById('issues')}; })())"
   ));
   assertCheck(
     "home mobile menu: same-route hash navigation closes the disclosure and focuses the target",
-    mobileMenuAfterHashNavigation.hash === "#lenses" &&
+    mobileMenuAfterHashNavigation.hash === "#issues" &&
       mobileMenuAfterHashNavigation.expanded === "false" &&
       mobileMenuAfterHashNavigation.inert === true &&
       mobileMenuAfterHashNavigation.open === null &&
       mobileMenuAfterHashNavigation.focusAtTarget === true,
     mobileMenuAfterHashNavigation,
   );
-  if (workbenchState.exists) {
-    await inspectMinimumTargetSize("home mobile workbench tabs", "[data-analysis-workbench] [role=tab]");
-    await inspectMinimumTargetSize("home mobile workbench evidence controls", "[data-analysis-workbench] [aria-label='Точки доказательств'] button");
-  }
-  const autopsyDefinitionOverlap = await evaluate(
-    "[...document.querySelectorAll('.autopsyGrid > div')].some((row) => {" +
-      "const term=row.querySelector('dt'); const value=row.querySelector('dd');" +
-      "if(!term||!value) return false;" +
-      "const a=term.getBoundingClientRect(); const b=value.getBoundingClientRect();" +
-      "return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;" +
-    "})"
-  );
-  // The autopsy grid belongs to the workbench; without it the check has nothing to
-  // measure, and a vacuous pass is worse than saying so.
-  if (workbenchState.exists) {
-    assertCheck("home mobile: autopsy labels do not overlap values", !autopsyDefinitionOverlap);
-  }
   await capture("home-mobile", true);
 
   await navigate("/", 1280, 900, false, true);
@@ -646,33 +593,26 @@ try {
 
   await navigate("/", 1280, 900, true);
   await inspectBasic("home reduced motion");
-  const homeReducedState = JSON.parse(await evaluate(
-    "JSON.stringify((() => {" +
-      "const lens=document.querySelector('.lensReading[data-lens=story]');" +
-      "const media=matchMedia('(prefers-reduced-motion: reduce)').matches;" +
-      "const durations=lens?getComputedStyle(lens).transitionDuration.split(',').map((value)=>parseFloat(value)||0):[];" +
-      "return {media,dataset:document.documentElement.dataset.reducedMotion,lensDurations:durations};" +
-    "})())"
-  ));
   // The runtime applies the OS preference after hydration; read the settled
   // attribute instead of the provider's initial false.
   await waitForExpression("document.documentElement.dataset.reducedMotion === 'true'");
   const homeReducedSettled = JSON.parse(await evaluate(
     "JSON.stringify((() => { const media=matchMedia('(prefers-reduced-motion: reduce)').matches;" +
-      "const lens=document.querySelector('.lensReading') || document.querySelector('[data-lens-reading]');" +
-      "const durations=lens?getComputedStyle(lens).transitionDuration.split(',').map((value)=>parseFloat(value)||0):[];" +
-      "return {media,dataset:document.documentElement.dataset.reducedMotion,lensDurations:durations};})())"
+      "const hero=document.querySelector('.observatory');" +
+      "const video=hero?.querySelector('.observatoryWater');" +
+      "return {media,dataset:document.documentElement.dataset.reducedMotion,motion:hero?.dataset.motion,videoLive:hero?.dataset.videoLive,pauseControl:Boolean(hero?.querySelector('.observatoryStill'))};})())"
   ));
   assertCheck("home reduced motion: media preference is active", homeReducedSettled.media && homeReducedSettled.dataset === "true", homeReducedSettled);
-  assertCheck("home reduced motion: lens reading transition is disabled", homeReducedState.lensDurations.length > 0 && homeReducedState.lensDurations.every((value) => value <= 0.00001), homeReducedState);
-  if (workbenchState.exists) {
-    await evaluate("document.querySelectorAll('[data-analysis-workbench] [role=tab]')[2]?.click()");
-    await waitForExpression("Boolean(document.querySelector('[data-analysis-workbench] [data-knowledge-veil]'))");
-    const veilDurations = JSON.parse(await evaluate(
-      "JSON.stringify(getComputedStyle(document.querySelector('[data-analysis-workbench] [data-knowledge-veil]')).transitionDuration.split(',').map((value)=>parseFloat(value)||0))"
-    ));
-    assertCheck("home reduced motion: Knowledge Fog transition is disabled", veilDurations.length > 0 && veilDurations.every((value) => value <= 0.00001), veilDurations);
-  }
+  assertCheck(
+    "home reduced motion: the observatory does not run the water without consent",
+    homeReducedSettled.motion === "off" && homeReducedSettled.videoLive === "false",
+    homeReducedSettled,
+  );
+  assertCheck(
+    "home reduced motion: the pause control is not offered when motion is off",
+    homeReducedSettled.pauseControl === false,
+    homeReducedSettled,
+  );
   await capture("home-reduced-motion", false);
 
   await navigate("/labs/living-frame", 1280, 900);
@@ -1517,6 +1457,115 @@ try {
     assertCheck(`${label}: nothing is clipped inside its own box`, clipped.length === 0, clipped);
   }
 
+  // ── Исследование № 1: the spoiler-free interactive route ─────────────
+  await navigate("/films/the-truman-show/investigation", 1440, 900);
+  await inspectBasic("investigation desktop");
+  await inspectNoHorizontalOverflow("investigation desktop");
+  const investigationHero = JSON.parse(await evaluate(
+    "JSON.stringify((() => {" +
+      "const title=document.querySelector('#inv-title')?.textContent?.replace(/\\s+/g, ' ').trim() ?? '';" +
+      "const hero=Boolean(document.querySelector('.invHero'));" +
+      "const still=document.querySelector('.invStill img');" +
+      "const credit=document.querySelector('.invStill figcaption')?.textContent?.trim() ?? '';" +
+      "return {hero,title," +
+        "m1:Boolean(document.querySelector('#m-witness'))," +
+        "m2:Boolean(document.querySelector('#m-cross'))," +
+        "m3:Boolean(document.querySelector('#m-dossiers'))," +
+        "finale:Boolean(document.querySelector('#m-threshold'))," +
+        "still:Boolean(still),stillAlt:still?.getAttribute('alt') ?? '',credit};" +
+    "})())"
+  ));
+  assertCheck(
+    "investigation: hero, three movements and the threshold render",
+    investigationHero.hero && investigationHero.m1 && investigationHero.m2 && investigationHero.m3 && investigationHero.finale,
+    investigationHero,
+  );
+  assertCheck(
+    "investigation: the hero carries the case number, not the film's ending",
+    /10\s*909/.test(investigationHero.title),
+    investigationHero.title,
+  );
+  assertCheck(
+    "investigation: the NONE-tier frame renders decoratively credited",
+    investigationHero.still && investigationHero.credit.length > 0,
+    { still: investigationHero.still, credit: investigationHero.credit.slice(0, 80) },
+  );
+
+  // Completion must not be offered before the decisive answer exists.
+  const decisiveGate = JSON.parse(await evaluate(
+    "JSON.stringify((() => {" +
+      "const btn=[...document.querySelectorAll('#m-threshold button')].find((b) => b.textContent.includes('Зафиксировать'));" +
+      "return {found:Boolean(btn), ready:btn ? !btn.disabled : null};" +
+    "})())"
+  ));
+  assertCheck(
+    "investigation: completion is gated until the decisive answer exists",
+    decisiveGate.found && decisiveGate.ready === false,
+    decisiveGate,
+  );
+  await evaluate("[...document.querySelectorAll('#m-cross .invChoice')].find((b) => b.textContent.includes('Почему'))?.click()");
+  await waitForExpression("Array.from(document.querySelectorAll('#m-threshold button')).some((b) => b.textContent.includes('Зафиксировать') && !b.disabled)");
+  const decisiveReady = await evaluate("Array.from(document.querySelectorAll('#m-threshold button')).some((b) => b.textContent.includes('Зафиксировать') && !b.disabled)");
+  assertCheck(
+    "investigation: answering the decisive question unlocks completion",
+    decisiveReady === true,
+    decisiveReady,
+  );
+  await evaluate("[...document.querySelectorAll('#m-threshold button')].find((b) => b.textContent.includes('Зафиксировать'))?.click()");
+  await sleep(400);
+  const storedCompletion = await evaluate("window.localStorage.getItem('dmr:investigation:001-day-10909:v1')");
+  assertCheck(
+    "investigation: completion persists to localStorage",
+    typeof storedCompletion === "string" && /"done":true/.test(storedCompletion),
+    storedCompletion,
+  );
+  const savedVisible = await evaluate("document.querySelector('.invSaved')?.textContent?.replace(/\s+/g, ' ').trim() ?? ''");
+  assertCheck(
+    "investigation: the page acknowledges the completed pass",
+    savedVisible.includes("завершено"),
+    savedVisible.slice(0, 120),
+  );
+  await navigate("/films/the-truman-show/investigation", 1440, 900);
+  const restoredCompletion = await evaluate("document.querySelector('.invSaved')?.textContent?.replace(/\s+/g, ' ').trim() ?? ''");
+  assertCheck(
+    "investigation: the completed pass survives a reload",
+    restoredCompletion.includes("завершено"),
+    restoredCompletion.slice(0, 120),
+  );
+  await evaluate("[...document.querySelectorAll('#m-threshold button')].find((b) => b.textContent.includes('заново'))?.click()");
+  await sleep(200);
+  const clearedCompletion = await evaluate("window.localStorage.getItem('dmr:investigation:001-day-10909:v1')");
+  assertCheck(
+    "investigation: «Пройти исследование заново» clears the saved pass",
+    clearedCompletion === null,
+    clearedCompletion,
+  );
+
+  await navigate("/films/the-truman-show/investigation", 390, 844);
+  await inspectBasic("investigation mobile");
+  await inspectNoHorizontalOverflow("investigation mobile");
+  await capture("investigation-mobile", true);
+
+  await navigate("/films/the-truman-show", 1280, 900);
+  const diveEntry = JSON.parse(await evaluate(
+    "JSON.stringify((() => { const a=document.querySelector('.filmDiveEntry'); return a ? {href:a.getAttribute('href'), text:a.textContent.replace(/\\s+/g, ' ').trim()} : null; })())"
+  ));
+  assertCheck(
+    "film page: the spoiler-free investigation dive entry is present",
+    diveEntry?.href === "/films/the-truman-show/investigation",
+    diveEntry,
+  );
+  assertCheck(
+    "film page: the dive entry promises no spoilers",
+    typeof diveEntry?.text === "string" && /без спойлеров/i.test(diveEntry.text),
+    diveEntry?.text?.slice(0, 80),
+  );
+
+  await navigate("/films/the-truman-show/investigation", 1280, 900, true);
+  await waitForExpression("document.documentElement.dataset.reducedMotion === 'true'");
+  await inspectBasic("investigation reduced motion");
+  await capture("investigation-reduced-motion", false);
+
   // No scripting. A statically prerendered page has to arrive complete: the
   // document, not the client, is what a reader on a locked-down browser gets.
   await send("Emulation.setScriptExecutionDisabled", { value: true });
@@ -1542,19 +1591,19 @@ try {
 
   // A jump link must not park its target under the sticky header.
   await navigate("/", 1440, 1000);
-  await send("Page.navigate", { url: baseUrl + "/#lenses" });
+  await send("Page.navigate", { url: baseUrl + "/#issues" });
   await waitForDocumentReady();
   await sleep(1200);
   const anchorState = JSON.parse(await evaluate(
     "JSON.stringify((() => {" +
-      "const target = document.querySelector('#lenses');" +
+      "const target = document.querySelector('#issues');" +
       "const header = document.querySelector('.siteHeader');" +
       "if (!target || !header) return { missing: true };" +
       "return { top: Math.round(target.getBoundingClientRect().top), headerHeight: Math.round(header.getBoundingClientRect().height) };" +
     "})())"
   ));
   assertCheck(
-    "anchor: #lenses lands below the sticky header",
+    "anchor: #issues lands below the sticky header",
     !anchorState.missing && anchorState.top >= anchorState.headerHeight,
     anchorState,
   );

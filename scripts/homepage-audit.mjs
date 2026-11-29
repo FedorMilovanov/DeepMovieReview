@@ -1,25 +1,24 @@
 import { hasUnprefixedDeclaration } from "./lib/style-compat.mjs";
 import { readStylesheet, listStyles } from "./lib/style-sources.mjs";
 /**
- * Homepage audit: the front door, both of its states.
+ * Homepage audit: the front door, honestly.
  *
- * The site has two homepage personalities — a prelaunch landing and a preview
- * build with a featured film — and they share one component tree. This script
- * opens both, reads the rendered markup, and checks the things that quietly rot:
- * duplicated ids, buttons that turn into menu toggles without `type`, numbers
- * typed into prose that no longer match the package, a tilt that never turns
- * off for the reader who asked for stillness.
+ * The homepage is the journal's entrance: an underwater observatory that opens
+ * onto the issues index. This script checks the things that quietly rot —
+ * artwork whose manifest no longer matches the file on disk, a decorative plate
+ * that stole an informative alt, a number typed into prose that no longer
+ * matches the LOCKED package, an entrance that runs motion the reader refused.
  *
- * It also audits the pointer-facing effects, because "3D tilt" is the kind of
- * feature that looks expensive in a demo and cheap in production when nobody
- * checked what happens on a touch screen or with reduced motion.
+ * The film illustrations carry their own integrity contract; the entrance
+ * artwork is held to the same one (see src/lib/visual-assets.ts), and this
+ * audit fails when that stops being true.
  *
  * Usage:
  *   node scripts/homepage-audit.mjs                          # static checks
  *   node scripts/homepage-audit.mjs --base http://127.0.0.1:3010
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { normaliseSpace, stripScripts, stripTags } from "./lib/html-scan.mjs";
 import { checkPageCanonical, checkPageIndexability } from "./lib/page-indexability.mjs";
@@ -62,6 +61,7 @@ const { theFastAndTheFuriousDraftPackage } = await import(
   `../${buildDir}/src/data/films/the-fast-and-the-furious.js`
 );
 const { homepageFeaturedFilmSlug } = await import(`../${buildDir}/src/data/site-config.js`);
+const { pluralRu } = await import(`../${buildDir}/src/lib/plural-ru.js`);
 
 const packages = new Map([
   [theTrumanShowCanonicalPackage.film.slug, theTrumanShowCanonicalPackage],
@@ -71,9 +71,9 @@ const packages = new Map([
 /* ── Source-level checks ──────────────────────────────────────────────── */
 
 const page = read("src/app/page.tsx");
-const tilt = read("src/components/tilt-surface.tsx");
-const tiltCss = read("src/styles/tilt.css");
-const frame = read("src/components/living-frame.tsx");
+const observatory = read("src/components/home/observatory-hero.tsx");
+const artwork = read("src/data/observatory-artwork.ts");
+const manifests = read("src/data/observatory-manifests.ts");
 const optics = readStylesheet("src/styles/homepage-optics.css");
 
 check("SRC", "S01", "главная не содержит захардкоженных счётчиков сцен и опор", () => {
@@ -81,11 +81,11 @@ check("SRC", "S01", "главная не содержит захардкожен
   return suspects === null || suspects.join(", ");
 });
 
-check("SRC", "S02", "главная читает состояние фильма из пакета", () => {
-  return (page.includes("getFilmPackageBySlug") && page.includes("packageStateLine")) || "нет вывода из пакета";
+check("SRC", "S02", "главная читает выпуск из реестра кино по закреплённому слагу", () => {
+  return (page.includes("requireFilmPackageBySlug") && page.includes("homepageFeaturedFilmSlug")) || "нет чтения из реестра";
 });
 
-check("SRC", "S03", "число сцен и опор берётся из массивов", () => {
+check("SRC", "S03", "число сцен и опор берётся из массивов пакета", () => {
   return /scenes\?\.length/.test(page) && /evidence\?\.length/.test(page);
 });
 
@@ -93,13 +93,8 @@ check("SRC", "S04", "склонения считаются функцией, а 
   return page.includes("pluralRu");
 });
 
-check("SRC", "S05", "устаревшая фраза живёт только в общей ветке для незаблокированных пакетов", () => {
-  const occurrences = (page.match(/мастер ещё не заблокирован/g) ?? []).length;
-  const genericBranchStart = page.indexOf('if (locked)');
-  const phraseAt = page.indexOf("мастер ещё не заблокирован");
-  const insideGenericBranch = genericBranchStart !== -1 && phraseAt > genericBranchStart;
-  if (occurrences === 0) return true;
-  return (occurrences === 1 && insideGenericBranch) || `вхождений: ${occurrences}`;
+check("SRC", "S05", "на главной нет устаревшего обещания «мастер ещё не заблокирован»", () => {
+  return !/мастер ещё не заблокирован/.test(page) || "устаревшая фраза на главной";
 });
 
 check("SRC", "S06", "нет мёртвых TODO/FIXME в разметке главной", () => {
@@ -111,15 +106,17 @@ check("SRC", "S07", "все внутренние ссылки начинаютс
   return absolute.length === 0 || absolute.join(", ");
 });
 
-check("SRC", "S08", "у каждой секции есть номер раздела", () => {
-  const sections = (page.match(/<section\b/g) ?? []).length;
+check("SRC", "S08", "у номерных секций есть номер раздела", () => {
+  // Именованные секции без рубрики (например, тихий финал с aria-label) номера
+  // не требуют; журнал охраняет именно пронумерованные разделы.
+  const numbered = (page.match(/<section\b[^>]*aria-labelledby[^>]*>/g) ?? []).length;
   const indexes = (page.match(/className="sectionIndex"/g) ?? []).length;
-  return indexes >= Math.min(sections, 10) || `секций ${sections}, индексов ${indexes}`;
+  return indexes >= numbered || `секций с номером: ${numbered}, индексов: ${indexes}`;
 });
 
-check("SRC", "S09", "заголовки секций связаны с секциями через aria-labelledby", () => {
-  const sections = (page.match(/<section\b[^>]*>/g) ?? []).filter((tag) => !/aria-label/.test(tag));
-  const unlabelled = sections.filter((tag) => !/aria-labelledby/.test(tag));
+check("SRC", "S09", "каждая секция именована: aria-labelledby или aria-label", () => {
+  const sections = (page.match(/<section\b[^>]*>/g) ?? []);
+  const unlabelled = sections.filter((tag) => !/aria-labelledby|aria-label/.test(tag));
   return unlabelled.length === 0 || `секций без имени: ${unlabelled.length}`;
 });
 
@@ -128,82 +125,76 @@ check("SRC", "S10", "главная рендерится сервером и н�
   return !/^"use client"/.test(firstLine ?? "");
 });
 
-/* ── Effects: tilt ────────────────────────────────────────────────────── */
+/* ── Entrance artwork ─────────────────────────────────────────────────── */
 
-check("TILT", "T01", "3D-tilt реализован отдельным клиентским компонентом", () => {
-  return existsSync("src/components/tilt-surface.tsx") && tilt.includes('"use client"');
+check("ART", "A01", "обсерватория рендерится клиентом с постером под видео", () => {
+  return observatory.includes('"use client"') && observatory.includes("observatoryPlate") && observatory.includes("<img");
 });
 
-check("TILT", "T02", "наклон ограничен пятью градусами на карточках", () => {
-  const defaults = [...page.matchAll(/maxTilt=\{(\d+)\}/g)].map((m) => Number(m[1]));
-  const fallback = Number(/maxTilt = (\d+)/.exec(tilt)?.[1] ?? 99);
-  const worst = Math.max(fallback, ...defaults);
-  return worst <= 6 || `${worst}°`;
+check("ART", "A02", "арт обсерватории объявлен декоративным с пустым alt", () => {
+  const decorative = /decorative:\s*true/.test(manifests) && /role:\s*"background"/.test(manifests);
+  const emptyAlt = /<img[\s\S]{0,400}alt=""/.test(observatory);
+  return (decorative && emptyAlt) || `decorative:${decorative} emptyAlt:${emptyAlt}`;
 });
 
-check("TILT", "T03", "кадр наклоняется только в плоскости изображения, а не целиком", () => {
-  const marked = /data-tilt=\{tilts \? "media"/.test(frame);
-  const scopedToMedia = /\.livingFrame\[data-tilt="media"\]\s+\.lfMedia\s*\{[^}]*rotateX/.test(optics);
-  const wholeFrame = /\.livingFrame\[data-tilt="media"\]\s*\{[^}]*transform:\s*rotate/.test(optics);
-  return (marked && scopedToMedia && !wholeFrame) || `marked:${marked} scoped:${scopedToMedia} whole:${wholeFrame}`;
+check("ART", "A03", "манифесты обсерватории проходят тот же контракт целостности", () => {
+  return manifests.includes("assertValidVisualAssetRegistry") && manifests.includes("visual-asset-integrity");
 });
 
-check("TILT", "T04", "наклон не работает на тач-указателе", () => {
-  return /pointerType === "touch"[\s\S]{0,40}return/.test(tilt);
+check("ART", "A04", "байтовые размеры вариантов в манифестах совпадают с файлами на диске", () => {
+  const variantRe = /src:\s*"(\/art\/[^"]+)"[^}]*byteSize:\s*(\d+)/g;
+  const mismatches = [];
+  let matched = 0;
+  for (const match of manifests.matchAll(variantRe)) {
+    matched += 1;
+    const file = `public${match[1]}`;
+    let size = -1;
+    try { size = statSync(file).size; } catch { /* missing file */ }
+    if (size !== Number(match[2])) mismatches.push(`${match[1]}: ${size} вместо ${match[2]}`);
+  }
+  return (matched >= 4 && mismatches.length === 0) || `вариантов ${matched}, расхождения: ${mismatches.join(", ")}`;
 });
 
-check("TILT", "T05", "наклон выключен при reduced motion", () => {
-  return /reducedMotion/.test(tilt) && /prefers-reduced-motion: reduce/.test(tiltCss);
+check("ART", "A05", "артфейлсет fail-closed: нет файла — есть честный фолбэк", () => {
+  return artwork.includes("existsSync") && artwork.includes("hero-master.jpg") && artwork.includes("original: false");
 });
 
-check("TILT", "T06", "наклон выключен на LITE-устройствах", () => {
-  return /tier !== "LITE"/.test(tilt) && /tier !== "LITE"/.test(frame);
+check("ART", "A06", "движение — согласие читателя, отключается везде", () => {
+  const reduced = /reducedMotion/.test(observatory);
+  const lite = /experienceMode !== "lite"/.test(observatory);
+  const forced = /forcedColors/.test(observatory);
+  const hydrate = /useHydrated/.test(observatory);
+  return (reduced && lite && forced && hydrate) || `reduced:${reduced} lite:${lite} forced:${forced} hydrated:${hydrate}`;
 });
 
-check("TILT", "T07", "эффект работает только при точном указателе", () => {
-  return /@media \(hover: hover\) and \(pointer: fine\)/.test(tiltCss);
+check("ART", "A07", "видео обсерватории немое, инлайн и без предзагрузки", () => {
+  return observatory.includes('preload="none"') && /<video[\s\S]{0,400}muted/.test(observatory) && observatory.includes("playsInline");
 });
 
-check("TILT", "T08", "нет постоянного цикла отрисовки: только rAF по событию", () => {
-  const loops = /(window\.)?setInterval|requestAnimationFrame\(\s*function\s+loop|while\s*\(true\)/.test(tilt);
-  return !loops || "найден цикл";
+check("ART", "A08", "контрол паузы честно отражает состояние через aria-pressed", () => {
+  return observatory.includes("aria-pressed={paused}");
 });
 
-check("TILT", "T09", "rAF отменяется при уходе указателя и размонтировании", () => {
-  return /cancelAnimationFrame/.test(tilt) && /return cancel/.test(tilt);
+check("ART", "A09", "арт-дирекция десктоп/мобиле разделена на 47.5rem", () => {
+  const matchMedia = observatory.includes('(max-width: 47.5rem)');
+  const both = /observatoryDesktopAsset/.test(manifests) && /observatoryMobileAsset/.test(manifests);
+  return (matchMedia && both) || `matchMedia:${matchMedia} manifests:${both}`;
 });
 
-check("TILT", "T10", "will-change не висит на элементе постоянно", () => {
-  const base = /\.tiltSurface\s*\{[^}]*will-change:\s*transform/.test(tiltCss);
-  const hovering = /\[data-tilted="true"\][\s\S]{0,160}will-change:\s*transform/.test(tiltCss);
-  return (!base && hovering) || "will-change на постоянной основе";
+check("ART", "A10", "происхождение честно: генерация, не кадр и не сток", () => {
+  const generated = /sourceKind:\s*"generated"/.test(manifests);
+  const notFrame = /Not a film frame/.test(manifests);
+  const noStock = !/unsplash|pexels|stock/i.test(manifests + observatory);
+  return (generated && notFrame && noStock) || `generated:${generated} notFrame:${notFrame} noStock:${noStock}`;
 });
 
-check("TILT", "T11", "карточка сохраняет читаемость: блик не перекрывает текст", () => {
-  return /\.tiltSurfaceGlare::after\s*\{[^}]*pointer-events:\s*none/.test(tiltCss);
+check("ART", "A11", "всё искусство локальное: ни одного внешнего URL в главной и обсерватории", () => {
+  const remote = [...(page + observatory).matchAll(/(?:src|srcSet|href)=\s*"(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
+  return remote.length === 0 || remote.join(", ");
 });
 
-check("TILT", "T12", "блик отключается в forced-colors", () => {
-  return /@media \(forced-colors: active\)/.test(tiltCss);
-});
-
-check("TILT", "T13", "перспектива задана на кадре, а не на самом изображении", () => {
-  return /perspective:\s*1200px/.test(optics);
-});
-
-check("TILT", "T14", "наклон кадра не превышает трёх градусов", () => {
-  const values = [...frame.matchAll(/--lf-r[xy]", `\$\{\([a-z]+ \* (-?[\d.]+)\)/g)].map((m) =>
-    Math.abs(Number(m[1])),
-  );
-  return (values.length === 2 && Math.max(...values) <= 3) || values.join(",");
-});
-
-check("TILT", "T15", "компонент наклона не рендерит разный HTML до и после гидратации", () => {
-  return !/typeof window/.test(tilt);
-});
-
-check("TILT", "T16", "карточки с наклоном остаются article/li, а не div-супом", () => {
-  return /as = "article"/.test(tilt) && /<TiltSurface[\s\S]{0,120}className="craftPressureCard"/.test(page);
+check("ART", "A12", "манифест декларирует пустые зоны и фокусную точку", () => {
+  return /focalPoint:\s*\{/.test(manifests) && /textSafeZones:/.test(manifests) && /subjectSafeZone:/.test(manifests);
 });
 
 /* ── Compatibility ────────────────────────────────────────────────────── */
@@ -257,8 +248,11 @@ check("COMPAT", "C07", "все шрифты локальные, без сете�
   return !/fonts\.googleapis|@import url\(http/.test(layout) && layout.includes("@fontsource-variable/inter");
 });
 
-check("COMPAT", "C08", "next/image используется на главной, а не сырые img с абсолютными путями", () => {
-  return !/<img\s/.test(page);
+check("COMPAT", "C08", "обложка выпуска: picture и srcSet с явными alt и размерами", () => {
+  const picture = page.includes("<picture>");
+  const altFromData = /alt=\{cover\.alt\}/.test(page);
+  const dims = /width=\{cover\.width\}/.test(page) && /height=\{cover\.height\}/.test(page);
+  return (picture && altFromData && dims) || `picture:${picture} alt:${altFromData} dims:${dims}`;
 });
 
 check("COMPAT", "C09", "фоновые color-mix имеют непрозрачный фолбэк", () => {
@@ -416,8 +410,10 @@ if (base) {
   } catch (error) {
     indexFetchError = error.message;
   }
-  // The homepage has two personalities; only one of them shows the film cards.
-  const showsFilmCards = body.includes("FILM 001");
+  // The one homepage: the journal entrance. The issue card is the anchor of
+  // the published state — every check below reads the rendered page, not the
+  // source file.
+  const showsIssueCard = body.includes('id="issues"');
   const links = [...new Set([...body.matchAll(/href="(\/[^"#?]*)"/g)].map((m) => m[1]))];
 
   check("SSR", "R01", "главная отдаёт непустой HTML", () => pageHtml.length > 20000 || `${pageHtml.length} байт`);
@@ -523,59 +519,50 @@ if (base) {
     return brokenImages.length === 0 || brokenImages.join(",");
   });
 
-  // The published film-led home is intentionally quieter than the prelaunch
-  // marketing template. If it uses no tilted cards, the actual media frame is
-  // still checked separately; requiring two decorative cards invents UI.
-  const publishedHome = /data-home-state=["']published["']/.test(body);
-  check("TILT", "T17", "карточки с наклоном соответствуют текущему состоянию", () => {
-    const surfaces = (body.match(/data-tilt-surface=/g) ?? []).length;
-    return (publishedHome ? surfaces === 0 || surfaces >= 2 : surfaces >= 2) || `поверхностей: ${surfaces}`;
+  // The published issue card is the page's promise: one film, fully read.
+  check("HOME", "H01", "секция выпусков помечена и именована заголовком", () => {
+    return /id="issues"[^>]*aria-labelledby="issues-title"/.test(body) || 'id/aria-labelledby не найдены';
   });
-  check("TILT", "T18", "кадр с наклоном помечен и содержит изображение", () => {
-    const index = body.indexOf('data-tilt="media"');
-    if (index === -1) return "кадр без наклона";
-    return /<img\b/.test(body.slice(index, index + 2500)) || "в кадре нет изображения";
+  check("HOME", "H02", "на главной ровно одна карточка выпуска", () => {
+    const cards = (body.match(/class="issueCard"/g) ?? []).length;
+    return cards === 1 || `карточек: ${cards}`;
   });
-  check("TILT", "T19", "разметка наклона не ломает семантику карточек", () => {
-    const cards = (body.match(/<article[^>]*data-tilt-surface/g) ?? []).length;
-    return (publishedHome ? cards === 0 || cards >= 2 : cards >= 2) || `article с наклоном: ${cards}`;
+  check("HOME", "H03", "карточка открывает страницу фильма, а не статью напрямую", () => {
+    const match = /<a\b[^>]*class="issueCardCta"[^>]*href="([^"]+)"/.exec(body)
+      ?? /<a\b[^>]*href="([^"]+)"[^>]*class="issueCardCta"/.exec(body);
+    return match?.[1] === `/films/${homepageFeaturedFilmSlug}` || `href: ${match?.[1]}`;
   });
-  check("TILT", "T20", "в каждом состоянии главной есть хотя бы один кадр с наклоном", () => {
-    return body.includes('data-tilt="media"') || "кадр без наклона";
+  check("HOME", "H04", "карточка ведёт на спойлер-free погружение «День 10 909»", () => {
+    const match = /<a\b[^>]*class="issueCardDive"[^>]*href="([^"]+)"/.exec(body)
+      ?? /<a\b[^>]*href="([^"]+)"[^>]*class="issueCardDive"/.exec(body);
+    return match?.[1] === `/films/${homepageFeaturedFilmSlug}/investigation` || `href: ${match?.[1]}`;
   });
-  check("VIS", "V06", "главная сообщает своё состояние, а не притворяется другой", () => {
-    if (publishedHome) {
-      // A published film-led home is neither a fixture nor a prelaunch page.
-      // Require reader-visible signals as well as the structural state marker;
-      // a stray footer word must not make the wrong homepage pass.
-      const visible = normaliseSpace(stripTags(body));
-      const target = `href="/films/${homepageFeaturedFilmSlug}"`;
-      const entry = [...body.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].some(([, attributes, contents]) =>
-        attributes.includes(target) && normaliseSpace(stripTags(contents)) === "Открыть разбор");
-      return (/избранный разбор/i.test(visible) && /Опубликовано:\s*\d+\s+разбор/i.test(visible) && entry) ||
-        "опубликованная главная не показывает избранный разбор, ссылку и реестровый статус";
-    }
-    const previewMarks = /FILM 001/.test(body);
-    const prelaunchMarks = /предзапуск|Структурный стенд/i.test(body);
-    return previewMarks || prelaunchMarks || "состояние не читается";
+  check("HOME", "H05", "обложка выпуска — редакционная иллюстрация с подписью, не кадр", () => {
+    const caption = normaliseSpace(stripTags(body));
+    return caption.includes("не кадр фильма") || "нет подписи об иллюстрации";
+  });
+  check("VIS", "V06", "главная сообщает честный статус выпуска и ссылку на него", () => {
+    const visible = normaliseSpace(stripTags(body));
+    const target = `href="/films/${homepageFeaturedFilmSlug}"`;
+    const entry = [...body.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].some(([, attributes, contents]) =>
+      attributes.includes(target) && /Открыть выпуск/.test(normaliseSpace(stripTags(contents))));
+    return (/LOCKED-издание/.test(visible) && /опубликовано/.test(visible) && entry) ||
+      "на главной нет LOCKED-статуса, подписи «опубликовано» и ссылки «Открыть выпуск»";
   });
 
   // Published sections use labels, not misleading numbers with hidden gaps.
-  check("VIS", "V01", "рубрики секций соответствуют состоянию главной", () => {
+  check("VIS", "V01", "рубрики секций пронумерованы, фикстурных номеров нет", () => {
     const indexes = (body.match(/class="sectionIndex"/g) ?? []).length;
-    const minimum = publishedHome ? 5 : 8;
-    if (indexes < minimum) return `рубрик: ${indexes}, нужно ${minimum}`;
-    if (publishedHome && (!body.includes("Разбор / История") || !body.includes("Разбор / Люди") || body.includes("Проекция 01 /"))) {
-      return "опубликованные рубрики отсутствуют или названы фикстурой";
-    }
+    if (indexes < 2) return `рубрик: ${indexes}, нужно не меньше двух`;
+    if (body.includes("Проекция 01 /")) return "фикстурная рубрика на опубликованной главной";
+    if (!body.includes("Журнал / Выпуски") || !body.includes("Метод")) return "журнальные рубрики отсутствуют";
     return true;
   });
-  check("VIS", "V02", "главная содержит заголовок-обещание и лид", () => {
-    return /class="lede"/.test(body) && /class="kicker"/.test(body);
+  check("VIS", "V02", "главная содержит обещание платформы и лид", () => {
+    return /class="observatoryLede"/.test(body) && /class="observatoryKicker"/.test(body) && /id="observatory-title"/.test(body);
   });
-  check("VIS", "V03", "все шесть линз присутствуют в разметке", () => {
-    const lensTabs = (body.match(/class="lensTab"/g) ?? []).length;
-    return lensTabs >= 6 || `линз: ${lensTabs}`;
+  check("VIS", "V03", "ссылка на спойлер-free погружение присутствует на главной", () => {
+    return body.includes(`/films/${homepageFeaturedFilmSlug}/investigation`) || "нет ссылки на исследование";
   });
   check("VIS", "V04", "ни в одном текстовом узле нет двойных пробелов", () => {
     const text = normaliseSpace(stripTags(body));
@@ -588,48 +575,45 @@ if (base) {
 
   // Content integrity: the numbers on the page match the packages.
   check("DATA", "D01", "число сцен Film 001 на главной совпадает с пакетом", () => {
-    if (!showsFilmCards) return true;
+    if (!showsIssueCard) return true;
     const pkg = packages.get("the-truman-show");
-    const expected = `${pkg.scenes.length}`;
-    return body.includes(`${expected} сцен`) || `в пакете ${expected}, на странице нет такой строки`;
+    const visible = normaliseSpace(stripTags(body));
+    const expected = `${pkg.scenes.length} ${pluralRu(pkg.scenes.length, "сцена", "сцены", "сцен")}`;
+    return visible.includes(expected) || `в пакете ${expected}, на странице нет такой строки`;
   });
   check("DATA", "D02", "число опор Film 001 на главной совпадает с пакетом", () => {
-    if (!showsFilmCards) return true;
+    if (!showsIssueCard) return true;
     const pkg = packages.get("the-truman-show");
-    const expected = `${pkg.evidence.length}`;
-    return body.includes(`${expected} опор`) || `в пакете ${expected}`;
+    const visible = normaliseSpace(stripTags(body));
+    const expected = `${pkg.evidence.length} ${pluralRu(pkg.evidence.length, "опора", "опоры", "опор")}`;
+    return visible.includes(expected) || `в пакете ${expected}, на странице нет такой строки`;
   });
-  check("DATA", "D03", "статус Film 001 на главной — заблокированный мастер", () => {
-    if (!showsFilmCards) return true;
+  check("DATA", "D03", "Film 001 на главной подписан как заблокированное LOCKED-издание", () => {
+    if (!showsIssueCard) return true;
     const pkg = packages.get("the-truman-show");
     if (pkg.ingest.edition.state !== "LOCKED") return "пакет не заблокирован — проверьте ожидание";
-    return /мастер заблокирован/.test(body) || "на главной нет статуса LOCKED";
+    return /LOCKED-издание/.test(body) || "на главной нет статуса LOCKED";
   });
-  check("DATA", "D04", "число сцен Film 002 на главной совпадает с пакетом", () => {
-    if (!showsFilmCards) return true;
-    const pkg = packages.get("the-fast-and-the-furious");
-    return body.includes(`${pkg.scenes.length} сцен`) || `в пакете ${pkg.scenes.length}`;
-  });
-  check("DATA", "D05", "число опор Film 002 на главной совпадает с пакетом", () => {
-    if (!showsFilmCards) return true;
-    const pkg = packages.get("the-fast-and-the-furious");
-    return body.includes(`${pkg.evidence.length} опор`) || `в пакете ${pkg.evidence.length}`;
-  });
-  check("DATA", "D06", "годы и названия фильмов совпадают с пакетами", () => {
-    if (!showsFilmCards) return true;
+  check("DATA", "D06", "год и название Film 001 совпадают с пакетом", () => {
+    if (!showsIssueCard) return true;
+    const pkg = packages.get("the-truman-show");
     const bad = [];
-    for (const pkg of packages.values()) {
-      if (!body.includes(pkg.film.title)) bad.push(`title:${pkg.film.title}`);
-      if (!body.includes(String(pkg.film.year))) bad.push(`year:${pkg.film.year}`);
-    }
+    if (!body.includes(pkg.film.title)) bad.push(`title:${pkg.film.title}`);
+    if (!body.includes(String(pkg.film.year))) bad.push(`year:${pkg.film.year}`);
+    if (!body.includes(pkg.film.director)) bad.push(`director:${pkg.film.director}`);
     return bad.length === 0 || bad.join(",");
   });
-  check("DATA", "D07", "на главной нет устаревшего обещания «мастер ещё не заблокирован» для Film 001", () => {
-    if (!showsFilmCards) return true;
-    const index = body.indexOf("FILM 001");
-    if (index === -1) return true;
-    const slice = body.slice(index, index + 900);
-    return !/мастер ещё не заблокирован/.test(slice) || "устаревшая фраза";
+  check("DATA", "D07", "на главной нет устаревшего обещания «мастер ещё не заблокирован»", () => {
+    return !/мастер ещё не заблокирован/.test(body) || "устаревшая фраза";
+  });
+  check("DATA", "D04", "числа на главной не дублируются с другим числом", () => {
+    // v1-долг: счётчики сцен/опор встречаются на странице ровно один раз —
+    // ни одно число не подставлено руками рядом с настоящим.
+    const text = normaliseSpace(stripTags(body));
+    const pkg = packages.get("the-truman-show");
+    const sceneToken = `${pkg.scenes.length} ${pluralRu(pkg.scenes.length, "сцена", "сцены", "сцен")}`;
+    const occurrences = text.split(sceneToken).length - 1;
+    return occurrences === 1 || `вхождений «${sceneToken}»: ${occurrences}`;
   });
 } else {
   results.push({ group: "—", id: "HTML", title: "проверки разметки пропущены: запустите с --base URL", passed: true, detail: "" });
@@ -639,7 +623,8 @@ if (base) {
 
 const groups = {
   SRC: "Исходники и данные",
-  TILT: "3D-эффекты",
+  ART: "Арт входа",
+  HOME: "Карточка выпуска",
   COMPAT: "Совместимость",
   SSR: "Серверная разметка",
   VIS: "Внешний вид",

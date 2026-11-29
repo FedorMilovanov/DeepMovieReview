@@ -7,7 +7,7 @@ import { useHydrated } from "@/lib/use-hydrated";
 
 const NAV_LINKS = [
   { href: "/films", label: "Фильмы" },
-  { href: "/#lenses", label: "Обзор" },
+  { href: "/#issues", label: "Выпуски" },
   { href: "/methodology", label: "Методология" },
 ] as const;
 

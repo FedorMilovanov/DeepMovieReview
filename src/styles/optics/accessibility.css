@@ -5,10 +5,6 @@
   .examineScan,
   .heroStatusStrip > div:first-child strong::before,
   .heroScrollLine::after,
-  .heroEnter .eyebrow,
-  .heroEnter .heroCopy > *,
-  .heroEnter .heroGrid .livingFrame,
-  .heroEnter .heroScrollCue,
   .examineAnchor {
     animation: none;
   }
@@ -39,10 +35,6 @@
 
 html[data-reduced-motion="true"] .lfGrain,
 html[data-reduced-motion="true"] .examineScan,
-html[data-reduced-motion="true"] .heroEnter .eyebrow,
-html[data-reduced-motion="true"] .heroEnter .heroCopy > *,
-html[data-reduced-motion="true"] .heroEnter .heroGrid .livingFrame,
-html[data-reduced-motion="true"] .heroEnter .heroScrollCue,
 html[data-reduced-motion="true"] .examineAnchor {
   animation: none;
 }

@@ -327,3 +327,34 @@ h3 {
     backdrop-filter: none;
   }
 }
+
+/* Shared definition list for film/article heroes: label over value. */
+.meaningGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-4) clamp(1.5rem, 4vw, 3rem);
+  margin-top: var(--space-6);
+  border-top: 1px solid var(--stroke-subtle);
+  padding-top: var(--space-5);
+}
+
+.meaningGrid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.meaningGrid span {
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.meaningGrid strong {
+  color: var(--ink-1);
+  font-size: var(--type-body);
+  font-weight: 650;
+  line-height: 1.35;
+}

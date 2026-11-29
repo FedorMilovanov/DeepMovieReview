@@ -33,7 +33,7 @@ function trace() {
 
 function menuTrace(route = "/", id = "menu-1", start = 100) {
   const control = { hitContained: true, rect: { left: 305, top: 10, right: 385, bottom: 60, width: 80, height: 50 } };
-  const closed = { ...control, expanded: "false", navVisible: false, navInert: true, labels: ["Фильмы", "Обзор", "Методология"] };
+  const closed = { ...control, expanded: "false", navVisible: false, navInert: true, labels: ["Фильмы", "Выпуски", "Методология"] };
   const opened = { ...control, expanded: "true", navVisible: true, navInert: false, labels: closed.labels };
   const base = { pageId: id, url: new URL(route, origin).href, width: 390, height: 714, lang: "ru", scrollY: 0, targetMenu: false };
   const row = (seq, kind, extra = {}) => ({ ...base, seq, timestamp: start + seq, kind, ...extra });

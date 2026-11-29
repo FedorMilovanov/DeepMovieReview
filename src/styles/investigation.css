@@ -1,0 +1,1039 @@
+/* ── Исследование № 1 · День 10 909 ─────────────────────────────────────── */
+/* A quiet room, not a game show. Tokens come from the journal; bronze marks
+   what the reader has earned, never what the film did. */
+
+.invHero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--stroke-subtle);
+  background:
+    radial-gradient(52rem 32rem at 82% 12%, rgba(185, 146, 91, 0.10), transparent 60%),
+    radial-gradient(60rem 40rem at 12% 110%, rgba(143, 32, 39, 0.12), transparent 55%),
+    var(--surface-canvas);
+}
+
+.invHero::after {
+  content: "10 909";
+  position: absolute;
+  right: -0.06em;
+  bottom: -0.14em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(9rem, 26vw, 21rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(242, 238, 230, 0.10);
+  pointer-events: none;
+  user-select: none;
+}
+
+.invHeroInner {
+  position: relative;
+  width: min(calc(100% - 2 * var(--gutter)), var(--container-max));
+  margin-inline: auto;
+  padding: calc(78px + var(--space-7)) 0 var(--space-8);
+}
+
+.invHeroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  margin-top: var(--space-6);
+}
+
+.invHeroKicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin: 0 0 var(--space-4);
+  color: var(--ink-2);
+  font-family: var(--font-meta);
+  font-size: 0.68rem;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.invHeroSafe {
+  color: var(--accent-restoration);
+}
+
+.invHero h1 {
+  font-size: clamp(4.2rem, 14vw, 9.5rem);
+  line-height: 0.92;
+  font-weight: 650;
+  color: var(--ink-1);
+}
+
+.invHeroStandfirst {
+  max-width: 52ch;
+  margin: var(--space-5) 0 0;
+  color: var(--ink-2);
+  font-size: var(--type-lede);
+  line-height: 1.45;
+}
+
+.invHeroMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin: var(--space-6) 0 0;
+  padding: var(--space-4) 0 0;
+  border-top: 1px solid var(--stroke-subtle);
+}
+
+.invHeroMeta dt {
+  color: var(--ink-4);
+  font-family: var(--font-meta);
+  font-size: 0.62rem;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.invHeroMeta dd {
+  margin: 0.35rem 0 0;
+  color: var(--ink-1);
+  font-size: 0.92rem;
+}
+
+.invHeroStart {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  padding: 0.8rem 1.3rem;
+  background: var(--accent-restoration);
+  color: #141007;
+  border-radius: var(--radius-control);
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+
+.invHeroStart:hover {
+  background: #cba76b;
+}
+
+.invHeroAside {
+  border: 1px solid var(--stroke-warm);
+  border-radius: var(--radius-panel);
+  padding: var(--space-5);
+  background: var(--surface-warm);
+}
+
+.invAsideKicker {
+  margin: 0;
+  color: var(--accent-restoration);
+  font-family: var(--font-meta);
+  font-size: 0.64rem;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.invAsideTitle {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--ink-1);
+  text-transform: uppercase;
+}
+
+.invAsideMeta {
+  margin: 0.2rem 0 0;
+  color: var(--ink-3);
+  font-family: var(--font-meta);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.invAsideNote {
+  margin: var(--space-4) 0 0;
+  color: var(--ink-3);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.invAsideLink {
+  display: inline-block;
+  margin-top: var(--space-4);
+  color: var(--accent-restoration);
+  border-bottom: 1px solid var(--stroke-warm);
+  padding-bottom: 0.12rem;
+  font-size: 0.9rem;
+}
+
+/* ── Ход исследования ─────────────────────────────────────────────────── */
+
+.invProgress {
+  position: sticky;
+  top: 78px;
+  z-index: 20;
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding: 0.6rem var(--gutter);
+  border-bottom: 1px solid var(--stroke-subtle);
+  background: rgba(7, 7, 7, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  scrollbar-width: none;
+}
+
+.invProgress::-webkit-scrollbar {
+  display: none;
+}
+
+.invProgress a {
+  flex: none;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--stroke-subtle);
+  border-radius: 999px;
+  color: var(--ink-3);
+  font-family: var(--font-meta);
+  font-size: 0.66rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.invProgress a:hover {
+  color: var(--ink-1);
+  border-color: var(--stroke-strong);
+}
+
+.invMovement h2 {
+  max-width: 26ch;
+}
+
+.invFigureKicker {
+  margin: 0 0 var(--space-3);
+  color: var(--accent-restoration);
+  font-family: var(--font-meta);
+  font-size: 0.66rem;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.invMovementLead {
+  max-width: 64ch;
+  margin: var(--space-4) 0 0;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+/* ── Движение I ─────────────────────────────────────────────────────── */
+
+.invLedgerFigure {
+  margin: var(--space-6) 0 0;
+  max-width: 58rem;
+}
+
+.invLedgerSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: var(--space-3);
+}
+
+.invMovementGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  margin-top: var(--space-7);
+  align-items: start;
+}
+
+.invBeatList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.invBeat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  text-align: left;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--stroke-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface-1);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
+}
+
+.invBeat:hover {
+  border-color: var(--stroke-strong);
+}
+
+.invBeat[aria-pressed="true"] {
+  border-color: var(--accent-restoration);
+  background: var(--surface-warm);
+  color: var(--ink-1);
+}
+
+.invBeatIndex {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: transparent;
+  -webkit-text-stroke: 0.8px var(--accent-restoration);
+}
+
+.invBeatTime {
+  display: block;
+  font-family: var(--font-meta);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-4);
+}
+
+.invBeatLabel {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.92rem;
+}
+
+.invStill {
+  margin: var(--space-4) 0 0;
+}
+
+.invStill img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--stroke-subtle);
+}
+
+.invStill figcaption {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: var(--space-2);
+  color: var(--ink-3);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.invStill small {
+  color: var(--ink-4);
+}
+
+.invViewToggle {
+  display: inline-flex;
+  border: 1px solid var(--stroke-default);
+  border-radius: 999px;
+  padding: 0.25rem;
+  gap: 0.25rem;
+  background: var(--surface-1);
+}
+
+.invViewToggle button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.invViewToggle button[aria-pressed="true"] {
+  background: var(--accent-restoration);
+  color: #141007;
+  font-weight: 600;
+}
+
+.invViewPanel {
+  margin-top: var(--space-4);
+  border: 1px solid var(--stroke-warm);
+  border-radius: var(--radius-panel);
+  background: var(--surface-warm);
+  padding: var(--space-5);
+  animation: invFade 320ms var(--ease-standard);
+}
+
+@keyframes invFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.invViewTag {
+  margin: 0;
+  color: var(--ink-4);
+  font-family: var(--font-meta);
+  font-size: 0.64rem;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.invViewText {
+  margin: var(--space-3) 0 0;
+  color: var(--ink-1);
+  font-size: var(--type-lede);
+  line-height: 1.42;
+  min-height: 5.2em;
+}
+
+.invRecordBasis {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--stroke-warm);
+}
+
+.invRecordBasis dt {
+  color: var(--ink-4);
+  font-family: var(--font-meta);
+  font-size: 0.62rem;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.invRecordBasis dd {
+  margin: 0.2rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.invLedgerLink {
+  display: inline-block;
+  margin-top: var(--space-4);
+  color: var(--accent-restoration);
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--stroke-warm);
+  padding-bottom: 0.1rem;
+}
+
+/* ── Движение II ───────────────────────────────────────────────────────── */
+
+.invExamHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  max-width: 64ch;
+}
+
+.invExamCount {
+  color: var(--ink-3);
+  font-family: var(--font-meta);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.invExamGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.invExamCard {
+  margin: 0;
+  border: 1px solid var(--stroke-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--surface-1);
+  padding: var(--space-4);
+}
+
+.invExamCard[data-state="right"] { border-color: rgba(185, 146, 91, 0.55); }
+.invExamCard[data-state="wrong"] { border-color: rgba(179, 49, 59, 0.55); }
+
+.invExamLegend {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 0;
+  color: var(--ink-1);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.invExamNumber {
+  font-family: var(--font-display);
+  color: transparent;
+  -webkit-text-stroke: 0.8px var(--accent-restoration);
+  font-weight: 650;
+}
+
+.invExamTime {
+  margin-left: auto;
+  color: var(--ink-4);
+  font-family: var(--font-meta);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+}
+
+.invExamBins {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.invBin {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  align-items: flex-start;
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink-2);
+  padding: 0.55rem 0.6rem;
+  text-align: left;
+  cursor: pointer;
+  min-height: 4.2rem;
+}
+
+.invBin small {
+  color: var(--ink-4);
+  font-size: 0.62rem;
+  line-height: 1.35;
+}
+
+.invBin[aria-pressed="true"] {
+  border-color: var(--accent-restoration);
+  color: var(--ink-1);
+  background: rgba(185, 146, 91, 0.10);
+}
+
+.invBin[aria-pressed="true"] small {
+  color: var(--ink-2);
+}
+
+.invExamFeedback {
+  margin: var(--space-3) 0 0;
+  color: var(--ink-3);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  border-top: 1px solid var(--stroke-subtle);
+  padding-top: var(--space-2);
+}
+
+.invExamVerdict {
+  margin-top: var(--space-5);
+  border-left: 2px solid var(--accent-restoration);
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface-warm);
+  max-width: 64ch;
+}
+
+.invExamVerdict p:last-child {
+  margin-bottom: 0;
+}
+
+.invDecisive {
+  margin-top: var(--space-6);
+  max-width: 64ch;
+}
+
+.invDecisive h3 {
+  font-size: var(--type-display-3);
+  line-height: 1.15;
+  color: var(--ink-1);
+  text-transform: none;
+  font-family: var(--font-body);
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.invDecisiveOptions {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.invChoice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-control);
+  background: var(--surface-1);
+  color: var(--ink-2);
+  padding: 0.75rem 0.85rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.invChoiceMark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--stroke-strong);
+  border-radius: 50%;
+  font-family: var(--font-meta);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.invChoice[aria-pressed="true"] {
+  border-color: var(--accent-restoration);
+  color: var(--ink-1);
+  background: rgba(185, 146, 91, 0.10);
+}
+
+.invChoice[aria-pressed="true"] .invChoiceMark {
+  border-color: var(--accent-restoration);
+  color: var(--accent-restoration);
+}
+
+.invDecisiveFeedback {
+  margin-top: var(--space-3);
+  color: var(--ink-2);
+  border-left: 2px solid var(--accent-restoration);
+  padding-left: var(--space-4);
+  line-height: 1.6;
+}
+
+/* ── Движение III ──────────────────────────────────────────────────────── */
+
+.invDossiers {
+  margin-top: var(--space-6);
+  max-width: 68rem;
+}
+
+.invDossiersLead {
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+
+.invDossierRow {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) repeat(3, minmax(5rem, 1fr));
+  gap: var(--space-2);
+  align-items: center;
+  border: 0;
+  border-top: 1px solid var(--stroke-subtle);
+  margin: 0;
+  padding: var(--space-3) 0;
+}
+
+.invDossierRowHead {
+  border-top: 0;
+  padding-bottom: 0;
+  color: var(--ink-4);
+  font-family: var(--font-meta);
+  font-size: 0.6rem;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.invDossierBeat {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.invDossierBeat small {
+  display: block;
+  color: var(--ink-4);
+  font-family: var(--font-meta);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+}
+
+.invDossierBeat strong {
+  color: var(--ink-1);
+  font-size: 0.9rem;
+}
+
+.invDossierBin {
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink-2);
+  padding: 0.55rem 0.4rem;
+  cursor: pointer;
+  font-size: 0.78rem;
+  min-height: 2.6rem;
+}
+
+.invDossierBin[aria-pressed="true"] {
+  border-color: var(--accent-restoration);
+  color: var(--ink-1);
+  background: rgba(185, 146, 91, 0.10);
+}
+
+.invDossierBoth {
+  border-style: dashed;
+}
+
+.invDossierWhy {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  padding-left: calc(1.2rem + var(--space-3));
+}
+
+.invDossierVerdict {
+  margin-top: var(--space-5);
+  border: 1px solid var(--stroke-warm);
+  border-radius: var(--radius-panel);
+  background: var(--surface-warm);
+  padding: var(--space-5);
+  max-width: 64ch;
+}
+
+/* ── Порог ───────────────────────────────────────────────────────────── */
+
+.invFinale {
+  width: min(calc(100% - 2 * var(--gutter)), var(--container-max));
+  margin-inline: auto;
+  margin-bottom: var(--space-10);
+  border: 1px solid var(--stroke-warm);
+  border-radius: var(--radius-panel);
+  background: linear-gradient(165deg, var(--surface-warm) 0%, var(--surface-canvas) 70%);
+  padding: clamp(var(--space-6), 4vw, var(--space-8));
+}
+
+.invFinale h2 {
+  max-width: 22ch;
+}
+
+.invFindings {
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--stroke-warm);
+  padding-top: var(--space-4);
+}
+
+.invFindingsTitle {
+  color: var(--ink-3);
+  font-family: var(--font-meta);
+  font-size: 0.64rem;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.invFindings ol {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.invFindings li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4);
+  align-items: baseline;
+}
+
+.invFindings li span {
+  font-family: var(--font-display);
+  font-weight: 650;
+  color: transparent;
+  -webkit-text-stroke: 0.8px var(--accent-restoration);
+}
+
+.invFindings li p {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+.invFinaleGate {
+  margin-top: var(--space-5);
+  color: var(--ink-3);
+}
+
+.invFinaleGate a {
+  color: var(--accent-restoration);
+  border-bottom: 1px solid var(--stroke-warm);
+}
+
+.invComplete {
+  margin-top: var(--space-5);
+  padding: 0.85rem 1.4rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--accent-restoration);
+  color: #141007;
+  font-weight: 650;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+
+.invComplete:hover:not(:disabled) {
+  background: #cba76b;
+}
+
+.invComplete:disabled {
+  background: var(--surface-3);
+  color: var(--ink-4);
+  cursor: not-allowed;
+}
+
+.invSaved {
+  margin-top: var(--space-5);
+  border-left: 2px solid var(--accent-restoration);
+  padding-left: var(--space-4);
+  color: var(--ink-2);
+}
+
+.invBridge {
+  margin-top: var(--space-6);
+  border-top: 1px solid var(--stroke-warm);
+  padding-top: var(--space-5);
+}
+
+.invBridgeTitle {
+  margin: 0;
+  color: var(--accent-restoration);
+  font-family: var(--font-meta);
+  font-size: 0.66rem;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.invBridgeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.invBridgePrimary {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.15rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--accent-restoration);
+  background: transparent;
+  color: var(--accent-restoration);
+  font-weight: 600;
+}
+
+.invBridgePrimary:hover {
+  background: rgba(185, 146, 91, 0.12);
+}
+
+.invBridgeGhost {
+  color: var(--ink-3);
+  align-self: center;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--stroke-strong);
+}
+
+.invBridgeHint {
+  color: var(--ink-3);
+  font-size: 0.86rem;
+  margin-top: var(--space-3);
+}
+
+.invRestart {
+  margin-top: var(--space-4);
+  background: none;
+  border: 0;
+  color: var(--ink-4);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+  padding: 0.25rem 0;
+}
+
+.invFinaleNote {
+  margin: var(--space-6) 0 0;
+  color: var(--ink-4);
+  font-size: 0.78rem;
+  border-top: 1px solid var(--stroke-subtle);
+  padding-top: var(--space-4);
+}
+
+/* ── Мобильное и границы ─────────────────────────────────────────────── */
+
+@media (max-width: 60rem) {
+  .invHeroGrid {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .invMovementGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .invExamGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .invHero::after {
+    font-size: 7.5rem;
+    bottom: auto;
+    top: 12%;
+  }
+
+  .invHeroStart {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .invViewToggle {
+    display: grid;
+    grid-auto-flow: column;
+    width: 100%;
+  }
+
+  .invViewToggle button {
+    padding-inline: 0.5rem;
+  }
+
+  .invExamBins {
+    grid-template-columns: 1fr;
+  }
+
+  .invBin {
+    min-height: 0;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .invDossierRow {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .invDossierRowHead {
+    display: none;
+  }
+
+  .invDossierBeat {
+    grid-column: 1 / -1;
+  }
+
+  .invDossierWhy {
+    padding-left: 0;
+  }
+
+  .invViewText {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invViewPanel {
+    animation: none;
+  }
+
+  .invBeat {
+    transition: none;
+  }
+}
+
+@media print {
+  .invProgress,
+  .invHeroStart,
+  .invViewToggle,
+  .invExamBins,
+  .invDecisiveOptions,
+  .invDossierBin,
+  .invComplete,
+  .invRestart {
+    display: none;
+  }
+
+  .invViewText {
+    min-height: 0;
+  }
+}
+
+/* Short viewports: keep the whole first screen — content and CTA — inside the
+   height, instead of letting the hero crop mid-button. */
+@media (max-height: 57rem) {
+  .invHeroInner {
+    padding-top: calc(78px + var(--space-5));
+    padding-bottom: var(--space-6);
+  }
+
+  .invHeroKicker {
+    margin-bottom: var(--space-3);
+  }
+
+  .invHero h1 {
+    font-size: clamp(3.4rem, 11vw, 7.5rem);
+  }
+
+  .invHeroStandfirst {
+    margin-top: var(--space-4);
+    font-size: 1.02rem;
+  }
+
+  .invHeroMeta {
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+  }
+
+  .invHeroStart {
+    margin-top: var(--space-5);
+  }
+}
+
+/* Very small, very short screens: keep the first view composed. */
+@media (max-width: 47.5rem) and (max-height: 37.5rem) {
+  .invHero::after {
+    display: none;
+  }
+
+  .invHeroInner {
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-4);
+  }
+
+  .invHeroGrid {
+    margin-top: var(--space-4);
+    gap: var(--space-4);
+  }
+
+  .invHeroKicker {
+    font-size: 0.58rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .invHero h1 {
+    font-size: 2.3rem;
+  }
+
+  .invHeroStandfirst {
+    margin-top: var(--space-2);
+    font-size: 0.85rem;
+    line-height: 1.32;
+  }
+
+  .invHeroMeta {
+    margin-top: var(--space-3);
+    gap: var(--space-2) var(--space-5);
+    padding-top: var(--space-2);
+  }
+
+  .invHeroMeta dd {
+    font-size: 0.82rem;
+    margin-top: 0.15rem;
+  }
+
+  .invHeroStart {
+    margin-top: var(--space-3);
+    padding: 0.6rem 1rem;
+    font-size: 0.88rem;
+  }
+}

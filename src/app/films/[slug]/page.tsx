@@ -114,6 +114,16 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
           <div><span>Жанр</span><strong>{film.genre.join(" / ")}</strong></div>
           <div><span>Вопрос</span><strong>{film.thesisQuestion}</strong></div>
         </div>
+        {film.slug === "the-truman-show" ? (
+          <Link
+            className="articleEntryLink filmDiveEntry"
+            href="/films/the-truman-show/investigation"
+          >
+            <span>Исследование № 1 · Без спойлеров</span>
+            <strong>День 10 909 — допрос первого утра</strong>
+            <small>≈ 10 минут · шесть опор LOCKED-издания · два прочтения одного кадра · один вопрос, который решает дело. Интерактивное погружение перед чтением разбора.</small>
+          </Link>
+        ) : null}
         {filmPackage.article ? (
           <Link
             className="articleEntryLink"

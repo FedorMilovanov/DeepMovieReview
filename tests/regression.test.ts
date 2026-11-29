@@ -5855,7 +5855,7 @@ test("tilt never keeps a position the pointer no longer holds", () => {
   // Scrolling moves a card out from under a stationary pointer. Both surfaces
   // must recompute (or let go) instead of holding the pre-scroll angle, and the
   // work must stay inside a single animation frame.
-  for (const file of ["src/components/tilt-surface.tsx", "src/components/living-frame.tsx"]) {
+  for (const file of ["src/components/living-frame.tsx"]) {
     const source = readFileSync(file, "utf8");
     assert.match(
       source,
@@ -5949,13 +5949,14 @@ test("the homepage is complete without scripting", () => {
   assert.match(readFileSync("src/components/film-transition-link.tsx", "utf8"), /useLinkStatus/, "slow client navigation still has a pending state");
 
   // And the entrance choreography starts from opacity 0, so without scripting
-  // the hero has to be released explicitly.
+  // the hero has to be released explicitly. The fallback is total: no entrance
+  // animation may depend on scripting existing.
   const layout = readFileSync("src/app/layout.tsx", "utf8");
   assert.match(layout, /<noscript>/, "the layout declares a no-script fallback");
   assert.match(
     layout,
-    /\.heroEnter \.heroCopy > \*,[\s\S]{0,160}animation: none !important/,
-    "the no-script fallback releases the hero entrance",
+    /animation: none !important/,
+    "the no-script fallback releases entrance choreography wholesale",
   );
 });
 

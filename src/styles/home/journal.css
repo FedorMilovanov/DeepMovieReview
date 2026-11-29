@@ -1,0 +1,421 @@
+/* ── Журнал: выпуски и принципы после Обсерватории ───────────────────────── */
+
+.journalIssues {
+  padding-top: var(--space-9);
+}
+
+.journalSectionHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.journalSectionHead h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--type-display-2);
+  line-height: var(--leading-display);
+  text-transform: uppercase;
+  color: var(--ink-1);
+}
+
+.issueCard {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  max-width: var(--container-max);
+  margin: var(--space-7) auto 0;
+  padding: clamp(1rem, 2vw, 1.75rem);
+  border: 1px solid var(--stroke-subtle);
+  border-radius: var(--radius-panel);
+  background: linear-gradient(160deg, var(--surface-1) 0%, var(--surface-canvas) 100%);
+}
+
+.issueCardPlate {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--stroke-warm);
+  aspect-ratio: 3 / 2;
+}
+
+.issueCardPlate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  transition: transform 700ms var(--ease-standard);
+}
+
+.issueCardPlate:hover img,
+.issueCardPlate:focus-visible img {
+  transform: scale(1.025);
+}
+
+.issueCardPlate:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+.issueCardCaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  max-width: 100%;
+  padding: 0.45rem 0.75rem;
+  background: var(--surface-media-caption);
+  color: var(--ink-2);
+  font-family: var(--font-meta);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  border-top-right-radius: var(--radius-control);
+}
+
+.issueCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+}
+
+.issueCardNumberRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-bottom: 1px solid var(--stroke-subtle);
+  padding-bottom: var(--space-3);
+}
+
+.issueCardNumber {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--accent-restoration);
+  letter-spacing: 0.02em;
+}
+
+.issueCardState {
+  color: var(--ink-3);
+  font-family: var(--font-meta);
+  font-size: 0.62rem;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  text-align: right;
+}
+
+.issueCardBody h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--type-display-3);
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--ink-1);
+}
+
+.issueCardMeta {
+  margin: 0;
+  color: var(--ink-3);
+  font-family: var(--font-meta);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.issueCardQuestion {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--type-lede);
+  line-height: 1.4;
+  font-style: normal;
+  border-left: 2px solid var(--accent-restoration);
+  padding-left: var(--space-4);
+}
+
+.issueCardInside {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.issueCardInside li {
+  position: relative;
+  padding-left: var(--space-4);
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+
+.issueCardInside li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 0.45rem;
+  height: 1px;
+  background: var(--accent-restoration);
+}
+
+.issueCardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.issueCardCta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.75rem 1.1rem;
+  border: 1px solid var(--stroke-strong);
+  border-radius: var(--radius-control);
+  color: var(--ink-1);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+}
+
+.issueCardCta svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.issueCardCta:hover {
+  border-color: var(--accent-restoration);
+  color: var(--accent-restoration);
+}
+
+.issueCardCta:hover svg {
+  transform: translateX(4px);
+}
+
+.issueCardDive {
+  color: var(--accent-restoration);
+  font-size: 0.88rem;
+  border-bottom: 1px solid var(--stroke-warm);
+  padding-bottom: 0.1rem;
+}
+
+.issueCardDive:hover {
+  border-color: var(--accent-restoration);
+}
+
+.issueCardCta:focus-visible,
+.issueCardDive:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+.issueCardLedger {
+  margin: 0;
+  color: var(--ink-4);
+  font-size: 0.74rem;
+  line-height: 1.55;
+  border-top: 1px solid var(--stroke-subtle);
+  padding-top: var(--space-3);
+}
+
+.journalNextNote {
+  max-width: var(--container-max);
+  margin: var(--space-5) auto 0;
+  color: var(--ink-4);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--stroke-subtle);
+  padding-top: var(--space-4);
+}
+
+/* ── Метод: три шага и три аксиомы ─────────────────────────────────────── */
+
+.journalMethod h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--type-display-2);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--ink-1);
+  max-width: 22ch;
+}
+
+.journalMethod h2 span {
+  color: var(--ink-3);
+}
+
+.journalMethodGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  margin-top: var(--space-7);
+}
+
+.journalSteps {
+  display: grid;
+  gap: 0;
+  align-content: start;
+}
+
+.journalStep {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-5);
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--stroke-subtle);
+}
+
+.journalStep:last-child {
+  border-bottom: 1px solid var(--stroke-subtle);
+}
+
+.journalStepNumber {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 2rem;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--accent-restoration);
+  line-height: 1;
+}
+
+.journalStep h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.02rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-1);
+}
+
+.journalStep p {
+  margin: 0;
+  color: var(--ink-3);
+  line-height: 1.62;
+  max-width: 52ch;
+}
+
+.journalAxioms {
+  display: grid;
+  gap: 0;
+  align-content: start;
+  border: 1px solid var(--stroke-warm);
+  border-radius: var(--radius-panel);
+  padding: var(--space-5);
+  background: var(--surface-warm);
+}
+
+.journalAxiomsTitle {
+  margin: 0 0 var(--space-4);
+  color: var(--accent-restoration);
+  font-family: var(--font-meta);
+  font-size: 0.66rem;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.journalAxiom {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--stroke-warm);
+}
+
+.journalAxiomCode {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--accent-restoration);
+  font-size: 0.95rem;
+}
+
+.journalAxiom strong {
+  color: var(--ink-1);
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+}
+
+.journalAxiom p {
+  margin: 0.3rem 0 0;
+  color: var(--ink-3);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+/* ── Тихая кода ─────────────────────────────────────────────────────────── */
+
+.journalCoda {
+  padding: var(--space-10) var(--gutter);
+  text-align: center;
+  border-top: 1px solid var(--stroke-subtle);
+}
+
+.journalCodaQuote {
+  margin: 0 auto;
+  max-width: 26ch;
+  font-family: var(--font-display);
+  font-weight: 550;
+  font-size: var(--type-display-3);
+  line-height: 1.18;
+  text-transform: uppercase;
+  color: var(--ink-1);
+}
+
+.journalCodaNote {
+  margin: var(--space-5) auto 0;
+  max-width: 52ch;
+  color: var(--ink-3);
+  line-height: 1.6;
+}
+
+.journalCodaLink {
+  display: inline-block;
+  margin-top: var(--space-5);
+  color: var(--accent-restoration);
+  border-bottom: 1px solid var(--stroke-warm);
+  padding-bottom: 0.15rem;
+}
+
+.journalCodaLink:hover {
+  border-color: var(--accent-restoration);
+}
+
+.journalCodaLink:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+@media (max-width: 60rem) {
+  .issueCard {
+    grid-template-columns: 1fr;
+  }
+
+  .issueCardPlate {
+    aspect-ratio: 16 / 9;
+  }
+
+  .journalMethodGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .journalIssues {
+    padding-top: var(--space-8);
+  }
+
+  .issueCardNumberRow {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .issueCardState {
+    text-align: left;
+  }
+
+  .journalCoda {
+    padding-block: var(--space-9);
+  }
+}

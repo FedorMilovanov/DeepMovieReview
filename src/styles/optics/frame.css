@@ -6,6 +6,16 @@
 
 /* ── Living Frame media ──────────────────────────────────────────────────────── */
 
+/* The Living Frame is a frame: its zoomed plane, grain and light live inside
+   the figure's own box. Without this the absolutely-positioned children
+   resolve against the viewport, paint edge-to-edge and push the document
+   sideways by the zoom factor. */
+.livingFrame {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+
 .livingFrameLive {
   --lf-x: 0px;
   --lf-y: 0px;

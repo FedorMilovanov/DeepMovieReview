@@ -38,3 +38,14 @@
   max-width: 62ch;
 }
 
+/* Investigation № 1: the one entry that is a room, not a document. */
+.filmDiveEntry {
+  border: 1px solid var(--stroke-warm);
+  border-left: 2px solid var(--accent-restoration);
+  background: linear-gradient(150deg, var(--surface-warm) 0%, var(--surface-1) 75%);
+}
+
+.filmDiveEntry span {
+  color: var(--accent-restoration);
+}
+

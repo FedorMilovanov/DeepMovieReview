@@ -19,11 +19,11 @@ import "./globals.css";
 import "../styles/primitives.css";
 import "../styles/homepage.css";
 import "../styles/homepage-optics.css";
-import "../styles/tilt.css";
 import "../styles/route-states.css";
 import "../styles/methodology.css";
 import "../styles/spoilers.css";
 import "../styles/film-article.css";
+import "../styles/investigation.css";
 import "../styles/film-modules.css";
 import "../styles/film-verdict.css";
 import "../styles/experience.css";
@@ -99,13 +99,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             skeleton or on invisible text. `noscript` is the only place a page
             can say "if scripting is off, undo the effects that need it". */}
         <noscript>
-          <style>{`
-            .heroEnter .eyebrow,
-            .heroEnter .heroCopy > *,
-            .heroEnter .heroGrid .livingFrame,
-            .heroEnter .heroScrollCue { animation: none !important; }
-            .tiltSurface[data-tilt-surface] { transform: none !important; }
-          `}</style>
+          {/* No entrance choreography may depend on scripting: anything that
+              starts hidden and animates in must simply be visible when the
+              scripts never run. The rule is deliberately total. */}
+          <style>{`*, *::before, *::after { animation: none !important; transition: none !important; }`}</style>
         </noscript>
         <a className="skipLink" href="#main">Перейти к содержимому</a>
         <ExperienceQualityProvider>

@@ -1,7 +1,3 @@
-/* Homepage composition. Content comes from FilmPackage projections. */
-@import "./home/hero.css";
-@import "./home/analysis.css";
-@import "./home/evidence.css";
-@import "./home/craft.css";
-@import "./home/discovery.css";
-@import "./home/responsive.css";
+/* Homepage composition. The journal entrance and its floors. */
+@import "./home/observatory.css";
+@import "./home/journal.css";
