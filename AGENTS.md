@@ -53,6 +53,21 @@ Before calling a branch merge-ready, the exact PR head must pass locked install,
 
 Any new dependency with an install lifecycle script requires explicit review and a version-pinned `allowScripts` entry; `.npmrc` keeps unreviewed install scripts fail-closed.
 
+## Running the audits outside CI
+
+The audit scripts read their target from **environment variables, never from argv**. `BASE_URL` selects the server (`scripts/browser-audit.mjs:8`, `reader-regression.mjs`, `mobile-path-audit.mjs`); passing a URL as a positional argument is silently ignored and every page check fails against an empty document. The same applies to `READER_BROWSERS`, `READER_AUDIT_DIR`, `MOBILE_BROWSER`, `MOBILE_AUDIT_DIR`, `READING_BROWSER` and `READING_AUDIT_DIR`.
+
+Build with the `app-shell` job's environment, not an empty one, or the audit inspects a different page than CI does:
+
+```bash
+DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_INDEXING_ENABLED=true \
+DMR_SITE_URL=https://deepwaters.example.test npm run build
+DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_INDEXING_ENABLED=true npm run start -- -p 3212 &
+BASE_URL=http://127.0.0.1:3212 node scripts/reader-regression.mjs
+```
+
+`playwright-core install` downloads browsers from the Playwright CDN and is unavailable in restricted sandboxes: Chromium can be supplied through `CHROME_BIN`, but **Firefox and WebKit cannot be reproduced locally at all**. A local run therefore proves Chromium-only results; never present it as the full three-engine CI verdict.
+
 ## Next.js specifics
 
 Route `params` and `searchParams` are asynchronous. Keep client boundaries narrow and serializable. Film slugs are generated from the validated registry; unknown slugs are not valid dynamic content. Remember that Next.js streamed `notFound()` responses can carry HTTP 200 while rendering the canonical not-found boundary, so tests must verify the semantic not-found result rather than assuming status alone.

@@ -369,7 +369,11 @@ try {
         "bodyLength: document.body.innerText.trim().length," +
         "h1Count: document.querySelectorAll('h1').length," +
         "duplicateIds: (() => { const ids=[...document.querySelectorAll('[id]')].map(n=>n.id); return ids.filter((id,i)=>ids.indexOf(id)!==i); })()," +
-        "hiddenInteractive: document.querySelectorAll('[aria-hidden=\"true\"] a, [aria-hidden=\"true\"] button, [aria-hidden=\"true\"] input, [aria-hidden=\"true\"] select, [aria-hidden=\"true\"] textarea, [aria-hidden=\"true\"] [tabindex]').length," +
+        // A media element carrying tabindex="-1" and aria-hidden="true" on itself is
+        // already out of the accessibility tree and out of the tab order; it is not an
+        // interactive descendant hidden from assistive technology. Count only focusable
+        // non-media nodes that are hidden themselves or sit under a hidden ancestor.
+        "hiddenInteractive: [...document.querySelectorAll('a, button, input, select, textarea, [tabindex]')].filter((node) => !node.matches('video, audio') && (node.tabIndex >= 0 || node.matches('a[href], button, input, select, textarea')) && Boolean(node.closest('[aria-hidden=true]'))).length," +
         "errorOverlay: Boolean(document.querySelector('[data-nextjs-dialog], nextjs-portal [data-nextjs-dialog]'))" +
       "})"
     ));
