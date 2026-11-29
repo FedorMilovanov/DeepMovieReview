@@ -31,6 +31,7 @@ try {
       // Every new tests/*.test.ts belongs in this list.
       buildDir + "/tests/evidence-reliability.test.js",
       buildDir + "/tests/evidence-audit.test.js",
+      buildDir + "/tests/docs-numbering.test.js",
     ]);
   }
 } finally {

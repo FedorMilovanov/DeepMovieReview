@@ -1,5 +1,13 @@
 # Evidence basis and confidence — the measured gap (2026-11-29)
 
+> Numbered 77 until 18:40Z on 2026-11-29. Three branches had independently
+> written a `docs/77` (`GOLD-SOURCES-20261129`, `INVESTIGATION-ARCHITECTURE-CONTRACT`
+> and this one) and 78–81 were claimed twice each; none of that is a git
+> conflict, so every «see docs/77» written before the merge would have become
+> ambiguous after it. 73 was free on all 26 branches, and a free hole is safer
+> than the next number, which is where new documents land. `tests/docs-numbering.test.ts`
+> keeps one number answering for one document from here on.
+
 `docs/03-RATING-METHODOLOGY.md` §21 states the rule the registry is supposed
 to follow: *confidence depends on evidence clarity, not editor intensity.*
 Until the review basis existed there was no way to check that statement, so

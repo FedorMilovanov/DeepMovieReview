@@ -574,7 +574,7 @@ That sentence is now measurable, and it currently fails: on the published film
 42 of 44 stated grades are stronger than the records they cite. The review
 basis behind each record, the two axes derived from it, the measured gap and
 the open choice between rewriting the stored values and printing the derived
-one beside them are recorded in `docs/77-EVIDENCE-BASIS-AND-CONFIDENCE.md`.
+one beside them are recorded in `docs/73-EVIDENCE-BASIS-AND-CONFIDENCE.md`.
 Run `npm run audit:evidence` for the current numbers rather than quoting these.
 
 Claims about themes/messages/relationships should include meaningful counterevidence when it exists.
