@@ -30,3 +30,12 @@ test("a loop that will jump is reported, not shipped silently", () => {
   assert.match(script, /seam is far above a step/);
   assert.match(script, /copy zone/, "the report must say what happens under the text");
 });
+
+test("a taller clip is cropped where the subject is, and the choice is named", () => {
+  // A 16:9 take loses 45 px of height at 1200 wide. Cropping the middle of a
+  // ring whose crown touches the top edge cuts the strongest shape in the frame,
+  // so the edge is an argument, not a constant.
+  assert.match(script, /FOCUS_EXPR = \{"top": "0", "center": "\(ih-\{h\}\)\/2", "bottom": "ih-\{h\}"\}/);
+  assert.match(script, /--focus/, "the choice must be on the command line");
+  assert.match(script, /crop=\{WIDTH\}:\{HEIGHT\}:0:\{y\}/, "the crop must take the offset");
+});

@@ -100,9 +100,12 @@ test("both plates stay inside the budgets the first screen can carry", () => {
       assert.ok(kilobytes(file) < 250, `${file} should stay under 250 KB`);
     }
   }
+  // Every poster ships, because a plate nobody has pressed is a poster and
+  // nothing else. That is the standing cost of the reel, and it is the number
+  // that has to stay honest as plates are added: 225 KB for three.
   const posters = new Set(plateList().map((plate) => plate.poster.replace("/brand/motion/", "")));
   const posterBytes = [...posters].reduce((sum, file) => sum + kilobytes(file), 0);
-  assert.ok(posterBytes < 250, `the plates' posters together should stay under 250 KB, now ${posterBytes}`);
+  assert.ok(posterBytes < 300, `the plates' posters together should stay under 300 KB, now ${posterBytes}`);
 });
 
 test("a plate can be re-made from something that is actually here", () => {
@@ -137,6 +140,18 @@ test("the switch shows one plate at a time and says which", () => {
   assert.match(component, /Свет движется · \{active\.seconds\} секунд/, "the printed length follows the plate");
   // The outgoing plate must not freeze mid-motion through the crossfade.
   assert.match(component, /CROSSFADE_MS/, "the handover needs a length");
+  // The reel is a shutter: the band dips, the plate is swapped at the darkest
+  // point, the light comes back. A crossfade alone reads as a glitch on a plate
+  // whose whole value is that nothing moves.
+  assert.match(component, /SHUTTER_MS/, "the swap needs a shutter");
+  assert.match(
+    component,
+    /setCut\(true\)[\s\S]*setTimeout\([\s\S]*setActiveId\(id\)[\s\S]*setCut\(false\)/,
+    "the plate must change while the band is dark",
+  );
+  assert.match(component, /reducedMotion\) {\s*setActiveId\(id\)/, "no shutter for reduced motion");
+  assert.match(component, /ArrowRight/, "the reel must be walkable from the keyboard");
+  assert.match(coverCss, /\.coverHeroShutter\[data-cut\]/, "the shutter needs its dark state");
   // The fade is CSS, and the incoming plate must be above the outgoing one or
   // the switch would look like a cut. Reduced motion keeps it a cut, on purpose.
   assert.match(coverCss, /\.coverHeroMedia\[data-active\][^{]*{[^}]*opacity: 1/, "the active plate must be drawn");

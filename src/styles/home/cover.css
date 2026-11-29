@@ -53,6 +53,9 @@
 }
 
 .coverHeroPlate {
+  display: inline-flex;
+  gap: 0.45em;
+  align-items: baseline;
   min-height: 34px;
   padding: 0 0.72rem;
   border: 0;
@@ -64,6 +67,19 @@
   text-transform: uppercase;
   cursor: pointer;
   transition: color 220ms ease, background-color 220ms ease;
+}
+
+/* The frame number, not decoration: it is how a print run names its plates, and
+   it lets the reel be read at a glance without counting words. */
+.coverHeroPlateIndex {
+  color: rgb(237 233 225 / 0.3);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  transition: color 220ms ease;
+}
+
+.coverHeroPlate[aria-pressed="true"] .coverHeroPlateIndex {
+  color: var(--accent-restoration);
 }
 
 .coverHeroPlate + .coverHeroPlate {
@@ -82,6 +98,25 @@
 .coverHeroPlate:focus-visible {
   outline: 2px solid var(--accent-restoration);
   outline-offset: -2px;
+}
+
+/* The shutter sits between the plates and the shade: it darkens the picture, not
+   the words. Asymmetric on purpose — 180 ms down, 420 ms up — so the change of
+   plate happens at the darkest point and the new light arrives slowly. */
+.coverHeroShutter {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #070605;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms ease-out;
+}
+
+.coverHeroShutter[data-cut] {
+  opacity: 0.32;
+  transition-duration: 180ms;
+  transition-timing-function: ease-in;
 }
 
 .coverHeroShade {
@@ -219,6 +254,12 @@
     object-position: 74% center;
   }
 
+  /* The vortex's ring sits right of centre and its left third does not move at
+     all — which is where the copy goes. */
+  .coverHeroMedia[data-plate="vortex"] {
+    object-position: 72% center;
+  }
+
   .coverHeroFurnitureNote {
     display: none;
   }
@@ -234,7 +275,9 @@
    The switch still works; it becomes a cut. */
 @media (prefers-reduced-motion: reduce) {
   .coverHeroMedia,
-  .coverHeroPlate {
+  .coverHeroPlate,
+  .coverHeroPlateIndex,
+  .coverHeroShutter {
     transition: none;
   }
 }

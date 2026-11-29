@@ -67,12 +67,20 @@ def probe(path: str) -> tuple[float, int]:
     return fps, 0
 
 
-def decode(path: str, fps: float, seconds: float) -> tuple[np.ndarray, np.ndarray]:
-    """Centre-crop to the band and hand back the first `seconds` of it."""
-    # Scale so both sides at least cover the band, then crop the middle.
+# Where the crop sits when the clip is not the band's shape. A 16:9 clip loses
+# 45 px of height at 1200 wide, and the choice of which 45 matters: a ring whose
+# crown already touches the top of the source cannot afford another crop there,
+# while a clip with its subject low in frame cannot afford one at the bottom.
+FOCUS_EXPR = {"top": "0", "center": "(ih-{h})/2", "bottom": "ih-{h}"}
+
+
+def decode(path: str, fps: float, seconds: float, focus: str = "center") -> tuple[np.ndarray, np.ndarray]:
+    """Crop to the band — where `focus` says — and hand back the first `seconds`."""
+    # Scale so both sides at least cover the band, then crop from the chosen edge.
+    y = FOCUS_EXPR[focus].format(h=HEIGHT)
     vf = (
         f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
-        f"crop={WIDTH}:{HEIGHT},setsar=1"
+        f"crop={WIDTH}:{HEIGHT}:0:{y},setsar=1"
     )
     raw = subprocess.run(
         [ffmpeg(), "-v", "error", "-i", path, "-vf", vf, "-frames:v", str(int(seconds * fps)),
@@ -181,13 +189,15 @@ def main() -> None:
                         help="seconds to take from the clip before it turns back (default 4)")
     parser.add_argument("--fps", type=float, default=None)
     parser.add_argument("--grade", choices=("none", "warm"), default="warm")
+    parser.add_argument("--focus", choices=("top", "center", "bottom"), default="center",
+                        help="which part of a taller clip to keep (default center)")
     parser.add_argument("--crf", type=int, default=26, help="full cut (22 looks better, costs ~1 MB)")
     parser.add_argument("--lite-crf", type=int, default=30)
     args = parser.parse_args()
 
     source_fps, _ = probe(args.source)
     fps = args.fps or (30.0 if source_fps >= 28 else 24.0)
-    frames, _ = decode(args.source, source_fps, args.seconds)
+    frames, _ = decode(args.source, source_fps, args.seconds, args.focus)
     if len(frames) < 8:
         raise SystemExit(f"only {len(frames)} frames came out of {args.source}")
     print(f"source: {len(frames)} frames at {source_fps:g} fps → {len(frames) / source_fps:.2f} s")

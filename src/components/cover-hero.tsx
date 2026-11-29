@@ -7,19 +7,21 @@ import { useNearViewport } from "@/lib/use-near-viewport";
 /**
  * The cover, at the top of the page, alive.
  *
- * Two plates, one of them on screen at a time, and a switch between them in the
- * corner. That is not decoration: the cover is the one place where the site
- * argues what it is, and there are two honest answers. *Stone* is an entrance
- * of black stone over still water with light crawling on its inner surface,
- * four hundred and fifty lines of Python displacing one still — it looks
- * printed, and it breathes about as much as print does. *Water* is a filmed
- * take: caustics descending a black column, forty-five percent of the frame
- * moving, generated outside the repository and looped palindromically here.
+ * Three plates, one of them on screen at a time, and a reel in the corner that
+ * changes which. That is not decoration: the cover is the one place where the
+ * site argues what it is, and there are three honest answers.
  *
- * The owner's call is to keep both rather than choose, so the cover carries a
- * small switch and each plate can be judged against the other in one click.
- * Neither is a frame in a gallery; both are the first thing a reader sees, and
- * both are held to the same budgets below.
+ * *Water* is caustics descending a black column — forty-five percent of the frame
+ * moving, the copy zone darker than either stone plate, filmed outside and looped
+ * palindromically here. *Vortex* is an arch of black stone with light turning
+ * inside it: a quarter of the frame alive, and its left third does not change by
+ * a single level, which is exactly where the words sit. *Stone* is the drawn
+ * plate, four hundred and fifty lines of Python displacing one still — the most
+ * printed of the three, and the calmest.
+ *
+ * The owner's call is to keep them together rather than choose, so each can be
+ * judged against the others in one click. None of them is a frame in a gallery;
+ * each is the first thing a reader sees, and each is held to the same budgets.
  *
  * Nothing is fetched before the band is near the viewport, only the active
  * plate is ever attached, and reduced motion, Save-Data or an explicit pause
@@ -44,18 +46,19 @@ type Plate = {
 };
 
 /**
- * The plates, in the order the switch lists them.
+ * The plates, in the order the reel lists them.
  *
  * `water` is the Kling take of the owner's caustics prompt, reduced from 2.33 MB
  * to 353 KB by `scripts/brand/loop-from-video.py`: 2.5 seconds forward and 2.5
- * back, so the seam is a palindrome rather than a cut. `arch` is the drawn
- * plate from `render-threshold-loop.py --preset=arch`, 8 seconds, both cuts
- * 1200×630.
+ * back, so the seam is a palindrome rather than a cut. `vortex` is the Gemini
+ * take of the arch, 1.62 MB cropped to the band from the top (its crown already
+ * touches the top edge of the source) and 531 KB out, 4 seconds each way. `arch`
+ * is the drawn plate from `render-threshold-loop.py --preset=arch`, 8 seconds.
  *
- * Both posters are 1200×630 and both are shipped: the second one is 80 KB and
- * it is the whole reason the switch is instant instead of a black flash. The
- * video behind an inactive plate is never requested — `preload="none"` plus a
- * source list that is only attached on activation.
+ * Every poster ships, at 73–79 KB each: they are the whole reason the reel is
+ * instant instead of a black flash, and they are the entire standing cost of a
+ * plate nobody has pressed. The video behind an idle plate is never requested —
+ * `preload="none"` plus a source list that is only attached on activation.
  */
 const PLATES: Plate[] = [
   {
@@ -66,6 +69,15 @@ const PLATES: Plate[] = [
     lite: [{ src: "/brand/motion/cover-kling-lite.mp4", type: "video/mp4" }],
     poster: "/brand/motion/cover-kling-full.jpg",
     smallPoster: "/brand/motion/cover-kling-full.jpg",
+  },
+  {
+    id: "vortex",
+    label: "Вихрь",
+    seconds: 8,
+    full: [{ src: "/brand/motion/cover-gemini-full.mp4", type: "video/mp4" }],
+    lite: [{ src: "/brand/motion/cover-gemini-lite.mp4", type: "video/mp4" }],
+    poster: "/brand/motion/cover-gemini-full.jpg",
+    smallPoster: "/brand/motion/cover-gemini-full.jpg",
   },
   {
     id: "arch",
@@ -85,7 +97,15 @@ const OPENING_PLATE = "water";
 const NARROW_VIEWPORT = 760;
 
 /** How long the outgoing plate stays playing while the incoming one fades in. */
-const CROSSFADE_MS = 700;
+const CROSSFADE_MS = 900;
+
+/**
+ * The shutter. The band dips towards black for this long, the plate is swapped
+ * at the darkest point, and the light comes back up — the way a projector reads
+ * as having changed frame rather than as having glitched. Short enough that it
+ * is felt and not watched.
+ */
+const SHUTTER_MS = 180;
 
 type NetworkInformation = { saveData?: boolean; effectiveType?: string };
 
@@ -100,6 +120,8 @@ export function CoverHero() {
   const inView = useNearViewport(sectionRef);
   const [paused, setPaused] = useState(false);
   const [activeId, setActiveId] = useState(OPENING_PLATE);
+  const [cut, setCut] = useState(false);
+  const cutTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // A phone reports MEDIUM on the WebGPU branch of the quality ladder, so width
   // decides the cut as well as the tier does.
@@ -156,7 +178,37 @@ export function CoverHero() {
 
   useEffect(() => () => {
     if (handover.current) clearTimeout(handover.current);
+    if (cutTimer.current) clearTimeout(cutTimer.current);
   }, []);
+
+  /**
+   * Change the plate, through the shutter unless motion was refused. The swap
+   * happens while the band is at its darkest, so the two plates never overlap in
+   * a way the eye can catch — and a reader who asked for no motion gets the
+   * change in one frame, without a transition to sit through.
+   */
+  const choose = (id: string) => {
+    if (id === activeId) return;
+    if (reducedMotion) {
+      setActiveId(id);
+      return;
+    }
+    if (cutTimer.current) clearTimeout(cutTimer.current);
+    setCut(true);
+    cutTimer.current = setTimeout(() => {
+      setActiveId(id);
+      setCut(false);
+    }, SHUTTER_MS);
+  };
+
+  const step = (direction: 1 | -1) => {
+    const index = PLATES.findIndex((plate) => plate.id === activeId);
+    const next = PLATES[(index + direction + PLATES.length) % PLATES.length];
+    choose(next.id);
+    sectionRef.current
+      ?.querySelector<HTMLButtonElement>(`[data-plate-button="${next.id}"]`)
+      ?.focus();
+  };
 
   return (
     <section
@@ -183,19 +235,40 @@ export function CoverHero() {
           tabIndex={-1}
         />
       ))}
+      <span className="coverHeroShutter" data-cut={cut || undefined} aria-hidden="true" />
       <span className="coverHeroShade" aria-hidden="true" />
-      {/* The switch: two plates, one pressed. It is a group rather than a
-          select because there are exactly two and both are already named on
-          screen; `aria-pressed` is the state a screen reader gets. */}
-      <div className="coverHeroPlates" role="group" aria-label="Фон обложки">
-        {PLATES.map((plate) => (
+      {/* The reel: one slot per plate, numbered the way a print run numbers its
+          frames, one of them lit. A group rather than a select because the
+          plates are named on screen and a reader can see all of them at once;
+          `aria-pressed` is the state a screen reader gets, and the arrow keys
+          walk the reel for anyone who prefers them. */}
+      <div
+        className="coverHeroPlates"
+        role="group"
+        aria-label="Фон обложки"
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+            event.preventDefault();
+            step(1);
+          }
+          if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+            event.preventDefault();
+            step(-1);
+          }
+        }}
+      >
+        {PLATES.map((plate, index) => (
           <button
             key={plate.id}
             type="button"
             className="coverHeroPlate"
+            data-plate-button={plate.id}
             aria-pressed={plate.id === active.id}
-            onClick={() => setActiveId(plate.id)}
+            onClick={() => choose(plate.id)}
           >
+            <span className="coverHeroPlateIndex" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
             {plate.label}
           </button>
         ))}

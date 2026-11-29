@@ -3,32 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Обложка — две плиты и переключатель</title>
+<title>Обложка — три плиты, затвор и реел</title>
 <style>
-  /* The band, reproduced with the same numbers as src/styles/home/hero.css:
-     same heights, same gradients, same type, same 700 ms crossfade. This file
-     exists to judge the switch by hand before trusting it in the page — the
-     markup below mirrors src/components/cover-hero.tsx, and neither is the
-     source of truth for the other. */
-  :root { color-scheme: dark; --ink-1: #f2eee6; --ink-2: #b0aba2; --accent-restoration: #c7a46a; }
+  /* The band, reproduced with the numbers from src/styles/home/cover.css: same
+     heights, same gradients, same 900 ms crossfade, same 180 ms shutter. This
+     file exists to judge the change of plate by hand — the markup mirrors
+     src/components/cover-hero.tsx and neither is the source of truth for the
+     other. */
+  :root { color-scheme: dark; --ink-1: #f2eee6; --ink-2: #b0aba2; --accent: #c7a46a; }
   html, body { margin: 0; background: #070605; color: var(--ink-1); font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif; }
-  .note { max-width: 1280px; margin: 0 auto; padding: 1.6rem 1.2rem 0; color: var(--ink-2); font-size: 0.8rem; line-height: 1.6; }
-  .note code { color: var(--accent-restoration); }
+  .note { max-width: 1180px; margin: 0 auto; padding: 1.6rem 1.2rem 0; color: var(--ink-2); font-size: 0.8rem; line-height: 1.65; }
+  .note b { color: var(--ink-1); font-weight: 500; }
+  .note code { color: var(--accent); }
+  .note a { color: var(--accent); }
 
-  .coverHero { position: relative; display: grid; align-content: end; min-height: clamp(420px, 68vh, 720px); overflow: hidden; border-bottom: 1px solid rgb(242 238 230 / 0.12); background: #070605; isolation: isolate; margin-top: 1.4rem; }
-  .coverHeroMedia { position: absolute; inset: 0; z-index: -3; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 700ms ease; }
+  .coverHero { position: relative; display: grid; align-content: end; min-height: clamp(420px, 68vh, 720px); overflow: hidden; border-block: 1px solid rgb(242 238 230 / 0.12); background: #070605; isolation: isolate; margin-top: 1.4rem; }
+  .coverHeroMedia { position: absolute; inset: 0; z-index: -3; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 900ms ease; }
   .coverHeroMedia[data-active] { z-index: -2; opacity: 1; }
+  .coverHeroShutter { position: absolute; inset: 0; z-index: -1; background: #070605; opacity: 0; pointer-events: none; transition: opacity 420ms ease-out; }
+  .coverHeroShutter[data-cut] { opacity: 0.32; transition-duration: 180ms; transition-timing-function: ease-in; }
   .coverHeroShade { position: absolute; inset: 0; z-index: -1; background:
       linear-gradient(90deg, rgb(6 6 5 / 0.94) 0%, rgb(6 6 5 / 0.62) 34%, rgb(6 6 5 / 0.06) 68%),
       linear-gradient(0deg, rgb(6 6 5 / 0.9) 0%, rgb(6 6 5 / 0.1) 42%, transparent 70%); }
   .shell { padding-inline: clamp(1rem, 4vw, 3rem); }
 
   .coverHeroPlates { position: absolute; inset: clamp(0.65rem, 1.6vw, 1rem) clamp(0.65rem, 1.6vw, 1rem) auto auto; z-index: 2; display: flex; padding: 0.15rem; border: 1px solid rgb(242 238 230 / 0.16); background: rgb(8 7 6 / 0.42); backdrop-filter: blur(7px); }
-  .coverHeroPlate { min-height: 34px; padding: 0 0.72rem; border: 0; background: transparent; color: rgb(237 233 225 / 0.55); font: inherit; font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: color 220ms ease, background-color 220ms ease; }
+  .coverHeroPlate { display: inline-flex; gap: 0.45em; align-items: baseline; min-height: 34px; padding: 0 0.72rem; border: 0; background: transparent; color: rgb(237 233 225 / 0.55); font: inherit; font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: color 220ms ease, background-color 220ms ease; }
   .coverHeroPlate + .coverHeroPlate { box-shadow: inset 1px 0 0 rgb(242 238 230 / 0.14); }
   .coverHeroPlate:hover { color: var(--ink-1); }
   .coverHeroPlate[aria-pressed="true"] { background: rgb(242 238 230 / 0.1); color: var(--ink-1); }
-  .coverHeroPlate:focus-visible { outline: 2px solid var(--accent-restoration); outline-offset: -2px; }
+  .coverHeroPlate:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .coverHeroPlateIndex { color: rgb(237 233 225 / 0.3); font-variant-numeric: tabular-nums; letter-spacing: 0.08em; transition: color 220ms ease; }
+  .coverHeroPlate[aria-pressed="true"] .coverHeroPlateIndex { color: var(--accent); }
 
   .coverHeroFurniture { position: absolute; inset: clamp(1rem, 2.4vw, 1.6rem) 0 auto; display: flex; gap: 0.55rem; align-items: baseline; color: rgb(237 233 225 / 0.62); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; }
   .coverHeroFurnitureNote { position: relative; padding-left: 0.9rem; }
@@ -42,32 +48,44 @@
   .coverHeroToggle { min-height: 44px; padding: 0 0.85rem; border: 1px solid rgb(242 238 230 / 0.2); background: rgb(8 7 6 / 0.5); color: var(--ink-2); font: inherit; font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
   .coverHeroToggle:hover { color: var(--ink-1); border-color: rgb(242 238 230 / 0.38); }
 
+  table { max-width: 1180px; margin: 2.4rem auto 4rem; border-collapse: collapse; width: calc(100% - 2.4rem); font-size: 0.78rem; }
+  th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid rgb(242 238 230 / 0.12); }
+  th { color: rgb(242 238 230 / 0.45); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.64rem; }
+  td code { color: var(--accent); }
+  td b { font-weight: 500; }
+
   @media (max-width: 720px) {
     .coverHero { min-height: clamp(380px, 62vh, 520px); }
     .coverHeroMedia[data-plate="arch"] { object-position: 84% center; }
     .coverHeroMedia[data-plate="water"] { object-position: 74% center; }
+    .coverHeroMedia[data-plate="vortex"] { object-position: 72% center; }
     .coverHeroShade { background:
       linear-gradient(0deg, rgb(6 6 5 / 0.94) 0%, rgb(6 6 5 / 0.5) 46%, rgb(6 6 5 / 0.2) 74%),
       linear-gradient(90deg, rgb(6 6 5 / 0.7) 0%, rgb(6 6 5 / 0.1) 60%); }
+    .coverHeroPlate { padding: 0 0.5rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .coverHeroMedia, .coverHeroPlate { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .coverHeroMedia, .coverHeroPlate, .coverHeroPlateIndex, .coverHeroShutter { transition: none; } }
 </style>
 </head>
 <body>
 <p class="note">
-  Обложка с двумя плитами. Вода открывает выпуск; «Камень» — вторая. Кроссфейд 700 мс, уходящая плита
-  играет до конца перехода и только потом встаёт. Второй ролик не запрашивается, пока его не включили:
-  в сети видно только постер, 80 КБ. Проверить подпись и длину петли — <code>5</code> у воды, <code>8</code> у камня.
+  <b>Три плиты, реел и затвор.</b> Переключение — не кроссфейд, а смена кадра в проекторе: полоса
+  на 180 мс уходит в темноту, плита меняется в самой тёмной точке, свет возвращается 420 мс. Стрелки
+  ← → тоже ходят по реелу. Второй и третий ролик не запрашиваются, пока их не включили: в сети лежат
+  только постеры, 225 КБ на все три. Смотреть по одному — <a href="preview-water.html">preview-water.html</a>.
 </p>
 
 <section class="coverHero" aria-label="Обложка выпуска">
   <video class="coverHeroMedia" data-plate="water" data-active poster="/brand/motion/cover-kling-full.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <video class="coverHeroMedia" data-plate="vortex" poster="/brand/motion/cover-gemini-full.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
   <video class="coverHeroMedia" data-plate="arch" poster="/brand/motion/cover-arch-full.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <span class="coverHeroShutter" aria-hidden="true"></span>
   <span class="coverHeroShade" aria-hidden="true"></span>
 
   <div class="coverHeroPlates" role="group" aria-label="Фон обложки">
-    <button type="button" class="coverHeroPlate" aria-pressed="true">Вода</button>
-    <button type="button" class="coverHeroPlate" aria-pressed="false">Камень</button>
+    <button type="button" class="coverHeroPlate" aria-pressed="true"><span class="coverHeroPlateIndex" aria-hidden="true">01</span>Вода</button>
+    <button type="button" class="coverHeroPlate" aria-pressed="false"><span class="coverHeroPlateIndex" aria-hidden="true">02</span>Вихрь</button>
+    <button type="button" class="coverHeroPlate" aria-pressed="false"><span class="coverHeroPlateIndex" aria-hidden="true">03</span>Камень</button>
   </div>
 
   <div class="coverHeroFurniture shell" aria-hidden="true">
@@ -79,31 +97,41 @@
     <span class="coverHeroLockup" aria-hidden="true"></span>
     <p class="coverHeroLine">Исследование кино через библейскую картину мира. Сначала фильм, доказательства — потом вердикт.</p>
     <div class="coverHeroActions">
-      <a class="coverHeroCue" href="#top">Избранный разбор <span aria-hidden="true">↓</span></a>
+      <a class="coverHeroCue" href="#numbers">Избранный разбор <span aria-hidden="true">↓</span></a>
       <button type="button" class="coverHeroToggle" aria-pressed="false">Остановить свет</button>
     </div>
   </div>
 </section>
 
+<table id="numbers">
+  <tr><th>плита</th><th>файл</th><th>вес</th><th>петля</th><th>шаг · шов</th><th>живое</th><th>зона под текстом</th></tr>
+  <tr><td><b>01 Вода</b></td><td><code>cover-kling-full.mp4</code></td><td>345 КБ</td><td>5,0 с</td><td>0,73 · 1,96</td><td>45,1 %</td><td>3,6 → 4,3</td></tr>
+  <tr><td><b>02 Вихрь</b></td><td><code>cover-gemini-full.mp4</code></td><td>531 КБ</td><td>8,0 с</td><td>0,65 · 1,53</td><td>25,6 %</td><td>5,5 → 6,0</td></tr>
+  <tr><td><b>03 Камень</b></td><td><code>cover-arch-full.mp4</code></td><td>505 КБ</td><td>8,0 с</td><td>0,13 · 0,83</td><td>15,3 %</td><td>5,9 → 5,9</td></tr>
+</table>
+
 <script>
-  // Mirrors the component: one source list per plate, attached on first
-  // activation, the outgoing plate paused only after the crossfade.
+  // Mirrors the component: sources attach on first activation, the outgoing
+  // plate plays through the crossfade, the swap happens while the shutter is down.
   const files = {
     water: { full: "/brand/motion/cover-kling-full.mp4", seconds: 5 },
+    vortex: { full: "/brand/motion/cover-gemini-full.mp4", seconds: 8 },
     arch: { full: "/brand/motion/cover-arch-full.mp4", seconds: 8 },
   };
+  const order = ["water", "vortex", "arch"];
   const videos = [...document.querySelectorAll(".coverHeroMedia")];
   const buttons = [...document.querySelectorAll(".coverHeroPlate")];
+  const shutter = document.querySelector(".coverHeroShutter");
   const pauseButton = document.querySelector(".coverHeroToggle");
   const seconds = document.getElementById("seconds");
+  const SHUTTER_MS = 180;
   let paused = false;
   let current = "water";
 
   const attach = (element) => {
-    const plate = element.dataset.plate;
     if (element.dataset.attached) return;
     const source = document.createElement("source");
-    source.src = files[plate].full;
+    source.src = files[element.dataset.plate].full;
     source.type = "video/mp4";
     element.append(source);
     element.dataset.attached = "true";
@@ -116,20 +144,39 @@
   attach(opening);
   play(opening);
 
-  buttons.forEach((button, index) => {
-    button.addEventListener("click", () => {
-      const plate = index === 0 ? "water" : "arch";
-      if (plate === current) return;
-      const incoming = videos.find((video) => video.dataset.plate === plate);
-      const outgoing = videos.find((video) => video.dataset.plate === current);
-      attach(incoming);
-      play(incoming);
-      current = plate;
-      videos.forEach((video) => video.toggleAttribute("data-active", video === incoming));
-      buttons.forEach((item, position) => item.setAttribute("aria-pressed", String(position === index)));
-      seconds.textContent = String(files[plate].seconds);
-      setTimeout(() => { if (current !== outgoing.dataset.plate) outgoing.pause(); }, 700);
-    });
+  const show = (plate) => {
+    if (plate === current) return;
+    const incoming = videos.find((video) => video.dataset.plate === plate);
+    const outgoing = videos.find((video) => video.dataset.plate === current);
+    attach(incoming);
+    play(incoming);
+    current = plate;
+    videos.forEach((video) => video.toggleAttribute("data-active", video === incoming));
+    buttons.forEach((button, position) => button.setAttribute("aria-pressed", String(order[position] === plate)));
+    seconds.textContent = String(files[plate].seconds);
+    setTimeout(() => { if (current !== outgoing.dataset.plate) outgoing.pause(); }, 900);
+  };
+
+  const choose = (plate) => {
+    if (plate === current) return;
+    shutter.setAttribute("data-cut", "");
+    setTimeout(() => {
+      show(plate);
+      shutter.removeAttribute("data-cut");
+    }, SHUTTER_MS);
+  };
+
+  buttons.forEach((button, index) => button.addEventListener("click", () => choose(order[index])));
+
+  document.querySelector(".coverHeroPlates").addEventListener("keydown", (event) => {
+    const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1
+      : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    const index = (order.indexOf(current) + step + order.length) % order.length;
+    const next = order[index];
+    choose(next);
+    buttons[index].focus();
   });
 
   pauseButton.addEventListener("click", () => {
