@@ -120,6 +120,35 @@ here. The merge needs one decision and three test edits, not seven code
 conflicts; the three tests are where the two readings of the ruling are
 written down.
 
+### A stored identifier is reader-facing text
+
+`SourcesMethodModuleView` prints four stored strings verbatim —
+`methodologyVersion`, `editorialRevision`, `analyzedEdition`,
+`lastReviewedAt`. That makes an identifier written for machines into a line a
+reader sees at every spoiler level. Three packages carried
+`deepwaters-method-v1`, so the served page said «Методология:
+deepwaters-method-v1» long after the edition stopped being called that.
+
+MAX2's rebrand guard (`9a652a0`, test «the publication's name is written once»)
+was written for precisely this failure — a rename found by search is a rename
+that will be half-done — and it still missed this one, because it looks for the
+name as prose (`/\bDeep Waters\b/`) and the survivor was a slug: lowercase,
+unspaced. Both branches shipped it.
+
+The fix is not to spell the new brand into the data, which only buys time until
+the next rename. The published packages now carry `editorial-method-v1` — the
+documented meaning of the field (`docs/24`: editorial/rubric rules), with the
+`-v1` lineage intact — and the test in `tests/evidence-reliability.test.ts`
+bans *any* publication name in those four printed fields, reading `SITE_NAME`
+from `src/data/site-identity.ts` when a merge brings that module in, so
+`caustics-method-v1` fails too.
+
+Scope stops at `filmPackages`. The frozen research draft keeps
+`deepwaters-method-v1` because that is what it said when it was frozen; a
+rebrand renames what is published, not what is archived. Rendered check after
+the change: `deepwaters` 0 at NONE and FULL, the method line reads «Методология
+editorial-method-v1».
+
 ### A closed appendix is the same hinge a second time
 
 ENG's head `39ff63c` wraps the entire dossier — hero, scene table, evidence map

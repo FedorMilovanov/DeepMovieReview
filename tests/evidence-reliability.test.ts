@@ -35,7 +35,7 @@ import {
   statedConfidenceReach,
 } from "../src/lib/stated-confidence-reach";
 import { auditFilmEvidence } from "../src/lib/evidence-audit";
-import { requireFilmPackageBySlug } from "../src/data/film-registry";
+import { filmPackages, requireFilmPackageBySlug } from "../src/data/film-registry";
 import type { EvidenceRecord, EvidenceReviewBasis, FilmModule } from "../src/lib/film-package";
 
 const MATERIALS: EvidenceReviewBasis["material"][] = [
@@ -748,4 +748,83 @@ export function Page() { return (<details className="filmReadingAppendix"><summa
   const opened = `const dossier = (<><FilmModuleList modules={m} /></>);
 export function Page() { return (<details open><summary>Приложение</summary>{dossier}</details>); }`;
   assert.equal(closedDisclosureAround(opened, "<FilmModuleList"), null, "an open disclosure is not an appendix");
+});
+
+/**
+ * A stored identifier must not carry the publication's name.
+ *
+ * The method module prints four stored strings verbatim —
+ * `methodologyVersion`, `editorialRevision`, `analyzedEdition`,
+ * `lastReviewedAt` — so an identifier written years ago is reader-facing text
+ * today. Three film packages carried `deepwaters-method-v1`, and the rendered
+ * page said «Методология: deepwaters-method-v1» at every spoiler level long
+ * after the edition stopped being called that.
+ *
+ * MAX2's rebrand guard (`9a652a0`) was written for exactly this failure and
+ * still missed it: it looks for the name as prose — /\bDeep Waters\b/ —
+ * while the leak was a slug, lowercase and unspaced. So the rule here is not
+ * "ban the retired spelling" but the one that survives the next rename: a
+ * stored id may not contain the publication's name at all, whatever the name
+ * currently is. `SITE_NAME` is read from the identity module when a merge
+ * brings one in, so after the merge `caustics-method-v1` is a failure too.
+ *
+ * Scope is `filmPackages`, which is the served registry, and that boundary is
+ * deliberate: the frozen research draft (`films/the-truman-show.ts`, kept
+ * unimported by its own guard) still says `deepwaters-method-v1` because that
+ * is what it said when it was frozen. A rebrand renames what is published, not
+ * what is archived — the first mutant for this test rewrote the archive and
+ * survived, which is the correct answer, not a gap.
+ */
+const namesTheEditionHasUsed = (identitySource: string | null): string[] => {
+  const retired = ["Deep Waters", "Глубокие воды"];
+  const current = identitySource?.match(/SITE_NAME\s*=\s*["'`]([^"'`]+)["'`]/)?.[1];
+  return current ? [...retired, current] : retired;
+};
+
+const publicationNameIn = (value: string, names: readonly string[]): string | null => {
+  for (const name of names) {
+    const spellings = name
+      .trim()
+      .split(/\s+/)
+      .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      .join("[\\s_-]*");
+    if (new RegExp(spellings, "iu").test(value)) return name;
+  }
+  return null;
+};
+
+test("a stored identifier the page prints does not carry the publication's name", () => {
+  const identity = globSync("src/data/site-identity.ts")[0] ?? null;
+  const names = namesTheEditionHasUsed(identity ? readFileSync(identity, "utf8") : null);
+
+  for (const [index, pkg] of filmPackages.entries()) {
+    for (const moduleItem of pkg.modules) {
+      if (moduleItem.kind !== "sources-method") continue;
+      const printed = {
+        methodologyVersion: moduleItem.methodologyVersion,
+        editorialRevision: moduleItem.editorialRevision,
+        analyzedEdition: moduleItem.analyzedEdition,
+        lastReviewedAt: moduleItem.lastReviewedAt ?? "",
+      };
+      for (const [field, value] of Object.entries(printed)) {
+        assert.equal(
+          publicationNameIn(value, names),
+          null,
+          `package ${index} / ${moduleItem.id}: ${field} = "${value}" prints the edition's own name to the reader. A stored id must outlive a rebrand.`,
+        );
+      }
+    }
+  }
+
+  // The helper is the whole test, so it is checked against the shapes the name
+  // actually took rather than trusted.
+  assert.equal(publicationNameIn("deepwaters-method-v1", names), "Deep Waters", "the slug form is the one that survived");
+  assert.equal(publicationNameIn("Deep Waters", names), "Deep Waters");
+  assert.equal(publicationNameIn("глубокие_воды-v2", names), "Глубокие воды", "Cyrillic, folded and separated");
+  assert.equal(publicationNameIn("editorial-method-v1", names), null, "a brand-free id is allowed");
+  assert.equal(publicationNameIn("deeply watered scenes", names), null, "adjacent words are not the mark");
+
+  const withIdentity = namesTheEditionHasUsed('export const SITE_NAME = "CAUSTICS";');
+  assert.ok(withIdentity.includes("CAUSTICS"), "a merged identity module extends the ban to the current name");
+  assert.equal(publicationNameIn("caustics-method-v2", withIdentity), "CAUSTICS", "the next rename is covered in advance");
 });
