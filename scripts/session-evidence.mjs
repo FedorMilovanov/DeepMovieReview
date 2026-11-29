@@ -99,6 +99,42 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check(`${width}: no script errors`, flow.errors.length === 0, flow.errors.join(" | "));
 }
 
+// 0--1. The closed door opens: the gate names the chapter, the level and what
+// will be shown, and the unlock actually leads there.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto(`${BASE}/films/the-truman-show/session/truman-session-02?spoilers=minor`, { waitUntil: "networkidle" });
+  const gate = await page.evaluate(() => {
+    const element = document.querySelector("#session-gate");
+    if (!element) return null;
+    return {
+      text: element.innerText.replace(/\s+/g, " "),
+      links: [...element.querySelectorAll("a")].map((node) => [node.getAttribute("href"), node.innerText.replace(/\s+/g, " ").trim()]),
+      leaks: ["Упаковка", "какао", "00:54"].filter((word) => element.innerText.includes(word)),
+    };
+  });
+  await page.locator("#session-gate a").first().click();
+  await page.waitForURL(/spoilers=major/, { timeout: 15000 });
+  await page.waitForTimeout(600);
+  const opened = await page.evaluate(() => ({
+    gate: document.querySelectorAll("#session-gate").length,
+    plate: document.querySelectorAll("#plate").length,
+    title: document.querySelector("h1")?.innerText ?? "",
+  }));
+  result.gate = { gate: { text: gate?.text.slice(0, 120), links: gate?.links, leaks: gate?.leaks }, opened, errors };
+  await context.close();
+
+  check("gate: it names the chapter it is protecting", /Глава 04/.test(gate?.text ?? ""), (gate?.text ?? "").slice(0, 60));
+  check("gate: it names the level that would open it", /«середина фильма»/.test(gate?.text ?? ""), (gate?.text ?? "").slice(0, 60));
+  check("gate: it shows neither the frame nor its marks", (gate?.leaks ?? []).length === 0 && !/00:54/.test(gate?.text ?? ""), (gate?.leaks ?? []).join(","));
+  check("gate: it offers a way back at the reader's level", (gate?.links ?? []).some(([href, text]) => href?.includes("spoilers=minor") && /ВЕРНУТЬСЯ/i.test(text)), JSON.stringify(gate?.links));
+  check("gate: the unlock opens the session", opened.gate === 0 && opened.plate === 1 && opened.title === "УПАКОВКА", JSON.stringify(opened));
+  check("gate: no script errors", errors.length === 0, errors.join(" | "));
+}
+
 // 0-0. The round trip: article -> session -> the same paragraph, at the same
 // level, with the cursor where the reader left it.
 {
