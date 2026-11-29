@@ -97,6 +97,30 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check(`${width}: no script errors`, flow.errors.length === 0, flow.errors.join(" | "));
 }
 
+// 2b. A jump straight to a section of the session must hand over the focus.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  const jumps = {};
+  for (const id of ["plate", "vantage", "threshold", "protocol"]) {
+    await page.goto(`${BASE}/films/the-truman-show/session?spoilers=minor#${id}`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(3800);
+    jumps[id] = await page.evaluate((target) => {
+      const element = document.getElementById(target);
+      return {
+        top: element ? Math.round(element.getBoundingClientRect().top) : null,
+        focused: document.activeElement?.id ?? "",
+      };
+    }, id);
+  }
+  result.jumps = jumps;
+  await context.close();
+  for (const [id, jump] of Object.entries(jumps)) {
+    check(`jump #${id}: the section lands under the header`, (jump.top ?? -1) > 0 && jump.top < 400, `${jump.top}px`);
+    check(`jump #${id}: the focus arrives with the reader`, jump.focused === id, jump.focused || "none");
+  }
+}
+
 // 3a. Every level above a session's own must still render it, the reset must
 // clear the instrument, and the protocol must point at the next session.
 {

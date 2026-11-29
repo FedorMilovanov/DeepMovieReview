@@ -1,5 +1,6 @@
 "use client";
 
+import { HashTarget } from "@/components/hash-target";
 import Link from "next/link";
 import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { FilmSessionProjection, SessionWitnessId, SessionZoneId } from "@/lib/film-session";
@@ -159,6 +160,9 @@ export function SessionExperience({
 
   return (
     <div className={styles.session} id="session-top">
+      {/* A jump to #vantage or #threshold must hand the focus over, the same way
+          the article does; the browser already scrolls this page correctly. */}
+      <HashTarget settleScroll={false} />
       <div className={styles.topBar}>
         <nav className={styles.crumb} aria-label="Навигация по сеансу">
           <Link href={backHref}>{session.filmTitle}</Link>
