@@ -66,3 +66,19 @@ Retained wave-2 evidence: `assets/previews/investigation/wave2-*` (390/1440 open
 Kitchen remains pending ARCHITECT mapping. Read GM-02 revision 2 and GM-04 W02 updates: useful decisive gesture, defensive-barrier objection and source limits, but their separate study/session routes are not adopted. GM-02's third position is control room rather than Weir-film viewer; mapping must settle this before integration. No invented kitchen IDs or duplicate canonical source.
 
 Existing upstream CI run 46216501707 remains distinct from these local passes: app-shell, macOS VoiceOver and native iOS failed (coordinator update); no native AT certification claimed. Reader assertions need owner review, not silent removal; local Chromium cannot replace native acceptance.
+
+## Decision-fog follow-up
+
+The first typed dispatcher saved a choice but did not expose the canonical `availableAtDecisionTime` distinction or option-specific supports. It also rendered fact text without its knowledge-status label, omitted duties/goods, and showed editorial judgment without its evidence/counterevidence. This follow-up renders those already-projected fields without authoring new film claims or changing the domain contract.
+
+Selecting an option now updates a polite result region with the description, availability qualification and canonical evidence. Availability is explicitly not correctness, endorsement or proof of the hero's actual choice. A native disclosure makes every option's availability and supports readable without JavaScript. Pressure types, knowledge-state labels and duties use the existing presentation vocabulary/canonical module data.
+
+The shared evidence callback previously returned null for support IDs outside the act's selected evidence-card list. It now retains a numbered link to that evidence's canonical dossier anchor, preserving the current spoiler query. Existing in-act cards still open the same tested dialog. No canonical registry imports added to the client and no alternative evidence database created.
+
+Final gates on this follow-up: typecheck/lint/style contract, 144 infrastructure + 180 domain tests and production build PASS. An initial infrastructure run identified the preceding ignored `.local/reader-diagnosis.mjs` scratch file in only one lint engine's file inventory; renamed the scratch to non-executable `.txt` and reran the complete gate successfully, without changing ignore rules or assertions.
+
+Both production browser runners reran successfully after the final numbered-link change. Seven widths: SIRIUS journey and five acts, axe0/pageerrors0/overflow0; decision choice switches available→hypothetical, survives reload, exposes actual support links; 390px support click reaches a visible canonical record with FULL and browser-back restores the selected option. Expanded decision reading also passes axe. Additional no-JS journeys at all seven widths open availability disclosure and follow an actual support link at ENDING to its visible record. Existing consent/downgrade-note/atomic-update/act-reset/MEMORY/FULL checks still pass.
+
+Retained final screenshots: `assets/previews/investigation/decision-reading-{390,1440}.png`; report `decision-acts-report.json`. Directly inspected the preceding same-layout captures: mobile result legible, evidence links and disclosure stack naturally; desktop result readable, no added visual language or global CSS. Final change only numbers the two otherwise-identically-labelled external evidence links. These are functional screenshots, not final SUPER cinematic acceptance. Native AT and upstream reader CI remain unresolved as documented in docs/80.
+
+Kitchen still not connected: ARCHITECT mapping remains pending. Latest GM-04 update distinguishing spatial object markers from subtitle-list evidence has been read; no prototype routes or unsynchronized markers applied.

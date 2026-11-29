@@ -113,7 +113,7 @@ export function FilmQuestEngine({
   }
   const evidence = (ids?: string[]) => (
     <div className={styles.actions}>
-      {ids?.map((id) => {
+      {ids?.map((id, index) => {
         const card = [
           ...(act?.evidence ?? []),
           ...(act?.counterevidence ?? []),
@@ -128,7 +128,14 @@ export function FilmQuestEngine({
           >
             {card.timecode} · {card.label}
           </button>
-        ) : null;
+        ) : (
+          <Link
+            key={id}
+            href={`${data.contextNavigation.dossierHref.split("#")[0]}#evidence-${encodeURIComponent(id)}`}
+          >
+            Основание {index + 1} в реестре →
+          </Link>
+        );
       })}
     </div>
   );

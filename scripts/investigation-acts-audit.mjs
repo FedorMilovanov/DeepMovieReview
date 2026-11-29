@@ -68,8 +68,70 @@ try {
           .locator("input[type=radio]")
           .first()
           .check();
-      if (act === "decision-fog")
+      if (act === "decision-fog") {
+        const reading = page.locator("[data-decision-reading]");
         await page.locator('input[name="decision-option"]').first().check();
+        await reading.getByText(/этот вариант отмечен как доступный/).waitFor();
+        await page.locator('input[name="decision-option"]').nth(2).check();
+        await reading
+          .getByText(/этот вариант не отмечен как доступный/)
+          .waitFor();
+        assert.equal(await reading.getByRole("button").count(), 0);
+        const basis = reading.getByRole("link").first();
+        const href = await basis.getAttribute("href");
+        assert.match(href, /spoilers=full#evidence-truman-ev-/);
+        await page.reload({ waitUntil: "networkidle" });
+        await page
+          .locator("[data-decision-reading]")
+          .getByText(/этот вариант не отмечен как доступный/)
+          .waitFor();
+        assert.equal(
+          await page
+            .locator('input[name="decision-option"]')
+            .nth(2)
+            .isChecked(),
+          true,
+        );
+        if (width === 390) {
+          await page
+            .locator("[data-decision-reading]")
+            .getByRole("link")
+            .first()
+            .click();
+          await page.waitForURL(base + href);
+          await page
+            .locator(`[id="${href.split("#")[1]}"]`)
+            .waitFor({ state: "visible" });
+          await page.goBack({ waitUntil: "networkidle" });
+          await page
+            .locator("[data-decision-reading]")
+            .getByText(/этот вариант не отмечен как доступный/)
+            .waitFor();
+        }
+        await page
+          .getByText("Давление и блага, которые приходится взвешивать", {
+            exact: true,
+          })
+          .click();
+        await page
+          .getByRole("heading", { name: "Безопасность и близкие", exact: true })
+          .waitFor();
+        if (width === 390 || width === 1440) {
+          await page
+            .locator("[data-decision-reading]")
+            .scrollIntoViewIfNeeded();
+          await page.screenshot({
+            path: `${out}/decision-reading-${width}.png`,
+          });
+        }
+        await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+        assert.deepEqual(
+          await page.evaluate(async () =>
+            (await window.axe.run()).violations.map((v) => v.id),
+          ),
+          [],
+        );
+      }
       if (width === 390 || width === 1440) {
         await page.locator("#mechanic-title").scrollIntoViewIfNeeded();
         await page.screenshot({ path: `${out}/${act}-${width}.png` });
@@ -78,6 +140,46 @@ try {
     }
     assert.deepEqual(errors, []);
     await context.close();
+  }
+  for (const width of [320, 390, 430, 768, 1280, 1440, 1920]) {
+    const noJs = await browser.newContext({
+      viewport: { width, height: 900 },
+      javaScriptEnabled: false,
+    });
+    try {
+      const page = await noJs.newPage();
+      await page.goto(base + path + "?spoilers=ending&act=decision-fog", {
+        waitUntil: "load",
+      });
+      await page
+        .getByText("Доступность вариантов и их основания", { exact: true })
+        .click();
+      assert.equal(
+        await page
+          .getByText("Не отмечен как доступный в момент решения.", {
+            exact: true,
+          })
+          .isVisible(),
+        true,
+      );
+      const fallback = page
+        .getByRole("link", { name: /Основание \d+ в реестре →/, exact: true })
+        .first();
+      const href = await fallback.getAttribute("href");
+      assert.match(href, /spoilers=ending#evidence-/);
+      await fallback.click();
+      await page.waitForURL(base + href);
+      await page
+        .locator(`[id="${href.split("#")[1]}"]`)
+        .waitFor({ state: "visible" });
+      results.push({
+        width,
+        mode: "no-js",
+        decisionAvailabilityAndEvidence: "passed",
+      });
+    } finally {
+      await noJs.close();
+    }
   }
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -136,7 +238,10 @@ try {
   await page
     .getByText(/Сохранённые исследования более глубоких уровней скрыты/)
     .waitFor();
-  assert.equal(await page.getByRole("textbox").inputValue(), "SIRIUS KEEP NOTE");
+  assert.equal(
+    await page.getByRole("textbox").inputValue(),
+    "SIRIUS KEEP NOTE",
+  );
   assert.equal(
     await page.getByText("BONDS PRIVATE NOTE", { exact: true }).count(),
     0,

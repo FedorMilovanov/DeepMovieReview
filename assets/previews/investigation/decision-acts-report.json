@@ -1,0 +1,254 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "act": "craft-fear",
+    "axe": []
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "act": "bonds",
+    "axe": []
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "act": "decision-fog",
+    "axe": []
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "act": "battle",
+    "axe": []
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "act": "synthesis",
+    "axe": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "act": "craft-fear",
+    "axe": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "act": "bonds",
+    "axe": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "act": "decision-fog",
+    "axe": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "act": "battle",
+    "axe": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "act": "synthesis",
+    "axe": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "act": "craft-fear",
+    "axe": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "act": "bonds",
+    "axe": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "act": "decision-fog",
+    "axe": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "act": "battle",
+    "axe": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "act": "synthesis",
+    "axe": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "act": "craft-fear",
+    "axe": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "act": "bonds",
+    "axe": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "act": "decision-fog",
+    "axe": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "act": "battle",
+    "axe": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "act": "synthesis",
+    "axe": []
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "act": "craft-fear",
+    "axe": []
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "act": "bonds",
+    "axe": []
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "act": "decision-fog",
+    "axe": []
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "act": "battle",
+    "axe": []
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "act": "synthesis",
+    "axe": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "act": "craft-fear",
+    "axe": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "act": "bonds",
+    "axe": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "act": "decision-fog",
+    "axe": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "act": "battle",
+    "axe": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "act": "synthesis",
+    "axe": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "act": "craft-fear",
+    "axe": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "act": "bonds",
+    "axe": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "act": "decision-fog",
+    "axe": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "act": "battle",
+    "axe": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "act": "synthesis",
+    "axe": []
+  },
+  {
+    "width": 320,
+    "mode": "no-js",
+    "decisionAvailabilityAndEvidence": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "no-js",
+    "decisionAvailabilityAndEvidence": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "no-js",
+    "decisionAvailabilityAndEvidence": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "no-js",
+    "decisionAvailabilityAndEvidence": "passed"
+  },
+  {
+    "width": 1280,
+    "mode": "no-js",
+    "decisionAvailabilityAndEvidence": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "no-js",
+    "decisionAvailabilityAndEvidence": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "no-js",
+    "decisionAvailabilityAndEvidence": "passed"
+  },
+  {
+    "consent": "passed",
+    "downgradePreservesHiddenNotes": "passed",
+    "resetAct": "passed; other act retained",
+    "sameTickUpdates": "channel and lens both retained",
+    "legacyMemoryAccess": "passed"
+  }
+]

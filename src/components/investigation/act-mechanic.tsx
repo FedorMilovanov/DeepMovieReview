@@ -8,6 +8,10 @@ import type {
   ActProgressRecord,
 } from "@/lib/investigation-state";
 import { COMPARISON_DIMENSIONS, assertNever } from "@/lib/film-package";
+import {
+  decisionKnowledgeLabels,
+  decisionPressureLabels,
+} from "@/lib/presentation-labels";
 import styles from "./investigation.module.css";
 
 type Props = {
@@ -174,7 +178,10 @@ export function ActMechanic({
           ))}
         </section>
       );
-    case "decision-fog":
+    case "decision-fog": {
+      const selectedOption = m.decision?.options.find(
+        (option) => option.id === progress?.selectedDecisionOptionId,
+      );
       return (
         <section className={styles.section} aria-labelledby="mechanic-title">
           <h2 id="mechanic-title">Кто что знает в момент решения?</h2>
@@ -196,7 +203,15 @@ export function ActMechanic({
               {m.decision?.facts
                 .filter((f) => layer.factIds.includes(f.id))
                 .map((f) => (
-                  <p key={f.id}>{f.text}</p>
+                  <div key={f.id}>
+                    <p>
+                      <strong>
+                        {decisionKnowledgeLabels[f.knowledgeState]}.
+                      </strong>{" "}
+                      {f.text}
+                    </p>
+                    {evidence(f.support?.evidenceIds)}
+                  </div>
                 ))}
               <p className={styles.limit}>{layer.blindSpotNote}</p>
               {evidence(layer.evidenceIds)}
@@ -227,14 +242,73 @@ export function ActMechanic({
               </p>
             </fieldset>
           ) : null}
-          {m.decision?.pressures.map((p) => (
-            <p key={p.id}>{p.summary}</p>
-          ))}
+          <div aria-live="polite" aria-atomic="true" data-decision-reading>
+            {selectedOption ? (
+              <div className={styles.panel}>
+                <h3>Исследуемая возможность: {selectedOption.label}</h3>
+                <p>{selectedOption.description}</p>
+                <p className={styles.limit}>
+                  {selectedOption.availableAtDecisionTime
+                    ? "В каноническом разборе этот вариант отмечен как доступный в момент решения. Это не утверждение о том, что герой его выбрал."
+                    : "В каноническом разборе этот вариант не отмечен как доступный в момент решения. Рассматривайте его как предположение, а не установленную возможность героя."}
+                </p>
+                {evidence(selectedOption.support?.evidenceIds)}
+                {selectedOption.support?.counterevidenceIds?.length ? (
+                  <>
+                    <p>Контроснования</p>
+                    {evidence(selectedOption.support.counterevidenceIds)}
+                  </>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+          <details className={styles.panel}>
+            <summary>Доступность вариантов и их основания</summary>
+            {m.decision?.options.map((option) => (
+              <div key={option.id}>
+                <h3>{option.label}</h3>
+                <p>
+                  {option.availableAtDecisionTime
+                    ? "Отмечен как доступный в момент решения."
+                    : "Не отмечен как доступный в момент решения."}
+                </p>
+                {evidence(option.support?.evidenceIds)}
+              </div>
+            ))}
+          </details>
+          <details className={styles.panel}>
+            <summary>Давление и блага, которые приходится взвешивать</summary>
+            {m.decision?.pressures.map((p) => (
+              <div key={p.id}>
+                <p>
+                  <strong>{decisionPressureLabels[p.kind]}.</strong> {p.summary}
+                </p>
+                {evidence(p.support?.evidenceIds)}
+              </div>
+            ))}
+            {m.decision?.dutiesOrGoods.map((good) => (
+              <div key={good.id}>
+                <h3>{good.label}</h3>
+                <p>{good.summary}</p>
+                {evidence(good.support?.evidenceIds)}
+              </div>
+            ))}
+          </details>
           {m.decision?.editorialJudgment ? (
             <details>
               <summary>Редакционное суждение</summary>
               <p>{m.decision.editorialJudgment.claim}</p>
               <p>{m.decision.editorialJudgment.qualification}</p>
+              {evidence(m.decision.editorialJudgment.support?.evidenceIds)}
+              {m.decision.editorialJudgment.support?.counterevidenceIds
+                ?.length ? (
+                <>
+                  <p>Контроснования редакционного суждения</p>
+                  {evidence(
+                    m.decision.editorialJudgment.support.counterevidenceIds,
+                  )}
+                </>
+              ) : null}
             </details>
           ) : null}
           {m.autopsy ? (
@@ -249,6 +323,7 @@ export function ActMechanic({
           ) : null}
         </section>
       );
+    }
     case "battle-arena": {
       const comparison = m.comparison;
       const pair = progress?.comparedBattlePair ?? m.defaultPair;
