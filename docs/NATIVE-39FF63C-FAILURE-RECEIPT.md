@@ -41,7 +41,9 @@ Verified official iOS check141412661381 for291c8eeae99b01553db64b5be41d779a89b99
 
 Supplemental exact-scene cold Chromium probe on unchanged product:14contexts,7widths320/390/402/430/768/1440/1920,300+700ms real font delay,CPU4. All42post-font-wait summary samples visible/hittable; product guard opened appendix without harness scroll/focus/open. `browser-audit/scene-cold-291c8ee/{report.json,probe.mjs.txt}`. Chromium-only negative reproduction, **not native iOS acceptance**.
 
-## VoiceOver summary-scope navigation candidate — native verification pending
+## Historical VoiceOver summary-scope candidate f196650 — rejected and removed
+
+**Native run rejected this candidate. The conditional exit, its classifier and candidate-only unit test were removed, restoring the pre-candidate native scenario.** Historical method and local test counts follow for auditability; they are not evidence of a working repair.
 
 Coordination/review request7258969711 scopes changes to assistive-audit mobile scene navigation and speech classifier/tests, not product DOM. Verified39ff63c action after opening the real disclosure says:
 
@@ -54,3 +56,13 @@ Candidate: retain opening action's actual speech; on macOS **only if that same p
 Tests distinguish recorded current-scope phrase from generic help, another scope, DOM open state and text split across phrases; exit-pattern fixtures require summary exit, not merely expanded summary or table exit. These fixtures are classifier tests, **not actual exit speech evidence**. Hosted native run may reject the new exit assertion and must remain red if so. Original8minute limit retained, including this additional command. Independent review requested; no native PASS claimed.
 
 Local Node24 validation: full `npm test` **158 infrastructure +182 domain PASS**; script syntax and targeted ESLint/oxlint PASS. No product build claimed for this test-harness-only candidate. Exact new-SHA hosted native results remain required before considering this a repair or promoting PR153.
+
+### Native rejection receipt
+
+Run46284633735, macOS job141414357186, exact revisionf19665087e3ae548fe3734fe236af14d8a8e031c. Official reader verified check141416841081,407617 compressed bytes,SHA2569d61b25720e0e4b1a031aaeb33b51a0a9a4debe2742895c24b60718321ba6245. Failure at `mobile VoiceOver leave scene summary`, elapsed330687ms:
+
+> Stop interacting with the title of summary. You are currently on a selectable text, inside of a summary.
+
+It subsequently repeats “inside of a summary”. This is an actual native utterance, not a fixture. It does **not** satisfy Out of summary. The following link search was never executed in this candidate run; therefore this run cannot claim either success or failure of link search after that exit. The new fact is nested **title-of-summary** interaction. One exit did not establish the hypothesized scope change.
+
+Do not widen the expected regex to accept this phrase, call local mock controls native proof, or add arbitrary extra exits until something passes. Reverted the candidate's three executable/test files to291c8ee versions only, retaining bounded native geometry diagnostics and every original name/role/timeout assertion. Preserved rejected method and trace here; requested independent native-owner review7259133841. No product DOM, focus, timing, AX role or branch/PR ownership change. Next navigation repair must be based on native scope evidence, not an invented announcement.

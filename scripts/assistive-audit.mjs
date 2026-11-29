@@ -7,7 +7,7 @@ import { arch, platform, release } from "node:os";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "playwright-core";
 import { nvda, voiceOver, macOSActivate, MacOSApplications } from "@guidepup/guidepup";
-import { firstTableCellSpoken, firstTableHeaderSpoken, libraryDetectionRowSpeech, macKeyboardShortcut, nativeTableRoleSpeech, needsNamedTableRead, needsTableRowRead, needsVoiceOverSummaryExit, observeNativeSpeechDuring, sceneSupportDisclosureCollapsed, sceneSupportDisclosureRole, sceneSupportDisclosureSpeech, settleNativeSpeech, typeVoiceOverQuery, validateVoiceOverSkipLink, voiceOverChooserSpeech, voiceOverSummaryExitSpeech, warmVoiceOver } from "./lib/assistive-commands.mjs";
+import { firstTableCellSpoken, firstTableHeaderSpoken, libraryDetectionRowSpeech, macKeyboardShortcut, nativeTableRoleSpeech, needsNamedTableRead, needsTableRowRead, observeNativeSpeechDuring, sceneSupportDisclosureCollapsed, sceneSupportDisclosureRole, sceneSupportDisclosureSpeech, settleNativeSpeech, typeVoiceOverQuery, validateVoiceOverSkipLink, voiceOverChooserSpeech, warmVoiceOver } from "./lib/assistive-commands.mjs";
 import { safariDesktop } from "./lib/safari-desktop.mjs";
 import { workflowError } from "./lib/audit-report.mjs";
 
@@ -438,16 +438,9 @@ try {
   await action("mobile scene supports control", () => advanceUntil(sceneSupportDisclosureSpeech, 24,
     [sceneSupportDisclosureRole, sceneSupportDisclosureCollapsed]),
     [sceneSupportDisclosureSpeech, sceneSupportDisclosureRole, sceneSupportDisclosureCollapsed]);
-  const openedSupportSpeech = await action("mobile open scene supports", () => reader.press(mac ? "Control+Alt+Space" : "Enter", navigationOptions));
+  await action("mobile open scene supports", () => reader.press(mac ? "Control+Alt+Space" : "Enter", navigationOptions));
   const supportState = mac ? await safari.sceneSupport() : await execute("document.querySelector('#scene-truman-sc-day-10909 .filmSceneSupports').open");
   assert.equal(supportState, true, "The real screen reader must open the named scene disclosure");
-  if (mac && needsVoiceOverSummaryExit(openedSupportSpeech)) {
-    // One native scope exit, not another activation or a retry of the link
-    // command. Its actual speech must confirm the exit; the following original
-    // link-name/role assertion is still mandatory in a freshly cleared log.
-    await action("mobile VoiceOver leave scene summary", () => perform(reader.keyboardCommands.stopInteractingWithItem, navigationOptions),
-      voiceOverSummaryExitSpeech);
-  }
   // Navigate by the real link command: VoiceOver can otherwise read the
   // summary name one word at a time and falsely stop on its day number.
   await action("mobile evidence link in scene", () => perform(mac ? reader.keyboardCommands.findNextLink : reader.keyboardCommands.moveToNextLink, navigationOptions),

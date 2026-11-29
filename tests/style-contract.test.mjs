@@ -579,21 +579,6 @@ test("scene disclosure speech identifies the visible count, scene, role, and col
   assert.doesNotMatch("button, expanded, Опоры 6 — сцена «День 10 909»", sceneSupportDisclosureCollapsed);
 });
 
-test("VoiceOver summary exit is gated by the actual current scope, not generic help or DOM state", async () => {
-  const { needsVoiceOverSummaryExit, voiceOverSummaryExitSpeech } = await import("../scripts/lib/assistive-commands.mjs");
-  // Actual opening speech from verified 39ff63c native evidence, not a DOM-derived name.
-  assert.equal(needsVoiceOverSummaryExit(["Опоры. You are currently on a selectable text, inside of a summary."]), true);
-  for (const speech of [undefined, [], [null], ["Опоры · 6 expanded summary"],
-    ["You are currently on a selectable text, inside of a cell."],
-    ["To interact with items inside of a summary, press Control Option Shift Down."],
-    ["You are currently on a selectable text", "inside of a summary"], ["Link not found"],
-    ["Out of summary"], [{ open: true }]]) assert.equal(needsVoiceOverSummaryExit(speech), false);
-  // These are classifier fixtures only; the next native run must actually say it.
-  assert.match("Out of summary", voiceOverSummaryExitSpeech);
-  for (const speech of ["inside of a summary", "expanded summary", "out of table", "Опоры · 6"])
-    assert.doesNotMatch(speech, voiceOverSummaryExitSpeech);
-});
-
 test("VoiceOver chooser may name its selected skip link but not generic page help alone", async () => {
   const { voiceOverChooserSpeech, validateVoiceOverSkipLink } = await import("../scripts/lib/assistive-commands.mjs");
   assert.match("On item Перейти к содержимому. Page Menu, Translation Available", voiceOverChooserSpeech);
