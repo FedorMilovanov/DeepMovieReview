@@ -34,6 +34,8 @@ The v0 authoring contract already uses categorical interpretive confidence — `
 - Should public film craft use a familiar 10-point scale while analytical dimensions use categories?
 - What dimensions have acceptable inter-editor reliability?
 - How is confidence displayed?
+- Stated confidence and supported confidence have now diverged in measurement, not in theory: on the published film 42 of 44 stated grades are stronger than the records behind them. Rewrite the stored values, or print the derived one beside them? See `docs/77-EVIDENCE-BASIS-AND-CONFIDENCE.md`.
+- Should an approximate time anchor — a nominal grid second whose exact master PTS was never established — cost a step of derived confidence? Today it costs nothing, on seven records.
 - Is there any public letter-grade verdict or does prose do the job better?
 - Should `Discussion Value` be numeric, categorical or prose-only?
 
