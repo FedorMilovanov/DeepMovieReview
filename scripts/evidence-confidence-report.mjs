@@ -52,9 +52,19 @@ const { filmPackages } = await import("../.audit-build/src/data/film-registry.js
 const { auditEvidenceBasis, auditFilmEvidence, formatEvidenceAudit } = await import(
   "../.audit-build/src/lib/evidence-audit.js"
 );
-const { articleReadingPressure, articleSurfaceReach, mountsBehindClosedDisclosure, overstatementsAreHiddenFromReaders, silentModuleKindsFrom, statedConfidenceReach } = await import(
+const { articleCitingRegionIds, articleReadingPressure, articleRegionIds, articleSurfaceReach, diffRegionInventory, mountsBehindClosedDisclosure, overstatementsAreHiddenFromReaders, silentModuleKindsFrom, statedConfidenceReach } = await import(
   "../.audit-build/src/lib/stated-confidence-reach.js"
 );
+
+/** The inventory is the suite's, read here so the two never drift apart. */
+const readRegionInventory = (slug) => {
+  try {
+    const doc = JSON.parse(readFileSync("tests/fixtures/article-evidence-regions.json", "utf8"));
+    return doc.slug === slug ? doc.regions : [];
+  } catch {
+    return [];
+  }
+};
 
 const audits = filmPackages.map((filmPackage) => ({
   ...auditFilmEvidence(filmPackage),
@@ -146,6 +156,19 @@ if (asJson) {
           `  article surface: ${article.map((row) => `${row.level} ${row.unaccompanied}`).join(" · ")}`
             + ` claims published with no reading printed beside them (of ${article[4].supported} citing evidence)`,
         );
+      }
+      if (article[4].supported > 0) {
+        // Which regions, not how many. The count above moves for a deletion
+        // and for an improvement alike; the inventory tells them apart, and
+        // an integrator wants the names before deciding which it is.
+        const diff = diffRegionInventory(
+          readRegionInventory(pkg.film.slug),
+          articleCitingRegionIds(pkg),
+          articleRegionIds(pkg),
+        );
+        const added = diff.added.length === 0 ? "none added" : `added ${diff.added.join(", ")}`;
+        const missing = diff.missing.length === 0 ? "none missing" : `MISSING ${diff.missing.join(", ")}`;
+        console.log(`  against the recorded inventory: ${added}; ${missing}`);
       }
       if (article[4].supported > 0) {
         // The same question, priced. Printed so the contract is argued against

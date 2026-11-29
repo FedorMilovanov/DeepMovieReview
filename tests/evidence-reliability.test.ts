@@ -30,8 +30,12 @@ import {
   TeachingSignalsModuleView,
 } from "../src/components/film-modules/module-components";
 import {
+  anonymousCitingRegions,
+  articleCitingRegionIds,
   articleEvidenceRows,
+  articleRegionIds,
   articleReadingPressure,
+  diffRegionInventory,
   closedDisclosureAround,
   mountsBehindClosedDisclosure,
   silentModuleKindsFrom,
@@ -1246,13 +1250,76 @@ test("every cut line for the article caveat is counted, and the sets really nest
   // better, not an editorial decision to hide notes. A production floor would
   // turn an improvement into a red build.
   const fixture = [
-    { path: "article.sections[0].blocks[0]", moduleKind: "-", records: 1, derived: "LOW" as const, source: "direct" as const, approximate: true },
-    { path: "article.sections[0].blocks[1]", moduleKind: "-", records: 3, derived: "LOW" as const, source: "direct" as const, approximate: true },
-    { path: "article.sections[0].blocks[2]", moduleKind: "-", records: 1, derived: "MEDIUM" as const, source: "mediated" as const, approximate: false },
+    { path: "article.sections[0].blocks[0]", id: "fixture-0", moduleKind: "-", records: 1, derived: "LOW" as const, source: "direct" as const, approximate: true },
+    { path: "article.sections[0].blocks[1]", id: "fixture-1", moduleKind: "-", records: 3, derived: "LOW" as const, source: "direct" as const, approximate: true },
+    { path: "article.sections[0].blocks[2]", id: "fixture-2", moduleKind: "-", records: 1, derived: "MEDIUM" as const, source: "mediated" as const, approximate: false },
   ];
   const measured = articleReadingPressureOf("FULL", fixture);
   assert.equal(measured.citing, 3);
   assert.equal(measured.approximate, 2);
   assert.equal(measured.approximateSingleRecord, 1, "the narrowest bucket selects when such a region exists");
   assert.equal(measured.lowSingleRecord, 1);
+});
+
+test("a published sentence does not quietly stop showing the record behind it", () => {
+  const pkg = requireFilmPackageBySlug("the-truman-show");
+
+  // Why this is a list of names and not a number. The five ceilings that used
+  // to stand here fired twice, both on a trial merge, and both times because
+  // another branch had added citations to paragraphs that previously had
+  // none. ENG then compared the two editions by id rather than by position
+  // (7262709346) and found four regions added and none removed — the dozens
+  // of differences a path-level diff reported were the same regions moved.
+  //
+  // So the asymmetry below is the point. An unrecorded citing region is work
+  // and needs no edit here. A recorded one that has stopped citing is an
+  // editorial retreat, and somebody has to say so in the commit that removes
+  // it from the inventory.
+  const inventory = JSON.parse(readFileSync("tests/fixtures/article-evidence-regions.json", "utf8")) as {
+    slug: string;
+    regions: string[];
+  };
+  assert.equal(inventory.slug, pkg.film.slug, "the inventory describes the film this test reads");
+
+  const citing = articleCitingRegionIds(pkg);
+  const diff = diffRegionInventory(inventory.regions, citing, articleRegionIds(pkg));
+
+  assert.deepEqual(
+    diff.stripped,
+    [],
+    `still published, no longer citing the register: ${diff.stripped.join(", ")}`,
+  );
+  assert.deepEqual(
+    diff.deleted,
+    [],
+    `gone from the article; remove from the inventory and say why: ${diff.deleted.join(", ")}`,
+  );
+
+  // An anonymous region is one this gate cannot see. Today every citing
+  // region in the article carries an id, and that is what makes an inventory
+  // possible at all — so the day a citation is added to a nameless node, the
+  // right failure is this one and not a silent gap in coverage.
+  assert.deepEqual(
+    anonymousCitingRegions(pkg),
+    [],
+    "a region cites the register under no name, so no inventory can miss its removal",
+  );
+
+  // The inventory is not allowed to be padded either: a name nobody publishes
+  // cannot be defended, and a list half made of them would look like coverage.
+  const published = articleRegionIds(pkg);
+  assert.deepEqual(
+    inventory.regions.filter((id) => !published.has(id)),
+    [],
+    "the inventory records regions the article does not contain",
+  );
+
+  // The comparison must be able to report, or the three empties above mean
+  // nothing. Fixtures, not production: a region kept, one stripped of its
+  // citation while still published, one deleted outright, one added.
+  const fixture = diffRegionInventory(["kept", "stripped", "deleted"], ["kept", "fresh"], new Set(["kept", "stripped"]));
+  assert.deepEqual(fixture.stripped, ["stripped"]);
+  assert.deepEqual(fixture.deleted, ["deleted"]);
+  assert.deepEqual(fixture.added, ["fresh"], "a new citation is reported, not failed");
+  assert.deepEqual(fixture.missing, ["deleted", "stripped"]);
 });

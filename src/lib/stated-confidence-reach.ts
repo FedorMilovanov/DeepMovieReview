@@ -161,6 +161,95 @@ export function articleEvidenceRows(pkg: FilmPackage, level: SpoilerLevel): Ungr
   });
 }
 
+/**
+ * Which regions cite the register — by name, not by number.
+ *
+ * The counts above were guarded for several rounds by five absolute ceilings,
+ * and both times they fired it was on a merge where another branch had added
+ * citations to paragraphs that previously had none. ENG settled the question
+ * by comparing the two editions by `node.id` instead of by position
+ * (7262709346): four regions added, none removed, and the dozens of apparent
+ * changes a path-level diff reported were the same regions moved down the
+ * tree.
+ *
+ * So the quantity worth defending was never the size of the surface. It is
+ * the survival of each region in it: a paragraph that cited a record and
+ * stopped is an editorial retreat somebody should have to confirm, while a
+ * paragraph that starts citing one is the work going well. A count cannot
+ * tell those apart — it moves in the same direction for a deletion as for a
+ * rename, and in the opposite direction for an improvement.
+ */
+export function articleCitingRegionIds(pkg: FilmPackage): string[] {
+  return articleEvidenceRows(pkg, "FULL")
+    .map((row) => row.id)
+    .filter((id): id is string => id !== null)
+    .sort();
+}
+
+/** Citing regions the data leaves anonymous: invisible to any inventory. */
+export function anonymousCitingRegions(pkg: FilmPackage): string[] {
+  return articleEvidenceRows(pkg, "FULL")
+    .filter((row) => row.id === null)
+    .map((row) => row.path)
+    .sort();
+}
+
+/** Every id anywhere under `pkg.article`, so a loss can be told from a move. */
+export function articleRegionIds(pkg: FilmPackage): ReadonlySet<string> {
+  const ids = new Set<string>();
+  const seen = new Set<object>();
+  const walk = (node: unknown): void => {
+    if (!node || typeof node !== "object") return;
+    if (seen.has(node)) return;
+    seen.add(node);
+    if (Array.isArray(node)) {
+      for (const item of node) walk(item);
+      return;
+    }
+    const id = (node as { id?: unknown }).id;
+    if (typeof id === "string") ids.add(id);
+    for (const value of Object.values(node)) walk(value);
+  };
+  walk(pkg.article);
+  return ids;
+}
+
+export type RegionInventoryDiff = {
+  /** Recorded regions that no longer cite the register. */
+  missing: string[];
+  /** Of those, the ones whose region is gone from the article entirely. */
+  deleted: string[];
+  /** Of those, the ones still published — the citation alone was dropped. */
+  stripped: string[];
+  /** Citing regions the inventory does not record yet. */
+  added: string[];
+};
+
+/**
+ * The comparison, as a pure function over three sets.
+ *
+ * `deleted` and `stripped` are separated because the remedies differ and the
+ * failure message is the only place a reader of a red build learns which one
+ * happened: a deleted region means the prose went away and the inventory owes
+ * an edit, a stripped one means the prose still makes the claim and has
+ * quietly stopped showing its work.
+ */
+export function diffRegionInventory(
+  recorded: readonly string[],
+  citing: readonly string[],
+  published: ReadonlySet<string>,
+): RegionInventoryDiff {
+  const citingSet = new Set(citing);
+  const recordedSet = new Set(recorded);
+  const missing = recorded.filter((id) => !citingSet.has(id)).sort();
+  return {
+    missing,
+    deleted: missing.filter((id) => !published.has(id)),
+    stripped: missing.filter((id) => published.has(id)),
+    added: citing.filter((id) => !recordedSet.has(id)).sort(),
+  };
+}
+
 /** The buckets, over rows supplied by the caller: pure, so a fixture can exercise it. */
 export function articleReadingPressureOf(
   level: SpoilerLevel,

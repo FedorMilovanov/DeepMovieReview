@@ -62,6 +62,17 @@ export type EvidenceRegisterAudit = {
  */
 export type UngradedSupportRow = {
   path: string;
+  /**
+   * The editor's name for this region, when the data carries one.
+   *
+   * A path says where a statement sits today; an id says which statement it
+   * is. The difference decides whether a merge reads as damage or as work:
+   * comparing two editions of the article by path reported dozens of changes
+   * where ENG's comparison by id (7262709346) found four regions added and
+   * none removed — the rest were the same regions, moved. Null when the node
+   * is anonymous, which is why every consumer has to tolerate its absence.
+   */
+  id: string | null;
   moduleKind: string;
   records: number;
   /** What the same rule would say, if anybody asked it. */
@@ -83,7 +94,7 @@ export type FilmEvidenceAudit = {
 /** HIGH is the strongest, so the strongest rank is the smallest number. */
 const RANK: Record<Confidence, number> = { HIGH: 1, MEDIUM: 2, LOW: 3 };
 
-type ClaimNode = { confidence?: Confidence; support?: ClaimSupport; kind?: string };
+type ClaimNode = { confidence?: Confidence; support?: ClaimSupport; kind?: string; id?: unknown };
 
 /** `support`, and every `…Support` beside it. */
 const isSupportKey = (key: string): boolean => key === "support" || key.endsWith("Support");
@@ -212,10 +223,14 @@ export function auditFilmEvidence(pkg: FilmPackage): FilmEvidenceAudit {
     for (const citation of citations) {
       if (claim.confidence && citation === primary) continue;
       const reliability = claimReliability(citation.support, byId);
+      // The id follows the same suffix rule as the path: two citations on one
+      // node are two statements, and an identity they share would make one of
+      // them invisible to anything that keys on it.
+      const direct = citation.key === "support" || citation.key === "evidenceIds" || citation.key === "evidenceId";
+      const ownId = typeof claim.id === "string" ? claim.id : null;
       ungraded.push({
-        path: citation.key === "support" || citation.key === "evidenceIds" || citation.key === "evidenceId"
-          ? path
-          : `${path}.${citation.key}`,
+        path: direct ? path : `${path}.${citation.key}`,
+        id: ownId === null ? null : direct ? ownId : `${ownId}.${citation.key}`,
         moduleKind: kind,
         records: citation.support.evidenceIds.length,
         derived: reliability?.confidence ?? null,
