@@ -225,6 +225,31 @@ for (const width of [390, 320]) {
   await ctx.close();
 }
 
+// Browser assert: the scrolled header is a full-bleed bar. The owner saw the
+// page texture show through beside the bar because the opaque surface only
+// covered a narrowed, centred box. The surface must span the viewport on every
+// page (not just the observatory home, which has its own width override).
+for (const width of [1440, 390]) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce", isMobile: width < 700, hasTouch: width < 700 });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/films/the-truman-show", { waitUntil: "networkidle" });
+    await page.waitForSelector(".siteHeader", { timeout: 10000 });
+    await page.evaluate(() => window.scrollTo(0, 900));
+    await page.waitForFunction(() => document.querySelector(".siteHeader")?.hasAttribute("data-scrolled"), { timeout: 5000 });
+    const bar = await page.evaluate(() => {
+      const r = document.querySelector(".siteHeader").getBoundingClientRect();
+      return { gapL: Math.round(r.left), gapR: Math.round(innerWidth - r.right), w: Math.round(r.width) };
+    });
+    record(`scrolled header is full-bleed at ${width}px`,
+      bar.gapL <= 1 && bar.gapR <= 1,
+      `gapL=${bar.gapL} gapR=${bar.gapR} width=${bar.w}`);
+  } catch (e) {
+    record(`scrolled header is full-bleed at ${width}px`, false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
 // Browser assert: a hover video that fails must leave a readable mark. The
 // media load algorithm drops the queued `pause` event, so a handler that trusts
 // `onPause` keeps the playing state set: the video has no source and the vector

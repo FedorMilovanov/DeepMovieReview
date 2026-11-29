@@ -24,9 +24,14 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  /* Centre inside both safe edges even when the insets are asymmetric. */
-  width: min(calc(100% - 2 * max(var(--gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))), var(--container-max));
-  margin-inline: auto;
+  /* Full-bleed bar: the surface spans the whole viewport so the opaque scrolled
+     background never leaves a gap at the edges (the owner saw the page texture
+     show through beside the bar). The content stays centred within the container
+     via symmetric padding instead of a narrowed, centred box. */
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px), calc((100% - var(--container-max)) / 2));
   padding-block-start: env(safe-area-inset-top, 0px);
   display: flex;
   align-items: center;
