@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
+  claimReliability,
   deriveConfidence,
   evidenceReliability,
   type EvidenceInformationLevel,
@@ -222,4 +223,56 @@ test("the register states in the open that no check is signed", () => {
     createElement(FilmEvidenceMap, { ...props, evidence: [record("a"), record("b")] }),
   );
   assert.doesNotMatch(signed, /журнал не указывает, кто проверял/, "the sentence disappears the day the ledger signs");
+});
+
+test("a claim is only as strong as the weakest record it cites", () => {
+  // The stored confidence values are claim-level, so recomputing them is this
+  // function, not deriveConfidence applied 44 times.
+  const records = new Map<string, { basis?: EvidenceReviewBasis }>([
+    ["seen", { basis: basis({ outcome: "seen" }) }],
+    ["seen-unsigned", { basis: basis({ outcome: "seen", unrecorded: ["reviewer", "date"] }) }],
+    ["subtitle", { basis: basis({ material: "subtitle-track", outcome: "subtitle" }) }],
+    ["pending", { basis: basis({ outcome: "pending" }) }],
+    ["reported", { basis: basis({ material: "secondary", outcome: "seen" }) }],
+    ["no-basis", {}],
+  ]);
+  const claim = (evidenceIds: string[], counterevidenceIds?: string[]) =>
+    claimReliability({ evidenceIds, counterevidenceIds }, records);
+
+  // One record: the claim reads exactly as that record does.
+  assert.equal(claim(["seen"])?.confidence, "HIGH");
+  assert.equal(claim(["seen"])?.confidence, deriveConfidence(records.get("seen")!.basis));
+  assert.equal(claim(["seen-unsigned"])?.confidence, "MEDIUM");
+
+  // Several: the weakest decides, in both orders — not the best, not an average.
+  assert.equal(claim(["seen", "subtitle"])?.confidence, "MEDIUM");
+  assert.equal(claim(["subtitle", "seen"])?.confidence, "MEDIUM");
+  assert.equal(claim(["seen", "subtitle", "pending"])?.confidence, "LOW");
+  assert.equal(claim(["seen", "seen"])?.confidence, "HIGH");
+  assert.equal(claim(["seen", "subtitle"])?.information, 2);
+  assert.equal(claim(["seen", "subtitle"])?.records, 2);
+
+  // The source axis reports the furthest material, not the nearest one: a claim
+  // that leans on somebody else's account is reported, however many frames sit
+  // beside it.
+  assert.equal(claim(["seen"])?.source, "direct");
+  assert.equal(claim(["seen", "subtitle"])?.source, "mediated");
+  assert.equal(claim(["seen", "reported"])?.source, "reported");
+  assert.equal(claim(["seen", "reported"])?.confidence, "HIGH", "distance from the film is not a grade");
+
+  // Unknown is not weak. A claim citing a record nobody examined — or an id the
+  // register does not contain — has no derivable grade at all.
+  assert.equal(claim(["seen", "no-basis"]), null);
+  assert.equal(claim(["no-basis"]), null);
+  assert.equal(claim(["seen", "truman-ev-does-not-exist"]), null);
+  assert.notEqual(claim(["seen", "no-basis"]), "LOW");
+  assert.equal(claim([]), null, "a claim that cites nothing cannot be graded");
+  assert.equal(claimReliability(undefined, records), null);
+
+  // Counterevidence is counted and handed back, never folded into the grade:
+  // what a contradiction does to a claim is an editorial judgement.
+  assert.equal(claim(["seen"], ["subtitle", "pending"])?.counterevidence, 2);
+  assert.equal(claim(["seen"], ["subtitle", "pending"])?.confidence, "HIGH");
+  assert.equal(claim(["seen"])?.counterevidence, 0);
+  assert.equal(claim(["seen"], ["no-basis"])?.confidence, "HIGH", "an unexamined counter-record cannot silently grade a claim");
 });

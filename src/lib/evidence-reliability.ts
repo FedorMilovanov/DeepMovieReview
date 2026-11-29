@@ -1,4 +1,4 @@
-import type { Confidence, EvidenceReviewBasis } from "./film-package";
+import type { ClaimSupport, Confidence, EvidenceReviewBasis } from "./film-package";
 
 /**
  * Reliability of a review basis, read on two independent axes.
@@ -136,4 +136,68 @@ export function evidenceReliability(basis?: EvidenceReviewBasis): EvidenceReliab
 export function deriveConfidence(basis?: EvidenceReviewBasis): Confidence | null {
   const reliability = evidenceReliability(basis);
   return reliability ? CONFIDENCE_BY_INFORMATION[reliability.information] : null;
+}
+
+/** How far from the film a claim stands: its furthest cited material. */
+const SOURCE_DISTANCE: Record<EvidenceSourceClass, number> = { direct: 0, mediated: 1, reported: 2 };
+
+export type ClaimReliability = {
+  /** The weakest cited record decides. */
+  confidence: Confidence;
+  information: EvidenceInformationLevel;
+  /** The furthest cited material from the film, not an average. */
+  source: EvidenceSourceClass;
+  /** How many supporting records were read to get here. */
+  records: number;
+  /**
+   * Cited counter-records. Counted and handed back, never folded into the
+   * grade: what a contradiction does to a claim is an editorial judgement, and
+   * a function that quietly subtracted a step would be making it in the dark.
+   */
+  counterevidence: number;
+};
+
+/**
+ * The confidence a claim can draw from the records it cites.
+ *
+ * The stored `confidence` fields are claim-level: each sits next to a
+ * `support`, not inside an evidence record. So recomputing them is not
+ * `deriveConfidence` applied 44 times — it is this: read every cited record,
+ * and let the weakest one set the grade. A claim is not as strong as its best
+ * support; one unverified leg is enough to make the whole thing wobble.
+ *
+ * Returns `null`, never a grade, when:
+ *
+ * - the claim cites nothing — there is no evidence to read, and LOW would be a
+ *   statement about the evidence rather than about its absence;
+ * - a cited id is not in the register, or the record it names has no basis.
+ *   An unexamined record is unknown, not weak, and a scale that quietly reads
+ *   «we did not look» as «we looked and it was poor» is the same lie as the
+ *   one this module exists to remove.
+ *
+ * Pure: the caller supplies the records, so the function stays out of the
+ * registry and can be run over any package, fixture or hypothetical.
+ */
+export function claimReliability(
+  support: ClaimSupport | undefined,
+  recordsById: ReadonlyMap<string, { basis?: EvidenceReviewBasis }>,
+): ClaimReliability | null {
+  if (!support || support.evidenceIds.length === 0) return null;
+
+  let information: EvidenceInformationLevel = 1;
+  let source: EvidenceSourceClass = "direct";
+  for (const id of support.evidenceIds) {
+    const reliability = evidenceReliability(recordsById.get(id)?.basis);
+    if (!reliability) return null;
+    if (reliability.information > information) information = reliability.information;
+    if (SOURCE_DISTANCE[reliability.source] > SOURCE_DISTANCE[source]) source = reliability.source;
+  }
+
+  return {
+    confidence: CONFIDENCE_BY_INFORMATION[information],
+    information,
+    source,
+    records: support.evidenceIds.length,
+    counterevidence: support.counterevidenceIds?.length ?? 0,
+  };
 }
