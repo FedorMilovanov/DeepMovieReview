@@ -99,6 +99,24 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check(`${width}: no script errors`, flow.errors.length === 0, flow.errors.join(" | "));
 }
 
+// 0a. The session names the instrument, not the publication: the masthead sits
+// in the site header, and a rename must not have to find this file.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  const surfaces = [];
+  for (const path of ["/films/the-truman-show/session?spoilers=minor", "/films/the-truman-show/session/truman-session-02?spoilers=none"]) {
+    await page.goto(`${BASE}${path}`, { waitUntil: "networkidle" });
+    surfaces.push(await page.evaluate(() => {
+      const own = document.querySelector("#session-top, #session-gate");
+      return (own?.innerText ?? "").replace(/\s+/g, " ").trim().slice(0, 90);
+    }));
+  }
+  result.identity = surfaces;
+  await context.close();
+  check("identity: the session surface carries no publication name", surfaces.every((text) => text.length > 0 && !/DEEP WATERS|Глубокие воды|CAUSTICS/i.test(text)), surfaces.join(" || "));
+}
+
 // 0b. The shape a screen reader walks first: headings without a skip, every
 // landmark named, and a 200% text resize that does not push the page sideways.
 {

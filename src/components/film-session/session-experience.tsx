@@ -176,7 +176,10 @@ export function SessionExperience({
 
       <header className={styles.masthead}>
         <p className={styles.instrumentStrip}>
-          <span>DEEP WATERS · ОБСЕРВАТОРИЯ</span>
+          {/* The masthead sits right above this line in the site header; the
+              instrument strip names the instrument, not the publication, so a
+              rename never has to find this file. */}
+          <span>ОБСЕРВАТОРИЯ</span>
           <span>{session.number}</span>
           <span>{session.chapterLabel}</span>
           <span>{timecode(session.opening.timecodeSeconds)}</span>
