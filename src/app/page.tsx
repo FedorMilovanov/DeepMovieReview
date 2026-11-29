@@ -641,7 +641,7 @@ function FilmHero({ data }: { data: HomepageViewModel }) {
               </Link>
             ) : null}
             {data.paths.hasScenes ? <a className="heroSceneLink" href={`/films/${featuredFilm.slug}#film-scene-table-title`}>Сцены и опоры →</a> : null}
-            {data.sceneExample ? <Link className="heroSceneLink" href={`/films/${featuredFilm.slug}#film-inquiry`}>Исследовать сцену · шесть линз ↗</Link> : null}
+            {data.sceneExample ? <Link className="heroSceneLink" href="#lenses">Шесть прочтений одной сцены ↓</Link> : null}
           </div>
         </div>
         <div className="heroVisual">

@@ -22,13 +22,11 @@ const { readStylesheet } = createRequire(`${process.cwd()}/package.json`)(
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { projectFilmComparison, projectFilmModule, projectFilmModules } from "../src/lib/film-module-projection";
-import { projectFilmInvestigations } from "../src/lib/film-investigations";
-import type { DecisionModule } from "../src/lib/film-package";
+import { projectFilmComparison, projectFilmModule } from "../src/lib/film-module-projection";
 import { filmStillsServable, publishedFilmStillsEnabled } from "../src/data/site-config";
 import { trumanArticleStills } from "../src/data/films/the-truman-show-stills";
 import { getFilmHomeAsset } from "../src/data/film-home-assets";
-import { projectHomepage, projectSceneExample } from "../src/lib/homepage-projection";
+import { projectHomepage } from "../src/lib/homepage-projection";
 import { validateFilmPackage } from "../src/lib/film-package-integrity";
 import {
   prepareLockedFilmPromotion,
@@ -7498,67 +7496,4 @@ test("atomic FilmPackage promotion delegates verifiedAt validity to the canonica
     ),
   );
   assert.equal(source.ingest?.edition.state, "MASTER_IDENTIFIED");
-});
-
-test("investigation routes are derived from visible canonical modules at every spoiler level", () => {
-  const film = requireFilmPackageBySlug("the-truman-show");
-  for (const level of ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"] as const) {
-    const visible = projectFilmModules(film.modules, level);
-    const routes = projectFilmInvestigations(film.modules, level);
-    assert.ok(routes.length <= 3);
-    assert.equal(new Set(routes.map((route) => route.id)).size, routes.length);
-    for (const route of routes) {
-      assert.ok(visible.some((module) => module.id === route.targetId));
-      assert.equal(route.steps.length, 3);
-      assert.deepEqual(Object.keys(route).sort(), ["id", "question", "steps", "targetId", "targetLabel", "title"].sort());
-    }
-  }
-  assert.deepEqual(projectFilmInvestigations([], "FULL"), []);
-});
-
-test("investigation projection cannot serialize a protected heading or empty decision", () => {
-  const secret: DecisionModule = {
-    id: "secret-choice", kind: "decision", heading: "SECRET ENDING HEADING", spoilerLevel: "ENDING",
-    prompt: "SECRET PROMPT", options: [], facts: [], pressures: [], dutiesOrGoods: [],
-  };
-  assert.deepEqual(projectFilmInvestigations([secret], "NONE"), []);
-  assert.deepEqual(projectFilmInvestigations([{ ...secret, spoilerLevel: "NONE" }], "NONE"), []);
-  const publicModules = requireFilmPackageBySlug("the-truman-show").modules;
-  const before = JSON.stringify(publicModules);
-  projectFilmInvestigations(publicModules, "FULL");
-  assert.equal(JSON.stringify(publicModules), before, "read model must not mutate the registry");
-});
-
-test("dossier scene projection reuses the homepage's safe evidence and image policy", () => {
-  const film = requireFilmPackageBySlug("the-truman-show");
-  assert.deepEqual(projectSceneExample(film, true), projectHomepage(film, { stills: true }).sceneExample);
-  assert.equal(projectSceneExample(film, false)?.still, undefined);
-  const unsafe = structuredClone(film);
-  const scene = unsafe.scenes!.find((item) => item.id === "truman-sc-day-10909")!;
-  scene.lensReadings![0]!.support.evidenceIds = ["truman-ev-exit"];
-  assert.equal(projectSceneExample(unsafe, true), null, "never substitute a protected or cross-scene proof");
-});
-
-test("embedded development cannot weaken production security headers", () => {
-  function configFor(environment: "production" | "development", embedded: string) {
-    const result = spawnSync(process.execPath, ["--input-type=module", "-e", `
-      import { pathToFileURL } from 'node:url';
-      const { default: config } = await import(pathToFileURL(process.cwd() + '/next.config.ts'));
-      console.log(JSON.stringify({ headers: await config.headers(), origins: config.allowedDevOrigins }));
-    `], { encoding: "utf8", env: { ...process.env, NODE_ENV: environment, DMR_EMBEDDED_PREVIEW: embedded } });
-    assert.equal(result.status, 0, result.stderr);
-    return JSON.parse(result.stdout) as { headers: Array<{ headers: Array<{ key: string; value: string }> }>; origins?: string[] };
-  }
-  for (const config of [configFor("production", "true"), configFor("development", "false")]) {
-    const headers = config.headers[0]!.headers;
-    assert.equal(headers.find((header) => header.key === "X-Frame-Options")?.value, "DENY");
-    const csp = headers.find((header) => header.key === "Content-Security-Policy")!.value;
-    assert.match(csp, /frame-ancestors 'none'/);
-    assert.doesNotMatch(csp, /unsafe-eval|wss:/);
-    assert.equal(config.origins, undefined);
-  }
-  const development = configFor("development", "true");
-  assert.equal(development.headers[0]!.headers.some((header) => header.key === "X-Frame-Options"), false);
-  assert.ok(development.origins?.includes("*.e2b.app"));
-  assert.match(development.headers[0]!.headers.find((header) => header.key === "Content-Security-Policy")!.value, /frame-ancestors 'self' https:\/\/arena.ai/);
 });

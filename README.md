@@ -6,10 +6,6 @@
 
 The repository is now in **Film 001 vertical-slice production**. **The Truman Show (1998)** is marked `published` and uses a **`LOCKED` canonical edition**. Its evidence register distinguishes transcript, frame and pending checks; the recorded master identity does not imply that every scene has been independently rewatched with sound. Search indexing depends on the deployment policy and is disabled for previews. Structural fixture content remains separate and is not a published film judgment.
 
-## Experience audit and next delivery
-
-The [28 November product audit and implementation plan](docs/77-DEEP-EXPERIENCE-AUDIT-AND-PLAN.md) separates current code findings from proposed work: reader journeys, research QUESTS, deep editorial content, desktop/mobile composition and bounded delivery gates. Film pages now have a cinematic dossier entrance, early spoiler controls, a native six-lens scene investigation where canonical material exists, and guided reading routes with session-only notes. The scene entrance reuses the existing safe projection and evidence rather than inventing a parallel review. This is not yet a complete quest engine. Screenshots and the bounded browser report are in [assets/previews](assets/previews/); run `CHROME_BIN=/path/to/chrome BASE_URL=http://127.0.0.1:3000 npm run audit:dossier` to reproduce the dossier checks.
-
 ## Core thesis
 
 DeepMovieReview is intentionally **not** a sin counter, parental-content checklist, or Christian reskin of a conventional movie-rating platform.

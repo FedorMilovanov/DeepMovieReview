@@ -1,22 +1,16 @@
 import type { NextConfig } from "next";
 
-// Explicit local-only embedding mode for Arena's live preview. Production keeps
-// its anti-framing policy, even if the preview flag is accidentally present.
-const embeddedDevelopment = process.env.NODE_ENV === "development" && process.env.DMR_EMBEDDED_PREVIEW === "true";
-
 const contentSecurityPolicy = [
   "default-src 'self'",
   "base-uri 'self'",
   "form-action 'self'",
-  embeddedDevelopment
-    ? "frame-ancestors 'self' https://arena.ai https://*.arena.ai https://*.e2b.app"
-    : "frame-ancestors 'none'",
+  "frame-ancestors 'none'",
   "object-src 'none'",
-  embeddedDevelopment ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'" : "script-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  embeddedDevelopment ? "connect-src 'self' ws: wss:" : "connect-src 'self'",
+  "connect-src 'self'",
   "media-src 'self' blob:",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
@@ -31,7 +25,10 @@ const securityHeaders = [
     key: "X-Content-Type-Options",
     value: "nosniff",
   },
-  ...(!embeddedDevelopment ? [{ key: "X-Frame-Options", value: "DENY" }] : []),
+  {
+    key: "X-Frame-Options",
+    value: "DENY",
+  },
   {
     key: "Referrer-Policy",
     value: "strict-origin-when-cross-origin",
@@ -43,7 +40,6 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  ...(embeddedDevelopment ? { allowedDevOrigins: ["*.e2b.app", "127.0.0.1", "localhost"], devIndicators: false as const } : {}),
   poweredByHeader: false,
   reactStrictMode: true,
   async headers() {

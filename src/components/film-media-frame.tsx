@@ -44,8 +44,7 @@ export function FilmMediaFrame({ slug, variant }: FilmMediaFrameProps) {
     <LivingFrame
       art={art}
       alt={filmArt?.alt ?? ""}
-      priority
-      sizes="(max-width: 700px) 100vw, 50vw"
+      sizes="100vw"
       metaLeft="Иллюстрация"
       metaRight={filmArt ? "редакционная" : "платформенный арт"}
       className="filmMediaFrameHero"
