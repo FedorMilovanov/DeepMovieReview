@@ -91,7 +91,10 @@ export async function SessionScreen({
     stills,
   });
   const articleLink = resolveReadingLink(slug, chapterAnchor, spoilerLevel, sectionLevels);
-  const sibling = getFilmSessions(slug).find((candidate) => candidate.id !== definition.id);
+  const sessions = getFilmSessions(slug);
+  const ownIndex = sessions.findIndex((candidate) => candidate.id === definition.id);
+  const sibling = sessions.find((candidate) => candidate.id !== definition.id);
+  const siblingIndex = sibling ? sessions.findIndex((candidate) => candidate.id === sibling.id) : -1;
   const siblingOpen = sibling ? canRevealSpoiler(spoilerLevel, sibling.minSpoilerLevel) : false;
   const nextSession = sibling
     ? {
@@ -105,6 +108,10 @@ export async function SessionScreen({
         // A link that raises the reader's level has to say so, the same way the
         // gate does; otherwise the next session looks like a free move.
         raisesTo: siblingOpen ? undefined : spoilerLevelName(sibling.minSpoilerLevel),
+        // Two sessions, and only one of them comes first: a reader inside the
+        // second is not being sent forward, so the aside cannot call session 01
+        // "the next session" while its own copy says "come back".
+        ariaLabel: siblingIndex > ownIndex ? "Следующий сеанс" : "Предыдущий сеанс",
       }
     : undefined;
 

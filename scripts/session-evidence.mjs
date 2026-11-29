@@ -99,6 +99,26 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check(`${width}: no script errors`, flow.errors.length === 0, flow.errors.join(" | "));
 }
 
+// 0--2. Two sessions, one order: an aside that sends the reader backwards is
+// not called "the next session".
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  const asides = {};
+  for (const [name, path] of [["01", "/session"], ["02", "/session/truman-session-02"]]) {
+    await page.goto(`${BASE}/films/the-truman-show${path}?spoilers=major`, { waitUntil: "networkidle" });
+    asides[name] = await page.evaluate(() => {
+      const element = document.querySelector('aside[aria-label$="сеанс"]');
+      return element ? { label: element.getAttribute("aria-label"), href: element.querySelector("a")?.getAttribute("href") ?? "" } : null;
+    });
+  }
+  result.asides = asides;
+  await context.close();
+
+  check("asides: the first session offers the second one forward", asides["01"]?.label === "Следующий сеанс" && asides["01"].href.includes("truman-session-02"), JSON.stringify(asides["01"]));
+  check("asides: the second session calls the first one previous", asides["02"]?.label === "Предыдущий сеанс" && asides["02"].href.includes("truman-session-01"), JSON.stringify(asides["02"]));
+}
+
 // 0--1. The closed door opens: the gate names the chapter, the level and what
 // will be shown, and the unlock actually leads there.
 {

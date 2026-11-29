@@ -88,7 +88,7 @@ export function SessionExperience({
   skipHref: string;
   filmSlug: string;
   sectionLevels: Record<string, FilmSessionProjection["spoilerLevel"]>;
-  nextSession?: { href: string; label: string; raisesTo?: string };
+  nextSession?: { href: string; label: string; raisesTo?: string; ariaLabel?: string };
 }) {
   const [activeMarker, setActiveMarker] = useState<string | null>(session.plate.markers[0]?.id ?? null);
   const masthead = useRef<HTMLHeadingElement>(null);
@@ -282,7 +282,7 @@ export function SessionExperience({
             </button>
           </div>
         </div>
-        <aside className={styles.nextSession} aria-label="Следующий сеанс">
+        <aside className={styles.nextSession} aria-label={nextSession?.ariaLabel ?? "Следующий сеанс"}>
           <span>{nextSession ? nextSession.label : session.protocol.nextSession.label}</span>
           <p>{session.protocol.nextSession.text}</p>
           {nextSession ? <Link href={nextSession.href}>Перейти к сеансу →</Link> : null}
