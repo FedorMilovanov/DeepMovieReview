@@ -604,6 +604,19 @@
   color: var(--session-mute);
 }
 
+.readoutFields div,
+.protocolFields div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.15rem;
+}
+
+.readoutFields dt,
+.protocolFields dt,
+.questionCopy span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .readoutFields {
   margin: 0 0 0.8rem;
   display: grid;
