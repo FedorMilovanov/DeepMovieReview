@@ -52,6 +52,15 @@ import { formatTimecode } from "@/lib/timecode";
 
 export const INVESTIGATION_ACT_QUERY_KEY = "act";
 
+/** Canonical Russian labels for spoiler tiers so UI never surfaces raw enum names. */
+export const INVESTIGATION_SPOILER_LABELS_RU: Record<SpoilerLevel, string> = {
+  NONE: "Без спойлеров",
+  MINOR: "Ранние",
+  MAJOR: "Сюжетные",
+  ENDING: "Финал",
+  FULL: "Полный разбор",
+};
+
 export type InvestigationEpistemicKind = "OBSERVATION" | "REPORT" | "HYPOTHESIS";
 export type InvestigationChannelKind = "OBSERVATION" | "REPORT" | "INDEPENDENCE_TEST";
 
@@ -1374,3 +1383,128 @@ export function projectFilmInvestigation(
     }),
   };
 }
+
+/**
+ * Bidirectional article → investigation link, derived strictly from visible acts
+ * at the active spoiler level. Enables contextual jumps from article chapters
+ * into the matching interactive act without film-specific hardcoding.
+ */
+export type ProjectedInvestigationSectionAnchor = {
+  actId: string;
+  actSlug: string;
+  actCode: string;
+  actTitle: string;
+  actSpoilerLevel: SpoilerLevel;
+  relation: InvestigationArticleLink["relation"];
+  href: string;
+};
+
+/**
+ * Lightweight spoiler-safe summary of a film's investigation for the unified
+ * film reading route (`/films/[slug]`) and film cards. Replaces ad-hoc
+ * `filmSlug === "the-truman-show"` branching in `article-view.tsx`.
+ */
+export type ProjectedInvestigationEntry = {
+  filmSlug: string;
+  investigationId: string;
+  title: string;
+  lead: string;
+  spoilerLevel: SpoilerLevel;
+  totalActCount: number;
+  unlockedActCount: number;
+  lockedActCount: number;
+  entryHref: string;
+  firstVisibleAct?: {
+    id: string;
+    slug: string;
+    code: string;
+    title: string;
+    spoilerLevel: SpoilerLevel;
+    href: string;
+  };
+  nextLockedAct?: LockedInvestigationActTeaser;
+  /** Visible articleSectionId -> matching visible investigation act jumps. */
+  sectionAnchors: Record<string, ProjectedInvestigationSectionAnchor[]>;
+};
+
+export function projectFilmInvestigationEntry(
+  filmPackage: FilmPackage,
+  spoilerLevel: SpoilerLevel,
+): ProjectedInvestigationEntry | null {
+  const investigation = filmPackage.investigation;
+  if (!investigation) return null;
+
+  const filmSlug = filmPackage.film.slug;
+  const diveBase = `/films/${filmSlug}/dive`;
+  const visibleSectionIds = new Set(
+    filmPackage.article
+      ? projectArticleSections(filmPackage.article, spoilerLevel, { stills: false }).visibleSections.map(
+          (section) => section.id,
+        )
+      : [],
+  );
+
+  const visibleActs: InvestigationAct[] = [];
+  const lockedActs: LockedInvestigationActTeaser[] = [];
+
+  for (const act of investigation.acts) {
+    if (canRevealSpoiler(spoilerLevel, act.spoilerLevel)) {
+      visibleActs.push(act);
+    } else {
+      lockedActs.push({
+        id: act.id,
+        slug: act.slug,
+        order: act.order,
+        code: act.code,
+        requiredSpoilerLevel: act.spoilerLevel,
+        unlockHref: withInvestigationQuery(diveBase, act.spoilerLevel, act.slug),
+      });
+    }
+  }
+
+  const sectionAnchors: Record<string, ProjectedInvestigationSectionAnchor[]> = {};
+  for (const act of visibleActs) {
+    const seenSectionsForAct = new Set<string>();
+    for (const link of act.articleLinks ?? []) {
+      if (!visibleSectionIds.has(link.sectionId) || seenSectionsForAct.has(link.sectionId)) continue;
+      seenSectionsForAct.add(link.sectionId);
+      const list = sectionAnchors[link.sectionId] ?? [];
+      list.push({
+        actId: act.id,
+        actSlug: act.slug,
+        actCode: act.code,
+        actTitle: act.title,
+        actSpoilerLevel: act.spoilerLevel,
+        relation: link.relation,
+        href: withInvestigationQuery(diveBase, spoilerLevel, act.slug),
+      });
+      sectionAnchors[link.sectionId] = list;
+    }
+  }
+
+  const firstAct = visibleActs[0];
+  return {
+    filmSlug,
+    investigationId: investigation.id,
+    title: investigation.title,
+    lead: investigation.lead,
+    spoilerLevel,
+    totalActCount: investigation.acts.length,
+    unlockedActCount: visibleActs.length,
+    lockedActCount: lockedActs.length,
+    entryHref: withInvestigationQuery(diveBase, spoilerLevel, firstAct?.slug),
+    firstVisibleAct: firstAct
+      ? {
+          id: firstAct.id,
+          slug: firstAct.slug,
+          code: firstAct.code,
+          title: firstAct.title,
+          spoilerLevel: firstAct.spoilerLevel,
+          href: withInvestigationQuery(diveBase, spoilerLevel, firstAct.slug),
+        }
+      : undefined,
+    nextLockedAct: lockedActs[0],
+    sectionAnchors,
+  };
+}
+

@@ -368,6 +368,7 @@ export const theTrumanShowInvestigation: FilmInvestigation = {
         "truman-sc-travelers-beware",
         "truman-sc-lady-flowers-dented-beetle",
       ],
+      lensSceneId: "truman-sc-paranoia",
       evidenceIds: [
         "truman-ev-drowning",
         "truman-ev-ferry",
@@ -670,8 +671,11 @@ export const theTrumanShowInvestigation: FilmInvestigation = {
         "truman-sc-father-and-son-reunion",
         "truman-sc-trutalk",
       ],
+      lensSceneId: "truman-sc-mococoa",
       evidenceIds: [
         "truman-ev-mococoa",
+        "truman-ev-cocoa-subtitles",
+        "truman-ev-tools-subtitles",
         "truman-ev-knife",
         "truman-ev-knife-tools",
         "truman-ev-meryl-held",
@@ -876,6 +880,7 @@ export const theTrumanShowInvestigation: FilmInvestigation = {
         "Какими фактами располагает Труман на ступенях у двери EXIT, чем его знание отличается от позиции Кристофа и зрителя — и как фильм отделяет изображение власти от её одобрения?",
       spoilerLevel: "ENDING",
       sceneIds: ["truman-sc-setting-sail", "truman-sc-cue-the-storm", "truman-sc-final-act"],
+      lensSceneId: "truman-sc-final-act",
       evidenceIds: [
         "truman-ev-setting-sail",
         "truman-ev-storm",
