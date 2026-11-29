@@ -4,7 +4,8 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    # Exact integration candidate; do not borrow checks from the older PR HEAD.
+    branches: [main, arena/b698036e-deepmoviereview]
 
 permissions:
   contents: read
@@ -315,6 +316,38 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
+
+      - name: Investigation and canonical-reader production evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run start -- -p 3219 > /tmp/dmr-investigation-next.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=false
+          for _ in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3219/ > /dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          test "$ready" = true
+          node scripts/investigation-audit.mjs http://127.0.0.1:3219
+          node scripts/investigation-acts-audit.mjs http://127.0.0.1:3219
+          node scripts/canonical-reader-audit.mjs http://127.0.0.1:3219
+
+      - name: Retain investigation evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: investigation-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            browser-audit/investigation/
+            browser-audit/investigation-acts/
+            browser-audit/canonical-reader/
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Browser visual and accessibility audit
         id: browser_audit

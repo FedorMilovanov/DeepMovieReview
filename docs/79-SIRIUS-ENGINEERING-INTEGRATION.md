@@ -1,5 +1,7 @@
 # SIRIUS: engineering integration wave 1
 
+> Evidence storage update: `assets/previews/*` references below are historical capture locations, no longer tracked. New runs write to ignored `browser-audit/` and CI publishes `investigation-<exact SHA>` artifacts. See docs/81-TEAM-REVIEW-INTEGRATION.md.
+
 ## Integrated, not a replacement product
 
 Working branch: `arena/b698036e-deepmoviereview`. PR #153 `d14a00e` and ARCHITECT `aab4088` merged locally. Ownership and compatibility boundaries posted in PR #153 before shared-route edits. Homepage, Observatory art/video, emblem, article view and global styles remain unchanged. The previous prototype exists only in a reverted historical checkpoint.

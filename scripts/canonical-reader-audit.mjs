@@ -23,6 +23,69 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 });
 try {
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [430, 932],
+    [768, 1024],
+    [1280, 800],
+    [1440, 900],
+    [1920, 1080],
+  ]) {
+    const context = await browser.newContext({
+      viewport: { width, height },
+      reducedMotion: "reduce",
+    });
+    try {
+      const page = await context.newPage();
+      page.setDefaultTimeout(10000);
+      page.on("pageerror", (error) =>
+        errors.push({ mode: "hydrated-history", width, error: error.message }),
+      );
+      await page.goto(base, { waitUntil: "load" });
+      await page.waitForFunction(() => history.state?.__NA === true);
+      if (width === 390 || width === 1440)
+        await page.screenshot({ path: `${out}/home-${width}.png` });
+      const choose = page.getByRole("link", { name: /Выбрать фильм/ });
+      await choose.focus();
+      await page.keyboard.press("Enter");
+      await page.waitForURL(`${base}/#films`);
+      await page.waitForFunction(() => document.activeElement?.id === "films");
+      const card = page.locator('#films a[href="/films/the-truman-show"]');
+      await card.click();
+      await page.waitForURL(`${base}/films/the-truman-show`);
+      await page.locator(".articleShell").waitFor();
+      await page.goBack({ waitUntil: "load" });
+      await page.waitForURL(`${base}/#films`);
+      assert.equal(
+        await page.locator("#films").count(),
+        1,
+        "Back must restore journal DOM, not just its URL",
+      );
+      assert.ok((await page.locator("#films .filmRow").count()) > 0);
+      assert.equal(await page.locator(".articleShell").count(), 0);
+      if (width === 390 || width === 1440)
+        await page.screenshot({ path: `${out}/home-back-${width}.png` });
+      await page.goForward({ waitUntil: "load" });
+      await page.waitForURL(`${base}/films/the-truman-show`);
+      await page.locator(".articleShell").waitFor();
+      await page.goBack({ waitUntil: "load" });
+      await page.waitForURL(`${base}/#films`);
+      await page.locator("#films .filmRow").first().click();
+      await page.waitForURL(`${base}/films/the-truman-show`);
+      await page.locator(".articleShell").waitFor();
+      results.push({
+        mode: "hydrated-history",
+        width,
+        height,
+        keyboardFocus: "passed",
+        backForwardAndReentry: "passed",
+      });
+      checkpoint();
+    } finally {
+      await context.close();
+    }
+  }
   for (const mode of ["no-js", "scripts-blocked"]) {
     for (const [width, height] of [
       [320, 568],

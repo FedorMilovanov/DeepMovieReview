@@ -1,5 +1,7 @@
 # Unified reader: production triage after six-act integration
 
+> Evidence storage update: `assets/previews/*` references below are historical capture locations, no longer tracked. New runs write to ignored `browser-audit/` and CI publishes `investigation-<exact SHA>` artifacts. See docs/81-TEAM-REVIEW-INTEGRATION.md.
+
 Engineering follow-up to `f767ff7`; runtime, artwork and shared reader audit unchanged.
 
 ## Reproduction

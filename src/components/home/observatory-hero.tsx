@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useExperienceQuality } from "@/components/experience/experience-quality-provider";
 import { useHydrated } from "@/lib/use-hydrated";
 import type { ObservatoryArtwork } from "@/data/observatory-artwork";
@@ -46,6 +46,24 @@ export function ObservatoryHero({artwork}:{artwork:ObservatoryArtwork}) {
     media.addEventListener("change",playSelected);
     return ()=>{active=false;media.removeEventListener("change",playSelected);video.pause();};
   },[motion,visible,documentVisible,videoSources]);
+  // Navigation fix adapted from GM-02 bc5c4f7; retain the current artwork.
+  const journalFocusFrame=useRef<number|null>(null);
+  useEffect(()=>()=>{if(journalFocusFrame.current!==null)cancelAnimationFrame(journalFocusFrame.current);},[]);
+  function focusJournal(event: MouseEvent<HTMLAnchorElement>) {
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    if(journalFocusFrame.current!==null)cancelAnimationFrame(journalFocusFrame.current);
+    const deadline=performance.now()+5000;
+    const attempt=()=>{
+      journalFocusFrame.current=null;
+      if(window.location.hash==="#films"){
+        const target=document.getElementById("films");
+        target?.focus({preventScroll:true});
+        if(target&&document.activeElement===target)return;
+      }
+      if(performance.now()<deadline)journalFocusFrame.current=requestAnimationFrame(attempt);
+    };
+    journalFocusFrame.current=requestAnimationFrame(attempt);
+  }
   return <section ref={root} className="observatoryHero" data-art={artwork.original?"observatory":"fallback"} data-motion={motion?"on":"off"} data-visible={visible&&documentVisible} data-video-ready={videoReady&&canMove} data-video-seam={videoAtSeam} aria-labelledby="hero-title">
     <div className="observatoryScene" aria-hidden="true">
       <picture className="observatoryPicture">
@@ -76,11 +94,11 @@ export function ObservatoryHero({artwork}:{artwork:ObservatoryArtwork}) {
         <p className="observatoryPromise">Здесь кино становится исследованием.</p>
         <p className="observatoryIntro">Мы разбираем, как устроена сцена, почему мы верим герою и какой нравственный вопрос фильм оставляет зрителю.</p>
         <div className="observatoryActions">
-          <a className="buttonPrimary observatoryCta" href="#films">
+          <Link className="buttonPrimary observatoryCta" href="#films" onClick={focusJournal}>
             <span className="observatoryCtaIcon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" opacity=".32"/><circle cx="24" cy="24" r="15"/><path d="m24 9 8.7 5L37 22l-5 9-9 5-9-5-4-9 5-9z" opacity=".55"/><path d="m24 13 8 14-8 9-8-9z"/><path d="M24 13v23m-8-9h16" opacity=".55"/><path d="M24 2v3m22 19h-3M24 46v-3M2 24h3"/></svg></span>
             <span className="observatoryCtaCopy"><strong>Выбрать фильм</strong><small lang="en">EXPLORE THE JOURNAL</small></span>
             <svg className="observatoryCtaArrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5"/></svg>
-          </a>
+          </Link>
           <Link className="observatoryRead" href="/methodology"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v15M3 4c4 0 6 0 9 2 3-2 5-2 9-2v14c-4 0-6 0-9 2-3-2-5-2-9-2z"/></svg>О журнале</Link>
         </div>
       </div>

@@ -1,5 +1,7 @@
 # Observatory: engineering and visual intake
 
+> Evidence storage update: `assets/previews/*` references below are historical capture locations, no longer tracked. New runs write to ignored `browser-audit/` and CI publishes `investigation-<exact SHA>` artifacts. See docs/81-TEAM-REVIEW-INTEGRATION.md.
+
 ## Source and scope
 
 PR #153 HEAD was rechecked using `gh pr view`: `d14a00e5cb8d7c655b0b04f160b6f8ad368ef324`. Integrated unchanged into the current engineering branch alongside ARCHITECT contract `aab4088`. Old engineering prototype preserved in historical commit `96f039e` and reverted before integration; it is not the runtime UI.
