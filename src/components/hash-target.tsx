@@ -23,7 +23,26 @@ export function HashTarget({ offset = 78 }: { offset?: number }) {
       if (Math.abs(top - offset) <= 24) return;
       element.scrollIntoView({ block: "start", behavior: "auto" });
     };
-    const timers = [250, 700, 1400, 2400].map((delay) => window.setTimeout(settle, delay));
+    // A skip link promises the reader a place, not just a scroll position:
+    // after the jump the focus has to travel with them, or the next Tab starts
+    // again from the site header. Focus the target once, only on arrival.
+    let focused = false;
+    const focusTarget = () => {
+      if (focused) return;
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (!id) return;
+      const element = document.getElementById(id);
+      if (!element || element === document.activeElement) return;
+      if (!element.hasAttribute("tabindex")) element.setAttribute("tabindex", "-1");
+      element.focus({ preventScroll: true });
+      focused = true;
+    };
+    const timers = [250, 700, 1400, 2400].map((delay) =>
+      window.setTimeout(() => {
+        settle();
+        focusTarget();
+      }, delay),
+    );
     window.addEventListener("load", settle);
     window.addEventListener("pageshow", settle);
     return () => {
