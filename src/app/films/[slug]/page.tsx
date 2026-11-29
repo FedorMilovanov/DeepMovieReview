@@ -19,7 +19,7 @@ import { pluralRu } from "@/lib/plural-ru";
 import { formatTimecode } from "@/lib/timecode";
 import { articlePageMetadata, filmPageMetadata, shareImageFromAsset } from "@/lib/page-metadata";
 import { siteIndexingEnabled } from "@/lib/site-indexing";
-import { canRevealSpoiler, parseSpoilerLevel, withSpoilerQuery } from "@/lib/spoilers";
+import { canRevealSpoiler, parseSpoilerLevel, spoilerLevelName, withSpoilerQuery } from "@/lib/spoilers";
 
 type FilmPageProps = {
   params: Promise<{ slug: string }>;
@@ -87,12 +87,22 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
   const kitchenDefinition = getFilmSessionDefinition(film.slug, "truman-session-02");
   // The kitchen chapter carries the second instrument: the reader meets the
   // same question where the gesture is described, not in a catalogue.
+  // The door follows the reader, not the session: a FULL reader who walks into
+  // session 02 must not be walked back to the middle of the film by the link.
+  const kitchenOpen = kitchenDefinition
+    ? canRevealSpoiler(spoilerLevel, kitchenDefinition.minSpoilerLevel)
+    : false;
   const bondsInvite = kitchenDefinition ? {
-    href: withSpoilerQuery(`${pathname}/session/${kitchenDefinition.id}`, kitchenDefinition.minSpoilerLevel),
+    href: withSpoilerQuery(
+      `${pathname}/session/${kitchenDefinition.id}`,
+      kitchenOpen ? spoilerLevel : kitchenDefinition.minSpoilerLevel,
+    ),
     number: kitchenDefinition.number,
     title: kitchenDefinition.title,
     line: "Один жест. Три адресата. Версия, возражение и предел вывода.",
-    note: "Около десяти минут · материал середины фильма",
+    note: kitchenOpen
+      ? "Около десяти минут · материал середины фильма"
+      : `Откроется на уровне «${spoilerLevelName(kitchenDefinition.minSpoilerLevel)}» — это ваш выбор`,
     timecode: "00:54:25",
   } : undefined;
   const visibleModules = getVisibleFilmModules(modules, spoilerLevel);

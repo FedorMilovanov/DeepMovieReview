@@ -11,15 +11,7 @@ import {
 } from "@/data/film-registry";
 import { filmStillsServable, isPreviewContentEnabled } from "@/data/site-config";
 import { projectFilmSession } from "@/lib/film-session";
-import { canRevealSpoiler, parseSpoilerLevel, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
-
-const levelNames: Record<SpoilerLevel, string> = {
-  NONE: "без спойлеров",
-  MINOR: "ранние повороты",
-  MAJOR: "середина фильма",
-  ENDING: "финал",
-  FULL: "весь фильм",
-};
+import { canRevealSpoiler, parseSpoilerLevel, spoilerLevelName, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
 
 /**
  * A chapter a reader cannot open yet is not a destination. The link is raised to
@@ -84,8 +76,8 @@ export async function SessionScreen({
           chapterLabel: definition.chapterLabel,
           minSpoilerLevel: definition.minSpoilerLevel,
         }}
-        levelLabel={levelNames[spoilerLevel]}
-        requiredLabel={levelNames[definition.minSpoilerLevel]}
+        levelLabel={spoilerLevelName(spoilerLevel)}
+        requiredLabel={spoilerLevelName(definition.minSpoilerLevel)}
         chapterClosed={back.raised}
         unlockHref={unlockHref}
         backHref={withSpoilerQuery(`/films/${slug}`, spoilerLevel)}
@@ -109,10 +101,10 @@ export async function SessionScreen({
         ),
         label: siblingOpen
           ? `${sibling.number} · ${sibling.title}`
-          : `${sibling.number} · ${sibling.title} — откроется на уровне «${levelNames[sibling.minSpoilerLevel]}»`,
+          : `${sibling.number} · ${sibling.title} — откроется на уровне «${spoilerLevelName(sibling.minSpoilerLevel)}»`,
         // A link that raises the reader's level has to say so, the same way the
         // gate does; otherwise the next session looks like a free move.
-        raisesTo: siblingOpen ? undefined : levelNames[sibling.minSpoilerLevel],
+        raisesTo: siblingOpen ? undefined : spoilerLevelName(sibling.minSpoilerLevel),
       }
     : undefined;
 

@@ -99,6 +99,34 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check(`${width}: no script errors`, flow.errors.length === 0, flow.errors.join(" | "));
 }
 
+// 0-1. The doors in the article follow the reader: a FULL reader who walks into
+// session 02 is not walked back to the middle of the film by the link.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  const doors = {};
+  for (const level of ["minor", "major", "ending", "full"]) {
+    await page.goto(`${BASE}/films/the-truman-show?spoilers=${level}`, { waitUntil: "networkidle" });
+    doors[level] = await page.evaluate(() => {
+      const top = document.querySelector('#article-top a[href*="/session"]')?.getAttribute("href") ?? "";
+      const block = document.querySelector("#truman-article-bonds");
+      return {
+        top,
+        bonds: block ? (block.querySelector('a[href*="/session"]')?.getAttribute("href") ?? "") : "",
+        bondsNote: block ? (block.innerText.match(/Откроется на уровне[^\n]*/) ?? [""])[0] : "",
+      };
+    });
+  }
+  result.doors = doors;
+  await context.close();
+
+  check("doors: the first door never lowers the reader", ["minor", "major", "ending", "full"].every((level) => doors[level].top.includes(`spoilers=${level}`)), JSON.stringify(doors).slice(0, 160));
+  check("doors: at MAJOR the kitchen door opens at the reader's level", doors.major.bonds.includes("spoilers=major"), doors.major.bonds);
+  check("doors: at ENDING the kitchen door keeps ENDING", doors.ending.bonds.includes("spoilers=ending"), doors.ending.bonds);
+  check("doors: at FULL the kitchen door keeps FULL", doors.full.bonds.includes("spoilers=full"), doors.full.bonds);
+  check("doors: at MINOR the chapter is not shown, so there is no door", doors.minor.bonds === "", doors.minor.bonds);
+}
+
 // 0. Paper is the reader's copy: the protocol prints, the instrument does not.
 {
   const context = await browser.newContext({ viewport: { width: 794, height: 1123 } });
