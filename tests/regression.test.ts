@@ -7641,6 +7641,59 @@ test("every session question points at a real chapter and admits when it is clos
   }
 });
 
+test("the kitchen session is not a copy of the first one", () => {
+  const kitchen = getFilmSessions("the-truman-show").find((definition) => definition.id.includes("02"));
+  assert.ok(kitchen, "the second session is registered");
+  assert.equal(kitchen.minSpoilerLevel, "MAJOR", "the kitchen scene sits in the MAJOR chapter");
+  const filmPackage = requireFilmPackageBySlug("the-truman-show");
+  const stills = getFilmSessionStills("the-truman-show");
+  const session = projectFilmSession(kitchen, filmPackage, {
+    spoilerLevel: kitchen.minSpoilerLevel,
+    stillsServable: true,
+    stills,
+  });
+  const onImage = session.plate.markers.filter((marker) => marker.x !== undefined && marker.y !== undefined);
+  const textOnly = session.plate.markers.filter((marker) => marker.x === undefined);
+  assert.equal(onImage.length, 3, "three marks sit on the still");
+  assert.equal(textOnly.length, 2, "two records exist only as subtitles");
+  for (const marker of textOnly) {
+    assert.ok(marker.evidence.length > 0, `subtitle record ${marker.id} still cites its support`);
+    assert.equal(marker.y, undefined, `subtitle record ${marker.id} claims no coordinates`);
+  }
+  const chapterLevels = new Map((filmPackage.article?.sections ?? []).map((section) => [section.id, section.spoilerLevel]));
+  for (const question of session.threshold.questions) {
+    const level = chapterLevels.get(question.articleAnchor);
+    assert.ok(level, `kitchen question ${question.id} points at a real chapter`);
+  }
+});
+
+test("below its own level a session refuses to project instead of thinning out", () => {
+  const filmPackage = requireFilmPackageBySlug("the-truman-show");
+  const stills = getFilmSessionStills("the-truman-show");
+  const order = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"] as const;
+  for (const definition of getFilmSessions("the-truman-show")) {
+    const own = order.indexOf(definition.minSpoilerLevel);
+    assert.ok(own > 0, `session ${definition.id} declares a level the edition knows`);
+    for (const level of order) {
+      const project = () => projectFilmSession(definition, filmPackage, {
+        spoilerLevel: level,
+        stillsServable: true,
+        stills,
+      });
+      if (order.indexOf(level) < own) {
+        // Fail closed: the projection must not quietly drop the evidence a
+        // marker cites, because that would render a claim without support.
+        assert.throws(project, /cannot reveal|не может|spoiler/i,
+          `session ${definition.id} must refuse to render at ${level}`);
+      } else {
+        const session = project();
+        assert.equal(session.spoilerLevel, level, `session ${definition.id} keeps the reader's level`);
+        assert.ok(session.plate.markers.length > 0, `session ${definition.id} has marks at ${level}`);
+      }
+    }
+  }
+});
+
 test("a session fails closed instead of rendering an unsupported claim", () => {
   const base = getFilmSessionDefinition("the-truman-show");
   assert.ok(base);

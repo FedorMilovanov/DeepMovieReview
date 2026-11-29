@@ -97,6 +97,45 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check(`${width}: no script errors`, flow.errors.length === 0, flow.errors.join(" | "));
 }
 
+// 3a. Every level above a session's own must still render it, the reset must
+// clear the instrument, and the protocol must point at the next session.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const sweep = {};
+  for (const [name, base, levels] of [
+    ["session-01", "/films/the-truman-show/session", ["minor", "major", "ending", "full"]],
+    ["session-02", "/films/the-truman-show/session/truman-session-02", ["major", "ending", "full"]],
+  ]) {
+    for (const level of levels) {
+      await page.goto(`${BASE}${base}?spoilers=${level}`, { waitUntil: "networkidle" });
+      sweep[`${name}@${level}`] = {
+        plate: await page.locator("#plate").count(),
+        gate: await page.locator("#session-gate").count(),
+      };
+    }
+  }
+  await page.goto(`${BASE}/films/the-truman-show/session?spoilers=minor`, { waitUntil: "networkidle" });
+  await page.locator("#plate ol button").first().click();
+  const marked = (await page.locator('#plate p[aria-live]').innerText()).trim();
+  await page.locator('button:has-text("Начать сеанс заново")').first().click();
+  await page.waitForTimeout(500);
+  const cleared = (await page.locator('#plate p[aria-live]').innerText()).trim();
+  const nextSession = (await page.locator('aside a:has-text("Перейти к сеансу")').last().getAttribute("href")) ?? "";
+  result.levels = { sweep, marked, cleared, nextSession, errors };
+  await context.close();
+
+  for (const [key, value] of Object.entries(sweep)) {
+    check(`levels ${key}: the session renders, the gate does not`, value.plate === 1 && value.gate === 0, JSON.stringify(value));
+  }
+  check("levels: a mark can be set", marked.includes("1"), marked);
+  check("levels: the reset clears the instrument", cleared.includes("0"), cleared);
+  check("levels: the protocol names the next session", nextSession.includes("truman-session-02"), nextSession || "none");
+  check("levels: no script errors", errors.length === 0, errors.join(" | "));
+}
+
 // 3b. A 640px screen at deviceScaleFactor 2 is the wave's stand-in for a 200%
 // zoomed phone: the same layout, twice the pixels per CSS unit.
 {
