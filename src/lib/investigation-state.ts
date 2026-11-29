@@ -5,12 +5,13 @@ import { canRevealSpoiler, isSpoilerLevel, type SpoilerLevel } from "@/lib/spoil
 /* ------------------------------------------------------------------------- *
  * Local-only research session state
  *
- * Reader hypotheses, explored channels, inspected lenses/evidence and personal
- * notes stay strictly in browser-local storage and are never transmitted to
- * the server or serialized into URL query parameters.
+ * Reader hypotheses, explored channels, inspected lenses/evidence, mechanic
+ * interactions and personal notes stay strictly in browser-local storage and
+ * are never transmitted to the server or serialized into URL query parameters.
  *
  * Key properties:
- * - Versioned (`schemaVersion: 1`) with an explicit migration hook.
+ * - Versioned (`schemaVersion: 1`) with an explicit migration hook and
+ *   strictly additive Wave 2 fields (Wave 1 stored payloads load losslessly).
  * - Isolated per `filmSlug` (`dmr:investigation:v1:<slug>`).
  * - Fail-safe recovery on corrupt JSON, wrong slug or quota errors.
  * - Spoiler-safe projection: lowering `?spoilers=...` or navigating Back hides
@@ -49,6 +50,18 @@ export type ActProgressRecord = {
   inspectedLensKeys: LensKey[];
   classifiedCards: Record<string, InvestigationEpistemicKind>;
   inspectedEvidenceIds: string[];
+  /** Wave 2 (craft-telemetry): selected counterfactual state per factorId. */
+  exploredFactorStates?: Record<string, string>;
+  /** Wave 2 (relationship-observatory): inspected relationship or event IDs. */
+  inspectedRelationshipIds?: string[];
+  /** Wave 2 (decision-fog): revealed Knowledge Fog layer IDs. */
+  revealedFogLayerIds?: string[];
+  /** Wave 2 (decision-fog): reader's explored decision option ID (unscored). */
+  selectedDecisionOptionId?: string;
+  /** Wave 2 (battle-arena): active side pair compared in the arena. */
+  comparedBattlePair?: [string, string];
+  /** Wave 2 (moral-synthesis): inspected synthesis facets or guardrail IDs. */
+  inspectedFacetKeys?: string[];
   /** Local-only reader note (never sent to server). */
   personalNote?: string;
   completedAt?: string;
@@ -88,6 +101,12 @@ export type ActProgressPatch = {
   addInspectedLensKey?: LensKey;
   classifyCard?: { cardId: string; kind: InvestigationEpistemicKind };
   addInspectedEvidenceId?: string;
+  setFactorState?: { factorId: string; stateId: string };
+  addInspectedRelationshipId?: string;
+  addRevealedFogLayerId?: string;
+  selectedDecisionOptionId?: string;
+  comparedBattlePair?: [string, string];
+  addInspectedFacetKey?: string;
   personalNote?: string;
   markCompleted?: boolean;
 };
@@ -137,6 +156,29 @@ function sanitizeUniqueStrings(value: unknown, maxItems = 100): string[] {
     if (result.length >= maxItems) break;
   }
   return result;
+}
+
+function sanitizeStringRecord(value: unknown, maxEntries = 50): Record<string, string> | undefined {
+  if (!isPlainRecord(value)) return undefined;
+  const result: Record<string, string> = {};
+  let count = 0;
+  for (const [key, entry] of Object.entries(value)) {
+    const cleanKey = sanitizeOptionalString(key);
+    const cleanVal = sanitizeOptionalString(entry);
+    if (!cleanKey || !cleanVal) continue;
+    result[cleanKey] = cleanVal;
+    count += 1;
+    if (count >= maxEntries) break;
+  }
+  return count > 0 ? result : undefined;
+}
+
+function sanitizePair(value: unknown): [string, string] | undefined {
+  if (!Array.isArray(value) || value.length !== 2) return undefined;
+  const first = sanitizeOptionalString(value[0]);
+  const second = sanitizeOptionalString(value[1]);
+  if (!first || !second || first === second) return undefined;
+  return [first, second];
 }
 
 function sanitizeLensKeys(value: unknown): LensKey[] {
@@ -196,6 +238,20 @@ function sanitizeActRecord(
   if (initialHypothesisId) record.initialHypothesisId = initialHypothesisId;
   const revisedHypothesisId = sanitizeOptionalString(raw.revisedHypothesisId);
   if (revisedHypothesisId) record.revisedHypothesisId = revisedHypothesisId;
+
+  const exploredFactorStates = sanitizeStringRecord(raw.exploredFactorStates);
+  if (exploredFactorStates) record.exploredFactorStates = exploredFactorStates;
+  const inspectedRelationshipIds = sanitizeUniqueStrings(raw.inspectedRelationshipIds);
+  if (inspectedRelationshipIds.length > 0) record.inspectedRelationshipIds = inspectedRelationshipIds;
+  const revealedFogLayerIds = sanitizeUniqueStrings(raw.revealedFogLayerIds);
+  if (revealedFogLayerIds.length > 0) record.revealedFogLayerIds = revealedFogLayerIds;
+  const selectedDecisionOptionId = sanitizeOptionalString(raw.selectedDecisionOptionId);
+  if (selectedDecisionOptionId) record.selectedDecisionOptionId = selectedDecisionOptionId;
+  const comparedBattlePair = sanitizePair(raw.comparedBattlePair);
+  if (comparedBattlePair) record.comparedBattlePair = comparedBattlePair;
+  const inspectedFacetKeys = sanitizeUniqueStrings(raw.inspectedFacetKeys);
+  if (inspectedFacetKeys.length > 0) record.inspectedFacetKeys = inspectedFacetKeys;
+
   const personalNote = sanitizeNote(raw.personalNote);
   if (personalNote) record.personalNote = personalNote;
   const completedAt = sanitizeOptionalString(raw.completedAt, 64);
@@ -367,6 +423,54 @@ export function upsertActProgress(
     completedAt: patch.markCompleted ? (previous?.completedAt ?? now) : previous?.completedAt,
     updatedAt: now,
   };
+
+  if (patch.setFactorState) {
+    next.exploredFactorStates = {
+      ...(previous?.exploredFactorStates ?? {}),
+      [patch.setFactorState.factorId]: patch.setFactorState.stateId,
+    };
+  } else if (previous?.exploredFactorStates) {
+    next.exploredFactorStates = { ...previous.exploredFactorStates };
+  }
+
+  if (patch.addInspectedRelationshipId) {
+    next.inspectedRelationshipIds = appendUnique(
+      previous?.inspectedRelationshipIds ?? [],
+      patch.addInspectedRelationshipId,
+    );
+  } else if (previous?.inspectedRelationshipIds) {
+    next.inspectedRelationshipIds = [...previous.inspectedRelationshipIds];
+  }
+
+  if (patch.addRevealedFogLayerId) {
+    next.revealedFogLayerIds = appendUnique(
+      previous?.revealedFogLayerIds ?? [],
+      patch.addRevealedFogLayerId,
+    );
+  } else if (previous?.revealedFogLayerIds) {
+    next.revealedFogLayerIds = [...previous.revealedFogLayerIds];
+  }
+
+  const selectedDecisionOptionId = patch.selectedDecisionOptionId ?? previous?.selectedDecisionOptionId;
+  if (selectedDecisionOptionId) {
+    next.selectedDecisionOptionId = selectedDecisionOptionId;
+  }
+
+  const sanitizedPair = patch.comparedBattlePair
+    ? sanitizePair(patch.comparedBattlePair)
+    : previous?.comparedBattlePair;
+  if (sanitizedPair) {
+    next.comparedBattlePair = sanitizedPair;
+  }
+
+  if (patch.addInspectedFacetKey) {
+    next.inspectedFacetKeys = appendUnique(
+      previous?.inspectedFacetKeys ?? [],
+      patch.addInspectedFacetKey,
+    );
+  } else if (previous?.inspectedFacetKeys) {
+    next.inspectedFacetKeys = [...previous.inspectedFacetKeys];
+  }
 
   return {
     ...state,

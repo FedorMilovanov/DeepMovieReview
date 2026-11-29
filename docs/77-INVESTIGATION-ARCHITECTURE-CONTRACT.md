@@ -1,8 +1,8 @@
-# 77 — Investigation Architecture Contract (Wave 1: SIRIUS & Unified Engine Model)
+# 77 — Investigation Architecture Contract (Wave 1 & Wave 2: Full 6-Act Engine Model)
 
 **Owner role:** MOVIE ARCHITECT MAX (`arena/065423c6-deepmoviereview`)  
 **Peer alignment:** MOVIE SUPER MAX (`arena/d6989fbe-deepmoviereview`), MOVIE ENGINEERING MAX (`arena/b698036e-deepmoviereview`)  
-**Status:** Wave 1 data, projection, integrity and local-state contract implemented and verified (`175/175` domain tests pass).
+**Status:** Wave 1 (`01 / SIRIUS`) & Wave 2 (`02 / FORM & FEAR`, `03 / BONDS`, `04 / DECISION`, `05 / BATTLE`, `06 / SYNTHESIS`) data, projection, integrity and local-state contracts implemented and verified (`176/176` domain tests pass; 0-conflict dry-run merge with `PR #153 @ d14a00e`).
 
 ---
 
@@ -13,8 +13,8 @@ Values verified directly against `src/data/film-registry.ts` (post `assertValidF
 
 | Film package | Status / Edition | Scenes | Evidence | Modules | Characters / Relationships / Autopsies | Comparison (BATTLE) | Article | Production dossier (`/making`) | Investigation |
 |---|---|---|---|---|---|---|---|---|---|
-| `the-truman-show` | `published` / `LOCKED` | **21** (`VERIFIED`: `NONE:6`, `MINOR:6`, `MAJOR:7`, `ENDING:2`; `1` scene with 6 `lensReadings`: `truman-sc-day-10909`) | **53** (`NONE:7`, `MINOR:13`, `MAJOR:21`, `ENDING:11`, `FULL:1`; basis: `seen:30`, `subtitle:22`, `pending:1`) | **16** (14 kinds) | 6 chars (4 with illustrations), 3 relationships (**12/12** events with `dimensions`), 1 autopsy (**4/4** anchors with `point`) | `truman-comparison` (`ENDING`, 3 sides, 4 historical sources) | 10 sections, 128 blocks, 40 timeline items (**17** stills), **13** illustrations, 3 duels, 4 measurements + 1 table | 12 sections, **108** sources (`PRIMARY:17`, `SECONDARY:47`, `TERTIARY:44`), **117** claims (`CONFIRMED:96`, `DISPUTED:13`, `UNVERIFIED:8`) | `truman-investigation` — Act 1: `01 / SIRIUS` (`NONE`, 7 evidence, 6 lenses, 3 visuals, 3 production claims, 1 aggregate measurement) |
-| `the-fast-and-the-furious` | `draft` / `TARGET_ONLY` (`SECONDARY_SOURCES`) | **14** (`DRAFT`: `NONE:3`, `MINOR:5`, `MAJOR:4`, `ENDING:2`) | **32** (`NONE:10`, `MINOR:9`, `MAJOR:8`, `ENDING:5`) | **16** (14 kinds) | 5 chars, 3 relationships (**13/13** events with `dimensions`), 1 autopsy (**3/3** anchors with `point`) | none | none | none | extensible with zero film-specific hardcoding (proven in `tests/investigation-contract.test.ts`) |
+| `the-truman-show` | `published` / `LOCKED` | **21** (`VERIFIED`: `NONE:6`, `MINOR:6`, `MAJOR:7`, `ENDING:2`; `1` scene with 6 `lensReadings`: `truman-sc-day-10909`) | **53** (`NONE:7`, `MINOR:13`, `MAJOR:21`, `ENDING:11`, `FULL:1`; basis: `seen:30`, `subtitle:22`, `pending:1`) | **16** (14 kinds) | 6 chars (4 with illustrations), 3 relationships (**12/12** events with `dimensions`), 1 autopsy (**4/4** anchors with `point`) | `truman-comparison` (`ENDING`, 3 sides, 4 historical sources) | 10 sections, 128 blocks, 40 timeline items (**17** stills), **13** illustrations, 3 duels, 4 measurements + 1 table | 12 sections, **108** sources (`PRIMARY:17`, `SECONDARY:47`, `TERTIARY:44`), **117** claims (`CONFIRMED:96`, `DISPUTED:13`, `UNVERIFIED:8`) | `truman-investigation` — **6 acts** covering `NONE`, `MINOR`, `MAJOR`, `ENDING` (×2), `FULL` across all 6 analytical mechanics |
+| `the-fast-and-the-furious` | `draft` / `TARGET_ONLY` (`SECONDARY_SOURCES`) | **14** (`DRAFT`: `NONE:3`, `MINOR:5`, `MAJOR:4`, `ENDING:2`) | **32** (`NONE:10`, `MINOR:9`, `MAJOR:8`, `ENDING:5`) | **16** (14 kinds) | 5 chars, 3 relationships (**13/13** events with `dimensions`), 1 autopsy (**3/3** anchors with `point`) | none | none | none | extensible with zero film-specific hardcoding across Wave 1 & Wave 2 mechanics (`tests/investigation-contract.test.ts`) |
 | `pilot-film` | `fixture` | 0 | 6 | 14 (14 kinds) | 2 chars, 1 rel (4 events), 1 autopsy (2 anchors) | none | none | none | optional |
 | `second-fixture` | `fixture` | 0 | 0 | 3 | 0 | none | none | none | optional |
 
@@ -35,20 +35,20 @@ There is **no parallel engine** and **no second content database**:
 - **Product / Art & Orchestration UI (owned by SUPER MAX & ENGINEERING MAX):** `FilmQuestEngine` / `/films/[slug]/dive` consumes **only** `ProjectedFilmInvestigation` computed server-side by `projectFilmInvestigation(filmPackage, spoilerLevel, options)`.
 - **Zero duplication:** Every scene, lens reading (`scene.lensReadings`), evidence record + verification `basis`, analytical module, film still (Decision #43), original illustration, master measurement and production dossier claim is referenced by stable ID.
 
-### What already exists in code vs. what is new / planned
+### What already exists in code vs. what is wired in Wave 1 & Wave 2
 
-| Analytical capability | Existing canonical data / component | Wave 1 status (`SIRIUS`) | Wave 2+ roadmap |
+| Analytical capability | Existing canonical data / component | Wave 1 (`SIRIUS`) | Wave 2 (Full 6-Act Engine) |
 |---|---|---|---|
-| 1. Six analytical lenses of one scene | `FilmSceneRecord.lensReadings` (`truman-sc-day-10909` already has all 6 lenses!) | **Wired live** into `ProjectedInvestigationAct.lensReadings` via `lensSceneId` | Add `lensReadings` to selected Wave 2 scenes where verified |
-| 2. Fact / Report / Hypothesis & verification limits | `EvidenceRecord.basis` + `evidence-review.ts` | **Wired live** via `EvidenceTriangulationMechanic` + `ProjectedEvidenceCard.basis` | Reused across films (tested on Film 002) |
-| 3. Measured editing & film form | `the-truman-show-master-windows.ts` + `CraftModule` (`detail`, `pressureAssessments`) | Aggregate `totals:master` wired safely into Act 1 (`NONE`) | Wave 2 `craft-telemetry` mechanic on `MINOR`/`MAJOR` windows/holds/silences |
-| 4. Knowledge Fog (hero / director / viewer) | `DecisionModule.facts` (`4` `DecisionKnowledgeState` values) | Model already validated in `FilmPackage` | Wave 2 `knowledge-fog` mechanic over `DecisionModule` |
-| 5. Relationship Observatory (Before → After) | `RelationshipModule.events[].dimensions` (12/12 Truman, 13/13 Fast & Furious) + `/labs/relationship-observatory` | Model already validated in `FilmPackage` | Wave 2 `relationship-observatory` mechanic over `RelationshipModule` |
-| 6. Decision Chamber (freedom / pressure / options / cost) | `DecisionModule` (`options`, `pressures`, `dutiesOrGoods`, `editorialJudgment`) | Model already validated in `FilmPackage` | Combined with Knowledge Fog in Wave 2 |
-| 7. BATTLE (Truman × Havel × Christof) | `FilmComparison` + `FilmComparisonView` (`src/components/film-comparison.tsx`) | `comparisonId` already validated by `film-investigation-integrity.ts` | Wave 2/3 `battle-arena` mechanic over `FilmComparison` |
-| 8. Narrative Permission (Depiction ≠ Endorsement) | `PermissionModule` + `/labs/narrative-permission` | Model already validated in `FilmPackage` | Wave 2 `narrative-permission` mechanic over `PermissionModule` |
-| 9. Production dossier links (`/making`) | `ProductionDossier` (108 sources, 117 claims) | **Wired live** via `productionContext` (rejects `UNVERIFIED` & `TERTIARY`-only claims) | Expand per act with explicit `spoilerLevel` ceilings |
-| 10. Biblical & moral synthesis | `MoralAnalysisModule`, `BiblicalSynthesisModule`, `FinalSynthesisModule` | Models already validated in `FilmPackage` | Wave 3 `moral-synthesis` act preserving theological depth |
+| 1. Six analytical lenses of one scene | `FilmSceneRecord.lensReadings` (`truman-sc-day-10909` has all 6 lenses) | **Wired live** into Act 01 (`lensSceneId`) | Preserved intact; extensible to any scene with verified `lensReadings` |
+| 2. Fact / Report / Hypothesis & verification limits | `EvidenceRecord.basis` + `evidence-review.ts` | **Wired live** via `EvidenceTriangulationMechanic` | Reused across films (tested on Film 002) |
+| 3. Measured editing & film form | `the-truman-show-master-windows.ts` + `CraftModule` (`detail`, `pressureAssessments`) | Aggregate `totals:master` wired at `NONE` | **Wired live** in Act 02 (`02 / FORM & FEAR`, `MINOR`, `craft-telemetry`: 5 `MINOR` master measurements + `truman-craft-vignette`/`seaside` + 3 environment levers) |
+| 4. Knowledge Fog (hero / director / viewer) | `DecisionModule.facts` (`4` `DecisionKnowledgeState` values) | Validated in `FilmPackage` | **Wired live** in Act 04 (`04 / DECISION`, `ENDING`, `decision-fog`: 3 perspectives `HERO`/`SYSTEM`/`VIEWER` linked to `DecisionModule.facts`) |
+| 5. Relationship Observatory (Before → After) | `RelationshipModule.events[].dimensions` (12/12 Truman, 13/13 Fast & Furious) | Validated in `FilmPackage` | **Wired live** in Act 03 (`03 / BONDS`, `MAJOR`, `relationship-observatory`: marriage + friendship, spoiler-scoped characters, 2 article duels, `hold-01`) |
+| 6. Decision Chamber (freedom / pressure / options / cost) | `DecisionModule` + `AutopsyModule` | Validated in `FilmPackage` | **Wired live** in Act 04 (`decision-fog`: `truman-mod-decision`, `truman-mod-autopsy` 4 anchors, `truman-mod-creator`) |
+| 7. BATTLE (Truman × Havel × Christof) | `FilmComparison` + `FilmComparisonView` | `comparisonId` validated | **Wired live** in Act 05 (`05 / BATTLE`, `ENDING`, `battle-arena`: 3 sides, 7 dimensions, 4 historical sources, `limitation` + 3 `analogyBoundaries`) |
+| 8. Narrative Permission (Depiction ≠ Endorsement) | `PermissionModule` | Validated in `FilmPackage` | **Wired live** in Act 04 (`ENDING`, excluding `FULL` `truman-perm-voyeur`) & Act 06 (`FULL`, unlocking viewer mirror) |
+| 9. Production dossier links (`/making`) | `ProductionDossier` (108 sources, 117 claims) | **Wired live** in Act 01 (3 claims) | **Wired live** across all 6 acts (14 `CONFIRMED` primary/secondary claims with per-item `spoilerLevel`) |
+| 10. Biblical & moral synthesis | `MoralAnalysisModule`, `BiblicalSynthesisModule`, `FinalSynthesisModule` | Validated in `FilmPackage` | **Wired live** in Act 06 (`06 / SYNTHESIS`, `FULL`, `moral-synthesis`: 11 Scripture refs, 6 facets, 3 `theologicalGuardrails`, `truman-ev-guards`) |
 
 ---
 
@@ -107,3 +107,37 @@ Concrete defects observed in `PR #153` that adopting this contract resolves clea
 4. **Unconnected 6-lens & production assets:**
    - `truman-sc-day-10909.lensReadings` (6 lenses) and `trumanArticleStills.light` are completely unused in PR #153's DIVE even though both are already validated at `NONE`.
    - **Fix:** Both are now projected natively inside `truman-act-sirius`.
+
+---
+
+## 5. Wave 2 Addendum — All 6 Canonical Acts & Engineering Integration Guide
+
+### Full Truman Show Expedition Map (`theTrumanShowInvestigation`)
+
+| # | `slug` / `code` | `spoilerLevel` | `mechanic.kind` | Canonical sources projected server-side (zero duplication) |
+|---|---|---|---|---|
+| 1 | `sirius` / `01 / SIRIUS` | `NONE` | `evidence-triangulation` | `truman-sc-day-10909` (6 lenses), 7 `NONE` evidence, `still:light`, `illu-truman-caric-tag`, `totals:master`, 3 `/making` claims |
+| 2 | `craft-fear` / `02 / FORM & FEAR` | `MINOR` | `craft-telemetry` | `CraftModule` (`vignette` w/ `detail` + `seaside`), 5 `MINOR` master measurements (`window:library`, `window:panic`, `hold:hold-02`, `silence:silence-02/03`), 3 counterfactual environment levers, 4 stills, 3 `/making` claims |
+| 3 | `bonds` / `03 / BONDS` | `MAJOR` | `relationship-observatory` | `truman-mod-relationship` (3 `MAJOR` events w/ `dimensions`, `truman-rel-end` withheld!), `truman-mod-friendship` (3 events), spoiler-projected characters (Truman's `ENDING` interpretation withheld!), 2 article duels (`kitchen`, `promise`), `hold:hold-01`, 3 stills, 2 illustrations, 2 `/making` claims |
+| 4 | `decision-fog` / `04 / DECISION` | `ENDING` | `decision-fog` | `truman-mod-decision` (3 options, 4 facts, 4 pressures, 4 duties), 3 Knowledge Fog layers (`HERO`/`SYSTEM`/`VIEWER`), `truman-mod-autopsy` (4 anchors w/ `point`), `truman-mod-permission` (5 `<= ENDING` assessments; `FULL` `truman-perm-voyeur` withheld!), `truman-mod-creator`, Duel 03 (`freedom`), `window:wall`, `silence:silence-01`, 3 stills, 3 illustrations, 2 `/making` claims |
+| 5 | `battle` / `05 / BATTLE` | `ENDING` | `battle-arena` | `truman-comparison` (Truman × Václav Havel × Christof, 7 dimensions, 4 historical sources, explicit `limitation`), `defaultPair: ["truman", "havel"]`, 3 `analogyBoundaries`, 2 stills, 1 illustration, 1 `/making` claim |
+| 6 | `synthesis` / `06 / SYNTHESIS` | `FULL` | `moral-synthesis` | `truman-mod-moral`, `truman-mod-biblical` (11 Scripture refs), `truman-mod-final` (6 facets), `truman-mod-permission` (unlocks `truman-perm-voyeur`), `truman-ev-guards`, 3 `theologicalGuardrails`, 3 illustrations, 3 `/making` claims |
+
+### Backward Compatibility & Narrowing for ENGINEERING MAX
+
+- **Zero breaking changes for Wave 1 `SIRIUS`:** `EvidenceTriangulationMechanic` keeps its exact shape, and `InvestigationSessionState` stays at `schemaVersion: 1` (Wave 1 saved payloads parse with `recoveredFromError: false`).
+- **Discriminated union narrowing:** `ProjectedInvestigationAct.mechanic` is now `ProjectedInvestigationMechanic` (6 kinds). Use `switch (act.mechanic.kind)` or the exported type guards:
+  - `isEvidenceTriangulationMechanic(act.mechanic)`
+  - `isCraftTelemetryMechanic(act.mechanic)`
+  - `isRelationshipObservatoryMechanic(act.mechanic)`
+  - `isDecisionFogMechanic(act.mechanic)`
+  - `isBattleArenaMechanic(act.mechanic)`
+  - `isMoralSynthesisMechanic(act.mechanic)`
+- **Additive Wave 2 local state patches (`upsertActProgress`):**
+  - `setFactorState: { factorId, stateId }` (`craft-telemetry`)
+  - `addInspectedRelationshipId: string` (`relationship-observatory`)
+  - `addRevealedFogLayerId: string` & `selectedDecisionOptionId: string` (`decision-fog`)
+  - `comparedBattlePair: [string, string]` (`battle-arena`, degenerate equal pairs sanitized away)
+  - `addInspectedFacetKey: string` (`moral-synthesis`)
+- **Clean merge guarantee with PR #153 (`d14a00e`):** Verified via `git merge-tree --write-tree HEAD FETCH_HEAD` (0 conflicts) and 100% ID parity across all 197 referenced article/section/block/duel/still anchors.
+

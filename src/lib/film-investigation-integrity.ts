@@ -1,18 +1,23 @@
 import type {
   ArticleMeasurementMetadata,
   ArticleMeasurementRef,
+  CharactersModule,
   ClaimSupport,
   EvidenceRecord,
   FilmArticle,
   FilmComparison,
   FilmEditionLock,
+  FilmModule,
+  FilmModuleKind,
   FilmSceneRecord,
 } from "@/lib/film-package";
 import type {
   FilmInvestigation,
   InvestigationAct,
+  InvestigationArticleDuelRef,
   InvestigationEpistemicKind,
   InvestigationMeasurementLink,
+  InvestigationSynthesisReflection,
   InvestigationVisualRef,
 } from "@/lib/film-investigation";
 import type {
@@ -58,6 +63,8 @@ export type InvestigationIntegrityContext = {
   evidenceById: ReadonlyMap<string, EvidenceRecord>;
   sceneById: ReadonlyMap<string, FilmSceneRecord>;
   moduleLevels: ReadonlyMap<string, SpoilerLevel>;
+  /** Full module lookup enabling Wave 2 mechanic cross-checks (craft, relationships, decision, etc.). */
+  modulesById?: ReadonlyMap<string, FilmModule>;
   article?: FilmArticle;
   comparison?: FilmComparison;
   edition?: FilmEditionLock;
@@ -95,12 +102,17 @@ function checkProseDiscipline(
   path: string,
   context: InvestigationIntegrityContext,
   errors: string[],
+  allowedScriptureRefs?: readonly string[],
 ) {
   if (isBlank(text)) {
     errors.push(`${path}: text is required.`);
     return;
   }
-  const clock = text.match(CLOCK_READING);
+  let stripped = text;
+  for (const ref of allowedScriptureRefs ?? []) {
+    stripped = stripped.split(ref).join("");
+  }
+  const clock = stripped.match(CLOCK_READING);
   if (clock) {
     errors.push(
       `${path}: prose contains clock reading "${clock[0]}"; timestamps belong to linked evidence records, not hand-typed prose.`,
@@ -108,7 +120,7 @@ function checkProseDiscipline(
   }
   for (const value of context.measuredValues ?? []) {
     const pattern = new RegExp(`(?<![\\d.,])${escapeRegExp(value)}(?![\\d.,])`);
-    if (pattern.test(text)) {
+    if (pattern.test(stripped)) {
       errors.push(
         `${path}: prose embeds measured value "${value}"; cite a measurementRef instead of retyping master figures.`,
       );
@@ -171,6 +183,83 @@ function checkSupport(
   const overlap = support.evidenceIds.filter((id) => support.counterevidenceIds?.includes(id));
   for (const id of overlap) {
     errors.push(`${path}: evidence "${id}" cannot appear in both evidenceIds and counterevidenceIds.`);
+  }
+}
+
+function checkSynthesisReflection(
+  reflection: InvestigationSynthesisReflection,
+  path: string,
+  context: InvestigationIntegrityContext,
+  errors: string[],
+) {
+  checkProseDiscipline(reflection.heading, `${path}/heading`, context, errors);
+  checkProseDiscipline(reflection.coreQuestion, `${path}/coreQuestion`, context, errors);
+  if (reflection.epistemicTakeaways.length < 2) {
+    errors.push(`${path}: at least two epistemicTakeaways are required.`);
+  }
+  for (const [takeawayIndex, takeaway] of reflection.epistemicTakeaways.entries()) {
+    checkProseDiscipline(takeaway, `${path}/takeaway-${takeawayIndex + 1}`, context, errors);
+  }
+  checkProseDiscipline(reflection.openTension, `${path}/openTension`, context, errors);
+}
+
+function requireModuleOfKind<K extends FilmModuleKind>(
+  moduleId: string,
+  expectedKind: K,
+  path: string,
+  actLevel: SpoilerLevel,
+  context: InvestigationIntegrityContext,
+  errors: string[],
+): Extract<FilmModule, { kind: K }> | undefined {
+  const level = context.moduleLevels.get(moduleId);
+  if (!level) {
+    errors.push(`${path}: unknown module id "${moduleId}".`);
+    return undefined;
+  }
+  if (!canRevealSpoiler(actLevel, level)) {
+    errors.push(`${path}: module "${moduleId}" (${level}) exceeds act level "${actLevel}".`);
+  }
+  const filmModule = context.modulesById?.get(moduleId);
+  if (!filmModule) {
+    errors.push(`${path}: module validation for "${moduleId}" requires modulesById in integrity context.`);
+    return undefined;
+  }
+  if (filmModule.kind !== expectedKind) {
+    errors.push(`${path}: module "${moduleId}" must be kind "${expectedKind}"; found "${filmModule.kind}".`);
+    return undefined;
+  }
+  return filmModule as Extract<FilmModule, { kind: K }>;
+}
+
+function checkDuelRefs(
+  duelRefs: readonly InvestigationArticleDuelRef[] | undefined,
+  path: string,
+  actLevel: SpoilerLevel,
+  context: InvestigationIntegrityContext,
+  errors: string[],
+) {
+  if (!duelRefs?.length) return;
+  for (const duplicate of duplicates(duelRefs.map((ref) => `${ref.articleSectionId}:${ref.blockId}`))) {
+    errors.push(`${path}: duplicate duel reference "${duplicate}".`);
+  }
+  for (const ref of duelRefs) {
+    const refPath = `${path}/duel/${ref.blockId}`;
+    const section = context.article?.sections.find((candidate) => candidate.id === ref.articleSectionId);
+    if (!section) {
+      errors.push(`${refPath}: unknown article section "${ref.articleSectionId}".`);
+      continue;
+    }
+    if (!canRevealSpoiler(actLevel, section.spoilerLevel)) {
+      errors.push(
+        `${refPath}: article section "${section.id}" (${section.spoilerLevel}) exceeds act level "${actLevel}".`,
+      );
+    }
+    const block = section.blocks.find((candidate) => candidate.id === ref.blockId);
+    if (!block) {
+      errors.push(`${refPath}: unknown block "${ref.blockId}" in section "${section.id}".`);
+    } else if (block.kind !== "duel") {
+      errors.push(`${refPath}: block "${ref.blockId}" must have kind "duel"; found "${block.kind}".`);
+    }
   }
 }
 
@@ -539,9 +628,9 @@ function validateAct(
 
   // Mechanic validation
   const mechanic = act.mechanic;
+  const mPath = `${path}/mechanic`;
   switch (mechanic.kind) {
     case "evidence-triangulation": {
-      const mPath = `${path}/mechanic`;
       checkProseDiscipline(mechanic.prompt, `${mPath}/prompt`, context, errors);
       if (mechanic.sceneContextEvidenceIds.length > 0) {
         checkEvidenceIds(
@@ -633,30 +722,368 @@ function validateAct(
         }
       }
 
+      checkSynthesisReflection(mechanic.synthesisReflection, `${mPath}/synthesis`, context, errors);
+      break;
+    }
+
+    case "craft-telemetry": {
+      checkProseDiscipline(mechanic.prompt, `${mPath}/prompt`, context, errors);
       checkProseDiscipline(
-        mechanic.synthesisReflection.heading,
-        `${mPath}/synthesis/heading`,
+        mechanic.measurementComparisonPrompt,
+        `${mPath}/measurementComparisonPrompt`,
         context,
         errors,
       );
-      checkProseDiscipline(
-        mechanic.synthesisReflection.coreQuestion,
-        `${mPath}/synthesis/coreQuestion`,
+      const craftModule = requireModuleOfKind(
+        mechanic.craftModuleId,
+        "craft",
+        `${mPath}/craftModule`,
+        act.spoilerLevel,
         context,
         errors,
       );
-      if (mechanic.synthesisReflection.epistemicTakeaways.length < 2) {
-        errors.push(`${mPath}/synthesis: at least two epistemicTakeaways are required.`);
+      if (mechanic.craftObservationIds.length === 0) {
+        errors.push(`${mPath}: craft-telemetry requires at least one craftObservationId.`);
       }
-      for (const [takeawayIndex, takeaway] of mechanic.synthesisReflection.epistemicTakeaways.entries()) {
-        checkProseDiscipline(takeaway, `${mPath}/synthesis/takeaway-${takeawayIndex + 1}`, context, errors);
+      for (const duplicate of duplicates(mechanic.craftObservationIds)) {
+        errors.push(`${mPath}: duplicate craftObservationId "${duplicate}".`);
       }
+      if (craftModule) {
+        const obsById = new Map(craftModule.observations.map((obs) => [obs.id, obs]));
+        for (const obsId of mechanic.craftObservationIds) {
+          const obs = obsById.get(obsId);
+          if (!obs) {
+            errors.push(`${mPath}: unknown craft observation "${obsId}" in "${craftModule.id}".`);
+          } else if (!canRevealSpoiler(act.spoilerLevel, obs.spoilerLevel)) {
+            errors.push(
+              `${mPath}: craft observation "${obsId}" (${obs.spoilerLevel}) exceeds act level "${act.spoilerLevel}".`,
+            );
+          }
+        }
+      }
+      if (mechanic.environmentFactors.length < 2) {
+        errors.push(`${mPath}: craft-telemetry requires at least two environmentFactors.`);
+      }
+      for (const duplicate of duplicates(mechanic.environmentFactors.map((f) => f.id))) {
+        errors.push(`${mPath}: duplicate environmentFactor id "${duplicate}".`);
+      }
+      for (const factor of mechanic.environmentFactors) {
+        const fPath = `${mPath}/factor/${factor.id}`;
+        if (!ROUTE_SAFE_ID.test(factor.id)) errors.push(`${fPath}: id must be route-safe kebab-case.`);
+        checkProseDiscipline(factor.label, `${fPath}/label`, context, errors);
+        checkProseDiscipline(factor.question, `${fPath}/question`, context, errors);
+        checkEvidenceIds(
+          factor.evidenceIds,
+          `${fPath}/evidence`,
+          act.spoilerLevel,
+          context,
+          errors,
+          context.realFilm,
+        );
+        if (factor.states.length < 2) {
+          errors.push(`${fPath}: environment factor requires at least two states.`);
+        }
+        for (const duplicate of duplicates(factor.states.map((s) => s.id))) {
+          errors.push(`${fPath}: duplicate factor state id "${duplicate}".`);
+        }
+        for (const state of factor.states) {
+          const sPath = `${fPath}/state/${state.id}`;
+          if (!ROUTE_SAFE_ID.test(state.id)) errors.push(`${sPath}: id must be route-safe kebab-case.`);
+          checkProseDiscipline(state.label, `${sPath}/label`, context, errors);
+          checkProseDiscipline(state.effectNote, `${sPath}/effectNote`, context, errors);
+          checkProseDiscipline(state.boundaryNote, `${sPath}/boundaryNote`, context, errors);
+        }
+      }
+      checkSynthesisReflection(mechanic.synthesisReflection, `${mPath}/synthesis`, context, errors);
+      break;
+    }
+
+    case "relationship-observatory": {
+      checkProseDiscipline(mechanic.prompt, `${mPath}/prompt`, context, errors);
       checkProseDiscipline(
-        mechanic.synthesisReflection.openTension,
-        `${mPath}/synthesis/openTension`,
+        mechanic.perspectiveLensPrompt,
+        `${mPath}/perspectiveLensPrompt`,
         context,
         errors,
       );
+      if (mechanic.relationshipModuleIds.length === 0) {
+        errors.push(`${mPath}: relationship-observatory requires at least one relationshipModuleId.`);
+      }
+      for (const duplicate of duplicates(mechanic.relationshipModuleIds)) {
+        errors.push(`${mPath}: duplicate relationshipModuleId "${duplicate}".`);
+      }
+      for (const relId of mechanic.relationshipModuleIds) {
+        const relModule = requireModuleOfKind(
+          relId,
+          "relationship",
+          `${mPath}/relationship/${relId}`,
+          act.spoilerLevel,
+          context,
+          errors,
+        );
+        if (relModule) {
+          const visibleEvents = relModule.events.filter((event) =>
+            canRevealSpoiler(act.spoilerLevel, event.spoilerLevel),
+          );
+          if (visibleEvents.length === 0) {
+            errors.push(
+              `${mPath}/relationship/${relId}: no events visible at act level "${act.spoilerLevel}".`,
+            );
+          }
+        }
+      }
+      if (mechanic.characterIds.length === 0) {
+        errors.push(`${mPath}: relationship-observatory requires at least one characterId.`);
+      }
+      for (const duplicate of duplicates(mechanic.characterIds)) {
+        errors.push(`${mPath}: duplicate characterId "${duplicate}".`);
+      }
+      const characterMap = new Map<string, { profileLevel: SpoilerLevel }>();
+      for (const mod of context.modulesById?.values() ?? []) {
+        if (mod.kind !== "characters") continue;
+        const charMod = mod as CharactersModule;
+        for (const ch of charMod.characters) {
+          characterMap.set(ch.id, { profileLevel: ch.profileSpoilerLevel ?? charMod.spoilerLevel });
+        }
+      }
+      for (const chId of mechanic.characterIds) {
+        const meta = characterMap.get(chId);
+        if (!meta) {
+          errors.push(`${mPath}: unknown characterId "${chId}" in package CharactersModule.`);
+        } else if (!canRevealSpoiler(act.spoilerLevel, meta.profileLevel)) {
+          errors.push(
+            `${mPath}: character "${chId}" profileSpoilerLevel (${meta.profileLevel}) exceeds act level "${act.spoilerLevel}".`,
+          );
+        }
+      }
+      checkDuelRefs(mechanic.duelRefs, mPath, act.spoilerLevel, context, errors);
+      checkSynthesisReflection(mechanic.synthesisReflection, `${mPath}/synthesis`, context, errors);
+      break;
+    }
+
+    case "decision-fog": {
+      checkProseDiscipline(mechanic.prompt, `${mPath}/prompt`, context, errors);
+      const decisionModule = requireModuleOfKind(
+        mechanic.decisionModuleId,
+        "decision",
+        `${mPath}/decisionModule`,
+        act.spoilerLevel,
+        context,
+        errors,
+      );
+      if (mechanic.autopsyModuleId) {
+        requireModuleOfKind(
+          mechanic.autopsyModuleId,
+          "autopsy",
+          `${mPath}/autopsyModule`,
+          act.spoilerLevel,
+          context,
+          errors,
+        );
+      }
+      if (mechanic.permissionModuleId) {
+        requireModuleOfKind(
+          mechanic.permissionModuleId,
+          "permission",
+          `${mPath}/permissionModule`,
+          act.spoilerLevel,
+          context,
+          errors,
+        );
+      }
+      if (mechanic.creatorRelationshipModuleId) {
+        requireModuleOfKind(
+          mechanic.creatorRelationshipModuleId,
+          "relationship",
+          `${mPath}/creatorRelationshipModule`,
+          act.spoilerLevel,
+          context,
+          errors,
+        );
+      }
+      checkDuelRefs(mechanic.duelRefs, mPath, act.spoilerLevel, context, errors);
+
+      if (mechanic.knowledgeLayers.length < 2) {
+        errors.push(`${mPath}: decision-fog requires at least two knowledgeLayers.`);
+      }
+      for (const duplicate of duplicates(mechanic.knowledgeLayers.map((l) => l.id))) {
+        errors.push(`${mPath}: duplicate knowledgeLayer id "${duplicate}".`);
+      }
+      const decisionFactsById = new Map((decisionModule?.facts ?? []).map((fact) => [fact.id, fact]));
+      for (const layer of mechanic.knowledgeLayers) {
+        const lPath = `${mPath}/knowledgeLayer/${layer.id}`;
+        if (!ROUTE_SAFE_ID.test(layer.id)) errors.push(`${lPath}: id must be route-safe kebab-case.`);
+        checkProseDiscipline(layer.label, `${lPath}/label`, context, errors);
+        checkProseDiscipline(layer.summary, `${lPath}/summary`, context, errors);
+        checkProseDiscipline(layer.blindSpotNote, `${lPath}/blindSpotNote`, context, errors);
+        checkEvidenceIds(
+          layer.evidenceIds,
+          `${lPath}/evidence`,
+          act.spoilerLevel,
+          context,
+          errors,
+          context.realFilm,
+        );
+        if (layer.factIds.length === 0) {
+          errors.push(`${lPath}: knowledgeLayer requires at least one DecisionModule factId.`);
+        }
+        for (const duplicate of duplicates(layer.factIds)) {
+          errors.push(`${lPath}: duplicate factId "${duplicate}".`);
+        }
+        if (decisionModule) {
+          for (const factId of layer.factIds) {
+            const fact = decisionFactsById.get(factId);
+            if (!fact) {
+              errors.push(`${lPath}: unknown DecisionModule factId "${factId}".`);
+            } else if (!canRevealSpoiler(act.spoilerLevel, fact.spoilerLevel)) {
+              errors.push(
+                `${lPath}: DecisionModule fact "${factId}" (${fact.spoilerLevel}) exceeds act level "${act.spoilerLevel}".`,
+              );
+            }
+          }
+        }
+      }
+      checkSynthesisReflection(mechanic.synthesisReflection, `${mPath}/synthesis`, context, errors);
+      break;
+    }
+
+    case "battle-arena": {
+      checkProseDiscipline(mechanic.prompt, `${mPath}/prompt`, context, errors);
+      if (act.comparisonId && act.comparisonId !== mechanic.comparisonId) {
+        errors.push(
+          `${mPath}: mechanic comparisonId "${mechanic.comparisonId}" must match act.comparisonId "${act.comparisonId}".`,
+        );
+      }
+      if (!context.comparison || context.comparison.id !== mechanic.comparisonId) {
+        errors.push(`${mPath}: unknown comparison id "${mechanic.comparisonId}".`);
+      } else {
+        if (!canRevealSpoiler(act.spoilerLevel, context.comparison.spoilerLevel)) {
+          errors.push(
+            `${mPath}: comparison "${mechanic.comparisonId}" (${context.comparison.spoilerLevel}) exceeds act level "${act.spoilerLevel}".`,
+          );
+        }
+        if (isBlank(context.comparison.limitation)) {
+          errors.push(`${mPath}: comparison "${mechanic.comparisonId}" must state an explicit analogy limitation.`);
+        }
+        const sideIds = new Set(context.comparison.sides.map((side) => side.id));
+        const [firstSide, secondSide] = mechanic.defaultPair;
+        if (firstSide === secondSide) {
+          errors.push(`${mPath}: defaultPair must select two distinct sides.`);
+        }
+        if (!sideIds.has(firstSide)) {
+          errors.push(`${mPath}: unknown defaultPair side "${firstSide}".`);
+        }
+        if (!sideIds.has(secondSide)) {
+          errors.push(`${mPath}: unknown defaultPair side "${secondSide}".`);
+        }
+        const sourceIds = new Set(context.comparison.sources.map((source) => source.id));
+        if (mechanic.analogyBoundaries.length < 2) {
+          errors.push(`${mPath}: battle-arena requires at least two explicit analogyBoundaries.`);
+        }
+        for (const duplicate of duplicates(mechanic.analogyBoundaries.map((b) => b.id))) {
+          errors.push(`${mPath}: duplicate analogyBoundary id "${duplicate}".`);
+        }
+        for (const boundary of mechanic.analogyBoundaries) {
+          const bPath = `${mPath}/analogyBoundary/${boundary.id}`;
+          if (!ROUTE_SAFE_ID.test(boundary.id)) errors.push(`${bPath}: id must be route-safe kebab-case.`);
+          checkProseDiscipline(boundary.title, `${bPath}/title`, context, errors);
+          checkProseDiscipline(boundary.whatHolds, `${bPath}/whatHolds`, context, errors);
+          checkProseDiscipline(boundary.whereAnalogyBreaks, `${bPath}/whereAnalogyBreaks`, context, errors);
+          if (boundary.evidenceIds?.length) {
+            checkEvidenceIds(
+              boundary.evidenceIds,
+              `${bPath}/evidence`,
+              act.spoilerLevel,
+              context,
+              errors,
+              false,
+            );
+          }
+          for (const sourceId of boundary.sourceIds ?? []) {
+            if (!sourceIds.has(sourceId)) {
+              errors.push(`${bPath}: unknown comparison sourceId "${sourceId}".`);
+            }
+          }
+        }
+      }
+      checkSynthesisReflection(mechanic.synthesisReflection, `${mPath}/synthesis`, context, errors);
+      break;
+    }
+
+    case "moral-synthesis": {
+      checkProseDiscipline(mechanic.prompt, `${mPath}/prompt`, context, errors);
+      requireModuleOfKind(
+        mechanic.moralModuleId,
+        "moral-analysis",
+        `${mPath}/moralModule`,
+        act.spoilerLevel,
+        context,
+        errors,
+      );
+      const biblicalModule = requireModuleOfKind(
+        mechanic.biblicalModuleId,
+        "biblical-synthesis",
+        `${mPath}/biblicalModule`,
+        act.spoilerLevel,
+        context,
+        errors,
+      );
+      requireModuleOfKind(
+        mechanic.finalSynthesisModuleId,
+        "final-synthesis",
+        `${mPath}/finalSynthesisModule`,
+        act.spoilerLevel,
+        context,
+        errors,
+      );
+      if (mechanic.permissionModuleId) {
+        requireModuleOfKind(
+          mechanic.permissionModuleId,
+          "permission",
+          `${mPath}/permissionModule`,
+          act.spoilerLevel,
+          context,
+          errors,
+        );
+      }
+      if (mechanic.theologicalGuardrails.length < 2) {
+        errors.push(`${mPath}: moral-synthesis requires at least two theologicalGuardrails.`);
+      }
+      for (const duplicate of duplicates(mechanic.theologicalGuardrails.map((g) => g.id))) {
+        errors.push(`${mPath}: duplicate theologicalGuardrail id "${duplicate}".`);
+      }
+      const allowedScriptures = new Set(biblicalModule?.scriptureRefs ?? []);
+      for (const guardrail of mechanic.theologicalGuardrails) {
+        const gPath = `${mPath}/guardrail/${guardrail.id}`;
+        if (!ROUTE_SAFE_ID.test(guardrail.id)) errors.push(`${gPath}: id must be route-safe kebab-case.`);
+        checkProseDiscipline(
+          guardrail.temptation,
+          `${gPath}/temptation`,
+          context,
+          errors,
+          guardrail.scriptureRefs,
+        );
+        checkProseDiscipline(
+          guardrail.correction,
+          `${gPath}/correction`,
+          context,
+          errors,
+          guardrail.scriptureRefs,
+        );
+        if (guardrail.scriptureRefs.length === 0) {
+          errors.push(`${gPath}: theologicalGuardrail requires at least one canonical scriptureRef.`);
+        }
+        if (biblicalModule) {
+          for (const ref of guardrail.scriptureRefs) {
+            if (!allowedScriptures.has(ref)) {
+              errors.push(
+                `${gPath}: scriptureRef "${ref}" is not listed in "${biblicalModule.id}.scriptureRefs".`,
+              );
+            }
+          }
+        }
+      }
+      checkSynthesisReflection(mechanic.synthesisReflection, `${mPath}/synthesis`, context, errors);
       break;
     }
   }
