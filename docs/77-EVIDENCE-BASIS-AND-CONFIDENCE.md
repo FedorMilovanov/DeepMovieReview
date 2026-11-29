@@ -120,6 +120,32 @@ here. The merge needs one decision and three test edits, not seven code
 conflicts; the three tests are where the two readings of the ruling are
 written down.
 
+### A closed appendix is the same hinge a second time
+
+ENG's head `39ff63c` wraps the entire dossier — hero, scene table, evidence map
+and all analysis modules — in `<details class="sectionShell filmReadingAppendix"
+id="film-evidence-appendix">` with no `open` attribute. Rendered and measured
+(`next start`, script-stripped), the closed element holds **18 analysis modules
+and 27 stated grades**; outside it the page keeps exactly one `<h1>` and zero
+grades. GM-05's relay of `isVisible()=0` on all five spoiler levels is therefore
+a property of the markup, not of a timing race.
+
+That is the hinge this file already turns on, arriving from the other side.
+Round 17 gated *whether a grade is printed at all*; a disclosure that is shut by
+default prints it to no one. The ruling's own words settle it: «разрыв, видимый
+только в приложении на 42 строках, для читателя не существует». A grade filed
+behind a summary a reader never clicks is that appendix.
+
+The branch that owns the shell has to decide whether to open it; what this
+branch owes is a check that fails loudly if the ledger notes land inside it
+after a merge. `tests/evidence-reliability.test.ts` walks every `.tsx` under
+`src/app` and `src/components` for `<ClaimLedgerNote` and `<FilmModuleList`
+nested in a closed `<details>`, following the indirection ENG actually uses (the
+markup is built into `const dossier` and the const is placed inside the
+disclosure 126 lines later). Today it passes on this branch — the notes sit in
+the open page — and the mutant that files the module list behind a summary
+turns it red.
+
 ### What a reader can actually reach
 
 A stated grade reaches the reader only if the spoiler level reveals its module
