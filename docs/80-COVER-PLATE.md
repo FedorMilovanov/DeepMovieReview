@@ -112,3 +112,40 @@ WebM для карточки — из готового mp4 (VP9, `-crf 30` по�
 * **Повтор через 8 секунд.** Волны периодичны. 24-секундная петля — втрое больше счёта и веса.
 * **Нарисованная типографика осталась только в соц-карточке.** Это не «шрифт, который я не опознал», а рисунок: у литеры `A` в слове `CAUSTICS` **нет перекладины**, две `S` не совпадают по форме, промежутки разные, волосяные штрихи не держат вес. Увеличение в 3× — `images/og/word-drawn-3x.png`. Против реальных шрифтов (PT Sans Narrow, Roboto Condensed, Fira Sans Condensed, IBM Plex Sans Condensed, Inter Tight) лучший даёт 0,255 по IoU при точной подгонке кегля и сдвига. Следствие: набор вектором невозможен без перерисовки дизайна.
 * **a11y только Chromium.** Firefox и WebKit в песочнице не запускаются; «0 падений» относится к одному движку.
+
+## 8. Промт для внешнего оживления
+
+Свой рендерер даёт точную петлю за 80 секунд и 462 КБ, но словарь движения у него один: смещение света. Внешняя модель (Kling, Veo, Runway, Sora) даёт органику — пыль, пузыри, живое дрожание нитей, — и берёт за это мегабайтами и необязательной петлёй. Промт ниже написан так, чтобы модель не сломала то, что в кадре уже работает.
+
+### Полная версия (≈150 слов, EN — модели читают его лучше)
+
+> Locked-off tripod shot. A single shaft of sunlight pierces deep, still water and lands on the wall behind it, where a living net of golden caustics crawls across the surface. The shaft slowly brightens and dims, as if the surface far above is breathing. The caustic filaments ripple along their own length — sliding, thickening, thinning — but their overall pattern holds: it never swims across the wall, never breaks apart, never melts. Fine dust and micro-bubbles drift upward through the beam. The water at the bottom shimmers with small soft highlights. Nothing else moves: the camera is fixed, the composition is untouched, the darkness on the left stays black. Colour: near-black shadows warmed to amber, no blue, no teal, no cyan. Subtle film grain. Seamless eight-second loop — the last frame is identical to the first. No text, no logos, no people, no fish, no new objects.
+
+### Короткая версия (≈45 слов, для моделей с лимитом)
+
+> Locked-off shot of deep water: a sun shaft on the wall, a net of golden caustics crawling over it. The light breathes slowly, the filaments ripple while the pattern holds, dust drifts up, the surface glitters. Fixed camera, no teal, no text, seamless eight-second loop.
+
+### Негативный промт
+
+> camera movement, zoom, pan, dolly, parallax, handheld, morphing, melting, rubber, liquid net, pattern swimming, water flooding the frame, wave crash, waterfall, blue, cyan, teal, colour shift, flicker, strobing, cuts, scene change, text, watermark, logo, people, fish, shark, bubbles in streams, first frame not matching last
+
+### Настройки
+
+| | |
+|---|---|
+| Длительность | 8 с (если модель умеет 5 — 5 с, петлю соберём сами) |
+| Кадры | 24 fps лёгкий вес, 30 fps полный |
+| Вход | `images/art/cover-water.png`, 1344×768 |
+| Камера | fixed / static / tripod — в интерфейсе тоже, если есть переключатель |
+| Звук | выключен |
+| Выход | H.264, без альфы, 1200×630 после кропа по центру |
+
+Красная линия — **камера не двигается**. Параллакс и «кинематографичный наезд» превращают воду в открытку; в кадре уже есть глубина за счёт света, и любое движение камеры её ломает первым.
+
+### Что делать с результатом
+
+1. Кроп по центру до 1200×630, центр-кроп тот же, что у пресета `cover`.
+2. Грейд, если модель вернула бирюзу: `kb=0.55, kg=0.72, desat=0.35, gain=1.03` — это те же числа, что в пресете, поэтому кадры из модели и наши совпадут по цвету.
+3. Проверить петлю числом, а не глазом: разница последнего и первого кадра должна быть не больше обычного шага между соседями. У нас это `0.07` на модели и `0.72` в файле из-за I/P-квантования.
+4. Положить в `public/brand/motion/cover-water-{full,lite}.mp4` и постер, прогнать `node --test tests/cover-hero.test.mjs` — бюджеты (1,5 МБ / 0,5 МБ / 250 КБ) упадут сами, если модель принесла лишний вес.
+5. В `docs/80` добавить строку замера: вес, fps, шов. Иначе через месяц будет непонятно, чем один файл отличается от другого.
