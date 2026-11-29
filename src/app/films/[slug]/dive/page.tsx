@@ -7,7 +7,7 @@ import { getDiveFear, getDiveMemory, getDiveOpening } from "@/lib/dive-opening";
 import { parseSpoilerLevel, withSpoilerQuery } from "@/lib/spoilers";
 import { DiveExperience } from "@/components/film-article/dive-experience";
 
-type DivePageProps = { params: Promise<{ slug: string }>; searchParams: Promise<{ spoilers?: string | string[] }> };
+type DivePageProps = { params: Promise<{ slug: string }>; searchParams: Promise<{ spoilers?: string | string[]; act?: string | string[] }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -31,6 +31,7 @@ export default async function FilmDivePage({params, searchParams}: DivePageProps
   if (!opening) notFound();
   const level = parseSpoilerLevel(query.spoilers);
   const fear = getDiveFear(pkg, level);
+  const requestedAct = Array.isArray(query.act) ? query.act[0] : query.act;
   return <DiveExperience title={pkg.film.title} articleHref={withSpoilerQuery(`/films/${slug}`, level)}
-    journeyHref={`/films/${slug}/dive`} fear={fear} memory={getDiveMemory(pkg, level)} {...opening}/>;
+    journeyHref={`/films/${slug}/dive`} startAtSirius={requestedAct?.trim().toLowerCase() === "sirius"} fear={fear} memory={getDiveMemory(pkg, level)} {...opening}/>;
 }

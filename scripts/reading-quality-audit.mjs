@@ -477,6 +477,19 @@ try {
   // #152: follow the reader journey on both viewport classes, not an isolated
   // component fixture. Screenshots are taken only after the actual actions.
   for (const viewport of viewports.filter(item => item.label === "phone" || item.label === "desktop")) {
+    await check(`full article and SIRIUS round trip on ${viewport.label}`, () =>
+      withPage({ viewport: { width: viewport.width, height: viewport.height } }, `reader-dive-${viewport.label}`, async page => {
+        await page.goto(`${base}${article}?spoilers=full`);
+        await page.getByRole("link", { name: "Начать погружение" }).click();
+        await page.waitForURL(url => url.pathname === article + "/dive" && url.searchParams.get("spoilers") === "full" && url.searchParams.get("act") === "sirius");
+        await page.locator('.diveStandalone[data-room="sirius"]').waitFor();
+        await page.getByRole("link", { name: "Читать статью вместо погружения" }).click();
+        await page.waitForURL(url => url.pathname === article && url.searchParams.get("spoilers") === "full");
+        await page.locator("#article-verdict").waitFor({ state: "attached" });
+        await page.goto(`${base}${article}/dive?spoilers=full`);
+        await page.locator('.diveStandalone[data-room="fear"]').waitFor();
+      }));
+
     await check(`reader journey ${viewport.label}: entry, opening, evidence, full text and legacy links`, () =>
       withPage({ viewport: { width: viewport.width, height: viewport.height } }, `reader-${viewport.label}`, async page => {
         await page.goto(base, { waitUntil: "load" });
