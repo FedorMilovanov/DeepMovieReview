@@ -225,7 +225,36 @@ export const discoveryMasterAsset: VisualAssetManifest = {
   provenance: { sourceKind: "generated", generator: "Arena image generation", promptVersion: "phase-a-v1", createdAt: "2026-09-14", editorialNotes: "Original platform art generated for the Phase A homepage; the source session did not record an exact model identifier; not a film still." },
 };
 
-const rawVisualAssetManifests: VisualAssetManifest[] = [fixtureHeroAsset, heroMasterAsset, lensMasterAsset, relationshipMasterAsset, autopsyMasterAsset, decisionMasterAsset, craftMasterAsset, discoveryMasterAsset, ...filmShareAssets, ...filmHomeAssets];
+export const causticsHeroMasterAsset: VisualAssetManifest = {
+  schemaVersion: 1,
+  id: "caustics-hero-master",
+  role: "hero",
+  title: "Caustics Cathedral of Light",
+  alt: "Вертикальный столб золотистого каустического света прорезает тёмную толщу океанских глубин",
+  aspectRatio: 1.75,
+  focalPoint: { x: 0.65, y: 0.5 },
+  mobileFocalPoint: { x: 0.65, y: 0.5 },
+  variants: [
+    {
+      id: "caustics-hero-display",
+      purpose: "display",
+      src: "/art/caustics-hero-master.jpg",
+      format: "jpg",
+      width: 1344,
+      height: 768,
+      byteSize: 285553,
+    },
+  ],
+  provenance: {
+    sourceKind: "generated",
+    generator: "Arena Battle community curation",
+    promptVersion: "caustics-water-light-cathedral-v1",
+    createdAt: "2026-11-29",
+    editorialNotes: "Canonical platform entrance artwork: majestic column of water caustics.",
+  },
+};
+
+const rawVisualAssetManifests: VisualAssetManifest[] = [fixtureHeroAsset, heroMasterAsset, causticsHeroMasterAsset, lensMasterAsset, relationshipMasterAsset, autopsyMasterAsset, decisionMasterAsset, craftMasterAsset, discoveryMasterAsset, ...filmShareAssets, ...filmHomeAssets];
 const knownFilmSlugs = filmPackages.map((filmPackage) => filmPackage.film.slug);
 
 assertValidVisualAssetRegistry(rawVisualAssetManifests, knownFilmSlugs);

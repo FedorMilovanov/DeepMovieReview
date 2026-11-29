@@ -21,6 +21,7 @@ import heroMaster from "../../public/art/hero-master.jpg";
 import lensMaster from "../../public/art/lens-master.jpg";
 import { SITE_NAME, SITE_TITLE_LINE } from "@/data/site-identity";
 import { ScripturePlate } from "@/components/scripture-plate";
+import { CausticsCoverHero } from "@/components/home/caustics-cover-hero";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -625,7 +626,7 @@ function FilmHero({ data }: { data: HomepageViewModel }) {
   const homeArt = getFilmHomeAsset(featuredFilm.slug);
   const homeArtSrc = homeArt?.variants.find((variant) => variant.purpose === "display")?.src;
   return (
-    <section className="heroSection heroFilmSection sectionShell heroEnter" aria-labelledby="hero-title">
+    <section id="films-showcase" className="heroSection heroFilmSection sectionShell heroEnter" aria-labelledby="hero-title">
       <div className="eyebrow">
         {SITE_TITLE_LINE} · Исследование кино через библейскую картину мира · избранный разбор
       </div>
@@ -996,6 +997,7 @@ export default function HomePage() {
   if (isPublished) {
     return (
       <>
+        <CausticsCoverHero />
         <FilmHero data={data} />
         <HomepagePaths data={data} />
         <LensStage example={data.sceneExample} filmSlug={data.featuredFilm.slug} />

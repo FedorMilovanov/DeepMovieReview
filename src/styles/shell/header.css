@@ -120,7 +120,7 @@
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--fg, #f2eee6);
+  color: var(--ink-1);
 }
 
 .brandTagline {

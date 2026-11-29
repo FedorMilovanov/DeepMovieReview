@@ -233,7 +233,7 @@
 .heroFilmQuestion { margin: 1.1rem 0 0; max-width: 32rem; color: var(--ink-2); font-size: 0.95rem; line-height: 1.6; }
 .heroSceneLink { align-self: center; color: var(--ink-1); padding: 0.8rem 0.2rem; text-underline-offset: 4px; }
 .heroVisual { min-width: 0; }
-.heroGrid .heroFilmFrame { aspect-ratio: 16 / 9; }
+.heroGrid .heroFilmFrame { aspect-ratio: 2.39 / 1; }
 .heroArtCredit { margin: 0.7rem 0 0; color: var(--ink-2); font-size: 0.75rem; line-height: 1.45; }
 
 .homePaths { padding-block: clamp(3rem, 6vw, 5rem); }
@@ -314,4 +314,106 @@
 
 .heroFilmTabAll:hover {
   text-decoration: underline;
+}
+
+/* ── Caustics Platform Cover Hero ────────────────────────────────────────── */
+
+.causticsCover {
+  position: relative;
+  min-height: calc(85vh - 78px);
+  min-height: calc(85svh - 78px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--stroke-subtle);
+  background: var(--surface-canvas);
+}
+
+.causticsCoverMedia {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.causticsCoverImage {
+  object-fit: cover;
+  object-position: 70% center;
+}
+
+.causticsCoverShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(3, 3, 3, 0.95) 0%,
+    rgba(3, 3, 3, 0.85) 35%,
+    rgba(3, 3, 3, 0.45) 60%,
+    rgba(3, 3, 3, 0.2) 100%
+  );
+}
+
+.causticsCoverContent {
+  position: relative;
+  z-index: 2;
+  max-width: 38rem;
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+
+.causticsCoverBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-restoration);
+  margin-bottom: 1.4rem;
+}
+
+.causticsBadgeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-restoration);
+  box-shadow: 0 0 8px var(--accent-restoration);
+}
+
+.causticsCoverBrand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1.2rem;
+}
+
+.causticsCoverTitle {
+  font-family: var(--font-display, inherit);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fff;
+  line-height: 1;
+}
+
+.causticsCoverSub {
+  font-size: clamp(0.7rem, 1.4vw, 0.92rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(217, 193, 147, 0.85);
+}
+
+.causticsCoverLede {
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin-bottom: 2rem;
+}
+
+.causticsCoverActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
