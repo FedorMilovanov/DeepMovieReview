@@ -93,7 +93,7 @@
   .observatoryHero { --obs-edge:clamp(1rem,5vw,1.6rem); min-height:calc(100vh - 62px); min-height:calc(100svh - 62px); }
   .siteHeader[data-observatory] { min-height:62px; }
   .siteHeader[data-observatory] .brand { gap:9px; }
-  .siteHeader[data-observatory] .brandMark { inline-size:38px; block-size:38px; }
+  .siteHeader[data-observatory] .brandMark { inline-size:32px; block-size:32px; }
   .siteHeader[data-observatory] .brandText strong { font-size:.9rem; letter-spacing:.2em; text-indent:.2em; }
   .siteHeader[data-observatory] .brandText small { font-size:.46rem; letter-spacing:.15em; gap:.4em; }
   .siteHeader[data-observatory] .brandText small::before,.siteHeader[data-observatory] .brandText small::after { width:.8em; }

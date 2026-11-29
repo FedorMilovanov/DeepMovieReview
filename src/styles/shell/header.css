@@ -151,7 +151,7 @@
 
 /* Brand and navigation share the observatory identity on every route. */
 .siteHeader .brand { gap:.6rem; min-width:44px; min-height:44px; justify-content:center; flex-shrink:0; }
-.siteHeader .brandMark { display:flex; flex:none; inline-size:56px; block-size:56px; position:relative; isolation:isolate; padding:0; border:0; border-radius:50%; overflow:hidden; }
+.siteHeader .brandMark { display:flex; flex:none; inline-size:40px; block-size:40px; position:relative; isolation:isolate; padding:0; border:0; border-radius:50%; overflow:hidden; }
 /* A single circular viewport for poster and every decoded video frame.
    The loop transition is encoded in the media, not layered in CSS. The video
    is the base layer; the vector emblem sits above it and cross-fades out while
@@ -189,13 +189,13 @@
  .siteHeader .brandText strong { font-size:.86rem; letter-spacing:.2em; text-indent:.2em; }
  .siteHeader .brandText small { font-size:.44rem; letter-spacing:.15em; gap:.4em; }
  .siteHeader .brandText small::before,.siteHeader .brandText small::after { width:.8em; }
- .siteHeader .brandMark { inline-size:40px; block-size:40px; }
+ .siteHeader .brandMark { inline-size:34px; block-size:34px; }
  .siteHeader .menuButton { display:inline-flex; align-items:center; gap:.4rem; padding:.55rem .65rem; }
  .siteHeader .readingOutlineSlot:not(:empty) { min-width:0; }
  .siteMenuFallback nav { background:var(--instrument-base); }
 }
 @media (max-width:360px) {
- .siteHeader .brandMark { inline-size:34px; block-size:34px; }
+ .siteHeader .brandMark { inline-size:30px; block-size:30px; }
  .siteHeader .brandEmblemEcho { display:none; }
  .siteHeader .brandText strong { font-size:.78rem; letter-spacing:.18em; text-indent:.18em; }
  .siteHeader .brandText small { font-size:.4rem; letter-spacing:.14em; }
