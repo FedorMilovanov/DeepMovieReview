@@ -66,7 +66,9 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   // 3. The session returns the reader to the line they left, under the header.
   await page.locator("#protocol a").first().click();
   await page.waitForURL(/truman-show\?/, { timeout: 15000 });
-  await page.waitForTimeout(2600);
+  // The article settles its deep link on a smooth scroll; the focus lands once
+  // the document stops moving, so the check waits for the last timer.
+  await page.waitForTimeout(3800);
   flow.return = await page.evaluate(() => {
     const id = location.hash.slice(1);
     const target = document.getElementById(id);
@@ -95,6 +97,35 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check(`${width}: the return carries the focus`, flow.return.focused);
   check(`${width}: no sideways scroll`, flow.return.overflow === 0, `${flow.return.overflow}px`);
   check(`${width}: no script errors`, flow.errors.length === 0, flow.errors.join(" | "));
+}
+
+// 2a. The instrument remembers a reader, but only their own session at their own
+// level, and only in this tab: no cookie, no durable storage.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto(`${BASE}/films/the-truman-show/session?spoilers=minor`, { waitUntil: "networkidle" });
+  await page.locator("#plate ol button").nth(0).click();
+  await page.locator("#plate ol button").nth(1).click();
+  const store = await page.evaluate(() => ({
+    keys: Object.keys(sessionStorage),
+    local: Object.keys(localStorage).length,
+    cookies: document.cookie.length,
+  }));
+  await page.reload({ waitUntil: "networkidle" });
+  const kept = (await page.locator('#plate p[aria-live]').innerText()).trim();
+  await page.goto(`${BASE}/films/the-truman-show/session/truman-session-02?spoilers=major`, { waitUntil: "networkidle" });
+  const other = (await page.locator('#plate p[aria-live]').innerText()).trim();
+  result.storage = { store, kept, other, errors };
+  await context.close();
+
+  check("storage: the reader's state lives in the tab only", store.local === 0 && store.cookies === 0, JSON.stringify(store));
+  check("storage: one key, named for the session and for the level", store.keys.length === 1 && /truman-session-0\d:MINOR$/.test(store.keys[0]), store.keys.join(","));
+  check("storage: a reload keeps the reader's marks", kept.includes("2"), kept);
+  check("storage: the other session starts empty", other.includes("0"), other);
+  check("storage: no script errors", errors.length === 0, errors.join(" | "));
 }
 
 // 2b. A jump straight to a section of the session must hand over the focus.
@@ -216,7 +247,9 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   await page.screenshot({ path: `${OUT}/kitchen-session-390.png` });
   await page.locator("#protocol a").first().click();
   await page.waitForURL(/truman-show\?/, { timeout: 15000 });
-  await page.waitForTimeout(2600);
+  // The article settles its deep link on a smooth scroll; the focus lands once
+  // the document stops moving, so the check waits for the last timer.
+  await page.waitForTimeout(3800);
   const back = await page.evaluate(() => {
     const id = location.hash.slice(1);
     const target = document.getElementById(id);
