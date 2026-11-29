@@ -1103,3 +1103,15 @@ test("reader comparison audit opens the native appendix by keyboard before visib
   appendix.count = async () => 0;
   await assert.rejects(openReaderAppendix(page), /one native reader appendix/);
 });
+
+test("reader homepage journeys use journal admission rather than obsolete film-lens fixtures", () => {
+  const reader = readFileSync("scripts/reader-regression.mjs", "utf8");
+  assert.equal(reader.split("await verifyJournalSelection(page, base").length - 1, 3,
+    "no-script, extra narrow journey and hydrated keyboard cases retain admission checks");
+  for (const oldSelector of [".heroCopy .lede", ".homePathsGrid a", "#lens-radio-story"]) {
+    assert.ok(!reader.includes(oldSelector), `obsolete homepage fixture: ${oldSelector}`);
+  }
+  assert.ok(reader.includes("Back restores actual journal cards"));
+  assert.ok(reader.includes("no-js scene stills and provenance"));
+  assert.ok(reader.includes("no-js journal admission and native scene readings"));
+});
