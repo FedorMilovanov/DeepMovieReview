@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { SITE_NAME } from "@/data/site-identity";
 import { useHydrated } from "@/lib/use-hydrated";
 
 const NAV_LINKS = [
@@ -113,9 +112,9 @@ export function SiteHeader() {
           The old mark spelled "DW" — the initials of the retired name — so it
           could not survive the rename: it would have gone on saying «Deep
           Waters» in the one place nobody greps for words. */}
-      <Link className="brand" href="/" aria-label={`${SITE_NAME} — на главную`}>
+      <Link className="brand" href="/" aria-label="CAUSTICS — на главную">
         <span className="brandMark" aria-hidden="true" />
-        <span className="brandText">{SITE_NAME}</span>
+        <span className="brandText">CAUSTICS</span>
       </Link>
       <nav className="siteNav" aria-label="Основная навигация">
         {NAV_LINKS.map((link) => (
