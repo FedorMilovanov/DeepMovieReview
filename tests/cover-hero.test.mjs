@@ -30,24 +30,31 @@ test("every cover weight the hero asks for exists", () => {
   const referenced = [...component.matchAll(/\/brand\/motion\/([\w.-]+\.(?:mp4|webm|jpg))/g)].map(
     (match) => match[1],
   );
-  assert.ok(referenced.length >= 6, `expected full, lite and poster references, found ${referenced.length}`);
+  assert.ok(referenced.length >= 3, `expected full, lite and poster references, found ${referenced.length}`);
   for (const file of new Set(referenced)) {
     assert.ok(statSync(join(motion, file)).isFile(), `${file} is referenced but missing`);
   }
 });
 
 test("the phone cut exists and stays small", () => {
-  assert.ok(megabytes("cover-light-lite.mp4") < 1, "lite mp4 should stay under 1 MB");
-  assert.ok(megabytes("cover-light-lite.webm") < 1, "lite webm should stay under 1 MB");
-  assert.ok(kilobytes("cover-light-lite.jpg") < 200, "lite poster should stay under 200 KB");
+  assert.ok(megabytes("cover-water-lite.mp4") < 0.5, "lite mp4 should stay under 0.5 MB");
+  assert.ok(kilobytes("cover-water-full.jpg") < 250, "the shared poster should stay under 250 KB");
   assert.match(component, /LITE_SOURCES/, "the light cut must stay wired to the component");
 });
 
 test("the desktop cut stays inside a weight the first screen can carry", () => {
-  // Not a quality ceiling — a guard against a re-encode quietly doubling the page.
-  assert.ok(megabytes("cover-light.mp4") < 8, "full mp4 should stay under 8 MB");
-  assert.ok(megabytes("cover-light.webm") < 5, "full webm should stay under 5 MB");
-  assert.ok(kilobytes("cover-light.jpg") < 400, "poster should stay under 400 KB");
+  // The plate became a still with displaced light, and that is ten times cheaper
+  // than the computed one. The ceiling is tightened to hold it that way: a
+  // re-encode that doubles it should fail here, not on someone's phone.
+  assert.ok(megabytes("cover-water-full.mp4") < 1.5, "full mp4 should stay under 1.5 MB");
+  assert.ok(kilobytes("cover-water-full.jpg") < 250, "poster should stay under 250 KB");
+});
+
+test("the cover plate is reproducible from its master", () => {
+  const renderer = readFileSync(resolve("scripts/brand/render-threshold-loop.py"), "utf8");
+  assert.match(renderer, /"cover": \{/, "the renderer must keep a cover preset");
+  assert.match(renderer, /images\/art\/cover-water\.png/, "the preset must name its master");
+  assert.ok(existsSync(resolve("images/art/cover-water.png")), "the master must be in the repository");
 });
 
 test("a phone gets the light cut by width, not only by tier", () => {

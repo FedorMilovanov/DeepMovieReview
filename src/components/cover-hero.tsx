@@ -7,33 +7,37 @@ import { useNearViewport } from "@/lib/use-near-viewport";
 /**
  * The cover, at the top of the page, alive.
  *
- * This is the same eight seconds of light as the share card, with the painted
- * typography removed: the words here are real text and the wordmark is the
- * site's own vector lockup, so nothing goes soft at any zoom or pixel density.
- * The plate with drawn letters still exists — it is the social card.
+ * One frame of deep water — a shaft of light, caustics on the wall behind it —
+ * and eight seconds of that light moving. The frame is a still; the movement is
+ * computed, not filmed and not generated: see
+ * `scripts/brand/render-threshold-loop.py --preset=cover`. The words on the band
+ * are real text and the wordmark is the site's own vector lockup, so nothing
+ * goes soft at any zoom or pixel density.
  *
- * Two weights, decided after mount: a phone gets 24 fps without grain, a
- * desktop gets 60 fps with grain. Nothing is fetched before the band is near
- * the viewport, and reduced motion, Save-Data or an explicit pause leaves the
- * poster, which is a complete picture.
+ * Two weights, decided after mount: a phone gets the 24 fps cut, a desktop the
+ * 30 fps one; both are 1200×630 and share one poster. Nothing is fetched before
+ * the band is near the viewport, and reduced motion, Save-Data or an explicit
+ * pause leaves the poster, which is a complete picture.
  *
  * No heading here on purpose: the page has exactly one h1 and it belongs to the
  * issue below. This band is announced by its label and its one line of text.
  */
 type Source = { src: string; type: string };
 
-const FULL_SOURCES: Source[] = [
-  { src: "/brand/motion/cover-light.webm", type: "video/webm" },
-  { src: "/brand/motion/cover-light.mp4", type: "video/mp4" },
-];
+/**
+ * One still of deep water, and the light in it displaced for eight seconds by
+ * `scripts/brand/render-threshold-loop.py --preset=cover`. No WebM companion:
+ * at 517 KB the H.264 file is already smaller than the poster budget of most
+ * sites, and a second encode would only be a second thing to keep in sync.
+ */
+const FULL_SOURCES: Source[] = [{ src: "/brand/motion/cover-water-full.mp4", type: "video/mp4" }];
 
-const LITE_SOURCES: Source[] = [
-  { src: "/brand/motion/cover-light-lite.webm", type: "video/webm" },
-  { src: "/brand/motion/cover-light-lite.mp4", type: "video/mp4" },
-];
+const LITE_SOURCES: Source[] = [{ src: "/brand/motion/cover-water-lite.mp4", type: "video/mp4" }];
 
-const FULL_POSTER = "/brand/motion/cover-light.jpg";
-const SMALL_POSTER = "/brand/motion/cover-light-lite.jpg";
+/* Both cuts are 1200×630, so one poster serves both: a second file would be the
+   same pixels under a different name. */
+const FULL_POSTER = "/brand/motion/cover-water-full.jpg";
+const SMALL_POSTER = FULL_POSTER;
 
 /** Below this width the phone cut wins even when the tier says otherwise. */
 const NARROW_VIEWPORT = 760;
@@ -107,7 +111,7 @@ export function CoverHero() {
       <span className="coverHeroShade" aria-hidden="true" />
       <div className="coverHeroFurniture sectionShell" aria-hidden="true">
         <span>Обложка · выпуск 01</span>
-        <span className="coverHeroFurnitureNote">Свет, посчитанный заново · 8 секунд</span>
+        <span className="coverHeroFurnitureNote">Свет движется · 8 секунд</span>
       </div>
       <div className="coverHeroCopy sectionShell">
         {/* The lockup is the header's own vector mark, painted by CSS, so the

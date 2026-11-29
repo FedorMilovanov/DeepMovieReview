@@ -102,10 +102,23 @@ Save-Data и Lite оставляют постер, а постер — зако�
 
 ## 6. Как заменить картинку
 
+Скрипт обслуживает **две плиты**, поэтому берёт пресет, а не константу:
+
+```bash
+python3 scripts/brand/render-threshold-loop.py                    # порог, /films
+python3 scripts/brand/render-threshold-loop.py --preset=cover     # вода, обложка
+python3 scripts/brand/render-threshold-loop.py --preset=cover --preview
+```
+
+Пресет держит мастер, размеры, fps и CRF обоих весов, границы маски, амплитуду и (для воды)
+грейд теней. Новый кадр — это новый пресет, а не правка кода.
+
 1. Положить новый кадр в `images/art/threshold-master.jpg` (16:9, ≥1600 px по ширине).
 2. `python3 scripts/brand/render-threshold-loop.py` — 1 м 45 с на одном ядре, пишет четыре
    файла в `public/brand/motion/`.
 3. `--preview` перед полным прогоном: он печатает покрытие маски и шов, не кодируя видео.
+
+Обложка живёт по тем же правилам и описана отдельно — [`80-COVER-PLATE.md`](80-COVER-PLATE.md).
 
 Если на новом кадре свет окажется в узкой полосе, покрутить `lo/hi` в `light_mask` и
 амплитуды в `fields` — больше 10 px смещения на 1600 px уже читается как «плывёт».
