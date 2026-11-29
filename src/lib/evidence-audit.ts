@@ -268,8 +268,6 @@ export type BasisFindingCode =
   | "timestamp-outside-window"
   /** `anchorRelation` says one thing, the recorded times say another. */
   | "anchor-relation-contradicted"
-  /** A record split from itself. */
-  | "inherited-from-self"
   /** `seen` on something that is not a picture, or `subtitle` on something that is. */
   | "outcome-material-mismatch"
   /** An approximate time with no recorded reason for the approximation. */
@@ -293,9 +291,17 @@ const PICTURE_MATERIALS = new Set(["frames", "clip-frames"]);
  * typo wearing the clothes of evidence, and the grade computed from it means
  * nothing at all.
  *
- * Not checked on purpose: `refusedAncestor` pointing outside the register. A
- * refused formulation is refused precisely so that it is not published, so the
- * dangling reference is the design working, not failing.
+ * Not checked on purpose:
+ *
+ * - `refusedAncestor` pointing outside the register. A refused formulation is
+ *   refused precisely so that it is not published, so the dangling reference
+ *   is the design working, not failing.
+ * - `inheritedFrom` naming the record's own id. This looked like a cycle and
+ *   was reported as one for two commits; it is not. The canonical registry
+ *   declares `split: { "truman-ev-boat": ["truman-ev-boat", …] }`, so a child
+ *   of a split keeps its parent's id, and the field says the true thing: the
+ *   check belongs to the research-era compound record, not to this second. A
+ *   check that calls a declared shape a defect teaches people to ignore it.
  */
 export function auditEvidenceBasis(records: readonly EvidenceRecord[]): BasisFinding[] {
   const findings: BasisFinding[] = [];
@@ -352,10 +358,6 @@ export function auditEvidenceBasis(records: readonly EvidenceRecord[]): BasisFin
           `declared ${basis.anchorRelation}, the recorded times imply ${implied}`,
         );
       }
-    }
-
-    if (basis.inheritedFrom === record.id) {
-      report(record.id, "inherited-from-self", "a record cannot be split from itself");
     }
 
     if (basis.outcome === "subtitle" && basis.material !== "subtitle-track") {

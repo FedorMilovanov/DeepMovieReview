@@ -222,7 +222,6 @@ test("a basis that contradicts itself is reported before anything is graded", ()
     { ...record("miscount", basis({ observations: 3, observationTimes: [10, 20] })), timestampSeconds: 10 },
     { ...record("stray-time", basis({ observations: 2, window: { from: 10, to: 20 }, observationTimes: [10, 99] })), timestampSeconds: 10 },
     { ...record("cited-outside", basis({ window: { from: 10, to: 20 } })), timestampSeconds: 40 },
-    { ...record("self", basis({ inheritedFrom: "self" })), timestampSeconds: 1 },
     { ...record("read-not-seen", basis({ material: "secondary", outcome: "seen" })), timestampSeconds: 1 },
     { ...record("seen-not-read", basis({ material: "frames", outcome: "subtitle" })), timestampSeconds: 1 },
     { ...record("approx", basis({ windowApproximate: true })), timestampSeconds: 1 },
@@ -236,7 +235,6 @@ test("a basis that contradicts itself is reported before anything is graded", ()
       "miscount:observation-times-mismatch",
       "stray-time:observation-time-outside-window",
       "cited-outside:timestamp-outside-window",
-      "self:inherited-from-self",
       "read-not-seen:outcome-material-mismatch",
       "seen-not-read:outcome-material-mismatch",
       "approx:approximate-without-note",
@@ -264,20 +262,36 @@ test("a declared anchor relation must agree with the times that were recorded", 
   const lie = auditEvidenceBasis([anchored("d", { anchorRelation: "listed" }, 150)]);
   assert.deepEqual(lie.map((finding) => finding.code), ["anchor-relation-contradicted"]);
   assert.match(lie[0].detail, /declared listed, the recorded times imply between/);
+
+  // A window with no listed times is the common case the published register
+  // does not happen to contain: «between» is then the only thing the times
+  // can imply, and absent frame times must not be read as a listed second.
+  assert.deepEqual(
+    auditEvidenceBasis([anchored("e", { anchorRelation: "between", observationTimes: undefined }, 150)]),
+    [],
+  );
+  assert.deepEqual(
+    auditEvidenceBasis([anchored("f", { anchorRelation: "listed", observationTimes: undefined }, 150)]).map(
+      (finding) => finding.detail,
+    ),
+    ["declared listed, the recorded times imply between"],
+  );
 });
 
-test("the published register is coherent, with one reported exception", () => {
-  const findings = auditEvidenceBasis(requireFilmPackageBySlug("the-truman-show").evidence ?? []);
+test("the published register is coherent", () => {
+  const records = requireFilmPackageBySlug("the-truman-show").evidence ?? [];
+  const findings = auditEvidenceBasis(records);
 
-  // `truman-ev-boat` declares itself split from `truman-ev-boat`. Either the
-  // id is wrong or the research register reuses the published id, and nothing
-  // in the code can tell those apart — so it is reported, not silently
-  // tolerated. When the data answers, this exemption goes and the assertion
-  // below is the only line that needs deleting.
-  assert.deepEqual(
-    findings.map((finding) => `${finding.recordId}:${finding.code}`),
-    ["truman-ev-boat:inherited-from-self"],
-  );
+  assert.deepEqual(findings, [], "53 records, nothing contradicting itself");
+
+  // `truman-ev-boat` names itself in `inheritedFrom`, and that is legal: the
+  // canonical registry splits the research record `truman-ev-boat` into
+  // `["truman-ev-boat", "truman-ev-setting-sail"]`, so a child keeps its
+  // parent's id. The field is saying the check belongs to the compound record
+  // rather than to this second — which is also why the outcome is `pending`.
+  const boat = records.find((item) => item.id === "truman-ev-boat");
+  assert.equal(boat?.basis?.inheritedFrom, "truman-ev-boat");
+  assert.equal(boat?.basis?.outcome, "pending");
 
   // Not a finding, and deliberately so: the refused formulation behind
   // `truman-ev-rain` is absent from the register because it was refused.

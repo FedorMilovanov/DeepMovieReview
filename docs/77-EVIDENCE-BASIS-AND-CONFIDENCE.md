@@ -111,19 +111,26 @@ in a draft and a lie in print.
 the other statements the same basis makes — observations against listed frame
 times, listed times against the examined window, the cited second against
 both, the declared anchor relation against what the times imply, an
-approximate time against the reason recorded for it, and a record against
-being split from itself. A grade computed from an incoherent check means
-nothing, so the incoherence is found first.
+approximate time against the reason recorded for it. A grade computed from an
+incoherent check means nothing, so the incoherence is found first.
 
-On the 53 published records there is exactly one finding:
+On the 53 published records there are **no findings**.
 
-- `truman-ev-boat` declares `inheritedFrom: "truman-ev-boat"`. Either the id is
-  wrong, or the research register reuses the published id; nothing in the code
-  can tell those apart, so it is reported rather than tolerated.
+Two shapes are deliberately **not** findings, and the second of them was one
+for two commits before the data was read properly:
 
-Deliberately **not** a finding: `truman-ev-rain` names a `refusedAncestor`
-that the register does not contain. A refused formulation is refused precisely
-so that it is not published.
+- `truman-ev-rain` names a `refusedAncestor` the register does not contain. A
+  refused formulation is refused precisely so that it is not published.
+- `truman-ev-boat` declares `inheritedFrom: "truman-ev-boat"`. This was
+  reported as a record split from itself. It is not. The canonical registry
+  declares `split: { "truman-ev-boat": ["truman-ev-boat",
+  "truman-ev-setting-sail"] }` — a split keeps the parent's id for the child
+  that inherits its anchor, so the field states something true: the check
+  belongs to the research-era compound record, not to the cited second. The
+  same pass is why the record reads `pending` and why the page says «общая
+  основа родительской записи, не отдельная проверка». A check that calls a
+  declared shape a defect teaches its readers to skip it, so the code was
+  removed rather than exempted.
 
 One type comment is narrower than the data. `windowApproximate` is documented
 as a derived clip's manifest detail, but seven records carry it and three of
@@ -161,7 +168,9 @@ supported statement resting on an unexamined record, an id the register lacks,
 or a basis that contradicts itself. The 42 overstated claims are deliberately
 not in that list — until the question in §4 is answered, failing on them would
 only mean «the question is still open», which no exit code should say. Today
-the only thing it reports is `truman-ev-boat`.
+it reports nothing and exits 0 — the four published packages hold no defect
+under that definition, and the 42 overstated claims remain the open question
+they always were.
 
 ## 7. What is not decided here
 
