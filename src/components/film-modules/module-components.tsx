@@ -262,10 +262,9 @@ export function FamilyYouthModuleView({ module, context }: { module: FamilyYouth
           <article key={observation.id}>
             <div className="filmObservationMeta">
               <span>{socialFormationLabels[observation.domain]}</span>
-              <span>Достоверность / {confidenceLabels[observation.confidence]}
-                <ClaimLedgerNote stated={observation.confidence} support={observation.support} evidenceById={context?.evidenceById} />
-              </span>
+              <span>Достоверность / {confidenceLabels[observation.confidence]}</span>
             </div>
+            <ClaimLedgerNote stated={observation.confidence} support={observation.support} evidenceById={context?.evidenceById} />
             <h3>{observation.subject}</h3>
             <p>{observation.claim}</p>
             {observation.counterevidence ? (
@@ -289,9 +288,10 @@ export function MeaningModuleView({ module, context }: { module: MeaningModule; 
         <div><span>Предполагаемый тезис</span><strong>{module.apparentClaim}</strong></div>
         <div><span>Другая перспектива</span><strong>{module.counterevidence}</strong></div>
         {module.additionalReading ? <div><span>После просмотра · контрдовод</span><strong>{module.additionalReading.text}</strong></div> : null}
-        <div><span>Достоверность</span><strong>{confidenceLabels[module.confidence]}
+        <div>
+          <span>Достоверность</span><strong>{confidenceLabels[module.confidence]}</strong>
           <ClaimLedgerNote stated={module.confidence} support={module.support} evidenceById={context?.evidenceById} />
-        </strong></div>
+        </div>
       </div>
     </section>
   );
@@ -306,9 +306,8 @@ export function TeachingSignalsModuleView({ module, context }: { module: Teachin
           <article key={signal.id}>
             <span className="filmSignalIndex">{String(index + 1).padStart(2, "0")}</span>
             <div>
-              <span className="microLabel">{teachingSignalLabels[signal.type]} · {confidenceLabels[signal.confidence]}
-                <ClaimLedgerNote stated={signal.confidence} support={signal.support} evidenceById={context?.evidenceById} />
-              </span>
+              <span className="microLabel">{teachingSignalLabels[signal.type]} · {confidenceLabels[signal.confidence]}</span>
+              <ClaimLedgerNote stated={signal.confidence} support={signal.support} evidenceById={context?.evidenceById} />
               <h3>{signal.subject}</h3>
               <p>{signal.interpretation}</p>
               {signal.counterevidence ? (
@@ -349,10 +348,9 @@ export function CraftModuleView({ module, context }: { module: CraftModule; cont
           <article key={observation.id}>
             <div className="filmObservationMeta">
               <span>{craftMechanismLabels[observation.mechanism]}</span>
-              <span>Достоверность / {confidenceLabels[observation.confidence]}
-                <ClaimLedgerNote stated={observation.confidence} support={observation.support} evidenceById={context?.evidenceById} />
-              </span>
+              <span>Достоверность / {confidenceLabels[observation.confidence]}</span>
             </div>
+            <ClaimLedgerNote stated={observation.confidence} support={observation.support} evidenceById={context?.evidenceById} />
             <p>{observation.observation}</p>
             <strong>{observation.interpretiveEffect}</strong>
             {observation.support ? <CharacterAnchors support={observation.support} context={context} /> : null}
@@ -382,9 +380,8 @@ export function CraftModuleView({ module, context }: { module: CraftModule; cont
             <article key={assessment.id}>
               <span className="microLabel">{pressureKindLabels[assessment.kind]} давление{assessment.level ? ` / ${pressureStrengthLabels[assessment.level]}` : ""}</span>
               <p>{assessment.rationale}</p>
-              <small>Достоверность / {confidenceLabels[assessment.confidence]}
-                <ClaimLedgerNote stated={assessment.confidence} support={assessment.support} evidenceById={context?.evidenceById} />
-              </small>
+              <small>Достоверность / {confidenceLabels[assessment.confidence]}</small>
+              <ClaimLedgerNote stated={assessment.confidence} support={assessment.support} evidenceById={context?.evidenceById} />
             </article>
           ))}
         </div>
@@ -460,9 +457,8 @@ export function DecisionModuleView({ module, context }: { module: DecisionModule
       </div>
       {module.editorialJudgment ? (
         <article className="filmDecisionJudgment">
-          <span className="microLabel">Позиция редакции / {confidenceLabels[module.editorialJudgment.confidence]}
-            <ClaimLedgerNote stated={module.editorialJudgment.confidence} support={module.editorialJudgment.support} evidenceById={context?.evidenceById} />
-          </span>
+          <span className="microLabel">Позиция редакции / {confidenceLabels[module.editorialJudgment.confidence]}</span>
+          <ClaimLedgerNote stated={module.editorialJudgment.confidence} support={module.editorialJudgment.support} evidenceById={context?.evidenceById} />
           <p>{module.editorialJudgment.claim}</p>
           {module.editorialJudgment.qualification ? <p className="filmCounterevidence">{module.editorialJudgment.qualification}</p> : null}
         </article>
@@ -490,10 +486,9 @@ export function MoralAnalysisModuleView({ module, context }: { module: MoralAnal
               <span>{String(index + 1).padStart(2, "0")}</span>
               <span>{event.category}</span>
               <span>{moralValenceLabels[event.valence]}</span>
-              <span>Достоверность / {confidenceLabels[event.confidence]}
-                <ClaimLedgerNote stated={event.confidence} support={event.support} evidenceById={context?.evidenceById} />
-              </span>
+              <span>Достоверность / {confidenceLabels[event.confidence]}</span>
             </div>
+            <ClaimLedgerNote stated={event.confidence} support={event.support} evidenceById={context?.evidenceById} />
             <h3>{event.act}</h3>
             <dl className="filmMoralEventGrid">
               {event.target ? <div><dt>Объект</dt><dd>{event.target}</dd></div> : null}

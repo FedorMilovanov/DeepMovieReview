@@ -14,6 +14,13 @@ import { pluralRu } from "@/lib/plural-ru";
  * of it. Replacing the stored value would be a change of editorial policy
  * disguised as data cleanup, and nothing here rewrites anything.
  *
+ * A line of its own, in readable type. It was first written inline, inside
+ * the uppercase caption that carries the stated grade, which printed the most
+ * consequential sentence on the page at 9.9–10.9 px — smaller than the size a
+ * neighbouring surface had just rejected for the same ruling (7257071985),
+ * and inside a 150 px grid column in the moral ledger. A qualification set in
+ * caption type is a qualification the reader is being invited to skip.
+ *
  * Three things it can say, all in the same neutral type, with no colour and no
  * alarm icon: the records read lower than the claim states, the records agree,
  * or part of what the claim leans on has no recorded check. The last one is an
@@ -48,15 +55,14 @@ export function ClaimLedgerNote({
   const derived = reading?.confidence ?? null;
 
   return (
-    <span className="claimLedger" data-derived={derived ?? "unrecorded"}>
-      {" · "}
+    <p className="claimLedger" data-derived={derived ?? "unrecorded"}>
       {derived === null
         ? unreadableSentence(support.evidenceIds, evidenceById)
         : derived === stated
           ? "проверки это подтверждают"
           : `проверки дают: ${confidenceLabels[derived]}`}
       {reading?.approximate ? " · момент указан приблизительно, не отдельным кадром" : ""}
-    </span>
+    </p>
   );
 }
 

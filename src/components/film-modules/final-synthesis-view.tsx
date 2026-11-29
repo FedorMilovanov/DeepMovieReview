@@ -34,9 +34,8 @@ export function FinalSynthesisModuleView({
       </div>
 
       <div className="filmFinalVerdict">
-        <span className="microLabel">Итоговый синтез / достоверность {confidenceLabels[module.confidence]}
-          <ClaimLedgerNote stated={module.confidence} support={module.support} evidenceById={context?.evidenceById} />
-        </span>
+        <span className="microLabel">Итоговый синтез / достоверность {confidenceLabels[module.confidence]}</span>
+        <ClaimLedgerNote stated={module.confidence} support={module.support} evidenceById={context?.evidenceById} />
         <p>{module.verdict}</p>
         {module.qualifications.length > 0 ? (
           <ul>

@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync, globSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
@@ -424,6 +425,110 @@ test("every stated confidence on the published film carries its ledger reading",
 
   assert.ok(checked >= 36, `the wired modules hold ${checked} of the film's ${audit.claims.length} graded claims`);
   assert.equal(notes, checked);
+
+  // Typography is part of the ruling, not decoration. The line must not sit
+  // inside the uppercase caption it follows: captions on these cards run
+  // 0.62–0.68rem, and the moral ledger's topline is a four-column grid whose
+  // last column is 150px wide. A sentence printed there is a sentence the
+  // reader is invited to skip.
+  const familyYouthHtml = render(pkg.modules.find((item) => item.kind === "family-youth")!, context)!;
+  assert.match(familyYouthHtml, /<p class="claimLedger"/, "the reading is a paragraph of its own");
+  const metaRow = familyYouthHtml.slice(
+    familyYouthHtml.indexOf('<div class="filmObservationMeta">'),
+    familyYouthHtml.indexOf("</div>", familyYouthHtml.indexOf('<div class="filmObservationMeta">')),
+  );
+  assert.doesNotMatch(metaRow, /claimLedger/, "the reading must not be nested inside the caption row");
+
+  const moralHtml = render(pkg.modules.find((item) => item.kind === "moral-analysis")!, context)!;
+  const topline = moralHtml.slice(
+    moralHtml.indexOf('<div class="filmMoralEventTopline">'),
+    moralHtml.indexOf("</div>", moralHtml.indexOf('<div class="filmMoralEventTopline">')),
+  );
+  assert.doesNotMatch(topline, /claimLedger/, "nor inside a 150px grid column");
+
+  // Giving the note its own element put it in reach of every rule that sizes
+  // a `p` inside these containers — `.filmFinalVerdict > p` is display type up
+  // to 6rem. So instead of trusting a list of containers I wrote down once,
+  // walk the real rendered markup, collect the ancestors each note actually
+  // has, and fail on any shared rule that would size it like prose.
+  const containers = new Set<string>();
+  const directParents = new Set<string>();
+  const ancestorsOfNotes = (html: string): Set<string> => {
+    const stack: string[][] = [];
+    const found = new Set<string>();
+    const tag = /<(\/?)([a-zA-Z][\w-]*)((?:[^>"']|"[^"]*"|'[^']*')*?)(\/?)>/g;
+    for (let m = tag.exec(html); m; m = tag.exec(html)) {
+      const [, closing, name, attrs, selfClosing] = m;
+      const classes = (/class="([^"]*)"/.exec(attrs)?.[1] ?? "").split(/\s+/).filter(Boolean);
+      if (closing) { stack.pop(); continue; }
+      if (classes.includes("claimLedger")) {
+        assert.equal(name, "p", "the reading is a paragraph");
+        for (const level of stack) for (const cls of level) found.add(cls);
+        for (const cls of stack[stack.length - 1] ?? []) directParents.add(cls);
+        continue;
+      }
+      if (!selfClosing && !["br", "img", "hr", "input", "meta"].includes(name)) stack.push(classes);
+    }
+    return found;
+  };
+
+  for (const moduleItem of pkg.modules) {
+    const html = render(moduleItem, context);
+    if (html) for (const cls of ancestorsOfNotes(html)) containers.add(cls);
+  }
+  assert.ok(containers.has("filmObservationGrid"), "sanity: the rendered walk found a card container");
+
+  // `final-synthesis-view` cannot be imported here (it pulls in VerdictCore),
+  // and that is exactly the view whose container sizes paragraphs at 6rem.
+  // So read the call sites too: same walk, over the JSX source.
+  for (const file of globSync("src/components/**/*.tsx")) {
+    const source = readFileSync(file, "utf8");
+    if (!source.includes("<ClaimLedgerNote")) continue;
+    const stack: string[][] = [];
+    const tag = /<(\/?)([A-Za-z][\w.-]*)((?:[^>"'{}]|"[^"]*"|'[^']*'|\{[^{}]*\})*?)(\/?)>/g;
+    for (let m = tag.exec(source); m; m = tag.exec(source)) {
+      const [, closing, name, attrs, selfClosing] = m;
+      if (closing) { stack.pop(); continue; }
+      if (name === "ClaimLedgerNote") {
+        for (const level of stack) for (const cls of level) containers.add(cls);
+        for (const cls of stack[stack.length - 1] ?? []) directParents.add(cls);
+        continue;
+      }
+      if (!selfClosing) stack.push((/className="([^"]*)"/.exec(attrs)?.[1] ?? "").split(/\s+/).filter(Boolean));
+    }
+  }
+  assert.ok(containers.has("filmFinalVerdict"), "sanity: the source walk found the verdict container");
+
+  const sheets = globSync("src/styles/**/*.css").map((file) => [file, readFileSync(file, "utf8")] as const);
+  const sized = /font-size|font-family|line-height|text-transform|letter-spacing/;
+  for (const [file, css] of sheets) {
+    for (const match of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      if (!sized.test(match[2])) continue;
+      for (const selector of match[1].split(",").map((part) => part.trim())) {
+        if (!/\bp\b\s*(:not\([^)]*\))?\s*$/.test(selector)) continue;
+        if (selector.includes("claimLedger")) continue;
+        // `.filmMoralLedger` must not match `.filmMoralLedgerMeta`, and a rule
+        // written with `>` only reaches the note if it names its real parent.
+        const reaches = selector.trim().endsWith("p") && /> \s*p$/.test(selector.trim().replace(/\s+/g, " "))
+          ? directParents
+          : containers;
+        const target = [...reaches].find((cls) => new RegExp(`\\.${cls}(?![\\w-])`).test(selector));
+        assert.ok(
+          !target,
+          `${file}: \`${selector}\` sizes paragraphs inside .${target}, which is where the ledger's `
+            + `reading prints. Exclude it with :not(.claimLedger) or the note renders as display type.`,
+        );
+      }
+    }
+  }
+
+  // And the stylesheet must keep giving it its own size, instead of letting
+  // it inherit the caption it follows.
+  const css = readFileSync("src/styles/modules/analysis.css", "utf8");
+  const rule = css.slice(css.indexOf(".claimLedger {"), css.indexOf("}", css.indexOf(".claimLedger {")));
+  const size = /font-size:\s*([\d.]+)rem/.exec(rule);
+  assert.ok(size, ".claimLedger must declare its own font-size");
+  assert.ok(Number(size![1]) >= 0.8, `the reading is set at ${size![1]}rem; captions are 0.62–0.68rem`);
 
   // Both the words the reader actually gets, on the real register.
   const familyYouth = pkg.modules.find((module) => module.kind === "family-youth")!;
