@@ -16,6 +16,17 @@ export const sceneSupportDisclosureSpeech = /опоры\s*(?:·\s*)?6\s*[—–-
 export const sceneSupportDisclosureRole = /\b(?:button|summary)\b|кнопк|сводк/i;
 export const sceneSupportDisclosureCollapsed = /\bcollapsed\b|св[её]рнут/i;
 
+// Recorded on 4165452 and 39ff63c after native activation of the scene summary.
+// The subsequent Link-not-found suggests a search scoped inside the summary;
+// test an explicit native exit before searching its sibling link list.
+// Act only on the explicit current-item announcement, never generic help text
+// or DOM state. The native run must confirm the exit and still speak the link.
+export function needsVoiceOverSummaryExit(speech) {
+  return Array.isArray(speech) && speech.some(phrase => typeof phrase === "string" &&
+    /\byou are currently on [^.!?]*,\s*inside of a summary\b/i.test(phrase));
+}
+export const voiceOverSummaryExitSpeech = /\bout of (?:a |the )?summary\b/i;
+
 // VoiceOver may announce the selected skip link and Safari's Page Menu rather
 // than saying "Item Chooser" (observed on bab389e). This only gates the setup:
 // selecting web content, entering it, and speaking the real link remain required.

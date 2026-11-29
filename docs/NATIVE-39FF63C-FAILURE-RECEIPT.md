@@ -34,3 +34,23 @@ DOM snapshot records the scene disclosure open=true and6links, each with nonempt
 `waitForStableNativeTarget` now preserves only **finite, explicitly whitelisted numeric geometry** from the callback in each of its existing last3failed observations: rect/wrap/menuRect coordinates and innerWidth/innerHeight/scrollLeft/scrollY when supplied. It issues no new browser reads and introduces no scroll, input, retry, delay, relaxed condition or timeout change. The stability key and three-consecutive-ready rule are unchanged. Missing/non-finite/string/null/arbitrary fields are not copied.
 
 Unit regression exercises negative target coordinates, valid viewport geometry, NaN/Infinity/string/null rejection and arbitrary-text stripping while preserving the same timeout, read count and recent-history bound. Node24 `npm test`: **157 infrastructure +182 domain PASS**; targeted ESLint/oxlint PASS. This diagnostic patch is **not a native repair**; the next exact-SHA hosted native run is still required, and cannot be executed locally on this Linux sandbox.
+
+## Follow-up: 291c8ee is a different native failure
+
+Verified official iOS check141412661381 for291c8eeae99b01553db64b5be41d779a89b99680:1923678 compressed bytes,SHA256158effa6bca0513ba137abc8dfe690d0e6d65f764542ec3589fb5ad9dea7ee67. This run failed during **the first simctl screenshot on `/`**, before the scene readiness probe; independent fresh-Simulator XCTest later timed out. It supplies no new scene-target coordinates and neither proves nor disproves the geometry diagnostic. Do not label this the prior344-observation scene failure.
+
+Supplemental exact-scene cold Chromium probe on unchanged product:14contexts,7widths320/390/402/430/768/1440/1920,300+700ms real font delay,CPU4. All42post-font-wait summary samples visible/hittable; product guard opened appendix without harness scroll/focus/open. `browser-audit/scene-cold-291c8ee/{report.json,probe.mjs.txt}`. Chromium-only negative reproduction, **not native iOS acceptance**.
+
+## VoiceOver summary-scope navigation candidate — native verification pending
+
+Coordination/review request7258969711 scopes changes to assistive-audit mobile scene navigation and speech classifier/tests, not product DOM. Verified39ff63c action after opening the real disclosure says:
+
+> Опоры. You are currently on a selectable text, inside of a summary.
+
+The following native findNextLink says Link not found. A plausible cause is an interaction scope still confined to the summary, not absent DOM links. This is a **hypothesis**, not established by Linux/Chromium.
+
+Candidate: retain opening action's actual speech; on macOS **only if that same phrase explicitly says current item is inside a summary**, issue exactly one native `stopInteractingWithItem` (VO-Shift-Up). A freshly cleared speech action must confirm **Out of summary**. Then run the unchanged native findNextLink and require the original Day10909 name **and link role**. No replay of activation/link search, forced DOM focus, DOM-derived speech, extra loop, expanded acceptance pattern for the link, or deadline increase. NVDA path unchanged. If speech does not say the explicit current scope, no new command is issued.
+
+Tests distinguish recorded current-scope phrase from generic help, another scope, DOM open state and text split across phrases; exit-pattern fixtures require summary exit, not merely expanded summary or table exit. These fixtures are classifier tests, **not actual exit speech evidence**. Hosted native run may reject the new exit assertion and must remain red if so. Original8minute limit retained, including this additional command. Independent review requested; no native PASS claimed.
+
+Local Node24 validation: full `npm test` **158 infrastructure +182 domain PASS**; script syntax and targeted ESLint/oxlint PASS. No product build claimed for this test-harness-only candidate. Exact new-SHA hosted native results remain required before considering this a repair or promoting PR153.
