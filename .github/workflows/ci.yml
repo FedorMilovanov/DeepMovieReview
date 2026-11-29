@@ -338,6 +338,7 @@ jobs:
           node scripts/investigation-audit.mjs http://127.0.0.1:3219
           node scripts/investigation-acts-audit.mjs http://127.0.0.1:3219
           node scripts/canonical-reader-audit.mjs http://127.0.0.1:3219
+          node scripts/reader-gate-mutation-audit.mjs http://127.0.0.1:3219
 
       - name: Retain investigation evidence even on failure
         if: always()
@@ -348,6 +349,7 @@ jobs:
             browser-audit/investigation/
             browser-audit/investigation-acts/
             browser-audit/canonical-reader/
+            browser-audit/reader-gate-mutations/
           if-no-files-found: warn
           retention-days: 14
 
