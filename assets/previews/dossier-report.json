@@ -1,0 +1,50 @@
+[
+  {
+    "width": 320,
+    "dimensions": {
+      "scroll": 320,
+      "viewport": 320
+    },
+    "errors": [],
+    "axe": []
+  },
+  {
+    "width": 390,
+    "dimensions": {
+      "scroll": 390,
+      "viewport": 390
+    },
+    "errors": [],
+    "axe": []
+  },
+  {
+    "width": 768,
+    "dimensions": {
+      "scroll": 768,
+      "viewport": 768
+    },
+    "errors": [],
+    "axe": []
+  },
+  {
+    "width": 1024,
+    "dimensions": {
+      "scroll": 1024,
+      "viewport": 1024
+    },
+    "errors": [],
+    "axe": []
+  },
+  {
+    "width": 1440,
+    "dimensions": {
+      "scroll": 1440,
+      "viewport": 1440
+    },
+    "errors": [],
+    "axe": []
+  },
+  {
+    "noJavaScript": "native lenses and film title work"
+  }
+]

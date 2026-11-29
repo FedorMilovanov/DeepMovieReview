@@ -74,7 +74,8 @@ function moduleOfKind<K extends FilmModuleKind>(filmPackage: FilmPackage, kind: 
   return filmModule;
 }
 
-function projectSceneExample(filmPackage: FilmPackage, stills: boolean): HomepageViewModel["sceneExample"] {
+/** Shared spoiler-safe scene read-model for the homepage and dossier entrance. */
+export function projectSceneExample(filmPackage: FilmPackage, stills: boolean): HomepageViewModel["sceneExample"] {
   const requiredLenses = new Set(lenses.map((lens) => lens.key));
   const scene = filmPackage.scenes?.find((item) =>
     canRevealSpoiler("NONE", item.spoilerLevel) &&

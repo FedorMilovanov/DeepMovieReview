@@ -1,0 +1,80 @@
+.section { padding-block: var(--space-8); }
+.heading { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: var(--space-7); align-items: end; margin-bottom: var(--space-6); }
+.heading h2 { max-width: none; font-size: clamp(2.1rem, 4.5vw, 4.1rem); line-height: 1.08; }
+.heading h2 span { color: var(--accent-restoration); }
+.heading > p { max-width: 42ch; margin: 0; color: var(--ink-2); font-size: 0.95rem; line-height: 1.8; }
+.workbench { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); border: 1px solid var(--stroke-default); background: var(--surface-1); }
+.material { min-width: 0; border-right: 1px solid var(--stroke-default); display: flex; flex-direction: column; }
+.materialHead { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-4); color: var(--ink-3); font: 0.6rem var(--font-meta); letter-spacing: 0.08em; text-transform: uppercase; }
+.figure { margin: 0; }
+.figure picture { display: block; background: var(--surface-canvas); }
+.figure img { display: block; width: 100%; height: auto; }
+.figure figcaption { display: grid; gap: var(--space-2); padding: var(--space-4); color: var(--ink-3); font-size: 0.68rem; line-height: 1.65; }
+.figure figcaption strong { font-weight: 400; color: var(--ink-2); font-size: 0.8rem; }
+.sceneLabel { display: grid; gap: var(--space-3); padding: var(--space-5); margin-top: auto; border-top: 1px solid var(--stroke-default); }
+.sceneLabel > span { font: 0.6rem var(--font-meta); text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-3); }
+.sceneLabel strong { font-size: 0.9rem; font-weight: 500; }
+.analysis { min-width: 0; padding: var(--space-5); display: flex; flex-direction: column; }
+.lenses { min-width: 0; padding: 0; border: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.lenses legend { padding: 0 0 var(--space-4); color: var(--ink-3); font-size: 0.75rem; }
+.lenses label { position: relative; min-width: 0; cursor: pointer; }
+.lenses input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.lenses label > span { display: flex; gap: var(--space-2); align-items: center; min-height: 48px; padding: var(--space-2); border: 1px solid var(--stroke-default); color: var(--ink-2); font-size: 0.72rem; }
+.lenses small { font: 0.6rem var(--font-meta); color: var(--ink-3); }
+.lenses input:checked + span { border-color: var(--accent-restoration); color: var(--ink-1); background: var(--surface-warm); }
+.lenses input:checked + span small { color: var(--accent-restoration); }
+.lenses input:focus-visible + span { outline: 2px solid var(--focus-color); outline-offset: var(--focus-offset); }
+.readings { padding-block: var(--space-6); }
+.reading + .reading { margin-top: var(--space-6); }
+.readingLabel { font: 0.6rem var(--font-meta); text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-restoration); line-height: 1.8; }
+.reading p { margin: var(--space-4) 0; color: var(--ink-1); font-size: clamp(1rem, 1.15vw, 1.15rem); line-height: 1.85; }
+.reading nav { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.reading nav a { display: inline-flex; align-items: center; gap: var(--space-3); min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--stroke-default); color: var(--ink-2); font-size: 0.72rem; }
+.reading nav a:hover { border-color: var(--accent-restoration); color: var(--ink-1); }
+.challenge { margin-top: auto; border-top: 1px solid var(--stroke-default); padding-top: var(--space-4); }
+.challenge > span { font: 0.65rem var(--font-meta); color: var(--accent-restoration); }
+.challenge p { margin-bottom: 0; color: var(--ink-2); font-size: 0.82rem; line-height: 1.75; }
+.proofs { border: 1px solid var(--stroke-default); border-top: 0; }
+.proofs summary { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-4) var(--space-5); min-height: 56px; cursor: pointer; color: var(--ink-1); font-size: 0.85rem; }
+.proofs summary > span { color: var(--ink-3); font-size: 0.7rem; }
+.proofGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); border-top: 1px solid var(--stroke-default); padding: var(--space-5); }
+.proofGrid article { min-width: 0; }
+.proofGrid h3 { font-size: 1.4rem; line-height: 1.2; margin-block: var(--space-3); }
+.proofGrid article > p { color: var(--ink-2); font-size: 0.85rem; }
+.proofGrid :global(.evidenceBasis) { font-size: 0.72rem; line-height: 1.8; }
+.proofGrid article > a { display: inline-flex; min-height: 44px; align-items: center; color: var(--accent-restoration); font-size: 0.75rem; }
+.endnote { color: var(--ink-3); font-size: 0.75rem; margin-top: var(--space-4); }
+.noImage { min-height: 260px; display: grid; align-content: center; justify-items: center; padding: var(--space-5); color: var(--ink-2); }
+.noImage > span { font: 3rem var(--font-meta); color: var(--accent-restoration); }
+.noImage > p { max-width: 34ch; text-align: center; font-size: 0.85rem; }
+
+/* Native radio state also works with JavaScript disabled. Older engines expose
+   all readings, rather than losing analytical content behind a dead control. */
+@supports selector(:has(*)) {
+  .reading { display: none; }
+  .reading + .reading { margin-top: 0; }
+  .workbench:has(input[value="story"]:checked) .reading[data-lens="story"],
+  .workbench:has(input[value="people"]:checked) .reading[data-lens="people"],
+  .workbench:has(input[value="relationships"]:checked) .reading[data-lens="relationships"],
+  .workbench:has(input[value="ideas"]:checked) .reading[data-lens="ideas"],
+  .workbench:has(input[value="moral-world"]:checked) .reading[data-lens="moral-world"],
+  .workbench:has(input[value="craft"]:checked) .reading[data-lens="craft"] { display: block; }
+}
+
+@media (max-width: 1050px) {
+  .lenses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .heading { gap: var(--space-5); }
+}
+@media (max-width: 760px) {
+  .section { padding-block: var(--space-6); }
+  .heading, .workbench, .proofGrid { grid-template-columns: minmax(0, 1fr); }
+  .heading { gap: var(--space-4); }
+  .material { border-right: 0; border-bottom: 1px solid var(--stroke-default); }
+  .sceneLabel { padding: var(--space-4); }
+  .analysis { padding: var(--space-4); }
+  .readings { padding-block: var(--space-5); }
+  .proofs summary, .proofGrid { padding: var(--space-4); }
+}
+@media (forced-colors: active) {
+  .lenses input:checked + span { outline: 2px solid Highlight; }
+}

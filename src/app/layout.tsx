@@ -116,7 +116,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <main id="main" tabIndex={-1}>{children}</main>
             <SiteFooter />
           </div>
-          <ExperienceDiagnostics />
+          {process.env.DMR_EMBEDDED_PREVIEW !== "true" ? <ExperienceDiagnostics /> : null}
           <MoralLensCursor />
         </ExperienceQualityProvider>
       </body>

@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FilmMediaFrame } from "@/components/film-media-frame";
+import { FilmDossierEntry } from "@/components/film-dossier-entry";
+import { FilmReaderNavigation } from "@/components/film-reader-navigation";
+import { SceneInvestigation } from "@/components/scene-investigation";
+import { projectSceneExample } from "@/lib/homepage-projection";
+import navigationStyles from "@/components/film-reader-navigation.module.css";
+import { FilmInvestigations } from "@/components/film-investigations";
+import { projectFilmInvestigations } from "@/lib/film-investigations";
 import { FilmEvidenceMap } from "@/components/film-modules/evidence-map";
 import { FilmModuleList, getVisibleFilmModules } from "@/components/film-modules/film-module-renderer";
 import { FilmSceneTable } from "@/components/film-modules/scene-table";
 import { FilmComparisonView } from "@/components/film-comparison";
 import { projectFilmComparison } from "@/lib/film-module-projection";
-import { Breadcrumbs } from "@/components/breadcrumbs";
 import { SpoilerDeepLinkGuard } from "@/components/spoiler-deep-link-guard";
-import { SpoilerLevelControl } from "@/components/spoiler-level-control";
 import { filmPackages, getFilmPackageBySlug } from "@/data/film-registry";
-import { isPreviewContentEnabled } from "@/data/site-config";
+import { filmStillsServable, isPreviewContentEnabled } from "@/data/site-config";
 import { getFilmShareAsset } from "@/data/film-share-assets";
 import { getProductionDossier } from "@/data/films/production-dossiers";
-import { pluralRu } from "@/lib/plural-ru";
 import { formatTimecode } from "@/lib/timecode";
 import { filmPageMetadata, shareImageFromAsset } from "@/lib/page-metadata";
 import { siteIndexingEnabled } from "@/lib/site-indexing";
@@ -24,12 +27,6 @@ type FilmPageProps = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ spoilers?: string | string[] }>;
 };
-
-const statusLabels = {
-  fixture: "фикстура",
-  draft: "черновик",
-  published: "опубликовано",
-} as const;
 
 export const dynamicParams = false;
 
@@ -89,6 +86,17 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
   const decision = visibleModules.find((module) => module.kind === "decision");
   const hasVisibleScenes = (filmPackage.scenes ?? []).some((scene) => canRevealSpoiler(spoilerLevel, scene.spoilerLevel));
   const hasVisibleEvidence = (filmPackage.evidence ?? []).some((record) => canRevealSpoiler(spoilerLevel, record.spoilerLevel));
+  const investigations = projectFilmInvestigations(modules, spoilerLevel);
+  const sceneExample = projectSceneExample(filmPackage, filmStillsServable());
+  const inquiryIds = new Set(sceneExample?.readings.flatMap((reading) => [...reading.evidence, ...reading.counterevidence].map((record) => record.id)) ?? []);
+  const inquiryEvidence = (filmPackage.evidence ?? []).filter((record) => inquiryIds.has(record.id) && canRevealSpoiler("NONE", record.spoilerLevel));
+  const readingLinks = [
+    ...(sceneExample ? [{ href: "#film-inquiry", label: "Исследовать сцену" }] : []),
+    ...(characters ? [{ href: `#${characters.id}`, label: "Герои" }] : []),
+    ...(decision ? [{ href: `#${decision.id}`, label: "Трудный выбор" }] : []),
+    ...(hasVisibleScenes ? [{ href: "#film-scene-table-title", label: "Сцены" }] : []),
+    ...(hasVisibleEvidence ? [{ href: "#evidence-register-title", label: "Доказательства" }] : []),
+  ];
   const moduleContext = {
     evidenceById: new Map((filmPackage.evidence ?? []).map((record) => [record.id, record])),
     formatTimecode,
@@ -100,40 +108,13 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
     <>
       <SpoilerDeepLinkGuard spoilerLevel={spoilerLevel} />
 
-      <section className="sectionShell filmPageHero" aria-labelledby="film-title">
-        <Breadcrumbs
-          trail={[{ label: "Фильмы", href: "/films" }, { label: film.title }]}
-        />
-        <FilmMediaFrame slug={film.slug} variant="hero" />
-        <div className="sectionIndex">Фильм / {researchDraft ? "исследовательский черновик" : statusLabels[film.status]} / Схема {filmPackage.schemaVersion}</div>
-        <h1 id="film-title">{film.title}</h1>
-        <p className="sectionIntro">{film.premise}</p>
-        <div className="meaningGrid">
-          <div><span>Год</span><strong>{film.year}</strong></div>
-          <div><span>Режиссёр</span><strong>{film.director}</strong></div>
-          <div><span>Жанр</span><strong>{film.genre.join(" / ")}</strong></div>
-          <div><span>Вопрос</span><strong>{film.thesisQuestion}</strong></div>
-        </div>
-        {filmPackage.article ? (
-          <Link
-            className="articleEntryLink"
-            href={withSpoilerQuery(`/films/${film.slug}/article`, spoilerLevel)}
-          >
-            <span>Читать разбор целиком</span>
-            <strong>{filmPackage.article.title}</strong>
-            <small>{filmPackage.article.standfirst}</small>
-          </Link>
-        ) : null}
-        {getProductionDossier(film.slug) ? (
-          <Link
-            className="articleEntryLink"
-            href={`/films/${film.slug}/making`}
-          >
-            <span>История создания</span>
-            <strong>{getProductionDossier(film.slug)!.title}</strong>
-            <small>{getProductionDossier(film.slug)!.standfirst}</small>
-          </Link>
-        ) : null}
+      <FilmDossierEntry
+        film={film}
+        articleHref={filmPackage.article ? withSpoilerQuery(`/films/${film.slug}/article`, spoilerLevel) : undefined}
+        makingHref={getProductionDossier(film.slug) ? `/films/${film.slug}/making` : undefined}
+        startHref={sceneExample ? "#film-inquiry" : investigations.length ? "#film-investigations" : "#film-outline-title"}
+      />
+      {researchDraft || film.status === "fixture" ? <div className={`sectionShell ${navigationStyles.notice}`}>
         {researchDraft ? (
           <aside className="researchDraftNotice" aria-label="Статус исследовательского черновика">
             <strong>Исследовательский черновик · вторичные источники · мастер не заблокирован</strong>
@@ -142,50 +123,32 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
         ) : film.status === "fixture" ? (
           <p className="fixtureNotice">Этот маршрут лишь проверяет переиспользуемый рендерер фильмов. Язык фикстуры не несёт опубликованной моральной, психологической или библейской позиции.</p>
         ) : null}
+      </div> : null}
+      <FilmReaderNavigation pathname={pathname} level={spoilerLevel} hiddenModuleCount={hiddenModuleCount} links={readingLinks} />
+      {sceneExample ? <SceneInvestigation example={sceneExample} evidence={inquiryEvidence} /> : null}
+
+      <FilmInvestigations
+        key={`${film.slug}:${spoilerLevel}`}
+        investigations={investigations}
+      />
+
+      <section className={`sectionShell ${navigationStyles.outline}`} aria-labelledby="film-outline-title">
+        <details>
+          <summary><h2 id="film-outline-title">Все разделы разбора</h2><span>Открыть оглавление ↓</span></summary>
+          <nav className="filmOutline" aria-label={`${film.title}: разделы разбора`}>
+            {comparison ? <Link href={`${outlineBase}#${comparison.id}`}><span>↗</span><strong>Battle / Сравнение</strong><small>{comparison.heading}</small></Link> : null}
+            {visibleModules.map((filmModule, index) => (
+              <Link key={filmModule.id} href={`${outlineBase}#${filmModule.id}`} scroll>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <strong>{filmModule.eyebrow ?? filmModule.kind}</strong>
+                <small>{filmModule.heading}</small>
+              </Link>
+            ))}
+          </nav>
+        </details>
       </section>
 
-      <section className="sectionShell sectionRule filmOutlineSection" aria-labelledby="film-outline-title">
-        <div>
-          <div className="sectionIndex">Фильм / План</div>
-          <h2 id="film-outline-title">Как читать разбор</h2>
-          {filmPackage.article || characters || decision || hasVisibleScenes || hasVisibleEvidence ? (
-            <nav className="filmReadingPaths" aria-label="Быстрые маршруты чтения">
-              <p>Начать с интересующего</p>
-              {filmPackage.article ? <Link href={withSpoilerQuery(`/films/${film.slug}/article`, spoilerLevel)}>Текст целиком</Link> : null}
-              {characters ? <Link href={`${outlineBase}#${characters.id}`}>По героям</Link> : null}
-              {decision ? <Link href={`${outlineBase}#${decision.id}`}>По решениям</Link> : null}
-              {hasVisibleScenes ? <Link href={`${outlineBase}#film-scene-table-title`}>По сценам</Link> : null}
-              {hasVisibleEvidence ? <Link href={`${outlineBase}#evidence-register-title`}>По опорам</Link> : null}
-            </nav>
-          ) : null}
-        </div>
-        <nav className="filmOutline" aria-label={`${film.title}: разделы разбора`}>
-          {comparison ? <Link href={`${outlineBase}#${comparison.id}`}><span>↗</span><strong>Battle / Сравнение</strong><small>{comparison.heading}</small></Link> : null}
-          {visibleModules.map((filmModule, index) => (
-            <Link key={filmModule.id} href={`${outlineBase}#${filmModule.id}`} scroll>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <strong>{filmModule.eyebrow ?? filmModule.kind}</strong>
-              <small>{filmModule.heading}</small>
-            </Link>
-          ))}
-        </nav>
-      </section>
-
-      <section className="sectionShell sectionRule" aria-labelledby="spoiler-title">
-        <div className="sectionIndex">Платформа / Спойлеры</div>
-        <div className="spoilerHeading">
-          <div>
-            <h2 id="spoiler-title">Показывать только то, что разрешил читатель.</h2>
-            <p className="sectionIntro">Видимость модулей и их пунктов вычисляется из того же уровня спойлеров — до рендера аналитического содержимого.</p>
-          </div>
-          <SpoilerLevelControl pathname={pathname} current={spoilerLevel} />
-        </div>
-        {hiddenModuleCount > 0 ? (
-          <p className="spoilerOmissionNotice" aria-live="polite">По текущему уровню спойлеров скрыт{pluralRu(hiddenModuleCount, "", "ы", "о")} {hiddenModuleCount} {pluralRu(hiddenModuleCount, "аналитический", "аналитических", "аналитических")} {pluralRu(hiddenModuleCount, "модуль", "модуля", "модулей")}.</p>
-        ) : (
-          <p className="spoilerOmissionNotice" aria-live="polite">Сейчас видны все модули разбора.</p>
-        )}
-      </section>
+      <FilmModuleList context={moduleContext} modules={visibleModules} />
 
       {comparison ? (
         <FilmComparisonView comparison={comparison} evidence={comparisonEvidence} />
@@ -214,7 +177,6 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
         spoilerLevel={spoilerLevel}
       />
 
-      <FilmModuleList context={moduleContext} modules={visibleModules} />
     </>
   );
 }

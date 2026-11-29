@@ -1,0 +1,30 @@
+.shell { padding-block: 0; }
+.spoilers { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--space-7); align-items: center; padding: var(--space-5) 0 var(--space-6); border-top: 1px solid var(--stroke-default); }
+.eyebrow { color: var(--accent-restoration); font: 0.6rem var(--font-meta); text-transform: uppercase; letter-spacing: 0.12em; }
+.spoilers h2 { font-size: 1.5rem; max-width: none; margin-top: var(--space-3); line-height: 1.2; }
+.spoilers p { color: var(--ink-3); font-size: 0.8rem; margin: var(--space-3) 0 0; max-width: 52ch; }
+.spoilers .omission { font-size: 0.7rem; }
+.spoilers :global(.spoilerControl) { border: 0; padding: 0; }
+.spoilers :global(.spoilerOption) { text-transform: none; letter-spacing: 0; font-size: 0.72rem; }
+.routes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); border-top: 1px solid var(--stroke-default); border-bottom: 1px solid var(--stroke-default); padding: var(--space-2) 0; }
+.routes > span { color: var(--ink-3); font: 0.6rem var(--font-meta); text-transform: uppercase; letter-spacing: 0.1em; margin-right: auto; }
+.routes a { min-height: 44px; display: inline-flex; align-items: center; gap: var(--space-3); color: var(--ink-2); font-size: 0.75rem; }
+.routes a > span { color: var(--accent-restoration); }
+.routes a:hover { color: var(--ink-1); }
+.outline { padding-block: var(--space-6); }
+.outline details { border: 1px solid var(--stroke-default); }
+.outline summary { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: baseline; justify-content: space-between; cursor: pointer; padding: var(--space-5); min-height: 64px; }
+.outline summary h2 { font-size: 1.5rem; display: inline; line-height: 1.3; }
+.outline summary > span { color: var(--ink-3); font-size: 0.75rem; }
+.outline nav { padding: 0 var(--space-5) var(--space-5); }
+.notice { margin-block: var(--space-4); padding: var(--space-4); border: 1px solid var(--stroke-warm); color: var(--ink-2); font-size: 0.85rem; }
+
+@media (max-width: 900px) {
+  .spoilers { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+}
+@media (max-width: 600px) {
+  .routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-4); }
+  .routes > span { grid-column: 1 / -1; padding-top: var(--space-3); }
+  .routes a { justify-content: space-between; border-bottom: 1px solid var(--stroke-subtle); }
+  .outline summary, .outline nav { padding: var(--space-4); }
+}
