@@ -24,10 +24,10 @@ jobs:
       DMR_SITE_INDEXING_ENABLED: "false"
       DMR_SITE_URL: "https://deepwaters.example.test"
     steps:
-      - name: Checkout (with parent for the patch)
+      - name: Checkout (full history for the wave-base patch)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          fetch-depth: 2
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Setup Node
@@ -64,9 +64,27 @@ jobs:
         if: always()
         shell: bash
         run: |
+          set -euo pipefail
           mkdir -p study-evidence
-          git format-patch -1 HEAD --stdout > study-evidence/gm-02-w01.patch || true
-          echo "patch bytes: $(wc -c < study-evidence/gm-02-w01.patch)"
+          # The full slice is everything this branch adds on top of the ENGINEERING
+          # integration branch it is rebased onto — not just the tip commit. Resolve
+          # that base from the public wave ref so the artifact is self-contained.
+          git fetch --no-tags --depth=50 origin arena/b698036e-deepmoviereview
+          base=$(git merge-base HEAD FETCH_HEAD)
+          git diff "$base" HEAD > study-evidence/gm-02-w01.patch
+          {
+            echo "base: $base"
+            echo "head: $(git rev-parse HEAD)"
+            echo "files: $(grep -c '^diff --git' study-evidence/gm-02-w01.patch)"
+            echo "bytes: $(wc -c < study-evidence/gm-02-w01.patch)"
+          } | tee study-evidence/patch-manifest.txt
+          # The artifact patch must apply cleanly on the base it claims. Tracked
+          # files are untouched in CI; study-evidence/ is untracked and survives
+          # the checkout, so the patch file stays available for the check.
+          git checkout --quiet "$base"
+          git apply --check study-evidence/gm-02-w01.patch
+          git checkout --quiet -
+          echo "patch applies cleanly on wave base $base"
 
       - name: Upload study evidence
         if: always()
