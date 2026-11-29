@@ -12,7 +12,9 @@ permissions:
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  # Preserve measured native evidence on the integration branch. A new candidate
+  # queues behind the running one; PR/main keep normal supersession behavior.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/arena/b698036e-deepmoviereview' }}
 
 jobs:
   app-shell:

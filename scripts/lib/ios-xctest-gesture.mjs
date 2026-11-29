@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { inspect } from "node:util";
 import { spawn, execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createWriteStream, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -21,11 +22,20 @@ export const nativeRouteMarkers = Object.freeze({
 export function validateNativeRouteMarker(html, marker) {
   assert.ok(normaliseSpace(stripTags(stripScripts(html))).includes(marker), `Native route marker is absent from rendered HTML: ${marker}`);
 }
+// Preserve the exact failing baseline and nested fetch cause. Never retry or
+// accept cached/synthetic HTML when an independent production response fails.
+export async function nativeBaselineHtml(url, { request = fetch } = {}) {
+  try {
+    const response = await request(url, { signal: AbortSignal.timeout(30000) });
+    assert.equal(response.status, 200, `Native baseline must be a real response: ${url}`);
+    assert.match(response.headers.get("content-type") ?? "", /text\/html/i);
+    return await response.text();
+  } catch (cause) {
+    throw new Error(`Native HTML baseline failed: ${url}`, { cause });
+  }
+}
 async function routeMarkerBaseline(base, route, marker) {
-  const response = await fetch(`${base}${route}`, { signal: AbortSignal.timeout(30000) });
-  assert.equal(response.status, 200, `Native route marker baseline failed: ${route}`);
-  assert.match(response.headers.get("content-type") ?? "", /text\/html/i);
-  validateNativeRouteMarker(await response.text(), marker);
+  validateNativeRouteMarker(await nativeBaselineHtml(`${base}${route}`), marker);
 }
 
 // Wait for the observer to see the actual new menu document before XCTest taps.
@@ -154,10 +164,7 @@ export function validateSpoilerNavigationOutcome({ error, events, baseUrl, basel
 }
 
 async function articleSectionBaseline(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
-  assert.equal(response.status, 200, `Article baseline must be a real response: ${url}`);
-  assert.match(response.headers.get("content-type") ?? "", /text\/html/i);
-  return parseArticleSectionIds(await response.text());
+  return parseArticleSectionIds(await nativeBaselineHtml(url));
 }
 
 async function runXcodebuild(args, logFile, deadlineMs = 660000, testEnvironment = {}) {
@@ -198,6 +205,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
     // These are fresh responses from the same build, not hard-coded section
     // counts. The native FULL document and the reached NONE document must each
     // match their respective baseline exactly.
+    report.phase = "fetching independent FULL and NONE HTML baselines";
     const base = `http://127.0.0.1:3213${nativeArticlePath}`;
     const [fullSectionIds, expectedSectionIds] = await Promise.all([
       articleSectionBaseline(`${base}?spoilers=full`), articleSectionBaseline(base),
@@ -206,6 +214,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
       expectedSectionIds.every((id, index) => id === fullSectionIds[index]) && !expectedSectionIds.includes(fullSectionIds.at(-1)),
     "NONE SSR must be a proper prefix of FULL SSR");
     report.spoilerBaseline = { fullSectionIds, expectedSectionIds, lastSectionId: fullSectionIds.at(-1) };
+    report.phase = "fetching native menu route marker baselines";
     await Promise.all(Object.entries(nativeRouteMarkers).map(([route, marker]) =>
       routeMarkerBaseline("http://127.0.0.1:3213", route, marker)));
     report.routeMarkerBaselines = nativeRouteMarkers;
@@ -339,7 +348,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
     report.phase = "native XCUITest and observer verified";
   } catch (error) {
     primaryError = error;
-    report.failures.push(String(error.stack ?? error));
+    report.failures.push(inspect(error, { depth: 8, maxStringLength: 16000 }));
     throw error;
   } finally {
     // Do not leave scheduled simctl commands running after a failure.

@@ -1046,6 +1046,8 @@ test("axe CI gate is independent of reader and native observer failures", () => 
   const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
   const axeJob = workflow.match(/^  accessibility-axe:\n([\s\S]*?)(?=^  [\w-]+:|$(?![\s\S]))/m)?.[1];
   assert.ok(axeJob, "dedicated accessibility job must exist");
+  assert.ok(workflow.includes("cancel-in-progress: ${{ github.ref != 'refs/heads/arena/b698036e-deepmoviereview' }}"),
+    "new integration candidates must queue rather than cancel running native evidence");
   assert.doesNotMatch(axeJob, /^    needs:|continue-on-error:|ios-observer-smoke|reader-regression/m);
   assert.match(axeJob, /ref: \$\{\{ github.event.pull_request.head.sha \|\| github.sha \}\}/);
   assert.match(axeJob, /install --with-deps chromium firefox webkit/);

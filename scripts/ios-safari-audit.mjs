@@ -53,7 +53,7 @@ async function runAndRecordNativeGesture(device = report.device, directory = ges
   try {
     await runNativeGestureXCTest({ device, directory, report: gestureReport, evidence: gestureEvidence });
   } catch (error) {
-    if (!gestureReport.failures.length) gestureReport.failures.push(String(error.stack ?? error));
+    if (!gestureReport.failures.length) gestureReport.failures.push(inspect(error, { depth: 8, maxStringLength: 16000 }));
     throw error;
   }
   assert.ok(gestureReport.observedMenus?.length === 4 && gestureReport.observedGesture && gestureReport.observedScene &&
@@ -423,7 +423,7 @@ try {
       report.independentGestureAfterDriverFailure.result = "passed";
     } catch (error) {
       report.independentGestureAfterDriverFailure.result = "failed";
-      report.failures.push(`Independent native gesture after driver failure: ${error.stack ?? error}`);
+      report.failures.push(`Independent native gesture after driver failure: ${inspect(error, { depth: 8, maxStringLength: 16000 })}`);
       console.error(workflowError(`Independent iOS XCUITest after driver failure: ${error.stack ?? error}`));
     }
   }

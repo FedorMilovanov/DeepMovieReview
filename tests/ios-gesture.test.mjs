@@ -693,3 +693,24 @@ test("loopback observer is valid JavaScript, is passive and requires a fresh tok
     assert.equal(proxy.errors.length, 1);
   } finally { await proxy.close(); await new Promise(resolve => upstream.close(resolve)); }
 });
+
+test("native baseline failures retain the URL and nested transport cause without retry", async () => {
+  const { nativeBaselineHtml } = await import("../scripts/lib/ios-xctest-gesture.mjs");
+  const url = "http://127.0.0.1:3213/films";
+  const cause = Object.assign(new Error("connection refused"), { code: "ECONNREFUSED" });
+  const transport = new TypeError("fetch failed", { cause });
+  let calls = 0;
+  await assert.rejects(nativeBaselineHtml(url, { request: async () => { calls++; throw transport; } }), error => {
+    assert.ok(error.message.includes(url)); assert.equal(error.cause, transport); assert.equal(error.cause.cause.code, "ECONNREFUSED"); return true;
+  });
+  assert.equal(calls, 1);
+  for (const response of [new Response("missing", { status: 404 }), new Response("{}", { headers: { "content-type": "application/json" } })]) {
+    await assert.rejects(nativeBaselineHtml(url, { request: async () => response }), error => {
+      assert.ok(error.message.includes(url)); assert.ok(error.cause); return true;
+    });
+  }
+  assert.equal(await nativeBaselineHtml(url, { request: async (_url, options) => {
+    assert.equal(_url, url); assert.ok(options.signal instanceof AbortSignal);
+    return new Response("<main>real baseline</main>", { headers: { "content-type": "text/html; charset=utf-8" } });
+  } }), "<main>real baseline</main>");
+});
