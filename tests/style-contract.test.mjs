@@ -1057,3 +1057,28 @@ test("axe CI gate is independent of reader and native observer failures", () => 
   assert.match(appJob, /reader-regression.mjs/);
   assert.doesNotMatch(appJob, /npm run test:a11y/);
 });
+
+test("VoiceOver chooser query types once and captures only after the complete query", async () => {
+  const { typeVoiceOverQuery } = await import("../scripts/lib/assistive-commands.mjs");
+  const calls = [], options = { capture: "all", timeout: 20000, retries: 1 };
+  const reader = {
+    type: async (text, settings) => calls.push(["type", text, settings]),
+    capture: async (run, settings) => { await run(); calls.push(["capture", settings]); },
+  };
+  await typeVoiceOverQuery(reader, "web content", options);
+  assert.deepEqual(calls, [["type", "web content", { ...options, capture: false }], ["capture", options]]);
+  assert.equal(options.capture, "all", "caller options must not be mutated");
+  const scenario = readFileSync("scripts/assistive-audit.mjs", "utf8");
+  assert.equal(scenario.match(/typeVoiceOverQuery\(reader, "web content", navigationOptions\), \/web content\/i, \{ observeDuring: true \}/g)?.length, 3,
+    "all three chooser paths must retain concurrent speech observation and required phrase assertions");
+  assert.doesNotMatch(scenario, /reader\.type\("web content"/);
+  let captures = 0;
+  await assert.rejects(typeVoiceOverQuery({
+    type: async () => { throw new Error("native typing failed"); },
+    capture: async () => captures++,
+  }, "web content", options), /native typing failed/);
+  assert.equal(captures, 0, "never capture or replay a failed query");
+  await assert.rejects(typeVoiceOverQuery({
+    type: async () => {}, capture: async () => { throw new Error("native capture failed"); },
+  }, "web content", options), /native capture failed/);
+});

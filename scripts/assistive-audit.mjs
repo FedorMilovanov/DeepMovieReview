@@ -7,7 +7,7 @@ import { arch, platform, release } from "node:os";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "playwright-core";
 import { nvda, voiceOver, macOSActivate, MacOSApplications } from "@guidepup/guidepup";
-import { firstTableCellSpoken, firstTableHeaderSpoken, libraryDetectionRowSpeech, macKeyboardShortcut, nativeTableRoleSpeech, needsNamedTableRead, needsTableRowRead, observeNativeSpeechDuring, sceneSupportDisclosureCollapsed, sceneSupportDisclosureRole, sceneSupportDisclosureSpeech, settleNativeSpeech, validateVoiceOverSkipLink, voiceOverChooserSpeech, warmVoiceOver } from "./lib/assistive-commands.mjs";
+import { firstTableCellSpoken, firstTableHeaderSpoken, libraryDetectionRowSpeech, macKeyboardShortcut, nativeTableRoleSpeech, needsNamedTableRead, needsTableRowRead, observeNativeSpeechDuring, sceneSupportDisclosureCollapsed, sceneSupportDisclosureRole, sceneSupportDisclosureSpeech, settleNativeSpeech, typeVoiceOverQuery, validateVoiceOverSkipLink, voiceOverChooserSpeech, warmVoiceOver } from "./lib/assistive-commands.mjs";
 import { safariDesktop } from "./lib/safari-desktop.mjs";
 import { workflowError } from "./lib/audit-report.mjs";
 
@@ -204,7 +204,7 @@ async function positionAtDocumentStart(prefix, probe) {
   if (mac) {
     await macOSActivate(MacOSApplications.Safari);
     await action(`${prefix} Item Chooser`, () => reader.perform(reader.commanderCommands.ITEM_CHOOSER, navigationOptions), /item chooser|VoiceOver Menu|On item\s+(?:Перейти к содержимому\.\s*Page Menu|Шоу Трумана: человек, который заметил камеру)/i);
-    await action(`${prefix} web content selection`, () => reader.type("web content", navigationOptions), /web content/i);
+    await action(`${prefix} web content selection`, () => typeVoiceOverQuery(reader, "web content", navigationOptions), /web content/i, { observeDuring: true });
     await action(`${prefix} web content chosen`, () => reader.press("Enter", navigationOptions), /web content/i);
     await enterVoiceOverWebArea(prefix, probe);
   } else {
@@ -255,7 +255,7 @@ try {
     // Initial-only capture can return while Item Chooser is still dismissing;
     // the following interact then lands outside, not inside, the web area.
     await action("VoiceOver Item Chooser", () => reader.perform(reader.commanderCommands.ITEM_CHOOSER, navigationOptions), voiceOverChooserSpeech);
-    await action("VoiceOver web content selection", () => reader.type("web content", navigationOptions), /web content/i);
+    await action("VoiceOver web content selection", () => typeVoiceOverQuery(reader, "web content", navigationOptions), /web content/i, { observeDuring: true });
     await action("VoiceOver web content chosen", () => reader.press("Enter", navigationOptions), /web content/i);
     // With the real page (no injected marker), interact reaches its skip link.
     // An extra next would move into the banner instead of finding h1.
@@ -417,7 +417,7 @@ try {
   if (mac) {
     await macOSActivate(MacOSApplications.Safari);
     await action("mobile VoiceOver Item Chooser", () => reader.perform(reader.commanderCommands.ITEM_CHOOSER, navigationOptions), voiceOverChooserSpeech);
-    await action("mobile VoiceOver web content selection", () => reader.type("web content", navigationOptions), /web content/i);
+    await action("mobile VoiceOver web content selection", () => typeVoiceOverQuery(reader, "web content", navigationOptions), /web content/i, { observeDuring: true });
     await action("mobile VoiceOver web content chosen", () => reader.press("Enter", navigationOptions), /web content/i);
     await enterVoiceOverWebArea("mobile VoiceOver", "mobileFocusProbe");
   } else {

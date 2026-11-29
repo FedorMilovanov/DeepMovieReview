@@ -67,6 +67,15 @@ export function macKeyboardShortcut(command) {
   return [...modifiers, key].join("+");
 }
 
+// Guidepup type() captures and waits after every character by default. Type a
+// chooser query once without per-character waits, then retain one full capture.
+// The caller concurrently observes real native speech and asserts the result.
+// Do not nest type() inside capture(): both use the same serial command queue.
+export async function typeVoiceOverQuery(reader, text, options) {
+  await reader.type(text, { ...options, capture: false });
+  await reader.capture(async () => {}, options);
+}
+
 const execute = promisify(execFile);
 export async function nativeVoiceOverPhrase() {
   const { stdout } = await execute("/usr/bin/osascript", ["-e", 'tell application "VoiceOver" to return content of last phrase'], { timeout: 2000, maxBuffer: 65536 });
