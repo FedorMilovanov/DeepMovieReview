@@ -114,9 +114,27 @@ export function SiteHeader() {
           Waters» in the one place nobody greps for words. */}
       <Link className="brand" href="/" aria-label="CAUSTICS — на главную">
         <span className="brandMark" aria-hidden="true" />
+        <span className="brandEmblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <defs>
+              <clipPath id="caustics-emblem-clip">
+                <circle cx="24" cy="24" r="20" />
+              </clipPath>
+            </defs>
+            <circle cx="24" cy="24" r="21.5" stroke="currentColor" strokeWidth="1.6" opacity="0.9" />
+            <circle className="brandEmblemGlint" cx="24" cy="24" r="21.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeDasharray="7 128" />
+            <path d="M7 24 Q24 11 41 24 Q24 37 7 24 Z" stroke="currentColor" strokeWidth="1.4" />
+            <circle cx="24" cy="24" r="5" stroke="currentColor" strokeWidth="1.3" />
+            <circle cx="24" cy="24" r="1.9" fill="currentColor" />
+            <g clipPath="url(#caustics-emblem-clip)">
+              <path className="brandEmblemWave" d="M-24 31 q6 -2.5 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" stroke="currentColor" strokeWidth="1.2" opacity="0.7" />
+              <path className="brandEmblemWave2" d="M-24 34.5 q6 -2 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" stroke="currentColor" strokeWidth="1.1" opacity="0.35" />
+            </g>
+          </svg>
+        </span>
         <span className="brandLockup">
           <span className="brandText">CAUSTICS</span>
-          <span className="brandTagline">-beyond the frame-</span>
+          <span className="brandTagline">— BEYOND THE FRAME —</span>
         </span>
       </Link>
       <nav className="siteNav" aria-label="Основная навигация">
