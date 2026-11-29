@@ -1,0 +1,167 @@
+/** Unified reader smoke coverage. Supplements, never replaces, reader-regression
+ * and native AT gates. Run against a production server. */
+import assert from "node:assert/strict";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { chromium } from "playwright-core";
+
+const base = (process.argv[2] ?? "http://127.0.0.1:3219").replace(/\/$/, "");
+const out =
+  process.env.CANONICAL_READER_AUDIT_DIR ?? "browser-audit/canonical-reader";
+mkdirSync(out, { recursive: true });
+const results = [];
+const errors = [];
+let completed = false;
+function checkpoint() {
+  writeFileSync(
+    `${out}/report.json`,
+    JSON.stringify({ base, completed, results, errors }, null, 2),
+  );
+}
+checkpoint();
+const browser = await chromium.launch({
+  executablePath: process.env.CHROME_BIN,
+  args: ["--no-sandbox"],
+});
+try {
+  for (const mode of ["no-js", "scripts-blocked"]) {
+    for (const [width, height] of [
+      [320, 568],
+      [390, 844],
+      [430, 932],
+      [768, 1024],
+      [1280, 800],
+      [1440, 900],
+      [1920, 1080],
+    ]) {
+      const context = await browser.newContext({
+        viewport: { width, height },
+        javaScriptEnabled: mode !== "no-js",
+        reducedMotion: "reduce",
+      });
+      let blocked = 0;
+      if (mode === "scripts-blocked") {
+        await context.route("**/*", (route) => {
+          if (route.request().resourceType() === "script") {
+            blocked++;
+            return route.abort();
+          }
+          return route.continue();
+        });
+      }
+      try {
+        const page = await context.newPage();
+        page.on("pageerror", (error) =>
+          errors.push({ mode, width, error: error.message }),
+        );
+        const home = await page.goto(base, { waitUntil: "load" });
+        assert.equal(home.status(), 200);
+        assert.ok(await page.locator(".observatoryPromise").isVisible());
+        assert.ok(await page.locator(".observatoryIntro").isVisible());
+        const rawHome = await home.text();
+        assert.doesNotMatch(
+          rawHome,
+          /Фиджи|Сильви|Край неба и дверь|\/film-stills\//,
+        );
+        const choose = page.getByRole("link", { name: /Выбрать фильм/ });
+        assert.equal(await choose.getAttribute("href"), "#films");
+        await choose.click();
+        const film = page.locator('#films a[href="/films/the-truman-show"]');
+        assert.ok(await film.isVisible());
+        await film.click();
+        assert.equal(new URL(page.url()).search, "");
+        assert.equal(await page.locator(".articleSection").count(), 1);
+        let previousCount = 0;
+        for (const level of ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"]) {
+          const suffix =
+            level === "NONE" ? "" : `?spoilers=${level.toLowerCase()}`;
+          const canonical = `${base}/films/the-truman-show${suffix}`;
+          // Follow the real legacy redirect, including fragment inheritance.
+          const response = await page.goto(
+            `${base}/films/the-truman-show/article?spoilers=${level}#article-top`,
+            { waitUntil: "load" },
+          );
+          assert.equal(response.status(), 200);
+          assert.equal(page.url(), `${canonical}#article-top`);
+          assert.equal(await page.locator("main h1").count(), 1);
+          const sections = await page.locator(".articleSection").count();
+          assert.ok(
+            sections > previousCount,
+            `${level}: more consent must open more chapters`,
+          );
+          previousCount = sections;
+          assert.ok(await page.locator(".articleStandfirst").isVisible());
+          assert.equal(
+            await page
+              .locator(".articleHeaderLinks a")
+              .first()
+              .getAttribute("href"),
+            `/films/the-truman-show/dive${level === "NONE" ? "" : `?act=sirius&spoilers=${level.toLowerCase()}`}`,
+          );
+          const raw = await response.text();
+          const hasKitchen = ["MAJOR", "ENDING", "FULL"].includes(level);
+          const hasEnding = ["ENDING", "FULL"].includes(level);
+          for (const [id, allowed] of [
+            ["truman-ev-knife-call", hasKitchen],
+            ["truman-ev-escape", hasEnding],
+          ]) {
+            assert.equal(
+              raw.includes(id),
+              allowed,
+              `${level}: ${id} payload boundary`,
+            );
+          }
+          assert.equal(raw.includes("FilmPlotHub"), level === "FULL");
+          const comparison = page.locator("#truman-comparison");
+          assert.equal(await comparison.count(), hasEnding ? 1 : 0);
+          const appendix = page.locator("#film-evidence-appendix");
+          assert.equal(await appendix.getAttribute("open"), null);
+          // Native disclosure remains reachable even without any scripts.
+          await appendix.locator(":scope > summary").click();
+          assert.equal(await appendix.getAttribute("open"), "");
+          if (hasEnding) {
+            assert.ok(await comparison.isVisible());
+            assert.match(await comparison.innerText(), /Вацлав Гавел/);
+            assert.equal(
+              await comparison.locator('input[type="radio"]:disabled').count(),
+              6,
+            );
+          }
+          const geometry = await page.evaluate(() => ({
+            width: innerWidth,
+            scrollWidth: document.documentElement.scrollWidth,
+          }));
+          assert.ok(
+            geometry.scrollWidth <= geometry.width + 1,
+            JSON.stringify(geometry),
+          );
+          results.push({
+            mode,
+            width,
+            height,
+            level,
+            sections,
+            legacyRedirect: "passed",
+            appendix: "passed",
+            overflow: false,
+          });
+          checkpoint();
+        }
+        if (mode === "scripts-blocked")
+          assert.ok(blocked > 0, "script blocking was not exercised");
+      } finally {
+        await context.close();
+      }
+    }
+  }
+  assert.deepEqual(errors, []);
+  completed = true;
+} catch (error) {
+  errors.push({ error: String(error?.stack ?? error) });
+  throw error;
+} finally {
+  await browser.close();
+  checkpoint();
+}
+console.log(
+  `Canonical reader: ${results.length} level/viewport/mode journeys passed. Native AT not tested.`,
+);
