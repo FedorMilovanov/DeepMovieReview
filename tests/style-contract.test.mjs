@@ -1048,7 +1048,8 @@ test("axe CI gate is independent of reader and native observer failures", () => 
   assert.ok(axeJob, "dedicated accessibility job must exist");
   assert.ok(workflow.includes("cancel-in-progress: ${{ github.ref != 'refs/heads/arena/b698036e-deepmoviereview' }}"),
     "new integration candidates must queue rather than cancel running native evidence");
-  assert.doesNotMatch(axeJob, /^    needs:|continue-on-error:|ios-observer-smoke|reader-regression/m);
+  assert.doesNotMatch(axeJob, /^    needs:/m);
+  assert.doesNotMatch(axeJob, /continue-on-error:|ios-observer-smoke|reader-regression/);
   assert.match(axeJob, /ref: \$\{\{ github.event.pull_request.head.sha \|\| github.sha \}\}/);
   assert.match(axeJob, /install --with-deps chromium firefox webkit/);
   assert.match(axeJob, /npm run test:a11y/);
@@ -1083,4 +1084,22 @@ test("VoiceOver chooser query types once and captures only after the complete qu
   await assert.rejects(typeVoiceOverQuery({
     type: async () => {}, capture: async () => { throw new Error("native capture failed"); },
   }, "web content", options), /native capture failed/);
+});
+
+test("reader comparison audit opens the native appendix by keyboard before visible assertions", async () => {
+  const { openReaderAppendix } = await import("../scripts/lib/reader-disclosures.mjs");
+  let opened = false; const calls = [];
+  const summary = { focus: async () => calls.push("focus summary") };
+  const appendix = { count: async () => 1, evaluate: async () => opened,
+    locator: selector => { assert.equal(selector, ":scope > summary"); return summary; } };
+  const page = { locator: selector => { assert.equal(selector, ".filmReadingAppendix"); return appendix; },
+    keyboard: { press: async key => { calls.push(key); opened = true; } } };
+  await openReaderAppendix(page);
+  assert.deepEqual(calls, ["focus summary", "Enter"]);
+  await openReaderAppendix(page);
+  assert.equal(calls.length, 2, "an open appendix must not be toggled closed");
+  opened = false; page.keyboard.press = async () => {};
+  await assert.rejects(openReaderAppendix(page), /appendix must open by keyboard/);
+  appendix.count = async () => 0;
+  await assert.rejects(openReaderAppendix(page), /one native reader appendix/);
 });

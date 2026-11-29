@@ -9,6 +9,7 @@ import { chromium, firefox, webkit } from "playwright-core";
 import { parseArticleSectionIds } from "./lib/ios-spoiler-observation.mjs";
 import { waitForImagePaint, waitForImageResource } from "./lib/reader-image.mjs";
 import { workflowError } from "./lib/audit-report.mjs";
+import { openReaderAppendix } from "./lib/reader-disclosures.mjs";
 
 const engines = { chromium, firefox, webkit };
 const base = (process.env.BASE_URL ?? "http://127.0.0.1:3212").replace(/\/$/, "");
@@ -214,6 +215,7 @@ for (const engine of requested) {
                 assert.equal(await page.locator("#truman-comparison").count(), shouldReveal ? 1 : 0);
                 if (shouldReveal) {
                   assert.equal(await page.locator('#truman-comparison input[type="radio"]:disabled').count(), 6);
+                  await openReaderAppendix(page);
                   assert.ok((await page.locator("#truman-comparison").innerText()).includes("Вацлав Гавел"));
                 }
               }
@@ -479,6 +481,7 @@ for (const engine of requested) {
     });
     await check(`${engine} interactive comparison and keyboard`, page, async () => {
       await page.goto(`${base}/films/the-truman-show?spoilers=ENDING`, { waitUntil: "domcontentloaded" });
+      await openReaderAppendix(page);
       const section = page.locator("#truman-comparison");
       await section.locator('input[type="radio"]').first().waitFor({ state: "visible" });
       // Wait for hydration rather than assuming an enabled-JS browser has it.
