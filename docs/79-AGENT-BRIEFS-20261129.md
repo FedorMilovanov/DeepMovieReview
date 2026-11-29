@@ -9,7 +9,7 @@
 
 - не добавлять зависимости в `package.json`;
 - не менять `src/data/film-registry.ts`, контракты филмов и валидаторы;
-- не ослаблять проверки в `scripts/*-audit.mjs` и `tests/*` ради зелёного;
+- не ослаблять аудиты в `scripts/` и тесты в `tests/` ради зелёного;
 - не пушить в `main` и не открывать PR без явного разрешения;
 - каждая правка — с прогоном `npx tsc --noEmit`, `npm run lint`,
   `npm run audit:styles`, `node scripts/premium-audit.mjs --base <url>`.

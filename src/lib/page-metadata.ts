@@ -10,7 +10,7 @@ import type { VisualAssetManifest } from "./visual-assets";
  *      standfirst, never the ending and never a module conclusion;
  *   2. metadata describes **this page**, not the site. Without a page-level
  *      `openGraph`, Next inherits the layout's card and every shared link turns
- *      into the same generic «Глубокие воды» block.
+ *      into the same generic «Caustics» block.
  *
  * The builders are pure so the rule can be tested: `generateMetadata` only
  * adds routing concerns (canonical URL, robots) on top of these objects.
@@ -29,7 +29,7 @@ export const SITE_SHARE_IMAGE: ShareImage = {
   url: "/og-home.png",
   width: 1200,
   height: 630,
-  alt: "Deep Waters / Глубокие воды — исследование кино через библейскую картину мира",
+  alt: "Caustics — исследование кино через библейскую картину мира",
 };
 
 /**
@@ -134,7 +134,7 @@ function card(
     description,
     openGraph: {
       type,
-      siteName: "Глубокие воды",
+      siteName: "Caustics",
       locale: "ru_RU",
       url,
       title,
@@ -149,7 +149,7 @@ function card(
  * Two budgets this file has to respect, and neither of them is ours.
  *
  * A tab and a search result give a page about 55–60 characters of headline; the
- * layout then appends « · Глубокие воды» (16 more). A snippet gets about 160
+ * layout then appends « · Caustics» (10 more). A snippet gets about 160
  * characters. Both are truncation points, not suggestions: a title that runs to
  * 127 characters is not a longer title, it is a title whose second half nobody
  * reads.
@@ -203,7 +203,7 @@ export function describeFilmPackage(filmPackage: FilmPackage): string {
   if (filmPackage.research?.state === "SECONDARY_SOURCES") {
     return `${film.title} — исследовательский черновик по вторичным источникам; точный просмотренный мастер ещё не заблокирован.`;
   }
-  return `${film.title} — структурная фикстура платформы «Глубокие воды».`;
+  return `${film.title} — структурная фикстура платформы «Caustics».`;
 }
 
 export function filmPageMetadata(

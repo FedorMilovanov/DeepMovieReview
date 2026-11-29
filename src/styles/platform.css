@@ -3,7 +3,7 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 
 /*
- * Deep Waters platform bridge.
+ * Caustics platform bridge.
  *
  * Tailwind is intentionally used without Preflight because the application already
  * owns a precise cinematic reset/base layer. Signature editorial and optical scenes
