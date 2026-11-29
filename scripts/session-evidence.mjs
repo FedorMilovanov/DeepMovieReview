@@ -97,6 +97,40 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check(`${width}: no script errors`, flow.errors.length === 0, flow.errors.join(" | "));
 }
 
+// 3b. A 640px screen at deviceScaleFactor 2 is the wave's stand-in for a 200%
+// zoomed phone: the same layout, twice the pixels per CSS unit.
+{
+  const context = await browser.newContext({ viewport: { width: 640, height: 900 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const zoomed = {};
+  for (const [name, url] of [["session", "/films/the-truman-show/session?spoilers=minor"], ["kitchen", "/films/the-truman-show/session/truman-session-02?spoilers=major"]]) {
+    await page.goto(`${BASE}${url}`, { waitUntil: "networkidle" });
+    zoomed[name] = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      clipped: [...document.querySelectorAll("main *")].filter((element) => {
+        const style = getComputedStyle(element);
+        return element.scrollWidth > element.clientWidth + 2 && style.overflowX === "visible";
+      }).length,
+      smallTargets: [...document.querySelectorAll("main a, main button")].filter((element) => {
+        const box = element.getBoundingClientRect();
+        return box.height > 0 && box.height < 24;
+      }).length,
+    }));
+  }
+  await page.screenshot({ path: `${OUT}/zoom-640x2.png` });
+  result.zoom = { ...zoomed, errors };
+  await context.close();
+
+  for (const name of ["session", "kitchen"]) {
+    check(`zoom 640@2 ${name}: no sideways scroll`, zoomed[name].overflow === 0, `${zoomed[name].overflow}px`);
+    check(`zoom 640@2 ${name}: nothing clipped`, zoomed[name].clipped === 0, String(zoomed[name].clipped));
+    check(`zoom 640@2 ${name}: every target is 24px tall`, zoomed[name].smallTargets === 0, String(zoomed[name].smallTargets));
+  }
+  check("zoom 640@2: no script errors", errors.length === 0, errors.join(" | "));
+}
+
 // 4. The second session keeps its own shape: three marks on the still, two
 // subtitle-only records, and a return into the chapter it actually studies.
 {
