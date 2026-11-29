@@ -201,6 +201,18 @@
   line-height: 1.5;
 }
 
+/* The instrument's own voice: the external film-viewer/researcher frame,
+   declared so the three in-scene positions are never read as the analyst. */
+.studyAnalystFrame { display: grid; gap: var(--space-1); color: var(--ink-3); font-size: 0.85rem; line-height: 1.55; border-top: 1px solid var(--stroke-subtle); padding-top: var(--space-3); }
+
+.studyAnalystFrameLabel {
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
 /* The readout column. */
 .studyReadoutColumn { display: grid; gap: var(--space-4); align-content: start; }
 

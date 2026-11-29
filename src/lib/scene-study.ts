@@ -86,6 +86,10 @@ export type SceneStudyConfig = {
   sceneId: string;
   title: string;
   standfirst: string;
+  /** The instrument's own voice: the external film-viewer/researcher frame,
+      distinct from the in-scene knowledge positions. The counter-argument,
+      source limit and synthesis speak from this frame, not from a position. */
+  analystFrame?: string;
   /** The study is gated at this ceiling; it never reveals below it. */
   minimumSpoilerLevel: SpoilerLevel;
   positions: StudyPosition[];
@@ -145,6 +149,7 @@ export type ProjectedSceneStudy = {
   sceneEnd?: string;
   title: string;
   standfirst: string;
+  analystFrame?: string;
   minimumSpoilerLevel: SpoilerLevel;
   positions: StudyPosition[];
   beats: ProjectedStudyBeat[];
@@ -273,6 +278,7 @@ export function projectSceneStudy(
       sceneEnd: scene.endTimestampSeconds === undefined ? undefined : context.formatTimecode(scene.endTimestampSeconds),
       title: config.title,
       standfirst: config.standfirst,
+      analystFrame: config.analystFrame,
       minimumSpoilerLevel: config.minimumSpoilerLevel,
       positions: config.positions,
       beats,

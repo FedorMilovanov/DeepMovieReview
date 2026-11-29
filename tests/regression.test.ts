@@ -7748,3 +7748,25 @@ test("NONE kitchen study contains no MAJOR text (case-insensitive leak guard)", 
   }
   assert.ok(checked >= 10, `the leak guard must inspect protected MAJOR strings (checked ${checked})`);
 });
+
+test("scene study declares the analyst frame distinct from the in-scene positions", () => {
+  // The three positions are knowledge states inside the film's world; the third
+  // is the control room that produces the broadcast, not the Weir-film viewer.
+  assert.deepEqual(trumanKitchenStudy.positions.map(p => p.id), ["truman", "viewer", "control"]);
+  assert.equal(trumanKitchenStudy.positions[2].label, "Аппаратная");
+  // The in-scene viewer position must not speak as the external "we".
+  assert.ok(!/^мы\b/i.test(trumanKitchenStudy.positions[1].role), "the show-viewer role is an in-scene stance, not the analyst's «мы»");
+  // The instrument's own voice is declared explicitly and passes through the projection.
+  assert.ok(trumanKitchenStudy.analystFrame && trumanKitchenStudy.analystFrame.trim().length > 40, "the analyst frame is declared");
+  const projection = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "MAJOR", studyContext());
+  assert.equal(projection.state, "ready");
+  if (projection.state === "ready") assert.equal(projection.study.analystFrame, trumanKitchenStudy.analystFrame);
+  // Every kitchen anchor lives in the BONDS chapter (MAJOR), at or below the study ceiling.
+  const bonds = theTrumanShowArticle.sections.find(s => s.id === "truman-article-bonds");
+  assert.ok(bonds && bonds.spoilerLevel === "MAJOR", "the kitchen anchors resolve in the MAJOR BONDS chapter");
+  const blockIds = new Set(bonds!.blocks.map(b => b.id));
+  for (const anchor of [trumanKitchenStudy.articleAnchorBlockId, trumanKitchenStudy.synthesis.articleSectionId]) {
+    assert.ok(anchor, "anchor declared");
+  }
+  assert.ok(blockIds.has("truman-article-duel-kitchen") && blockIds.has("truman-article-camera-film"), "kitchen entry and counter-return blocks are in BONDS");
+});

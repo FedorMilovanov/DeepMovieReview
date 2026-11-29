@@ -159,6 +159,9 @@ export function SceneStudy({ study }: { study: ProjectedSceneStudy }) {
               ))}
             </div>
             <p className="studyPositionQuestion">{position.question}</p>
+            {study.analystFrame ? (
+              <p className="studyAnalystFrame"><span className="studyAnalystFrameLabel">Рамка исследователя</span>{study.analystFrame}</p>
+            ) : null}
           </div>
         </div>
 

@@ -15,6 +15,10 @@ import type { SceneStudyConfig } from "@/lib/scene-study";
  * the renderer and projection are shared.
  */
 
+/** In-scene knowledge states within the film's world — NOT the external
+ *  film-viewer. The third position is the control room that produces the
+ *  broadcast, not the audience of Peter Weir's film. The external analyst
+ *  (film-viewer/researcher) is the instrument's own frame: see `analystFrame`. */
 const KITCHEN_POSITIONS = [
   {
     id: "truman",
@@ -25,7 +29,7 @@ const KITCHEN_POSITIONS = [
   {
     id: "viewer",
     label: "Зритель шоу",
-    role: "мы знаем, что это эфир",
+    role: "знает, что это эфир",
     question: "На кого работает эта сцена?",
   },
   {
@@ -43,6 +47,8 @@ export const trumanKitchenStudy: SceneStudyConfig = {
   title: "Кухня: одна сцена — два фильма",
   standfirst:
     "Ссора, рекламная речь о какао и просьба о помощи. Переключайте знание — и смотрите, как одни и те же слова и жесты становятся разным фильмом для того, кто внутри, и для тех, кто смотрит.",
+  analystFrame:
+    "Три позиции — знания внутри мира фильма: Труман не знает, что идёт эфир; зритель шоу знает, что смотрит представление; аппаратная его ведёт. Сам инструмент говорит из внешней рамки — мы, зрители фильма Питера Уира, можем остановить кадр, прочесть субтитр и разобрать конструкцию. Возражение, предел источника и синтез звучат из этой рамки исследователя, а не от лица одной из трёх позиций.",
   minimumSpoilerLevel: "MAJOR",
   positions: [...KITCHEN_POSITIONS],
   divergenceBeatId: "kitchen-cocoa",
@@ -64,7 +70,7 @@ export const trumanKitchenStudy: SceneStudyConfig = {
         },
         viewer: {
           status: "INFERRED",
-          text: "Мы уже знаем, что Мэрил — актриса, а кухня — декорация. Тот же текст для нас — продуктовая речь, адресованная аудитории шоу. Сцена читается как мрачная комедия о браке, у которого есть спонсор.",
+          text: "Зритель шоу знает, что Мэрил — актриса контракта, а кухня — декорация. Тот же текст для него — продуктовая речь, адресованная аудитории. Сцена читается как мрачная комедия о браке, у которого есть спонсор.",
         },
         control: {
           status: "INFERRED",
@@ -137,7 +143,7 @@ export const trumanKitchenStudy: SceneStudyConfig = {
         },
         viewer: {
           status: "UNVERIFIED",
-          text: "Можно прочитать просьбу как обращение к создателям шоу — к тем, кто может вмешаться. Но субтитр и выборка звука не устанавливают ни говорящего, ни адресата. Даже наше знание о шоу не закрывает этот пробел.",
+          text: "Можно прочитать просьбу как обращение к создателям шоу — к тем, кто может вмешаться. Но субтитр и выборка звука не устанавливают ни говорящего, ни адресата. Даже знание зрителя о шоу не закрывает этот пробел.",
         },
         control: {
           status: "INFERRED",
