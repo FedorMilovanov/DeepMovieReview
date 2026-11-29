@@ -1,6 +1,6 @@
 import type { FilmPackage } from "./film-package";
 import type { VisualAssetManifest } from "./visual-assets";
-import { SITE_NAME, SITE_TAGLINE, SITE_TITLE_LINE } from "@/data/site-identity";
+import { SITE_NAME, SITE_TITLE_LINE } from "@/data/site-identity";
 
 /**
  * Machine-readable page identity.

@@ -7596,8 +7596,12 @@ test("the publication's name is written once and spelled the owner's way", () =>
   const offenders = walk("src").filter((file) => {
     const text = stripComments(readFileSync(file, "utf8"));
     // Word-boundary, not a quote: a name can come back as visible JSX text
-    // (<strong>Deep Waters</strong>) just as easily as as a string literal.
-    return /\bDeep Waters\b|"Глубокие воды|content: "DW"/.test(text);
+    // (<strong>Deep Waters</strong>), as a string literal, as an inflected Russian form
+    // («Глубоких вод»), or as a slug (deepwaters-method).
+    return (
+      /\bDeep Waters\b|content: "DW"|deep[-_ ]*waters/i.test(text) ||
+      /Глубоки[ехм]\s+вод/.test(text)
+    );
   });
   assert.deepEqual(offenders, [], "the retired name survives nowhere in shipped strings");
 });

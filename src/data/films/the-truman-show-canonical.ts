@@ -1350,7 +1350,7 @@ export const theTrumanShowCanonicalPackage: FilmPackage = {
       eyebrow: "14 / Метод и источники",
       heading: "Источники и издание — Шоу Трумана",
       spoilerLevel: "NONE",
-      methodologyVersion: "deepwaters-method-v1",
+      methodologyVersion: "editorial-method-v1",
       editorialRevision: "article-v2",
       // Delegated editorial signature (docs/53 §1): the date records an act the
       // editor authorised, so it must never be mistaken for a personal re-read.

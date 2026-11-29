@@ -366,7 +366,7 @@ export function ArticleView({
   formatTimecode,
   moduleHeadings,
 }: ArticleViewProps) {
-  const { visibleSections, hiddenSections, nextHiddenLevel } = projection;
+  const { visibleSections, hiddenSections } = projection;
   const readingMinutes = articleReadingMinutes(article, projection);
   const complete = hiddenSections === 0;
   const readingSections = [
