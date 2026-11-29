@@ -162,7 +162,7 @@ export function SiteHeader() {
           if (!video || emblemFailed.current) return;
           const session = ++emblemSession.current.generation;
           video.muted = true;
-          if (!video.getAttribute("src")) video.src = "/art/deep-waters-hover.mp4";
+          if (!video.getAttribute("src")) video.src = "/art/caustics-hover.mp4";
           void video.play().catch((error: unknown) => {
             if (session !== emblemSession.current.generation || (error instanceof DOMException && error.name === "AbortError")) return;
             restoreEmblemPoster(video);
@@ -172,7 +172,7 @@ export function SiteHeader() {
         onPointerCancel={endEmblemHover}
       >
         <span className="brandMark" aria-hidden="true"><video ref={emblemVideoRef} className="brandEmblemVideo"
-          poster="/art/deep-waters-emblem.png" width={144} height={144} muted loop playsInline preload="none"
+          poster="/art/caustics-emblem.png" width={144} height={144} muted loop playsInline preload="none"
           disablePictureInPicture disableRemotePlayback tabIndex={-1} aria-hidden="true"
           data-playing={emblemPlaying || undefined}
           onPlay={() => setEmblemPlaying(true)}

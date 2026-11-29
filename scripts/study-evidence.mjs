@@ -233,7 +233,7 @@ for (const width of [390, 320]) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
   const page = await ctx.newPage();
   try {
-    await page.route("**/deep-waters-hover.mp4", route => route.abort());
+    await page.route("**/caustics-hover.mp4", route => route.abort());
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     await page.waitForSelector(".siteHeader .brand", { timeout: 10000 });
     await page.locator(".siteHeader .brand").hover();

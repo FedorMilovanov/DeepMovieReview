@@ -734,7 +734,7 @@ try {
       const video=page.locator(".brandEmblemVideo");
       assert.equal(await video.count(),1,"one surface even before hover");
       assert.equal(await video.getAttribute("src"),null,"no video requested on cold entry");
-      assert.equal(await video.getAttribute("poster"),"/art/deep-waters-emblem.png");
+      assert.equal(await video.getAttribute("poster"),"/art/caustics-emblem.png");
       assert.equal(await brand.locator("img").count(),0,"no mismatched overlaid image");
       await page.waitForFunction(()=>Boolean(document.documentElement.dataset.experienceMode));
       const bounds=await video.boundingBox();
