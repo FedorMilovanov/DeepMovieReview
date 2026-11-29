@@ -1,5 +1,7 @@
 # Early SSR anchor repair candidate, not a font-policy/root-cause closure
 
+> **Follow-up: not accepted.** Later interleaved review reproduced a positional failure even with this SSR candidate. Earlier zero-failure series below remain historical measurements, not a universal repair claim. See follow-up at end. Neither SSR nor the proposed optional-font policy closes all diagnostics.
+
 ## Review as work progressed
 
 Read MAX2 request7257161344, then corrections7257290593 and7257307540 in full as they arrived. MAX2 withdrew his React/effect guard and earlier font-metrics/px recommendations. This candidate is **not that hydration-time guard**: it installs during initial SSR parsing, before load/font completion. Clarified distinction and remaining reds in7257324400. Also read GM02 accessibility update7257278909 and register round127257225004; neither surface integrated or edited.
@@ -44,3 +46,30 @@ Node24previewproductionbuild,typecheck,lint,156infrastructure+182domain testsPAS
 GM05 independent report7257314359 reproduces the unmodified4165452 geometric defect in another Chromium installation, but not in every width/CPU condition; other failures there are font-status-only. This supports keeping geometry and readiness results separate, not calling the race deterministic across machines. GM05 has not tested this new SSR candidate.
 
 Independent MAX1/MAX2 review requested for static early script and canonical synchronization/additional300ms coverage. Candidate improves measured post-load geometry on our two red conditions; does not establish zero first-paint shift, universal font-policy correctness, no-JS anchor fix or strict font-readiness closure. Existing fullreader/nativeiOS/ownerhomepage-spoiler choices remain open. Do not promote PR153 from these partial results or borrow old green CI. Need exact new-SHA hosted run and independent review.
+
+## Follow-up: independent optional-policy review and new SSR failure
+
+Read MAX2 comments7257384526,7257388879,7257496043,7257502978 in full; read GM02 study measurements7257433565 and GM05 conflict/asset map7257548572 plus arithmetic correction7257551751. These do not authorize typography/branding policy or another branch merge. GM02 reports study CLS without navigation-target failure; do not turn that into an executed ENG study-anchor regression claim.
+
+Fetched MAX2 patch5458101 without switching branch. Archived0c86b2b into isolated `/tmp/eng-optional-review`, hardlinked installed dependencies, applied the layout/C07 patches plus complete fonts.css and proposed test, built successfully in identical CI env. Served3221; verified compiled CSS has18 actual `font-display:optional` declarations. No product source in current branch changed for this experiment. Compare actual SSR+swap3219 (the comparison runner labels it baseline) versus SSR+optional3221 (candidate). Both contain the same SSR script; these results do NOT isolate optional without SSR.
+
+Unmodified official comparison runner; all responses actually exercise delayed fonts; completed=true/errors=[]:
+
+| Conditions | SSR+swap geometry failures | SSR+optional geometry failures | SSR+swap strict failures | SSR+optional strict failures |
+| --- | --- | --- | --- | --- |
+|300ms,CPU1,768+1440,two rounds|**1/4**|0/4|3/4|**2/4**|
+|700ms,CPU4,1440,two rounds|0/2|0/2|2/2|**2/2**|
+
+Reports: `browser-audit/optional-review-300/report.json`, `browser-audit/optional-review-cpu4/report.json`. Strict optional failures: t0 loading in both1440/300ms cases, third sample loading in both CPU4 cases. Therefore MAX2's universal claim that optional eliminates loading snapshots and closes both predicates was **not independently reproduced**. Optional controls font display, not a permanent loaded state for all FontFaceSet activity. No gate relaxation or typography-policy adoption follows from this.
+
+**New SSR positional failure, not buried:** round1/1440/300ms, beforeFontWait top−534.78125, all three post-wait samples top−534.96875 versus expected194, final scrollY16763. This is a large miss, **not the original+10px signature**. Its cause is not established. This supersedes any inference that prior all-in-tolerance SSR series proved universal geometric closure. Candidate remains unaccepted; next root-cause work must retain this case, instrument native/hash/product scrolling timing without altering it, and compare the unmodified pre-SSR baseline. Posted exact mixed findings/request to correct closure claim in7257556530.
+
+A separate read-only lifecycle trace on SSR+swap,CPU4/700ms/1440,three rounds establishes repeated readiness cycles: initial loadingdone≈2050/2076/2127ms includes Inter+JetBrains; later loading≈3822/3802/3666ms and loadingdone≈4707/4686/4514ms specifically includes Oswald Cyrillic+Latin. All12 measured positions in that trace stayed within3px; this is not the later failing300ms case. `browser-audit/font-lifecycle-0c86b2b/{report.json,probe.mjs}`. Instrumentation observes events only, does not inject alignment/font loads. Why Oswald is first requested late is not isolated.
+
+### Exact-SHA hosted checks, not acceptance
+
+Run46273058027 at0c86b2b: app-shell fails **Browser visual and reader audit**, Chromium **47/93PASS,46FAIL**; first diagnostic requires spoiler controls before introduction, tail hidden spoilerOption and no-:has0vs6. Canonical/investigation step completed successfully. Axe three engines, Windows actual AT, Chromium/Firefox contrast and CodeQL completed successfully when inspected; native iOS and WebKit contrast still running. Success of an evidence-publication check is transport success, not an AT pass.
+
+Actual macOS AT fails **eight-minute scenario deadline at mobile evidence outcome**. Official read-a11y-evidence verified check141382418598, revision0c86b2b0bf4de4ebe7b17b87d58a31346fab5c68,317374bytes,SHA25668585d961d29744d95ac003e94becbfec2444fdf01d382781581eb40ad217d2f. Do not misreport the prior SHA's Link-not-found as this run's exact failure.
+
+Prior4165452 run46271314403 separately failed VoiceOver link navigation: actual spoken sequence scene row→collapsed summary→open summary→Link not found. Its diagnostic shows open=true and6nonempty links with clientRects, which establishes DOM presence only, not native AX usability. Verified check141374916240 transport/revision/hash,408506bytes,SHA256668174b84f9f38dffb68e9fb8248d42885089e1c38f7990e4b562c32dede9a86. Inspected the actual failure PNG: zoomed Safari scene row and VoiceOver Link not found overlay visible. Requested independent native-owner review7257368515; no concurrent assistive-audit/disclosure edits or timeout inflation. Azure log/artifact redirects unavailable here (EOF), so diagnostics recovered from Checks API instead.
