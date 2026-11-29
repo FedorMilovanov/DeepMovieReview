@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { FilmMediaFrame } from "@/components/film-media-frame";
 import { FilmTransitionLink } from "@/components/film-transition-link";
 import { filterFilmIndex, type FilmIndexSearchEntry } from "@/lib/film-index";
+import { Glyph } from "@/components/brand/glyph";
 import { pluralRu } from "@/lib/plural-ru";
 import { useHydrated } from "@/lib/use-hydrated";
 
@@ -59,7 +60,7 @@ export function FilmIndexFilter({ films }: { films: FilmIndexEntry[] }) {
         ))}
       </div>
       {visible.length === 0 ? (
-        <p className="fixtureNotice">Ничего не найдено. Попробуйте другое название.</p>
+        <p className="fixtureNotice fixtureEmpty"><Glyph name="fog" size={18} />Ничего не найдено. Попробуйте другое название.</p>
       ) : null}
     </>
   );

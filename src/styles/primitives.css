@@ -106,6 +106,17 @@ h3 {
   opacity: 0.45;
 }
 
+/* A chapter sign replaces the dash rather than joining it: one mark, not a
+   dash and a mark arguing about which one starts the line. */
+.sectionIndex:has(> svg)::before {
+  display: none;
+}
+
+.sectionIndex > svg {
+  flex: none;
+  color: var(--ink-3);
+}
+
 .sectionShell {
   width: min(calc(100% - 2 * var(--gutter)), var(--container-max));
   padding-block: clamp(var(--space-8), 9vw, var(--space-10));

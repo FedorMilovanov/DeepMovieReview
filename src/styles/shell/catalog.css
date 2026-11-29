@@ -70,6 +70,17 @@
   font-size: 0.72rem;
 }
 
+.fixtureEmpty {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.fixtureEmpty svg {
+  flex: none;
+  color: var(--ink-3);
+}
+
 .fixtureNotice {
   max-width: 50rem;
   margin-top: 2rem;

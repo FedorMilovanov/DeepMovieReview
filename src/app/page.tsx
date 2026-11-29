@@ -8,6 +8,8 @@ import { AutopsyExamine } from "@/components/home/autopsy-examine";
 import { PipelineSpy } from "@/components/home/pipeline-spy";
 import { SpoilerLadder } from "@/components/home/spoiler-ladder";
 import { CoverHero } from "@/components/cover-hero";
+import { plateStyle } from "@/data/section-art";
+import { Glyph } from "@/components/brand/glyph";
 import type { LensKey, NarrativePermissionState } from "@/lib/content";
 import { filmPackages, getFilmPackageBySlug, requireFilmPackageBySlug } from "@/data/film-registry";
 import { pluralRu } from "@/lib/plural-ru";
@@ -384,10 +386,10 @@ function PlatformLanding({ preview }: { preview: boolean }) {
 
       <HeroStatusStrip preview={preview} />
 
-      <section className="sectionShell sectionRule missionSection" aria-labelledby="mission-title">
+      <section className="sectionShell sectionRule missionSection sectionArt" style={plateStyle("method")} aria-labelledby="mission-title">
         <div className="missionGrid">
           <div>
-            <div className="sectionIndex">01 / Метод</div>
+            <div className="sectionIndex"><Glyph name="core" size={13} />01 / Метод</div>
             <h2 id="mission-title">Понять историю — прежде чем судить её.</h2>
             <p className="sectionIntro">
               Мы не начинаем с оценки. Сначала разбирается сам фильм: какая история рассказана, кто эти люди, как
@@ -407,8 +409,8 @@ function PlatformLanding({ preview }: { preview: boolean }) {
         </div>
       </section>
 
-      <section className="sectionShell sectionRule" aria-labelledby="pipeline-title">
-        <div className="sectionIndex">02 / Маршрут анализа</div>
+      <section className="sectionShell sectionRule sectionArt" style={plateStyle("route")} aria-labelledby="pipeline-title">
+        <div className="sectionIndex"><Glyph name="trace" size={13} />02 / Маршрут анализа</div>
         <h2 id="pipeline-title">Десять слоёв от экрана до вывода.</h2>
         <p className="sectionIntro">
           Каждый слой — отдельные структурированные данные, а не абзацы одного эссе. Так вывод можно проверить —
@@ -429,8 +431,8 @@ function PlatformLanding({ preview }: { preview: boolean }) {
 
       <AnalysisWorkbench />
 
-      <section className="sectionShell sectionRule" aria-labelledby="permission-title">
-        <div className="sectionIndex">05 / Нарративное разрешение</div>
+      <section className="sectionShell sectionRule sectionArt" style={plateStyle("permission")} aria-labelledby="permission-title">
+        <div className="sectionIndex"><Glyph name="fog" size={13} />05 / Нарративное разрешение</div>
         <h2 id="permission-title">Что фильм делает нормальным?</h2>
         <p className="sectionIntro">
           Кино учит не только словами. Оно наказывает, вознаграждает, украшает и оставляет без последствий. Мы читаем
@@ -467,9 +469,9 @@ function PlatformLanding({ preview }: { preview: boolean }) {
         </ul>
       </section>
 
-      <section className="sectionShell sectionRule splitSection evidenceSection" aria-labelledby="evidence-title">
+      <section className="sectionShell sectionRule splitSection evidenceSection sectionArt" style={plateStyle("evidence")} aria-labelledby="evidence-title">
         <div className="evidenceIntro">
-          <div className="sectionIndex">06 / Доказательства</div>
+          <div className="sectionIndex"><Glyph name="lens" size={13} />06 / Доказательства</div>
           <h2 id="evidence-title">Тезисы привязаны к сценам.</h2>
           <p className="sectionIntro">
             Мы связываем тезисы с записями сцен и временем. В реестре указан материал проверки или отмечено,
@@ -492,8 +494,8 @@ function PlatformLanding({ preview }: { preview: boolean }) {
         </ol>
       </section>
 
-      <section className="sectionShell sectionRule" aria-labelledby="craft-title">
-        <div className="sectionIndex">07 / Форма</div>
+      <section className="sectionShell sectionRule sectionArt" style={plateStyle("craft")} aria-labelledby="craft-title">
+        <div className="sectionIndex"><Glyph name="frame" size={13} />07 / Форма</div>
         <h2 id="craft-title">Что фильм заставляет почувствовать, прежде чем попросить подумать?</h2>
         <p className="sectionIntro">
           Ракурс, монтаж, музыка, свет и харизма формируют симпатию до нашего согласия. Поэтому форма — не
@@ -822,8 +824,8 @@ function DataSections({ data, published }: { data: HomepageViewModel; published:
       ) : null}
 
       {data.permissions.length > 0 ? (
-      <section className="sectionShell sectionRule" aria-labelledby="stand-permission-title">
-        <div className="sectionIndex">{index("05", "Нарративное разрешение")}</div>
+      <section className="sectionShell sectionRule sectionArt" style={plateStyle("permission")} aria-labelledby="stand-permission-title">
+        <div className="sectionIndex"><Glyph name="fog" size={13} />{index("05", "Нарративное разрешение")}</div>
         <h2 id="stand-permission-title">Что фильм делает дорогим, нормальным или вознаграждённым?</h2>
         <div className="permissionField">
           {data.permissions.map((permission) => (
@@ -838,9 +840,9 @@ function DataSections({ data, published }: { data: HomepageViewModel; published:
       ) : null}
 
       {data.craft.length > 0 ? (
-      <section className="sectionShell sectionRule splitSection" aria-labelledby="stand-craft-title">
+      <section className="sectionShell sectionRule splitSection sectionArt" style={plateStyle("craft")} aria-labelledby="stand-craft-title">
         <div>
-          <div className="sectionIndex">{index("06", "Форма")}</div>
+          <div className="sectionIndex"><Glyph name="frame" size={13} />{index("06", "Форма")}</div>
           <h2 id="stand-craft-title">Форма формирует симпатию.</h2>
         </div>
         <div className="stackList">
@@ -901,9 +903,9 @@ function DataSections({ data, published }: { data: HomepageViewModel; published:
         </section>
       ) : null}
 
-      <section className="sectionShell sectionRule discoverySection" aria-labelledby="stand-discovery-title">
+      <section className="sectionShell sectionRule discoverySection sectionArt" style={plateStyle("atlas")} aria-labelledby="stand-discovery-title">
         <div>
-          <div className="sectionIndex">{index("10", "Навигация")}</div>
+          <div className="sectionIndex"><Glyph name="field" size={13} />{index("10", "Навигация")}</div>
           <h2 id="stand-discovery-title">Каждый разбор углубляет атлас.</h2>
           <p className="sectionIntro">
             Фильмы связываются темами, отношениями, дилеммами и библейскими принципами — не сводясь к одному баллу.

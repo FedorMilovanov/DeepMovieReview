@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { plateStyle } from "@/data/section-art";
+import { Glyph } from "@/components/brand/glyph";
 
 export const metadata: Metadata = {
   title: "Методология",
@@ -59,7 +61,7 @@ const versioning = [
 export default function MethodologyPage() {
   return (
     <>
-      <section className="sectionShell methodologyHero" aria-labelledby="methodology-title">
+      <section className="sectionShell methodologyHero sectionArt" style={plateStyle("method")} aria-labelledby="methodology-title">
         <div className="sectionIndex">Методология / рабочая основа</div>
         <h1 id="methodology-title">Сначала понять фильм. Потом судить по доказательствам.</h1>
         <p className="sectionIntro">
@@ -100,9 +102,9 @@ export default function MethodologyPage() {
         </div>
       </section>
 
-      <section className="sectionShell sectionRule methodologyEvidence" aria-labelledby="evidence-title">
+      <section className="sectionShell sectionRule methodologyEvidence sectionArt" style={plateStyle("evidence")} aria-labelledby="evidence-title">
         <div>
-          <div className="sectionIndex">03 / Цепочка доказательств</div>
+          <div className="sectionIndex"><Glyph name="lens" size={13} />03 / Цепочка доказательств</div>
           <h2 id="evidence-title">Тезисы должны прослеживаться до сцен.</h2>
         </div>
         <ol>
@@ -112,8 +114,8 @@ export default function MethodologyPage() {
         </ol>
       </section>
 
-      <section className="sectionShell sectionRule methodologyPermission" aria-labelledby="permission-method-title">
-        <div className="sectionIndex">04 / Нарративное разрешение</div>
+      <section className="sectionShell sectionRule methodologyPermission sectionArt" style={plateStyle("permission")} aria-labelledby="permission-method-title">
+        <div className="sectionIndex"><Glyph name="fog" size={13} />04 / Нарративное разрешение</div>
         <h2 id="permission-method-title">«Не осуждено» — не значит «прославляется».</h2>
         <div className="permissionScale" role="list" aria-label="Состояния нарративного разрешения">
           {permissionStates.map((state) => <span key={state} role="listitem">{state}</span>)}

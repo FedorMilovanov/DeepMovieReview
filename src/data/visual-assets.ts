@@ -239,3 +239,19 @@ export function getVisualAssetManifest(id: string) {
   return visualAssetManifests.find((manifest) => manifest.id === id);
 }
 
+/**
+ * Section plates and textures from the art pool (scripts/brand/prepare-art-pool.mjs).
+ * Listed here for the same reason film art is: a file in `public/art` that no
+ * data names is an orphan, and orphans become unpaid weight.
+ */
+export const sectionPlateAssets = [
+  "sect-method.webp",
+  "sect-route.webp",
+  "sect-permission.webp",
+  "sect-evidence.webp",
+  "sect-craft.webp",
+  "sect-atlas.webp",
+  "tex-grain.webp",
+  "tex-emulsion.webp",
+  "tex-fog.webp",
+] as const;
