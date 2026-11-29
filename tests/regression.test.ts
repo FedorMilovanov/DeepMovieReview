@@ -5913,15 +5913,30 @@ test("the page survives paper, anchors and the sticky header", () => {
 
   const header = readFileSync("src/components/site-header.tsx", "utf8");
   const label = /className="brand"[^>]*aria-label="([^"]+)"/.exec(header)?.[1] ?? "";
-  const visible = /className="brandText"><strong[^>]*>([^<]+)<\/strong>\{" "\}<small>([^<]+)<\/small>/.exec(header);
-  assert.ok(visible, "the brand has a visible bilingual wordmark");
-  assert.ok(label.includes(visible.slice(1).join(" ")), "the visible bilingual phrase must be contiguous in the accessible name");
-  for (const word of visible.slice(1)) {
-    assert.ok(
-      label.toLocaleLowerCase().includes(word.toLocaleLowerCase()),
-      `the brand's accessible name («${label}») must contain its visible text («${word}»): WCAG 2.5.3`,
-    );
-  }
+  // The wordmark is read as text, not as a fixed pair of nodes: the brand branch
+  // renames the publication, and a guard that hard-codes the old bilingual shape
+  // reports a false failure on a correct rename. What must survive any name is
+  // the contract — the visible phrase sits contiguously in the accessible name.
+  const wordmark = /className="brandText">([\s\S]*?)<\/span>/.exec(header)?.[1] ?? "";
+  const visible = wordmark
+    .replace(/\{" "\}/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  assert.ok(visible, "the brand has a visible wordmark");
+  assert.ok(
+    label.toLocaleLowerCase().includes(visible.toLocaleLowerCase()),
+    `the brand's accessible name («${label}») must contain its visible text («${visible}»): WCAG 2.5.3`,
+  );
+  // A wordmark clipped to 1px for an outlined lockup is invisible while the
+  // markup still reads correctly. The brand merge clips it in the base rule, so
+  // reading the component alone would pass a header with no readable name.
+  const brandTextRule = /\.brandText\s*\{([^}]*)\}/.exec(readStylesheet("src/styles/shell/header.css"))?.[1] ?? "";
+  assert.ok(brandTextRule.trim(), "the shell styles the wordmark");
+  assert.ok(
+    !/clip-path|position:\s*absolute|width:\s*1px/.test(brandTextRule),
+    "the wordmark must not be clipped: it is the only visible name the header carries",
+  );
   assert.match(
     header,
     /className="brandMark" aria-hidden="true"><video[\s\S]*?poster="\/art\/deep-waters-emblem\.png"/,
