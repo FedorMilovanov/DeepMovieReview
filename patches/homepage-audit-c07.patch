@@ -1,0 +1,17 @@
+--- /tmp/verify/scripts/homepage-audit.mjs	2026-11-29 13:24:16.000000000 +0000
++++ scripts/homepage-audit.mjs	2026-11-29 14:31:55.688202251 +0000
+@@ -249,7 +249,13 @@
+ 
+ check("COMPAT", "C07", "все шрифты локальные, без сетевых запросов", () => {
+   const layout = read("src/app/layout.tsx");
+-  return !/fonts\.googleapis|@import url\(http/.test(layout) && layout.includes("@fontsource-variable/inter");
++  // Fonts may arrive through the package import or through the repository's own
++  // face declarations (which exist so the fallback policy is versioned with the
++  // code, not with node_modules). Either way they must be local: no CDN request.
++  const localFaces = read("src/styles/fonts.css");
++  const declaresFaces = /@font-face/.test(localFaces) && /@fontsource-variable\//.test(localFaces);
++  const importsPackage = layout.includes("@fontsource-variable/inter");
++  return !/fonts\.googleapis|@import url\(http/.test(layout) && (importsPackage || declaresFaces);
+ });
+ 
+ check("COMPAT", "C08", "next/image используется на главной, а не сырые img с абсолютными путями", () => {

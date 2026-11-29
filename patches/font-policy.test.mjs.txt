@@ -1,0 +1,21 @@
+test("every shipped font face keeps the optional fallback policy", async () => {
+  const { readFile } = await import("node:fs/promises");
+  // Headings lose a line when the web font replaces the fallback, which moves the
+  // document under a deep link. `optional` is what keeps the first paint's font,
+  // and with it the document height, stable. Package imports would reintroduce
+  // `swap`, so the faces are declared in the repository.
+  const css = await readFile("src/styles/fonts.css", "utf8");
+  // Nested braces do not occur inside a face, and `\{[\s\S]*?\}` would stop at
+  // the first `}` of a nested rule if one is ever added, so the simple form is kept
+  // deliberately: it is exhaustive for the declarations this file is allowed to hold.
+  const faces = css.match(/@font-face\s*\{[^}]*\}/g) ?? [];
+  assert.equal((css.match(/@font-face/g) ?? []).length, faces.length, "every declared face must be parsed");
+  assert.ok(faces.length >= 18, `expected the full face set, found ${faces.length}`);
+  for (const face of faces) {
+    assert.match(face, /font-display:\s*optional;/, `face without optional policy: ${face.slice(0, 80)}`);
+    assert.doesNotMatch(face, /font-display:\s*swap;/, "swap moves the document under a deep link");
+  }
+  const layout = await readFile("src/app/layout.tsx", "utf8");
+  assert.match(layout, /styles\/fonts\.css/, "the repository faces must be imported by the layout");
+  assert.doesNotMatch(layout, /@fontsource-variable\//, "package imports would restore the swap policy");
+});
