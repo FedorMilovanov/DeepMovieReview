@@ -12,6 +12,9 @@ import { join, resolve } from "node:path";
  */
 const motion = resolve("public/brand/motion");
 const component = readFileSync(resolve("src/components/cover-hero.tsx"), "utf8");
+// The visibility observer moved to a shared hook when the film index needed the
+// same boundary; the guard follows the code instead of the file name.
+const nearViewport = readFileSync(resolve("src/lib/use-near-viewport.ts"), "utf8");
 const heroCss = readFileSync(resolve("src/styles/home/hero.css"), "utf8");
 const page = readFileSync(resolve("src/app/page.tsx"), "utf8");
 
@@ -59,7 +62,7 @@ test("the hero never plays without permission", () => {
   assert.match(component, /reducedMotion/, "reduced motion must be honoured");
   assert.match(component, /saveData/, "Save-Data must be honoured");
   assert.match(component, /visibilitychange/, "an unfocused tab must not keep decoding video");
-  assert.match(component, /IntersectionObserver/, "sources are attached only near the viewport");
+  assert.match(component + nearViewport, /IntersectionObserver/, "sources are attached only near the viewport");
   assert.match(component, /aria-pressed/, "the pause control must report its state");
   assert.match(component, /muted/, "autoplay is only ever attempted muted");
   assert.match(component, /playsInline/, "iOS must not take the video fullscreen");

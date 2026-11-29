@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useExperienceQuality } from "@/components/experience/experience-quality-provider";
+import { useNearViewport } from "@/lib/use-near-viewport";
 
 /**
  * The cover, at the top of the page, alive.
@@ -34,36 +35,12 @@ const LITE_SOURCES: Source[] = [
 const FULL_POSTER = "/brand/motion/cover-light.jpg";
 const SMALL_POSTER = "/brand/motion/cover-light-lite.jpg";
 
-const NEAR_VIEWPORT = "200px 0px";
+/** Below this width the phone cut wins even when the tier says otherwise. */
 const NARROW_VIEWPORT = 760;
 
 type NetworkInformation = { saveData?: boolean; effectiveType?: string };
 
 const SLOW_NETWORKS = new Set(["slow-2g", "2g", "3g"]);
-const hasObserver = typeof IntersectionObserver !== "undefined";
-
-/** Visibility read as an external store: no state is written from an effect. */
-function useNearViewport(ref: RefObject<HTMLVideoElement | null>) {
-  const visible = useRef(false);
-
-  return useSyncExternalStore(
-    (notify) => {
-      const element = ref.current;
-      if (!element || !hasObserver) return () => {};
-      const observer = new IntersectionObserver(
-        (entries) => {
-          visible.current = entries.some((entry) => entry.isIntersecting);
-          notify();
-        },
-        { rootMargin: NEAR_VIEWPORT },
-      );
-      observer.observe(element);
-      return () => observer.disconnect();
-    },
-    () => (hasObserver ? visible.current : true),
-    () => false,
-  );
-}
 
 export function CoverHero() {
   const { tier, reducedMotion, viewportWidth } = useExperienceQuality();

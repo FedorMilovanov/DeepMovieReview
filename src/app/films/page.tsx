@@ -3,6 +3,7 @@ import { filmIndexStatusLabel } from "@/lib/film-index";
 import { FilmIndexFilter, type FilmIndexEntry } from "@/components/film-index-filter";
 import { filmPackages } from "@/data/film-registry";
 import { isPreviewContentEnabled } from "@/data/site-config";
+import { ThresholdPlate } from "@/components/threshold-plate";
 
 export const metadata: Metadata = {
   title: "Фильмы",
@@ -18,20 +19,23 @@ export default function FilmsPage() {
 
   return (
     <section className="sectionShell filmIndexHero" aria-labelledby="films-title">
-      <div className="sectionIndex">Фильмы / Индекс</div>
-      <h1 id="films-title">Фильмы</h1>
-      <p className="sectionIntro">
-        {previewContentEnabled
-          ? "Индекс предпросмотра: статьи, исследовательские черновики и тестовые материалы отмечены отдельно. Наличие страницы фильма не означает, что статья уже написана или опубликована."
-          : isPrelaunch
-            ? "Опубликованных разборов пока нет."
-            : "Опубликованные разборы связывают историю, людей, отношения, идеи, форму, моральную аргументацию и библейский синтез."}
-      </p>
-      {isPrelaunch && previewContentEnabled ? (
-        <p className="fixtureNotice">
-          Предпросмотр включает структурные фикстуры и исследовательские черновики реальных фильмов. Черновики по вторичным источникам не являются каноническими разборами и остаются закрытыми от публичной индексации до блокировки мастера и кадровой проверки.
+      <ThresholdPlate />
+      <div className="filmIndexHead">
+        <div className="sectionIndex">Фильмы / Индекс</div>
+        <h1 id="films-title">Фильмы</h1>
+        <p className="sectionIntro">
+          {previewContentEnabled
+            ? "Индекс предпросмотра: статьи, исследовательские черновики и тестовые материалы отмечены отдельно. Наличие страницы фильма не означает, что статья уже написана или опубликована."
+            : isPrelaunch
+              ? "Опубликованных разборов пока нет."
+              : "Опубликованные разборы связывают историю, людей, отношения, идеи, форму, моральную аргументацию и библейский синтез."}
         </p>
-      ) : null}
+        {isPrelaunch && previewContentEnabled ? (
+          <p className="fixtureNotice">
+            Предпросмотр включает структурные фикстуры и исследовательские черновики реальных фильмов. Черновики по вторичным источникам не являются каноническими разборами и остаются закрытыми от публичной индексации до блокировки мастера и кадровой проверки.
+          </p>
+        ) : null}
+      </div>
       {visiblePackages.length === 0 ? (
         <p className="fixtureNotice">Опубликованных разборов пока нет.</p>
       ) : (

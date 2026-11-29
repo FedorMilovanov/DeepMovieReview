@@ -3,6 +3,91 @@
   padding-top: clamp(6rem, 10vw, 10rem);
 }
 
+/* The threshold: a doorway of light behind the index header.
+   The plate is decoration with a job — it says "entrance" — so it is masked to
+   the corner and never behind the list, where a moving image would compete with
+   the rows the reader came for. */
+.filmIndexHero {
+  position: relative;
+  isolation: isolate;
+}
+
+.filmIndexHead {
+  position: relative;
+  z-index: 1;
+  /* A percentage, not 44rem: the header shares the band with the plate, and a
+     fixed width would slide under the picture somewhere between 900 и 1100 px.
+     Text on black is the rule; the plate gives way, not the copy. */
+  max-width: 46%;
+}
+
+.thresholdPlate {
+  position: absolute;
+  top: calc(-1 * clamp(1rem, 3vw, 3rem));
+  right: 0;
+  z-index: -1;
+  width: min(56%, 780px);
+  height: min(70vh, 560px);
+  overflow: hidden;
+  /* Left edge dissolves into the canvas, bottom edge before the list starts:
+     the same two moves the section plates make, for the same reason. */
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 26%),
+    linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 26%),
+    linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.thresholdPlateMedia {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 45%;
+}
+
+/* The scrim is what makes the plate safe for text that drifts right on a narrow
+   desktop: darkest at the left, where the heading column ends. */
+.thresholdPlate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(6 6 5 / 0.92) 0%, rgb(6 6 5 / 0.28) 46%, rgb(6 6 5 / 0.05) 100%);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  /* The plate is a band above the text here, so the header gets the width back. */
+  .filmIndexHead {
+    max-width: none;
+  }
+
+  .thresholdPlate {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    height: min(34vh, 280px);
+    margin-bottom: -1.5rem;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 100%);
+  }
+
+  .thresholdPlateMedia {
+    object-position: 70% 40%;
+  }
+}
+
+/* Print has no light at all. Lite is handled before the DOM gets here: the
+   component attaches the 960×540 cut instead of the full one. */
+@media print {
+  .thresholdPlate {
+    display: none;
+  }
+}
+
 .filmFilter {
   margin-top: 2rem;
   display: grid;
