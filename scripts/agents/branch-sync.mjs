@@ -54,7 +54,11 @@ const LEGACY = [
 
 const COMMENT = /^\s*(\/\/|\/\*|\*|#|--|<!--)/;
 
-if (fetchFirst) git("fetch", "--prune", "--quiet", "origin");
+// Explicit refspec, not a bare `fetch`: a bare fetch obeys the configured
+// refspec and quietly misses branches this clone has never seen, so a branch
+// that was just pushed by another agent could be absent from a table that
+// claims to describe all of them. Found exactly that with arena/e81caa50.
+if (fetchFirst) git("fetch", "--prune", "--quiet", "origin", "+refs/heads/*:refs/remotes/origin/*");
 
 const refs = git("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin")
   .split("\n")

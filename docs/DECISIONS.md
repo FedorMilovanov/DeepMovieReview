@@ -25,6 +25,7 @@
 | D8 | раньше | «Назад» и история — зона другого агента. Не дублировать. | — | — |
 | D9 | раньше | Сайт не считает грехи и не ставит проценты благочестия: `Depiction ≠ Endorsement`, `Explanation ≠ Justification`. | `AGENTS.md`, `docs/09-AGENT-BUILD-RULES.md` | — |
 | D10 | 29.11 | Ветку `arena/71aa156e` не сливать автоматически: она несёт переименование бренда, а имя — решение владельца (D1). | этот журнал | Мердж ждёт, пока `D1` не применён на ветке-получателе. |
+| D11 | 29.11 | Арт-пул `FedorMilovanov-patch-2` берётся **как материал, а не как бренд**: плиты и текстуры — да; его OG, монограммы и PWA-иконки — нет, они пересобраны из `src/app/icon.svg` под имя Caustics. | `public/art/sect-*.webp` + `tex-*.webp` (234 КБ из 12 МБ), `src/data/section-art.ts`, `src/app/manifest.ts`, `scripts/brand/prepare-art-pool.mjs` — `8dc5699`; разбор в [`81`](81-ART-POOL-AND-PLATES.md) | Не взято: `cores/`, `field/`, `posters/` — поверхностей нет; `tex-emulsion`/`tex-fog` лежат в бюджете, но пока не подключены. |
 
 ---
 
