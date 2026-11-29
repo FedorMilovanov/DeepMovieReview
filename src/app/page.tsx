@@ -7,6 +7,7 @@ import { TiltSurface } from "@/components/tilt-surface";
 import { AutopsyExamine } from "@/components/home/autopsy-examine";
 import { PipelineSpy } from "@/components/home/pipeline-spy";
 import { SpoilerLadder } from "@/components/home/spoiler-ladder";
+import { CausticsPlate } from "@/components/caustics-plate";
 import type { LensKey, NarrativePermissionState } from "@/lib/content";
 import { filmPackages, getFilmPackageBySlug, requireFilmPackageBySlug } from "@/data/film-registry";
 import { pluralRu } from "@/lib/plural-ru";
@@ -990,6 +991,7 @@ export default function HomePage() {
         <HomepagePaths data={data} />
         <LensStage example={data.sceneExample} filmSlug={data.featuredFilm.slug} />
         <DataSections data={data} published />
+        <CausticsPlate />
       </>
     );
   }
@@ -999,6 +1001,7 @@ export default function HomePage() {
       <PlatformLanding preview />
       <EditionEntry />
       <DataSections data={data} published={false} />
+      <CausticsPlate />
     </>
   );
 }

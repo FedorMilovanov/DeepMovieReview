@@ -1,0 +1,64 @@
+/**
+ * The cover plate: a full-bleed band of light at the end of the homepage.
+ *
+ * It is deliberately wider than the reading column. Everything else on the
+ * page is measured text; the cover is the one place that runs edge to edge,
+ * because a cover that stops at a margin is a card, not a cover.
+ */
+.coverPlate {
+  position: relative;
+  margin: clamp(2.4rem, 6vw, 5rem) 0 0;
+  padding: 0;
+  overflow: hidden;
+  background: #070605;
+  border-top: 1px solid var(--stroke-subtle);
+  padding-bottom: 1.4rem;
+}
+
+.coverPlateMedia {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  /* The plate is the only element allowed to sit under the header rule. */
+  margin: 0;
+}
+
+.coverPlateCaption {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.7rem var(--gutter) 0;
+  color: var(--ink-3);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.coverPlateRule {
+  width: 26px;
+  height: 1px;
+  flex: none;
+  background: rgba(199, 164, 106, 0.55);
+}
+
+@media (max-width: 720px) {
+  .coverPlate {
+    margin-top: 2.2rem;
+  }
+
+  .coverPlateCaption {
+    padding: 0.55rem var(--gutter) 0;
+    font-size: 0.54rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No video is ever attached for these readers, so nothing to freeze here. */
+  .coverPlateMedia {
+    transition: none;
+  }
+}
