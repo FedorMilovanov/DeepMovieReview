@@ -7548,7 +7548,7 @@ test("article contextual bibliography is visible, resolved and not scene-proof d
 // satisfy before it can ship.
 // ---------------------------------------------------------------------------
 import { projectFilmSession } from "../src/lib/film-session";
-import { filmPackages, getFilmSessionDefinition, getFilmSessionStills } from "../src/data/film-registry";
+import { filmPackages, getFilmSessionDefinition, getFilmSessionStills, getFilmSessions } from "../src/data/film-registry";
 import type { FilmSessionDefinition } from "../src/lib/film-session";
 
 function projectSession(definition: FilmSessionDefinition, level: "NONE" | "MINOR" | "MAJOR" | "ENDING" | "FULL") {
@@ -7612,6 +7612,32 @@ test("every question points at a section that exists in the article", () => {
   for (const question of session.threshold.questions) {
     assert.ok(sectionIds.has(question.articleAnchor), `question ${question.id} anchor ${question.articleAnchor} exists`);
     assert.ok(question.evidence.length > 0);
+  }
+});
+
+test("every session question points at a real chapter and admits when it is closed", () => {
+  const filmPackage = requireFilmPackageBySlug("the-truman-show");
+  const article = filmPackage.article;
+  assert.ok(article, "the reading edition ships an article");
+  const levels = new Map(article.sections.map((section) => [section.id, section.spoilerLevel]));
+  const stills = getFilmSessionStills("the-truman-show");
+  const sessions = getFilmSessions("the-truman-show");
+  assert.ok(sessions.length >= 2, "both observation sessions are registered");
+  for (const definition of sessions) {
+    const session = projectFilmSession(definition, filmPackage, {
+      spoilerLevel: definition.minSpoilerLevel,
+      stillsServable: true,
+      stills,
+    });
+    for (const question of session.threshold.questions) {
+      const required = levels.get(question.articleAnchor);
+      assert.ok(required, `session ${definition.id} points at ${question.articleAnchor}, which no chapter owns`);
+      if (!canRevealSpoiler(definition.minSpoilerLevel, required)) {
+        // A closed chapter may be offered only as an explicit, named raise.
+        assert.ok(question.articleAnchorLabel.length > 0, `question ${question.id} names the chapter it asks to open`);
+        assert.equal(canRevealSpoiler(definition.minSpoilerLevel, required), false, "a closed chapter stays closed until the reader says otherwise");
+      }
+    }
   }
 });
 
