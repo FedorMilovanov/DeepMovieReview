@@ -87,13 +87,13 @@ try {
       await context.close();
     }
   }
-  for (const [width, height] of [[320,568], [390,844], [430,932], [768,1024], [1280,800], [1440,900], [1920,1080]]) {
+  for (const fontDelayMs of [300, 700]) for (const [width, height] of [[320,568], [390,844], [430,932], [768,1024], [1280,800], [1440,900], [1920,1080]]) {
     const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce" });
     let delayedFonts = 0;
     try {
       await context.route("**/*.woff2", async route => {
         delayedFonts++;
-        await new Promise(resolve => setTimeout(resolve, 700));
+        await new Promise(resolve => setTimeout(resolve, fontDelayMs));
         await route.continue();
       });
       const page = await context.newPage();
@@ -108,7 +108,7 @@ try {
       }));
       assert.ok(delayedFonts > 0, "cold anchor must exercise actual delayed font requests");
       assert.ok(Math.abs(geometry.top - geometry.expected) <= 3, `cold paragraph landing ${width}px: ${JSON.stringify(geometry)}`);
-      results.push({ mode: "cold-anchor", width, height, targetId, delayedFonts, geometry });
+      results.push({ mode: "cold-anchor", width, height, targetId, fontDelayMs, delayedFonts, geometry });
       checkpoint();
     } finally { await context.close(); }
   }
@@ -157,6 +157,8 @@ try {
         const film = page.locator('#films a[href="/films/the-truman-show"]');
         assert.ok(await film.isVisible());
         await film.click();
+        await page.waitForURL(`${base}/films/the-truman-show`);
+        await page.locator(".articleShell").waitFor();
         assert.equal(new URL(page.url()).search, "");
         assert.equal(await page.locator(".articleSection").count(), 1);
         let previousCount = 0;
