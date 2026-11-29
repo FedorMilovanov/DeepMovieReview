@@ -76,21 +76,21 @@
 </p>
 
 <section class="coverHero" aria-label="Обложка выпуска">
-  <video class="coverHeroMedia" data-plate="water" data-active poster="/brand/motion/cover-kling-full.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-  <video class="coverHeroMedia" data-plate="vortex" poster="/brand/motion/cover-gemini-full.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <video class="coverHeroMedia" data-plate="water" poster="/brand/motion/cover-kling-full.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <video class="coverHeroMedia" data-plate="vortex" data-active poster="/brand/motion/cover-gemini-full.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
   <video class="coverHeroMedia" data-plate="arch" poster="/brand/motion/cover-arch-full.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
   <span class="coverHeroShutter" aria-hidden="true"></span>
   <span class="coverHeroShade" aria-hidden="true"></span>
 
   <div class="coverHeroPlates" role="group" aria-label="Фон обложки">
-    <button type="button" class="coverHeroPlate" aria-pressed="true"><span class="coverHeroPlateIndex" aria-hidden="true">01</span>Вода</button>
-    <button type="button" class="coverHeroPlate" aria-pressed="false"><span class="coverHeroPlateIndex" aria-hidden="true">02</span>Вихрь</button>
+    <button type="button" class="coverHeroPlate" aria-pressed="false"><span class="coverHeroPlateIndex" aria-hidden="true">01</span>Вода</button>
+    <button type="button" class="coverHeroPlate" aria-pressed="true"><span class="coverHeroPlateIndex" aria-hidden="true">02</span>Вихрь</button>
     <button type="button" class="coverHeroPlate" aria-pressed="false"><span class="coverHeroPlateIndex" aria-hidden="true">03</span>Камень</button>
   </div>
 
   <div class="coverHeroFurniture shell" aria-hidden="true">
     <span>Обложка · выпуск 01</span>
-    <span class="coverHeroFurnitureNote">Свет движется · <span id="seconds">5</span> секунд</span>
+    <span class="coverHeroFurnitureNote">Свет движется · <span id="seconds">8</span> секунд</span>
   </div>
 
   <div class="coverHeroCopy shell">
@@ -126,7 +126,7 @@
   const seconds = document.getElementById("seconds");
   const SHUTTER_MS = 180;
   let paused = false;
-  let current = "water";
+  let current = "vortex";
 
   const attach = (element) => {
     if (element.dataset.attached) return;

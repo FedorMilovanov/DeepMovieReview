@@ -90,8 +90,14 @@ const PLATES: Plate[] = [
   },
 ];
 
-/** What a first visit shows. The filmed take, because that is the one in doubt. */
-const OPENING_PLATE = "water";
+/**
+ * What a first visit shows.
+ *
+ * The vortex, because it is the plate the owner asked to see and because it is
+ * the kindest of the three to read on: its left third does not move by a single
+ * level, so the copy sits on still stone. One word changes it back.
+ */
+const OPENING_PLATE = "vortex";
 
 /** Below this width the phone cut wins even when the tier says otherwise. */
 const NARROW_VIEWPORT = 760;
