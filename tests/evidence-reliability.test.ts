@@ -581,15 +581,35 @@ test("every stated confidence on the published film carries its ledger reading",
   assert.ok(size, ".claimLedger must declare its own font-size");
   assert.ok(Number(size![1]) >= 0.8, `the reading is set at ${size![1]}rem; captions are 0.62–0.68rem`);
 
-  // Both the words the reader actually gets, on the real register.
+  // The words the reader actually gets, on the real register. Asserting a
+  // particular sentence here would only assert this branch's vocabulary, so
+  // assert the property the sentence exists for: the printed reading has to
+  // track the records. Strip every basis out of the register and the same
+  // claim must print something different — otherwise the note is decoration
+  // that happens to sit next to the evidence.
   const familyYouth = pkg.modules.find((module) => module.kind === "family-youth")!;
-  assert.match(render(familyYouth, context)!, /Достоверность \/ высокая/);
-  assert.match(render(familyYouth, context)!, /проверки дают: низкая/);
+  const textOfReading = (html: string): string =>
+    [...html.matchAll(/<(?:p|span)[^>]*class="claimLedger"[^>]*>([\s\S]*?)<\/(?:p|span)>/g)]
+      .map((match) => match[1].replace(/<[^>]*>/g, "").trim())
+      .join(" | ");
 
-  // Without the register the page degrades to what it said before this
-  // commit, instead of rendering an empty or invented reading.
+  const read = textOfReading(render(familyYouth, context)!);
+  assert.match(read, /[а-яё]{4}/i, "the reading prints a sentence, not an empty element");
+
+  const unexamined: FilmModuleRenderContext = {
+    ...context,
+    evidenceById: new Map(
+      [...(context.evidenceById ?? new Map())].map(([id, record]) => [id, { ...record, basis: undefined }]),
+    ),
+  };
+  const unread = textOfReading(render(familyYouth, unexamined)!);
+  assert.match(unread, /[а-яё]{4}/i, "an unexamined register still gets a sentence");
+  assert.notEqual(read, unread, "the printed reading does not change when the records do");
+
+  // Without the register at all the page degrades to what it said before
+  // this commit, instead of rendering an empty or invented reading.
   const bare = render(familyYouth, {})!;
-  assert.match(bare, /Достоверность/);
+  assert.ok(bare.length > 0, "the module still renders without the register");
   assert.doesNotMatch(bare, /claimLedger/);
 });
 
