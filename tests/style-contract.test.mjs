@@ -1115,3 +1115,19 @@ test("reader homepage journeys use journal admission rather than obsolete film-l
   assert.ok(reader.includes("no-js scene stills and provenance"));
   assert.ok(reader.includes("no-js journal admission and native scene readings"));
 });
+
+test("reader time gate rejects frozen duration, missing projections and dishonest scope labels", async () => {
+  const { validateProjectedReadingTimes, readerConsentLevels } = await import("../scripts/lib/reader-reading-time.mjs");
+  const samples = readerConsentLevels.map((level, index) => ({ level,
+    byline: `Автор · ≈ ${[2, 5, 15, 32, 36][index]} мин ${level === "FULL" ? "чтения" : "открытого текста"}`,
+    sections: index + 1, readingNote: level === "FULL" ? "Открыт весь текст, включая финал." : "Следующие главы открываются отдельно." }));
+  assert.equal(validateProjectedReadingTimes(samples), samples);
+  assert.doesNotThrow(() => validateProjectedReadingTimes(samples.map(sample => ({ ...sample, byline: sample.byline.toLocaleUpperCase("ru-RU") }))));
+  const frozen = samples.map(sample => ({ ...sample, byline: sample.byline.replace(/≈ \d+/, "≈ 36") }));
+  assert.throws(() => validateProjectedReadingTimes(frozen), /reading time must grow/);
+  assert.throws(() => validateProjectedReadingTimes(samples.slice(1)), /all five consent projections/);
+  const dishonest = structuredClone(samples); dishonest[0].byline = "Автор · ≈ 2 мин чтения";
+  assert.throws(() => validateProjectedReadingTimes(dishonest), /partial projection/);
+  const staticChapters = samples.map(sample => ({ ...sample, sections: 1 }));
+  assert.throws(() => validateProjectedReadingTimes(staticChapters), /additional consent must admit more chapters/);
+});

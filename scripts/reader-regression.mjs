@@ -11,6 +11,7 @@ import { waitForImagePaint, waitForImageResource } from "./lib/reader-image.mjs"
 import { workflowError } from "./lib/audit-report.mjs";
 import { openReaderAppendix } from "./lib/reader-disclosures.mjs";
 import { verifyJournalSelection } from "./lib/journal-audit.mjs";
+import { verifyProjectedReadingTime } from "./lib/reader-reading-time.mjs";
 
 const engines = { chromium, firefox, webkit };
 const base = (process.env.BASE_URL ?? "http://127.0.0.1:3212").replace(/\/$/, "");
@@ -306,17 +307,8 @@ for (const engine of requested) {
             await target.locator(".evidenceRegisterBasis:visible > summary").click();
             assert.ok(await target.locator(".evidenceBasis:visible").isVisible());
           });
-          await check(`${engine} no-js reading time follows the visible article`, page, async () => {
-            const byline = async (level) => {
-              await page.goto(`${base}/films/the-truman-show/article?spoilers=${level}`, { waitUntil: "load" });
-              return page.locator(".articleByline").innerText();
-            };
-            const none = await byline("NONE");
-            const full = await byline("FULL");
-            assert.match(none, /≈ \d+ мин основного текста · видимая часть/i);
-            assert.match(full, /≈ \d+ мин основного текста/i);
-            assert.doesNotMatch(full, /видимая часть/i);
-            assert.ok(Number(/≈ (\d+)/.exec(none)?.[1]) < Number(/≈ (\d+)/.exec(full)?.[1]));
+          await check(`${engine} no-js reading time follows all five projected articles`, page, async () => {
+            await verifyProjectedReadingTime(page, base);
           });
           await check(`${engine} no-js scene to evidence and back`, page, async () => {
             await page.goto(`${base}/films/the-truman-show?spoilers=NONE`, { waitUntil: "load" });

@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
+import { validateProjectedReadingTimes } from "./lib/reader-reading-time.mjs";
 
 const base = (process.argv[2] ?? "http://127.0.0.1:3219").replace(/\/$/, "");
 const out =
@@ -159,6 +160,7 @@ try {
         assert.equal(new URL(page.url()).search, "");
         assert.equal(await page.locator(".articleSection").count(), 1);
         let previousCount = 0;
+        const readingTimes = [];
         for (const level of ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"]) {
           const suffix =
             level === "NONE" ? "" : `?spoilers=${level.toLowerCase()}`;
@@ -177,6 +179,10 @@ try {
             `${level}: more consent must open more chapters`,
           );
           previousCount = sections;
+          const readingTime = { level, sections,
+            byline: await page.locator(".articleByline").innerText(),
+            readingNote: await page.locator(".articleReadingNote").innerText() };
+          readingTimes.push(readingTime);
           assert.ok(await page.locator(".articleStandfirst").isVisible());
           assert.equal(
             await page
@@ -228,12 +234,14 @@ try {
             height,
             level,
             sections,
+            readingTime,
             legacyRedirect: "passed",
             appendix: "passed",
             overflow: false,
           });
           checkpoint();
         }
+        validateProjectedReadingTimes(readingTimes);
         if (mode === "scripts-blocked")
           assert.ok(blocked > 0, "script blocking was not exercised");
       } finally {
