@@ -7541,6 +7541,7 @@ test("article contextual bibliography is visible, resolved and not scene-proof d
   const view = readFileSync("src/components/film-article/article-view.tsx", "utf8");
   assert.match(view, /<\/details>\s*\) : null}\s*<ArticleContextSources ids={block.contextSourceIds}/,
     "contextual source stays outside the scene-proof disclosure");
+});
 
 // ---------------------------------------------------------------------------
 // Observation session: the instrument is data, so its integrity is testable
