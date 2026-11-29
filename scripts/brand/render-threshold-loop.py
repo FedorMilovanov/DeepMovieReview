@@ -81,6 +81,23 @@ PRESETS = {
         # gold where it is: (blue, green, desaturate shadows, gain).
         "grade": (0.55, 0.72, 0.35, 1.03),
     },
+    "arch": {
+        "master": "images/art/cover-arch.png",
+        "name": "cover-arch",
+        "full": {"size": (1200, 630), "fps": 30, "crf": 22},
+        "lite": {"size": (1200, 630), "fps": 24, "crf": 28},
+        "far_hi": 0.90,
+        "pulse_hi": 0.98,
+        "amplitude": 1.75,
+        # The guard is softer than at the threshold: here the ripples on open
+        # water are edges too, and a frozen reflection looks like glass.
+        "edge_guard": 1.1,
+        # One poster again: both cuts are the same 1200×630.
+        "poster_cut": "full",
+        # No grade here on purpose: this frame arrives amber — shadows are
+        # r9 g8 b6, the brand palette rather than teal. Any colour move would be
+        # taste, and the plate is the owner's choice, not ours to reinterpret.
+    },
 }
 
 
@@ -92,18 +109,22 @@ def ffmpeg_exe() -> str:
     return get_ffmpeg_exe()
 
 
-def light_mask(rgb: np.ndarray, far_hi: float = 0.62, pulse_hi: float = 0.90) -> tuple[np.ndarray, np.ndarray]:
+def light_mask(
+    rgb: np.ndarray, far_hi: float = 0.62, pulse_hi: float = 0.90, edge_guard: float = 1.6
+) -> tuple[np.ndarray, np.ndarray]:
     """Where the light moves, and where it only breathes."""
     lum = (rgb @ np.array([0.2126, 0.7152, 0.0722])) / 255.0
     lo, hi = 0.16, 0.72
     m = np.clip((lum - lo) / (hi - lo), 0.0, 1.0) ** 1.15
 
     # Gradient magnitude, normalised to its own 99th percentile, then inverted:
-    # a crisp frame edge gets ~0 weight and stays put.
+    # a crisp frame edge gets ~0 weight and stays put. How hard it holds is a
+    # preset's business: a door frame must not move at all, but the ripples on
+    # open water are edges too, and freezing them would kill the shot.
     gy, gx = np.gradient(lum)
-    edge = np.hypot(gx, gy)
-    edge /= max(np.percentile(edge, 99), 1e-6)
-    m = m * np.clip(1.0 - 1.6 * edge, 0.0, 1.0)
+    grad = np.hypot(gx, gy)
+    grad /= max(np.percentile(grad, 99), 1e-6)
+    m = m * np.clip(1.0 - edge_guard * grad, 0.0, 1.0)
 
     mask = Image.fromarray((m * 255).astype(np.uint8))
     mask = mask.filter(ImageFilter.GaussianBlur(6))
@@ -204,7 +225,7 @@ def render(preset: dict, cut: str) -> None:
         still = Image.fromarray(grade(np.asarray(still, dtype=np.float32), preset["grade"]).astype(np.uint8))
 
     base = np.asarray(still, dtype=np.float32)
-    masks = light_mask(base, preset["far_hi"], preset["pulse_hi"])
+    masks = light_mask(base, preset["far_hi"], preset["pulse_hi"], preset.get("edge_guard", 1.6))
     if preset.get("poster_cut", cut) == cut:
         still.save(out_jpg, quality=84, optimize=True, progressive=True)
 
@@ -232,7 +253,7 @@ def preview(preset: dict) -> None:
     if preset.get("grade"):
         source = Image.fromarray(grade(np.asarray(source, dtype=np.float32), preset["grade"]).astype(np.uint8))
     base = np.asarray(source, dtype=np.float32)
-    masks = light_mask(base, preset["far_hi"], preset["pulse_hi"])
+    masks = light_mask(base, preset["far_hi"], preset["pulse_hi"], preset.get("edge_guard", 1.6))
     total = SECONDS * 24
     marks = (0, total // 4, total - 1)
     frames = {i: frame(base, masks, i, total, preset["amplitude"]) for i in marks}

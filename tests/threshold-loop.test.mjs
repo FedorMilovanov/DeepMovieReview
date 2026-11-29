@@ -36,7 +36,10 @@ test("the plate only moves light", () => {
   // no model. If either changes, this guard should be revisited on purpose.
   assert.match(script, /sample\(base, dx, dy\)/, "frames must be the photograph, resampled");
   assert.doesNotMatch(script, /diffus|stable|huggingface|openai|replicate/i, "no generator belongs here");
-  assert.match(script, /FRAMES = SECONDS \* FPS/, "the loop length must stay derived, not typed twice");
+  // Two plates share the renderer now, so the loop length is derived per preset
+  // from the preset's own fps — but still derived, never a number typed twice.
+  assert.match(script, /total = SECONDS \* fps/, "the loop length must stay derived, not typed twice");
+  assert.match(script, /^SECONDS = 8$/m, "the loop is eight seconds, named once");
 });
 
 test("the plate is decoration with no controls", () => {

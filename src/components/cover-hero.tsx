@@ -7,10 +7,10 @@ import { useNearViewport } from "@/lib/use-near-viewport";
 /**
  * The cover, at the top of the page, alive.
  *
- * One frame of deep water — a shaft of light, caustics on the wall behind it —
- * and eight seconds of that light moving. The frame is a still; the movement is
- * computed, not filmed and not generated: see
- * `scripts/brand/render-threshold-loop.py --preset=cover`. The words on the band
+ * One frame of the arch: black stone over still water, an entrance with light
+ * behind it. Eight seconds of that light moving — the frame is a still, the
+ * movement is computed, not filmed and not generated per frame: see
+ * `scripts/brand/render-threshold-loop.py --preset=arch`. The words on the band
  * are real text and the wordmark is the site's own vector lockup, so nothing
  * goes soft at any zoom or pixel density.
  *
@@ -25,18 +25,19 @@ import { useNearViewport } from "@/lib/use-near-viewport";
 type Source = { src: string; type: string };
 
 /**
- * One still of deep water, and the light in it displaced for eight seconds by
- * `scripts/brand/render-threshold-loop.py --preset=cover`. No WebM companion:
- * at 517 KB the H.264 file is already smaller than the poster budget of most
+ * One still of the arch — a ring of black stone over still water, gold crawling
+ * on its inner surface — and the light in it displaced for eight seconds by
+ * `scripts/brand/render-threshold-loop.py --preset=arch`. No WebM companion: at
+ * 434 KB the H.264 file is already smaller than the poster budget of most
  * sites, and a second encode would only be a second thing to keep in sync.
  */
-const FULL_SOURCES: Source[] = [{ src: "/brand/motion/cover-water-full.mp4", type: "video/mp4" }];
+const FULL_SOURCES: Source[] = [{ src: "/brand/motion/cover-arch-full.mp4", type: "video/mp4" }];
 
-const LITE_SOURCES: Source[] = [{ src: "/brand/motion/cover-water-lite.mp4", type: "video/mp4" }];
+const LITE_SOURCES: Source[] = [{ src: "/brand/motion/cover-arch-lite.mp4", type: "video/mp4" }];
 
 /* Both cuts are 1200×630, so one poster serves both: a second file would be the
    same pixels under a different name. */
-const FULL_POSTER = "/brand/motion/cover-water-full.jpg";
+const FULL_POSTER = "/brand/motion/cover-arch-full.jpg";
 const SMALL_POSTER = FULL_POSTER;
 
 /** Below this width the phone cut wins even when the tier says otherwise. */
