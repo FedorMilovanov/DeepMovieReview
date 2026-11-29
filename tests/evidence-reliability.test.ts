@@ -30,7 +30,9 @@ import {
   TeachingSignalsModuleView,
 } from "../src/components/film-modules/module-components";
 import {
+  articleEvidenceRows,
   articleReadingPressure,
+  articleReadingPressureOf,
   articleSurfaceReach,
   moduleKindsWithoutPrintedConfidence,
   overstatementsAreHiddenFromReaders,
@@ -978,8 +980,9 @@ test("a claim published in the article is counted against the reading the articl
  * subset of the one above it, the narrowest is not empty, and none of them
  * grows without someone noticing.
  */
-test("every cut line for the article caveat is counted, and they nest", () => {
+test("every cut line for the article caveat is counted, and the sets really nest", () => {
   const pkg = requireFilmPackageBySlug("the-truman-show");
+  const rows = articleEvidenceRows(pkg, "FULL");
   const full = articleReadingPressure(pkg, "FULL");
 
   // Measured 2026-11-29. Ceilings, not equalities: a claim that drops its
@@ -990,22 +993,46 @@ test("every cut line for the article caveat is counted, and they nest", () => {
   assert.ok(full.lowSingleRecord <= 54, `LOW on a single record: ${full.lowSingleRecord}`);
   assert.ok(full.approximateSingleRecord <= 23, `approximate and single record: ${full.approximateSingleRecord}`);
 
-  // Nesting is what makes them a menu rather than five unrelated numbers.
-  assert.ok(full.low <= full.citing, "LOW is a subset of what cites evidence");
-  assert.ok(full.approximate <= full.citing, "approximate is a subset of what cites evidence");
-  assert.ok(full.lowSingleRecord <= full.low, "LOW on one record is a subset of LOW");
-  assert.ok(full.approximateSingleRecord <= full.approximate, "approximate on one record is a subset of approximate");
-  assert.ok(full.lowSingleRecord <= full.singleRecord, "and of single-record supports");
+  // Membership, not cardinality. ENG's review of `a0979720` (7259293256)
+  // showed the hole: `approximate <= low` survives an approximate region that
+  // reads MEDIUM, as long as some unrelated LOW row keeps the totals apart.
+  // So the subsets are checked by path.
+  const paths = (predicate: (row: (typeof rows)[number]) => boolean) =>
+    new Set(rows.filter(predicate).map((row) => row.path));
+  const low = paths((row) => row.derived === "LOW");
+  const approximate = paths((row) => row.approximate);
+  const single = paths((row) => row.records === 1);
+  const lowSingle = paths((row) => row.derived === "LOW" && row.records === 1);
+  const approximateSingle = paths((row) => row.approximate && row.records === 1);
 
-  // Ruling 7256944353 question 2 puts an approximate anchor at a LOW ceiling,
-  // so an approximate region that did not read LOW would mean the rule stopped
-  // being applied — a louder failure than any count moving.
-  assert.ok(full.approximate <= full.low, "an approximate anchor cannot read above LOW");
+  const notInside = (subset: ReadonlySet<string>, superset: ReadonlySet<string>) =>
+    [...subset].filter((path) => !superset.has(path));
+  assert.deepEqual(notInside(approximate, low), [], "ruling 7256944353 q2: an approximate anchor is capped at LOW");
+  assert.deepEqual(notInside(lowSingle, low), [], "LOW on one record is a subset of LOW");
+  assert.deepEqual(notInside(lowSingle, single), [], "and of single-record supports");
+  assert.deepEqual(notInside(approximateSingle, approximate), [], "approximate on one record is a subset of approximate");
+  assert.deepEqual(notInside(approximateSingle, single), [], "and of single-record supports");
+  assert.equal(new Set(rows.map((row) => row.path)).size, rows.length, "the walk reports each region once");
 
-  // The narrowest option must still be worth taking: a cut line that selects
-  // nothing is not a compromise, it is the appendix answer under another name.
-  assert.ok(full.approximateSingleRecord > 0, "the narrowest cut line is not empty");
-
-  // And the whole menu is bounded by the surface it describes.
+  // The counts are the sets, not a parallel tally that can drift from them.
+  assert.equal(full.low, low.size);
+  assert.equal(full.approximate, approximate.size);
+  assert.equal(full.approximateSingleRecord, approximateSingle.size);
   assert.equal(full.citing, articleSurfaceReach(pkg, "FULL", 0).supported);
+
+  // The selector must be able to select — proved on a fixture, not on the
+  // register. ENG's second point: if a real re-check pins every approximate
+  // anchor to a frame, production falls to 0, and that is the records getting
+  // better, not an editorial decision to hide notes. A production floor would
+  // turn an improvement into a red build.
+  const fixture = [
+    { path: "article.sections[0].blocks[0]", moduleKind: "-", records: 1, derived: "LOW" as const, source: "direct" as const, approximate: true },
+    { path: "article.sections[0].blocks[1]", moduleKind: "-", records: 3, derived: "LOW" as const, source: "direct" as const, approximate: true },
+    { path: "article.sections[0].blocks[2]", moduleKind: "-", records: 1, derived: "MEDIUM" as const, source: "mediated" as const, approximate: false },
+  ];
+  const measured = articleReadingPressureOf("FULL", fixture);
+  assert.equal(measured.citing, 3);
+  assert.equal(measured.approximate, 2);
+  assert.equal(measured.approximateSingleRecord, 1, "the narrowest bucket selects when such a region exists");
+  assert.equal(measured.lowSingleRecord, 1);
 });

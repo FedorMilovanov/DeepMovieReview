@@ -11,7 +11,7 @@
  * them that lives outside this file — which views print a stated grade — by
  * rendering every module twice with different grades and diffing the markup.
  */
-import { auditFilmEvidence } from "@/lib/evidence-audit";
+import { auditFilmEvidence, type UngradedSupportRow } from "@/lib/evidence-audit";
 import { projectFilmModules } from "@/lib/film-module-projection";
 import type { Confidence, FilmPackage } from "@/lib/film-package";
 import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
@@ -119,14 +119,30 @@ export type ArticleReadingPressure = {
   approximateSingleRecord: number;
 };
 
-export function articleReadingPressure(pkg: FilmPackage, level: SpoilerLevel): ArticleReadingPressure {
+/**
+ * The rows the article publishes at a level, as rows.
+ *
+ * Exported because counts cannot prove membership. ENG's review of `a0979720`
+ * (7259293256) made the point precisely: `approximate <= low` holds whenever
+ * the two sets are the same size, including when an approximate region reads
+ * MEDIUM and some unrelated LOW row makes up the difference. A test that
+ * wants «every approximate anchor reads LOW» has to walk the paths.
+ */
+export function articleEvidenceRows(pkg: FilmPackage, level: SpoilerLevel): UngradedSupportRow[] {
   const sections = pkg.article?.sections ?? [];
-  const rows = auditFilmEvidence(pkg).ungraded.filter((row) => {
+  return auditFilmEvidence(pkg).ungraded.filter((row) => {
     const index = Number(/^article\.sections\[(\d+)\]/.exec(row.path)?.[1] ?? NaN);
     const section = sections[index];
     return section ? canRevealSpoiler(level, section.spoilerLevel) : false;
   });
-  const count = (predicate: (row: (typeof rows)[number]) => boolean) => rows.filter(predicate).length;
+}
+
+/** The buckets, over rows supplied by the caller: pure, so a fixture can exercise it. */
+export function articleReadingPressureOf(
+  level: SpoilerLevel,
+  rows: readonly UngradedSupportRow[],
+): ArticleReadingPressure {
+  const count = (predicate: (row: UngradedSupportRow) => boolean) => rows.filter(predicate).length;
   return {
     level,
     citing: rows.length,
@@ -136,6 +152,10 @@ export function articleReadingPressure(pkg: FilmPackage, level: SpoilerLevel): A
     lowSingleRecord: count((row) => row.derived === "LOW" && row.records === 1),
     approximateSingleRecord: count((row) => row.approximate && row.records === 1),
   };
+}
+
+export function articleReadingPressure(pkg: FilmPackage, level: SpoilerLevel): ArticleReadingPressure {
+  return articleReadingPressureOf(level, articleEvidenceRows(pkg, level));
 }
 
 export type StatedConfidenceReach = {

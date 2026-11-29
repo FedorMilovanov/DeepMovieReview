@@ -120,6 +120,29 @@ here. The merge needs one decision and three test edits, not seven code
 conflicts; the three tests are where the two readings of the ruling are
 written down.
 
+### Two corrections from ENG's independent review
+
+ENG re-ran `a0979720` from a detached archive (202/202) and checked the
+buckets row by row rather than by total (7259293256). Both findings were
+right, and both are fixed in the commit that follows.
+
+**Counts are not membership.** The old test asserted `approximate <= low`.
+That inequality survives an approximate region reading MEDIUM as long as some
+unrelated LOW row keeps the totals apart — which is the exact failure the
+bucket exists to detect, since ruling 7256944353 q2 caps an approximate anchor
+at LOW. The subsets are now compared by path: `articleEvidenceRows` exports
+the rows, and the test reports the offending path. A mutant that promotes one
+real approximate row to MEDIUM while demoting a MEDIUM row to LOW — totals
+unchanged — passes the old assertion and fails the new one.
+
+**A floor on a defect punishes the fix.** `approximateSingleRecord > 0` was
+asserted against the register. If a re-check ever pins every approximate
+anchor to a frame, that count becomes 0, which is the records improving, not
+an editorial decision to hide notes; the build would have gone red for it.
+Non-emptiness is now proved on a fixture through `articleReadingPressureOf`,
+a pure function over rows, and production carries ceilings only. Verified by a
+mutant that clears `approximate` everywhere: the suite stays green.
+
 ### The caveat question is a cut line, not a yes/no
 
 Whether the article carries a neutral note beside the thesis has been argued
@@ -134,9 +157,11 @@ of five. Truman, FULL, counted from the audit's own walk:
 | anchor marked approximate | 31 | all of them read LOW |
 | approximate *and* a single record | 23 | the narrowest honest set |
 
-Spread by level, the approximate bucket is NONE 1 · MINOR 8 · MAJOR 11 ·
-ENDING 6 · FULL 5 — a reader at the default level would meet one note, not a
-dashboard. That matters, because ruling 7256944353 rejected «61 абзац с
+Spread by level the approximate bucket is **cumulative** NONE 1 · MINOR 9 ·
+MAJOR 20 · ENDING 26 · FULL 31 — what a reader at that level actually reaches.
+(An earlier version of this table printed 1 · 8 · 11 · 6 · 5, which are the
+*additions* each level makes; ENG caught the ambiguity in 7259293256.) A
+reader at the default level would meet one note, not a dashboard. That matters, because ruling 7256944353 rejected «61 абзац с
 бейджами» for teaching the reader to scan by colour; it did not reject a note
 where the record is thin.
 
