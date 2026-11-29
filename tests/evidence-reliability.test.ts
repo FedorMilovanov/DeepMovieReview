@@ -496,6 +496,7 @@ test("every stated confidence on the published film carries its ledger reading",
   // has, and fail on any shared rule that would size it like prose.
   const containers = new Set<string>();
   const directParents = new Set<string>();
+  const noteTags = new Set<string>();
   const ancestorsOfNotes = (html: string): Set<string> => {
     const stack: string[][] = [];
     const found = new Set<string>();
@@ -505,7 +506,13 @@ test("every stated confidence on the published film carries its ledger reading",
       const classes = (/class="([^"]*)"/.exec(attrs)?.[1] ?? "").split(/\s+/).filter(Boolean);
       if (closing) { stack.pop(); continue; }
       if (classes.includes("claimLedger")) {
-        assert.equal(name, "p", "the reading is a paragraph");
+        // Which element carries the note is the other surface's call — a
+        // block `<p>` below the claim here, an inline `<span>` after it on
+        // `arena/e81caa50`. What matters is that the scan below looks for
+        // collisions against the element that is actually used: `p` rules
+        // cannot reach a span, and span rules cannot reach a paragraph.
+        assert.ok(["p", "span"].includes(name), `the reading is rendered as <${name}>, which carries rules of its own`);
+        noteTags.add(name);
         for (const level of stack) for (const cls of level) found.add(cls);
         for (const cls of stack[stack.length - 1] ?? []) directParents.add(cls);
         continue;
@@ -548,11 +555,12 @@ test("every stated confidence on the published film carries its ledger reading",
     for (const match of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
       if (!sized.test(match[2])) continue;
       for (const selector of match[1].split(",").map((part) => part.trim())) {
-        if (!/\bp\b\s*(:not\([^)]*\))?\s*$/.test(selector)) continue;
+        const tails = [...noteTags].map((tag) => new RegExp(`\\b${tag}\\b\\s*(:not\\([^)]*\\))?\\s*$`));
+        if (!tails.some((tail) => tail.test(selector))) continue;
         if (selector.includes("claimLedger")) continue;
         // `.filmMoralLedger` must not match `.filmMoralLedgerMeta`, and a rule
         // written with `>` only reaches the note if it names its real parent.
-        const reaches = selector.trim().endsWith("p") && /> \s*p$/.test(selector.trim().replace(/\s+/g, " "))
+        const reaches = [...noteTags].some((tag) => selector.trim().endsWith(tag) && new RegExp(`> \\s*${tag}$`).test(selector.trim().replace(/\s+/g, " ")))
           ? directParents
           : containers;
         const target = [...reaches].find((cls) => new RegExp(`\\.${cls}(?![\\w-])`).test(selector));
