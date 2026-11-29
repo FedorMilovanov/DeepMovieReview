@@ -1,27 +1,22 @@
 import type { NextConfig } from "next";
 
-// The dev server runs inside a sandbox preview that embeds the app in an
-// iframe served from *.e2b.app and sends requests from that origin. Production
-// keeps the hard doors shut (frame-ancestors 'none', X-Frame-Options: DENY);
-// only development opens them, so a preview is not silently blank.
-const isDev = process.env.NODE_ENV !== "production";
-const frameAncestors = isDev
-  ? "frame-ancestors 'self' https://*.e2b.app"
-  : "frame-ancestors 'none'";
+// Explicit local-only embedding mode for Arena's live preview. Production keeps
+// its anti-framing policy, even if the preview flag is accidentally present.
+const embeddedDevelopment = process.env.NODE_ENV === "development" && process.env.DMR_EMBEDDED_PREVIEW === "true";
 
 const contentSecurityPolicy = [
   "default-src 'self'",
   "base-uri 'self'",
   "form-action 'self'",
-  frameAncestors,
+  embeddedDevelopment
+    ? "frame-ancestors 'self' https://arena.ai https://*.arena.ai https://*.e2b.app"
+    : "frame-ancestors 'none'",
   "object-src 'none'",
-  /* React's dev build reconstructs callstacks with eval(); production never
-     does, so unsafe-eval is a development-only allowance. */
-  isDev ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'" : "script-src 'self' 'unsafe-inline'",
+  embeddedDevelopment ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'" : "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  embeddedDevelopment ? "connect-src 'self' ws: wss:" : "connect-src 'self'",
   "media-src 'self' blob:",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
@@ -36,14 +31,7 @@ const securityHeaders = [
     key: "X-Content-Type-Options",
     value: "nosniff",
   },
-  ...(isDev
-    ? []
-    : [
-        {
-          key: "X-Frame-Options",
-          value: "DENY",
-        },
-      ]),
+  ...(!embeddedDevelopment ? [{ key: "X-Frame-Options", value: "DENY" }] : []),
   {
     key: "Referrer-Policy",
     value: "strict-origin-when-cross-origin",
@@ -55,9 +43,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  ...(embeddedDevelopment ? { allowedDevOrigins: ["*.e2b.app", "127.0.0.1", "localhost"], devIndicators: false as const } : {}),
   poweredByHeader: false,
   reactStrictMode: true,
-  ...(isDev ? { allowedDevOrigins: ["127.0.0.1", "*.e2b.app"] } : {}),
   async headers() {
     return [
       {

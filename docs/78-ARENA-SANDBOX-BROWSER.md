@@ -84,12 +84,13 @@ replacing it: `LD_LIBRARY_PATH="/tmp/arena-browser/libs/lib:${LD_LIBRARY_PATH}"`
 
 ## 6. Preview-specific notes for this repository
 
-- `next.config.ts` relaxes `frame-ancestors` and `X-Frame-Options` only when
-  `NODE_ENV !== "production"`, so the sandbox preview can embed the app in an
-  iframe. Production keeps `frame-ancestors 'none'` and `X-Frame-Options: DENY`.
-- The dev server also allows `*.e2b.app` in `allowedDevOrigins`; without it Next
-  blocks its own development resources and the preview loads half-broken.
-- Development adds `'unsafe-eval'` to `script-src`. React's development build
-  uses `eval()` to reconstruct callstacks and otherwise reports a console error
-  that surfaces as a red badge in the preview. Production does not.
+- The preview needs an explicit opt-in, not a guess about the environment:
+  start the dev server with `DMR_EMBEDDED_PREVIEW=true`. Only then does
+  `next.config.ts` relax `frame-ancestors`, drop `X-Frame-Options`, allow
+  `ws:`/`wss:` for HMR, add `'unsafe-eval'` for React's development build and
+  accept `*.e2b.app` in `allowedDevOrigins`. Without the flag the policy stays
+  closed, and production ignores the flag entirely — so an accident in a deploy
+  environment cannot open the app to framing.
+- Run it as `DMR_EMBEDDED_PREVIEW=true npx next dev -H 0.0.0.0 -p 3000`. Binding
+  to `127.0.0.1` leaves the proxy with nothing to reach.
 - Bind the server to `0.0.0.0`, not `127.0.0.1`, or the proxy cannot reach it.
