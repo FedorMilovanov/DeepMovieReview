@@ -170,7 +170,13 @@ export function auditFilmEvidence(pkg: FilmPackage): FilmEvidenceAudit {
     }
 
     const claim = node as ClaimNode;
-    const kind = typeof claim.kind === "string" ? claim.kind : moduleKind;
+    // `kind` is not reserved for modules in this data: a craft pressure
+    // assessment carries `kind: "EMPATHY"`, an article paragraph `"paragraph"`,
+    // a scene `"FICTIONAL"`. Adopting any nested `kind` made the report name
+    // modules that do not exist — 135 rows across the published packages.
+    // Only a direct child of `pkg.modules` names a module, so attribute by
+    // position in the package, not by the presence of a field.
+    const kind = /^modules\[\d+\]$/.test(path) && typeof claim.kind === "string" ? claim.kind : moduleKind;
     const citations = citationsOf(node);
 
     for (const citation of citations) {

@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { auditEvidenceBasis, auditFilmEvidence, formatEvidenceAudit } from "../src/lib/evidence-audit";
-import { requireFilmPackageBySlug } from "../src/data/film-registry";
+import { filmPackages, requireFilmPackageBySlug } from "../src/data/film-registry";
+import { projectFilmModules } from "../src/lib/film-module-projection";
+import type { SpoilerLevel } from "../src/lib/spoilers";
 import { trumanCanonicalEvidenceSummary } from "../src/data/films/the-truman-show-canonical-evidence";
 import type { EvidenceRecord, EvidenceReviewBasis, FilmPackage } from "../src/lib/film-package";
 
@@ -431,4 +433,65 @@ test("a dangling id is caught in any shape, not only under support", () => {
   );
 
   assert.deepEqual(audit.register.dangling, ["ghost-anchor", "ghost-row", "ghost-summary"]);
+});
+
+test("a reported module kind is a module that exists", () => {
+  // `kind` is not reserved for modules in this data. A craft pressure
+  // assessment carries `kind: "EMPATHY"`, an article paragraph `"paragraph"`,
+  // a scene `"FICTIONAL"`, a comparison cell its own word. The walk used to
+  // adopt any nested `kind` it passed, so the published report named modules
+  // that do not exist — `14× FICTIONAL` in a line an editor was asked to act
+  // on. The rule is positional: only a direct child of `pkg.modules` names a
+  // module, and every row must be attributed to the module it sits in.
+  for (const filmPackage of filmPackages) {
+    const audit = auditFilmEvidence(filmPackage);
+    const kinds = (filmPackage.modules ?? []).map((item) => (item as { kind?: string }).kind);
+    for (const row of [...audit.claims, ...audit.ungraded]) {
+      const under = /^modules\[(\d+)\]/.exec(row.path);
+      assert.equal(
+        row.moduleKind,
+        under ? kinds[Number(under[1])] : "-",
+        `${row.path} is attributed to "${row.moduleKind}"`,
+      );
+    }
+  }
+});
+
+test("a nested kind does not rename the module it sits in", () => {
+  const audit = auditFilmEvidence(
+    packageOf(
+      [record("signed", basis({ material: "secondary" }))],
+      [
+        {
+          kind: "craft",
+          observations: [{ confidence: "HIGH", support: { evidenceIds: ["signed"] } }],
+          // The shape that caused it: a nested object with its own `kind`.
+          pressureAssessments: [{ kind: "EMPATHY", confidence: "HIGH", support: { evidenceIds: ["signed"] } }],
+        },
+      ],
+    ),
+  );
+
+  assert.equal(audit.claims.length, 2);
+  assert.deepEqual(
+    audit.claims.map((row) => row.moduleKind),
+    ["craft", "craft"],
+    "both claims belong to the craft module, whatever the nested object calls itself",
+  );
+});
+
+test("the audit sees every claim the last spoiler level reveals, and fewer at every stop before it", () => {
+  // The count a reader can reach is a product decision, and it was quoted
+  // wrongly in review — 23 stated grades at NONE, against 1 in the data. The
+  // suite holds the shape of the curve so the number can be read off the
+  // report instead of counted by hand.
+  const pkg = requireFilmPackageBySlug("the-truman-show");
+  const levels: SpoilerLevel[] = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"];
+  const reach = levels.map(
+    (level) => auditFilmEvidence({ ...pkg, modules: projectFilmModules(pkg.modules ?? [], level) }).claims.length,
+  );
+
+  assert.deepEqual([...reach].sort((left, right) => left - right), reach, "a later stop never reveals fewer");
+  assert.equal(reach[4], auditFilmEvidence(pkg).claims.length, "the last stop reveals every claim the audit knows");
+  assert.ok(reach[0] <= 2, `the opening page states ${reach[0]} grades to a reader who has not seen the film`);
 });

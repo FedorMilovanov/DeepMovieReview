@@ -73,12 +73,36 @@ One record in the published film is cited by nobody — `truman-ev-ferry` — an
 three in Film 002. A loose end, not an error, and listed rather than
 forbidden.
 
+The 44 claims sit in nine module kinds: `moral-analysis` 10, `craft` 8,
+`family-youth` 8, `teaching-signals` 8, `permission` 6, and one each in
+`meaning`, `decision`, `final-synthesis` and `autopsy`. Two of those kinds —
+`permission` and `autopsy`, seven claims — state a confidence their view never
+prints, so the reader never sees the grade the audit disputes. The rest print
+it, and every printed grade carries the ledger's reading beside it.
+
+Until this breakdown was checked against a second count, the report named
+modules that do not exist: `kind` is not reserved for modules in this data (a
+craft pressure assessment carries `kind: "EMPATHY"`, an article paragraph
+`"paragraph"`, a scene `"FICTIONAL"`), and the walk adopted any nested `kind`
+it passed. That mislabelled 135 rows across the registry and printed
+`14× FICTIONAL` in a line an editor was asked to act on. Attribution is now
+positional — only a direct child of `pkg.modules` names a module — and a test
+asserts that every reported kind is a module that exists.
+
+### What a reader can actually reach
+
+The stated grades are not all on one page. Counting the claims inside the
+modules each spoiler level reveals: **NONE 1**, MINOR 7, MAJOR 18, ENDING 39,
+FULL 44. A reader who has not seen the film meets one stated confidence, not a
+wall of them; the report prints this line so the number is read off the
+registry rather than estimated.
+
 ### The graded claims are the smaller half
 
 A claim is an object that states a confidence. The published film contains 44
 of them and **194 further statements that cite evidence and state no
-confidence at all**: 115 in the article, 15 relationship events, 14 comparison
-cells, 12 character profiles, 11 decision facts and goods, 9 story beats, 6
+confidence at all**: 115 in the article, 15 relationship events, 15 decision
+facts and goods, 14 comparison cells, 12 character profiles, 9 story beats, 6
 scene readings, 4 autopsy anchors and a scattering of module summaries. Read
 by the same rule they come out 131 `LOW`, 62 `MEDIUM` and **one that cannot be
 read at all**: the ENDING story beat `truman-story-exit` cites six records,

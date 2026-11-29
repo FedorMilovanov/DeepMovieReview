@@ -51,6 +51,7 @@ const { filmPackages } = await import("../.audit-build/src/data/film-registry.js
 const { auditEvidenceBasis, auditFilmEvidence, formatEvidenceAudit } = await import(
   "../.audit-build/src/lib/evidence-audit.js"
 );
+const { projectFilmModules } = await import("../.audit-build/src/lib/film-module-projection.js");
 
 const audits = filmPackages.map((filmPackage) => ({
   ...auditFilmEvidence(filmPackage),
@@ -71,9 +72,23 @@ const movesOf = (audit) => {
 if (asJson) {
   console.log(JSON.stringify({ audits: audits.map((audit) => ({ ...audit, moves: movesOf(audit) })) }, null, 2));
 } else {
-  for (const audit of audits) {
+  for (const [index, audit] of audits.entries()) {
     console.log(formatEvidenceAudit(audit));
     const moves = movesOf(audit);
+    // How many stated grades a reader can reach at each stop. A data count —
+    // claims inside the modules a level reveals — not a render count: two
+    // module kinds hold a confidence their view never prints. Pair the audit
+    // with its package by position: a FilmPackage carries neither `title` nor
+    // `slug` at the top level, so `find` on those fields compares undefined
+    // with undefined and silently returns the first fixture.
+    if (audit.status === "published") {
+      const pkg = filmPackages[index];
+      const reach = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"].map((level) => {
+        const visible = auditFilmEvidence({ ...pkg, modules: projectFilmModules(pkg.modules ?? [], level) });
+        return `${level} ${visible.claims.length}`;
+      });
+      console.log(`  stated grades inside the modules each level reveals: ${reach.join(" · ")}`);
+    }
     if (Object.keys(moves).length > 0) {
       console.log(
         `  overstated: ${Object.entries(moves)
@@ -89,7 +104,9 @@ if (asJson) {
         return tally;
       }, {});
       const byRegion = audit.ungraded.reduce((tally, row) => {
-        const region = row.path.startsWith("article") ? "article" : row.path.startsWith("scenes") ? "scenes" : row.moduleKind;
+        // Outside `modules` there is no module kind, and a dash tells the
+        // reader nothing: name the part of the package the row sits in.
+        const region = row.path.startsWith("modules[") ? row.moduleKind : row.path.split(/[.[]/)[0] || "package";
         tally[region] = (tally[region] ?? 0) + 1;
         return tally;
       }, {});
