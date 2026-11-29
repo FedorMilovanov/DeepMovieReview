@@ -28,6 +28,7 @@ import { trumanArticleStills } from "../src/data/films/the-truman-show-stills";
 import { getFilmHomeAsset } from "../src/data/film-home-assets";
 import { projectHomepage } from "../src/lib/homepage-projection";
 import { validateFilmPackage } from "../src/lib/film-package-integrity";
+import { productionClaimValidationMap } from "../src/lib/film-investigation-integrity";
 import {
   prepareLockedFilmPromotion,
   type LockedFilmPromotionInput,
@@ -4143,6 +4144,7 @@ test("Film 001 canonical package satisfies the full integrity graph", () => {
     resolveArticleMeasurement: (ref, slug) => slug === "the-truman-show" ? trumanMeasurementMetadata(ref) : undefined,
     articleMeasuredValues: trumanMeasuredDigitStrings,
     resolveArticleContextSources: () => new Set(theTrumanShowProductionDossier.sources.map((source) => source.id)),
+    resolveProductionClaims: () => productionClaimValidationMap(theTrumanShowProductionDossier),
     resolveIllustration: illustrationFacts,
   });
   assert.deepEqual(errors, [], `canonical package errors:\n${errors.join("\n")}`);

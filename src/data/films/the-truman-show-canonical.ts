@@ -12,6 +12,7 @@ import {
 import { trumanCanonicalScenes } from "./the-truman-show-scene-inventory";
 import { theTrumanShowArticle } from "./the-truman-show-article";
 import { trumanComparison } from "./the-truman-show-comparison";
+import { theTrumanShowInvestigation } from "./the-truman-show-investigation";
 
 /**
  * «Шоу Трумана» (The Truman Show, 1998, Питер Уир) — canonical edition.
@@ -192,6 +193,7 @@ export const theTrumanShowCanonicalPackage: FilmPackage = {
    * number can be typed in by hand.
    */
   article: theTrumanShowArticle,
+  investigation: theTrumanShowInvestigation,
   modules: [
     {
       id: "truman-mod-story",

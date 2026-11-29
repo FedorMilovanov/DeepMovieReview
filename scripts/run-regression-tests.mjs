@@ -27,6 +27,7 @@ try {
       resolve("scripts", "test-path-alias.cjs"),
       "--test",
       buildDir + "/tests/regression.test.js",
+      buildDir + "/tests/investigation-contract.test.js",
     ]);
   }
 } finally {
