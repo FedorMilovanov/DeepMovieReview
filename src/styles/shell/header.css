@@ -51,6 +51,9 @@
   gap: 0.7rem;
   align-items: center;
   font-weight: 400;
+  /* The artwork is 33px tall, the target should not be: 44px is the shortest
+     side a pointer may aim at. The box grows, the lockup stays put. */
+  min-height: 44px;
 }
 
 /* Painted rather than typed: the seal is an image, and a text node here would
@@ -63,14 +66,13 @@
   border: 0;
   padding: 0;
   border-radius: 50%;
+  /* Two densities: the 64px file is enough at 1x, the seal is drawn at 33 CSS
+     px and reaches 99 device pixels on a 3x screen. */
   background: url("/brand/mark-64.png") center / contain no-repeat;
-}
-
-.brandWord {
-  display: flex;
-  flex-direction: column;
-  gap: 0.42rem;
-  line-height: 1;
+  background-image: image-set(
+    url("/brand/mark-64.png") 1x,
+    url("/brand/mark-128.png") 2x
+  );
 }
 
 /* The wordmark is vector, not type: eight letters did not justify a fourth
