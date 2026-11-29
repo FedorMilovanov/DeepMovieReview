@@ -1,3 +1,4 @@
+import { hiddenInteractiveNodes } from "./lib/hidden-interactive.mjs";
 import { expectedDocument404Log } from "./lib/browser-audit-exceptions.mjs";
 import { failureMessage, workflowError } from "./lib/audit-report.mjs";
 import { spawn, spawnSync } from "node:child_process";
@@ -369,7 +370,7 @@ try {
         "bodyLength: document.body.innerText.trim().length," +
         "h1Count: document.querySelectorAll('h1').length," +
         "duplicateIds: (() => { const ids=[...document.querySelectorAll('[id]')].map(n=>n.id); return ids.filter((id,i)=>ids.indexOf(id)!==i); })()," +
-        "hiddenInteractive: document.querySelectorAll('[aria-hidden=\"true\"] a, [aria-hidden=\"true\"] button, [aria-hidden=\"true\"] input, [aria-hidden=\"true\"] select, [aria-hidden=\"true\"] textarea, [aria-hidden=\"true\"] [tabindex]').length," +
+        "hiddenInteractive: (" + hiddenInteractiveNodes.toString() + ")(document).length," +
         "errorOverlay: Boolean(document.querySelector('[data-nextjs-dialog], nextjs-portal [data-nextjs-dialog]'))" +
       "})"
     ));

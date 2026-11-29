@@ -1179,3 +1179,22 @@ test("craft table reader gate opens by keyboard and rejects a non-opening disclo
   assert.ok(reader.includes('el.scrollLeft > before'), "table must still scroll after real ArrowRight");
   assert.ok(reader.includes('assert.ok(paint.varied'), "artwork must still paint non-placeholder pixels");
 });
+
+test("hidden-interactive diagnostic exempts only explicitly decorative non-control media", async () => {
+  const { hiddenInteractiveNodes } = await import("../scripts/lib/hidden-interactive.mjs");
+  const node = (tag, attrs = {}, hidden = true) => ({
+    matches: selector => selector === 'video, audio' && ['video', 'audio'].includes(tag),
+    closest: () => hidden ? {} : null,
+    getAttribute: key => attrs[key] ?? null,
+    hasAttribute: key => Object.hasOwn(attrs, key),
+  });
+  const decorative = node('video', { 'aria-hidden': 'true', tabindex: '-1' });
+  const controls = node('video', { 'aria-hidden': 'true', tabindex: '-1', controls: '' });
+  const tabbable = node('video', { 'aria-hidden': 'true', tabindex: '0' });
+  const hiddenLink = node('a', { href: '#main', tabindex: '-1' });
+  const hiddenSelfButton = node('button', { 'aria-hidden': 'true' });
+  const hiddenDiv = node('div', { tabindex: '-1' });
+  const visible = node('button', {}, false);
+  assert.deepEqual(hiddenInteractiveNodes({ querySelectorAll: () => [decorative, controls, tabbable, hiddenLink, hiddenSelfButton, hiddenDiv, visible] }),
+    [controls, tabbable, hiddenLink, hiddenSelfButton, hiddenDiv]);
+});
