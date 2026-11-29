@@ -133,7 +133,11 @@ export async function warmVoiceOver({ ci = false,
   while (now() < deadline) {
     try {
       const phrase = await read();
-      if (phrase.trim()) return { publicAppPreflight: true, lastPhrase: phrase, readErrors };
+      // AppleScript serializes absent content as the literal "missing value".
+      // That is service metadata, not an actual VoiceOver announcement.
+      if (typeof phrase === "string" && phrase.trim() && phrase.trim().toLowerCase() !== "missing value") {
+        return { publicAppPreflight: true, lastPhrase: phrase, readErrors };
+      }
     } catch (error) { readErrors.push(error.message); }
     await pause();
   }

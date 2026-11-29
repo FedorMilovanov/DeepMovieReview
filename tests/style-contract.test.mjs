@@ -767,11 +767,12 @@ test("native Safari probes reject arbitrary code and hostile URL data", async ()
 
 test("real VoiceOver CI preflight starts once and waits for actual service output", async () => {
   const { warmVoiceOver } = await import("../scripts/lib/assistive-commands.mjs");
-  let starts = 0, clock = 0; const phrases = ["", "Real desktop speech"];
+  let starts = 0, clock = 0; const phrases = ["", "missing value", " MISSING VALUE\n", "Real desktop speech"];
   const start = async () => { starts++; };
   await assert.rejects(warmVoiceOver({ start }), /CI-only/); assert.equal(starts, 0);
   const receipt = await warmVoiceOver({ ci: true, start, now: () => clock++, pause: async () => {}, read: async () => phrases.shift(), timeout: 10 });
   assert.equal(starts, 1); assert.equal(receipt.lastPhrase, "Real desktop speech");
+  await assert.rejects(warmVoiceOver({ ci: true, start, now: () => clock++, pause: async () => {}, read: async () => "missing value", timeout: 3 }), /did not become responsive/);
   await assert.rejects(warmVoiceOver({ ci: true, start, now: () => clock++, pause: async () => {}, read: async () => "", timeout: 3 }), /did not become responsive/);
 });
 

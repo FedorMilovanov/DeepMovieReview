@@ -86,6 +86,31 @@ try {
       await context.close();
     }
   }
+  for (const [width, height] of [[320,568], [390,844], [430,932], [768,1024], [1280,800], [1440,900], [1920,1080]]) {
+    const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce" });
+    let delayedFonts = 0;
+    try {
+      await context.route("**/*.woff2", async route => {
+        delayedFonts++;
+        await new Promise(resolve => setTimeout(resolve, 700));
+        await route.continue();
+      });
+      const page = await context.newPage();
+      page.on("pageerror", error => errors.push({ mode: "cold-anchor", width, error: error.message }));
+      const targetId = "truman-article-camera-film";
+      await page.goto(`${base}/films/the-truman-show?spoilers=full#${targetId}`, { waitUntil: "load" });
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const geometry = await page.locator(`#${targetId}`).evaluate(element => ({
+        top: element.getBoundingClientRect().top,
+        expected: parseFloat(getComputedStyle(element).scrollMarginBlockStart) + parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop),
+      }));
+      assert.ok(delayedFonts > 0, "cold anchor must exercise actual delayed font requests");
+      assert.ok(Math.abs(geometry.top - geometry.expected) <= 3, `cold paragraph landing ${width}px: ${JSON.stringify(geometry)}`);
+      results.push({ mode: "cold-anchor", width, height, targetId, delayedFonts, geometry });
+      checkpoint();
+    } finally { await context.close(); }
+  }
   for (const mode of ["no-js", "scripts-blocked"]) {
     for (const [width, height] of [
       [320, 568],

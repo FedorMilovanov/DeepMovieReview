@@ -21,10 +21,13 @@ const report = { revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding
   os: { platform: platform(), release: release(), arch: arch() }, results: [], failures: [] };
 const evidence = { violations: [], incomplete: [], actions: [], screenshots: [] };
 let browser, safari, page;
+const scenarioStarted = performance.now();
 let phase = "initializing";
 function checkpoint(next, announce = false) {
   phase = next;
   report.phase = phase;
+  report.elapsedMs = Math.round(performance.now() - scenarioStarted);
+  if (report.activeAction) report.activeAction.elapsedMs = report.elapsedMs - report.activeAction.startedElapsedMs;
   writeFileSync(`${directory}/actual-at.json`, JSON.stringify(evidence, null, 2));
   writeFileSync(`${directory}/summary.json`, JSON.stringify(report, null, 2));
   if (announce) console.log(`::notice title=Actual AT phase::${name}: ${phase}`);
@@ -58,6 +61,8 @@ const perform = (command, options) => mac
   ? reader.press(macKeyboardShortcut(command), options)
   : reader.perform(command, options);
 async function action(label, run, expected, { required = true, observeDuring = false } = {}) {
+  const startedElapsedMs = Math.round(performance.now() - scenarioStarted);
+  report.activeAction = { label, startedElapsedMs, elapsedMs: 0 };
   checkpoint(label);
   await reader.clearSpokenPhraseLog();
   const concurrent = { speech: [], readErrors: [] };
@@ -73,8 +78,11 @@ async function action(label, run, expected, { required = true, observeDuring = f
       const settled = await settleNativeSpeech(speech, expected);
       speech = settled.speech; liveReadErrors = settled.readErrors;
     }
-    evidence.actions.push({ label, speech, ...(mac && observeDuring ? { concurrent, guidepupSpeech } : {}),
+    evidence.actions.push({ label, speech, startedElapsedMs,
+      durationMs: Math.round(performance.now() - scenarioStarted) - startedElapsedMs,
+      ...(mac && observeDuring ? { concurrent, guidepupSpeech } : {}),
       ...(liveReadErrors?.length ? { liveReadErrors } : {}) });
+    report.activeAction = null;
     checkpoint(`${label}: recorded`);
     console.log(label, JSON.stringify(speech));
   }
