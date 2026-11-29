@@ -247,3 +247,83 @@ export function statedConfidenceReach(
     longestRun,
   };
 }
+
+/**
+ * Is a mount reachable without opening something first?
+ *
+ * Ruling 7256944353 is explicit about where the gap may not live: «разрыв,
+ * видимый только в приложении на 42 строках, для читателя не существует». A
+ * closed `<details>` is that appendix with a nicer name, and this is not
+ * hypothetical: on the head of PR #153 (`06c699a`) the unified film page puts
+ * the whole dossier — 18 analysis modules, 27 stated grades — inside
+ * `<details className="filmReadingAppendix">` with no `open`, so a reader who
+ * never clicks the summary meets none of it.
+ *
+ * This lives beside the reach figures for the same reason round 24 derived
+ * the silent views: a number that says «37 grades reach the reader» is false
+ * on a tree where all 37 print behind a closed disclosure, and a report that
+ * cannot see the disclosure states that falsehood confidently. The walk
+ * survives indirection, because that is the shape the defect actually has —
+ * the modules are built into a `const dossier` and the const is placed inside
+ * the disclosure further down the file.
+ *
+ * Returns the identifier that filed the marker in a closed disclosure, or
+ * `null` when the mount is reachable.
+ */
+export const closedDisclosureAround = (source: string, marker: string): string | null => {
+  const tag = /<(\/?)([A-Za-z][\w.-]*)((?:[^>"'{}]|"[^"]*"|'[^']*'|\{[^{}]*\})*?)(\/?)>/g;
+  const closed: string[] = [];
+  const stack: { name: string; closedDetails: boolean }[] = [];
+  const holders = new Set<string>();
+
+  // Identifiers whose JSX value contains the marker: `const dossier = (<>…</>)`.
+  for (const match of source.matchAll(/const\s+([A-Za-z_$][\w$]*)\s*=\s*\(/g)) {
+    const from = match.index! + match[0].length;
+    let depth = 1;
+    let index = from;
+    while (index < source.length && depth > 0) {
+      if (source[index] === "(") depth += 1;
+      else if (source[index] === ")") depth -= 1;
+      index += 1;
+    }
+    if (source.slice(from, index).includes(marker)) holders.add(match[1]);
+  }
+
+  for (let m = tag.exec(source); m; m = tag.exec(source)) {
+    const [, slash, name, attrs, selfClosing] = m;
+    if (slash) { stack.pop(); continue; }
+    const insideClosed = stack.some((level) => level.closedDetails);
+    if (name === marker.replace("<", "") && insideClosed) closed.push(marker);
+    if (!selfClosing) {
+      stack.push({ name, closedDetails: name === "details" && !/\bopen\b/.test(attrs) });
+      continue;
+    }
+    if (insideClosed && [...holders].some((id) => attrs.includes(id))) closed.push(`{${[...holders]}}`);
+  }
+
+  // A `{dossier}` placement is an expression, not a tag: scan those too.
+  for (const id of holders) {
+    for (const match of source.matchAll(new RegExp(`\\{\\s*${id}\\s*\\}`, "g"))) {
+      const before = source.slice(0, match.index!);
+      const opens = [...before.matchAll(/<details\b([^>]*)>/g)];
+      const closes = (before.match(/<\/details>/g) ?? []).length;
+      if (opens.length > closes && !/\bopen\b/.test(opens[closes]?.[1] ?? "")) closed.push(id);
+    }
+  }
+  return closed[0] ?? null;
+};
+
+/** Every `file: marker` pair whose mount is filed inside a closed disclosure. */
+export function mountsBehindClosedDisclosure(
+  sources: ReadonlyMap<string, string>,
+  markers: readonly string[],
+): string[] {
+  const hidden: string[] = [];
+  for (const [file, source] of sources) {
+    for (const marker of markers) {
+      if (!source.includes(marker)) continue;
+      if (closedDisclosureAround(source, marker)) hidden.push(`${file}: ${marker}`);
+    }
+  }
+  return hidden.sort();
+}

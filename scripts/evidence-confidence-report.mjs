@@ -52,7 +52,7 @@ const { filmPackages } = await import("../.audit-build/src/data/film-registry.js
 const { auditEvidenceBasis, auditFilmEvidence, formatEvidenceAudit } = await import(
   "../.audit-build/src/lib/evidence-audit.js"
 );
-const { articleReadingPressure, articleSurfaceReach, overstatementsAreHiddenFromReaders, silentModuleKindsFrom, statedConfidenceReach } = await import(
+const { articleReadingPressure, articleSurfaceReach, mountsBehindClosedDisclosure, overstatementsAreHiddenFromReaders, silentModuleKindsFrom, statedConfidenceReach } = await import(
   "../.audit-build/src/lib/stated-confidence-reach.js"
 );
 
@@ -92,6 +92,21 @@ for (const file of [
 }
 const silentKinds = silentModuleKindsFrom(viewSources);
 
+// And whether the views that do print are reachable at all. A grade printed
+// inside a closed <details> is the appendix ruling 7256944353 rejected, so a
+// reach figure that ignores the disclosure states a number the reader cannot
+// see. Walk the routes that mount the modules, not a remembered list.
+const routeSources = new Map();
+const walkRoutes = (dir) => {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = `${dir}/${entry.name}`;
+    if (entry.isDirectory()) walkRoutes(path);
+    else if (entry.name.endsWith(".tsx")) routeSources.set(path, readFileSync(path, "utf8"));
+  }
+};
+walkRoutes("src/app");
+const hiddenMounts = mountsBehindClosedDisclosure(routeSources, ["<FilmModuleList", "<ClaimLedgerNote"]);
+
 if (asJson) {
   console.log(JSON.stringify({ audits: audits.map((audit) => ({ ...audit, moves: movesOf(audit) })) }, null, 2));
 } else {
@@ -109,7 +124,10 @@ if (asJson) {
       const reach = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"].map((level) => statedConfidenceReach(pkg, level, silentKinds));
       console.log(
         `  stated grades a reader reaches: ${reach.map((row) => `${row.level} ${row.printed}`).join(" · ")}`
-          + ` (of ${reach[4].claims} claims; ${reach[4].claims - reach[4].printed} state a grade no view prints)`,
+          + ` (of ${reach[4].claims} claims; ${reach[4].claims - reach[4].printed} state a grade no view prints)`
+          + (hiddenMounts.length === 0
+            ? ""
+            : `\n    …but none of them is reachable without opening a disclosure first: ${hiddenMounts.join(", ")}`),
       );
       // The dossier page is not the only surface, and the two disagree. The
       // article publishes claims with no reading beside them; that is reported
