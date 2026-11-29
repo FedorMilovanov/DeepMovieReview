@@ -992,6 +992,7 @@ export function validateFilmPackage(
       evidenceById,
       sceneById: scenesById,
       moduleLevels: new Map(filmPackage.modules.map((filmModule) => [filmModule.id, filmModule.spoilerLevel])),
+      modulesById: new Map(filmPackage.modules.map((filmModule) => [filmModule.id, filmModule])),
       article: filmPackage.article,
       comparison: filmPackage.comparison,
       edition: filmPackage.ingest?.edition,

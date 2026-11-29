@@ -12,12 +12,26 @@ import {
 } from "../src/data/films/the-truman-show-master-windows";
 import { theTrumanShowProductionDossier } from "../src/data/films/the-truman-show-production";
 import {
+  INVESTIGATION_SPOILER_LABELS_RU,
+  isBattleArenaMechanic,
+  isCraftTelemetryMechanic,
+  isDecisionFogMechanic,
+  isEvidenceTriangulationMechanic,
+  isMoralSynthesisMechanic,
+  isRelationshipObservatoryMechanic,
   projectFilmInvestigation,
+  projectFilmInvestigationEntry,
   withInvestigationQuery,
-  type InvestigationAct,
+  type InvestigationProjectionOptions,
+  type ProjectedInvestigationAct,
 } from "../src/lib/film-investigation";
+import {
+  listInvestigatableFilmSlugs,
+  projectFilmInvestigationEntryForSlug,
+  projectFilmInvestigationForSlug,
+} from "../src/data/investigation-registry";
+import { SPOILER_LEVELS } from "../src/lib/spoilers";
 import { productionClaimValidationMap } from "../src/lib/film-investigation-integrity";
-import type { FilmPackage } from "../src/lib/film-package";
 import { validateFilmPackage, type FilmPackageValidationOptions } from "../src/lib/film-package-integrity";
 import {
   clearInvestigationState,
@@ -44,6 +58,19 @@ function trumanValidationOptions(): FilmPackageValidationOptions {
   };
 }
 
+function trumanProjectionOptions(
+  overrides: Partial<InvestigationProjectionOptions> = {},
+): InvestigationProjectionOptions {
+  return {
+    stills: true,
+    productionDossier: theTrumanShowProductionDossier,
+    resolveMeasurementMetadata: trumanMeasurementMetadata,
+    resolveMeasurementView: describeTrumanMeasurement,
+    resolveIllustrationView: illustrationView,
+    ...overrides,
+  };
+}
+
 function createMemoryStorage(): StorageLike & { dump: () => Record<string, string> } {
   const map = new Map<string, string>();
   return {
@@ -58,171 +85,46 @@ function createMemoryStorage(): StorageLike & { dump: () => Record<string, strin
   };
 }
 
-function buildTrumanWithSyntheticSecondAct(): FilmPackage {
-  const clone = structuredClone(theTrumanShowCanonicalPackage);
-  assert.ok(clone.investigation);
-  const secondAct: InvestigationAct = {
-    id: "truman-act-kitchen-test",
-    slug: "kitchen-test",
-    order: 2,
-    code: "02 / KITCHEN",
-    title: "СЕКРЕТНЫЙ ЗАГОЛОВОК КУХНИ ДЛЯ ТЕСТА УТЕЧКИ",
-    subtitle: "СЕКРЕТНЫЙ ПОДЗАГОЛОВОК ПРОДАКТ-ПЛЕЙСМЕНТА",
-    question: "СЕКРЕТНЫЙ ВОПРОС УРОВНЯ MAJOR О СЦЕНЕ НА КУХНЕ?",
-    spoilerLevel: "MAJOR",
-    sceneIds: ["truman-sc-mococoa"],
-    evidenceIds: ["truman-ev-mococoa", "truman-ev-knife-tools"],
-    moduleIds: ["truman-mod-relationship"],
-    hypotheses: [
-      {
-        id: "h-role",
-        label: "СЕКРЕТНАЯ ГИПОТЕЗА РОЛИ",
-        stanceSummary: "Первая открытая рабочая версия сцены.",
-        whatItAssumes: "Удерживает разделение роли и намерения.",
-        whatWouldChallengeIt: "Сопоставление с предыдущими эпизодами брака.",
-      },
-      {
-        id: "h-pressure",
-        label: "СЕКРЕТНАЯ ГИПОТЕЗА ДАВЛЕНИЯ",
-        stanceSummary: "Вторая открытая рабочая версия сцены.",
-        whatItAssumes: "Рассматривает эскалацию давления с обеих сторон.",
-        whatWouldChallengeIt: "Ограничение отдельного кадра для чтения мотива.",
-      },
-    ],
-    counterpoints: [
-      {
-        id: "cp-kitchen",
-        title: "Граница чтения намерения по кадру",
-        claim: "Отдельный кадр показывает предметы в руках, но не доказывает мотив.",
-        limit: "Для вывода о страхе или угрозе нужны соседние реплики и контекст сцены.",
-        support: { evidenceIds: ["truman-ev-knife-tools"] },
-      },
-    ],
-    mechanic: {
-      kind: "evidence-triangulation",
-      prompt: "Сопоставьте рекламную реплику и эскалацию на кухне.",
-      sceneContextEvidenceIds: ["truman-ev-knife-tools"],
-      channels: [
-        {
-          id: "ch-ad",
-          channel: "REPORT",
-          title: "Реплика в камеру",
-          summary: "Контраст бытового диалога и рекламной интеграции.",
-          evidenceIds: ["truman-ev-mococoa"],
-          verificationNote: "Опора на проверенный кадр и субтитры.",
-          depthReveal: {
-            heading: "Два слоя реплики",
-            layers: [
-              {
-                id: "l1",
-                label: "Наблюдаемое",
-                claim: "Мэрил произносит рекламный текст посреди спора.",
-                statusNote: "Поддерживается записью сцены.",
-                supportedByRecord: true,
-              },
-              {
-                id: "l2",
-                label: "Оценка мотива",
-                claim: "Она делает это исключительно из цинизма.",
-                statusNote: "Мотив нельзя вывести без учёта страха и контракта.",
-                supportedByRecord: false,
-              },
-            ],
-          },
-        },
-        {
-          id: "ch-tools",
-          channel: "OBSERVATION",
-          title: "Кадр с инструментами",
-          summary: "Что видно и чего не видно в одном кадре.",
-          evidenceIds: ["truman-ev-knife-tools"],
-          verificationNote: "Клиповый кадр фиксирует положение предметов, не намерение.",
-          depthReveal: {
-            heading: "Граница наблюдения",
-            layers: [
-              {
-                id: "l3",
-                label: "Наблюдаемое",
-                claim: "Мэрил держит перед собой кухонные инструменты.",
-                statusNote: "Зафиксировано на проверенном кадре.",
-                supportedByRecord: true,
-              },
-              {
-                id: "l4",
-                label: "Вывод",
-                claim: "Это однозначная попытка нападения.",
-                statusNote: "По одному кадру намерение не устанавливается.",
-                supportedByRecord: false,
-              },
-            ],
-          },
-        },
-      ],
-      classificationCards: [
-        {
-          id: "c1",
-          statement: "Мэрил держит перед собой кухонные инструменты.",
-          epistemicKind: "OBSERVATION",
-          evidenceIds: ["truman-ev-knife-tools"],
-          rationale: "Непосредственное наблюдение проверенного кадра.",
-          boundaryNote: "Не устанавливает внутренний мотив.",
-        },
-        {
-          id: "c2",
-          statement: "Во время спора звучит рекламная реплика о напитке.",
-          epistemicKind: "REPORT",
-          evidenceIds: ["truman-ev-mococoa"],
-          rationale: "Зафиксировано в контексте сцены.",
-          boundaryNote: "Требует сопоставления с реакцией обоих участников.",
-        },
-        {
-          id: "c3",
-          statement: "Страх разоблачения ломает бытовую маску брака.",
-          epistemicKind: "HYPOTHESIS",
-          rationale: "Обобщающая интерпретация отношений.",
-          boundaryNote: "Проверяется по всей линии брака.",
-        },
-      ],
-      synthesisReflection: {
-        heading: "Напряжение сцены на кухне",
-        coreQuestion: "Где заканчивается роль и начинается личная ответственность?",
-        epistemicTakeaways: [
-          "Один кадр фиксирует жест, но не мотив.",
-          "Оценка отношений требует учёта давления на обе стороны.",
-        ],
-        openTension: "Как разделить принуждение роли и добровольное участие?",
-      },
-    },
-  };
-  clone.investigation.acts.push(secondAct);
-  return clone;
-}
-
-test("Film 001 SIRIUS reference act validates through the canonical registry and exposes all NONE layers", () => {
+test("Film 001 full 6-act investigation validates through the canonical registry and keeps SIRIUS NONE contract intact", () => {
   const pkg = requireFilmPackageBySlug("the-truman-show");
   assert.ok(pkg.investigation);
-  assert.equal(pkg.investigation.acts.length, 1);
-  assert.equal(pkg.investigation.acts[0]?.slug, "sirius");
+  assert.deepEqual(
+    pkg.investigation.acts.map((act) => `${act.slug}:${act.spoilerLevel}:${act.mechanic.kind}`),
+    [
+      "sirius:NONE:evidence-triangulation",
+      "craft-fear:MINOR:craft-telemetry",
+      "bonds:MAJOR:relationship-observatory",
+      "decision-fog:ENDING:decision-fog",
+      "battle:ENDING:battle-arena",
+      "synthesis:FULL:moral-synthesis",
+    ],
+  );
 
   const errors = validateFilmPackage(pkg, trumanValidationOptions());
   assert.deepEqual(errors, [], `unexpected validation errors:\n${errors.join("\n")}`);
 
-  const projected = projectFilmInvestigation(pkg, "NONE", {
-    stills: true,
-    productionDossier: theTrumanShowProductionDossier,
-    resolveMeasurementMetadata: trumanMeasurementMetadata,
-    resolveMeasurementView: describeTrumanMeasurement,
-    resolveIllustrationView: illustrationView,
-  });
+  const projected = projectFilmInvestigation(pkg, "NONE", trumanProjectionOptions());
   assert.ok(projected);
   assert.equal(projected.filmSlug, "the-truman-show");
   assert.equal(projected.spoilerLevel, "NONE");
+  assert.equal(projected.totalActCount, 6);
   assert.equal(projected.activeActSlug, "sirius");
   assert.equal(projected.requestedActStatus, "default");
   assert.equal(projected.visibleActs.length, 1);
-  assert.equal(projected.lockedActs.length, 0);
+  assert.equal(projected.lockedActs.length, 5);
+  assert.deepEqual(
+    projected.lockedActs.map((teaser) => `${teaser.slug}:${teaser.requiredSpoilerLevel}`),
+    [
+      "craft-fear:MINOR",
+      "bonds:MAJOR",
+      "decision-fog:ENDING",
+      "battle:ENDING",
+      "synthesis:FULL",
+    ],
+  );
 
   const sirius = projected.visibleActs[0]!;
+  assert.equal(isEvidenceTriangulationMechanic(sirius.mechanic), true);
   assert.equal(sirius.scenes.length, 2);
   assert.equal(sirius.evidence.length, 7);
   assert.equal(sirius.lensReadings.length, 6);
@@ -248,6 +150,27 @@ test("Film 001 SIRIUS reference act validates through the canonical registry and
   assert.equal(sirius.articleLinks.length, 2);
   assert.equal(sirius.modules.length, 4);
 
+  // Zero-leak guarantee at NONE across all 5 locked acts.
+  const nonePayload = JSON.stringify(projected);
+  for (const forbidden of [
+    "Город без решёток",
+    "Три контракта вместо близости",
+    "Край неба, туман знания и дверь EXIT",
+    "Арена позиций: Труман × Гавел × Кристоф",
+    "Зеркало зрителя, совесть и библейский синтез",
+    "truman-ev-sylvia",
+    "truman-ev-mococoa",
+    "truman-ev-knife-tools",
+    "truman-ev-storm",
+    "truman-ev-exit",
+    "truman-ev-guards",
+    "truman-comparison",
+    "Вацлав Гавел",
+    "Хартия 77",
+  ]) {
+    assert.equal(nonePayload.includes(forbidden), false, `NONE payload leaked "${forbidden}"`);
+  }
+
   // Context links keep article, dive, dossier and making aligned.
   assert.equal(projected.contextNavigation.articleHref, "/films/the-truman-show");
   assert.equal(projected.contextNavigation.diveHref, "/films/the-truman-show/dive?act=sirius");
@@ -259,25 +182,166 @@ test("Film 001 SIRIUS reference act validates through the canonical registry and
   );
 });
 
+test("monotonic spoiler progression unlocks Wave 2 mechanics cleanly with zero cross-tier leaks", () => {
+  const pkg = requireFilmPackageBySlug("the-truman-show");
+
+  // 1. MINOR -> unlocks 02 / FORM & FEAR (craft-telemetry), keeps MAJOR/ENDING/FULL locked.
+  const minor = projectFilmInvestigation(
+    pkg,
+    "MINOR",
+    trumanProjectionOptions({ requestedActSlug: "craft-fear" }),
+  );
+  assert.ok(minor);
+  assert.equal(minor.visibleActs.length, 2);
+  assert.equal(minor.lockedActs.length, 4);
+  assert.equal(minor.activeActSlug, "craft-fear");
+  assert.equal(minor.requestedActStatus, "active");
+
+  const craftAct = minor.visibleActs[1]!;
+  assert.equal(isCraftTelemetryMechanic(craftAct.mechanic), true);
+  if (isCraftTelemetryMechanic(craftAct.mechanic)) {
+    assert.deepEqual(
+      craftAct.mechanic.craftObservations.map((obs) => obs.id),
+      ["truman-craft-vignette", "truman-craft-seaside"],
+    );
+    assert.ok(craftAct.mechanic.craftObservations[0]?.detail);
+    assert.equal(craftAct.mechanic.environmentFactors.length, 3);
+  }
+  assert.equal(craftAct.measurements.length, 5);
+  const minorPayload = JSON.stringify(minor);
+  assert.equal(minorPayload.includes("truman-craft-performance"), false);
+  assert.equal(minorPayload.includes("truman-craft-ending"), false);
+  assert.equal(minorPayload.includes("truman-ev-mococoa"), false);
+  assert.equal(minorPayload.includes("truman-comparison"), false);
+
+  // 2. MAJOR -> unlocks 03 / BONDS (relationship-observatory), filters ENDING relationship events & Truman's ENDING interpretation.
+  const major = projectFilmInvestigation(
+    pkg,
+    "MAJOR",
+    trumanProjectionOptions({ requestedActSlug: "bonds" }),
+  );
+  assert.ok(major);
+  assert.equal(major.visibleActs.length, 3);
+  assert.equal(major.lockedActs.length, 3);
+  assert.equal(major.activeActSlug, "bonds");
+
+  const bondsAct = major.visibleActs[2]!;
+  assert.equal(isRelationshipObservatoryMechanic(bondsAct.mechanic), true);
+  if (isRelationshipObservatoryMechanic(bondsAct.mechanic)) {
+    assert.equal(bondsAct.mechanic.relationships.length, 2);
+    const marriage = bondsAct.mechanic.relationships.find((r) => r.id === "truman-mod-relationship");
+    assert.ok(marriage);
+    assert.equal(marriage.events.some((ev) => ev.id === "truman-rel-end"), false);
+    assert.equal(marriage.events.length, 3);
+    assert.ok(marriage.events.every((ev) => (ev.dimensions?.length ?? 0) >= 1));
+
+    const trumanChar = bondsAct.mechanic.characters.find((c) => c.id === "truman-ch-truman");
+    assert.ok(trumanChar);
+    assert.equal("believes" in trumanChar, false);
+    assert.equal("selfDeception" in trumanChar, false);
+    assert.equal("arcSummary" in trumanChar, false);
+
+    assert.deepEqual(
+      bondsAct.mechanic.duels.map((d) => d.id),
+      ["truman-article-duel-kitchen", "truman-article-duel-promise"],
+    );
+    assert.ok(bondsAct.mechanic.duels.every((d) => d.open.length > 0));
+  }
+  assert.equal(bondsAct.measurements.length, 1);
+  assert.equal(bondsAct.measurements[0]?.ref.id, "hold-01");
+  const majorPayload = JSON.stringify(major);
+  assert.equal(majorPayload.includes("truman-ev-exit"), false);
+  assert.equal(majorPayload.includes("truman-ev-guards"), false);
+  assert.equal(majorPayload.includes("truman-comparison"), false);
+
+  // 3. ENDING -> unlocks 04 / DECISION (decision-fog) & 05 / BATTLE (battle-arena); keeps FULL act and FULL permission hidden!
+  const ending = projectFilmInvestigation(
+    pkg,
+    "ENDING",
+    trumanProjectionOptions({ requestedActSlug: "decision-fog" }),
+  );
+  assert.ok(ending);
+  assert.equal(ending.visibleActs.length, 5);
+  assert.equal(ending.lockedActs.length, 1);
+  assert.equal(ending.lockedActs[0]?.slug, "synthesis");
+
+  const decisionAct = ending.visibleActs[3]!;
+  assert.equal(isDecisionFogMechanic(decisionAct.mechanic), true);
+  if (isDecisionFogMechanic(decisionAct.mechanic)) {
+    assert.ok(decisionAct.mechanic.decision);
+    assert.equal(decisionAct.mechanic.decision.facts.length, 4);
+    assert.equal(decisionAct.mechanic.decision.options.length, 3);
+    assert.ok(decisionAct.mechanic.autopsy);
+    assert.equal(decisionAct.mechanic.autopsy.anchors?.length, 4);
+    assert.ok(decisionAct.mechanic.creatorRelationship);
+    assert.equal(decisionAct.mechanic.knowledgeLayers.length, 3);
+    assert.equal(decisionAct.mechanic.duels.length, 1);
+    assert.equal(decisionAct.mechanic.duels[0]?.id, "truman-article-duel-freedom");
+    // FULL permission assessment must stay hidden at ENDING!
+    assert.equal(
+      decisionAct.mechanic.permissions.some((a) => a.id === "truman-perm-voyeur"),
+      false,
+    );
+    assert.equal(decisionAct.mechanic.permissions.length, 5);
+  }
+
+  const battleAct = ending.visibleActs[4]!;
+  assert.equal(isBattleArenaMechanic(battleAct.mechanic), true);
+  if (isBattleArenaMechanic(battleAct.mechanic)) {
+    assert.ok(battleAct.mechanic.comparison);
+    assert.equal(battleAct.mechanic.comparison.sides.length, 3);
+    assert.equal(battleAct.mechanic.comparison.sources.length, 4);
+    assert.ok(battleAct.mechanic.comparison.limitation.length > 0);
+    assert.deepEqual(battleAct.mechanic.defaultPair, ["truman", "havel"]);
+    assert.equal(battleAct.mechanic.analogyBoundaries.length, 3);
+  }
+
+  const endingPayload = JSON.stringify(ending);
+  assert.equal(endingPayload.includes("truman-ev-guards"), false);
+  assert.equal(endingPayload.includes("truman-perm-voyeur"), false);
+
+  // 4. FULL -> unlocks 06 / SYNTHESIS (moral-synthesis), including viewer mirror permission and guards evidence.
+  const full = projectFilmInvestigation(
+    pkg,
+    "FULL",
+    trumanProjectionOptions({ requestedActSlug: "synthesis" }),
+  );
+  assert.ok(full);
+  assert.equal(full.visibleActs.length, 6);
+  assert.equal(full.lockedActs.length, 0);
+  assert.equal(full.activeActSlug, "synthesis");
+
+  const synthesisAct = full.visibleActs[5]!;
+  assert.equal(isMoralSynthesisMechanic(synthesisAct.mechanic), true);
+  if (isMoralSynthesisMechanic(synthesisAct.mechanic)) {
+    assert.ok(synthesisAct.mechanic.moralAnalysis);
+    assert.ok(synthesisAct.mechanic.biblicalSynthesis);
+    assert.equal(synthesisAct.mechanic.biblicalSynthesis.scriptureRefs.length, 11);
+    assert.ok(synthesisAct.mechanic.finalSynthesis);
+    assert.equal(synthesisAct.mechanic.finalSynthesis.facets.length, 6);
+    assert.equal(
+      synthesisAct.mechanic.viewerPermissions.some((a) => a.id === "truman-perm-voyeur"),
+      true,
+    );
+    assert.equal(synthesisAct.mechanic.theologicalGuardrails.length, 3);
+  }
+});
+
 test("server projection strips stills cleanly when stills are disabled (Decision #43)", () => {
   const pkg = requireFilmPackageBySlug("the-truman-show");
-  const projected = projectFilmInvestigation(pkg, "NONE", {
-    stills: false,
-    productionDossier: theTrumanShowProductionDossier,
-    resolveMeasurementMetadata: trumanMeasurementMetadata,
-    resolveMeasurementView: describeTrumanMeasurement,
-    resolveIllustrationView: illustrationView,
-  });
+  const projected = projectFilmInvestigation(pkg, "FULL", trumanProjectionOptions({ stills: false }));
   assert.ok(projected);
   assert.equal(projected.stillsEnabled, false);
 
-  const stillVisual = projected.visibleActs[0]!.visuals.find((v) => v.kind === "timeline-still");
-  assert.ok(stillVisual && stillVisual.kind === "timeline-still");
-  assert.equal(stillVisual.available, false);
-  if (!stillVisual.available) {
-    assert.equal(stillVisual.withheldReason, "stills-disabled");
-    assert.equal(stillVisual.evidenceId, "truman-ev-light");
-    assert.equal(stillVisual.timecode, "00:03:30");
+  const allStillVisuals = projected.visibleActs.flatMap((act) =>
+    act.visuals.filter((v) => v.kind === "timeline-still"),
+  );
+  assert.ok(allStillVisuals.length >= 10);
+  for (const visual of allStillVisuals) {
+    assert.equal(visual.available, false);
+    if (!visual.available) {
+      assert.equal(visual.withheldReason, "stills-disabled");
+    }
   }
 
   const serialized = JSON.stringify(projected);
@@ -286,88 +350,108 @@ test("server projection strips stills cleanly when stills are disabled (Decision
   assert.equal(serialized.includes("14cbc377b9a506e47cdf023fba2ae648fe50b171070db6d7c0751e7b10bc96e6"), false);
 });
 
-test("server projection excludes protected acts from client payload and handles direct links safely", () => {
-  const multiAct = buildTrumanWithSyntheticSecondAct();
-  assert.deepEqual(validateFilmPackage(multiAct, trumanValidationOptions()), []);
+test("direct URL requests to locked and unknown acts behave safely without leaking protected content", () => {
+  const pkg = requireFilmPackageBySlug("the-truman-show");
 
-  // Direct link to a MAJOR act while on NONE must stay fail-closed and leak zero strings.
-  const lockedView = projectFilmInvestigation(multiAct, "NONE", {
-    requestedActSlug: "kitchen-test",
-    stills: false,
-    productionDossier: theTrumanShowProductionDossier,
-    resolveMeasurementMetadata: trumanMeasurementMetadata,
-    resolveMeasurementView: describeTrumanMeasurement,
-    resolveIllustrationView: illustrationView,
-  });
+  // Direct link to ENDING battle act while on NONE must stay fail-closed and leak zero strings.
+  const lockedView = projectFilmInvestigation(
+    pkg,
+    "NONE",
+    trumanProjectionOptions({ requestedActSlug: "battle", stills: false }),
+  );
   assert.ok(lockedView);
-  assert.equal(lockedView.totalActCount, 2);
   assert.equal(lockedView.visibleActs.length, 1);
-  assert.equal(lockedView.lockedActs.length, 1);
+  assert.equal(lockedView.lockedActs.length, 5);
   assert.equal(lockedView.requestedActStatus, "locked");
   assert.equal(lockedView.activeActSlug, "sirius");
-  assert.equal(lockedView.lockedRequest?.slug, "kitchen-test");
-  assert.equal(lockedView.lockedRequest?.requiredSpoilerLevel, "MAJOR");
+  assert.equal(lockedView.lockedRequest?.slug, "battle");
+  assert.equal(lockedView.lockedRequest?.requiredSpoilerLevel, "ENDING");
   assert.equal(
     lockedView.lockedRequest?.unlockHref,
-    "/films/the-truman-show/dive?act=kitchen-test&spoilers=major",
+    "/films/the-truman-show/dive?act=battle&spoilers=ending",
   );
-
-  const payload = JSON.stringify(lockedView);
-  assert.equal(payload.includes("СЕКРЕТНЫЙ ЗАГОЛОВОК"), false);
-  assert.equal(payload.includes("СЕКРЕТНЫЙ ПОДЗАГОЛОВОК"), false);
-  assert.equal(payload.includes("СЕКРЕТНЫЙ ВОПРОС"), false);
-  assert.equal(payload.includes("СЕКРЕТНАЯ ГИПОТЕЗА"), false);
-  assert.equal(payload.includes("truman-ev-mococoa"), false);
-  assert.equal(payload.includes("truman-ev-knife-tools"), false);
+  assert.equal(JSON.stringify(lockedView).includes("truman-comparison"), false);
+  assert.equal(JSON.stringify(lockedView).includes("Гавел"), false);
 
   // Unknown act slug falls back cleanly without breaking navigation.
-  const unknownView = projectFilmInvestigation(multiAct, "NONE", {
+  const unknownView = projectFilmInvestigation(pkg, "NONE", {
     requestedActSlug: "nonexistent-act",
   });
   assert.ok(unknownView);
   assert.equal(unknownView.requestedActStatus, "unknown");
   assert.equal(unknownView.activeActSlug, "sirius");
 
-  // Once the reader consents to MAJOR, the requested act becomes active.
-  const unlockedView = projectFilmInvestigation(multiAct, "MAJOR", {
-    requestedActSlug: "kitchen-test",
-    stills: false,
-    productionDossier: theTrumanShowProductionDossier,
-  });
+  // Once the reader consents to ENDING, `?act=battle` becomes active.
+  const unlockedView = projectFilmInvestigation(
+    pkg,
+    "ENDING",
+    trumanProjectionOptions({ requestedActSlug: "battle", stills: false }),
+  );
   assert.ok(unlockedView);
-  assert.equal(unlockedView.visibleActs.length, 2);
-  assert.equal(unlockedView.lockedActs.length, 0);
   assert.equal(unlockedView.requestedActStatus, "active");
-  assert.equal(unlockedView.activeActSlug, "kitchen-test");
+  assert.equal(unlockedView.activeActSlug, "battle");
   assert.equal(unlockedView.lockedRequest, undefined);
 });
 
-test("investigation integrity validator fails closed on spoiler leaks, unverified claims, fake illustrations and prose drift", () => {
+test("investigation integrity validator fails closed on Wave 1 & Wave 2 contract violations", () => {
   const broken = structuredClone(theTrumanShowCanonicalPackage);
   assert.ok(broken.investigation);
-  const act = broken.investigation.acts[0]!;
+  const sirius = broken.investigation.acts[0]!;
 
-  // 1. Spoiler leaks in evidence, scene, module, illustration, production context and measurement span.
-  act.evidenceIds.push("truman-ev-exit");
-  act.sceneIds.push("truman-sc-final-act");
-  act.moduleIds?.push("truman-mod-decision");
-  act.measurementRefs?.push({
+  // 1. Spoiler leaks in evidence, scene, module, production context and measurement span.
+  sirius.evidenceIds.push("truman-ev-exit");
+  sirius.sceneIds.push("truman-sc-final-act");
+  sirius.moduleIds?.push("truman-mod-decision");
+  sirius.measurementRefs?.push({
     ref: { table: "silence", id: "silence-01" },
     label: "Слишком ранняя пауза",
     interpretiveNote: "Проверка пересечения ENDING-сцен.",
   });
-  // 2. Unverified production claim and tertiary-only/missing resolver.
-  act.productionContext?.push({
+  sirius.productionContext?.push({
     claimId: "claim-oscars-win-myth",
     spoilerLevel: "NONE",
     contextNote: "Недопустимая опора на неподтверждённый миф.",
   });
-  // 3. Thought experiment citing film evidence.
-  const thoughtChannel = act.mechanic.channels.find((c) => c.isThoughtExperiment);
-  assert.ok(thoughtChannel);
-  thoughtChannel.evidenceIds = ["truman-ev-light"];
-  // 4. Hand-typed timecode and measured figure in prose.
-  act.subtitle = "Утром в 03:30 обнаруживается 1019 переходов.";
+  if (sirius.mechanic.kind === "evidence-triangulation") {
+    const thoughtChannel = sirius.mechanic.channels.find((c) => c.isThoughtExperiment);
+    assert.ok(thoughtChannel);
+    thoughtChannel.evidenceIds = ["truman-ev-light"];
+  }
+  sirius.subtitle = "Утром в 03:30 обнаруживается 1019 переходов.";
+
+  // 2. Wave 2 craft-telemetry: ENDING craft observation inside MINOR act.
+  const craftAct = broken.investigation.acts[1]!;
+  if (craftAct.mechanic.kind === "craft-telemetry") {
+    craftAct.mechanic.craftObservationIds.push("truman-craft-ending");
+  }
+
+  // 3. Wave 2 relationship-observatory: non-duel block referenced as a duel.
+  const bondsAct = broken.investigation.acts[2]!;
+  if (bondsAct.mechanic.kind === "relationship-observatory") {
+    bondsAct.mechanic.duelRefs?.push({
+      articleSectionId: "truman-article-bonds",
+      blockId: "truman-article-bonds-1",
+    });
+  }
+
+  // 4. Wave 2 decision-fog: unknown DecisionModule factId.
+  const decisionAct = broken.investigation.acts[3]!;
+  if (decisionAct.mechanic.kind === "decision-fog") {
+    decisionAct.mechanic.knowledgeLayers[0]!.factIds.push("truman-fact-nonexistent");
+  }
+
+  // 5. Wave 2 battle-arena: identical defaultPair sides.
+  const battleAct = broken.investigation.acts[4]!;
+  if (battleAct.mechanic.kind === "battle-arena") {
+    battleAct.mechanic.defaultPair = ["truman", "truman"];
+  }
+
+  // 6. Wave 2 moral-synthesis: unlisted scriptureRef + unallowed clock reading in prose.
+  const synthesisAct = broken.investigation.acts[5]!;
+  if (synthesisAct.mechanic.kind === "moral-synthesis") {
+    synthesisAct.mechanic.theologicalGuardrails[0]!.scriptureRefs.push("Откровение 99:99");
+    synthesisAct.mechanic.theologicalGuardrails[1]!.correction += " См. сцену в 12:34.";
+  }
 
   const errors = validateFilmPackage(broken, trumanValidationOptions()).join("\n");
   assert.match(errors, /evidence "truman-ev-exit" spoiler level "ENDING" exceeds act level "NONE"/);
@@ -378,8 +462,14 @@ test("investigation integrity validator fails closed on spoiler leaks, unverifie
   assert.match(errors, /thought-experiment channel must not cite film evidence/);
   assert.match(errors, /prose contains clock reading "03:30"/);
   assert.match(errors, /prose embeds measured value "1019"/);
+  assert.match(errors, /craft observation "truman-craft-ending" \(ENDING\) exceeds act level "MINOR"/);
+  assert.match(errors, /block "truman-article-bonds-1" must have kind "duel"/);
+  assert.match(errors, /unknown DecisionModule factId "truman-fact-nonexistent"/);
+  assert.match(errors, /defaultPair must select two distinct sides/);
+  assert.match(errors, /scriptureRef "Откровение 99:99" is not listed/);
+  assert.match(errors, /prose contains clock reading "12:34"/);
 
-  // 5. Rejects a non-generated visual passed off as an illustration.
+  // 7. Rejects a non-generated visual passed off as an illustration.
   const fakeIllu = structuredClone(theTrumanShowCanonicalPackage);
   const fakeIlluErrors = validateFilmPackage(fakeIllu, {
     ...trumanValidationOptions(),
@@ -387,87 +477,145 @@ test("investigation integrity validator fails closed on spoiler leaks, unverifie
   }).join("\n");
   assert.match(fakeIlluErrors, /is not an original generated illustration/);
 
-  // 6. Rejects non-monotone act spoiler levels.
-  const nonMonotone = buildTrumanWithSyntheticSecondAct();
+  // 8. Rejects non-monotone act spoiler levels.
+  const nonMonotone = structuredClone(theTrumanShowCanonicalPackage);
   nonMonotone.investigation!.acts[0]!.spoilerLevel = "MINOR";
   nonMonotone.investigation!.acts[1]!.spoilerLevel = "NONE";
   const nonMonotoneErrors = validateFilmPackage(nonMonotone, trumanValidationOptions()).join("\n");
   assert.match(nonMonotoneErrors, /spoiler level "NONE" may not drop below previous act level "MINOR"/);
 });
 
-test("local research state persists, recovers safely, respects spoiler downgrade on Back and never leaks to URLs", () => {
+test("local research state keeps Wave 1 backward compatibility, persists Wave 2 fields and respects spoiler downgrade", () => {
   const storage = createMemoryStorage();
   const slug = "the-truman-show";
   const now = "2026-11-28T12:00:00.000Z";
 
-  let state = createEmptyInvestigationState(slug, now);
+  // Backward compatibility: a Wave 1 payload without Wave 2 fields parses cleanly.
+  const legacyWave1Payload = JSON.stringify({
+    schemaVersion: 1,
+    filmSlug: slug,
+    lastActSlug: "sirius",
+    acts: {
+      "truman-act-sirius": {
+        actId: "truman-act-sirius",
+        actSlug: "sirius",
+        recordedSpoilerLevel: "NONE",
+        initialHypothesisId: "ordinary-accident",
+        exploredChannelIds: ["channel-object"],
+        inspectedLensKeys: ["craft"],
+        classifiedCards: { "card-sirius-label": "OBSERVATION" },
+        inspectedEvidenceIds: ["truman-ev-light"],
+        personalNote: "Локальная заметка Wave 1",
+        updatedAt: now,
+      },
+    },
+    updatedAt: now,
+  });
+  const parsedLegacy = parseInvestigationState(legacyWave1Payload, slug, now);
+  assert.equal(parsedLegacy.recoveredFromError, false);
+  assert.equal(parsedLegacy.state.acts["truman-act-sirius"]?.personalNote, "Локальная заметка Wave 1");
+
+  // Wave 2 progressive interactions across spoiler tiers.
+  let state = parsedLegacy.state;
   state = upsertActProgress(
     state,
     {
-      actId: "truman-act-sirius",
-      actSlug: "sirius",
-      recordedSpoilerLevel: "NONE",
-      initialHypothesisId: "ordinary-accident",
-      addExploredChannelId: "channel-object",
-      addInspectedLensKey: "craft",
-      classifyCard: { cardId: "card-sirius-label", kind: "OBSERVATION" },
-      addInspectedEvidenceId: "truman-ev-light",
-      personalNote: "Локальная заметка по Sirius",
+      actId: "truman-act-craft-fear",
+      actSlug: "craft-fear",
+      recordedSpoilerLevel: "MINOR",
+      setFactorState: { factorId: "factor-water-fear", stateId: "fear-weakened" },
     },
-    now,
+    "2026-11-28T12:04:00.000Z",
   );
   state = upsertActProgress(
     state,
     {
-      actId: "truman-act-sirius",
-      actSlug: "sirius",
-      recordedSpoilerLevel: "NONE",
-      revisedHypothesisId: "insufficient-grounds",
-      markCompleted: true,
-    },
-    "2026-11-28T12:05:00.000Z",
-  );
-  // Simulate reader unlocking MAJOR and recording higher-level notes.
-  state = upsertActProgress(
-    state,
-    {
-      actId: "truman-act-kitchen-test",
-      actSlug: "kitchen-test",
+      actId: "truman-act-bonds",
+      actSlug: "bonds",
       recordedSpoilerLevel: "MAJOR",
-      initialHypothesisId: "h-role",
+      addInspectedRelationshipId: "truman-mod-relationship",
       personalNote: "Секретная заметка уровня MAJOR о кухне",
     },
-    "2026-11-28T12:10:00.000Z",
+    "2026-11-28T12:08:00.000Z",
+  );
+  state = upsertActProgress(
+    state,
+    {
+      actId: "truman-act-decision-fog",
+      actSlug: "decision-fog",
+      recordedSpoilerLevel: "ENDING",
+      addRevealedFogLayerId: "fog-hero-perspective",
+      selectedDecisionOptionId: "truman-opt-exit",
+    },
+    "2026-11-28T12:12:00.000Z",
+  );
+  state = upsertActProgress(
+    state,
+    {
+      actId: "truman-act-battle",
+      actSlug: "battle",
+      recordedSpoilerLevel: "ENDING",
+      comparedBattlePair: ["havel", "christof"],
+    },
+    "2026-11-28T12:14:00.000Z",
+  );
+  state = upsertActProgress(
+    state,
+    {
+      actId: "truman-act-synthesis",
+      actSlug: "synthesis",
+      recordedSpoilerLevel: "FULL",
+      addInspectedFacetKey: "MORAL_CLARITY",
+      personalNote: "Секретная заметка уровня FULL об охранниках",
+      markCompleted: true,
+    },
+    "2026-11-28T12:16:00.000Z",
   );
 
   assert.equal(saveInvestigationState(storage, state).ok, true);
   assert.ok(investigationStorageKey(slug) in storage.dump());
 
-  // Reload from storage preserves both acts identically.
   const reloaded = loadInvestigationState(storage, slug, now);
   assert.equal(reloaded.recoveredFromError, false);
-  assert.equal(reloaded.state.acts["truman-act-sirius"]?.revisedHypothesisId, "insufficient-grounds");
-  assert.equal(reloaded.state.acts["truman-act-kitchen-test"]?.personalNote, "Секретная заметка уровня MAJOR о кухне");
+  assert.equal(
+    reloaded.state.acts["truman-act-craft-fear"]?.exploredFactorStates?.["factor-water-fear"],
+    "fear-weakened",
+  );
+  assert.deepEqual(reloaded.state.acts["truman-act-battle"]?.comparedBattlePair, ["havel", "christof"]);
+  assert.deepEqual(reloaded.state.acts["truman-act-synthesis"]?.inspectedFacetKeys, ["MORAL_CLARITY"]);
 
-  // Navigating Back / lowering spoiler level to NONE hides MAJOR progress without deleting it.
+  // Sanitization rejects degenerate identical battle pair.
+  const degenerateState = upsertActProgress(
+    createEmptyInvestigationState(slug, now),
+    {
+      actId: "truman-act-battle",
+      actSlug: "battle",
+      recordedSpoilerLevel: "ENDING",
+      comparedBattlePair: ["truman", "truman"],
+    },
+    now,
+  );
+  assert.equal(degenerateState.acts["truman-act-battle"]?.comparedBattlePair, undefined);
+
+  // Navigating Back / lowering spoiler level to NONE hides all higher-tier notes without deleting them.
   const projectedNone = projectSessionStateForSpoilerLevel(reloaded.state, "NONE", [
     { id: "truman-act-sirius", slug: "sirius" },
   ]);
   assert.equal(Object.keys(projectedNone.visibleActs).length, 1);
-  assert.ok(projectedNone.visibleActs["truman-act-sirius"]);
-  assert.equal(projectedNone.visibleActs["truman-act-kitchen-test"], undefined);
-  assert.equal(projectedNone.hiddenHigherLevelActCount, 1);
+  assert.equal(projectedNone.hiddenHigherLevelActCount, 5);
   assert.equal(projectedNone.lastVisibleActSlug, undefined);
   assert.equal(JSON.stringify(projectedNone).includes("Секретная заметка уровня MAJOR"), false);
+  assert.equal(JSON.stringify(projectedNone).includes("Секретная заметка уровня FULL"), false);
 
-  // Returning to MAJOR restores the saved higher-level work.
-  const projectedMajor = projectSessionStateForSpoilerLevel(reloaded.state, "MAJOR", [
-    { id: "truman-act-sirius", slug: "sirius" },
-    { id: "truman-act-kitchen-test", slug: "kitchen-test" },
-  ]);
-  assert.equal(Object.keys(projectedMajor.visibleActs).length, 2);
-  assert.equal(projectedMajor.hiddenHigherLevelActCount, 0);
-  assert.equal(projectedMajor.lastVisibleActSlug, "kitchen-test");
+  // Returning to FULL restores every saved act.
+  const projectedFull = projectSessionStateForSpoilerLevel(
+    reloaded.state,
+    "FULL",
+    theTrumanShowCanonicalPackage.investigation!.acts.map((a) => ({ id: a.id, slug: a.slug })),
+  );
+  assert.equal(Object.keys(projectedFull.visibleActs).length, 6);
+  assert.equal(projectedFull.hiddenHigherLevelActCount, 0);
+  assert.equal(projectedFull.lastVisibleActSlug, "synthesis");
 
   // Corrupt JSON, version mismatch, slug mismatch and throwing storage fail safely.
   assert.equal(parseInvestigationState("{broken json", slug, now).reason, "invalid-json");
@@ -494,8 +642,8 @@ test("local research state persists, recovers safely, respects spoiler downgrade
   assert.equal(loadInvestigationState(throwingStorage, slug, now).recoveredFromError, true);
 
   // Explicit reset of one act and full storage clear.
-  const afterReset = resetActProgress(reloaded.state, "truman-act-kitchen-test", now);
-  assert.equal(afterReset.acts["truman-act-kitchen-test"], undefined);
+  const afterReset = resetActProgress(reloaded.state, "truman-act-synthesis", now);
+  assert.equal(afterReset.acts["truman-act-synthesis"], undefined);
   assert.ok(afterReset.acts["truman-act-sirius"]);
   assert.equal(clearInvestigationState(storage, slug).ok, true);
   assert.equal(Object.keys(storage.dump()).length, 0);
@@ -506,22 +654,27 @@ test("local research state persists, recovers safely, respects spoiler downgrade
     "/films/the-truman-show/dive?act=sirius#top",
   );
   assert.equal(
-    withInvestigationQuery("/films/the-truman-show/dive?spoilers=minor", "ENDING", "sirius"),
-    "/films/the-truman-show/dive?act=sirius&spoilers=ending",
+    withInvestigationQuery("/films/the-truman-show/dive?spoilers=minor", "ENDING", "battle"),
+    "/films/the-truman-show/dive?act=battle&spoilers=ending",
   );
 });
 
-test("FilmInvestigation contract scales to Film 002 (the-fast-and-the-furious) with zero film-specific hardcoding", () => {
+test("Wave 1 & Wave 2 mechanics scale to Film 002 (the-fast-and-the-furious) with zero film-specific hardcoding", () => {
   const ff = structuredClone(theFastAndTheFuriousDraftPackage);
   const noneScenes = (ff.scenes ?? []).filter((scene) => scene.spoilerLevel === "NONE");
+  const majorScenes = (ff.scenes ?? []).filter((scene) => scene.spoilerLevel === "MAJOR");
+  const endingScenes = (ff.scenes ?? []).filter((scene) => scene.spoilerLevel === "ENDING");
   const noneEvidence = (ff.evidence ?? []).filter((record) => record.spoilerLevel === "NONE");
-  assert.ok(noneScenes.length >= 1 && noneEvidence.length >= 2);
+  const majorEvidence = (ff.evidence ?? []).filter((record) => record.spoilerLevel === "MAJOR");
+  const endingEvidence = (ff.evidence ?? []).filter((record) => record.spoilerLevel === "ENDING");
+  assert.ok(noneScenes.length >= 1 && majorScenes.length >= 1 && endingScenes.length >= 1);
+  assert.ok(noneEvidence.length >= 2 && majorEvidence.length >= 1 && endingEvidence.length >= 1);
 
   ff.investigation = {
     schemaVersion: 1,
     id: "ff-investigation",
-    title: "Исследование «Форсажа»: привлекательность риска и граница верности",
-    lead: "Черновой исследовательский акт поверх вторичной базы источников до фиксации viewing master.",
+    title: "Исследование «Форсажа»: привлекательность риска и конфликт верности",
+    lead: "Черновой исследовательский маршрут поверх вторичной базы источников до фиксации viewing master.",
     editorialStanceNote:
       "Все наблюдения носят предварительный характер до верификации по точному носителю.",
     acts: [
@@ -658,16 +811,314 @@ test("FilmInvestigation contract scales to Film 002 (the-fast-and-the-furious) w
           },
         },
       },
+      {
+        id: "ff-act-undercover-trust",
+        slug: "undercover-trust",
+        order: 2,
+        code: "02 / TRUST",
+        title: "Доверие под прикрытием",
+        subtitle: "Обсерватория отношений Брайана и Дома на вторичных источниках",
+        question: "Как двойная роль полицейского под прикрытием меняет природу доверия в команде?",
+        spoilerLevel: "MAJOR",
+        sceneIds: [majorScenes[0]!.id],
+        evidenceIds: [majorEvidence[0]!.id],
+        moduleIds: ["ff-mod-relationship", "ff-mod-characters"],
+        hypotheses: [
+          {
+            id: "ff-h-duty",
+            label: "Долг выше личной привязанности",
+            stanceSummary: "Прикрытие неизбежно создаёт конфликт, который не отменяет закона.",
+            whatItAssumes: "Служебная обязанность остаётся первичной нормой.",
+            whatWouldChallengeIt: "Растущая личная близость и несоразмерность силовых решений.",
+          },
+          {
+            id: "ff-h-loyalty",
+            label: "Община «семьи» замещает институциональный долг",
+            stanceSummary: "Эмоциональное принятие в круге Дома перевешивает формальную службу.",
+            whatItAssumes: "Личная верность воспринимается героем как более подлинная опора.",
+            whatWouldChallengeIt: "Уголовная цена действий «семьи» для посторонних людей.",
+          },
+        ],
+        counterpoints: [
+          {
+            id: "ff-cp-rel-draft",
+            title: "Черновой статус анализа отношений",
+            claim: "Сдвиги «До → После» в связке Брайана и Дома пока зафиксированы по вторичным источникам.",
+            limit: "Требуется верификация диалогов и пауз после фиксации носителя.",
+            support: { evidenceIds: [majorEvidence[0]!.id] },
+          },
+        ],
+        mechanic: {
+          kind: "relationship-observatory",
+          prompt: "Изучите эволюцию доверия между Брайаном и Домом на уровне MAJOR.",
+          relationshipModuleIds: ["ff-mod-relationship"],
+          characterIds: ["ff-ch-dom", "ff-ch-brian"],
+          perspectiveLensPrompt:
+            "Сравните, что в этой связи видит подозреваемый и что знает агент под прикрытием.",
+          synthesisReflection: {
+            heading: "Конфликт лояльности",
+            coreQuestion: "Можно ли построить честную дружбу внутри операции под прикрытием?",
+            epistemicTakeaways: [
+              "Механика relationship-observatory работает на любом FilmPackage с RelationshipModule.",
+              "Спойлерная проекция скрывает ENDING-события на уровне MAJOR автоматически.",
+            ],
+            openTension: "Какой выбор остаётся у Брайана, когда прикрытие раскрыто?",
+          },
+        },
+      },
+      {
+        id: "ff-act-keys-choice",
+        slug: "keys-choice",
+        order: 3,
+        code: "03 / KEYS",
+        title: "Арестовать или отдать ключи",
+        subtitle: "Камера решений и Narrative Permission финала Film 002",
+        question: "На какие факты и давления опирается финальный жест с ключами?",
+        spoilerLevel: "ENDING",
+        sceneIds: [endingScenes[0]!.id],
+        evidenceIds: [endingEvidence[0]!.id],
+        moduleIds: ["ff-mod-decision", "ff-mod-autopsy", "ff-mod-permission"],
+        hypotheses: [
+          {
+            id: "ff-h-mercy",
+            label: "Личный долг дружбы перевесил букву закона",
+            stanceSummary: "Жест с ключами закрывает личный долг, но ломает правовую ответственность.",
+            whatItAssumes: "Конфликт не имеет безболезненного выхода.",
+            whatWouldChallengeIt: "Последствия освобождения участника вооружённых ограблений.",
+          },
+          {
+            id: "ff-h-compromise",
+            label: "Нравственный компромисс, поданный как благородство",
+            stanceSummary: "Киноформа романтизирует нарушение долга как жест верности.",
+            whatItAssumes: "Необходимо различать сочувствие герою и одобрение поступка.",
+            whatWouldChallengeIt: "Цена, которую Брайан платит потерей карьеры.",
+          },
+        ],
+        counterpoints: [
+          {
+            id: "ff-cp-keys-permission",
+            title: "Изображение ≠ одобрение в финале",
+            claim: "Фильм вызывает сочувствие к жесту Брайана, не решая правовую дилемму.",
+            limit: "Оценка финала остаётся открытой до проверки по exact master.",
+            support: { evidenceIds: [endingEvidence[0]!.id] },
+          },
+        ],
+        mechanic: {
+          kind: "decision-fog",
+          prompt: "Сопоставьте знания Брайана и Дома, камеру решений и модуль Narrative Permission.",
+          decisionModuleId: "ff-mod-decision",
+          autopsyModuleId: "ff-mod-autopsy",
+          permissionModuleId: "ff-mod-permission",
+          knowledgeLayers: [
+            {
+              id: "ff-fog-brian",
+              perspective: "HERO",
+              label: "Горизонт Брайана на переезде",
+              summary: "Брайан знает о приближении полиции и личном долге перед Домом.",
+              factIds: ["ff-fact-guilt", "ff-fact-cop"],
+              evidenceIds: [endingEvidence[0]!.id],
+              blindSpotNote: "Не знает долгосрочной цены освобождения подозреваемого.",
+            },
+            {
+              id: "ff-fog-viewer",
+              perspective: "VIEWER",
+              label: "Горизонт зрителя",
+              summary: "Зритель видит эмоциональное притяжение братства и одновременно тяжесть преступлений.",
+              factIds: ["ff-fact-trust", "ff-fact-mia"],
+              evidenceIds: [endingEvidence[0]!.id],
+              blindSpotNote: "Риск принять романтику скорости за нравственную правоту.",
+            },
+          ],
+          synthesisReflection: {
+            heading: "Масштабируемость Decision Fog на Film 002",
+            coreQuestion: "Как меняется оценка жеста с ключами, когда отделяешь симпатию от одобрения?",
+            epistemicTakeaways: [
+              "Все модули (decision, autopsy, permission) проецируются через единый движок.",
+              "Ноль хардкода «Шоу Трумана» в ядре валидации и проекции.",
+            ],
+            openTension: "Где проходит граница между верностью другу и ответственностью перед законом?",
+          },
+        },
+      },
     ],
   };
 
   assert.deepEqual(validateFilmPackage(ff), []);
-  const projected = projectFilmInvestigation(ff, "NONE");
-  assert.ok(projected);
-  assert.equal(projected.filmSlug, "the-fast-and-the-furious");
-  assert.equal(projected.filmStatus, "draft");
-  assert.equal(projected.activeActSlug, "opening-heist");
-  assert.equal(projected.contextNavigation.articleHref, "/films/the-fast-and-the-furious");
-  assert.equal(projected.contextNavigation.diveHref, "/films/the-fast-and-the-furious/dive?act=opening-heist");
-  assert.equal(projected.contextNavigation.makingHref, undefined);
+
+  const noneView = projectFilmInvestigation(ff, "NONE");
+  assert.ok(noneView);
+  assert.equal(noneView.visibleActs.length, 1);
+  assert.equal(noneView.lockedActs.length, 2);
+  assert.equal(noneView.contextNavigation.makingHref, undefined);
+
+  const majorView = projectFilmInvestigation(ff, "MAJOR", { requestedActSlug: "undercover-trust" });
+  assert.ok(majorView);
+  assert.equal(majorView.visibleActs.length, 2);
+  const relAct = majorView.visibleActs[1]!;
+  assert.equal(isRelationshipObservatoryMechanic(relAct.mechanic), true);
+  if (isRelationshipObservatoryMechanic(relAct.mechanic)) {
+    assert.equal(relAct.mechanic.relationships.length, 1);
+    assert.equal(relAct.mechanic.characters.length, 2);
+  }
+
+  const endingView = projectFilmInvestigation(ff, "ENDING", { requestedActSlug: "keys-choice" });
+  assert.ok(endingView);
+  assert.equal(endingView.visibleActs.length, 3);
+  const decAct = endingView.visibleActs[2]!;
+  assert.equal(isDecisionFogMechanic(decAct.mechanic), true);
+  if (isDecisionFogMechanic(decAct.mechanic)) {
+    assert.ok(decAct.mechanic.decision);
+    assert.ok(decAct.mechanic.autopsy);
+    assert.ok(decAct.mechanic.permissions.length > 0);
+  }
 });
+
+test("Wave 3: Truman Acts 01-04 each project six bounded scene lens readings without spoiler leakage", () => {
+  const pkg = requireFilmPackageBySlug("the-truman-show");
+  const fullView = projectFilmInvestigation(pkg, "FULL", trumanProjectionOptions());
+  if (!fullView) assert.fail("Expected full Truman investigation projection");
+
+  const expectedLensScenes: Array<{ actSlug: string; sceneId: string; level: "NONE" | "MINOR" | "MAJOR" | "ENDING" }> = [
+    { actSlug: "sirius", sceneId: "truman-sc-day-10909", level: "NONE" },
+    { actSlug: "craft-fear", sceneId: "truman-sc-paranoia", level: "MINOR" },
+    { actSlug: "bonds", sceneId: "truman-sc-mococoa", level: "MAJOR" },
+    { actSlug: "decision-fog", sceneId: "truman-sc-final-act", level: "ENDING" },
+  ];
+
+  for (const target of expectedLensScenes) {
+    const sceneEvidenceIds = new Set(
+      (pkg.evidence ?? []).filter((e) => e.sceneId === target.sceneId).map((e) => e.id),
+    );
+    const foundAct: ProjectedInvestigationAct | undefined = fullView.visibleActs.find(
+      (item) => item.slug === target.actSlug,
+    );
+    if (!foundAct) {
+      throw new Error(`Missing act ${target.actSlug}`);
+    }
+    assert.equal(foundAct.lensReadings.length, 6);
+    assert.equal(new Set(foundAct.lensReadings.map((reading) => reading.lens)).size, 6);
+    assert.ok(
+      foundAct.lensReadings.every(
+        (reading) =>
+          reading.evidence.length > 0 && reading.evidence.every((ev) => sceneEvidenceIds.has(ev.id)),
+      ),
+    );
+
+    // Every lens reading must be available as soon as its act unlocks (no silent EMPTY at act tier).
+    const atActTier = projectFilmInvestigation(pkg, target.level, {
+      ...trumanProjectionOptions(),
+      requestedActSlug: target.actSlug,
+    });
+    if (!atActTier) assert.fail(`Expected projection at ${target.level}`);
+    const unlockedAct: ProjectedInvestigationAct | undefined = atActTier.visibleActs.find(
+      (a) => a.slug === target.actSlug,
+    );
+    assert.equal(unlockedAct?.lensReadings.length, 6);
+  }
+
+  // On NONE, none of the later lens scenes (paranoia/mococoa/final-act) leak into serialized JSON.
+  const noneJson = JSON.stringify(projectFilmInvestigation(pkg, "NONE", trumanProjectionOptions()));
+  assert.equal(noneJson.includes("truman-sc-paranoia"), false);
+  assert.equal(noneJson.includes("truman-sc-mococoa"), false);
+  assert.equal(noneJson.includes("truman-sc-final-act"), false);
+  assert.equal(noneJson.includes("truman-ev-guards"), false);
+});
+
+test("Wave 3: investigation-registry provides zero-hardcode route projection and enforces preview visibility on Film 002", () => {
+  // Production static params only include published films.
+  assert.deepEqual(listInvestigatableFilmSlugs(), ["the-truman-show"]);
+  assert.deepEqual(listInvestigatableFilmSlugs({ includePreview: false }), ["the-truman-show"]);
+  assert.deepEqual(listInvestigatableFilmSlugs({ includePreview: true }), [
+    "the-truman-show",
+    "the-fast-and-the-furious",
+  ]);
+
+  // Truman route facade automatically attaches master measurements, dossier and illustrations.
+  const trumanMinor = projectFilmInvestigationForSlug("the-truman-show", "MINOR", {
+    requestedActSlug: "craft-fear",
+    stills: false,
+  });
+  assert.ok(trumanMinor);
+  assert.equal(trumanMinor.activeActSlug, "craft-fear");
+  const siriusAct = trumanMinor.visibleActs.find((act) => act.slug === "sirius");
+  const craftAct = trumanMinor.visibleActs.find((act) => act.slug === "craft-fear");
+  assert.ok(siriusAct);
+  assert.ok(craftAct);
+  assert.ok(craftAct.measurements.length >= 2);
+  assert.ok(craftAct.productionContext.length > 0);
+  assert.ok(siriusAct.visuals.some((visual) => visual.kind === "illustration"));
+
+  // Film 002 is strictly hidden when preview is off (fail-closed).
+  assert.equal(projectFilmInvestigationForSlug("the-fast-and-the-furious", "FULL"), null);
+  assert.equal(
+    projectFilmInvestigationForSlug("the-fast-and-the-furious", "NONE", { includePreview: false }),
+    null,
+  );
+  assert.equal(projectFilmInvestigationEntryForSlug("the-fast-and-the-furious", "NONE"), null);
+
+  // Film 002 runs natively in preview mode across all 4 authored mechanics with strict spoiler gating.
+  const ffNone = projectFilmInvestigationForSlug("the-fast-and-the-furious", "NONE", {
+    includePreview: true,
+  });
+  assert.ok(ffNone);
+  assert.equal(ffNone.totalActCount, 4);
+  assert.equal(ffNone.visibleActs.length, 1);
+  assert.equal(ffNone.lockedActs.length, 3);
+  assert.equal(isEvidenceTriangulationMechanic(ffNone.visibleActs[0]!.mechanic), true);
+  assert.equal(JSON.stringify(ffNone).includes("Ключи от Supra"), false);
+  assert.equal(JSON.stringify(ffNone).includes("Стол с благодатью"), false);
+
+  const ffFull = projectFilmInvestigationForSlug("the-fast-and-the-furious", "FULL", {
+    includePreview: true,
+    requestedActSlug: "table",
+  });
+  assert.ok(ffFull);
+  assert.equal(ffFull.visibleActs.length, 4);
+  assert.equal(ffFull.activeActSlug, "table");
+  assert.equal(isRelationshipObservatoryMechanic(ffFull.visibleActs[1]!.mechanic), true);
+  assert.equal(isDecisionFogMechanic(ffFull.visibleActs[2]!.mechanic), true);
+  assert.equal(isMoralSynthesisMechanic(ffFull.visibleActs[3]!.mechanic), true);
+});
+
+test("Wave 3: projectFilmInvestigationEntry builds spoiler-safe bidirectional article sectionAnchors and localized spoiler labels", () => {
+  for (const level of SPOILER_LEVELS) {
+    assert.ok(INVESTIGATION_SPOILER_LABELS_RU[level].trim().length > 0);
+    assert.notEqual(INVESTIGATION_SPOILER_LABELS_RU[level], level);
+  }
+
+  const noneEntry = projectFilmInvestigationEntryForSlug("the-truman-show", "NONE");
+  assert.ok(noneEntry);
+  assert.equal(noneEntry.totalActCount, 6);
+  assert.equal(noneEntry.unlockedActCount, 1);
+  assert.equal(noneEntry.lockedActCount, 5);
+  assert.equal(noneEntry.firstVisibleAct?.slug, "sirius");
+  assert.equal(noneEntry.nextLockedAct?.code, "02 / FORM & FEAR");
+  assert.equal(noneEntry.nextLockedAct?.requiredSpoilerLevel, "MINOR");
+  assert.equal(noneEntry.entryHref, "/films/the-truman-show/dive?act=sirius");
+
+  // On NONE, sectionAnchors only contain NONE-visible article sections (never MAJOR/ENDING/FULL sections).
+  const noneAnchorKeys = Object.keys(noneEntry.sectionAnchors);
+  assert.ok(noneAnchorKeys.includes("truman-article-method"));
+  assert.equal(noneAnchorKeys.includes("truman-article-bonds"), false);
+  assert.equal(noneAnchorKeys.includes("truman-article-decision"), false);
+  assert.equal(noneAnchorKeys.includes("truman-article-biblical"), false);
+  assert.equal(JSON.stringify(noneEntry).includes("Кристоф"), false);
+  assert.equal(JSON.stringify(noneEntry).includes("EXIT"), false);
+
+  // On FULL, sectionAnchors automatically expose jump links across the full 6-act arc.
+  const fullEntry = projectFilmInvestigationEntry(theTrumanShowCanonicalPackage, "FULL");
+  assert.ok(fullEntry);
+  assert.equal(fullEntry.unlockedActCount, 6);
+  assert.equal(fullEntry.lockedActCount, 0);
+  assert.equal(fullEntry.nextLockedAct, undefined);
+  assert.ok(fullEntry.sectionAnchors["truman-article-bonds"]?.some((a) => a.actSlug === "bonds"));
+  assert.ok(fullEntry.sectionAnchors["truman-article-decision"]?.some((a) => a.actSlug === "decision-fog"));
+  assert.ok(fullEntry.sectionAnchors["truman-article-biblical"]?.some((a) => a.actSlug === "synthesis"));
+  for (const anchors of Object.values(fullEntry.sectionAnchors)) {
+    for (const anchor of anchors) {
+      assert.ok(anchor.href.includes("spoilers=full"));
+      assert.ok(anchor.href.includes(`act=${anchor.actSlug}`));
+    }
+  }
+});
+

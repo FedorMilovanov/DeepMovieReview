@@ -1,4 +1,5 @@
 import type { FilmPackage } from "@/lib/film-package";
+import { theFastAndTheFuriousInvestigation } from "./the-fast-and-the-furious-investigation";
 
 /**
  * «Форсаж» (The Fast and the Furious, 2001, Роб Коэн).
@@ -1912,4 +1913,5 @@ export const theFastAndTheFuriousDraftPackage: FilmPackage = {
       ],
     },
   ],
+  investigation: theFastAndTheFuriousInvestigation,
 };

@@ -1,17 +1,29 @@
 import type { LensKey } from "@/lib/content";
 import type { ArticleMeasurementView } from "@/lib/film-article";
 import { projectArticleSections } from "@/lib/film-article";
-import { projectFilmModules } from "@/lib/film-module-projection";
+import { projectFilmComparison, projectFilmModule, projectFilmModules } from "@/lib/film-module-projection";
 import type {
+  ArticleBlock,
   ArticleMeasurementMetadata,
   ArticleMeasurementRef,
   ArticleSceneStill,
+  AutopsyModule,
+  BiblicalSynthesisModule,
+  CharactersModule,
   ClaimSupport,
+  CraftModule,
+  DecisionModule,
   EvidenceRecord,
   EvidenceReviewBasis,
+  FilmComparison,
+  FilmModule,
   FilmModuleKind,
   FilmPackage,
   FilmSceneRecord,
+  FinalSynthesisModule,
+  MoralAnalysisModule,
+  PermissionModule,
+  RelationshipModule,
 } from "@/lib/film-package";
 import type {
   ProductionClaimStatus,
@@ -32,13 +44,22 @@ import { formatTimecode } from "@/lib/timecode";
  * `FilmInvestigation` is the interactive research layer over a canonical
  * `FilmPackage`, matching how `FilmArticle` is its readable layer. It never
  * duplicates canonical evidence, scenes, lens readings, modules, stills,
- * illustrations or production claims — it links to them by stable ID so one
- * validator (`film-investigation-integrity.ts`) and one server projection
- * (`projectFilmInvestigation`) govern every route and UI engine (including
- * `FilmQuestEngine` / `/films/[slug]/dive`).
+ * illustrations, comparisons or production claims — it links to them by stable
+ * ID so one validator (`film-investigation-integrity.ts`) and one server
+ * projection (`projectFilmInvestigation`) govern every route and UI engine
+ * (including `FilmQuestEngine` / `/films/[slug]/dive`).
  * ------------------------------------------------------------------------- */
 
 export const INVESTIGATION_ACT_QUERY_KEY = "act";
+
+/** Canonical Russian labels for spoiler tiers so UI never surfaces raw enum names. */
+export const INVESTIGATION_SPOILER_LABELS_RU: Record<SpoilerLevel, string> = {
+  NONE: "Без спойлеров",
+  MINOR: "Ранние",
+  MAJOR: "Сюжетные",
+  ENDING: "Финал",
+  FULL: "Полный разбор",
+};
 
 export type InvestigationEpistemicKind = "OBSERVATION" | "REPORT" | "HYPOTHESIS";
 export type InvestigationChannelKind = "OBSERVATION" | "REPORT" | "INDEPENDENCE_TEST";
@@ -48,6 +69,11 @@ export type InvestigationArticleLink = {
   blockId?: string;
   label: string;
   relation: "context" | "deep-read" | "evidence-source";
+};
+
+export type InvestigationArticleDuelRef = {
+  articleSectionId: string;
+  blockId: string;
 };
 
 export type InvestigationVisualRef =
@@ -116,6 +142,18 @@ export type InvestigationCounterpoint = {
   moduleId?: string;
 };
 
+export type InvestigationSynthesisReflection = {
+  heading: string;
+  coreQuestion: string;
+  epistemicTakeaways: string[];
+  /** Required open tension — never collapses into a single quiz verdict. */
+  openTension: string;
+};
+
+/* ------------------------------------------------------------------------- *
+ * Authored investigation mechanics (6 discriminated kinds)
+ * ------------------------------------------------------------------------- */
+
 export type EvidenceTriangulationLayer = {
   id: string;
   label: string;
@@ -149,7 +187,7 @@ export type EpistemicClassificationCard = {
 };
 
 /**
- * Wave 1 reference mechanic (SIRIUS): separates observable screen facts,
+ * Mechanic 1 (Wave 1 reference — SIRIUS): separates observable screen facts,
  * in-world reports, hypotheses, six analytical lenses and verification limits.
  */
 export type EvidenceTriangulationMechanic = {
@@ -159,22 +197,140 @@ export type EvidenceTriangulationMechanic = {
   sceneContextEvidenceIds: string[];
   channels: EvidenceTriangulationChannel[];
   classificationCards: EpistemicClassificationCard[];
-  synthesisReflection: {
-    heading: string;
-    coreQuestion: string;
-    epistemicTakeaways: string[];
-    /** Required open tension — never collapses into a single quiz verdict. */
-    openTension: string;
-  };
+  synthesisReflection: InvestigationSynthesisReflection;
+};
+
+export type CraftEnvironmentFactorState = {
+  id: string;
+  label: string;
+  effectNote: string;
+  boundaryNote: string;
+};
+
+export type CraftEnvironmentFactor = {
+  id: string;
+  label: string;
+  question: string;
+  evidenceIds: string[];
+  states: CraftEnvironmentFactorState[];
 };
 
 /**
- * Discriminated union of investigation mechanics.
- * Wave 1 implements `evidence-triangulation`; Wave 2+ extends this union with
- * craft telemetry, relationship observatory, knowledge fog, battle arena and
- * moral/biblical synthesis without changing the outer envelope or state schema.
+ * Mechanic 2 (Wave 2 — Craft Telemetry & Environment): binds real viewing-master
+ * measurements, canonical `CraftModule` observations and counterfactual
+ * environment levers (e.g. fear, memory, containment) without quiz scoring.
  */
-export type InvestigationMechanic = EvidenceTriangulationMechanic;
+export type CraftTelemetryMechanic = {
+  kind: "craft-telemetry";
+  prompt: string;
+  craftModuleId: string;
+  /** Subset of `CraftModule.observations` IDs focused in this act. */
+  craftObservationIds: string[];
+  environmentFactors: CraftEnvironmentFactor[];
+  measurementComparisonPrompt: string;
+  synthesisReflection: InvestigationSynthesisReflection;
+};
+
+/**
+ * Mechanic 3 (Wave 2 — Relationship Observatory): explores qualitative
+ * before→after relationship shifts directly from canonical `RelationshipModule`
+ * events, spoiler-safe character profiles and article reading duels.
+ */
+export type RelationshipObservatoryMechanic = {
+  kind: "relationship-observatory";
+  prompt: string;
+  relationshipModuleIds: string[];
+  characterIds: string[];
+  duelRefs?: InvestigationArticleDuelRef[];
+  perspectiveLensPrompt: string;
+  synthesisReflection: InvestigationSynthesisReflection;
+};
+
+export type KnowledgeFogPerspective = "HERO" | "SYSTEM" | "VIEWER";
+
+export type KnowledgeFogLayer = {
+  id: string;
+  perspective: KnowledgeFogPerspective;
+  label: string;
+  summary: string;
+  /** IDs inside the referenced `DecisionModule.facts`. */
+  factIds: string[];
+  evidenceIds: string[];
+  blindSpotNote: string;
+};
+
+/**
+ * Mechanic 4 (Wave 2 — Knowledge Fog, Decision Chamber & Narrative Permission):
+ * joins epistemic asymmetry (hero / system / viewer), `DecisionModule` options
+ * and pressures, `AutopsyModule` anchors and `PermissionModule` (Depiction ≠ Endorsement).
+ */
+export type DecisionFogMechanic = {
+  kind: "decision-fog";
+  prompt: string;
+  decisionModuleId: string;
+  autopsyModuleId?: string;
+  permissionModuleId?: string;
+  creatorRelationshipModuleId?: string;
+  duelRefs?: InvestigationArticleDuelRef[];
+  knowledgeLayers: KnowledgeFogLayer[];
+  synthesisReflection: InvestigationSynthesisReflection;
+};
+
+export type BattleAnalogyBoundary = {
+  id: string;
+  title: string;
+  whatHolds: string;
+  whereAnalogyBreaks: string;
+  evidenceIds?: string[];
+  /** References `FilmComparison.sources[].id`. */
+  sourceIds?: string[];
+};
+
+/**
+ * Mechanic 5 (Wave 2 — BATTLE Arena): compares positions from canonical
+ * `FilmComparison` across all 7 dimensions with explicit analogy boundaries
+ * and zero winner scoring.
+ */
+export type BattleArenaMechanic = {
+  kind: "battle-arena";
+  prompt: string;
+  comparisonId: string;
+  defaultPair: [string, string];
+  analogyBoundaries: BattleAnalogyBoundary[];
+  synthesisReflection: InvestigationSynthesisReflection;
+};
+
+export type TheologicalGuardrail = {
+  id: string;
+  temptation: string;
+  correction: string;
+  /** Must match entries in `BiblicalSynthesisModule.scriptureRefs`. */
+  scriptureRefs: string[];
+};
+
+/**
+ * Mechanic 6 (Wave 2 — Moral & Biblical Synthesis): integrates canonical
+ * `MoralAnalysisModule`, `BiblicalSynthesisModule`, `FinalSynthesisModule`
+ * (6 facets) and viewer-mirror `PermissionModule` without flattening theology.
+ */
+export type MoralSynthesisMechanic = {
+  kind: "moral-synthesis";
+  prompt: string;
+  moralModuleId: string;
+  biblicalModuleId: string;
+  finalSynthesisModuleId: string;
+  permissionModuleId?: string;
+  theologicalGuardrails: TheologicalGuardrail[];
+  synthesisReflection: InvestigationSynthesisReflection;
+};
+
+export type InvestigationMechanic =
+  | EvidenceTriangulationMechanic
+  | CraftTelemetryMechanic
+  | RelationshipObservatoryMechanic
+  | DecisionFogMechanic
+  | BattleArenaMechanic
+  | MoralSynthesisMechanic;
 
 export type InvestigationAct = {
   id: string;
@@ -361,6 +517,124 @@ export type ProjectedInvestigationCounterpoint = {
   moduleHref?: string;
 };
 
+export type ProjectedInvestigationDuel = {
+  id: string;
+  articleSectionId: string;
+  label: string;
+  question: string;
+  sides: Array<{
+    id: string;
+    label: string;
+    reading: string;
+    evidenceIds: string[];
+  }>;
+  open: string;
+  articleHref: string;
+};
+
+export type ProjectedCraftTelemetryMechanic = {
+  kind: "craft-telemetry";
+  prompt: string;
+  craftModuleId: string;
+  craftHeading: string;
+  craftObservations: CraftModule["observations"];
+  pressureAssessments: NonNullable<CraftModule["pressureAssessments"]>;
+  environmentFactors: CraftEnvironmentFactor[];
+  measurementComparisonPrompt: string;
+  synthesisReflection: InvestigationSynthesisReflection;
+};
+
+export type ProjectedRelationshipObservatoryMechanic = {
+  kind: "relationship-observatory";
+  prompt: string;
+  relationships: RelationshipModule[];
+  characters: CharactersModule["characters"];
+  duels: ProjectedInvestigationDuel[];
+  perspectiveLensPrompt: string;
+  synthesisReflection: InvestigationSynthesisReflection;
+};
+
+export type ProjectedDecisionFogMechanic = {
+  kind: "decision-fog";
+  prompt: string;
+  decision: DecisionModule | null;
+  autopsy: AutopsyModule | null;
+  permissions: PermissionModule["assessments"];
+  creatorRelationship: RelationshipModule | null;
+  duels: ProjectedInvestigationDuel[];
+  knowledgeLayers: KnowledgeFogLayer[];
+  synthesisReflection: InvestigationSynthesisReflection;
+};
+
+export type ProjectedBattleArenaMechanic = {
+  kind: "battle-arena";
+  prompt: string;
+  comparison: FilmComparison | null;
+  defaultPair: [string, string];
+  analogyBoundaries: BattleAnalogyBoundary[];
+  synthesisReflection: InvestigationSynthesisReflection;
+};
+
+export type ProjectedMoralSynthesisMechanic = {
+  kind: "moral-synthesis";
+  prompt: string;
+  moralAnalysis: MoralAnalysisModule | null;
+  biblicalSynthesis: BiblicalSynthesisModule | null;
+  finalSynthesis: FinalSynthesisModule | null;
+  viewerPermissions: PermissionModule["assessments"];
+  theologicalGuardrails: TheologicalGuardrail[];
+  synthesisReflection: InvestigationSynthesisReflection;
+};
+
+/**
+ * Discriminated union returned inside `ProjectedInvestigationAct.mechanic`.
+ * Wave 1 `evidence-triangulation` keeps its exact shape for backward compatibility;
+ * Wave 2 mechanics carry server-projected, spoiler-filtered canonical modules.
+ */
+export type ProjectedInvestigationMechanic =
+  | EvidenceTriangulationMechanic
+  | ProjectedCraftTelemetryMechanic
+  | ProjectedRelationshipObservatoryMechanic
+  | ProjectedDecisionFogMechanic
+  | ProjectedBattleArenaMechanic
+  | ProjectedMoralSynthesisMechanic;
+
+export function isEvidenceTriangulationMechanic(
+  mechanic: ProjectedInvestigationMechanic,
+): mechanic is EvidenceTriangulationMechanic {
+  return mechanic.kind === "evidence-triangulation";
+}
+
+export function isCraftTelemetryMechanic(
+  mechanic: ProjectedInvestigationMechanic,
+): mechanic is ProjectedCraftTelemetryMechanic {
+  return mechanic.kind === "craft-telemetry";
+}
+
+export function isRelationshipObservatoryMechanic(
+  mechanic: ProjectedInvestigationMechanic,
+): mechanic is ProjectedRelationshipObservatoryMechanic {
+  return mechanic.kind === "relationship-observatory";
+}
+
+export function isDecisionFogMechanic(
+  mechanic: ProjectedInvestigationMechanic,
+): mechanic is ProjectedDecisionFogMechanic {
+  return mechanic.kind === "decision-fog";
+}
+
+export function isBattleArenaMechanic(
+  mechanic: ProjectedInvestigationMechanic,
+): mechanic is ProjectedBattleArenaMechanic {
+  return mechanic.kind === "battle-arena";
+}
+
+export function isMoralSynthesisMechanic(
+  mechanic: ProjectedInvestigationMechanic,
+): mechanic is ProjectedMoralSynthesisMechanic {
+  return mechanic.kind === "moral-synthesis";
+}
+
 /** Deliberately minimal: reveals no title, premise, scene or twist of a locked act. */
 export type LockedInvestigationActTeaser = {
   id: string;
@@ -391,7 +665,7 @@ export type ProjectedInvestigationAct = {
   measurements: ProjectedInvestigationMeasurement[];
   hypotheses: InvestigationHypothesis[];
   counterpoints: ProjectedInvestigationCounterpoint[];
-  mechanic: InvestigationMechanic;
+  mechanic: ProjectedInvestigationMechanic;
 };
 
 export type InvestigationContextNavigation = {
@@ -543,31 +817,195 @@ function measurementAllowedAtLevel(
   return coveredUntil + 1e-6 >= to;
 }
 
+type MechanicProjectionContext = {
+  filmPackage: FilmPackage;
+  spoilerLevel: SpoilerLevel;
+  articleBase: string;
+  visibleEvidenceIds: ReadonlySet<string>;
+  visibleModulesById: ReadonlyMap<string, FilmModule>;
+  visibleArticleSectionsById: ReadonlyMap<string, { id: string; blocks: ArticleBlock[] }>;
+};
+
+function projectDuels(
+  duelRefs: readonly InvestigationArticleDuelRef[] | undefined,
+  ctx: MechanicProjectionContext,
+): ProjectedInvestigationDuel[] {
+  if (!duelRefs?.length) return [];
+  return duelRefs.flatMap((ref) => {
+    const section = ctx.visibleArticleSectionsById.get(ref.articleSectionId);
+    if (!section) return [];
+    const block = section.blocks.find(
+      (candidate): candidate is Extract<ArticleBlock, { kind: "duel" }> =>
+        candidate.kind === "duel" && candidate.id === ref.blockId,
+    );
+    if (!block) return [];
+    return [
+      {
+        id: block.id,
+        articleSectionId: section.id,
+        label: block.label,
+        question: block.question,
+        sides: block.sides.map((side) => ({
+          id: side.id,
+          label: side.label,
+          reading: side.reading,
+          evidenceIds: side.evidenceIds.filter((id) => ctx.visibleEvidenceIds.has(id)),
+        })),
+        open: block.open,
+        articleHref: withSpoilerQuery(`${ctx.articleBase}#${block.id}`, ctx.spoilerLevel),
+      },
+    ];
+  });
+}
+
+function projectModuleByKind<K extends FilmModuleKind>(
+  ctx: MechanicProjectionContext,
+  moduleId: string | undefined,
+  kind: K,
+): Extract<FilmModule, { kind: K }> | null {
+  if (!moduleId) return null;
+  const visible = ctx.visibleModulesById.get(moduleId);
+  if (visible && visible.kind === kind) return visible as Extract<FilmModule, { kind: K }>;
+  // Fallback through `projectFilmModule` in case a module was filtered cleanly.
+  const raw = ctx.filmPackage.modules.find((candidate) => candidate.id === moduleId && candidate.kind === kind);
+  if (!raw) return null;
+  const projected = projectFilmModule(raw, ctx.spoilerLevel);
+  return projected && projected.kind === kind ? (projected as Extract<FilmModule, { kind: K }>) : null;
+}
+
 function projectMechanicForSpoilerLevel(
   mechanic: InvestigationMechanic,
-  visibleEvidenceIds: ReadonlySet<string>,
-): InvestigationMechanic {
+  ctx: MechanicProjectionContext,
+): ProjectedInvestigationMechanic {
   switch (mechanic.kind) {
     case "evidence-triangulation":
       return {
         ...mechanic,
-        sceneContextEvidenceIds: mechanic.sceneContextEvidenceIds.filter((id) => visibleEvidenceIds.has(id)),
+        sceneContextEvidenceIds: mechanic.sceneContextEvidenceIds.filter((id) => ctx.visibleEvidenceIds.has(id)),
         channels: mechanic.channels.map((channel) => ({
           ...channel,
-          evidenceIds: channel.evidenceIds?.filter((id) => visibleEvidenceIds.has(id)),
+          evidenceIds: channel.evidenceIds?.filter((id) => ctx.visibleEvidenceIds.has(id)),
         })),
         classificationCards: mechanic.classificationCards.map((card) => ({
           ...card,
-          evidenceIds: card.evidenceIds?.filter((id) => visibleEvidenceIds.has(id)),
+          evidenceIds: card.evidenceIds?.filter((id) => ctx.visibleEvidenceIds.has(id)),
         })),
       };
+
+    case "craft-telemetry": {
+      const craft = projectModuleByKind(ctx, mechanic.craftModuleId, "craft");
+      const focusedSet = new Set(mechanic.craftObservationIds);
+      const craftObservations = (craft?.observations ?? []).filter((obs) => focusedSet.has(obs.id));
+      return {
+        kind: "craft-telemetry",
+        prompt: mechanic.prompt,
+        craftModuleId: mechanic.craftModuleId,
+        craftHeading: craft?.heading ?? "",
+        craftObservations,
+        pressureAssessments: craft?.pressureAssessments ?? [],
+        environmentFactors: mechanic.environmentFactors.map((factor) => ({
+          ...factor,
+          evidenceIds: factor.evidenceIds.filter((id) => ctx.visibleEvidenceIds.has(id)),
+        })),
+        measurementComparisonPrompt: mechanic.measurementComparisonPrompt,
+        synthesisReflection: mechanic.synthesisReflection,
+      };
+    }
+
+    case "relationship-observatory": {
+      const relationships = mechanic.relationshipModuleIds.flatMap((id) => {
+        const mod = projectModuleByKind(ctx, id, "relationship");
+        return mod ? [mod] : [];
+      });
+      const wantedCharacters = new Set(mechanic.characterIds);
+      const characters = ctx.filmPackage.modules
+        .filter((mod): mod is CharactersModule => mod.kind === "characters")
+        .flatMap((mod) => {
+          const projected = projectFilmModule(mod, ctx.spoilerLevel);
+          return projected && projected.kind === "characters" ? projected.characters : [];
+        })
+        .filter((character) => wantedCharacters.has(character.id));
+      return {
+        kind: "relationship-observatory",
+        prompt: mechanic.prompt,
+        relationships,
+        characters,
+        duels: projectDuels(mechanic.duelRefs, ctx),
+        perspectiveLensPrompt: mechanic.perspectiveLensPrompt,
+        synthesisReflection: mechanic.synthesisReflection,
+      };
+    }
+
+    case "decision-fog": {
+      const decision = projectModuleByKind(ctx, mechanic.decisionModuleId, "decision");
+      const autopsy = projectModuleByKind(ctx, mechanic.autopsyModuleId, "autopsy");
+      const permission = projectModuleByKind(ctx, mechanic.permissionModuleId, "permission");
+      const creatorRelationship = projectModuleByKind(
+        ctx,
+        mechanic.creatorRelationshipModuleId,
+        "relationship",
+      );
+      const visibleFactIds = new Set((decision?.facts ?? []).map((fact) => fact.id));
+      return {
+        kind: "decision-fog",
+        prompt: mechanic.prompt,
+        decision,
+        autopsy,
+        permissions: permission?.assessments ?? [],
+        creatorRelationship,
+        duels: projectDuels(mechanic.duelRefs, ctx),
+        knowledgeLayers: mechanic.knowledgeLayers.map((layer) => ({
+          ...layer,
+          factIds: layer.factIds.filter((id) => visibleFactIds.has(id)),
+          evidenceIds: layer.evidenceIds.filter((id) => ctx.visibleEvidenceIds.has(id)),
+        })),
+        synthesisReflection: mechanic.synthesisReflection,
+      };
+    }
+
+    case "battle-arena": {
+      const rawComparison =
+        ctx.filmPackage.comparison?.id === mechanic.comparisonId ? ctx.filmPackage.comparison : undefined;
+      const comparison = projectFilmComparison(rawComparison, ctx.spoilerLevel);
+      const visibleSourceIds = new Set((comparison?.sources ?? []).map((source) => source.id));
+      return {
+        kind: "battle-arena",
+        prompt: mechanic.prompt,
+        comparison,
+        defaultPair: mechanic.defaultPair,
+        analogyBoundaries: mechanic.analogyBoundaries.map((boundary) => ({
+          ...boundary,
+          evidenceIds: boundary.evidenceIds?.filter((id) => ctx.visibleEvidenceIds.has(id)),
+          sourceIds: boundary.sourceIds?.filter((id) => visibleSourceIds.has(id)),
+        })),
+        synthesisReflection: mechanic.synthesisReflection,
+      };
+    }
+
+    case "moral-synthesis": {
+      const moralAnalysis = projectModuleByKind(ctx, mechanic.moralModuleId, "moral-analysis");
+      const biblicalSynthesis = projectModuleByKind(ctx, mechanic.biblicalModuleId, "biblical-synthesis");
+      const finalSynthesis = projectModuleByKind(ctx, mechanic.finalSynthesisModuleId, "final-synthesis");
+      const permission = projectModuleByKind(ctx, mechanic.permissionModuleId, "permission");
+      return {
+        kind: "moral-synthesis",
+        prompt: mechanic.prompt,
+        moralAnalysis,
+        biblicalSynthesis,
+        finalSynthesis,
+        viewerPermissions: permission?.assessments ?? [],
+        theologicalGuardrails: mechanic.theologicalGuardrails,
+        synthesisReflection: mechanic.synthesisReflection,
+      };
+    }
   }
 }
 
 /**
  * Projects `FilmPackage.investigation` for a single request's spoiler level.
- * Runs server-side so protected acts, scenes, evidence, stills and production
- * facts never enter serialized client props before explicit consent.
+ * Runs server-side so protected acts, scenes, evidence, stills, modules,
+ * comparisons and production facts never enter serialized client props before
+ * explicit consent.
  */
 export function projectFilmInvestigation(
   filmPackage: FilmPackage,
@@ -611,6 +1049,15 @@ export function projectFilmInvestigation(
   const dossierSourcesById = new Map(
     (options.productionDossier?.sources ?? []).map((source) => [source.id, source]),
   );
+
+  const mechanicCtx: MechanicProjectionContext = {
+    filmPackage,
+    spoilerLevel,
+    articleBase,
+    visibleEvidenceIds: visibleEvidenceIdSet,
+    visibleModulesById,
+    visibleArticleSectionsById,
+  };
 
   const visibleActs: ProjectedInvestigationAct[] = [];
   const lockedActs: LockedInvestigationActTeaser[] = [];
@@ -736,71 +1183,72 @@ export function projectFilmInvestigation(
 
     const projectedVisuals: ProjectedInvestigationVisual[] = (act.visualRefs ?? []).flatMap<ProjectedInvestigationVisual>(
       (visual) => {
-      if (visual.kind === "diagram") {
-        return [
-          {
-            kind: "diagram" as const,
-            id: visual.id,
-            diagramKey: visual.diagramKey,
-            label: visual.label,
-            alt: visual.alt,
-            provenanceNote: visual.provenanceNote,
-            isFilmFrame: false as const,
-          },
-        ];
-      }
-      if (visual.kind === "illustration") {
-        if (!canRevealSpoiler(spoilerLevel, visual.spoilerLevel)) return [];
-        const view = options.resolveIllustrationView?.(visual.assetId);
-        if (!view) return [];
-      return [
-        {
-          kind: "illustration" as const,
-          id: visual.id,
-          assetId: visual.assetId,
-          roleLabel: visual.roleLabel,
-          caption: visual.caption,
-          isFilmFrame: false as const,
-          view,
-        },
-      ];
-      }
-      const section = visibleArticleSectionsById.get(visual.articleSectionId);
-      if (!section) return [];
-      const timelineItem = section.blocks
-        .flatMap((block) => (block.kind === "timeline" ? block.items : []))
-        .find((item) => item.id === visual.timelineItemId);
-      if (!timelineItem || !timelineItem.still) return [];
-      if (!visibleEvidenceIdSet.has(timelineItem.evidenceId)) return [];
-      if (!stillsEnabled) {
+        if (visual.kind === "diagram") {
+          return [
+            {
+              kind: "diagram" as const,
+              id: visual.id,
+              diagramKey: visual.diagramKey,
+              label: visual.label,
+              alt: visual.alt,
+              provenanceNote: visual.provenanceNote,
+              isFilmFrame: false as const,
+            },
+          ];
+        }
+        if (visual.kind === "illustration") {
+          if (!canRevealSpoiler(spoilerLevel, visual.spoilerLevel)) return [];
+          const view = options.resolveIllustrationView?.(visual.assetId);
+          if (!view) return [];
+          return [
+            {
+              kind: "illustration" as const,
+              id: visual.id,
+              assetId: visual.assetId,
+              roleLabel: visual.roleLabel,
+              caption: visual.caption,
+              isFilmFrame: false as const,
+              view,
+            },
+          ];
+        }
+        const section = visibleArticleSectionsById.get(visual.articleSectionId);
+        if (!section) return [];
+        const timelineItem = section.blocks
+          .flatMap((block) => (block.kind === "timeline" ? block.items : []))
+          .find((item) => item.id === visual.timelineItemId);
+        if (!timelineItem || !timelineItem.still) return [];
+        if (!visibleEvidenceIdSet.has(timelineItem.evidenceId)) return [];
+        if (!stillsEnabled) {
+          return [
+            {
+              kind: "timeline-still" as const,
+              id: visual.id,
+              available: false as const,
+              withheldReason: "stills-disabled" as const,
+              evidenceId: timelineItem.evidenceId,
+              timestampSeconds: timelineItem.timestampSeconds,
+              timecode: formatTimecode(timelineItem.timestampSeconds),
+              roleLabel: visual.roleLabel,
+              usageNote: visual.usageNote,
+            },
+          ];
+        }
         return [
           {
             kind: "timeline-still" as const,
             id: visual.id,
-            available: false as const,
-            withheldReason: "stills-disabled" as const,
+            available: true as const,
             evidenceId: timelineItem.evidenceId,
             timestampSeconds: timelineItem.timestampSeconds,
             timecode: formatTimecode(timelineItem.timestampSeconds),
             roleLabel: visual.roleLabel,
             usageNote: visual.usageNote,
+            still: timelineItem.still,
           },
         ];
-      }
-      return [
-        {
-          kind: "timeline-still" as const,
-          id: visual.id,
-          available: true as const,
-          evidenceId: timelineItem.evidenceId,
-          timestampSeconds: timelineItem.timestampSeconds,
-          timecode: formatTimecode(timelineItem.timestampSeconds),
-          roleLabel: visual.roleLabel,
-          usageNote: visual.usageNote,
-          still: timelineItem.still,
-        },
-      ];
-    });
+      },
+    );
 
     const projectedProductionContext: ProjectedProductionContextItem[] = (act.productionContext ?? []).flatMap(
       (item) => {
@@ -887,7 +1335,7 @@ export function projectFilmInvestigation(
       measurements: projectedMeasurements,
       hypotheses: act.hypotheses,
       counterpoints: projectedCounterpoints,
-      mechanic: projectMechanicForSpoilerLevel(act.mechanic, visibleEvidenceIdSet),
+      mechanic: projectMechanicForSpoilerLevel(act.mechanic, mechanicCtx),
     });
   }
 
@@ -935,3 +1383,128 @@ export function projectFilmInvestigation(
     }),
   };
 }
+
+/**
+ * Bidirectional article → investigation link, derived strictly from visible acts
+ * at the active spoiler level. Enables contextual jumps from article chapters
+ * into the matching interactive act without film-specific hardcoding.
+ */
+export type ProjectedInvestigationSectionAnchor = {
+  actId: string;
+  actSlug: string;
+  actCode: string;
+  actTitle: string;
+  actSpoilerLevel: SpoilerLevel;
+  relation: InvestigationArticleLink["relation"];
+  href: string;
+};
+
+/**
+ * Lightweight spoiler-safe summary of a film's investigation for the unified
+ * film reading route (`/films/[slug]`) and film cards. Replaces ad-hoc
+ * `filmSlug === "the-truman-show"` branching in `article-view.tsx`.
+ */
+export type ProjectedInvestigationEntry = {
+  filmSlug: string;
+  investigationId: string;
+  title: string;
+  lead: string;
+  spoilerLevel: SpoilerLevel;
+  totalActCount: number;
+  unlockedActCount: number;
+  lockedActCount: number;
+  entryHref: string;
+  firstVisibleAct?: {
+    id: string;
+    slug: string;
+    code: string;
+    title: string;
+    spoilerLevel: SpoilerLevel;
+    href: string;
+  };
+  nextLockedAct?: LockedInvestigationActTeaser;
+  /** Visible articleSectionId -> matching visible investigation act jumps. */
+  sectionAnchors: Record<string, ProjectedInvestigationSectionAnchor[]>;
+};
+
+export function projectFilmInvestigationEntry(
+  filmPackage: FilmPackage,
+  spoilerLevel: SpoilerLevel,
+): ProjectedInvestigationEntry | null {
+  const investigation = filmPackage.investigation;
+  if (!investigation) return null;
+
+  const filmSlug = filmPackage.film.slug;
+  const diveBase = `/films/${filmSlug}/dive`;
+  const visibleSectionIds = new Set(
+    filmPackage.article
+      ? projectArticleSections(filmPackage.article, spoilerLevel, { stills: false }).visibleSections.map(
+          (section) => section.id,
+        )
+      : [],
+  );
+
+  const visibleActs: InvestigationAct[] = [];
+  const lockedActs: LockedInvestigationActTeaser[] = [];
+
+  for (const act of investigation.acts) {
+    if (canRevealSpoiler(spoilerLevel, act.spoilerLevel)) {
+      visibleActs.push(act);
+    } else {
+      lockedActs.push({
+        id: act.id,
+        slug: act.slug,
+        order: act.order,
+        code: act.code,
+        requiredSpoilerLevel: act.spoilerLevel,
+        unlockHref: withInvestigationQuery(diveBase, act.spoilerLevel, act.slug),
+      });
+    }
+  }
+
+  const sectionAnchors: Record<string, ProjectedInvestigationSectionAnchor[]> = {};
+  for (const act of visibleActs) {
+    const seenSectionsForAct = new Set<string>();
+    for (const link of act.articleLinks ?? []) {
+      if (!visibleSectionIds.has(link.sectionId) || seenSectionsForAct.has(link.sectionId)) continue;
+      seenSectionsForAct.add(link.sectionId);
+      const list = sectionAnchors[link.sectionId] ?? [];
+      list.push({
+        actId: act.id,
+        actSlug: act.slug,
+        actCode: act.code,
+        actTitle: act.title,
+        actSpoilerLevel: act.spoilerLevel,
+        relation: link.relation,
+        href: withInvestigationQuery(diveBase, spoilerLevel, act.slug),
+      });
+      sectionAnchors[link.sectionId] = list;
+    }
+  }
+
+  const firstAct = visibleActs[0];
+  return {
+    filmSlug,
+    investigationId: investigation.id,
+    title: investigation.title,
+    lead: investigation.lead,
+    spoilerLevel,
+    totalActCount: investigation.acts.length,
+    unlockedActCount: visibleActs.length,
+    lockedActCount: lockedActs.length,
+    entryHref: withInvestigationQuery(diveBase, spoilerLevel, firstAct?.slug),
+    firstVisibleAct: firstAct
+      ? {
+          id: firstAct.id,
+          slug: firstAct.slug,
+          code: firstAct.code,
+          title: firstAct.title,
+          spoilerLevel: firstAct.spoilerLevel,
+          href: withInvestigationQuery(diveBase, spoilerLevel, firstAct.slug),
+        }
+      : undefined,
+    nextLockedAct: lockedActs[0],
+    sectionAnchors,
+  };
+}
+

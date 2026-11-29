@@ -32,6 +32,7 @@
     "src/lib/film-index.ts",
     "src/lib/page-metadata.ts",
     "src/lib/production-dossier.ts",
+    "src/data/investigation-registry.ts",
     "src/data/films/the-truman-show-production-sources.ts",
     "src/data/films/the-truman-show-production.ts",
     "src/data/films/production-dossiers.ts"
