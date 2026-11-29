@@ -1,8 +1,15 @@
 name: Study evidence (GM-02)
 
+# PRE-INTEGRATION EVIDENCE ONLY — REMOVE AT MERGE TO main.
 # Publishes auditor-accessible scene-study evidence (screenshots + browser
-# asserts + the W01 patch) as GitHub Actions artifacts, so delivery does not
-# depend on ephemeral sandbox URLs. Runs on the GM-02 branch and on demand.
+# asserts + the full W01 patch against the wave base) as GitHub Actions
+# artifacts, so delivery does not depend on ephemeral sandbox URLs.
+#
+# This workflow is bound to the GM-02 Arena branch: its push trigger names a
+# branch that will not exist in main, so after integration it would be a silent
+# dead file. Per MAX AGENT 2 audit №3 (§4.3/§6.4) it must be deleted at merge.
+# The job guard below makes it provably inert on main even if it survives the
+# merge by accident, so it can never produce a confusing green/red there.
 on:
   workflow_dispatch:
   push:
@@ -17,6 +24,8 @@ concurrency:
 
 jobs:
   study-evidence:
+    # Inert on main: this is branch-bound pre-integration evidence (see header).
+    if: github.ref != 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
