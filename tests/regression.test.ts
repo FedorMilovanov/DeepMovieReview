@@ -5011,8 +5011,8 @@ test("Film 001 page metadata describes the page, not the site, and cannot spoil 
 
   // A film without its own art still gets a card: the site image, never nothing.
   const siteFallback = filmPageMetadata(theTrumanShowCanonicalPackage);
-  assert.equal(siteFallback.openGraph.images[0].url, "/og-home.png");
-  assert.equal(siteFallback.twitter.images[0], "/og-home.png");
+  assert.equal(siteFallback.openGraph.images[0].url, "/og-home.jpg");
+  assert.equal(siteFallback.twitter.images[0], "/og-home.jpg");
 
   const articlePage = articlePageMetadata(theTrumanShowCanonicalPackage, shareImage);
   assert.ok(articlePage);

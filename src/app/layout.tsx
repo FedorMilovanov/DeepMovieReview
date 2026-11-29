@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     locale: "ru_RU",
     images: [
       {
-        url: "/og-home.png",
+        url: "/og-home.jpg",
         width: 1200,
         height: 630,
         alt: "Caustics — исследование кино через библейскую картину мира",
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     title: "Caustics — исследование кино через библейскую картину мира",
     description:
       "Исследование кино через библейскую картину мира: сначала фильм — потом вердикт.",
-    images: ["/og-home.png"],
+    images: ["/og-home.jpg"],
   },
   robots: indexingEnabled
     ? { index: true, follow: true }
