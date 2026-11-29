@@ -244,10 +244,10 @@
    being pushed to scan by colour instead of meaning. */
 .studyVerification {
   margin-top: var(--space-2);
-  font-family: var(--font-meta);
-  font-size: var(--type-meta);
-  letter-spacing: var(--tracking-meta);
-  line-height: 1.5;
+  /* A sentence the reader must actually read, not a label: same body-ish size
+     as the source-limit note, no uppercase and no meta tracking. */
+  font-size: 0.85rem;
+  line-height: 1.55;
   color: var(--ink-3);
 }
 
