@@ -20,7 +20,9 @@ const component = readFileSync(resolve("src/components/cover-hero.tsx"), "utf8")
 // The visibility observer moved to a shared hook when the film index needed the
 // same boundary; the guard follows the code instead of the file name.
 const nearViewport = readFileSync(resolve("src/lib/use-near-viewport.ts"), "utf8");
-const heroCss = readFileSync(resolve("src/styles/home/hero.css"), "utf8");
+// The band moved into its own sheet when it grew a second plate; the guard
+// follows the rules, not the file name it used to live in.
+const coverCss = readFileSync(resolve("src/styles/home/cover.css"), "utf8");
 const page = readFileSync(resolve("src/app/page.tsx"), "utf8");
 
 function megabytes(path) {
@@ -135,6 +137,11 @@ test("the switch shows one plate at a time and says which", () => {
   assert.match(component, /Свет движется · \{active\.seconds\} секунд/, "the printed length follows the plate");
   // The outgoing plate must not freeze mid-motion through the crossfade.
   assert.match(component, /CROSSFADE_MS/, "the handover needs a length");
+  // The fade is CSS, and the incoming plate must be above the outgoing one or
+  // the switch would look like a cut. Reduced motion keeps it a cut, on purpose.
+  assert.match(coverCss, /\.coverHeroMedia\[data-active\][^{]*{[^}]*opacity: 1/, "the active plate must be drawn");
+  assert.match(coverCss, /\.coverHeroMedia\s*{[^}]*transition: opacity/, "the switch is a fade");
+  assert.match(coverCss, /prefers-reduced-motion: reduce[\s\S]*transition: none/, "reduced motion gets a cut");
 });
 
 test("a phone gets the light cut by width, not only by tier", () => {
@@ -157,8 +164,8 @@ test("the hero never plays without permission", () => {
 });
 
 test("the video still covers the band if the stylesheet drifts", () => {
-  assert.match(heroCss, /\.coverHeroMedia\s*{[^}]*object-fit: cover/, "the band needs object-fit: cover");
-  assert.match(heroCss, /\.coverHero\s*{[^}]*min-height/, "the band needs a hero height");
+  assert.match(coverCss, /\.coverHeroMedia\s*{[^}]*object-fit: cover/, "the band needs object-fit: cover");
+  assert.match(coverCss, /\.coverHero\s*{[^}]*min-height/, "the band needs a hero height");
 });
 
 test("the cover is the page's opening, and the old plate is gone", () => {

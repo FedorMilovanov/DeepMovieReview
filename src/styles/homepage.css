@@ -1,5 +1,6 @@
 /* Homepage composition. Content comes from FilmPackage projections. */
 @import "./home/hero.css";
+@import "./home/cover.css";
 @import "./home/analysis.css";
 @import "./home/evidence.css";
 @import "./home/craft.css";
