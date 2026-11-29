@@ -2,6 +2,8 @@
  * Browser evidence for the observation sessions (GM-04).
  *
  * Runs against a production build, so the screenshots show the shipped layout.
+ * Both sessions are walked: the first on two widths, the second where its own
+ * shape matters (subtitle-only records, a chapter of its own).
  * Every assert here corresponds to an acceptance line in the GM-04 report:
  * a closed level leaks nothing, an explicit choice opens the chapter, the
  * session returns the reader to the line they left, and a 320px screen does not
@@ -93,6 +95,49 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check(`${width}: the return carries the focus`, flow.return.focused);
   check(`${width}: no sideways scroll`, flow.return.overflow === 0, `${flow.return.overflow}px`);
   check(`${width}: no script errors`, flow.errors.length === 0, flow.errors.join(" | "));
+}
+
+// 4. The second session keeps its own shape: three marks on the still, two
+// subtitle-only records, and a return into the chapter it actually studies.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto(`${BASE}/films/the-truman-show/session/truman-session-02?spoilers=minor`, { waitUntil: "networkidle" });
+  const gate = await page.locator("#session-gate").innerText();
+  const gateLeaks = ["Упаковка", "какао", "Мэрил", "00:54"].filter((word) => gate.includes(word));
+  await page.screenshot({ path: `${OUT}/kitchen-gate-390.png` });
+  await page.locator("#session-gate a").first().click();
+  await page.waitForTimeout(2600);
+  const pins = await page.locator("#plate figure button").count();
+  const rows = await page.locator("#plate ol button").count();
+  const subtitleRows = await page.locator('#plate ol button:has-text("субтитры")').count();
+  const protocolHref = await page.locator("#protocol a").first().getAttribute("href");
+  await page.screenshot({ path: `${OUT}/kitchen-session-390.png` });
+  await page.locator("#protocol a").first().click();
+  await page.waitForURL(/truman-show\?/, { timeout: 15000 });
+  await page.waitForTimeout(2600);
+  const back = await page.evaluate(() => {
+    const id = location.hash.slice(1);
+    const target = document.getElementById(id);
+    return {
+      hash: id,
+      top: target ? Math.round(target.getBoundingClientRect().top) : null,
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+    };
+  });
+  await page.screenshot({ path: `${OUT}/kitchen-return-390.png` });
+  result.kitchen = { gateLeaks, pins, rows, subtitleRows, protocolHref, back, errors };
+  await context.close();
+
+  check("kitchen: the closed gate stays silent", gateLeaks.length === 0, gateLeaks.join(","));
+  check("kitchen: three marks on the still", pins === 3, String(pins));
+  check("kitchen: five records, two of them from subtitles", rows === 5 && subtitleRows === 2, `${rows}/${subtitleRows}`);
+  check("kitchen: the protocol opens the chapter it studies", (protocolHref ?? "").endsWith("#truman-article-bonds"), protocolHref ?? "none");
+  check("kitchen: the return lands under the header", (back.top ?? -1) > 0 && back.top < 400, `${back.top}px`);
+  check("kitchen: no sideways scroll", back.overflow === 0, `${back.overflow}px`);
+  check("kitchen: no script errors", errors.length === 0, errors.join(" | "));
 }
 
 writeFileSync(`${OUT}/evidence.json`, `${JSON.stringify(result, null, 1)}\n`);
