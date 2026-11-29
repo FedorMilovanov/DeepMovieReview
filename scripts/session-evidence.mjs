@@ -99,6 +99,45 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check(`${width}: no script errors`, flow.errors.length === 0, flow.errors.join(" | "));
 }
 
+// 0-0. The round trip: article -> session -> the same paragraph, at the same
+// level, with the cursor where the reader left it.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  const trips = {};
+  for (const level of ["minor", "major", "full"]) {
+    await page.goto(`${BASE}/films/the-truman-show?spoilers=${level}`, { waitUntil: "networkidle" });
+    const doors = await page.evaluate(() => [...document.querySelectorAll('a[href*="/session"]')].map((node) => node.getAttribute("href") ?? ""));
+    const door = doors[doors.length - 1];
+    await page.goto(`${BASE}${door}`, { waitUntil: "networkidle" });
+    const gated = (await page.locator("#session-gate").count()) > 0;
+    await page.locator('a:has-text("К чтению")').first().click();
+    await page.waitForURL(/truman-show\?/, { timeout: 15000 });
+    await page.waitForTimeout(2200);
+    trips[level] = { door, gated, ...(await page.evaluate(() => {
+      const anchor = document.querySelector(location.hash || "#main");
+      const header = document.querySelector(".siteHeader");
+      const focus = document.activeElement;
+      return {
+        url: location.pathname + location.search + location.hash,
+        anchorTop: anchor ? Math.round(anchor.getBoundingClientRect().top) : null,
+        headerHeight: header ? Math.round(header.getBoundingClientRect().height) : 0,
+        focusId: focus?.id ?? "",
+        focusMatches: Boolean(location.hash) && focus?.id === location.hash.slice(1),
+      };
+    })) };
+  }
+  result.roundTrip = trips;
+  await context.close();
+
+  const levels = Object.keys(trips);
+  check("round trip: the session opens at the reader's level", levels.every((level) => !trips[level].gated && trips[level].door.includes(`spoilers=${level}`)), JSON.stringify(Object.fromEntries(levels.map((level) => [level, trips[level].door]))));
+  check("round trip: the reader comes back to the same level", levels.every((level) => trips[level].url.includes(`spoilers=${level}`)), levels.map((level) => trips[level].url).join(" | "));
+  check("round trip: the reader comes back to a named paragraph", levels.every((level) => trips[level].url.includes("#truman-article-")), levels.map((level) => trips[level].url).join(" | "));
+  check("round trip: the paragraph lands under the header, not behind it", levels.every((level) => (trips[level].anchorTop ?? -1) > trips[level].headerHeight), levels.map((level) => `${trips[level].anchorTop}/${trips[level].headerHeight}`).join(" "));
+  check("round trip: the cursor is in the paragraph it returned to", levels.every((level) => trips[level].focusMatches), levels.map((level) => trips[level].focusId).join(" | "));
+}
+
 // 0-1. The doors in the article follow the reader: a FULL reader who walks into
 // session 02 is not walked back to the middle of the film by the link.
 {
