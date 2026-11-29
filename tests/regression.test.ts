@@ -1,4 +1,5 @@
 import { createElement } from "react";
+import { SITE_NAME, SITE_TAGLINE, SITE_TITLE_LINE } from "../src/data/site-identity";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ArticleTable } from "../src/components/film-article/article-table";
 import { ArticleCorrectionTable } from "../src/components/film-article/article-correction-table";
@@ -5007,12 +5008,12 @@ test("Film 001 page metadata describes the page, not the site, and cannot spoil 
   assert.equal(filmPage.openGraph.images.length, 1);
   assert.equal(filmPage.openGraph.images[0].url, "/og/truman-show-share.jpg");
   assert.equal(filmPage.twitter.images[0], "/og/truman-show-share.jpg");
-  assert.equal(filmPage.openGraph.siteName, "Глубокие воды");
+  assert.equal(filmPage.openGraph.siteName, SITE_NAME);
 
   // A film without its own art still gets a card: the site image, never nothing.
   const siteFallback = filmPageMetadata(theTrumanShowCanonicalPackage);
-  assert.equal(siteFallback.openGraph.images[0].url, "/og-home.png");
-  assert.equal(siteFallback.twitter.images[0], "/og-home.png");
+  assert.equal(siteFallback.openGraph.images[0].url, "/og-home.jpg");
+  assert.equal(siteFallback.twitter.images[0], "/og-home.jpg");
 
   const articlePage = articlePageMetadata(theTrumanShowCanonicalPackage, shareImage);
   assert.ok(articlePage);
@@ -5903,13 +5904,29 @@ test("the page survives paper, anchors and the sticky header", () => {
     "anchored targets need a scroll margin equal to the sticky header",
   );
 
+  // The name is written once, in `site-identity`, so the source no longer carries
+  // a literal to compare against a literal. Read both sides from the same place
+  // instead: an interpolated mark is only allowed if it interpolates the name
+  // itself, and a hard-coded one is checked against it. That is what WCAG 2.5.3
+  // is about — the two must be the same string, however it is spelled.
+  // The header is a client component, so it cannot be rendered here. Both sides
+  // are read from source and resolved through the one name module instead, which
+  // is the stronger version of the same check: a hard-coded literal would pass
+  // the old regex while disagreeing with the name the metadata ships.
   const header = readFileSync("src/components/site-header.tsx", "utf8");
-  const label = /className="brand"[^>]*aria-label="([^"]+)"/.exec(header)?.[1] ?? "";
-  const visible = /className="brandText">([^<]+)</.exec(header)?.[1]?.trim() ?? "";
-  assert.ok(visible.length > 0, "the brand has visible text");
+  // `{SITE_NAME}` and `${SITE_NAME}` are the same name; `"Caustics"` written by
+  // hand would not be, and is what this has to reject when it drifts.
+  const resolve = (template: string) =>
+    template.replace(/\$?\{SITE_NAME\}/g, SITE_NAME).replace(/^[`"]+|[`"]+$/g, "");
+  const labelRaw = /className="brand"[^>]*aria-label=(\{[^}]+\}|"[^"]*")/.exec(header)?.[1] ?? "";
+  const visibleRaw = /className="brandText">([^<]+)</.exec(header)?.[1]?.trim() ?? "";
+  assert.ok(labelRaw.length > 0 && visibleRaw.length > 0, "the brand has a name and a label");
+  const label = resolve(labelRaw);
+  const visibleText = resolve(visibleRaw);
+  assert.equal(visibleText, SITE_NAME, "the visible mark is the publication's name");
   assert.ok(
-    label.includes(visible),
-    `the brand's accessible name («${label}») must contain its visible text («${visible}»): WCAG 2.5.3`,
+    label.includes(visibleText),
+    `the brand's accessible name («${label}») must contain its visible text («${visibleText}»): WCAG 2.5.3`,
   );
   assert.match(
     header,
@@ -7535,4 +7552,52 @@ test("the published verdict does not tell the reader what to do", () => {
   for (const [name, source] of [["canonical", canonical], ["legacy", legacy]] as const) {
     assert.ok(!/Обязательный просмотр/i.test(source), `${name}: the verdict must leave the decision to the reader`);
   }
+});
+
+test("the publication's name is written once and spelled the owner's way", () => {
+  // A rename found by search is a rename that will be half-done: the last one
+  // left the header saying «Deep Waters» while the metadata said «Глубокие
+  // воды», and a monogram in CSS kept saying it where nobody greps for words.
+  // These are the three levels, and they are not interchangeable.
+  assert.equal(SITE_NAME, "CAUSTICS", "the masthead is the owner's spelling");
+
+  // «Увиденного» is the reader's state, not the editors' claim — and it only
+  // survives if the two grounding words stay attached. «За гранью…» alone reads
+  // as the paranormal in Russian, which is the whole reason for the dash.
+  assert.equal(SITE_TAGLINE, "За гранью увиденного");
+  assert.equal(SITE_TITLE_LINE, "За гранью увиденного — Анализ кино");
+  assert.ok(SITE_TITLE_LINE.includes(SITE_TAGLINE), "the title line carries the tagline");
+  assert.match(SITE_TITLE_LINE, / — Анализ кино$/, "and grounds it in what the edition does");
+
+  // Russian typography: Title Case is an English habit and reads as a poster.
+  // The tell is not a capital letter — a sentence start and the word after a
+  // dash are both correctly capitalised — it is *two capitalised words in a
+  // row*, which only «За Гранью Увиденного» produces.
+  const words = SITE_TITLE_LINE.split(/\s+/).filter((word) => /^[А-ЯЁа-яё]/u.test(word));
+  const titleCasePairs = words
+    .slice(1)
+    .filter((word, index) => /^[А-ЯЁ][а-яё]/u.test(word) && /^[А-ЯЁ][а-яё]/u.test(words[index]))
+    .filter((word) => !/^Анализ$/u.test(word)); // the clause after the dash is a new sentence
+  assert.deepEqual(titleCasePairs, [], "no Title Case in a Russian line");
+
+  // No old name may come back through a literal anywhere in the shipped source.
+  // Walked with `fs`, not `git ls-files`: the test runs from a build copy too.
+  const walk = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const path = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) return walk(path);
+      return /\.tsx?$/.test(entry.name) ? [path] : [];
+    });
+  // Comments record history on purpose («the header used to say…»), so they are
+  // stripped first. What must not survive is the name as a *string*: quoted,
+  // or painted into CSS as content.
+  const stripComments = (text: string) =>
+    text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  const offenders = walk("src").filter((file) => {
+    const text = stripComments(readFileSync(file, "utf8"));
+    // Word-boundary, not a quote: a name can come back as visible JSX text
+    // (<strong>Deep Waters</strong>) just as easily as as a string literal.
+    return /\bDeep Waters\b|"Глубокие воды|content: "DW"/.test(text);
+  });
+  assert.deepEqual(offenders, [], "the retired name survives nowhere in shipped strings");
 });

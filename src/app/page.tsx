@@ -19,6 +19,8 @@ import craftMaster from "../../public/art/craft-master.jpg";
 import discoveryMaster from "../../public/art/discovery-master.jpg";
 import heroMaster from "../../public/art/hero-master.jpg";
 import lensMaster from "../../public/art/lens-master.jpg";
+import { SITE_NAME, SITE_TITLE_LINE } from "@/data/site-identity";
+import { ScripturePlate } from "@/components/scripture-plate";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -345,7 +347,7 @@ function PlatformLanding({ preview }: { preview: boolean }) {
             <p className="kicker">Сначала фильм. Доказательства — потом вердикт.</p>
             <h1 id="hero-title">Фильм — больше, чем происходящее на экране.</h1>
             <p className="lede">
-              Кино показывает, чем восхищаться, чего бояться, что прощать и во что верить. «Глубокие воды» разбирают
+              Кино показывает, чем восхищаться, чего бояться, что прощать и во что верить. CAUSTICS разбираетие воды» разбирают
               фильм как историю о людях — сюжет, характеры, отношения, идеи, форма — и лишь затем аргументируют
               моральный и библейский вывод.
             </p>
@@ -368,7 +370,7 @@ function PlatformLanding({ preview }: { preview: boolean }) {
             metaRight="2.39:1"
             captionTitle="Доказательства раньше вердикта"
             captionNote="Публичная страница показывает метод. Незавершённые разборы остаются в редакции."
-            label="Иллюстрация «Глубокие воды», не кадр фильма"
+            label={`Иллюстрация ${SITE_NAME}, не кадр фильма`}
             sizes="(max-width: 900px) 100vw, 52vw"
             tilt
           />
@@ -624,7 +626,9 @@ function FilmHero({ data }: { data: HomepageViewModel }) {
   const homeArtSrc = homeArt?.variants.find((variant) => variant.purpose === "display")?.src;
   return (
     <section className="heroSection heroFilmSection sectionShell heroEnter" aria-labelledby="hero-title">
-      <div className="eyebrow">Исследование кино через библейскую картину мира · избранный разбор</div>
+      <div className="eyebrow">
+        {SITE_TITLE_LINE} · Исследование кино через библейскую картину мира · избранный разбор
+      </div>
       <div className="heroGrid">
         <div className="heroCopy">
           <p className="kicker">
@@ -990,6 +994,9 @@ export default function HomePage() {
         <HomepagePaths data={data} />
         <LensStage example={data.sceneExample} filmSlug={data.featuredFilm.slug} />
         <DataSections data={data} published />
+        <section className="sectionShell sectionRule scriptureSection" aria-label="Притчи 20:5">
+          <ScripturePlate id="scripture" />
+        </section>
       </>
     );
   }

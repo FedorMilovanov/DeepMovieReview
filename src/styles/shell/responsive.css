@@ -1,6 +1,10 @@
 @media (max-width: 900px) {
+  /* The wordmark stays on phones. A mark alone does not say the name, and a
+     reader who has never seen the edition has nothing to sound out: the ring is
+     a figure, not a letter. The name is short enough to survive the gutter next
+     to the menu button, so only the type steps down. */
   .brandText {
-    display: none;
+    font-size: 0.82rem;
   }
 
   .siteFooter {

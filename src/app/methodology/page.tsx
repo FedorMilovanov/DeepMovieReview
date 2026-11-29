@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { ScripturePlate } from "@/components/scripture-plate";
 
 export const metadata: Metadata = {
   title: "Методология",
   description:
-    "Как «Глубокие воды» разделяют мастерство фильма, историю, психологию, отношения, нарративный смысл, моральный анализ и библейский синтез.",
+    "Как в CAUSTICS разделяют мастерство фильма, историю, психологию, отношения, нарративный смысл, моральный анализ и библейский синтез.",
   alternates: { canonical: "/methodology" },
 };
 
@@ -59,14 +60,16 @@ const versioning = [
 export default function MethodologyPage() {
   return (
     <>
-      <section className="sectionShell methodologyHero" aria-labelledby="methodology-title">
+      <section className="sectionShell methodologyHero" id="method" aria-labelledby="methodology-title">
         <div className="sectionIndex">Методология / рабочая основа</div>
         <h1 id="methodology-title">Сначала понять фильм. Потом судить по доказательствам.</h1>
         <p className="sectionIntro">
-          «Глубокие воды» — не счётчик грехов и не один моральный балл. Метод разделяет: чем фильм является, что он
+          CAUSTICS — не счётчик грехов и не один моральный балл. Метод разделяет: чем фильм является, что он
           изображает, как он подаёт изображённое, что его герои знают и выбирают — и как всё это следует оценить в
           итоге.
         </p>
+        <ScripturePlate className="methodologyEpigraph" />
+
         <p className="fixtureNotice">
           Публичная методология продолжает калиброваться. Текущие определения — открытая рабочая основа; они будут
           получать новые версии по мере того, как разборы реальных фильмов вскроют слабые места.

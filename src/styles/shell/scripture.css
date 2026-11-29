@@ -1,0 +1,69 @@
+/*
+ * The proverb plate: one quotation, set once, never floating over text.
+ *
+ * It is a figure, not a callout — a hairline above it and nothing behind it, so
+ * it reads as a lemma rather than as an advertisement. The second line is part
+ * of the citation, not a caption to it: it says what the verse does here.
+ */
+.scripturePlate {
+  margin: 0;
+  padding-block-start: 1.1rem;
+  border-top: 1px solid var(--stroke-subtle);
+  max-inline-size: 44rem;
+}
+
+.scripturePlate blockquote {
+  margin: 0;
+}
+
+.scripturePlate blockquote p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 1.6vw, 1.32rem);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--ink-1);
+  text-wrap: pretty;
+}
+
+.scripturePlate figcaption {
+  margin-block-start: 0.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+  align-items: baseline;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.scripturePlate cite {
+  font-style: normal;
+  color: var(--ink-2);
+}
+
+.scripturePlate figcaption span {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+}
+
+/* The plate's own way into the method. A quiet inline link, not a button: the
+   quotation is the deliverable, and the link explains why it is here at all. */
+.scripturePlate .scriptureLink {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--stroke-strong);
+  text-underline-offset: 0.2em;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.78rem;
+}
+
+.scripturePlate .scriptureLink:hover {
+  color: var(--ink-1);
+  text-decoration-color: currentColor;
+}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ExperienceControls } from "@/components/experience/experience-controls";
 import { filmPackages } from "@/data/film-registry";
 import { pluralRu } from "@/lib/plural-ru";
+import { SITE_CREDO, SITE_NAME, SITE_SUMMARY, SITE_TAGLINE } from "@/data/site-identity";
 
 export function SiteFooter() {
   const publishedCount = filmPackages.filter(
@@ -12,12 +13,9 @@ export function SiteFooter() {
     <footer className="siteFooter">
       <div className="footerBrand">
         <p>
-          <strong>Deep Waters</strong> · Сначала фильм. Доказательства — потом вердикт.
+          <strong>{SITE_NAME}</strong> · {SITE_TAGLINE} · {SITE_CREDO}
         </p>
-        <p>
-          Исследование кино через библейскую картину мира: история, люди, смысл,
-          моральная аргументация и синтез.
-        </p>
+        <p>{SITE_SUMMARY}</p>
       </div>
       <nav className="footerNav" aria-label="Карта сайта">
         <Link href="/films">Фильмы</Link>
@@ -26,7 +24,7 @@ export function SiteFooter() {
       </nav>
       <div className="footerMeta">
         <p>Опубликовано: {publishedCount} {pluralRu(publishedCount, "разбор", "разбора", "разборов")}</p>
-        <p>© 2026 Deep Waters · Черновики не являются опубликованными суждениями.</p>
+        <p>© 2026 {SITE_NAME} · Черновики не являются опубликованными суждениями.</p>
       </div>
       <ExperienceControls />
     </footer>

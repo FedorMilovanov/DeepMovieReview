@@ -291,10 +291,6 @@ h3 {
     min-height: 64px;
   }
 
-  .brandText {
-    display: none;
-  }
-
   .siteNav {
     gap: 0.8rem;
     font-size: 0.66rem;
