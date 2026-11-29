@@ -34,6 +34,12 @@ git apply patches/homepage-audit-c07.patch
 cat patches/font-policy.test.mjs.txt >> tests/style-contract.test.mjs
 ```
 
+`git apply --check` was verified on five heads: `b698036e`, `652db278`,
+`f834eeb3`, `dcd061ab`, `71aa156e`. It does **not** apply to `9c1101dc` or
+`a74e6946`: those branches do not carry `src/app/layout.tsx` or
+`scripts/homepage-audit.mjs` at all (checked `git ls-tree`), so they are not
+this patch's base — do not force it there.
+
 ## Verification (on head `4165452` + patch)
 
 | check | result |

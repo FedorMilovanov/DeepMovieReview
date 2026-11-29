@@ -1,5 +1,5 @@
---- /tmp/verify/src/app/layout.tsx	2026-11-29 13:24:16.000000000 +0000
-+++ src/app/layout.tsx	2026-11-29 14:31:59.016238072 +0000
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
 @@ -1,7 +1,4 @@
  import type { Metadata } from "next";
 -import "@fontsource-variable/inter";

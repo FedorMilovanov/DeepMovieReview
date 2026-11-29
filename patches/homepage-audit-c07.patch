@@ -1,5 +1,5 @@
---- /tmp/verify/scripts/homepage-audit.mjs	2026-11-29 13:24:16.000000000 +0000
-+++ scripts/homepage-audit.mjs	2026-11-29 14:31:55.688202251 +0000
+--- a/scripts/homepage-audit.mjs
++++ b/scripts/homepage-audit.mjs
 @@ -249,7 +249,13 @@
  
  check("COMPAT", "C07", "все шрифты локальные, без сетевых запросов", () => {
