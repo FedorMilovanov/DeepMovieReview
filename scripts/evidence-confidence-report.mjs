@@ -51,7 +51,7 @@ const { filmPackages } = await import("../.audit-build/src/data/film-registry.js
 const { auditEvidenceBasis, auditFilmEvidence, formatEvidenceAudit } = await import(
   "../.audit-build/src/lib/evidence-audit.js"
 );
-const { articleSurfaceReach, overstatementsAreHiddenFromReaders, statedConfidenceReach } = await import(
+const { articleReadingPressure, articleSurfaceReach, overstatementsAreHiddenFromReaders, statedConfidenceReach } = await import(
   "../.audit-build/src/lib/stated-confidence-reach.js"
 );
 
@@ -106,6 +106,17 @@ if (asJson) {
         console.log(
           `  article surface: ${article.map((row) => `${row.level} ${row.unaccompanied}`).join(" · ")}`
             + ` claims published with no reading printed beside them (of ${article[4].supported} citing evidence)`,
+        );
+      }
+      if (article[4].supported > 0) {
+        // The same question, priced. Printed so the contract is argued against
+        // counts: the owner rejected a note on every paragraph, not a note
+        // where the record is thin, and those are different sizes.
+        const pressure = articleReadingPressure(pkg, "FULL");
+        console.log(
+          `  if a neutral note were owed, the cut lines are: every citing region ${pressure.citing}`
+            + ` · reading LOW ${pressure.low} · LOW on one record ${pressure.lowSingleRecord}`
+            + ` · approximate anchor ${pressure.approximate} · approximate on one record ${pressure.approximateSingleRecord}`,
         );
       }
       const whole = reach[4];

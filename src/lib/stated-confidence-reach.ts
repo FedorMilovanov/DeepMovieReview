@@ -87,6 +87,57 @@ export function articleSurfaceReach(
   return { level, supported, withReading, unaccompanied: supported - withReading };
 }
 
+/**
+ * How many notes each possible answer would cost.
+ *
+ * The contract ENG asked MAX1/SUPER for (7258619791) is usually argued as a
+ * yes/no: does the article carry a caveat beside the thesis or only an address
+ * in the appendix? It is not a yes/no, it is a cut line, and the counts differ
+ * by a factor of five. Ruling 7256944353 rejected «61 абзац с бейджами»
+ * because a note on every paragraph teaches scanning by colour; it did not
+ * reject a note where the record is thin.
+ *
+ * The buckets below are the defensible cut lines, not an opinion about which
+ * one is right. `approximate` is the one with a ruling already behind it:
+ * question 2 of the same ruling fixed an approximate anchor at a LOW ceiling,
+ * because the moment was never confirmed frame by frame — and that is a fact
+ * about the record a reader of the sentence cannot otherwise discover.
+ */
+export type ArticleReadingPressure = {
+  level: SpoilerLevel;
+  /** Regions citing evidence at this level. */
+  citing: number;
+  /** Of those, the ones whose records read LOW. */
+  low: number;
+  /** Regions resting on an anchor the register marks approximate. */
+  approximate: number;
+  /** Regions resting on exactly one record. */
+  singleRecord: number;
+  /** LOW and leaning on one record. */
+  lowSingleRecord: number;
+  /** Approximate and leaning on one record: the narrowest honest set. */
+  approximateSingleRecord: number;
+};
+
+export function articleReadingPressure(pkg: FilmPackage, level: SpoilerLevel): ArticleReadingPressure {
+  const sections = pkg.article?.sections ?? [];
+  const rows = auditFilmEvidence(pkg).ungraded.filter((row) => {
+    const index = Number(/^article\.sections\[(\d+)\]/.exec(row.path)?.[1] ?? NaN);
+    const section = sections[index];
+    return section ? canRevealSpoiler(level, section.spoilerLevel) : false;
+  });
+  const count = (predicate: (row: (typeof rows)[number]) => boolean) => rows.filter(predicate).length;
+  return {
+    level,
+    citing: rows.length,
+    low: count((row) => row.derived === "LOW"),
+    approximate: count((row) => row.approximate),
+    singleRecord: count((row) => row.records === 1),
+    lowSingleRecord: count((row) => row.derived === "LOW" && row.records === 1),
+    approximateSingleRecord: count((row) => row.approximate && row.records === 1),
+  };
+}
+
 export type StatedConfidenceReach = {
   level: SpoilerLevel;
   /** Stated grades inside the modules this level reveals. */

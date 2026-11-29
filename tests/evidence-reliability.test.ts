@@ -30,6 +30,7 @@ import {
   TeachingSignalsModuleView,
 } from "../src/components/film-modules/module-components";
 import {
+  articleReadingPressure,
   articleSurfaceReach,
   moduleKindsWithoutPrintedConfidence,
   overstatementsAreHiddenFromReaders,
@@ -967,4 +968,44 @@ test("a claim published in the article is counted against the reading the articl
       "the exemption rests on the dossier page, which still prints grades",
     );
   }
+});
+
+/**
+ * The cut lines, so the decision is taken against numbers.
+ *
+ * Nothing here says which answer is right — that is the contract MAX1/SUPER
+ * owe. What the suite can do is keep the options honest: each bucket is a
+ * subset of the one above it, the narrowest is not empty, and none of them
+ * grows without someone noticing.
+ */
+test("every cut line for the article caveat is counted, and they nest", () => {
+  const pkg = requireFilmPackageBySlug("the-truman-show");
+  const full = articleReadingPressure(pkg, "FULL");
+
+  // Measured 2026-11-29. Ceilings, not equalities: a claim that drops its
+  // weakest leg should make these fall without editing a test.
+  assert.ok(full.citing <= 115, `regions citing evidence: ${full.citing}`);
+  assert.ok(full.low <= 78, `reading LOW: ${full.low}`);
+  assert.ok(full.approximate <= 31, `approximate anchor: ${full.approximate}`);
+  assert.ok(full.lowSingleRecord <= 54, `LOW on a single record: ${full.lowSingleRecord}`);
+  assert.ok(full.approximateSingleRecord <= 23, `approximate and single record: ${full.approximateSingleRecord}`);
+
+  // Nesting is what makes them a menu rather than five unrelated numbers.
+  assert.ok(full.low <= full.citing, "LOW is a subset of what cites evidence");
+  assert.ok(full.approximate <= full.citing, "approximate is a subset of what cites evidence");
+  assert.ok(full.lowSingleRecord <= full.low, "LOW on one record is a subset of LOW");
+  assert.ok(full.approximateSingleRecord <= full.approximate, "approximate on one record is a subset of approximate");
+  assert.ok(full.lowSingleRecord <= full.singleRecord, "and of single-record supports");
+
+  // Ruling 7256944353 question 2 puts an approximate anchor at a LOW ceiling,
+  // so an approximate region that did not read LOW would mean the rule stopped
+  // being applied — a louder failure than any count moving.
+  assert.ok(full.approximate <= full.low, "an approximate anchor cannot read above LOW");
+
+  // The narrowest option must still be worth taking: a cut line that selects
+  // nothing is not a compromise, it is the appendix answer under another name.
+  assert.ok(full.approximateSingleRecord > 0, "the narrowest cut line is not empty");
+
+  // And the whole menu is bounded by the surface it describes.
+  assert.equal(full.citing, articleSurfaceReach(pkg, "FULL", 0).supported);
 });

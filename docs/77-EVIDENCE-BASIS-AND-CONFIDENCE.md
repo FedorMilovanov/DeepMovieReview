@@ -120,6 +120,38 @@ here. The merge needs one decision and three test edits, not seven code
 conflicts; the three tests are where the two readings of the ruling are
 written down.
 
+### The caveat question is a cut line, not a yes/no
+
+Whether the article carries a neutral note beside the thesis has been argued
+as a binary. It is a choice of threshold, and the thresholds differ by a factor
+of five. Truman, FULL, counted from the audit's own walk:
+
+| cut line | regions | what the reader would meet |
+|---|---|---|
+| every region citing evidence | 115 | ~1.4 notes per paragraph (84 rendered) |
+| records read LOW | 78 | ~1 per paragraph |
+| LOW resting on a single record | 54 | |
+| anchor marked approximate | 31 | all of them read LOW |
+| approximate *and* a single record | 23 | the narrowest honest set |
+
+Spread by level, the approximate bucket is NONE 1 · MINOR 8 · MAJOR 11 ·
+ENDING 6 · FULL 5 — a reader at the default level would meet one note, not a
+dashboard. That matters, because ruling 7256944353 rejected «61 абзац с
+бейджами» for teaching the reader to scan by colour; it did not reject a note
+where the record is thin.
+
+The approximate bucket is the one with a ruling already behind it: question 2
+of the same ruling fixed an approximate anchor at a LOW ceiling, since the
+moment was never confirmed frame by frame. That is a fact about the record
+which a reader of the sentence has no other way to discover — unlike «the
+check was mediated», which the source line already says.
+
+`articleReadingPressure(pkg, level)` returns the buckets and the report prints
+them, so the decision is taken against numbers rather than adjectives. The
+suite holds each ceiling, proves the buckets nest, and asserts the narrowest
+is not empty — a cut line that selects nothing is the appendix answer wearing
+a different name.
+
 ### The article's missing reading costs one prop
 
 Validated against MAX2's current head `9a652a0` in a merge worktree (resolved,
