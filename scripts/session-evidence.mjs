@@ -211,6 +211,21 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   const cleared = (await page.locator('#plate p[aria-live]').innerText()).trim();
   const nextSession = (await page.locator('aside a:has-text("Перейти к сеансу")').last().getAttribute("href")) ?? "";
   const asideText = (await page.locator("aside").last().innerText()).replace(/\s+/g, " ");
+  // The reverse control: at a level that already covers the next session the
+  // link must neither warn nor take the reader's level away from them.
+  const seen = {};
+  for (const level of ["major", "full"]) {
+    await page.goto(`${BASE}/films/the-truman-show/session?spoilers=${level}`, { waitUntil: "networkidle" });
+    const link = page.locator('aside a:has-text("Перейти к сеансу")').last();
+    seen[level] = {
+      href: (await link.getAttribute("href")) ?? "",
+      text: (await page.locator("aside").last().innerText()).replace(/\s+/g, " "),
+    };
+  }
+  result.nextControl = seen;
+  check("levels: at MAJOR the next session is offered without a warning", !/откроется на уровне/i.test(seen.major.text) && seen.major.href.includes("spoilers=major"), seen.major.href);
+  check("levels: at FULL the next session does not lower the reader", seen.full.href.includes("spoilers=full"), seen.full.href);
+
   result.levels = { sweep, marked, cleared, nextSession, asideText, errors };
   await context.close();
 
