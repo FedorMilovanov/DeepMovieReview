@@ -423,6 +423,68 @@ test("the reader sees what the records give, beside what the claim states", () =
   );
 });
 
+/**
+ * Does the reading say how *strong* the records are, or only how many?
+ *
+ * Ruling 7256944353 put the reading on the page so the gap between the claim
+ * and the register would reach the reader. A line that counts the supports
+ * («опоры прочитаны: 3 записи») is not that: three frame-by-frame checks and
+ * three second-hand mentions print the same sentence, and the reader learns
+ * nothing about strength from either.
+ *
+ * So the check is behavioural and says nothing about wording. Hold the
+ * register's *shape* fixed — same ids, same number of records, every one
+ * examined — and change only what the records are made of. A reading that
+ * carries strength changes; a reading that carries a count cannot.
+ */
+test("the reading tells the reader how strong the records are, not how many", () => {
+  const pkg = requireFilmPackageBySlug("the-truman-show");
+  const ids = (pkg.evidence ?? []).map((record) => record.id);
+  const register = (basisFor: EvidenceReviewBasis): FilmModuleRenderContext => ({
+    evidenceById: new Map(
+      (pkg.evidence ?? []).map((record) => [record.id, { ...record, basis: basisFor }]),
+    ),
+    spoilerLevel: "FULL",
+  });
+  // Both registers are fully examined and identically sized; only the material
+  // and the signature differ, which is exactly the axis a grade is made of.
+  const strong = register(basis({ material: "frames", observations: 3, unrecorded: [] }));
+  const weak = register(basis({ material: "secondary", outcome: "subtitle", unrecorded: ["reviewer", "date"] }));
+  assert.ok(ids.length > 0, "sanity: the published film has a register to read");
+
+  const render = (module: FilmModule, ctx: FilmModuleRenderContext): string | null => {
+    switch (module.kind) {
+      case "family-youth": return renderToStaticMarkup(createElement(FamilyYouthModuleView, { module, context: ctx }));
+      case "teaching-signals": return renderToStaticMarkup(createElement(TeachingSignalsModuleView, { module, context: ctx }));
+      case "craft": return renderToStaticMarkup(createElement(CraftModuleView, { module, context: ctx }));
+      case "meaning": return renderToStaticMarkup(createElement(MeaningModuleView, { module, context: ctx }));
+      case "decision": return renderToStaticMarkup(createElement(DecisionModuleView, { module, context: ctx }));
+      case "moral-analysis": return renderToStaticMarkup(createElement(MoralAnalysisModuleView, { module, context: ctx }));
+      default: return null;
+    }
+  };
+  const readingsIn = (html: string | null): string =>
+    [...(html ?? "").matchAll(/<(?:p|span)[^>]*class="claimLedger"[^>]*>([\s\S]*?)<\/(?:p|span)>/g)]
+      .map((match) => match[1].replace(/<[^>]*>/g, "").trim())
+      .join(" | ");
+
+  let checked = 0;
+  for (const module of pkg.modules ?? []) {
+    const strongHtml = render(module, strong);
+    const strongReadings = readingsIn(strongHtml);
+    if (!strongReadings) continue; // this view prints no reading; round 17 counts that separately
+    checked += 1;
+    assert.notEqual(
+      strongReadings,
+      readingsIn(render(module, weak)),
+      `${module.kind}: the reading is identical for a register of frames and a register of second-hand mentions. `
+        + "It is telling the reader how many supports there are, not how strong they are — print the reading's "
+        + "grade, or keep the stated grade beside it, so the gap the ruling put on the page can be seen.",
+    );
+  }
+  assert.ok(checked > 0, "no view printed a reading, so nothing was measured");
+});
+
 test("every stated confidence on the published film carries its ledger reading", () => {
   // The wiring, measured on real data rather than asserted in prose: render
   // the real modules with the real register, and require one printed reading
