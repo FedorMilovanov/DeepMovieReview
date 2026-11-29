@@ -7,12 +7,15 @@
  */
 .coverPlate {
   position: relative;
-  margin: clamp(2.4rem, 6vw, 5rem) 0 0;
-  padding: 0;
+  /* 1200 is the resolution the plate was drawn at. Capping the width there
+     means the type is never resampled upward — a mounted plate, not a
+     stretched hero. */
+  width: min(100%, 1200px);
+  margin: clamp(2.4rem, 6vw, 5rem) auto 0;
+  padding: 0 0 1.4rem;
   overflow: hidden;
   background: #070605;
-  border-top: 1px solid var(--stroke-subtle);
-  padding-bottom: 1.4rem;
+  border: 1px solid var(--stroke-subtle);
 }
 
 .coverPlateMedia {
