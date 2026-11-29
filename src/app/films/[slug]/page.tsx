@@ -11,7 +11,7 @@ import { projectFilmComparison } from "@/lib/film-module-projection";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { SpoilerDeepLinkGuard } from "@/components/spoiler-deep-link-guard";
 import { SpoilerLevelControl } from "@/components/spoiler-level-control";
-import { filmPackages, getFilmPackageBySlug } from "@/data/film-registry";
+import { filmPackages, getFilmPackageBySlug, getFilmSessionDefinition } from "@/data/film-registry";
 import { isPreviewContentEnabled } from "@/data/site-config";
 import { getFilmShareAsset } from "@/data/film-share-assets";
 import { getProductionDossier } from "@/data/films/production-dossiers";
@@ -73,6 +73,28 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
   const researchDraft = filmPackage.research?.state === "SECONDARY_SOURCES";
   const spoilerLevel = parseSpoilerLevel(query.spoilers);
   const pathname = `/films/${film.slug}`;
+  const sessionDefinition = getFilmSessionDefinition(film.slug);
+  // The invitation is content, not a plugin: it is derived from the validated
+  // session definition and carries the reader's spoiler level into the link.
+  const sessionInvite = sessionDefinition ? {
+    href: withSpoilerQuery(`${pathname}/session`, spoilerLevel),
+    number: sessionDefinition.number,
+    title: sessionDefinition.title,
+    line: "Один кадр. Пять предметов. Три свидетеля одного события.",
+    note: "Около десяти минут · материал ранних поворотов",
+    timecode: "00:35:10",
+  } : undefined;
+  const kitchenDefinition = getFilmSessionDefinition(film.slug, "truman-session-02");
+  // The kitchen chapter carries the second instrument: the reader meets the
+  // same question where the gesture is described, not in a catalogue.
+  const bondsInvite = kitchenDefinition ? {
+    href: withSpoilerQuery(`${pathname}/session/${kitchenDefinition.id}`, kitchenDefinition.minSpoilerLevel),
+    number: kitchenDefinition.number,
+    title: kitchenDefinition.title,
+    line: "Один жест. Три адресата. Версия, возражение и предел вывода.",
+    note: "Около десяти минут · материал середины фильма",
+    timecode: "00:54:25",
+  } : undefined;
   const visibleModules = getVisibleFilmModules(modules, spoilerLevel);
   const sourceRecords = visibleModules.flatMap((module) => module.kind === "sources-method" ? module.sources : []);
   const comparison = projectFilmComparison(filmPackage.comparison, spoilerLevel);
@@ -220,7 +242,7 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
       <SpoilerDeepLinkGuard spoilerLevel={spoilerLevel} />
       {filmPackage.article ? (
         <>
-          <FilmArticleReading filmPackage={filmPackage} spoilerLevel={spoilerLevel} />
+          <FilmArticleReading filmPackage={filmPackage} spoilerLevel={spoilerLevel} sessionInvite={sessionInvite} bondsInvite={bondsInvite} />
           <details className="sectionShell filmReadingAppendix" id="film-evidence-appendix">
             <summary>Приложение: сцены, источники и аналитическое досье</summary>
             {dossier}

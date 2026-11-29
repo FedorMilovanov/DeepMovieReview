@@ -1,0 +1,156 @@
+.lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(1.2rem, 3.4vw, 3.2rem);
+  align-items: end;
+  margin: clamp(1.2rem, 3vw, 2.4rem) 0 clamp(2rem, 4vw, 3.4rem);
+  padding-bottom: clamp(1.6rem, 3vw, 2.6rem);
+  border-bottom: 1px solid var(--stroke-subtle);
+}
+
+.cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--stroke-default);
+  background: var(--surface-1);
+}
+
+.cover img {
+  object-fit: cover;
+  filter: saturate(0.88) contrast(1.04);
+  transition: transform var(--duration-slow) var(--ease-standard);
+}
+
+.cover:hover img,
+.cover:focus-visible img {
+  transform: scale(1.025);
+}
+
+.coverRule {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-restoration), transparent 68%);
+}
+
+.copy {
+  display: grid;
+  gap: 0.55rem;
+  align-content: end;
+}
+
+.kicker {
+  margin: 0;
+  font-family: var(--font-meta);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--instrument-gold);
+}
+
+.title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", "Noto Serif", serif;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.title a:hover,
+.title a:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.original {
+  margin: 0;
+  font-family: var(--font-meta);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-4);
+}
+
+.teaser {
+  margin: 0.3rem 0 0;
+  max-width: 46ch;
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.4rem;
+  margin-top: 0.7rem;
+}
+
+.enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--instrument-gold);
+  color: var(--instrument-gold);
+  font-family: var(--font-meta);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.enter:hover,
+.enter:focus-visible {
+  background: var(--instrument-gold);
+  color: var(--ink-inverse);
+}
+
+.session {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-2);
+  font-family: var(--font-meta);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--stroke-default);
+}
+
+.session:hover,
+.session:focus-visible {
+  color: var(--ink-1);
+  border-bottom-color: var(--stroke-strong);
+}
+
+.note {
+  margin: 0.2rem 0 0;
+  font-size: 0.7rem;
+  color: var(--ink-4);
+}
+
+@media (max-width: 860px) {
+  .lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .title {
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
+  }
+}
+
+/* The journal is allowed to have one issue: say so instead of showing an empty index. */
+.nextIssue {
+  max-width: 46ch;
+  margin: 0.35rem 0 0;
+  font-family: var(--font-meta);
+  font-size: 0.68rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--ink-4);
+}

@@ -23,7 +23,7 @@
 .observatoryShade { background:linear-gradient(90deg,rgba(3,12,20,.89) 0%,rgba(4,16,24,.76) 20%,rgba(5,19,29,.38) 42%,transparent 68%),linear-gradient(180deg,rgba(3,10,17,.24),transparent 28%,transparent 66%,rgba(3,10,16,.91)); }
 .observatoryHero[data-art="fallback"] .observatoryShade { background:linear-gradient(90deg,#061522e8,#071722b0 48%,#07172235 72%),linear-gradient(0deg,#041019f0,transparent 35%); }
 .observatoryLight { opacity:.44; background:radial-gradient(ellipse at 68% 3%,rgba(99,191,229,.36),transparent 42%); mix-blend-mode:screen; transform-origin:68% 0; }
-.observatoryWater { position:absolute; inset:0; pointer-events:none; overflow:hidden; mask-image:radial-gradient(ellipse at 54% 26%,#000 0%,#000 22%,transparent 55%); }
+.observatoryWater { position:absolute; inset:0; pointer-events:none; overflow:hidden; -webkit-mask-image:radial-gradient(ellipse at 54% 26%,#000 0%,#000 22%,transparent 55%); mask-image:radial-gradient(ellipse at 54% 26%,#000 0%,#000 22%,transparent 55%); }
 .observatorySuspension { position:absolute; inset:0; width:100%; height:100%; opacity:.55; }
 .observatoryCaustics { position:absolute; inset:-8%; opacity:.2; mix-blend-mode:screen; background:conic-gradient(from 147deg at 69% 0%,transparent 0deg,#7dcae526 7deg,transparent 11deg,#a4e2f52b 16deg,transparent 22deg,#7cc5ed22 26deg,transparent 31deg,transparent 360deg); transform-origin:69% 0; }
 .observatoryHero[data-motion="on"] .observatoryPicture img { animation:observatoryBreath 20s ease-in-out infinite alternate; }
@@ -97,7 +97,7 @@
   .siteHeader[data-observatory] .brandText small { font-size:.61rem; }
   .observatoryPicture img,.observatoryVideo { object-position:50% 60%; }
   .observatoryShade { background:linear-gradient(180deg,rgba(4,13,22,.86) 0%,rgba(4,15,24,.68) 27%,rgba(4,14,23,.32) 48%,transparent 66%,#041019eb 100%); }
-  .observatoryWater { mask-image:radial-gradient(ellipse at 52% 22%,#000 0%,#000 24%,transparent 62%); }
+  .observatoryWater { -webkit-mask-image:radial-gradient(ellipse at 52% 22%,#000 0%,#000 24%,transparent 62%); mask-image:radial-gradient(ellipse at 52% 22%,#000 0%,#000 24%,transparent 62%); }
   .observatoryMain { justify-content:center; padding-block:clamp(1.25rem,4vh,2.8rem) clamp(8rem,21vh,13rem); }
   .observatoryEditorial { justify-items:center; text-align:center; gap:.62rem; width:100%; }
   .observatoryKicker { font-size:.53rem; letter-spacing:.08em; gap:.45rem; }

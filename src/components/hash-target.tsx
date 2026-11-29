@@ -1,0 +1,37 @@
+"use client";
+
+import { useEffect } from "react";
+
+/**
+ * A deep link into a long article is only a deep link if the paragraph is
+ * actually on screen. The browser scrolls to the anchor before fonts, stills and
+ * the reading layout have settled, so on a long chapter it lands hundreds of
+ * pixels away. This re-checks the target after layout and corrects the position,
+ * respecting the sticky-header offset declared by `scroll-margin-block-start`.
+ *
+ * It does nothing when the anchor is already in place — no second jump for the
+ * ordinary case.
+ */
+export function HashTarget({ offset = 78 }: { offset?: number }) {
+  useEffect(() => {
+    const settle = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (!id) return;
+      const element = document.getElementById(id);
+      if (!element) return;
+      const top = element.getBoundingClientRect().top;
+      if (Math.abs(top - offset) <= 24) return;
+      element.scrollIntoView({ block: "start", behavior: "auto" });
+    };
+    const timers = [250, 700, 1400, 2400].map((delay) => window.setTimeout(settle, delay));
+    window.addEventListener("load", settle);
+    window.addEventListener("pageshow", settle);
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+      window.removeEventListener("load", settle);
+      window.removeEventListener("pageshow", settle);
+    };
+  }, [offset]);
+
+  return null;
+}

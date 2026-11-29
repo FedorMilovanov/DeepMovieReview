@@ -7541,6 +7541,129 @@ test("article contextual bibliography is visible, resolved and not scene-proof d
   const view = readFileSync("src/components/film-article/article-view.tsx", "utf8");
   assert.match(view, /<\/details>\s*\) : null}\s*<ArticleContextSources ids={block.contextSourceIds}/,
     "contextual source stays outside the scene-proof disclosure");
+
+// ---------------------------------------------------------------------------
+// Observation session: the instrument is data, so its integrity is testable
+// without a browser. These checks are the contract a new film session must
+// satisfy before it can ship.
+// ---------------------------------------------------------------------------
+import { projectFilmSession } from "../src/lib/film-session";
+import { filmPackages, getFilmSessionDefinition, getFilmSessionStills } from "../src/data/film-registry";
+import type { FilmSessionDefinition } from "../src/lib/film-session";
+
+function projectSession(definition: FilmSessionDefinition, level: "NONE" | "MINOR" | "MAJOR" | "ENDING" | "FULL") {
+  const filmPackage = requireFilmPackageBySlug("the-truman-show");
+  const stills = getFilmSessionStills("the-truman-show");
+  assert.ok(stills);
+  return projectFilmSession(definition, filmPackage, { spoilerLevel: level, stillsServable: true, stills });
+}
+
+function projectTrumanSession(overrides?: {
+  definition?: FilmSessionDefinition;
+  level?: "NONE" | "MINOR" | "MAJOR" | "ENDING" | "FULL";
+  stillsServable?: boolean;
+}) {
+  const filmPackage = requireFilmPackageBySlug("the-truman-show");
+  const definition = overrides?.definition ?? getFilmSessionDefinition("the-truman-show");
+  const stills = getFilmSessionStills("the-truman-show");
+  assert.ok(definition, "the published film must ship its session definition");
+  assert.ok(stills, "the session must ship its still registry");
+  return projectFilmSession(definition, filmPackage, {
+    spoilerLevel: overrides?.level ?? "MINOR",
+    stillsServable: overrides?.stillsServable ?? true,
+    stills,
+  });
+}
+
+test("the shipped session projects onto the published package", () => {
+  const session = projectTrumanSession();
+  assert.equal(session.plate.markers.length, 5);
+  assert.equal(session.vantage.witnesses.length, 3);
+  assert.equal(session.vantage.zones.length, 3);
+  assert.equal(session.threshold.questions.length, 3);
+  assert.ok(session.plate.still, "the plate keeps its verified still");
+  assert.ok(session.plate.still?.src && session.plate.still.avifSrc);
+  assert.equal(session.plate.timecodeSeconds, session.opening.timecodeSeconds);
+});
+
+test("every marker carries resolvable evidence and sits inside the frame", () => {
+  const session = projectTrumanSession();
+  const ids = new Set<string>();
+  for (const marker of session.plate.markers) {
+    assert.ok(!ids.has(marker.id), `marker id ${marker.id} is unique`);
+    ids.add(marker.id);
+    assert.ok(marker.evidence.length > 0, `marker ${marker.id} must cite a record`);
+    for (const record of marker.evidence) assert.ok(record.label && record.observation);
+    if (marker.x !== undefined || marker.y !== undefined) {
+      assert.ok(marker.x !== undefined && marker.y !== undefined, `marker ${marker.id} has both coordinates`);
+      assert.ok(marker.x > 0 && marker.x < 100, `marker ${marker.id} x inside the frame`);
+      assert.ok(marker.y > 0 && marker.y < 100, `marker ${marker.id} y inside the frame`);
+    }
+    if (marker.register === "apparatus" && marker.x === undefined) {
+      assert.ok(marker.evidence.length > 0, `text record ${marker.id} keeps its support`);
+    }
+  }
+});
+
+test("every question points at a section that exists in the article", () => {
+  const session = projectTrumanSession();
+  const filmPackage = requireFilmPackageBySlug("the-truman-show");
+  const sectionIds = new Set((filmPackage.article?.sections ?? []).map((section) => section.id));
+  for (const question of session.threshold.questions) {
+    assert.ok(sectionIds.has(question.articleAnchor), `question ${question.id} anchor ${question.articleAnchor} exists`);
+    assert.ok(question.evidence.length > 0);
+  }
+});
+
+test("a session fails closed instead of rendering an unsupported claim", () => {
+  const base = getFilmSessionDefinition("the-truman-show");
+  assert.ok(base);
+  const clone = (mutate: (definition: FilmSessionDefinition) => void) => {
+    const copy = structuredClone(base) as FilmSessionDefinition;
+    mutate(copy);
+    return copy;
+  };
+
+  assert.throws(() => projectTrumanSession({ definition: clone((d) => { d.plate.markers[0].evidenceIds = ["truman-ev-does-not-exist"]; }) }), /unknown evidence/);
+  assert.throws(() => projectTrumanSession({ definition: clone((d) => { d.plate.stillKey = "still-that-is-not-registered"; }) }), /not registered/);
+  assert.throws(() => projectTrumanSession({ definition: clone((d) => { d.filmSlug = "another-film"; }) }), /was given package/);
+  assert.throws(() => projectTrumanSession({ definition: clone((d) => { d.plate.markers = []; }) }), /at least one marker/);
+});
+
+test("a session below its spoiler threshold cannot resolve its own records", () => {
+  assert.throws(() => projectTrumanSession({ level: "NONE" }), /cannot reveal/);
+});
+
+test("with stills disabled the instrument degrades to text, not to nothing", () => {
+  const session = projectTrumanSession({ stillsServable: false });
+  assert.equal(session.plate.still, undefined);
+  assert.equal(session.plate.markers.length, 5);
+  assert.ok(session.plate.sourceLine.length > 0);
+});
+
+test("the kitchen session is a second instrument on the same film, not a second engine", () => {
+  const films = filmPackages.filter((filmPackage) => filmPackage.film.slug === "the-truman-show");
+  assert.equal(films.length, 1);
+  const kitchen = getFilmSessionDefinition("the-truman-show", "truman-session-02");
+  assert.ok(kitchen, "the kitchen session is registered by id");
+  assert.notEqual(kitchen.id, getFilmSessionDefinition("the-truman-show")?.id);
+  assert.equal(kitchen.minSpoilerLevel, "MAJOR");
+  assert.throws(() => projectSession(kitchen, "MINOR"), /cannot reveal/);
+
+  const session = projectSession(kitchen, "MAJOR");
+  assert.equal(session.plate.markers.length, 5);
+  const spatial = session.plate.markers.filter((marker) => marker.x !== undefined);
+  assert.equal(spatial.length, 3, "only visible objects are pinned to the frame");
+  const textual = session.plate.markers.filter((marker) => marker.x === undefined);
+  assert.equal(textual.length, 2, "subtitle records never pretend to be objects");
+  assert.deepEqual(textual.map((marker) => marker.evidence.length > 0), [true, true]);
+  assert.equal(session.threshold.questions.length, 3);
+  const sectionIds = new Set((requireFilmPackageBySlug("the-truman-show").article?.sections ?? []).map((section) => section.id));
+  for (const question of session.threshold.questions) {
+    assert.ok(sectionIds.has(question.articleAnchor), `reading anchor ${question.articleAnchor} exists`);
+    assert.ok(question.objection.length > 0 && question.uncertainty.length > 0);
+  }
+  assert.equal(session.plate.timecodeSeconds, 3265.943);
 });
 
 

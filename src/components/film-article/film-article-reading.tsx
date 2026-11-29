@@ -1,6 +1,7 @@
 import { readerInitialAnchorScript } from "@/lib/reader-initial-anchor";
 import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/film-article/article-view";
+import { HashTarget } from "@/components/hash-target";
 import { getArticleMeasurementBundle } from "@/data/article-measurements";
 import { getProductionDossier } from "@/data/films/production-dossiers";
 import { filmStillsServable } from "@/data/site-config";
@@ -8,8 +9,9 @@ import { projectFilmModule } from "@/lib/film-module-projection";
 import { projectArticleSections } from "@/lib/film-article";
 import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
 import type { FilmPackage } from "@/lib/film-package";
+import type { SessionInvite } from "@/components/film-session/session-invitation";
 
-export function FilmArticleReading({ filmPackage, spoilerLevel }: { filmPackage: FilmPackage; spoilerLevel: SpoilerLevel }) {
+export function FilmArticleReading({ filmPackage, spoilerLevel, sessionInvite, bondsInvite }: { filmPackage: FilmPackage; spoilerLevel: SpoilerLevel; sessionInvite?: SessionInvite; bondsInvite?: SessionInvite }) {
   if (!filmPackage.article) notFound();
   const measurements = getArticleMeasurementBundle(filmPackage.film.slug);
   if (!measurements) notFound();
@@ -38,6 +40,7 @@ export function FilmArticleReading({ filmPackage, spoilerLevel }: { filmPackage:
         // The object is built from the film package, never from user input.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      <HashTarget />
       <ArticleView
         article={filmPackage.article}
         filmSlug={filmPackage.film.slug}
@@ -51,6 +54,7 @@ export function FilmArticleReading({ filmPackage, spoilerLevel }: { filmPackage:
           .map((record) => [record.id, record]))}
         contextSourcesById={new Map((getProductionDossier(filmPackage.film.slug)?.sources ?? []).map((source) => [source.id, source]))}
         formatTimecode={measurements.formatTimecode}
+        sessionInvite={sessionInvite} bondsInvite={bondsInvite}
         moduleHeadings={Object.fromEntries(
           filmPackage.modules.map((filmModule) => [filmModule.id, filmModule.heading]),
         )}

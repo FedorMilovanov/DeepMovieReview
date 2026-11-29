@@ -2,6 +2,7 @@ import type { ProductionSource } from "@/lib/production-dossier";
 import { EvidenceBasisLine } from "@/components/evidence-basis";
 import { ReadingOutline } from "./reading-outline";
 import { DiveEntry } from "./dive-entry";
+import { SessionInvitation, type SessionInvite } from "@/components/film-session/session-invitation";
 import { ArticleTable } from "./article-table";
 import { ArticleContextSources } from "./article-context-sources";
 import { ArticleCorrectionTable } from "./article-correction-table";
@@ -50,6 +51,9 @@ type ArticleViewProps = {
    */
   evidenceById?: ReadonlyMap<string, EvidenceRecord>;
   contextSourcesById?: ReadonlyMap<string, ProductionSource>;
+  /** Present only when the film has a validated research session. */
+  sessionInvite?: SessionInvite;
+  bondsInvite?: SessionInvite;
 };
 
 /** Original drawing. Keep visible provenance and the accessible alternative distinct from film stills. */
@@ -171,6 +175,8 @@ function ArticleBlockView({
   evidenceById?: ReadonlyMap<string, EvidenceRecord>;
   contextSourcesById?: ReadonlyMap<string, ProductionSource>;
   formatTimecode: (seconds: number) => string;
+  sessionInvite?: SessionInvite;
+  bondsInvite?: SessionInvite;
 }) {
   switch (block.kind) {
     case "duel":
@@ -414,6 +420,12 @@ function ArticleReadingBlock(props: Parameters<typeof ArticleBlockView>[0]) {
         <DiveEntry observation={props.evidenceById.get("truman-ev-light")!.observation}
           report={props.evidenceById.get("truman-ev-light-explanation")!.observation} />
       ) : null}
+      {props.block.id === "truman-article-bonds-anchors" && props.bondsInvite ? (
+        <SessionInvitation invite={props.bondsInvite} />
+      ) : null}
+      {props.block.id === "truman-article-machine-5" && props.sessionInvite ? (
+        <SessionInvitation invite={props.sessionInvite} />
+      ) : null}
     </>
   );
 }
@@ -430,6 +442,8 @@ export function ArticleView({
   contextSourcesById,
   formatTimecode,
   moduleHeadings,
+  sessionInvite,
+  bondsInvite,
 }: ArticleViewProps) {
   const { visibleSections, hiddenSections, nextHiddenLevel } = projection;
   const pathname = `/films/${filmSlug}`;
@@ -463,7 +477,8 @@ export function ArticleView({
         </div>
         <p className="articleReadingNote">{complete ? "Открыт весь текст, включая финал." : spoilerLevel === "NONE" ? "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»." : "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."}</p>
         <div className="articleHeaderLinks">
-          {filmSlug === "the-truman-show" && evidenceById?.has("truman-ev-light") && evidenceById.has("truman-ev-light-explanation") ? <Link className="buttonPrimary" href={diveHref}>Начать погружение →</Link> : null}
+{sessionInvite ? <Link className="buttonPrimary" href={sessionInvite.href}>Сеанс наблюдения →</Link> : null}
+          {filmSlug === "the-truman-show" && evidenceById?.has("truman-ev-light") && evidenceById.has("truman-ev-light-explanation") ? <Link className={sessionInvite ? "microLabel" : "buttonPrimary"} href={diveHref}>Начать погружение →</Link> : null}
           <Link className="microLabel" href={`/films/${filmSlug}/making`}>Как это снимали →</Link>
           <a className="microLabel" href="#film-evidence-appendix">Сцены и источники ↓</a>
         </div>
@@ -487,7 +502,7 @@ export function ArticleView({
             {/* Projection keeps every block in its original section order; the
                 compact position key avoids serializing long editorial IDs twice. */}
             {readingBlocks(section).map((block) => (
-              <ArticleReadingBlock key={block.id} block={block} filmSlug={filmSlug} spoilerLevel={spoilerLevel}
+              <ArticleReadingBlock key={block.id} block={block} filmSlug={filmSlug} spoilerLevel={spoilerLevel} sessionInvite={sessionInvite} bondsInvite={bondsInvite}
                 describeMeasurement={describeMeasurement} evidenceById={evidenceById}
                 contextSourcesById={contextSourcesById} formatTimecode={formatTimecode} />
             ))}
