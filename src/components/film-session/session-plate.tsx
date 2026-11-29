@@ -68,13 +68,16 @@ export function SessionPlate({
               <>
                 {plate.markers.map((marker, index) =>
                   marker.x === undefined || marker.y === undefined ? null : (
+                    /* The overlay is the pointer shortcut; the list below is the
+                       accessible twin, so screen readers and Tab see one control
+                       per record instead of two. */
                     <button
                       key={marker.id}
                       type="button"
                       className={styles.marker}
                       style={{ left: `${marker.x}%`, top: `${marker.y}%` }}
-                      aria-pressed={markedSet.has(marker.id)}
-                      aria-label={`${index + 1}. ${marker.label}: ${registerLabels[marker.register]}`}
+                      aria-hidden="true"
+                      tabIndex={-1}
                       data-active={active === marker.id}
                       onClick={() => {
                         onActivate(marker.id);
