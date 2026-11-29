@@ -17,8 +17,28 @@ export type Confidence = "HIGH" | "MEDIUM" | "LOW";
  * evidence record instead of taking the word for it.
  */
 export type EvidenceReviewBasis = {
-  /** The material that was actually examined. */
-  material: "frames" | "clip-frames" | "subtitle-track";
+  /**
+   * The material that was actually examined.
+   *
+   * The first three values are the film itself; the last three are records
+   * *about* the film. Both kinds can stand behind a claim, but they are not the
+   * same kind of knowing, and the registry must not flatten a press interview
+   * and a sampled frame into one word. `evidenceReliability` in
+   * `src/lib/evidence-reliability.ts` reads this field as the source axis.
+   */
+  material:
+    /** Frames sampled from the locked master itself. */
+    | "frames"
+    /** Frames of a supplied derived clip, mapped onto master time approximately. */
+    | "clip-frames"
+    /** The edition's embedded subtitle text: words, neither picture nor sound. */
+    | "subtitle-track"
+    /** A participant's own account — interview, commentary track, recorded Q&A. */
+    | "interview"
+    /** Somebody else's writing about the film: criticism, reference entry, retelling. */
+    | "secondary"
+    /** Production paperwork: script draft, call sheet, press kit, archival document. */
+    | "production-doc";
   /**
    * Seconds of the master the examination covered: the first and the last
    * observation in the ledger. Absent when the ledger records no times.

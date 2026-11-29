@@ -199,6 +199,12 @@ export const evidenceBasisMaterialLabels: Record<EvidenceReviewBasis["material"]
   frames: "отдельные кадры",
   "clip-frames": "кадры предоставленного фрагмента",
   "subtitle-track": "встроенные субтитры",
+  // The three classes of record *about* the film. No current record uses them;
+  // the map is keyed by every material, so the type needs a reader's word for
+  // each one rather than a lookup that can return undefined at render time.
+  interview: "слова участника съёмок",
+  secondary: "сторонний разбор или справка",
+  "production-doc": "производственный документ",
 };
 
 export const evidenceBasisOutcomeLabels: Record<EvidenceReviewBasis["outcome"], string> = {
