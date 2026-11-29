@@ -1,5 +1,5 @@
 /* Observatory / editorial entrance. Real video and responsive art share one optical plane. */
-.observatoryHero { --obs-ink:#f4f0e9; --obs-muted:#d6d6d6; --obs-brass:#e8cba1; --obs-edge:clamp(1rem,5.6vw,6.6rem); position:relative; isolation:isolate; overflow:hidden; min-height:calc(100vh - 78px); min-height:calc(100svh - 78px); display:grid; grid-template-rows:1fr auto auto; color:var(--obs-ink); background:#141414; }
+.observatoryHero { --obs-ink:#f4f0e9; --obs-muted:#d6d6d6; --obs-brass:#e8cba1; --obs-edge:clamp(1rem,5.6vw,6.6rem); position:relative; isolation:isolate; overflow:hidden; min-height:calc(100vh - 78px); min-height:calc(100svh - 78px); display:grid; grid-template-rows:1fr auto; color:var(--obs-ink); background:#141414; }
 .siteHeader[data-observatory] { width:100%; max-width:none; padding-inline:var(--gutter); min-height:78px; background:var(--surface-canvas); border-color:var(--stroke-subtle); }
 .siteHeader[data-observatory] .brand { gap:12px; }
 .siteHeader[data-observatory] .brandMark { border:0; padding:0; display:flex; }
@@ -15,6 +15,14 @@
 .siteHeader[data-observatory] .siteNav a[aria-current="page"]::after { content:""; position:absolute; inset:auto 0 3px; height:1px; background:#e9c79d; }
 .observatoryScene,.observatoryPicture,.observatoryPicture img,.observatoryShade,.observatoryLight { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 .observatoryScene { z-index:-1; overflow:hidden; }
+/* Two kept designs crossfade: the Gemini arch (main) and the Kling depth. */
+.heroScene { position:absolute; inset:0; opacity:0; transition:opacity .8s ease; }
+.heroScene[data-active="true"] { opacity:1; }
+.heroScenePicture,.heroScenePicture img,.heroSceneVideo,.heroSceneShade { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.heroScenePicture img,.heroSceneVideo { object-fit:cover; object-position:62% 50%; }
+.heroSceneVideo { opacity:0; transition:opacity .6s ease; }
+.heroSceneVideo[data-playing] { opacity:1; }
+.heroSceneShade { background:linear-gradient(90deg,rgba(3,8,14,.9),rgba(4,12,20,.62) 30%,rgba(5,16,26,.22) 52%,transparent 72%),linear-gradient(180deg,rgba(3,8,14,.32),transparent 30%,transparent 60%,rgba(3,8,14,.86)); }
 .observatoryPicture img { object-fit:cover; object-position:50% 56%; }
 .observatoryShade { background:linear-gradient(90deg,rgba(3,12,20,.89) 0%,rgba(4,16,24,.76) 20%,rgba(5,19,29,.38) 42%,transparent 68%),linear-gradient(180deg,rgba(3,10,17,.24),transparent 28%,transparent 66%,rgba(3,10,16,.91)); }
 .observatoryHero[data-art="fallback"] .observatoryShade { background:linear-gradient(90deg,#061522e8,#071722b0 48%,#07172235 72%),linear-gradient(0deg,#041019f0,transparent 35%); }
@@ -72,6 +80,12 @@
 .observatoryStages strong { color:#efefef; font-weight:500; font-size:.85rem; }
 .observatoryPause { display:inline-flex; justify-content:center; align-items:center; gap:.4rem; color:#e5e5e5; background:var(--surface-canvas); border:1px solid #a6a6a666; border-radius:999px; min-height:44px; min-width:44px; padding:.35rem .65rem; font-size:.72rem; cursor:pointer; }
 .observatoryPause svg { width:16px; height:16px; }
+.observatoryControls { display:flex; align-items:center; justify-content:flex-end; gap:.7rem; flex-wrap:wrap; }
+.heroSceneSwitch { display:inline-flex; gap:2px; padding:3px; border:1px solid rgba(232,203,161,.3); border-radius:999px; background:rgba(6,14,22,.55); }
+.heroSceneSwitch button { display:inline-flex; align-items:center; gap:.45em; min-height:38px; padding:.4em .9em; border:0; border-radius:999px; background:transparent; color:#c9cdd2; font:500 .66rem var(--font-meta); letter-spacing:.13em; text-transform:uppercase; cursor:pointer; transition:background .3s ease,color .3s ease; }
+.heroSceneSwitch button svg { width:15px; height:15px; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.heroSceneSwitch button[aria-pressed="true"] { background:rgba(232,203,161,.16); color:#e8cba1; }
+.heroSceneSwitch button:is(:hover,:focus-visible) { color:#e8cba1; }
 .observatoryHero :is(a,button):focus-visible { outline:2px solid #e4cba3; outline-offset:4px; }
 @keyframes observatoryLightPulse { from { opacity:.3; transform:rotate(-1.5deg) scale(1); } to { opacity:.8; transform:rotate(2.5deg) scale(1.08); } }
 @keyframes observatorySuspensionDrift { from { transform:translate3d(-1%,2.5%,0); } to { transform:translate3d(1.2%,-3%,0); } }
@@ -172,8 +186,8 @@
   .observatoryMain { padding-block:1.1rem 5.5rem; }
 }
 @media (forced-colors:active) {
-  .observatoryHero .observatoryCta,.observatoryHero .observatoryCta:hover,.observatoryRead,.observatoryRead:hover,.observatoryPause { color:CanvasText; background:Canvas; border-color:CanvasText; box-shadow:none; }
-  .observatoryCtaIcon,.observatoryCtaArrow,.observatoryStages svg { color:CanvasText; stroke:CanvasText; }
+  .observatoryHero .observatoryCta,.observatoryHero .observatoryCta:hover,.observatoryRead,.observatoryRead:hover,.observatoryPause,.heroSceneSwitch button { color:CanvasText; background:Canvas; border-color:CanvasText; box-shadow:none; }
+  .observatoryCtaIcon,.observatoryCtaArrow,.observatoryStages svg,.heroSceneSwitch button svg { color:CanvasText; stroke:CanvasText; }
 }
 
 /* The home wordmark keeps both lines at every width; only the type shrinks. */
@@ -187,6 +201,7 @@
  .observatoryHero[data-motion="on"] :is(.observatoryLight,.observatorySuspension,.observatoryCaustics,.observatoryCaustics2) { animation:none; }
  .observatoryHero :is(.observatoryCta,.observatoryCtaArrow), .observatoryHero .observatoryCta::before { transition:none; }
  .observatoryHero .observatoryCta:hover .observatoryCtaArrow { transform:none; }
+ .heroScene,.heroSceneVideo,.heroSceneSwitch button { transition:none; }
 }
 
 /* Editorial space must never push the entrance off a short screen. */

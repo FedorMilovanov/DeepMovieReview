@@ -1,6 +1,9 @@
 /* First-screen cover reel: the owner's animated film covers, 2.39:1 scope.
-   Posters are the static face; loops fade in only while motion is allowed. */
-.coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; padding-block:0 clamp(1.6rem,4vh,3rem); display:grid; gap:.85rem; }
+   Posters are the static face; loops fade in only while motion is allowed.
+   The reel sits on its own dark plane BELOW the start cover, so the cover art
+   stays a clean standalone screen and the cards never overlap it. */
+.coverReelSection { --obs-edge:clamp(1rem,5.6vw,6.6rem); background:#0a0a0a; border-top:1px solid rgba(232,203,161,.14); padding-block:clamp(2rem,5vh,3.6rem) clamp(2.4rem,6vh,4.2rem); }
+.coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; gap:.85rem; }
 .coverReelHead { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
 .coverReelKicker { margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
 .coverReelKicker > span { width:2.1rem; height:1px; flex:none; background:#e3c18f; }
