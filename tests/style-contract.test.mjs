@@ -920,8 +920,13 @@ test("native readiness accommodates slow observation but preserves strict bounde
   clock = 0; reads = 0;
   await assert.rejects(waitForStableNativeTarget(async () => {
     reads++;
-    return { ready: false, conditions: { documentComplete: true, fontsLoaded: false, hitContained: true,
-      untrustedPageText: "must not enter diagnostic receipt" } };
+    return { ready: false, innerWidth: 402, innerHeight: 714, scrollY: 9391, scrollLeft: 0,
+      rect: { x: 31, y: -500, width: 166, height: 44, top: -500, bottom: -456,
+        left: NaN, right: Infinity, untrustedPageText: "must not enter diagnostic receipt" },
+      wrap: { top: -700, bottom: 1200 }, menuRect: { top: "9.5", bottom: null },
+      arbitraryContent: "must not enter diagnostic receipt",
+      conditions: { documentComplete: true, fontsLoaded: false, hitContained: true,
+        untrustedPageText: "must not enter diagnostic receipt" } };
   }, { now: () => clock, pause: async () => { clock += 100; }, timeout: 500 }), error => {
     assert.match(error.message, /did not settle or remained occluded/);
     assert.equal(error.nativeTargetDiagnostics.timeoutMs, 500);
@@ -931,7 +936,12 @@ test("native readiness accommodates slow observation but preserves strict bounde
     assert.deepEqual(error.nativeTargetDiagnostics.recent[0].conditions,
       { documentComplete: true, fontsLoaded: false, hitContained: true });
     assert.ok(error.nativeTargetDiagnostics.recent.every(sample => !sample.ready && sample.stableMatches === 0));
+    assert.deepEqual(error.nativeTargetDiagnostics.recent[0].geometry,
+      { innerWidth: 402, innerHeight: 714, scrollLeft: 0, scrollY: 9391,
+        rect: { x: 31, y: -500, top: -500, bottom: -456, width: 166, height: 44 },
+        wrap: { top: -700, bottom: 1200 } });
     assert.ok(!JSON.stringify(error.nativeTargetDiagnostics).includes("untrustedPageText"));
+    assert.ok(!JSON.stringify(error.nativeTargetDiagnostics).includes("arbitraryContent"));
     return true;
   });
   assert.equal(reads, 5);
