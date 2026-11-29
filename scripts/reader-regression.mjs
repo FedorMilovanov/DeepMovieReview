@@ -9,7 +9,7 @@ import { chromium, firefox, webkit } from "playwright-core";
 import { parseArticleSectionIds } from "./lib/ios-spoiler-observation.mjs";
 import { waitForImagePaint, waitForImageResource } from "./lib/reader-image.mjs";
 import { workflowError } from "./lib/audit-report.mjs";
-import { openReaderAppendix } from "./lib/reader-disclosures.mjs";
+import { openReaderAppendix, openReaderCraftWindows } from "./lib/reader-disclosures.mjs";
 import { verifyJournalSelection } from "./lib/journal-audit.mjs";
 import { verifyProjectedReadingTime } from "./lib/reader-reading-time.mjs";
 
@@ -452,6 +452,7 @@ for (const engine of requested) {
     });
     await check(`${engine} character evidence and mobile art`, page, async () => {
       await page.goto(`${base}/films/the-truman-show?spoilers=MAJOR`, { waitUntil: "domcontentloaded" });
+      await openReaderAppendix(page);
       const cards = page.locator("#truman-mod-characters");
       assert.equal(await cards.locator(".characterCard").count(), 6);
       assert.equal(await cards.locator(".characterVisual").count(), 4);
@@ -467,6 +468,7 @@ for (const engine of requested) {
     await check(`${engine} article source and keyboard table`, page, async () => {
       await page.goto(`${base}/films/the-truman-show/article?spoilers=FULL`, { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
+      await openReaderCraftWindows(page);
       const viewport = page.locator(".articleTableViewport").first();
       assert.equal(await viewport.count(), 1, "the labelled table viewport is present");
       // Wrapping may make this real table fit at 390px on one engine or font.
@@ -537,6 +539,7 @@ for (const engine of requested) {
     const desktop = await desktopContext.newPage();
     await check(`${engine} character art leaves room for analysis on desktop`, desktop, async () => {
       await desktop.goto(`${base}/films/the-truman-show?spoilers=MAJOR`, { waitUntil: "domcontentloaded" });
+      await openReaderAppendix(desktop);
       const image = desktop.locator("#truman-mod-characters .characterVisual img").first();
       await waitForCharacterArt(image);
       const dimensions = await image.evaluate((element) => ({ width: element.clientWidth, height: element.clientHeight }));

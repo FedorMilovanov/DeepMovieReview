@@ -1160,3 +1160,22 @@ test("failed native scene-link context is bounded, read-only and survives serial
   assert.ok(audit.indexOf("report.failedSceneSupport = await") > audit.indexOf("report.failures.push(message)"));
   assert.ok(audit.includes('[/день\\s*10\\s*909/i, /link|ссылк/i]'), "native spoken-link assertion remains mandatory");
 });
+
+test("craft table reader gate opens by keyboard and rejects a non-opening disclosure", async () => {
+  const { openReaderCraftWindows } = await import("../scripts/lib/reader-disclosures.mjs");
+  let opened = false; const calls = [];
+  const disclosure = { count: async () => 1, evaluate: async () => opened,
+    locator: selector => { assert.equal(selector, ":scope > summary"); return { focus: async () => calls.push("focus") }; } };
+  const page = { locator: selector => { assert.equal(selector, "#truman-article-craft-windows"); return disclosure; },
+    keyboard: { press: async key => { assert.equal(key, "Enter"); calls.push(key); opened = true; } } };
+  await openReaderCraftWindows(page); assert.deepEqual(calls, ["focus", "Enter"]);
+  await openReaderCraftWindows(page); assert.equal(calls.length, 2);
+  opened = false; page.keyboard.press = async () => {};
+  await assert.rejects(openReaderCraftWindows(page), /craft disclosure must open by keyboard/);
+  disclosure.count = async () => 0;
+  await assert.rejects(openReaderCraftWindows(page), /one native craft disclosure/);
+  const reader = readFileSync("scripts/reader-regression.mjs", "utf8");
+  assert.ok(reader.includes("await openReaderCraftWindows(page)"));
+  assert.ok(reader.includes('el.scrollLeft > before'), "table must still scroll after real ArrowRight");
+  assert.ok(reader.includes('assert.ok(paint.varied'), "artwork must still paint non-placeholder pixels");
+});

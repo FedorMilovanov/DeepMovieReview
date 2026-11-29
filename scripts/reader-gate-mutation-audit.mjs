@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
-import { openReaderAppendix } from "./lib/reader-disclosures.mjs";
+import { openReaderAppendix, openReaderCraftWindows } from "./lib/reader-disclosures.mjs";
 import { verifyJournalSelection } from "./lib/journal-audit.mjs";
 
 const base = (process.argv[2] ?? "http://127.0.0.1:3219").replace(/\/$/, "");
@@ -16,7 +16,7 @@ const report = { revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding
 const save = () => writeFileSync(`${directory}/report.json`, JSON.stringify(report, null, 2));
 const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, args: ["--no-sandbox"] });
 try {
-  for (const mutant of ["baseline", "missing-native-disclosure", "hidden-journal-intro", "leaked-major-chapter"]) {
+  for (const mutant of ["baseline", "missing-native-disclosure", "hidden-journal-intro", "leaked-major-chapter", "missing-craft-disclosure"]) {
     const context = await browser.newContext({ viewport: { width: 390, height: 850 }, javaScriptEnabled: false });
     let mutations = 0;
     try {
@@ -28,6 +28,8 @@ try {
         let body = original;
         if (mutant === "missing-native-disclosure") body = body.replace(
           '<details class="sectionShell filmReadingAppendix"', '<div class="sectionShell filmReadingAppendix"');
+        if (mutant === "missing-craft-disclosure") body = body.replace(
+          '<details id="truman-article-craft-windows"', '<div id="truman-article-craft-windows"');
         if (mutant === "hidden-journal-intro" && new URL(route.request().url()).pathname === "/") body = body.replace(
           "</head>", '<style>.observatoryIntro{display:none!important}</style></head>');
         if (mutant === "leaked-major-chapter" && new URL(route.request().url()).pathname === "/films/the-truman-show") body = body.replace(
@@ -43,13 +45,19 @@ try {
           await openReaderAppendix(page);
           assert.ok(await page.locator("#truman-comparison").isVisible());
         }
-        if (mutant !== "missing-native-disclosure") await verifyJournalSelection(page, base);
+        if (["baseline", "missing-craft-disclosure"].includes(mutant)) {
+          await page.goto(`${base}/films/the-truman-show?spoilers=full`, { waitUntil: "load" });
+          await openReaderCraftWindows(page);
+          assert.ok(await page.locator("#truman-article-craft-windows .articleTableViewport").isVisible());
+        }
+        if (!["missing-native-disclosure", "missing-craft-disclosure"].includes(mutant)) await verifyJournalSelection(page, base);
       } catch (error) { failure = error; }
       if (mutant === "baseline") assert.ifError(failure);
       else {
         assert.ok(mutations > 0, `${mutant}: mutation must actually be applied`);
         assert.ok(failure, `${mutant}: broken product response incorrectly passed the gate`);
         const expected = { "missing-native-disclosure": /appendix must open by keyboard/,
+          "missing-craft-disclosure": /craft disclosure must open by keyboard/,
           "hidden-journal-intro": /journal introduction remains visible/,
           "leaked-major-chapter": /only safe opening chapter is admitted/ }[mutant];
         assert.match(failure.message, expected, `${mutant}: reject for the intended reason, not a transport error`);
