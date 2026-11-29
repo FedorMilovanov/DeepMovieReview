@@ -1284,6 +1284,13 @@ p.thresholdQuestion {
   justify-items: start;
 }
 
+.crumb a,
+.nextSession a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .invitationLink {
   display: inline-flex;
   align-items: center;
