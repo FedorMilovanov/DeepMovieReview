@@ -116,6 +116,57 @@ ffmpeg -framerate 60 -i /tmp/caust/ultra/f%04d.png -i images/og/overlay.png \
 
 > Locked-off tripod shot. A single shaft of sunlight pierces deep, still water and lands on the wall behind it, where a living net of golden caustics crawls across the surface. The shaft slowly brightens and dims, as if the surface far above is breathing. The caustic filaments ripple along their own length — sliding, thickening, thinning — but their overall pattern holds: it never swims across the wall, never breaks apart, never melts. Fine dust and micro-bubbles drift upward through the beam. The water at the bottom shimmers with small soft highlights. Nothing else moves: the camera is fixed, the composition is untouched, the darkness on the left stays black. Colour: near-black shadows warmed to amber, no blue, no teal, no cyan. Subtle film grain. Seamless eight-second loop — the last frame is identical to the first. No text, no logos, no people, no fish, no new objects.
 
+### Вода: боевой промт (2 363 знака, влезает в лимит 2 400)
+
+Написан поверх версии владельца: та же сцена и та же оптика, но добавлены запреты на то, что модели делают сами, если их не остановить, и убрано «forward push-in» — он и увёл прошлый клип на 1,3× за десять секунд.
+
+```text
+Locked-off cinematic image-to-video shot, eight seconds, 24 fps. One majestic column of warm golden and amber sunlight descends through a pitch-black oceanic abyss onto a dark reflective water surface. Inside the beam, a luminous web of caustic filaments — thin, neural, molten gold — ripples, weaves and slowly pulses with plausible optical physics. Fine dust motes and tiny water particles drift upward through the light, glittering as they cross it. The water below breathes in soft rhythmic glints; ripples travel outward gently and never break into spray.
+
+Motion discipline: everything moves slowly and continuously, like water in slow motion. The caustic web slides and re-thickens along its own threads; it never changes its overall pattern, never unravels, never crawls sideways across the wall, never melts. The light brightens and dims by a few percent, as if the surface far above were breathing. Dust drifts; it never streams.
+
+Composition locked. The camera is on a tripod and does not move: no push-in, no zoom, no pan, no tilt, no roll, no parallax, no handheld drift, no rack focus, no cuts. The deep black void on the left stays black and unchanged — text will sit there, so no light may spill into it and nothing may enter it.
+
+What must not happen: no falling rocks, stones, rubble, debris, dust chunks, sand or shards; nothing detaches, collapses, crumbles or drifts down from above. No splash, spray, foam, wave crest, flooding or rushing current. No new elements: no fish, creatures, people, boats, columns, doors or objects. No text, logos, watermarks or interface. Beam, waterline and silhouette stay fixed: no warping, no bending, no rubber geometry, no liquid-wallpaper morphing, no pattern swimming. No colour shift: shadows stay neutral-warm, never teal or cyan; no oversaturation, no lens flare, no bloom halos.
+
+Look: pristine 35 mm grain, natural volumetric lighting, subtle chromatic dispersion on the caustic threads, high dynamic range, deep velvety blacks, warm amber highlights. Perfect temporal consistency: identical framing and grain in every frame, no flicker, no strobing, no banding.
+
+Mood: majestic, timeless, contemplative, sacred — quiet power rather than spectacle. The last frame should feel like the first: same composition, same exposure, same grain, so the shot can be played forward and back as a seamless loop.
+```
+
+**Негативный промт** (отдельным полем, если интерфейс его даёт):
+
+```text
+camera shake, handheld, pan, tilt, zoom, dolly, push-in, parallax, cuts, jump cut, morphing, melting, warping, rubber, liquid wallpaper, pattern swimming, falling rocks, falling stones, rubble, debris, dust chunks, sand, collapse, crumbling, splash, spray, foam, waves, flooding, rushing water, bubbles streaming, fish, shark, people, boats, text, subtitle, watermark, logo, flicker, strobing, banding, colour shift, blue, cyan, teal, oversaturation, lens flare, bloom halo
+```
+
+**Если всё-таки нужен наезд** — замените абзац «Composition locked» на:
+
+```text
+Composition nearly locked. The camera makes one ultra-slow push-in of no more than two percent of the frame across the whole shot: no other camera movement, no pan, no tilt, no roll, no parallax, no handheld drift. The deep black void on the left stays black; nothing drifts into it.
+```
+
+Тогда петля собирается палиндромом, и наезд читается как вдох: 4 секунды вперёд, 4 назад.
+
+**Почему в промте именно эти запреты.** Каждая строка — оплаченный сбой, а не вежливость:
+
+| строка | что без неё бывает |
+|---|---|
+| no falling rocks, stones, rubble, debris | в «бездне» модель обязательно что-то роняет: камни, пыль, обломки |
+| no pattern swimming, no liquid wallpaper | сеть каустик «плывёт» целиком — кадр превращается в резину |
+| no push-in, no zoom, no parallax | пресет Hypnotic увёл камеру на 1,3×, и клип перестал зацикливаться |
+| void on the left stays black | там стоит текст; если свет утечёт, контраст поедет |
+| identical grain, no flicker, no banding | на тёмном градиенте это первое, что видно на телефоне |
+| last frame should feel like the first | без этого петли нет вообще, только склейка |
+
+**После генерации** — одна команда, она же и приговор:
+
+```bash
+python3 scripts/brand/loop-from-video.py --in=clip.mp4 --name=cover-water-ai --seconds=4 --grade=warm
+```
+
+Печатает вес против бюджета (1,5 МБ / 0,5 МБ / 250 КБ), шаг, шов, сколько кадра живёт и что происходит в зоне под текстом. Если шов выше трёх шагов — скажет сам.
+
 ### Негативный промт
 
 > camera movement, zoom, pan, dolly, parallax, handheld, push-in, morphing, melting, rubber, liquid net, pattern swimming, water flooding the frame, wave crash, waterfall, blue, cyan, teal, colour shift, flicker, strobing, cuts, scene change, text, watermark, logo, people, fish, shark, bubbles in streams, first frame not matching last
