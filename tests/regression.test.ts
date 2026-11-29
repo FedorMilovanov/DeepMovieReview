@@ -7612,6 +7612,8 @@ test("scene study resolves every beat from canonical evidence at its ceiling", (
     assert.ok(evidence, `beat ${beat.id} must cite canonical evidence`);
     assert.equal(beat.timestampSeconds, evidence!.timestampSeconds);
     assert.equal(beat.timecode, formatTimecode(evidence!.timestampSeconds));
+    assert.equal(beat.timecodeApproximate, evidence!.basis?.windowApproximate === true,
+      `beat ${beat.id} must state the record's own binding precision, not assume a measured PTS`);
     assert.equal(beat.observation, evidence!.observation);
     for (const position of study.positions) {
       assert.ok(beat.readings[position.id]?.text.trim(), `beat ${beat.id} needs a ${position.id} reading`);
@@ -7769,4 +7771,31 @@ test("scene study declares the analyst frame distinct from the in-scene position
     assert.ok(anchor, "anchor declared");
   }
   assert.ok(blockIds.has("truman-article-duel-kitchen") && blockIds.has("truman-article-camera-film"), "kitchen entry and counter-return blocks are in BONDS");
+});
+
+test("scene study marks a manifest-offset timecode approximate and leaves a measured one exact", () => {
+  const projection = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "MAJOR", studyContext());
+  assert.equal(projection.state, "ready");
+  if (projection.state !== "ready") return;
+  const evidenceById = new Map((theTrumanShowCanonicalPackage.evidence ?? []).map(r => [r.id, r]));
+  const approximate = projection.study.beats.filter(beat => beat.timecodeApproximate);
+  const exact = projection.study.beats.filter(beat => !beat.timecodeApproximate);
+  // Both sides must be exercised, otherwise the flag could be a constant.
+  assert.ok(approximate.length > 0, "the kitchen study cites clip-manifest offsets");
+  assert.ok(exact.length > 0, "the kitchen study also cites an exact subtitle window");
+  for (const beat of approximate) {
+    assert.equal(evidenceById.get(beat.evidenceId)?.basis?.windowApproximate, true);
+  }
+  for (const beat of exact) {
+    assert.notEqual(evidenceById.get(beat.evidenceId)?.basis?.windowApproximate, true);
+  }
+  // The readout states the limit beside the timecode, not only in the closed
+  // basis disclosure: a reader who never opens it still sees the caveat.
+  const view = readFileSync("src/components/film-study/scene-study.tsx", "utf8");
+  assert.match(view, /studyTimecode" data-approximate=\{beat\.timecodeApproximate/,
+    "the timecode carries the approximation state");
+  assert.match(view, /привязка приблизительная/,
+    "the approximation is spelled out next to the timecode");
+  assert.match(view, /beat\.timecodeApproximate \? \(/,
+    "the caveat is conditional on the record, not always printed");
 });

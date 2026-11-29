@@ -239,6 +239,21 @@
   color: var(--study-accent);
 }
 
+/* A manifest offset is not a measured frame time. The approximation is stated
+   next to the timecode itself, not only inside the closed basis disclosure. */
+.studyTimecode[data-approximate] {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.studyTimecodeNote {
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  line-height: 1.45;
+  text-transform: none;
+  color: var(--ink-3);
+}
+
 .studyBeatLabel {
   font-family: var(--font-display);
   font-size: var(--type-display-3);

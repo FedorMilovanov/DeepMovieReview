@@ -168,7 +168,13 @@ export function SceneStudy({ study }: { study: ProjectedSceneStudy }) {
         <div className="studyReadoutColumn">
           <div className="studyReadout">
             <div className="studyReadoutHead">
-              <span className="studyTimecode">{beat.timecode}</span>
+              <span className="studyTimecode" data-approximate={beat.timecodeApproximate || undefined}>
+                {beat.timecodeApproximate ? <span className="studyTimecodeApprox" aria-hidden="true">≈ </span> : null}
+                {beat.timecode}
+                {beat.timecodeApproximate ? (
+                  <span className="studyTimecodeNote">привязка приблизительная: смещение из манифеста фрагмента, мастер не пересчитан</span>
+                ) : null}
+              </span>
               <h2 className="studyBeatLabel">{beat.label}</h2>
               <span className="studyStatus" data-status={reading.status}>{EPISTEMIC_LABELS[reading.status]}</span>
             </div>

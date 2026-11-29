@@ -121,6 +121,50 @@ await tapTargets(320, 1, "major", "320");
 await tapTargets(640, 2, "major", "640@2");
 await tapTargets(320, 1, "none", "320-gate");
 
+// Browser assert: a manifest-offset timecode says so in the readout itself, with
+// the basis disclosure still closed. The kitchen study cites four clip-manifest
+// offsets and one exact subtitle window, so both states must be observable.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/films/the-truman-show/study/kitchen?spoilers=major", { waitUntil: "networkidle" });
+    await page.waitForSelector(".studyBench", { timeout: 10000 });
+    const count = await page.locator(".studyBeat").count();
+    let approximate = 0, exact = 0, missingCaveat = 0, basisOpened = 0;
+    for (let i = 0; i < count; i++) {
+      await page.locator(".studyBeat").nth(i).click();
+      await page.waitForTimeout(150);
+      const state = await page.evaluate(() => {
+        const el = document.querySelector(".studyTimecode");
+        const basis = document.querySelector(".studyBasis");
+        return {
+          approximate: el?.hasAttribute("data-approximate") ?? false,
+          text: (el?.textContent || "").replace(/\s+/g, " ").trim(),
+          basisOpen: basis?.hasAttribute("open") ?? false,
+        };
+      });
+      if (state.basisOpen) basisOpened++;
+      if (state.approximate) {
+        approximate++;
+        if (!/привязка приблизительная/.test(state.text)) missingCaveat++;
+      } else {
+        exact++;
+        if (/привязка приблизительная/.test(state.text)) missingCaveat++;
+      }
+    }
+    // Both states must occur (otherwise the marker could be a constant), every
+    // approximate timecode must spell the limit out, and no basis may be opened
+    // to do it — the caveat lives in the readout, not behind the disclosure.
+    const ok = approximate > 0 && exact > 0 && missingCaveat === 0 && basisOpened === 0;
+    record("approximate timecode states its limit while basis stays closed", ok,
+      `approximate=${approximate} exact=${exact} mismatched=${missingCaveat} basisOpened=${basisOpened}`);
+  } catch (e) {
+    record("approximate timecode states its limit while basis stays closed", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
 await browser.close();
 const failed = results.filter(r => !r.ok);
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ base: BASE, generatedAt: new Date().toISOString(), results }, null, 2));

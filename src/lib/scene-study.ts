@@ -119,6 +119,12 @@ export type ProjectedStudyBeat = {
   evidenceLabel: string;
   timestampSeconds: number;
   timecode: string;
+  /**
+   * The cited second comes from the clip manifest, not an independently
+   * recounted master PTS. Derived from the record's own review basis so the
+   * readout can never present a manifest offset as a measured frame time.
+   */
+  timecodeApproximate: boolean;
   observation: string;
   basis?: EvidenceReviewBasis;
   articleBlockId?: string;
@@ -239,6 +245,7 @@ export function projectSceneStudy(
       evidenceLabel: evidence.label,
       timestampSeconds: evidence.timestampSeconds,
       timecode: context.formatTimecode(evidence.timestampSeconds),
+      timecodeApproximate: evidence.basis?.windowApproximate === true,
       observation: evidence.observation,
       basis: evidence.basis,
       articleBlockId: beat.articleBlockId,
