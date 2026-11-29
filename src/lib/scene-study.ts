@@ -125,6 +125,13 @@ export type ProjectedStudyBeat = {
    * readout can never present a manifest offset as a measured frame time.
    */
   timecodeApproximate: boolean;
+  /**
+   * Whether the cited record carries a review at all. `unrecorded` = no basis
+   * in the journal; `pending` = the check belongs to a compound record and this
+   * exact second was never looked at. Both are addresses, not verdicts: the
+   * readout states them neutrally beside the claim, never as a grade.
+   */
+  verificationState: "recorded" | "pending" | "unrecorded";
   observation: string;
   basis?: EvidenceReviewBasis;
   articleBlockId?: string;
@@ -246,6 +253,11 @@ export function projectSceneStudy(
       timestampSeconds: evidence.timestampSeconds,
       timecode: context.formatTimecode(evidence.timestampSeconds),
       timecodeApproximate: evidence.basis?.windowApproximate === true,
+      verificationState: !evidence.basis
+        ? "unrecorded"
+        : evidence.basis.outcome === "pending"
+          ? "pending"
+          : "recorded",
       observation: evidence.observation,
       basis: evidence.basis,
       articleBlockId: beat.articleBlockId,

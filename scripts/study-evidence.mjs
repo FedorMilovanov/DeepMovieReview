@@ -159,6 +159,13 @@ await tapTargets(320, 1, "none", "320-gate");
     const ok = approximate > 0 && exact > 0 && missingCaveat === 0 && basisOpened === 0;
     record("approximate timecode states its limit while basis stays closed", ok,
       `approximate=${approximate} exact=${exact} mismatched=${missingCaveat} basisOpened=${basisOpened}`);
+
+    // Every published kitchen record carries a review, so the neutral address
+    // must stay absent: an instrument that cries wolf on verified support is
+    // worse than one that says nothing. (The unrecorded/pending branches are
+    // exercised in the domain suite, where a record can be constructed.)
+    const alarms = await page.locator(".studyVerification").count();
+    record("verified support raises no unrecorded-check address", alarms === 0, `addresses=${alarms}`);
   } catch (e) {
     record("approximate timecode states its limit while basis stays closed", false, String(e).split("\n")[0]);
   }

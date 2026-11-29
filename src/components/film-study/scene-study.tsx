@@ -178,6 +178,17 @@ export function SceneStudy({ study }: { study: ProjectedSceneStudy }) {
               <h2 className="studyBeatLabel">{beat.label}</h2>
               <span className="studyStatus" data-status={reading.status}>{EPISTEMIC_LABELS[reading.status]}</span>
             </div>
+            {/* MAX1 ruling on the evidence ledger: an unverified support is an
+                address, not a punishment. The line stands beside the claim in
+                neutral ink — no alarm colour, no icon — and never waits inside
+                the closed basis disclosure for a reader who may not open it. */}
+            {beat.verificationState !== "recorded" ? (
+              <p className="studyVerification" data-state={beat.verificationState}>
+                {beat.verificationState === "pending"
+                  ? "На этом таймкоде проверка не записана: основу несёт составная запись."
+                  : "Проверка не записана в журнале."}
+              </p>
+            ) : null}
             <div className="studyReading" aria-live="polite" aria-atomic="true">
               <p className="studyReadingPosition">{position.label} · {position.role}</p>
               <p className="studyReadingText">{reading.text}</p>

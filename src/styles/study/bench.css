@@ -239,6 +239,18 @@
   color: var(--study-accent);
 }
 
+/* An unrecorded check is an address, not an alarm: neutral ink, no warning
+   colour and no icon, so the reader is told where the support stands without
+   being pushed to scan by colour instead of meaning. */
+.studyVerification {
+  margin-top: var(--space-2);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
 /* A manifest offset is not a measured frame time. The approximation is stated
    next to the timecode itself, not only inside the closed basis disclosure. */
 .studyTimecode[data-approximate] {

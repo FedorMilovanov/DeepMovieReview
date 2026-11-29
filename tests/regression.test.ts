@@ -7799,3 +7799,53 @@ test("scene study marks a manifest-offset timecode approximate and leaves a meas
   assert.match(view, /beat\.timecodeApproximate \? \(/,
     "the caveat is conditional on the record, not always printed");
 });
+
+test("scene study addresses an unrecorded or pending check beside the claim, not as a grade", () => {
+  const base = theTrumanShowCanonicalPackage;
+  const citedIds = new Set(trumanKitchenStudy.beats.map(beat => beat.evidenceId));
+  const withEvidence = (transform: (record: EvidenceRecord) => EvidenceRecord) => ({
+    ...base,
+    evidence: (base.evidence ?? []).map(record => citedIds.has(record.id) ? transform(record) : record),
+  });
+
+  // No basis at all: the journal never recorded the check.
+  const unrecorded = projectSceneStudy(
+    withEvidence(record => ({ ...record, basis: undefined })),
+    trumanKitchenStudy, "MAJOR", studyContext(),
+  );
+  assert.equal(unrecorded.state, "ready", "an unrecorded check is an address, not a missing study");
+  if (unrecorded.state === "ready") {
+    assert.ok(unrecorded.study.beats.every(beat => beat.verificationState === "unrecorded"));
+  }
+
+  // A pending outcome: the compound record owns the basis, this second was never looked at.
+  const pending = projectSceneStudy(
+    withEvidence(record => record.basis ? { ...record, basis: { ...record.basis, outcome: "pending" as const } } : record),
+    trumanKitchenStudy, "MAJOR", studyContext(),
+  );
+  assert.equal(pending.state, "ready");
+  if (pending.state === "ready") {
+    assert.ok(pending.study.beats.every(beat => beat.verificationState === "pending"));
+  }
+
+  // The published kitchen records are all reviewed, so no beat may cry wolf.
+  const recorded = projectSceneStudy(base, trumanKitchenStudy, "MAJOR", studyContext());
+  assert.equal(recorded.state, "ready");
+  if (recorded.state === "ready") {
+    assert.ok(recorded.study.beats.every(beat => beat.verificationState === "recorded"),
+      "a reviewed support must not be labelled unrecorded");
+  }
+
+  // The address stands in the readout, before the reading, outside the closed
+  // basis disclosure — and it is conditional, never a permanent banner.
+  const view = readFileSync("src/components/film-study/scene-study.tsx", "utf8");
+  const addressAt = view.indexOf('className="studyVerification"');
+  const readingAt = view.indexOf('className="studyReading"');
+  const basisAt = view.indexOf('className="studyBasis"');
+  assert.ok(addressAt > 0 && addressAt < readingAt && addressAt < basisAt,
+    "the verification address precedes the reading and sits outside the basis disclosure");
+  assert.match(view, /beat\.verificationState !== "recorded" \? \(/,
+    "the address is conditional on the record's own state");
+  assert.match(view, /Проверка не записана в журнале/);
+  assert.match(view, /На этом таймкоде проверка не записана/);
+});
