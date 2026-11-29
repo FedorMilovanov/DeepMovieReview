@@ -213,3 +213,19 @@ export const evidenceBasisOutcomeLabels: Record<EvidenceReviewBasis["outcome"], 
   refused: "запись не подтвердилась",
   pending: "на этом таймкоде проверка не записана",
 };
+
+/**
+ * Why a record yields no reading at all — the two states that are unknown
+ * rather than weak.
+ *
+ * One vocabulary, every surface. The evidence card, the study readout and the
+ * line beside a claim are three places where the same absence is reported,
+ * and three authors wording it independently is how a reader ends up being
+ * told that «основа не записана» and «проверка не записана» are different
+ * facts. `pending` deliberately reuses the outcome label above instead of
+ * paraphrasing it.
+ */
+export const evidenceUnreadableLabels: Record<"unrecorded" | "pending", string> = {
+  unrecorded: "основа проверки не записана в журнале",
+  pending: evidenceBasisOutcomeLabels.pending,
+};

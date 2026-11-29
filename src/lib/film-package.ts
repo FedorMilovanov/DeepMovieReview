@@ -44,7 +44,18 @@ export type EvidenceReviewBasis = {
    * observation in the ledger. Absent when the ledger records no times.
    */
   window?: { from: number; to: number };
-  /** A derived clip's manifest supplies an approximate master-time mapping. */
+  /**
+   * The examined second is approximate, and not only for derived clips: a
+   * clip manifest's master-time mapping is one source of it, a nominal grid
+   * second of the master whose exact PTS was never established is another,
+   * and records of both kinds carry this flag today.
+   *
+   * It costs something. `evidenceReliability` caps such a record at `LOW`,
+   * because a second that may not be the cited second cannot support
+   * `MEDIUM`, and the reader is told so at the claim. State the reason in
+   * `note`: `auditEvidenceBasis` reports an approximate anchor with no
+   * recorded reason.
+   */
   windowApproximate?: boolean;
   /** Individual nominal frame times in the ledger, not a continuous viewing. */
   observationTimes?: number[];

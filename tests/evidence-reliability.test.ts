@@ -356,9 +356,16 @@ test("the reader sees what the records give, beside what the claim states", () =
 
   // Unknown is printed as unknown. Neither «низкая» nor a silent omission:
   // the first is a lie about the check, the second hides that there is none.
-  assert.match(note("HIGH", ["pending"]), /проверка не записана/);
-  assert.match(note("HIGH", ["unexamined"]), /проверка не записана/);
-  assert.match(note("HIGH", ["seen-unsigned", "pending"]), /проверка не записана/);
+  // The words are the shared ones, and the fraction is the point: a claim
+  // with five examined legs and one unread leg has not gone unchecked.
+  assert.match(note("HIGH", ["pending"]), /на этом таймкоде проверка не записана/);
+  assert.match(note("HIGH", ["unexamined"]), /основа проверки не записана в журнале/);
+  assert.match(
+    note("HIGH", ["seen-unsigned", "seen-unsigned", "pending"]),
+    /на этом таймкоде проверка не записана: 1 из 3 записей/,
+  );
+  assert.match(note("HIGH", ["seen-unsigned", "pending", "unexamined"]), /проверка не записана: 2 из 3 записей/);
+  assert.doesNotMatch(note("HIGH", ["pending"]), /из 1/, "a wholly unread claim states no fraction");
   assert.doesNotMatch(note("HIGH", ["pending"]), /низкая/);
 
   // The approximate anchor is named at the thesis, not left in a disclosure.

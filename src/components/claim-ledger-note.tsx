@@ -1,6 +1,7 @@
-import { claimReliability } from "@/lib/evidence-reliability";
+import { claimReliability, deriveConfidence } from "@/lib/evidence-reliability";
 import type { ClaimSupport, Confidence, EvidenceReviewBasis } from "@/lib/film-package";
-import { confidenceLabels } from "@/lib/presentation-labels";
+import { confidenceLabels, evidenceUnreadableLabels } from "@/lib/presentation-labels";
+import { pluralRu } from "@/lib/plural-ru";
 
 /**
  * What the ledger gives for a claim, printed where the claim is read.
@@ -15,8 +16,15 @@ import { confidenceLabels } from "@/lib/presentation-labels";
  *
  * Three things it can say, all in the same neutral type, with no colour and no
  * alarm icon: the records read lower than the claim states, the records agree,
- * or the ledger recorded no check behind this claim at all. The last one is an
- * address, not a punishment — it says where to look, not that somebody lied.
+ * or part of what the claim leans on has no recorded check. The last one is an
+ * address, not a punishment — it says where to look, not that somebody lied,
+ * and it says *how much* of the support is unread. A claim with five examined
+ * records and one unexamined leg reads «не записана» as a whole, because the
+ * floor of a set is its weakest member; printing that without the fraction
+ * would tell the reader nobody looked at anything, which is its own untruth.
+ *
+ * The words come from `evidenceUnreadableLabels`, shared with the evidence
+ * card, so the same absence is not described in two vocabularies.
  *
  * Spoiler policy is deliberately not consulted. The grade describes the check,
  * not the plot: «проверки дают: низкая» reveals nothing a hidden record could
@@ -43,11 +51,32 @@ export function ClaimLedgerNote({
     <span className="claimLedger" data-derived={derived ?? "unrecorded"}>
       {" · "}
       {derived === null
-        ? "проверка не записана"
+        ? unreadableSentence(support.evidenceIds, evidenceById)
         : derived === stated
           ? "проверки это подтверждают"
           : `проверки дают: ${confidenceLabels[derived]}`}
       {reading?.approximate ? " · момент указан приблизительно, не отдельным кадром" : ""}
     </span>
   );
+}
+
+/**
+ * Which legs of the support have no reading, and why.
+ *
+ * `pending` and «no basis at all» are both unknown, and they are not the same
+ * unknown: the first says a check happened elsewhere and not at this second,
+ * the second says the ledger holds nothing. When the unread legs disagree
+ * about which it is, the sentence says only that they are unread.
+ */
+function unreadableSentence(
+  evidenceIds: readonly string[],
+  evidenceById: ReadonlyMap<string, { basis?: EvidenceReviewBasis }>,
+): string {
+  const unread = evidenceIds.filter((id) => deriveConfidence(evidenceById.get(id)?.basis) === null);
+  const states = new Set<keyof typeof evidenceUnreadableLabels>(
+    unread.map((id) => (evidenceById.get(id)?.basis ? "pending" : "unrecorded")),
+  );
+  const reason = states.size === 1 ? evidenceUnreadableLabels[[...states][0]] : "проверка не записана";
+  if (unread.length === evidenceIds.length) return reason;
+  return `${reason}: ${unread.length} из ${evidenceIds.length} ${pluralRu(evidenceIds.length, "записи", "записей", "записей")}`;
 }
