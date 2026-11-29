@@ -88,10 +88,13 @@ PRESETS = {
         "lite": {"size": (1200, 630), "fps": 24, "crf": 28},
         "far_hi": 0.90,
         "pulse_hi": 0.98,
-        "amplitude": 1.75,
+        "amplitude": 2.4,
         # The guard is softer than at the threshold: here the ripples on open
         # water are edges too, and a frozen reflection looks like glass.
-        "edge_guard": 1.1,
+        "edge_guard": 0.95,
+        # The arch meets the water at 0.47 of the height; ripples below that line
+        # drift sideways, which is what makes the reflection read as water.
+        "ripple": (3.4, 0.45, 4.0),
         # One poster again: both cuts are the same 1200×630.
         "poster_cut": "full",
         # No grade here on purpose: this frame arrives amber — shadows are
@@ -192,10 +195,31 @@ def sample(img: np.ndarray, dx: np.ndarray, dy: np.ndarray) -> np.ndarray:
     return top * (1 - fy) + bottom * fy
 
 
-def frame(base: np.ndarray, masks: tuple[np.ndarray, np.ndarray], index: int, total: int, amplitude: float = 1.0) -> np.ndarray:
+def frame(
+    base: np.ndarray,
+    masks: tuple[np.ndarray, np.ndarray],
+    index: int,
+    total: int,
+    amplitude: float = 1.0,
+    ripple: tuple[float, float, float] | None = None,
+) -> np.ndarray:
     t = index / total
     move, pulse = masks
     dx, dy = fields(base.shape[0], base.shape[1], t, amplitude)
+    if ripple:
+        # Standing water is not still: the reflection under the surface drifts
+        # sideways in slow ripples, and that is the one motion a displaced
+        # photograph cannot fake by moving light alone. `ripple` is
+        # (pixels, waterline as a fraction of height, cycles across the width);
+        # it is masked by the light, so the dark stone stays put.
+        strength, waterline, cycles = ripple
+        ys, xs = np.mgrid[0 : base.shape[0], 0 : base.shape[1]].astype(np.float32)
+        depth = np.clip((ys / base.shape[0] - waterline) / 0.35, 0.0, 1.0)
+        phase = 2 * math.pi * t
+        sway = np.sin(2 * math.pi * cycles * xs / base.shape[1] + phase) * depth
+        curl = np.cos(2 * math.pi * cycles * 1.7 * ys / base.shape[0] - 2 * phase) * depth
+        dx = dx + strength * sway * move
+        dy = dy + 0.45 * strength * curl * move
     moved = sample(base, dx, dy)
     m = move[..., None]
     out = base * (1 - m) + moved * m
@@ -239,7 +263,7 @@ def render(preset: dict, cut: str) -> None:
     process = subprocess.Popen(command, stdin=subprocess.PIPE)
     for index in range(total):
         process.stdin.write(
-            frame(base, masks, index, total, preset["amplitude"]).astype(np.uint8).tobytes()
+            frame(base, masks, index, total, preset["amplitude"], preset.get("ripple")).astype(np.uint8).tobytes()
         )
         if index % fps == 0:
             print(f"  {out_mp4}: {index}/{total}", flush=True)
@@ -256,8 +280,11 @@ def preview(preset: dict) -> None:
     masks = light_mask(base, preset["far_hi"], preset["pulse_hi"], preset.get("edge_guard", 1.6))
     total = SECONDS * 24
     marks = (0, total // 4, total - 1)
-    frames = {i: frame(base, masks, i, total, preset["amplitude"]) for i in marks}
-    step = float(np.abs(frames[0] - frame(base, masks, 1, total, preset["amplitude"])).mean())
+    def shot(i: int) -> np.ndarray:
+        return frame(base, masks, i, total, preset["amplitude"], preset.get("ripple"))
+
+    frames = {i: shot(i) for i in marks}
+    step = float(np.abs(frames[0] - shot(1)).mean())
     seam = float(np.abs(frames[marks[-1]] - frames[0]).mean())
     print(f"light moves over {(masks[0] > 0.15).mean() * 100:.1f} %, breathes over {(masks[1] > 0.15).mean() * 100:.1f} %")
     print(f"mean |diff| ordinary step {step:.2f} · seam {seam:.2f} (seam must not exceed a step)")
