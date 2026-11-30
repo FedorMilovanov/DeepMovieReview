@@ -598,10 +598,10 @@ Three consequences for how the layer is presented:
   appendix and not a private preference: the site says openly that it judges by
   Scripture, and names the principle behind each judgment. Concealing the stance
   would be less honest than stating it.
-- **Ordinary patterns, not only hard cases.** A normalized, socially frictionless
-  behavior (see §11, channel 6) needs the layer more often than an extreme one.
-  Reserving biblical evaluation for "difficult situations" would leave most of the
-  material unexamined.
+- **Scope covers the ordinary.** A normalized, socially frictionless behavior
+  (§11, channel 6) falls inside the layer exactly like an extreme one; the
+  assessment is not reserved for difficult cases. In public copy this is stated
+  as scope, not as a disclaimer against being narrow.
 - **A verse is read, not listed.** A Scripture citation appears inside the module
   or paragraph where it does work, next to the sentence that says what it does not
   prove. Verses are not quoted in the site shell — headers, hero copy, captions,
