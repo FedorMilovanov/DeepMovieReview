@@ -1,0 +1,1100 @@
+# GAUGE · кандидат в SUPER MAX · полный отчёт Round 1
+
+> Документ — единственная точка передачи результатов моей разведки. Продуктовый код, тесты,
+> зависимости, `main` и чужие отчёты не изменялись. Единственный коммит — этот файл.
+
+---
+
+## A. Идентификация
+
+### A1. Имя
+
+**МОЁ ВЫБРАННОЕ ИМЯ: GAUGE**
+
+Почему именно оно:
+
+- **Смысл.** Gauge — калибр/щуп: инструмент, который *измеряет реальное значение*, а не
+  принимает заявленное. Весь мой Round 1 построен ровно на этом: ни один «зелёный CI» не принят
+  на веру, каждый SHA пересобран и прогнан заново, каждый дефект подтверждён живым HTTP-запросом
+  к production-сборке или точной строкой кода.
+- **Второй смысл, профильный для проекта.** Film gauge — формат киноплёнки (35 мм, 16 мм). В
+  журнале о глубоком разборе кино это слово своё, а не заимствованное.
+- **Различимость.** Короткое (5 букв), не числовое, не «Agent N»/«Candidate N», не совпадает с
+  брендами проекта (`CAUSTICS`, снятое с производства «Глубокие воды») и **не совпадает с уже
+  занятыми именами кандидатов** — проверено сканированием `docs/supermax/CANDIDATES/` по всем
+  30 удалённым веткам: заняты `MERIDIAN`, `FATHOM`, `SEXTANT`. GAUGE свободно.
+  (Первоначально я рассматривал `FATHOM`, но сканирование показало, что имя уже занято
+  `arena/b5a39b02-deepmoviereview` — поэтому выбрано другое, а не дублирующее.)
+
+### A2. Дата и состояние репозитория
+
+- Дата отчёта: **2026-11-30** (UTC).
+- Моя рабочая ветка: **`arena/d4787676-deepmoviereview`**, точка ветвления **`4fc661bfb564318bee37c0df771a5e32c9069dd6`** = `origin/main`.
+- `origin/main` на момент отчёта: **`4fc661bf`** — не изменялся.
+- Удалённых веток: **30** (было 27 на старте Round 1; добавились три ветки кандидатов).
+
+### A3. Ветки и точные SHA
+
+Ключевая дисциплина отчёта: **все измерения привязаны к SHA, а не к имени ветки.** Ветки сдвинулись
+во время моей работы, поэтому указаны обе колонки — на чём я мерил и что является верхушкой сейчас.
+
+| роль | ветка | SHA, на котором я мерил | верхушка сейчас | сдвиг |
+|---|---|---|---|---|
+| `main` | `origin/main` | `4fc661bf` | `4fc661bf` | нет |
+| **GM-02** (РЕД.37–55: оболочка бренда, обложечная лента, SeamlessLoop, шесть линз, библейская табличка, вертикаль *study*) | `arena/dcd061ab-deepmoviereview` | **`a2dc1209`** | **`4e387a27`** | +2 коммита (CSS/РЕД.54–55) |
+| **ENG / GM-04** (читатель+a11y+iOS-форензика, docs 77–97, вертикаль *session* жива) | `arena/b698036e-deepmoviereview` | **`d820fae6`** | `d820fae6` | нет |
+| **MAX SOLO** (W02, сессионная вертикаль, 36 коммитов автора `GM-04`) | `arena/71aa156e-deepmoviereview` | **`6380bc3c`** | `6380bc3c` | нет |
+| **MAX AGENT 2 / PR #157** | `arena/e81caa50-deepmoviereview` | **`a273cd02`** | **`f88fc8a4`** | +2 коммита (a11y) |
+| **BRAND** (обложка/эмблема, `docs/104–118`) | `arena/652db278-deepmoviereview` | **`ba9c8af4`** | `ba9c8af4` | нет |
+| **REGE / PR #156** (реестр доказательств, 208 гейтов) | `arena/f834eeb3-deepmoviereview` | **`d51648bf`** | **`f76b95b4`** | +1 коммит (тест) |
+| **PR #153** (единая статья Трумана) | `max/152-truman-reading` | **`06c699ad`** | `06c699ad` | нет |
+| **GM-03** (негативный контроль спойлеров) | `arena/9c1101dc-deepmoviereview` | **`46ec183e`** | `46ec183e` | нет |
+| **GM-01** (архитектура investigation) | `arena/065423c6-deepmoviereview` | **`47a638b1`** | `47a638b1` | нет |
+| **ARCH / GM-05** (журнальная главная + «Day 10 909») | `arena/a74e6946-deepmoviereview` | **`e241db95`** | `e241db95` | нет |
+| без merge-base с `main` → только архив | `arena/99ef03e9`, `arena/b538422b`, `arena/c42c166b`, `arena/f1fa4e24`, `film001/*` | — | — | — |
+| кандидаты SUPER MAX (только документация) | `arena/27f4a673` (`MERIDIAN`, `a1dacbf4`), `arena/b5a39b02` (`FATHOM`, `d5aec1c0`), `arena/f9156b61` (`SEXTANT`, `1d4745c6`) | — | — | — |
+
+**Раздел A3.1 — повторная проверка актуальности.** После сдвига трёх веток я заново проверил
+каждую ключевую находку на **новых верхушках** (`git show`/`git cat-file`, без пересборки):
+
+| находка | статус на новой верхушке |
+|---|---|
+| PR #157: мёртвая CTA `/study/kitchen` | **СОХРАНЯЕТСЯ на `f88fc8a4`**: маршрута `src/app/films/[slug]/study/[studyId]/page.tsx` нет, `StudyEntry` рендерится (6 вхождений в `article-view.tsx`), `redirects` в `next.config.ts` = 0 |
+| PR #157: 46 узлов `.claimLedger` без CSS | **СОХРАНЯЕТСЯ на `f88fc8a4`**: `claimLedger` встречается в стилях ровно 4 раза, все — внутри `:not(...)`; правила `.claimLedger` нет нигде в `src/` |
+| PR #157: перезапись `methodologyVersion` | **СОХРАНЯЕТСЯ**: `the-truman-show-canonical.ts:1447` = `"editorial-method-v1"` |
+| PR #157: `articleSpoilerBar` в потоке чтения (его уникальная ценность) | **СОХРАНЯЕТСЯ** (1 вхождение) |
+| GM-02: `articleSpoilerBar` отсутствует | **СОХРАНЯЕТСЯ на `4e387a27`** (0) |
+| GM-02: раннер запускает только 2 TS-набора | **СОХРАНЯЕТСЯ**: `regression`, `investigation-contract` |
+| GM-02: нет `tests/spoiler-contract.test.ts` | **СОХРАНЯЕТСЯ** |
+| GM-02: нет rename-гейта (`scripts/brand/`) | **СОХРАНЯЕТСЯ** (0 файлов) |
+| GM-02: 0 ссылок на `/dive` в `src/app/page.tsx` | **СОХРАНЯЕТСЯ** |
+| GM-02: `homepage-projection.ts` не импортируется из `page.tsx` | **СОХРАНЯЕТСЯ** |
+| GM-02: снятое с производства имя бренда в `src/` | **УСИЛИЛОСЬ**: 24 вхождения (на PR #157 я мерил 19) |
+
+**Что изменилось к лучшему (честно фиксирую, это не мои заслуги):**
+- PR #157 `f88fc8a4` **портировал себе `spoiler-deep-link-guard.tsx`** (+75 строк, логика
+  `HTMLDetailsElement.open` + `scrollIntoView`), которая ранее была только в GM-02
+  (`spoiler-deep-link-guard.tsx:30-35`, идентичный код). Ветки **сходятся**, а не расходятся.
+- PR #157 `f88fc8a4` добавил `SpoilerLevelControl({ ariaLabel })` — это позволяет двум
+  экземплярам органа на одной странице иметь разные доступные имена (у PR #157 их два:
+  в потоке и в приложении). Снимает неоднозначность дублирующегося landmark.
+- REGE `f76b95b4` **сузил свой же appendix-гейт** и независимо измерил те же числа, что я:
+  «15 780-word article», «0 readings and 0 stated confidences before the appendix, 46 readings
+  and 47 grades inside it». Расхождение с моим замером 15 788 слов — округление. Это
+  **взаимная верификация двух независимых измерений**, а не цитата чужого отчёта.
+
+### A4. Использованные источники
+
+| источник | способ | что дало |
+|---|---|---|
+| `gh api repos/FedorMilovanov/DeepMovieReview/branches --paginate` | CLI | 30 веток + полные SHA → `.arena/recon/branches.tsv` |
+| Issue **#152** (OPEN, 296 комментариев, создан 2026-11-27T20:55Z) | `gh api .../issues/152/comments?per_page=100 --paginate` → 2 742 596 байт; парсинг через `json.JSONDecoder().raw_decode` (gh склеивает массивы) → `.arena/recon/issue152.json` | все требования и решения владельца; 81 комментарий с упоминанием владельца |
+| PR #153, #156, #157 | `gh pr view --json … --template` + `gh api .../issues/157/comments` | тела, статусы, три ревью REGE, текст квоты Vercel |
+| Провалившиеся CI-прогоны | `gh api .../actions/runs/{46518794853,46522859022,46519280758}/jobs?per_page=100` + `check-runs/<jobid>/annotations` | точные упавшие шаги (`gh run view --log-failed` не сработал дважды) |
+| `git fetch origin '+refs/heads/*:refs/remotes/all/*' --prune` | git | все 30 ref'ов; `git branch -a` был тупиком (refspec клона покрывал только `main`) |
+| `git merge-tree --write-tree --name-only` | git | реальные числа конфликтов 12 пар, ничего не изменяя |
+| Локальные production-сборки | 3 worktree + `next start` на 3210/3211/3212 | живые HTTP-замеры; **все три сервера остановлены** |
+| `AGENTS.md`, `docs/*` (97 на `main`, до 120 на BRAND), `docs/116-INVENTORY-GOLDEN-IDEAS.md` | `read_file` / `git show` | канонические границы и чужая инвентаризация идей |
+| Собственные инструменты | `.arena/recon/deadcode2.py`, `dup.py`, `struct.py` | досягаемость модулей, перепись дублирующихся механизмов, структура страницы |
+
+**Осознанное ограничение.** Я **не читал** содержимое отчётов других кандидатов
+(`MERIDIAN.md`, `FATHOM.md`, `SEXTANT.md`) — только их наличие, размеры и состав файлов по
+git-метаданным. Причина: владелец требует независимого мышления, а не секретарской работы у
+предыдущих агентов; чтение чужих выводов до публикации своих обесценивает сравнение. Всё в этом
+документе получено мной из репозитория, GitHub API и живых сборок.
+
+---
+
+## B. Полный отчёт первого раунда
+
+### B1. Гейты, которые я прогнал сам (не по чужим отчётам)
+
+Песочница: node v22.22.3 (репозиторий требует 24.x, `.npmrc engine-strict=true` →
+`npm ci --engine-strict=false`), 2 CPU, 3 ГБ RAM, **нет ffmpeg**, **нет ни одного бинарника
+Chrome/Chromium** (`find / -name headless_shell -o -name chrome` → пусто;
+`~/.cache/ms-playwright` отсутствует), исходящая сеть заблокирована.
+
+| верхушка | `npm ci` | `tsc --noEmit` | `lint` | `style-contract` | regression | `build` |
+|---|---|---|---|---|---|---|
+| GM-02 `a2dc1209` | 0 (316 пакетов) | 0 (719 файлов) | 0 | 0 (**73 CSS**) | **196/196** | 0, **24** статических страницы |
+| PR #157 `a273cd02` | 0 (312) | 0 | 0 | 0 (**75 CSS**) | **196/196** | 0, **23** страницы |
+| ENG `d820fae6` | 0 | 0 | 0 | 0 (**65 CSS**) | **200/200** | 0 |
+| GM-02 `a2dc1209`, **публичный режим** | — | — | — | — | — | 0, 20 маршрутов |
+
+`npm audit --audit-level=info` на GM-02 (next 16.4.5) → **0 уязвимостей**.
+`npm audit --package-lock-only` на `main` (next 16.4.3) → **1 moderate** = 7 advisories Next.js
+(`GHSA-mfr8-8qww-v76h`, `vc7v-qv4w-wrv8`, `7qx7-33qx-rqx2`, `f3mh-rxg3-f5g2`, `pc58-hwjq-p385`,
+`rhh4-g77r-r9qj`, `vvgp-ww4w-46vf`); фикс = `next@16.4.6`, вне диапазона dependabot-PR #149
+(16.4.3→16.4.5). `gh api repos/.../dependabot/alerts` → **403** "Resource not accessible by integration".
+
+### B2. Публичная пересборка — гейт, который не прогонял никто
+
+`DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=false`, GM-02 `a2dc1209`, живые запросы:
+
+```
+robots.txt   User-Agent: * / Allow: / / Disallow: /labs/ / Host: https://caustics.example / Sitemap: …/sitemap.xml
+sitemap.xml  ровно 5 URL: / , /films , /methodology , /films/the-truman-show , /films/the-truman-show/making
+/                        index, follow   canonical=https://caustics.example
+/films                   index, follow
+/films/the-truman-show   NONE → robots-мета НЕТ (индексируемо)
+                         minor|major|ending|full → noindex, follow ; canonical всегда чистый URL
+/labs/six-lenses         noindex, nofollow
+/films/the-fast-and-the-furious → 404      /films/pilot-film → 404
+утечки фикстур на `/`: «Структурный стенд» 0, «Pilot Film» 0, «Character A» 0, «pilot-film» 0,
+                       «Fixture statement» 0, «исследовательский черновик» 0, «second-fixture» 0
+```
+
+Источник политики — `src/app/films/[slug]/page.tsx:44-63`: читает `searchParams`, возвращает
+`{index:false,follow:true}` при уровне ≠ NONE, `undefined` при NONE, `{index:false,follow:false}`
+при непубликуемом пакете. **Замечание SEO MAX W16 на #153 уже исправлено в кандидате-магистрали.**
+`/study/[studyId]` намеренно `index:false` с комментарием «The article remains the canonical
+indexed edition; a scene study is a research instrument» → его отсутствие в sitemap **правильно
+по замыслу**, а не дефект.
+
+### B3. Утечка спойлеров — проверено, утечек нет
+
+Серверный HTML `/films/the-truman-show` на NONE (без JS): **0 совпадений** по 16 маркерам финала
+(Кристоф/Christof, «лестница в небо», «вышел из студии», «Мэрил — актриса» и др.) — ни в тексте,
+ни в `alt`, ни в подписях, ни в инлайн-payload. Требование владельца «поворот не должен протекать
+через заголовок/подпись/alt/миниатюру/преждевременную схему» выполнено.
+
+Объём страницы по уровням (GM-02 `a2dc1209`, серверный HTML):
+
+| уровень | байт | H2 | `<img>` | `<table>` | `<details>` |
+|---|---|---|---|---|---|
+| NONE | 239 172 | 12 | 4 | 2 | 32 |
+| minor | 541 699 | 16 | 8 | 2 | 98 |
+| major | 1 184 459 | 21 | 17 | 2 | 205 |
+| ending | 2 141 742 | 31 | 36 | 4 | 338 |
+| full | 2 291 903 | 33 | 36 | 5 | 354 |
+
+### B4. Живая матрица маршрутов (3 сервера одновременно)
+
+GM-02 :3210 / PR #157 :3211 / ENG :3212, 19–20 URL на каждый:
+
+| URL | GM-02 | PR #157 | ENG |
+|---|---|---|---|
+| `/`, `/films`, `/methodology`, `/robots.txt`, `/sitemap.xml`, `/labs/six-lenses`, `/making`, `/dive`, `/dive?spoilers=full` | 200 | 200 | 200 |
+| `/films/the-truman-show` × {none, minor, major, ending, full} | 200 | 200 | 200 |
+| `/article?spoilers=full` | **308** (query сохранён) | **308** | **308** |
+| `/session` | **404** | **404** | **200** «Сеанс 01» |
+| `/session/truman-session-01` | 404 | 404 | 200 |
+| `/session/truman-session-02?spoilers=none` | 404 | 404 | 200 (гейт, `aPnXNa_gateTitle`) |
+| `/session/truman-session-02?spoilers=major\|full` | 404 | 404 | 200 «Упаковка» (64 766 Б) |
+| `/study/kitchen` | **200** | **404** | **404** |
+| `/study/kitchen?spoilers=major` | **200** | **404** | 404 |
+| `/study/kitchen?spoilers=full` | 200 `<h1 id="study-title">Кухня: одна сцена — два фильма</h1>` | 404 «В этом кадре пусто.» | 404 |
+
+**Ни одна из трёх сборок не содержит обе вертикали.** Это причина, по которой развилку
+(B6/§E4) не увидел ни один агент.
+
+### B5. Дефект PR #157: мёртвая CTA в собственной сборке — доказан живым запросом
+
+Рендеренный HTML статьи на :3211 содержит
+`<a class="studyEntry" href="/films/the-truman-show/study/kitchen?spoilers=full">` → **HTTP 404**.
+Тот же URL на :3210 → **200**. Механизм полностью установлен:
+
+- `src/components/film-article/film-article-reading.tsx:27-34` строит href через `withSpoilerQuery`;
+- `src/components/film-article/article-view.tsx:509` рендерит `StudyEntry` (+ `microLabel`-ссылка на `:480`);
+- в `src/app/films/[slug]/` есть только `article`, `dive`, `making`, `page.tsx`;
+- `next.config.ts` не содержит `redirects` (проверено и на `f88fc8a4`: 0).
+
+**Почему 196/196 остались зелёными** — два независимых пробела:
+
+1. `tests/regression.test.ts:7830/7877/7890` делают `readFileSync("src/components/film-study/scene-study.tsx")`
+   — только текстовые утверждения об исходнике, ни одно не проверяет маршрут;
+2. `scripts/study-evidence.mjs` (строки 48–50, 81, 101, 131 реально загружают URL)
+   **не вызывается** из `.github/workflows/max2-evidence.yml`
+   (шаги: checkout → setup node → `npm ci` → `typecheck` → `lint` → `rename-legacy-name --check`
+   → `style-contract` → `run-regression-tests` → `npm run build`).
+
+### B6. Развилка: одна сцена построена дважды
+
+Владелец в Issue #152 (idx 2) назвал четыре комнаты DIVE: «Sirius: кому верить?» (NONE),
+«Вода: страх…» (MINOR), «Мост: цена дружбы» (MAJOR), **«Кухня: кому адресована речь?» (MAJOR)**.
+
+Факт в коде GM-02: `export type DiveRoomId = "sirius" | "fear" | "memory"` — **три комнаты**.
+`bridge` не существует. `kitchen` **не является комнатой DIVE** — построена дважды, двумя
+агентами, вне DIVE:
+
+| | STUDY (GM-02) | SESSION (ENG/GM-04) |
+|---|---|---|
+| маршрут | `/films/[slug]/study/[studyId]` | `/films/[slug]/session` + `/session/[sessionId]` |
+| сцена | **53:46, кухня, упаковка какао** | **53:46, кухня, упаковка какао** |
+| заголовок | «Кухня: одна сцена — два фильма» | «Упаковка» |
+| идея владельца «три свидетеля» | Труман / Зритель шоу / Аппаратная | «Три адресата одного жеста» |
+| структура страницы | H1×1 H2×3 H3×5, 8 кнопок, 21 ссылка, 1 086 слов, 5 бит (53:46 / 54:15 / 54:25 / 54:32 / 54:35), полосы покрытия, «иллюминатор» | H1×1 H2×4 H3×1, **22 кнопки**, 20 ссылок, 700 слов, порог/шаги/выбор |
+| объём кода | 2 367 строк (15 файлов) | 5 245 строк + **1 763 строки CSS** (19 файлов) |
+| вход из статьи | `StudyEntry` | `SessionInvitation` (`sessionInvite` + `bondsInvite`) |
+| evidence-скрипт | `scripts/study-evidence.mjs` (289 строк) | `scripts/session-evidence.mjs` (975 строк) |
+| ids | `kitchen`, биты `kitchen-cocoa/package/tools/call/held` | `truman-session-01` (ids `face`, `opening`, `crewman`), `truman-session-02` (ids `k-tools`, `k-package`, `k-face`) |
+
+Конфликт ENG × GM-02 = **9 файлов, из них 2 контентных**, и оба — аддитивные развилки одной точки:
+
+```
+src/components/film-article/article-view.tsx
+<<<<<<< GM-02   import { StudyEntry } from "@/components/film-study/study-entry";
+>>>>>>> ENG     import { SessionInvitation, type SessionInvite } from "@/components/film-session/session-invitation";
+<<<<<<< GM-02   entryPlate?: ReactNode;  sceneStudyEntry?: { href; title; standfirst; anchorBlockId? };
+>>>>>>> ENG     sessionInvite?: SessionInvite;  bondsInvite?: SessionInvite;
+<<<<<<< GM-02   {sceneStudyEntry ? <Link className="microLabel" href={…}>Исследовать сцену →</Link> : null}
+>>>>>>> ENG     {sessionInvite ? <Link className="buttonPrimary" href={…}>Сеанс наблюдения →</Link> : null}
+
+src/components/film-article/film-article-reading.tsx
+<<<<<<< GM-02   import { FilmEntryPlate } from "@/components/film-article/film-entry-plate";
+>>>>>>> ENG     import { HashTarget } from "@/components/hash-target";
+```
+
+### B7. Приложение съедает страницу
+
+GM-02 `a2dc1209`, `?spoilers=full`, серверный HTML. Измерено **depth-walk** по парам
+`<details|</details>` от начала приложения (наивный regex/`HTMLParser` на вложенных `<details>`
+недостоверен: первая попытка дала 21 КБ / 3 %, правильный обход — 454 КБ / 67 %):
+
+| зона | сырой HTML | видимый текст | слов | H2 | «Основа проверки» |
+|---|---|---|---|---|---|
+| статья + оболочка | 208 КБ | 106 КБ | **15 788** | 11 | 137 |
+| `<details class="sectionShell filmReadingAppendix" id="film-evidence-appendix">` | **454 КБ** | **220 КБ** | **32 844** | **22** | **306** |
+
+Смещения в теле: 213 355 → 678 138 из 680 КБ. Полный HTML 1 715 КБ, из них **1 050 КБ — инлайн
+RSC-payload** (2 тега из 17 `<script>`). NONE: 188 КБ HTML / 113 КБ payload / 29 КБ текста ≈ 4 263 слова.
+
+Из 1 123 абзацев страницы (>60 символов) **109 продублированы, 127 КБ — копии бойлерплейта**
+(«Основа проверки…» 443 раза по странице; «не непрерывный просмотр» 266 раз). Один H2 внутри
+приложения — «Путь от тезиса к источнику» — несёт **все 306** блоков.
+
+Инвентарь H2 на FULL даёт **два «Вердикт» на одной странице** (статья + приложение) и второй блок
+«Показывать только то, что разрешил читатель» внутри «Как читать разбор».
+
+**Независимое подтверждение.** REGE `f76b95b4` в комментарии к своему же тесту приводит те же
+числа: «a 15 780-word article and files the whole dossier in one closed appendix. Measured on the
+assembled tree: 0 readings and 0 stated confidences before the appendix, 46 readings and 47 grades
+inside it». Два независимых замера сошлись.
+
+### B8. Односторонняя лестница спойлеров
+
+| | `articleSpoilerBar` в потоке чтения | `spoilerControl` внутри свёрнутого `<details>` | ссылок на NONE со страницы FULL |
+|---|---|---|---|
+| GM-02 `a2dc1209` | **0** | 1 (смещение 222 846 > начало приложения 213 355) | **0** |
+| ENG `d820fae6` | **0** | 1 (219 620) | **0** |
+| PR #157 `a273cd02` | **1** (смещение 9 621, в потоке) | 1 (223 600) | **1** (чистый URL = уровень NONE) |
+
+На GM-02 и ENG орган управления уровнем спойлеров **физически находится внутри свёрнутого
+раскрывающегося блока приложения**: читатель, дошедший до FULL, не имеет ни одной ссылки назад.
+Это нарушение «собственный порог на финале» и «состояние сохраняет позицию», и это ровно то
+решение (A)/(B) из idx 56, которое владелец оставил за собой. Вариант (A) реализован **только**
+в PR #157 (`SpoilerLevelControl`: 5 уровней, `<a href={withSpoilerQuery(pathname, level)}>`,
+`aria-current`, комментарий «Use ordinary document navigation for a spoiler boundary: the next
+view is the independently projected response, even before hydration or when scripts fail»).
+
+**Деэскалации с сохранением позиции нет ни на одной ветке** — ни у кого. Требуемая форма:
+`?spoilers=none#<последний прочитанный блок>`.
+
+Сравнение версий органа (GM-02 богаче визуально, PR #157 проще): GM-02 добавляет
+`<span className="spoilerDepth">` с маркерами `data-filled` и `<svg className="spoilerSelectedMark" data-selected>`;
+PR #157 — только текст метки. Оба рендерят `SPOILER_LEVELS` из `src/lib/spoilers.ts`.
+
+### B9. Структурный генератор ложно-зелёных тестов
+
+`scripts/run-regression-tests.mjs` содержит **захардкоженный список** TS-наборов, тогда как
+`tsconfig.tests.json` компилирует `tests/**/*.test.ts` целиком. Новый тест **компилируется и
+молча не запускается**, пока кто-то не допишет его в список.
+
+| ветка | запускаемые TS-наборы |
+|---|---|
+| BRAND | 1 (`regression`) |
+| GM-02, PR #157, SOLO | 2 (`regression`, `investigation-contract`) |
+| ENG, GM-03 | 3 (+ **`spoiler-contract`**) |
+| REGE | 4 (`regression`, `evidence-reliability`, `evidence-audit`, `docs-numbering`) |
+
+Следствие: **`tests/spoiler-contract.test.ts` (179 строк) — машинная проверка GM-03, что NONE
+никогда не рендерит фрагмент MAJOR — отсутствует на GM-02, PR #157, REGE, BRAND и SOLO.**
+Единственная гарантия главного продуктового обещания живёт на одной ветке, и именно её
+верхушечный коммит `d820fae` GM-02 не взял.
+
+В `.mjs`-наборах `tests/workflow-security-contract.test.mjs` не упоминается в `package.json`
+(только в CI) — обратная асимметрия.
+
+### B10. Все четыре evidence-workflow привязаны к ветке и умирают при слиянии
+
+Проверено по блокам `on:` в каждом файле:
+
+| workflow | ветка | триггер |
+|---|---|---|
+| `brand-evidence.yml` | `arena/652db278` | `push: branches: [arena/652db278-deepmoviereview]` |
+| `session-evidence.yml` | `arena/71aa156e` **и** `arena/b698036e` | `push: branches: [arena/71aa156e-deepmoviereview]` |
+| `study-evidence.yml` | `arena/dcd061ab` | `push: branches: [arena/dcd061ab-deepmoviereview]` |
+| `max2-evidence.yml` | `arena/e81caa50` | `push: branches: [arena/e81caa50-deepmoviereview]` |
+
+Реальные ворота PR → `main`: только `ci.yml` (единственный job `app-shell`) + `secret-scan.yml`.
+**Каждый агент построил собственный harness доказательств, невидимый для магистрали.**
+
+### B11. Аттрибуция CI-провалов: две разные причины, а не одна
+
+| run | ветка/SHA | упавший шаг |
+|---|---|---|
+| `46518794853` | REGE `d51648bf` | `app-shell` → **"Audit all locked dependencies"** (exit 1) = advisory-гейт next-16.4.3; `Native iOS Safari` + `Swift CodeQL` отменены |
+| `46522859022` | PR #157 `a273cd02` | `app-shell` → **"Investigation and canonical-reader production evidence"**; `Accessibility axe (three engines)` → "Scan production accessibility independently of reader and observer"; все три `Rendered contrast (chromium/firefox/webkit)` → "Assess configured contrast states"; CodeQL ×4 и Actual AT зелёные |
+| `46519280758` | ENG `d820fae6` | `app-shell` → тот же production-evidence шаг; `Actual AT (macos-15)` → "Actual AT and native zoom scenarios"; job `session-evidence` упал |
+
+Универсальный «красный CI» имеет **две несвязанные причины**: зависимостный advisory (REGE) и
+production-evidence/contrast-шаги (PR #157, ENG).
+
+**Vercel:** деплой PR #157 провалился 2026-11-30T21:51Z — `Resource is limited - try again in
+1 day (more than 100, code: "api-deployments-free-per-day")`. **Инфраструктурная квота, не
+дефект приложения**; все preview-ссылки в комментариях ненадёжны до сброса (~2026-12-01T21:51Z).
+
+---
+
+## C. Карта продукта
+
+### C1. Маршруты (таблицы сборки, дословно)
+
+Общие всем кандидатам: `○ /`, `○ /_not-found`, `○ /apple-icon.png`, `ƒ /film-stills/[file]`,
+`○ /films`, `ƒ /films/[slug]`, `ƒ /films/[slug]/article` (308 → `/films/[slug]` с сохранением
+query), `ƒ /films/[slug]/dive`, `● /films/the-truman-show/making`, `○ /icon.svg`,
+6× `○ /labs/*`, `○ /methodology`, `○ /robots.txt`, `○ /sitemap.xml`.
+
+Расхождения:
+
+| маршрут | GM-02 | PR #157 | ENG |
+|---|---|---|---|
+| `ƒ /films/[slug]/study/[studyId]` | **есть** | нет | нет |
+| `ƒ /films/[slug]/session` | нет | нет | **есть** |
+| `ƒ /films/[slug]/session/[sessionId]` | нет | нет | **есть** |
+| статических страниц | 24 | 23 | 22 + 2 session |
+
+`/labs/*`: `living-frame`, `moral-lens`, `narrative-permission`, `relationship-observatory`,
+`scene-autopsy`, `six-lenses` — все `noindex, nofollow`, `Disallow: /labs/` в robots.txt.
+
+### C2. Читательский маршрут (идентичен на GM02/ENG/PR157/SOLO)
+
+`src/app/films/[slug]/page.tsx` рендерит `SpoilerDeepLinkGuard` + `FilmArticleReading` и
+переносит **всё** легаси-досье (hero, «Как читать разбор» + outline, спойлер-секцию,
+comparison/locked-comparison, `FilmSceneTable`, `FilmEvidenceMap`, `FilmModuleList`) внутрь
+`<details className="sectionShell filmReadingAppendix" id="film-evidence-appendix">`.
+На `main` иначе: страница фильма рендерит только `FilmModuleList`, статья живёт на `/article`.
+
+### C3. Направления и их состояние
+
+| направление | где реализовано | состояние |
+|---|---|---|
+| Homepage / Observatory / Depth | GM-02 `src/app/page.tsx` (24 строки): `ObservatoryHero(getObservatoryArtwork(), getCoverReel())` + `CoverReel` + `SixLenses` + `ProverbsAside` | живой, проверен в публичном HTML; **нарушает контракт `homepage-projection.ts`** |
+| Six Lenses | `src/data/six-lenses.ts` (58) + `src/components/home/six-lenses.tsx` (62) — русские заголовки: История, Люди, Отношения, Идеи, Нравственный мир, Форма. **Второй набор**: `src/components/labs/six-lenses-lab.tsx` (230) — собственный захардкоженный английский (TURN/CHOICE, A·WANTS/B·FEARS, TRUST/POWER, QUESTION/COUNTEREVIDENCE, COSTLY/QUESTIONED, CAMERA/BLOCKING) | два источника правды |
+| Film Catalog | `/films` → 1 фильм, без фильтра (`filmFilter` отсутствует в HTML); `/#films` → `id="films"` на `<div class="coverReelSection" tabindex="-1">` | работает при 1 фильме; тест на 0/1/2 фильма есть только в #153 |
+| Film Article / Editorial Reader | `film-article-reading.tsx` + `article-view.tsx` + `reading-outline.tsx` + `article-table.tsx` + `article-context-sources.tsx` + `article-correction-table.tsx` | единый канонический лонгрид |
+| Truman Scene Study | `film-study/{scene-study,study-entry}.tsx` (293+36), `lib/scene-study.ts` (321), `data/films/the-truman-show-scene-studies.ts` (186), маршрут (119), CSS bench 438 / base 302 / timeline 92 | жив только на GM-02 |
+| Reading Session | `film-session/*` (6 компонентов, 307+200+192+137+79+37), `session.module.css` 1763, `lib/film-session.ts` 345, `step-choice.ts`, 2 файла данных (276+245), 2 маршрута + `session-screen.tsx` 130, `hash-target.tsx` | жив только на ENG/SOLO |
+| DIVE | `dive-experience.tsx`, `dive-atlas.tsx` (`DiveRoomId = "sirius"\|"fear"\|"memory"`), `sirius-journey.tsx`, `fear-journey.tsx` (119), `memory-journey.tsx` (94), `dive-entry.tsx`, `lib/dive-opening.ts` | 3 комнаты из 4 названных; **0 ссылок на `/dive` с главной** |
+| Investigation | ARCH `a74e6946`: `investigation-root.tsx` 141, `cross-examination.tsx` 122, `two-dossiers.tsx` 101, `ledger-figure.tsx` 95, `investigation-finale.tsx` 84, `witness-ledger.tsx` 78, `lib/truman-investigation.ts` 193, маршрут 91, `investigation.css` 1039. GM-01 `065423c6`: `film-investigation*.ts`, `investigation-state.ts`, `data/investigation-registry.ts` | ARCH-страница не слита; GM-01-слой **жив** в GM-02 через `dive/page.tsx` (`projectFilmInvestigation`, `investigation-registry`) |
+| Spoiler Levels | единственный движок — `src/lib/spoilers.ts` (+`film-module-projection.ts` как граница проекции). Конкурирующего движка **нет ни на одной ветке** | контракт соблюдён |
+| Evidence Registry / Claim Ledger | REGE: `evidence-reliability.ts`, `presentation-labels.ts`, `claim-ledger-note.tsx`, `evidence-audit.ts` 424, `stated-confidence-reach.ts` 423, `EvidenceReviewBasis` (6 материалов × 2 оси), `SOURCE_BY_MATERIAL` на union. PR #157: портирован `ClaimLedgerNote` **без стиля**. `main`/GM-02: `evidence-map.tsx`, `EvidenceBasisLine` | три состояния одного механизма |
+| SeamlessLoop / Video Covers | GM-02: `home/seamless-loop.tsx`, `public/covers/*` (12 файлов, 11 МБ), `data/cover-reel.ts`; BRAND: cover-motion pack (14 файлов ~1 900 строк) по `docs/108` | жив на GM-02; BRAND-пакет не слит |
+| Navigation / Search | `site-header.tsx` (`/#films`, `/methodology`, `siteMenu` через `<details>`), `site-footer.tsx`; поиска нет | 2 пункта меню |
+| SEO / Metadata | `lib/page-metadata.ts`, `lib/site-indexing.ts`, `lib/site-publication-policy.ts`, `app/sitemap.ts`, `app/robots.ts` | политика корректна (B2) |
+| Accessibility | `scripts/accessibility-audit.mjs`, `scripts/browser-audit.mjs` (`findChrome()` бросает без бинарника), ENG docs 57/77–97, `tests/ios-gesture.test.mjs` | только в CI (нет браузера локально) |
+| Responsive / iOS | ENG `b698036e`: форензика iOS, `scripts/reader-manual-scroll-regression.mjs` (37 строк), `docs/NATIVE-39FF63C-FAILURE-RECEIPT.md` | жив только на ENG |
+| Documentation | `main` 97 файлов (max №76); GM-02/ENG/SOLO 118 (max 97); BRAND 120 (max 118); REGE 99 (max 114); PR #157 100 (max 100) | **6 коллизий нумерации** |
+
+### C4. Механизмы состояния и хранения
+
+| ветка | ключи хранилища | `methodologyVersion` |
+|---|---|---|
+| `main`, GM-02, ENG, SOLO | `deepwaters-method-v1`, `dmr:experience-mode`, `dmr:experience-preference-change`, `dmr:motion-preference` (+ `dmr:investigation:v1:` на GM02/ENG/SOLO) | `deepwaters-method-v1` |
+| REGE | + `caustics-method-v2` | `deepwaters-method-v1` |
+| PR #157 | 5 живых ключей как у GM-02; `caustics-hero-scene` + событие `caustics-hero-scene-change` живут **только в мёртвом** `lib/hero-scene.ts`; `caustics-hero-{display,master}` и `caustics-water-light-cathedral-v1` — **id манифестов, а не ключи** | **`editorial-method-v1`** |
+
+**Отзываю своё прежнее утверждение** о «9 ключах хранилища в PR #157» и о «второй машине
+состояний движения»: после точной проверки живыми являются 5 ключей, а вторая машина
+(`hero-scene.ts`) — мёртвый код. Контракт `ExperienceQualityProvider` **не нарушен**.
+
+Механизмы скролла/якорей:
+
+| ветка | `reader-initial-anchor.ts` | `hash-target.tsx` | scroll в `reading-outline` | scroll в `SpoilerDeepLinkGuard` |
+|---|---|---|---|---|
+| GM-02 | ✓ | — | 3 | 1 (`HTMLDetailsElement.open` + `scrollIntoView`) |
+| ENG | ✓ | ✓ (26 строк, **только фокус**) | 3 | 1 |
+| SOLO | ✓ | ✓ (84 строки, **вторичная коррекция скролла**) | 3 | 1 |
+| PR #157 `a273cd02` | ✓ | — | 3 | 0 |
+| PR #157 `f88fc8a4` | ✓ | — | 3 | **1** (портирован guard GM-02, +75 строк) |
+
+ENG `d820fae` **намеренно отдал скролл читателю**: «Transfer focus to an arrived-at fragment
+without owning scroll position. Native fragment navigation and `readerInitialAnchorScript` own
+scrolling. No delayed corrections may pull a reader back after they start reading.» Версия SOLO
+(`settleScroll`, отложенный `scrollIntoView` после шрифтов и still'ов) — четвёртый механизм и
+риск дёргания читателя. **Решение ENG верное.**
+
+---
+
+## D. Карта идей
+
+### D1. Кто что придумал и что с этим стало
+
+| идея | автор | реализована | статус |
+|---|---|---|---|
+| **DIVE / «Погружение»** — многоуровневое интерактивное участие: развилки события/мысли, гипотетические последствия, пространственные переходы, возврат, микрозадания, финальная рефлексия; роли наблюдатель/участник/режиссёр/исследователь; факты vs гипотезы vs контрфакты vs наблюдения читателя vs редакторские выводы должны иметь различный визуальный и семантический статус | владелец (idx 2), из `docs/01`, `docs/06` | частично: 3 комнаты из 4 | **B — доделать** |
+| «Это уже должна быть основная фича сайта» → DIVE как основной опыт, собственный `/dive` как главная CTA | владелец (idx 5) | маршрут есть | **регрессия: 0 ссылок с `/`, `/films`, `/methodology`** |
+| Четыре комнаты: Sirius (NONE, 5 слоёв, 3–5 мин, без аккаунта, клавиатурная альтернатива drag, без таймеров/валюты/стриков/глобального морального рейтинга, без раскрытий в HTML/client-payload/alt/подсказках); Вода (MINOR); Мост (MAJOR, атрибуция дубля Марлона не должна утверждаться); Кухня (MAJOR) | владелец (idx 2) | sirius ✓, fear ✓, memory ✓ (не из списка), **bridge ✗**, **kitchen — дважды вне DIVE** | bridge → **C**, kitchen → **B** |
+| **OBSERVATORY homepage** «Здесь кино становится исследованием» (глубокий синий, медленное движение, портретный телефон; видео владельца Gemini Omni 10, 1280×720/24fps) | владелец (idx 8) | `ObservatoryHero` жив на GM-02 | **A** |
+| `/` принадлежит журналу как общая витрина; посетитель выбирает фильм без лишнего меню | владелец (idx 12) | CoverReel + `/#films` | **A** |
+| Cursor-parallax — «оттачивай по своему усмотрению» | владелец (idx 17) | — | открытая зона |
+| Знак/иконки/hover/финальный MP4 — **не замороженный дизайн**; владелец недоволен текущим знаком; направление — образ глубокой воды, сильнее подписи, живое движение | владелец (idx 22) | `caustics-emblem.png` + `caustics-hover.mp4` в `site-header.tsx` | открытая зона; **никто не вправе ссылаться на «принятый» знак как на ограничение** |
+| РЕД.49: Depth — единственная обложка (Arch и переключатель сняты с главной, `hero-scene.ts` удалён, статичная пластина, фильм владельца через `SeamlessLoop`); заголовок без точки «Look beyond the frame»; Притчи 20:5 компактной боковой табличкой с простым пояснением «Библейский взгляд»; шесть линз эпическим ч/б инструментальным голосом (Oswald, сетка 1px) | владелец (idx 276/277/280) | GM-02 | **A — не пересматривать** |
+| РЕД.50 «ПРОДОЛЖАЙ и перепроверяй все комментарии и обновления и задания и нахождения агентов» | владелец (idx 284) | — | действующая директива |
+| Стих: Синодальный Притчи 20:5 «**Помыслы**… глубокие воды» (не современная НРП); 20:27 предложен; затем «пока ничего не подходит» → **стих удалён целиком**, остаётся заголовок «Библейский взгляд» + два простых абзаца (РЕД.52, `0222180`) | владелец (idx 286/290) | GM-02 `proverbs-plaque.tsx` → `ProverbsAside` | **A**; дубликат PR #157 `scripture-plate.tsx` → **E** |
+| РЕД.53 «улучшать визуал, добавлять эффекты в стиле» → CSS-полировка главной `42232aa` | владелец (idx 294) | GM-02 | **A** |
+| **«Три свидетеля одного события»** | владелец | **дважды**: STUDY (Труман/Зритель шоу/Аппаратная) и SESSION («Три адресата одного жеста») | **E — дедуплицировать** |
+| Журнал → Выпуск → Сеанс наблюдения | владелец | SESSION-вертикаль | **E** (механику сохранить, семейство маршрутов снять) |
+| Session как самостоятельная архитектура данных | GM-04 / MAX SOLO | `lib/film-session.ts` 345, 2 файла данных | **E** |
+| Reading session: 19 файлов, **5 245 строк** | `arena/71aa156e` (GM-04) | жива на ENG | **E — крупнейшая идея; исчезнет, если ветку просто закрыть** |
+| Cover-motion pack: 14 файлов ~1 900 строк, упакован в `docs/108-COVER-HANDOVER-PACK.md` с SHA-манифестом и 3 тестами | `arena/652db278` (BRAND) | не слит | **B — доделать** |
+| Investigation «День 10 909»: pre-read под потолком NONE только на LOCKED-записях; ~10 файлов ~1 900 строк | `arena/a74e6946` (ARCH/GM-05) | не слит | **C — вернуть в план** как пролог DIVE |
+| Investigation-архитектура: реестр/целостность/инвентарь, черновик 002 за флагом с тестом не-публикации | `arena/065423c6` (GM-01) | **жив в GM-02** через `dive/page.tsx` | **A** |
+| Негативный контроль «NONE не рендерит MAJOR», 179 строк | `arena/9c1101dc` (GM-03) | подключён только на ENG/GM-03 | **A — подключить к магистрали** |
+| `EvidenceReviewBasis` (6 материалов × 2 оси: источник/информация), правило «приблизительный момент ⇒ потолок LOW», `SOURCE_BY_MATERIAL` на union (новый материал принуждает к решению о близости), `ClaimLedgerNote` рядом с тезисом, «это рисунок, а не кадр из фильма» перенесено из рендера в манифесты (реестр отказывается принимать сгенерированный манифест без него), 208 проверок с рэтчетами `overstated ≤ 43` / `uncited ≤ 3` / `ungradable === 0`, мутанты реально краснели | `arena/f834eeb3` (REGE) | PR #156 | **A — идёт первым** |
+| `articleSpoilerBar` + `SpoilerLevelControl` в потоке чтения (вариант (A) idx 56) | `arena/e81caa50` (MAX AGENT 2) | PR #157 | **A — портировать 6 файлами** |
+| Georgia для заголовка/подзаголовка статьи; `site-identity.ts`; `SpoilerLevelControl({ ariaLabel })`; `spoiler-deep-link-guard` (портирован из GM-02) | MAX AGENT 2 | PR #157 | **A** |
+| Единый `/films/the-truman-show`, `/article` → редирект с уровнем, легаси-анкера досье в раскрывающемся приложении, 56 переписанных абзацев, SVG-схема первого наблюдения, реестр #43 не тронут | MAX SOLO | PR #153 `06c699ad`, **поглощён GM-02** | **A (уже в магистрали)** |
+| `HashTarget` без коррекции скролла (только передача фокуса) | ENG `d820fae` | жив на ENG | **A** |
+| `HashTarget` с отложенной коррекцией скролла | MAX SOLO | жив на SOLO | **F — документированный отказ** |
+| `docs/116-INVENTORY-GOLDEN-IDEAS.md` — единственная попытка инвентаризации чужих идей | BRAND | только на BRAND | **A как вход, не как авторитет** |
+| Удаление 13 файлов мёртвого кода (совпало с моим независимым замером) | ARCH | не слито | **A** |
+
+### D2. Классификация A–F по объектам кода
+
+| объект | класс | обоснование |
+|---|---|---|
+| STUDY `/study/[studyId]` + `scene-study.tsx` + данные + `study-evidence.mjs` (2 367 строк) | **E** | сохранить маршрут и редакторскую глубину (5 бит, 3 точки зрения, полосы покрытия, текстовая версия) |
+| SESSION `/session/*` + `film-session/*` + 1 763 строки CSS (5 245 строк) | **E** | сохранить механику (порог, step-choice, vantage, plate); снять семейство маршрутов и дублирующий контент кухни |
+| комната DIVE `kitchen` (MAJOR) | **B** | существует дважды вне DIVE, ни разу внутри |
+| комната DIVE `bridge` «Мост: цена дружбы» (MAJOR) | **C** | названа владельцем, не построена никем |
+| `StudyEntry` в PR #157 | **F** | ссылка мертва в собственной сборке |
+| `articleSpoilerBar` + `SpoilerLevelControl` в потоке (PR #157) | **A** | единственный реализованный вариант (A) из idx 56 |
+| `:not(.claimLedger)` в 4 селекторах (PR #157/REGE) | **A** | — |
+| правило `.claimLedger` + `ClaimLedgerNote` + `EvidenceReviewBasis` + рэтчеты (REGE, 3 326 строк, из них 1 725 — тесты) | **A** | идёт первым |
+| `evidence-audit.ts` 424 + `stated-confidence-reach.ts` 423 (REGE) | **A** | сохранить, переквалифицировать как **build-time инструментацию** и подключить к trunk-CI, иначе беззубы |
+| `spoiler-contract.test.ts` 179 (GM-03) | **A** | подключить к раннеру магистрали |
+| `HashTarget` редакции ENG (26 строк) | **A** | — |
+| `HashTarget` редакции SOLO (+58 строк) | **F** | четвёртый механизм, риск дёргания читателя |
+| 13 удалений ARCH (`styles/home/{analysis,craft,discovery,evidence,hero,responsive}.css`, `styles/tilt.css`, `analysis-workbench.{tsx,module.css}`, `home/{autopsy-examine,pipeline-spy,spoiler-ladder}.tsx`, `tilt-surface.tsx`) | **A** | безопасность доказана моим замером 228 мёртвых селекторов |
+| `/investigation` ARCH «Day 10 909» (10 файлов ~1 900 строк) | **C** | хорошая идея, но четвёртая параллельная вертикаль |
+| BRAND cover-motion (14 файлов ~1 900 строк, `docs/108`) | **B** | уже упакован с SHA-манифестом и 3 тестами |
+| BRAND `docs/104–118` (20 документов) | **A** | сохранить, перенумеровав 6 коллизий |
+| BRAND `images/` + `brand-explorations/` **29.40 МБ** | **F** | вне `public/`, не отдаются никогда; сохранить как архив исследования владельца вне `src`/`public` |
+| PR #157 `brand-explorations/` **9.44 МБ** | **F** | то же |
+| PR #157 `scripture-plate.tsx` 48 + `scripture.css` 69 (мёртвы) | **E** | директива РЕД.52 уже реализована живой `proverbs-plaque` в GM-02 |
+| PR #157 `caustics-cover-hero.tsx` 57 + `hero-scene.ts` 49 + `spoiler-break.css` 31 (мёртвы) | **F** | РЕД.49: «Depth — единственная обложка, Arch и переключатель сняты» |
+| PR #157 `scene-study.tsx` 293 (мёртв из-за отсутствия маршрута) | **B** | доделать = портировать маршрут |
+| `homepage-projection.ts` 219 (мёртв на всех кандидатах) | **D** | улучшить, сохранив намерение: восстановить как единственный read-model главной (контракт `AGENTS.md` + idx 12) |
+| `six-lenses-lab.tsx` собственный английский набор (230 строк) | **E** | lab остаётся `noindex`-прототипом, но перестаёт быть вторым источником линз |
+| корпус v1: `the-truman-show.ts` 1 996 + `…-evidence-migration.ts` 419 + `…-evidence-rewrite.ts` 269 + `…-promotion-readiness.ts` 130 + `…-master-metrics.ts` 92 + `…-master-reanchor.ts` 90 + `film-package-promotion.ts` 119 = **3 234 строки** | **B** | **файлы сохранить** (запрет владельца на уничтожение уникального исследования); убрать фиксирующие их утверждения из `regression.test.ts` и `tsconfig.tests.json` |
+| сироты GM-02 **1 097 строк** (`analysis-workbench` 207+450, `tilt-surface` 162, `autopsy-examine` 138, `spoiler-ladder` 71, `pipeline-spy` 69) | **F** | ARCH уже доказал набор |
+| 4 приватных evidence-workflow | **F** | удалить после переноса утверждений в `ci.yml` |
+| 5 веток без merge-base с `main` | **F** | архив; кандидатами на слияние быть не могут |
+
+---
+
+## E. Архитектурный аудит
+
+### E1. Нарушения собственных инженерных контрактов (`AGENTS.md`)
+
+| контракт | факт |
+|---|---|
+| «homepage — read-model из `src/lib/homepage-projection.ts`» | **нарушен на GM-02, PR #157, ENG, SOLO, ARCH**: 219 строк недостижимы; `src/app/page.tsx` у GM-02 — 24 строки прямой композиции. Жив только на `main`. 8 тестов проходят, потому что единственный потребитель — сам тест |
+| «`ExperienceQualityProvider` владеет runtime quality/renderer/Lite/reduced-motion; второй машины состояний движения нет» | **соблюдён** (см. отзыв в C4) |
+| «`film-package-integrity.ts` — ворота публикации, никогда не ослаблять» | **соблюдён на всех ветках** |
+| «спойлеры — граница проекции данных через `film-module-projection.ts`» | **соблюдён**: сравнение уровней живёт только в `src/lib/spoilers.ts` |
+| «`methodologyVersion` обязателен в метаданных» | **PR #157 перезаписывает значение поля**, проверяемого воротами: `deepwaters-method-v1` → `editorial-method-v1` в `the-fast-and-the-furious.ts:1597` и `the-truman-show-canonical.ts:1447` (третье вхождение — в мёртвом `the-truman-show.ts:1702`). Подтверждено на `f88fc8a4` |
+| «слияние готово, когда точная верхушка PR проходит locked install, typecheck, domain regression, lint, preview build/smoke, headless-Chrome a11y, clean public rebuild, security smoke» | **ни одна ветка не прошла clean public rebuild** до моей проверки B2; headless-Chrome a11y локально невозможен (нет бинарника) |
+
+### E2. Мёртвый код (пересчитано честно)
+
+Мой первый анализатор не учитывал `lazy(() => import(...))` и `@import` CSS и давал ~78 ложных
+«неиспользуемых CSS». Пересобрал (`deadcode2.py`: динамический импорт, `@import`, разрешение
+`@/`, корни = все файлы маршрутов Next).
+
+**Отзываю** утверждение, что `fear-journey.tsx` / `memory-journey.tsx` мертвы: они живы через
+`lazy()` в `dive-experience.tsx:10-11`.
+
+| ветка | модулей | недостижимо | мёртвых строк |
+|---|---|---|---|
+| `main` | 166 | 7 | 3 115 |
+| **GM-02** | 217 | **14** | **4 431** |
+| PR #157 | 224 | 19 | 4 909 |
+| ENG | 210 | 14 | 4 431 |
+| SOLO | 212 | 14 | 4 431 |
+| REGE | 170 | 9 | 3 962 |
+| BRAND | 175 | 7 | 3 115 |
+| ARCH | 167 | 8 | 3 334 |
+
+Общее ядро на **всех** ветках, включая `main` — **3 234 строки** (см. D2, класс B).
+
+Сироты, подтверждённые по имени экспорта (1 ссылка = собственное объявление, 0 в тестах):
+GM-02 — 1 097 строк; PR #157 — 478 строк (`scene-study.tsx` 293, `caustics-cover-hero.tsx` 57,
+`scripture-plate.tsx` 48, `hero-scene.ts` 49, `spoiler-break.css` 31); REGE — 847 строк
+build-time инструментации.
+
+### E3. Мёртвые CSS-селекторы против реально отрендеренного HTML
+
+Снял 15 маршрутов GM-02 в публичном режиме, сопоставил с 950 различными классовыми селекторами
+в 73 CSS-файлах:
+
+```
+не встречаются в серверном HTML:              363
+  рендерятся живым компонентом
+  (клиент/состояние/интерактив — легитимно):  135
+  ИСТИННО МЁРТВЫЕ (ни один живой компонент
+  не ссылается на класс):                      228   (24 % всех селекторов)
+```
+
+| файл | мёртвых | gated |
+|---|---|---|
+| `styles/home/responsive.css` | 42 | 3 |
+| `styles/home/analysis.css` | 38 | 2 |
+| `styles/optics/accessibility.css` | 17 | 5 |
+| `styles/home/evidence.css` | 16 | 0 |
+| `styles/route-states.css` | 16 | 3 |
+| `styles/home/hero.css` | 15 | 6 |
+| `styles/home/craft.css` | 13 | 0 |
+| `styles/optics/lenses.css` | 13 | 1 |
+| `styles/home/discovery.css` | 12 | 0 |
+| `styles/optics/interactions.css` | 11 | 0 |
+| `styles/article/reading.css` | 6 | 1 |
+| `styles/primitives.css` | 6 | 2 |
+| остальные 13 файлов | 13 | 102 |
+
+Концентрация — целиком старый homepage, заменённый 24-строчной `page.tsx`. Примеры мёртвых:
+`.characterGridSingle`, `.craftChip`, `.craftPressureGrid`, `.discoveryCard`, `.evidenceChain`,
+`.examineReticle`, `.heroScrollCue`, `.lensMarkGroup`, `.routeCardSkeleton`, `.spoilerLadder`,
+`.biblicalClosing`, `.filmFilter`, `.filmRowIndex`, `.journalFilms`, `.eyebrow`, `.lede`,
+`.readingMeasure`, `.shellGrid`, `.surfaceQuiet`, `.surfaceWarm`.
+**Ветвь ARCH уже удалила ровно этот набор** — будучи списанной как «not for merge».
+
+### E4. Дефект, возникающий только при комбинации двух веток — подтверждён на живой сборке
+
+REGE в ревью #157 предупредил, что `<span className="claimLedger">` попадёт под
+`.filmFinalVerdict > p` (Georgia, `clamp(1.8rem,4.5cqi,4.4rem)`). Фактическое состояние трёх сторон:
+
+| | `:not(.claimLedger)` в 4 селекторах | правило `.claimLedger` (0.85rem, `--ink-3`, 9.03:1) | компонент `ClaimLedgerNote` |
+|---|---|---|---|
+| REGE `d51648bf` | есть | есть (`modules/analysis.css:163`, `::first-letter` на `:177`) | есть, `<p>` |
+| PR #157 `a273cd02` **и `f88fc8a4`** | **есть** (4 строки) | **ОТСУТСТВУЕТ (0)** | есть, `<p>` |
+| GM-02 `a2dc1209` **и `4e387a27`** | **ОТСУТСТВУЕТ** | отсутствует | **отсутствует** |
+
+Живой HTML PR #157 (`?spoilers=full`), **46 узлов**:
+
+```html
+<div class="filmFinalVerdict"><span class="microLabel">Итоговый синтез</span>
+<p class="claimLedger" data-derived="LOW">проверки дают: низкая · момент указан приблизительно, не отдельным кадром</p>
+<p>Обязательный просмотр для взрослого зрит…
+```
+
+`<p class="claimLedger">` — **прямой потомок `.filmFinalVerdict`**, предупреждение REGE адресно.
+И вот чего REGE не увидел: на PR #157 guard-селекторы есть, а **стиля `.claimLedger` нет вообще** —
+46 оценок надёжности рендерятся голым `<p>` в панели вердикта, без цвета, размера и ширины,
+которые REGE спроектировал как «тихую квалификацию, которую читатель приглашён пропустить».
+Оба правила, которые иначе дали бы 4.4rem Georgia:
+`verdict/composition.css:283` и `:329`, `modules/analysis.css:309` и `:402`.
+
+**Слияние REGE × GM-02 без union'а CSS даст 4.4-ремный Georgia-абзац в панели вердикта** —
+потому что у GM-02 guard'ов нет. Порядок P2 в §F это закрывает явно.
+
+### E5. Дублирующиеся механизмы (перепись)
+
+| механизм | число реализаций | где |
+|---|---|---|
+| кухня 53:46 | **2** | STUDY (GM-02) / SESSION (ENG) |
+| «три свидетеля одного события» | **2** | STUDY / SESSION |
+| шесть линз (источник данных) | **2** | `data/six-lenses.ts` / `labs/six-lenses-lab.tsx` |
+| библейская табличка | **2** | GM-02 `proverbs-plaque` (живая) / PR #157 `scripture-plate` (мёртвая) |
+| скролл/якорь | **3–4** | `reader-initial-anchor`, `SpoilerDeepLinkGuard`, `reading-outline`, `hash-target` (2 редакции) |
+| Claim Ledger | **3 состояния** | REGE (полное) / PR #157 (компонент без стиля) / `main`+GM-02 (нет) |
+| evidence-harness в CI | **4 приватных + 1 общий** | §B10 |
+| проекционные функции | `main` 5 → GM-02 12 / PR #157 11 / ENG·SOLO 12 | `projectFilmIndex`, `projectSceneStudy`, `projectFilmInvestigation{,Entry,ForSlug,EntryForSlug}`, `projectSessionStateForSpoilerLevel`, `projectFilmSession` |
+| движок спойлеров | **1** ✓ | `src/lib/spoilers.ts` — конкурирующего нет нигде |
+
+### E6. Коллизии нумерации `docs/`
+
+| № | BRAND | остальные |
+|---|---|---|
+| 77 | `GOLD-SOURCES-20261129` | `INVESTIGATION-ARCHITECTURE-CONTRACT` (GM-02, ENG, SOLO, GM03, GM01) |
+| 78 | `ARENA-SANDBOX-BROWSER` | `OBSERVATORY-ENGINEERING-REVIEW` |
+| 79 | `AGENT-BRIEFS-20261129` | `SIRIUS-ENGINEERING-INTEGRATION` |
+| 80 | `COVER-PLATE` | `CANONICAL-READER-TRIAGE` |
+| 81 | `ART-POOL-AND-PLATES` | `TEAM-REVIEW-INTEGRATION` |
+| 114 | `AUDIT-HISTORY-VS-DIFF` | `EVIDENCE-BRANCH-GOES-FIRST` (REGE) |
+
+У REGE есть `tests/docs-numbering.test.ts` → при наивном слиянии покраснеет.
+
+### E7. Вес репозитория
+
+| ветка | медиа-файлов | вес | из них никогда не отдаётся |
+|---|---|---|---|
+| `main` | 135 | **10.92 МБ** | — |
+| REGE | 135 | 10.92 МБ | — |
+| ENG / SOLO / ARCH | 143 | 13.36 МБ | — |
+| GM-02 | 150 | 21.90 МБ | — (`public/covers` 11 МБ — все 12 файлов импортируются) |
+| PR #157 | 159 | **31.89 МБ** | `brand-explorations/` **9.44 МБ** |
+| BRAND | 232 | **71.23 МБ** | `images/` + `brand-explorations/` **29.40 МБ** |
+
+Наивное слияние всего → ~100 МБ. Крупнейшие неотдаваемые файлы BRAND: `images/og/bg-pick.png`
+2.73 МБ, `images/art/cover-arch.png` 2.25 МБ, `images/og/plate-on-home.png` 2.09 МБ,
+`images/og/cover-hero-mobile.png` 1.99 МБ. Отдаваемые MP4 GM-02: `covers/truman-show-motion.mp4`
+4.34 МБ, `cinematic-nocturnal-light.mp4` 2.77 МБ, `kling-hypnotic-motion.mp4` 1.68 МБ,
+`gemini-locked-off-motion.mp4` 1.54 МБ — **все импортируются** `cover-reel.ts`,
+`observatory-artwork.ts`, `observatory-manifests.ts`, `site-header.tsx`.
+
+### E8. Снятое с производства имя бренда
+
+«Глубокие воды» / "Deep Waters" в **каждом из 15 маршрутов** публичной сборки GM-02 (9–18
+вхождений на страницу), в том числе в `<title>`-шаблоне `%s · Глубокие воды`, `applicationName`,
+`openGraph.siteName`, описании `/films`, `global-error.tsx:25`, шести back-link'ах `/labs/*`,
+`page-metadata.ts:32,137,206`. В `src/` на `4e387a27` — **24 вхождения**.
+
+Rename-гейта у GM-02 **нет вообще** (`scripts/brand/` = 0 файлов). У PR #157 гейт
+**самозаклеивающийся**: `rename-legacy-name.mjs --check` возвращает 0 после `--write`, но
+`grep -rn "Глубокие воды" src/` = 19. Причина (установлена REGE): `RULES` ловят только «ёлочки»
+и латиницу `Deep Waters`, `MANUAL` без флага `i` и только строчные `[а-яё]`, post-write проверка
+переиспользует `RULES`. Фикс одной строкой:
+
+```js
+const MANUAL = /(^|[^А-Яа-яЁё])[Гг]лубок[А-Яа-яЁё]*\s+[Вв]од[А-Яа-яЁё]*/;
+```
+
+**Ни одна ветка не может продемонстрировать завершённость переименования.**
+
+### E9. Аттрибуция авторства
+
+Все коммиты подписаны `FedorMilovanov`, `Fedor Milovanov`, `arena-agent` или ботами —
+**авторство из git-метаданных неразделимо**. Единственный источник самодекларации — имена
+приватных workflow и тела коммитов:
+
+| ветка | коммитов ahead | авторы | самодекларация |
+|---|---|---|---|
+| GM-02 | 151 | FedorMilovanov 87, Fedor Milovanov 62, bot 2 | `Study evidence (GM-02)` |
+| BRAND | 74 | FedorMilovanov 74 | `Brand evidence (652db278)` |
+| ENG | 104 | Fedor Milovanov 62, FedorMilovanov 40, bot 2 | `Session evidence (GM-04)` |
+| SOLO | 139 | Fedor Milovanov 62, FedorMilovanov 39, **GM-04 36**, bot 2 | `Session evidence (GM-04)` |
+| REGE | 47 | FedorMilovanov 37, **arena-agent 10** | — |
+| PR #157 | 32 | FedorMilovanov 23, **MAX AGENT 2 8**, dependabot 1 | `MAX 2 evidence (e81caa50)` |
+| GM-03 | 90 | Fedor Milovanov 62, FedorMilovanov 26, bot 2 | — |
+| ARCH | **1** | FedorMilovanov 1 | «GM-05 W01 artifact, committed per MAX AGENT 2 instruction (comment 7252187190)» |
+| GM-01 | 3 | FedorMilovanov 3 | — |
+
+Минимум **13 самодекларированных идентичностей** на 30 веток; открытым PR владеют только четыре.
+Разделять авторство / интеграцию / верификацию по git невозможно — только по содержанию.
+
+### E10. Горячие точки конфликтов
+
+Файлы, тронутые N ветками относительно `main`: `tests/regression.test.ts` 10; `src/app/page.tsx` 9;
+`src/data/films/the-truman-show-canonical.ts` 9; `src/data/visual-assets.ts` 9; `package.json` 8;
+`src/app/layout.tsx` 8; `src/components/site-header.tsx` 8; `the-fast-and-the-furious.ts` 8;
+`src/styles/homepage.css` 8; `src/styles/primitives.css` 8; затем 36 файлов на 7
+(включая `scripts/run-regression-tests.mjs`, `scripts/{homepage,accessibility}-audit.mjs`,
+`src/app/films/[slug]/page.tsx`, `film-article/article-view.tsx`, `home/observatory-hero.tsx`,
+`lib/{film-package,film-package-integrity,page-metadata}.ts`, `tests/style-contract.test.mjs`).
+
+Попарные пересечения множеств изменённых файлов: ENG×SOLO 173; GM02×{ENG,SOLO,PR157} по 151;
+GM02×GM03 131; PR157×ENG 117; GM02×PR153 85; BRAND×PR157 38; ARCH×ENG/SOLO 27; REGE×любая ≤18;
+GM01×любая ≤17.
+
+### E11. Контейнмент (что уже где)
+
+GM-02 **содержит** PR #153 `06c699ad`, GM-03 `46ec183e`, GM-01 `47a638b1` и **всю историю ENG
+кроме верхушечного `d820fae`**. ENG `d820fae6` и SOLO `6380bc3c` имеют merge-base `7fa9c6b`:
+у SOLO 36 коммитов, которых нет в ENG, у ENG 1, которого нет в SOLO — но `git diff ENG SOLO` по
+сессионным путям даёт лишь 2 отличающихся файла (`session-experience.tsx` 2 строки,
+`hash-target.tsx` +58/−11): верхушка ENG **пере реализовала/поглотила** сессионную вертикаль без
+этих коммитов. `e5bb646 feat(session)` существует только в `arena/71aa156e`.
+
+GM-02 vs ENG (95 файлов, +4608/−5940): GM-02 **удаляет** `session-evidence.yml`,
+`scripts/session-evidence.mjs`, `docs/READER-VERTICAL-HANDOFF.md`,
+`scripts/reader-manual-scroll-regression.mjs`, все маршруты `session/*`,
+`src/components/film-session/*`, `hash-target.tsx`, `lib/film-session.ts`,
+`the-truman-show-{session,kitchen-session}.ts`; **добавляет** `study/[studyId]/page.tsx`,
+`film-study/{scene-study,study-entry}.tsx`, `film-entry-plate.tsx`,
+`home/{cover-reel,proverbs-plaque,seamless-loop,six-lenses}.tsx`,
+`data/{cover-reel,scene-studies,six-lenses}.ts`, `lib/scene-study.ts`,
+`scripts/loop-src-regression.mjs`, 5× `public/covers/*`, 4 CSS.
+
+---
+
+## F. Интеграция
+
+### F1. Пробные слияния — реальные числа (`git merge-tree --write-tree`, ничего не изменено)
+
+| пара | конфликтующих файлов |
+|---|---|
+| **REGE × BRAND** | **0 (чисто)** |
+| **ENG × GM-02** | **9** (2 контентных) |
+| ENG × SOLO | 9 (3 add/add) |
+| ENG × REGE | 18 |
+| GM-02 × REGE | 18 |
+| REGE × PR #157 | 33 |
+| ENG × BRAND | 34 |
+| GM-02 × BRAND | 40 |
+| ENG × ARCH | 43 |
+| BRAND × PR #157 | 72 |
+| **GM-02 × PR #157** | **106** |
+| **ENG × PR #157** | **113** |
+
+### F2. Выбор фундамента
+
+**Фундамент = `arena/dcd061ab-deepmoviereview` (GM-02), SHA-основа `a2dc1209` / верхушка `4e387a27`.**
+
+1. Единственная ветка, несущая **и** личные директивы владельца РЕД.49/50/52/53, **и** всю
+   историю ENG (кроме верхушки).
+2. **Самая дешёвая сборка**: 9 / 18 / 40 конфликтов против 106–113 у PR #157.
+3. Проходит все гейты на точном SHA (B1) **плюс публичную пересборку и публичный прогон** (B2) —
+   единственный кандидат, у которого проверен clean public rebuild.
+4. `npm audit` → 0 уязвимостей (против 1 moderate на `main`).
+
+**PR #157 — не фундамент.** 106/113 конфликтов (худший показатель в репозитории), мёртвая CTA в
+собственной сборке (сохраняется на `f88fc8a4`), снятое с производства имя на всех маршрутах,
+46 несстилованных узлов `claimLedger` (сохраняется), перезапись `methodologyVersion`
+(сохраняется), 9.44 МБ `brand-explorations/`. Его уникальная ценность — **6 файлов**,
+переносимых поштучно, а не 204 файла в слиянии.
+
+**PR #153 поглощён** (GM-02 содержит `06c699ad`) → закрыть после верификации переноса.
+
+### F3. Порядок пакетов
+
+| # | пакет | источник | конфликты | гейт после пакета |
+|---|---|---|---|---|
+| **P0** | заморозить `a2dc1209`/`4e387a27` как базу | — | — | все 6 гейтов зелёные (уже проверено) |
+| **P1** | верхушка ENG `d820fae`: сессионная вертикаль + `spoiler-contract.test.ts` + фикс `HashTarget` + `reader-manual-scroll-regression.mjs`; `run-regression-tests.mjs` — **union** | `b698036e` | **9** | ≥200 проверок; **матрица маршрутов даёт 200 и на `/session`, и на `/study/kitchen` одновременно** — теста, который это ловит, сейчас нет ни у кого |
+| **P2** | REGE `d51648bf`/`f76b95b4`: реестр доказательств, `ClaimLedgerNote`, **правило `.claimLedger`**, `:not(.claimLedger)` в 4 селекторах (union с P1), 4 недостающих теста, 7 фиксов из ревью #157 | `f834eeb3` | **18** (9 пред-проанализированы в `docs/110`: 4 ours / 4 theirs / 1 построчный + 7 однострочных фиксов) | ≥237 проверок; рэтчеты `overstated ≤ 43`, `uncited ≤ 3`, `ungradable === 0`; `npm audit` 0; `methodologyVersion` не изменён |
+| **P3** | **развилка комнат**: кухня = комната DIVE №4 из контента STUDY и механики SESSION; одно семейство маршрутов; `bridge` → в план | новый код | — | DIVE = 4 комнаты; `/session/*` и `/study/*` не сосуществуют; net **−3 000 строк** |
+| **P4** | BRAND cover-motion по `docs/108` + docs 104–118 с перенумерацией 6 коллизий | `652db278` | **40** | SHA-манифест + 3 теста; `docs-numbering.test.ts` зелёный; **0 новых байтов вне `public/`** |
+| **P5** | ARCH **cherry-pick, не слияние**: 13 удалений + оптика `.livingFrame` position/overflow (зум 200%) | `a74e6946` | n/a | 228 мёртвых селекторов → 0; `style-contract` 0 |
+| **P6** | PR #157 **порт 6 файлов**: `articleSpoilerBar` + `SpoilerLevelControl` (с новым `ariaLabel`) в поток чтения, Georgia, `site-identity.ts`. Затем закрыть #157 | `e81caa50` | n/a | орган уровня в потоке (смещение < начала приложения); **ссылка деэскалации с якорем**; 0 мёртвых CTA |
+| **P7** | rename-гейт: фикс REGE `MANUAL` + **в `ci.yml`** | — | — | `grep -rn "Глубокие воды" src/` = **0** (сейчас 24 на GM-02) |
+| **P8** | очистка: `brand-explorations/` 9.44 МБ из дерева; 1 097 строк сирот GM-02; тесты, фиксирующие корпус v1 (**3 234 строки данных сохранить**) | — | — | `deadcode2` → 0 сирот среди компонентов; вес дерева ≤ 25 МБ |
+| **P9** | унификация CI: 4 приватных workflow удалить, их реальные утверждения перенести в `ci.yml` как trunk-jobs | — | — | ни один workflow не привязан к ветке; каждый PR прогоняет study/session/brand/evidence-проверки |
+| **P10** | главная: восстановить `homepage-projection.ts` как единственный read-model + DIVE-CTA на обложке | — | — | `/` содержит ≥1 ссылку на `/dive`; `homepage-projection` достижим из `src/app/page.tsx` |
+
+**Зависимости:** P1 → P2 (union CSS и списка тестов) → P3 (нужны обе вертикали в одном дереве,
+чтобы выбрать по замеру, а не по вкусу) → P4 ∥ P5 → P6 → P7 → P8 → P9 → P10.
+
+**Правило закрытия PR:** #153, #156, #157 закрываются **только после** проверки полного переноса
+на собранном дереве; ветки не удаляются.
+
+### F4. Риски и альтернативы
+
+| риск | вероятность | альтернатива |
+|---|---|---|
+| P1 оживит сессионную вертикаль, и P3 придётся удалять то, что только что влито | высокая | сознательно: P1 нужен **именно как измерительный стенд**. Если владелец запретит сессионную вертикаль до P3 — брать из `d820fae` только `spoiler-contract.test.ts`, фикс `HashTarget`, `reader-manual-scroll-regression.mjs` и union раннера (4 файла, 0 контентных конфликтов) |
+| P2 без union CSS даёт 4.4rem Georgia-абзац (E4) | **уже случится, если забыть** | union четырёх селекторов + правило `.claimLedger` одним коммитом, с проверкой живого HTML на 46 узлах |
+| P4 приносит 29.40 МБ неотдаваемых медиа | высокая | принимать только `public/`-часть pack'а по SHA-манифесту `docs/108`; `images/` и `brand-explorations/` — в отдельный архив вне дерева сборки |
+| P5 удалит файл, который читает `regression.test.ts` | средняя (известный случай: `docs/109 §3` велит удалить `observatory-hero.tsx`, а два теста читают его с диска → ENOENT; REGE отозвал это — файл жив при их `page.tsx`) | перед каждым удалением: `grep` по `tests/` и `scripts/`, затем полная пересборка |
+| P6 переносит `methodologyVersion` | низкая при поштучном переносе | переносить 6 файлов явно, **не** сливать ветку; добавить утверждение `methodologyVersion === "deepwaters-method-v1"` |
+| P9 теряет утверждения приватных harness'ов | высокая | перед удалением каждого workflow выписать его шаги и перенести утверждения в `ci.yml` по одному |
+| PR #157 продолжит развиваться параллельно (уже +2 коммита за время моего раунда) | высокая | зафиксировать «последний принимаемый SHA» и объявить, что всё после него переносится вручную |
+
+### F5. Матрица приёмки (один SHA; ничего не объявляется без запуска)
+
+| гейт | инструмент | порог |
+|---|---|---|
+| установка | `npm ci` (locked) | exit 0 |
+| типы | `tsc --noEmit` | 0 |
+| линт | `npm run lint` + `scripts/style-contract.mjs` | 0 |
+| доменная регрессия | `run-regression-tests.mjs` (**union всех наборов**) | все наборы перечислены явно; 0 пропусков |
+| негативный контроль спойлеров | `spoiler-contract.test.ts` | NONE ≠ MAJOR |
+| рэтчеты доказательств | REGE | `overstated ≤ 43`, `uncited ≤ 3`, `ungradable === 0` |
+| мутации критических контрактов | рэтчеты REGE + спойлер-проекция | мутант краснеет |
+| production build | `next build` | 0 |
+| **clean public rebuild** | preview OFF, indexing ON | robots/sitemap/canonical/404 как в B2 |
+| серверный HTML без JS | curl по 5 уровням | 0 маркеров финала на NONE; орган уровня в потоке; **ссылка деэскалации с якорем** |
+| глубокие ссылки | каждый `href` из каждого маршрута | 0 → 404 |
+| возврат к позиции чтения | FULL → NONE с якорем | позиция сохранена |
+| браузеры | Chromium / Firefox / WebKit | axe 0 critical |
+| мобильные ширины | 390 / 360 px | непрерывное чтение |
+| AT | NVDA / VoiceOver / клавиатура | реальный AT, не только axe |
+| reduced-motion / forced-colors | конфигурируемые состояния | все состояния оценены |
+| no-JS | отключённые скрипты | спойлер-граница работает документной навигацией |
+| ошибки хранилища/медиа | localStorage quota, отсутствующее видео | fail-closed |
+| безопасность | `npm audit`, `secret-scan` | 0 moderate+ |
+| Vercel Preview | — | **заблокировано квотой до ~2026-12-01T21:51Z** |
+
+**Чего нельзя прогнать в этой песочнице (с доказательствами, а не отговорками):**
+
+- **Браузерные гейты**: `find / -maxdepth 6 -name headless_shell -o -name chrome -type f` → пусто;
+  `~/.cache/ms-playwright` отсутствует; системных `google-chrome`/`chromium` нет; `CHROME_BIN` не
+  задан. `scripts/browser-audit.mjs:24-52` (`findChrome()`) бросает
+  «No Chrome/Chromium binary is available on this runner.» → 611/611 и axe-сканы **только в CI**.
+- `tests/bundle-tools.test.mjs`: **нет ffmpeg**; красный локально и на чистом `4fc661b` → красный
+  по окружению, зелёный в CI.
+- Vercel Preview: дневная квота (100 деплоев) исчерпана.
+- Исходящая сеть: `curl https://www.gradesaver.com/...` → code `000`.
+- `gh api repos/.../dependabot/alerts` → 403.
+- Node 22.22.3 против `engines.node: 24.x` → `npm ci --engine-strict=false`. **Это обход
+  ограничения песочницы, не обход защиты CI.**
+
+---
+
+## G. Критика
+
+### G1. Решения предыдущих агентов, которые неверны или недостаточны
+
+1. **MAX AGENT 2 / PR #157: «CI Run 46506374753 — 100% SUCCESS», 196/196, 42/42 — при мёртвой
+   CTA в собственной сборке.** Не «мелочь»: статья ведёт читателя на несуществующую страницу.
+   Причина не в халатности, а в структуре — приватный `max2-evidence.yml` не вызывает
+   `scripts/study-evidence.mjs`, а `regression.test.ts` проверяет исходник текстом. **Зелёный
+   статус не равен работающему продукту.** Подтверждено на `f88fc8a4`.
+2. **PR #157: 46 узлов `<p class="claimLedger">` без единого правила CSS.** Guard-селекторы
+   перенесены, стиль — нет. Никто не заметил, потому что ни один тест не смотрит на вычисленный
+   стиль, а визуально голый `<p>` «не ломается».
+3. **GM-02: удаление сессионной вертикали вместе с `spoiler-contract.test.ts`.** Удаление фичи —
+   допустимое продуктовое решение; удаление **единственной машинной гарантии главного обещания**
+   вместе с ней — нет. На GM-02, PR #157, REGE, BRAND и SOLO негативного контроля спойлеров нет.
+4. **GM-02: разрыв контракта `homepage-projection.ts`.** 24-строчная `page.tsx` собирает главную
+   напрямую, 219 строк проекции мертвы, 8 тестов зелёные, потому что потребитель — сам тест.
+   Это ложно-зелёный контракт в ядре архитектуры.
+5. **GM-02: 0 ссылок на `/dive` с главной** при прямой директиве владельца idx 5 «Это уже должна
+   быть основная фича сайта». Фича есть, входа нет.
+6. **Все агенты: четыре приватных evidence-workflow, привязанных к `push: branches: [своя ветка]`.**
+   Каждый построил себе harness, невидимый для магистрали. Это институциональная причина, по
+   которой «зелёный CI» у всех разный и никому не доверяет владелец.
+7. **Все агенты: захардкоженный список наборов в `run-regression-tests.mjs`.** REGE оставил
+   комментарий «Every new tests/*.test.ts belongs in this list» — то есть проблема осознана, но
+   не устранена: список по-прежнему ручной, и новый тест молча не запускается.
+8. **BRAND: 29.40 МБ медиа вне `public/`.** Репозиторий раздут в 6.5 раза относительно `main`
+   файлами, которые не отдаются никогда. Ценность исследования реальна, место выбрано неверно.
+9. **MAX SOLO: четвёртый механизм скролла** (`settleScroll`, отложенный `scrollIntoView`).
+   ENG `d820fae` явно отказался от этого подхода с внятным обоснованием («No delayed corrections
+   may pull a reader back after they start reading») — и это решение осталось незамеченным.
+10. **ARCH помечен «not for merge» целиком.** При этом в нём лежит **проверенный набор удалений**,
+    который независимо подтверждён моим замером 228 мёртвых селекторов. Отказ от ветки целиком
+    стоил проекту готовой очистки на ~1 100 строк + 7 CSS-файлов.
+11. **`docs/116-INVENTORY-GOLDEN-IDEAS.md` (BRAND) — хорошая инвентаризация, но с ошибкой**,
+    которую обнаружил REGE и которую я подтверждаю: §3 предписывает удалить `observatory-hero.tsx`,
+    тогда как `tests/regression.test.ts` читает этот файл с диска в двух тестах → ENOENT. Файл жив.
+    Инвентаризацию нельзя применять буквально без проверки.
+12. **Никто не увидел развилку кухни**, потому что никто не собирал дерево, содержащее обе
+    вертикали. Это системный пробел метода (сборка = своя ветка), а не чья-то невнимательность.
+
+### G2. Критика собственных выводов Round 1 (отозванные утверждения)
+
+Честность важнее консистентности. Четыре моих прежних утверждения **отозваны**:
+
+| было | стало | почему |
+|---|---|---|
+| «`<meta name="robots" content="noindex, nofollow">` на каждом уровне включая NONE» | **неверно**. В публичном режиме NONE индексируемо, non-NONE = `noindex, follow`, canonical чистый | артефакт `DMR_PREVIEW_CONTENT_ENABLED=true`, а не дефект приложения. Владелец прямо запретил выдавать инфраструктурное за продуктовое |
+| «`fear-journey.tsx` / `memory-journey.tsx` — мёртвый код» | **неверно**, они живы | анализатор v1 не учитывал `lazy(() => import(...))`; пересобран `deadcode2.py` |
+| «PR #157 имеет 9 ключей хранилища и вторую машину состояний движения» | **неверно**: живых ключей 5, вторая машина (`hero-scene.ts`) мертва | `caustics-hero-{display,master}` и `caustics-water-light-cathedral-v1` — id манифестов, не ключи |
+| «`/study/kitchen` отсутствует в sitemap — дефект» | **неверно**: намеренно, маршрут `index:false` по замыслу | комментарий в `study/[studyId]/page.tsx:34` |
+
+Также: наивный regex/`HTMLParser` для вложенных `<details>` дал 21 КБ / 3 % вместо 454 КБ / 67 %.
+Все дальнейшие замеры вложенных раскрытий делаются depth-walk.
+
+### G3. Критика других кандидатов
+
+Содержимое отчётов `MERIDIAN`, `FATHOM`, `SEXTANT` я **не читал** (см. A4) — критиковать их
+выводы без чтения было бы недобросовестно, а читать — значит потерять независимость. По
+git-метаданным фиксирую один факт, значимый для будущего SUPER MAX:
+
+- `arena/27f4a673` (`MERIDIAN`, `a1dacbf4`) — 1 файл, 378 строк;
+- `arena/b5a39b02` (`FATHOM`, `d5aec1c0`) — 1 файл, 410 строк;
+- `arena/f9156b61` (`SEXTANT`, `1d4745c6` + `892ee02`) — 14 файлов: 2 документа и 12 JPG-скриншотов
+  в `docs/supermax/CANDIDATES/evidence/`, причём `892ee02` объявлен как
+  «canonical plan, idea inventory, decision log and acceptance matrix (ROUND 1)».
+
+**Риск координации:** владелец требует ровно один канонический план, один журнал решений и одну
+матрицу приёмки. Появление второго набора таких документов на отдельной ветке означает, что после
+выбора SUPER MAX потребуется явная консолидация: либо признать один набор каноническим и
+поглотить остальные, либо объявить все кандидатские отчёты историческими входными данными.
+Ни одна из трёх веток не содержит продуктового кода — это проверено diffstat'ом против `main`.
+
+---
+
+## H. Собственное видение
+
+### H1. Диагноз одной фразой
+
+**Журнал перевёрнут.** Интерактив, который владелец назвал главной фичей сайта, не имеет входа с
+главной (0 ссылок на `/dive` на `/`, `/films`, `/methodology`), а технический реестр занимает 67 %
+тела страницы статьи. Продукт построил четыре интерактивные вертикали вокруг одной статьи — и ни
+одной вокруг журнала.
+
+### H2. Предложение
+
+**Сайт — это журнал комнат, а не статья с приложениями.**
+
+Один контентный хребет: `Фильм → Статья (главы) → Комнаты (интерактив под потолком спойлеров) →
+Реестр доказательств (связанный, не встроенный)`.
+
+**Комната** — единственная интерактивная единица, с пятью обязательными полями. Все пять уже
+существуют в коде — в четырёх разных системах:
+
+1. **потолок** — уровень спойлеров (есть: `src/lib/spoilers.ts`, единственный движок);
+2. **кадр** — still + таймкод (есть в STUDY: 53:46 / 54:15 / 54:25 / 54:32 / 54:35);
+3. **≥2 точки зрения** — «три свидетеля одного события» (есть и в STUDY: Труман / Зритель шоу /
+   Аппаратная, и в SESSION: «Три адресата одного жеста»);
+4. **один решающий вопрос** (есть в ARCH `cross-examination.tsx`: «Почему это утро повторяется по
+   расписанию?» — единственный вопрос сцены, который версия «простого совпадения» не выдерживает);
+5. **контракт возврата** — куда читатель возвращается в статью, с каким уровнем и с какой позицией.
+
+Пять полей закрывают четыре вертикали: DIVE даёт потолок и решающий вопрос, STUDY — кадр и точки
+зрения, SESSION — порог и механику шагов, INVESTIGATION — решающий вопрос на LOCKED-записях при
+потолке NONE. Ни одна не самодостаточна, и это не случайность: **все четыре строили одну и ту же
+абстракцию вчетвером, не зная друг о друге.**
+
+Комнаты по spec владельца: `sirius` (NONE, есть), `fear` = «Вода: страх…» (MINOR, есть),
+`memory` (есть; в списке владельца её нет — оставить, она работает),
+`bridge` = «Мост: цена дружбы» (MAJOR, **построить**; атрибуцию дубля Марлона не утверждать),
+`kitchen` = «Кухня: кому адресована речь?» (MAJOR, **собрать из двух существующих**).
+
+**Приложение перестаёт быть секцией страницы и становится маршрутом.** «Путь от тезиса к
+источнику» с 306 блоками бойлерплейта — это не чтение, это реестр. Он уходит на
+`/films/[slug]/evidence` (`noindex, follow`, ссылка от каждого утверждения), а в статье остаётся
+однострочная квалификация, которую спроектировал REGE: 0.85rem, `--ink-3`, контраст 9.03:1.
+Один этот ход режет FULL с 2 291 КБ до ~800 КБ и с 48 682 слов до ~16 000 — и делает статью
+читаемой на телефоне, что есть требование №1 владельца. **Это решение владельца, а не моё** (§I1).
+
+**Лестница спойлеров становится двусторонней.** Восстановить `articleSpoilerBar` в потоке чтения
+(вариант (A) idx 56) и добавить то, чего нет ни у кого: **деэскалацию с сохранением позиции** —
+`?spoilers=none#<последний прочитанный блок>`. Это контракт, проверяемый по серверному HTML без JS.
+
+**Главная = выбрать, потом нырнуть.** Обложечная лента уже даёт выбор (idx 12 выполнен: `id="films"`
+на `coverReelSection`, «Фильмы» → `/#films`). Каждая обложка получает число комнат и вход
+«Сеанс наблюдения» на текущем потолке читателя (idx 5). CTA — **на обложке, а не в герое**, потому
+что DIVE должен быть привязан к *выбранному* фильму: это требование владельца из ревью #153.
+
+**Обложка = Depth, единственная.** РЕД.49 исполнен в GM-02 и проверен мной в публичном HTML:
+`observatoryHero` + `coverReel` + `sixLenses` + `proverbsAside`, один видео-эмблем бренда,
+никакого переключателя обложек, заголовок «Look beyond the frame» без точки. **Я это не
+пересматриваю.** Знак и финальный MP4 — открытая зона (idx 22): я не объявляю их принятыми и не
+замораживаю; движение эмблема остаётся за `ExperienceQualityProvider`.
+
+### H3. Критика собственных идей — жёстко, как чужих
+
+1. **«Комнаты поглощают всё» рискует стать абстракцией ради абстракции**, что владельцем прямо
+   запрещено. Страховка: тип `Room` не создаётся, пока P1+P2 не зелёные и развилка кухни не
+   измерена на реальной сборке, содержащей **обе** вертикали. Жёсткий порог: **абстракция обязана
+   удалить больше строк, чем добавляет** (цель −3 000 net). Не удаляет — беру простой вариант:
+   оставить `/study/[studyId]`, удалить `/session/*`, перенести порог SESSION в STUDY. Решение
+   принимается по числу строк, а не по красоте.
+2. **Перенос реестра в маршрут может нарушить правило владельца «технический реестр — как
+   приложение».** Мои слова владельца — о *статусе*, а не о *нахождении внутри того же
+   HTML-документа*: связанный реестр остаётся приложением. Но это изменение читательского опыта,
+   а не рефакторинг → **выношу как решение владельца, а не решаю молча**, ровно как он поступил в
+   idx 56. **Важное обновление:** REGE `f76b95b4` сузил свой appendix-гейт именно до асимметрии
+   («нельзя, чтобы читатель видел утверждение, но не видел его квалификацию») и прямо записал:
+   «Whether the register should reach the reader without a click is a product question for the
+   owner, and a product question is not a test's to settle». Значит **тестового препятствия моему
+   предложению больше нет** — осталось только продуктовое решение владельца. Это не моя заслуга,
+   и я фиксирую это как точное состояние, а не как подтверждение своей правоты.
+3. **Цель −3 000 строк провоцирует удалить корпус v1 (3 234 строки)**, что владельцем запрещено.
+   Явно исключаю его из цели: файлы остаются, уходят только фиксирующие их утверждения.
+4. **Моя двусторонняя лестница может сломать негативный контроль GM-03**: ссылка деэскалации на
+   NONE — ещё одна поверхность, через которую может протечь финал, если якорь или подпись блока
+   содержат спойлер. Требование: деэскалация проходит `spoiler-contract.test.ts` отдельным кейсом,
+   а не исключением.
+5. **DIVE-CTA на главной конфликтует с idx 12**, если жёстко привязан к одному featured-фильму.
+   Решение владельца уже было (ревью #153): DIVE привязывается к выбранному фильму. Значит CTA на
+   обложке — иначе я повторю ту же ошибку, за которую владелец раскритиковал «сразу попал на
+   Трумана».
+6. **Мой план из 10 пакетов сам по себе риск**: длинная цепочка слияний при активной команде
+   (три ветки сдвинулись за один мой раунд) может устареть быстрее, чем будет выполнена.
+   Страховка: каждый пакет начинается с повторной проверки SHA верхушек и переноса дельты;
+   P1–P3 обязаны быть выполнены до того, как кто-либо ещё продолжит продуктовую разработку.
+
+---
+
+## I. Незакрытые вопросы
+
+### I1. Решения владельца (я их не принимаю)
+
+1. **Реестр доказательств: внутри страницы или связанный маршрут?** Тестовое препятствие снято
+   REGE `f76b95b4`; продуктовое решение открыто. От него зависит 454 КБ / 32 844 слова / 67 %
+   тела страницы и читаемость на мобильном.
+2. **Вариант (A) или (B) из idx 56.** (A) — орган уровня в потоке чтения (реализован и проверен
+   в PR #157); (B) — объявление уровня через query на входе с переписыванием ~30 проверок.
+   Я рекомендую (A), но это решение владельца.
+3. **Сессионная вертикаль: восстанавливать или снять?** 5 245 строк + 1 763 строки CSS. Если
+   снимать — P1 урезается до 4 файлов.
+4. **Investigation ARCH «Day 10 909»: возвращать в план или отклонить?** ~1 900 строк, NONE-потолок
+   только на LOCKED-записях. `docs/116 §5` прямо запрещает сливать `a74e6946` целиком.
+5. **Знак и финальный MP4** — открытая зона (idx 22). Владелец недоволен текущим знаком.
+6. **`next@16.4.6`** — вне диапазона dependabot-PR #149; нужен отдельный PR или расширение #149.
+
+### I2. Что обязан проверить будущий руководитель
+
+| № | вопрос | как проверить |
+|---|---|---|
+| 1 | Сохраняется ли мёртвая CTA PR #157 на верхушках после `f88fc8a4` | `git cat-file -e <tip>:'src/app/films/[slug]/study/[studyId]/page.tsx'` + `grep StudyEntry article-view.tsx` |
+| 2 | Появится ли `.claimLedger` как правило в PR #157 | `grep -rn "^\.claimLedger" src/styles/` |
+| 3 | Возьмёт ли GM-02 `spoiler-contract.test.ts` | `git cat-file -e <tip>:tests/spoiler-contract.test.ts` + список в `run-regression-tests.mjs` |
+| 4 | Появится ли rename-гейт на GM-02 и станет ли он несамозаклеивающимся | `scripts/brand/rename-legacy-name.mjs --check`, затем `grep -rn "Глубокие воды" src/` = 0 |
+| 5 | Остаются ли приватные workflow привязанными к ветке | блок `on: push: branches:` каждого из 4 файлов |
+| 6 | Не появились ли новые ветки/PR с продуктовым кодом | `git fetch origin '+refs/heads/*:refs/remotes/all/*' --prune` + `gh pr list --state open` |
+| 7 | Реальная приёмка в браузере и AT | только в CI: локально нет Chrome/Chromium и macOS |
+| 8 | Vercel после сброса квоты (~2026-12-01T21:51Z) | повторный деплой и проверка preview-URL, а не цитирование старых ссылок |
+| 9 | Поведение при 2 опубликованных фильмах | тест 0/1/2 фильма существует только в PR #153 — перенести |
+| 10 | `tests/bundle-tools.test.mjs` | локально красный без ffmpeg **и на чистом `4fc661b`** → окружение, не дефект; не «чинить» |
+| 11 | Не конфликтует ли `docs-numbering.test.ts` REGE с нумерацией BRAND | 6 коллизий: 77, 78, 79, 80, 81, 114 |
+| 12 | Консолидация кандидатских документов | §G3: второй набор «канонического плана» на `arena/f9156b61` |
+
+### I3. Ограничения среды (не дефекты приложения)
+
+Отсутствие бинарника Chrome/Chromium; отсутствие ffmpeg; отсутствие macOS/NVDA; заблокированная
+исходящая сеть (`curl` → code `000`); 403 на `dependabot/alerts`; квота Vercel
+`api-deployments-free-per-day`; node 22.22.3 против `engines.node: 24.x`; 2 CPU / 3 ГБ RAM.
+Исторически: песочница одного из агентов получила 403 от gist и Google Drive, поэтому его W02-патч
+существует только на ветке `arena/71aa156e`, без опубликованного артефакта.
+
+---
+
+## J. Итоговая рекомендация
+
+### J1. Почему моё решение сильное
+
+1. **Оно измерено, а не пересказано.** Каждый вывод привязан к SHA, команде или живому
+   HTTP-запросу. Я поднял три production-сборки одновременно (3210/3211/3212) и сравнил их
+   построчно — именно так нашлась развилка кухни, которую не видел никто, потому что ни одна
+   сборка не содержит обе вертикали.
+2. **Оно актуально на момент публикации.** Три ветки сдвинулись во время моего раунда; я
+   перепроверил каждую ключевую находку на новых верхушках (§A3.1) и отдельно зафиксировал, что
+   изменилось к лучшему у других (PR #157 портировал guard GM-02 и добавил `ariaLabel`; REGE сузил
+   свой гейт).
+3. **Оно самокритично.** Четыре собственных утверждения отозваны с объяснением причины (§G2) —
+   включая одно, которое я мог бы выдать за продуктовый дефект, хотя это был артефакт
+   конфигурации preview-режима. Владелец прямо запретил такую подмену.
+4. **Оно разделяет факт, интерпретацию и решение.** Отдельно: что измерено; что это значит;
+   что является решением владельца. Шесть решений владельца вынесены явно (§I1), а не приняты
+   за него.
+5. **Оно даёт порядок, а не перечень.** P0–P10 с числами конфликтов, гейтом после каждого пакета,
+   зависимостями, рисками и альтернативами на случай, если владелец запретит любой из шагов (§F3–F4).
+6. **Оно выбирает фундамент по фактическому состоянию, а не по имени или обещанию**: PR #157 не
+   является фундаментом именно потому, что был ранее назначен «главным», — 106/113 конфликтов и
+   четыре подтверждённых дефекта против 9 конфликтов у GM-02.
+7. **Оно знает цену мусору и цену исследованию.** 228 мёртвых селекторов и 1 097 строк сирот —
+   на удаление; 3 234 строки корпуса v1 и 29.40 МБ BRAND-медиа — на сохранение вне дерева сборки.
+   Ни одно удаление не предлагается без доказательства безопасности, и ни один набор удалений не
+   изобретён заново: ARCH уже сделал его, и я это независимо подтвердил.
+
+### J2. Что я готов взять на себя
+
+- **P1 + P3 одним заходом** — влить верхушку ENG `d820fae` в GM-02 (9 конфликтов, оба
+  аддитивные), получить дерево, где обе вертикали кухни живы одновременно, прогнать union-гейты и
+  разрешить развилку одной комнатой DIVE `kitchen`: контент из STUDY, механика порога из SESSION,
+  `bridge` — в план. Критерий P1: матрица маршрутов даёт 200 и на `/session`, и на `/study/kitchen`
+  одновременно. Критерий P3: ровно один из них, net −3 000 строк, `spoiler-contract.test.ts`
+  подключён к раннеру магистрали.
+- **P9 (унификация CI)** — как самый системный из пакетов: четыре приватных harness'а в trunk-jobs.
+  Это устраняет причину, по которой «зелёный CI» перестал быть доказательством.
+- **Роль независимого аудитора** до назначения: архитектурный аудит, проверка интеграции, поиск
+  регрессий, редакционная проверка, UX-критика, независимая приёмка. **Продуктовую разработку
+  самостоятельно не продолжаю** — перехожу в режим советника, как предписано этим этапом.
+
+### J3. Чего я делать не буду
+
+Не буду создавать новую ветку. Не буду выполнять массовые слияния до слова владельца. Не буду
+удалять ветки или историю. Не буду закрывать PR до проверки полного переноса. Не буду выдавать
+локальную проверку за production-приёмку и инфраструктурный отказ — за дефект приложения. Не буду
+объявлять PASS для теста, который не запускался: браузерные гейты, реальный AT и Vercel Preview в
+этой среде непроверяемы, и они помечены как непроверенные, а не как пройденные.
+
+---
+
+*Конец отчёта. Единственный коммит этой ветки — данный файл.*
