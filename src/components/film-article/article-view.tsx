@@ -492,7 +492,6 @@ export function ArticleView({
           {filmSlug === "the-truman-show" && evidenceById?.has("truman-ev-light") && evidenceById.has("truman-ev-light-explanation") ? <Link className="buttonPrimary" href={diveHref}>Начать погружение →</Link> : null}
           {sceneStudyEntry ? <Link className="microLabel" href={sceneStudyEntry.href}>Исследовать сцену →</Link> : null}
           {sessionInvite ? <Link className="microLabel" href={sessionInvite.href}>Сеанс наблюдения →</Link> : null}
-          {filmSlug === "the-truman-show" && evidenceById?.has("truman-ev-light") && evidenceById.has("truman-ev-light-explanation") ? <Link className={sessionInvite ? "microLabel" : "buttonPrimary"} href={diveHref}>Начать погружение →</Link> : null}
           <Link className="microLabel" href={`/films/${filmSlug}/making`}>Как это снимали →</Link>
           <a className="microLabel" href="#film-evidence-appendix">Сцены и источники ↓</a>
         </div>
