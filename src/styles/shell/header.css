@@ -42,6 +42,7 @@
     border-color var(--duration-standard) var(--ease-quiet);
 }
 
+.siteHeader:not([data-observatory]),
 .siteHeader[data-scrolled],
 .siteHeader:has(.menuButton[aria-expanded="true"]),
 .siteHeader:has(.siteMenu[data-open]) {
@@ -184,7 +185,7 @@
 @media (forced-colors:active) { .siteHeader .brandMark { outline:1px solid CanvasText; outline-offset:1px; } }
 .siteHeader .brandText { display:grid; gap:.3rem; justify-items:center; }
 .siteHeader .brandText strong { font:500 1.06rem/1 var(--font-display); letter-spacing:.22em; text-indent:.22em; text-transform:uppercase; white-space:nowrap; color:var(--ink-1); }
-.siteHeader .brandText small { display:flex; align-items:center; gap:.5em; font:400 .5rem/1 var(--font-meta); letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); white-space:nowrap; }
+.siteHeader .brandText small { display:flex; align-items:center; gap:.5em; font:400 .5rem/1 var(--font-meta); letter-spacing:.16em; text-transform:uppercase; color:var(--ink-1); white-space:nowrap; }
 .siteHeader .brandText small::before,.siteHeader .brandText small::after { content:""; width:1.1em; height:1px; flex:none; background:currentColor; opacity:.55; }
 .menuButton,.siteMenuFallback summary { border-radius:5px; background:var(--instrument-base); border-color:var(--instrument-line-strong); color:var(--instrument-text); }
 .menuButton svg { width:18px; height:18px; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; flex:none; }

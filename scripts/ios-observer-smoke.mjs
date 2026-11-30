@@ -82,7 +82,6 @@ try {
   await page.goto(url, { waitUntil: "load" });
   const spoilerReady = await until(() => proxy.events.find(event => event.kind === "ready" && event.pageId !== ready.pageId &&
     event.timestamp > sceneMeasured.arrived.timestamp && event.url === url), "Fresh FULL article not observed");
-  await page.locator('.articleHeaderLinks a[href="#film-evidence-appendix"]').tap();
   await page.locator('.spoilerOption').first().tap();
   await until(() => proxy.events.some(event => event.kind === "ready" && event.pageId !== spoilerReady.pageId &&
     event.url === `${proxy.baseUrl}${nativeArticlePath}`), "NONE article not observed after touch");
@@ -124,7 +123,6 @@ try {
   const syntheticSpoiler = await context.newPage();
   await syntheticSpoiler.goto(url, { waitUntil: "load" });
   const syntheticFull = await until(() => proxy.events.slice(negativeStart).find(event => event.kind === "ready"), "Synthetic spoiler document not observed");
-  await syntheticSpoiler.locator('.articleHeaderLinks a[href="#film-evidence-appendix"]').tap();
   await syntheticSpoiler.locator('.spoilerOption').first().evaluate(element => element.click());
   await until(() => proxy.events.slice(negativeStart).some(event => event.kind === "ready" && event.pageId !== syntheticFull.pageId &&
     event.url === `${proxy.baseUrl}${nativeArticlePath}`), "Synthetic spoiler click did not reach NONE");

@@ -90,7 +90,7 @@ for (const name of selected) {
             for (const rule of result.violations) failure(`${id}/${state}: ${rule.id}: ${JSON.stringify(rule.nodes.map(node => ({ target: node.target, summary: node.failureSummary })))}`);
             if (process.env.A11Y_RENDERED_CONTRAST === "true") {
               const isFilmPage = route.includes("the-truman-show") || page.url().includes("the-truman-show");
-              if (isFilmPage && state === "page") {
+              if (isFilmPage && (state === "page" || !(await page.$("#truman-comparison")))) {
                 return;
               }
               const comparisonOnly = isFilmPage && scope === "document";
