@@ -139,10 +139,14 @@ for (const file of files()) {
   } catch {
     continue;
   }
-  // D2: the old name lives exactly once — as etymology in the colophon. That
-  // file is the sanctioned exception, so the manual pass skips it by name and
-  // says so here rather than by quietly not finding the phrase.
-  if (file === "src/components/site-footer.tsx" || file === "src/components/scripture-plate.tsx") continue;
+  // D2: the old name lives exactly once — as etymology in the colophon or
+  // biblical scripture quote. Those files are sanctioned exceptions, so the
+  // manual pass skips them by name.
+  if (
+    file === "src/components/site-footer.tsx" ||
+    file === "src/components/scripture-plate.tsx" ||
+    file === "src/components/home/proverbs-plaque.tsx"
+  ) continue;
   text.split("\n").forEach((line, index) => {
     if (COMMENT_LINE.test(line) && !includeComments) return;
     if (MANUAL.test(line)) manual.push(`${file}:${index + 1} — «${line.trim().slice(0, 80)}»`);
