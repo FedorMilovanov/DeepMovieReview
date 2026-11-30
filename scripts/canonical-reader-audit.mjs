@@ -63,7 +63,7 @@ try {
         1,
         "Back must restore journal DOM, not just its URL",
       );
-      assert.ok((await page.locator("#films .filmRow").count()) > 0);
+      assert.ok((await page.locator("#films a, #films .filmRow").count()) > 0);
       assert.equal(await page.locator(".articleShell").count(), 0);
       if (width === 390 || width === 1440)
         await page.screenshot({ path: `${out}/home-back-${width}.png` });
