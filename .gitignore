@@ -60,3 +60,6 @@ a11y-report/
 
 # Actual desktop screen-reader transcripts and screenshots
 at-report/
+
+# SUPER MAX working evidence (screenshots, local probes) — never committed
+/supermax/
