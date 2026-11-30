@@ -285,9 +285,10 @@ for (const width of [1440, 390]) {
 // РЕД.49 composition contract (owner's design decisions, guarded so a future
 // edit cannot quietly revert them): Depth is the one start cover, the Arch and
 // the scene switch are gone from the homepage, the headline carries no trailing
-// period, the biblical note (Synodal Proverbs 20:27, РЕД.51) is an in-system
-// side cell with a why — not a monument and not a foreign bronze plaque — and
-// the six lenses keep the epic black-and-white board.
+// period, the biblical view (РЕД.52) is a plain side note with no verse for now
+// (owner: nothing fits yet) covering ordinary as well as hard situations — not a
+// monument, plaque or quoted verse — and the six lenses keep the epic
+// black-and-white board.
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   const page = await ctx.newPage();
@@ -308,12 +309,8 @@ for (const width of [1440, 390]) {
         headline: (h1?.textContent || "").replace(/\s+/g, " ").trim(),
         monument: document.querySelectorAll(".proverbsSection").length,
         aside: !!aside,
-        asideWhy: (aside?.querySelector(".proverbsAsideWhy")?.textContent || ""),
-        quote: (aside?.querySelector(".proverbsCell blockquote")?.textContent || ""),
-        ref: (aside?.querySelector(".proverbsCell figcaption")?.textContent || ""),
-        rivets: document.querySelectorAll(".proverbsRivet").length,
-        cellRadius: aside?.querySelector(".proverbsCell") ? getComputedStyle(aside.querySelector(".proverbsCell")).borderTopLeftRadius : "",
-        quoteColor: aside?.querySelector(".proverbsQuote p") ? getComputedStyle(aside.querySelector(".proverbsQuote p")).color : "",
+        asideWhy: [...(aside?.querySelectorAll(".proverbsAsideWhy") || [])].map((p) => p.textContent).join(" "),
+        verseElements: document.querySelectorAll(".proverbsCell,.proverbsQuote,.proverbsRef,.proverbsRivet").length,
         lensCards: document.querySelectorAll(".sixLensCard").length,
         lensTitleColor: title ? getComputedStyle(title).color : "",
         lensTitleFont: title ? getComputedStyle(title).fontFamily : "",
@@ -326,9 +323,9 @@ for (const width of [1440, 390]) {
     record("РЕД.49 headline carries no trailing period",
       /the frame/i.test(comp.headline) && !/frame\./.test(comp.headline),
       `headline="${comp.headline}"`);
-    record("РЕД.51 biblical note: Synodal Proverbs 20:27 as an in-system board cell",
-      comp.monument === 0 && comp.aside && /библейск/i.test(comp.asideWhy) && /глубины сердца/i.test(comp.quote) && /Притчи 20:27/i.test(comp.ref) && comp.rivets === 0 && comp.cellRadius === "0px" && comp.quoteColor === "rgb(230, 225, 216)",
-      `monument=${comp.monument} aside=${comp.aside} rivets=${comp.rivets} radius=${comp.cellRadius} quoteColor=${comp.quoteColor}`);
+    record("РЕД.52 biblical view: plain note, no verse yet, ordinary + obvious + sinful covered",
+      comp.monument === 0 && comp.aside && comp.verseElements === 0 && /библейск/i.test(comp.asideWhy) && /обычных/i.test(comp.asideWhy) && /очевидные/i.test(comp.asideWhy) && /греховные/i.test(comp.asideWhy),
+      `monument=${comp.monument} aside=${comp.aside} verseElements=${comp.verseElements}`);
     record("РЕД.49 six lenses keep the epic black-and-white board",
       comp.lensCards === 6 && comp.lensTitleColor === "rgb(244, 240, 233)" && /Oswald/i.test(comp.lensTitleFont) && comp.gridGap === "1px",
       `cards=${comp.lensCards} color=${comp.lensTitleColor} gap=${comp.gridGap}`);
