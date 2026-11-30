@@ -219,6 +219,28 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
 
   return (
     <>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `(function(){
+            function reveal(){
+              var h=location.hash.slice(1);
+              if(!h)return;
+              try{h=decodeURIComponent(h);}catch(e){}
+              var el=document.getElementById(h);
+              if(!el)return;
+              for(var p=el;p;p=p.parentElement){
+                if(p.tagName==='DETAILS'&&!p.open){p.open=true;}
+              }
+            }
+            if(document.readyState==='loading'){
+              document.addEventListener('DOMContentLoaded',reveal);
+            }else{
+              reveal();
+            }
+            window.addEventListener('hashchange',reveal);
+          })();`,
+        }}
+      />
       <SpoilerDeepLinkGuard spoilerLevel={spoilerLevel} />
       {filmPackage.article ? (
         <>
