@@ -1616,7 +1616,7 @@ test("the materials a check can be made of are not narrowed to make a stale tabl
   // tree loses three keys of the source dictionary and to «reduce it to one
   // set — main already has it». Main does not: `src/lib/evidence-reliability.ts`
   // does not exist in the release commit, and the older table is a stale copy
-  // of this file on the catalogue branch (docs/110). Read literally, the
+  // of this file on the catalogue branch (docs/114). Read literally, the
   // instruction has a second solution that also makes `tsc` go quiet —
   // delete `interview`, `secondary` and `production-doc` from the union until
   // the three-key table fits. That is not a merge resolution, it is a change
