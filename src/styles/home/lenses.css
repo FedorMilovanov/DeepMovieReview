@@ -1,24 +1,30 @@
-/* The CAUSTICS method block: six analytical lenses directly below the film
-   reel, as mandated by the owner's production standard. Same dark plane and
-   edge rhythm as the reel; the cards are informational, not interactive. */
+/* РЕД.49 — the CAUSTICS method block in the owner's epic black-and-white
+   instrument voice: condensed uppercase display titles over a sharp 1px table
+   grid (the same board language as the original «Выберите, с чего начать»
+   paths grid). White on black; gold is allowed elsewhere but this board stays
+   monochrome. The Proverbs note sits to the side, not across the showcase. */
 .sixLenses { --obs-edge:clamp(1rem,5.6vw,6.6rem); position:relative; background:#0a0a0a; padding-block:clamp(2.4rem,6vh,4.2rem) clamp(2.6rem,6vh,4.4rem); }
-.sixLenses::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,transparent,rgba(232,203,161,.22) 18%,rgba(232,203,161,.22) 82%,transparent); pointer-events:none; }
-.sixLensesInner { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; gap:1.1rem; }
-.sixLensesTitle { margin:0; font:500 clamp(1.9rem,3.6vw,3.1rem)/1.08 var(--font-display); letter-spacing:.04em; text-transform:uppercase; color:#f4f0e9; }
-.sixLensesTitle em { font-style:normal; color:#e9d7b6; }
+.sixLenses::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,transparent,rgba(244,240,233,.18) 18%,rgba(244,240,233,.18) 82%,transparent); pointer-events:none; }
+.sixLensesInner { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,320px); gap:clamp(1.6rem,3vw,3rem); align-items:start; }
+.sixLensesMain { display:grid; gap:1.1rem; min-width:0; }
+.sixLensesTitle { margin:0; font:600 clamp(1.9rem,3.6vw,3.1rem)/1.08 var(--font-display); letter-spacing:.04em; text-transform:uppercase; color:#f4f0e9; }
+.sixLensesTitle em { font-style:normal; color:#f4f0e9; }
 .sixLensesIntro { margin:0; max-width:46rem; font:400 clamp(.95rem,1.4vw,1.05rem)/1.65 var(--font-body); color:#b9bfc7; }
-.sixLensesGrid { list-style:none; margin:.6rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
-.sixLensCard { position:relative; display:grid; gap:.55rem; align-content:start; padding:1.15rem 1.2rem 1.3rem; border-radius:10px; background:linear-gradient(170deg,rgba(232,203,161,.05),rgba(10,16,24,.4) 42%); box-shadow:inset 0 0 0 1px rgba(232,203,161,.18); }
-.sixLensNumber { font:500 .62rem var(--font-meta); letter-spacing:.2em; color:#c9a05a; }
-.sixLensCode { position:absolute; inset:1.15rem 1.2rem auto auto; font:500 .56rem var(--font-meta); letter-spacing:.18em; color:rgba(232,203,161,.7); }
-.sixLensTitle { margin:0; font:500 1.02rem/1.2 var(--font-display); letter-spacing:.1em; text-transform:uppercase; color:#f4f0e9; }
-.sixLensQuestion { margin:0; font:400 .92rem/1.5 var(--font-body); color:#e9d7b6; }
-.sixLensSummary { margin:0; font:400 .8rem/1.55 var(--font-body); color:#9aa1a9; }
+/* The table grid: 1px gaps over a stroke-coloured ground draw the rules, each
+   card sits on the canvas — sharp corners, no rounded gold panels. */
+.sixLensesGrid { list-style:none; margin:.6rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; border:1px solid var(--stroke-default); background:var(--stroke-default); }
+.sixLensCard { position:relative; display:flex; flex-direction:column; gap:.6rem; min-width:0; min-height:150px; padding:1.25rem; background:var(--surface-canvas); }
+.sixLensNumber { font:500 .62rem var(--font-meta); letter-spacing:.2em; color:#8f969e; }
+.sixLensCode { position:absolute; inset:1.25rem 1.25rem auto auto; font:500 .56rem var(--font-meta); letter-spacing:.18em; color:#8f969e; }
+.sixLensTitle { margin:0; font:500 1.18rem/1.2 var(--font-display); letter-spacing:.06em; text-transform:uppercase; color:#f4f0e9; }
+.sixLensQuestion { margin:0; font:400 .92rem/1.5 var(--font-body); color:#e6e1d8; }
+.sixLensSummary { margin:auto 0 0; font:400 .8rem/1.55 var(--font-body); color:#9aa1a9; }
 .sixLensesApply { margin:.4rem 0 0; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; font:400 .85rem/1.6 var(--font-body); color:#b9bfc7; }
-.sixLensesLink { display:inline-flex; align-items:center; gap:.4rem; font:500 .7rem var(--font-meta); letter-spacing:.14em; text-transform:uppercase; color:#e8cba1; text-decoration:none; border-bottom:1px solid rgba(232,203,161,.35); padding-bottom:.15em; transition:border-color .25s ease,color .25s ease; }
-.sixLensesLink:is(:hover,:focus-visible) { color:#f0dfc0; border-color:#e8cba1; }
+.sixLensesLink { display:inline-flex; align-items:center; gap:.4rem; font:600 .72rem var(--font-meta); letter-spacing:.12em; text-transform:uppercase; color:#f4f0e9; text-decoration:none; border-bottom:1px solid rgba(244,240,233,.4); padding-bottom:.15em; transition:border-color .25s ease,color .25s ease; }
+.sixLensesLink:is(:hover,:focus-visible) { color:#fff; border-color:#f4f0e9; }
 .sixLensesLink svg { width:15px; height:15px; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+@media (max-width:1100px) { .sixLensesInner { grid-template-columns:1fr; } }
 @media (max-width:1000px) { .sixLensesGrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:640px) { .sixLensesGrid { grid-template-columns:1fr; } }
-@media (forced-colors:active) { .sixLensCard { box-shadow:none; border:1px solid CanvasText; } .sixLensesLink { border-color:CanvasText; } }
+@media (forced-colors:active) { .sixLensesGrid { border-color:CanvasText; background:CanvasText; } .sixLensCard { background:Canvas; } .sixLensesLink { border-color:CanvasText; } }
 @media (prefers-reduced-motion:reduce) { .sixLensesLink { transition:none; } }

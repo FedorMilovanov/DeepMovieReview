@@ -24,18 +24,22 @@
 }
 
 .articleTitle {
-  font-family: var(--font-display);
+  /* РЕД.49: the owner restored the editorial serif for the article voice —
+     the same Georgia stack the subheads and pull-quotes already keep. The
+     condensed display face belongs to the instrument shell, not to prose. */
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
   font-size: var(--type-display-1);
-  /* Long Russian titles wrap frequently on phones; the display token's tight
-     leading makes adjacent Oswald lines visually collide. */
+  text-transform: none;
   line-height: 1.18;
-  letter-spacing: var(--tracking-display);
+  letter-spacing: -.015em;
   max-width: 22ch;
 }
 
 .articleStandfirst {
   max-width: 62ch;
   color: var(--ink-2);
+  font-family: Georgia, "Times New Roman", serif;
   font-size: var(--type-lede);
   line-height: 1.55;
 }

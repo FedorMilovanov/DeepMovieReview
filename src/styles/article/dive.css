@@ -89,7 +89,7 @@ html:has(.diveDialog[open]) { overflow: hidden; }
   .diveProgress > span { font-size: .64rem; }
   .diveProgress > span:not([aria-current="step"]) > span { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .diveDialog[open], .diveRoom, .diveBranchContent, .diveReasoningField { animation: none; } .diveArtifact { transition: none; } .diveDialog::backdrop { backdrop-filter: none; } }
+@media (prefers-reduced-motion: reduce) { .diveDialog[open], .diveRoom, .diveBranchContent, .diveReasoningField { animation: none; } .diveArtifact { transition: none; } .diveDialog::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media print { .diveEntry { display: none; } }
 
 /* Experiments are different manipulations of the same inquiry, not visual clones. */

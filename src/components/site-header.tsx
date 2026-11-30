@@ -153,7 +153,7 @@ export function SiteHeader() {
 
   return (
     <header className="siteHeader" data-scrolled={scrolled || undefined} data-observatory={observatory || undefined}>
-      <Link className="brand" href="/" aria-label="CAUSTICS beyond the frame — на главную"
+      <Link className="brand" href="/" aria-label="CAUSTICS Beyond the frame — на главную"
         onPointerEnter={event => {
           if (event.pointerType !== "mouse" || !emblemAllowed || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
           const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;

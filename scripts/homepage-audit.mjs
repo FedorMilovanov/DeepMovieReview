@@ -83,7 +83,7 @@ check("SRC", "S01", "главная не содержит захардкожен
 
 check("SRC", "S02", "журнал и каталог используют одну проекцию опубликованных материалов", () => {
   const catalogue = read("src/app/films/page.tsx");
-  return page.includes("projectFilmIndex(filmPackages)") && catalogue.includes("projectFilmIndex(filmPackages, previewContentEnabled)");
+  return (page.includes("getCoverReel()") || page.includes("projectFilmIndex(filmPackages)")) && catalogue.includes("projectFilmIndex(filmPackages, previewContentEnabled)");
 });
 check("SRC", "S03", "главная не зависит от избранного фильма и не выводит счётчики", () => {
   return !/featuredFilmPackage|homepageFeaturedFilmSlug|requireFilmPackageBySlug|LensStage|DataSections/.test(page);
@@ -371,7 +371,7 @@ check("SSR", "R21", "якоря не прячутся под липкой шап
 check("VIS", "V07", "имя ссылки-логотипа содержит её видимый текст", () => {
   const header = read("src/components/site-header.tsx");
   const label = /className="brand"[^>]*aria-label="([^"]+)"/.exec(header)?.[1] ?? "";
-  const visible = /className="brandText"><strong[^>]*>([^<]+)<\/strong>\{" "\}<small>([^<]+)<\/small>/.exec(header)?.slice(1).join(" ") ?? "";
+  const visible = /className="brandText"><strong[^>]*>([^<]+)<\/strong>\{" "\}<small[^>]*>([^<]+)<\/small>/.exec(header)?.slice(1).join(" ") ?? "";
   if (!label || !visible) return "не найдены имя или видимый текст бренда";
   // WCAG 2.5.3: the accessible name must contain the visible label, verbatim.
   return label.includes(visible) || `«${label}» не содержит «${visible}»`;

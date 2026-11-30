@@ -18,16 +18,10 @@
 /* Two kept designs crossfade: the Gemini arch (main) and the Kling depth. */
 .heroScene { position:absolute; inset:0; opacity:0; transition:opacity .8s ease; }
 .heroScene[data-active="true"] { opacity:1; }
-/* Cursor parallax: the Arch cover floats a few pixels against the pointer for
-   depth; a slight scale gives the shift room without revealing edges. Only the
-   Arch design responds — the Depth plate stays perfectly static. The vars are
-   driven by a rAF-throttled pointer handler and fall back to 0 without it. */
-.observatoryHero { --par-x:0; --par-y:0; }
-.observatoryHero[data-scene="arch"][data-motion="on"] .heroSceneArch { transform:translate3d(calc(var(--par-x) * -7px),calc(var(--par-y) * -5px),0) scale(1.05); transition:opacity .8s ease,transform .2s ease-out; }
-.heroScenePicture,.heroScenePicture img,.heroSceneVideo,.heroSceneShade,.heroDepthVideo { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-.heroScenePicture img,.heroSceneVideo { object-fit:cover; object-position:62% 50%; }
-.heroSceneVideo,.heroDepthVideo { opacity:0; transition:opacity .8s ease; }
-.heroSceneVideo[data-playing],.heroDepthVideo[data-playing] { opacity:1; }
+/* РЕД.49: Depth is the one cover; the Arch parallax layer is gone. The Depth
+   plate stays perfectly static — the owner's film supplies all the motion. */
+.heroDepthVideo { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0; transition:opacity .8s ease; }
+.heroDepthVideo[data-playing] { opacity:1; }
 .heroDepthVideo { object-fit:cover; object-position:50% 56%; }
 /* Cinematic finishing: a soft vignette focuses the eye and a fine film-grain
    texture gives the frame analog body. Static textures over the owner's film —
@@ -35,7 +29,6 @@
 .heroVignette,.heroGrain { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 .heroVignette { background:radial-gradient(ellipse 125% 95% at 50% 42%,transparent 50%,rgba(2,6,11,.4) 100%); }
 .heroGrain { opacity:.05; mix-blend-mode:overlay; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size:160px 160px; }
-.heroSceneShade { background:linear-gradient(90deg,rgba(3,8,14,.9),rgba(4,12,20,.62) 30%,rgba(5,16,26,.22) 52%,transparent 72%),linear-gradient(180deg,rgba(3,8,14,.32),transparent 30%,transparent 60%,rgba(3,8,14,.86)); }
 .observatoryPicture img { object-fit:cover; object-position:50% 56%; }
 .observatoryShade { background:linear-gradient(90deg,rgba(3,12,20,.89) 0%,rgba(4,16,24,.76) 20%,rgba(5,19,29,.38) 42%,transparent 68%),linear-gradient(180deg,rgba(3,10,17,.24),transparent 28%,transparent 66%,rgba(3,10,16,.91)); }
 .observatoryHero[data-art="fallback"] .observatoryShade { background:linear-gradient(90deg,#061522e8,#071722b0 48%,#07172235 72%),linear-gradient(0deg,#041019f0,transparent 35%); }
@@ -69,11 +62,7 @@
 .observatoryRead:hover { background:var(--instrument-raised); border-color:#e1e1e1; }
 /* The design switch is a quiet compact pill under the CTA, inside the text
    column — it never overlays the artwork and costs the cover no height. */
-.heroSceneSwitch { display:inline-flex; gap:2px; margin-top:.45rem; padding:3px; border:1px solid rgba(232,203,161,.3); border-radius:999px; background:rgba(6,14,22,.55); }
-.heroSceneSwitch button { display:inline-flex; align-items:center; gap:.45em; min-height:34px; padding:.35em .85em; border:0; border-radius:999px; background:transparent; color:#c9cdd2; font:500 .62rem var(--font-meta); letter-spacing:.13em; text-transform:uppercase; cursor:pointer; transition:background .3s ease,color .3s ease; }
-.heroSceneSwitch button svg { width:14px; height:14px; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; }
-.heroSceneSwitch button[aria-pressed="true"] { background:rgba(232,203,161,.16); color:#e8cba1; }
-.heroSceneSwitch button:is(:hover,:focus-visible) { color:#e8cba1; }
+
 .observatoryHero :is(a,button):focus-visible { outline:2px solid #e4cba3; outline-offset:4px; }
 /* A single quiet entrance: the editorial column rises into place once on load,
    staggered line by line. It runs from first paint (no hydration flash) and is
@@ -112,7 +101,6 @@
   .observatoryCtaIcon { width:43px; height:43px; }
   .observatoryCtaIcon svg { width:36px; height:36px; }
   .observatoryRead { min-height:44px; padding:.45rem .8rem; background:#181818dd; }
-  .heroSceneSwitch { margin-top:.3rem; }
 }
 @media (max-width:360px) {
   .observatoryHero h1 { font-size:2.35rem; }
@@ -152,8 +140,8 @@
   .observatoryMain { padding-block:1.1rem 2.5rem; }
 }
 @media (forced-colors:active) {
-  .observatoryHero .observatoryCta,.observatoryHero .observatoryCta:hover,.observatoryRead,.observatoryRead:hover,.heroSceneSwitch button { color:CanvasText; background:Canvas; border-color:CanvasText; box-shadow:none; }
-  .observatoryCtaIcon,.observatoryCtaArrow,.heroSceneSwitch button svg { color:CanvasText; stroke:CanvasText; }
+  .observatoryHero .observatoryCta,.observatoryHero .observatoryCta:hover,.observatoryRead,.observatoryRead:hover { color:CanvasText; background:Canvas; border-color:CanvasText; box-shadow:none; }
+  .observatoryCtaIcon,.observatoryCtaArrow { color:CanvasText; stroke:CanvasText; }
 }
 
 /* The home wordmark keeps both lines at every width; only the type shrinks. */
@@ -166,7 +154,7 @@
 @media (prefers-reduced-motion:reduce) {
  .observatoryHero :is(.observatoryCta,.observatoryCtaArrow), .observatoryHero .observatoryCta::before { transition:none; }
  .observatoryHero .observatoryCta:hover .observatoryCtaArrow { transform:none; }
- .heroScene,.heroSceneVideo,.heroDepthVideo,.heroSceneSwitch button { transition:none; }
+ .heroScene,.heroDepthVideo { transition:none; }
  .observatoryEditorial > * { animation:none; }
 }
 @media (forced-colors:active) { .observatoryEditorial > * { animation:none; } }

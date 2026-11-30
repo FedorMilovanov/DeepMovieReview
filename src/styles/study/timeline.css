@@ -47,6 +47,7 @@
 
 .studyBeat[aria-current="true"] {
   border-top-color: var(--study-accent);
+  background: var(--surface-1); /* opaque fallback for legacy engines */
   background: color-mix(in srgb, var(--study-accent) 9%, var(--surface-1));
   color: var(--ink-1);
 }

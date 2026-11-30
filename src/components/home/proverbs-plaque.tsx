@@ -1,11 +1,19 @@
-// The monumental bronze plaque of Proverbs 20:5 closes the homepage before the
-// footer, sealing the image of light drawn out of deep water — the journal's
-// motto (owner's production standard, issue #152 comment 7282149724 §1).
-// Static by design: a plaque does not move.
-export function ProverbsPlaque() {
+// РЕД.49: the owner asked that Proverbs not stand as a full-width monument on
+// the showcase. It moves to the side of the method block, with a plain-language
+// note explaining WHY Scripture is here: we do not merely rate films — in hard
+// situations we try to give a biblical assessment, find an answer, think from a
+// biblical point of view, and draw out what lies beneath the surface («под
+// водой»). The bronze plaque is kept, but compact — a motto, not a billboard.
+export function ProverbsAside() {
   return (
-    <section className="proverbsSection" aria-label="Притчи 20:5 — девиз журнала">
-      <figure className="proverbsPlaque">
+    <aside className="proverbsAside" aria-labelledby="proverbs-aside-title">
+      <h3 id="proverbs-aside-title" className="proverbsAsideTitle">Библейский взгляд</h3>
+      <p className="proverbsAsideWhy">
+        Мы не просто ставим оценки. В сложных ситуациях мы пробуем дать
+        библейскую оценку происходящему: найти ответ, подумать с библейской
+        точки зрения — и вычерпнуть то, что скрыто под водой.
+      </p>
+      <figure className="proverbsMini">
         <span className="proverbsRivet proverbsRivetTL" aria-hidden="true" />
         <span className="proverbsRivet proverbsRivetTR" aria-hidden="true" />
         <span className="proverbsRivet proverbsRivetBL" aria-hidden="true" />
@@ -15,6 +23,6 @@ export function ProverbsPlaque() {
         </blockquote>
         <figcaption className="proverbsRef">Притчи 20:5</figcaption>
       </figure>
-    </section>
+    </aside>
   );
 }
