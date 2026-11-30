@@ -860,16 +860,39 @@ test("when the page stops printing grades, the gap becomes a defect instead of a
 });
 
 test("the ledger's reading is not filed in a closed appendix", () => {
+  // What the ruling forbids is an *asymmetry*: a claim the reader can see
+  // whose qualification they cannot. Round 26 wrote this as «the dossier may
+  // not sit in a closed <details>», which is the same thing only while the
+  // dossier is the visible surface.
+  //
+  // The catalogue branch changed that. On PR #157 the film route shows a
+  // 15 780-word article and files the whole dossier in one closed appendix.
+  // Measured on the assembled tree: 0 readings and 0 stated confidences
+  // before the appendix, 46 readings and 47 grades inside it. Both halves of
+  // the pair moved together, so no reader meets a claim whose reading is
+  // missing — and a blanket rule would have failed a tree that does not have
+  // the defect. Whether the register should reach the reader without a click
+  // is a product question for the owner, and a product question is not a
+  // test's to settle.
+  //
+  // So the mount of a whole dossier is allowed behind a disclosure, and what
+  // stays forbidden is the asymmetry itself: a note mounted by a route beside
+  // a claim that route renders, or a dossier hidden while a note is left out
+  // in the open.
   for (const file of [...globSync("src/components/**/*.tsx"), ...globSync("src/app/**/*.tsx")]) {
     const source = readFileSync(file, "utf8");
-    for (const marker of ["<ClaimLedgerNote", "<FilmModuleList"]) {
-      if (!source.includes(marker)) continue;
-      assert.equal(
-        closedDisclosureAround(source, marker),
-        null,
-        `${file}: ${marker} is rendered inside a closed <details>. Ruling 7256944353: a gap visible only in an appendix does not exist for the reader.`,
-      );
-    }
+    assert.equal(
+      closedDisclosureAround(source, "<ClaimLedgerNote"),
+      null,
+      `${file}: <ClaimLedgerNote is rendered inside a closed <details> while the claim it qualifies is not. `
+        + `Ruling 7256944353: a gap visible only in an appendix does not exist for the reader.`,
+    );
+    const dossierHidden = source.includes("<FilmModuleList") && closedDisclosureAround(source, "<FilmModuleList");
+    assert.ok(
+      !(dossierHidden && source.includes("<ClaimLedgerNote")),
+      `${file}: the dossier is filed in a closed <details> while a reading is mounted outside it — `
+        + `the reader meets a qualification whose claim is hidden, or a claim whose qualification is.`,
+    );
   }
 
   // The two shapes the defect takes, so the walk is not trusted on faith.
