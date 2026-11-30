@@ -509,6 +509,73 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check("questions: no script errors", errors.length === 0, errors.join(" | "));
 }
 
+// 2---3. The still is a border, not a suggestion: nothing a record needs is
+// allowed to fall outside it, at any text size.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 900 } });
+  const page = await context.newPage();
+  const rows = [];
+  for (const zoom of ["100%", "200%"]) {
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`${BASE}/films/the-truman-show/session?spoilers=major`, { waitUntil: "networkidle" });
+      if (zoom !== "100%") {
+        await page.addStyleTag({ content: `html{font-size:${zoom}!important}` });
+      }
+      await page.waitForTimeout(300);
+      rows.push(await page.evaluate((args) => {
+        const frame = document.querySelector("#plate figure > div");
+        const box = frame.getBoundingClientRect();
+        const markers = [...frame.querySelectorAll("button")].map((marker) => {
+          const hit = marker.getBoundingClientRect();
+          const disc = marker.firstElementChild;
+          const discBox = disc.getBoundingClientRect();
+          return {
+            inside:
+              hit.top >= box.top - 0.5 && hit.bottom <= box.bottom + 0.5 &&
+              hit.left >= box.left - 0.5 && hit.right <= box.right + 0.5,
+            fits: disc.scrollHeight <= disc.clientHeight && disc.scrollWidth <= disc.clientWidth,
+            disc: Math.round(discBox.width),
+          };
+        });
+        return {
+          ...args,
+          clipped: frame.scrollHeight - frame.clientHeight,
+          sideways: frame.scrollWidth - frame.clientWidth,
+          markers,
+        };
+      }, { zoom, width }));
+      if (zoom === "200%" && width === 390) {
+        // A hit area that is clipped is also not clickable: the clamp has to
+        // keep the record reachable, not just visible.
+        const markers = page.locator("#plate figure button");
+        const count = await markers.count();
+        await markers.nth(count - 1).click();
+        await page.waitForTimeout(300);
+        result.plateLastClick = await page.evaluate(() =>
+          [...document.querySelectorAll("#plate [aria-pressed]")].map((element) => element.getAttribute("aria-pressed")),
+        );
+      }
+    }
+  }
+  await context.close();
+  result.plateEdges = rows;
+
+  check("plate: no record is cut off by the frame, at 390 and 320 px and at 200 % text",
+    rows.every((row) => row.clipped === 0 && row.sideways === 0 && row.markers.every((marker) => marker.inside)),
+    rows.map((row) => `${row.width}px/${row.zoom}: ${row.clipped}/${row.sideways}`).join(" · "));
+  check("plate: the number never outgrows its own disc",
+    rows.every((row) => row.markers.every((marker) => marker.fits)),
+    rows.map((row) => `${row.zoom}:${row.markers.map((marker) => marker.disc).join(",")}`).join(" · "));
+  check("plate: the record at the edge is still a working control when the text is doubled",
+    Array.isArray(result.plateLastClick) && result.plateLastClick.filter((value) => value === "true").length === 1 && result.plateLastClick.at(-1) === "true",
+    JSON.stringify(result.plateLastClick));
+
+  check("plate: the disc follows the text up to the size where it still fits the hit area",
+    rows.find((row) => row.zoom === "200%")?.markers.every((marker) => marker.disc <= 44) ?? false,
+    String(rows.find((row) => row.zoom === "200%")?.markers.reduce((max, marker) => Math.max(max, marker.disc), 0)));
+}
+
 // 2---0. A level is a separate reader: what was marked at MAJOR is not waiting
 // at ENDING, and it is still there when the reader goes back.
 {

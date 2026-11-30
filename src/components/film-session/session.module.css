@@ -348,6 +348,13 @@
 .marker {
   position: absolute;
   z-index: 3;
+  /* The record sits at a fraction of the frame, but its hit area is a fixed
+     44 px so a thumb can reach it. Left unclamped, a record near the edge of
+     the still pokes out of a 16:9 frame and is cut off by its own border —
+     at 200 % text the cut reaches several pixels. Half a hit area is the
+     limit: the box is then flush with the frame instead of outside it. */
+  left: clamp(22px, var(--marker-x, 50%), calc(100% - 22px));
+  top: clamp(22px, var(--marker-y, 50%), calc(100% - 22px));
   width: 44px;
   height: 44px;
   padding: 0;
@@ -371,8 +378,11 @@
 .marker > span {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  /* The number is set in rem, so at 200 % text it grows past a fixed disc and
+     spills over its own ring. The disc follows the text up to the point where
+     it still fits the 44 px hit area. */
+  width: clamp(28px, 1.75rem, 40px);
+  height: clamp(28px, 1.75rem, 40px);
   border-radius: 999px;
   border: 1px solid rgba(232, 203, 161, 0.78);
   background: rgba(3, 3, 3, 0.62);
@@ -1592,17 +1602,9 @@ p.thresholdQuestion {
 }
 
 @media (max-width: 400px) {
-  @media (max-width: 360px) {
   .marker > span {
-    width: 24px;
-    height: 24px;
-    font-size: 0.58rem;
-  }
-}
-
-.marker > span {
-    width: 26px;
-    height: 26px;
+    width: clamp(26px, 1.62rem, 40px);
+    height: clamp(26px, 1.62rem, 40px);
     font-size: 0.62rem;
   }
 
@@ -1612,6 +1614,14 @@ p.thresholdQuestion {
 
   .markerRow {
     grid-template-columns: 1.5rem minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 360px) {
+  .marker > span {
+    width: clamp(24px, 1.5rem, 40px);
+    height: clamp(24px, 1.5rem, 40px);
+    font-size: 0.58rem;
   }
 }
 

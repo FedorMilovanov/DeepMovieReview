@@ -1,5 +1,7 @@
 "use client";
 
+import type { CSSProperties } from "react";
+
 import type { FilmSessionProjection } from "@/lib/film-session";
 import styles from "./session.module.css";
 
@@ -75,7 +77,12 @@ export function SessionPlate({
                       key={marker.id}
                       type="button"
                       className={styles.marker}
-                      style={{ left: `${marker.x}%`, top: `${marker.y}%` }}
+                      style={
+                        {
+                          "--marker-x": `${marker.x}%`,
+                          "--marker-y": `${marker.y}%`,
+                        } as CSSProperties
+                      }
                       aria-hidden="true"
                       tabIndex={-1}
                       data-active={active === marker.id}
