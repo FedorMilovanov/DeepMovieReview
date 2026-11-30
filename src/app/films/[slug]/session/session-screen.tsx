@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SessionExperience } from "@/components/film-session/session-experience";
 import { SessionGate } from "@/components/film-session/session-gate";
@@ -126,12 +125,6 @@ export async function SessionScreen({
         sectionLevels={Object.fromEntries(sectionLevels)}
         nextSession={nextSession}
       />
-      <noscript>
-        <p>
-          Инструмент сеанса требует JavaScript. <Link href={articleLink.href}>Разбор доступен в режиме
-          чтения.</Link>
-        </p>
-      </noscript>
     </>
   );
 }

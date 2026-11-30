@@ -160,6 +160,15 @@ export function SessionExperience({
 
   return (
     <div className={styles.session} id="session-top">
+      {/* Without scripting the instrument is dead on arrival, so the reader is
+          told at the door rather than at the foot of the page. */}
+      <noscript>
+        <p className={styles.noScript}>
+          Инструмент сеанса работает только с JavaScript — без него полотна и
+          отметки не двигаются. Разбор главы открыт и без него:{" "}
+          <a href={articleHref}>читать в режиме чтения</a>.
+        </p>
+      </noscript>
       {/* A jump to #vantage or #threshold must hand the focus over, the same way
           the article does; the browser already scrolls this page correctly. */}
       <HashTarget settleScroll={false} />

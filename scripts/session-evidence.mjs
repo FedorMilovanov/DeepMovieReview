@@ -266,6 +266,33 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check("paper: the print button is a real target", (result.paper.button ?? 0) >= 44 && (result.paper.pdfBytes ?? 0) > 20000, `${result.paper.button} px, ${result.paper.pdfBytes} B`);
 }
 
+// 0-z. With scripting off: the instrument says so at the door, and the closed
+// gate needs no notice because it is nothing but links.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+  const page = await context.newPage();
+  const noJs = {};
+  for (const [name, path] of [["session", "/session?spoilers=major"], ["gate", "/session/truman-session-02?spoilers=minor"]]) {
+    await page.goto(`${BASE}/films/the-truman-show${path}`, { waitUntil: "domcontentloaded" });
+    noJs[name] = await page.evaluate(() => {
+      const notice = [...document.querySelectorAll("p")].find((node) => /только с JavaScript/.test(node.textContent));
+      const buttons = [...document.querySelectorAll("button")].filter((node) => getComputedStyle(node).display !== "none").length;
+      const links = [...document.querySelectorAll("a[href]")].filter((node) => getComputedStyle(node).display !== "none");
+      return {
+        notice: notice ? { top: Math.round(notice.getBoundingClientRect().top), href: notice.querySelector("a")?.getAttribute("href") ?? "" } : null,
+        buttons,
+        links: links.length,
+      };
+    });
+  }
+  result.noJs = noJs;
+  await context.close();
+
+  check("no-JS: the session says at the door that it needs scripting", Boolean(noJs.session.notice) && noJs.session.notice.top < 844, JSON.stringify(noJs.session.notice));
+  check("no-JS: that notice still offers the reading at the same level", noJs.session.notice?.href.includes("spoilers=major") && /#truman-article-/.test(noJs.session.notice?.href ?? ""), noJs.session.notice?.href ?? "none");
+  check("no-JS: the gate needs no notice, it is only links", noJs.gate.notice === null && noJs.gate.buttons === 0 && noJs.gate.links >= 2, JSON.stringify(noJs.gate));
+}
+
 // 0a. The session names the instrument, not the publication: the masthead sits
 // in the site header, and a rename must not have to find this file.
 {
