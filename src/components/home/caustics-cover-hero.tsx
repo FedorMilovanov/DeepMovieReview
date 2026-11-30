@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { SITE_NAME } from "@/data/site-identity";
+import { causticsHeroMasterAsset } from "@/data/visual-assets";
 
 /**
  * Platform Cover Hero: the grand atmospheric entrance of CAUSTICS.
@@ -18,7 +19,7 @@ export function CausticsCoverHero() {
       <div className="causticsCoverMedia" aria-hidden="true">
         <Image
           src="/art/caustics-hero-master.jpg"
-          alt="Вертикальный столб золотистого каустического света прорезает тёмную толщу океанских глубин"
+          alt={causticsHeroMasterAsset.alt}
           fill
           priority
           sizes="100vw"

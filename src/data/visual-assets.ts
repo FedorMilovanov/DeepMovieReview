@@ -230,7 +230,7 @@ export const causticsHeroMasterAsset: VisualAssetManifest = {
   id: "caustics-hero-master",
   role: "hero",
   title: "Caustics Cathedral of Light",
-  alt: "Вертикальный столб золотистого каустического света прорезает тёмную толщу океанских глубин",
+  alt: "Иллюстрация ИИ, не кадр из фильма. Вертикальный столб золотистого каустического света прорезает тёмную толщу океанских глубин",
   aspectRatio: 1.75,
   focalPoint: { x: 0.65, y: 0.5 },
   mobileFocalPoint: { x: 0.65, y: 0.5 },

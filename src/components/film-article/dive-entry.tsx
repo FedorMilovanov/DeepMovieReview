@@ -29,7 +29,7 @@ export function DiveEntry({ observation, report }: { observation: string; report
       </div>
       <dialog ref={dialog} className="diveDialog" aria-label="Погружение: кому верить" onClose={() => entry.current?.focus({ preventScroll: true })}>
         <div className="diveDialogBar">
-          <span className="diveEyebrow">Глубокие воды <span aria-hidden="true">/</span> DIVE</span>
+          <span className="diveEyebrow">Caustics <span aria-hidden="true">/</span> DIVE</span>
           <button type="button" className="diveExit" onClick={close}>Выйти к статье <span aria-hidden="true">×</span></button>
         </div>
         {started ? <Suspense fallback={<p role="status" className="diveLoading">Открываем исследование…</p>}>
