@@ -102,13 +102,17 @@ Save-Data и Lite оставляют постер, а постер — зако�
 
 ## 6. Как заменить картинку
 
-Скрипт обслуживает **две плиты**, поэтому берёт пресет, а не константу:
+Скрипт обслуживает **три плиты**, поэтому берёт пресет, а не константу:
 
 ```bash
-python3 scripts/brand/render-threshold-loop.py                    # порог, /films
-python3 scripts/brand/render-threshold-loop.py --preset=cover     # вода, обложка
+python3 scripts/brand/render-threshold-loop.py                     # порог, /films
+python3 scripts/brand/render-threshold-loop.py --preset=cover      # вода → cover-water-*
+python3 scripts/brand/render-threshold-loop.py --preset=arch       # камень → cover-arch-*
 python3 scripts/brand/render-threshold-loop.py --preset=cover --preview
 ```
+
+Ключ пресета и имя файла не всегда совпадают: `cover` пишет `cover-water-*`, `arch` —
+`cover-arch-*`. Искать в коде надо по ключу.
 
 Пресет держит мастер, размеры, fps и CRF обоих весов, границы маски, амплитуду и (для воды)
 грейд теней. Новый кадр — это новый пресет, а не правка кода.

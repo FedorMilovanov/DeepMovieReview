@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Animate a still — the light moves, the picture does not.
 
-Two plates are built by the same code, so it takes a preset:
+Three plates are built by the same code, so it takes a preset:
 
     --preset=threshold   images/art/threshold-master.jpg   doorway of light, /films
-    --preset=cover       images/art/cover-water.png        deep water, the homepage
+    --preset=cover       images/art/cover-water.png        deep water  → cover-water-*
+    --preset=arch        images/art/cover-arch.png         stone ring  → cover-arch-*
 
 Turning a still into a video by generating frames would be inventing a film that
 does not exist. So nothing is generated here: every frame is the same photograph,
@@ -51,9 +52,12 @@ from PIL import Image, ImageFilter
 OUT = "public/brand/motion"
 SECONDS = 8
 
-# Two plates now use this renderer, so the numbers live in presets rather than
-# in constants: the threshold is a still doorway, the cover is deep water and
-# its light can move further out of the shadows before it reads as liquid.
+# Three plates now use this renderer, so the numbers live in presets rather than
+# in constants: the threshold is a still doorway, the cover is deep water and its
+# light can move further out of the shadows before it reads as liquid, the arch
+# may move furthest of all because its light sits on stone, not on water. The
+# preset key is not always the output name — `cover` writes `cover-water-*` and
+# `arch` writes `cover-arch-*` — so grep the key, not the file.
 PRESETS = {
     "threshold": {
         "master": "images/art/threshold-master.jpg",
