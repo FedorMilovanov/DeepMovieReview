@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useExperienceQuality } from "@/components/experience/experience-quality-provider";
 import { CoverReel } from "@/components/home/cover-reel";
+import { SeamlessLoop } from "@/components/home/seamless-loop";
 import { useHydrated } from "@/lib/use-hydrated";
 import { useHeroScene, setHeroScene } from "@/lib/hero-scene";
 import type { ObservatoryArtwork, HeroMainCover } from "@/data/observatory-artwork";
@@ -12,7 +13,6 @@ import type { CoverReelEntry } from "@/data/cover-reel";
 export function ObservatoryHero({artwork,mainCover,films}:{artwork:ObservatoryArtwork;mainCover:HeroMainCover;films:CoverReelEntry[]}) {
   const hydrated=useHydrated();
   const {reducedMotion,experienceMode,documentVisible,forcedColors}=useExperienceQuality();
-  const [paused,setPaused]=useState(false);
   // Start off-screen until the IntersectionObserver confirms visibility: this
   // also lets the experience provider settle reduced-motion before any loop is
   // allowed to fetch a frame, so a reduce reader never downloads video bytes.
@@ -21,11 +21,11 @@ export function ObservatoryHero({artwork,mainCover,films}:{artwork:ObservatoryAr
   // screen), "depth" is the Kling caustic column with programmatic light. The
   // choice crossfades and is remembered between visits (external store).
   const scene=useHeroScene();
-  const [archPlaying,setArchPlaying]=useState(false);
   const root=useRef<HTMLElement>(null);
-  const archVideoRef=useRef<HTMLVideoElement>(null);
+  // Motion is governed by the reader's system preference and the site-wide
+  // quality widget (lite stops it) — no per-hero pause button is needed.
   const canMove=hydrated&&!reducedMotion&&experienceMode!=="lite"&&!forcedColors;
-  const motion=canMove&&!paused;
+  const motion=canMove;
   const inView=visible&&documentVisible;
   useEffect(()=>{
     if(!root.current||typeof IntersectionObserver==="undefined")return;
@@ -33,21 +33,6 @@ export function ObservatoryHero({artwork,mainCover,films}:{artwork:ObservatoryAr
     observer.observe(root.current);
     return ()=>observer.disconnect();
   },[]);
-  // The main cover is the owner's locked-off loop: it fades in over its poster
-  // only while the arch design is active, motion is allowed and the hero is on
-  // screen. preload="none" + a lazy src keep lite/reduced-motion readers on the
-  // still poster — no video bytes are fetched until playback is permitted.
-  useEffect(()=>{
-    const video=archVideoRef.current;
-    if(!video)return;
-    if(scene==="arch"&&motion&&inView){
-      if(!video.getAttribute("src"))video.src=mainCover.video;
-      video.muted=true;
-      void video.play().catch(()=>setArchPlaying(false));
-    }else{
-      video.pause();
-    }
-  },[scene,motion,inView,mainCover.video]);
   // Navigation fix adapted from GM-02 bc5c4f7; retain the current artwork.
   const journalFocusFrame=useRef<number|null>(null);
   useEffect(()=>()=>{if(journalFocusFrame.current!==null)cancelAnimationFrame(journalFocusFrame.current);},[]);
@@ -70,10 +55,8 @@ export function ObservatoryHero({artwork,mainCover,films}:{artwork:ObservatoryAr
     <div className="observatoryScene" aria-hidden="true">
       <div className="heroScene heroSceneArch" data-active={scene==="arch"}>
         <picture className="heroScenePicture"><img src={mainCover.poster} alt="" width={mainCover.width} height={mainCover.height} fetchPriority="high" decoding="async"/></picture>
-        <video ref={archVideoRef} className="heroSceneVideo" data-playing={archPlaying||undefined} poster={mainCover.poster}
-          width={mainCover.width} height={mainCover.height} muted loop playsInline preload="none"
-          disablePictureInPicture disableRemotePlayback tabIndex={-1} aria-hidden="true"
-          onPlay={()=>setArchPlaying(true)} onPause={()=>setArchPlaying(false)}/>
+        <SeamlessLoop className="heroSceneVideo" src={mainCover.video} poster={mainCover.poster}
+          width={mainCover.width} height={mainCover.height} playing={scene==="arch"&&motion&&inView}/>
         <div className="heroSceneShade"/>
       </div>
       <div className="heroScene heroSceneDepth" data-active={scene==="depth"}>
@@ -91,6 +74,7 @@ export function ObservatoryHero({artwork,mainCover,films}:{artwork:ObservatoryAr
           </svg>
           <div className="observatoryCaustics"/>
           <div className="observatoryCaustics2"/>
+          <div className="observatoryCaustics3"/>
         </div>:null}
         <div className="observatoryShade"/>
       </div>
@@ -126,9 +110,6 @@ export function ObservatoryHero({artwork,mainCover,films}:{artwork:ObservatoryAr
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 3-2M3 14c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 3-2"/></svg>Глубина
           </button>
         </div>
-        {canMove?<button type="button" className="observatoryPause" aria-label={paused?"Оживить движение":"Остановить движение"} onClick={()=>setPaused(v=>!v)}>
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">{paused?<path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/>:<><path d="M9 5v14M15 5v14"/></>}</svg><span>{paused?"Оживить движение":"Остановить движение"}</span>
-        </button>:null}
       </div>
     </div>
   </section>

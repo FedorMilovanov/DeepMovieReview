@@ -2,17 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { SeamlessLoop } from "@/components/home/seamless-loop";
 import type { CoverReelEntry } from "@/data/cover-reel";
 
-/** One cover card: the owner's poster is the always-present face; the loop
- * fades in over it only while the card is on screen and motion is allowed.
- * preload="none" + a lazily attached src keep lite/reduced-motion readers and
- * save-data connections on the still poster — no video bytes are fetched. */
+/** One cover card: the owner's poster is the always-present face; a seamless
+ * crossfade loop fades in over it only while the card is on screen and motion is
+ * allowed. preload="none" + a lazily attached src keep lite/reduced-motion
+ * readers and save-data connections on the still poster — no video bytes. */
 function ReelCard({ film, motion }: { film: CoverReelEntry; motion: boolean }) {
   const cardRef = useRef<HTMLLIElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const [inView, setInView] = useState(false);
-  const [playing, setPlaying] = useState(false);
   useEffect(() => {
     const node = cardRef.current;
     if (!node || typeof IntersectionObserver === "undefined") return;
@@ -20,27 +19,14 @@ function ReelCard({ film, motion }: { film: CoverReelEntry; motion: boolean }) {
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (motion && inView) {
-      if (!video.getAttribute("src")) video.src = film.video;
-      video.muted = true;
-      void video.play().catch(() => setPlaying(false));
-    } else {
-      video.pause();
-    }
-  }, [motion, inView, film.video]);
   const body = <>
     {/* The owner's WebP is already encoded and sized; a picture wrapper keeps
         native art direction without a second optimization pass. The cover is
         decorative inside the labelled link/group: the film title carries the
         accessible name, so the alt stays empty (WCAG 2.5.3 label-content). */}
     <picture className="coverReelPoster"><img src={film.poster} alt="" width={film.width} height={film.height} loading="lazy" decoding="async" /></picture>
-    <video ref={videoRef} className="coverReelVideo" data-playing={playing || undefined} poster={film.poster}
-      width={film.width} height={film.height} muted loop playsInline preload="none"
-      disablePictureInPicture disableRemotePlayback tabIndex={-1} aria-hidden="true"
-      onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+    <SeamlessLoop className="coverReelVideo" src={film.video} poster={film.poster}
+      width={film.width} height={film.height} playing={motion && inView} />
     <span className="coverReelScrim" aria-hidden="true" />
     <span className="coverReelCaption">
       <span className="coverReelTitle"><strong>{film.title}</strong><small>{film.year}</small></span>

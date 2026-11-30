@@ -20,17 +20,18 @@
 .heroScene[data-active="true"] { opacity:1; }
 .heroScenePicture,.heroScenePicture img,.heroSceneVideo,.heroSceneShade { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 .heroScenePicture img,.heroSceneVideo { object-fit:cover; object-position:62% 50%; }
-.heroSceneVideo { opacity:0; transition:opacity .6s ease; }
+.heroSceneVideo { opacity:0; transition:opacity .8s ease; }
 .heroSceneVideo[data-playing] { opacity:1; }
 .heroSceneShade { background:linear-gradient(90deg,rgba(3,8,14,.9),rgba(4,12,20,.62) 30%,rgba(5,16,26,.22) 52%,transparent 72%),linear-gradient(180deg,rgba(3,8,14,.32),transparent 30%,transparent 60%,rgba(3,8,14,.86)); }
 .observatoryPicture img { object-fit:cover; object-position:50% 56%; }
 .observatoryShade { background:linear-gradient(90deg,rgba(3,12,20,.89) 0%,rgba(4,16,24,.76) 20%,rgba(5,19,29,.38) 42%,transparent 68%),linear-gradient(180deg,rgba(3,10,17,.24),transparent 28%,transparent 66%,rgba(3,10,16,.91)); }
 .observatoryHero[data-art="fallback"] .observatoryShade { background:linear-gradient(90deg,#061522e8,#071722b0 48%,#07172235 72%),linear-gradient(0deg,#041019f0,transparent 35%); }
 .observatoryLight { opacity:.44; background:radial-gradient(ellipse at 68% 3%,rgba(99,191,229,.36),transparent 42%); mix-blend-mode:screen; transform-origin:68% 0; }
-.observatoryWater { position:absolute; inset:0; pointer-events:none; overflow:hidden; mask-image:radial-gradient(ellipse at 54% 26%,#000 0%,#000 22%,transparent 55%); }
-.observatorySuspension { position:absolute; inset:0; width:100%; height:100%; opacity:.55; }
-.observatoryCaustics { position:absolute; inset:-8%; opacity:.2; mix-blend-mode:screen; background:conic-gradient(from 147deg at 69% 0%,transparent 0deg,#7dcae526 7deg,transparent 11deg,#a4e2f52b 16deg,transparent 22deg,#7cc5ed22 26deg,transparent 31deg,transparent 360deg); transform-origin:69% 0; }
-.observatoryCaustics2 { position:absolute; inset:-10%; opacity:.14; mix-blend-mode:screen; background:conic-gradient(from 205deg at 60% 0%,transparent 0deg,#9fd8ef22 5deg,transparent 9deg,#bfeaf72e 14deg,transparent 19deg,#86cdec1f 24deg,transparent 29deg,transparent 360deg); transform-origin:60% 0; }
+.observatoryWater { position:absolute; inset:0; pointer-events:none; overflow:hidden; mask-image:radial-gradient(ellipse at 62% 30%,#000 0%,#000 30%,transparent 72%); }
+.observatorySuspension { position:absolute; inset:0; width:100%; height:100%; opacity:.6; }
+.observatoryCaustics { position:absolute; inset:-8%; opacity:.34; mix-blend-mode:screen; background:conic-gradient(from 147deg at 69% 0%,transparent 0deg,#7dcae540 7deg,transparent 11deg,#a4e2f54d 16deg,transparent 22deg,#7cc5ed38 26deg,transparent 31deg,transparent 360deg); transform-origin:69% 0; }
+.observatoryCaustics2 { position:absolute; inset:-10%; opacity:.26; mix-blend-mode:screen; background:conic-gradient(from 205deg at 60% 0%,transparent 0deg,#9fd8ef38 5deg,transparent 9deg,#bfeaf74d 14deg,transparent 19deg,#86cdec33 24deg,transparent 29deg,transparent 360deg); transform-origin:60% 0; }
+.observatoryCaustics3 { position:absolute; inset:-12%; opacity:.3; mix-blend-mode:screen; background:conic-gradient(from 320deg at 52% 8%,transparent 0deg,#cdeaf83d 4deg,transparent 8deg,#e8cba130 13deg,transparent 18deg,#9fd8ef33 23deg,transparent 28deg,transparent 360deg); transform-origin:52% 8%; }
 /* The cover plate is a still image: it never drifts. Motion is programmatic
    light only — two counter-rotating caustic ray fields whose interference
    shimmers like real underwater light, a breathing surface glow and twinkling
@@ -40,7 +41,8 @@
 .observatoryHero[data-motion="on"] .observatorySuspension { animation:observatorySuspensionDrift 18s ease-in-out infinite alternate,observatorySuspensionTwinkle 5s ease-in-out infinite alternate; }
 .observatoryHero[data-motion="on"] .observatoryCaustics { animation:observatoryCausticSpin 42s linear infinite,observatoryCausticPulse 8s ease-in-out infinite; }
 .observatoryHero[data-motion="on"] .observatoryCaustics2 { animation:observatoryCausticSpin2 60s linear infinite,observatoryCausticPulse2 11s ease-in-out infinite; }
-.observatoryHero[data-visible="false"] :is(.observatoryLight,.observatorySuspension,.observatoryCaustics,.observatoryCaustics2) { animation-play-state:paused; }
+.observatoryHero[data-motion="on"] .observatoryCaustics3 { animation:observatoryCausticSpin3 28s linear infinite,observatoryCausticPulse3 6s ease-in-out infinite; }
+.observatoryHero[data-visible="false"] :is(.observatoryLight,.observatorySuspension,.observatoryCaustics,.observatoryCaustics2,.observatoryCaustics3) { animation-play-state:paused; }
 .observatoryMain { display:flex; align-items:flex-start; width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; padding-block:clamp(3rem,9vh,7rem) clamp(6rem,15vh,10rem); }
 .observatoryEditorial { display:grid; justify-items:start; gap:1.05rem; width:min(100%,36rem); min-width:0; }
 .observatoryKicker { margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; line-height:1.5; color:#e9d5b9; }
@@ -92,8 +94,10 @@
 @keyframes observatorySuspensionTwinkle { from { opacity:.35; } to { opacity:.7; } }
 @keyframes observatoryCausticSpin { to { transform:rotate(360deg); } }
 @keyframes observatoryCausticSpin2 { to { transform:rotate(-360deg); } }
-@keyframes observatoryCausticPulse { 0%,100% { opacity:.16; } 50% { opacity:.42; } }
-@keyframes observatoryCausticPulse2 { 0%,100% { opacity:.1; } 50% { opacity:.3; } }
+@keyframes observatoryCausticSpin3 { to { transform:rotate(360deg); } }
+@keyframes observatoryCausticPulse { 0%,100% { opacity:.3; } 50% { opacity:.72; } }
+@keyframes observatoryCausticPulse2 { 0%,100% { opacity:.2; } 50% { opacity:.55; } }
+@keyframes observatoryCausticPulse3 { 0%,100% { opacity:.24; } 50% { opacity:.62; } }
 @media (min-width:761px) and (max-width:1020px) {
   .observatoryHero { --obs-edge:clamp(1.5rem,4vw,3rem); }
   .observatoryEditorial { width:min(100%,30rem); }
@@ -113,7 +117,7 @@
   .siteHeader[data-observatory] .brandText small::before,.siteHeader[data-observatory] .brandText small::after { width:.8em; }
   .observatoryPicture img { object-position:50% 60%; }
   .observatoryShade { background:linear-gradient(180deg,rgba(4,13,22,.86) 0%,rgba(4,15,24,.68) 27%,rgba(4,14,23,.32) 48%,transparent 66%,#041019eb 100%); }
-  .observatoryWater { mask-image:radial-gradient(ellipse at 52% 22%,#000 0%,#000 24%,transparent 62%); }
+  .observatoryWater { mask-image:radial-gradient(ellipse at 56% 26%,#000 0%,#000 30%,transparent 74%); }
   .observatoryMain { justify-content:center; padding-block:clamp(1.25rem,4vh,2.8rem) clamp(8rem,21vh,13rem); }
   .observatoryEditorial { justify-items:center; text-align:center; gap:.62rem; width:100%; }
   .observatoryKicker { font-size:.53rem; letter-spacing:.08em; gap:.45rem; }
@@ -198,7 +202,7 @@
 
 /* Match the original state selectors so stillness wins without force priority. */
 @media (prefers-reduced-motion:reduce) {
- .observatoryHero[data-motion="on"] :is(.observatoryLight,.observatorySuspension,.observatoryCaustics,.observatoryCaustics2) { animation:none; }
+ .observatoryHero[data-motion="on"] :is(.observatoryLight,.observatorySuspension,.observatoryCaustics,.observatoryCaustics2,.observatoryCaustics3) { animation:none; }
  .observatoryHero :is(.observatoryCta,.observatoryCtaArrow), .observatoryHero .observatoryCta::before { transition:none; }
  .observatoryHero .observatoryCta:hover .observatoryCtaArrow { transform:none; }
  .heroScene,.heroSceneVideo,.heroSceneSwitch button { transition:none; }
