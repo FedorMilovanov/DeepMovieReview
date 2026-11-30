@@ -122,10 +122,26 @@ Chrome/Chromium** (`find / -name headless_shell -o -name chrome` → пусто;
 | GM-02 `a2dc1209`, **публичный режим** | — | — | — | — | — | 0, 20 маршрутов |
 
 `npm audit --audit-level=info` на GM-02 (next 16.4.5) → **0 уязвимостей**.
-`npm audit --package-lock-only` на `main` (next 16.4.3) → **1 moderate** = 7 advisories Next.js
+`npm audit --package-lock-only --json` на `main` (next 16.4.3) →
+`metadata.vulnerabilities = {info:0, low:0, moderate:1, high:0, critical:0, total:1}`;
+единственный пакет — `next`, диапазон `16.0.0 - 16.4.4`, **7 advisories**
 (`GHSA-mfr8-8qww-v76h`, `vc7v-qv4w-wrv8`, `7qx7-33qx-rqx2`, `f3mh-rxg3-f5g2`, `pc58-hwjq-p385`,
-`rhh4-g77r-r9qj`, `vvgp-ww4w-46vf`); фикс = `next@16.4.6`, вне диапазона dependabot-PR #149
-(16.4.3→16.4.5). `gh api repos/.../dependabot/alerts` → **403** "Resource not accessible by integration".
+`rhh4-g77r-r9qj`, `vvgp-ww4w-46vf`); фикс = `next@16.4.6`, **вне диапазона** dependabot-PR #149
+(16.4.3→16.4.5), то есть PR #149 уязвимость не закрывает.
+
+**Расхождение, которое я не могу разрешить из этой песочницы (фиксирую, а не сглаживаю).**
+При `git push` GitHub сообщил: «GitHub found **14 vulnerabilities** on FedorMilovanov/DeepMovieReview's
+default branch (**14 moderate**)». Мой замер того же lockfile даёт **1**. Разница — 13, и она не
+может происходить из npm-экосистемы: `--package-lock-only` покрывает и dev-зависимости, а в выводе
+ровно один уязвимый пакет. `gh api repos/.../dependabot/alerts` → **403** "Resource not accessible by
+integration", перечислить остальное мне нечем. Наиболее вероятный источник — экосистема GitHub
+Actions, которую `npm audit` не видит вообще: `ci.yml` и `secret-scan.yml` пинят
+`actions/checkout@3d3c42e`, `actions/setup-node@949feb2`, `actions/upload-artifact@cf430e0`,
+`github/codeql-action@9b32540`, и на них открыт dependabot-PR **#146** (3 обновления). Совпадение
+13 с числом обновлений в dependabot-PR **#155** (dev-dependencies) я **не считаю доказательством** —
+обновление зависимости не равно уязвимости. Вывод для будущего SUPER MAX: порог приёмки
+«0 moderate+» (§F5) должен считаться по данным Dependabot, а не по `npm audit`, и пока доступ к
+alerts не получен, цифра 14 остаётся **неперечисленной**.
 
 ### B2. Публичная пересборка — гейт, который не прогонял никто
 
@@ -1034,6 +1050,7 @@ git-метаданным фиксирую один факт, значимый д
 | 10 | `tests/bundle-tools.test.mjs` | локально красный без ffmpeg **и на чистом `4fc661b`** → окружение, не дефект; не «чинить» |
 | 11 | Не конфликтует ли `docs-numbering.test.ts` REGE с нумерацией BRAND | 6 коллизий: 77, 78, 79, 80, 81, 114 |
 | 12 | Консолидация кандидатских документов | §G3: второй набор «канонического плана» на `arena/f9156b61` |
+| 13 | **Перечислить 14 moderate-уязвимостей, о которых сообщает GitHub** (мой `npm audit` видит 1) | нужен доступ к Dependabot alerts (у меня 403); начать с экосистемы GitHub Actions и dependabot-PR #146/#155; порог приёмки «0 moderate+» считать по Dependabot, а не по `npm audit` |
 
 ### I3. Ограничения среды (не дефекты приложения)
 
