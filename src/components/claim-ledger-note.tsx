@@ -37,13 +37,21 @@ import { pluralRu } from "@/lib/plural-ru";
  * not the plot: «проверки дают: низкая» reveals nothing a hidden record could
  * leak, and a reading that changed with the reader's level would be a second
  * number to keep honest.
+ *
+ * `stated` is optional because not every claim on the site carries a stored
+ * grade: a story beat is a sentence with citations and no confidence field,
+ * and the catalogue branch already renders this note beside such beats. With
+ * nothing to agree with, the note prints the reading itself rather than
+ * falling silent or saying only how many records exist — a line that reads
+ * the same for a register of frames and a register of second-hand mentions
+ * tells the reader how many supports there are, not how strong they are.
  */
 export function ClaimLedgerNote({
   stated,
   support,
   evidenceById,
 }: {
-  stated: Confidence;
+  stated?: Confidence;
   support?: ClaimSupport;
   evidenceById?: ReadonlyMap<string, { basis?: EvidenceReviewBasis }>;
 }) {
@@ -58,7 +66,7 @@ export function ClaimLedgerNote({
     <p className="claimLedger" data-derived={derived ?? "unrecorded"}>
       {derived === null
         ? unreadableSentence(support.evidenceIds, evidenceById)
-        : derived === stated
+        : stated !== undefined && derived === stated
           ? "проверки это подтверждают"
           : `проверки дают: ${confidenceLabels[derived]}`}
       {reading?.approximate ? " · момент указан приблизительно, не отдельным кадром" : ""}

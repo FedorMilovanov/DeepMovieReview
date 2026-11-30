@@ -1531,3 +1531,43 @@ test("a drawing says it is a drawing to a reader who cannot see the plate", () =
     `a picture is given a literal accessible name instead of its manifest's: ${literalAlts.join(" | ")}`,
   );
 });
+
+test("a claim with no stated grade still says how strong its records are", () => {
+  // Not every claim on the site stores a confidence. A story beat is a
+  // sentence with citations and no grade field, and the catalogue branch
+  // (`e81caa50`) already renders the ledger note beside such beats — which is
+  // why `stated` is optional here rather than in a merge commit nobody
+  // reviews. The question this pins is what the note says when there is
+  // nothing to agree with.
+  //
+  // Two answers are wrong. Silence puts the gap back in the appendix the
+  // ruling took it out of. A count — «опоры прочитаны: 2 записи» — reads the
+  // same for a watched second and a subtitle cue, which tells the reader how
+  // many supports a claim has, not how strong they are. So the note prints
+  // the reading itself.
+  const records = new Map<string, { basis?: EvidenceReviewBasis }>([
+    ["watched", { basis: basis({ outcome: "seen" }) }],
+    ["cue", { basis: basis({ material: "subtitle-track", outcome: "subtitle" }) }],
+    ["unexamined", {}],
+  ]);
+  const note = (evidenceIds: string[], stated?: "HIGH" | "MEDIUM" | "LOW") =>
+    renderToStaticMarkup(createElement(ClaimLedgerNote, { stated, support: { evidenceIds }, evidenceById: records }));
+
+  const strong = note(["watched"]);
+  const weaker = note(["cue"]);
+  assert.match(strong, /проверки дают/, "a claim without a stored grade prints no reading at all");
+  assert.notEqual(
+    strong.replace(/<[^>]*>/g, ""),
+    weaker.replace(/<[^>]*>/g, ""),
+    "a watched second and a subtitle cue read the same: the line is counting records, not weighing them",
+  );
+
+  // The unread case still answers the same way it does for a graded claim:
+  // an address, not a grade invented for the occasion.
+  assert.match(note(["unexamined"]), /не записана/);
+
+  // And a stated grade still gets the comparison, so the new door did not
+  // replace the old one.
+  assert.match(note(["watched"], "HIGH"), /подтверждают/);
+  assert.match(note(["cue"], "HIGH"), /проверки дают/);
+});
