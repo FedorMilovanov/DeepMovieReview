@@ -12,6 +12,7 @@ import { EvidenceBasisLine } from "../src/components/evidence-basis";
 import { FilmEvidenceMap } from "../src/components/film-modules/evidence-map";
 import { SourcesMethodModuleView } from "../src/components/film-modules/module-components";
 import { requireFilmPackageBySlug } from "../src/data/film-registry";
+import { SITE_NAME } from "../src/data/site-identity";
 import { FilmSceneTable } from "../src/components/film-modules/scene-table";
 import { FilmComparisonView } from "../src/components/film-comparison";
 import { theFastAndTheFuriousDraftPackage } from "../src/data/films/the-fast-and-the-furious";
@@ -565,7 +566,9 @@ test("generated visual assets require reproducible provenance metadata", () => {
     id: "generated-visual-test",
     role: "hero" as const,
     title: "Generated visual test",
-    alt: "Generated fixture visual",
+    // Generated manifests must deny being a frame of the film; the validator
+    // enforces it, so a fixture that stands for a valid one has to say it too.
+    alt: "Иллюстрация ИИ, не кадр из фильма. Generated fixture visual",
     aspectRatio: 2,
     focalPoint: { x: 0.5, y: 0.5 },
     variants: [{
@@ -5014,12 +5017,12 @@ test("Film 001 page metadata describes the page, not the site, and cannot spoil 
   assert.equal(filmPage.openGraph.images.length, 1);
   assert.equal(filmPage.openGraph.images[0].url, "/og/truman-show-share.jpg");
   assert.equal(filmPage.twitter.images[0], "/og/truman-show-share.jpg");
-  assert.equal(filmPage.openGraph.siteName, "Глубокие воды");
+  assert.equal(filmPage.openGraph.siteName, SITE_NAME);
 
   // A film without its own art still gets a card: the site image, never nothing.
   const siteFallback = filmPageMetadata(theTrumanShowCanonicalPackage);
-  assert.equal(siteFallback.openGraph.images[0].url, "/og-home.png");
-  assert.equal(siteFallback.twitter.images[0], "/og-home.png");
+  assert.equal(siteFallback.openGraph.images[0].url, "/og-home.jpg");
+  assert.equal(siteFallback.twitter.images[0], "/og-home.jpg");
 
   const articlePage = articlePageMetadata(theTrumanShowCanonicalPackage, shareImage);
   assert.ok(articlePage);

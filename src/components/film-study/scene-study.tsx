@@ -11,6 +11,7 @@ import {
   type ProjectedStudyBeat,
 } from "@/lib/scene-study";
 import { withSpoilerQuery } from "@/lib/spoilers";
+import { accessibleImageAlt } from "@/lib/presentation-labels";
 
 /**
  * DOUBLE EXPOSURE — one verified scene read from several knowledge positions.
@@ -51,7 +52,7 @@ function StageImage({ beat, study }: { beat: ProjectedStudyBeat; study: Projecte
     return (
       <picture>
         {view.sources.map((source) => <source key={source.type} type={source.type} srcSet={source.srcSet} />)}
-        <img src={view.src} srcSet={view.srcSet} sizes={view.sizes} width={view.width} height={view.height} alt={`Авторская иллюстрация, не кадр из фильма. ${view.alt}`} decoding="async" />
+        <img src={view.src} srcSet={view.srcSet} sizes={view.sizes} width={view.width} height={view.height} alt={accessibleImageAlt(view.alt)} decoding="async" />
       </picture>
     );
   }

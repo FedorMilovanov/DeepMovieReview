@@ -221,7 +221,7 @@
   }
   .articleShell .filmDecisionOptions strong { display: block; margin: 0; font-size: 11pt; line-height: 1.3; }
   .articleShell .filmDecisionJudgment { margin: 3mm 0; padding: 2mm; }
-  .articleShell .filmDecisionJudgment > p:not(.filmCounterevidence) {
+  .articleShell .filmDecisionJudgment > p:not(.filmCounterevidence, .claimLedger) {
     max-width: none;
     font-family: var(--font-body);
     font-size: 10.5pt;

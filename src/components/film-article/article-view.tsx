@@ -19,6 +19,8 @@ import type {
 } from "@/lib/film-package";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { illustrationView } from "@/data/film-illustrations";
+import { accessibleImageAlt } from "@/lib/presentation-labels";
+import { ClaimLedgerNote } from "@/components/claim-ledger-note";
 import type { ArticleMeasurementView, ArticleProjection } from "@/lib/film-article";
 import { articleReadingMinutes } from "@/lib/film-article";
 import { withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
@@ -80,7 +82,7 @@ function ArticleIllustration({
           src={view.src}
           srcSet={view.srcSet}
           sizes={view.sizes}
-          alt={`Авторская иллюстрация, не кадр из фильма. ${view.alt}`}
+          alt={accessibleImageAlt(view.alt)}
           width={view.width}
           height={view.height}
           loading="lazy"
@@ -197,6 +199,7 @@ function ArticleBlockView({
       return (
         <>
           <p id={block.id} data-reading-block className="articleParagraph">{block.text}</p>
+          <ClaimLedgerNote support={block.support} evidenceById={evidenceById} />
           {supports.length || counter.length ? (
             <details className="articleSupport">
               <summary>Сцена и источники</summary>
