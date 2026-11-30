@@ -45,7 +45,7 @@ import {
   statedConfidenceReach,
 } from "../src/lib/stated-confidence-reach";
 import { auditFilmEvidence } from "../src/lib/evidence-audit";
-import { evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels, supportLineQualifiers } from "../src/lib/presentation-labels";
+import { evidenceBasisLimitLabels, evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels, supportLineQualifiers } from "../src/lib/presentation-labels";
 import { filmPackages, requireFilmPackageBySlug } from "../src/data/film-registry";
 import type { EvidenceRecord, EvidenceReviewBasis, FilmModule } from "../src/lib/film-package";
 
@@ -1359,6 +1359,24 @@ test("a one-line citation never shows a record about the film as though it were 
   }
   assert.deepEqual(silent, [], `these bases print like a verified master frame: ${silent.join(", ")}`);
 
+  // The same sweep found the defect twice. The basis line asked «subtitles?»
+  // and let an `else` answer for the other five materials with «не
+  // непрерывный просмотр» — which says the film was watched, just not end to
+  // end, about a press interview and a production document. A Record keyed by
+  // material cannot have an else, so the compiler asks for each value; this
+  // only checks that the six answers are distinct enough to be worth asking.
+  const limits = new Set(materials.map((material) => evidenceBasisLimitLabels[material]));
+  assert.ok(limits.size >= 4, "the limit phrases collapse back into one default");
+  for (const material of materials) {
+    assert.ok(evidenceBasisLimitLabels[material].length > 0, `${material} has no limit phrase`);
+  }
+  for (const material of ["interview", "secondary", "production-doc"] as const) {
+    assert.ok(
+      !/просмотр/.test(evidenceBasisLimitLabels[material]),
+      `${material} is not a viewing, and its limit phrase says it is`,
+    );
+  }
+
   // A missing basis is not a weak one, and the line says so rather than
   // leaving the reader to assume the strongest case.
   assert.deepEqual(supportLineQualifiers(undefined), ["основа не записана"]);
@@ -1372,18 +1390,23 @@ test("a one-line citation never shows a record about the film as though it were 
     "an outcome that already names its material does not get the material twice",
   );
 
-  // And the surface uses the shared rule rather than its own ternary: both
-  // paragraph citations, single record and list.
+  // And no surface writes its own. Stated as a shape rather than as a count
+  // of calls in one file: `max/152` rewrites the article view without a
+  // citation line at all, and a test that demanded two calls there would be
+  // red on a different design rather than on a defect — the mistake this
+  // suite made with the article ceilings. So the positive half is conditional
+  // on the line existing, and the negative half sweeps every component.
+  const componentSources = globSync("src/components/**/*.tsx")
+    .map((file) => [file, stripComments(readFileSync(file, "utf8"))] as const);
+  const handWritten = componentSources
+    .filter(([, source]) => /material === "[a-z-]+"\s*\?\s*["`][^"`]*["`]\s*:/.test(source))
+    .map(([file]) => file);
+  assert.deepEqual(handWritten, [], `a per-record material caveat is written by hand in: ${handWritten.join(", ")}`);
+
   const articleSource = stripComments(readFileSync("src/components/film-article/article-view.tsx", "utf8"));
-  assert.equal(
-    (articleSource.match(/supportLineQualifiers\(/g) ?? []).length,
-    2,
-    "both paragraph citations go through the shared rule",
-  );
-  assert.ok(
-    !/material === "clip-frames" \? " · /.test(articleSource),
-    "a hand-written material caveat is back on the citation line",
-  );
+  if (/Опора ·/.test(articleSource)) {
+    assert.match(articleSource, /supportLineQualifiers\(/, "the citation line exists and does not use the shared rule");
+  }
 
   // Over the published register: every record that is not a verified master
   // frame carries a qualifier, and the ones that carry none are exactly the

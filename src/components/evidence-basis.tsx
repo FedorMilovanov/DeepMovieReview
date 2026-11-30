@@ -1,5 +1,6 @@
 import type { EvidenceReviewBasis } from "@/lib/film-package";
 import {
+  evidenceBasisLimitLabels,
   evidenceBasisMaterialLabels,
   evidenceBasisOutcomeLabels,
 } from "@/lib/presentation-labels";
@@ -42,7 +43,7 @@ export function EvidenceBasisLine({ basis }: { basis?: EvidenceReviewBasis }) {
     >
       <span>Основа проверки</span>
       {evidenceBasisMaterialLabels[basis.material]} · {evidenceBasisOutcomeLabels[basis.outcome]}
-      {basis.material === "subtitle-track" ? " · эта основа не проверяет звук и интонацию" : " · не непрерывный просмотр"}
+      {" · "}{evidenceBasisLimitLabels[basis.material]}
       {nearbyTimes ? ` · отдельные отметки журнала ≈ ${nearbyTimes}` : window ? ` · пределы отметок ${basis.windowApproximate ? "≈ " : ""}${window}` : ""}
       {basis.anchorRelation === "between" ? " · указанный момент между отметками, а не отдельный проверенный кадр" : ""}
       {basis.inheritedFrom ? " · общая основа родительской записи, не отдельная проверка" : ""} · {basis.observations}{" "}

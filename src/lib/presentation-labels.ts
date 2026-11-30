@@ -208,6 +208,26 @@ export const evidenceBasisMaterialLabels: Record<EvidenceReviewBasis["material"]
 };
 
 /**
+ * What a basis cannot settle, in one phrase, per material.
+ *
+ * This was a ternary on the basis line: subtitle tracks got «эта основа не
+ * проверяет звук и интонацию» and everything else got «не непрерывный
+ * просмотр». That second phrase is false for half the axis — an interview, a
+ * secondary write-up and a production document are not viewings at all, so
+ * «not a continuous viewing» tells a reader the film was watched, just not
+ * end to end. A `Record` keyed by material makes the compiler ask the
+ * question for every value instead of letting an `else` answer it.
+ */
+export const evidenceBasisLimitLabels: Record<EvidenceReviewBasis["material"], string> = {
+  frames: "не непрерывный просмотр",
+  "clip-frames": "не непрерывный просмотр",
+  "subtitle-track": "эта основа не проверяет звук и интонацию",
+  interview: "рассказ участника съёмок, не наблюдение за фильмом",
+  secondary: "чужой разбор, не наблюдение за фильмом",
+  "production-doc": "документ производства, не наблюдение за фильмом",
+};
+
+/**
  * Outcomes whose own wording already names the material they were reached on.
  *
  * «подтверждено по тексту субтитров» says subtitle track out loud, so a line
