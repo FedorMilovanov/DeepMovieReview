@@ -73,6 +73,11 @@ jobs:
       - name: Cover guard
         run: node --test tests/cover-hero.test.mjs
 
+      # Document numbers are addresses. Five of them are already contested across
+      # the branches that will merge into main; the ratchet refuses a sixth.
+      - name: Document numbering
+        run: node --test tests/docs-numbering.test.mjs
+
       - name: Domain regressions
         run: node scripts/run-regression-tests.mjs
 
