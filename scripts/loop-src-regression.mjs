@@ -6,12 +6,14 @@
 // swap mid-dissolve and a quality off/on cycle. A fetch-sha256 check after a
 // reload cannot catch the stale-src path; this test does.
 //
-// Bundles with esbuild (devDependency, pinned 0.25.10) through its JS API —
-// installed by `npm ci` with the platform binary, so CI needs no npx download
-// (the earlier `npx esbuild` invocation failed on the runner). The two URLs
-// serve identical bytes on purpose: the variable under test is source identity,
-// not the artistic cut. The fixture is VP8 WebM, which every Chromium decodes;
-// the source-identity logic under test is codec-independent.
+// Bundles with esbuild (devDependency, pinned 0.25.10) through its JS API.
+// `npm ci` installs the platform binary via the @esbuild/linux-x64 optional
+// dependency; esbuild's own postinstall is denied in package.json allowScripts
+// (the runner enforces --strict-allow-scripts), which is fine — the binary is
+// already present, so no install script is needed. The two URLs serve identical
+// bytes on purpose: the variable under test is source identity, not the artistic
+// cut. The fixture is VP8 WebM, which every Chromium decodes; the source-identity
+// logic under test is codec-independent.
 //
 // CI diagnostics: on GitHub Actions each failure is also emitted as an
 // ::error:: annotation (readable via the check-runs API when runner logs are

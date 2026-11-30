@@ -56,7 +56,8 @@
     "typescript-eslint": "8.72.1"
   },
   "allowScripts": {
-    "ffmpeg-static": false
+    "ffmpeg-static": false,
+    "esbuild": false
   },
   "engines": {
     "node": "24.x"
