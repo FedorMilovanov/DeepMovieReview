@@ -42,7 +42,6 @@
     border-color var(--duration-standard) var(--ease-quiet);
 }
 
-.siteHeader:not([data-observatory]),
 .siteHeader[data-scrolled],
 .siteHeader:has(.menuButton[aria-expanded="true"]),
 .siteHeader:has(.siteMenu[data-open]) {

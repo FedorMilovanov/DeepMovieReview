@@ -25,7 +25,7 @@ export function StudyEntry({ href, title, standfirst }: { href: string; title: s
         <p className="studyEyebrow"><span lang="en">SCENE STUDY</span> / Исследование сцены</p>
         <h3 id="study-entry-title">{title}</h3>
         <p>{standfirst}</p>
-        <Link className="studyEntryAction" href={href}>
+        <Link className="studyEntryAction" href={href} prefetch={false}>
           Открыть двойную экспозицию
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg>
         </Link>
