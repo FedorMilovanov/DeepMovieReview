@@ -162,16 +162,18 @@
 .siteHeader .brandEmblem[data-hidden] { opacity:0; }
 .siteHeader .brandEmblemGlint { color:#f5dfb3; opacity:0; transform-box:fill-box; transform-origin:center; }
 .siteHeader .brandEmblem[data-animated] .brandEmblemGlint { opacity:.9; animation:brandEmblemGlint 14s linear infinite; }
+/* Variant 1, the owner's pick: paired caustic arcs (40s) against two faint
+   outer whispers (60s reverse). The whispers breathe within their own faint
+   range so the drawing stays exactly the chosen one. */
+.siteHeader .brandEmblemSwirlA,.siteHeader .brandEmblemSwirlB { transform-box:view-box; transform-origin:50% 50%; }
+.siteHeader .brandEmblem[data-animated] .brandEmblemSwirlA { animation:brandVortexA 40s linear infinite; }
+.siteHeader .brandEmblem[data-animated] .brandEmblemSwirlB { animation:brandVortexB 60s linear infinite reverse; }
 .siteHeader .brandEmblem[data-animated] .brandEmblemEcho { animation:brandEmblemEcho 5s ease-in-out infinite alternate; }
-.siteHeader .brandEmblemVortexA,.siteHeader .brandEmblemVortexB { transform-box:view-box; transform-origin:50% 50%; }
-.siteHeader .brandEmblem[data-animated] .brandEmblemVortexA { animation:brandVortexA 40s linear infinite; }
-.siteHeader .brandEmblem[data-animated] .brandEmblemVortexB { animation:brandVortexB 60s linear infinite reverse,brandVortexBPulse 5s ease-in-out infinite alternate; }
 @keyframes brandEmblemGlint { to { transform:rotate(360deg); } }
-@keyframes brandEmblemEcho { from { opacity:.35; } to { opacity:.6; } }
+@keyframes brandEmblemEcho { from { opacity:.3; } to { opacity:.5; } }
 @keyframes brandVortexA { to { transform:rotate(360deg); } }
 @keyframes brandVortexB { to { transform:rotate(360deg); } }
-@keyframes brandVortexBPulse { from { opacity:.7; } to { opacity:1; } }
-@media (prefers-reduced-motion:reduce) { .siteHeader .brandEmblemGlint,.siteHeader .brandEmblemEcho,.siteHeader .brandEmblemVortexA,.siteHeader .brandEmblemVortexB { animation:none; } }
+@media (prefers-reduced-motion:reduce) { .siteHeader .brandEmblemGlint,.siteHeader .brandEmblemEcho,.siteHeader .brandEmblemSwirlA,.siteHeader .brandEmblemSwirlB { animation:none; } }
 @media (forced-colors:active) { .siteHeader .brandEmblem { color:CanvasText; } .siteHeader .brandEmblemGlint { opacity:0; } }
 @media (forced-colors:active) { .siteHeader .brandMark { outline:1px solid CanvasText; outline-offset:1px; } }
 .siteHeader .brandText { display:grid; gap:.3rem; justify-items:center; }

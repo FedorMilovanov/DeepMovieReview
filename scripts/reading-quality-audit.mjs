@@ -502,16 +502,15 @@ try {
         const artSrc=await page.locator(".observatoryPicture img").evaluate(img=>img.currentSrc);
         assert.ok(artSrc.includes(viewport.width<=760?"observatory-mobile-":"observatory-"),"responsive artwork selected");
         assert.ok(await entry.evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),"primary CTA remains above fold");
-        // The owner's contract: the entrance is a still plate — the whale and
-        // the figure must not swim. Motion is programmatic light (caustic rays,
-        // surface glow, suspended motes), never a drifting video or a scaling
-        // plate. This is lighter than the image itself: zero extra bytes, and
-        // every layer loops on an even alternate.
-        assert.equal(await page.locator(".observatoryVideo").count(),0,"no background video: the plate stays still, motion is programmatic");
+        // The owner's contract (РЕД.40): both hero designs play the owner's own
+        // films — the Gemini arch and the Kling depth — through the seamless
+        // crossfade loop. The still plate underneath never drifts, and no
+        // programmatic light layers substitute for the owner's footage.
+        assert.equal(await page.locator(".observatoryVideo").count(),0,"no legacy background video");
         const plateAnim=await page.locator(".observatoryPicture img").evaluate(img=>getComputedStyle(img).animationName);
-        assert.equal(plateAnim,"none","the artwork plate is never animated: the whale must not drift");
-        assert.equal(await page.locator(".observatoryCaustics").count(),1,"programmatic caustic light is present");
-        assert.equal(await page.locator(".observatoryLight").count(),1,"programmatic surface glow is present");
+        assert.equal(plateAnim,"none","the artwork plate is never animated");
+        assert.equal(await page.locator(".observatoryCaustics").count(),0,"no programmatic caustic substitute: the owner's film is the motion");
+        assert.equal(await page.locator(".heroDepthVideo").count(),2,"depth plays the owner's Kling film as a seamless two-copy loop");
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true,"hero fits viewport");
         await assertNeutralSurface(page.locator(".siteHeader"), "observatory header");
         await assertNeutralSurface(entry, "observatory primary action");
@@ -735,18 +734,21 @@ try {
   // caustic light must animate while the plate itself never does: a scaling or
   // translating plate would make the whale swim, the exact regression the owner
   // rejected. No background video is shipped — motion is lighter than the image.
-  await check("hero motion contract: still plate, programmatic light, no video", () =>
+  await check("hero motion contract: still plate, owner's films via seamless loop", () =>
     withPage({ viewport: { width: 1440, height: 900 }, reducedMotion:"no-preference" }, "hero-motion", async page => {
       await page.goto(base, { waitUntil:"load" });
       await page.locator(".observatoryHero[data-motion='on']").waitFor();
-      assert.equal(await page.locator(".observatoryVideo").count(),0,"no background video: the plate stays still, motion is programmatic");
+      assert.equal(await page.locator(".observatoryVideo").count(),0,"no legacy background video");
       const plateAnim=await page.locator(".observatoryPicture img").evaluate(img=>getComputedStyle(img).animationName);
-      assert.equal(plateAnim,"none","the artwork plate is never animated: the whale must not drift");
-      assert.equal(await page.locator(".observatoryCaustics").count(),1,"programmatic caustic light is present");
-      assert.equal(await page.locator(".observatoryLight").count(),1,"programmatic surface glow is present");
-      const causticAnim=await page.locator(".observatoryCaustics").evaluate(el=>getComputedStyle(el).animationName);
-      assert.notEqual(causticAnim,"none","programmatic caustic light animates when motion is on");
-      return {plateAnim,causticAnim};
+      assert.equal(plateAnim,"none","the artwork plate is never animated");
+      assert.equal(await page.locator(".observatoryCaustics").count(),0,"no programmatic caustic substitute: the owner's film is the motion");
+      assert.equal(await page.locator(".heroSceneVideo").count(),2,"arch plays the owner's Gemini film as a seamless two-copy loop");
+      assert.equal(await page.locator(".heroDepthVideo").count(),2,"depth plays the owner's Kling film as a seamless two-copy loop");
+      await page.locator(".heroSceneSwitch button",{hasText:"Глубина"}).click();
+      await page.locator(".heroDepthVideo[data-playing]").first().waitFor({timeout:8000});
+      const depthSrc=await page.locator(".heroDepthVideo").first().evaluate(v=>v.getAttribute("src"));
+      assert.equal(depthSrc,"/covers/kling-hypnotic-motion.mp4","depth source is the owner's Kling film");
+      return {plateAnim,depthSrc};
     }));
   await check("journal emblem is a single frozen video surface with natural playback", () =>
     withPage({ viewport: { width: 1440, height: 900 }, reducedMotion:"no-preference" }, "emblem-hover", async page => {

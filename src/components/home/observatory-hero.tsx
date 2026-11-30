@@ -18,8 +18,8 @@ export function ObservatoryHero({artwork,mainCover,films}:{artwork:ObservatoryAr
   // allowed to fetch a frame, so a reduce reader never downloads video bytes.
   const [visible,setVisible]=useState(false);
   // Two kept designs: "arch" is the owner's Gemini locked-off cover (the main
-  // screen), "depth" is the Kling caustic column with programmatic light. The
-  // choice crossfades and is remembered between visits (external store).
+  // screen), "depth" is the owner's Kling hypnotic film over its still plate.
+  // The choice crossfades and is remembered between visits (external store).
   const scene=useHeroScene();
   const root=useRef<HTMLElement>(null);
   // Motion is governed by the reader's system preference and the site-wide
@@ -65,17 +65,8 @@ export function ObservatoryHero({artwork,mainCover,films}:{artwork:ObservatoryAr
           {/* Native art direction: each WebP is already encoded and sized; do not generate a second optimization or preload both crops. */}
           <img src={artwork.src} srcSet={artwork.desktop} sizes="100vw" alt="" fetchPriority="high" decoding="async"/>
         </picture>
-        <div className="observatoryLight"/>
-        {artwork.original?<div className="observatoryWater">
-          <svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" className="observatorySuspension" aria-hidden="true">
-            <g fill="#b9e2f2" opacity=".45">
-              {[[318,184,1.2],[393,112,.9],[482,247,1.4],[546,141,.8],[590,203,1.3],[618,276,1.1],[654,164,.8],[685,225,1.5],[731,110,1.3],[754,304,1.1],[804,188,.8],[360,313,.9],[447,339,1.2],[692,350,1.1]].map(([x,y,r],i)=><circle key={i} cx={x} cy={y} r={r}/>)}
-            </g>
-          </svg>
-          <div className="observatoryCaustics"/>
-          <div className="observatoryCaustics2"/>
-          <div className="observatoryCaustics3"/>
-        </div>:null}
+        {artwork.video?<SeamlessLoop className="heroDepthVideo" src={artwork.video.src} poster={artwork.src}
+          width={artwork.video.width} height={artwork.video.height} playing={scene==="depth"&&motion&&inView}/>:null}
         <div className="observatoryShade"/>
       </div>
     </div>
@@ -97,11 +88,9 @@ export function ObservatoryHero({artwork,mainCover,films}:{artwork:ObservatoryAr
           </Link>
           <Link className="observatoryRead" href="/methodology"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v15M3 4c4 0 6 0 9 2 3-2 5-2 9-2v14c-4 0-6 0-9 2-3-2-5-2-9-2z"/></svg>О журнале</Link>
         </div>
-      </div>
-    </div>
-    <div className="observatoryFeature">
-      <div className="observatoryFeatureTitle"><div><small>CAUSTICS · ЖУРНАЛ</small><p>История. Человек. Смысл.</p></div></div>
-      <div className="observatoryControls">
+        {/* The design switch sits quietly under the CTA in the text column, so
+            the cover keeps its full height — no footer strip, no overlay on
+            the artwork. */}
         <div className="heroSceneSwitch" role="group" aria-label="Дизайн стартового экрана">
           <button type="button" aria-pressed={scene==="arch"} onClick={()=>setHeroScene("arch")}>
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20v-7a8 8 0 0 1 16 0v7"/><path d="M9 20v-6a3 3 0 0 1 6 0v6"/></svg>Арка
