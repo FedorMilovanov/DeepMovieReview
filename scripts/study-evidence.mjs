@@ -318,6 +318,9 @@ for (const width of [1440, 390]) {
         gridGap: grid ? getComputedStyle(grid).rowGap : "",
         chainSteps: [...document.querySelectorAll(".methodChainStep")].map((li) => (li.textContent || "").trim()),
         chainHref: document.querySelector(".methodChainLink")?.getAttribute("href") || "",
+        chainPresent: (() => { const c = document.querySelector(".methodChain"); if (!c) return null; const s = getComputedStyle(c); return { opacity: s.opacity, animation: s.animationName }; })(),
+        asidePresent: (() => { const a = document.querySelector(".proverbsAside"); if (!a) return null; const s = getComputedStyle(a); return { opacity: s.opacity, animation: s.animationName }; })(),
+        reelAvailability: [...document.querySelectorAll(".coverReelAvailability")].map((el) => ({ state: el.getAttribute("data-state"), text: (el.textContent || "").trim() })),
       };
     });
     record("РЕД.49 Depth is the only start cover (no Arch, no switch)",
@@ -337,6 +340,14 @@ for (const width of [1440, 390]) {
     record("РЕД.54 judgment chain shows the order: observation first, synthesis last",
       comp.chainSteps.length === 7 && comp.chainSteps[0] === "Наблюдение" && comp.chainSteps[6] === "Синтез" && comp.chainHref === "/methodology",
       `steps=${comp.chainSteps.join("→")} href=${comp.chainHref}`);
+    record("РЕД.55 method block reveals safely: chain + position fully present under reduced-motion",
+      !!comp.chainPresent && comp.chainPresent.opacity === "1" && comp.chainPresent.animation === "none" &&
+      !!comp.asidePresent && comp.asidePresent.opacity === "1" && comp.asidePresent.animation === "none",
+      `chain=${JSON.stringify(comp.chainPresent)} aside=${JSON.stringify(comp.asidePresent)}`);
+    record("РЕД.56 reel states honest availability: published «Опубликовано», draft «В разработке»",
+      comp.reelAvailability.some((a) => a.state === "published" && /Опубликовано/i.test(a.text)) &&
+      comp.reelAvailability.some((a) => a.state === "draft" && /В разработке/i.test(a.text)),
+      JSON.stringify(comp.reelAvailability));
     record("РЕД.49 six lenses keep the epic black-and-white board",
       comp.lensCards === 6 && comp.lensTitleColor === "rgb(244, 240, 233)" && /Oswald/i.test(comp.lensTitleFont) && comp.gridGap === "1px",
       `cards=${comp.lensCards} color=${comp.lensTitleColor} gap=${comp.gridGap}`);

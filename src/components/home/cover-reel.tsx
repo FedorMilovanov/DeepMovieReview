@@ -32,12 +32,18 @@ function ReelCard({ film, motion, index }: { film: CoverReelEntry; motion: boole
     <span className="coverReelCaption">
       <span className="coverReelTitle">
         <strong>{film.title}</strong>
-        <small>{film.year}</small>
-        {film.teaser ? <span className="filmRowTeaser">{film.teaser}</span> : null}
+        {/* РЕД.56 — honest availability at a glance (SUPER MAX candidates VERNIER H1 /
+            OCTANT V1): the published flagship states «Опубликовано» beside its action,
+            the pair of the draft's «В разработке». Public card status only — the reel
+            stays minimal (homepage-audit D03 allows status, never teaser/analysis). */}
+        <span className="coverReelMeta">
+          <small>{film.year}</small>
+          <small className="coverReelAvailability" data-state={film.href ? "published" : "draft"}>{film.statusLabel}</small>
+        </span>
       </span>
       {film.href
         ? <span className="coverReelCta">Открыть разбор<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg></span>
-        : <span className="coverReelStatus">{film.statusLabel}</span>}
+        : null}
     </span>
   </>;
   return <li ref={cardRef} className="coverReelCard">
