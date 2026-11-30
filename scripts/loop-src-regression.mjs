@@ -8,7 +8,9 @@
 //
 // Bundles with a pinned esbuild via npx (no package.json/lock change). The two
 // URLs serve identical bytes on purpose: the variable under test is source
-// identity, not the artistic cut.
+// identity, not the artistic cut. The fixture is VP8 WebM, which every Chromium
+// decodes — Playwright's bundled Chromium ships no H.264, and the source-
+// identity logic under test is codec-independent.
 //
 // Run: node scripts/loop-src-regression.mjs
 // Local override: CHROMIUM_PATH=/path/to/chrome (same as study-evidence.mjs).
@@ -38,7 +40,7 @@ import { createRoot } from "react-dom/client";
 import { createElement } from "react";
 import { SeamlessLoop } from ${JSON.stringify(join(root, "src/components/home/seamless-loop.tsx"))};
 const mount = createRoot(document.getElementById("root"));
-let props = { src: "/old.mp4?v=old", poster: "", width: 320, height: 180, playing: true, className: "probe" };
+let props = { src: "/old.webm?v=old", poster: "", width: 160, height: 90, playing: true, className: "probe" };
 function render() { mount.render(createElement(SeamlessLoop, props)); }
 (window as unknown as { __set: (p: Record<string, unknown>) => void }).__set = (next) => { props = { ...props, ...next }; render(); };
 render();
@@ -49,7 +51,7 @@ render();
     stdio: "inherit",
   });
   const bundle = readFileSync(join(tmp, "bundle.js"));
-  const media = readFileSync(join(root, "public/covers/kling-hypnotic-motion.mp4"));
+  const media = readFileSync(join(root, "tests/fixtures/loop-probe.webm"));
   const hits = { old: 0, new: 0 };
 
   // 2. Tiny origin: the probe page plus the same MP4 bytes under two URLs.
@@ -65,17 +67,17 @@ render();
       res.end(bundle);
       return;
     }
-    if (path === "/old.mp4" || path === "/new.mp4") {
-      hits[path === "/old.mp4" ? "old" : "new"] += 1;
+    if (path === "/old.webm" || path === "/new.webm") {
+      hits[path === "/old.webm" ? "old" : "new"] += 1;
       const range = req.headers.range;
       if (range) {
         const m = /bytes=(\d+)-(\d*)/.exec(range);
         const start = m ? Number(m[1]) : 0;
         const end = m && m[2] ? Number(m[2]) : media.length - 1;
-        res.writeHead(206, { "Content-Type": "video/mp4", "Content-Range": `bytes ${start}-${end}/${media.length}`, "Accept-Ranges": "bytes", "Content-Length": end - start + 1 });
+        res.writeHead(206, { "Content-Type": "video/webm", "Content-Range": `bytes ${start}-${end}/${media.length}`, "Accept-Ranges": "bytes", "Content-Length": end - start + 1 });
         res.end(media.subarray(start, end + 1));
       } else {
-        res.writeHead(200, { "Content-Type": "video/mp4", "Accept-Ranges": "bytes", "Content-Length": media.length });
+        res.writeHead(200, { "Content-Type": "video/webm", "Accept-Ranges": "bytes", "Content-Length": media.length });
         res.end(media);
       }
       return;
@@ -97,7 +99,7 @@ render();
     const vs = [...document.querySelectorAll("video")];
     return vs.length === 2 && vs.every((v) => v.currentSrc.includes(n));
   }, needle, { timeout: 30000 });
-  const state = () => page.evaluate(() => [...document.querySelectorAll("video")].map((v) => ({ src: v.currentSrc, paused: v.paused, ready: v.readyState })));
+  const state = () => page.evaluate(() => [...document.querySelectorAll("video")].map((v) => ({ src: v.currentSrc, paused: v.paused, ready: v.readyState, err: v.error ? v.error.code : 0 })));
 
   await page.goto(base + "/", { waitUntil: "load" });
 
@@ -107,11 +109,11 @@ render();
     await bothCurrent("v=old");
     assert.ok(hits.old >= 1, "old URL requested");
     record("mount: old source plays", true, `hits.old=${hits.old}`);
-  } catch (e) { record("mount: old source plays", false, e.message); }
+  } catch (e) { record("mount: old source plays", false, e.message + " " + JSON.stringify(await state())); }
 
   // Phase 2 — swap the prop WITHOUT remount: both copies must re-point.
   try {
-    await set({ src: "/new.mp4?v=new" });
+    await set({ src: "/new.webm?v=new" });
     await bothCurrent("v=new");
     await frontPlaying();
     assert.ok(hits.new >= 1, "new URL actually requested over the network");
@@ -122,7 +124,7 @@ render();
   try {
     await page.evaluate(() => { const v = document.querySelector("video[data-playing]"); v.currentTime = Math.max(0, v.duration - 0.4); });
     await page.waitForTimeout(400);
-    await set({ src: "/old.mp4?v=old2" });
+    await set({ src: "/old.webm?v=old2" });
     await bothCurrent("v=old2");
     await frontPlaying();
     record("src swap mid-dissolve: state re-initialised, front plays", true, `hits.old=${hits.old}`);
