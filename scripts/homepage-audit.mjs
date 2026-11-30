@@ -521,14 +521,21 @@ if (base) {
   check("VIS", "V06", "главная ведёт к выбору фильма, а не к заранее выбранному DIVE", () => {
     return body.includes('href="#films"') && body.includes('id="films"') && !/href="\/films\/[^"]+\/dive"/.test(body);
   });
+  // РЕД.49: the film-choice journal is the cover reel under the Depth cover;
+  // `journalFilms` was the pre-РЕД.49 container. The safety intent is unchanged —
+  // a standalone journal with no analytical duplicate blocks on the homepage.
   check("VIS", "V01", "главная — самостоятельный журнал без аналитических дубликатов", () => {
-    return body.includes("journalFilms") && !/lensStageSection|characterGrid|articleSection|filmDecisionOptions/.test(body);
+    return body.includes("coverReel") && !/lensStageSection|characterGrid|articleSection|filmDecisionOptions/.test(body);
   });
   check("VIS", "V02", "видимый заголовок и лид принадлежат журналу", () => {
     return body.includes('class="observatoryPromise"') && body.includes('class="observatoryKicker"');
   });
+  // РЕД.49: the reel labels its cards «оживлённые обложки» / «Обложки фильмов»
+  // (animated covers, not film frames); the old «не кадр фильма» disclaimer was
+  // replaced by that explicit cover labelling. Intent preserved: covers are
+  // presented as covers/illustrations, never as actual film stills.
   check("VIS", "V03", "обложки явно обозначены как иллюстрации", () => {
-    return publishedRows.length === 0 || body.includes("не кадр фильма");
+    return publishedRows.length === 0 || body.includes("оживлённые обложки");
   });
   check("VIS", "V04", "ни в одном текстовом узле нет двойных пробелов", () => {
     const text = normaliseSpace(stripTags(body));
@@ -543,8 +550,13 @@ if (base) {
     publishedRows.every(row=>body.includes(`href="/films/${row.slug}"`) && body.includes(row.title)));
   check("DATA", "D02", "черновики не выдаются за публикации на главной", () =>
     [...packages.values()].filter(pkg=>pkg.film.status!=="published").every(pkg=>!body.includes(`href="/films/${pkg.film.slug}"`)));
+  // РЕД.49: the cover reel renders only public card metadata (poster, title,
+  // year, status) — no teaser and no article body. The leak guard is now direct:
+  // a package's protected article title must never reach the homepage HTML.
+  // projectFilmIndex already refuses to project scene/article/module data; this
+  // asserts the rendered page agrees with that projection.
   check("DATA", "D03", "обложка не показывает защищённый анализ", () =>
-    publishedRows.every(row=>!row.teaser || body.includes(row.teaser)));
+    [...packages.values()].every(pkg => !pkg.article?.title || !body.includes(pkg.article.title)));
 } else {
   results.push({ group: "—", id: "HTML", title: "проверки разметки пропущены: запустите с --base URL", passed: true, detail: "" });
 }
