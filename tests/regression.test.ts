@@ -5,6 +5,7 @@ import { ArticleCorrectionTable } from "../src/components/film-article/article-c
 import { ReadingOutline } from "../src/components/film-article/reading-outline";
 import { ProductionDossierView } from "../src/components/film-article/production-view";
 import { GET as getFilmStill } from "../src/app/film-stills/[file]/route";
+import { scriptureReferenceAppears } from "../src/lib/scripture-refs";
 import { EvidenceBasisLine } from "../src/components/evidence-basis";
 import { FilmEvidenceMap } from "../src/components/film-modules/evidence-map";
 import { SourcesMethodModuleView } from "../src/components/film-modules/module-components";
@@ -7531,4 +7532,40 @@ test("the stills route refuses anything that is not a plain still name", async (
   assert.equal(served.headers.get("Content-Type"), "image/jpeg");
   assert.match(served.headers.get("X-Robots-Tag") ?? "", /noindex/);
   assert.match(served.headers.get("Cache-Control") ?? "", /no-store/);
+});
+
+test("a declared Scripture reference must be read where the prose can be checked", () => {
+  // Full names are declared ("Бытие 1:26–27"), short forms are read ("Быт 1:26–27"),
+  // so the comparison is on book, chapter and verse range rather than on the string.
+  assert.equal(scriptureReferenceAppears("Человек — образ Божий (Быт 1:26–27)", "Бытие 1:26–27"), true);
+  assert.equal(scriptureReferenceAppears("вывернутый Псалом 138", "Псалом 138:1–12"), true, "a chapter cited without a verse covers a range inside it");
+  assert.equal(scriptureReferenceAppears("Истина — условие свободы (Ин 8:31–32)", "Иоанна 8:31–32"), true);
+  assert.equal(scriptureReferenceAppears("не суди по наружности (Иоанн 7:24)", "Иоанна 7:24"), true, "declined full name");
+  assert.equal(scriptureReferenceAppears("богатство от суетности истощается (Притч 13:11)", "Притчи 13:11"), true);
+  assert.equal(scriptureReferenceAppears("«Выйди… и не прикасайся»", "2 Коринфянам 6:17"), false, "an allusion without a reference is not a reading");
+  assert.equal(scriptureReferenceAppears("(Исх 20:16)", "Исход 20:3–4"), false, "a different verse in the same chapter is a different verse");
+  assert.equal(scriptureReferenceAppears("(Быт 12:1)", "Бытие 1:26–27"), false, "a different chapter");
+});
+
+test("Scripture is cited in film data, never in the site shell", () => {
+  // A verse in a hero, a section epigraph or a footer is decoration: it claims
+  // depth the surrounding paragraph has not earned, and it is the one thing the
+  // site's own caveats promise not to do. Verses live in the film module and in
+  // article paragraphs, where each one is followed by what it does not prove.
+  const citation = /(?:Быт|Исх|Лев|Числ|Втор|Нав|Суд|Псал|Пс|Притч|Еккл|Ис|Иер|Иез|Дан|Мф|Мк|Лк|Ин|Деян|Иак|Пет|Рим|Кор|Гал|Еф|Флп|Кол|Фес|Тим|Тит|Флм|Евр|Откр)[а-яё]*\.?\s+\d+\s*:\s*\d+/;
+  const offenders: string[] = [];
+
+  const walk = (directory: string) => {
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      const path = `${directory}/${entry.name}`;
+      if (entry.isDirectory()) walk(path);
+      else if (entry.name.endsWith(".tsx") || entry.name.endsWith(".ts")) {
+        if (citation.test(readFileSync(path, "utf8"))) offenders.push(path);
+      }
+    }
+  };
+  walk("src/app");
+  walk("src/components");
+
+  assert.deepEqual(offenders, [], "the shell must not quote Scripture; the film module does");
 });

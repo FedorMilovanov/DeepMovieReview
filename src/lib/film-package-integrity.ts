@@ -11,8 +11,12 @@ import type {
 import { validateFilmArticle } from "./film-article-integrity";
 import { COMPARISON_DIMENSIONS } from "./film-package";
 import { canRevealSpoiler, type SpoilerLevel } from "./spoilers";
+import { scriptureReferenceAppears } from "./scripture-refs";
 
 const ROUTE_SAFE_FILM_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+// A caveat that fits in one clause is not a caveat: it has to name what the lens
+// does not claim about the film or the people in it.
+const BIBLICAL_QUALIFICATION_MIN_LENGTH = 120;
 
 const REQUIRED_FINAL_FACETS: FinalSynthesisFacetKey[] = [
   "CRAFT",
@@ -886,11 +890,30 @@ export function validateFilmPackage(
           }
         }
         break;
-      case "biblical-synthesis":
+      case "biblical-synthesis": {
         if (published && filmModule.scriptureRefs.length === 0) errors.push(`${filmModule.id}: published biblical synthesis requires Scripture references.`);
         for (const ref of duplicateIds(filmModule.scriptureRefs)) errors.push(`${filmModule.id}: duplicate Scripture reference "${ref}".`);
+        // The type requires a caveat; the validator must require it to be one. A
+        // stub qualification ("см. выше") passes TypeScript and turns the module
+        // into a sermon, which is the failure mode the site is built to avoid.
+        if (published && isBlank(filmModule.qualification)) {
+          errors.push(`${filmModule.id}: published biblical synthesis requires a qualification, not a placeholder.`);
+        } else if (published && filmModule.qualification.trim().length < BIBLICAL_QUALIFICATION_MIN_LENGTH) {
+          errors.push(`${filmModule.id}: qualification is shorter than ${BIBLICAL_QUALIFICATION_MIN_LENGTH} characters; say what the lens does not claim.`);
+        }
+        // A reference that is listed but never read is decoration. Each declared
+        // reference has to appear in the module's own prose.
+        const biblicalProse = [filmModule.observation, filmModule.principle, filmModule.application, filmModule.qualification].join("\n");
+        if (published) {
+          for (const ref of filmModule.scriptureRefs) {
+            if (!scriptureReferenceAppears(biblicalProse, ref)) {
+              errors.push(`${filmModule.id}: Scripture reference "${ref}" is declared but never read in the module text.`);
+            }
+          }
+        }
         checkScopedSupport(filmModule.support, filmModule.id, filmModule.spoilerLevel, realFilm);
         break;
+      }
       case "final-synthesis": {
         const facetKeys = filmModule.facets.map((facet) => facet.key);
         for (const key of duplicateIds(facetKeys)) errors.push(`${filmModule.id}: duplicate synthesis facet "${key}".`);
