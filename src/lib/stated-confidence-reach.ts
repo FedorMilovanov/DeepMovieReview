@@ -360,6 +360,11 @@ export function statedConfidenceReach(
  * `null` when the mount is reachable.
  */
 export const closedDisclosureAround = (source: string, marker: string): string | null => {
+  // A marker is a JSX opening tag as it is written in the source — `<Foo`.
+  // Take the element name off the front rather than deleting a `<` from the
+  // middle of a string: `marker.replace("<", "")` removes only the first one,
+  // which is a different operation that happens to agree on this input.
+  const markerName = marker.startsWith("<") ? marker.slice(1) : marker;
   const tag = /<(\/?)([A-Za-z][\w.-]*)((?:[^>"'{}]|"[^"]*"|'[^']*'|\{[^{}]*\})*?)(\/?)>/g;
   const closed: string[] = [];
   const stack: { name: string; closedDetails: boolean }[] = [];
@@ -382,7 +387,7 @@ export const closedDisclosureAround = (source: string, marker: string): string |
     const [, slash, name, attrs, selfClosing] = m;
     if (slash) { stack.pop(); continue; }
     const insideClosed = stack.some((level) => level.closedDetails);
-    if (name === marker.replace("<", "") && insideClosed) closed.push(marker);
+    if (name === markerName && insideClosed) closed.push(marker);
     if (!selfClosing) {
       stack.push({ name, closedDetails: name === "details" && !/\bopen\b/.test(attrs) });
       continue;

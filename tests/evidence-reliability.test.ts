@@ -493,7 +493,7 @@ test("the reading tells the reader how strong the records are, not how many", ()
   };
   const readingsIn = (html: string | null): string =>
     [...(html ?? "").matchAll(/<(?:p|span)[^>]*class="claimLedger"[^>]*>([\s\S]*?)<\/(?:p|span)>/g)]
-      .map((match) => match[1].replace(/<[^>]*>/g, "").trim())
+      .map((match) => visibleText(match[1]).trim())
       .join(" | ");
 
   let checked = 0;
@@ -682,7 +682,7 @@ test("every stated confidence on the published film carries its ledger reading",
   const familyYouth = pkg.modules.find((module) => module.kind === "family-youth")!;
   const textOfReading = (html: string): string =>
     [...html.matchAll(/<(?:p|span)[^>]*class="claimLedger"[^>]*>([\s\S]*?)<\/(?:p|span)>/g)]
-      .map((match) => match[1].replace(/<[^>]*>/g, "").trim())
+      .map((match) => visibleText(match[1]).trim())
       .join(" | ");
 
   const read = textOfReading(render(familyYouth, context)!);
@@ -1049,6 +1049,30 @@ const renderWiredView = (moduleItem: FilmModule, context: FilmModuleRenderContex
 
 const stripComments = (text: string) =>
   text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+
+/**
+ * The words left in rendered markup once the tags are gone.
+ *
+ * Written as a scan rather than `html.replace(/<[^>]*>/g, "")` on purpose.
+ * CodeQL reads a single-pass removal of `<…>` as an attempt to sanitise
+ * untrusted HTML and reports it (`js/incomplete-multi-character-sanitization`),
+ * because one pass over `<scr<x>ipt>` hands back `<script>`. The repository
+ * fails closed on any finding, and arguing «but these strings are our own
+ * markup, and the result is asserted on, never mounted» in a comment does not
+ * make the scanner wrong about the shape. A scanner that counts depth cannot
+ * re-form a tag it has already passed, and it says what this does: read the
+ * text, not clean it.
+ */
+const visibleText = (html: string): string => {
+  let text = "";
+  let depth = 0;
+  for (const character of html) {
+    if (character === "<") depth += 1;
+    else if (character === ">") depth = Math.max(0, depth - 1);
+    else if (depth === 0) text += character;
+  }
+  return text;
+};
 
 /**
  * Mounts on the article surface that are wired to print a reading.
@@ -1557,8 +1581,8 @@ test("a claim with no stated grade still says how strong its records are", () =>
   const weaker = note(["cue"]);
   assert.match(strong, /проверки дают/, "a claim without a stored grade prints no reading at all");
   assert.notEqual(
-    strong.replace(/<[^>]*>/g, ""),
-    weaker.replace(/<[^>]*>/g, ""),
+    visibleText(strong),
+    visibleText(weaker),
     "a watched second and a subtitle cue read the same: the line is counting records, not weighing them",
   );
 
@@ -1570,4 +1594,19 @@ test("a claim with no stated grade still says how strong its records are", () =>
   // replace the old one.
   assert.match(note(["watched"], "HIGH"), /подтверждают/);
   assert.match(note(["cue"], "HIGH"), /проверки дают/);
+});
+
+test("the text of a rendering is read, not cleaned", () => {
+  // This pins the helper the assertions above lean on, and it exists because
+  // CodeQL was right about the shape of the old one. A single pass that
+  // deletes every `<…>` is how most code takes tags out of markup, and on
+  // `<scr<x>ipt>alert(1)</scr<x>ipt>` it returns «ipt>alert(1)ipt>» — the
+  // inner brackets are consumed as a tag and the outer ones close around what
+  // is left. Used on our own rendered output the difference never shows; used
+  // as a sanitiser it is the bug the query is named after. Counting depth has
+  // no such seam, and the suite is entitled to know which one it is using.
+  assert.equal(visibleText('<p class="claimLedger">проверки дают: низкая</p>'), "проверки дают: низкая");
+  assert.equal(visibleText("<p><span>a</span>b</p>"), "ab", "a tag inside a tag loses its text");
+  assert.equal(visibleText("<scr<x>ipt>alert(1)</scr<x>ipt>"), "alert(1)", "nested brackets re-form a tag");
+  assert.equal(visibleText("без разметки"), "без разметки");
 });
