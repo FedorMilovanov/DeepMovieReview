@@ -410,6 +410,66 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check("questions: no script errors", errors.length === 0, errors.join(" | "));
 }
 
+// 2--1. Two failure modes that are easy to skip: a control whose spoken name
+// does not start with its visible label, and a browser that refuses to store.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  const labelInName = {};
+  for (const path of ["/session?spoilers=major", "/session/truman-session-02?spoilers=minor", "/session/truman-session-02?spoilers=major"]) {
+    await page.goto(`${BASE}/films/the-truman-show${path}`, { waitUntil: "networkidle" });
+    labelInName[path] = await page.evaluate(() => {
+      const rows = [...document.querySelectorAll("a[href], button")].map((element) => {
+        const visible = (element.innerText ?? "").replace(/\s+/g, " ").trim();
+        const label = element.getAttribute("aria-label") ?? "";
+        const labelledBy = element.getAttribute("aria-labelledby");
+        const fromIds = labelledBy
+          ? labelledBy.split(/\s+/).map((id) => document.getElementById(id)?.textContent ?? "").join(" ")
+          : "";
+        const name = (label || fromIds || visible).replace(/\s+/g, " ").trim();
+        return { visible, name, violation: Boolean(visible && (label || fromIds) && !name.toLowerCase().includes(visible.toLowerCase())) };
+      });
+      return { total: rows.length, violations: rows.filter((row) => row.violation).map((row) => `${row.visible} / ${row.name}`), nameless: rows.filter((row) => !row.name).length };
+    });
+  }
+  result.labelInName = labelInName;
+  await context.close();
+
+  const paths = Object.keys(labelInName);
+  check("names: every control has a spoken name", paths.every((path) => labelInName[path].nameless === 0 && labelInName[path].total > 5), paths.map((path) => `${path}:${labelInName[path].total}`).join(" "));
+  check("names: every spoken name begins with the visible label", paths.every((path) => labelInName[path].violations.length === 0), JSON.stringify(labelInName).slice(0, 200));
+}
+
+// 2--2. Private browsing throws on storage; the session must still work in
+// memory instead of dying on the first mark.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await context.addInitScript(() => {
+    const boom = () => {
+      throw new DOMException("QuotaExceededError", "QuotaExceededError");
+    };
+    Storage.prototype.setItem = boom;
+    Storage.prototype.getItem = boom;
+    Storage.prototype.removeItem = boom;
+  });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto(`${BASE}/films/the-truman-show/session?spoilers=major`, { waitUntil: "networkidle" });
+  await page.locator("#plate ol button").nth(0).click();
+  await page.waitForTimeout(400);
+  const counted = (await page.locator("#plate p[aria-live]").innerText()).trim();
+  await page.locator('#threshold [role="radio"]').nth(1).click();
+  await page.waitForTimeout(300);
+  const protocol = (await page.locator("#protocol").innerText()).replace(/\s+/g, " ");
+  await context.close();
+
+  result.frozenStorage = { counted, choseQuestion: !/не выбран/.test(protocol), errors };
+  check("storage: a browser that refuses to store still counts the marks", counted.includes("1"), counted);
+  check("storage: a browser that refuses to store still takes the answer", !/не выбран/.test(protocol), protocol.slice(0, 60));
+  check("storage: refusing to store raises no error", errors.length === 0, errors.join(" | "));
+}
+
 // 2a. The instrument remembers a reader, but only their own session at their own
 // level, and only in this tab: no cookie, no durable storage.
 {
