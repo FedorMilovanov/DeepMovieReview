@@ -67,4 +67,18 @@
 @media (prefers-reduced-motion:reduce) { .coverReelPoster,.coverReelVideo,.coverReelLink,.coverReelNav button,.coverReelCta svg { transition:none; } .coverReelLink:hover .coverReelPoster { transform:none; } .coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:none; } .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,0,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); } }
 /* Without box-shadow support (forced colors) the card still needs a visible
    edge, so a plain system border returns — no animation runs there anyway. */
-@media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }
+/* РЕД.58 — forced-colors strips the scrim gradient but keeps the poster, so the
+   small captions would sit on raw art (unreadable on a bright sky). Give every
+   text owner a solid Canvas plate and system ink: the cover reads as an
+   instrument card. The poster stays as decorative art above the caption plate;
+   the index keeps its own plate. Title/year read as content (CanvasText), the
+   call-to-action as a link (LinkText) — both are system-guaranteed on Canvas. */
+@media (forced-colors:active) {
+  .coverReelLink { border:1px solid CanvasText; }
+  .coverReelCaption { background:Canvas; }
+  .coverReelIndex { background:Canvas; color:CanvasText; border-color:CanvasText; }
+  .coverReelTitle strong, .coverReelTitle small { color:CanvasText; }
+  .coverReelCta { color:LinkText; }
+  .coverReelAvailability { color:CanvasText; }
+  .coverReelAvailability::before { background:CanvasText; }
+}

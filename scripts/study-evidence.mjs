@@ -403,6 +403,34 @@ for (const width of [1440, 390]) {
   await ctx.close();
 }
 
+// РЕД.58: in forced-colors the scrim gradient is stripped but the poster stays,
+// so the reel captions must sit on a solid Canvas plate with system ink to remain
+// readable (SEXTANT forced-colors acceptance; IRIS H.3 mandatory branch). Under
+// the default emulated palette Canvas resolves to white and CanvasText to black.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce", forcedColors: "active" });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.waitForSelector(".coverReelLink", { timeout: 10000 });
+    const fc = await page.evaluate(() => {
+      const link = document.querySelector('.coverReelLink[href$="the-truman-show"]');
+      const cs = (s) => { const e = link?.querySelector(s); return e ? getComputedStyle(e) : null; };
+      const caption = cs(".coverReelCaption"), title = cs(".coverReelTitle strong"), cta = cs(".coverReelCta"), index = cs(".coverReelIndex");
+      return { active: matchMedia("(forced-colors: active)").matches,
+        captionBg: caption?.backgroundColor || "", titleColor: title?.color || "",
+        ctaColor: cta?.color || "", indexBg: index?.backgroundColor || "" };
+    });
+    record("РЕД.58 reel captions readable in forced-colors: Canvas plate + system ink",
+      fc.active && fc.captionBg === "rgb(255, 255, 255)" && fc.titleColor === "rgb(0, 0, 0)" &&
+      fc.indexBg === "rgb(255, 255, 255)" && !!fc.ctaColor && fc.ctaColor !== "rgb(0, 0, 0)",
+      JSON.stringify(fc));
+  } catch (e) {
+    record("РЕД.58 reel captions readable in forced-colors: Canvas plate + system ink", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
 await browser.close();
 const failed = results.filter(r => !r.ok);
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ base: BASE, generatedAt: new Date().toISOString(), results }, null, 2));
