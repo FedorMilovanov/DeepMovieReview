@@ -64,6 +64,11 @@ jobs:
       - name: Legacy name is gone
         run: node scripts/brand/rename-legacy-name.mjs --check
 
+      # The check itself was blind to the straight-quoted form of the Russian
+      # name; this fixture proves the rule, and would have caught that silence.
+      - name: Legacy name rule fires
+        run: node --test tests/brand-rename.test.mjs
+
       - name: Style contract
         run: node scripts/style-contract.mjs
 

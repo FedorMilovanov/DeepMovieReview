@@ -39,6 +39,11 @@ const RULES = [
   { find: /«Глубоким водам»/g, replace: "Caustics", why: "дательный падеж старого имени в прозе" },
   { find: /«Глубокие воды»/g, replace: "Caustics", why: "старое имя в прозе" },
   { find: /\bDeep Waters\b/g, replace: "Caustics", why: "старое имя в строке" },
+  // The guillemet rules above miss the same name typed in straight quotes, which is
+  // exactly how it survives in a string literal: the check said "Чисто" while
+  // `const legacy = "Глубокие воды"` shipped. The bare nominative is enough to
+  // catch it without touching legitimate prose about the old name in comments.
+  { find: /Глубокие воды/g, replace: "Caustics", why: "старое имя без кавычек" },
   { find: /deep[-_ ]waters/gi, replace: "caustics", why: "слаги и имена файлов-ссылок" },
 ];
 
