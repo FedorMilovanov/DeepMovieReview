@@ -276,7 +276,26 @@ export function revealHorizontalScroll({ s, id, line }) {
     if (!delta) continue;
     const before = ancestor.scrollLeft;
     ancestor.scrollTo({ left: before + delta, behavior: "instant" });
-    const after = ancestor.scrollLeft;
+    let after = ancestor.scrollLeft;
+    // РЕД.57 — a mandatory scroll-snap can reject a small delta and spring back
+    // to the origin, leaving a real, reader-reachable card unmeasured (the home
+    // reel's draft card at 390). When the naive scroll did not move and the
+    // container snaps on this axis, land on the snap position of the snap-aligned
+    // child that owns the text — exactly where a reader's swipe would settle —
+    // so the line becomes measurable. Styles are never changed; a container with
+    // no snap-aligned owner still leaves the text missing, never waived.
+    if (after === before) {
+      const snapType = getComputedStyle(ancestor).scrollSnapType;
+      if (snapType !== "none" && (snapType.includes("x") || snapType.includes("both") || snapType.includes("inline"))) {
+        let snapChild = record.element;
+        while (snapChild && snapChild.parentElement !== ancestor) snapChild = snapChild.parentElement;
+        if (snapChild && getComputedStyle(snapChild).scrollSnapAlign !== "none") {
+          const target = snapChild.getBoundingClientRect().left - bounds.left + before;
+          ancestor.scrollTo({ left: target, behavior: "instant" });
+          after = ancestor.scrollLeft;
+        }
+      }
+    }
     if (after !== before) {
       if (!s.horizontalScroll.has(ancestor)) s.horizontalScroll.set(ancestor, before);
       moves.push({ element: ancestor.tagName, className: String(ancestor.className || "").slice(0, 80), before, after });

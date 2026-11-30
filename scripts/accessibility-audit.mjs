@@ -155,7 +155,10 @@ for (const name of selected) {
             await choose.focus();
             await page.keyboard.press("Enter");
             await page.waitForURL(url=>url.hash==="#films");
-            assert.ok(await page.locator("#films a.filmRow").first().isVisible(),"published film can be selected by keyboard");
+            // РЕД.57 — the canonical home #films target is the cover reel, whose
+            // published card is a .coverReelLink (the catalog .filmRow list lives
+            // on /films). Assert the real published reel card is keyboard-reachable.
+            assert.ok(await page.locator("#films a.coverReelLink").first().isVisible(),"published film can be selected by keyboard");
             await scan("journal-selection","#films");
           }
           if (width === 390) {
