@@ -45,6 +45,7 @@ import {
   statedConfidenceReach,
 } from "../src/lib/stated-confidence-reach";
 import { auditFilmEvidence } from "../src/lib/evidence-audit";
+import { evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels, supportLineQualifiers } from "../src/lib/presentation-labels";
 import { filmPackages, requireFilmPackageBySlug } from "../src/data/film-registry";
 import type { EvidenceRecord, EvidenceReviewBasis, FilmModule } from "../src/lib/film-package";
 
@@ -1125,15 +1126,22 @@ test("a claim published in the article is counted against the reading the articl
     );
   }
 
-  // 2. Coverage may improve and may not regress. Today it is 0 of 115, so the
-  //    floor is 0 and the assertion is dormant; the day the article prints its
-  //    first reading, removing it turns this red without anyone editing a
-  //    number. That is the property the ceilings were standing in for.
-  const coverageFloor = 0;
+  // 2. Coverage may improve and may not regress — and the floor comes from a
+  //    reviewed file, not from this tree. The first version of this read
+  //    `const coverageFloor = 0` with a comment promising that the day a
+  //    reading appeared, deleting it would go red by itself. ENG checked the
+  //    promise against the real function and it is false (7262900844): 1 → 0
+  //    satisfies both the split and `>= 0`, because a floor derived from the
+  //    same data it guards falls whenever the data does. So the number lives
+  //    in the inventory, where changing it is an edit somebody signs; when a
+  //    reading is wired, the same change names the regions it accompanies.
+  const coverageFloor = (
+    JSON.parse(readFileSync("tests/fixtures/article-evidence-regions.json", "utf8")) as { accompanied: string[] }
+  ).accompanied.length;
   const full = byLevel.at(-1)!;
   assert.ok(
     full.withReading >= coverageFloor,
-    `the article printed ${full.withReading} readings; it printed ${coverageFloor} when this floor was recorded`,
+    `the article printed ${full.withReading} readings; the reviewed inventory records ${coverageFloor}`,
   );
 
   // 3. Monotonic by construction: a higher level reveals a superset of sections.
@@ -1322,4 +1330,73 @@ test("a published sentence does not quietly stop showing the record behind it", 
   assert.deepEqual(fixture.deleted, ["deleted"]);
   assert.deepEqual(fixture.added, ["fresh"], "a new citation is reported, not failed");
   assert.deepEqual(fixture.missing, ["deleted", "stripped"]);
+});
+
+test("a one-line citation never shows a record about the film as though it were the film", () => {
+  const materials = Object.keys(evidenceBasisMaterialLabels) as Array<EvidenceReviewBasis["material"]>;
+  const outcomes = Object.keys(evidenceBasisOutcomeLabels) as Array<EvidenceReviewBasis["outcome"]>;
+  assert.equal(materials.length, 6, "the material axis grew; every new value needs a reader's word on this line");
+
+  // Over the whole product, not over the combinations the register happens to
+  // hold today. The rule this replaced was `material === "clip-frames"`, which
+  // named one material of six and covered the rest only because the live
+  // records carry an outcome that is printed anyway. Nothing in the types
+  // stops `interview` + `seen`, and that combination used to render as
+  // «Опора · 00:19 · label» — the same line a frame off the master gets.
+  const silent: string[] = [];
+  for (const material of materials) {
+    for (const outcome of outcomes) {
+      const basis = { material, outcome, observations: 1 } as EvidenceReviewBasis;
+      const qualifiers = supportLineQualifiers(basis);
+      const named = qualifiers.some((qualifier) =>
+        qualifier === evidenceBasisMaterialLabels[material] || qualifier === evidenceBasisOutcomeLabels[outcome]);
+      if (material === "frames" && outcome === "seen") {
+        assert.deepEqual(qualifiers, [], "the master, examined, is the one basis with nothing to add");
+        continue;
+      }
+      if (qualifiers.length === 0 || !named) silent.push(`${material}/${outcome}`);
+    }
+  }
+  assert.deepEqual(silent, [], `these bases print like a verified master frame: ${silent.join(", ")}`);
+
+  // A missing basis is not a weak one, and the line says so rather than
+  // leaving the reader to assume the strongest case.
+  assert.deepEqual(supportLineQualifiers(undefined), ["основа не записана"]);
+
+  // Redundancy is the other failure: «встроенные субтитры · подтверждено по
+  // тексту субтитров» says it twice. The exemption is data, so this checks the
+  // data and not the formatter's cleverness.
+  assert.deepEqual(
+    supportLineQualifiers({ material: "subtitle-track", outcome: "subtitle", observations: 1 } as EvidenceReviewBasis),
+    [evidenceBasisOutcomeLabels.subtitle],
+    "an outcome that already names its material does not get the material twice",
+  );
+
+  // And the surface uses the shared rule rather than its own ternary: both
+  // paragraph citations, single record and list.
+  const articleSource = stripComments(readFileSync("src/components/film-article/article-view.tsx", "utf8"));
+  assert.equal(
+    (articleSource.match(/supportLineQualifiers\(/g) ?? []).length,
+    2,
+    "both paragraph citations go through the shared rule",
+  );
+  assert.ok(
+    !/material === "clip-frames" \? " · /.test(articleSource),
+    "a hand-written material caveat is back on the citation line",
+  );
+
+  // Over the published register: every record that is not a verified master
+  // frame carries a qualifier, and the ones that carry none are exactly the
+  // master frames. Stated as a partition so a record cannot drift into the
+  // silent group unnoticed.
+  for (const pkg of filmPackages) {
+    for (const record of pkg.evidence ?? []) {
+      const isVerifiedMaster = record.basis?.material === "frames" && record.basis.outcome === "seen";
+      assert.equal(
+        supportLineQualifiers(record.basis).length === 0,
+        isVerifiedMaster,
+        `${pkg.film.slug}/${record.id}: silence on the citation line must mean a verified master frame`,
+      );
+    }
+  }
 });

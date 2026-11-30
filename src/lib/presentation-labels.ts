@@ -207,6 +207,46 @@ export const evidenceBasisMaterialLabels: Record<EvidenceReviewBasis["material"]
   "production-doc": "производственный документ",
 };
 
+/**
+ * Outcomes whose own wording already names the material they were reached on.
+ *
+ * «подтверждено по тексту субтитров» says subtitle track out loud, so a line
+ * that printed the material beside it would say the same thing twice. Kept as
+ * data rather than as a condition inside the formatter: the day an outcome is
+ * added, the question «does this word already name its material?» is answered
+ * here, in one place a reviewer can read, instead of inside a ternary.
+ */
+const outcomeNamesItsMaterial: Partial<Record<EvidenceReviewBasis["outcome"], EvidenceReviewBasis["material"]>> = {
+  subtitle: "subtitle-track",
+};
+
+/**
+ * What a one-line citation must add so the reader is not shown a record about
+ * the film as though it were the film.
+ *
+ * The article's paragraph citation used to decide this inline, and the
+ * condition was `material === "clip-frames"`. That covered one of the six
+ * materials by name and the rest by accident: the other weak bases happened
+ * to carry an outcome that is printed anyway. Three of the six — an
+ * interview, a secondary write-up, a production document — are records *about*
+ * the film, and with `outcome: "seen"` all three produced a line indis-
+ * tinguishable from a frame sampled off the master. Nothing in the data
+ * prevents that combination; only the data's current shape did.
+ *
+ * `frames` + `seen` is the one silent case, and it is silent on purpose: the
+ * master was examined and the observation held, so there is nothing to warn a
+ * reader about. Everything else says what it rests on.
+ */
+export function supportLineQualifiers(basis: EvidenceReviewBasis | undefined): string[] {
+  if (!basis) return ["основа не записана"];
+  const qualifiers: string[] = [];
+  if (basis.material !== "frames" && outcomeNamesItsMaterial[basis.outcome] !== basis.material) {
+    qualifiers.push(evidenceBasisMaterialLabels[basis.material]);
+  }
+  if (basis.outcome !== "seen") qualifiers.push(evidenceBasisOutcomeLabels[basis.outcome]);
+  return qualifiers;
+}
+
 export const evidenceBasisOutcomeLabels: Record<EvidenceReviewBasis["outcome"], string> = {
   seen: "наблюдение подтверждено",
   subtitle: "подтверждено по тексту субтитров",

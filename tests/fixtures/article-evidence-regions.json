@@ -2,10 +2,12 @@
   "note": [
     "Article regions of the published film that cite the evidence register, by id.",
     "This list replaces the absolute ceilings it used to be summarised by. Adding a citation to a paragraph that had none needs no edit here: the test treats an unrecorded citing region as work, not as drift.",
-    "Removing an id is the reviewed act. A red build naming an id means a published sentence stopped showing the record behind it - either because the region was deleted, or because the citation was dropped while the sentence stayed. Say which, in the commit that edits this file."
+    "Removing an id is the reviewed act. A red build naming an id means a published sentence stopped showing the record behind it - either because the region was deleted, or because the citation was dropped while the sentence stayed. Say which, in the commit that edits this file.",
+    "`accompanied` is the reviewed floor for printed readings. It is deliberately not derived from the tree: a floor read off the same data it guards cannot ratchet itself, because deleting the last reading also lowers the floor (ENG, 7262900844). When a reading is wired, name the regions here in the same change; from then on removing one is red."
   ],
   "slug": "the-truman-show",
   "recorded": "2026-11-29",
+  "accompanied": [],
   "regions": [
     "truman-article-anchor-album",
     "truman-article-anchor-born-live",
