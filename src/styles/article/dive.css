@@ -31,7 +31,7 @@
   overflow: auto; overscroll-behavior: contain; color-scheme: dark; box-shadow: 0 24px 120px #000b;
 }
 .diveDialog[open] { animation: diveArrival 600ms var(--ease-standard) both; }
-.diveDialog::backdrop { background: #090909c9; backdrop-filter: blur(9px); }
+.diveDialog::backdrop { background: #090909c9; -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); }
 html:has(.diveDialog[open]) { overflow: hidden; }
 .diveDialogBar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: .75rem; background: var(--instrument-base); border-bottom: 1px solid var(--instrument-line); padding: .8rem clamp(1rem, 3vw, 2rem); }
 .diveExit { display: inline-flex; gap: .7rem; align-items: center; background: transparent; padding: .6rem .8rem; }
