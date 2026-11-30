@@ -1510,8 +1510,10 @@ test("a drawing says it is a drawing to a reader who cannot see the plate", () =
   // And no surface writes the sentence itself any more, so removing the plates
   // cannot take it with them.
   const sources = globSync("src/**/*.tsx").map((file) => [file, stripComments(readFileSync(file, "utf8"))] as const);
+  // Line-bounded, and the brace arm must tolerate a `${...}` closing brace:
+  // the homepage fallback hid its hand-written sentence behind exactly that.
   const handWritten = sources
-    .filter(([, source]) => /alt=\{?[`"][^`"]*не кадр/.test(source))
+    .filter(([, source]) => /alt=(?:"[^"\n]*|\{[^\n]*)не кадр/.test(source))
     .map(([file]) => file);
   assert.deepEqual(handWritten, [], `an accessible name is given its provenance by hand in: ${handWritten.join(", ")}`);
 

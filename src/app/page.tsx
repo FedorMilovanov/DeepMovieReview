@@ -648,7 +648,7 @@ function FilmHero({ data }: { data: HomepageViewModel }) {
         <div className="heroVisual">
           <LivingFrame
             art={homeArtSrc ?? heroMaster}
-            alt={homeArt?.alt ?? `Иллюстрация к разбору «${featuredFilm.title}», не кадр фильма`}
+            alt={accessibleImageAlt(homeArt?.alt ?? `Иллюстрация к разбору «${featuredFilm.title}»`)}
             priority
             metaLeft="Иллюстрация"
             metaRight={homeArt ? "редакционная" : "платформенная"}
