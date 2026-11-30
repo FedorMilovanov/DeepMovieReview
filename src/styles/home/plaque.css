@@ -1,21 +1,17 @@
-/* РЕД.49 — the Proverbs note moves to the side of the method block. A compact
-   bronze plaque (the journal's motto about drawing meaning out of deep water)
-   under a plain-language note on why Scripture is here. Engraved bronze kept:
-   double frame, corner rivets, warm top sheen — but a motto, not a monument. */
-.proverbsAside { display:grid; gap:1rem; align-content:start; min-width:0; }
+/* РЕД.51 — the biblical note is a cell of the same black-and-white instrument
+   board as the six lenses: 1px stroke, sharp corners, canvas ground, Oswald
+   display title and a meta reference. The bronze plaque, corner rivets and gold
+   are gone (owner: the block stood outside the system). The Synodal Proverbs
+   20:27 — the Lord's lamp searching the depths of the heart — carries the brand's
+   light and depth into the method of testing what lies beneath the frame. */
+.proverbsAside { display:grid; gap:1.1rem; align-content:start; min-width:0; }
 .proverbsAsideTitle { margin:0; font:600 1.18rem/1.2 var(--font-display); letter-spacing:.06em; text-transform:uppercase; color:#f4f0e9; }
 .proverbsAsideWhy { margin:0; font:400 .9rem/1.65 var(--font-body); color:#b9bfc7; }
-.proverbsMini { position:relative; width:100%; margin:.2rem 0 0; text-align:center; padding:1.5rem 1.2rem 1.35rem; border-radius:6px; border:1px solid #6f5230; background:radial-gradient(120% 90% at 50% -10%,rgba(201,160,90,.16),transparent 55%),linear-gradient(160deg,#1a140c,#0f0c08 55%,#161009); box-shadow:inset 0 1px 0 rgba(216,176,106,.35),inset 0 0 0 1px rgba(0,0,0,.55),inset 0 0 46px rgba(0,0,0,.5),0 16px 40px rgba(0,0,0,.5); }
-.proverbsMini::before { content:""; position:absolute; inset:7px; border:1px solid rgba(201,160,90,.3); border-radius:3px; pointer-events:none; }
-.proverbsRivet { position:absolute; width:6px; height:6px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#d8b06a,#7a5a30 60%,#4a3618); box-shadow:0 1px 2px rgba(0,0,0,.8); }
-.proverbsRivetTL { top:11px; left:11px; }
-.proverbsRivetTR { top:11px; right:11px; }
-.proverbsRivetBL { bottom:11px; left:11px; }
-.proverbsRivetBR { bottom:11px; right:11px; }
+.proverbsCell { position:relative; display:flex; flex-direction:column; gap:.6rem; margin:.2rem 0 0; min-width:0; padding:1.25rem; border:1px solid var(--stroke-default); background:var(--surface-canvas); border-radius:0; }
+.proverbsCellCode { font:500 .62rem var(--font-meta); letter-spacing:.2em; color:#8f969e; }
 .proverbsQuote { margin:0; }
-.proverbsQuote p { margin:0; font:300 clamp(1rem,1.4vw,1.12rem)/1.55 var(--font-body); letter-spacing:.01em; color:#e9d7b6; }
-.proverbsQuote em { font-style:italic; color:#f2e3c4; }
-.proverbsRef { margin-top:1rem; display:flex; align-items:center; justify-content:center; gap:.7rem; font:500 .62rem var(--font-meta); letter-spacing:.22em; text-transform:uppercase; color:#c9a05a; }
-.proverbsRef::before,.proverbsRef::after { content:""; width:1.8rem; height:1px; background:linear-gradient(90deg,transparent,#c9a05a); flex:none; }
-.proverbsRef::after { background:linear-gradient(90deg,#c9a05a,transparent); }
-@media (forced-colors:active) { .proverbsMini { border-color:CanvasText; background:Canvas; box-shadow:none; } .proverbsMini::before { border-color:CanvasText; } .proverbsRivet { display:none; } .proverbsQuote p,.proverbsQuote em,.proverbsRef { color:CanvasText; } .proverbsRef::before,.proverbsRef::after { background:CanvasText; } }
+.proverbsQuote p { margin:0; font:400 1.02rem/1.55 var(--font-body); color:#e6e1d8; }
+.proverbsQuote em { font-style:normal; color:#f4f0e9; }
+.proverbsRef { margin:auto 0 0; padding-top:.4rem; display:flex; align-items:center; gap:.6rem; font:500 .62rem var(--font-meta); letter-spacing:.2em; text-transform:uppercase; color:#8f969e; }
+.proverbsRef::before { content:""; width:1.4rem; height:1px; background:var(--stroke-default); flex:none; }
+@media (forced-colors:active) { .proverbsCell { border-color:CanvasText; background:Canvas; } .proverbsQuote p,.proverbsQuote em,.proverbsRef,.proverbsCellCode { color:CanvasText; } .proverbsRef::before { background:CanvasText; } }
