@@ -66,3 +66,36 @@ Run46284633735, macOS job141414357186, exact revisionf19665087e3ae548fe3734fe236
 It subsequently repeats “inside of a summary”. This is an actual native utterance, not a fixture. It does **not** satisfy Out of summary. The following link search was never executed in this candidate run; therefore this run cannot claim either success or failure of link search after that exit. The new fact is nested **title-of-summary** interaction. One exit did not establish the hypothesized scope change.
 
 Do not widen the expected regex to accept this phrase, call local mock controls native proof, or add arbitrary extra exits until something passes. Reverted the candidate's three executable/test files to291c8ee versions only, retaining bounded native geometry diagnostics and every original name/role/timeout assertion. Preserved rejected method and trace here; requested independent native-owner review7259133841. No product DOM, focus, timing, AX role or branch/PR ownership change. Next navigation repair must be based on native scope evidence, not an invented announcement.
+
+## Recovered 291c8ee VoiceOver success — intermittent failure, not universal scope failure
+
+Subsequently recovered official check141407397756 for291c8eeae99b01553db64b5be41d779a89b99680:411781 compressed bytes,SHA25615148ccc280226045f47212f2b89db7b450743b556d74863ea13df129c22eb40. Official transport verification succeeded. This **individual macOS VoiceOver scenario passed**, failures=[],elapsed329272ms,final phase `reflow320-film-tables: screenshot recorded`. Overall291 CI remains failed on the independently reported iOS screenshot/XCTest path. It is incorrect to project39's VoiceOver failure onto291.
+
+Direct comparison of verified action speech:
+
+| Action | 39ff63c failure | 291c8ee success |
+| --- | --- | --- |
+| Supports control | Опоры · 6 — сцена «День 10 909» collapsed summary | identical |
+| Open supports | Опоры. You are currently on a selectable text, inside of a summary. | identical |
+| Original findNextLink | Link not found | link «День 10 909» — опора сцены «День 10 909» |
+
+The success then exits the scene table with actual “Out of table”, finds the evidence register, reads basis and outcome, and finishes. No added summary-exit is involved. Therefore **inside-summary speech alone cannot distinguish a failing link search from a successful one**. Earlier classifier unit coverage could not establish this causal distinction. Removing the candidate is supported by both its own native rejection and this successful original path.
+
+The39→291 changes did not modify `assistive-audit.mjs` or `assistive-commands.mjs`; bounded native Safari geometry diagnostics are not a demonstrated fix for this macOS VoiceOver difference. Durations differ, but that does not identify a timing cause or justify extra sleeps. Native readiness/AX/search-state intermittence remains unresolved; neither deterministic product breakage nor infrastructure-only classification follows from these receipts. Coordination7259225222 corrected the thread as soon as the success receipt was decoded.
+
+## Current pushed 7fa9c6b: VoiceOver passed, iOS and app-shell failed
+
+Completed run46285739713 at exact revision7fa9c6bc641447ef565c6c44d21a3f411ec181b1 is **FAILURE**, not release acceptance. Both native payloads recovered using the official identity/revision/chunk/digest verifier:
+
+| Scenario | Check | Compressed bytes | SHA256 | Actual result |
+| --- | --- | --- | --- | --- |
+| macOS VoiceOver |141425340748|408517|e932ebc69c3482681d807414eb7cf5900793e0f4cdbf0f50a24af0e84e523741|PASS, failures=[],476295ms,final native reflow320 screenshot |
+| iOS Simulator Safari |141429343032|1879740|67060db780277dd6e0df609556fcb1bd52b672b2c36c63c8a1798eb4148b1ea8|FAIL on initial homepage readiness, independent XCTest timeout |
+
+VoiceOver runs the original scene-link path without the rejected exit candidate. This is another genuine successful individual native run after291; neither success guarantees reliability of all future runs. It is wrong to keep calling the current macOS check red based on an older SHA.
+
+The iOS failure is a **third distinct mechanism**: homepage `/` target readiness, seven observations,49678ms elapsed against45000ms limit. Last observation's `readMs=45255`; only that observation reports documentComplete=true with fontsLoaded/elementPresent/visibleRect/hitContained also true. Earlier retained samples were documentComplete=false, although visible and hittable. menuRect top8.5,bottom52.5,left291.609375,right381.90625,width90.296875,height44. Three consecutive stable-ready observations were not obtained within the deadline. The bounded geometry receipt is now exercised, but not on the scene. Independent fresh-Simulator XCTest also timed out (SIGTERM). Do not relabel this as39's offscreen-scene failure or291's screenshot timeout; do not waive stability or inflate the timeout because a single late observation was ready.
+
+App-shell check141422541484 also failed; bounded check annotations include the existing `spoiler controls must precede the article introduction` assertion. Same-article spoiler navigation and homepage fallback contracts remain unresolved. A font-display policy cannot by itself add the missing article controls or change a dossier link's route. No complete release acceptance follows from passing branch-specific brand/study/domain workflows.
+
+Coordination7260210650 reports all outcomes and corrects stale “all blockers cleared” and “optional fonts automatically fix native iOS” claims. PR153 remains OPEN/BLOCKED at06c699adcee45154031607ea92bf3fc832252693 when checked. No foreign branch, PR head or main changes were made.
