@@ -47,9 +47,17 @@
 /* РЕД.53 — the call-to-action arrow leans forward as the card rises, the same
    forward nudge the method board's link uses; one motion language across home. */
 .coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:translateX(3px); }
-.coverReelStatus { flex:none; padding:.42em .8em; border:1px solid rgba(232,203,161,.55); border-radius:999px; font:500 .6rem var(--font-meta); letter-spacing:.18em; text-transform:uppercase; color:#e8cba1; background:rgba(6,16,24,.5); }
+/* РЕД.56 — honest availability at a glance: year + status on one quiet meta row.
+   A small dot marks the state (published = gold, draft = muted), so the flagship
+   reads as the available issue and the draft as «в разработке» without looking
+   equally actionable. Public card status only (D03); the reel stays minimal. */
+.coverReelMeta { display:flex; align-items:center; flex-wrap:wrap; gap:.3rem .7rem; min-width:0; }
+.coverReelAvailability { display:inline-flex; align-items:center; gap:.45em; font:500 .58rem var(--font-meta); letter-spacing:.16em; text-transform:uppercase; }
+.coverReelAvailability::before { content:""; width:.42em; height:.42em; border-radius:50%; flex:none; background:currentColor; }
+.coverReelAvailability[data-state="published"] { color:#e8cba1; }
+.coverReelAvailability[data-state="draft"] { color:#9aa1a9; }
 @media (max-width:760px) { .coverReelTrack { grid-auto-columns:88%; } .coverReelCaption { flex-wrap:wrap; } }
 @media (prefers-reduced-motion:reduce) { .coverReelPoster,.coverReelVideo,.coverReelLink,.coverReelNav button,.coverReelCta svg { transition:none; } .coverReelLink:hover .coverReelPoster { transform:none; } .coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:none; } .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,0,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); } }
 /* Without box-shadow support (forced colors) the card still needs a visible
    edge, so a plain system border returns — no animation runs there anyway. */
-@media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } }
+@media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }

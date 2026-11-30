@@ -320,6 +320,7 @@ for (const width of [1440, 390]) {
         chainHref: document.querySelector(".methodChainLink")?.getAttribute("href") || "",
         chainPresent: (() => { const c = document.querySelector(".methodChain"); if (!c) return null; const s = getComputedStyle(c); return { opacity: s.opacity, animation: s.animationName }; })(),
         asidePresent: (() => { const a = document.querySelector(".proverbsAside"); if (!a) return null; const s = getComputedStyle(a); return { opacity: s.opacity, animation: s.animationName }; })(),
+        reelAvailability: [...document.querySelectorAll(".coverReelAvailability")].map((el) => ({ state: el.getAttribute("data-state"), text: (el.textContent || "").trim() })),
       };
     });
     record("РЕД.49 Depth is the only start cover (no Arch, no switch)",
@@ -343,6 +344,10 @@ for (const width of [1440, 390]) {
       !!comp.chainPresent && comp.chainPresent.opacity === "1" && comp.chainPresent.animation === "none" &&
       !!comp.asidePresent && comp.asidePresent.opacity === "1" && comp.asidePresent.animation === "none",
       `chain=${JSON.stringify(comp.chainPresent)} aside=${JSON.stringify(comp.asidePresent)}`);
+    record("РЕД.56 reel states honest availability: published «Опубликовано», draft «В разработке»",
+      comp.reelAvailability.some((a) => a.state === "published" && /Опубликовано/i.test(a.text)) &&
+      comp.reelAvailability.some((a) => a.state === "draft" && /В разработке/i.test(a.text)),
+      JSON.stringify(comp.reelAvailability));
     record("РЕД.49 six lenses keep the epic black-and-white board",
       comp.lensCards === 6 && comp.lensTitleColor === "rgb(244, 240, 233)" && /Oswald/i.test(comp.lensTitleFont) && comp.gridGap === "1px",
       `cards=${comp.lensCards} color=${comp.lensTitleColor} gap=${comp.gridGap}`);
