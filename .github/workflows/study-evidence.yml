@@ -46,7 +46,14 @@ jobs:
           cache: npm
 
       - name: Install locked dependencies
-        run: npm ci --no-audit --no-fund
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! npm ci --no-audit --no-fund 2>&1 | tee /tmp/npm-ci.log; then
+            echo "::error title=npm-ci::npm ci failed (tail below)"
+            tail -n 40 /tmp/npm-ci.log | while IFS= read -r line; do echo "::error title=npm-ci::$line"; done
+            exit 1
+          fi
 
       # Code-correctness gates BEFORE the build: a green Next build does not
       # prove strict TypeScript compiles or that the domain contract holds
