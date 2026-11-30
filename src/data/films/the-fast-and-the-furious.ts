@@ -1,4 +1,5 @@
 import type { FilmPackage } from "@/lib/film-package";
+import { theFastAndTheFuriousInvestigation } from "./the-fast-and-the-furious-investigation";
 
 /**
  * «Форсаж» (The Fast and the Furious, 2001, Роб Коэн).
@@ -1593,7 +1594,7 @@ export const theFastAndTheFuriousDraftPackage: FilmPackage = {
       eyebrow: "14 / Метод и источники",
       heading: "Источники и издание — Форсаж",
       spoilerLevel: "NONE",
-      methodologyVersion: "deepwaters-method-v1",
+      methodologyVersion: "editorial-method-v1",
       editorialRevision: "research-draft-1",
       analyzedEdition:
         "Целевое издание: The Fast and the Furious, DVD «Tricked Out Edition» (Universal, 2003) — переиздание с короткометражным приквелом «The Turbo Charged Prelude». Издание определено документально, мастер не заблокирован. Разбор собран по вторичным источникам; границы сцен и таймкоды приблизительны.",
@@ -1912,4 +1913,5 @@ export const theFastAndTheFuriousDraftPackage: FilmPackage = {
       ],
     },
   ],
+  investigation: theFastAndTheFuriousInvestigation,
 };

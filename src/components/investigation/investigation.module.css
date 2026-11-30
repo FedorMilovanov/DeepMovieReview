@@ -1,0 +1,237 @@
+/* FRAME / LENS / LIGHT: quiet instruments within the Observatory, not another theme. */
+.engine {
+  max-width: 1200px;
+  margin: auto;
+  padding: clamp(1rem, 4vw, 4rem);
+  color: var(--ink-1);
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+.header {
+  max-width: 75ch;
+  padding-block: 0.5rem 1rem;
+}
+.engine h1,
+.engine h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+.engine h1 {
+  font-size: clamp(1.9rem, 3.5vw, 3.4rem);
+  margin-block: 1rem;
+}
+.engine h2 {
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+}
+.eyebrow {
+  color: var(--instrument-gold);
+  font: 0.68rem/1.7 var(--font-meta);
+  letter-spacing: 0.12em;
+}
+.engine a {
+  color: var(--ink-1);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.engine :is(a, button, input, textarea, summary):focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 4px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-block: 1rem;
+}
+.actions > :is(a, button, label, span) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--stroke-strong);
+  min-height: 44px;
+}
+.actions [aria-current] {
+  border-color: var(--instrument-gold);
+  color: var(--instrument-gold);
+}
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 4rem);
+  align-items: start;
+  border-top: 1px solid var(--stroke-warm);
+  padding-top: 2rem;
+}
+.engine figure {
+  margin: 0 0 1rem;
+}
+.engine img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.engine figcaption {
+  color: var(--ink-3);
+  font-size: 0.78rem;
+  margin-top: 0.7rem;
+}
+.section {
+  padding-block: 2rem;
+  border-top: 1px solid var(--stroke-warm);
+  scroll-margin-top: 7rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.panel {
+  background: var(--surface-2);
+  border: 1px solid var(--stroke-default);
+  padding: clamp(0.85rem, 2vw, 1.5rem);
+  margin: 0 0 1rem;
+  min-width: 0;
+}
+.engine details {
+  margin-block: 0.8rem;
+}
+.engine summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 0.6rem;
+  color: var(--instrument-gold);
+}
+.layer {
+  border-left: 1px solid var(--stroke-warm);
+  padding-left: 1rem;
+}
+.limit {
+  color: var(--ink-2);
+  border-left: 2px solid var(--instrument-gold);
+  padding: 0.75rem 1rem;
+  background: var(--surface-3);
+}
+.engine fieldset {
+  min-width: 0;
+  border: 1px solid var(--stroke-strong);
+  padding: 1rem;
+  margin-block: 1rem;
+}
+.engine legend {
+  padding-inline: 0.5rem;
+}
+.choice {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 1rem 0.5rem;
+  border-bottom: 1px solid var(--stroke-default);
+  cursor: pointer;
+  min-height: 44px;
+}
+.choice span span {
+  display: block;
+  color: var(--ink-2);
+  margin-top: 0.5rem;
+}
+.engine input {
+  accent-color: var(--instrument-gold);
+  flex-shrink: 0;
+}
+.engine button {
+  color: var(--ink-1);
+  background: var(--surface-3);
+  border: 1px solid var(--instrument-line-strong);
+  padding: 0.75rem 1rem;
+  font: inherit;
+  min-height: 44px;
+  cursor: pointer;
+}
+.engine button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.note {
+  display: grid;
+  gap: 0.7rem;
+}
+.note textarea {
+  width: 100%;
+  min-height: 9rem;
+  resize: vertical;
+  background: var(--surface-2);
+  color: var(--ink-1);
+  border: 1px solid var(--instrument-line-strong);
+  padding: 1rem;
+  font: inherit;
+}
+.diagram {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding: 1rem 2rem;
+  border-block: 1px solid var(--stroke-warm);
+}
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(720px, 94vw);
+  max-height: 85dvh;
+  padding: 0;
+  background: var(--surface-1);
+  color: var(--ink-1);
+  border: 1px solid var(--instrument-gold);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.8);
+}
+.dialogBar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--stroke-default);
+  font-size: 0.7rem;
+}
+.dialogBody {
+  padding: clamp(1rem, 4vw, 2.5rem);
+}
+@media (max-width: 700px) {
+  .opening,
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dialog {
+    inset: auto 0 0;
+    width: 100%;
+    max-height: 88dvh;
+    margin: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-radius: 1rem 1rem 0 0;
+  }
+  .engine {
+    padding: 1rem;
+  }
+}
+@media (forced-colors: active) {
+  .panel,
+  .limit,
+  .dialog,
+  .dialogBar,
+  .engine button,
+  .note textarea {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+  }
+}

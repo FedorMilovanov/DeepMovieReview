@@ -9,6 +9,9 @@ import { chromium, firefox, webkit } from "playwright-core";
 import { parseArticleSectionIds } from "./lib/ios-spoiler-observation.mjs";
 import { waitForImagePaint, waitForImageResource } from "./lib/reader-image.mjs";
 import { workflowError } from "./lib/audit-report.mjs";
+import { openReaderAppendix, openReaderCraftWindows } from "./lib/reader-disclosures.mjs";
+import { verifyJournalSelection } from "./lib/journal-audit.mjs";
+import { verifyProjectedReadingTime } from "./lib/reader-reading-time.mjs";
 
 const engines = { chromium, firefox, webkit };
 const base = (process.env.BASE_URL ?? "http://127.0.0.1:3212").replace(/\/$/, "");
@@ -214,61 +217,24 @@ for (const engine of requested) {
                 assert.equal(await page.locator("#truman-comparison").count(), shouldReveal ? 1 : 0);
                 if (shouldReveal) {
                   assert.equal(await page.locator('#truman-comparison input[type="radio"]:disabled').count(), 6);
+                  await openReaderAppendix(page);
                   assert.ok((await page.locator("#truman-comparison").innerText()).includes("Вацлав Гавел"));
                 }
               }
             });
           }
         }
-        await check(`${engine} ${mode} ${width}px homepage safe scene and lenses`, page, async () => {
-          const response = await page.goto(`${base}/`, { waitUntil: "load" });
-          assert.equal(response?.status(), 200);
-          assert.equal(await page.locator('link[rel="stylesheet"]').evaluateAll((links) => links.filter((link) => !link.sheet).length), 0);
-          assert.ok(await page.locator('.heroCopy .lede').isVisible(), "the premise must remain visible on narrow screens");
-          assert.equal(await page.locator('.homePathsGrid a').count(), 4);
-          const footer = await page.locator('.siteFooter .footerMeta').innerText();
-          assert.match(footer, /Опубликовано:\s*\d+\s+разбор/);
-          assert.doesNotMatch(footer, /Предзапуск/, 'do not assert a deployment state the registry does not establish');
-          const raw = await response.text();
-          assert.doesNotMatch(raw, /Фиджи|Сильви|Край неба и дверь/, "homepage HTML/RSC must not contain later plot");
-          // A source-film frame is contextual quotation within the article, not homepage artwork.
-          assert.equal(await page.locator('.lensEvidenceFigure').count(), 0, "homepage cannot duplicate film-frame quotations");
-          const lensIllustration = page.locator('.lensFrameWrap .livingFrame img');
-          assert.ok(await lensIllustration.isVisible(), "the editorial method illustration must remain visible");
-          assert.match(await lensIllustration.getAttribute('alt') ?? '', /Фигура спиной перед светящимся дверным проёмом/i);
-          assert.doesNotMatch(raw, /\/film-stills\//, "homepage HTML/RSC must not expose standalone film-still URLs");
-          const geometry = await page.evaluate(() => ({ documentWidth: document.documentElement.scrollWidth, viewport: innerWidth }));
-          assert.ok(geometry.documentWidth <= geometry.viewport + 1, JSON.stringify(geometry));
-          const supportsHas = await page.evaluate(() => CSS.supports('selector(:has(*))'));
-          if (supportsHas) {
-            await page.locator('label[for="lens-radio-people"]').click();
-            assert.equal(await page.locator('.lensRadio:checked').getAttribute('value'), 'people');
-            assert.ok(await page.locator('.lensReading[data-lens="people"]').isVisible());
-            assert.equal(await page.locator('.lensReading:visible').count(), 1);
-          } else {
-            assert.equal(await page.locator('.lensReading:visible').count(), 6);
-            assert.ok(await page.locator('.lensFallbackNote').isVisible());
-            assert.equal(await page.locator('.lensMarkGroup:visible').count(), 0);
-          }
+        await check(`${engine} ${mode} ${width}px journal keyboard admission without spoilers`, page, async () => {
+          await verifyJournalSelection(page, base);
         });
         if (width === 390 && mode === "no-js") {
           await check(`${engine} no-js article return links preserve all spoiler levels`, page, async () => {
             await verifyArticleReturnNavigation(page);
           });
-          await check(`${engine} no-js homepage paths do not unlock spoilers`, page, async () => {
-            const targets = ['character-truman-ch-truman', 'scene-truman-sc-day-10909', 'spoiler-title', 'comparison-locked-title'];
-            for (let index = 0; index < targets.length; index++) {
-              await page.goto(`${base}/`, { waitUntil: 'load' });
-              const link = page.locator('.homePathsGrid a').nth(index);
-              const href = await link.getAttribute('href');
-              assert.equal(href, `/films/the-truman-show#${targets[index]}`);
-              await link.click();
-              await page.waitForURL(`${base}${href}`);
-              assert.ok(await page.locator(`[id="${targets[index]}"]`).isVisible());
-              assert.equal(await page.locator('#truman-comparison').count(), 0, 'navigation must not select ENDING');
-              assert.ok(!new URL(page.url()).searchParams.has('spoilers'));
-            }
+          await check(`${engine} no-js journal admission and native scene readings`, page, async () => {
+            await verifyJournalSelection(page, base);
             await page.goto(`${base}/films/the-truman-show#scene-lenses-truman-sc-day-10909`, { waitUntil: 'load' });
+            await openReaderAppendix(page);
             const detail = page.locator('#scene-lenses-truman-sc-day-10909');
             assert.equal(await detail.getAttribute('open'), '', 'readings are visible on arrival');
             await detail.locator('summary').click();
@@ -341,17 +307,8 @@ for (const engine of requested) {
             await target.locator(".evidenceRegisterBasis:visible > summary").click();
             assert.ok(await target.locator(".evidenceBasis:visible").isVisible());
           });
-          await check(`${engine} no-js reading time follows the visible article`, page, async () => {
-            const byline = async (level) => {
-              await page.goto(`${base}/films/the-truman-show/article?spoilers=${level}`, { waitUntil: "load" });
-              return page.locator(".articleByline").innerText();
-            };
-            const none = await byline("NONE");
-            const full = await byline("FULL");
-            assert.match(none, /≈ \d+ мин основного текста · видимая часть/i);
-            assert.match(full, /≈ \d+ мин основного текста/i);
-            assert.doesNotMatch(full, /видимая часть/i);
-            assert.ok(Number(/≈ (\d+)/.exec(none)?.[1]) < Number(/≈ (\d+)/.exec(full)?.[1]));
+          await check(`${engine} no-js reading time follows all five projected articles`, page, async () => {
+            await verifyProjectedReadingTime(page, base);
           });
           await check(`${engine} no-js scene to evidence and back`, page, async () => {
             await page.goto(`${base}/films/the-truman-show?spoilers=NONE`, { waitUntil: "load" });
@@ -447,18 +404,12 @@ for (const engine of requested) {
     await check(`${engine} hydrated corrected evidence links keep spoiler level and material`, page, async () => {
       await verifyCorrectedEvidenceNavigation(page);
     });
-    await check(`${engine} homepage lenses work by keyboard`, page, async () => {
-      await page.goto(`${base}/`, { waitUntil: 'load' });
-      if (!(await page.evaluate(() => CSS.supports('selector(:has(*))')))) return;
-      await page.locator('#lens-radio-story').focus();
-      await page.keyboard.press('ArrowRight');
-      assert.equal(await page.locator('.lensRadio:checked').getAttribute('value'), 'people');
-      assert.ok(await page.locator('.lensReading[data-lens="people"]').isVisible());
-      const link = page.locator('.lensReading[data-lens="people"] a').first();
-      assert.equal(await link.getAttribute('href'), '/films/the-truman-show#evidence-truman-ev-light');
-      await link.click();
-      await page.waitForURL(`${base}/films/the-truman-show#evidence-truman-ev-light`);
-      assert.ok(await page.locator('#evidence-truman-ev-light').isVisible());
+    await check(`${engine} journal selection works by keyboard`, page, async () => {
+      await verifyJournalSelection(page, base, { hydrated: true });
+      await page.goBack({ waitUntil: "load" });
+      await page.waitForURL(`${base}/#films`);
+      assert.ok(await page.locator('#films a[href="/films/the-truman-show"]').isVisible(), "Back restores actual journal cards");
+      assert.equal(await page.locator(".articleShell").count(), 0, "Back must not leave a film under the home URL");
     });
     await check(`${engine} spoiler change loads the exact projected document`, page, async () => {
       const article = `${base}/films/the-truman-show/article`;
@@ -479,6 +430,7 @@ for (const engine of requested) {
     });
     await check(`${engine} interactive comparison and keyboard`, page, async () => {
       await page.goto(`${base}/films/the-truman-show?spoilers=ENDING`, { waitUntil: "domcontentloaded" });
+      await openReaderAppendix(page);
       const section = page.locator("#truman-comparison");
       await section.locator('input[type="radio"]').first().waitFor({ state: "visible" });
       // Wait for hydration rather than assuming an enabled-JS browser has it.
@@ -500,6 +452,7 @@ for (const engine of requested) {
     });
     await check(`${engine} character evidence and mobile art`, page, async () => {
       await page.goto(`${base}/films/the-truman-show?spoilers=MAJOR`, { waitUntil: "domcontentloaded" });
+      await openReaderAppendix(page);
       const cards = page.locator("#truman-mod-characters");
       assert.equal(await cards.locator(".characterCard").count(), 6);
       assert.equal(await cards.locator(".characterVisual").count(), 4);
@@ -515,6 +468,7 @@ for (const engine of requested) {
     await check(`${engine} article source and keyboard table`, page, async () => {
       await page.goto(`${base}/films/the-truman-show/article?spoilers=FULL`, { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
+      await openReaderCraftWindows(page);
       const viewport = page.locator(".articleTableViewport").first();
       assert.equal(await viewport.count(), 1, "the labelled table viewport is present");
       // Wrapping may make this real table fit at 390px on one engine or font.
@@ -585,6 +539,7 @@ for (const engine of requested) {
     const desktop = await desktopContext.newPage();
     await check(`${engine} character art leaves room for analysis on desktop`, desktop, async () => {
       await desktop.goto(`${base}/films/the-truman-show?spoilers=MAJOR`, { waitUntil: "domcontentloaded" });
+      await openReaderAppendix(desktop);
       const image = desktop.locator("#truman-mod-characters .characterVisual img").first();
       await waitForCharacterArt(image);
       const dimensions = await image.evaluate((element) => ({ width: element.clientWidth, height: element.clientHeight }));

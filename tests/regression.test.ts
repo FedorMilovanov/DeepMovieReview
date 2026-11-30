@@ -1,3 +1,6 @@
+import { readerInitialAnchorScript } from "../src/lib/reader-initial-anchor";
+import { runInNewContext } from "node:vm";
+import { ArticleContextSources } from "../src/components/film-article/article-context-sources";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ArticleTable } from "../src/components/film-article/article-table";
@@ -9,6 +12,7 @@ import { EvidenceBasisLine } from "../src/components/evidence-basis";
 import { FilmEvidenceMap } from "../src/components/film-modules/evidence-map";
 import { SourcesMethodModuleView } from "../src/components/film-modules/module-components";
 import { requireFilmPackageBySlug } from "../src/data/film-registry";
+import { SITE_NAME } from "../src/data/site-identity";
 import { FilmSceneTable } from "../src/components/film-modules/scene-table";
 import { FilmComparisonView } from "../src/components/film-comparison";
 import { theFastAndTheFuriousDraftPackage } from "../src/data/films/the-fast-and-the-furious";
@@ -28,6 +32,7 @@ import { trumanArticleStills } from "../src/data/films/the-truman-show-stills";
 import { getFilmHomeAsset } from "../src/data/film-home-assets";
 import { projectHomepage } from "../src/lib/homepage-projection";
 import { validateFilmPackage } from "../src/lib/film-package-integrity";
+import { productionClaimValidationMap } from "../src/lib/film-investigation-integrity";
 import {
   prepareLockedFilmPromotion,
   type LockedFilmPromotionInput,
@@ -67,7 +72,7 @@ import { validateVisualAssetManifest } from "../src/lib/visual-assets";
 import { downgradeTier, lowerOfTier, selectInitialTier } from "../src/lib/experience-quality";
 import { continueIntervalBenchmark, intervalP95, validInterval } from "../src/lib/interval-benchmark";
 import { canRevealSpoiler, filterBySpoilerLevel, parseSpoilerLevel, withSpoilerQuery } from "../src/lib/spoilers";
-import { filterFilmIndex, filmIndexStatusLabel } from "../src/lib/film-index";
+import { filterFilmIndex, filmIndexStatusLabel, projectFilmIndex } from "../src/lib/film-index";
 import { pluralRu } from "../src/lib/plural-ru";
 import { COMPARISON_DIMENSIONS, type ArticleBlock, type EvidenceRecord, type FilmPackage, type CharactersModule } from "../src/lib/film-package";
 import { theTrumanShowDraftPackage } from "../src/data/films/the-truman-show";
@@ -99,6 +104,9 @@ import {
 } from "../src/data/films/the-truman-show-canonical-evidence";
 import { theTrumanShowCanonicalPackage } from "../src/data/films/the-truman-show-canonical";
 import { theTrumanShowArticle } from "../src/data/films/the-truman-show-article";
+import { projectSceneStudy, isStudySynthesisUnlocked, EPISTEMIC_LABELS, type SceneStudyConfig } from "../src/lib/scene-study";
+import { trumanKitchenStudy } from "../src/data/films/the-truman-show-scene-studies";
+import { formatTimecode } from "../src/lib/timecode";
 import {
   filmShareAssets,
   getFilmShareAsset,
@@ -181,7 +189,6 @@ test("a page's own robots tag never contradicts robots.txt", () => {
   // preview deployment that made a published page indexable by its own tag.
   const filmRoutes = [
     readFileSync("src/app/films/[slug]/page.tsx", "utf8"),
-    readFileSync("src/app/films/[slug]/article/page.tsx", "utf8"),
     readFileSync("src/app/films/[slug]/making/page.tsx", "utf8"),
   ];
   for (const source of filmRoutes) {
@@ -559,7 +566,9 @@ test("generated visual assets require reproducible provenance metadata", () => {
     id: "generated-visual-test",
     role: "hero" as const,
     title: "Generated visual test",
-    alt: "Generated fixture visual",
+    // Generated manifests must deny being a frame of the film; the validator
+    // enforces it, so a fixture that stands for a valid one has to say it too.
+    alt: "Иллюстрация ИИ, не кадр из фильма. Generated fixture visual",
     aspectRatio: 2,
     focalPoint: { x: 0.5, y: 0.5 },
     variants: [{
@@ -4143,6 +4152,7 @@ test("Film 001 canonical package satisfies the full integrity graph", () => {
     resolveArticleMeasurement: (ref, slug) => slug === "the-truman-show" ? trumanMeasurementMetadata(ref) : undefined,
     articleMeasuredValues: trumanMeasuredDigitStrings,
     resolveArticleContextSources: () => new Set(theTrumanShowProductionDossier.sources.map((source) => source.id)),
+    resolveProductionClaims: () => productionClaimValidationMap(theTrumanShowProductionDossier),
     resolveIllustration: illustrationFacts,
   });
   assert.deepEqual(errors, [], `canonical package errors:\n${errors.join("\n")}`);
@@ -5007,16 +5017,16 @@ test("Film 001 page metadata describes the page, not the site, and cannot spoil 
   assert.equal(filmPage.openGraph.images.length, 1);
   assert.equal(filmPage.openGraph.images[0].url, "/og/truman-show-share.jpg");
   assert.equal(filmPage.twitter.images[0], "/og/truman-show-share.jpg");
-  assert.equal(filmPage.openGraph.siteName, "Глубокие воды");
+  assert.equal(filmPage.openGraph.siteName, SITE_NAME);
 
   // A film without its own art still gets a card: the site image, never nothing.
   const siteFallback = filmPageMetadata(theTrumanShowCanonicalPackage);
-  assert.equal(siteFallback.openGraph.images[0].url, "/og-home.png");
-  assert.equal(siteFallback.twitter.images[0], "/og-home.png");
+  assert.equal(siteFallback.openGraph.images[0].url, "/og-home.jpg");
+  assert.equal(siteFallback.twitter.images[0], "/og-home.jpg");
 
   const articlePage = articlePageMetadata(theTrumanShowCanonicalPackage, shareImage);
   assert.ok(articlePage);
-  assert.equal(articlePage.openGraph.url, "/films/the-truman-show/article");
+  assert.equal(articlePage.openGraph.url, "/films/the-truman-show");
   assert.equal(
     articlePage.openGraph.images[0].url,
     "/og/truman-show-share.jpg",
@@ -5670,7 +5680,7 @@ test("Moral judgement is grounded in Scripture inside the argument, not only in 
   // appendix bolted onto the article.
   const lastParagraph = morality.blocks.filter((block) => block.kind === "paragraph").at(-1);
   assert.ok(lastParagraph && lastParagraph.kind === "paragraph");
-  assert.match(lastParagraph.text, /следующий раздел/);
+  assert.match(lastParagraph.text, /следующий раздел/i);
 });
 
 test("An in-article illustration must be a generated drawing, captioned as not a frame", () => {
@@ -5826,13 +5836,13 @@ test("a breadcrumb names the film, never the edition's state", () => {
     assert.match(source, /filmTitle: string/, `${name} receives the film title explicitly`);
     assert.ok(
       source.includes(name === "article-view"
-        ? "label: filmTitle, href: withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)"
+        ? "label: filmTitle"
         : "label: filmTitle, href: `/films/${filmSlug}`"),
       `${name} links the film crumb by title; the article preserves its spoiler level`,
     );
   }
 
-  for (const page of ["src/app/films/[slug]/article/page.tsx", "src/app/films/[slug]/making/page.tsx"]) {
+  for (const page of ["src/components/film-article/film-article-reading.tsx", "src/app/films/[slug]/making/page.tsx"]) {
     const source = readFileSync(page, "utf8");
     assert.match(
       source,
@@ -5842,13 +5852,14 @@ test("a breadcrumb names the film, never the edition's state", () => {
   }
 });
 
-test("both article return links use the selected spoiler level; making is separate", () => {
+test("one film reading route preserves the spoiler query on old article addresses", () => {
+  const route = readFileSync("src/app/films/[slug]/article/page.tsx", "utf8");
+  assert.match(route, /permanentRedirect\(withSpoilerQuery/);
+  assert.match(route, /parseSpoilerLevel\(query.spoilers\)/);
+  assert.doesNotMatch(route, /ArticleView/);
   const source = readFileSync("src/components/film-article/article-view.tsx", "utf8");
-  assert.ok(source.includes("label: filmTitle, href: withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)"));
-  assert.ok(source.includes("href={withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}>← Разбор фильма"));
-  assert.ok(source.includes("href={`/films/${filmSlug}/making`}>Как это снимали"));
-  // All five values, existing queries, duplicate spoiler keys and fragments are
-  // separately checked above; the real links are also exercised in the browser.
+  assert.ok(source.includes('href={`/films/${filmSlug}/making`}>Как это снимали'));
+  assert.ok(source.includes('fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")}'));
 });
 
 test("tilt never keeps a position the pointer no longer holds", () => {
@@ -5905,16 +5916,54 @@ test("the page survives paper, anchors and the sticky header", () => {
 
   const header = readFileSync("src/components/site-header.tsx", "utf8");
   const label = /className="brand"[^>]*aria-label="([^"]+)"/.exec(header)?.[1] ?? "";
-  const visible = /className="brandText">([^<]+)</.exec(header)?.[1]?.trim() ?? "";
-  assert.ok(visible.length > 0, "the brand has visible text");
+  // The wordmark is read as text, not as a fixed pair of nodes: the brand branch
+  // renames the publication, and a guard that hard-codes the old bilingual shape
+  // reports a false failure on a correct rename. What must survive any name is
+  // the contract — the visible phrase sits contiguously in the accessible name.
+  const wordmark = /className="brandText">([\s\S]*?)<\/span>/.exec(header)?.[1] ?? "";
+  const visible = wordmark
+    .replace(/\{" "\}/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  assert.ok(visible, "the brand has a visible wordmark");
   assert.ok(
-    label.includes(visible),
+    label.toLocaleLowerCase().includes(visible.toLocaleLowerCase()),
     `the brand's accessible name («${label}») must contain its visible text («${visible}»): WCAG 2.5.3`,
   );
+  // A wordmark clipped to 1px for an outlined lockup is invisible while the
+  // markup still reads correctly. The brand merge clips it in the base rule, so
+  // reading the component alone would pass a header with no readable name.
+  const brandTextRule = /\.brandText\s*\{([^}]*)\}/.exec(readStylesheet("src/styles/shell/header.css"))?.[1] ?? "";
+  assert.ok(brandTextRule.trim(), "the shell styles the wordmark");
+  assert.ok(
+    !/clip-path|position:\s*absolute|width:\s*1px/.test(brandTextRule),
+    "the wordmark must not be clipped: it is the only visible name the header carries",
+  );
+  // The owner's canon: the publication is CAUSTICS, and the retired name must
+  // not come back in shipped text. The shell is checked as source because a
+  // renamed header can still leave the old name on the first screen below it.
+  for (const file of ["src/components/site-header.tsx", "src/components/home/observatory-hero.tsx"]) {
+    const source = readFileSync(file, "utf8");
+    assert.ok(
+      !/DEEP WATERS|Deep Waters|Глубокие воды/.test(source),
+      `${file}: the retired publication name must not return to shipped text`,
+    );
+  }
+  // The name is never hidden to save room: a narrow shell shrinks the type.
+  // `display:none` on the wordmark is the exact regression the owner rejected.
+  // Comments are stripped first: a comment explaining the rejected rule would
+  // otherwise be reported as the rule itself.
+  const shellCss = readStylesheet("src/styles/shell/header.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const hidden = shellCss
+    .split("\n")
+    .map((line, index) => ({ line: line.trim(), index: index + 1 }))
+    .filter(({ line }) => /\.brandText\b[^{]*\{[^}]*display:\s*none/.test(line));
+  assert.deepEqual(hidden, [], "the publication name must stay visible at every width");
   assert.match(
     header,
-    /className="brandMark" aria-hidden="true" \/>/,
-    "the monogram must be drawn by CSS, not typed into the link's name",
+    /className="brandMark" aria-hidden="true"><video[\s\S]*?poster="\/art\/caustics-emblem\.png"/,
+    "the decorative video emblem must not enter the accessible link name",
   );
 
   // A bare `1fr` track grows to its widest child's min-content; the shell clips
@@ -6425,7 +6474,7 @@ test("Homepage never presents a generated illustration as a film frame", () => {
   // to print «Кадр фильма» over it and a «Кадр · 0001» meta chip — the one caption
   // this site cannot afford, because it is the same error the article spends a
   // section correcting.
-  for (const file of ["src/app/page.tsx", "src/components/film-media-frame.tsx"]) {
+  for (const file of ["src/components/film-index-filter.tsx", "src/components/film-media-frame.tsx"]) {
     const source = readFileSync(file, "utf8");
     assert.ok(!source.includes("Кадр фильма"), `${file}: the cover must not be called a frame of the film`);
     assert.ok(!source.includes('metaLeft="Кадр'), `${file}: no art chip may claim a frame number`);
@@ -6804,9 +6853,9 @@ test("published methodology does not turn supplied metadata into a viewing or au
   const articleLimits = theTrumanShowArticle.sections.flatMap((section) => section.blocks)
     .find((block) => block.id === "truman-article-method-4");
   assert.ok(articleLimits?.kind === "paragraph");
-  assert.match(articleLimits.text, /прямо сказано, что он не записан/i);
-  assert.match(articleLimits.text, /не заменяет просмотра всей сцены со звуком/i);
-  assert.match(theTrumanShowArticle.standfirst, /отмечено, что он не записан/i);
+  assert.match(articleLimits.text, /независимой возможности проверить/i);
+  assert.match(theTrumanShowArticle.closing?.text ?? "", /полного непрерывного просмотра со звуком это не заменяет/i);
+  assert.match(theTrumanShowArticle.standfirst, /доверять собственным глазам/i);
   assert.doesNotMatch(theTrumanShowArticle.standfirst, /у каждой опоры указан материал/i);
 });
 
@@ -6818,12 +6867,12 @@ test("Film 001 reader distinguishes local master verification from detector reru
     return block.text;
   };
   const cast = paragraph("truman-article-cast-marlon");
-  assert.match(cast, /выборочная машинная сверка оригинальной английской дорожки.*повтор близких фраз/);
+  assert.match(cast, /выборочная машинная сверка оригинальной английской дорожки.*повтор близких фраз/i);
   assert.match(cast, /не удостоверила голоса.*интонации.*не проверялся/);
   assert.doesNotMatch(cast, /звук и непрерывный монтаж мы не проверяли/);
 
   const relationship = paragraph("truman-article-bonds-friendship-2");
-  assert.match(relationship, /машинное распознавание исходной английской дорожки.*не установило личность говорящего/);
+  assert.match(relationship, /машинное распознавание исходной английской дорожки.*не установило личность говорящего/i);
   assert.match(relationship, /не удостоверило интонацию/);
   const duel = blocks.find((item) => item.id === "truman-article-duel-promise");
   assert.ok(duel && duel.kind === "duel");
@@ -7496,4 +7545,632 @@ test("atomic FilmPackage promotion delegates verifiedAt validity to the canonica
     ),
   );
   assert.equal(source.ingest?.edition.state, "MASTER_IDENTIFIED");
+});
+
+
+test("journal catalogue projects zero, one and two published entries without leaking analysis", () => {
+  const film = theTrumanShowCanonicalPackage;
+  const draft = theFastAndTheFuriousDraftPackage;
+  const second = { ...film, film: {...film.film, slug:"second-test-only", title:"Второй тестовый выпуск", catalogTeaser:"Безопасная завязка"} };
+  assert.deepEqual(projectFilmIndex([draft]), []);
+  const one = projectFilmIndex([draft,film]);
+  assert.equal(one.length,1);
+  assert.equal(one[0].slug,film.film.slug);
+  assert.equal(one[0].teaser,film.film.catalogTeaser);
+  assert.equal(one[0].coverSrc,"/art/truman-home-hero.jpg");
+  assert.deepEqual(Object.keys(one[0]).sort(), ["coverSrc","originalTitle","position","published","slug","status","teaser","title","year"]);
+  assert.deepEqual(projectFilmIndex([draft,film,second]).map(item=>item.slug),[film.film.slug,second.film.slug]);
+  const preview = projectFilmIndex([draft,film],true);
+  assert.equal(preview.length,2);
+  assert.equal(preview[0].published,false);
+  assert.equal(preview[0].teaser,undefined);
+  assert.equal(projectFilmIndex([film, {...second,film:{...second.film,catalogTeaser:undefined,premise:"PROTECTED TEST CONTENT"}}])[1].teaser,undefined);
+});
+
+
+test("article contextual bibliography is visible, resolved and not scene-proof disclosure content", () => {
+  const source = theTrumanShowProductionDossier.sources.find(source => source.id === "src-lozier")!;
+  assert.ok(source);
+  const sources = new Map([[source.id, source]]);
+  const html = renderToStaticMarkup(createElement(ArticleContextSources, { ids: [source.id, source.id, "missing"], sources }));
+  assert.match(html, /Контекстный источник, не экранная опора:/);
+  assert.ok(html.includes(source.url)); assert.ok(html.includes(source.publisher));
+  assert.equal((html.match(/<a /g) ?? []).length, 1);
+  assert.doesNotMatch(html, /<details|hidden=|missing/);
+  assert.equal(renderToStaticMarkup(createElement(ArticleContextSources, { ids: ["missing"], sources })), "");
+  assert.equal(renderToStaticMarkup(createElement(ArticleContextSources, { ids: [source.id] })), "");
+  const view = readFileSync("src/components/film-article/article-view.tsx", "utf8");
+  assert.match(view, /<\/details>\s*\) : null}\s*<ArticleContextSources ids={block.contextSourceIds}/,
+    "contextual source stays outside the scene-proof disclosure");
+});
+
+// ---------------------------------------------------------------------------
+// Observation session: the instrument is data, so its integrity is testable
+// without a browser. These checks are the contract a new film session must
+// satisfy before it can ship.
+// ---------------------------------------------------------------------------
+import { projectFilmSession } from "../src/lib/film-session";
+import { filmPackages, getFilmSessionDefinition, getFilmSessionStills, getFilmSessions } from "../src/data/film-registry";
+import type { FilmSessionDefinition } from "../src/lib/film-session";
+
+function projectSession(definition: FilmSessionDefinition, level: "NONE" | "MINOR" | "MAJOR" | "ENDING" | "FULL") {
+  const filmPackage = requireFilmPackageBySlug("the-truman-show");
+  const stills = getFilmSessionStills("the-truman-show");
+  assert.ok(stills);
+  return projectFilmSession(definition, filmPackage, { spoilerLevel: level, stillsServable: true, stills });
+}
+
+function projectTrumanSession(overrides?: {
+  definition?: FilmSessionDefinition;
+  level?: "NONE" | "MINOR" | "MAJOR" | "ENDING" | "FULL";
+  stillsServable?: boolean;
+}) {
+  const filmPackage = requireFilmPackageBySlug("the-truman-show");
+  const definition = overrides?.definition ?? getFilmSessionDefinition("the-truman-show");
+  const stills = getFilmSessionStills("the-truman-show");
+  assert.ok(definition, "the published film must ship its session definition");
+  assert.ok(stills, "the session must ship its still registry");
+  return projectFilmSession(definition, filmPackage, {
+    spoilerLevel: overrides?.level ?? "MINOR",
+    stillsServable: overrides?.stillsServable ?? true,
+    stills,
+  });
+}
+
+test("the shipped session projects onto the published package", () => {
+  const session = projectTrumanSession();
+  assert.equal(session.plate.markers.length, 5);
+  assert.equal(session.vantage.witnesses.length, 3);
+  assert.equal(session.vantage.zones.length, 3);
+  assert.equal(session.threshold.questions.length, 3);
+  assert.ok(session.plate.still, "the plate keeps its verified still");
+  assert.ok(session.plate.still?.src && session.plate.still.avifSrc);
+  assert.equal(session.plate.timecodeSeconds, session.opening.timecodeSeconds);
+});
+
+test("every marker carries resolvable evidence and sits inside the frame", () => {
+  const session = projectTrumanSession();
+  const ids = new Set<string>();
+  for (const marker of session.plate.markers) {
+    assert.ok(!ids.has(marker.id), `marker id ${marker.id} is unique`);
+    ids.add(marker.id);
+    assert.ok(marker.evidence.length > 0, `marker ${marker.id} must cite a record`);
+    for (const record of marker.evidence) assert.ok(record.label && record.observation);
+    if (marker.x !== undefined || marker.y !== undefined) {
+      assert.ok(marker.x !== undefined && marker.y !== undefined, `marker ${marker.id} has both coordinates`);
+      assert.ok(marker.x > 0 && marker.x < 100, `marker ${marker.id} x inside the frame`);
+      assert.ok(marker.y > 0 && marker.y < 100, `marker ${marker.id} y inside the frame`);
+    }
+    if (marker.register === "apparatus" && marker.x === undefined) {
+      assert.ok(marker.evidence.length > 0, `text record ${marker.id} keeps its support`);
+    }
+  }
+});
+
+test("every question points at a section that exists in the article", () => {
+  const session = projectTrumanSession();
+  const filmPackage = requireFilmPackageBySlug("the-truman-show");
+  const sectionIds = new Set((filmPackage.article?.sections ?? []).map((section) => section.id));
+  for (const question of session.threshold.questions) {
+    assert.ok(sectionIds.has(question.articleAnchor), `question ${question.id} anchor ${question.articleAnchor} exists`);
+    assert.ok(question.evidence.length > 0);
+  }
+});
+
+test("every session question points at a real chapter and admits when it is closed", () => {
+  const filmPackage = requireFilmPackageBySlug("the-truman-show");
+  const article = filmPackage.article;
+  assert.ok(article, "the reading edition ships an article");
+  const levels = new Map(article.sections.map((section) => [section.id, section.spoilerLevel]));
+  const stills = getFilmSessionStills("the-truman-show");
+  const sessions = getFilmSessions("the-truman-show");
+  assert.ok(sessions.length >= 2, "both observation sessions are registered");
+  for (const definition of sessions) {
+    const session = projectFilmSession(definition, filmPackage, {
+      spoilerLevel: definition.minSpoilerLevel,
+      stillsServable: true,
+      stills,
+    });
+    for (const question of session.threshold.questions) {
+      const required = levels.get(question.articleAnchor);
+      assert.ok(required, `session ${definition.id} points at ${question.articleAnchor}, which no chapter owns`);
+      if (!canRevealSpoiler(definition.minSpoilerLevel, required)) {
+        // A closed chapter may be offered only as an explicit, named raise.
+        assert.ok(question.articleAnchorLabel.length > 0, `question ${question.id} names the chapter it asks to open`);
+        assert.equal(canRevealSpoiler(definition.minSpoilerLevel, required), false, "a closed chapter stays closed until the reader says otherwise");
+      }
+    }
+  }
+});
+
+test("the kitchen session is not a copy of the first one", () => {
+  const kitchen = getFilmSessions("the-truman-show").find((definition) => definition.id.includes("02"));
+  assert.ok(kitchen, "the second session is registered");
+  assert.equal(kitchen.minSpoilerLevel, "MAJOR", "the kitchen scene sits in the MAJOR chapter");
+  const filmPackage = requireFilmPackageBySlug("the-truman-show");
+  const stills = getFilmSessionStills("the-truman-show");
+  const session = projectFilmSession(kitchen, filmPackage, {
+    spoilerLevel: kitchen.minSpoilerLevel,
+    stillsServable: true,
+    stills,
+  });
+  const onImage = session.plate.markers.filter((marker) => marker.x !== undefined && marker.y !== undefined);
+  const textOnly = session.plate.markers.filter((marker) => marker.x === undefined);
+  assert.equal(onImage.length, 3, "three marks sit on the still");
+  assert.equal(textOnly.length, 2, "two records exist only as subtitles");
+  for (const marker of textOnly) {
+    assert.ok(marker.evidence.length > 0, `subtitle record ${marker.id} still cites its support`);
+    assert.equal(marker.y, undefined, `subtitle record ${marker.id} claims no coordinates`);
+  }
+  const chapterLevels = new Map((filmPackage.article?.sections ?? []).map((section) => [section.id, section.spoilerLevel]));
+  for (const question of session.threshold.questions) {
+    const level = chapterLevels.get(question.articleAnchor);
+    assert.ok(level, `kitchen question ${question.id} points at a real chapter`);
+  }
+});
+
+test("two sessions on one film stand at different moments and ask different questions", () => {
+  const filmPackage = requireFilmPackageBySlug("the-truman-show");
+  const stills = getFilmSessionStills("the-truman-show");
+  const definitions = getFilmSessions("the-truman-show");
+  assert.equal(definitions.length, 2, "the film carries two instruments, not a catalogue");
+  const projected = definitions.map((definition) => projectFilmSession(definition, filmPackage, {
+    spoilerLevel: "FULL",
+    stillsServable: true,
+    stills,
+  }));
+
+  // A session is anchored to a moment: the same still at the same timecode
+  // twice would be the same instrument sold twice.
+  assert.notEqual(projected[0].plate.still?.src, projected[1].plate.still?.src,
+    "the two sessions do not stand on the same still");
+  assert.notEqual(projected[0].plate.timecodeSeconds, projected[1].plate.timecodeSeconds,
+    "the two sessions do not stand on the same moment");
+
+  const questionTitles = projected.map((session) => session.threshold.questions.map((question) => question.title));
+  const shared = questionTitles[0].filter((title) => questionTitles[1].includes(title));
+  assert.deepEqual(shared, [], "the second instrument asks its own questions");
+
+  const sectionLevels = new Map((filmPackage.article?.sections ?? []).map((section) => [section.id, section.spoilerLevel]));
+  const order = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"] as const;
+  for (const definition of definitions) {
+    const own = order.indexOf(definition.minSpoilerLevel);
+    const readable = definition.threshold.questions.filter((question) => {
+      const level = sectionLevels.get(question.articleAnchor);
+      assert.ok(level, `question ${question.id} points at a real chapter`);
+      return order.indexOf(level) <= own;
+    });
+    // A question may point at a chapter the session's own level cannot reveal —
+    // the reader chose the answer, and the link says which level it opens. What
+    // must not happen is a session where *every* answer needs a raise: then the
+    // instrument cannot be finished at the level it announced.
+    assert.ok(readable.length > 0,
+      `session ${definition.id} keeps at least one answer readable at its own level`);
+  }
+});
+
+test("every witness stands in one of the offered zones, and no two stand together", () => {
+  for (const definition of getFilmSessions("the-truman-show")) {
+    const zoneIds = definition.vantage.zones.map((zone) => zone.id);
+    assert.equal(zoneIds.length, 3, `${definition.id} offers three places to stand`);
+    assert.equal(new Set(zoneIds).size, 3, `${definition.id} does not offer the same place twice`);
+    const supported = definition.vantage.witnesses.map((witness) => witness.zone);
+    for (const zone of supported) {
+      assert.ok(zoneIds.includes(zone), `witness support ${zone} is one of the offered zones`);
+    }
+    // The copy says three witnesses of one event are three different films. If
+    // two of them claimed the same place, that sentence would be false.
+    assert.equal(new Set(supported).size, supported.length,
+      `${definition.id} keeps its witnesses in different places`);
+    for (const witness of definition.vantage.witnesses) {
+      assert.ok(witness.argument.trim().length > 60, `${witness.id} carries an argument, not a label`);
+      assert.ok(witness.objection.trim().length > 60, `${witness.id} carries the strongest objection`);
+      assert.ok(witness.evidenceIds.length > 0, `${witness.id} cites its support`);
+    }
+  }
+});
+
+test("below its own level a session refuses to project instead of thinning out", () => {
+  const filmPackage = requireFilmPackageBySlug("the-truman-show");
+  const stills = getFilmSessionStills("the-truman-show");
+  const order = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"] as const;
+  for (const definition of getFilmSessions("the-truman-show")) {
+    const own = order.indexOf(definition.minSpoilerLevel);
+    assert.ok(own > 0, `session ${definition.id} declares a level the edition knows`);
+    for (const level of order) {
+      const project = () => projectFilmSession(definition, filmPackage, {
+        spoilerLevel: level,
+        stillsServable: true,
+        stills,
+      });
+      if (order.indexOf(level) < own) {
+        // Fail closed: the projection must not quietly drop the evidence a
+        // marker cites, because that would render a claim without support.
+        assert.throws(project, /cannot reveal|не может|spoiler/i,
+          `session ${definition.id} must refuse to render at ${level}`);
+      } else {
+        const session = project();
+        assert.equal(session.spoilerLevel, level, `session ${definition.id} keeps the reader's level`);
+        assert.ok(session.plate.markers.length > 0, `session ${definition.id} has marks at ${level}`);
+      }
+    }
+  }
+});
+
+test("a session fails closed instead of rendering an unsupported claim", () => {
+  const base = getFilmSessionDefinition("the-truman-show");
+  assert.ok(base);
+  const clone = (mutate: (definition: FilmSessionDefinition) => void) => {
+    const copy = structuredClone(base) as FilmSessionDefinition;
+    mutate(copy);
+    return copy;
+  };
+
+  assert.throws(() => projectTrumanSession({ definition: clone((d) => { d.plate.markers[0].evidenceIds = ["truman-ev-does-not-exist"]; }) }), /unknown evidence/);
+  assert.throws(() => projectTrumanSession({ definition: clone((d) => { d.plate.stillKey = "still-that-is-not-registered"; }) }), /not registered/);
+  assert.throws(() => projectTrumanSession({ definition: clone((d) => { d.filmSlug = "another-film"; }) }), /was given package/);
+  assert.throws(() => projectTrumanSession({ definition: clone((d) => { d.plate.markers = []; }) }), /at least one marker/);
+});
+
+test("a session below its spoiler threshold cannot resolve its own records", () => {
+  assert.throws(() => projectTrumanSession({ level: "NONE" }), /cannot reveal/);
+});
+
+test("with stills disabled the instrument degrades to text, not to nothing", () => {
+  const session = projectTrumanSession({ stillsServable: false });
+  assert.equal(session.plate.still, undefined);
+  assert.equal(session.plate.markers.length, 5);
+  assert.ok(session.plate.sourceLine.length > 0);
+});
+
+test("the kitchen session is a second instrument on the same film, not a second engine", () => {
+  const films = filmPackages.filter((filmPackage) => filmPackage.film.slug === "the-truman-show");
+  assert.equal(films.length, 1);
+  const kitchen = getFilmSessionDefinition("the-truman-show", "truman-session-02");
+  assert.ok(kitchen, "the kitchen session is registered by id");
+  assert.notEqual(kitchen.id, getFilmSessionDefinition("the-truman-show")?.id);
+  assert.equal(kitchen.minSpoilerLevel, "MAJOR");
+  assert.throws(() => projectSession(kitchen, "MINOR"), /cannot reveal/);
+
+  const session = projectSession(kitchen, "MAJOR");
+  assert.equal(session.plate.markers.length, 5);
+  const spatial = session.plate.markers.filter((marker) => marker.x !== undefined);
+  assert.equal(spatial.length, 3, "only visible objects are pinned to the frame");
+  const textual = session.plate.markers.filter((marker) => marker.x === undefined);
+  assert.equal(textual.length, 2, "subtitle records never pretend to be objects");
+  assert.deepEqual(textual.map((marker) => marker.evidence.length > 0), [true, true]);
+  assert.equal(session.threshold.questions.length, 3);
+  const sectionIds = new Set((requireFilmPackageBySlug("the-truman-show").article?.sections ?? []).map((section) => section.id));
+  for (const question of session.threshold.questions) {
+    assert.ok(sectionIds.has(question.articleAnchor), `reading anchor ${question.articleAnchor} exists`);
+    assert.ok(question.objection.length > 0 && question.uncertainty.length > 0);
+  }
+  assert.equal(session.plate.timecodeSeconds, 3265.943);
+});
+
+
+test("early reader anchor bootstrap runs after load and fonts, but never overrides reader input", async () => {
+  function setup({ hash = "#camera", state = "loading", missing = false, closed = false } = {}) {
+    const listeners = new Map<string, () => void>();
+    const calls: unknown[] = [];
+    let ready!: () => void;
+    const fontPromise = new Promise<void>(resolve => { ready = resolve; });
+    const location = { hash };
+    const context = { location,
+      addEventListener: (name: string, callback: () => void) => listeners.set(name, callback),
+      removeEventListener: (name: string) => listeners.delete(name),
+      document: { readyState: state, fonts: { ready: fontPromise }, getElementById: () => missing ? null : ({
+        closest: (selector: string) => selector === ".articleSection" ? {} : closed ? {} : null,
+        scrollIntoView: (options: unknown) => calls.push(options),
+      }) },
+    };
+    runInNewContext(readerInitialAnchorScript, context);
+    return { listeners, calls, location, async finish() { ready(); await Promise.resolve(); await Promise.resolve(); } };
+  }
+  const loaded = setup(); assert.equal(loaded.calls.length, 0);
+  loaded.listeners.get("load")!(); await loaded.finish();
+  assert.equal(loaded.calls.length, 1); assert.equal(loaded.listeners.size, 0);
+  assert.equal(JSON.stringify(loaded.calls[0]), JSON.stringify({ block: "start", behavior: "instant" }));
+  for (const event of ["wheel", "touchstart", "pointerdown", "keydown", "hashchange", "pagehide"]) {
+    const cancelled = setup(); const load = cancelled.listeners.get("load")!;
+    cancelled.listeners.get(event)!(); load(); await cancelled.finish();
+    assert.equal(cancelled.calls.length, 0, event); assert.equal(cancelled.listeners.size, 0);
+  }
+  for (const options of [{ hash: "" }, { hash: "#%invalid" }, { missing: true }, { closed: true }]) {
+    const absent = setup(options); absent.listeners.get("load")?.(); await absent.finish(); assert.equal(absent.calls.length, 0);
+  }
+  const changed = setup({ state: "complete" }); changed.location.hash = "#other";
+  await changed.finish(); assert.equal(changed.calls.length, 0);
+  const complete = setup({ state: "complete" }); await complete.finish(); assert.equal(complete.calls.length, 1);
+  assert.ok(!readerInitialAnchorScript.includes("</script"), "static inline script cannot terminate its own element");
+  assert.ok(!readerInitialAnchorScript.includes("history.")); assert.ok(!readerInitialAnchorScript.includes(".focus("));
+});
+
+// --- Scene Study: the double-exposure research instrument -------------------
+
+function studyContext(overrides: Partial<Parameters<typeof projectSceneStudy>[3]> = {}) {
+  return {
+    formatTimecode,
+    stillsEnabled: true,
+    stillsByKey: trumanArticleStills,
+    resolveIllustration: illustrationView,
+    articleHref: "/films/the-truman-show",
+    evidenceHrefBase: "/films/the-truman-show",
+    ...overrides,
+  };
+}
+
+test("scene study resolves every beat from canonical evidence at its ceiling", () => {
+  const projection = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "MAJOR", studyContext());
+  assert.equal(projection.state, "ready");
+  if (projection.state !== "ready") return;
+  const { study } = projection;
+  assert.equal(study.beats.length, trumanKitchenStudy.beats.length);
+  assert.equal(study.positions.length, 3);
+  assert.equal(study.sceneId, "truman-sc-mococoa");
+  const evidenceById = new Map((theTrumanShowCanonicalPackage.evidence ?? []).map(r => [r.id, r]));
+  for (const beat of study.beats) {
+    const evidence = evidenceById.get(beat.evidenceId);
+    assert.ok(evidence, `beat ${beat.id} must cite canonical evidence`);
+    assert.equal(beat.timestampSeconds, evidence!.timestampSeconds);
+    assert.equal(beat.timecode, formatTimecode(evidence!.timestampSeconds));
+    assert.equal(beat.timecodeApproximate, evidence!.basis?.windowApproximate === true,
+      `beat ${beat.id} must state the record's own binding precision, not assume a measured PTS`);
+    assert.equal(beat.observation, evidence!.observation);
+    for (const position of study.positions) {
+      assert.ok(beat.readings[position.id]?.text.trim(), `beat ${beat.id} needs a ${position.id} reading`);
+    }
+  }
+  // The two still-bearing beats resolve their frames only because rights allow.
+  assert.ok(study.beats.find(b => b.id === "kitchen-tools")?.still);
+  assert.ok(study.beats.find(b => b.id === "kitchen-held")?.still);
+  assert.ok(study.illustration, "the authorial anchor illustration resolves");
+});
+
+test("scene study gates below its ceiling and never sends protected beats", () => {
+  for (const level of ["NONE", "MINOR"] as const) {
+    const projection = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, level, studyContext());
+    assert.equal(projection.state, "gated", `level ${level} must gate`);
+    if (projection.state === "gated") assert.equal(projection.requiredLevel, "MAJOR");
+  }
+  const full = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "FULL", studyContext());
+  assert.equal(full.state, "ready");
+});
+
+test("scene study fails closed on broken references and spoiler downgrades", () => {
+  const badEvidence: SceneStudyConfig = { ...trumanKitchenStudy, beats: trumanKitchenStudy.beats.map((b, i) => i === 0 ? { ...b, evidenceId: "truman-ev-does-not-exist" } : b) };
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, badEvidence, "MAJOR", studyContext()).state, "missing");
+  const badScene: SceneStudyConfig = { ...trumanKitchenStudy, sceneId: "truman-sc-nope" };
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, badScene, "MAJOR", studyContext()).state, "missing");
+  // A beat that cites more-revealing evidence than the study ceiling must not leak.
+  const downgrade: SceneStudyConfig = { ...trumanKitchenStudy, beats: trumanKitchenStudy.beats.map((b, i) => i === 0 ? { ...b, evidenceId: "truman-ev-escape" } : b) };
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, downgrade, "MAJOR", studyContext()).state, "missing");
+  // A missing position reading fails closed rather than rendering a partial bench.
+  const missingReading: SceneStudyConfig = { ...trumanKitchenStudy, beats: trumanKitchenStudy.beats.map((b, i) => i === 0 ? { ...b, readings: { truman: b.readings.truman, viewer: b.readings.viewer } } : b) };
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, missingReading, "MAJOR", studyContext()).state, "missing");
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, undefined, "MAJOR", studyContext()).state, "missing");
+});
+
+test("scene study respects the stills rights switch and the discovery rule", () => {
+  const off = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "MAJOR", studyContext({ stillsEnabled: false }));
+  assert.equal(off.state, "ready");
+  if (off.state === "ready") {
+    assert.ok(off.study.beats.every(b => !b.still), "no film frame may be sent when stills are disabled");
+    assert.ok(off.study.illustration, "the authorial drawing remains as the anchor");
+  }
+  const ready = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "MAJOR", studyContext());
+  assert.equal(ready.state, "ready");
+  if (ready.state !== "ready") return;
+  const { study } = ready;
+  const divergence = study.divergenceBeatId;
+  assert.equal(isStudySynthesisUnlocked(study, new Set([`${divergence}:truman`])), false);
+  assert.equal(isStudySynthesisUnlocked(study, new Set([`${divergence}:truman`, `${divergence}:viewer`])), true);
+  assert.equal(isStudySynthesisUnlocked(study, new Set(["kitchen-held:truman", "kitchen-held:viewer"])), false, "other beats do not unlock the divergence discovery");
+});
+
+test("scene study configuration stays anchored to the signed article", () => {
+  const blockIds = new Set(theTrumanShowArticle.sections.flatMap(s => s.blocks.map(b => b.id)));
+  const sectionIds = new Set(theTrumanShowArticle.sections.map(s => s.id));
+  assert.ok(trumanKitchenStudy.articleAnchorBlockId && blockIds.has(trumanKitchenStudy.articleAnchorBlockId));
+  assert.ok(sectionIds.has(trumanKitchenStudy.synthesis.articleSectionId));
+  for (const beat of trumanKitchenStudy.beats) {
+    if (beat.articleBlockId) assert.ok(blockIds.has(beat.articleBlockId), `beat ${beat.id} links to a real article block`);
+  }
+});
+
+test("scene study projection fails closed on dead article anchors", () => {
+  const badEntry: SceneStudyConfig = { ...trumanKitchenStudy, articleAnchorBlockId: "truman-article-nope" };
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, badEntry, "MAJOR", studyContext()).state, "missing");
+  const badBeat: SceneStudyConfig = { ...trumanKitchenStudy, beats: trumanKitchenStudy.beats.map((b, i) => i === 0 ? { ...b, articleBlockId: "truman-article-nope" } : b) };
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, badBeat, "MAJOR", studyContext()).state, "missing");
+  const badSynthesis: SceneStudyConfig = { ...trumanKitchenStudy, synthesis: { ...trumanKitchenStudy.synthesis, articleSectionId: "truman-article-nope" } };
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, badSynthesis, "MAJOR", studyContext()).state, "missing");
+  // The signed kitchen configuration still resolves after the anchor guard.
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "MAJOR", studyContext()).state, "ready");
+});
+
+test("observatory journal CTA routes through Next Link so back/forward restoration survives", () => {
+  const source = readFileSync("src/components/home/observatory-hero.tsx", "utf8");
+  // A bare <a href="#films"> creates a history entry with null state and breaks
+  // App Router back-restoration; the CTA must stay a router Link with focus move.
+  assert.ok(/<Link[^>]*href="#films"/.test(source), "journal CTA must be a Next Link to #films");
+  assert.ok(!/<a[^>]*href="#films"/.test(source), "no bare anchor to #films may reintroduce the null-state history entry");
+  assert.ok(source.includes("focusJournal"), "focus must move to the journal on arrival");
+});
+
+test("scene study decisive gesture carries the strongest counter-argument and source limit", () => {
+  const projection = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "MAJOR", studyContext());
+  assert.equal(projection.state, "ready");
+  if (projection.state !== "ready") return;
+  const { study } = projection;
+  assert.equal(study.decisiveBeatId, "kitchen-tools");
+  const decisive = study.beats.find(b => b.id === study.decisiveBeatId);
+  assert.ok(decisive, "the decisive gesture is a projected beat");
+  assert.ok(decisive!.counter?.text.trim(), "the decisive gesture carries a counter-argument");
+  assert.ok(decisive!.counter!.status in EPISTEMIC_LABELS, "the counter-argument is status-marked, not a verdict");
+  assert.ok(decisive!.sourceLimit?.trim(), "the decisive gesture states what the source cannot establish");
+  assert.ok(decisive!.articleBlockId, "the counter-argument leads back to a concrete article paragraph");
+});
+
+test("scene study projection fails closed on an unknown decisive gesture", () => {
+  const badDecisive: SceneStudyConfig = { ...trumanKitchenStudy, decisiveBeatId: "kitchen-nope" };
+  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, badDecisive, "MAJOR", studyContext()).state, "missing");
+});
+
+test("NONE kitchen study contains no MAJOR text (case-insensitive leak guard)", () => {
+  const none = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "NONE", studyContext());
+  assert.equal(none.state, "gated", "NONE must gate the kitchen study");
+  // Structural proof: the gated payload carries only gate metadata, no study content.
+  assert.deepEqual(Object.keys(none).sort(), ["filmTitle", "requiredLevel", "state", "title"]);
+
+  const major = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "MAJOR", studyContext());
+  assert.equal(major.state, "ready");
+  if (major.state !== "ready" || none.state !== "gated") return;
+
+  // Collect every distinctive protected string from the MAJOR content (readings,
+  // counter-argument, source limit, synthesis) and assert none survives into NONE.
+  const strings = new Set<string>();
+  const walk = (value: unknown) => {
+    if (typeof value === "string") { if (value.trim().length >= 16) strings.add(value.trim()); return; }
+    if (Array.isArray(value)) { value.forEach(walk); return; }
+    if (value && typeof value === "object") Object.values(value).forEach(walk);
+  };
+  walk(major.study.beats);
+  walk(major.study.synthesis);
+  // The gate legitimately shows the study title and film title; a protected
+  // string that is part of those titles (e.g. the synthesis heading echoes the
+  // title) is not a leak. Anything else must be absent from the NONE payload.
+  const gateTitle = none.title.toLowerCase();
+  const gateFilm = none.filmTitle.toLowerCase();
+  const noneBlob = JSON.stringify(none).toLowerCase();
+  let checked = 0;
+  for (const s of strings) {
+    const needle = s.toLowerCase();
+    if (gateTitle.includes(needle) || gateFilm.includes(needle)) continue;
+    assert.ok(!noneBlob.includes(needle), `NONE leaks MAJOR text: «${s.slice(0, 70)}»`);
+    checked++;
+  }
+  assert.ok(checked >= 10, `the leak guard must inspect protected MAJOR strings (checked ${checked})`);
+});
+
+test("scene study declares the analyst frame distinct from the in-scene positions", () => {
+  // The three positions are knowledge states inside the film's world; the third
+  // is the control room that produces the broadcast, not the Weir-film viewer.
+  assert.deepEqual(trumanKitchenStudy.positions.map(p => p.id), ["truman", "viewer", "control"]);
+  assert.equal(trumanKitchenStudy.positions[2].label, "Аппаратная");
+  // The in-scene viewer position must not speak as the external "we".
+  assert.ok(!/^мы\b/i.test(trumanKitchenStudy.positions[1].role), "the show-viewer role is an in-scene stance, not the analyst's «мы»");
+  // The instrument's own voice is declared explicitly and passes through the projection.
+  assert.ok(trumanKitchenStudy.analystFrame && trumanKitchenStudy.analystFrame.trim().length > 40, "the analyst frame is declared");
+  const projection = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "MAJOR", studyContext());
+  assert.equal(projection.state, "ready");
+  if (projection.state === "ready") assert.equal(projection.study.analystFrame, trumanKitchenStudy.analystFrame);
+  // Every kitchen anchor lives in the BONDS chapter (MAJOR), at or below the study ceiling.
+  const bonds = theTrumanShowArticle.sections.find(s => s.id === "truman-article-bonds");
+  assert.ok(bonds && bonds.spoilerLevel === "MAJOR", "the kitchen anchors resolve in the MAJOR BONDS chapter");
+  const blockIds = new Set(bonds!.blocks.map(b => b.id));
+  for (const anchor of [trumanKitchenStudy.articleAnchorBlockId, trumanKitchenStudy.synthesis.articleSectionId]) {
+    assert.ok(anchor, "anchor declared");
+  }
+  assert.ok(blockIds.has("truman-article-duel-kitchen") && blockIds.has("truman-article-camera-film"), "kitchen entry and counter-return blocks are in BONDS");
+});
+
+test("scene study marks a manifest-offset timecode approximate and leaves a measured one exact", () => {
+  const projection = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, "MAJOR", studyContext());
+  assert.equal(projection.state, "ready");
+  if (projection.state !== "ready") return;
+  const evidenceById = new Map((theTrumanShowCanonicalPackage.evidence ?? []).map(r => [r.id, r]));
+  const approximate = projection.study.beats.filter(beat => beat.timecodeApproximate);
+  const exact = projection.study.beats.filter(beat => !beat.timecodeApproximate);
+  // Both sides must be exercised, otherwise the flag could be a constant.
+  assert.ok(approximate.length > 0, "the kitchen study cites clip-manifest offsets");
+  assert.ok(exact.length > 0, "the kitchen study also cites an exact subtitle window");
+  for (const beat of approximate) {
+    assert.equal(evidenceById.get(beat.evidenceId)?.basis?.windowApproximate, true);
+  }
+  for (const beat of exact) {
+    assert.notEqual(evidenceById.get(beat.evidenceId)?.basis?.windowApproximate, true);
+  }
+  // The readout states the limit beside the timecode, not only in the closed
+  // basis disclosure: a reader who never opens it still sees the caveat.
+  const view = readFileSync("src/components/film-study/scene-study.tsx", "utf8");
+  assert.match(view, /studyTimecode" data-approximate=\{beat\.timecodeApproximate/,
+    "the timecode carries the approximation state");
+  assert.match(view, /привязка приблизительная/,
+    "the approximation is spelled out next to the timecode");
+  assert.match(view, /beat\.timecodeApproximate \? \(/,
+    "the caveat is conditional on the record, not always printed");
+});
+
+test("scene study addresses an unrecorded or pending check beside the claim, not as a grade", () => {
+  const base = theTrumanShowCanonicalPackage;
+  const citedIds = new Set(trumanKitchenStudy.beats.map(beat => beat.evidenceId));
+  const withEvidence = (transform: (record: EvidenceRecord) => EvidenceRecord) => ({
+    ...base,
+    evidence: (base.evidence ?? []).map(record => citedIds.has(record.id) ? transform(record) : record),
+  });
+
+  // No basis at all: the journal never recorded the check.
+  const unrecorded = projectSceneStudy(
+    withEvidence(record => ({ ...record, basis: undefined })),
+    trumanKitchenStudy, "MAJOR", studyContext(),
+  );
+  assert.equal(unrecorded.state, "ready", "an unrecorded check is an address, not a missing study");
+  if (unrecorded.state === "ready") {
+    assert.ok(unrecorded.study.beats.every(beat => beat.verificationState === "unrecorded"));
+  }
+
+  // A pending outcome: the compound record owns the basis, this second was never looked at.
+  const pending = projectSceneStudy(
+    withEvidence(record => record.basis ? { ...record, basis: { ...record.basis, outcome: "pending" as const } } : record),
+    trumanKitchenStudy, "MAJOR", studyContext(),
+  );
+  assert.equal(pending.state, "ready");
+  if (pending.state === "ready") {
+    assert.ok(pending.study.beats.every(beat => beat.verificationState === "pending"));
+  }
+
+  // The published kitchen records are all reviewed, so no beat may cry wolf.
+  const recorded = projectSceneStudy(base, trumanKitchenStudy, "MAJOR", studyContext());
+  assert.equal(recorded.state, "ready");
+  if (recorded.state === "ready") {
+    assert.ok(recorded.study.beats.every(beat => beat.verificationState === "recorded"),
+      "a reviewed support must not be labelled unrecorded");
+  }
+
+  // The address stands in the readout, before the reading, outside the closed
+  // basis disclosure — and it is conditional, never a permanent banner.
+  const view = readFileSync("src/components/film-study/scene-study.tsx", "utf8");
+  const addressAt = view.indexOf('className="studyVerification"');
+  const readingAt = view.indexOf('className="studyReading"');
+  const basisAt = view.indexOf('className="studyBasis"');
+  assert.ok(addressAt > 0 && addressAt < readingAt && addressAt < basisAt,
+    "the verification address precedes the reading and sits outside the basis disclosure");
+  assert.match(view, /beat\.verificationState !== "recorded" \? \(/,
+    "the address is conditional on the record's own state");
+  assert.match(view, /Проверка не записана в журнале/);
+  assert.match(view, /На этом таймкоде проверка не записана/);
+});
+
+test("scene study announces the whole statement, not only the prose, when the beat changes", () => {
+  const view = readFileSync("src/components/film-study/scene-study.tsx", "utf8");
+  const liveAt = view.indexOf('className="studyReadoutLive" aria-live="polite" aria-atomic="true"');
+  const headAt = view.indexOf('className="studyReadoutHead"');
+  const timecodeAt = view.indexOf('className="studyTimecode"');
+  const addressAt = view.indexOf('className="studyVerification"');
+  const readingAt = view.indexOf('className="studyReading"');
+  const deltaAt = view.indexOf('className="studyDelta"');
+  assert.ok(liveAt > 0, "the readout declares one atomic live region");
+  assert.ok(liveAt < headAt && liveAt < timecodeAt && liveAt < addressAt && liveAt < readingAt,
+    "timecode, approximation, verification address and prose all sit inside the live region");
+  assert.ok(deltaAt > readingAt, "the delta and counter stay outside the announced statement");
+  // The prose must not keep its own live region inside the wrapper: nesting
+  // double-announces. The coverage panel keeps its separate region.
+  assert.doesNotMatch(view, /className="studyReading" aria-live/,
+    "the prose no longer declares a nested live region");
+  const readoutSlice = view.slice(liveAt, deltaAt);
+  assert.equal((readoutSlice.match(/aria-live=/g) ?? []).length, 1,
+    "exactly one live region spans the statement");
+  assert.match(view, /className="studyCoverage" aria-live="polite"/,
+    "the coverage panel keeps its own separate announcement");
 });

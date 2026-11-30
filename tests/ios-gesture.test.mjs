@@ -33,8 +33,9 @@ function trace() {
 
 function menuTrace(route = "/", id = "menu-1", start = 100) {
   const control = { hitContained: true, rect: { left: 305, top: 10, right: 385, bottom: 60, width: 80, height: 50 } };
-  const closed = { ...control, expanded: "false", navVisible: false, navInert: true, labels: ["Фильмы", "Обзор", "Методология"] };
-  const opened = { ...control, expanded: "true", navVisible: true, navInert: false, labels: closed.labels };
+  const links = [{ label: "Фильмы", href: "/#films" }, { label: "О журнале", href: "/methodology" }];
+  const closed = { ...control, expanded: "false", navVisible: false, navInert: true, links };
+  const opened = { ...control, expanded: "true", navVisible: true, navInert: false, links };
   const base = { pageId: id, url: new URL(route, origin).href, width: 390, height: 714, lang: "ru", scrollY: 0, targetMenu: false };
   const row = (seq, kind, extra = {}) => ({ ...base, seq, timestamp: start + seq, kind, ...extra });
   return [row(1, "menu-ready", { menu: closed }),
@@ -231,7 +232,10 @@ test("four native menus require distinct ordered documents and uninterrupted tru
     ["repeated touch inside gesture", list => { list.splice(3, 0, { ...list[1], seq: 3.5, timestamp: 103.5 }); }],
     ["navigation never visibly opens", list => { list[4].menu = { ...list[4].menu, navVisible: false }; }],
     ["navigation remains inert", list => { list[4].menu = { ...list[4].menu, navInert: true }; }],
-    ["missing navigation link", list => { list[4].menu = { ...list[4].menu, labels: ["Фильмы"] }; }],
+    ["missing navigation link", list => { list[4].menu = { ...list[4].menu, links: list[4].menu.links.slice(0, 1) }; }],
+    ["correct label leads to the wrong page", list => {
+      list[4].menu = { ...list[4].menu, links: [list[4].menu.links[0], { label: "О журнале", href: "/films" }] };
+    }],
     ["closing touch cancelled", list => { list[6].kind = "touchcancel"; }],
     ["untrusted closing click", list => { list[7].trusted = false; }],
     ["navigation never closes", list => { list[8].menu = list[4].menu; }],
@@ -688,4 +692,25 @@ test("loopback observer is valid JavaScript, is passive and requires a fresh tok
     assert.equal(proxy.events.length, 0);
     assert.equal(proxy.errors.length, 1);
   } finally { await proxy.close(); await new Promise(resolve => upstream.close(resolve)); }
+});
+
+test("native baseline failures retain the URL and nested transport cause without retry", async () => {
+  const { nativeBaselineHtml } = await import("../scripts/lib/ios-xctest-gesture.mjs");
+  const url = "http://127.0.0.1:3213/films";
+  const cause = Object.assign(new Error("connection refused"), { code: "ECONNREFUSED" });
+  const transport = new TypeError("fetch failed", { cause });
+  let calls = 0;
+  await assert.rejects(nativeBaselineHtml(url, { request: async () => { calls++; throw transport; } }), error => {
+    assert.ok(error.message.includes(url)); assert.equal(error.cause, transport); assert.equal(error.cause.cause.code, "ECONNREFUSED"); return true;
+  });
+  assert.equal(calls, 1);
+  for (const response of [new Response("missing", { status: 404 }), new Response("{}", { headers: { "content-type": "application/json" } })]) {
+    await assert.rejects(nativeBaselineHtml(url, { request: async () => response }), error => {
+      assert.ok(error.message.includes(url)); assert.ok(error.cause); return true;
+    });
+  }
+  assert.equal(await nativeBaselineHtml(url, { request: async (_url, options) => {
+    assert.equal(_url, url); assert.ok(options.signal instanceof AbortSignal);
+    return new Response("<main>real baseline</main>", { headers: { "content-type": "text/html; charset=utf-8" } });
+  } }), "<main>real baseline</main>");
 });
