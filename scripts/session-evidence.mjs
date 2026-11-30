@@ -410,6 +410,76 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check("questions: no script errors", errors.length === 0, errors.join(" | "));
 }
 
+// 2--0. Ink on paper, measured rather than eyeballed: every text node on three
+// surfaces, composited over its real background.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  const surfaces = {};
+  for (const [name, path] of [["s01", "/session?spoilers=major"], ["gate", "/session/truman-session-02?spoilers=minor"], ["s02", "/session/truman-session-02?spoilers=major"]]) {
+    await page.goto(`${BASE}/films/the-truman-show${path}`, { waitUntil: "networkidle" });
+    surfaces[name] = await page.evaluate(() => {
+      const parse = (colour) => {
+        const match = colour.match(/rgba?\(([^)]+)\)/);
+        if (!match) return null;
+        const parts = match[1].split(",").map(Number);
+        return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+      };
+      const luminance = ({ r, g, b }) => {
+        const channel = (value) => {
+          const scaled = value / 255;
+          return scaled <= 0.03928 ? scaled / 12.92 : ((scaled + 0.055) / 1.055) ** 2.4;
+        };
+        return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+      };
+      const composite = (front, back) => ({
+        r: front.r * front.a + back.r * (1 - front.a),
+        g: front.g * front.a + back.g * (1 - front.a),
+        b: front.b * front.a + back.b * (1 - front.a),
+        a: 1,
+      });
+      const rows = [];
+      for (const element of document.querySelectorAll("#protocol *, #session-top *, #plate *, #vantage *, #threshold *, #session-gate *")) {
+        const hasOwnText = [...element.childNodes].some((node) => node.nodeType === 3 && node.textContent.trim());
+        if (!hasOwnText) continue;
+        const style = getComputedStyle(element);
+        if (style.visibility === "hidden" || style.display === "none" || Number(style.opacity) === 0) continue;
+        const box = element.getBoundingClientRect();
+        if (box.width < 2 || box.height < 2) continue;
+        let walker = element;
+        let back = { r: 3, g: 3, b: 3, a: 1 };
+        while (walker) {
+          const colour = parse(getComputedStyle(walker).backgroundColor);
+          if (colour && colour.a > 0) {
+            back = composite(colour, back);
+            if (colour.a === 1) break;
+          }
+          walker = walker.parentElement;
+        }
+        const raw = parse(style.color);
+        if (!raw) continue;
+        const front = composite(raw, back);
+        const light = Math.max(luminance(front), luminance(back));
+        const dark = Math.min(luminance(front), luminance(back));
+        const ratio = (light + 0.05) / (dark + 0.05);
+        const size = Number.parseFloat(style.fontSize);
+        const weight = Number(style.fontWeight);
+        const large = size >= 24 || (size >= 18.66 && weight >= 700);
+        rows.push({ ratio, need: large ? 3 : 4.5, text: element.textContent.trim().replace(/\s+/g, " ").slice(0, 30) });
+      }
+      rows.sort((left, right) => left.ratio - right.ratio);
+      return { checked: rows.length, failures: rows.filter((row) => row.ratio < row.need), worst: rows[0] ?? null };
+    });
+  }
+  result.contrast = Object.fromEntries(Object.entries(surfaces).map(([key, value]) => [key, { checked: value.checked, failures: value.failures.length, worst: value.worst ? Math.round(value.worst.ratio * 100) / 100 : 0 }]));
+  await context.close();
+
+  const names = Object.keys(surfaces);
+  check("contrast: every text node was measured", names.every((name) => surfaces[name].checked > 10), names.map((name) => `${name}:${surfaces[name].checked}`).join(" "));
+  check("contrast: no text falls under its threshold", names.every((name) => surfaces[name].failures.length === 0), JSON.stringify(surfaces).slice(0, 200));
+  check("contrast: the palest ink is still above 4.5:1", names.every((name) => (surfaces[name].worst?.ratio ?? 0) >= 4.5), names.map((name) => `${name}:${Math.round((surfaces[name].worst?.ratio ?? 0) * 100) / 100}`).join(" "));
+}
+
 // 2--1. Two failure modes that are easy to skip: a control whose spoken name
 // does not start with its visible label, and a browser that refuses to store.
 {
