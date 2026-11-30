@@ -2,7 +2,10 @@
    Posters are the static face; loops fade in only while motion is allowed.
    The reel sits on its own dark plane BELOW the start cover, so the cover art
    stays a clean standalone screen and the cards never overlap it. */
-.coverReelSection { --obs-edge:clamp(1rem,5.6vw,6.6rem); background:#0a0a0a; border-top:1px solid rgba(232,203,161,.14); padding-block:clamp(2rem,5vh,3.6rem) clamp(2.4rem,6vh,4.2rem); }
+.coverReelSection { --obs-edge:clamp(1rem,5.6vw,6.6rem); position:relative; background:#0a0a0a; padding-block:clamp(2rem,5vh,3.6rem) clamp(2.4rem,6vh,4.2rem); }
+/* A soft gold hairline seams the cover plane into the reel plane, fading at the
+   edges instead of a hard rule — a quieter, more cinematic transition. */
+.coverReelSection::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,transparent,rgba(232,203,161,.32) 18%,rgba(232,203,161,.32) 82%,transparent); pointer-events:none; }
 .coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; gap:.85rem; }
 .coverReelHead { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
 .coverReelKicker { margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
@@ -15,8 +18,9 @@
 .coverReelTrack { list-style:none; margin:0; padding:0 0 .5rem; display:grid; grid-auto-flow:column; grid-auto-columns:min(680px,86%); gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:rgba(232,203,161,.4) transparent; }
 .coverReelTrack:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:4px; border-radius:16px; }
 .coverReelCard { scroll-snap-align:start; }
-.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:1px solid rgba(232,203,161,.26); background:#0a141c; color:#f4f0e9; text-decoration:none; transition:border-color .3s ease; }
-.coverReelLink:is(:hover,:focus-visible) { border-color:rgba(232,203,161,.7); }
+.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:1px solid rgba(232,203,161,.26); background:#0a141c; color:#f4f0e9; text-decoration:none; transition:border-color .3s ease,transform .3s ease,box-shadow .3s ease; }
+.coverReelLink:is(:hover,:focus-visible) { border-color:rgba(232,203,161,.7); transform:translateY(-3px); box-shadow:0 18px 40px rgba(0,0,0,.5); }
+.coverReelIndex { position:absolute; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:#e8cba1; padding:.3em .55em; border:1px solid rgba(232,203,161,.3); border-radius:5px; background:rgba(5,12,19,.55); pointer-events:none; }
 .coverReelLink:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:3px; }
 .coverReelPoster { position:absolute; inset:0; transition:transform .6s ease; }
 .coverReelPoster img { display:block; width:100%; height:100%; object-fit:cover; }
@@ -32,4 +36,4 @@
 .coverReelCta svg { width:16px; height:16px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 .coverReelStatus { flex:none; padding:.42em .8em; border:1px solid rgba(232,203,161,.55); border-radius:999px; font:500 .6rem var(--font-meta); letter-spacing:.18em; text-transform:uppercase; color:#e8cba1; background:rgba(6,16,24,.5); }
 @media (max-width:760px) { .coverReelTrack { grid-auto-columns:88%; } .coverReelCaption { flex-wrap:wrap; } }
-@media (prefers-reduced-motion:reduce) { .coverReelPoster,.coverReelVideo,.coverReelLink,.coverReelNav button { transition:none; } .coverReelLink:hover .coverReelPoster { transform:none; } }
+@media (prefers-reduced-motion:reduce) { .coverReelPoster,.coverReelVideo,.coverReelLink,.coverReelNav button { transition:none; } .coverReelLink:hover .coverReelPoster { transform:none; } .coverReelLink:is(:hover,:focus-visible) { transform:none; box-shadow:none; } }

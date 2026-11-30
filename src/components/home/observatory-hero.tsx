@@ -69,6 +69,12 @@ export function ObservatoryHero({artwork,mainCover,films}:{artwork:ObservatoryAr
           width={artwork.video.width} height={artwork.video.height} playing={scene==="depth"&&motion&&inView}/>:null}
         <div className="observatoryShade"/>
       </div>
+      {/* Cinematic finishing shared by both designs: a gentle vignette deepens
+          the frame and a fine film-grain texture gives the image analog body.
+          Both are static textures (the owner's film supplies the motion), so
+          they never substitute for the footage and cost no extra bytes. */}
+      <div className="heroVignette"/>
+      <div className="heroGrain"/>
     </div>
     <div className="observatoryMain">
       <div className="observatoryEditorial">

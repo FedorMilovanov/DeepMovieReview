@@ -9,7 +9,7 @@ import type { CoverReelEntry } from "@/data/cover-reel";
  * crossfade loop fades in over it only while the card is on screen and motion is
  * allowed. preload="none" + a lazily attached src keep lite/reduced-motion
  * readers and save-data connections on the still poster — no video bytes. */
-function ReelCard({ film, motion }: { film: CoverReelEntry; motion: boolean }) {
+function ReelCard({ film, motion, index }: { film: CoverReelEntry; motion: boolean; index: number }) {
   const cardRef = useRef<HTMLLIElement>(null);
   const [inView, setInView] = useState(false);
   useEffect(() => {
@@ -28,6 +28,7 @@ function ReelCard({ film, motion }: { film: CoverReelEntry; motion: boolean }) {
     <SeamlessLoop className="coverReelVideo" src={film.video} poster={film.poster}
       width={film.width} height={film.height} playing={motion && inView} />
     <span className="coverReelScrim" aria-hidden="true" />
+    <span className="coverReelIndex" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
     <span className="coverReelCaption">
       <span className="coverReelTitle"><strong>{film.title}</strong><small>{film.year}</small></span>
       {film.href
@@ -82,7 +83,7 @@ export function CoverReel({ films, motion }: { films: CoverReelEntry[]; motion: 
     </div>
     <ul ref={trackRef} className="coverReelTrack" tabIndex={0} onScroll={updateEdges}
       aria-label="Обложки фильмов — листайте стрелками или свайпом">
-      {films.map(film => <ReelCard key={film.slug} film={film} motion={motion} />)}
+      {films.map((film, index) => <ReelCard key={film.slug} film={film} motion={motion} index={index} />)}
     </ul>
   </section>;
 }
