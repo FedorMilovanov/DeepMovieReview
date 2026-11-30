@@ -26,13 +26,18 @@ function ReelCard({ film, motion, index }: { film: CoverReelEntry; motion: boole
         accessible name, so the alt stays empty (WCAG 2.5.3 label-content). */}
     <picture className="coverReelPoster"><img src={film.poster} alt="" width={film.width} height={film.height} loading="lazy" decoding="async" /></picture>
     <SeamlessLoop className="coverReelVideo" src={film.video} poster={film.poster}
-      width={film.width} height={film.height} playing={motion && inView && Boolean(film.href)} />
+      width={film.width} height={film.height} playing={motion && inView} />
     <span className="coverReelScrim" aria-hidden="true" />
     <span className="coverReelIndex" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-    {/* An unpublished film is visually set apart: its cover is softened and a
-        frosted «в разработке» badge sits centre-frame, so the reader instantly
-        sees it is not yet open. No video bytes are spent on a locked cover. */}
-    {!film.href ? <span className="coverReelDraft" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" /><path d="M12 8v4l2.5 2.5" /></svg>{film.statusLabel}</span> : null}
+    {/* An unpublished film keeps its motion cover fully alive and unblurred.
+        The work-in-progress state reads from the periphery, never written over
+        the frame: a live tally chip stacked under the index badge (the always-
+        visible left edge of the scrolling reel) and a build-progress hairline
+        along the bottom. */}
+    {!film.href ? <>
+      <span className="coverReelDraft" data-motion={motion ? "on" : "off"} aria-hidden="true"><span className="coverReelDraftDot" />{film.statusLabel}</span>
+      <span className="coverReelDraftBar" aria-hidden="true"><span className="coverReelDraftFill" /></span>
+    </> : null}
     <span className="coverReelCaption">
       <span className="coverReelTitle"><strong>{film.title}</strong><small>{film.year}</small></span>
       {film.href
