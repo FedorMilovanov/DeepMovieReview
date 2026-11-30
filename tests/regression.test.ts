@@ -7668,6 +7668,67 @@ test("the kitchen session is not a copy of the first one", () => {
   }
 });
 
+test("two sessions on one film stand at different moments and ask different questions", () => {
+  const filmPackage = requireFilmPackageBySlug("the-truman-show");
+  const stills = getFilmSessionStills("the-truman-show");
+  const definitions = getFilmSessions("the-truman-show");
+  assert.equal(definitions.length, 2, "the film carries two instruments, not a catalogue");
+  const projected = definitions.map((definition) => projectFilmSession(definition, filmPackage, {
+    spoilerLevel: "FULL",
+    stillsServable: true,
+    stills,
+  }));
+
+  // A session is anchored to a moment: the same still at the same timecode
+  // twice would be the same instrument sold twice.
+  assert.notEqual(projected[0].plate.still?.src, projected[1].plate.still?.src,
+    "the two sessions do not stand on the same still");
+  assert.notEqual(projected[0].plate.timecodeSeconds, projected[1].plate.timecodeSeconds,
+    "the two sessions do not stand on the same moment");
+
+  const questionTitles = projected.map((session) => session.threshold.questions.map((question) => question.title));
+  const shared = questionTitles[0].filter((title) => questionTitles[1].includes(title));
+  assert.deepEqual(shared, [], "the second instrument asks its own questions");
+
+  const sectionLevels = new Map((filmPackage.article?.sections ?? []).map((section) => [section.id, section.spoilerLevel]));
+  const order = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"] as const;
+  for (const definition of definitions) {
+    const own = order.indexOf(definition.minSpoilerLevel);
+    const readable = definition.threshold.questions.filter((question) => {
+      const level = sectionLevels.get(question.articleAnchor);
+      assert.ok(level, `question ${question.id} points at a real chapter`);
+      return order.indexOf(level) <= own;
+    });
+    // A question may point at a chapter the session's own level cannot reveal —
+    // the reader chose the answer, and the link says which level it opens. What
+    // must not happen is a session where *every* answer needs a raise: then the
+    // instrument cannot be finished at the level it announced.
+    assert.ok(readable.length > 0,
+      `session ${definition.id} keeps at least one answer readable at its own level`);
+  }
+});
+
+test("every witness stands in one of the offered zones, and no two stand together", () => {
+  for (const definition of getFilmSessions("the-truman-show")) {
+    const zoneIds = definition.vantage.zones.map((zone) => zone.id);
+    assert.equal(zoneIds.length, 3, `${definition.id} offers three places to stand`);
+    assert.equal(new Set(zoneIds).size, 3, `${definition.id} does not offer the same place twice`);
+    const supported = definition.vantage.witnesses.map((witness) => witness.zone);
+    for (const zone of supported) {
+      assert.ok(zoneIds.includes(zone), `witness support ${zone} is one of the offered zones`);
+    }
+    // The copy says three witnesses of one event are three different films. If
+    // two of them claimed the same place, that sentence would be false.
+    assert.equal(new Set(supported).size, supported.length,
+      `${definition.id} keeps its witnesses in different places`);
+    for (const witness of definition.vantage.witnesses) {
+      assert.ok(witness.argument.trim().length > 60, `${witness.id} carries an argument, not a label`);
+      assert.ok(witness.objection.trim().length > 60, `${witness.id} carries the strongest objection`);
+      assert.ok(witness.evidenceIds.length > 0, `${witness.id} cites its support`);
+    }
+  }
+});
+
 test("below its own level a session refuses to project instead of thinning out", () => {
   const filmPackage = requireFilmPackageBySlug("the-truman-show");
   const stills = getFilmSessionStills("the-truman-show");

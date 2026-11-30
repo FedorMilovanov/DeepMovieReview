@@ -455,6 +455,29 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check("vantage: no script errors", errors.length === 0, errors.join(" | "));
 }
 
+// 1a-1. Each answer leads to the chapter that discusses it — and when that
+// chapter lives above the reader's level, the link says so before it is clicked.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  const answers = {};
+  for (let index = 0; index < 3; index += 1) {
+    await page.goto(`${BASE}/films/the-truman-show/session?spoilers=minor`, { waitUntil: "networkidle" });
+    await page.locator('#threshold [role="radio"]').nth(index).click();
+    await page.waitForTimeout(300);
+    answers[index] = await page.evaluate(() => {
+      const link = document.querySelector("#threshold article a");
+      return link ? { href: link.getAttribute("href"), label: link.innerText.replace(/\s+/g, " ").trim() } : null;
+    });
+  }
+  result.answers = answers;
+  await context.close();
+
+  check("answers: every answer points at a named chapter", [0, 1, 2].every((index) => /#truman-article-/.test(answers[index]?.href ?? "") && /Глава 0\d/.test(answers[index]?.label ?? "")), JSON.stringify(answers).slice(0, 160));
+  check("answers: the first answer stays at the reader's level", answers[0]?.href.includes("spoilers=minor"), answers[0]?.href ?? "");
+  check("answers: an answer above the reader's level names it in the label", answers[1]?.href.includes("spoilers=major") && /открыть «середина фильма»/.test(answers[1]?.label ?? "") && answers[2]?.href.includes("spoilers=ending") && /открыть «финал»/.test(answers[2]?.label ?? ""), `${answers[1]?.label} | ${answers[2]?.label}`);
+}
+
 // 1b. The three questions are one answer out of three, so the arrow keys must
 // move the choice instead of three independent toggles.
 {
