@@ -208,6 +208,30 @@ export const evidenceBasisMaterialLabels: Record<EvidenceReviewBasis["material"]
 };
 
 /**
+ * The facts that weaken a basis, one phrase each, for every surface.
+ *
+ * Each of these was written out by hand wherever it was needed, and the
+ * wordings had drifted apart: a refused ancestor was «исходная формулировка
+ * отклонена проверкой и переписана» on the dossier card, «исходная запись
+ * отклонена и переписана» under an article timeline item, «переписана после
+ * отказа» on the evidence map, and nothing at all on the paragraph citation —
+ * six article regions cite the one record it applies to. Three of those say
+ * different things: the ledger refused a *formulation* and the record was
+ * rewritten, which is not the same as the record being refused.
+ *
+ * Kept here because `presentation-labels` exists so that two surfaces cannot
+ * describe the same basis differently, and this is the field where they did.
+ */
+export const evidenceBasisCaveatLabels = {
+  /** The ledger said no to the original wording, and this replaces it. */
+  refusedAncestor: "исходная формулировка отклонена проверкой и переписана",
+  /** One check, on the compound record; this one did not get its own. */
+  inheritedFrom: "общая основа родительской записи, не отдельная проверка",
+  /** The cited second sits between observations rather than on one. */
+  anchorBetween: "указанный момент между отметками, а не отдельный проверенный кадр",
+} as const;
+
+/**
  * What a basis cannot settle, in one phrase, per material.
  *
  * This was a ternary on the basis line: subtitle tracks got «эта основа не
@@ -264,6 +288,12 @@ export function supportLineQualifiers(basis: EvidenceReviewBasis | undefined): s
     qualifiers.push(evidenceBasisMaterialLabels[basis.material]);
   }
   if (basis.outcome !== "seen") qualifiers.push(evidenceBasisOutcomeLabels[basis.outcome]);
+  // The three recorded weaknesses. They were on the dossier card and on the
+  // timeline item and absent from the one line most readers of the article
+  // ever see, which made the citation strongest exactly where it was thinnest.
+  if (basis.refusedAncestor) qualifiers.push(evidenceBasisCaveatLabels.refusedAncestor);
+  if (basis.inheritedFrom) qualifiers.push(evidenceBasisCaveatLabels.inheritedFrom);
+  if (basis.anchorRelation === "between") qualifiers.push(evidenceBasisCaveatLabels.anchorBetween);
   return qualifiers;
 }
 

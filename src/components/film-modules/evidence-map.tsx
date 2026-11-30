@@ -10,6 +10,7 @@ import { tallyReviewBasis } from "@/lib/evidence-review";
 import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
 import { pluralRu } from "@/lib/plural-ru";
 import {
+  evidenceBasisCaveatLabels,
   evidenceBasisMaterialLabels,
   evidenceBasisOutcomeLabels,
   researchSourceRoleLabels,
@@ -367,7 +368,7 @@ function EvidenceRegister({
                           <EvidenceBasisLine basis={record.basis} />
                         </details>
                       ) : <span>Основа: не записана</span>}
-                      <span>Итог: {record.basis ? evidenceBasisOutcomeLabels[record.basis.outcome] : "нет записи в журнале"}{record.basis?.refusedAncestor ? " · переписана после отказа" : ""}</span>
+                      <span>Итог: {record.basis ? evidenceBasisOutcomeLabels[record.basis.outcome] : "нет записи в журнале"}{record.basis?.refusedAncestor ? ` · ${evidenceBasisCaveatLabels.refusedAncestor}` : ""}</span>
                     </div>
                   </th>
                   <td className="evidenceRegisterTime evidenceRegisterExtra">
@@ -384,7 +385,7 @@ function EvidenceRegister({
                   </td>
                   <td className="evidenceRegisterExtra">
                     {record.basis ? evidenceBasisOutcomeLabels[record.basis.outcome] : "нет записи в журнале"}
-                    {record.basis?.refusedAncestor ? " · переписана после отказа" : ""}
+                    {record.basis?.refusedAncestor ? ` · ${evidenceBasisCaveatLabels.refusedAncestor}` : ""}
                   </td>
                 </tr>
               );

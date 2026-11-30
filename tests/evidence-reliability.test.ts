@@ -45,7 +45,7 @@ import {
   statedConfidenceReach,
 } from "../src/lib/stated-confidence-reach";
 import { auditFilmEvidence } from "../src/lib/evidence-audit";
-import { evidenceBasisLimitLabels, evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels, supportLineQualifiers } from "../src/lib/presentation-labels";
+import { evidenceBasisCaveatLabels, evidenceBasisLimitLabels, evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels, supportLineQualifiers } from "../src/lib/presentation-labels";
 import { filmPackages, requireFilmPackageBySlug } from "../src/data/film-registry";
 import type { EvidenceRecord, EvidenceReviewBasis, FilmModule } from "../src/lib/film-package";
 
@@ -1414,12 +1414,47 @@ test("a one-line citation never shows a record about the film as though it were 
   // silent group unnoticed.
   for (const pkg of filmPackages) {
     for (const record of pkg.evidence ?? []) {
-      const isVerifiedMaster = record.basis?.material === "frames" && record.basis.outcome === "seen";
+      const basis = record.basis;
+      const weakened = Boolean(basis?.refusedAncestor) || Boolean(basis?.inheritedFrom) || basis?.anchorRelation === "between";
+      const unqualified = basis?.material === "frames" && basis.outcome === "seen" && !weakened;
       assert.equal(
-        supportLineQualifiers(record.basis).length === 0,
-        isVerifiedMaster,
-        `${pkg.film.slug}/${record.id}: silence on the citation line must mean a verified master frame`,
+        supportLineQualifiers(basis).length === 0,
+        unqualified,
+        `${pkg.film.slug}/${record.id}: silence on the citation line must mean a master frame with nothing recorded against it`,
       );
     }
+  }
+
+  // The three recorded weaknesses reach the line too. Each was printed on the
+  // dossier card and on the timeline item and omitted from the paragraph
+  // citation, which is the line most readers of the article ever see: the
+  // citation was most confident exactly where the record was thinnest. Six
+  // article regions cite the one record with a refused ancestor.
+  const master = { material: "frames", outcome: "seen", observations: 1 } as const;
+  const weaknesses = [
+    [{ ...master, refusedAncestor: "truman-rs-x" }, evidenceBasisCaveatLabels.refusedAncestor],
+    [{ ...master, inheritedFrom: "truman-rs-y" }, evidenceBasisCaveatLabels.inheritedFrom],
+    [{ ...master, anchorRelation: "between" as const }, evidenceBasisCaveatLabels.anchorBetween],
+  ] as const;
+  for (const [basis, label] of weaknesses) {
+    assert.deepEqual(
+      supportLineQualifiers(basis as EvidenceReviewBasis),
+      [label],
+      "a recorded weakness of the strongest basis still reaches the citation line",
+    );
+  }
+
+  // And every surface says it the same way. Three of them used to disagree —
+  // «исходная формулировка отклонена проверкой и переписана» on the dossier
+  // card, «исходная запись отклонена и переписана» under a timeline item,
+  // «переписана после отказа» on the evidence map — and the first two do not
+  // mean the same thing: the ledger refused a formulation, not the record.
+  const phrasings = componentSources
+    .filter(([, source]) => /refusedAncestor\s*\?\s*["`][^"`]*[а-яА-Я]/.test(source))
+    .map(([file]) => file);
+  assert.deepEqual(phrasings, [], `a refused ancestor is worded by hand in: ${phrasings.join(", ")}`);
+  for (const [file, source] of componentSources) {
+    if (!/refusedAncestor|inheritedFrom|anchorRelation/.test(source)) continue;
+    assert.match(source, /evidenceBasisCaveatLabels/, `${file} reads a recorded weakness and words it itself`);
   }
 });

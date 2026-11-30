@@ -20,7 +20,7 @@ import { illustrationView } from "@/data/film-illustrations";
 import type { ArticleMeasurementView, ArticleProjection } from "@/lib/film-article";
 import { articleReadingMinutes } from "@/lib/film-article";
 import { withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
-import { evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels, supportLineQualifiers } from "@/lib/presentation-labels";
+import { evidenceBasisCaveatLabels, evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels, supportLineQualifiers } from "@/lib/presentation-labels";
 
 type ArticleViewProps = {
   article: FilmArticle;
@@ -279,7 +279,7 @@ function ArticleBlockView({
                       {record.basis
                         ? `${evidenceBasisMaterialLabels[record.basis.material]} · ${evidenceBasisOutcomeLabels[record.basis.outcome]}`
                         : "основа проверки не записана"}
-                      {record.basis?.refusedAncestor ? " · исходная запись отклонена и переписана" : ""}
+                      {record.basis?.refusedAncestor ? ` · ${evidenceBasisCaveatLabels.refusedAncestor}` : ""}
                     </a>
                   </p>
                 );
