@@ -102,3 +102,10 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      # The only accessibility check that does not need a browser: read the
+      # prerendered HTML and insist on one main, one h1, named navs and links,
+      # unique ids and no positive tabindex. Cheap enough to run on every build,
+      # and it is why the gate has to come after the build step.
+      - name: Static accessibility
+        run: node scripts/static-a11y-check.mjs
