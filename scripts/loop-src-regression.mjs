@@ -6,10 +6,12 @@
 // swap mid-dissolve and a quality off/on cycle. A fetch-sha256 check after a
 // reload cannot catch the stale-src path; this test does.
 //
-// Bundles with a pinned esbuild via npx (no package.json/lock change). The two
-// URLs serve identical bytes on purpose: the variable under test is source
-// identity, not the artistic cut. The fixture is VP8 WebM, which every Chromium
-// decodes; the source-identity logic under test is codec-independent.
+// Bundles with esbuild (devDependency, pinned 0.25.10) through its JS API —
+// installed by `npm ci` with the platform binary, so CI needs no npx download
+// (the earlier `npx esbuild` invocation failed on the runner). The two URLs
+// serve identical bytes on purpose: the variable under test is source identity,
+// not the artistic cut. The fixture is VP8 WebM, which every Chromium decodes;
+// the source-identity logic under test is codec-independent.
 //
 // CI diagnostics: on GitHub Actions each failure is also emitted as an
 // ::error:: annotation (readable via the check-runs API when runner logs are
@@ -18,11 +20,11 @@
 // Run: node scripts/loop-src-regression.mjs
 // Local override: CHROMIUM_PATH=/path/to/chrome (same as study-evidence.mjs).
 import { chromium } from "playwright-core";
+import { build } from "esbuild";
 import { createServer } from "node:http";
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
-import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 
@@ -52,10 +54,16 @@ function render() { mount.render(createElement(SeamlessLoop, props)); }
 (window as unknown as { __set: (p: Record<string, unknown>) => void }).__set = (next) => { props = { ...props, ...next }; render(); };
 render();
 `);
-  execFileSync("npx", ["--yes", "esbuild@0.25.10", entry, "--bundle", "--format=iife", "--jsx=automatic", "--define:process.env.NODE_ENV=\"production\"", `--outfile=${join(tmp, "bundle.js")}`, "--log-level=warning"], {
-    cwd: root,
-    env: { ...process.env, NODE_PATH: join(root, "node_modules") },
-    stdio: "inherit",
+  await build({
+    entryPoints: [entry],
+    bundle: true,
+    format: "iife",
+    jsx: "automatic",
+    define: { "process.env.NODE_ENV": '"production"' },
+    outfile: join(tmp, "bundle.js"),
+    logLevel: "warning",
+    nodePaths: [join(root, "node_modules")],
+    absWorkingDir: root,
   });
   const bundle = readFileSync(join(tmp, "bundle.js"));
   const media = readFileSync(join(root, "tests/fixtures/loop-probe.webm"));
