@@ -85,6 +85,12 @@ jobs:
           if [[ "$ready" != "true" ]]; then echo "server not ready"; cat /tmp/study-evidence-next.log; exit 1; fi
           BASE_URL=http://127.0.0.1:3210 EVIDENCE_DIR=study-evidence node scripts/study-evidence.mjs
 
+      # ENG #154 negative control: the mounted SeamlessLoop must re-point both
+      # copies when the src prop changes (stale-src bug), fetch the new URL,
+      # and survive a mid-dissolve swap plus a quality off/on cycle.
+      - name: Loop source-replacement regression
+        run: node scripts/loop-src-regression.mjs
+
       - name: Generate the W01 patch against the wave base
         if: always()
         shell: bash
