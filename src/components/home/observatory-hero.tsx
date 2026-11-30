@@ -33,6 +33,31 @@ export function ObservatoryHero({artwork,mainCover,films}:{artwork:ObservatoryAr
     observer.observe(root.current);
     return ()=>observer.disconnect();
   },[]);
+  // Premium depth: on a fine pointer with full motion the Arch cover drifts a
+  // few pixels against the cursor (rAF-throttled, CSS variables only — no
+  // re-render). The Depth plate stays perfectly static; reduced-motion, lite,
+  // forced-colors and touch readers skip this entirely.
+  useEffect(()=>{
+    const node=root.current;
+    if(!node||!motion||typeof window==="undefined")return;
+    if(!window.matchMedia("(hover: hover) and (pointer: fine)").matches)return;
+    let frame=0;
+    const reset=()=>{node.style.setProperty("--par-x","0");node.style.setProperty("--par-y","0");};
+    const onMove=(event:PointerEvent)=>{
+      if(frame)return;
+      frame=requestAnimationFrame(()=>{
+        frame=0;
+        const rect=node.getBoundingClientRect();
+        const x=((event.clientX-rect.left)/rect.width-.5)*2;
+        const y=((event.clientY-rect.top)/rect.height-.5)*2;
+        node.style.setProperty("--par-x",x.toFixed(3));
+        node.style.setProperty("--par-y",y.toFixed(3));
+      });
+    };
+    node.addEventListener("pointermove",onMove);
+    node.addEventListener("pointerleave",reset);
+    return ()=>{node.removeEventListener("pointermove",onMove);node.removeEventListener("pointerleave",reset);if(frame)cancelAnimationFrame(frame);reset();};
+  },[motion]);
   // Navigation fix adapted from GM-02 bc5c4f7; retain the current artwork.
   const journalFocusFrame=useRef<number|null>(null);
   useEffect(()=>()=>{if(journalFocusFrame.current!==null)cancelAnimationFrame(journalFocusFrame.current);},[]);
