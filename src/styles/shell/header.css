@@ -78,11 +78,14 @@
 .siteNav {
   display: flex;
   margin-inline-start: auto;
-  gap: clamp(0.9rem, 2vw, 2rem);
-  font-size: 0.78rem;
+  gap: clamp(1.1rem, 2.2vw, 2.2rem);
+  font-family: var(--font-meta);
+  font-weight: 500;
+  font-size: 0.7rem;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
 }
+.siteNav a { transition: color 0.25s ease; }
 
 .readingOutlineSlot:empty { display: none; }
 .readingOutlineSlot:not(:empty) { margin-inline-start: 1.25rem; }
@@ -101,9 +104,10 @@
   border: 1px solid var(--stroke-default);
   background: transparent;
   color: var(--ink-1);
-  font-size: 0.72rem;
+  font-family: var(--font-meta);
+  font-size: 0.66rem;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   cursor: pointer;
 }
 
