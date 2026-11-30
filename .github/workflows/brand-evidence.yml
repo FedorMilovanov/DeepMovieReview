@@ -80,6 +80,13 @@ jobs:
       - name: Handover pack
         run: node --test tests/handover-pack.test.mjs
 
+      # The standard the owner keeps asking for, in its smallest form: one
+      # front door, no hero parked among the homepage parts, three megabytes
+      # for the whole first screen. A trial merge of nine branches left three
+      # heroes in one tree and every other gate stayed green.
+      - name: One first screen
+        run: node --test tests/one-standard.test.mjs
+
       # Document numbers are addresses. Five of them are already contested across
       # the branches that will merge into main; the ratchet refuses a sixth.
       - name: Document numbering
