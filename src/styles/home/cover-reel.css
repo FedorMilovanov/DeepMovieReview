@@ -6,6 +6,9 @@
 /* A soft gold hairline seams the cover plane into the reel plane, fading at the
    edges instead of a hard rule — a quieter, more cinematic transition. */
 .coverReelSection::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,transparent,rgba(232,203,161,.32) 18%,rgba(232,203,161,.32) 82%,transparent); pointer-events:none; }
+/* The reel is the #films fragment target; programmatic focus from the CTA is a
+   landmark move, not a framed control, so it carries no outline. */
+.coverReelSection:focus { outline:none; }
 .coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; gap:.85rem; }
 .coverReelHead { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
 .coverReelKicker { margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
@@ -34,6 +37,16 @@
 .coverReelTitle small { font:400 .62rem var(--font-meta); letter-spacing:.16em; color:#c9cdd2; }
 .coverReelCta { display:inline-flex; align-items:center; gap:.45rem; flex:none; font:500 .66rem var(--font-meta); letter-spacing:.14em; text-transform:uppercase; color:#e8cba1; }
 .coverReelCta svg { width:16px; height:16px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-.coverReelStatus { flex:none; padding:.42em .8em; border:1px solid rgba(232,203,161,.55); border-radius:999px; font:500 .6rem var(--font-meta); letter-spacing:.18em; text-transform:uppercase; color:#e8cba1; background:rgba(6,16,24,.5); }
+/* An unpublished cover is softened and badged so it instantly reads as
+   «coming soon»: blurred, desaturated art under a frosted centre badge. It is
+   not interactive, so it never lifts and spends no video bytes. */
+.coverReelLink[data-draft="true"] { cursor:default; }
+.coverReelLink[data-draft="true"] .coverReelPoster img,.coverReelLink[data-draft="true"] .coverReelVideo { filter:blur(3px) saturate(.5) brightness(.62); }
+.coverReelLink[data-draft="true"] .coverReelScrim { background:linear-gradient(180deg,rgba(4,10,16,.42),rgba(3,8,14,.8)); }
+.coverReelLink[data-draft="true"]:is(:hover,:focus-visible) { transform:none; box-shadow:none; border-color:rgba(232,203,161,.26); }
+.coverReelLink[data-draft="true"]:hover .coverReelPoster { transform:none; }
+.coverReelDraft { position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%); display:inline-flex; align-items:center; gap:.5em; padding:.55em 1em; border:1px solid rgba(232,203,161,.5); border-radius:999px; background:rgba(5,12,19,.72); font:500 .66rem var(--font-meta); letter-spacing:.18em; text-transform:uppercase; color:#e8cba1; pointer-events:none; }
+.coverReelDraft svg { width:15px; height:15px; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+@media (forced-colors:active) { .coverReelDraft { color:CanvasText; border-color:CanvasText; background:Canvas; } .coverReelLink[data-draft="true"] .coverReelPoster img { filter:none; } }
 @media (max-width:760px) { .coverReelTrack { grid-auto-columns:88%; } .coverReelCaption { flex-wrap:wrap; } }
 @media (prefers-reduced-motion:reduce) { .coverReelPoster,.coverReelVideo,.coverReelLink,.coverReelNav button { transition:none; } .coverReelLink:hover .coverReelPoster { transform:none; } .coverReelLink:is(:hover,:focus-visible) { transform:none; box-shadow:none; } }

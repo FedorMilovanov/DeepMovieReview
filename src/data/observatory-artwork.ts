@@ -19,9 +19,10 @@ export function getObservatoryArtwork(): ObservatoryArtwork {
   if (!exists) return {src:"/art/hero-master.jpg",original:false};
   const srcSet=(items:typeof desktop)=>items.map(item=>item.src+" "+item.width+"w").join(", ");
   // The depth design plays the owner's own Kling film (kling-v3_a_Hypnotic_cinematic_c.mp4,
-  // sha256 b8b51009cdf9b9f6141f1101aa2343caaf01f63f3c71e5f3a0560323896b4c28), byte-for-byte
-  // as uploaded. The still WebP plate stays underneath as the reduced-motion /
-  // lite face; the loop crossfades over it only when motion is allowed.
+  // updated revision sha256 23dfd185d788de34053dd69aad0f98b3e5450cb43b97ee74c8110933c9dc0bb9,
+  // 1280x720), byte-for-byte as uploaded. The still WebP plate stays underneath
+  // as the reduced-motion / lite face; the loop crossfades over it only when
+  // motion is allowed.
   return {src:desktop[desktop.length-1].src,desktop:srcSet(desktop),mobile:srcSet(mobile),original:true,
-    video:{src:"/covers/kling-hypnotic-motion.mp4",width:1904,height:1088}};
+    video:{src:"/covers/kling-hypnotic-motion.mp4",width:1280,height:720}};
 }

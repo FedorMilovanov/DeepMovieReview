@@ -135,6 +135,6 @@ export function ObservatoryHero({artwork,mainCover,films}:{artwork:ObservatoryAr
   </section>
   {/* The film choice lives BELOW the start cover on its own dark plane, so the
       cover stays a clean standalone screen — the cards never overlap the art. */}
-  {films.length?<div className="coverReelSection"><CoverReel films={films} motion={motion&&documentVisible}/></div>:null}
+  {films.length?<div id="films" tabIndex={-1} className="coverReelSection" aria-label="Выбор фильма"><CoverReel films={films} motion={motion&&documentVisible}/></div>:null}
   </>;
 }

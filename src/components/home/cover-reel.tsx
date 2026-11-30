@@ -26,20 +26,24 @@ function ReelCard({ film, motion, index }: { film: CoverReelEntry; motion: boole
         accessible name, so the alt stays empty (WCAG 2.5.3 label-content). */}
     <picture className="coverReelPoster"><img src={film.poster} alt="" width={film.width} height={film.height} loading="lazy" decoding="async" /></picture>
     <SeamlessLoop className="coverReelVideo" src={film.video} poster={film.poster}
-      width={film.width} height={film.height} playing={motion && inView} />
+      width={film.width} height={film.height} playing={motion && inView && Boolean(film.href)} />
     <span className="coverReelScrim" aria-hidden="true" />
     <span className="coverReelIndex" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+    {/* An unpublished film is visually set apart: its cover is softened and a
+        frosted «в разработке» badge sits centre-frame, so the reader instantly
+        sees it is not yet open. No video bytes are spent on a locked cover. */}
+    {!film.href ? <span className="coverReelDraft" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" /><path d="M12 8v4l2.5 2.5" /></svg>{film.statusLabel}</span> : null}
     <span className="coverReelCaption">
       <span className="coverReelTitle"><strong>{film.title}</strong><small>{film.year}</small></span>
       {film.href
         ? <span className="coverReelCta">Открыть разбор<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg></span>
-        : <span className="coverReelStatus">{film.statusLabel}</span>}
+        : null}
     </span>
   </>;
   return <li ref={cardRef} className="coverReelCard">
     {film.href
       ? <Link className="coverReelLink" href={film.href}>{body}</Link>
-      : <div className="coverReelLink" role="group" aria-label={`${film.title} (${film.year}) — ${film.statusLabel.toLowerCase()}`}>{body}</div>}
+      : <div className="coverReelLink" data-draft="true" role="group" aria-label={`${film.title} (${film.year}) — ${film.statusLabel.toLowerCase()}`}>{body}</div>}
   </li>;
 }
 
