@@ -12,7 +12,12 @@ import { useEffect, useRef } from "react";
  * Playback is fully gated by `playing`: when false no source is attached and no
  * bytes are fetched (lite / reduced-motion / save-data readers stay on the
  * poster). The poster is rendered separately underneath, so these copies start
- * transparent and only the active one is ever visible. */
+ * transparent and only the active one is ever visible.
+ *
+ * Source identity: when `src` changes on a mounted player (a content-version
+ * bump, a different cut), BOTH copies are re-pointed and the front/back state
+ * is re-initialised — the player never keeps a stale source. A failed load or
+ * a rejected play falls back to the poster plate instead of a frozen frame. */
 const FADE = 1.0;
 
 export function SeamlessLoop({ src, poster, width, height, playing, className }: {
@@ -30,6 +35,9 @@ export function SeamlessLoop({ src, poster, width, height, playing, className }:
     const front = () => vids[frontRef.current];
     const back = () => vids[1 - frontRef.current];
 
+    const show = (v: HTMLVideoElement) => { v.style.opacity = "1"; v.setAttribute("data-playing", ""); };
+    const hide = (v: HTMLVideoElement) => { v.style.opacity = "0"; v.removeAttribute("data-playing"); };
+
     const onTimeUpdate = () => {
       const f = front();
       if (!f.duration || fadingRef.current) return;
@@ -37,39 +45,44 @@ export function SeamlessLoop({ src, poster, width, height, playing, className }:
         fadingRef.current = true;
         const g = back();
         g.currentTime = 0;
-        void g.play().catch(() => {});
-        f.style.opacity = "0";
-        f.removeAttribute("data-playing");
-        g.style.opacity = "1";
-        g.setAttribute("data-playing", "");
+        void g.play().catch(() => {
+          // Seam play rejected: keep the front copy alive instead of fading
+          // into a frozen back copy; the next timeupdate retries the seam.
+          fadingRef.current = false;
+          show(f); hide(g);
+        });
+        hide(f); show(g);
       }
     };
     const onEnded = () => {
       const f = front(), g = back();
-      f.pause();
-      f.style.opacity = "0";
-      f.removeAttribute("data-playing");
-      g.style.opacity = "1";
-      g.setAttribute("data-playing", "");
+      f.pause(); hide(f); show(g);
       frontRef.current = 1 - frontRef.current;
       fadingRef.current = false;
+      // Guarantee the new front plays even if its seam start was rejected.
+      void g.play().catch(() => { hide(g); });
+    };
+    const onError = (ev: Event) => {
+      // A failed source falls back to the poster plate underneath.
+      hide(ev.currentTarget as HTMLVideoElement);
     };
     vids.forEach(v => {
       v.addEventListener("timeupdate", onTimeUpdate);
       v.addEventListener("ended", onEnded);
+      v.addEventListener("error", onError);
     });
 
     if (playing) {
-      vids.forEach(v => { if (!v.getAttribute("src")) v.src = src; v.muted = true; });
+      // Re-point BOTH copies whenever the source identity changes. The old
+      // `!getAttribute("src")` guard kept a stale src on prop updates
+      // (ENG negative control, issue #154): a version bump never reached DOM.
+      vids.forEach(v => { if (v.getAttribute("src") !== src) v.src = src; v.muted = true; });
       const f = front(), g = back();
       fadingRef.current = false;
       f.currentTime = 0;
-      f.style.opacity = "1";
-      f.setAttribute("data-playing", "");
-      g.style.opacity = "0";
-      g.removeAttribute("data-playing");
+      show(f); hide(g);
       g.pause();
-      void f.play().catch(() => {});
+      void f.play().catch(() => { hide(f); });
     } else {
       vids.forEach(v => { v.pause(); v.removeAttribute("data-playing"); });
     }
@@ -78,6 +91,7 @@ export function SeamlessLoop({ src, poster, width, height, playing, className }:
       vids.forEach(v => {
         v.removeEventListener("timeupdate", onTimeUpdate);
         v.removeEventListener("ended", onEnded);
+        v.removeEventListener("error", onError);
         v.pause();
       });
     };

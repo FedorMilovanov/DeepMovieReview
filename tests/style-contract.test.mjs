@@ -181,10 +181,12 @@ rejects("film data cannot bypass styles with inline declarations", ({ write }) =
 
 test("import reader preserves declarations in cascade order", () => fixture(({ root }) => {
   const surface = readStylesheet(join(root, "src/styles/film-article.css"));
-  const expected = ["body", "tables", "entry", "production", "reading", "spoiler-break", "duel", "outline"]
+  const expected = ["body", "tables", "entry", "entry-plate", "production", "reading", "reading-apparatus", "duel", "outline", "dive", "dive-fear", "dive-atlas"]
     .map((name) => readFileSync(join(root, `src/styles/article/${name}.css`), "utf8")).join("");
   const rules = (text) => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s/g, "");
-  assert.equal(rules(surface), rules(expected));
+  const studyExpected = ["base", "bench", "timeline", "responsive"]
+    .map((name) => readFileSync(join(root, `src/styles/study/${name}.css`), "utf8")).join("");
+  assert.equal(rules(surface), rules(expected) + rules(studyExpected));
 }));
 
 rejects("shell entry cannot become a new catch-all stylesheet", ({ write }) => {
@@ -816,7 +818,7 @@ test("reading layout wraps inset artwork and preserves accessible navigation", (
   assert.match(outline, /href=\{`#\$\{id\}`\}/);
   assert.match(outline, /aria-expanded=\{open\}/);
   assert.match(outline, /hidden=\{!open\}/);
-  assert.match(outline, /observer.disconnect/);
+  assert.match(outline, /observer(\?\.|\.)disconnect/);
   assert.match(outline, /event.key === "Escape"/);
 });
 
