@@ -5,10 +5,18 @@
 // Scripture, not mood; we name the principle, show it on a scene, and leave the
 // ambiguous ambiguous. Wisdom is shown by the order of judgment (what is visible
 // in the frame first, then the verdict), not declared. No verse, no plaque.
+//
+// РЕД.54 polish: the note is anchored into the board's own meta voice with a
+// «Журнал / Позиция» index — the sibling of the board's «Журнал / Метод». The
+// lenses + chain say HOW we examine (the method); this panel says WHAT we stand
+// on (the position). Same hairline-prefixed kicker, monochrome, no plaque.
 export function ProverbsAside() {
   return (
     <aside className="proverbsAside" aria-labelledby="proverbs-aside-title">
-      <h3 id="proverbs-aside-title" className="proverbsAsideTitle">Библейский взгляд</h3>
+      <div className="proverbsAsideHead">
+        <div className="sectionIndex proverbsAsideIndex">Журнал / Позиция</div>
+        <h3 id="proverbs-aside-title" className="proverbsAsideTitle">Библейский взгляд</h3>
+      </div>
       <p className="proverbsAsideWhy">
         Мы не скрываем библейскую оценку. Смотрим, что фильм говорит о человеке и что
         называет добром и злом, и судим по Писанию, а не по настроению.
