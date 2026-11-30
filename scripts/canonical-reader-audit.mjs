@@ -72,7 +72,7 @@ try {
       await page.locator(".articleShell").waitFor();
       await page.goBack({ waitUntil: "load" });
       await page.waitForURL(`${base}/#films`);
-      await page.locator("#films .filmRow").first().click();
+      await page.locator("#films a[href=\"/films/the-truman-show\"], #films .filmRow").first().click();
       await page.waitForURL(`${base}/films/the-truman-show`);
       await page.locator(".articleShell").waitFor();
       results.push({

@@ -8,10 +8,10 @@
 .coverReelSection::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,transparent,rgba(232,203,161,.32) 18%,rgba(232,203,161,.32) 82%,transparent); pointer-events:none; }
 /* The reel is the #films fragment target; programmatic focus from the CTA is a
    landmark move, not a framed control, so it carries no outline. */
-.coverReelSection:focus { outline:none; }
+.coverReelSection:focus, .journalFilms:focus, .journalFilms:focus-visible { outline:none; }
 .coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; gap:.85rem; }
 .coverReelHead { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
-.coverReelKicker { margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
+.coverReelKicker { position:relative; margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
 .coverReelKicker > span { width:2.1rem; height:1px; flex:none; background:#e3c18f; }
 .coverReelNav { display:flex; gap:.5rem; }
 .coverReelNav button { width:40px; height:40px; display:grid; place-items:center; border:1px solid rgba(232,203,161,.35); border-radius:50%; background:rgba(6,16,24,.55); color:#e8cba1; cursor:pointer; transition:border-color .25s ease,background .25s ease,opacity .25s ease; }
@@ -28,7 +28,7 @@
    composited with the card on the GPU and cannot flicker or round away at
    sub-pixel positions. translate3d + backface-visibility promote the card to
    its own layer so the rounded clip never re-rasterises mid-animation. */
-.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:none; background:#0a141c; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:transform,box-shadow; }
+.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:none; background:#0d0d0d; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:transform,box-shadow; }
 .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.85),0 20px 44px -8px rgba(0,0,0,.75); }
 .coverReelIndex { position:absolute; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:#e8cba1; padding:.3em .55em; border:1px solid rgba(232,203,161,.3); border-radius:5px; background:rgba(5,12,19,.55); pointer-events:none; }
 .coverReelLink:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:3px; }
@@ -42,6 +42,7 @@
 .coverReelTitle { display:grid; gap:.3rem; min-width:0; }
 .coverReelTitle strong { font:500 clamp(.95rem,1.6vw,1.2rem)/1.1 var(--font-display); letter-spacing:.12em; text-transform:uppercase; }
 .coverReelTitle small { font:400 .62rem var(--font-meta); letter-spacing:.16em; color:#c9cdd2; }
+.coverReelTitle .filmRowTeaser { font-size:clamp(.72rem,1.1vw,.82rem); line-height:1.35; color:#c9cdd2; max-width:48ch; }
 .coverReelCta { display:inline-flex; align-items:center; gap:.45rem; flex:none; font:500 .66rem var(--font-meta); letter-spacing:.14em; text-transform:uppercase; color:#e8cba1; }
 .coverReelCta svg { width:16px; height:16px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:transform .3s var(--ease-standard); }
 /* РЕД.53 — the call-to-action arrow leans forward as the card rises, the same

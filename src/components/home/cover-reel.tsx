@@ -30,7 +30,11 @@ function ReelCard({ film, motion, index }: { film: CoverReelEntry; motion: boole
     <span className="coverReelScrim" aria-hidden="true" />
     <span className="coverReelIndex" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
     <span className="coverReelCaption">
-      <span className="coverReelTitle"><strong>{film.title}</strong><small>{film.year}</small></span>
+      <span className="coverReelTitle">
+        <strong>{film.title}</strong>
+        <small>{film.year}</small>
+        {film.teaser ? <span className="filmRowTeaser">{film.teaser}</span> : null}
+      </span>
       {film.href
         ? <span className="coverReelCta">Открыть разбор<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg></span>
         : <span className="coverReelStatus">{film.statusLabel}</span>}
@@ -38,8 +42,8 @@ function ReelCard({ film, motion, index }: { film: CoverReelEntry; motion: boole
   </>;
   return <li ref={cardRef} className="coverReelCard">
     {film.href
-      ? <Link className="coverReelLink" href={film.href}>{body}</Link>
-      : <div className="coverReelLink" role="group" aria-label={`${film.title} (${film.year}) — ${film.statusLabel.toLowerCase()}`}>{body}</div>}
+      ? <Link className="coverReelLink filmRow" href={film.href}>{body}</Link>
+      : <div className="coverReelLink filmRow" data-upcoming="true" role="group" aria-label={`${film.title} (${film.year}) — ${film.statusLabel.toLowerCase()}`}>{body}</div>}
   </li>;
 }
 
@@ -71,17 +75,17 @@ export function CoverReel({ films, motion }: { films: CoverReelEntry[]; motion: 
   }
   return <section className="coverReel" aria-label="Выбор фильма — оживлённые обложки">
     <div className="coverReelHead">
-      <p className="coverReelKicker"><span aria-hidden="true" />ВЫБОР ФИЛЬМА</p>
+      <h2 className="coverReelKicker"><span aria-hidden="true" />ВЫБОР ФИЛЬМА</h2>
       <div className="coverReelNav">
-        <button type="button" aria-label="Предыдущая обложка" disabled={edges.start} onClick={() => nudge(-1)}>
+        <button type="button" tabIndex={-1} aria-label="Предыдущая обложка" disabled={edges.start} onClick={() => nudge(-1)}>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H5m6 5-5-5 5-5" /></svg>
         </button>
-        <button type="button" aria-label="Следующая обложка" disabled={edges.end} onClick={() => nudge(1)}>
+        <button type="button" tabIndex={-1} aria-label="Следующая обложка" disabled={edges.end} onClick={() => nudge(1)}>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg>
         </button>
       </div>
     </div>
-    <ul ref={trackRef} className="coverReelTrack" tabIndex={0} onScroll={updateEdges}
+    <ul ref={trackRef} className="coverReelTrack" tabIndex={-1} onScroll={updateEdges}
       aria-label="Обложки фильмов — листайте стрелками или свайпом">
       {films.map((film, index) => <ReelCard key={film.slug} film={film} motion={motion} index={index} />)}
     </ul>

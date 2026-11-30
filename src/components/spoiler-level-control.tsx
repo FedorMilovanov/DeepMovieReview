@@ -3,6 +3,7 @@ import { SPOILER_LEVELS, type SpoilerLevel, withSpoilerQuery } from "@/lib/spoil
 type SpoilerLevelControlProps = {
   pathname: string;
   current: SpoilerLevel;
+  ariaLabel?: string;
 };
 
 const LABELS: Record<SpoilerLevel, string> = {
@@ -15,9 +16,9 @@ const LABELS: Record<SpoilerLevel, string> = {
 
 // Use ordinary document navigation for a spoiler boundary: the next view is the
 // independently projected response, even before hydration or when scripts fail.
-export function SpoilerLevelControl({ pathname, current }: SpoilerLevelControlProps) {
+export function SpoilerLevelControl({ pathname, current, ariaLabel = "Уровень спойлеров" }: SpoilerLevelControlProps) {
   return (
-    <nav className="spoilerControl" aria-label="Уровень спойлеров">
+    <nav className="spoilerControl" aria-label={ariaLabel}>
       <span className="microLabel">Спойлеры</span>
       <div className="spoilerOptions">
         {SPOILER_LEVELS.map((level, index) => (

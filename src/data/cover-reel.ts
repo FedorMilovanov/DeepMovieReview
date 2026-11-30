@@ -7,6 +7,7 @@ export type CoverReelEntry = {
   slug: string;
   title: string;
   year: number;
+  teaser?: string;
   href?: string;
   statusLabel: string;
   poster: string;
@@ -41,6 +42,7 @@ export function getCoverReel(): CoverReelEntry[] {
       slug: media.slug,
       title: filmPackage.film.title,
       year: filmPackage.film.year,
+      teaser: published ? filmPackage.film.catalogTeaser : undefined,
       href: published ? `/films/${media.slug}` : undefined,
       statusLabel: published ? "Опубликовано" : "В разработке",
       poster: media.poster,
