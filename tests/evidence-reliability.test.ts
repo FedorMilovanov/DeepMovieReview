@@ -45,7 +45,10 @@ import {
   statedConfidenceReach,
 } from "../src/lib/stated-confidence-reach";
 import { auditFilmEvidence } from "../src/lib/evidence-audit";
-import { evidenceBasisCaveatLabels, evidenceBasisLimitLabels, evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels, supportLineQualifiers } from "../src/lib/presentation-labels";
+import { accessibleImageAlt, evidenceBasisCaveatLabels, evidenceBasisLimitLabels, evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels, generatedImageProvenance, statesNotAFrame, supportLineQualifiers } from "../src/lib/presentation-labels";
+import { validateVisualAssetManifest } from "../src/lib/visual-assets";
+import { articleIllustrations } from "../src/data/film-illustrations";
+import { filmHomeAssets } from "../src/data/film-home-assets";
 import { filmPackages, requireFilmPackageBySlug } from "../src/data/film-registry";
 import type { EvidenceRecord, EvidenceReviewBasis, FilmModule } from "../src/lib/film-package";
 
@@ -1457,4 +1460,72 @@ test("a one-line citation never shows a record about the film as though it were 
     if (!/refusedAncestor|inheritedFrom|anchorRelation/.test(source)) continue;
     assert.match(source, /evidenceBasisCaveatLabels/, `${file} reads a recorded weakness and words it itself`);
   }
+});
+
+test("a drawing says it is a drawing to a reader who cannot see the plate", () => {
+  // The site publishes no frames of the film, and every picture on it carries
+  // a visible plate saying so. The plates are chrome and are being removed by
+  // the current cleanup; the sentence is not chrome, because a reader using a
+  // screen reader never had the plate. Measured before this test existed: all
+  // sixteen generated manifests described a photorealistic scene and none of
+  // their accessible names said it was a drawing. The denial lived in four
+  // render-time prefixes and in the plates, both of which a sweep can delete.
+  const manifests = [...articleIllustrations, ...filmHomeAssets];
+  const generated = manifests.filter((manifest) => manifest.provenance.sourceKind === "generated" && !manifest.decorative);
+  assert.ok(generated.length >= 13, `only ${generated.length} generated manifests found; the registry moved`);
+
+  const silent = generated.filter((manifest) => !statesNotAFrame(manifest.alt)).map((manifest) => manifest.id);
+  assert.deepEqual(silent, [], `generated pictures whose accessible name never says so: ${silent.join(", ")}`);
+
+  // The data is right today; the rule is what keeps it right. A validator that
+  // accepts a silent generated manifest would let the next one through.
+  const base = {
+    schemaVersion: 1 as const,
+    id: "probe",
+    role: "hero" as const,
+    title: "Probe",
+    aspectRatio: 2,
+    focalPoint: { x: 0.5, y: 0.5 },
+    variants: [{ id: "display", purpose: "display" as const, src: "/a.webp", format: "webp" as const, width: 1200, height: 600 }],
+    provenance: { sourceKind: "generated" as const, generator: "g", promptVersion: "v1", createdAt: "2026-09-14" },
+  };
+  const silentErrors = validateVisualAssetManifest({ ...base, alt: "Человек идёт по пустой улице под огромным небом" });
+  assert.ok(
+    silentErrors.some((error) => error.includes("not a frame of the film")),
+    "the validator accepts a generated picture that never says it is one",
+  );
+  assert.deepEqual(
+    validateVisualAssetManifest({ ...base, alt: `${generatedImageProvenance} Человек идёт по пустой улице` }).filter((error) => error.includes("not a frame")),
+    [],
+    "the validator rejects a manifest that does say so",
+  );
+
+  // Idempotent, because the sentence can now arrive from the manifest and from
+  // a caller that still prepends it, and a reader should hear it once.
+  const once = accessibleImageAlt("Человек на улице");
+  assert.equal(accessibleImageAlt(once), once, "the provenance sentence is spoken twice");
+  assert.ok(statesNotAFrame(once));
+  assert.equal(accessibleImageAlt("Кадр из фильма", "licensed"), "Кадр из фильма", "a licensed frame is not relabelled a drawing");
+
+  // And no surface writes the sentence itself any more, so removing the plates
+  // cannot take it with them.
+  const sources = globSync("src/**/*.tsx").map((file) => [file, stripComments(readFileSync(file, "utf8"))] as const);
+  const handWritten = sources
+    .filter(([, source]) => /alt=\{?[`"][^`"]*не кадр/.test(source))
+    .map(([file]) => file);
+  assert.deepEqual(handWritten, [], `an accessible name is given its provenance by hand in: ${handWritten.join(", ")}`);
+
+  // The other way to lose it: hand a picture a literal accessible name that
+  // the manifest already owns. Four homepage frames did exactly that, and the
+  // sentence sat in the manifest while the page overrode it with the same
+  // description minus the provenance. A literal alt cannot be checked against
+  // the asset it describes, so it is the shape that is banned, not a wording.
+  const literalAlts = sources
+    .flatMap(([file, source]) => [...source.matchAll(/alt="([^"]{12,})"/g)].map((match) => `${file}: ${match[1].slice(0, 40)}`))
+    .filter((entry) => !entry.includes("не кадр"));
+  assert.deepEqual(
+    literalAlts,
+    [],
+    `a picture is given a literal accessible name instead of its manifest's: ${literalAlts.join(" | ")}`,
+  );
 });

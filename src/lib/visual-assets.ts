@@ -1,3 +1,4 @@
+import { statesNotAFrame } from "@/lib/presentation-labels";
 import type { ExperienceTier } from "@/lib/experience-quality";
 
 export type VisualAssetRole =
@@ -185,6 +186,12 @@ export function validateVisualAssetManifest(manifest: VisualAssetManifest): stri
   if (manifest.subjectSafeZone && !isNormalizedRect(manifest.subjectSafeZone)) errors.push("subjectSafeZone is outside normalized bounds.");
 
   if (manifest.provenance.sourceKind === "generated") {
+    // The accessible name, not only the visible plate. A plate is chrome and
+    // gets removed; a reader who never saw it is left with a confident
+    // description of a scene that was never filmed.
+    if (!manifest.decorative && !statesNotAFrame(manifest.alt)) {
+      errors.push("A generated asset's alt text must say the picture is not a frame of the film.");
+    }
     if (!manifest.provenance.generator?.trim()) {
       errors.push("Generated assets require provenance.generator.");
     }

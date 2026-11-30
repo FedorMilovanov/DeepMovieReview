@@ -19,6 +19,7 @@ import { ClaimLedgerNote } from "@/components/claim-ledger-note";
 import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
 import { illustrationView } from "@/data/film-illustrations";
 import {
+  accessibleImageAlt,
   arcCredibilityLabels,
   characterPresentationLabels,
   confidenceLabels,
@@ -148,7 +149,7 @@ export function CharactersModuleView({
               <figure className="characterVisual">
                 <picture>
                   {art.sources.map((source) => <source key={source.type} srcSet={source.srcSet} sizes="(max-width: 700px) 100vw, 33vw" type={source.type} />)}
-                  <img src={art.src} srcSet={art.srcSet} sizes="(max-width: 700px) 100vw, 33vw" alt={`Иллюстрация ИИ, не кадр из фильма. ${art.alt}`} width={art.width} height={art.height} loading="lazy" decoding="async" />
+                  <img src={art.src} srcSet={art.srcSet} sizes="(max-width: 700px) 100vw, 33vw" alt={accessibleImageAlt(art.alt)} width={art.width} height={art.height} loading="lazy" decoding="async" />
                 </picture>
                 <figcaption>{character.visual.caption}</figcaption>
               </figure>

@@ -208,6 +208,42 @@ export const evidenceBasisMaterialLabels: Record<EvidenceReviewBasis["material"]
 };
 
 /**
+ * What a generated picture must say about itself, to everybody.
+ *
+ * The site publishes no frames of the film, and every drawing on it carries a
+ * visible plate saying so. The plates are chrome and the owner is removing
+ * them; the sentence is not chrome, because for a reader using a screen
+ * reader the plate was never there in the first place. Measured before this
+ * was written: all sixteen generated manifests — thirteen article
+ * illustrations, one home asset, two share images — had accessible names that
+ * described a photorealistic scene and never said it was a drawing. The
+ * provenance lived in four render-time prefixes and in the plates.
+ *
+ * So the sentence belongs to the asset, and the validator refuses a generated
+ * manifest without it. A surface that rewrites its markup cannot drop it, and
+ * a sweep that removes the plates cannot take it along.
+ */
+export const generatedImageProvenance = "Иллюстрация ИИ, не кадр из фильма.";
+
+/** True when an accessible name already denies being a frame, in any wording. */
+export function statesNotAFrame(alt: string): boolean {
+  return /не кадр|не являе?тся кадром/i.test(alt);
+}
+
+/**
+ * The accessible name for a picture, with its provenance in front.
+ *
+ * Idempotent on purpose: the prefix used to be written out at each render
+ * site, so the same sentence can arrive from the manifest and from a caller
+ * that has not been updated yet, and a reader should hear it once.
+ */
+export function accessibleImageAlt(alt: string, sourceKind?: string): string {
+  if (sourceKind !== undefined && sourceKind !== "generated") return alt;
+  if (statesNotAFrame(alt)) return alt;
+  return `${generatedImageProvenance} ${alt}`;
+}
+
+/**
  * The facts that weaken a basis, one phrase each, for every surface.
  *
  * Each of these was written out by hand wherever it was needed, and the

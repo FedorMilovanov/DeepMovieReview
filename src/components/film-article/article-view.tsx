@@ -20,7 +20,7 @@ import { illustrationView } from "@/data/film-illustrations";
 import type { ArticleMeasurementView, ArticleProjection } from "@/lib/film-article";
 import { articleReadingMinutes } from "@/lib/film-article";
 import { withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
-import { evidenceBasisCaveatLabels, evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels, supportLineQualifiers } from "@/lib/presentation-labels";
+import { accessibleImageAlt, evidenceBasisCaveatLabels, evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels, supportLineQualifiers } from "@/lib/presentation-labels";
 
 type ArticleViewProps = {
   article: FilmArticle;
@@ -88,7 +88,7 @@ function ArticleIllustration({
           src={view.src}
           srcSet={view.srcSet}
           sizes={view.sizes}
-          alt={`Авторская иллюстрация, не кадр из фильма. ${view.alt}`}
+          alt={accessibleImageAlt(view.alt)}
           width={view.width}
           height={view.height}
           loading="lazy"
