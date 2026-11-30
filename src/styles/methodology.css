@@ -209,3 +209,15 @@
  .methodologyEvidence li { grid-template-columns:minmax(0,1fr); gap:.4rem; }
 }
 @media (max-width:360px) { .permissionScale span { font-size:.76rem; } }
+
+/* РЕД.54 — the biblical position, once, inside the lens section: a quiet plate
+   in the page's instrument voice. Position first, then the three questions the
+   editors answer, then the editor-facing scope frame. No banner, no verse. */
+.methodologyBiblical { margin-top:clamp(1.5rem,4vw,2.5rem); border:1px solid var(--instrument-line); border-radius:6px; background:var(--instrument-base); padding:clamp(1.1rem,3vw,1.9rem); }
+.methodologyBiblical h3 { font:400 clamp(1.2rem,2.1vw,1.65rem)/1.26 Georgia,"Times New Roman",serif; letter-spacing:-.01em; text-transform:none; margin:0 0 .8rem; }
+.methodologyBiblicalText { margin:0; max-width:62ch; color:var(--instrument-text); line-height:1.7; }
+.methodologyBiblicalQuestions { margin:1.1rem 0 0; padding:0; list-style:none; counter-reset:biblical-q; display:grid; gap:.55rem; }
+.methodologyBiblicalQuestions li { counter-increment:biblical-q; display:grid; grid-template-columns:2rem minmax(0,1fr); gap:.6rem; color:var(--instrument-muted); line-height:1.6; }
+.methodologyBiblicalQuestions li::before { content:counter(biblical-q,decimal-leading-zero); font:.7rem/1.9 var(--font-meta); color:var(--instrument-gold); font-variant-numeric:tabular-nums; }
+.methodologyBiblicalScope { margin:1.1rem 0 0; padding-top:.9rem; border-top:1px solid var(--instrument-line); max-width:62ch; font-size:.92rem; color:var(--instrument-muted); line-height:1.65; }
+@media (forced-colors:active) { .methodologyBiblical,.methodologyBiblicalScope { border-color:CanvasText; } .methodologyBiblicalQuestions li::before { color:CanvasText; } }

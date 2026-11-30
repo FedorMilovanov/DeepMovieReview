@@ -2,6 +2,14 @@ import Link from "next/link";
 import { sixLenses } from "@/data/six-lenses";
 import { ProverbsAside } from "@/components/home/proverbs-plaque";
 
+// РЕД.54 — the lenses say WHAT we examine; this chain shows HOW a verdict is
+// reached, so depth is visible in the order of judgment rather than declared.
+// The same seven steps the methodology page documents, in the board's meta voice.
+const judgmentChain = [
+  "Наблюдение", "Тезис", "Доказательства", "Контрдоказательства",
+  "Уверенность", "Норма", "Синтез",
+] as const;
+
 // РЕД.49: the method block keeps the owner's epic black-and-white instrument
 // style — condensed uppercase display titles over a sharp 1px table grid, the
 // same voice as the original «Выберите, с чего начать» paths board. The six
@@ -38,6 +46,16 @@ export function SixLenses() {
           </p>
         </div>
         <ProverbsAside />
+        <div className="methodChain">
+          <p className="methodChainLabel">Как строится суждение</p>
+          <ol className="methodChainSteps">
+            {judgmentChain.map((step) => <li key={step} className="methodChainStep">{step}</li>)}
+          </ol>
+          <Link className="methodChainLink" href="/methodology">
+            Вся методология
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg>
+          </Link>
+        </div>
       </div>
     </section>
   );

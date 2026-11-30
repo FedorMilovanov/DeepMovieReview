@@ -285,9 +285,10 @@ for (const width of [1440, 390]) {
 // РЕД.49 composition contract (owner's design decisions, guarded so a future
 // edit cannot quietly revert them): Depth is the one start cover, the Arch and
 // the scene switch are gone from the homepage, the headline carries no trailing
-// period, the biblical view (РЕД.52) is a plain side note with no verse for now
-// (owner: nothing fits yet) covering ordinary as well as hard situations — not a
-// monument, plaque or quoted verse — and the six lenses keep the epic
+// period, the biblical view (РЕД.54) is a plain side note stating the position —
+// no verse, no monument, no defensive caveats («если разбирать нечего», «чаще,
+// чем тяжёлые» are both struck) — the judgment chain shows the order of judgment
+// (observation first, synthesis last), and the six lenses keep the epic
 // black-and-white board.
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
@@ -315,6 +316,8 @@ for (const width of [1440, 390]) {
         lensTitleColor: title ? getComputedStyle(title).color : "",
         lensTitleFont: title ? getComputedStyle(title).fontFamily : "",
         gridGap: grid ? getComputedStyle(grid).rowGap : "",
+        chainSteps: [...document.querySelectorAll(".methodChainStep")].map((li) => (li.textContent || "").trim()),
+        chainHref: document.querySelector(".methodChainLink")?.getAttribute("href") || "",
       };
     });
     record("РЕД.49 Depth is the only start cover (no Arch, no switch)",
@@ -323,9 +326,17 @@ for (const width of [1440, 390]) {
     record("РЕД.49 headline carries no trailing period",
       /the frame/i.test(comp.headline) && !/frame\./.test(comp.headline),
       `headline="${comp.headline}"`);
-    record("РЕД.52 biblical view: plain note, no verse yet, ordinary + obvious + sinful covered",
-      comp.monument === 0 && comp.aside && comp.verseElements === 0 && /библейск/i.test(comp.asideWhy) && /обычных/i.test(comp.asideWhy) && /очевидные/i.test(comp.asideWhy) && /греховные/i.test(comp.asideWhy),
+    record("РЕД.54 biblical view: position, not excuses — no verse, no defensive caveats",
+      comp.monument === 0 && comp.aside && comp.verseElements === 0 &&
+      /не скрываем библейскую оценку/i.test(comp.asideWhy) &&
+      /по Писанию, а не по настроению/i.test(comp.asideWhy) &&
+      /двусмысленным/i.test(comp.asideWhy) &&
+      /сначала то, что видно в кадре/i.test(comp.asideWhy) &&
+      !/если разбирать нечего/i.test(comp.asideWhy) && !/чаще, чем тяж/i.test(comp.asideWhy),
       `monument=${comp.monument} aside=${comp.aside} verseElements=${comp.verseElements}`);
+    record("РЕД.54 judgment chain shows the order: observation first, synthesis last",
+      comp.chainSteps.length === 7 && comp.chainSteps[0] === "Наблюдение" && comp.chainSteps[6] === "Синтез" && comp.chainHref === "/methodology",
+      `steps=${comp.chainSteps.join("→")} href=${comp.chainHref}`);
     record("РЕД.49 six lenses keep the epic black-and-white board",
       comp.lensCards === 6 && comp.lensTitleColor === "rgb(244, 240, 233)" && /Oswald/i.test(comp.lensTitleFont) && comp.gridGap === "1px",
       `cards=${comp.lensCards} color=${comp.lensTitleColor} gap=${comp.gridGap}`);
@@ -354,6 +365,29 @@ for (const width of [1440, 390]) {
     record("РЕД.49 Arch opens the methodology page", (src || "").includes("gemini-locked-off-poster"), `src=${src}`);
   } catch (e) {
     record("РЕД.49 Arch opens the methodology page", false, String(e).split("\n")[0]);
+  }
+  try {
+    const mb = await page.evaluate(() => {
+      const blocks = [...document.querySelectorAll(".methodologyBiblical")];
+      const text = blocks.map((b) => b.textContent || "").join(" ");
+      const questions = [...document.querySelectorAll(".methodologyBiblicalQuestions li")].map((li) => (li.textContent || "").trim());
+      const lensCopy = [...document.querySelectorAll(".methodologyLensList p")].map((p) => p.textContent || "").join(" ");
+      return {
+        count: blocks.length,
+        position: /не скрываем библейскую оценку/i.test(text) && /по Писанию, а не по настроению/i.test(text),
+        questions,
+        scopeFrame: /Рамка для редакторов/i.test(text) && /наравне с крайним/i.test(text),
+        noCaveats: !/если разбирать нечего/i.test(text) && !/чаще, чем тяж/i.test(text) && !/оговорки/i.test(lensCopy),
+        verse: document.querySelectorAll(".methodologyBiblical blockquote,.methodologyBiblical cite").length,
+      };
+    });
+    record("РЕД.54 methodology: position once + three questions + editor scope frame, no caveats",
+      mb.count === 1 && mb.position && mb.questions.length === 3 &&
+      /добром и злом/i.test(mb.questions[0]) && /щадит/i.test(mb.questions[1]) && /привычку/i.test(mb.questions[2]) &&
+      mb.scopeFrame && mb.noCaveats && mb.verse === 0,
+      `blocks=${mb.count} questions=${mb.questions.length} position=${mb.position} scope=${mb.scopeFrame} noCaveats=${mb.noCaveats}`);
+  } catch (e) {
+    record("РЕД.54 methodology: position once + three questions + editor scope frame, no caveats", false, String(e).split("\n")[0]);
   }
   await ctx.close();
 }
