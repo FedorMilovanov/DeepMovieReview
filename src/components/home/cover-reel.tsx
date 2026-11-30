@@ -29,26 +29,17 @@ function ReelCard({ film, motion, index }: { film: CoverReelEntry; motion: boole
       width={film.width} height={film.height} playing={motion && inView} />
     <span className="coverReelScrim" aria-hidden="true" />
     <span className="coverReelIndex" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-    {/* An unpublished film keeps its motion cover fully alive and unblurred.
-        The work-in-progress state reads from the periphery, never written over
-        the frame: a live tally chip stacked under the index badge (the always-
-        visible left edge of the scrolling reel) and a build-progress hairline
-        along the bottom. */}
-    {!film.href ? <>
-      <span className="coverReelDraft" data-motion={motion ? "on" : "off"} aria-hidden="true"><span className="coverReelDraftDot" />{film.statusLabel}</span>
-      <span className="coverReelDraftBar" aria-hidden="true"><span className="coverReelDraftFill" /></span>
-    </> : null}
     <span className="coverReelCaption">
       <span className="coverReelTitle"><strong>{film.title}</strong><small>{film.year}</small></span>
       {film.href
         ? <span className="coverReelCta">Открыть разбор<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg></span>
-        : null}
+        : <span className="coverReelStatus">{film.statusLabel}</span>}
     </span>
   </>;
   return <li ref={cardRef} className="coverReelCard">
     {film.href
       ? <Link className="coverReelLink" href={film.href}>{body}</Link>
-      : <div className="coverReelLink" data-draft="true" role="group" aria-label={`${film.title} (${film.year}) — ${film.statusLabel.toLowerCase()}`}>{body}</div>}
+      : <div className="coverReelLink" role="group" aria-label={`${film.title} (${film.year}) — ${film.statusLabel.toLowerCase()}`}>{body}</div>}
   </li>;
 }
 

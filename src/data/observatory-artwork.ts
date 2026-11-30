@@ -17,16 +17,22 @@ export function getObservatoryArtwork(): ObservatoryArtwork {
   const mobile=observatoryMobileAsset.variants;
   const exists=[...desktop,...mobile].every(item=>existsSync(join(process.cwd(),"public",item.src.slice(1))));
   if (!exists) return {src:"/art/hero-master.jpg",original:false};
-  const srcSet=(items:typeof desktop)=>items.map(item=>item.src+" "+item.width+"w").join(", ");
+  // Content-version queries defeat stale browser media caches: the cover bytes
+  // are replaced in place at the same path, and a cached old loop kept showing
+  // on the owner's screen. Bump the version whenever the plates change; the
+  // video carries its own sha-prefix version.
+  const plateVersion="r46";
+  const srcSet=(items:typeof desktop)=>items.map(item=>item.src+"?v="+plateVersion+" "+item.width+"w").join(", ");
   // The depth design plays a GM-02 loop cut of the owner's 10s Gemini master
   // (5196bee kling-v3_a_Hypnotic_cinematic_c.mp4): frames 0..220, 9.208s,
   // 1280x720, libx264 crf20 slow, sha256 b5c331659e22a6e277320b20888eee0c8511597c4509bd9e8cebabc4dd5f6e73.
   // The splice was searched over all start/end pairs for the metric our 1.0s
   // SeamlessLoop dissolve actually blends (last-second window vs first-second
   // window): RMSE 11.5/255 vs 16.5/255 for the hard-cut trim at dd9bc5a, with
-  // lower motion mismatch (5.5 vs 7.3). The still WebP plate stays underneath
-  // as the reduced-motion / lite face; the loop crossfades over it only when
-  // motion is allowed.
-  return {src:desktop[desktop.length-1].src,desktop:srcSet(desktop),mobile:srcSet(mobile),original:true,
-    video:{src:"/covers/kling-hypnotic-motion.mp4",width:1280,height:720}};
+  // lower motion mismatch (5.5 vs 7.3). The still WebP plates are derived from
+  // frame 0 of that exact loop, so the reduced-motion / lite face matches the
+  // motion pixel-for-pixel; the loop crossfades over them only when motion is
+  // allowed.
+  return {src:desktop[desktop.length-1].src+"?v="+plateVersion,desktop:srcSet(desktop),mobile:srcSet(mobile),original:true,
+    video:{src:"/covers/kling-hypnotic-motion.mp4?v=b5c33165",width:1280,height:720}};
 }

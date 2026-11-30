@@ -52,6 +52,13 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+      {
+        // Cover art is replaced in place (same path, new bytes). Force browsers
+        // to revalidate every load so a swapped loop/poster can never be served
+        // stale from a media cache; the URLs also carry a content version query.
+        source: "/covers/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],
+      },
     ];
   },
 };
