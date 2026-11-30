@@ -253,6 +253,22 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
     };
   });
   const pdf = await page.pdf({ format: "A4", printBackground: true }).catch(() => null);
+  // The second session goes to paper by the same rule, or there are two rules.
+  const second = await context.newPage();
+  await second.goto(`${BASE}/films/the-truman-show/session/truman-session-02?spoilers=major`, { waitUntil: "networkidle" });
+  await second.emulateMedia({ media: "print" });
+  await second.waitForTimeout(300);
+  result.paperSecond = await second.evaluate(() => ({
+    instrument: ["#plate", "#vantage", "#threshold"].some((selector) => {
+      const element = document.querySelector(selector);
+      return element ? getComputedStyle(element).display !== "none" : false;
+    }),
+    protocol: (() => {
+      const element = document.querySelector("#protocol");
+      return element ? getComputedStyle(element).display !== "none" : false;
+    })(),
+    height: Math.round(document.documentElement.scrollHeight),
+  }));
   result.paper = { ...paper, button: buttonBox ? Math.round(buttonBox.height) : 0, pdfBytes: pdf?.length ?? 0 };
   await context.close();
 
@@ -263,6 +279,7 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check("paper: the reader's own counts are printed", paper.counts === true, String(paper.counts));
   check("paper: the ink is dark on white", /rgb\(0, 0, 0\)|rgb\(2[0-9], /.test(paper.textColor), paper.textColor);
   check("paper: the protocol fits one sheet", paper.height < 1400, `${paper.height} px`);
+  check("paper: the second session prints its protocol too", result.paperSecond.instrument === false && result.paperSecond.protocol === true && result.paperSecond.height < 1400, JSON.stringify(result.paperSecond));
   check("paper: the print button is a real target", (result.paper.button ?? 0) >= 44 && (result.paper.pdfBytes ?? 0) > 20000, `${result.paper.button} px, ${result.paper.pdfBytes} B`);
 }
 
@@ -467,6 +484,36 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check("questions: the arrow key moves the answer", checked[1] === "true" && checked.filter((value) => value === "true").length === 1, JSON.stringify(checked));
   check("questions: the answer names a chapter", answer.includes("Глава"), answer);
   check("questions: no script errors", errors.length === 0, errors.join(" | "));
+}
+
+// 2---1. A reader who does all of it: five marks, three witnesses, one answer,
+// then the reset — and nothing of theirs survives the reset in storage.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto(`${BASE}/films/the-truman-show/session?spoilers=major`, { waitUntil: "networkidle" });
+  const marks = page.locator("#plate ol button");
+  for (let index = 0; index < 5; index += 1) await marks.nth(index).click();
+  for (let witness = 0; witness < 3; witness += 1) await page.locator("#vantage fieldset").nth(witness).getByRole("radio").nth(witness % 3).click();
+  await page.locator('#threshold [role="radio"]').nth(2).click();
+  await page.waitForTimeout(400);
+  const done = (await page.locator("#protocol").innerText()).replace(/\s+/g, " ");
+  const answerHref = await page.locator("#protocol a").first().getAttribute("href");
+  await page.locator('button:has-text("Начать сеанс заново")').click();
+  await page.waitForTimeout(400);
+  const cleared = (await page.locator("#protocol").innerText()).replace(/\s+/g, " ");
+  const stored = await page.evaluate(() => Object.entries(sessionStorage).map(([key, value]) => `${key}=${value}`).join(" "));
+  result.playthrough = { done: done.slice(0, 140), answerHref, cleared: cleared.slice(0, 120), stored, errors };
+  await context.close();
+
+  check("playthrough: five marks and three witnesses are all counted", /5 из 5/.test(done) && /3 из 3/.test(done), done.slice(0, 80));
+  check("playthrough: the answer is named in the protocol", /Наше сочувствие/.test(done), done.slice(0, 120));
+  check("playthrough: the protocol links to the chapter of that answer", /#truman-article-/.test(answerHref ?? ""), answerHref ?? "");
+  check("playthrough: the reset clears every count and the answer", /0 из 5/.test(cleared) && /0 из 3/.test(cleared) && /не выбран/.test(cleared), cleared.slice(0, 90));
+  check("playthrough: nothing of the reader stays in storage after the reset", !/face|opening|crewman|cable|coils|inside|"question":"/.test(stored), stored.slice(0, 120));
+  check("playthrough: no script errors", errors.length === 0, errors.join(" | "));
 }
 
 // 2--0. Ink on paper, measured rather than eyeballed: every text node on three
