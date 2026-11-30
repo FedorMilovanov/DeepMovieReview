@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { SITE_NAME } from "@/data/site-identity";
 import type {
   ProductionBlock,
   ProductionClaim,
@@ -202,7 +201,7 @@ export function ProductionDossierView({
               />
             </picture>
             <figcaption className="microLabel">
-              Оригинальная иллюстрация {SITE_NAME} · не кадр из фильма
+              Оригинальная иллюстрация «Глубоких вод» · не кадр из фильма
             </figcaption>
           </figure>
         ) : null}

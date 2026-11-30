@@ -24,9 +24,14 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  /* Centre inside both safe edges even when the insets are asymmetric. */
-  width: min(calc(100% - 2 * max(var(--gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))), var(--container-max));
-  margin-inline: auto;
+  /* Full-bleed bar: the surface spans the whole viewport so the opaque scrolled
+     background never leaves a gap at the edges (the owner saw the page texture
+     show through beside the bar). The content stays centred within the container
+     via symmetric padding instead of a narrowed, centred box. */
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px), calc((100% - var(--container-max)) / 2));
   padding-block-start: env(safe-area-inset-top, 0px);
   display: flex;
   align-items: center;
@@ -47,100 +52,40 @@
 }
 
 .brand {
-  position: relative;
   display: flex;
-  gap: 0.75rem;
+  gap: 0.8rem;
   align-items: center;
-  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .brandMark {
-  display: flex;
-  flex: none;
-  inline-size: 38px;
-  block-size: 38px;
-  position: relative;
-  isolation: isolate;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  overflow: hidden;
+  border: 1px solid var(--stroke-strong);
+  padding: 0.35rem 0.4rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
 }
 
-.brandEmblem {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  color: #d9c193;
-  pointer-events: none;
-}
-
-.brandEmblemGlint {
-  color: #f5dfb3;
-  opacity: 0.92;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: brandEmblemGlint 14s linear infinite;
-}
-
-.brandEmblemWave {
-  animation: brandEmblemWave 9s linear infinite;
-}
-
-.brandEmblemWave2 {
-  animation: brandEmblemWave 13s linear infinite reverse;
-}
-
-@keyframes brandEmblemGlint {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes brandEmblemWave {
-  to { transform: translateX(-24px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .brandEmblemGlint, .brandEmblemWave, .brandEmblemWave2 {
-    animation: none;
-  }
-}
-
-.brandLockup {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  line-height: 1.05;
+/* The emblem is decorative; visible and accessible names are textual. */
+.brandMark::before {
+  content: none;
 }
 
 .brandText {
-  font-family: var(--font-display, inherit);
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ink-1);
-}
-
-.brandTagline {
-  font-size: 0.52rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--fg-muted, rgba(217, 193, 147, 0.75));
-  margin-top: 2px;
-  white-space: nowrap;
+  font-size: 0.92rem;
 }
 
 .siteNav {
   display: flex;
   margin-inline-start: auto;
-  gap: clamp(0.9rem, 2vw, 2rem);
-  font-size: 0.78rem;
+  gap: clamp(1.1rem, 2.2vw, 2.2rem);
+  font-family: var(--font-meta);
+  font-weight: 500;
+  font-size: 0.7rem;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
 }
+.siteNav a { transition: color 0.25s ease; }
 
 .readingOutlineSlot:empty { display: none; }
 .readingOutlineSlot:not(:empty) { margin-inline-start: 1.25rem; }
@@ -159,9 +104,10 @@
   border: 1px solid var(--stroke-default);
   background: transparent;
   color: var(--ink-1);
-  font-size: 0.72rem;
+  font-family: var(--font-meta);
+  font-size: 0.66rem;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   cursor: pointer;
 }
 
@@ -206,3 +152,66 @@
     outline-offset: 2px;
   }
 }
+
+/* Brand and navigation share the observatory identity on every route. */
+.siteHeader .brand { gap:.6rem; min-width:44px; min-height:44px; justify-content:center; flex-shrink:0; }
+.siteHeader .brandMark { display:flex; flex:none; inline-size:40px; block-size:40px; position:relative; isolation:isolate; padding:0; border:0; border-radius:50%; overflow:hidden; }
+/* A single circular viewport for poster and every decoded video frame.
+   The loop transition is encoded in the media, not layered in CSS. The video
+   is the base layer; the vector emblem sits above it and cross-fades out while
+   the owner's hover film plays, then returns when it pauses. */
+.siteHeader .brandEmblemVideo { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; pointer-events:none; border-radius:50%; opacity:0; transition:opacity .35s ease; }
+.siteHeader .brandEmblemVideo[data-playing] { opacity:1; }
+.siteHeader .brandEmblem { position:absolute; inset:0; width:100%; height:100%; color:#d9c193; pointer-events:none; transition:opacity .35s ease; }
+.siteHeader .brandEmblem[data-hidden] { opacity:0; }
+.siteHeader .brandEmblemGlint { color:#f5dfb3; opacity:0; transform-box:fill-box; transform-origin:center; }
+.siteHeader .brandEmblem[data-animated] .brandEmblemGlint { opacity:.9; animation:brandEmblemGlint 14s linear infinite; }
+/* Variant 1, the owner's pick: paired caustic arcs (40s) against two faint
+   outer whispers (60s reverse). The whispers breathe within their own faint
+   range so the drawing stays exactly the chosen one. */
+.siteHeader .brandEmblemSwirlA,.siteHeader .brandEmblemSwirlB { transform-box:view-box; transform-origin:50% 50%; }
+.siteHeader .brandEmblem[data-animated] .brandEmblemSwirlA { animation:brandVortexA 40s linear infinite; }
+.siteHeader .brandEmblem[data-animated] .brandEmblemSwirlB { animation:brandVortexB 60s linear infinite reverse; }
+.siteHeader .brandEmblem[data-animated] .brandEmblemEcho { animation:brandEmblemEcho 5s ease-in-out infinite alternate; }
+@keyframes brandEmblemGlint { to { transform:rotate(360deg); } }
+@keyframes brandEmblemEcho { from { opacity:.3; } to { opacity:.5; } }
+@keyframes brandVortexA { to { transform:rotate(360deg); } }
+@keyframes brandVortexB { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .siteHeader .brandEmblemGlint,.siteHeader .brandEmblemEcho,.siteHeader .brandEmblemSwirlA,.siteHeader .brandEmblemSwirlB { animation:none; } }
+@media (forced-colors:active) { .siteHeader .brandEmblem { color:CanvasText; } .siteHeader .brandEmblemGlint { opacity:0; } }
+@media (forced-colors:active) { .siteHeader .brandMark { outline:1px solid CanvasText; outline-offset:1px; } }
+.siteHeader .brandText { display:grid; gap:.3rem; justify-items:center; }
+.siteHeader .brandText strong { font:500 1.06rem/1 var(--font-display); letter-spacing:.22em; text-indent:.22em; text-transform:uppercase; white-space:nowrap; color:var(--ink-1); }
+.siteHeader .brandText small { display:flex; align-items:center; gap:.5em; font:400 .5rem/1 var(--font-meta); letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); white-space:nowrap; }
+.siteHeader .brandText small::before,.siteHeader .brandText small::after { content:""; width:1.1em; height:1px; flex:none; background:currentColor; opacity:.55; }
+.menuButton,.siteMenuFallback summary { border-radius:5px; background:var(--instrument-base); border-color:var(--instrument-line-strong); color:var(--instrument-text); }
+.menuButton svg { width:18px; height:18px; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; flex:none; }
+.menuButton[aria-expanded="true"] { border-color:var(--instrument-gold); background:var(--instrument-selected); }
+.siteMenu a[aria-current="page"],.siteMenuFallback a[aria-current="page"] { color:var(--instrument-gold); box-shadow:inset 2px 0 var(--instrument-gold); }
+.siteMenu a:hover,.siteMenuFallback a:hover { background:var(--instrument-raised); }
+@media (min-width:721px) and (max-width:1020px) {
+ /* The publication name is never hidden: on a narrow shell it shrinks instead. */
+ .siteHeader:not([data-observatory]) .brandText strong { font-size:.92rem; letter-spacing:.2em; text-indent:.2em; }
+ .siteHeader:not([data-observatory]) .brandText small { font-size:.46rem; letter-spacing:.15em; }
+}
+@media (max-width:720px) {
+ /* Explicit display beats the shared `.brandText { display:none }` primitive:
+    the name stays on screen at phone widths, only the type gets smaller. */
+ .siteHeader .brandText { display:grid; gap:.24rem; justify-items:center; }
+ .siteHeader .brandText strong { font-size:.86rem; letter-spacing:.2em; text-indent:.2em; }
+ .siteHeader .brandText small { font-size:.44rem; letter-spacing:.15em; gap:.4em; }
+ .siteHeader .brandText small::before,.siteHeader .brandText small::after { width:.8em; }
+ .siteHeader .brandMark { inline-size:34px; block-size:34px; }
+ .siteHeader .menuButton { display:inline-flex; align-items:center; gap:.4rem; padding:.55rem .65rem; }
+ .siteHeader .readingOutlineSlot:not(:empty) { min-width:0; }
+ .siteMenuFallback nav { background:var(--instrument-base); }
+}
+@media (max-width:360px) {
+ .siteHeader .brandMark { inline-size:30px; block-size:30px; }
+ .siteHeader .brandEmblemEcho { display:none; }
+ .siteHeader .brandText strong { font-size:.78rem; letter-spacing:.18em; text-indent:.18em; }
+ .siteHeader .brandText small { font-size:.4rem; letter-spacing:.14em; }
+ .siteHeader .menuButton { font-size:.66rem; padding:.5rem; gap:.25rem; }
+ .siteHeader .menuButton svg { width:14px; }
+}
+@media (forced-colors:active) { .menuButton[aria-expanded="true"],.siteMenu a[aria-current="page"] { outline:2px solid Highlight; outline-offset:-2px; } }

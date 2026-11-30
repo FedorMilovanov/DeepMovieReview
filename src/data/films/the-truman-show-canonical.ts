@@ -12,6 +12,7 @@ import {
 import { trumanCanonicalScenes } from "./the-truman-show-scene-inventory";
 import { theTrumanShowArticle } from "./the-truman-show-article";
 import { trumanComparison } from "./the-truman-show-comparison";
+import { theTrumanShowInvestigation } from "./the-truman-show-investigation";
 
 /**
  * «Шоу Трумана» (The Truman Show, 1998, Питер Уир) — canonical edition.
@@ -133,6 +134,97 @@ const spotlightReadings: FilmSceneReading[] = [
   },
 ];
 
+// Bounded 6-lens readings for the three further dramatic pivot scenes across
+// Acts 02–04 (MINOR, MAJOR, ENDING). Every reading cites only evidence inside
+// the same scene and explicitly names its verification boundary.
+const paranoiaSceneReadings: FilmSceneReading[] = [
+  {
+    lens: "story", spoilerLevel: "MINOR", support: { evidenceIds: ["truman-ev-radio", "truman-ev-europe", "truman-ev-elevator"] },
+    text: "В одной главе сходятся три сбоя быта: текст субтитров с координацией маршрута, газетная полоса о зачистке бездомных и лифт, за дверью которого открывается служебный коридор. Каждый элемент проверен отдельно; звук радио по кадру не сверялся.",
+  },
+  {
+    lens: "people", spoilerLevel: "MINOR", support: { evidenceIds: ["truman-ev-radio", "truman-ev-elevator"] },
+    text: "Труман переходит от пассивного удивления к проверке пространства на прочность — он открывает служебную дверь и видит съёмочную изнанку. По отдельным кадрам нельзя определить его внутреннее состояние помимо видимого действия.",
+  },
+  {
+    lens: "relationships", spoilerLevel: "MINOR", support: { evidenceIds: ["truman-ev-radio", "truman-ev-elevator"] },
+    text: "Город впервые проявляется как скоординированная массовка: в тексте субтитров появляется команда «Stand by, all extras», а за дверью лифта стоят люди со съёмочной площадки. Реакцию близких из этих кадров вывести нельзя.",
+  },
+  {
+    lens: "ideas", spoilerLevel: "MINOR", support: { evidenceIds: ["truman-ev-europe", "truman-ev-elevator"] },
+    text: "Декорация держится не на запретах, а на правдоподобных объяснениях в газетах и привычных границах маршрута. Как только человек сходит с привычной траектории, за дверью видна конструкция.",
+  },
+  {
+    lens: "moral-world", spoilerLevel: "MINOR", support: { evidenceIds: ["truman-ev-radio", "truman-ev-europe"] },
+    text: "Печать и наблюдение работают на удержание прежней картины мира; при этом по одному кадру газеты нельзя установить, тот ли самый бездомный снят рядом с полицейским.",
+  },
+  {
+    lens: "craft", spoilerLevel: "MINOR", support: { evidenceIds: ["truman-ev-elevator", "truman-ev-radio"] },
+    text: "Пространственный сдвиг показан буквально — вместо кабины за створками открывается глубина съёмочного коридора. Длительность прохода и звучание частоты отдельными кадрами и SRT не доказываются.",
+  },
+];
+
+const mococoaSceneReadings: FilmSceneReading[] = [
+  {
+    lens: "story", spoilerLevel: "MAJOR", support: { evidenceIds: ["truman-ev-mococoa", "truman-ev-cocoa-subtitles", "truman-ev-knife", "truman-ev-knife-tools", "truman-ev-meryl-held"] },
+    text: "Домашний разговор распадается на рекламную вставку о какао, эпизод с кухонными инструментами «Chef's Pal» и физическое удержание Мэрил. Визуальные кадры и текстовая дорожка субтитров проверены раздельно.",
+  },
+  {
+    lens: "people", spoilerLevel: "MAJOR", support: { evidenceIds: ["truman-ev-knife-tools", "truman-ev-meryl-held", "truman-ev-knife-call"] },
+    text: "Срыв делает обоих участников уязвимыми: Мэрил держит кухонные инструменты перед собой, Труман удерживает её, в субтитрах и проверенной дорожке звучит «Do something!». Отдельные кадры и аудио без привязки говорящего не устанавливают ничьих намерений.",
+  },
+  {
+    lens: "relationships", spoilerLevel: "MAJOR", support: { evidenceIds: ["truman-ev-mococoa", "truman-ev-cocoa-subtitles", "truman-ev-meryl-held"] },
+    text: "Именно внутри брака контрактная речь и интимный конфликт сталкиваются лоб в лоб: реклама врывается в минуту, когда человек ждёт ответа от жены. Кто именно адресат просьбы «Do something!», по SRT и одной дорожке не установлено.",
+  },
+  {
+    lens: "ideas", spoilerLevel: "MAJOR", support: { evidenceIds: ["truman-ev-cocoa-subtitles", "truman-ev-tools-subtitles"] },
+    text: "Язык потребления вытесняет язык близости: реплики о «натуральных бобах» и выборе «dice me, slice me or peel me» подменяют разговор на товарную витрину. Интонация этих реплик отдельно не сверялась.",
+  },
+  {
+    lens: "moral-world", spoilerLevel: "MAJOR", support: { evidenceIds: ["truman-ev-mococoa", "truman-ev-knife-tools", "truman-ev-meryl-held"] },
+    text: "Сцена не позволяет свести конфликт к схеме «герой против злодейки»: обман разрушает доверие Трумана, но удержание человека на кухне тоже показано без оправдания. Объяснение давления роли не равно оправданию поступка.",
+  },
+  {
+    lens: "craft", spoilerLevel: "MAJOR", support: { evidenceIds: ["truman-ev-knife", "truman-ev-knife-tools", "truman-ev-meryl-held"] },
+    text: "Реквизит «Chef's Pal» сначала лежит в упаковке на столе, затем оказывается в руках Мэрил, а точка наблюдения в кадре с удержанием показывает кухню через экран трансляции. Монтажный ритм между этими кадрами здесь не измеряется.",
+  },
+];
+
+const finalActSceneReadings: FilmSceneReading[] = [
+  {
+    lens: "story", spoilerLevel: "ENDING", support: { evidenceIds: ["truman-ev-wall", "truman-ev-dialog", "truman-ev-nocamera", "truman-ev-exit"] },
+    text: "Труман доходит до плоской панели неба с лестницей, в субтитрах фиксируется разговор с создателем и реплика об отсутствии камеры в голове, после чего герой кланяется в проёме двери EXIT.",
+  },
+  {
+    lens: "people", spoilerLevel: "ENDING", support: { evidenceIds: ["truman-ev-nocamera", "truman-ev-exit"] },
+    text: "Даже в полностью просматриваемом мире Труман сохраняет внутреннюю непрозрачность («У вас никогда не было камеры в моей голове») и уходит без крика — прощальной формулой и поклоном.",
+  },
+  {
+    lens: "relationships", spoilerLevel: "ENDING", support: { evidenceIds: ["truman-ev-dialog", "truman-ev-nocamera"] },
+    text: "Создатель и подопечный впервые говорят напрямую: один предлагает защищённость внутри павильона, другой отказывается оставаться объектом заботы без согласия. Голоса и интонации диалога по тексту субтитров не сверялись.",
+  },
+  {
+    lens: "ideas", spoilerLevel: "ENDING", support: { evidenceIds: ["truman-ev-wall", "truman-ev-dialog"] },
+    text: "Лестница упирается в нарисованный горизонт, а вопрос «Ничего не было настоящим?» получает ответ «Настоящим был ты» — граница между подлинной личностью и искусственной средой становится видимой буквально.",
+  },
+  {
+    lens: "moral-world", spoilerLevel: "ENDING", support: { evidenceIds: ["truman-ev-dialog", "truman-ev-exit"] },
+    text: "Финал сталкивает безопасность без свободы и шаг в неизвестность без гарантий. Кадр с дверью EXIT показывает выбор ухода, но не обещает, что внешний мир окажется лёгким или чистым.",
+  },
+  {
+    lens: "craft", spoilerLevel: "ENDING", support: { evidenceIds: ["truman-ev-wall", "truman-ev-exit"] },
+    text: "Оптическая иллюзия горизонта разбирается в одном пространстве: небо оказывается плоской стенкой, а проём двери EXIT образует тёмный прямоугольник, в который уходит фигура героя.",
+  },
+];
+
+const trumanSceneLensReadingsById: Record<string, FilmSceneReading[]> = {
+  "truman-sc-day-10909": spotlightReadings,
+  "truman-sc-paranoia": paranoiaSceneReadings,
+  "truman-sc-mococoa": mococoaSceneReadings,
+  "truman-sc-final-act": finalActSceneReadings,
+};
+
 export const theTrumanShowCanonicalPackage: FilmPackage = {
   schemaVersion: 1,
   comparison: trumanComparison,
@@ -146,6 +238,7 @@ export const theTrumanShowCanonicalPackage: FilmPackage = {
     genre: ["драма", "комедия", "антиутопия"],
     premise:
       "Труман живёт в тихом Сихейвене и не знает, что его город — декорация телешоу. Первые сбои дают ему повод усомниться в привычном мире.",
+    catalogTeaser: "Каждое утро Труман здоровается с соседями. Что заставляет нас всматриваться в этот обыкновенный ритуал?",
     thesisQuestion:
       "Что дороже: безопасная клетка, где всё устроено, — или истина, за которую придётся заплатить всем, что имеешь?",
     status: "published",
@@ -167,7 +260,7 @@ export const theTrumanShowCanonicalPackage: FilmPackage = {
   },
   scenes: trumanCanonicalScenes.map((scene) => ({
     id: scene.id,
-    lensReadings: scene.id === "truman-sc-day-10909" ? spotlightReadings : undefined,
+    lensReadings: trumanSceneLensReadingsById[scene.id],
     sequenceIndex: scene.sequenceIndex,
     shortLabel: scene.shortLabel,
     summary: scene.summary,
@@ -192,6 +285,7 @@ export const theTrumanShowCanonicalPackage: FilmPackage = {
    * number can be typed in by hand.
    */
   article: theTrumanShowArticle,
+  investigation: theTrumanShowInvestigation,
   modules: [
     {
       id: "truman-mod-story",
@@ -1335,7 +1429,7 @@ export const theTrumanShowCanonicalPackage: FilmPackage = {
         { key: "REDEMPTIVE_DIRECTION", label: "Искупительная линия", value: "Есть: выбор истины ценой всего — евангельский по структуре жест; не случайно финал читается как история освобождения." },
       ],
       verdict:
-        "Редкий случай, когда мейнстрим поднимает вопрос о природе реальности и цене личности и не сбрасывает его в финале. Для размышляющего христианина — почти учебная притча о различении голосов: который зовёт к жизни и который — к рейтингу. Решает читатель.",
+        "Обязательный просмотр для взрослого зрителя: редкий случай, когда мейнстрим поднимает вопрос о природе реальности и цене личности и не сбрасывает его в финале. Для размышляющего христианина — почти учебная притча о различении голосов: который зовёт к жизни и который — к рейтингу.",
       qualifications: [
         "Фильм насыщен сценами страха и психологического давления — чувствительному зрителю финальный акт может даться тяжело.",
         "Античность, гностицизм и платоновская пещера — наше сопоставление с фильмом; выборочные материалы и субтитры не заменяют проверку всей картины со звуком.",
@@ -1350,7 +1444,7 @@ export const theTrumanShowCanonicalPackage: FilmPackage = {
       eyebrow: "14 / Метод и источники",
       heading: "Источники и издание — Шоу Трумана",
       spoilerLevel: "NONE",
-      methodologyVersion: "editorial-method-v1",
+      methodologyVersion: "deepwaters-method-v1",
       editorialRevision: "article-v2",
       // Delegated editorial signature (docs/53 §1): the date records an act the
       // editor authorised, so it must never be mistaken for a personal re-read.

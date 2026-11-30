@@ -1684,7 +1684,7 @@ export const theTrumanShowDraftPackage: FilmPackage = {
         { key: "REDEMPTIVE_DIRECTION", label: "Искупительная линия", value: "Есть: выбор истины ценой всего — евангельский по структуре жест; не случайно финал читается как история освобождения." },
       ],
       verdict:
-        "Редкий случай, когда мейнстрим поднимает вопрос о природе реальности и цене личности и не сбрасывает его в финале. Для размышляющего христианина — почти учебная притча о различении голосов: который зовёт к жизни и который — к рейтингу. Решает читатель.",
+        "Обязательный просмотр для взрослого зрителя: редкий случай, когда мейнстрим поднимает вопрос о природе реальности и цене личности и не сбрасывает его в финале. Для размышляющего христианина — почти учебная притча о различении голосов: который зовёт к жизни и который — к рейтингу.",
       qualifications: [
         "Фильм насыщен сценами страха и психологического давления — чувствительному зрителю финальный акт может даться тяжело.",
         "Философский слой (античность, гностицизм, платоновская пещера) в самом фильме не проговорён: без внешнего контекста он читается упрощённо.",
@@ -1699,7 +1699,7 @@ export const theTrumanShowDraftPackage: FilmPackage = {
       eyebrow: "14 / Метод и источники",
       heading: "Источники и издание — Шоу Трумана",
       spoilerLevel: "NONE",
-      methodologyVersion: "editorial-method-v1",
+      methodologyVersion: "deepwaters-method-v1",
       editorialRevision: "research-draft-2-master-intake",
       analyzedEdition:
         "Viewing master identified 2026-09-15: The Truman Show (1998) BDRip.mkv; Matroska; 13,099,008,485 bytes; SHA-256 E8543F612DA5063D94A11DBC5D434489B8C24718932A30FDD21E78B124B3B575; 1920×1080 H.264; 24000/1001 fps; measured runtime 01:42:57.792. Dialogue basis: English Original DTS 5.1 + embedded English SubRip. Package remains MASTER_IDENTIFIED + SECONDARY_SOURCES until canonical scene/evidence re-anchor; see docs/38-FILM-001-VIEWING-MASTER-INTAKE.md.",
