@@ -20,20 +20,27 @@ function currentHashId(): string | null {
  */
 export function SpoilerDeepLinkGuard({ spoilerLevel }: { spoilerLevel: SpoilerLevel }) {
   useEffect(() => {
-    function clearStaleHash() {
+    function syncHashTarget() {
       const targetId = currentHashId();
-      if (!targetId || document.getElementById(targetId)) return;
-
-      window.history.replaceState(
-        window.history.state,
-        "",
-        `${window.location.pathname}${window.location.search}`,
-      );
+      if (!targetId) return;
+      const el = document.getElementById(targetId);
+      if (!el) {
+        window.history.replaceState(
+          window.history.state,
+          "",
+          `${window.location.pathname}${window.location.search}`,
+        );
+        return;
+      }
+      const details = el.tagName === "DETAILS" ? (el as HTMLDetailsElement) : el.closest<HTMLDetailsElement>("details");
+      if (details && !details.open) {
+        details.open = true;
+      }
     }
 
-    clearStaleHash();
-    window.addEventListener("hashchange", clearStaleHash);
-    return () => window.removeEventListener("hashchange", clearStaleHash);
+    syncHashTarget();
+    window.addEventListener("hashchange", syncHashTarget);
+    return () => window.removeEventListener("hashchange", syncHashTarget);
   }, [spoilerLevel]);
 
   return null;
