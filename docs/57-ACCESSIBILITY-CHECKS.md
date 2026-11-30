@@ -543,3 +543,43 @@ passed. Await actual asynchronous disclosure state up to10s after each single re
 tap, never repeat the input. Persistent mismatch still fails. Record each verified
 open/close, native capabilities/UDID assertions, and actual failure DOM/window PNG.
 The native article must contain sections before testing spoiler projection.
+
+## Native VoiceOver summary-exit candidate: rejected, not a repair
+
+Integration handoff for the reader vertical (brand audit105 §4.5 / tasks107 §6).
+Preserve the **withdrawal and its evidence**, not the rejected extra navigation.
+Full provenance and failure distinctions: [native failure receipt](NATIVE-39FF63C-FAILURE-RECEIPT.md).
+
+- `f19665087e3ae548fe3734fe236af14d8a8e031c` tested one conditional native
+  VO-Shift-Up after actual speech said the cursor was inside a summary. The
+  mandatory fresh-speech assertion expected an exit before the unchanged link
+  name/role check. Actual macOS VoiceOver said **“Stop interacting with the title
+  of summary. You are currently on a selectable text, inside of a summary.”**
+  The exit assertion failed; the subsequent link search was never executed.
+- Official evidence check141416841081, run46284633735:407617 compressed bytes,
+  SHA256 `9d61b25720e0e4b1a031aaeb33b51a0a9a4debe2742895c24b60718321ba6245`.
+  Transport success is not scenario success. Linux fixtures/mock command tests
+  did not establish that the exit utterance would occur on native VoiceOver.
+- **Withdrawn in `7fa9c6bc641447ef565c6c44d21a3f411ec181b1`.** The conditional
+  command, unused classifier and candidate-only unit test were removed; original
+  real-link name/role requirements and time limits were retained. Do not restore
+  these symbols when resolving a reader/style-test merge:
+  `needsVoiceOverSummaryExit`, `voiceOverSummaryExitSpeech`.
+- The same opening “inside of a summary” utterance occurs in verified39ff63c
+  failure and291c8ee success. It does not discriminate failing link scope from
+  successful navigation. Do not infer a necessary extra exit from that phrase.
+- On withdrawn-candidate head7fa9c6b, actual Safari27.2/VoiceOver on macOS15
+  completed the original scenario: check141425340748,408517 compressed bytes,
+  SHA256 `e932ebc69c3482681d807414eb7cf5900793e0f4cdbf0f50a24af0e84e523741`,
+  failures=[],476295ms, final native reflow320 screenshot. This is one individual
+  successful run, not proof of universal stability or a pass on a later merge.
+- **Separate gate remains red:** that same head's iOS Simulator check141429343032
+  failed on homepage target readiness (one45s driver read; no three stable-ready
+  observations within45s), followed by independent XCTest timeout. It did not
+  reach the prior scene-target geometry failure. macOS success cannot clear iOS.
+
+Integration acceptance still requires exact-head full CI, current native checks,
+spoiler-negative controls and reader-session journeys. Do not replay gestures,
+relax role/speech assertions, fabricate speech, or increase deadlines to promote
+this rejected hypothesis. Hosted Apple evidence is native OS/Simulator evidence;
+this Linux workspace does not supply physical-iPhone or local VoiceOver testing.

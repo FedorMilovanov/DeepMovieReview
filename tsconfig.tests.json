@@ -38,6 +38,12 @@
     "src/data/investigation-registry.ts",
     "src/data/films/the-truman-show-production-sources.ts",
     "src/data/films/the-truman-show-production.ts",
-    "src/data/films/production-dossiers.ts"
+    "src/data/films/production-dossiers.ts",
+    "src/data/article-measurements.ts",
+    "src/data/films/the-truman-show-article.ts",
+    "src/data/films/the-truman-show-stills.ts",
+    "src/data/film-registry.ts",
+    "src/data/film-illustrations.ts",
+    "src/data/films/the-truman-show-master-windows.ts"
   ]
 }

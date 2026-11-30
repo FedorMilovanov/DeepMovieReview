@@ -28,6 +28,7 @@ try {
       "--test",
       buildDir + "/tests/regression.test.js",
       buildDir + "/tests/investigation-contract.test.js",
+      buildDir + "/tests/spoiler-contract.test.js",
     ]);
   }
 } finally {
