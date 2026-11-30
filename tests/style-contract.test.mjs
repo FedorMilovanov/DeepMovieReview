@@ -15,6 +15,28 @@ import { gzipSync } from "node:zlib";
 
 const script = resolve("scripts/style-contract.mjs");
 
+test("shared editorial surfaces and frames remain neutral black, not a second blue theme", () => {
+  const root = postcss.parse(readFileSync("src/styles/tokens.css", "utf8")).nodes
+    .find(node => node.type === "rule" && node.selector === ":root");
+  assert.ok(root, "canonical colour tokens");
+  const values = new Map(root.nodes.filter(node => node.type === "decl").map(node => [node.prop, node.value]));
+  function resolveColour(name, depth = 0) {
+    assert.ok(depth < 5, `cyclic colour token: ${name}`);
+    const value = values.get(name);
+    assert.ok(value, `missing colour token: ${name}`);
+    const alias = /^var\((--[\w-]+)\)$/.exec(value);
+    if (alias) return resolveColour(alias[1], depth + 1);
+    assert.match(value, /^#[0-9a-f]{6}$/i, name);
+    return value.slice(1).match(/../g).map(channel => Number.parseInt(channel, 16));
+  }
+  for (const name of ["--instrument-base", "--instrument-panel", "--instrument-raised", "--instrument-selected", "--instrument-line", "--instrument-line-strong"]) {
+    const channels = resolveColour(name);
+    assert.ok(Math.max(...channels) - Math.min(...channels) <= 2, `${name} must be achromatic`);
+    if (!name.includes("-line")) assert.ok(Math.max(...channels) <= 40, `${name} must remain a dark surface`);
+  }
+});
+
+
 test("HTML budgets distinguish UTF-16 units, UTF-8 bytes and estimated gzip bytes", () => {
   const html = "А😀";
   const size = measureHtmlSize(html);
@@ -147,6 +169,18 @@ rejects("style imports reject cycles", ({ write }) => {
   write("src/styles/article/body.css", '@import "../film-article.css";');
 }, /CSS import cycle/);
 
+// The study surface once sat outside both guards: its entry was not checked
+// for appended rules and its parts were not checked for force-priority. These
+// two cases keep it inside the same contract as every other owner (MAX1
+// review, 7258669579 §4).
+rejects("study entry cannot become a catch-all stylesheet", ({ write }) => {
+  write("src/styles/study.css", '@import "./study/base.css";\n.siteHeader { display: none; }');
+}, /put rules in the responsible file/);
+
+rejects("study parts obey the same force-priority budget", ({ write }) => {
+  write("src/styles/study/base.css", ".studyBench { color: red !important; }");
+}, /do not resolve cascade conflicts by force/);
+
 rejects("style imports reject missing owners", ({ write }) => {
   write("src/styles/article/body.css", '@import "./missing.css";');
 }, /ENOENT/);
@@ -184,6 +218,11 @@ test("import reader preserves declarations in cascade order", () => fixture(({ r
   const expected = ["body", "tables", "entry", "entry-plate", "production", "reading", "reading-apparatus", "duel", "outline", "dive", "dive-fear", "dive-atlas"]
     .map((name) => readFileSync(join(root, `src/styles/article/${name}.css`), "utf8")).join("");
   const rules = (text) => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s/g, "");
+  // The scene-study surface is composed into the film-article entry; its rules
+  // are the study owner's, appended after the article's own cascade. The study
+  // side is enumerated part by part, exactly like the article side: reading
+  // study.css back would compare the surface with itself and accept any rule
+  // smuggled into the entry (MAX1 review, 7258669579 §4).
   const studyExpected = ["base", "bench", "timeline", "responsive"]
     .map((name) => readFileSync(join(root, `src/styles/study/${name}.css`), "utf8")).join("");
   assert.equal(rules(surface), rules(expected) + rules(studyExpected));
@@ -747,11 +786,12 @@ test("native Safari probes reject arbitrary code and hostile URL data", async ()
 
 test("real VoiceOver CI preflight starts once and waits for actual service output", async () => {
   const { warmVoiceOver } = await import("../scripts/lib/assistive-commands.mjs");
-  let starts = 0, clock = 0; const phrases = ["", "Real desktop speech"];
+  let starts = 0, clock = 0; const phrases = ["", "missing value", " MISSING VALUE\n", "Real desktop speech"];
   const start = async () => { starts++; };
   await assert.rejects(warmVoiceOver({ start }), /CI-only/); assert.equal(starts, 0);
   const receipt = await warmVoiceOver({ ci: true, start, now: () => clock++, pause: async () => {}, read: async () => phrases.shift(), timeout: 10 });
   assert.equal(starts, 1); assert.equal(receipt.lastPhrase, "Real desktop speech");
+  await assert.rejects(warmVoiceOver({ ci: true, start, now: () => clock++, pause: async () => {}, read: async () => "missing value", timeout: 3 }), /did not become responsive/);
   await assert.rejects(warmVoiceOver({ ci: true, start, now: () => clock++, pause: async () => {}, read: async () => "", timeout: 3 }), /did not become responsive/);
 });
 
@@ -812,13 +852,16 @@ test("reading layout wraps inset artwork and preserves accessible navigation", (
   const view = readFileSync("src/components/film-article/article-view.tsx", "utf8");
   assert.match(view, /<ReadingOutline sections=\{readingSections\}/);
   assert.match(view, /Авторская иллюстрация, не кадр из фильма/);
-  assert.doesNotMatch(view, /<figcaption>\{block.caption\}/);
+  assert.match(view, /<figcaption>Авторская иллюстрация · \{block.caption\}<\/figcaption>/);
   const outline = readFileSync("src/components/film-article/reading-outline.tsx", "utf8");
   assert.match(outline, /aria-label="Разделы статьи без JavaScript"/);
   assert.match(outline, /href=\{`#\$\{id\}`\}/);
   assert.match(outline, /aria-expanded=\{open\}/);
   assert.match(outline, /hidden=\{!open\}/);
-  assert.match(outline, /observer(\?\.|\.)disconnect/);
+  assert.match(outline, /observer\?\.disconnect\(\)/);
+  assert.match(outline, /cancelAnimationFrame\(frame\)/);
+  assert.match(outline, /removeEventListener\("scroll", schedule\)/);
+  assert.match(outline, /removeEventListener\("resize", schedule\)/);
   assert.match(outline, /event.key === "Escape"/);
 });
 
@@ -896,8 +939,13 @@ test("native readiness accommodates slow observation but preserves strict bounde
   clock = 0; reads = 0;
   await assert.rejects(waitForStableNativeTarget(async () => {
     reads++;
-    return { ready: false, conditions: { documentComplete: true, fontsLoaded: false, hitContained: true,
-      untrustedPageText: "must not enter diagnostic receipt" } };
+    return { ready: false, innerWidth: 402, innerHeight: 714, scrollY: 9391, scrollLeft: 0,
+      rect: { x: 31, y: -500, width: 166, height: 44, top: -500, bottom: -456,
+        left: NaN, right: Infinity, untrustedPageText: "must not enter diagnostic receipt" },
+      wrap: { top: -700, bottom: 1200 }, menuRect: { top: "9.5", bottom: null },
+      arbitraryContent: "must not enter diagnostic receipt",
+      conditions: { documentComplete: true, fontsLoaded: false, hitContained: true,
+        untrustedPageText: "must not enter diagnostic receipt" } };
   }, { now: () => clock, pause: async () => { clock += 100; }, timeout: 500 }), error => {
     assert.match(error.message, /did not settle or remained occluded/);
     assert.equal(error.nativeTargetDiagnostics.timeoutMs, 500);
@@ -907,7 +955,12 @@ test("native readiness accommodates slow observation but preserves strict bounde
     assert.deepEqual(error.nativeTargetDiagnostics.recent[0].conditions,
       { documentComplete: true, fontsLoaded: false, hitContained: true });
     assert.ok(error.nativeTargetDiagnostics.recent.every(sample => !sample.ready && sample.stableMatches === 0));
+    assert.deepEqual(error.nativeTargetDiagnostics.recent[0].geometry,
+      { innerWidth: 402, innerHeight: 714, scrollLeft: 0, scrollY: 9391,
+        rect: { x: 31, y: -500, top: -500, bottom: -456, width: 166, height: 44 },
+        wrap: { top: -700, bottom: 1200 } });
     assert.ok(!JSON.stringify(error.nativeTargetDiagnostics).includes("untrustedPageText"));
+    assert.ok(!JSON.stringify(error.nativeTargetDiagnostics).includes("arbitraryContent"));
     return true;
   });
   assert.equal(reads, 5);
@@ -1016,4 +1069,224 @@ test("browser audit exempts only the console log correlated to the requested 404
   assert.equal(expectedDocument404Log({ ...log, source: "javascript" }, [response], path), false);
   assert.equal(expectedDocument404Log({ ...log, url: "https://example.test/missing.js" }, [response], path), false);
   assert.equal(expectedDocument404Log(log, [{ ...response, type: "Script" }], path), false);
+});
+
+test("axe CI gate is independent of reader and native observer failures", () => {
+  const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
+  const axeJob = workflow.match(/^  accessibility-axe:\n([\s\S]*?)(?=^  [\w-]+:|$(?![\s\S]))/m)?.[1];
+  assert.ok(axeJob, "dedicated accessibility job must exist");
+  assert.ok(workflow.includes("cancel-in-progress: ${{ github.ref != 'refs/heads/arena/b698036e-deepmoviereview' }}"),
+    "new integration candidates must queue rather than cancel running native evidence");
+  assert.doesNotMatch(axeJob, /^    needs:/m);
+  assert.doesNotMatch(axeJob, /continue-on-error:|ios-observer-smoke|reader-regression/);
+  assert.match(axeJob, /ref: \$\{\{ github.event.pull_request.head.sha \|\| github.sha \}\}/);
+  assert.match(axeJob, /install --with-deps chromium firefox webkit/);
+  assert.match(axeJob, /npm run test:a11y/);
+  assert.match(axeJob, /publish-a11y-evidence.mjs a11y-report axe/);
+  assert.match(axeJob, /if: always\(\)/);
+  const appJob = workflow.split("  app-shell:\n")[1].split(/^  [\w-]+:/m)[0];
+  assert.match(appJob, /ios-observer-smoke.mjs/);
+  assert.match(appJob, /reader-regression.mjs/);
+  assert.doesNotMatch(appJob, /npm run test:a11y/);
+});
+
+test("VoiceOver chooser query types once and captures only after the complete query", async () => {
+  const { typeVoiceOverQuery } = await import("../scripts/lib/assistive-commands.mjs");
+  const calls = [], options = { capture: "all", timeout: 20000, retries: 1 };
+  const reader = {
+    type: async (text, settings) => calls.push(["type", text, settings]),
+    capture: async (run, settings) => { await run(); calls.push(["capture", settings]); },
+  };
+  await typeVoiceOverQuery(reader, "web content", options);
+  assert.deepEqual(calls, [["type", "web content", { ...options, capture: false }], ["capture", options]]);
+  assert.equal(options.capture, "all", "caller options must not be mutated");
+  const scenario = readFileSync("scripts/assistive-audit.mjs", "utf8");
+  assert.equal(scenario.match(/typeVoiceOverQuery\(reader, "web content", navigationOptions\), \/web content\/i, \{ observeDuring: true \}/g)?.length, 3,
+    "all three chooser paths must retain concurrent speech observation and required phrase assertions");
+  assert.doesNotMatch(scenario, /reader\.type\("web content"/);
+  let captures = 0;
+  await assert.rejects(typeVoiceOverQuery({
+    type: async () => { throw new Error("native typing failed"); },
+    capture: async () => captures++,
+  }, "web content", options), /native typing failed/);
+  assert.equal(captures, 0, "never capture or replay a failed query");
+  await assert.rejects(typeVoiceOverQuery({
+    type: async () => {}, capture: async () => { throw new Error("native capture failed"); },
+  }, "web content", options), /native capture failed/);
+});
+
+test("reader comparison audit opens the native appendix by keyboard before visible assertions", async () => {
+  const { openReaderAppendix } = await import("../scripts/lib/reader-disclosures.mjs");
+  let opened = false; const calls = [];
+  const summary = { focus: async () => calls.push("focus summary") };
+  const appendix = { count: async () => 1, evaluate: async () => opened,
+    locator: selector => { assert.equal(selector, ":scope > summary"); return summary; } };
+  const page = { locator: selector => { assert.equal(selector, ".filmReadingAppendix"); return appendix; },
+    keyboard: { press: async key => { calls.push(key); opened = true; } } };
+  await openReaderAppendix(page);
+  assert.deepEqual(calls, ["focus summary", "Enter"]);
+  await openReaderAppendix(page);
+  assert.equal(calls.length, 2, "an open appendix must not be toggled closed");
+  opened = false; page.keyboard.press = async () => {};
+  await assert.rejects(openReaderAppendix(page), /appendix must open by keyboard/);
+  appendix.count = async () => 0;
+  await assert.rejects(openReaderAppendix(page), /one native reader appendix/);
+});
+
+test("reader homepage journeys use journal admission rather than obsolete film-lens fixtures", () => {
+  const reader = readFileSync("scripts/reader-regression.mjs", "utf8");
+  assert.equal(reader.split("await verifyJournalSelection(page, base").length - 1, 3,
+    "no-script, extra narrow journey and hydrated keyboard cases retain admission checks");
+  for (const oldSelector of [".heroCopy .lede", ".homePathsGrid a", "#lens-radio-story"]) {
+    assert.ok(!reader.includes(oldSelector), `obsolete homepage fixture: ${oldSelector}`);
+  }
+  assert.ok(reader.includes("Back restores actual journal cards"));
+  assert.ok(reader.includes("no-js scene stills and provenance"));
+  assert.ok(reader.includes("no-js journal admission and native scene readings"));
+});
+
+test("reader time gate rejects frozen duration, missing projections and dishonest scope labels", async () => {
+  const { validateProjectedReadingTimes, readerConsentLevels } = await import("../scripts/lib/reader-reading-time.mjs");
+  const samples = readerConsentLevels.map((level, index) => ({ level,
+    byline: `Автор · ≈ ${[2, 5, 15, 32, 36][index]} мин ${level === "FULL" ? "чтения" : "открытого текста"}`,
+    sections: index + 1, readingNote: level === "FULL" ? "Открыт весь текст, включая финал." : "Следующие главы открываются отдельно." }));
+  assert.equal(validateProjectedReadingTimes(samples), samples);
+  assert.doesNotThrow(() => validateProjectedReadingTimes(samples.map(sample => ({ ...sample, byline: sample.byline.toLocaleUpperCase("ru-RU") }))));
+  const frozen = samples.map(sample => ({ ...sample, byline: sample.byline.replace(/≈ \d+/, "≈ 36") }));
+  assert.throws(() => validateProjectedReadingTimes(frozen), /reading time must grow/);
+  assert.throws(() => validateProjectedReadingTimes(samples.slice(1)), /all five consent projections/);
+  const dishonest = structuredClone(samples); dishonest[0].byline = "Автор · ≈ 2 мин чтения";
+  assert.throws(() => validateProjectedReadingTimes(dishonest), /partial projection/);
+  const staticChapters = samples.map(sample => ({ ...sample, sections: 1 }));
+  assert.throws(() => validateProjectedReadingTimes(staticChapters), /additional consent must admit more chapters/);
+});
+
+
+test("failed native scene-link context is bounded, read-only and survives serialization", async () => {
+  const { sceneSupportSnapshot } = await import("../scripts/lib/scene-support-snapshot.mjs");
+  const { safariProbe } = await import("../scripts/lib/safari-desktop.mjs");
+  const { runInNewContext } = await import("node:vm");
+  const rect = { x: 1, y: 2, width: 30, height: 10 };
+  const link = {
+    getAttribute: key => key === "href" ? "#evidence-test" : "День 10 909 — опора",
+    getBoundingClientRect: () => rect, getClientRects: () => [rect],
+  };
+  const details = Object.freeze({ open: true, getBoundingClientRect: () => rect,
+    querySelector: () => ({ textContent: "Опоры · 6" }), querySelectorAll: () => Array(15).fill(link) });
+  const document = { querySelector: () => details };
+  const actual = sceneSupportSnapshot(document);
+  assert.equal(actual.open, true); assert.equal(actual.linkCount, 15);
+  assert.equal(actual.links.length, 12); assert.equal(actual.links[0].clientRects, 1);
+  assert.equal(actual.links[0].href, "#evidence-test");
+  assert.equal(JSON.stringify(actual), runInNewContext(safariProbe("sceneSupportDiagnostics"), { document }));
+  assert.deepEqual(sceneSupportSnapshot({ querySelector: () => null }), { present: false });
+  assert.equal(sceneSupportSnapshot({ querySelector: () => ({ ...details, open: false }) }).open, false);
+  const oversized = { ...link, getAttribute: () => "x".repeat(500), getClientRects: () => [] };
+  const clipped = sceneSupportSnapshot({ querySelector: () => ({ ...details, querySelectorAll: () => [oversized] }) });
+  assert.equal(clipped.links[0].href.length, 240); assert.equal(clipped.links[0].name.length, 240);
+  assert.equal(clipped.links[0].clientRects, 0);
+  const audit = readFileSync("scripts/assistive-audit.mjs", "utf8");
+  assert.ok(audit.indexOf("report.failedSceneSupport = await") > audit.indexOf("report.failures.push(message)"));
+  assert.ok(audit.includes('[/день\\s*10\\s*909/i, /link|ссылк/i]'), "native spoken-link assertion remains mandatory");
+});
+
+test("craft table reader gate opens by keyboard and rejects a non-opening disclosure", async () => {
+  const { openReaderCraftWindows } = await import("../scripts/lib/reader-disclosures.mjs");
+  let opened = false; const calls = [];
+  const disclosure = { count: async () => 1, evaluate: async () => opened,
+    locator: selector => { assert.equal(selector, ":scope > summary"); return { focus: async () => calls.push("focus") }; } };
+  const page = { locator: selector => { assert.equal(selector, "#truman-article-craft-windows"); return disclosure; },
+    keyboard: { press: async key => { assert.equal(key, "Enter"); calls.push(key); opened = true; } } };
+  await openReaderCraftWindows(page); assert.deepEqual(calls, ["focus", "Enter"]);
+  await openReaderCraftWindows(page); assert.equal(calls.length, 2);
+  opened = false; page.keyboard.press = async () => {};
+  await assert.rejects(openReaderCraftWindows(page), /craft disclosure must open by keyboard/);
+  disclosure.count = async () => 0;
+  await assert.rejects(openReaderCraftWindows(page), /one native craft disclosure/);
+  const reader = readFileSync("scripts/reader-regression.mjs", "utf8");
+  assert.ok(reader.includes("await openReaderCraftWindows(page)"));
+  assert.ok(reader.includes('el.scrollLeft > before'), "table must still scroll after real ArrowRight");
+  assert.ok(reader.includes('assert.ok(paint.varied'), "artwork must still paint non-placeholder pixels");
+});
+
+test("hidden-interactive diagnostic exempts only explicitly decorative non-control media", async () => {
+  const { hiddenInteractiveNodes } = await import("../scripts/lib/hidden-interactive.mjs");
+  const node = (tag, attrs = {}, hidden = true) => ({
+    matches: selector => selector === 'video, audio' && ['video', 'audio'].includes(tag),
+    closest: () => hidden ? {} : null,
+    getAttribute: key => attrs[key] ?? null,
+    hasAttribute: key => Object.hasOwn(attrs, key),
+  });
+  const decorative = node('video', { 'aria-hidden': 'true', tabindex: '-1' });
+  const controls = node('video', { 'aria-hidden': 'true', tabindex: '-1', controls: '' });
+  const tabbable = node('video', { 'aria-hidden': 'true', tabindex: '0' });
+  const hiddenLink = node('a', { href: '#main', tabindex: '-1' });
+  const hiddenSelfButton = node('button', { 'aria-hidden': 'true' });
+  const hiddenDiv = node('div', { tabindex: '-1' });
+  const visible = node('button', {}, false);
+  assert.deepEqual(hiddenInteractiveNodes({ querySelectorAll: () => [decorative, controls, tabbable, hiddenLink, hiddenSelfButton, hiddenDiv, visible] }),
+    [controls, tabbable, hiddenLink, hiddenSelfButton, hiddenDiv]);
+});
+
+test("cold-anchor diagnostic rejects late drift, missing samples and non-finite geometry", async () => {
+  const { anchorSamplesWithinTolerance } = await import("../scripts/lib/reader-anchor-samples.mjs");
+  const sample = { top: 194.03, expected: 194, fonts: "loaded" };
+  assert.equal(anchorSamplesWithinTolerance([sample, sample, sample]), true);
+  assert.equal(anchorSamplesWithinTolerance([sample, { ...sample, top: 205.03 }]), false,
+    "an initially correct landing must not hide late drift");
+  for (const samples of [[], [null], [{ ...sample, top: NaN }], [{ ...sample, expected: Infinity }], [{ ...sample, fonts: "loading" }]]) {
+    assert.equal(anchorSamplesWithinTolerance(samples), false);
+  }
+  assert.equal(anchorSamplesWithinTolerance([sample], -1), false);
+  assert.equal(anchorSamplesWithinTolerance([sample], Infinity), false);
+});
+
+test("anchor geometry and font diagnostics stay independent without weakening strict acceptance", async () => {
+  const { assessAnchorSamples, anchorSamplesWithinTolerance } = await import("../scripts/lib/reader-anchor-samples.mjs");
+  const good = { top: 194, expected: 194, fonts: "loaded" };
+  assert.deepEqual(assessAnchorSamples([good]), { geometryPass: true, fontsLoaded: true, pass: true });
+  assert.deepEqual(assessAnchorSamples([good, { ...good, fonts: "loading" }]),
+    { geometryPass: true, fontsLoaded: false, pass: false });
+  assert.deepEqual(assessAnchorSamples([good, { ...good, top: 205 }]),
+    { geometryPass: false, fontsLoaded: true, pass: false });
+  assert.deepEqual(assessAnchorSamples([{ ...good, top: 205, fonts: "loading" }]),
+    { geometryPass: false, fontsLoaded: false, pass: false });
+  const series = [undefined, null, {}, [], [null], [good], [good, { ...good, top: 197 }],
+    [good, { ...good, top: 197.01 }], [good, { ...good, fonts: "loading" }],
+    [{ ...good, top: NaN }], [{ ...good, expected: Infinity }], [{ ...good, fonts: undefined }]];
+  for (const samples of series) for (const tolerance of [undefined, 0, 3, -1, NaN, Infinity]) {
+    const limit = tolerance === undefined ? 3 : tolerance;
+    // Preserve the previous strict predicate independently, not as a call to the new helper.
+    const previous = Number.isFinite(limit) && limit >= 0 && Array.isArray(samples) && samples.length > 0 &&
+      samples.every(sample => Number.isFinite(sample?.top) && Number.isFinite(sample?.expected) &&
+        sample.fonts === "loaded" && Math.abs(sample.top - sample.expected) <= limit);
+    assert.equal(assessAnchorSamples(samples, tolerance).pass, previous);
+    assert.equal(anchorSamplesWithinTolerance(samples, tolerance), previous);
+  }
+});
+
+test("audit DevTools discovery accepts only an owned loopback browser identity", async () => {
+  const { parseDevToolsActivePort, assertOwnedDevToolsVersion } = await import("../scripts/lib/audit-devtools.mjs");
+  const endpoint = parseDevToolsActivePort("39123\r\n/devtools/browser/abc-123\r\n");
+  assert.equal(endpoint.base, "http://127.0.0.1:39123");
+  assert.doesNotThrow(() => assertOwnedDevToolsVersion({ webSocketDebuggerUrl: "ws://127.0.0.1:39123/devtools/browser/abc-123" }, endpoint));
+  for (const text of ["0\n/devtools/browser/a", "65536\n/devtools/browser/a", "9222\nhttps://example.test/", "9222\n/devtools/page/a", "9222\n/devtools/browser/a\nextra", "9222"]) {
+    assert.throws(() => parseDevToolsActivePort(text));
+  }
+  for (const url of ["ws://127.0.0.1:9222/devtools/browser/abc-123", "ws://127.0.0.1:39123/devtools/browser/other", "wss://127.0.0.1:39123/devtools/browser/abc-123"]) {
+    assert.throws(() => assertOwnedDevToolsVersion({ webSocketDebuggerUrl: url }, endpoint));
+  }
+});
+
+test("cold-anchor stress configuration is explicit, bounded and does not relax geometry", async () => {
+  const { anchorComparisonSettings, anchorSamplesWithinTolerance } = await import("../scripts/lib/reader-anchor-samples.mjs");
+  assert.deepEqual(anchorComparisonSettings({}), { rounds: 3, fontDelayMs: 700, cpuRate: 1, widths: [320,390,430,768,1280,1440,1920] });
+  assert.deepEqual(anchorComparisonSettings({ ANCHOR_FONT_DELAY_MS: "300", ANCHOR_CPU_RATE: "4", ANCHOR_WIDTHS: "768,1440", ANCHOR_ROUNDS: "2" }),
+    { rounds: 2, fontDelayMs: 300, cpuRate: 4, widths: [768,1440] });
+  for (const env of [{ ANCHOR_CPU_RATE: "NaN" }, { ANCHOR_CPU_RATE: "0" }, { ANCHOR_CPU_RATE: "9" },
+    { ANCHOR_FONT_DELAY_MS: "-1" }, { ANCHOR_FONT_DELAY_MS: "3001" }, { ANCHOR_WIDTHS: "" },
+    { ANCHOR_WIDTHS: "768,768" }, { ANCHOR_WIDTHS: "100" }, { ANCHOR_ROUNDS: "0" }]) {
+    assert.throws(() => anchorComparisonSettings(env), /Invalid cold-anchor/);
+  }
+  assert.equal(anchorSamplesWithinTolerance([{ top: 204, expected: 194, fonts: "loaded" }]), false);
 });

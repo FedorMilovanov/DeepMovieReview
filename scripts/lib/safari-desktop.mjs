@@ -8,6 +8,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
+import { sceneSupportSnapshot } from "./scene-support-snapshot.mjs";
+
 const executeFile = promisify(execFile);
 const nativeRun = async (file, args) => (await executeFile(file, args, { timeout: 20000, maxBuffer: 8 * 1024 * 1024 })).stdout.trim();
 // A closed set of read-only sources: neither URL data nor arbitrary caller code
@@ -17,6 +19,8 @@ const probes = Object.freeze({
   geometry: "JSON.stringify({width:innerWidth,outer:outerWidth,dpr:devicePixelRatio,scroll:document.documentElement.scrollWidth})",
   focus: "JSON.stringify((() => { const el = document.activeElement; return el ? {tag: el.tagName, text: (el.textContent || '').trim().slice(0, 80), href: el.getAttribute('href'), className: el.className} : null; })())",
   sceneSupport: "JSON.stringify(document.querySelector('#scene-truman-sc-day-10909 .filmSceneSupports')?.open ?? null)",
+  sceneSupportDiagnostics: `JSON.stringify((${sceneSupportSnapshot.toString()})(document))`,
+  articleDisclosures: "JSON.stringify(Object.fromEntries(['truman-article-craft-windows','truman-article-corrections','film-evidence-appendix'].map(id=>[id,document.getElementById(id)?.open ?? null])))",
 });
 export function safariProbe(name) {
   assert.ok(Object.hasOwn(probes, name), "Unknown native Safari read-only probe");
@@ -60,6 +64,8 @@ export async function safariDesktop({ run = nativeRun, ci = process.env.GITHUB_A
       // Read-only native focus identity and disclosure state; input remains VoiceOver's.
       focus: () => read("focus"),
       sceneSupport: () => read("sceneSupport"),
+      sceneSupportDiagnostics: () => read("sceneSupportDiagnostics"),
+      articleDisclosures: () => read("articleDisclosures"),
       async goto(url) {
         await osa('on run argv\ntell application "Safari" to set URL of current tab of window id (item 1 of argv as integer) to item 2 of argv\nend run', windowId, url);
         const deadline = Date.now() + 90000;

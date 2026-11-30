@@ -1,0 +1,289 @@
+// GM-02 study evidence capture — runs in CI to publish auditor-accessible
+// artifacts (screenshots + browser asserts + manifest) instead of relying on
+// ephemeral sandbox URLs. Uses the playwright-core chromium installed by CI.
+// Local override: CHROMIUM_PATH=/path/to/chrome BASE_URL=http://127.0.0.1:3000
+import { chromium } from "playwright-core";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const BASE = process.env.BASE_URL || "http://127.0.0.1:3000";
+const OUT = process.env.EVIDENCE_DIR || "study-evidence";
+mkdirSync(OUT, { recursive: true });
+const exe = process.env.CHROMIUM_PATH || undefined;
+const browser = await chromium.launch({ executablePath: exe, headless: true, args: ["--no-sandbox"] });
+const results = [];
+const record = (name, ok, detail = "") => { results.push({ name, ok, detail }); console.log(`${ok ? "PASS" : "FAIL"} ${name}${detail ? " — " + detail : ""}`); };
+
+async function shot(path, w, h, mobile, name, actions) {
+  const ctx = await browser.newContext({ colorScheme: "dark", reducedMotion: "reduce", viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + path, { waitUntil: "networkidle", timeout: 60000 });
+    for (const a of actions || []) {
+      if (a.click) await page.locator(a.click).first().click({ timeout: 8000 });
+      if (a.eval) await page.evaluate(a.eval);
+      if (a.waitMs) await page.waitForTimeout(a.waitMs);
+    }
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.waitForTimeout(300);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+    await page.screenshot({ path: join(OUT, name + ".png"), fullPage: false });
+    record(`capture ${name}`, overflow, `${w}x${h} overflowOK=${overflow}`);
+  } catch (e) {
+    record(`capture ${name}`, false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
+// Core views (new emblem + viewfinder CTA + concentric entry-plate ring).
+await shot("/", 1440, 900, false, "home-1440");
+await shot("/", 390, 844, true, "home-390");
+await shot("/films/the-truman-show", 1440, 900, false, "film-entry-1440");
+await shot("/films/the-truman-show", 390, 844, true, "film-entry-390");
+const unlock = [
+  { click: '.studyBeat[data-divergence="true"]', waitMs: 200 },
+  { click: '.studyPosition[aria-pressed="false"]' },
+  { click: '.studyPosition[aria-pressed="false"]', waitMs: 200 },
+];
+await shot("/films/the-truman-show/study/kitchen?spoilers=major", 1440, 900, false, "study-after-1440", unlock);
+await shot("/films/the-truman-show/study/kitchen?spoilers=major", 390, 844, true, "study-after-390", unlock);
+await shot("/films/the-truman-show/study/kitchen?spoilers=major", 1440, 900, false, "study-counter-1440", [{ click: '.studyBeat[data-decisive="true"]', waitMs: 300 }, { eval: "document.querySelector('.studyReadout')?.scrollIntoView({block:'center'})" }]);
+
+// Browser assert: back from film restores the journal #films (GM-02 fix).
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.locator(".observatoryCta").click();
+    await page.waitForSelector("#films", { timeout: 8000 });
+    await page.locator('#films a[href*="/films/the-truman-show"]').first().click();
+    await page.waitForURL("**/films/the-truman-show**", { timeout: 8000 });
+    await page.waitForSelector(".articleShell", { timeout: 8000 });
+    await page.goBack();
+    await page.waitForTimeout(800);
+    const films = await page.locator("#films").count();
+    const cards = await page.locator('#films a[href*="/films/the-truman-show"]').count();
+    const article = await page.locator(".articleShell").count();
+    const title = await page.title();
+    record("back-nav restores #films", films === 1 && cards >= 1 && article === 0 && !/Шоу Трумана/.test(title), `films=${films} cards=${cards} article=${article}`);
+  } catch (e) {
+    record("back-nav restores #films", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
+// Browser assert: NONE kitchen renders no MAJOR text (case-insensitive).
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/films/the-truman-show/study/kitchen?spoilers=none", { waitUntil: "networkidle" });
+    const text = (await page.evaluate(() => document.body.innerText)).toLowerCase();
+    const majorNeedles = ["мэрил держит инструменты", "разворот инструмента к камере не доказывает", "выборка кадров и субтитры не устанавливают"];
+    const leaked = majorNeedles.filter(n => text.includes(n));
+    record("NONE kitchen has no MAJOR text", leaked.length === 0, leaked.length ? "leaked: " + leaked.join("; ") : "gate only");
+  } catch (e) {
+    record("NONE kitchen has no MAJOR text", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
+// Browser assert: GM-02 study controls meet WCAG 2.5.8 Target Size (Minimum) —
+// every visible study-owned control is >=24x24 CSS px at narrow width and at 2x
+// zoom. Scoped to the study surface; the global experience panel and the shared
+// breadcrumbs belong to other owners and are deliberately not asserted here.
+const STUDY_CONTROLS = ".studyLinks a, .studyMeta a, .studyBasis summary, .studyPosition, .studyPrimary, .studyGateActions a";
+async function tapTargets(w, dsf, level, name) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: dsf, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(`${BASE}/films/the-truman-show/study/kitchen?spoilers=${level}`, { waitUntil: "networkidle" });
+    await page.waitForSelector(".studyShell, .studyGate", { timeout: 10000 });
+    const small = await page.evaluate((sel) => {
+      const out = [];
+      for (const el of document.querySelectorAll(sel)) {
+        const r = el.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) continue;
+        const cs = getComputedStyle(el);
+        if (cs.visibility === "hidden" || cs.display === "none") continue;
+        if (r.width < 24 || r.height < 24) out.push(`${el.tagName.toLowerCase()}.${(el.className || "").toString().split(" ")[0]} ${Math.round(r.width)}x${Math.round(r.height)}`);
+      }
+      return out;
+    }, STUDY_CONTROLS);
+    record(`study tap targets >=24px ${name}`, small.length === 0, small.length ? "small: " + small.join("; ") : `${w}@${dsf} ${level}`);
+  } catch (e) {
+    record(`study tap targets >=24px ${name}`, false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+await tapTargets(320, 1, "major", "320");
+await tapTargets(640, 2, "major", "640@2");
+await tapTargets(320, 1, "none", "320-gate");
+
+// Browser assert: a manifest-offset timecode says so in the readout itself, with
+// the basis disclosure still closed. The kitchen study cites four clip-manifest
+// offsets and one exact subtitle window, so both states must be observable.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/films/the-truman-show/study/kitchen?spoilers=major", { waitUntil: "networkidle" });
+    await page.waitForSelector(".studyBench", { timeout: 10000 });
+    const count = await page.locator(".studyBeat").count();
+    let approximate = 0, exact = 0, missingCaveat = 0, basisOpened = 0;
+    for (let i = 0; i < count; i++) {
+      await page.locator(".studyBeat").nth(i).click();
+      await page.waitForTimeout(150);
+      const state = await page.evaluate(() => {
+        const el = document.querySelector(".studyTimecode");
+        const basis = document.querySelector(".studyBasis");
+        return {
+          approximate: el?.hasAttribute("data-approximate") ?? false,
+          text: (el?.textContent || "").replace(/\s+/g, " ").trim(),
+          basisOpen: basis?.hasAttribute("open") ?? false,
+        };
+      });
+      if (state.basisOpen) basisOpened++;
+      if (state.approximate) {
+        approximate++;
+        if (!/привязка приблизительная/.test(state.text)) missingCaveat++;
+      } else {
+        exact++;
+        if (/привязка приблизительная/.test(state.text)) missingCaveat++;
+      }
+    }
+    // Both states must occur (otherwise the marker could be a constant), every
+    // approximate timecode must spell the limit out, and no basis may be opened
+    // to do it — the caveat lives in the readout, not behind the disclosure.
+    const ok = approximate > 0 && exact > 0 && missingCaveat === 0 && basisOpened === 0;
+    record("approximate timecode states its limit while basis stays closed", ok,
+      `approximate=${approximate} exact=${exact} mismatched=${missingCaveat} basisOpened=${basisOpened}`);
+
+    // Every published kitchen record carries a review, so the neutral address
+    // must stay absent: an instrument that cries wolf on verified support is
+    // worse than one that says nothing. (The unrecorded/pending branches are
+    // exercised in the domain suite, where a record can be constructed.)
+    const alarms = await page.locator(".studyVerification").count();
+    record("verified support raises no unrecorded-check address", alarms === 0, `addresses=${alarms}`);
+
+    // The announced statement must carry the cited second and its precision,
+    // not only the prose: a screen-reader user switching beats has to hear that
+    // the support changed. Verify the live region actually contains both and
+    // that its text follows the selected beat.
+    const live = await page.evaluate(() => {
+      const el = document.querySelector(".studyReadoutLive");
+      const tc = document.querySelector(".studyTimecode");
+      const prose = document.querySelector(".studyReadingText");
+      return {
+        atomic: el?.getAttribute("aria-atomic") === "true",
+        polite: el?.getAttribute("aria-live") === "polite",
+        hasTimecode: !!(el && tc && el.contains(tc)),
+        hasProse: !!(el && prose && el.contains(prose)),
+        nested: el ? el.querySelectorAll("[aria-live]").length : -1,
+        text: (el?.textContent || "").replace(/\s+/g, " ").trim(),
+      };
+    });
+    const before = live.text;
+    await page.locator('.studyBeat').first().click();
+    await page.waitForTimeout(200);
+    const after = await page.evaluate(() => (document.querySelector(".studyReadoutLive")?.textContent || "").replace(/\s+/g, " ").trim());
+    const liveOk = live.atomic && live.polite && live.hasTimecode && live.hasProse && live.nested === 0 && after !== before;
+    record("live statement carries the timecode and follows the beat", liveOk,
+      `atomic=${live.atomic} timecode=${live.hasTimecode} prose=${live.hasProse} nested=${live.nested} changed=${after !== before}`);
+  } catch (e) {
+    record("approximate timecode states its limit while basis stays closed", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
+// Browser assert: the publication name stays on screen at phone widths. The
+// owner rejected hiding it to save room; a `display:none` inherited from a
+// shared primitive is invisible in source review and obvious here.
+for (const width of [390, 320]) {
+  const ctx = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: "reduce", isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/films/the-truman-show", { waitUntil: "networkidle" });
+    await page.waitForSelector(".siteHeader .brand", { timeout: 10000 });
+    const name = await page.evaluate(() => {
+      const el = document.querySelector(".siteHeader .brandText");
+      const box = el?.getBoundingClientRect();
+      const style = el ? getComputedStyle(el) : null;
+      return {
+        text: (el?.textContent || "").replace(/\s+/g, " ").trim(),
+        w: Math.round(box?.width || 0), h: Math.round(box?.height || 0),
+        display: style?.display, visibility: style?.visibility,
+      };
+    });
+    record(`publication name stays visible at ${width}px`,
+      name.display !== "none" && name.visibility !== "hidden" && name.w > 10 && name.h > 5 && /CAUSTICS/i.test(name.text),
+      `text="${name.text}" ${name.w}x${name.h} display=${name.display}`);
+  } catch (e) {
+    record(`publication name stays visible at ${width}px`, false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
+// Browser assert: the scrolled header is a full-bleed bar. The owner saw the
+// page texture show through beside the bar because the opaque surface only
+// covered a narrowed, centred box. The surface must span the viewport on every
+// page (not just the observatory home, which has its own width override).
+for (const width of [1440, 390]) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce", isMobile: width < 700, hasTouch: width < 700 });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/films/the-truman-show", { waitUntil: "networkidle" });
+    await page.waitForSelector(".siteHeader", { timeout: 10000 });
+    await page.evaluate(() => window.scrollTo(0, 900));
+    await page.waitForFunction(() => document.querySelector(".siteHeader")?.hasAttribute("data-scrolled"), { timeout: 5000 });
+    const bar = await page.evaluate(() => {
+      const r = document.querySelector(".siteHeader").getBoundingClientRect();
+      return { gapL: Math.round(r.left), gapR: Math.round(innerWidth - r.right), w: Math.round(r.width) };
+    });
+    record(`scrolled header is full-bleed at ${width}px`,
+      bar.gapL <= 1 && bar.gapR <= 1,
+      `gapL=${bar.gapL} gapR=${bar.gapR} width=${bar.w}`);
+  } catch (e) {
+    record(`scrolled header is full-bleed at ${width}px`, false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
+// Browser assert: a hover video that fails must leave a readable mark. The
+// media load algorithm drops the queued `pause` event, so a handler that trusts
+// `onPause` keeps the playing state set: the video has no source and the vector
+// idle face stays hidden, and the header shows an empty circle.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
+  const page = await ctx.newPage();
+  try {
+    await page.route("**/caustics-hover.mp4", route => route.abort());
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.waitForSelector(".siteHeader .brand", { timeout: 10000 });
+    await page.locator(".siteHeader .brand").hover();
+    await page.waitForTimeout(1200);
+    const state = await page.evaluate(() => {
+      const video = document.querySelector(".brandEmblemVideo");
+      const idle = document.querySelector(".brandEmblem");
+      return {
+        src: video?.getAttribute("src") ?? null,
+        playing: video?.hasAttribute("data-playing") ?? false,
+        idleHidden: idle?.hasAttribute("data-hidden") ?? true,
+        idleBox: idle ? Math.round(idle.getBoundingClientRect().width) : 0,
+      };
+    });
+    record("a failed emblem video leaves the idle face visible",
+      !state.src && !state.playing && !state.idleHidden && state.idleBox > 0,
+      `src=${state.src} playing=${state.playing} idleHidden=${state.idleHidden} idleWidth=${state.idleBox}`);
+  } catch (e) {
+    record("a failed emblem video leaves the idle face visible", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
+await browser.close();
+const failed = results.filter(r => !r.ok);
+writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ base: BASE, generatedAt: new Date().toISOString(), results }, null, 2));
+console.log(`STUDY_EVIDENCE ${failed.length === 0 ? "OK" : "FAILURES=" + failed.length} (${results.length} checks)`);
+process.exit(failed.length === 0 ? 0 : 1);
