@@ -32,15 +32,25 @@ export function SpoilerDeepLinkGuard({ spoilerLevel }: { spoilerLevel: SpoilerLe
         );
         return;
       }
-      const details = el.tagName === "DETAILS" ? (el as HTMLDetailsElement) : el.closest<HTMLDetailsElement>("details");
-      if (details && !details.open) {
-        details.open = true;
+      let curr: HTMLElement | null = el;
+      while (curr) {
+        const details: HTMLDetailsElement | null = curr.tagName === "DETAILS" ? (curr as HTMLDetailsElement) : curr.closest<HTMLDetailsElement>("details");
+        if (details) {
+          if (!details.open) details.open = true;
+          curr = details.parentElement;
+        } else {
+          break;
+        }
       }
     }
 
     syncHashTarget();
     window.addEventListener("hashchange", syncHashTarget);
-    return () => window.removeEventListener("hashchange", syncHashTarget);
+    window.addEventListener("popstate", syncHashTarget);
+    return () => {
+      window.removeEventListener("hashchange", syncHashTarget);
+      window.removeEventListener("popstate", syncHashTarget);
+    };
   }, [spoilerLevel]);
 
   return null;

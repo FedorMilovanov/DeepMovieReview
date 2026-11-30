@@ -227,7 +227,7 @@ for (const name of selected) {
               await page.keyboard.press('Enter');
               assert.equal(await analysis.evaluate(el => el.open), false);
             }
-            const context = page.locator('#article-verdict .articleVerdictContext').first();
+            const context = page.locator('#article-verdict .articleQualifications');
             if (await context.count()) {
               await context.locator('summary').focus();
               await page.keyboard.press('Enter');

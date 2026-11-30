@@ -98,9 +98,11 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
   const dossier = (
     <>
       <section className="sectionShell filmPageHero" aria-labelledby="film-title">
-        <Breadcrumbs
-          trail={[{ label: "Фильмы", href: "/films" }, { label: film.title }]}
-        />
+        {!filmPackage.article ? (
+          <Breadcrumbs
+            trail={[{ label: "Фильмы", href: "/films" }, { label: film.title }]}
+          />
+        ) : null}
         <FilmMediaFrame slug={film.slug} variant="hero" />
         <div className="sectionIndex">Фильм / {researchDraft ? "исследовательский черновик" : statusLabels[film.status]} / Схема {filmPackage.schemaVersion}</div>
         {filmPackage.article ? <h2 id="film-title">{film.title}: аналитическое досье</h2> : <h1 id="film-title">{film.title}</h1>}
@@ -175,7 +177,7 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
             <h2 id="spoiler-title">Показывать только то, что разрешил читатель.</h2>
             <p className="sectionIntro">Видимость модулей и их пунктов вычисляется из того же уровня спойлеров — до рендера аналитического содержимого.</p>
           </div>
-          <SpoilerLevelControl pathname={pathname} current={spoilerLevel} />
+          <SpoilerLevelControl pathname={pathname} current={spoilerLevel} ariaLabel={filmPackage.article ? "Уровень спойлеров в досье" : undefined} />
         </div>
         {hiddenModuleCount > 0 ? (
           <p className="spoilerOmissionNotice" aria-live="polite">По текущему уровню спойлеров скрыт{pluralRu(hiddenModuleCount, "", "ы", "о")} {hiddenModuleCount} {pluralRu(hiddenModuleCount, "аналитический", "аналитических", "аналитических")} {pluralRu(hiddenModuleCount, "модуль", "модуля", "модулей")}.</p>
