@@ -486,6 +486,47 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check("questions: no script errors", errors.length === 0, errors.join(" | "));
 }
 
+// 2---0. A level is a separate reader: what was marked at MAJOR is not waiting
+// at ENDING, and it is still there when the reader goes back.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/films/the-truman-show/session?spoilers=major`, { waitUntil: "networkidle" });
+  await page.locator("#plate ol button").nth(0).click();
+  await page.locator("#plate ol button").nth(1).click();
+  const atMajor = (await page.locator("#plate p[aria-live]").innerText()).trim();
+  await page.goto(`${BASE}/films/the-truman-show/session?spoilers=ending`, { waitUntil: "networkidle" });
+  const atEnding = (await page.locator("#plate p[aria-live]").innerText()).trim();
+  await page.goto(`${BASE}/films/the-truman-show/session?spoilers=major`, { waitUntil: "networkidle" });
+  const backAtMajor = (await page.locator("#plate p[aria-live]").innerText()).trim();
+  const keys = await page.evaluate(() => Object.keys(sessionStorage).sort());
+  result.levelIsolation = { atMajor, atEnding, backAtMajor, keys };
+  await context.close();
+
+  check("levels: marks at MAJOR are not waiting at ENDING", atMajor.includes("2") && atEnding.includes("0"), `${atMajor} / ${atEnding}`);
+  check("levels: going back to MAJOR finds the marks again", backAtMajor.includes("2"), backAtMajor);
+  check("levels: the stored key names both the session and the level", keys.every((key) => /^dmr:session:truman-session-0\d:(NONE|MINOR|MAJOR|ENDING|FULL)$/.test(key)), keys.join(","));
+}
+
+// 2---2. The narrow floor: no surface may scroll sideways at 320.
+{
+  const context = await browser.newContext({ viewport: { width: 320, height: 700 } });
+  const page = await context.newPage();
+  const widths = {};
+  for (const [name, path] of [["s01-full", "/session?spoilers=full"], ["s02-major", "/session/truman-session-02?spoilers=major"], ["gate", "/session/truman-session-02?spoilers=minor"]]) {
+    await page.goto(`${BASE}/films/the-truman-show${path}`, { waitUntil: "networkidle" });
+    widths[name] = await page.evaluate(() => ({
+      sideways: document.documentElement.scrollWidth > window.innerWidth + 1,
+      widest: Math.round(Math.max(...[...document.querySelectorAll("body *")].map((node) => node.getBoundingClientRect().right))),
+    }));
+  }
+  result.narrow = widths;
+  await context.close();
+
+  check("320: no session surface scrolls sideways", Object.values(widths).every((value) => value.sideways === false), JSON.stringify(widths).slice(0, 160));
+  check("320: nothing sticks out past the viewport", Object.values(widths).every((value) => value.widest <= 321), JSON.stringify(widths).slice(0, 160));
+}
+
 // 2---1. A reader who does all of it: five marks, three witnesses, one answer,
 // then the reset — and nothing of theirs survives the reset in storage.
 {
