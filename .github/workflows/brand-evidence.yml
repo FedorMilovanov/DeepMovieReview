@@ -73,6 +73,13 @@ jobs:
       - name: Cover guard
         run: node --test tests/cover-hero.test.mjs
 
+      # The handover pack is the cover we give the integrator: fourteen files,
+      # their sizes and hashes, and the reel order printed in docs/108. Checked
+      # rather than asserted, because the list rots the moment a poster is
+      # regenerated or a plate is renamed.
+      - name: Handover pack
+        run: node --test tests/handover-pack.test.mjs
+
       # Document numbers are addresses. Five of them are already contested across
       # the branches that will merge into main; the ratchet refuses a sixth.
       - name: Document numbering
