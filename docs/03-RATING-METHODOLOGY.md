@@ -592,6 +592,25 @@ Distinguish:
 
 The site must be willing to say that an application is debated or low-confidence.
 
+Three consequences for how the layer is presented:
+
+- **Stated, not hidden.** The biblical assessment is part of the review, not an
+  appendix and not a private preference: the site says openly that it judges by
+  Scripture, and names the principle behind each judgment. Concealing the stance
+  would be less honest than stating it.
+- **Ordinary patterns, not only hard cases.** A normalized, socially frictionless
+  behavior (see §11, channel 6) needs the layer more often than an extreme one.
+  Reserving biblical evaluation for "difficult situations" would leave most of the
+  material unexamined.
+- **A verse is read, not listed.** A Scripture citation appears inside the module
+  or paragraph where it does work, next to the sentence that says what it does not
+  prove. Verses are not quoted in the site shell — headers, hero copy, captions,
+  footers — where they would claim depth the surrounding text has not shown. The
+  rule is enforced by a test in the repository, not only by taste.
+
+See `docs/118-BIBLICAL-VIEW-HOW-TO.md` for the public wording and the reasoning
+behind the epigraph decision.
+
 ## 23. Decision analysis rubric
 
 For a difficult choice evaluate:
