@@ -266,6 +266,38 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   check("paper: the print button is a real target", (result.paper.button ?? 0) >= 44 && (result.paper.pdfBytes ?? 0) > 20000, `${result.paper.button} px, ${result.paper.pdfBytes} B`);
 }
 
+// 0-y. Metadata is part of the promise: a title inside the site's own budget,
+// the article as the canonical text, and a nonsense level that fails safe.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  const titles = {};
+  for (const [name, path] of [
+    ["s01-major", "/session?spoilers=major"],
+    ["s01-none", "/session?spoilers=none"],
+    ["s02-major", "/session/truman-session-02?spoilers=major"],
+    ["s02-minor", "/session/truman-session-02?spoilers=minor"],
+    ["nonsense", "/session?spoilers=banana"],
+  ]) {
+    const response = await page.goto(`${BASE}/films/the-truman-show${path}`, { waitUntil: "domcontentloaded" });
+    titles[name] = await page.evaluate(() => ({
+      title: document.title,
+      canonical: document.querySelector('link[rel="canonical"]')?.getAttribute("href") ?? "",
+      robots: document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "",
+      gated: Boolean(document.querySelector("#session-gate")),
+    }));
+    titles[name].status = response?.status() ?? 0;
+  }
+  result.titles = titles;
+  await context.close();
+
+  const names = Object.keys(titles);
+  check("metadata: every session title fits the site's 49-character budget", names.every((name) => titles[name].title.length <= 49), names.map((name) => `${name}:${titles[name].title.length}`).join(" "));
+  check("metadata: the canonical text stays the article", names.every((name) => /\/films\/the-truman-show$/.test(titles[name].canonical)), titles["s01-major"].canonical);
+  check("metadata: the session is not indexed", names.every((name) => titles[name].robots.includes("noindex")), titles["s01-major"].robots);
+  check("metadata: a nonsense level falls back to the closed door", titles.nonsense.status === 200 && titles.nonsense.gated === true, `${titles.nonsense.status}/${titles.nonsense.gated}`);
+}
+
 // 0-z. With scripting off: the instrument says so at the door, and the closed
 // gate needs no notice because it is nothing but links.
 {

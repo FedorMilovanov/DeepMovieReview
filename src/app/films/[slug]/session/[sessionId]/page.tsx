@@ -31,9 +31,12 @@ export async function generateMetadata({ params, searchParams }: SessionPageProp
   if (!filmPackage || !definition) return {};
   const unlocked = canRevealSpoiler(parseSpoilerLevel(query.spoilers), definition.minSpoilerLevel);
   return {
+    // The layout appends « · <site name> », and the site's own budget for a
+    // title is 49 characters: the film's name lives in the description, where
+    // it costs nothing.
     title: unlocked
-      ? `${definition.number} · ${definition.title} — ${filmPackage.film.title}`
-      : `${definition.number} · сеанс наблюдения — ${filmPackage.film.title}`,
+      ? `${definition.number} · ${definition.title}`
+      : `${definition.number} · сеанс наблюдения`,
     description: unlocked
       ? definition.standfirst
       : `Сеанс наблюдения по фильму «${filmPackage.film.title}». Материал открывается на следующем уровне.`,
