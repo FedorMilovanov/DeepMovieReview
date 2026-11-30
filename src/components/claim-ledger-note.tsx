@@ -1,33 +1,56 @@
 import { claimReliability, deriveConfidence } from "@/lib/evidence-reliability";
 import type { ClaimSupport, Confidence, EvidenceReviewBasis } from "@/lib/film-package";
-import { evidenceUnreadableLabels } from "@/lib/presentation-labels";
+import { confidenceLabels, evidenceUnreadableLabels } from "@/lib/presentation-labels";
 import { pluralRu } from "@/lib/plural-ru";
 
 /**
  * What the ledger gives for a claim, printed where the claim is read.
  *
- * Ruling 7256944353 says the reader must see the gap beside the thesis, not
- * inside an appendix he never opens. It also says the article must not carry a
- * grade: «61 абзац с бейджами превращает чтение в приборную панель и учит
- * читателя сканировать по цвету вместо смысла». Both hold here at once, and
- * that is the whole design: the stored confidence word is not printed at all,
- * and in its place stands the one fact a reader can act on — whether the
- * records behind this claim were read, and if not, how many were not.
+ * The audit has been able to say «эти 44 тезиса заявляют больше, чем несут их
+ * записи» since `18a2eea`, but it said it in a report nobody reading the film
+ * ever opens. A gap visible only in an appendix does not exist for the reader:
+ * he reads the thesis, not the register (ruling 7256944353, question 1). So
+ * the derived reading goes next to the stated one — beside it, never instead
+ * of it. Replacing the stored value would be a change of editorial policy
+ * disguised as data cleanup, and nothing here rewrites anything.
  *
- * No derived grade either. `claimReliability` can compute one, and the register
- * uses it, but printing «проверки дают: низкая» would rebuild the scale this
- * component exists to remove, one honest number at a time. `deriveConfidence`
- * is still consulted, for the opposite reason: to tell «checked and recorded»
- * apart from «no reading exists», which is a difference in kind, not in degree.
+ * A line of its own, in readable type. It was first written inline, inside
+ * the uppercase caption that carries the stated grade, which printed the most
+ * consequential sentence on the page at 9.9–10.9 px — smaller than the size a
+ * neighbouring surface had just rejected for the same ruling (7257071985),
+ * and inside a 150 px grid column in the moral ledger. A qualification set in
+ * caption type is a qualification the reader is being invited to skip.
  *
- * Spoiler policy is deliberately not consulted: what is said here describes the
- * check, not the plot.
+ * Three things it can say, all in the same neutral type, with no colour and no
+ * alarm icon: the records read lower than the claim states, the records agree,
+ * or part of what the claim leans on has no recorded check. The last one is an
+ * address, not a punishment — it says where to look, not that somebody lied,
+ * and it says *how much* of the support is unread. A claim with five examined
+ * records and one unexamined leg reads «не записана» as a whole, because the
+ * floor of a set is its weakest member; printing that without the fraction
+ * would tell the reader nobody looked at anything, which is its own untruth.
+ *
+ * The words come from `evidenceUnreadableLabels`, shared with the evidence
+ * card, so the same absence is not described in two vocabularies.
+ *
+ * Spoiler policy is deliberately not consulted. The grade describes the check,
+ * not the plot: «проверки дают: низкая» reveals nothing a hidden record could
+ * leak, and a reading that changed with the reader's level would be a second
+ * number to keep honest.
+ *
+ * `stated` is optional because not every claim on the site carries a stored
+ * grade: a story beat is a sentence with citations and no confidence field,
+ * and the catalogue branch already renders this note beside such beats. With
+ * nothing to agree with, the note prints the reading itself rather than
+ * falling silent or saying only how many records exist — a line that reads
+ * the same for a register of frames and a register of second-hand mentions
+ * tells the reader how many supports there are, not how strong they are.
  */
 export function ClaimLedgerNote({
+  stated,
   support,
   evidenceById,
 }: {
-  /** Kept in the signature so call sites stay explicit; never printed. */
   stated?: Confidence;
   support?: ClaimSupport;
   evidenceById?: ReadonlyMap<string, { basis?: EvidenceReviewBasis }>;
@@ -37,22 +60,17 @@ export function ClaimLedgerNote({
   if (!support?.evidenceIds.length || !evidenceById) return null;
 
   const reading = claimReliability(support, evidenceById);
-  if (!reading) return <span className="claimLedger" data-derived="unrecorded">{" · "}{unreadableSentence(support.evidenceIds, evidenceById)}</span>;
-
-  const approximate = reading.approximate
-    ? " · момент указан приблизительно, не отдельным кадром"
-    : "";
-  const counter = reading.counterevidence > 0
-    ? ` · ${reading.counterevidence} ${pluralRu(reading.counterevidence, "контрзапись", "контрзаписи", "контрзаписей")}`
-    : "";
+  const derived = reading?.confidence ?? null;
 
   return (
-    <span className="claimLedger" data-derived="read">
-      {" · "}
-      {`опоры прочитаны: ${reading.records} ${pluralRu(reading.records, "запись", "записи", "записей")}`}
-      {approximate}
-      {counter}
-    </span>
+    <p className="claimLedger" data-derived={derived ?? "unrecorded"}>
+      {derived === null
+        ? unreadableSentence(support.evidenceIds, evidenceById)
+        : stated !== undefined && derived === stated
+          ? "проверки это подтверждают"
+          : `проверки дают: ${confidenceLabels[derived]}`}
+      {reading?.approximate ? " · момент указан приблизительно, не отдельным кадром" : ""}
+    </p>
   );
 }
 
@@ -63,11 +81,6 @@ export function ClaimLedgerNote({
  * unknown: the first says a check happened elsewhere and not at this second,
  * the second says the ledger holds nothing. When the unread legs disagree
  * about which it is, the sentence says only that they are unread.
- *
- * The fraction is the point: a claim with five examined records and one
- * unexamined leg reads «не записана» as a whole, because the floor of a set is
- * its weakest member. Printing that without the fraction would tell the reader
- * nobody looked at anything, which is its own untruth.
  */
 function unreadableSentence(
   evidenceIds: readonly string[],

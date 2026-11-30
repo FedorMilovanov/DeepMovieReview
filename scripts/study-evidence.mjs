@@ -282,6 +282,85 @@ for (const width of [1440, 390]) {
   await ctx.close();
 }
 
+// РЕД.49 composition contract (owner's design decisions, guarded so a future
+// edit cannot quietly revert them): Depth is the one start cover, the Arch and
+// the scene switch are gone from the homepage, the headline carries no trailing
+// period, the biblical note (Synodal Proverbs 20:27, РЕД.51) is an in-system
+// side cell with a why — not a monument and not a foreign bronze plaque — and
+// the six lenses keep the epic black-and-white board.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.waitForSelector(".observatoryHero", { timeout: 10000 });
+    const comp = await page.evaluate(() => {
+      const hero = document.querySelector(".observatoryHero");
+      const title = document.querySelector("#six-lenses-title");
+      const grid = document.querySelector(".sixLensesGrid");
+      const h1 = document.querySelector("#hero-title");
+      const aside = document.querySelector(".proverbsAside");
+      return {
+        arch: document.querySelectorAll(".heroSceneArch").length,
+        switch: document.querySelectorAll(".heroSceneSwitch").length,
+        scene: hero?.getAttribute("data-scene"),
+        depthCopies: document.querySelectorAll(".heroDepthVideo").length,
+        headline: (h1?.textContent || "").replace(/\s+/g, " ").trim(),
+        monument: document.querySelectorAll(".proverbsSection").length,
+        aside: !!aside,
+        asideWhy: (aside?.querySelector(".proverbsAsideWhy")?.textContent || ""),
+        quote: (aside?.querySelector(".proverbsCell blockquote")?.textContent || ""),
+        ref: (aside?.querySelector(".proverbsCell figcaption")?.textContent || ""),
+        rivets: document.querySelectorAll(".proverbsRivet").length,
+        cellRadius: aside?.querySelector(".proverbsCell") ? getComputedStyle(aside.querySelector(".proverbsCell")).borderTopLeftRadius : "",
+        quoteColor: aside?.querySelector(".proverbsQuote p") ? getComputedStyle(aside.querySelector(".proverbsQuote p")).color : "",
+        lensCards: document.querySelectorAll(".sixLensCard").length,
+        lensTitleColor: title ? getComputedStyle(title).color : "",
+        lensTitleFont: title ? getComputedStyle(title).fontFamily : "",
+        gridGap: grid ? getComputedStyle(grid).rowGap : "",
+      };
+    });
+    record("РЕД.49 Depth is the only start cover (no Arch, no switch)",
+      comp.arch === 0 && comp.switch === 0 && comp.scene === "depth" && comp.depthCopies === 2,
+      `arch=${comp.arch} switch=${comp.switch} scene=${comp.scene} depthCopies=${comp.depthCopies}`);
+    record("РЕД.49 headline carries no trailing period",
+      /the frame/i.test(comp.headline) && !/frame\./.test(comp.headline),
+      `headline="${comp.headline}"`);
+    record("РЕД.51 biblical note: Synodal Proverbs 20:27 as an in-system board cell",
+      comp.monument === 0 && comp.aside && /библейск/i.test(comp.asideWhy) && /глубины сердца/i.test(comp.quote) && /Притчи 20:27/i.test(comp.ref) && comp.rivets === 0 && comp.cellRadius === "0px" && comp.quoteColor === "rgb(230, 225, 216)",
+      `monument=${comp.monument} aside=${comp.aside} rivets=${comp.rivets} radius=${comp.cellRadius} quoteColor=${comp.quoteColor}`);
+    record("РЕД.49 six lenses keep the epic black-and-white board",
+      comp.lensCards === 6 && comp.lensTitleColor === "rgb(244, 240, 233)" && /Oswald/i.test(comp.lensTitleFont) && comp.gridGap === "1px",
+      `cards=${comp.lensCards} color=${comp.lensTitleColor} gap=${comp.gridGap}`);
+  } catch (e) {
+    record("РЕД.49 homepage composition contract", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+// РЕД.49: the article voice keeps the editorial serif, and the Arch relocated
+// from the homepage opens the methodology page as a gateway plate.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/films/the-truman-show", { waitUntil: "networkidle" });
+    await page.waitForSelector(".articleTitle", { timeout: 10000 });
+    const ff = await page.locator(".articleTitle").first().evaluate(el => getComputedStyle(el).fontFamily);
+    record("РЕД.49 article voice keeps the editorial serif", /Georgia/i.test(ff), `font=${ff}`);
+  } catch (e) {
+    record("РЕД.49 article voice keeps the editorial serif", false, String(e).split("\n")[0]);
+  }
+  try {
+    await page.goto(BASE + "/methodology", { waitUntil: "networkidle" });
+    await page.waitForSelector(".methodologyArchPlate img", { timeout: 10000 });
+    const src = await page.locator(".methodologyArchPlate img").getAttribute("src");
+    record("РЕД.49 Arch opens the methodology page", (src || "").includes("gemini-locked-off-poster"), `src=${src}`);
+  } catch (e) {
+    record("РЕД.49 Arch opens the methodology page", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
 await browser.close();
 const failed = results.filter(r => !r.ok);
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ base: BASE, generatedAt: new Date().toISOString(), results }, null, 2));

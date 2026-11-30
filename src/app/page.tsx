@@ -11,8 +11,9 @@ export const metadata: Metadata = {
 // РЕД.49: the home is a single decisive entrance. Depth is the one start cover
 // (the Arch moved to the methodology page); directly below it, the one animated
 // film-choice reel. Below the reel, the method itself — the six CAUSTICS lenses
-// in the owner's epic black-and-white instrument style — with the Proverbs 20:5
-// note set quietly to the side, explaining the biblical lens, not a monument.
+// in the owner's epic black-and-white instrument style — with the biblical note
+// (Synodal Proverbs 20:27) set to the side as a cell of the same board (РЕД.51),
+// explaining the biblical lens, not a monument and not a foreign bronze plaque.
 export default function HomePage() {
   return (
     <>

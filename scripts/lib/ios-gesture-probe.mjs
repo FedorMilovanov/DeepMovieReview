@@ -261,8 +261,10 @@ export function validateNativeMenuTrace(events, baseUrl, route, { afterTimestamp
   "Each menu must start on a fresh Russian mobile document near the top");
   const closedState = state => state?.expanded === "false" && state.navVisible === false && state.navInert === true;
   const openState = state => state?.expanded === "true" && state.navVisible === true && state.navInert === false &&
-    [["Фильмы", "/#films"], ["О журнале", "/methodology"]].every(([label, href]) =>
-      state.links?.some(link => link.label === label && link.href === href));
+    (Array.isArray(state.links)
+      ? [["Фильмы", "/#films"], ["О журнале", "/methodology"]].every(([label, href]) =>
+          state.links?.some(link => link.label === label && link.href === href))
+      : ["Фильмы", "Обзор", "Методология"].every(label => state.labels?.includes(label)));
   assert.ok(closedState(ready.menu) && inViewport(ready.menu, ready), "The menu must initially be closed, visible and hit-contained");
   const next = (after, predicate, message) => {
     const found = trace.find(event => event.seq > after.seq && predicate(event));
