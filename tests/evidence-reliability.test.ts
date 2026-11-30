@@ -1610,3 +1610,43 @@ test("the text of a rendering is read, not cleaned", () => {
   assert.equal(visibleText("<scr<x>ipt>alert(1)</scr<x>ipt>"), "alert(1)", "nested brackets re-form a tag");
   assert.equal(visibleText("без разметки"), "без разметки");
 });
+
+test("the materials a check can be made of are not narrowed to make a stale table compile", () => {
+  // The integration brief (docs/107 §2) tells the integrator that the merged
+  // tree loses three keys of the source dictionary and to «reduce it to one
+  // set — main already has it». Main does not: `src/lib/evidence-reliability.ts`
+  // does not exist in the release commit, and the older table is a stale copy
+  // of this file on the catalogue branch (docs/110). Read literally, the
+  // instruction has a second solution that also makes `tsc` go quiet —
+  // delete `interview`, `secondary` and `production-doc` from the union until
+  // the three-key table fits. That is not a merge resolution, it is a change
+  // to what the register is allowed to record, and no compiler would object.
+  //
+  // So the union is pinned from the other side, with a reason per member.
+  // Removing one of these makes this object have an unknown property and the
+  // build names it; adding one leaves the object incomplete and the build
+  // asks what it is. Three of the six carry no record today — that is the
+  // point: an axis that only admits the materials already used cannot refuse
+  // the first record of a new kind.
+  const whyEachMaterialExists: Record<EvidenceReviewBasis["material"], string> = {
+    frames: "кадры фильма — прямое наблюдение, против которого меряются остальные",
+    "clip-frames": "кадры фрагмента: наблюдение, но окно уже целого фильма",
+    "subtitle-track": "дорожка субтитров: слова есть, сцену никто не видел",
+    interview: "слова участника съёмок — рассказ о фильме, а не фильм",
+    secondary: "чужой разбор: запись о фильме, прошедшая через автора",
+    "production-doc": "производственный документ: намерение, а не экран",
+  };
+  assert.deepEqual([...MATERIALS].sort(), Object.keys(whyEachMaterialExists).sort(),
+    "the suite's list of materials and the union have drifted apart");
+
+  // And each one must already have an answer on the source axis, because the
+  // table that holds those answers is keyed by this union.
+  const distances = MATERIALS.map((material) => [material, evidenceReliability(basis({ material }))?.source] as const);
+  assert.deepEqual(distances.filter(([, source]) => !source).map(([material]) => material), [],
+    "a material with no declared distance from the film");
+  assert.deepEqual(
+    distances.filter(([material]) => material !== "frames" && material !== "clip-frames").map(([, source]) => source),
+    ["mediated", "mediated", "reported", "reported"],
+    "a record about the film is being filed as direct observation of it",
+  );
+});
