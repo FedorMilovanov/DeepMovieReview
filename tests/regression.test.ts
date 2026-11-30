@@ -7497,3 +7497,38 @@ test("atomic FilmPackage promotion delegates verifiedAt validity to the canonica
   );
   assert.equal(source.ingest?.edition.state, "MASTER_IDENTIFIED");
 });
+
+test("the stills route refuses anything that is not a plain still name", async () => {
+  // The route is the only dynamic file handler in the app, so its filename rule is
+  // the whole attack surface: a single dot or slash would turn `readFile` into a
+  // directory reader. The off switch was already tested; the name allowlist was not,
+  // which is the half that matters when the switch is on.
+  const attempts = [
+    "../private.jpg",
+    "..%2Fprivate.jpg",
+    "../../public/art/hero-master.jpg",
+    "assets/film-stills/truman-light-210.jpg",
+    "TRUMAN-LIGHT-210.jpg",
+    "truman-light-210.png",
+    "truman-light-210.jpg.avif",
+    ".",
+    "..",
+  ];
+
+  for (const file of attempts) {
+    const response = await getFilmStill(
+      new Request(`https://example.test/film-stills/${encodeURIComponent(file)}`),
+      { params: Promise.resolve({ file }) },
+    );
+    assert.equal(response.status, 404, `"${file}" must not be served`);
+  }
+
+  const served = await getFilmStill(
+    new Request("https://example.test/film-stills/truman-exit-5700.jpg"),
+    { params: Promise.resolve({ file: "truman-exit-5700.jpg" }) },
+  );
+  assert.equal(served.status, 200, "a real still is served while stills are enabled");
+  assert.equal(served.headers.get("Content-Type"), "image/jpeg");
+  assert.match(served.headers.get("X-Robots-Tag") ?? "", /noindex/);
+  assert.match(served.headers.get("Cache-Control") ?? "", /no-store/);
+});
