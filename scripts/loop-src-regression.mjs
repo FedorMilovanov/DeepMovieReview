@@ -121,6 +121,10 @@ render();
   const diag = async (e) => `${e.message} | videos=${JSON.stringify(await state().catch(() => "n/a"))} | pageErrors=${JSON.stringify(pageErrors.slice(0, 3))}`;
 
   await page.goto(base + "/", { waitUntil: "load" });
+  // Mirror the site's crossfade (observatory.css: .heroDepthVideo transition
+  // opacity .8s ease) so the seam dissolve is genuinely animating in the probe
+  // and its mid-fade state is observable — not an instant opacity flip.
+  await page.addStyleTag({ content: ".probe{transition:opacity .8s ease;}" });
 
   // Phase 1 — mount on old, front plays.
   try {
@@ -139,15 +143,26 @@ render();
     record("src swap: both copies re-point + new URL fetched + front plays", true, `hits.new=${hits.new}`);
   } catch (e) { record("src swap: both copies re-point + new URL fetched + front plays", false, await diag(e)); }
 
-  // Phase 3 — swap mid-dissolve (front near its end, back fading in).
+  // Phase 3 — swap mid-dissolve with an OBSERVABLE fading-state receipt
+  // (ENG 7290786481: a fixed sleep does not prove the dissolve is still active
+  // at the swap). Detect the seam flip, sample BOTH copies mid-fade and require
+  // each opacity strictly between 0 and 1, then swap the source while the fade
+  // is still in flight — a real barrier, not a phase name.
   try {
-    await page.evaluate(() => { const v = document.querySelector("video[data-playing]"); v.currentTime = Math.max(0, v.duration - 0.4); });
-    await page.waitForTimeout(400);
+    const before = await page.evaluate(() => [...document.querySelectorAll("video")].findIndex((v) => v.hasAttribute("data-playing")));
+    await page.evaluate(() => { const v = document.querySelector("video[data-playing]"); v.currentTime = Math.max(0, v.duration - 0.6); });
+    await page.waitForFunction((idx) => {
+      const now = [...document.querySelectorAll("video")].findIndex((v) => v.hasAttribute("data-playing"));
+      return now !== -1 && now !== idx;
+    }, before, { timeout: 10000 });
+    await page.waitForTimeout(220);
+    const fade = await page.evaluate(() => [...document.querySelectorAll("video")].map((v) => Number(getComputedStyle(v).opacity)));
+    assert.ok(fade.length === 2 && fade.every((o) => o > 0.02 && o < 0.98), `mid-dissolve: both copies partially visible, got ${JSON.stringify(fade)}`);
     await set({ src: "/old.webm?v=old2" });
     await bothCurrent("v=old2");
     await frontPlaying();
-    record("src swap mid-dissolve: state re-initialised, front plays", true, `hits.old=${hits.old}`);
-  } catch (e) { record("src swap mid-dissolve: state re-initialised, front plays", false, await diag(e)); }
+    record("src swap mid-dissolve: fading-state observed + state re-initialised", true, `fade=${fade.map((o) => o.toFixed(2)).join("/")} hits.old=${hits.old}`);
+  } catch (e) { record("src swap mid-dissolve: fading-state observed + state re-initialised", false, await diag(e)); }
 
   // Phase 4 — quality off: everything pauses, no data-playing.
   try {
