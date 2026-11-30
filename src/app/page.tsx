@@ -1,3 +1,4 @@
+import { accessibleImageAlt } from "@/lib/presentation-labels";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -12,7 +13,7 @@ import { filmPackages, getFilmPackageBySlug, requireFilmPackageBySlug } from "@/
 import { pluralRu } from "@/lib/plural-ru";
 import { filmStillsServable, homepageFeaturedFilmSlug, isPreviewContentEnabled } from "@/data/site-config";
 import { illustrationView } from "@/data/film-illustrations";
-import { getFilmHomeAsset } from "@/data/visual-assets";
+import { craftMasterAsset, discoveryMasterAsset, getFilmHomeAsset, heroMasterAsset, lensMasterAsset } from "@/data/visual-assets";
 import { projectHomepage, type HomepageViewModel } from "@/lib/homepage-projection";
 import type { Confidence } from "@/lib/film-package";
 import craftMaster from "../../public/art/craft-master.jpg";
@@ -271,7 +272,7 @@ function LensStage({ example, filmSlug }: { example?: HomepageViewModel["sceneEx
             {/* Film frames remain in the analytical article, not in homepage teasers. */}
             <LivingFrame
               art={lensMaster}
-              alt="Фигура спиной перед светящимся дверным проёмом в тёмном коридоре"
+              alt={lensMasterAsset.alt}
               metaLeft="Иллюстрация"
               metaRight="2.39:1"
               label="Иллюстрация: шесть линз прочтения, не кадр фильма"
@@ -362,7 +363,7 @@ function PlatformLanding({ preview }: { preview: boolean }) {
           </div>
           <LivingFrame
             art={heroMaster}
-            alt="Пустой кинозал: луч проектора режет темноту, две фигуры в проходе"
+            alt={heroMasterAsset.alt}
             priority
             metaLeft="Иллюстрация"
             metaRight="2.39:1"
@@ -499,7 +500,7 @@ function PlatformLanding({ preview }: { preview: boolean }) {
         <div className="craftStage">
           <LivingFrame
             art={craftMaster}
-            alt="Крупный план лица в тёплом контровом свете на чёрном фоне"
+            alt={craftMasterAsset.alt}
             metaLeft="Сцена · крупный план"
             metaRight="2.39:1"
             label="Демонстрация: как форма формирует симпатию"
@@ -576,7 +577,7 @@ function PlatformLanding({ preview }: { preview: boolean }) {
         <div className="discoveryPanel">
           <LivingFrame
             art={discoveryMaster}
-            alt="Светящаяся стена контакт-листов с кинокадрами, рука с лупой"
+            alt={discoveryMasterAsset.alt}
             metaLeft="Архив"
             metaRight="Корпус"
             label="Архив корпуса: стена контакт-листов"
@@ -647,7 +648,7 @@ function FilmHero({ data }: { data: HomepageViewModel }) {
         <div className="heroVisual">
           <LivingFrame
             art={homeArtSrc ?? heroMaster}
-            alt={homeArt?.alt ?? `Иллюстрация к разбору «${featuredFilm.title}», не кадр фильма`}
+            alt={accessibleImageAlt(homeArt?.alt ?? `Иллюстрация к разбору «${featuredFilm.title}»`)}
             priority
             metaLeft="Иллюстрация"
             metaRight={homeArt ? "редакционная" : "платформенная"}
@@ -738,7 +739,7 @@ function DataSections({ data, published }: { data: HomepageViewModel; published:
                         unoptimized
                         src={art.src}
                         sizes="(max-width: 720px) 100vw, 36vw"
-                        alt={`ИИ-иллюстрация, не кадр фильма. ${art.alt}`}
+                        alt={accessibleImageAlt(art.alt)}
                         width={art.width}
                         height={art.height}
                         loading="eager"

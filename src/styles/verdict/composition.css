@@ -280,7 +280,7 @@
   z-index: 1;
 }
 
-.filmFinalVerdict > p {
+.filmFinalVerdict > p:not(.claimLedger) {
   max-width: 26ch;
   margin: clamp(2rem, 5cqi, 4.5rem) 0 0;
   color: var(--ink-1);

@@ -20,7 +20,7 @@ import { illustrationView } from "@/data/film-illustrations";
 import type { ArticleMeasurementView, ArticleProjection } from "@/lib/film-article";
 import { articleReadingMinutes } from "@/lib/film-article";
 import { withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
-import { evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels } from "@/lib/presentation-labels";
+import { accessibleImageAlt, evidenceBasisCaveatLabels, evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels, supportLineQualifiers } from "@/lib/presentation-labels";
 
 type ArticleViewProps = {
   article: FilmArticle;
@@ -88,7 +88,7 @@ function ArticleIllustration({
           src={view.src}
           srcSet={view.srcSet}
           sizes={view.sizes}
-          alt={`Авторская иллюстрация, не кадр из фильма. ${view.alt}`}
+          alt={accessibleImageAlt(view.alt)}
           width={view.width}
           height={view.height}
           loading="lazy"
@@ -213,8 +213,7 @@ function ArticleBlockView({
             const record = supports[0];
             return <p className="articleSupportSingle"><a href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>
               Опора · {record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)} · {record.label}
-              {record.basis?.material === "clip-frames" ? " · отдельные кадры фрагмента" : ""}
-              {!record.basis ? " · основа не записана" : record.basis.outcome !== "seen" ? ` · ${evidenceBasisOutcomeLabels[record.basis.outcome]}` : ""}
+              {supportLineQualifiers(record.basis).map((qualifier) => ` · ${qualifier}`).join("")}
             </a></p>;
           })() : supports.length > 1 ? (
             <details className="articleSupport">
@@ -227,8 +226,7 @@ function ArticleBlockView({
                     <span>{record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)}</span>
                     <a href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>
                       {record.label}
-                      {record.basis?.material === "clip-frames" ? " · отдельные кадры фрагмента" : ""}
-                      {!record.basis ? " · основа не записана" : record.basis.outcome !== "seen" ? ` · ${evidenceBasisOutcomeLabels[record.basis.outcome]}` : ""}
+                      {supportLineQualifiers(record.basis).map((qualifier) => ` · ${qualifier}`).join("")}
                     </a>
                   </li>
                 ))}
@@ -281,7 +279,7 @@ function ArticleBlockView({
                       {record.basis
                         ? `${evidenceBasisMaterialLabels[record.basis.material]} · ${evidenceBasisOutcomeLabels[record.basis.outcome]}`
                         : "основа проверки не записана"}
-                      {record.basis?.refusedAncestor ? " · исходная запись отклонена и переписана" : ""}
+                      {record.basis?.refusedAncestor ? ` · ${evidenceBasisCaveatLabels.refusedAncestor}` : ""}
                     </a>
                   </p>
                 );

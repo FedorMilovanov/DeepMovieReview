@@ -559,7 +559,9 @@ test("generated visual assets require reproducible provenance metadata", () => {
     id: "generated-visual-test",
     role: "hero" as const,
     title: "Generated visual test",
-    alt: "Generated fixture visual",
+    // Generated manifests must deny being a frame of the film; the validator
+    // enforces it, so a fixture that stands for a valid one has to say it too.
+    alt: "Иллюстрация ИИ, не кадр из фильма. Generated fixture visual",
     aspectRatio: 2,
     focalPoint: { x: 0.5, y: 0.5 },
     variants: [{

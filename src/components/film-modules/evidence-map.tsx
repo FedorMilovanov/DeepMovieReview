@@ -10,6 +10,7 @@ import { tallyReviewBasis } from "@/lib/evidence-review";
 import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
 import { pluralRu } from "@/lib/plural-ru";
 import {
+  evidenceBasisCaveatLabels,
   evidenceBasisMaterialLabels,
   evidenceBasisOutcomeLabels,
   researchSourceRoleLabels,
@@ -240,6 +241,14 @@ export function FilmEvidenceMap({
           ? `; ${hiddenRecordCount} ${pluralRu(hiddenRecordCount, "запись", "записи", "записей")} скрыто до выбранного уровня спойлеров`
           : ""}
         .
+        {/* The same fact is on every card, but inside a collapsed disclosure.
+            Said once, in the open, it is a property of the ledger rather than
+            a footnote the reader has to assemble from 53 cards. */}
+        {tally.unsigned > 0
+          ? ` ${tally.unsigned === tally.records - tally.unrecorded
+              ? "Ни в одной записи"
+              : `В ${tally.unsigned} ${pluralRu(tally.unsigned, "записи", "записях", "записях")}`} журнал не указывает, кто проверял и когда: основа без подписи не может читаться как самая надёжная.`
+          : ""}
       </p>
       <div className="evidenceMapList">
         {entries.map((entry, index) => (
@@ -359,7 +368,7 @@ function EvidenceRegister({
                           <EvidenceBasisLine basis={record.basis} />
                         </details>
                       ) : <span>Основа: не записана</span>}
-                      <span>Итог: {record.basis ? evidenceBasisOutcomeLabels[record.basis.outcome] : "нет записи в журнале"}{record.basis?.refusedAncestor ? " · переписана после отказа" : ""}</span>
+                      <span>Итог: {record.basis ? evidenceBasisOutcomeLabels[record.basis.outcome] : "нет записи в журнале"}{record.basis?.refusedAncestor ? ` · ${evidenceBasisCaveatLabels.refusedAncestor}` : ""}</span>
                     </div>
                   </th>
                   <td className="evidenceRegisterTime evidenceRegisterExtra">
@@ -376,7 +385,7 @@ function EvidenceRegister({
                   </td>
                   <td className="evidenceRegisterExtra">
                     {record.basis ? evidenceBasisOutcomeLabels[record.basis.outcome] : "нет записи в журнале"}
-                    {record.basis?.refusedAncestor ? " · переписана после отказа" : ""}
+                    {record.basis?.refusedAncestor ? ` · ${evidenceBasisCaveatLabels.refusedAncestor}` : ""}
                   </td>
                 </tr>
               );

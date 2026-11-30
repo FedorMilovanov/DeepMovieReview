@@ -154,6 +154,30 @@
   text-transform: uppercase;
 }
 
+/* The ledger's reading of a claim, printed under the stated one.
+   A line of its own, in type meant to be read: the captions it follows run
+   0.62–0.68rem, uppercase and tracked, and a qualification set at caption
+   size is a qualification the reader is invited to skip. Everything else
+   stays deliberately plain — no colour, no icon, no weight. The line is an
+   address, not an alarm. --ink-3 on --surface-canvas is 9.03:1. */
+.claimLedger {
+  margin: 0.45rem 0 0;
+  max-width: 46ch;
+  color: var(--ink-3);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* The sentence is single-sourced in `evidenceUnreadableLabels`, lowercase so
+   that the evidence card can print it mid-line. Standing alone it starts a
+   sentence, and that is a typographic fact, not a second copy of the words. */
+.claimLedger::first-letter {
+  text-transform: uppercase;
+}
+
 .filmCounterevidence {
   margin-top: 1.25rem;
   padding-top: 1rem;
@@ -306,7 +330,7 @@ article.filmKnowledgeFog {
   border-left: 1px solid var(--stroke-strong);
 }
 
-.filmDecisionJudgment > p:not(.filmCounterevidence) {
+.filmDecisionJudgment > p:not(.filmCounterevidence, .claimLedger) {
   max-width: 34ch;
   color: var(--ink-1);
   font-family: var(--font-display);
