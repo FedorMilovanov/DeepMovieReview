@@ -1650,3 +1650,77 @@ test("the materials a check can be made of are not narrowed to make a stale tabl
     "a record about the film is being filed as direct observation of it",
   );
 });
+
+/**
+ * The note's own rule spends vertical margin and a measure. Both are ignored
+ * on a non-replaced inline box, so this is a pin on the box, not on the tag.
+ *
+ * Round 14 put the reading on its own line, and the stylesheet pays for that
+ * line with `margin: 0.45rem 0 0` and `max-width: 46ch`. A browser honours
+ * neither on an inline element: the sentence glues itself to the end of the
+ * claim it qualifies and runs the full width of its container. The page still
+ * renders, every other test still passes — the class is there, the font-size
+ * is there, the words are there — and the owner's ruling («alongside, as its
+ * own neutral line») quietly stops being true.
+ *
+ * This is not hypothetical. The catalogue branch renders the same note as a
+ * `<span>` and solves the caption-size problem in CSS; in a merged tree the
+ * stylesheet and the element would come from different sides. So the test
+ * does not demand `<p>` — it demands that whatever box the note renders as
+ * can honour the properties its own rule declares.
+ */
+test("the line the stylesheet pays for is a line the box can actually take", () => {
+  const pkg = requireFilmPackageBySlug("the-truman-show");
+  const context: FilmModuleRenderContext = {
+    evidenceById: new Map((pkg.evidence ?? []).map((record) => [record.id, record])),
+    spoilerLevel: "FULL",
+  };
+  const renderOne = (item: FilmModule): string | null => {
+    switch (item.kind) {
+      case "family-youth": return renderToStaticMarkup(createElement(FamilyYouthModuleView, { module: item, context }));
+      case "decision": return renderToStaticMarkup(createElement(DecisionModuleView, { module: item, context }));
+      case "moral-analysis": return renderToStaticMarkup(createElement(MoralAnalysisModuleView, { module: item, context }));
+      default: return null;
+    }
+  };
+
+  const tags = new Set<string>();
+  for (const moduleItem of pkg.modules ?? []) {
+    const html = renderOne(moduleItem) ?? "";
+    for (const match of html.matchAll(/<([a-zA-Z][\w-]*)[^>]*class="claimLedger"/g)) tags.add(match[1].toLowerCase());
+  }
+  assert.ok(tags.size > 0, "sanity: the published film prints at least one reading");
+
+  // Non-replaced inline boxes: the list is deliberately short and explicit,
+  // because being wrong in the other direction (calling a block inline) would
+  // fail a correct tree.
+  const inlineBoxes = new Set(["span", "a", "em", "strong", "i", "b", "small", "label", "code", "abbr"]);
+  const rule = /\.claimLedger\s*\{([^}]*)\}/.exec(readFileSync("src/styles/modules/analysis.css", "utf8"))?.[1] ?? "";
+  assert.ok(rule.trim(), "sanity: the reading has a rule of its own to read");
+
+  /** Properties a non-replaced inline box ignores, with what the reader loses. */
+  const ignoredWhenInline: Array<[RegExp, string]> = [
+    [/(^|;)\s*margin\s*:\s*[^;]*(\d|auto)/, "the blank line above the reading"],
+    [/(^|;)\s*margin-(top|bottom)\s*:/, "the blank line above the reading"],
+    [/(^|;)\s*(max-)?width\s*:/, "the measure that keeps it to one short line"],
+    [/(^|;)\s*(max-)?height\s*:/, "its own height"],
+    [/(^|;)\s*padding-(top|bottom)\s*:/, "the space it reserves above and below"],
+  ];
+  const spent = ignoredWhenInline.filter(([property]) => property.test(rule)).map(([, loss]) => loss);
+  const declaresBox = /(^|;)\s*display\s*:\s*(block|flow-root|inline-block|grid|flex|list-item)/.test(rule);
+  const inlineTags = [...tags].filter((tag) => inlineBoxes.has(tag));
+
+  assert.deepEqual(
+    spent.length > 0 && !declaresBox ? inlineTags : [],
+    [],
+    `.claimLedger spends ${spent.join(" and ")} on a box that cannot take it: the reading renders as `
+      + `<${inlineTags.join(">, <")}>. Give the rule an explicit display, or render the note as a block element.`,
+  );
+
+  // And the converse, so the pin cannot be satisfied by deleting the rule:
+  // the line the ruling asked for is a line, and something has to pay for it.
+  assert.ok(
+    spent.length > 0 || declaresBox,
+    "the reading no longer claims a line of its own — neither margin, nor measure, nor display",
+  );
+});
