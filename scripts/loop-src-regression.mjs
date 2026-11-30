@@ -9,8 +9,11 @@
 // Bundles with a pinned esbuild via npx (no package.json/lock change). The two
 // URLs serve identical bytes on purpose: the variable under test is source
 // identity, not the artistic cut. The fixture is VP8 WebM, which every Chromium
-// decodes — Playwright's bundled Chromium ships no H.264, and the source-
-// identity logic under test is codec-independent.
+// decodes; the source-identity logic under test is codec-independent.
+//
+// CI diagnostics: on GitHub Actions each failure is also emitted as an
+// ::error:: annotation (readable via the check-runs API when runner logs are
+// not reachable), and browser pageerrors are captured into the failure detail.
 //
 // Run: node scripts/loop-src-regression.mjs
 // Local override: CHROMIUM_PATH=/path/to/chrome (same as study-evidence.mjs).
@@ -25,10 +28,14 @@ import assert from "node:assert/strict";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const tmp = mkdtempSync(join(tmpdir(), "loop-src-"));
+const CI = process.env.GITHUB_ACTIONS === "true";
+const annotate = (level, msg) => { if (CI) console.log(`::${level}::${String(msg).replace(/\r?\n/g, " ")}`); };
 const results = [];
+const pageErrors = [];
 const record = (name, ok, detail = "") => {
   results.push(ok);
   console.log(`${ok ? "PASS" : "FAIL"} ${name}${detail ? " — " + detail : ""}`);
+  if (!ok) annotate("error", `LOOP_SRC ${name}${detail ? " — " + detail : ""}`);
 };
 
 let server, browser;
@@ -45,7 +52,7 @@ function render() { mount.render(createElement(SeamlessLoop, props)); }
 (window as unknown as { __set: (p: Record<string, unknown>) => void }).__set = (next) => { props = { ...props, ...next }; render(); };
 render();
 `);
-  execFileSync("npx", ["--yes", "esbuild@0.25.10", entry, "--bundle", "--format=iife", "--jsx=automatic", `--outfile=${join(tmp, "bundle.js")}`, "--log-level=warning"], {
+  execFileSync("npx", ["--yes", "esbuild@0.25.10", entry, "--bundle", "--format=iife", "--jsx=automatic", "--define:process.env.NODE_ENV=\"production\"", `--outfile=${join(tmp, "bundle.js")}`, "--log-level=warning"], {
     cwd: root,
     env: { ...process.env, NODE_PATH: join(root, "node_modules") },
     stdio: "inherit",
@@ -54,7 +61,7 @@ render();
   const media = readFileSync(join(root, "tests/fixtures/loop-probe.webm"));
   const hits = { old: 0, new: 0 };
 
-  // 2. Tiny origin: the probe page plus the same MP4 bytes under two URLs.
+  // 2. Tiny origin: the probe page plus the same WebM bytes under two URLs.
   server = createServer((req, res) => {
     const path = (req.url || "/").split("?")[0];
     if (path === "/") {
@@ -88,8 +95,9 @@ render();
   const port = server.address().port;
   const base = `http://127.0.0.1:${port}`;
 
-  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ["--no-sandbox"] });
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ["--no-sandbox", "--autoplay-policy=no-user-gesture-required"] });
   const page = await browser.newPage();
+  page.on("pageerror", (e) => pageErrors.push(String(e && e.message ? e.message : e)));
   const set = (p) => page.evaluate((next) => window.__set(next), p);
   const frontPlaying = () => page.waitForFunction(() => {
     const v = document.querySelector("video[data-playing]");
@@ -100,6 +108,7 @@ render();
     return vs.length === 2 && vs.every((v) => v.currentSrc.includes(n));
   }, needle, { timeout: 30000 });
   const state = () => page.evaluate(() => [...document.querySelectorAll("video")].map((v) => ({ src: v.currentSrc, paused: v.paused, ready: v.readyState, err: v.error ? v.error.code : 0 })));
+  const diag = async (e) => `${e.message} | videos=${JSON.stringify(await state().catch(() => "n/a"))} | pageErrors=${JSON.stringify(pageErrors.slice(0, 3))}`;
 
   await page.goto(base + "/", { waitUntil: "load" });
 
@@ -109,7 +118,7 @@ render();
     await bothCurrent("v=old");
     assert.ok(hits.old >= 1, "old URL requested");
     record("mount: old source plays", true, `hits.old=${hits.old}`);
-  } catch (e) { record("mount: old source plays", false, e.message + " " + JSON.stringify(await state())); }
+  } catch (e) { record("mount: old source plays", false, await diag(e)); }
 
   // Phase 2 — swap the prop WITHOUT remount: both copies must re-point.
   try {
@@ -118,7 +127,7 @@ render();
     await frontPlaying();
     assert.ok(hits.new >= 1, "new URL actually requested over the network");
     record("src swap: both copies re-point + new URL fetched + front plays", true, `hits.new=${hits.new}`);
-  } catch (e) { record("src swap: both copies re-point + new URL fetched + front plays", false, e.message + " " + JSON.stringify(await state())); }
+  } catch (e) { record("src swap: both copies re-point + new URL fetched + front plays", false, await diag(e)); }
 
   // Phase 3 — swap mid-dissolve (front near its end, back fading in).
   try {
@@ -128,14 +137,14 @@ render();
     await bothCurrent("v=old2");
     await frontPlaying();
     record("src swap mid-dissolve: state re-initialised, front plays", true, `hits.old=${hits.old}`);
-  } catch (e) { record("src swap mid-dissolve: state re-initialised, front plays", false, e.message + " " + JSON.stringify(await state())); }
+  } catch (e) { record("src swap mid-dissolve: state re-initialised, front plays", false, await diag(e)); }
 
   // Phase 4 — quality off: everything pauses, no data-playing.
   try {
     await set({ playing: false });
     await page.waitForFunction(() => [...document.querySelectorAll("video")].every((v) => v.paused && !v.hasAttribute("data-playing")), null, { timeout: 10000 });
     record("quality off: both copies paused", true);
-  } catch (e) { record("quality off: both copies paused", false, e.message); }
+  } catch (e) { record("quality off: both copies paused", false, await diag(e)); }
 
   // Phase 5 — quality on again: front resumes on the SAME source.
   try {
@@ -143,13 +152,17 @@ render();
     await frontPlaying();
     await bothCurrent("v=old2");
     record("quality on: front resumes, source identity kept", true);
-  } catch (e) { record("quality on: front resumes, source identity kept", false, e.message); }
+  } catch (e) { record("quality on: front resumes, source identity kept", false, await diag(e)); }
 
   console.log(`REQUESTS old=${hits.old} new=${hits.new}`);
+} catch (e) {
+  record("setup/runtime (bundle, server or browser launch)", false, `${e && e.message ? e.message : e} | pageErrors=${JSON.stringify(pageErrors.slice(0, 3))}`);
 } finally {
   if (browser) await browser.close().catch(() => {});
   if (server) await new Promise((resolve) => server.close(resolve));
   rmSync(tmp, { recursive: true, force: true });
 }
-console.log(results.every(Boolean) ? "LOOP_SRC_REGRESSION_PASS" : "LOOP_SRC_REGRESSION_FAIL");
-process.exit(results.every(Boolean) ? 0 : 1);
+const pass = results.length > 0 && results.every(Boolean);
+console.log(pass ? "LOOP_SRC_REGRESSION_PASS" : "LOOP_SRC_REGRESSION_FAIL");
+annotate("notice", `LOOP_SRC_RESULT ${pass ? "PASS" : "FAIL"} (${results.filter(Boolean).length}/${results.length})`);
+process.exit(pass ? 0 : 1);

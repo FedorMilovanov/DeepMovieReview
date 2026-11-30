@@ -89,7 +89,11 @@ jobs:
       # copies when the src prop changes (stale-src bug), fetch the new URL,
       # and survive a mid-dissolve swap plus a quality off/on cycle.
       - name: Loop source-replacement regression
-        run: node scripts/loop-src-regression.mjs
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p study-evidence
+          node scripts/loop-src-regression.mjs 2>&1 | tee study-evidence/loop-src-regression.log
 
       - name: Generate the W01 patch against the wave base
         if: always()
