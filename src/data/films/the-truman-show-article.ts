@@ -32,7 +32,7 @@ export const theTrumanShowArticle: FilmArticle = {
   seoDescription:
     "Иллюстрированный разбор «Шоу Трумана»: как привычный мир, доверие и страх становятся предметом исследования. Сюжет раскрывается постепенно.",
   byline: {
-    author: "Редакция «Глубоких вод»",
+    author: "Редакция Caustics",
     editorialRevision: "article-v2",
     draftedAt: "2026-10-28",
     // Signed on delegated authority: the editor authorised the date in advance

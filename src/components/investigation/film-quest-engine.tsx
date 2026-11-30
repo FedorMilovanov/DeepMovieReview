@@ -143,7 +143,7 @@ export function FilmQuestEngine({
     <article className={styles.engine} aria-labelledby="investigation-title">
       <header className={styles.header}>
         <p className={styles.eyebrow}>
-          DEEP WATERS / ИССЛЕДОВАТЕЛЬСКАЯ ОБСЕРВАТОРИЯ
+          caustics / ИССЛЕДОВАТЕЛЬСКАЯ ОБСЕРВАТОРИЯ
         </p>
         <Link href={data.contextNavigation.articleHref}>
           ← Вернуться к чтению

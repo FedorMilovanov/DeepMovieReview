@@ -201,7 +201,7 @@ export function ProductionDossierView({
               />
             </picture>
             <figcaption className="microLabel">
-              Оригинальная иллюстрация «Глубоких вод» · не кадр из фильма
+              Оригинальная иллюстрация Caustics · не кадр из фильма
             </figcaption>
           </figure>
         ) : null}
