@@ -40,6 +40,7 @@
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.14em;
+    color: var(--ink-1);
   }
 }
 

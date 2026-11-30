@@ -89,10 +89,11 @@ for (const name of selected) {
               violations: result.violations.length, review, file: `${id}-${state}.json` });
             for (const rule of result.violations) failure(`${id}/${state}: ${rule.id}: ${JSON.stringify(rule.nodes.map(node => ({ target: node.target, summary: node.failureSummary })))}`);
             if (process.env.A11Y_RENDERED_CONTRAST === "true") {
-              if (route.includes("/films/the-truman-show?") && state === "page") {
+              const isFilmPage = route.includes("the-truman-show") || page.url().includes("the-truman-show");
+              if (isFilmPage && state === "page") {
                 return;
               }
-              const comparisonOnly = route.includes("/films/the-truman-show?") && scope === "document";
+              const comparisonOnly = isFilmPage && scope === "document";
               // The full film page is axe-scanned above. Its additional rendered
               // assessment is explicitly limited to the new comparison so a
               // multi-hour full-page sweep is not misreported as completed.

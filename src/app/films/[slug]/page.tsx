@@ -170,21 +170,23 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
         </nav>
       </section>
 
-      <section className="sectionShell sectionRule" aria-labelledby="spoiler-title">
-        <div className="sectionIndex">Платформа / Спойлеры</div>
-        <div className="spoilerHeading">
-          <div>
-            <h2 id="spoiler-title">Показывать только то, что разрешил читатель.</h2>
-            <p className="sectionIntro">Видимость модулей и их пунктов вычисляется из того же уровня спойлеров — до рендера аналитического содержимого.</p>
+      {!filmPackage.article ? (
+        <section className="sectionShell sectionRule" aria-labelledby="spoiler-title">
+          <div className="sectionIndex">Платформа / Спойлеры</div>
+          <div className="spoilerHeading">
+            <div>
+              <h2 id="spoiler-title">Показывать только то, что разрешил читатель.</h2>
+              <p className="sectionIntro">Видимость модулей и их пунктов вычисляется из того же уровня спойлеров — до рендера аналитического содержимого.</p>
+            </div>
+            <SpoilerLevelControl pathname={pathname} current={spoilerLevel} />
           </div>
-          <SpoilerLevelControl pathname={pathname} current={spoilerLevel} ariaLabel={filmPackage.article ? "Уровень спойлеров в досье" : undefined} />
-        </div>
-        {hiddenModuleCount > 0 ? (
-          <p className="spoilerOmissionNotice" aria-live="polite">По текущему уровню спойлеров скрыт{pluralRu(hiddenModuleCount, "", "ы", "о")} {hiddenModuleCount} {pluralRu(hiddenModuleCount, "аналитический", "аналитических", "аналитических")} {pluralRu(hiddenModuleCount, "модуль", "модуля", "модулей")}.</p>
-        ) : (
-          <p className="spoilerOmissionNotice" aria-live="polite">Сейчас видны все модули разбора.</p>
-        )}
-      </section>
+          {hiddenModuleCount > 0 ? (
+            <p className="spoilerOmissionNotice" aria-live="polite">По текущему уровню спойлеров скрыт{pluralRu(hiddenModuleCount, "", "ы", "о")} {hiddenModuleCount} {pluralRu(hiddenModuleCount, "аналитический", "аналитических", "аналитических")} {pluralRu(hiddenModuleCount, "модуль", "модуля", "модулей")}.</p>
+          ) : (
+            <p className="spoilerOmissionNotice" aria-live="polite">Сейчас видны все модули разбора.</p>
+          )}
+        </section>
+      ) : null}
 
       {comparison ? (
         <FilmComparisonView comparison={comparison} evidence={comparisonEvidence} />

@@ -42,7 +42,9 @@
     border-color var(--duration-standard) var(--ease-quiet);
 }
 
-.siteHeader[data-scrolled] {
+.siteHeader[data-scrolled],
+.siteHeader:has(.menuButton[aria-expanded="true"]),
+.siteHeader:has(.siteMenu[data-open]) {
   border-bottom-color: var(--stroke-default);
   /* Opaque by design: a translucent blur let scrolled meta text show through
      at 3.6:1 and made small labels unreadable at the bar's lower edge. A solid

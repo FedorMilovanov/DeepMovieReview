@@ -88,7 +88,7 @@
   .siteHeader[data-observatory] .brandText small { font-size:.46rem; letter-spacing:.15em; gap:.4em; }
   .siteHeader[data-observatory] .brandText small::before,.siteHeader[data-observatory] .brandText small::after { width:.8em; }
   .observatoryPicture img,.heroDepthVideo { object-position:50% 60%; }
-  .observatoryShade { background:linear-gradient(180deg,rgba(4,13,22,.86) 0%,rgba(4,15,24,.68) 27%,rgba(4,14,23,.32) 48%,transparent 66%,#041019eb 100%); }
+  .observatoryShade { background:linear-gradient(180deg,rgba(4,13,22,.94) 0%,rgba(4,15,24,.88) 35%,rgba(4,14,23,.78) 65%,#041019eb 100%); }
   .observatoryMain { justify-content:center; padding-block:clamp(1.25rem,4vh,2.8rem) clamp(2rem,6vh,4rem); }
   .observatoryEditorial { justify-items:center; text-align:center; gap:.62rem; width:100%; }
   .observatoryKicker { font-size:.53rem; letter-spacing:.08em; gap:.45rem; }
@@ -122,8 +122,8 @@
 .observatoryCtaIcon { border:0; background:none; color:var(--obs-brass); }
 .observatoryCtaIcon svg { stroke-width:1.15; }
 .observatoryCtaArrow { color:var(--obs-brass); }
-.observatoryRead { border-color:transparent; border-radius:4px; background:transparent; padding-inline:.65rem; text-decoration:underline; text-underline-offset:.32em; text-decoration-color:#d5d5d56b; }
-.observatoryRead:hover { background:var(--instrument-raised); border-color:#bfbfbf7c; }
+.observatoryRead { border:1px solid rgba(255,255,255,.22); border-radius:999px; background:rgba(14,14,14,.9); padding:.65rem 1rem; color:#f2eee6; text-decoration:none; }
+.observatoryRead:hover { background:var(--instrument-raised); border-color:#ffffff; }
 @media (min-width:761px) and (max-width:1020px) {
   .observatoryHero h1 { font-size:clamp(3.1rem,6.6vw,5.3rem); }
 }
@@ -133,7 +133,7 @@
   .observatoryHero h1 { font-size:clamp(2.4rem,9.5vw,4.2rem); }
   .observatoryKicker { letter-spacing:.08em; }
   .observatoryHero .observatoryCta { min-height:57px; padding:.4rem .8rem .4rem .5rem; }
-  .observatoryRead { background:#15151555; }
+  .observatoryRead { background:rgba(14,14,14,.95); }
 }
 @media (max-width:360px) {
   .observatoryHero h1 { font-size:2.25rem; }

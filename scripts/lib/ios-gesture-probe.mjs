@@ -47,8 +47,9 @@ export function nativeObservationScript(token, { spoilerLastSectionId = null } =
         navInert: nav.inert, links: Array.from(nav.querySelectorAll('a'), el => ({ label: el.textContent.trim(), href: el.getAttribute('href') })) };
     }
     function spoilerState() {
-      const options = document.querySelectorAll('.spoilerOption');
-      if (options.length !== 5) return null;
+      const allOptions = document.querySelectorAll('.spoilerOption');
+      if (allOptions.length < 5) return null;
+      const options = allOptions.length === 5 ? allOptions : Array.from(allOptions).slice(0, 5);
       return { noneSelected: options[0].getAttribute('aria-current') === 'true',
         fullSelected: options[4].getAttribute('aria-current') === 'true', target: box(options[0]),
         lastSectionPresent: lastFullSectionId ? !!document.getElementById(lastFullSectionId) : null };

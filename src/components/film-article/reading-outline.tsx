@@ -23,6 +23,11 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
     let frame = 0;
     const update = () => {
       frame = 0;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 16;
+      if (atBottom && sections.length > 0) {
+        setActive(sections[sections.length - 1].id);
+        return;
+      }
       const first = document.getElementById(sections[0]?.id ?? "");
       const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
       const margin = first ? parseFloat(getComputedStyle(first).scrollMarginBlockStart) || 0 : 0;
