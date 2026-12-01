@@ -102,6 +102,35 @@ try {
       const page = await context.newPage();
       page.on("pageerror", error => errors.push({ mode: "cold-anchor", width, error: error.message }));
       const targetId = "truman-article-camera-film";
+      // Оконный assert (запрошен GAUGE §AI): одного среза на fonts.ready+2rAF
+      // недостаточно — он не видит уход цели ПОСЛЕ приземления (рефлов свопа,
+      // снятие оглавления над целью). Мерим каждый кадр от первого кадра
+      // приземления до конца окна. Допуск тот же — 3px, ничего не ослаблено.
+      await page.addInitScript(id => {
+        const state = { everArrived: false, arrivedAtMs: null, maxAfterArrival: 0, worstDelta: 0, worstAtMs: null, frames: 0, cls: 0 };
+        window.__canonicalWindow = state;
+        new PerformanceObserver(list => {
+          for (const entry of list.getEntries()) if (!entry.hadRecentInput) state.cls += entry.value;
+        }).observe({ type: "layout-shift", buffered: true });
+        const tick = () => {
+          const element = document.getElementById(id);
+          if (element) {
+            const expected = parseFloat(getComputedStyle(element).scrollMarginBlockStart)
+              + parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+            const delta = element.getBoundingClientRect().top - expected;
+            state.frames++;
+            if (!state.everArrived) {
+              if (Math.abs(delta) <= 3) { state.everArrived = true; state.arrivedAtMs = performance.now(); }
+            } else if (Math.abs(delta) > state.maxAfterArrival) {
+              state.maxAfterArrival = Math.abs(delta);
+              state.worstDelta = delta;
+              state.worstAtMs = performance.now();
+            }
+          }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, targetId);
       await page.goto(`${base}/films/the-truman-show?spoilers=full#${targetId}`, { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -111,7 +140,26 @@ try {
       }));
       assert.ok(delayedFonts > 0, "cold anchor must exercise actual delayed font requests");
       assert.ok(Math.abs(geometry.top - geometry.expected) <= 3, `cold paragraph landing ${width}px: ${JSON.stringify(geometry)}`);
-      results.push({ mode: "cold-anchor", width, height, targetId, fontDelayMs, delayedFonts, geometry });
+      await page.waitForTimeout(Number(process.env.CANONICAL_WINDOW_TAIL_MS ?? 2500));
+      const landingWindow = await page.evaluate(() => {
+        const state = window.__canonicalWindow;
+        return {
+          everArrived: state.everArrived,
+          arrivedAtMs: state.arrivedAtMs === null ? null : +state.arrivedAtMs.toFixed(1),
+          frames: state.frames,
+          maxAfterArrival: +state.maxAfterArrival.toFixed(4),
+          worstDelta: +state.worstDelta.toFixed(4),
+          worstAtMs: state.worstAtMs === null ? null : +state.worstAtMs.toFixed(1),
+          coldCls: +state.cls.toFixed(4),
+        };
+      });
+      assert.ok(landingWindow.frames > 0, `cold paragraph window sampled no frames ${width}px`);
+      assert.ok(landingWindow.everArrived, `cold paragraph never arrived ${width}px @${fontDelayMs}ms: ${JSON.stringify(landingWindow)}`);
+      assert.ok(
+        landingWindow.maxAfterArrival <= 3,
+        `cold paragraph left the landing window ${width}px @${fontDelayMs}ms: ${JSON.stringify(landingWindow)}`,
+      );
+      results.push({ mode: "cold-anchor", width, height, targetId, fontDelayMs, delayedFonts, geometry, landingWindow });
       checkpoint();
     } finally { await context.close(); }
   }

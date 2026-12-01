@@ -72,3 +72,6 @@ route-stability-report/
 
 # Generated reader-input report (scripts/reader-input-wins-audit.mjs)
 reader-input-report/
+
+# Generated cold font-swap report (scripts/cold-cls-audit.mjs)
+cold-cls-report/
