@@ -1,0 +1,4 @@
+gm02-2d7b2bb (curl, raw HTML, no JS): <link rel=preload as=font> = 0; :HL flight hints = 10; @font-face in inline CSS = 0
+iris-17fcb5c (curl, raw HTML, no JS): <link rel=preload as=font> = 0; :HL flight hints = 3; @font-face in inline CSS = 0
+e81-802a393 (curl, raw HTML, no JS): <link rel=preload as=font> = 0; :HL flight hints = 3; @font-face in inline CSS = 0
+2026-12-01T06:13Z — метод: curl -s URL | grep -o '<link[^>]*rel="preload"[^>]*as="font"[^>]*>' | wc -l; flight-подсказки :HL[...] считаются в том же ответе (RSC-payload), см. VERNIER 7302442292 / OCTANT R26 §37
