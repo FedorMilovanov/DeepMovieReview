@@ -34,7 +34,10 @@
 .readingOutlineRail i[data-read="true"] { background:var(--accent-restoration-soft); }
 .readingOutlineRail i[data-active="true"] { background:var(--accent-restoration); height:19px; }
 @media (max-width:1020px) { .readingOutlineRail { display:none; } }
-@media (max-width:360px) { .readingOutlineGlyph { display:none; } }
+/* РЕД.66 (VERNIER 7299204248, перенесено интегратором): компактный триггер должен
+   держаться до 480px — на 375/390 полноразмерный триггер заезжал на «Меню» до 18px
+   без переполнения scrollWidth, поэтому стражи переполнения этого не ловили. */
+@media (max-width:480px) { .readingOutlineGlyph { display:none; } }
 @media (forced-colors:active) { .readingOutlineRail i { background:GrayText; } .readingOutlineRail i[data-active="true"] { background:Highlight; } }
 
 .readingOutlinePosition {
@@ -143,8 +146,14 @@
 .readingOutlinePanel a[aria-current="location"],.readingOutlinePanel a:hover { color:var(--instrument-text); background:var(--instrument-raised); }
 .readingOutlinePanel a[aria-current="location"] { background:var(--instrument-selected); box-shadow:inset 2px 0 var(--instrument-gold); }
 .readingOutlinePanel a[aria-current="location"] > span { color:var(--instrument-gold); }
-@media (max-width:360px) {
+@media (max-width:480px) {
  .readingOutlineTrigger { padding:.5rem .55rem; gap:.3rem; }
  .readingOutlineWord { font-size:.75rem; }
+}
+/* РЕД.66: на 320px и компактный триггер заезжал на «Меню» на 1.5px (бренд 133,3px).
+   Ещё один шаг плотнее; высота касания 44px сохраняется. */
+@media (max-width:360px) {
+ .readingOutlineTrigger { padding:.5rem .4rem; gap:.2rem; }
+ .readingOutlineWord { font-size:.7rem; }
 }
 @media (forced-colors:active) { .readingOutlineTrigger[aria-expanded="true"],.readingOutlinePanel a[aria-current="location"] { outline:2px solid Highlight; outline-offset:-2px; } }
