@@ -108,3 +108,21 @@ away today too, so this round neither improves nor worsens it.
   must use the accessible name, not the class, or `/making` regresses.
 - **#146**: `npm run audit:handover` is now green and can join the workflow with
   `RATES=1,4,8,12`, `MAX_CLS=0.02` — no threshold relaxation.
+
+## 8. Доставка
+
+| Поверхность | Идентификатор |
+|---|---|
+| Коммит раунда | **`034d351`** (`0b1cd1a..034d351`) |
+| Изменено | 16 файлов, +832 / −11 |
+| Продукт | `src/app/layout.tsx`, `src/styles/article/outline.css`, `tsconfig.json` |
+| Комментарий #160 | `issuecomment-7323759871` (полная форма) |
+| Комментарий #157 | `issuecomment-7323766676` |
+| Комментарий #159 | `issuecomment-7323767725` |
+| Комментарий #153 | `issuecomment-7323768526` |
+| Комментарий #146 | `issuecomment-7323769332` |
+| Реестры | DISPOSITION **§11** + строка блокера D33 закрыта, DELEGATION **§16 / A41–A45** |
+| Доказательства | `round37-evidence.json`, `round37-handover-after.txt`, `round37-route-stability.txt`, `round37-deeplink-72runs.txt`, `round37-three-readers{.json,-probe.mjs}`, `round37-making-probe.mjs`, `round37-slot-timing-probe.mjs`, `round37-regression.txt` |
+
+Публичная сборка на `:3717` пересобрана и перезапущена (`main-preview-901c8b9f`);
+все браузерные замеры выполнены на ней. Мутационный прогон откачен, дерево чистое.
