@@ -617,6 +617,37 @@ test("rendered contrast bounds use every background pixel, not averages or round
   assert.throws(() => rectangleContrast(image, { x: 0, y: 0, width: 2, height: 1 }, [255, 255, 255, 0]));
 });
 
+test("1-LSB sub-opaque compositor readback (alpha=254) bounds conservatively without weakening WCAG", async () => {
+  const { rectangleContrast } = await import("../scripts/lib/contrast-pixels.mjs");
+  const rect = { x: 0, y: 0, width: 1, height: 1 };
+
+  // Light text on dark background: alpha=254 must produce a strictly LOWER bound than alpha=255.
+  const dark255 = rectangleContrast({ width: 1, height: 1, data: Buffer.from([13, 13, 13, 255]) }, rect, [242, 238, 230, 1]);
+  const dark254 = rectangleContrast({ width: 1, height: 1, data: Buffer.from([13, 13, 13, 254]) }, rect, [242, 238, 230, 1]);
+  assert.ok(dark254.minimum < dark255.minimum, "alpha=254 must never overstate contrast on dark surfaces");
+  assert.equal(dark254.subOpaquePixels, 1);
+  assert.equal(dark255.subOpaquePixels, 0);
+
+  // Dark text on light background: alpha=254 must ALSO produce a strictly LOWER bound than alpha=255.
+  const light255 = rectangleContrast({ width: 1, height: 1, data: Buffer.from([240, 240, 240, 255]) }, rect, [17, 17, 17, 1]);
+  const light254 = rectangleContrast({ width: 1, height: 1, data: Buffer.from([240, 240, 240, 254]) }, rect, [17, 17, 17, 1]);
+  assert.ok(light254.minimum < light255.minimum, "alpha=254 must never overstate contrast on light surfaces");
+
+  // Foreground luminance falling inside [overBlack, overWhite] collapses to 1.0 (fails honestly).
+  const sameColor = rectangleContrast({ width: 1, height: 1, data: Buffer.from([128, 128, 128, 254]) }, rect, [128, 128, 128, 1]);
+  assert.equal(sameColor.minimum, 1);
+
+  // Genuine transparency (alpha <= 253) still fails closed.
+  assert.throws(
+    () => rectangleContrast({ width: 1, height: 1, data: Buffer.from([13, 13, 13, 253]) }, rect, [242, 238, 230, 1]),
+    /Background PNG must be opaque/,
+  );
+  assert.throws(
+    () => rectangleContrast({ width: 1, height: 1, data: Buffer.from([13, 13, 13, 0]) }, rect, [242, 238, 230, 1]),
+    /Background PNG must be opaque/,
+  );
+});
+
 test("contrast background isolation preserves color/currentColor paint and restores inline style", async () => {
   const { maskTextPaint, restoreTextPaint } = await import("../scripts/lib/rendered-contrast.mjs");
   const values = new Map([["color", "rgb(200, 200, 200)"], ["background-color", "currentColor"], ["-webkit-text-fill-color", "rgb(200, 200, 200)"]]);
