@@ -1,0 +1,34 @@
+ROUND 13 — N10 COMBINED REMEDY VERIFIED ON FULL P4 UNION (ENG d820fae x E81 a273cd0 + variant B)
+P4 union re-assembled per round-10 recipe (33/33 conflicts resolved), variant B applied (ReadingOutline -> before </article>).
+This is the INTEGRATED candidate: E81 content + ENG fixes (HashTarget) + variant B. Round 11 verified on ENG alone; round 13 on full P4.
+
+METRIC                     P4 BASELINE (R10)   P4 + VARIANT B (R13)
+CLS deep-link 1440         0.2902              0.0008  (good)
+CLS deep-link 390          0.5135              0.0099  (good)
+targetTop 1440             -342                +160    (visible)
+targetTop 390              -328                +140    (visible)
+focused (HashTarget)       true                true    (PRESERVED)
+plain-1440 CLS             0.0277              0.0008
+no-JS fallback             5 links             5 links (PRESERVED)
+
+BLOCKED-BUNDLES: fallbackOutlineVisible:true | fallbackLinks:5 | articleTextChars:18123 | sectionLinksInArticle:8
+  => fallback preserved on the integrated candidate.
+
+GATES ON P4+VARIANT-B BUILD:
+  tsc: 0 errors
+  lint: Found 0 warnings and 0 errors.
+  ℹ tests 214
+  ℹ pass 214
+  ℹ fail 0
+  axe: 31 scans; 0 separate rendered assessments; 2 failures. Raw incomplete results retained; see a11y-report/summary.json.
+  P4 baseline axe was 31/2 => variant B adds NO axe failures (residual spoilerControl landmark-unique pre-existing).
+
+RECIPE CORRECTION (round 10 semantic patch): the layout.tsx import removal (requireFilmPackageBySlug,
+homepageFeaturedFilmSlug, isPreviewContentEnabled) does NOT apply to the E81 layout body — it USES them
+(lines 37-38, 48). Re-added the imports; tsc then 0. The catalogTeaser dedupe in content.ts still applies.
+Round 10's claim 'ENG body doesn't use them' was for a different layout resolution; with E81 layout they are needed.
+
+CONCLUSION: N10 fully closed on the integrated P4 candidate. Variant B + HashTarget together:
+CLS good + focus transferred + landing correct + no-JS/blocked preserved + 214/214 tests + axe 31/2.
+Round 11 (ENG alone) + round 13 (full P4) => the remedy is verified end-to-end on both the component carrier and the union.
+Experiment reverted; worktree clean; server stopped. Not a delivery.
