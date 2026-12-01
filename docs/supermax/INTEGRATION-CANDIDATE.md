@@ -148,12 +148,19 @@ Sitemap: https://caustics.example/sitemap.xml
 | `/films/the-truman-show` (NONE) | 1 из 70 (кикер) | 2 из 68 (вопрос, мета) |
 | `/films/the-truman-show` (FULL) | — | 2 из 116 (вопрос, мета) |
 | `/films/the-truman-show/making` | — | 0 из 199 |
+| `/labs/six-lenses` / `moral-lens` / `narrative-permission` / `relationship-observatory` / `living-frame` | — | 0 из 45 / 47 / 69 / 72 / 92 |
+| `/labs/scene-autopsy` | — | **3 из 76** — номера «01/03/04», 9,92 px |
 
 Маршрутная поправка: корневых `/dive`, `/study`, `/labs` и `/labs/dive` **нет** — все четыре дают
 404. Двери живут на уровне фильма (`/films/…/dive`, `/films/…/session`, `/session`) и в именованных
 линзах `/labs/six-lenses`, `/labs/scene-autopsy`, `/labs/moral-lens`, `/labs/narrative-permission`,
 `/labs/relationship-observatory`, `/labs/living-frame` — все 200. В прежних отчётах эти двери
 назывались короче, чем есть.
+
+Единственная находка вне плашки: на `/labs/scene-autopsy` три номера шагов (9,92 px, внутри
+`rJpx-q_anchor` — разметка диаграммы) дают худшую 2,18–4,47 при типичной 11–17. То есть цифры
+читаются, но крайние глиф-пиксели попадают на светлый шов изображения. Это вопрос к SEXTANT и к
+владельцу линзы, не P0 и не моя правка.
 
 Оговорки метода: считаются только элементы с прямым текстовым узлом, видимые, не в `opacity:0`;
 анимации замораживаются; `--limit` ограничивает число элементов (для FULL на 390 измерено 116 из
