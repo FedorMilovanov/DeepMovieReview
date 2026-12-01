@@ -95,9 +95,18 @@ class VerifyPackTests(unittest.TestCase):
         self.assertIn("archive fileCount: expected 2, got 1", failures)
 
     def test_rejects_unexpected_archive_member(self) -> None:
-        self.write_fixture([("assets/a.txt", b"alpha"), ("assets/extra.txt", b"extra")])
+        expected = {
+            "path": "assets/a.txt",
+            "bytes": 5,
+            "sha256": hashlib.sha256(b"alpha").hexdigest(),
+        }
+        self.write_fixture(
+            [("assets/a.txt", b"alpha"), ("assets/extra.txt", b"extra")],
+            manifest_entries=[expected],
+        )
         failures = VERIFY_PACK.verify_archive(self.archive, self.manifest)
         self.assertIn("unexpected: assets/extra.txt", failures)
+        self.assertIn("archive fileCount: expected 1, got 2", failures)
 
 
 if __name__ == "__main__":
