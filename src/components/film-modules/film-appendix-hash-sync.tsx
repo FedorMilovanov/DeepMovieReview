@@ -14,7 +14,7 @@ function getHashTargetId(): string | null {
 
 export function FilmAppendixHashSync() {
   useEffect(() => {
-    function syncAppendixTarget() {
+    function syncAppendixTarget(shouldFocus = true) {
       const id = getHashTargetId();
       if (!id) return;
       const appendix = document.getElementById("film-evidence-appendix") as HTMLDetailsElement | null;
@@ -30,47 +30,36 @@ export function FilmAppendixHashSync() {
 
       if (!appendix.open) return;
 
-      if (target.hasAttribute("tabindex") && document.activeElement !== target) {
+      const rect = target.getBoundingClientRect();
+      if (rect.top < 50 || rect.top >= window.innerHeight - 20) {
+        target.scrollIntoView({ block: "center", behavior: "instant" });
+      }
+
+      if (shouldFocus && target.hasAttribute("tabindex") && document.activeElement !== target) {
         try {
           target.focus({ preventScroll: true });
         } catch {}
       }
-
-      const land = () => {
-        const rect = target.getBoundingClientRect();
-        if (rect.top < 50 || rect.top >= window.innerHeight - 20) {
-          target.scrollIntoView({ block: "center", behavior: "instant" });
-        }
-        if (target.hasAttribute("tabindex") && document.activeElement !== target) {
-          try {
-            target.focus({ preventScroll: true });
-          } catch {}
-        }
-      };
-
-      land();
-      requestAnimationFrame(land);
     }
 
     // Only sync on initial mount if already open
-    syncAppendixTarget();
+    syncAppendixTarget(true);
 
     // Listen for in-page hash changes (e.g. from scene table to evidence register)
-    window.addEventListener("hashchange", syncAppendixTarget);
+    const onHashChange = () => syncAppendixTarget(true);
+    window.addEventListener("hashchange", onHashChange);
 
     // Listen for toggle on the appendix (when opened by user click or keyboard)
     const appendix = document.getElementById("film-evidence-appendix");
     const onToggle = (e: Event) => {
-      const details = e.target as HTMLDetailsElement;
-      if (details?.open) {
-        syncAppendixTarget();
-        requestAnimationFrame(syncAppendixTarget);
+      if (e.target === appendix && (appendix as HTMLDetailsElement).open) {
+        syncAppendixTarget(true);
       }
     };
     appendix?.addEventListener("toggle", onToggle);
 
     return () => {
-      window.removeEventListener("hashchange", syncAppendixTarget);
+      window.removeEventListener("hashchange", onHashChange);
       appendix?.removeEventListener("toggle", onToggle);
     };
   }, []);
