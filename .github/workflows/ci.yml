@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-24.04
     # Three real reader engines, the full browser audit, axe, and a second
     # public build share this job. Leave time to publish failure evidence too.
-    timeout-minutes: 40
+    timeout-minutes: 50
     permissions:
       contents: read
       actions: read
@@ -350,13 +350,20 @@ jobs:
             echo "::notice title=Reading and print::Checking $engine navigation, disclosures and viewport behaviour"
             timeout 6m env BASE_URL=http://127.0.0.1:3212 READING_BROWSER="$engine" READING_AUDIT_DIR="browser-audit/reading-$engine" node scripts/reading-quality-audit.mjs 2>&1 | tee "/tmp/dmr-reading-$engine.log"
             if [[ "$engine" == "chromium" ]]; then
+              echo '::notice title=Reader handover::Checking outline handover CLS under 1x/4x/8x CPU throttle'
+              timeout 3m env BASE_URL=http://127.0.0.1:3212 node scripts/reader-handover-audit.mjs 2>&1 | tee /tmp/dmr-handover.log
+              echo '::notice title=Reader input wins::Checking scroll/wheel/key/hash input cancels initial anchor hold'
+              timeout 3m env BASE_URL=http://127.0.0.1:3212 node scripts/reader-input-wins-audit.mjs 2>&1 | tee /tmp/dmr-input-wins.log
               echo '::notice title=PDF inspection::Extracting text and rendering paper pages; PNGs require visual review'
               timeout 3m python3 scripts/inspect-reading-pdf.py browser-audit/reading-chromium --prune 2>&1 | tee /tmp/dmr-pdf-inspection.log
             fi
           done
           echo '::notice title=CI progress::Reader regression finished; starting browser audit'
           BASE_URL=http://127.0.0.1:3212 node scripts/browser-audit.mjs 2>&1 | tee /tmp/dmr-browser-audit.log
-          echo '::notice title=CI progress::Browser audit finished; starting axe scans'
+          echo '::notice title=CI progress::Browser audit finished; starting route stability and deep-link landing audits'
+          timeout 4m env BASE_URL=http://127.0.0.1:3212 node scripts/route-stability-audit.mjs 2>&1 | tee /tmp/dmr-route-stability.log
+          timeout 4m env BASE_URL=http://127.0.0.1:3212 node scripts/deep-link-landing-audit.mjs 2>&1 | tee /tmp/dmr-deep-link.log
+          echo '::notice title=CI progress::Starting axe scans'
           BASE_URL=http://127.0.0.1:3212 npm run test:a11y 2>&1 | tee /tmp/dmr-axe-audit.log
           echo '::notice title=CI progress::Browser and accessibility audits finished'
 

@@ -96,13 +96,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ru">
       <head>
-        {/* When scripting is enabled in the browser but external *.js bundles are
-            blocked, return empty bodies, or hang without hydrating, mark the root
-            so the in-flow fallback contents list reappears; also re-land any initial
-            hash on document.fonts.ready if fonts swap before React mounts. */}
+        {/* Mark scripting active before first paint so CSS can hide the in-flow
+            fallback outline and reserve the header trigger slot without layout shift;
+            if external *.js bundles error, return empty bodies, or hang without
+            hydrating, remove [data-js] so the in-flow outline reappears. Also re-land
+            any initial hash on document.fonts.ready if fonts swap before React mounts. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `window.addEventListener("error",function(e){if(e.target&&e.target.tagName==="SCRIPT")document.documentElement.dataset.scriptsBlocked="true"},true);window.addEventListener("load",function(){if(!window.__next_f||window.__next_f.push===Array.prototype.push)document.documentElement.dataset.scriptsBlocked="true"});setTimeout(function(){var s=document.getElementById("reading-outline-slot");if(!s||!s.firstChild)document.documentElement.dataset.scriptsBlocked="true"},3000);(function(){if(location.hash.length<=1)return;["wheel","touchstart","pointerdown","keydown"].forEach(function(t){window.addEventListener(t,function(){window.__dmrReaderInput=true},{passive:true,once:true})});var l=function(){if(window.__dmrReaderInput||window.__dmrAnchorMounted||location.hash.length<=1)return;try{var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!el)return;for(var p=el.parentElement;p;p=p.parentElement)if(p.tagName==="DETAILS")p.open=true;el.scrollIntoView({block:"start",inline:"nearest",behavior:"instant"})}catch(_){}};if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){l();requestAnimationFrame(function(){l();requestAnimationFrame(l)})})})();`,
+            __html: `document.documentElement.dataset.js="on";addEventListener("error",function(e){if(e.target&&e.target.tagName==="SCRIPT")delete document.documentElement.dataset.js},true);addEventListener("load",function(){if(!window.__next_f||window.__next_f.push===Array.prototype.push)delete document.documentElement.dataset.js});setTimeout(function(){var s=document.getElementById("reading-outline-slot");if(s&&!s.children.length){if(location.hash||window.scrollY>100){setTimeout(function(){if(!s.children.length)delete document.documentElement.dataset.js},6500)}else{delete document.documentElement.dataset.js}}},3200);(function(){if(location.hash.length<=1)return;["wheel","touchstart","pointerdown","keydown"].forEach(function(t){window.addEventListener(t,function(){window.__dmrReaderInput=true},{passive:true,once:true})});var l=function(){if(window.__dmrReaderInput||window.__dmrAnchorMounted||location.hash.length<=1)return;try{var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!el)return;for(var p=el.parentElement;p;p=p.parentElement)if(p.tagName==="DETAILS")p.open=true;el.scrollIntoView({block:"start",inline:"nearest",behavior:"instant"})}catch(_){}};if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){l();requestAnimationFrame(function(){l();requestAnimationFrame(l)})})})();`,
           }}
         />
         {/* The bundler hashes the npm font URLs, so they cannot be named ahead of

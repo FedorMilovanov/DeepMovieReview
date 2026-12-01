@@ -8442,21 +8442,18 @@ test("pre-hydration notices stay visually hidden and evidence claim map starts c
 
 test("geometrically neutral outline handover and frame-locked deep-link anchor", () => {
   const layout = readFileSync("src/app/layout.tsx", "utf8");
-  assert.match(layout, /scriptsBlocked="true"/);
+  assert.ok(layout.includes('document.documentElement.dataset.js="on"'), "layout marks scripting active before paint");
+  assert.ok(layout.includes('tagName==="SCRIPT")delete document.documentElement.dataset.js'), "script load failure restores no-JS fallback");
+  const timerMatch = layout.match(/setTimeout\([^]*?reading-outline-slot[^]*?,\s*(\d+)\)/);
+  assert.ok(timerMatch && Number(timerMatch[1]) >= 4000, "layout script has a >=4s unhydrated-outline backstop");
   assert.equal((layout.match(/<ReaderInitialAnchor \/>/g) ?? []).length, 1);
 
   const outlineCss = readFileSync("src/styles/article/outline.css", "utf8");
-  assert.match(
-    outlineCss,
-    /html:not\(\[data-scripts-blocked\]\) \.articleShell > \.articleOutline:has\(\+ \.readingOutline\)/,
-  );
+  assert.ok(outlineCss.includes('html[data-js="on"] .articleShell > .articleOutline:has(+ .readingOutline)'), "in-flow outline is suppressed pre-hydration when JS is active");
   assert.doesNotMatch(outlineCss, /articleOutlineFallback/);
 
   const headerCss = readFileSync("src/styles/shell/header.css", "utf8");
-  assert.match(
-    headerCss,
-    /html:not\(\[data-scripts-blocked\]\) body:has\(\.articleShell > \.readingOutline\) \.readingOutlineSlot:empty/,
-  );
+  assert.ok(headerCss.includes('html[data-js="on"] body:has(.articleShell > .readingOutline) .readingOutlineSlot:empty'), "header outline slot reserves trigger dimensions pre-hydration");
 
   const fontsCss = readFileSync("src/styles/fonts.css", "utf8");
   const tokensCss = readFileSync("src/styles/tokens.css", "utf8");

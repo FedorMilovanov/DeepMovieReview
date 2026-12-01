@@ -33,18 +33,18 @@ test("reviewed lint consumers resolve the patched minimatch and no local adapter
     .filter(([, entry]) => entry.dependencies?.minimatch)
     .map(([path, entry]) => [path, entry.version]));
   assert.deepEqual(consumers, reviewed);
-  assert.deepEqual(manifest.overrides, { minimatch: "11.0.3" });
+  assert.deepEqual(manifest.overrides, { minimatch: "11.0.10" });
   assert.equal(manifest.devDependencies.eslint, "10.14.0");
   assert.equal(manifest.devDependencies.oxlint, "1.90.0");
   assert.equal(manifest.devDependencies["eslint-config-next"], undefined);
   assert.equal(manifest.devDependencies["@deepmoviereview/minimatch-compat"], undefined);
   assert.equal(lock.packages["scripts/minimatch-compat"], undefined);
-  assert.equal(lock.packages["node_modules/minimatch"].version, "11.0.3");
-  assert.match(lock.packages["node_modules/minimatch"].resolved, /minimatch-11\.0\.3\.tgz$/);
+  assert.equal(lock.packages["node_modules/minimatch"].version, "11.0.10");
+  assert.match(lock.packages["node_modules/minimatch"].resolved, /minimatch-11\.0\.10\.tgz$/);
   assert.match(lock.packages["node_modules/minimatch"].integrity, /^sha512-/);
   for (const [path, entry] of Object.entries(lock.packages)) {
     if (path.endsWith("/minimatch") || entry.name === "minimatch") {
-      assert.equal(entry.version, "11.0.3", path);
+      assert.equal(entry.version, "11.0.10", path);
       assert.notEqual(entry.link, true, path);
     }
   }
@@ -98,10 +98,16 @@ test("current browser, Node and ECMAScript globals remain usable", async () => {
 
 test("patched minimatch bounds optimization-level-two expansion", () => {
   const program = `
+    const assert = require('node:assert/strict');
     const { Minimatch } = require('minimatch');
     const pattern = Array(30).fill('**/../a/b').join('/');
-    const matcher = new Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 64 });
-    if (matcher.set.length !== 64) process.exit(1);
+    assert.throws(
+      () => new Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 64 }),
+      { name: 'RangeError', message: /too many patterns/ },
+    );
+    for (const ordinary of ['src/**/*.ts', 'docs/**', '**/*.css']) {
+      assert.equal(new Minimatch(ordinary, { optimizationLevel: 2 }).set.length, 1, ordinary);
+    }
   `;
   const result = spawnSync(process.execPath, ["-e", program], { cwd: root, encoding: "utf8", timeout: 8000 });
   assert.equal(result.error, undefined, result.error?.message);

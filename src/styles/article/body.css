@@ -30,7 +30,7 @@
      leading makes adjacent Oswald lines visually collide. */
   line-height: 1.18;
   letter-spacing: var(--tracking-display);
-  max-width: 22ch;
+  max-width: 22.5ch;
 }
 
 .articleStandfirst {

@@ -1168,8 +1168,9 @@ test("metric-compatible fallback faces and outline slot geometry keep cold-font 
     assert.ok(fontsCss.includes(`font-family: "${family}"`), `${family} must be declared in fonts.css`);
   }
   assert.match(fontsCss, /unicode-range:\s*U\+0030;\s*size-adjust:\s*99\.6%/);
-  assert.match(fontsCss, /unicode-range:\s*U\+0400-0437;\s*size-adjust:\s*92\.5%/);
-  assert.match(fontsCss, /unicode-range:\s*U\+0438-04FF;\s*size-adjust:\s*92\.4%/);
+  assert.match(fontsCss, /unicode-range:\s*U\+0020,\s*U\+00AB,\s*U\+00BB,\s*U\+0413,\s*U\+0431;\s*size-adjust:\s*89\.0%/);
+  assert.match(fontsCss, /size-adjust:\s*92\.4%/);
+  assert.match(fontsCss, /size-adjust:\s*74\.0%/);
 
   const headerCss = readFileSync("src/styles/shell/header.css", "utf8");
   assert.match(headerCss, /\.readingOutlineSlot:empty::before\s*\{[^}]*padding-inline-start:\s*calc\(0\.8rem \+ 1px\)/);
