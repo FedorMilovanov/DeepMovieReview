@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Ветка | `arena/79915da1-deepmoviereview` |
-| Кандидат (код) | **`94b39dd`** (после `1356568`) |
+| Кандидат (код) | **см. §5, D10 — код менялся после `94b39dd`** |
 | Дата | 2026-12-01 (UTC) |
 | PR | не открыт: решение о стволе за владельцем |
 | Авторство | переносы cherry-pick/merge с сохранением авторов; правки интегратора помечены |
@@ -118,6 +118,11 @@ Dependabot — 14. Расхождение означает, что база advi
 Дизайн правильный: каноническая страница индексируется, варианты уровня — `noindex, follow` с
 каноникой на чистый URL.
 
+**og:image главной был битым с релиза v1:** метаданные ссылались на `/og-home.jpg`, а файл —
+`public/og-home.png` (валидный 1200×630). Исправлено в кандидате (D10), проверено: `og:image` →
+`/og-home.png`, отдача 200 `image/png`. Остальные og-картинки (`/og/truman-show-share.jpg` и др.) —
+200.
+
 С переменной (production build, `DMR_SITE_URL=https://caustics.example`):
 
 ```
@@ -144,7 +149,7 @@ Sitemap: https://caustics.example/sitemap.xml
 | `/films` | 0 из 23 | 0 из 22 |
 | `/methodology` | 0 из 105 | 0 из 104 |
 | `/films/the-truman-show/dive` | 0 из 106 | 0 из 105 |
-| `/session` | 0 из 19 | 0 из 18 |
+| `/films/the-truman-show/session` | 0 из 27 | 0 из 26 |
 | `/films/the-truman-show` (NONE) | 1 из 70 (кикер) | 2 из 68 (вопрос, мета) |
 | `/films/the-truman-show` (FULL) | — | 2 из 116 (вопрос, мета) |
 | `/films/the-truman-show/making` | — | 0 из 199 |
@@ -236,7 +241,7 @@ Sitemap: https://caustics.example/sitemap.xml
 |---|---|---|
 | 1 | Утечка спойлеров | `?spoilers=none` не содержит поворотов FULL; сверить с `?spoilers=full` |
 | 2 | Canonical/robots | с `DMR_SITE_URL` и без; таблица §2.2 |
-| 3 | Гейт сессии | `/session` до прохождения — 169 слов, без ответов |
+| 3 | Гейт сессии | `/films/…/session` до прохождения — 226 слов, без ответов |
 | 4 | Старое имя | HTML 5 маршрутов + `node scripts/brand/rename-legacy-name.mjs --check` |
 | 5 | Маршруты | `/article` → 308 на `/films/…/article`; неизвестный slug → 404 |
 | 6 | Целостность | 97 ассетов / 20,3 MB; NONE 236 KB / 126 блоков / 32 `<details>` против FULL 2 276 KB / 1 411 / 354 |
@@ -303,6 +308,7 @@ URL для spoiler-уровней; мобильная иерархия перв�
 | D7 | `/article` остаётся 308 | 01.12 | один канонический URL чтения |
 | D8 | Кандидат публикуется в ветке сессии | 01.12 | «не создавай параллельный ствол» |
 | D9 | Гейт иллюстрации проверяет механизм + данные, не литерал | 01.12 | REGE перенёс формулировку в alt блока; literal-тест стал ложным |
+| D10 | Интеграция чинит унаследованный og-home.jpg → .png | 01.12 | метаданные главной ссылались на несуществующий файл с релиза v1; `public/og-home.png` — валидный 1200×630, отдача 200 |
 
 ---
 
@@ -340,7 +346,7 @@ BASE_URL=http://127.0.0.1:3240 A11Y_BROWSERS=chromium CHROME_BIN=/tmp/chromium \
 | Мета рила (`coverReelMeta`, `coverReelAvailability`) | dcd `2c39750` | `/` | A/B переноса `20f7c51`: контент не изменился, менялась только высота рила на 390 |
 | Статья: 2 333 слова, чтение, досье | ENG `d820fae` | `/films/the-truman-show` | 200, canonical 91/91, style-contract 97/97 |
 | Полная версия: 28 124 слова, 354 `<details>` | ENG | `?spoilers=full` | 200, sweep измеряет 116 элементов без новых провалов |
-| Гейт сессии | ENG | `/session` | 200, 137 слов на странице, canonical 91/91 |
+| Гейт сессии | ENG | `/films/the-truman-show/session` | 200, 226 слов, canonical 91/91; корневой `/session` — 404 |
 | Доказательная база, `accessibleImageAlt`, цитаты | REGE `f76b95b` | статья | investigation 0, acts 0, style-contract 97/97 |
 | Идентичность и имя «Caustics» | BRAND `fcc671a` | все маршруты | 0 вхождений старого имени в HTML 5 маршрутов; гейт `--check` 0 |
 | a11y-правка контраста рила | `20f7c51` | `/` | A/B: 1→0 и 3→0 провалов тогдашним методом; sweep 0/82 и 0/79 сейчас |

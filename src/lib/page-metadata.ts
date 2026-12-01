@@ -27,7 +27,7 @@ export type ShareImage = { url: string; width: number; height: number; alt: stri
  * site card rather than shipping a broken one.
  */
 export const SITE_SHARE_IMAGE: ShareImage = {
-  url: "/og-home.jpg",
+  url: "/og-home.png",
   width: 1200,
   height: 630,
   alt: `${SITE_NAME} — ${SITE_TITLE_LINE}`,

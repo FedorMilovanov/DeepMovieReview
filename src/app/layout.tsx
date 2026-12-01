@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     locale: "ru_RU",
     images: [
       {
-        url: "/og-home.jpg",
+        url: "/og-home.png",
         width: 1200,
         height: 630,
         alt: `${SITE_NAME} — ${SITE_TITLE_LINE}`,
@@ -84,7 +84,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE_NAME} — ${SITE_TITLE_LINE}`,
     description: `${SITE_SUMMARY} ${SITE_CREDO}`,
-    images: ["/og-home.jpg"],
+    images: ["/og-home.png"],
   },
   robots: indexingEnabled
     ? { index: true, follow: true }
