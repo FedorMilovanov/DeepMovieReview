@@ -249,7 +249,22 @@ check("COMPAT", "C06", "smooth scroll отключается при reduced moti
 
 check("COMPAT", "C07", "все шрифты локальные, без сетевых запросов", () => {
   const layout = read("src/app/layout.tsx");
-  return !/fonts\.googleapis|@import url\(http/.test(layout) && layout.includes("@fontsource-variable/inter");
+  if (/fonts\.googleapis|@import url\(http/.test(layout)) return "сторонний источник шрифтов";
+  // РЕД.72 — declared contract change, ported from OCTANT round 26. C07 used to
+  // assert the literal "@fontsource-variable/inter" import; self-hosting replaces
+  // that import with stable same-origin URLs. The policy is unchanged (local
+  // fonts, no third-party requests) and the check is now stronger: every face
+  // must be same-origin AND shipped, and the critical subsets must be preloaded.
+  const faces = read("src/styles/fonts.css");
+  const hrefs = [...faces.matchAll(/src:\s*url\("([^"]+)"\)/g)].map((match) => match[1]);
+  if (hrefs.length < 12) return `только ${hrefs.length} локальных начертаний`;
+  if (hrefs.some((href) => !href.startsWith("/fonts/"))) return "не все шрифты с того же origin";
+  if (hrefs.some((href) => !existsSync(`public${href}`))) return "объявленный шрифт не отгружен";
+  const preloads = read("src/lib/self-hosted-fonts.ts");
+  for (const href of hrefs.filter((name) => /-(latin|cyrillic)\.woff2$/.test(name))) {
+    if (!preloads.includes(`"${href}"`)) return `не предзагружен ${href}`;
+  }
+  return layout.includes("fontPreloads") || "предзагрузка не подключена в layout";
 });
 
 check("COMPAT", "C08", "next/image используется на главной, а не сырые img с абсолютными путями", () => {

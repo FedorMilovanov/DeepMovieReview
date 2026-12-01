@@ -63,3 +63,6 @@ at-report/
 
 # Generated review captures are CI artifacts, not source assets
 /assets/previews/
+
+# Generated entry-path landing report (scripts/deep-link-landing-audit.mjs)
+deep-link-report/

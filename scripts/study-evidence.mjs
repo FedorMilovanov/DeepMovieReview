@@ -771,7 +771,7 @@ for (const width of [1440, 390]) {
     const preloads = await page.evaluate(() => Array.from(document.querySelectorAll('link[rel="preload"][as="font"]')).map((l) => l.getAttribute("href")));
     const cls = await page.evaluate(() => +window.__cls.toFixed(4));
     record("РЕД.70 core fonts preloaded (6) and study first-viewport CLS stays ≤0.03 @390",
-      preloads.length === 6 && preloads.every((h) => /\/fonts\/(inter|oswald|jetbrains-mono)-(latin|cyrillic)-wght-normal\.woff2$/.test(h)) && cls <= 0.03,
+      preloads.length === 6 && preloads.every((h) => /\/fonts\/(inter|oswald|jetbrains-mono)-(latin|cyrillic)\.woff2$/.test(h)) && cls <= 0.03,
       JSON.stringify({ preloadCount: preloads.length, cls }));
     await ctx.close();
   } catch (e) {
