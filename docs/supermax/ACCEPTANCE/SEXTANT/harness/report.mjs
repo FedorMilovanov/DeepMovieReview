@@ -9,8 +9,8 @@ const argv = Object.fromEntries(process.argv.slice(2).map((a) => { const m = a.m
 const dirs = process.argv.slice(2).filter((a) => a.startsWith('--in=')).map((a) => a.slice(5)); // repeatable
 if (!dirs.length || !argv.out) { console.error('need --in (repeatable) and --out'); process.exit(2); }
 const fullShas = Object.fromEntries((argv.sha || '').split(',').filter(Boolean).map((p) => p.split('=')));
-const SURFACES = ['home', 'catalog', 'film', 'film-full', 'film-ending', 'reader', 'reader-full', 'study', 'dive', 'session', 'session-entry'];
-const RU = { home: 'Главная', catalog: 'Каталог', film: 'Фильм', 'film-full': 'Фильм @FULL', 'film-ending': 'Фильм @ENDING', reader: 'Reader', 'reader-full': 'Reader @FULL', study: 'Study', dive: 'DIVE', session: 'Session (индекс)', 'session-entry': 'Session (вход)' };
+const SURFACES = ['home', 'catalog', 'film', 'film-full', 'film-minor', 'film-major', 'film-ending', 'reader', 'reader-full', 'study', 'dive', 'session', 'session-entry'];
+const RU = { home: 'Главная', catalog: 'Каталог', film: 'Фильм', 'film-full': 'Фильм @FULL', 'film-minor': 'Фильм @MINOR', 'film-major': 'Фильм @MAJOR', 'film-ending': 'Фильм @ENDING', reader: 'Reader', 'reader-full': 'Reader @FULL', study: 'Study', dive: 'DIVE', session: 'Session (индекс)', 'session-entry': 'Session (вход)' };
 const results = dirs.map((d) => ({ d, r: JSON.parse(fs.readFileSync(path.join(d, 'results.json'), 'utf8')) }));
 
 const cell = (v) => (v === undefined || v === null ? '—' : String(v));

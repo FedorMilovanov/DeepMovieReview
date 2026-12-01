@@ -61,6 +61,18 @@
     "note": "spoiler level FULL (SPOILER_LEVELS: NONE, MINOR, MAJOR, ENDING, FULL; ключ ?spoilers=)"
   },
   {
+    "surface": "film-minor",
+    "paths": [
+      "/films/the-truman-show?spoilers=minor"
+    ]
+  },
+  {
+    "surface": "film-major",
+    "paths": [
+      "/films/the-truman-show?spoilers=major"
+    ]
+  },
+  {
     "surface": "film-ending",
     "paths": [
       "/films/the-truman-show?spoilers=ending"

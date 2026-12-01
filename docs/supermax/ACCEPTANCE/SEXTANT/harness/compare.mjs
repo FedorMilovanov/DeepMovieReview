@@ -13,7 +13,7 @@ if (!argv.candidate || !baselines.length || !argv.out) { console.error('need --c
 const load = (d) => ({ d, r: JSON.parse(fs.readFileSync(path.join(d, 'results.json'), 'utf8')) });
 const cand = load(argv.candidate);
 const bases = baselines.map(load);
-const RU = { home: 'Главная', catalog: 'Каталог', film: 'Фильм', reader: 'Reader', study: 'Study', dive: 'DIVE', session: 'Session (индекс)', 'session-entry': 'Session (вход)', 'film-full': 'Фильм @FULL', 'film-ending': 'Фильм @ENDING', 'reader-full': 'Reader @FULL' };
+const RU = { home: 'Главная', catalog: 'Каталог', film: 'Фильм', reader: 'Reader', study: 'Study', dive: 'DIVE', session: 'Session (индекс)', 'session-entry': 'Session (вход)', 'film-full': 'Фильм @FULL', 'film-minor': 'Фильм @MINOR', 'film-major': 'Фильм @MAJOR', 'film-ending': 'Фильм @ENDING', 'reader-full': 'Reader @FULL' };
 // Match failures across runs by element identity (tag + size + text) with colour tolerance (photo backgrounds quantise ±1).
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const near = (a, b, tol = 30) => Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i])) <= tol;
