@@ -128,6 +128,58 @@ export function collectModuleSupports(module: FilmModule): SupportEntry[] {
   return entries;
 }
 
+export type ArticleLightboxStill = {
+  id: string;
+  evidenceId: string;
+  timestampSeconds: number;
+  momentLabel: string;
+  src: string;
+  avifSrc: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+  provenanceNote: string;
+  credit: string;
+};
+
+export function collectArticleStills(
+  sections: readonly ArticleSection[],
+  formatTimecode: (seconds: number) => string,
+): ArticleLightboxStill[] {
+  const stills: ArticleLightboxStill[] = [];
+  for (const section of sections) {
+    for (const block of section.blocks) {
+      if (block.kind !== "timeline") continue;
+      for (const item of block.items) {
+        if (!item.still) continue;
+        const still = item.still;
+        const provenanceNote =
+          still.samplingKind === "grid"
+            ? `Номинальная отметка сетки ${formatTimecode(still.sampleTimeSeconds)} · шаг ${still.samplingIntervalSeconds} с; время исходного кадра может отличаться`
+            : still.samplingKind === "clip"
+              ? `Кадр из фрагмента ${still.clip.file} · примерно ${formatTimecode(still.sampleTimeSeconds)} по смещению в манифесте; точный таймкод исходника не проверен`
+              : `Прямая выборка исходного MKV около ${formatTimecode(still.sampleTimeSeconds)}; точный PTS кадра не удостоверен`;
+        stills.push({
+          id: `${item.evidenceId}-${stills.length}`,
+          evidenceId: item.evidenceId,
+          timestampSeconds: item.timestampSeconds,
+          momentLabel: item.label,
+          src: still.src,
+          avifSrc: still.avifSrc,
+          width: still.width,
+          height: still.height,
+          alt: still.alt,
+          caption: still.caption,
+          provenanceNote,
+          credit: still.credit,
+        });
+      }
+    }
+  }
+  return stills;
+}
+
 export function collectArticleEvidenceIds(sections: readonly ArticleSection[]): Set<string> {
   const ids = new Set<string>();
   for (const section of sections) {

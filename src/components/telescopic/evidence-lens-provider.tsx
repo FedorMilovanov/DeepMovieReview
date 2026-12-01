@@ -144,8 +144,19 @@ export function EvidenceLensProvider({
       }
     };
 
+    const handleCustomOpen = (event: Event) => {
+      const detail = (event as CustomEvent<{ id?: string }>).detail;
+      if (detail?.id) {
+        openRecord(detail.id);
+      }
+    };
+
     document.addEventListener("click", handleClick);
-    return () => document.removeEventListener("click", handleClick);
+    window.addEventListener("dmr:open-evidence-lens", handleCustomOpen);
+    return () => {
+      document.removeEventListener("click", handleClick);
+      window.removeEventListener("dmr:open-evidence-lens", handleCustomOpen);
+    };
   }, [openExplorer, openRecord]);
 
   const activeRecord = activeId ? recordsById.get(activeId) ?? null : null;

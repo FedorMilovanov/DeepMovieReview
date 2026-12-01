@@ -1,0 +1,257 @@
+/* ---- Compact cinema contact cards and full-frame telescopic lightbox ----- */
+
+@media screen and (min-width: 44rem) {
+  .articleTimeline .articleSceneStill {
+    display: grid;
+    grid-template-columns: minmax(14rem, 21rem) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+    padding: var(--space-3);
+    border: 1px solid var(--stroke-default);
+    border-radius: var(--radius-panel);
+    background: var(--surface-1);
+  }
+
+  .articleTimeline .articleSceneStill figcaption {
+    padding-top: 0;
+  }
+}
+
+.articleStillFrame {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.articleStillFrame img {
+  border: 1px solid var(--stroke-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+}
+
+.articleStillZoomBtn {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.articleStillZoomBtn:hover,
+.articleStillZoomBtn:focus-visible {
+  border-color: var(--accent-restoration);
+  background: var(--surface-3);
+  color: var(--ink-1);
+}
+
+.telescopicLightbox {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(68rem, 96vw);
+  max-width: 96vw;
+  max-height: 94dvh;
+  border: 1px solid var(--stroke-strong);
+  border-radius: var(--radius-panel);
+  background: var(--surface-1);
+  color: var(--ink-1);
+  overflow: hidden;
+}
+
+.telescopicLightbox::backdrop {
+  background: var(--surface-media-caption);
+}
+
+.lightboxSurface {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: 94dvh;
+  background: var(--surface-1);
+}
+
+.lightboxHeader,
+.lightboxFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  background: var(--surface-2);
+}
+
+.lightboxHeader {
+  border-bottom: 1px solid var(--stroke-default);
+}
+
+.lightboxFooter {
+  border-top: 1px solid var(--stroke-default);
+}
+
+.lightboxStage {
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-5);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.lightboxFigure {
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.lightboxFigure picture {
+  display: block;
+  border: 1px solid var(--stroke-default);
+  background: var(--surface-canvas);
+}
+
+.lightboxFigure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 54dvh;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.lightboxCaption {
+  display: grid;
+  gap: var(--space-2);
+  max-width: var(--reading-max);
+}
+
+.lightboxCaption h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--type-display-3);
+  line-height: 1.15;
+  color: var(--ink-1);
+}
+
+.lightboxCaption p {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+.lightboxCaption small {
+  color: var(--ink-4);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  line-height: 1.45;
+}
+
+.lightboxRail {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: var(--space-1);
+}
+
+.lightboxThumb {
+  flex: 0 0 7.5rem;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+  color: var(--ink-3);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lightboxThumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.lightboxThumb[aria-current="true"] {
+  border-color: var(--accent-restoration);
+  background: var(--surface-warm);
+  color: var(--ink-1);
+}
+
+.lightboxStepGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.evidenceMapDrawer {
+  margin-top: var(--space-5);
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-panel);
+  background: var(--surface-1);
+}
+
+.evidenceMapDrawerSummary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  padding: var(--space-4) var(--space-5);
+  color: var(--ink-1);
+  cursor: pointer;
+}
+
+.evidenceMapDrawerSummary strong {
+  font-family: var(--font-display);
+  font-size: var(--type-display-3);
+  font-weight: 500;
+}
+
+.evidenceMapDrawerSummary small {
+  color: var(--ink-3);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.evidenceMapDrawer .evidenceMapList {
+  margin-top: 0;
+  padding: 0 var(--space-5) var(--space-4);
+}
+
+@media (scripting: none) {
+  .articleStillZoomBtn {
+    display: none;
+  }
+}
+
+@media print {
+  .articleStillZoomBtn {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .telescopicLightbox,
+  .lightboxThumb,
+  .articleStillZoomBtn,
+  .evidenceMapDrawer {
+    border: 1px solid CanvasText;
+  }
+}

@@ -33,10 +33,14 @@ export function FilmIndexFilter({ films }: { films: FilmIndexEntry[] }) {
           aria-describedby={!hydrated ? "film-filter-unavailable" : undefined}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Название, год, статус…"
+          placeholder={hydrated ? "Название, год, статус…" : "Поиск доступен после загрузки скриптов…"}
           autoComplete="off"
         />
-        {!hydrated ? <p id="film-filter-unavailable">Поиск доступен после загрузки скриптов; полный список ниже.</p> : null}
+        {!hydrated ? (
+          <span id="film-filter-unavailable" className="visuallyHidden">
+            Поиск доступен после загрузки скриптов; полный список ниже.
+          </span>
+        ) : null}
       </div>
       <p className="filmFilterCount" aria-live="polite">
         Показано {visible.length} из {films.length}

@@ -71,7 +71,17 @@ function EvidenceCard({
           </span>
         ) : null}
       </div>
-      <h3>{record.label}</h3>
+      <h3>
+        {record.label}
+        <button
+          type="button"
+          className="telescopicLensChip"
+          data-evidence-lens={record.id}
+          aria-label={`Карточка опоры: ${record.label}`}
+        >
+          Карточка
+        </button>
+      </h3>
       <p>{record.observation}</p>
       <EvidenceBasisLine basis={record.basis} />
       <dl className="evidenceMapMeta">
@@ -161,44 +171,52 @@ export function FilmEvidenceMap({
           : ""}
         .
       </p>
-      <div className="evidenceMapList">
-        {entries.map((entry, index) => (
-          <details className="evidenceMapClaim" key={entry.id} open={index === 0}>
-            <summary>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <strong>{entry.label}</strong>
-              <small>
-                {entry.support.evidenceIds.length} опор · {entry.support.counterevidenceIds?.length ?? 0} контропор ·{" "}
-                {new Set([...entry.support.evidenceIds, ...(entry.support.counterevidenceIds ?? [])]).size} записей
-              </small>
-            </summary>
-            <div className="evidenceMapCards">
-              {entry.support.evidenceIds.map((evidenceId) => (
-                <EvidenceCard
-                  counter={false}
-                  evidenceById={evidenceById}
-                  evidenceId={evidenceId}
-                  key={`support-${evidenceId}`}
-                  researchDraft={researchDraft}
-                  scenesById={scenesById}
-                  sourcesById={sourcesById}
-                />
-              ))}
-              {(entry.support.counterevidenceIds ?? []).map((evidenceId) => (
-                <EvidenceCard
-                  counter
-                  evidenceById={evidenceById}
-                  evidenceId={evidenceId}
-                  key={`counter-${evidenceId}`}
-                  researchDraft={researchDraft}
-                  scenesById={scenesById}
-                  sourcesById={sourcesById}
-                />
-              ))}
-            </div>
-          </details>
-        ))}
-      </div>
+      {entries.length > 0 ? (
+        <details className="evidenceMapDrawer">
+          <summary className="evidenceMapDrawerSummary">
+            <strong>Карта по тезисам · {entries.length}</strong>
+            <small>{links} связей · {linkedIds.size} записей · раскрыть список</small>
+          </summary>
+          <div className="evidenceMapList">
+            {entries.map((entry, index) => (
+              <details className="evidenceMapClaim" key={entry.id}>
+                <summary>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <strong>{entry.label}</strong>
+                  <small>
+                    {entry.support.evidenceIds.length} опор · {entry.support.counterevidenceIds?.length ?? 0} контропор ·{" "}
+                    {new Set([...entry.support.evidenceIds, ...(entry.support.counterevidenceIds ?? [])]).size} записей
+                  </small>
+                </summary>
+                <div className="evidenceMapCards">
+                  {entry.support.evidenceIds.map((evidenceId) => (
+                    <EvidenceCard
+                      counter={false}
+                      evidenceById={evidenceById}
+                      evidenceId={evidenceId}
+                      key={`support-${evidenceId}`}
+                      researchDraft={researchDraft}
+                      scenesById={scenesById}
+                      sourcesById={sourcesById}
+                    />
+                  ))}
+                  {(entry.support.counterevidenceIds ?? []).map((evidenceId) => (
+                    <EvidenceCard
+                      counter
+                      evidenceById={evidenceById}
+                      evidenceId={evidenceId}
+                      key={`counter-${evidenceId}`}
+                      researchDraft={researchDraft}
+                      scenesById={scenesById}
+                      sourcesById={sourcesById}
+                    />
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
+        </details>
+      ) : null}
       <EvidenceRegister
         evidence={registerRecords}
         researchDraft={researchDraft}

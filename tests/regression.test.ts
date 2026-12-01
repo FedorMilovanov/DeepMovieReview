@@ -23,7 +23,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { projectFilmComparison, projectFilmModule } from "../src/lib/film-module-projection";
-import { buildEvidenceLensPayload } from "../src/lib/evidence-lens";
+import { buildEvidenceLensPayload, collectArticleStills } from "../src/lib/evidence-lens";
 import { filmStillsServable, publishedFilmStillsEnabled } from "../src/data/site-config";
 import { trumanArticleStills } from "../src/data/films/the-truman-show-stills";
 import { getFilmHomeAsset } from "../src/data/film-home-assets";
@@ -7579,4 +7579,46 @@ test("telescopic lens triggers stay distinct from canonical evidence anchors", (
     "telescopic button must not duplicate the canonical evidence anchor inside scene supports",
   );
 });
+
+test("article lightbox stills strictly obey spoiler projection", () => {
+  const noneProjection = projectArticleSections(theTrumanShowArticle, "NONE", { stills: true });
+  const fullProjection = projectArticleSections(theTrumanShowArticle, "FULL", { stills: true });
+  const noneStills = collectArticleStills(noneProjection.visibleSections, (s) => `${s}s`);
+  const fullStills = collectArticleStills(fullProjection.visibleSections, (s) => `${s}s`);
+
+  assert.equal(noneStills.length, 1);
+  assert.equal(fullStills.length, 17);
+  assert.equal(noneStills.some((still) => /wall|storm|exit/i.test(still.src)), false);
+});
+
+test("pre-hydration notices stay visually hidden and evidence claim map starts collapsed", () => {
+  const indexFilterSource = readFileSync(
+    `${process.cwd()}/src/components/film-index-filter.tsx`,
+    "utf8",
+  );
+  assert.match(indexFilterSource, /<span id="film-filter-unavailable" className="visuallyHidden">/);
+  assert.doesNotMatch(indexFilterSource, /<p id="film-filter-unavailable"/);
+
+  const comparison = projectFilmComparison(theTrumanShowCanonicalPackage.comparison, "FULL");
+  assert.ok(comparison);
+  const compHtml = renderToStaticMarkup(
+    createElement(FilmComparisonView, { comparison, evidence: theTrumanShowCanonicalPackage.evidence ?? [] }),
+  );
+  assert.match(compHtml, /class="visuallyHidden">Выбор сторон доступен после загрузки скриптов/);
+  assert.doesNotMatch(compHtml, /class="comparisonFallback"/);
+
+  const mapHtml = renderToStaticMarkup(
+    createElement(FilmEvidenceMap, {
+      modules: theTrumanShowCanonicalPackage.modules,
+      evidence: theTrumanShowCanonicalPackage.evidence ?? [],
+      scenes: theTrumanShowCanonicalPackage.scenes ?? [],
+      sources: [],
+      researchDraft: false,
+      spoilerLevel: "FULL",
+    }),
+  );
+  assert.match(mapHtml, /<details class="evidenceMapDrawer">/);
+  assert.doesNotMatch(mapHtml, /<details class="evidenceMapDrawer"[^>]*\bopen\b/);
+});
+
 

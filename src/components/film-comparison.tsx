@@ -39,6 +39,14 @@ function Cell({
               <a href={`#evidence-${id}`}>
                 К фильму: {record.label}{record.timestampSeconds === undefined ? "" : ` · ${formatTimecode(record.timestampSeconds)}`}
               </a>
+              <button
+                type="button"
+                className="telescopicLensChip"
+                data-evidence-lens={id}
+                aria-label={`Карточка опоры: ${record.label}`}
+              >
+                Карточка
+              </button>
               {record.basis?.outcome === "pending" ? <span> · проверка ожидается</span> : null}
             </li>
           ) : null;
@@ -70,7 +78,10 @@ export function FilmComparisonView({ comparison, evidence: evidenceRecords }: {
       <h2 id={`${comparison.id}-title`}>{comparison.heading}</h2>
       <p className="sectionIntro">{comparison.introduction}</p>
       <p className="comparisonLimitation">{comparison.limitation}</p>
-      <div className="comparisonControls">
+      <div
+        className="comparisonControls"
+        aria-describedby={!hydrated ? `${comparison.id}-fallback` : undefined}
+      >
         <fieldset>
           <legend>Первая сторона</legend>
           <div className="comparisonChoices">
@@ -99,7 +110,11 @@ export function FilmComparisonView({ comparison, evidence: evidenceRecords }: {
           Поменять местами
         </button>
       </div>
-      {!hydrated ? <p className="comparisonFallback">Выбор сторон доступен после загрузки скриптов; сравнение Трумана и Гавела приведено ниже.</p> : null}
+      {!hydrated ? (
+        <span id={`${comparison.id}-fallback`} className="visuallyHidden">
+          Выбор сторон доступен после загрузки скриптов; сравнение Трумана и Гавела приведено ниже.
+        </span>
+      ) : null}
       <p className="comparisonStatus" role="status">Сравниваются: {left.name} и {right.name}.</p>
       <p className="microLabel comparisonScrollHint">Таблицу можно прокрутить по горизонтали.</p>
       <div className="comparisonViewport" role="region" aria-label="Сравнительная таблица решений" tabIndex={0}>

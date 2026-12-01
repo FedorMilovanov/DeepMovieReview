@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/film-article/article-view";
 import { getVisibleFilmModules } from "@/components/film-modules/film-module-renderer";
+import { ArticleStillLightbox } from "@/components/telescopic/article-still-lightbox";
 import { EvidenceLensProvider } from "@/components/telescopic/evidence-lens-provider";
 import { SpoilerDeepLinkGuard } from "@/components/spoiler-deep-link-guard";
 import { SpoilerLevelControl } from "@/components/spoiler-level-control";
@@ -10,7 +11,11 @@ import { getArticleMeasurementBundle } from "@/data/article-measurements";
 import { getProductionDossier } from "@/data/films/production-dossiers";
 import { filmStillsServable, isPreviewContentEnabled } from "@/data/site-config";
 import { getFilmShareAsset } from "@/data/film-share-assets";
-import { buildEvidenceLensPayload, collectArticleEvidenceIds } from "@/lib/evidence-lens";
+import {
+  buildEvidenceLensPayload,
+  collectArticleEvidenceIds,
+  collectArticleStills,
+} from "@/lib/evidence-lens";
 import { projectFilmModule } from "@/lib/film-module-projection";
 import { projectArticleSections } from "@/lib/film-article";
 import { articlePageMetadata, shareImageFromAsset } from "@/lib/page-metadata";
@@ -119,6 +124,10 @@ export default async function FilmArticlePage({ params, searchParams }: ArticleP
 
   const visibleModules = getVisibleFilmModules(filmPackage.modules, spoilerLevel);
   const articleEvidenceIds = collectArticleEvidenceIds(projection.visibleSections);
+  const articleStills = collectArticleStills(
+    projection.visibleSections,
+    measurements.formatTimecode,
+  );
   const lensPayload = buildEvidenceLensPayload({
     filmPackage,
     visibleModules,
@@ -145,6 +154,7 @@ export default async function FilmArticlePage({ params, searchParams }: ArticleP
         synthesis={finalProjection?.kind === "final-synthesis" ? finalProjection : undefined}
         spoilerLevel={spoilerLevel}
         describeMeasurement={measurements.describe}
+        stillsCount={articleStills.length}
         evidenceById={new Map((filmPackage.evidence ?? [])
           .filter(
             (record) =>
@@ -158,6 +168,7 @@ export default async function FilmArticlePage({ params, searchParams }: ArticleP
           filmPackage.modules.map((filmModule) => [filmModule.id, filmModule.heading]),
         )}
       />
+      <ArticleStillLightbox stills={articleStills} />
     </EvidenceLensProvider>
   );
 }

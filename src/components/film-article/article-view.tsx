@@ -54,6 +54,8 @@ type ArticleViewProps = {
    */
   evidenceById?: ReadonlyMap<string, EvidenceRecord>;
   contextSourcesById?: ReadonlyMap<string, ProductionSource>;
+  /** Total visible stills in the projected article, for the cinema filmstrip trigger. */
+  stillsCount?: number;
 };
 
 const levelLabels: Record<SpoilerLevel, string> = {
@@ -182,6 +184,9 @@ function ArticleDuel({
 
 function ArticleBlockView({
   block,
+  sectionId,
+  blockIndex,
+  stillIndexByKey,
   filmSlug,
   spoilerLevel,
   describeMeasurement,
@@ -190,6 +195,9 @@ function ArticleBlockView({
   formatTimecode,
 }: {
   block: ArticleBlock;
+  sectionId: string;
+  blockIndex: number;
+  stillIndexByKey: ReadonlyMap<string, number>;
   filmSlug: string;
   spoilerLevel: SpoilerLevel;
   describeMeasurement: ArticleViewProps["describeMeasurement"];
@@ -331,26 +339,41 @@ function ArticleBlockView({
                   </p>
                 );
               })()}
-              {item.still ? (
-                <figure className="articleSceneStill">
-                  <picture>
-                    <source type="image/avif" srcSet={item.still.avifSrc} />
-                    <img src={item.still.src} width={item.still.width} height={item.still.height}
-                      alt={item.still.alt} loading="lazy" decoding="async" />
-                  </picture>
-                  <figcaption>
-                    <span>{item.still.caption}</span>
-                    {item.still.samplingKind === "grid" ? (
-                      <small>Номинальная отметка сетки {formatTimecode(item.still.sampleTimeSeconds)} · шаг {item.still.samplingIntervalSeconds} с; время исходного кадра может отличаться</small>
-                    ) : item.still.samplingKind === "clip" ? (
-                      <small>Кадр из фрагмента {item.still.clip.file} · примерно {formatTimecode(item.still.sampleTimeSeconds)} по смещению в манифесте; точный таймкод исходника не проверен</small>
-                    ) : (
-                      <small>Прямая выборка исходного MKV около {formatTimecode(item.still.sampleTimeSeconds)}; точный PTS кадра не удостоверен</small>
-                    )}
-                    <small>{item.still.credit}</small>
-                  </figcaption>
-                </figure>
-              ) : null}
+              {item.still ? (() => {
+                const stillIndex = stillIndexByKey.get(`${sectionId}:${blockIndex}:${index}`);
+                return (
+                  <figure className="articleSceneStill">
+                    <div className="articleStillFrame">
+                      <picture>
+                        <source type="image/avif" srcSet={item.still.avifSrc} />
+                        <img src={item.still.src} width={item.still.width} height={item.still.height}
+                          alt={item.still.alt} loading="lazy" decoding="async" />
+                      </picture>
+                      {stillIndex !== undefined ? (
+                        <button
+                          type="button"
+                          className="articleStillZoomBtn"
+                          data-still-open={stillIndex}
+                          aria-label={`Открыть кадр на весь экран: ${item.label}`}
+                        >
+                          Увеличить кадр ⤢
+                        </button>
+                      ) : null}
+                    </div>
+                    <figcaption>
+                      <span>{item.still.caption}</span>
+                      {item.still.samplingKind === "grid" ? (
+                        <small>Номинальная отметка сетки {formatTimecode(item.still.sampleTimeSeconds)} · шаг {item.still.samplingIntervalSeconds} с; время исходного кадра может отличаться</small>
+                      ) : item.still.samplingKind === "clip" ? (
+                        <small>Кадр из фрагмента {item.still.clip.file} · примерно {formatTimecode(item.still.sampleTimeSeconds)} по смещению в манифесте; точный таймкод исходника не проверен</small>
+                      ) : (
+                        <small>Прямая выборка исходного MKV около {formatTimecode(item.still.sampleTimeSeconds)}; точный PTS кадра не удостоверен</small>
+                      )}
+                      <small>{item.still.credit}</small>
+                    </figcaption>
+                  </figure>
+                );
+              })() : null}
             </li>
           ))}
         </ol>
@@ -409,8 +432,22 @@ export function ArticleView({
   contextSourcesById,
   formatTimecode,
   moduleHeadings,
+  stillsCount = 0,
 }: ArticleViewProps) {
   const { visibleSections, hiddenSections, nextHiddenLevel } = projection;
+  const stillIndexByKey = new Map<string, number>();
+  let nextStillIndex = 0;
+  for (const section of visibleSections) {
+    section.blocks.forEach((block, blockIndex) => {
+      if (block.kind !== "timeline") return;
+      block.items.forEach((item, itemIndex) => {
+        if (item.still) {
+          stillIndexByKey.set(`${section.id}:${blockIndex}:${itemIndex}`, nextStillIndex);
+          nextStillIndex += 1;
+        }
+      });
+    });
+  }
   const readingMinutes = articleReadingMinutes(article, projection);
   const complete = hiddenSections === 0;
   const readingSections = [
@@ -454,6 +491,15 @@ export function ArticleView({
             >
               Опоры разбора · {evidenceById.size}
             </a>
+          ) : null}
+          {stillsCount > 0 ? (
+            <button
+              type="button"
+              className="telescopicExplorerTrigger telescopicLensChip"
+              data-still-gallery="true"
+            >
+              Кадры разбора · {stillsCount}
+            </button>
           ) : null}
           {complete && synthesis ? <a className="microLabel" href="#article-verdict">Редакционная оценка ↓</a> : null}
         </div>
@@ -516,6 +562,9 @@ export function ArticleView({
               <ArticleBlockView
                 key={index}
                 block={block}
+                sectionId={section.id}
+                blockIndex={index}
+                stillIndexByKey={stillIndexByKey}
                 filmSlug={filmSlug}
                 spoilerLevel={spoilerLevel}
                 describeMeasurement={describeMeasurement}
