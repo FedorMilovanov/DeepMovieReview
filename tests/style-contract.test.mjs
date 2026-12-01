@@ -1029,93 +1029,105 @@ test("browser audit exempts only the console log correlated to the requested 404
 });
 
 // A mandatory snap point silently undoes the measurer's partial scroll, so a
-// reachable line was reported as "missing owner". The fix must suspend snapping
-// only for the measurement and hand the reader's own CSS back afterwards.
-function snapViewport({ axis, snap, extent, viewport, position = 0, reachable = true }) {
+// reachable line was reported as "missing owner". The remedy lands on the snap
+// position of the aligned child that owns the text — where a reader's own swipe
+// settles — instead of disabling snapping. The reader's CSS is never touched.
+function snapViewport({ axis, snap, extent, viewport, position = 0, aligned = true, snapPoints = null }) {
   const scroll = axis === "x" ? "scrollLeft" : "scrollTop";
-  const style = { scrollSnapType: "" };
+  const style = {};
+  const points = snapPoints ?? [0, viewport];
+  const child = { parentElement: null, isConnected: true, style: {}, scrollWidth: 0, clientWidth: 0, scrollHeight: 0, clientHeight: 0,
+    getBoundingClientRect() {
+      const offset = viewport - element[scroll];
+      return { left: axis === "x" ? offset : 0, top: axis === "y" ? offset : 0, width: viewport, height: viewport };
+    } };
   const element = {
     tagName: "DIV", className: "coverReelTrack", parentElement: null, isConnected: true, style,
     clientLeft: 0, clientTop: 0,
     [axis === "x" ? "scrollWidth" : "scrollHeight"]: extent,
     [axis === "x" ? "clientWidth" : "clientHeight"]: viewport,
     [scroll]: position,
+    snapChild: child, snapAligned: aligned,
     getBoundingClientRect: () => ({ left: 0, top: 0, right: viewport, bottom: viewport }),
-    // Model the engine: an instant partial scroll is pulled back to the nearest
-    // snap point unless snapping is suspended. This is the defect, not a waiver.
+    // Model the engine: an instant scroll is pulled to the nearest snap point.
+    // This is the defect being measured, not a waiver of it.
     scrollTo(options) {
       const asked = axis === "x" ? options.left : options.top;
       const clamped = Math.max(0, Math.min(extent - viewport, asked));
-      const snapping = (style.scrollSnapType || snap) !== "none";
-      this[scroll] = !reachable ? position : snapping ? Math.round(clamped / viewport) * viewport : clamped;
+      if ((style.scrollSnapType || snap) === "none") { this[scroll] = clamped; return; }
+      this[scroll] = points.reduce((best, point) =>
+        Math.abs(point - clamped) < Math.abs(best - clamped) ? point : best, points[0]);
     },
   };
+  child.parentElement = element;
   return element;
 }
 
-test("a partial scroll into a mandatory snap track survives the measurement and keeps the reader's CSS", async () => {
+function runReveal(probe, axis, track, line, runInNewContext) {
+  const state = { records: [{ element: track.snapChild, range: { getClientRects: () => [line] } }],
+    horizontalScroll: new Map(), verticalScroll: new Map() };
+  const moves = runInNewContext(`(${probe.toString()})({ s: state, id: 0, line: 0 })`,
+    { state, innerHeight: 844, innerWidth: 390, document: { scrollingElement: null, elementFromPoint: () => null },
+      getComputedStyle: element => ({
+        overflowX: element === track ? "auto" : "visible",
+        overflowY: element === track ? "auto" : "visible",
+        position: "static",
+        scrollSnapType: element === track ? (element.style.scrollSnapType || track.snapType) : "none",
+        scrollSnapAlign: element === track.snapChild && track.snapAligned ? "start" : "none" }) });
+  return { moves, state };
+}
+
+test("a line inside a mandatory snap track is reached at the position a reader would land on", async () => {
   const { revealHorizontalScroll } = await import("../scripts/lib/rendered-contrast.mjs");
-  const { runInNewContext } = await import("node:vm");
   const track = snapViewport({ axis: "x", snap: "x mandatory", extent: 648, viewport: 346 });
-  // The fixture must really snap back, otherwise a pass here would prove nothing.
+  track.snapType = "x mandatory";
+  // The fixture must really snap back, otherwise a pass here proves nothing.
   track.scrollTo({ left: 155, behavior: "instant" });
   assert.equal(track.scrollLeft, 0, "fixture reproduces the mandatory snap-back");
 
   const line = { left: 400, right: 500, top: 100, bottom: 120, width: 100, height: 20 };
-  const state = { records: [{ element: track, range: { getClientRects: () => [line] } }],
-    horizontalScroll: new Map(), verticalScroll: new Map(), snapSuspended: new Map() };
-  const moves = runInNewContext(`(${revealHorizontalScroll.toString()})({ s: state, id: 0, line: 0 })`,
-    { state, innerHeight: 844, innerWidth: 390, document: { scrollingElement: null, elementFromPoint: () => null },
-      getComputedStyle: element => ({ overflowX: "auto", overflowY: "visible", position: "static",
-        scrollSnapType: element.style?.scrollSnapType || "x mandatory" }) });
-
+  const { runInNewContext } = await import("node:vm");
+  const { moves, state } = runReveal(revealHorizontalScroll, "x", track, line, runInNewContext);
   assert.equal(moves.length, 1, "the upcoming card is reached");
-  assert.equal(moves[0].after, 155);
-  assert.equal(track.scrollLeft, 155);
-  assert.equal(state.snapSuspended.get(track), "", "the reader's inline value is remembered for the restore");
+  assert.equal(track.scrollLeft, 346, "it lands on the snap point, not on an offset a reader cannot hold");
   assert.equal(state.horizontalScroll.get(track), 0, "the reader's original position is remembered");
+  assert.deepEqual(Object.keys(track.style), [], "the reader's CSS is never modified");
 });
 
-test("a snap track that cannot move hands snapping back at once instead of leaving it disabled", async () => {
+test("the vertical axis gets the same remedy, and an unaligned owner stays missing", async () => {
+  const { revealVerticalScroll } = await import("../scripts/lib/rendered-contrast.mjs");
+  const { runInNewContext } = await import("node:vm");
+  // Just past the fold, so the centering scroll is small enough for the nearest
+  // snap point to be the origin — that is the spring-back being tested.
+  const line = { left: 10, right: 300, top: 285, bottom: 305, width: 290, height: 20 };
+  for (const aligned of [true, false]) {
+    const track = snapViewport({ axis: "y", snap: "y mandatory", extent: 900, viewport: 300, aligned });
+    track.snapType = "y mandatory";
+    const { moves } = runReveal(revealVerticalScroll, "y", track, line, runInNewContext);
+    if (aligned) {
+      assert.equal(moves.length, 1, "an aligned row is reached");
+      assert.equal(track.scrollTop, 300);
+    } else {
+      // No snap-aligned owner: the text stays missing rather than being waived.
+      assert.equal(moves.length, 0, "an unaligned owner is not forced into view");
+      assert.equal(track.scrollTop, 0);
+    }
+    assert.deepEqual(Object.keys(track.style), [], "the reader's CSS is never modified");
+  }
+});
+
+test("a region without snapping is scrolled directly and never restyled", async () => {
   const { revealHorizontalScroll, revealVerticalScroll } = await import("../scripts/lib/rendered-contrast.mjs");
   const { runInNewContext } = await import("node:vm");
   for (const [probe, axis, line] of [
     [revealHorizontalScroll, "x", { left: 400, right: 500, top: 100, bottom: 120, width: 100, height: 20 }],
     [revealVerticalScroll, "y", { left: 10, right: 300, top: 500, bottom: 520, width: 290, height: 20 }],
   ]) {
-    const track = snapViewport({ axis, snap: `${axis} mandatory`, extent: 900, viewport: 300, reachable: false });
-    const state = { records: [{ element: track, range: { getClientRects: () => [line] } }],
-      horizontalScroll: new Map(), verticalScroll: new Map(), snapSuspended: new Map() };
-    const moves = runInNewContext(`(${probe.toString()})({ s: state, id: 0, line: 0 })`,
-      { state, innerHeight: 844, innerWidth: 390, document: { scrollingElement: null, elementFromPoint: () => null },
-        getComputedStyle: element => ({ overflowX: "auto", overflowY: "auto", position: "static",
-          scrollSnapType: element.style?.scrollSnapType || `${axis} mandatory` }) });
-    // The array comes from the vm realm, so compare contents, not prototypes.
-    assert.equal(moves.length, 0, `${axis}: an unreachable line stays missing, never waived`);
-    assert.equal(track.style.scrollSnapType, "", `${axis}: snapping is not left disabled`);
-    assert.equal(state.snapSuspended.size, 0, `${axis}: nothing is queued for a restore that already happened`);
+    const track = snapViewport({ axis, snap: "none", extent: 900, viewport: 300 });
+    track.snapType = "none";
+    const { moves } = runReveal(probe, axis, track, line, runInNewContext);
+    assert.equal(moves.length, 1, `${axis}: a plain scroller moves to the exact offset`);
+    assert.deepEqual(Object.keys(track.style), [], `${axis}: no style is written`);
   }
 });
 
-test("a vertical snap region is measured too, and a plain region is never restyled", async () => {
-  const { revealVerticalScroll } = await import("../scripts/lib/rendered-contrast.mjs");
-  const { runInNewContext } = await import("node:vm");
-  const line = { left: 10, right: 300, top: 500, bottom: 520, width: 290, height: 20 };
-  const run = snap => {
-    const track = snapViewport({ axis: "y", snap, extent: 900, viewport: 300 });
-    const state = { records: [{ element: track, range: { getClientRects: () => [line] } }],
-      horizontalScroll: new Map(), verticalScroll: new Map(), snapSuspended: new Map() };
-    const moves = runInNewContext(`(${revealVerticalScroll.toString()})({ s: state, id: 0, line: 0 })`,
-      { state, innerHeight: 844, innerWidth: 390, document: { scrollingElement: null, elementFromPoint: () => null },
-        getComputedStyle: element => ({ overflowY: "auto", position: "static",
-          scrollSnapType: element.style?.scrollSnapType || snap }) });
-    return { track, state, moves };
-  };
-  const snapped = run("y proximity");
-  assert.equal(snapped.moves.length, 1);
-  assert.equal(snapped.state.snapSuspended.get(snapped.track), "");
-  const plain = run("none");
-  assert.equal(plain.moves.length, 1);
-  assert.equal(plain.state.snapSuspended.size, 0, "a region without snapping is left exactly as it was");
-  assert.equal(plain.track.style.scrollSnapType, "");
-});

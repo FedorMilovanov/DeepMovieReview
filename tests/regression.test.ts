@@ -21,7 +21,7 @@ const { readStylesheet } = createRequire(`${process.cwd()}/package.json`)(
 ) as { readStylesheet: (path: string) => string };
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, globSync, readFileSync, readdirSync } from "node:fs";
 import { projectFilmComparison, projectFilmModule } from "../src/lib/film-module-projection";
 import { buildEvidenceLensPayload, collectArticleStills } from "../src/lib/evidence-lens";
 import { filmStillsServable, publishedFilmStillsEnabled } from "../src/data/site-config";
@@ -239,6 +239,49 @@ test("a deployment indexes itself without anyone setting a variable", () => {
     resolveSiteOrigin(undefined, undefined, { VERCEL_PROJECT_PRODUCTION_URL: "prod.vercel.app" }),
     "https://prod.vercel.app",
   );
+});
+
+test("an indexable build refuses to guess its own public origin", () => {
+  assert.throws(
+    () => resolveSiteOrigin(undefined, undefined, { DMR_SITE_INDEXING_ENABLED: "true" }),
+    /no public origin is configured/,
+  );
+  assert.throws(
+    () => resolveSiteOrigin(undefined, undefined, { DMR_SITE_INDEXING_ENABLED: "true", DMR_SITE_URL: "   " }),
+    /no public origin is configured/,
+  );
+  assert.equal(
+    resolveSiteOrigin(undefined, undefined, { DMR_SITE_INDEXING_ENABLED: "true", DMR_SITE_URL: "https://public.example/x" }),
+    "https://public.example",
+  );
+  assert.equal(
+    resolveSiteOrigin(undefined, undefined, { DMR_SITE_INDEXING_ENABLED: "true", VERCEL_PROJECT_PRODUCTION_URL: "public.vercel.app" }),
+    "https://public.vercel.app",
+  );
+  assert.equal(
+    resolveSiteOrigin(undefined, undefined, { VERCEL_ENV: "preview", DMR_SITE_INDEXING_ENABLED: "true", VERCEL_URL: "p.vercel.app" }),
+    "https://p.vercel.app",
+  );
+  assert.equal(resolveSiteOrigin(undefined, undefined, {}), "http://localhost:3000");
+});
+
+test("a noindex route may only follow links when the build itself is public", () => {
+  const offenders: string[] = [];
+  const pages = globSync("src/app/**/*.tsx");
+  assert.ok(pages.length > 0, "the walk actually finds route files");
+  for (const page of pages) {
+    const source = readFileSync(page, "utf8");
+    for (const match of source.matchAll(/\{[^{}]*index:\s*false[^{}]*\}/g)) {
+      const object = match[0];
+      const follow = /follow:\s*([^,}]+)/.exec(object);
+      if (!follow) continue;
+      const value = follow[1].trim();
+      if (value === "false") continue;
+      if (value.includes("siteIndexingEnabled()")) continue;
+      offenders.push(`${page}: follow: ${value}`);
+    }
+  }
+  assert.deepEqual(offenders, []);
 });
 
 test("site origin normalization keeps only a safe http(s) origin", () => {

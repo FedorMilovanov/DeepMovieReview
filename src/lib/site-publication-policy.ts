@@ -63,6 +63,20 @@ export function resolveSiteOrigin(
 ): string {
   const explicit = rawValue ?? env.DMR_SITE_URL;
   const host = deploymentHost ?? env.VERCEL_PROJECT_PRODUCTION_URL ?? env.VERCEL_URL;
+  const configured = explicit?.trim() || host?.trim();
+  // Fail closed on the one combination that publishes a wrong answer: a build
+  // that asks search engines in without knowing its own public origin. The
+  // localhost fallback below is right for a developer machine, where indexing
+  // is off; with indexing on it would emit canonical URLs, sitemap entries and
+  // share cards that point at the developer's laptop. Refusing to build is
+  // recoverable in one variable; being indexed at localhost is not.
+  if (!configured && resolveIndexingRequest(env)) {
+    throw new Error(
+      "DMR_SITE_INDEXING_ENABLED asks search engines in, but no public origin is configured. " +
+        "Set DMR_SITE_URL to the absolute public URL, or deploy where VERCEL_PROJECT_PRODUCTION_URL is known. " +
+        "An indexable build with a localhost canonical is worse than a closed one.",
+    );
+  }
   const candidate = explicit?.trim() || (host?.trim() ? `https://${host.trim()}` : "http://localhost:3000");
   let url: URL;
   try {
