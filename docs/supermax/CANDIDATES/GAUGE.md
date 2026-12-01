@@ -4346,3 +4346,174 @@ git show 2d7b2bb:scripts/reading-quality-audit.mjs | sed -n '18p;480,492p'
 cd .arena/wt/GM02 && BASE_URL=http://127.0.0.1:3210 EVIDENCE_DIR=/tmp/se-71 CHROME_BIN=/tmp/chromium \
   node scripts/study-evidence.mjs | tail -3                                                     # OK (46 checks)
 ```
+
+---
+
+## AB. Кончики 2026-12-01: РЕД.72 против порта N12, гейт GM-02 на чужом дереве, доменный слой и §3.14 IRIS
+
+**Кадр и стоп-условие (§12.6).** Кадр: четыре линии, дрейфнувшие с момента §AA, — GM-02 `arena/dcd061ab`, PR157 `arena/e81caa50`, IRIS `arena/79915da1`, SEXTANT `arena/f9156b61`. Стоп-условие: измерить на новых кончиках всё, что **не** требует браузера (домен, статические гейты, улики, маршрутизация, preload на выданном HTML), проверить четыре утверждения IRIS §3.14 и один новый гейт GM-02, после чего остановиться — визуальный слой в этом окружении недостижим по измеренной причине (AB1). Хирургии продукта нет (§6/§9): ни одна строкa `src/`, `scripts/`, `tests/` не изменена, предложения не применены.
+
+### AB1. Дрейф и окружение
+
+`git ls-remote --heads origin` + `gh pr view 156..160 --json headRefOid,state` (2026-12-01):
+
+| линия | ветка | кончик | PR | состояние |
+|---|---|---|---|---|
+| main | `main` | `4fc661b` | — | база всех линий |
+| GM-02 | `arena/dcd061ab` | **`56c4ae3`** (РЕД.72) | — | был `2d7b2bb` в §AA |
+| PR157 | `arena/e81caa50` | **`c0f19fe`** (порт N12) | #157 OPEN | продукт был `802a393` |
+| REGE | `arena/f834eeb3` | `f76b95b` | #156 OPEN | без изменений |
+| ENG | `arena/b698036e` | `d820fae` | — | без изменений |
+| IRIS | `arena/79915da1` | **`3d51ada`** (docs-only, +32) | #160 OPEN | продукт `ef2adda` |
+| SEXTANT | `arena/f9156b61` | **`a193e9b`** | — | был `52fb582` |
+| правила | `1ce181e` / `2b6290c` | — | #158 / #159 OPEN | прочитаны в §AA |
+| GAUGE | `arena/d4787676` | `36a5f94` → этот коммит | — | §A–AB |
+
+Коммит IRIS `3d51ada` = «docs(supermax): why the inherited audits are red, and why it is not the candidate», правит только `docs/supermax/INTEGRATION-CANDIDATE.md` ⇒ **продуктовые измерения §AA для IRIS переносятся без пересчёта**.
+
+**Окружение.** Песочница пересоздана между ходами: `.arena/` (worktrees и логи), `/tmp/arena-browser`, `/tmp/chromium` и все зонды исчезли; HEAD стоял на базе `4fc661b`, а доставляемый файл лежал неотслеживаемой копией, побайтово равной опубликованной (429 938 Б) ⇒ копия удалена, `git merge --ff-only origin/arena/d4787676-deepmoviereview` ⇒ чисто на `36a5f94`. Node v22.22.3 при требовании 24.x ⇒ `npm ci --engine-strict=false`. Собраны три worktree: GM02 `56c4ae3` (316 пакетов), PR157 `c0f19fe` (312), IRIS `3d51ada` (316); сборки с `DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test`, серверы `:3210` (GM-02) и `:3211` (PR157).
+
+**Браузерный слой = N/E, причина измерена.** `@sparticize/chromium` отсутствует в реестре (`npm view` → 404 «is not in this registry»), CDN playwright недостижим (`curl -m 10 https://cdn.playwright.dev/` → `curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL`, HTTP 000; `playwright.azureedge.net` — то же) при контроле `registry.npmjs.org/playwright` → 200. Системного chromium/chrome/headless_shell нет, `~/.cache/ms-playwright` пуст. CI получает браузеры через `npx playwright-core install --with-deps chromium firefox webkit` (`ci.yml:310-311`, `study-evidence.yml:77-78`) — здесь недоступно. Следствие: axe, контраст, CLS, reader, reading-quality, mobile, study-evidence, style-parity в этом ходу **не измерялись**; самые свежие их числа остаются за §AA3 на старых кончиках и ниже явно помечены как не перепроверенные.
+
+### AB2. РЕД.72 против порта N12: preload измеряется на выданном HTML
+
+Счёт на `curl -sL` (без выполнения JS), четыре маршрута × два порта:
+
+| маршрут | GM-02 `56c4ae3` :3210 | PR157 `c0f19fe` :3211 |
+|---|---|---|
+| `/` | реальных `<link rel=preload as=font>` **12** (6 уникальных href × 2), все 12 внутри `<head>`; след `:HL[…woff2…font…]` 6 | реальных **6** (все в `<head>`); след `:HL` 6 |
+| `/films/the-truman-show` | **6** (в `<head>` 6); след 6 | **0**; след 6 |
+| `/films/the-truman-show/study/kitchen` | **6** (в `<head>` 6); след 6 | **0**; след 6 |
+| `/films/the-truman-show/dive?legacy=1` | **6** (в `<head>` 6); след 6 | **0**; след 6 |
+
+Целодокументные счётчики (`preload=` / `as="font"` / уникальных `/fonts/` / `/_next/static/media/`): GM-02 13/12/6/0, 8/6/6/0, 7/6/6/0, 7/6/6/0; PR157 7/6/6/0, **2/0**/6/0, **1/0**/6/0, **1/0**/6/0. Третьего источника шрифтов нет ни у кого: `/_next/static/media/` = 0 на всех восьми выдачах.
+
+**Причина, прочитанная в коде.** PR157 `src/app/layout.tsx:2,107-108` — `import { preload } from "react-dom"` и цикл по `CORE_FONTS` (`/fonts/${name}-wght-normal.woff2`). GM-02 `layout.tsx:89-99` — ровно **одно** место рендера настоящих элементов: `{fontPreloads.map((href) => (<link key={href} rel="preload" as="font" type="font/woff2" href={href} crossOrigin="anonymous" />))}`, список из `src/lib/self-hosted-fonts.ts` (6 href, файл помечен «Generated by scripts/sync-self-hosted-fonts.mjs»).
+
+**Механизм, измеренный заголовками и манифестом.** `/` у обоих — предрендер (`x-nextjs-prerender: 1`, `x-nextjs-cache: HIT`, `Cache-Control: s-maxage=31536000`), а `/films/the-truman-show` и `/study/kitchen` — SSR по запросу (`Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate`); в `prerender-manifest.json` обеих сборок 16 статических маршрутов, `/` среди них, а film/study/dive отсутствуют (единственный динамический шаблон — `/films/[slug]/making`). То есть `preload()` из react-dom доходит до `<head>` на предрендеренном маршруте и **не** доходит на SSR-маршрутах, где остаётся только следом в flight-полезной нагрузке; настоящие `<link>` из `layout.tsx` GM-02 доходят на всех четырёх.
+
+**Самоисправление (§12.4).** В §AA я записал, что след `:HL[…,"font"]` «не воспроизвёлся: 0 на обоих кончиках». Это мой ложноотрицательный результат: внутри flight-полезной нагрузки кавычки экранированы (`:HL[\"/fonts/…\",\"font\",{…}]`), поэтому шаблон с буквальной `"font"` не совпадал. Мягкий шаблон `:HL\[[^\]]*?font[^\]]*?\]` даёт **6 на каждом из четырёх маршрутов обоих стволов**. Исправление усиливает вывод, а не ослабляет его: у PR157 на film/study/dive preload существует **только** как след в payload.
+
+**Попутно: полярность в комментарии GM-02 не воспроизводится.** Комментарий в `layout.tsx` гласит, что `preload()` «only reached the flight payload … on a prerendered route — never the head». Измерено обратное по знаку: на предрендеренном `/` у PR157 настоящие ссылки в `<head>` есть (6), а нет их как раз на SSR-маршрутах. Вывод комментария (настоящие элементы маршрутонезависимы) подтверждается, названная в нём полярность — нет.
+
+### AB3. Кросс-прогон гейта: `homepage-audit.mjs` GM-02 на дереве PR157
+
+Гейт читает файлы относительно cwd (`homepage-audit.mjs:48 const read = (path) => readFileSync(path, "utf8")`, `:28 resolve("node_modules", …)`) ⇒ прогон бинаря GM-02 против дерева PR157 законен и не требует правок ни одного дерева.
+
+| прогон | результат |
+|---|---|
+| GM-02 `56c4ae3`, свой гейт, своё дерево (`npm run audit:homepage`) | **42/42**, RC 0 |
+| GM-02 `56c4ae3`, свой гейт, дерево PR157 `c0f19fe` | **41/42**, единственный провал — `FAIL C07 все шрифты локальные, без сетевых запросов ← только 0 локальных начертаний` |
+| моя репликация правила C07 редакции РЕД.72 (зонд `/tmp/c07.mjs`) | GM-02 PASS, PR157 FAIL — тот же вердикт |
+| PR157 `c0f19fe`, `npm run audit:styles` | «Style contract passed: 76 CSS files», RC 0 |
+
+**Почему именно «0».** C07 в редакции РЕД.72 требует: absence стороннего источника, ≥12 граней `src: url("/fonts/…")`, все одного происхождения, все реально лежащие в `public/`, каждый `-(latin|cyrillic).woff2` перечислен в `src/lib/self-hosted-fonts.ts`, и `layout.includes("fontPreloads")`. У PR157: `src: url(/fonts/inter-latin-wght-normal.woff2)` — **без кавычек** (у GM-02 `url("/fonts/inter-latin.woff2")`), граней **6** против **12**, `src/lib/self-hosted-fonts.ts` **не существует** (`git cat-file -e` → НЕТ). Счётчик печатает 0 partly из-за кавычек, но вердикт не артефакт: три условия из шести провалены структурно.
+
+**Следствие для интеграции.** Порт шрифтов с PR157 на GM-02 (или обратно) нельзя свести к копированию `public/fonts`: он тянет за собой манифест-модуль, 12 граней и место рендера в `layout.tsx`. Это же объясняет, почему №36 не вылечен портом N12 (AB10).
+
+### AB4. №42 — новый гейт `deep-link-landing-audit.mjs` существует, но не подключён никуда
+
+На GM-02 `56c4ae3` появился `scripts/deep-link-landing-audit.mjs` (+135) — это мой №37, превращённый в гейт. Заголовок скрипта: «a gate that only opens pages from the top cannot see this class… top entry once measured CLS **0.0192** while fragment entry measured **0.4766**» — то есть та самая асимметрия, которую я измерил в №37 (фрагмент 0,4388 / 0,4264 / 0,4135 против 0,0009 у GM-02).
+
+Устройство: `BASE_URL` (по умолчанию `:3212`, пример в доке `:3717`), `RUNS=3`, `MAX_CLS=0.02`, `MAX_LANDING_DELTA=8`, отчёт в `deep-link-report`; входы `article-top`, `article-anchor#truman-article-bonds`, `evidence-anchor?spoilers=major#evidence-truman-ev-album`; ширины 390/1440; chromium из `playwright-core`; падает при `cls > maxCls` и при `cls < 0` («layout-shift API unavailable»).
+
+**Подключение отсутствует (измерено):** вхождения в `ci.yml` / `study-evidence.yml` / `secret-scan.yml` = **0/0/0**; сквозной `git grep -l` по дереву `56c4ae3` находит только сам скрипт и `.gitignore`; скрипта `audit:deep-link` в `package.json` нет; на `c0f19fe` файла нет вовсе. Сам гейт здесь не запускался (нет браузера, AB1) ⇒ его собственный вердикт — N/E. Вывод: класс №37 на GM-02 стал **выразим**, но не обеспечен ни в одном контуре; «гейт написан» ≠ «гейт работает» (§7.7).
+
+### AB5. №41 на новых кончиках: метки происхождения кадра
+
+Счёт по выданному HTML (film/study/dive, `curl -sL`):
+
+| ствол | «Авторская иллюстрация, не кадр из фильма» | «Кадр фильма ·» |
+|---|---|---|
+| GM-02 `56c4ae3` | 26 | **0** |
+| PR157 `c0f19fe` | 26 | **34** |
+
+Защиты: `tests/style-contract.test.mjs` у PR157 `:854-855` против GM-02 `:856-861`; замок РЕД.71 живёт в `scripts/study-evidence.mjs`. ⇒ №41 остаётся **открытым на PR157** и закрытым на GM-02; порт работы WORK-ORDER P3 не состоялся.
+
+### AB6. G18 на новых кончиках: утечек по-прежнему ноль
+
+Прогон 2026-12-01T13:39:09Z, данные улик побайтово равны на обоих стволах (`md5 the-truman-show-canonical-evidence.ts` = `cf859c0aa3`), объявлено 53 записи: 7 NONE / 13 MINOR / 21 MAJOR / 11 ENDING / 1 FULL.
+
+| маршрут | HTTP | ровно | ПОЗЖЕ | НИКОГДА | УТЕЧКА |
+|---|---|---|---|---|---|
+| страница фильма | 200 | 53 | 0 | 0 | **0** |
+| статья (`/article`) | 308 | 53 (после перехода) | 0 | 0 | **0** |
+| `study/kitchen` | 200 | 5 | 0 | 48 | **0** |
+| `dive` | 200 | 42 | 5 | 6 | **0** |
+| `dive?legacy=1` | 200 | 0 | 0 | 53 | **0** |
+
+Идентично на GM-02 и PR157. Пять «ПОЗЖЕ» на `dive` — те же `truman-ev-beer`, `-bridge`, `-nothing-left`, `-seahaven-design`, `-sleep`: актовая gating-логика `film-quest-engine.tsx:114-134`, а не утечка. «НИКОГДА» на study и legacy объясняется тем, что эти поверхности не печатают id улик в HTML вовсе (не тем, что уровень занижен). **G18 остаётся закрытым на двух живых продуктовых стволах; №34 (308 на `/article`) не изменился.**
+
+### AB7. Доменный слой измерен впервые на этих кончиках — и он тоже несопоставим (№43)
+
+Браузер не нужен, поэтому слой добран: `node scripts/run-regression-tests.mjs` в каждом worktree.
+
+| ствол | тестов | pass | fail | RC |
+|---|---|---|---|---|
+| GM-02 `56c4ae3` | 196 | **196** | 0 | 0 |
+| PR157 `c0f19fe` | 196 | **196** | 0 | 0 |
+| IRIS `3d51ada` | 256 | 255 | **1** | 0 |
+
+Единственный провал IRIS: `not ok 34 - a claim published in the article is counted against the reading the article prints`, `AssertionError`, `expected: true`, `actual: false`, сообщение «src/components/film-article/article-view.tsx: `<ClaimLedgerNote>`, src/components/film-article/film-article-reading.tsx: `<ArticleView>` is wired to print a reading and printed none»; источник `tests/evidence-reliability.test.ts:1150` (скомпилировано в `.test-build/tests/evidence-reliability.test.js:989`, ассерт на `:1049`).
+
+**Диагноз проверен независимым чтением, а не доверием к `docs/supermax/PROPOSALS/TEST-34-REGE.md`.** `moduleKindToView` (`:1059`) возвращает `${PascalCase(kind)}ModuleView` — например `DecisionModuleView`; `wired` (`:1137-1143`) наполняется строками вида `src/components/film-article/article-view.tsx: <ClaimLedgerNote>`; фильтр на `:1226` требует `mount.includes(moduleKindToView(moduleItem.kind))` ⇒ совпадений не бывает никогда ⇒ `printed = 0` ⇒ красный. Дополнительно `renderWiredView` умеет только `decision` / `moral-analysis` / `meaning`, прочее — `default: null`. Продукт при этом печатает: `src/components/claim-ledger-note.tsx:66` рендерит `<p className="claimLedger" data-derived={…}>`, всего `claimLedger` встречается в 4 файлах `src/`. ⇒ **сломан счётчик внутри теста, а не статья**; моё чтение согласуется с предложением IRIS.
+
+**Сравнимость.** `tests/evidence-reliability.test.ts` на `56c4ae3` и `c0f19fe` **не существует** (`git cat-file -e` → НЕТ); в `tests/` у IRIS 19 файлов против 13 у обоих остальных; 256 тестов против 196. Единственный красный IRIS живёт в тесте, которого нет больше ни у кого ⇒ сравнивать «196/196 против 255/256» как качество продукта нельзя — это тот же класс расхождения, что №39 ( harness) и №38 (mobile), теперь и в домене.
+
+**Ролевая дисциплина.** Правка оформлена как предложение владельцу (коммит `8b37d1d` «docs(supermax): ready-to-apply proposal for test 34, for its owner», заголовок документа «Тест 34 — предложение владельцу (REGE), не применение») и **не применена** — ровно то поведение, которого требуют §6/§9 и §7.7. Применял бы её владелец теста, не интегратор.
+
+### AB8. Четыре утверждения IRIS §3.14 проверены статически — все четыре воспроизводятся
+
+Коммит `3d51ada` правит только `docs/supermax/INTEGRATION-CANDIDATE.md` (+32). Проверка утверждений без запуска аудитов:
+
+| утверждение IRIS | измерено | вердикт |
+|---|---|---|
+| `caustics-emblem.png` используется | `src/components/site-header.tsx:175` — `poster="/art/caustics-emblem.png"` | подтверждено |
+| `caustics-hover.mp4` используется | `site-header.tsx:165` — `video.src = "/art/caustics-hover.mp4"` | подтверждено |
+| 4 файла `observatory-*` действительно ничем не связаны | ссылок в `src/` = 0 для `observatory-1600.webp`, `-960.webp`, `-mobile-540.webp`, `-mobile-720.webp` | подтверждено |
+| базовая линия отпечатка записана на v1 и не обновлялась, а `src/` с тех пор правили 145 коммитов | последний коммит `tests/visual-fingerprint.json.gz` = `4fc661b` (2026-11-05 «release(v1)…»); `git rev-list --count 4fc661b..3d51ada -- src` = **145** | подтверждено, число совпало |
+
+Из того же раздела **не перепроверено** (N/E): `audit:film001` 72/73 с единственным FAIL `I18`, `audit:evidence` (44 претензии без рейтинга и 2 усечённые цитаты у черновика `the-fast-and-the-furious`), `audit:style-parity` (нужен браузер и >15 минут на 28 страниц × 2 вьюпорта). Для справки: `audit:styles` на дереве PR157 у меня прошёл — «76 CSS files» (IRIS сообщал 74 на своём дереве; деревья разные, противоречия нет, фиксирую как есть).
+
+Вывод IRIS о том, что `style-parity` не может пройти и что переписывание базовой линии есть визуальная приёмка (подпись SEXTANT, не интегратора), согласуется с измеренным: базовая линия старше 145 коммитов правок `src/`.
+
+### AB9. Слои: обновлённые предварительные оценки (§4/§5)
+
+Оценки предварительные, 0–5, с доверием и размером выборки. N/E — не «ноль», а «не измерено».
+
+| слой | GM-02 `56c4ae3` | PR157 `c0f19fe` | IRIS `3d51ada` |
+|---|---|---|---|
+| Домен (node-тесты) | **5** · n=196 · доверие высокое | **5** · n=196 · высокое | **4** · n=256, 1 провал = дефект счётчика в тесте · высокое |
+| Статические гейты | **5** · `audit:homepage` 42/42 · высокое | **4** · `audit:styles` pass, но гейт GM-02 даёт 41/42 · высокое | N/E (не гонял их гейты) |
+| Улики и спойлеры (G18) | **5** · 0 утечек, n=53×5 маршрутов · высокое | **5** · то же · высокое | **5** переносом с `ef2adda` (§Z) · среднее |
+| Шрифты и preload | **5** с замечанием №44 · реальные ссылки на 4/4 маршрутах · высокое | **2** · реальные ссылки на 1/4 маршрутов, C07 FAIL, 6 граней, нет манифеста · высокое | N/E |
+| Метки происхождения (№41) | **5** · 0 «Кадр фильма ·» · высокое | **2** · 34 метки без исхода · высокое | N/E |
+| Маршрутизация HTML | **3** · `/article` 308 (№34) · высокое | **3** · то же · высокое | **3** переносом · среднее |
+| Обеспечение гейтов в CI | **3** · новый гейт написан, но не подключён (№42) · высокое | **3** · гейта нет вовсе · высокое | **3** · красные аудиты объяснены документом, не устранены · среднее |
+| Визуальный/браузерный слой (axe, контраст, CLS, reader, reading-quality, mobile, study-evidence, style-parity) | **N/E** — причина в AB1; последние измеренные числа в §AA3 на `2d7b2bb` | **N/E**; последние на `802a393` | **N/E**; последние на `ef2adda` |
+| Ролевая дисциплина (§6/§9) | **5** · свои гейты ужесточает сам, чужих тестов не правит | **4** · порт выполнен частично (AB2, AB5) | **5** · правку чужого теста передал владельцу как предложение |
+
+Числа §AA3, не перепроверенные в этом ходу и остающиеся последними измеренными для браузерного слоя: reader (`e3ca76ed`, 93 проверки) — GM-02 `2d7b2bb` 47/93, ENG `d820fae` 47/93, IRIS `ef2adda` 47/93, PR157 `802a393` 92/92 на своей 595-строчной версии (несопоставимо); reading-quality (`dd84884f`, 33) — GM-02 22/11, PR157 25/8, IRIS 25/8.
+
+### AB10. Реестр: что добавилось, что уточнилось, что исправлено
+
+**Новые записи.**
+- **№42** — `scripts/deep-link-landing-audit.mjs` на GM-02 `56c4ae3` описывает класс №37 как гейт, но не подключён ни в один контур: 0/0/0 в трёх workflow, нет `audit:deep-link` в `package.json`, сквозной `git grep -l` даёт только скрипт и `.gitignore`, на `c0f19fe` файла нет. Риск: регрессия 0,4766 → неотслеживаема.
+- **№43** — доменный слой несопоставим: 196/196/256 тестов, 13/13/19 файлов в `tests/`, а `tests/evidence-reliability.test.ts` существует только у IRIS. Единственный красный IRIS (`not ok 34`) — дефект счётчика в самом тесте (`moduleKindToView` против `wired`, `:1059` / `:1137-1143` / `:1226`), продукт печатает `claimLedger` на `claim-ledger-note.tsx:66`. Владелец теста — REGE, предложение `8b37d1d` не применено.
+- **№44** — на предрендеренной главной GM-02 выдаёт каждый font-preload дважды: 12 ссылок = 6 поднятых в начало `<head>` (смещение 129, сразу за viewport-meta) + 6 в порядке дерева (смещение 3587, после apple-icon), обе группы внутри `<head>` (20 `<link>` всего, 13 из них `rel=preload`); на SSR-маршрутах дублей нет (6). Место рендера в `layout.tsx` одно (`:96-97`) ⇒ удвоение возникает на стадии предрендера. Влияние на загрузку не измерялось (N/E, нужен браузер); сам факт измерен.
+
+**Уточнения существующих записей.**
+- **№36** — порт N12 на `c0f19fe` недостаточен: это больше не вывод из состава файлов, а измерение на выданном HTML — на film/study/dive реальных preload-ссылок **0**, след присутствует только в flight-полезной нагрузке (AB2). CLS самих маршрутов в этом ходу N/E.
+- **№37** — статус не изменился (вылечен на GM-02, открыт на PR157/ENG/IRIS); новые числа недоступны без браузера, зато у GM-02 появился собственный гейт для этого класса (№42).
+- **№34** — `/article` по-прежнему 308 на обоих живых стволах (AB6).
+- **№41** — подтверждён на новых кончиках: 34 метки у PR157, 0 у GM-02 (AB5).
+
+**Исправлено мной (§12.4).** Утверждение §AA о том, что след `:HL[…,"font"]` не воспроизводится, снято: шаблон не учитывал экранирование кавычек в flight-полезной нагрузке. Верные числа — 6 следов на каждом из четырёх маршрутов обоих стволов (AB2).
+
+**Порядок работ (F3), обновлён.** 1) решить один контракт no-JS-оглавления и научить harness открывать `summary` (№40); 2) подключить `deep-link-landing-audit.mjs` в CI (№42) и только потом переносить лечение якоря (№37); 3) довести порт шрифтов до film/study/dive, включая манифест и 12 граней (№36, AB3); 4) снять дубли preload на предрендеренной главной (№44); 5) закончить WORK-ORDER P3 на PR157 или портировать РЕД.71 (№41); 6) выровнять версии harness (№39/№38) и доменных тестов (№43); 7) передать REGE предложение по тесту 34 (владелец, не интегратор); 8) решить №28a/№28b и вопрос о подписи базовой линии `style-parity` (SEXTANT); 9) двухстрочная правка reading-quality (`?legacy=1` + точка в h1) — снимает по 4 проверки на трёх стволах.
+
+### AB11. Пределы и воспроизведение
+
+**Пределы.** (1) Визуальный слой не измерялся: причина и команды-свидетели в AB1. (2) Гейт `deep-link-landing-audit.mjs` не запускался. (3) Аудиты IRIS `audit:film001`, `audit:evidence`, `audit:style-parity` не перепроверены. (4) SEXTANT `a193e9b` в этом ходу только зарегистрирован по кончику, его базовые линии не считались. (5) Оценки AB9 предварительные и не являются приёмкой (§5, §7.7): ветка — не поставка, PR — не приёмка, локальный проход — не производственное доказательство. (6) Собственную работу GAUGE не заверяет (§6/§9).
+
+**Воспроизведение.** Кончики: `git ls-remote --heads origin`; `gh pr view 156..160 --json number,headRefOid,state`. Worktrees: `git worktree add --detach .arena/wt/{GM02,PR157,IRIS} {56c4ae3,c0f19fe,3d51ada}`; `npm ci --engine-strict=false`; `DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test npm run build`; `npm run start -- -p 3210 -H 0.0.0.0`. AB2: `curl -sL http://127.0.0.1:{3210,3211}{/,/films/the-truman-show,/films/the-truman-show/study/kitchen,/films/the-truman-show/dive?legacy=1}`, счёт `<link[^>]*rel="preload"[^>]*as="font"` и `:HL\[[^\]]*?font[^\]]*?\]` (кавычки в payload экранированы — не искать буквальное `"font"`); статика против SSR — `curl -sI` (`x-nextjs-prerender`, `Cache-Control`) и `.next/prerender-manifest.json`. AB3: `cd .arena/wt/PR157 && node ../GM02/scripts/homepage-audit.mjs`; контроль `cd .arena/wt/GM02 && npm run audit:homepage`. AB4: `git grep -l deep-link-landing-audit 56c4ae3`; `grep -c deep-link-landing-audit .github/workflows/*.yml`. AB5: `curl -sL … | grep -o 'Кадр фильма ·' | wc -l`. AB6: зонд `/tmp/g18.py` (объявленные уровни из `the-truman-show-canonical-evidence.ts`, пять значений `?spoilers=` на маршрут). AB7: `node scripts/run-regression-tests.mjs` в каждом worktree; `git grep -n moduleKindToView 3d51ada -- tests`; `git cat-file -e {56c4ae3,c0f19fe}:tests/evidence-reliability.test.ts`. AB8: `git grep -n 'caustics-\|observatory-' 3d51ada -- src`; `git log -1 3d51ada -- tests/visual-fingerprint.json.gz`; `git rev-list --count 4fc661b..3d51ada -- src`.
