@@ -1054,15 +1054,26 @@ test("a text-coloured background is a contrast failure, not a lost mask", async 
 
 test("page-serialised probes never reference module-scope helpers", async () => {
   const lib = await import("../scripts/lib/rendered-contrast.mjs");
-  // Playwright serialises these functions into the browser, where imports do not exist.
-  for (const name of ["snapshotTextPaint", "maskTextPaint", "restoreTextPaint", "refreshTextRanges", "hardMaskTextPaint"]) {
-    const source = lib[name].toString();
-    for (const helper of ["samePaintedColor", "exposedRows", "rectangleContrast", "missingRangeIds"]) {
-      assert.ok(!source.includes(`${helper}(`), `${name} must not call ${helper}`);
+  const source = readFileSync(new URL("../scripts/lib/rendered-contrast.mjs", import.meta.url), "utf8");
+  // Derive both lists from the file instead of naming them: a hand-kept list
+  // silently exempts every probe and helper added after it was written.
+  const probes = [...new Set([...source.matchAll(/page\.(?:evaluate|evaluateHandle)\(\s*([A-Za-z_$][\w$]*)\s*[,)]/g)].map(match => match[1]))];
+  const declared = [...source.matchAll(/^(?:export )?function ([A-Za-z_$][\w$]*)/gm)].map(match => match[1]);
+  assert.ok(probes.includes("revealHorizontalScroll") && probes.includes("revealVerticalScroll"),
+    "the scroll reveal probes are recognised as page-serialised");
+  assert.ok(declared.includes("maskTextPaint") && probes.includes("maskTextPaint"), "both lists are non-empty");
+  // Playwright ships fn.toString() into the browser, where module scope is gone.
+  // Every module-scope function is out of reach there, including another probe.
+  for (const name of probes) {
+    assert.equal(typeof lib[name], "function", `${name} is exported so it can be checked`);
+    const body = lib[name].toString();
+    for (const helper of declared) {
+      // Its own name is the declaration, and a named self-call survives serialisation.
+      if (helper === name) continue;
+      assert.ok(!new RegExp(`(?<![\\w$.])${helper}\\s*\\(`).test(body), `${name} must not call module-scope ${helper}`);
     }
   }
 });
-
 
 test("browser audit exempts only the console log correlated to the requested 404 document", () => {
   const path = "/films/not-a-film";
@@ -1293,4 +1304,96 @@ test("cold-anchor stress configuration is explicit, bounded and does not relax g
     assert.throws(() => anchorComparisonSettings(env), /Invalid cold-anchor/);
   }
   assert.equal(anchorSamplesWithinTolerance([{ top: 204, expected: 194, fonts: "loaded" }]), false);
+});
+
+// A mandatory snap point silently undoes the measurer's partial scroll, so a
+// reachable line was reported as "missing owner". The fix must suspend snapping
+// only for the measurement and hand the reader's own CSS back afterwards.
+function snapViewport({ axis, snap, extent, viewport, position = 0, reachable = true }) {
+  const scroll = axis === "x" ? "scrollLeft" : "scrollTop";
+  const style = { scrollSnapType: "" };
+  const element = {
+    tagName: "DIV", className: "coverReelTrack", parentElement: null, isConnected: true, style,
+    clientLeft: 0, clientTop: 0,
+    [axis === "x" ? "scrollWidth" : "scrollHeight"]: extent,
+    [axis === "x" ? "clientWidth" : "clientHeight"]: viewport,
+    [scroll]: position,
+    getBoundingClientRect: () => ({ left: 0, top: 0, right: viewport, bottom: viewport }),
+    // Model the engine: an instant partial scroll is pulled back to the nearest
+    // snap point unless snapping is suspended. This is the defect, not a waiver.
+    scrollTo(options) {
+      const asked = axis === "x" ? options.left : options.top;
+      const clamped = Math.max(0, Math.min(extent - viewport, asked));
+      const snapping = (style.scrollSnapType || snap) !== "none";
+      this[scroll] = !reachable ? position : snapping ? Math.round(clamped / viewport) * viewport : clamped;
+    },
+  };
+  return element;
+}
+
+test("a partial scroll into a mandatory snap track survives the measurement and keeps the reader's CSS", async () => {
+  const { revealHorizontalScroll } = await import("../scripts/lib/rendered-contrast.mjs");
+  const { runInNewContext } = await import("node:vm");
+  const track = snapViewport({ axis: "x", snap: "x mandatory", extent: 648, viewport: 346 });
+  // The fixture must really snap back, otherwise a pass here would prove nothing.
+  track.scrollTo({ left: 155, behavior: "instant" });
+  assert.equal(track.scrollLeft, 0, "fixture reproduces the mandatory snap-back");
+
+  const line = { left: 400, right: 500, top: 100, bottom: 120, width: 100, height: 20 };
+  const state = { records: [{ element: track, range: { getClientRects: () => [line] } }],
+    horizontalScroll: new Map(), verticalScroll: new Map(), snapSuspended: new Map() };
+  const moves = runInNewContext(`(${revealHorizontalScroll.toString()})({ s: state, id: 0, line: 0 })`,
+    { state, innerHeight: 844, innerWidth: 390, document: { scrollingElement: null, elementFromPoint: () => null },
+      getComputedStyle: element => ({ overflowX: "auto", overflowY: "visible", position: "static",
+        scrollSnapType: element.style?.scrollSnapType || "x mandatory" }) });
+
+  assert.equal(moves.length, 1, "the upcoming card is reached");
+  assert.equal(moves[0].after, 155);
+  assert.equal(track.scrollLeft, 155);
+  assert.equal(state.snapSuspended.get(track), "", "the reader's inline value is remembered for the restore");
+  assert.equal(state.horizontalScroll.get(track), 0, "the reader's original position is remembered");
+});
+
+test("a snap track that cannot move hands snapping back at once instead of leaving it disabled", async () => {
+  const { revealHorizontalScroll, revealVerticalScroll } = await import("../scripts/lib/rendered-contrast.mjs");
+  const { runInNewContext } = await import("node:vm");
+  for (const [probe, axis, line] of [
+    [revealHorizontalScroll, "x", { left: 400, right: 500, top: 100, bottom: 120, width: 100, height: 20 }],
+    [revealVerticalScroll, "y", { left: 10, right: 300, top: 500, bottom: 520, width: 290, height: 20 }],
+  ]) {
+    const track = snapViewport({ axis, snap: `${axis} mandatory`, extent: 900, viewport: 300, reachable: false });
+    const state = { records: [{ element: track, range: { getClientRects: () => [line] } }],
+      horizontalScroll: new Map(), verticalScroll: new Map(), snapSuspended: new Map() };
+    const moves = runInNewContext(`(${probe.toString()})({ s: state, id: 0, line: 0 })`,
+      { state, innerHeight: 844, innerWidth: 390, document: { scrollingElement: null, elementFromPoint: () => null },
+        getComputedStyle: element => ({ overflowX: "auto", overflowY: "auto", position: "static",
+          scrollSnapType: element.style?.scrollSnapType || `${axis} mandatory` }) });
+    // The array comes from the vm realm, so compare contents, not prototypes.
+    assert.equal(moves.length, 0, `${axis}: an unreachable line stays missing, never waived`);
+    assert.equal(track.style.scrollSnapType, "", `${axis}: snapping is not left disabled`);
+    assert.equal(state.snapSuspended.size, 0, `${axis}: nothing is queued for a restore that already happened`);
+  }
+});
+
+test("a vertical snap region is measured too, and a plain region is never restyled", async () => {
+  const { revealVerticalScroll } = await import("../scripts/lib/rendered-contrast.mjs");
+  const { runInNewContext } = await import("node:vm");
+  const line = { left: 10, right: 300, top: 500, bottom: 520, width: 290, height: 20 };
+  const run = snap => {
+    const track = snapViewport({ axis: "y", snap, extent: 900, viewport: 300 });
+    const state = { records: [{ element: track, range: { getClientRects: () => [line] } }],
+      horizontalScroll: new Map(), verticalScroll: new Map(), snapSuspended: new Map() };
+    const moves = runInNewContext(`(${revealVerticalScroll.toString()})({ s: state, id: 0, line: 0 })`,
+      { state, innerHeight: 844, innerWidth: 390, document: { scrollingElement: null, elementFromPoint: () => null },
+        getComputedStyle: element => ({ overflowY: "auto", position: "static",
+          scrollSnapType: element.style?.scrollSnapType || snap }) });
+    return { track, state, moves };
+  };
+  const snapped = run("y proximity");
+  assert.equal(snapped.moves.length, 1);
+  assert.equal(snapped.state.snapSuspended.get(snapped.track), "");
+  const plain = run("none");
+  assert.equal(plain.moves.length, 1);
+  assert.equal(plain.state.snapSuspended.size, 0, "a region without snapping is left exactly as it was");
+  assert.equal(plain.track.style.scrollSnapType, "");
 });
