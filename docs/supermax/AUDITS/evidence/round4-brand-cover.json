@@ -1,0 +1,27 @@
+{
+  "normal": {
+    "videoCount": 3,
+    "preload": [
+      "none",
+      "none",
+      "none"
+    ],
+    "playing": 1,
+    "withPoster": 3,
+    "srcAttached": 1,
+    "overflow": false,
+    "coverPresent": true,
+    "mediaRequestedOnLoad": [
+      "cover-gemini-full.mp4"
+    ]
+  },
+  "reducedMotion": {
+    "videoCount": 3,
+    "playing": 0,
+    "postersVisible": 3,
+    "mediaRequested": []
+  },
+  "mobile": {
+    "overflow": false
+  }
+}

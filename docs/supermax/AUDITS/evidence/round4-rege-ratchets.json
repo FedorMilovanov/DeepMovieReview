@@ -1,0 +1,13 @@
+{
+  "source": "REGE f834eeb3 @ d51648b (PR #156), auditFilmEvidence(requireFilmPackageBySlug('the-truman-show'))",
+  "method": "tsc -p tsconfig.tests.json -> .test-build; node --require scripts/test-path-alias.cjs probe; build dir removed after",
+  "domainSuite": { "tests": 211, "pass": 211, "fail": 0 },
+  "status": "published",
+  "claims": 44,
+  "counts": { "agrees": 1, "overstated": 43, "understated": 0, "ungradable": 0 },
+  "register": { "total": 53, "withBasis": 53, "uncited": ["truman-ev-ferry"], "dangling": [] },
+  "ungradedCount": 194,
+  "unreadable": ["modules[0].beats[7]"],
+  "ratchetCeilings": { "overstated": "<=43 (baseline 8a6bbda)", "uncited": "<=3 (baseline 4aa3a4d)", "ungradable": "===0", "unreadable": "<=1" },
+  "note": "overstated sits exactly at the 43 ceiling (tight); uncited measured 1 of allowed 3 (slack). Every record examined (withBasis===total===53). One named unreadable ENDING beat truman-story-exit cites pending truman-ev-boat."
+}

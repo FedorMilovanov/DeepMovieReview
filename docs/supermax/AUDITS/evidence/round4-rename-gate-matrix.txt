@@ -1,0 +1,106 @@
+=== BRAND-ba9c8af ===
+Чисто: старого имени в коде нет.
+exit=0
+=== REGE-d51648b ===
+будет изменён: src/app/films/page.tsx (1)
+  src/app/films/page.tsx:9 — старое имя в прозе
+будет изменён: src/app/global-error.tsx (1)
+  src/app/global-error.tsx:25 — старое имя без кавычек
+будет изменён: src/app/labs/living-frame/page.tsx (2)
+  src/app/labs/living-frame/page.tsx:7 — старое имя в строке
+  src/app/labs/living-frame/page.tsx:18 — старое имя без кавычек
+будет изменён: src/app/labs/moral-lens/page.tsx (2)
+  src/app/labs/moral-lens/page.tsx:7 — старое имя в строке
+  src/app/labs/moral-lens/page.tsx:18 — старое имя без кавычек
+будет изменён: src/app/labs/narrative-permission/page.tsx (2)
+  src/app/labs/narrative-permission/page.tsx:7 — старое имя в строке
+  src/app/labs/narrative-permission/page.tsx:18 — старое имя без кавычек
+будет изменён: src/app/labs/relationship-observatory/page.tsx (2)
+  src/app/labs/relationship-observatory/page.tsx:7 — старое имя в строке
+  src/app/labs/relationship-observatory/page.tsx:18 — старое имя без кавычек
+будет изменён: src/app/labs/scene-autopsy/page.tsx (2)
+  src/app/labs/scene-autopsy/page.tsx:7 — старое имя в строке
+  src/app/labs/scene-autopsy/page.tsx:18 — старое имя без кавычек
+будет изменён: src/app/labs/six-lenses/page.tsx (2)
+  src/app/labs/six-lenses/page.tsx:7 — старое имя в строке
+  src/app/labs/six-lenses/page.tsx:18 — старое имя без кавычек
+будет изменён: src/app/layout.tsx (9)
+  src/app/layout.tsx:54 — старое имя без кавычек
+  src/app/layout.tsx:56 — старое имя без кавычек
+exit=1
+=== CANDIDATE-d51648bxa273 ===
+
+Комментарии не тронуты (4) — это история, а не имя:
+  src/components/scripture-plate.tsx:9 — комментарий, «* «Глубокие воды: глубокий анализ» read as a boast: the name»
+  src/data/site-identity.ts:5 — комментарий, «* already drifted: the header said «Deep Waters», the metada»
+  src/data/site-identity.ts:58 — комментарий, «* « · CAUSTICS» costs 11 characters where « · Глубокие воды»»
+  src/styles/platform.css:6 — комментарий, «* Deep Waters platform bridge.»
+
+Ручная правка (1): нижний регистр или редкий падеж, замену выбирает человек:
+  src/components/scripture-plate.tsx:32 — «Помыслы в сердце человека — глубокие воды, но человек разумный»
+exit=1
+=== PR157-a273cd0 ===
+
+Комментарии не тронуты (4) — это история, а не имя:
+  src/components/scripture-plate.tsx:9 — комментарий, «* «Глубокие воды: глубокий анализ» read as a boast: the name»
+  src/data/site-identity.ts:5 — комментарий, «* already drifted: the header said «Deep Waters», the metada»
+  src/data/site-identity.ts:58 — комментарий, «* « · CAUSTICS» costs 11 characters where « · Глубокие воды»»
+  src/styles/platform.css:6 — комментарий, «* Deep Waters platform bridge.»
+
+Ручная правка (1): нижний регистр или редкий падеж, замену выбирает человек:
+  src/components/scripture-plate.tsx:32 — «Помыслы в сердце человека — глубокие воды, но человек разумный»
+exit=1
+=== GM02-42232aa ===
+будет изменён: src/app/films/page.tsx (1)
+  src/app/films/page.tsx:9 — старое имя в прозе
+будет изменён: src/app/global-error.tsx (1)
+  src/app/global-error.tsx:25 — старое имя без кавычек
+будет изменён: src/app/labs/living-frame/page.tsx (2)
+  src/app/labs/living-frame/page.tsx:7 — старое имя в строке
+  src/app/labs/living-frame/page.tsx:18 — старое имя без кавычек
+будет изменён: src/app/labs/moral-lens/page.tsx (2)
+  src/app/labs/moral-lens/page.tsx:7 — старое имя в строке
+  src/app/labs/moral-lens/page.tsx:18 — старое имя без кавычек
+будет изменён: src/app/labs/narrative-permission/page.tsx (2)
+  src/app/labs/narrative-permission/page.tsx:7 — старое имя в строке
+  src/app/labs/narrative-permission/page.tsx:18 — старое имя без кавычек
+будет изменён: src/app/labs/relationship-observatory/page.tsx (2)
+  src/app/labs/relationship-observatory/page.tsx:7 — старое имя в строке
+  src/app/labs/relationship-observatory/page.tsx:18 — старое имя без кавычек
+будет изменён: src/app/labs/scene-autopsy/page.tsx (2)
+  src/app/labs/scene-autopsy/page.tsx:7 — старое имя в строке
+  src/app/labs/scene-autopsy/page.tsx:18 — старое имя без кавычек
+будет изменён: src/app/labs/six-lenses/page.tsx (2)
+  src/app/labs/six-lenses/page.tsx:7 — старое имя в строке
+  src/app/labs/six-lenses/page.tsx:18 — старое имя без кавычек
+будет изменён: src/app/layout.tsx (9)
+  src/app/layout.tsx:44 — старое имя без кавычек
+  src/app/layout.tsx:46 — старое имя без кавычек
+exit=1
+=== ENG-d820fae ===
+будет изменён: src/app/films/page.tsx (1)
+  src/app/films/page.tsx:9 — старое имя в прозе
+будет изменён: src/app/global-error.tsx (1)
+  src/app/global-error.tsx:25 — старое имя без кавычек
+будет изменён: src/app/labs/living-frame/page.tsx (2)
+  src/app/labs/living-frame/page.tsx:7 — старое имя в строке
+  src/app/labs/living-frame/page.tsx:18 — старое имя без кавычек
+будет изменён: src/app/labs/moral-lens/page.tsx (2)
+  src/app/labs/moral-lens/page.tsx:7 — старое имя в строке
+  src/app/labs/moral-lens/page.tsx:18 — старое имя без кавычек
+будет изменён: src/app/labs/narrative-permission/page.tsx (2)
+  src/app/labs/narrative-permission/page.tsx:7 — старое имя в строке
+  src/app/labs/narrative-permission/page.tsx:18 — старое имя без кавычек
+будет изменён: src/app/labs/relationship-observatory/page.tsx (2)
+  src/app/labs/relationship-observatory/page.tsx:7 — старое имя в строке
+  src/app/labs/relationship-observatory/page.tsx:18 — старое имя без кавычек
+будет изменён: src/app/labs/scene-autopsy/page.tsx (2)
+  src/app/labs/scene-autopsy/page.tsx:7 — старое имя в строке
+  src/app/labs/scene-autopsy/page.tsx:18 — старое имя без кавычек
+будет изменён: src/app/labs/six-lenses/page.tsx (2)
+  src/app/labs/six-lenses/page.tsx:7 — старое имя в строке
+  src/app/labs/six-lenses/page.tsx:18 — старое имя без кавычек
+будет изменён: src/app/layout.tsx (9)
+  src/app/layout.tsx:44 — старое имя без кавычек
+  src/app/layout.tsx:46 — старое имя без кавычек
+exit=1

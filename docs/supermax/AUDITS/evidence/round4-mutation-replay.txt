@@ -1,0 +1,14 @@
+Spoiler monotonicity mutation replay — ENG d820fae (b698036e), tests/spoiler-contract.test.ts
+Method: mutate src/lib/spoilers.ts canRevealSpoiler -> `return true` (leak every level at NONE);
+        compile tsc -p tsconfig.tests.json; node --require scripts/test-path-alias.cjs --test spoiler-contract.test.js
+        Mutation confined to /tmp/wt-eng worktree; reverted; .test-build removed; worktree git-clean.
+
+MUTATED (canRevealSpoiler -> true): 6 tests, 3 pass, 3 FAIL. Caught by:
+  - spoiler contract: NONE projection hides suffix, never a hole
+  - spoiler contract: evidence with MAJOR level does not leak into NONE visibleEvidence
+  - spoiler contract: removing gate would be caught — simulated broken projection leaks
+REVERTED (SPOILER_RANK[current] >= SPOILER_RANK[required]): 6 tests, 6 pass, 0 fail.
+
+Conclusion: the protective spoiler tests catch a MAJOR-at-NONE leak (not green theater).
+Independently reproduces the ENG handoff claim "mutation MAJOR-at-NONE caught 3 PASS/3 FAIL".
+projectArticleSections (src/lib/film-article.ts:41) filters via canRevealSpoiler, so the central guard propagates.
