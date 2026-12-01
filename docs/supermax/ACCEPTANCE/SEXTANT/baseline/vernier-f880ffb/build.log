@@ -1,0 +1,3 @@
+source=f880ffbf791cba2ba079dd4baaf964f332854ed2 node=v24.22.3 npm=10.9.8 engine_strict=true
+npm ci exit=0 indexing=true preview=true origin=https://deepwaters.example.test
+build exit=0 BUILD_ID=spfQJAq2_rAEkGt0rInFb
