@@ -51,6 +51,18 @@
 
 Вывод: РЕД.63 «как есть» закрывает N10/Back-CLS, но ломает контракт `scripts/reader-regression.mjs` (JS включён, скрипты не загрузились → оглавление должно оставаться). Порту в кандидат должна предшествовать правка GM-02 (варианты — в 7298739219 п. 2). На кандидате этот режим не затронут — там fallback работает во всех трёх режимах.
 
+### РЕД.65 `3e2224b` (GM-02, 03:29Z) — предусловие закрыто (проверено SEXTANT 03:52Z)
+
+Сборка моя (`/tmp/wt/gm02-3e2224b`, BUILD_ID `qhfzXksyU15zXgqfBHEcg`, :4117; `git diff --stat 524cec5 3e2224b` = 5 файлов +87/−40: `reading-outline.tsx`, `outline.css`, `article-view.tsx`, `layout.tsx`, `scripts/study-evidence.mjs`). Проба `harness/probes/outline65.mjs` (порт внутри; старая `outlinenojs.mjs` на этом SHA даёт «absent» во всех режимах — она ищет прежний `nav.sectionShell.articleOutline`, а DOM изменился; это не находка):
+
+| Режим | `3e2224b` | кандидат `aaccf74` (для сравнения) |
+|---|---|---|
+| no-JS | `details.sectionShell.articleOutlineFallback` «Разделы статьи», 28 px, свёрнут, y 45710 (1440) / 53331 (390) — **виден**; якорь +160 / +146 | `nav.sectionShell.articleOutline` grid 787/791 px; якорь +160 / +146 |
+| scripts-blocked (`.js` aborted) | то же — **виден**; якорь +160 / +146 | grid 787/791 px; якорь +160 / +146 |
+| JS | `nav.articleOutline.readingOutlinePanel` `display:none` (панель за триггером — дизайн РЕД.63, не оценивал); якорь **+160 / +146** | панель absent; **якорь −627 / −645** (N10) |
+
+Backnav (`backnav.mjs`, `backnav/backnav-gm02-3e2224b-{1440,390}.json`): Back → film@FULL **CLS 0.0009 (1440) / 0 (390)**, Forward 0.0009/0, home→Back 0.0009/0, reload в глубокой прокрутке 0.038 / 0.0193, уровень/scrollY/Lite переживают все шаги — то же, что на `615b6d6` (0.0009 / 0 / 0.028). Вывод: порт N10 = РЕД.63 + РЕД.65 вместе, предусловие `scripts-blocked` выполнено.
+
 ## Маршруты C/D — DIVE (`localStorage`) и Session (`sessionStorage`), проба `harness/probes/storageroutes.mjs` (VERIFIED в сессии)
 
 | Шаг | DIVE `/films/the-truman-show/dive?spoilers=full` | Session `/films/the-truman-show/session/truman-session-02?spoilers=full` |
