@@ -1,0 +1,20 @@
+1x run1 cls=0.0008 list=446px survived=false landing=194px
+1x run2 cls=0.0008 list=446px survived=false landing=194px
+1x run3 cls=0.0008 list=446px survived=false landing=194px
+1x run4 cls=0.0008 list=446px survived=false landing=194px
+4x run1 cls=0.2365 list=446px survived=false landing=194px  OVER BUDGET
+   sources: [{"value":0.2365,"startTime":980,"sources":["SECTION.sectionShell sectionRule articleSection","P.sectionShell spoilerOmissionNotice","NAV.siteNav"]}]
+4x run2 cls=0.0008 list=446px survived=false landing=194px
+4x run3 cls=0.1664 list=446px survived=false landing=194px  OVER BUDGET
+   sources: [{"value":0.1664,"startTime":859,"sources":["P.sectionShell spoilerOmissionNotice","SECTION.sectionShell sectionRule articleSection","NAV.siteNav"]}]
+4x run4 cls=0.0008 list=446px survived=false landing=194px
+8x run1 cls=0.1293 list=446px survived=false landing=194px  OVER BUDGET
+   sources: [{"value":0.1293,"startTime":1593,"sources":["P.sectionShell spoilerOmissionNotice","SECTION.sectionShell sectionRule articleSection","NAV.siteNav"]}]
+8x run2 cls=0.2332 list=446px survived=false landing=194px  OVER BUDGET
+   sources: [{"value":0.2332,"startTime":2039,"sources":["SECTION.sectionShell sectionRule articleSection","NAV.siteNav"]}]
+8x run3 cls=0.2332 list=446px survived=false landing=194px  OVER BUDGET
+   sources: [{"value":0.2332,"startTime":2157,"sources":["SECTION.sectionShell sectionRule articleSection","NAV.siteNav"]}]
+8x run4 cls=0.0645 list=446px survived=false landing=194px  OVER BUDGET
+   sources: [{"value":0.0645,"startTime":1449,"sources":["P.sectionShell spoilerOmissionNotice","NAV.siteNav"]}]
+
+12 runs, 6 over budget (max CLS 0.02). Raw rows in reader-handover-report/summary.json

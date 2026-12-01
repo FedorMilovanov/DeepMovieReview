@@ -8077,8 +8077,15 @@ test("no-JS contents stays an open list, and a deep link holds its landing line"
   }));
   // The fallback stays an open, ordinary list: a reader whose scripts are absent
   // or blocked must see the contents without interacting (reading-quality audit).
-  // Its 412px handover is made harmless by landing after the structure settles,
-  // not by hiding the list from the readers who depend on it.
+  // It is not hidden from the readers who depend on it.
+  //
+  // Measured correction (OCTANT R34): the handover is 446px, not 412px, and
+  // landing after the structure settles does NOT make it harmless. Landing and
+  // stability are separate contracts — under CPU throttling the target still
+  // settles 194px from the top in every run while CLS reaches 0.2365, because the
+  // list is painted and then removed above the reader. Reproduce with
+  // `node scripts/reader-handover-audit.mjs`; the fix is an open reader decision.
+  // The assertions below are unchanged: they protect the list, not the shift.
   assert.match(outline, /<nav class="sectionShell articleOutline" aria-label="Разделы статьи без JavaScript">/);
   assert.doesNotMatch(outline, /<details/);
   assert.doesNotMatch(outline, /articleOutlineFallback/);
