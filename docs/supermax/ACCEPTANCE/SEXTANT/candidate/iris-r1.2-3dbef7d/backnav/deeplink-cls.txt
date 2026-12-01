@@ -1,0 +1,6 @@
+# node harness/probes/deeplink.mjs "/films/the-truman-show?spoilers=full#truman-article-method" 4112 4111 4115   (4112 = iris-r1.2@3dbef7d, 4111 = gm02@2c39750, 4115 = gm02@615b6d6 РЕД.63)
+:4112 /films/the-truman-show?spoilers=full#truman-article-method → {"cls":0.4252,"scrollY":2201,"targetTop":-627,"hash":"#truman-article-method"} pageerrors 0
+:4111 /films/the-truman-show?spoilers=full#truman-article-method → {"cls":0.4382,"scrollY":2201,"targetTop":-627,"hash":"#truman-article-method"} pageerrors 0
+:4115 /films/the-truman-show?spoilers=full#truman-article-method → {"cls":0.0281,"scrollY":1414,"targetTop":160,"hash":"#truman-article-method"} pageerrors 0
+# curl -s -o /dev/null -w '%{http_code} → %{redirect_url}' http://127.0.0.1:4112/films/the-truman-show/article?spoilers=full
+308 → http://127.0.0.1:4112/films/the-truman-show?spoilers=full

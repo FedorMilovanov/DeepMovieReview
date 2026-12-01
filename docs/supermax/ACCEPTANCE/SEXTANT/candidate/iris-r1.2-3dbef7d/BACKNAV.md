@@ -1,0 +1,44 @@
+# Реальные маршруты с storage и back/forward (указание владельца 7298572909 для SEXTANT: «storage/back-navigation»)
+
+**Инструмент:** `harness/probes/backnav.mjs` (Chromium 153.0.8010.0, 1440×900, Playwright 1.64.1). Статус инструмента: **VERIFIED** в этой сессии (smoke-test на кандидате, затем 5 сборок; первый прогон выявил и исправил собственную ошибку пробы — `LayoutShiftAttribution.node` может быть Text-узлом; ошибка `TypeError…toLowerCase` была ошибкой пробы, не приложения, и в результаты не входит). CLS меряется `PerformanceObserver('layout-shift')` без `hadRecentInput`, инициализируется `addInitScript` до любой навигации. Сырые данные: `backnav/backnav-<label>.json` (шаги, URL, слова, `<details>`, scrollY, `navigation.type`, CLS, содержимое `localStorage`, console/pageerrors).
+
+## Маршрут A — «уровень спойлеров → назад/вперёд»
+
+Реальные действия: открыть `/films/the-truman-show` (NONE) → найти контрол уровня → выбрать «Полный разбор» → (перейти к Reader) → **Back** → **Forward** → шапка → главная → **Back**.
+
+Факты маршрута (одинаковы на всех 5 сборках, если не указано):
+
+- Контрол уровня — `nav[aria-label="Уровень спойлеров в досье"]` (GM-02: «Уровень спойлеров»), **спрятан внутри свернутого `<details id="film-evidence-appendix">`** («Приложение: сцены, источники и аналитическое досье») внизу страницы (y ≈ 8 100 px при NONE). Пользователь должен дойти до конца и открыть «Приложение», чтобы повысить уровень. Ссылки уровня — обычные `<a href>` с `?spoilers=…`; текущий отмечен `aria-current="page"` («Полный разбор» после перехода).
+- На film@FULL **нет видимой ссылки на Reader с `spoilers=full`** (перебор видимых `<a href*="/article">`), и отдельной страницы Reader на этих линиях нет: `/films/the-truman-show/article` → **308** → `/films/the-truman-show` (curl, кандидат и GM-02). Поэтому в MATRIX.md строки «Reader» — это досье фильма после редиректа (одинаковые числа film/reader — не совпадение, а одна страница; колонка маршрута теперь показывает «→ … (редирект)»).
+- Back → film@FULL: URL ✓, слова ✓, **scrollY восстановлен** (1800 → 1800) ✓, уровень в контроле ✓; Forward ✓; главная по шапке → Back → film@FULL ✓ (URL, слова).
+- **CLS на Back = 0.4113** (обычная загрузка той же страницы — 0.0009): источник сдвига — `section.sectionShell` (+ `nav.siteNav`). На reload в глубокой прокрутке (y ≈ 45–47k) — **0.47**. Deep-link `?spoilers=full#truman-article-method`: **CLS 0.43, якорь уходит на −627 px** (цель выше окна) — ровно сценарий VERNIER N10 (7298304487 п. 1). Это одна и та же первопричина: SSR-оглавление `.sectionShell.articleOutline` в потоке схлопывается при гидратации (portal), когда страница уже восстановлена/прокручена.
+
+## Маршрут B — «режим качества → storage → reload → навигация → Back»
+
+- Контрол `details` с `summary «Качество / Авто»` (ExperienceControls) находится внизу страницы (в области приложения), не в шапке; опции: «АВТО», «LITE», «СИСТЕМНОЕ».
+- Выбор «Lite» → `localStorage['dmr:experience-mode'] = 'lite'` ✓, `summary` → «Качество Lite» ✓; **reload** → сохраняется ✓; переход на главную → «Качество Lite» ✓; **Back** → film@FULL ✓. Утечек в другие ключи нет; проба ключ удаляет за собой.
+- Единственный side-effect: после выбора режим не меняет раскладку film@FULL (слова +34 = текст открытой панели `<details>`), CLS 0.0009.
+
+## Сравнение по сборкам
+
+| Сборка | Back → film@FULL, CLS | reload deep-scroll, CLS | deep-link, CLS / якорь | storage «Lite» |
+|---|---|---|---|---|
+| iris-r1 `a47aaaa` (:4110) | **0.4113** | **0.4719** | — | ✓ |
+| **iris-r1.2 `3dbef7d` (:4112)** | **0.4113** | **0.4719** | **0.4252 / −627 px** | ✓ |
+| gm02 `2c39750` (:4111) — «до» | 0.4113 | 0.4713 | 0.4382 / −627 px | ✓ |
+| gm02 `f81f24a` (:4113) — РЕД.57–61 | 0.4113 | 0.4713 | — | ✓ |
+| **gm02 `615b6d6` (:4115) — РЕД.63** | **0.0009** ✅ | **0.0009** ✅ | **0.0281 / +160 px** ✅ | ✓ |
+
+РЕД.63 (`615b6d6`, «stop the article outline collapsing deep-links on hydration (N10)») — 11 строк: `outline.css` прячет no-JS-оглавление `.sectionShell.articleOutline` из первого кадра, `<noscript>` в `layout.tsx` возвращает его при отключённом JS. Независимо подтверждено: закрывает и Back/reload-сдвиг, и deep-link. В кандидате (`a47aaaa`, `3dbef7d`) и в IRIS HEAD `7af99da` — отсутствует (`git merge-base --is-ancestor`); ещё один готовый порт-кандидат вместе с РЕД.57–61.
+
+## Как воспроизвести
+
+```
+LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node harness/probes/backnav.mjs http://127.0.0.1:<port> <label>   # BACKNAV_OUT=<path>.json
+LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node harness/probes/deeplink.mjs "/films/the-truman-show?spoilers=full#truman-article-method" <port> [<port>…]
+curl -s -o /dev/null -w "%{http_code} → %{redirect_url}\n" http://127.0.0.1:<port>/films/the-truman-show/article
+```
+
+## NOT RUN
+
+Firefox/WebKit (bfcache и `history.scrollRestoration` зависят от браузера), скринридеры, устройства, 390 px для этого маршрута (гонялось только 1440), маршрут DIVE (состояние расследования в `localStorage` — требует реального прохождения шагов), Session (`sessionStorage`), уровень «Финал»/MINOR/MAJOR через контрол, CLS с реальным вводом (`hadRecentInput` исключён намеренно), Core Web Vitals полевые данные (CrUX), tsc/lint/tests.

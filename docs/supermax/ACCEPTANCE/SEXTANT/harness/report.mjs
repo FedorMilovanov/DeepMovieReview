@@ -33,6 +33,9 @@ const focusCell = (x) => {
   return parts.join('; ');
 };
 const reducedCell = (x) => (x && x.runningAtLoad !== undefined ? `${x.runningAtLoad || x.scroll && x.scroll.maxRunning || x.stuckInvisible && x.stuckInvisible.length ? '❌ ' : ''}running@load ${x.runningAtLoad} · max ${x.scroll ? x.scroll.maxRunning : '?'} · stuck ${x.stuckInvisible ? x.stuckInvisible.length : '?'}${x.scrollBehavior === 'smooth' ? ' · ⚠ scroll-behavior smooth' : ''}` : '—');
+// Redirects: Playwright follows them, so status() is the final 200 — show the final path when it differs from the requested one.
+const routeCell = (e, x) => { try { if (!x || !x.metrics || !x.metrics.url) return ''; const u = new URL(x.metrics.url); const fin = u.pathname + u.search; return fin === e.path ? '' : ` → \`${fin}\` (редирект)`; } catch { return ''; } };
+
 const forcedCell = (x) => (x && x.flags ? `${x.flags.backgroundClipText || x.flags.textFillTransparent || (x.contrast && x.contrast.failed) ? '❌ ' : ''}clip-text ${x.flags.backgroundClipText} · fill-transparent ${x.flags.textFillTransparent} · blend ${x.flags.mixBlendMode}${x.contrast ? ` · contrast ${x.contrast.failed}/${x.contrast.checked}` : ''}` : '—');
 const nojsCell = (x, s) => (x && x.metrics && s && s.metrics ? `${x.metrics.words === s.metrics.words ? '✅' : '⚠'} words ${x.metrics.words} vs ${s.metrics.words} (JS)` : '—');
 const statusCell = (x) => (x && x.metrics ? `${x.metrics.status}${x.metrics.h1 === 1 ? '' : ` ❌h1=${x.metrics.h1}`}${x.metrics.overflowX ? ' ❌overflowX' : ''}${x.metrics.imgNoAlt ? ` ⚠img-noalt ${x.metrics.imgNoAlt}` : ''}` : (x && x.skipped ? `HTTP ${x.metrics ? x.metrics.status : '?'}` : '—'));
@@ -60,7 +63,7 @@ for (const { d, r } of results) {
     const D = { s: run(e, 'screen', 'desktop'), r: run(e, 'reduced', 'desktop'), f: run(e, 'forced', 'desktop'), n: run(e, 'nojs', 'desktop'), p: run(e, 'print', 'desktop') };
     const M = { s: run(e, 'screen', 'mobile'), r: run(e, 'reduced', 'mobile'), f: run(e, 'forced', 'mobile'), n: run(e, 'nojs', 'mobile') };
     const printCell = D.p && D.p.metrics ? `${D.p.metrics.words} words${D.s && D.s.metrics ? ` vs ${D.s.metrics.words} (screen)` : ''}${D.p.metrics.overflowX ? ' ❌overflowX' : ''}` : '—';
-    md += `| ${RU[s]} | \`${e.path}\` | ${statusCell(D.s)} | ${contrastCell(D.s)} | ${axeCell(D.s)} | ${focusCell(D.s)} | ${reducedCell(D.r)} | ${forcedCell(D.f)} | ${nojsCell(D.n, D.s)} | ${printCell} | ${statusCell(M.s)} | ${contrastCell(M.s)} | ${axeCell(M.s)} | ${focusCell(M.s)} | ${reducedCell(M.r)} | ${forcedCell(M.f)} | ${M.s && M.s.metrics ? (M.s.metrics.overflowX ? '❌ да' : 'нет') : '—'} |\n`;
+    md += `| ${RU[s]} | \`${e.path}\`${routeCell(e, D.s)} | ${statusCell(D.s)} | ${contrastCell(D.s)} | ${axeCell(D.s)} | ${focusCell(D.s)} | ${reducedCell(D.r)} | ${forcedCell(D.f)} | ${nojsCell(D.n, D.s)} | ${printCell} | ${statusCell(M.s)} | ${contrastCell(M.s)} | ${axeCell(M.s)} | ${focusCell(M.s)} | ${reducedCell(M.r)} | ${forcedCell(M.f)} | ${M.s && M.s.metrics ? (M.s.metrics.overflowX ? '❌ да' : 'нет') : '—'} |\n`;
   }
   md += `\n`;
 
