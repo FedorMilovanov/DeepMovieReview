@@ -594,3 +594,23 @@ Removing a banality must never remove honesty.
   it changes the reader's judgement — not as a ritual disclaimer under every image.
 - Layer separation is architecture: model = provenance and support; alt = honest description;
   visible prose = meaning and argument; `/labs` = schemas and gates. Mixing the layers is a defect.
+
+## 36. Delegation and acceptance
+
+Work is distributed by measured strength, and accepted by measurement.
+
+- **Keep the hard part.** Root-cause attribution, experiment design, architecture of the target
+  experience and the normative form of contracts stay with the integrator. Delegate the routine:
+  long gate runs, dependency batches, reformatting, verification sweeps, asset production.
+- **Every assignment has an owner, a gate and an exact SHA.** A task without an acceptance gate is
+  not assigned. State the gate as numbers and artefacts, not as "make it better".
+- **Assign where the work lives.** Post the assignment on the pull request that carries the work, so
+  the owner sees it in their own context; keep the ledger in `docs/supermax/DELEGATION-LEDGER.md`.
+- **Score only what was exercised.** Use observed / claimed / untested / longitudinal, and N/E for
+  untested dimensions. Branch contents are not automatically the agent's authorship; mark uncertain
+  attribution as unknown. Follow the agent evaluation and role governance standard (docs/AGENT-EVALUATION-AND-ROLE-GOVERNANCE.md,
+  introduced in PR #159; not present in this tree yet).
+- **Accept by measurement.** A report is evidence of reporting, not of implementation. Require the
+  matrix, the SHA and the artefacts; re-run the gate yourself when the claim is load-bearing.
+- **Publish your own misses.** When the integrator's own gate had a hole, record it and close it in
+  the same round; the ledger is dated history, not a rewritten narrative.
