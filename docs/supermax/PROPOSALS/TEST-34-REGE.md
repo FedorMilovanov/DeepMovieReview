@@ -60,6 +60,37 @@ if (wired.length > 0) {
 (`scripts/accessibility-audit.mjs` уже видит production HTML). Тогда тест перестаёт притворяться,
 что измерил рендер.
 
+## Замер, который снимает вопрос «а печатается ли вообще»
+
+Собрано на этой голове (`DMR_PREVIEW_CONTENT_ENABLED=true`), `next start`, HTML без `<script>`:
+число элементов `class="claimLedger"` — это ровно то, что печатает `ClaimLedgerNote`
+(`src/components/claim-ledger-note.tsx:66`), смонтированный в `article-view.tsx:202` с `evidenceById`.
+
+| Уровень спойлеров | `class="claimLedger"` | «Достоверность» | `<p>` в документе |
+|---|---|---|---|
+| NONE | **4** | 2 | 143 |
+| MINOR | **20** | 8 | 324 |
+| MAJOR | **44** | 24 | 693 |
+| ENDING | **92** | 50 | 1 244 |
+| FULL | **99** | 54 | 1 324 |
+
+То есть `readingsRendered = 0` в тесте — устаревший замер, а не свойство статьи. Числа совпали с
+независимым замером OCTANT (R33): 4 / 20 / 44 / 92 / 99.
+
+**Почему внутренний счётчик теста всё равно даёт 0 — структурно, а не по невезению.**
+`articleReadingCapableMounts()` возвращает имена компонентов (`<ClaimLedgerNote>`, `<ArticleView>`),
+а `printed` считает `pkg.modules`, отбирая их по `moduleKindToView(module.kind)`. Ни один вид модуля
+не называется `ClaimLedgerNote` или `ArticleView`, и ноты печатаются из **блоков статьи**
+(`block.support`), а не из модулей. Поэтому `printed > 0` недостижимо при любой корректной статье —
+это ровно та ситуация, для которой сам тест написал: «presence is still not printing».
+
+## Вариант C (самый дешёвый, если нужен счёт)
+
+Считать ноты там, где они печатаются: пройти `pkg.article.sections` → блоки, у которых есть
+`support` с записью в реестре, и сравнить с `articleEvidenceRows(pkg, level)`. Тогда
+`readingsRendered` перестаёт быть константой, а инвариант «напечатано ≤ поддержано» остаётся
+нетронутым. Либо оставить вариант A — он вообще не про числа.
+
 ## Чего делать не стоит
 
 Ослаблять до `assert.ok(true)` или до `wired.length > 0` без второго условия: тест перестанет

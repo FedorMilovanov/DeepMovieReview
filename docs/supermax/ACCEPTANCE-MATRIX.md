@@ -54,7 +54,7 @@ Production; поведение после мержа на `main`.
 | Типы | **pass** | `tsc --noEmit` → 0 | `1d69615` |
 | Линт | **pass** | eslint + oxlint, 0/0 | `1d69615` |
 | Контракт стилей | **pass** | `style-contract` 74 CSS-файла; `--test` **100/100** (после R29 +3 поведенческих) | `34464e8` |
-| Домен | **FAIL 257/258** | единственный красный — **тест 34**, владелец REGE; после переноса R33 добавлены две эдиториал-решётки | `f2e8bd0` |
+| Домен | **FAIL 257/258** | единственный красный — **тест 34**, владелец REGE; после переноса R33 добавлены две эдиториал-решётки. Замер: статья печатает **4/20/44/92/99** нот (`class="claimLedger"`) по уровням NONE…FULL — значит `readingsRendered = 0` в тесте устарел, а его внутренний счётчик структурно не видит блоки статьи (`PROPOSALS/TEST-34-REGE.md`, вариант C) | `f2e8bd0` |
 | Сборка (публичная) | **pass** | `next build` → 0 | `1d69615` |
 | Сборка (CI-конфигурация) | **pass** | `DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=…` | `34464e8` |
 | Production smoke, превью-конфигурация (210 строк) | **pass** | `Verified homepage state: published-preview`, exit 0 | `34464e8` |
