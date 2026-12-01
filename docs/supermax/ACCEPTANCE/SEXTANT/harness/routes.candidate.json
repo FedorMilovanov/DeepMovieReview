@@ -91,5 +91,12 @@
     "paths": [
       "/methodology"
     ]
+  },
+  {
+    "surface": "labs-scene-autopsy",
+    "paths": [
+      "/labs/scene-autopsy"
+    ],
+    "note": "IRIS doc @aaccf74: step numerals 2.18–4.47 (glyph-level) — question to SEXTANT"
   }
 ]
