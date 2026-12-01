@@ -2897,3 +2897,266 @@ BASE_URL=http://127.0.0.1:3210 CHROME_BIN=/tmp/chromium READING_BROWSER=chromium
 `gh api repos/FedorMilovanov/DeepMovieReview/commits/<sha>/check-runs` и
 `…/check-runs/<id>/annotations`; детали доменного провала — из TAP-вывода раннера.
 Серверы остановлены после замеров; ворктри IRIS и GM-02 оставлены со сборками.
+
+## V. Новые правила проекта: прочитаны, проверены фактами и применены к собственной методике
+
+**Рамка и условие остановки (по §12.6 правил).** Задача хода: прочитать новый операционный стандарт
+и продолжить аудит. Сделано: чтение обоих пушей, проверка их фактами против гейтов репозитория,
+сверка ролевых гипотез §9 с уже измеренным (без повторных прогонов того, что замерено в §T/§U),
+одна новая первопричина, объясняющая красноту четырёх PR сразу. Не сделано: продуктовые правки,
+правка самого документа правил, повторные прогоны трёх слоёв на стволах без изменений в `src/`
+и скриптах. Формат с этого раздела — **evidence-карточки по §12.5**, а не развёрнутые разделы:
+правила прямо запрещают ранжировать по объёму отчёта (§11) и требуют кратчайшего достаточного
+свидетельства (§12.6). Мой §A–T этому требованию не соответствует; §U — частично; §V — да.
+
+### V1. Что именно пришло и как это атрибутировано
+
+| объект | ветка | верхушка | коммит (дата UTC) | состав |
+|---|---|---|---|---|
+| правила оценки и ролей | `docs/agent-evaluation-framework` = **PR #159** | `2b6290c` | 2026-12-01 01:55 | `AGENTS.md` +4, `docs/AGENT-EVALUATION-AND-ROLE-GOVERNANCE.md` +228 |
+| библиотека арта и provenance | `docs/art-library-v1` = **PR #158** | `1ce181e` | 2026-12-01 02:43 | 37 файлов, +3796 (в т.ч. `art-library/` 35 файлов, 5,9 МБ) |
+| OCTANT, раунд 16 | `arena/070bf537-deepmoviereview` | `9fa46c9` | 2026-12-01 03:43 | 116 документов, **0 файлов `src/`** |
+
+Атрибуция по §3 правил — честно: **все три коммита подписаны идентичностью владельца**
+(`FedorMilovanov <258225528+…>`), поэтому авторство агента из метаданных не восстанавливается.
+В ветке OCTANT (`9fa46c9`) файлов правил нет (`git diff --name-only all/main...9fa46c9 | grep -iE
+"rule|policy|standard|govern|AGENTS"` → пусто). Задание назвать правила «пушем OCTANT» принято
+как сведения от владельца; в отчёте это помечено как **attribution: owner-pushed, agent-of-origin
+по сообщению владельца, независимо не подтверждено**.
+
+### V2. Что в стандарте связывает именно меня
+
+* **§6, роль «Independent engineering auditor»**: точные SHA, контракты, регрессии, CI,
+  воспроизводимость; **must not certify own work**. Моё самоограничение (никакой продуктовой
+  хирургии без слова владельца) — не вежливость, а условие независимости роли.
+* **§9, гипотеза GAUGE**: «Strong evidence in exact-SHA rechecks, attribution, reproducibility and
+  honest limits. **Implementation ability remains untested**». Совпадает с моей самооценкой:
+  по §4 моя размерность Implementation quality = **N/E**, и я не буду выводить её из аудитов.
+* **§1**: отчёт первого раунда — не вердикт; «Green CI is evidence only for the exact tested SHA
+  and covered checks». В V4 я добавляю к этому зеркальную поправку, доказанную замером.
+* **§3**: перечень обязательных полей оценки — мой §A–U его покрывает (SHA, команды, проверки,
+  ограничения, «своё против унаследованного» в U1/U4/U6); недостающее поле — «independent reviewer
+  and disagreements», которое для моих разделов заполнит только другой агент.
+* **§7.7**: «A branch is not a delivery. A PR is not acceptance. A local pass is not production
+  proof» — это ровно та формула, которой я пользовался в §S/§T (локальное зелёное ≠ CI-зелёное,
+  CI-зелёное ≠ приёмка).
+* **§12.6**: бюджет токенов и условие остановки — прямое основание сжать формат (см. рамку выше).
+
+### V3. Ролевые гипотезы §9 против измеренного (без новых прогонов)
+
+**OCTANT — «provisional integration lead candidate».**
+Гипотеза роли: единственный, кому §6 разрешает разруливать конфликты продуктового кода на своём
+транке. Факт: на ветке OCTANT **0 файлов `src/`** из 116, то есть по §1/§4 его Implementation
+quality и Integration skill = **N/E**, а не «сильно». Риск, который стоит назвать владельцу:
+интеграционный транк предполагается за агентом, чья интеграция не наблюдалась, тогда как
+единственная продуктовая интеграция в дереве (IRIS, 153 файла `src/`) измерена как несущая
+профиль GM-02 и откат фикса CLS (§U3, §U6). Проверочное задание по §12.3: один реальный
+конфликт слияния в изолированном ворктри (Trial 3 из §8) с exact-head evidence.
+
+**IRIS — «visual / integration QA».**
+Гипотеза согласуется с моим замером лучше, чем заявка PR #160: в §U4 я развёл контраст-красноту
+на «внесено интеграцией» (4 owner'а карусели) и «унаследовано линией GM-02»
+(`.readingOutlinePosition`) — это ровно то разделение «own work vs inherited branch contents»,
+которого §9 требует от IRIS. Напряжение с правилами: PR #160 — конкурирующая интеграционная
+реализация (10 веток → один кандидат), тогда как §7.1 требует **один интеграционный транк на
+продуктовую цель**, а §11 — «Never let multiple agents independently rewrite the same product
+area». Если PR #160 не был явно заказан (§6: «unless explicitly commissioned»), он вне роли.
+Решение за владельцем; я фиксирую только противоречие и его измеренную цену (§U3, §U6).
+
+**GM-02 — «product/domain author for brand, homepage, cover reel, DIVE and Scene Study».**
+Подтверждено измерениями: карусель, бренд и главная — его авторства (§T5, §U4 причина A/B).
+Одновременно: на его транке 46 + 15 + 12 провалов трёх слоёв и красный контраст, который CI ветки
+не исполняет вовсе (№24, §U4). По §7.4 каждое моё finding должно получить от лида статус
+accepted / rejected with evidence / deferred / duplicate — **такого реестра по №1–№33 нет ни у
+кого**; это единственное системное нарушение §7.4, которое я вижу, и ниже (V7) я даю его в
+формате, который можно просто заполнить.
+
+**VERNIER — «specialist investigator».**
+Его N10 подтверждён численно и дважды: CLS 0.8631/0.8622 при in-flow списке 791 px (IRIS, §U6)
+против 0.0015 при фолбэке 28 px ниже якорей (GM-02 `3e2224b`, §U5). Замечание §9 «validate
+findings on exact current heads» выполнено за него: N10 верен на текущих верхушках.
+
+**SEXTANT — «UX / cross-mode QA and architecture reviewer».**
+Его прецедент in-repo evidence (12 JPG в `docs/…/evidence/`) теперь регулируется PR #158:
+`AGENTS.md` требует читать `art-library/` до любой визуальной работы, а `INTEGRATION.md`
+запрещает «use of poster/OG/cover artwork as film stills or evidence» и незарегистрированные
+файлы в `public/`. Практический вывод для меня: скриншоты **отрендеренных страниц** остаются
+допустимым аудиторским свидетельством (это не ассеты пака), но добавление бинарных файлов в
+репозиторий теперь имеет контракт provenance/регистрации — см. V5.
+
+**GAUGE — я.** Роль принята без изменений; Implementation quality = N/E; граница «без продуктовой
+хирургии» остаётся. Формат сжат (V0).
+
+### V4. Первопричина, объясняющая красноту четырёх PR сразу: живой аудит зависимостей
+
+`app-shell` начинает не со сборки, а с двух шагов (`ci.yml:63–67`):
+
+```
+- name: Audit all locked dependencies
+  run: npm audit --audit-level=info          # ← падает здесь
+- name: Audit production dependencies
+  run: npm audit --omit=dev --audit-level=info
+```
+
+`npm audit` опрашивает **живую базу advisories**, поэтому вердикт зависит от даты прогона, а не
+от коммита. Измеренная хронология:
+
+| прогон | SHA | lock `next` | шаг смерти | время (UTC) |
+|---|---|---|---|---|
+| `main` | `4fc661b` | 16.4.3 | Browser visual and accessibility audit | 2026-11-06 00:29 |
+| **PR #159** | `2b6290c` | 16.4.3 | **Audit all locked dependencies** | 2026-12-01 01:55 |
+| **PR #158** | `1ce181e` | 16.4.3 | **Audit all locked dependencies** | 2026-12-01 02:43 |
+| PR #157 | `d35404c` | 16.4.5 | Browser visual and reader audit | 2026-12-01 03:03 |
+| IRIS (PR #160) | `91716d1` | 16.4.5 | Domain regression tests | 2026-12-01 03:32 |
+
+Даты публикации advisories (`gh api /advisories/<id>`): три Next.js — **2026-11-19**
+(GHSA-pc58-hwjq-p385, GHSA-rhh4-g77r-r9qj, GHSA-vvgp-ww4w-46vf, medium); cross-spawn
+GHSA-ghv9-86vm-4v8m — **2026-12-01 02:58:48**, critical.
+
+Локальное исполнение того же шага (реестр npm доступен из этой среды):
+
+* lock-файл `main`/PR #158/PR #159 (`next` 16.4.3): **2 vulnerabilities (1 moderate, 1 critical)**,
+  три Next.js advisory, `fix available via npm audit fix --force → next@16.4.6, which is outside
+  the stated dependency range` (версии закреплены точно, не диапазоном);
+* lock-файл IRIS/PR #157 (`next` 16.4.5): **1 critical — только cross-spawn**, Next.js-находок нет;
+* cross-spawn: `range 7.0.0 - 7.0.6`, `direct=false`, тянется через `cross-env ^7.0.1` и
+  `eslint ^7.0.6`, `fixAvailable=true` **без `--force`**, то есть освежением lock-файла;
+  сама уязвимость — «Command injection **on Windows** when spawning batch files», а раннеры
+  проекта — `ubuntu-24.04` и macOS, то есть эксплуатация в CI невозможна.
+
+**Выводы, каждый с evidence:**
+
+1. **Оба документных PR красные не из-за своего содержимого.** `git diff --numstat 4fc661b..2b6290c
+   -- package-lock.json package.json` = **0 файлов**, то же для `1ce181e`: lock-файлы побайтово
+   равны `main`. Их `app-shell=failure` — унаследованное состояние зависимостей, по таксономии §3
+   это **infrastructure failure**, а не product defect и не test gap. Оба PR: `mergeable=MERGEABLE`,
+   `mergeStateStatus=BLOCKED`, draft (как и #160; #157 — не draft, тоже BLOCKED).
+2. **Прогон `main` от 2026-11-06 прошёл этот шаг только потому, что advisories ещё не существовали**
+   (опубликованы 2026-11-19). Тот же lock-файл сегодня красный. Значит строка §4 «Green CI is
+   evidence only for the exact tested SHA and covered checks» нуждается в зеркале, которое я
+   предлагаю добавить в документ правил одной строкой (правка не моя — я в роли аудитора):
+   *«Red CI may also be evidence only about the run date: live-database gates (npm audit, advisory
+   feeds) change verdict without any change to the commit. Before treating a red check as a
+   regression, compare the advisory publication date with the run date.»*
+3. **Лаг пропагации базы npm измерен косвенно**: cross-spawn опубликован 02:58:48Z, прогоны PR #157
+   (03:03) и IRIS (03:32) шаг аудита прошли, мой локальный прогон (~05:50) его видит. Окно 2–3 часа.
+   Помечаю как **вывод, а не доказательство**: альтернативное объяснение (разные lock-снимки)
+   исключено — SHA прогонов соответствуют тем же lock-файлам, что я проверял.
+4. **Моя же строка §T про REGE получает первопричину.** REGE (`f76b95b`, `next` 16.4.3) умирает на
+   «Audit all locked dependencies» — это то же самое наследование, а не продукт. Это усиливает P2:
+   единственный ствол, зелёный по всем трём браузерным слоям и контрасту, блокирован на шаге,
+   который лечится одним bump'ом зависимости.
+5. **Минимальное лечение (не ослабление гейта).** `next` 16.4.3 → **16.4.6** (`npm view next version`
+   = 16.4.6; уже 16.4.5 снимает три Next.js-находки) плюс `npm audit fix` для cross-spawn 7.0.7
+   в пределах объявленных диапазонов. Открывать этот bump как отдельный PR и прогонять app-shell
+   на нём; **открытый dependabot PR #149 («Bump next from 16.4.3 to 16.4.5») недостаточен** —
+   после него остаётся cross-spawn critical. Ослаблять `--audit-level=info` я не предлагаю:
+   §11 правил относит «weakens gates to claim success» к дисквалифицирующим признакам, а
+   `INTEGRATION.md` — к запрещённым сокращениям. Детерминизм достигается снимком/пинном базы или
+   переносом информационного уровня в отдельную неблокирующую джобу **при сохранении порога**.
+
+### V5. PR #158 (art library) против гейтов репозитория — и одна поправка к моему собственному гейту
+
+* **G14 (вес вне `public/`, порог 1 МБ, исключение `assets/film-stills/`)**: `main` — **0** файлов,
+  PR #159 — **0**, PR #158 — **3 файла, 3,46 МБ** (`art-library/previews/09-cover-hall.png` 1,17 МБ,
+  `12-captions.png` 1,09 МБ, `15-inventory-frames.png` 1,19 МБ); весь `art-library/` — 35 файлов,
+  6 179 982 Б. Это **первая ветка, которая триггерит G14**. Решение нужно явное: либо исключение
+  для `art-library/previews/` (это контактные листы-свидетельства, прецедент SEXTANT), либо внешнее
+  хранилище. В деплой-вес Next.js эти файлы не входят (вне `public/` и `src/`).
+* **Сам пак в репозиторий не положен — и это правильно.** `DMR-art-pool-v1.zip`: 50 859 773 Б,
+  254 записи ZIP, 237 файлов, SHA-256 `3689571fec…e7f6` закреплён в `PROVENANCE.md` и
+  `MANIFEST.json`. В дереве **0 архивов** (`git ls-tree -r --name-only 1ce181e | grep -cE '\.zip$'`),
+  поэтому `verify-pack.py` из репозитория alone не исполняется: нужен внешний файл. Это частичное
+  снятие моего дефекта (17) (29,4 + 9,44 МБ арта в дереве) — новая поставка арта пошла по пути
+  «дайджест в репозитории, байты снаружи».
+* **Тест нового гейта проходит, но не подключён.** `python3 -m unittest discover -s art-library
+  -p 'test_*.py'` локально: **6 тестов, OK** (включая `test_rejects_duplicate_zip_member_even_when_
+  manifest_hash_matches` и `test_rejects_corrupt_zip_member_crc`). Ни в одном workflow, ни в одном
+  скрипте вне `art-library/` файл не упомянут (`git grep -l test_verify_pack 1ce181e -- . ':!art-library'`
+  → пусто). При этом конвенция подключения python-тестов в репозитории существует — `ci.yml:368`:
+  `python3 -m unittest discover -s tests -p 'test_recover_native_evidence.py'`. Лечение: одна строка
+  в CI (или перенос файла в `tests/`). Класс по §3 — **test gap**.
+* **Поправка к моему G12.** Мой гейт G12 (§R) проверял только `tests/*.test.ts` против раннера и
+  поэтому python-тесты не видел вовсе. Расширенная проверка по всем `test_*.py` и `*.test.mjs`
+  дала 8 «не подключённых» строк, из которых большинство — **ложные**: `scripts/run-regression-tests.mjs`
+  собирает тесты не перечислением имён, а сборкой `tsconfig.tests.json` и запуском
+  `.test-build/tests/regression.test.js`. Достоверно неподключённым остаётся только
+  `art-library/test_verify_pack.py`. G12 в новой редакции: «каждый `test_*.py` вне `tests/` обязан
+  быть назван в workflow явно» — и не делать выводов по `*.test.mjs` без чтения механизма раннера.
+* **`PROVENANCE.md` формулирует ровно то, чего требует §3 правил.** Статусы: integrity — verified;
+  creative authorship / generation provenance per asset — **not established**; third-party
+  source/reference permissions — **not established**; public redistribution — **not cleared**;
+  legacy brand identity — **explicitly not approved**. Плюс прямое предупреждение «Do not upgrade
+  any of these statuses based on visual review, a prompt, a filename, an AI-looking appearance or
+  inclusion in the archive». Это образец honest uncertainty по §4; замечаний нет.
+
+### V6. Что я меняю в собственной методике, применяя правила к себе
+
+1. **Формат — evidence-карточка (§12.5)**: роль/задача/SHA/сильнейший сигнал/главная неизвестность/
+   качество результата/независимость/уверенность/следующее задание. Длинные разделы больше не
+   наращиваю; §A–T остаются как архив доказательств, а не как формат.
+2. **N/E вместо домысла (§4, §5)**: никакая размерность не получает число без evidence; для меня
+   Implementation quality и Integration skill — N/E и останутся, пока владелец не даст Trial 1.
+3. **Условия остановки объявляются в начале хода (V0)**, а не по факту.
+4. **Повторные аудиты не запускаю (§12.6, §7.5)**: матрица трёх слоёв на стволе не пересчитывается,
+   если `src/` и скрипты этого ствола не менялись — вместо прогона цитируется строка §T/§U с SHA.
+   В этом ходе так сэкономлено четыре прогона (~40 минут машинного времени).
+5. **Таксономия severity (§3)** на каждом дефекте реестра — см. V7.
+6. **Зеркальная поправка про красный CI (V4.2)** включена в мой чек-лист проверки CI-правды:
+   перед тем как назвать красноту регрессией — сравнить дату публикации advisory с датой прогона.
+
+### V7. Реестр: severity-разметка по §3 и три новых дефекта
+
+Новые:
+
+* **№31 — `npm audit --audit-level=info` как живой недетерминированный блокирующий гейт.**
+  Severity: **infrastructure failure**. Evidence: V4 (хронология, даты advisories, локальный
+  прогон, 0-diff lock-файлов). Цена: два документных PR (#158, #159) и REGE заблокированы не по
+  содержимому; `app-shell` красен на `main` и на всех ветках с lock-файлом `main`.
+* **№32 — `art-library/test_verify_pack.py` не подключён к CI при passing 6/6 локально.**
+  Severity: **test gap**. Лечение: одна строка по образцу `ci.yml:368`.
+* **№33 — PR #158 впервые триггерит G14 (3 файла > 1 МБ, 3,46 МБ вне `public/`).**
+  Severity: **design disagreement / documentation inconsistency** (решение о хранении
+  свидетельств в дереве не принято явно; прецедент SEXTANT существует). Нужен явный ответ лида.
+
+Разметка уже опубликованных (§A–§U) по классам §3, коротко: product defect — №21, №22, №25, №26,
+№28a, №28b, №29; test gap — №23, №32, дефект (5); infrastructure failure — №24, №27, №31,
+класс №13 (ffmpeg); stale evidence — №18 (noindex-расхождение), дефект (17) частично снят V5;
+design disagreement — №33, дефект (2) до его закрытия в U2; documentation inconsistency — дефекты
+(11)–(14), (16). Отдельно: **S4.2/T7 fail-open закрыт** (§U5) и **дефект (2) «односторонний
+храповик» закрыт upstream** (§U2) — оба с замером.
+
+Реестр статусов lid-acknowledgement по §7.4 (заполняется лидом, не мной) — минимальная форма:
+`№ | SHA, где найдено | accepted / rejected+evidence / deferred / duplicate | кто | дата`.
+Без этой таблицы ни один из 33 пунктов не имеет формального владельца, и §7.4 остаётся
+единственным системно нарушаемым пунктом новых правил.
+
+### V8. Ограничения и воспроизведение
+
+`npm audit` исполнялся из этой среды (реестр npm доступен); даты advisories — через
+`gh api /advisories/<id>`; шаги прогонов — `gh run view <run-id> --json jobs`. Лаг пропагации
+базы npm (V4.3) — **вывод из трёх наблюдений, не прямое доказательство**. Firefox/webkit локально
+недоступны (без изменений). `verify-pack.py` не исполнялся: архив вне репозитория (V5).
+Python-тест art-library исполнен локально, к CI отношения не имеет.
+
+```
+# правила и библиотека арта
+git show 2b6290c:docs/AGENT-EVALUATION-AND-ROLE-GOVERNANCE.md      # 228 строк, 12 разделов + §9 роли
+git show 1ce181e:AGENTS.md | tail -4                                # обязательное чтение art-library/
+git worktree add --detach .arena/wt/ARTLIB 1ce181e && cd .arena/wt/ARTLIB
+python3 -m unittest discover -s art-library -p 'test_*.py' -v       # 6 тестов, OK
+python3 art-library/verify-pack.py /path/to/DMR-art-pool-v1.zip     # нужен внешний архив
+
+# живой аудит зависимостей (первопричина №31)
+git diff --numstat 4fc661b..2b6290c -- package-lock.json package.json   # 0 файлов
+cd .arena/wt/ARTLIB && npm audit --audit-level=info                     # next 16.4.3 → 2 находки
+cd .arena/wt/IRIS   && npm audit --audit-level=info                     # next 16.4.5 → cross-spawn only
+for g in GHSA-ghv9-86vm-4v8m GHSA-pc58-hwjq-p385 GHSA-rhh4-g77r-r9qj GHSA-vvgp-ww4w-46vf; do
+  gh api "/advisories/$g" --jq '.published_at + " " + .severity'; done
+gh run view 46557122922 --json jobs --jq '.jobs[]|select(.name=="app-shell")|.steps[]|select(.conclusion=="failure")|.name'
+npm view next version                                                  # 16.4.6
+
+# вес вне public/ (G14)
+for sha in 4fc661b 2b6290c 1ce181e; do git ls-tree -r -l $sha | \
+  awk '$4>1048576 && $5 !~ /^public\// && $5 !~ /^assets\/film-stills\// {s+=$4; n++} END {print n" файлов, "s/1048576" МБ"}'; done
+```
