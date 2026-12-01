@@ -1,0 +1,18 @@
+iris-4a09e96-node24 reel 390   track before={"cardX":350,"cardRight":661,"trackLeft":22,"trackRight":368,"scrollLeft":0,"scrollWidth":648,"clientWidth":346} after={"scrollLeft":302,"cardX":48,"cardRight":359,"trackLeft":22,"trackRight":368} card=312x220
+   .coverReelIndex          "02" color=rgb(242, 238, 230) fs=9.6 fw=500 glyphs=94 box=20,15 15x13 ring=461 MIN=17.37 MED=17.37
+   .coverReelTitle          "Форсаж2001В разработке" color=rgb(244, 240, 233) fs=15.68 fw=400 glyphs=1158 box=13,174 141x17 ring=2315 MIN=17.26 MED=17.6
+   .coverReelMeta > small:first-of-type "2001" color=rgb(232, 203, 161) fs=9.92 fw=400 glyphs=138 box=13,196 30x13 ring=919 MIN=12.76 MED=12.91
+   .coverReelAvailability   "В разработке" color=rgb(154, 161, 169) fs=9.92 fw=400 glyphs=454 box=63,196 91x13 ring=2847 MIN=7.65 MED=7.7
+   .coverReelCta            missing
+iris-4a09e96-node24 reel 320   track before={"cardX":306,"cardRight":579,"trackLeft":18,"trackRight":321,"scrollLeft":0,"scrollWidth":608,"clientWidth":303} after={"scrollLeft":288,"cardX":18,"cardRight":291,"trackLeft":18,"trackRight":321} card=272x220
+   .coverReelIndex          "02" color=rgb(242, 238, 230) fs=9.6 fw=500 glyphs=94 box=20,15 15x13 ring=461 MIN=17.37 MED=17.37
+   .coverReelTitle          "Форсаж2001В разработке" color=rgb(244, 240, 233) fs=15.68 fw=400 glyphs=1158 box=13,174 141x17 ring=2245 MIN=17.26 MED=17.6
+   .coverReelMeta > small:first-of-type "2001" color=rgb(232, 203, 161) fs=9.92 fw=400 glyphs=138 box=13,196 30x13 ring=919 MIN=12.76 MED=12.91
+   .coverReelAvailability   "В разработке" color=rgb(154, 161, 169) fs=9.92 fw=400 glyphs=454 box=63,196 91x13 ring=2847 MIN=7.65 MED=7.7
+   .coverReelCta            missing
+iris-4a09e96-node24 reel 1440  track before={"cardX":777,"cardRight":1457,"trackLeft":81,"trackRight":1359,"scrollLeft":0,"scrollWidth":1376,"clientWidth":1279} after={"scrollLeft":97,"cardX":680,"cardRight":1360,"trackLeft":81,"trackRight":1359} card=680x285
+   .coverReelIndex          "02" color=rgb(242, 238, 230) fs=9.6 fw=500 glyphs=94 box=20,15 15x13 ring=461 MIN=17.37 MED=17.37
+   .coverReelTitle          "Форсаж2001В разработке" color=rgb(244, 240, 233) fs=15.68 fw=400 glyphs=1940 box=20,228 141x21 ring=3611 MIN=17.38 MED=17.69
+   .coverReelMeta > small:first-of-type "2001" color=rgb(232, 203, 161) fs=9.92 fw=400 glyphs=138 box=20,254 30x13 ring=892 MIN=12.76 MED=12.91
+   .coverReelAvailability   "В разработке" color=rgb(154, 161, 169) fs=9.92 fw=400 glyphs=454 box=70,254 91x13 ring=2847 MIN=7.65 MED=7.7
+   .coverReelCta            missing

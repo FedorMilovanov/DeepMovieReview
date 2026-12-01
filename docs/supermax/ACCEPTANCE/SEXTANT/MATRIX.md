@@ -137,6 +137,7 @@ Firefox, WebKit, NVDA, JAWS, VoiceOver, TalkBack, физические устр�
 
 ```
 # инструменты (вне репозитория): Chromium 153.0.8010.0 (@sparticuz/chromium@153.0.0), Playwright 1.64.1, axe-core 4.11.0, pngjs
+# Node 24 для сборки кандидата (правило OCTANT #160 7315025190 п. 7): npm pack node-linux-x64@24.22.3 → tar -xzf → /tmp/node24/package/bin/node; export PATH=/tmp/node24/bin:$PATH; .npmrc (engine-strict=true) не обходить
 npm install --prefix /tmp/arena-browser --no-audit --no-fund @sparticuz/chromium@153.0.0 playwright@1.64.1 axe-core@4.11.0 pngjs@7.0.0
 # bin/al2023.tar.br → brotli → tar → /tmp/arena-browser/libs/lib; перед запуском удалить старый /tmp/chromium (иначе sparticuz переиспользует чужой бинарник)
 export LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib:$LD_LIBRARY_PATH
@@ -366,6 +367,90 @@ node docs/supermax/ACCEPTANCE/SEXTANT/harness/shots.mjs --in=/tmp/acc/<name> --o
 - ⚠ Фильм · desktop · forced: mix-blend-mode — 1 элементов
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
 - ⚠ Фильм · mobile · forced: mix-blend-mode — 1 элементов
+
+## iris@4a09e96 · `4a09e96a5102164998b601711d89788c3fea56f7`
+
+Прогон: 2026-12-01T15:24:35.979Z → 2026-12-01T15:27:04.857Z · base `http://127.0.0.1:4131` · results: `iris-4a09e96-node24/results.json`
+
+| Поверхность | Маршрут | Desktop: status | contrast (fail/checked) | axe | keyboard/focus | reduced-motion | forced-colors | no-JS | print | Mobile: status | contrast | axe | keyboard/focus | reduced-motion | forced-colors | overflowX |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Главная | `/` | 200 | 0/82 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/82 | ✅ words 363 vs 363 (JS) | 363 words vs 363 (screen) | 200 | 0/77 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/77 | нет |
+| Каталог | `/films` | 200 | 0/38 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/38 | ✅ words 147 vs 147 (JS) | 147 words vs 147 (screen) | 200 | 0/37 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/37 | нет |
+| Фильм | `/films/the-truman-show` | 200 | 0/72 | 0 | 19 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/72 | ✅ words 570 vs 570 (JS) | 785 words vs 570 (screen) | 200 | 0/68 | 0 | 19 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/68 | нет |
+| Фильм @FULL | `/films/the-truman-show?spoilers=full` | 200 | 0/444 | 0 | 24 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/444 | ✅ words 6440 vs 6440 (JS) | 15746 words vs 6440 (screen) | 200 | 0/434 | 0 | 23 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/434 | нет |
+| Фильм @MINOR | `/films/the-truman-show?spoilers=minor` | 200 | 0/125 | 0 | 20 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/125 | ✅ words 1230 vs 1230 (JS) | 2707 words vs 1230 (screen) | 200 | 0/119 | 0 | 20 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/119 | нет |
+| Фильм @MAJOR | `/films/the-truman-show?spoilers=major` | 200 | 0/229 | 0 | 24 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/229 | ✅ words 2847 vs 2847 (JS) | 6823 words vs 2847 (screen) | 200 | 0/221 | 0 | 23 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/221 | нет |
+| Фильм @ENDING | `/films/the-truman-show?spoilers=ending` | 200 | 0/421 | 0 | 24 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/421 | ⚠ words 5983 vs 5922 (JS) | 14440 words vs 5922 (screen) | 200 | 0/410 | 0 | 23 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/410 | нет |
+| Reader | `/films/the-truman-show/article` → `/films/the-truman-show` (редирект) | 200 | 0/72 | 0 | 19 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/72 | ✅ words 570 vs 570 (JS) | 785 words vs 570 (screen) | 200 | 0/68 | 0 | 19 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/68 | нет |
+| Reader @FULL | `/films/the-truman-show/article?spoilers=full` → `/films/the-truman-show?spoilers=full` (редирект) | 200 | 0/444 | 0 | 24 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/444 | ✅ words 6440 vs 6440 (JS) | 15746 words vs 6440 (screen) | 200 | 0/434 | 0 | 23 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/434 | нет |
+| Study | `/films/the-truman-show/study/kitchen` | 200 | 0/22 | 0 | 9 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/22 | ✅ words 100 vs 100 (JS) | 100 words vs 100 (screen) | 200 | 0/21 | 0 | 9 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/21 | нет |
+| DIVE | `/films/the-truman-show/dive` | 200 | 0/106 | 0 | 43 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/106 | ⚠ words 759 vs 741 (JS) | 741 words vs 741 (screen) | 200 | 0/104 | 0 | 43 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/104 | нет |
+| Session (индекс) | `/films/the-truman-show/session` | 200 | 0/27 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/27 | ✅ words 152 vs 152 (JS) | 97 words vs 152 (screen) | 200 | 0/26 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/26 | нет |
+| Session (вход) | `/films/the-truman-show/session/truman-session-02` | 200 | 0/27 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/27 | ✅ words 152 vs 152 (JS) | 97 words vs 152 (screen) | 200 | 0/26 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/26 | нет |
+| Методология | `/methodology` | 200 | 0/105 | 0 | 6 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/105 | ✅ words 650 vs 650 (JS) | 650 words vs 650 (screen) | 200 | 0/103 | 0 | 6 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/103 | нет |
+| Лаборатория scene-autopsy | `/labs/scene-autopsy` | 200 | 0/75 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/75 | ✅ words 371 vs 371 (JS) | 371 words vs 371 (screen) | 200 | 0/76 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/76 | нет |
+
+### Находки (59)
+
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Главная · desktop · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Главная · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм · desktop · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Reader · desktop · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Reader · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ DIVE · desktop · nojs: без JS слов 759 vs 741 с JS (Δ18)
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ DIVE · mobile · nojs: без JS слов 757 vs 739 с JS (Δ18)
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Session (индекс) · desktop · print: print скрывает часть контента — 97 слов vs 152 на экране
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Session (вход) · desktop · print: print скрывает часть контента — 97 слов vs 152 на экране
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Фильм @FULL · desktop · reduced: анимаций выполняется при load — 2
+- ❌ Фильм @FULL · desktop · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Фильм @FULL · desktop · forced: mix-blend-mode — 2 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Фильм @FULL · mobile · reduced: анимаций выполняется при load — 2
+- ❌ Фильм @FULL · mobile · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Фильм @FULL · mobile · forced: mix-blend-mode — 2 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм @MINOR · desktop · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм @MINOR · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм @MAJOR · desktop · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм @MAJOR · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм @ENDING · desktop · forced: mix-blend-mode — 1 элементов
+- ⚠ Фильм @ENDING · desktop · nojs: без JS слов 5983 vs 5922 с JS (Δ61)
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм @ENDING · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Reader @FULL · desktop · reduced: анимаций выполняется при load — 2
+- ❌ Reader @FULL · desktop · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Reader @FULL · desktop · forced: mix-blend-mode — 2 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Reader @FULL · mobile · reduced: анимаций выполняется при load — 2
+- ❌ Reader @FULL · mobile · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Reader @FULL · mobile · forced: mix-blend-mode — 2 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
 
 ## iris-r1.2@3dbef7d · `3dbef7deb7f4299bb8e8c8e550290c647ce77233`
 
