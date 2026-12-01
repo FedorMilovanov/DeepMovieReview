@@ -200,19 +200,29 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
       </nav>
     </div>
   );
-  // The server/failed-hydration view is an ordinary list of hash links, so it
-  // works even if scripts are enabled but blocked. The inert button is hidden
-  // until hydration moves it into the reserved header slot.
+  // The server/failed-hydration view is a compact native <details> contents list.
+  // It works with scripting off AND with scripting on but blocked — React never
+  // hydrates in either case, and <details> opens without any script. It is closed
+  // by default, so only a slim summary row sits in flow: when hydration portals
+  // the interactive control into the reserved header slot and unmounts this
+  // fallback, the collapse is a few dozen pixels rather than ~791px, keeping a
+  // deep-link's CLS good and its anchor on-screen (VERNIER N10). РЕД.63's
+  // display:none + <noscript> hid the list in the scripts-blocked mode (JS on,
+  // .js aborted); the closed <details> stays available there (РЕД.65). The inert
+  // button stays hidden until hydration moves it into the header slot.
   const slot = hydrated ? document.getElementById("reading-outline-slot") : null;
   if (slot) return createPortal(outline, slot);
   return (
     <>
-      <nav className="sectionShell articleOutline" aria-label="Разделы статьи без JavaScript">
-        {sections.map(({ id, number, heading }) => (
-          <a key={id} href={`#${id}`}><span>{number}</span><strong>{heading}</strong></a>
-        ))}
-        {fullHref ? <a className="readingOutlineFull" href={fullHref}>Читать всё, включая финал</a> : null}
-      </nav>
+      <details className="sectionShell articleOutlineFallback">
+        <summary>Разделы статьи</summary>
+        <nav className="articleOutline" aria-label="Разделы статьи без JavaScript">
+          {sections.map(({ id, number, heading }) => (
+            <a key={id} href={`#${id}`}><span>{number}</span><strong>{heading}</strong></a>
+          ))}
+          {fullHref ? <a className="readingOutlineFull" href={fullHref}>Читать всё, включая финал</a> : null}
+        </nav>
+      </details>
       {outline}
     </>
   );
