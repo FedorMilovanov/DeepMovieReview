@@ -23,7 +23,7 @@
 | axe, Chromium | **pass** | 31 скан / 0 нарушений | `34464e8` |
 | Rendered contrast (Chromium) | **pass** | после переноса R29 (`34464e8`): 23 замера, 5 872 диапазона, **0 ниже порога, 0 missing**, tileLimit false везде, exit 0. До переноса: 2 состояния с 4 `missing owners` при 0 диапазонов ниже нормы | `34464e8` |
 | Rendered contrast (Firefox) | **pass** | CI, голова `c9d651b` (код `34464e8`): success. Локально NOT RUN — движка нет; числа недоступны | `c9d651b` |
-| Rendered contrast (WebKit) | **FAIL, причина не установлена** | CI: failure при успехе chromium и firefox. Локально движка нет, логи из песочницы недоступны (`EOF`), до фикса состояние WebKit на этой ветке тоже неизвестно (job не завершался) | `c9d651b` |
+| Rendered contrast (WebKit) | **FAIL: инвариант захвата, не WCAG** | аннотация: `Background PNG must be opaque 254 !== 255`, `contrast-pixels.mjs:33` из `leaked()`; вердикта по диапазонам нет. До переноса R29 WebKit падал раньше и по другой причине (те же 4 `missing owners`, что у chromium). Разбор и варианты — `PROPOSALS/WEBKIT-OPAQUE-CAPTURE.md` | `c9d651b` |
 | `tests/bundle-tools.test.mjs` | **не выполнен в валидной среде** | нужен ffmpeg ≥ 5.1 (`-fps_mode`); в песочнице только 4.0 | — |
 
 ## 2. CI (job-level, голова `34464e8` — до переноса R29 снято на `9d27f07`)
@@ -105,7 +105,7 @@
 | `app-shell` | failure | failure | `main` красный уже сейчас; у кандидата причина — **тест 34** |
 | `Rendered contrast (chromium)` | success | **pass локально после R29** (§3.19); конклюжен на новой голове — сверить | регресс сигнала снят переносом фикса, а не ослаблением порогов |
 | `Rendered contrast (firefox)` | success | **pass** после R29 | регресс снят |
-| `Rendered contrast (webkit)` | success | **failure** | **остаётся один новый красный**: причина не установлена, чинится владельцем аудита — у меня нет движка |
+| `Rendered contrast (webkit)` | success | **failure** | **остаётся один новый красный**: падает инвариант непрозрачности захвата (254 ≠ 255) из v1-кода, впервые достигнутый; вердикта по контрасту нет |
 | `Actual AT (macos-15)` | failure | success | кандидат **лучше** `main` |
 | `Native iOS Safari` | failure | в процессе | унаследованный красный, не от кандидата |
 | `Accessibility axe (three engines)` | success | success | без изменений |
