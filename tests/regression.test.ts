@@ -8,7 +8,7 @@ import { GET as getFilmStill } from "../src/app/film-stills/[file]/route";
 import { EvidenceBasisLine } from "../src/components/evidence-basis";
 import { FilmEvidenceMap } from "../src/components/film-modules/evidence-map";
 import { SourcesMethodModuleView } from "../src/components/film-modules/module-components";
-import { requireFilmPackageBySlug } from "../src/data/film-registry";
+import { filmPackages, requireFilmPackageBySlug } from "../src/data/film-registry";
 import { FilmSceneTable } from "../src/components/film-modules/scene-table";
 import { FilmComparisonView } from "../src/components/film-comparison";
 import { theFastAndTheFuriousDraftPackage } from "../src/data/films/the-fast-and-the-furious";
@@ -5939,6 +5939,56 @@ function stringLiterals(source: string): string[] {
   return out;
 }
 
+/**
+ * Source with comments removed, string literals kept verbatim.
+ *
+ * JSX text is not a string literal, so a literal-only walk misses a reader-visible
+ * caption written directly between tags — the homepage carried "залоченное издание"
+ * that way and the first prose gate never saw it. Comments are removed so an
+ * explanatory note about a banned word is not itself a defect.
+ */
+function withoutComments(source: string): string {
+  let out = "";
+  let index = 0;
+  while (index < source.length) {
+    const char = source[index];
+    const next = source[index + 1];
+    if (char === "/" && next === "/") {
+      const end = source.indexOf("\n", index);
+      index = end === -1 ? source.length : end + 1;
+      out += "\n";
+      continue;
+    }
+    if (char === "/" && next === "*") {
+      const end = source.indexOf("*/", index + 2);
+      index = end === -1 ? source.length : end + 2;
+      continue;
+    }
+    if (char === '"' || char === "'" || char === "`") {
+      let cursor = index + 1;
+      out += char;
+      while (cursor < source.length) {
+        if (source[cursor] === "\\") {
+          out += source.slice(cursor, cursor + 2);
+          cursor += 2;
+          continue;
+        }
+        out += source[cursor];
+        if (source[cursor] === char) {
+          cursor += 1;
+          break;
+        }
+        cursor += 1;
+      }
+      index = cursor;
+      continue;
+    }
+    out += char;
+    index += 1;
+  }
+  return out;
+}
+
 test("reader-facing prose carries no internal process tokens", () => {
   // Two independent editors found the same class on the candidate: a tracker id,
   // a hash algorithm, an editorial status word and a note about how numbers are
@@ -5951,7 +6001,9 @@ test("reader-facing prose carries no internal process tokens", () => {
     [/залоченн/i, "the internal status word instead of «зафиксированное»"],
     [/не набираются руками/i, "a note about how the numbers are produced"],
     [/на делегированных полномочиях/i, "the delegation behind the byline"],
-    [/\bСхема\s*\{?\s*(?:filmPackage\.)?schemaVersion/i, "the package schema serial"],
+    // No \b here: it is ASCII-only and never fires before a Cyrillic letter, which
+    // silently dropped the breadcrumb from the walk.
+    [/Схема\s*\{?\s*(?:filmPackage\.)?schemaVersion/i, "the package schema serial"],
     [/\bMatroska\b|\bDTS-HD\b/i, "container/codec identifiers"],
   ];
   // Prove the literal scanner first. A comment containing quotation marks used to
@@ -5962,6 +6014,16 @@ test("reader-facing prose carries no internal process tokens", () => {
     'const note = "пересчитан по SHA-256 и совпал с реестром издания";',
     '/* another "quoted" comment */ const clean = "обычная читательская фраза без служебных слов";',
   ].join("\n");
+  // JSX text is a reader surface as well; a comment about a banned word is not.
+  const jsxFixture = [
+    '// the crumb once read "залоченное издание" — that wording is banned',
+    '<div className="sectionIndex">Разбор · залоченное издание</div>',
+    '<div className="sectionIndex">Разбор · издание зафиксировано</div>',
+  ].join("\n");
+  const jsxText = withoutComments(jsxFixture);
+  assert.ok(/залоченн/.test(jsxText), "JSX text is visible to the walk");
+  assert.equal((jsxText.match(/залоченн/g) ?? []).length, 1, "the comment about the banned word is not counted");
+
   const scanned = stringLiterals(scannerFixture).filter((text) => text.length >= 25);
   assert.ok(scanned.some((text) => /SHA-256/.test(text)), "the scanner sees a literal after a quoted comment");
   assert.ok(scanned.some((text) => /обычная читательская фраза/.test(text)), "the scanner sees a literal after a block comment");
@@ -5980,9 +6042,93 @@ test("reader-facing prose carries no internal process tokens", () => {
       }
     }
   }
-  // The public crumb is a reader surface too.
-  const filmPage = readFileSync("src/app/films/[slug]/page.tsx", "utf8");
-  if (/Схема\s*\{/.test(filmPage)) offenders.push("src/app/films/[slug]/page.tsx: schema serial in the crumb");
+  // Routes and components are reader surfaces too, and JSX text is not a string
+  // literal: the homepage said "FILM 001 · залоченное издание, черновик" straight
+  // between tags, which a literal-only walk cannot see. Comments are stripped, so
+  // a note explaining a banned word is not itself a defect.
+  const surfacesJsx = [...globSync("src/app/**/*.tsx"), ...globSync("src/components/**/*.tsx")];
+  assert.ok(surfacesJsx.length > 0, "the walk finds routes and components");
+  for (const file of surfacesJsx) {
+    const text = withoutComments(readFileSync(file, "utf8"));
+    for (const [pattern, label] of forbidden) {
+      const hit = pattern.exec(text);
+      if (!hit) continue;
+      const at = hit.index ?? 0;
+      offenders.push(`${file}: ${label} — ${text.slice(Math.max(0, at - 40), at + 50).replace(/\s+/g, " ")}`);
+    }
+  }
+  assert.deepEqual(offenders, []);
+});
+
+test("a claim may not assert what its own cited evidence says it cannot establish", () => {
+  // Film 001's evidence record for the kitchen frame states outright that the
+  // gesture's intent cannot be determined from stills. Two claims citing that very
+  // record asserted it anyway: the moral summary called the tools "a threat", and a
+  // character field said they "betray panic". The corrections table in the article
+  // already ruled the opposite. A summary is an interpretive claim, so its support
+  // has to carry it — this walks the real registry, not the source text.
+  const disclaimed = /нельзя определить намерение|не доказывает намерений|нельзя установить|не устанавливают|не устанавливает|не доказывает отсутствие/i;
+  const asserts = /угроза|угрожает|выдают панику|намеренно|собирается ударить|заносит для удара/i;
+
+  const scan = (
+    evidence: Map<string, string>,
+    claims: Array<{ where: string; text: string; ids: readonly string[] }>,
+  ): string[] => {
+    const found: string[] = [];
+    for (const claim of claims) {
+      const limits = claim.ids.filter((id) => disclaimed.test(evidence.get(id) ?? ""));
+      if (!limits.length || !asserts.test(claim.text)) continue;
+      found.push(`${claim.where} cites ${limits.join(",")}: ${claim.text.slice(0, 80)}…`);
+    }
+    return found;
+  };
+
+  // Self-proof: the detector must catch an overreach and must leave alone both a
+  // claim that stays inside the limit and one whose evidence carries no limit.
+  const fixtureEvidence = new Map([
+    ["limited", "Мэрил держит инструменты перед собой. По отдельным кадрам нельзя определить намерение этого жеста."],
+    ["plain", "На столе лежит упаковка."],
+  ]);
+  assert.equal(
+    scan(fixtureEvidence, [{ where: "overreach", text: "инструменты — тоже угроза", ids: ["limited"] }]).length,
+    1,
+    "an assertion beyond a disclaiming record is caught",
+  );
+  assert.deepEqual(
+    scan(fixtureEvidence, [
+      { where: "inside", text: "намерение жеста по кадрам не установить", ids: ["limited"] },
+      { where: "unlimited", text: "упаковка — угроза", ids: ["plain"] },
+    ]),
+    [],
+    "a claim inside the limit, and one whose evidence sets no limit, are left alone",
+  );
+
+  const offenders: string[] = [];
+  for (const pkg of filmPackages) {
+    const evidence = new Map<string, string>();
+    for (const record of pkg.evidence ?? []) evidence.set(record.id, record.observation ?? "");
+    const claims: Array<{ where: string; text: string; ids: readonly string[] }> = [];
+    for (const filmModule of pkg.modules ?? []) {
+      const record = filmModule as unknown as Record<string, unknown>;
+      if (typeof record.summary === "string") {
+        const support = record.summarySupport as { evidenceIds?: string[] } | undefined;
+        claims.push({ where: `${pkg.film.slug} ${filmModule.kind}.summary`, text: record.summary, ids: support?.evidenceIds ?? [] });
+      }
+      for (const character of (record.characters as Array<Record<string, unknown>> | undefined) ?? []) {
+        const support = (character.interpretiveSupport ?? character.profileSupport) as { evidenceIds?: string[] } | undefined;
+        for (const field of ["selfDeception", "believes", "contradiction", "arcSummary", "wants", "fears"] as const) {
+          const value = character[field];
+          if (typeof value !== "string") continue;
+          claims.push({
+            where: `${pkg.film.slug} ${String(character.id ?? "?")}.${field}`,
+            text: value,
+            ids: support?.evidenceIds ?? [],
+          });
+        }
+      }
+    }
+    offenders.push(...scan(evidence, claims));
+  }
   assert.deepEqual(offenders, []);
 });
 

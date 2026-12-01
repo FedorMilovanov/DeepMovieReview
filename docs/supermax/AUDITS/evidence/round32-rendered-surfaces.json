@@ -1,0 +1,18 @@
+{
+  "homepage": {
+    "internal_status": false,
+    "english_film_id": false,
+    "new_crumb": false
+  },
+  "card_full": {
+    "threat_assertion": false,
+    "panic_assertion": false,
+    "restraint_claim": true,
+    "intent_limit": true,
+    "internal_status": false
+  },
+  "article_full": {
+    "rosenbaum_traceable": true,
+    "hash_in_prose": false
+  }
+}

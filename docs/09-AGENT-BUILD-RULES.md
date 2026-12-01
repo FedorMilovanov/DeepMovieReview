@@ -796,3 +796,39 @@ reported zero hash names in a file that contained three. Green that lies is wors
 literals with a comment-aware pass, and keep a fixture proving a literal after a quoted comment is
 still seen. When a corrected gate raises the defect count, publish the corrected number and say
 which earlier number was wrong.
+
+## 46. A claim may not exceed the evidence it cites
+
+Film 001's record for the kitchen frame says outright that the gesture's intent cannot be
+determined from stills. Two claims citing that very record asserted it anyway: a moral summary
+called the tools "a threat", a character field said they "betray panic". The article's own
+corrections table had already ruled the opposite.
+
+Support is not decoration. When a record states a limit, every claim citing it inherits that
+limit. The remedy is not to soften the moral reading but to ground it in what is on screen: the
+restraint is filmed, the intent is not — so the argument stands on the restraint. This is checked
+against the real registry, not against source text, because support is a graph and only the graph
+knows which claim leans on which record.
+
+## 47. A gate must walk every surface a reader can see
+
+The prose gate walked string literals in data files. JSX text between tags is not a string
+literal, so a homepage caption carrying internal status jargon was invisible to it. Widen the walk
+to routes and components, strip comments so an explanatory note about a banned word is not itself
+a defect, and prove both halves with a fixture.
+
+Two mechanical traps found the same way. `\b` is ASCII-only: it never fires before a Cyrillic
+letter, so a boundary-prefixed Russian pattern silently matches nothing. And a gate that reports
+zero because it looked at the wrong shape of text is indistinguishable from a clean tree — always
+ask what the gate cannot see, not only what it found.
+
+## 48. Distinguish a hedge from a stated limit
+
+"Возможно" and "вероятно" are noise. "По отдельным кадрам намерение не установить" is content: it
+tells the reader what the evidence does not establish. Counting them together produces a
+"hedging density" that punishes exactly the discipline the project exists for.
+
+Measure them separately, publish the marker list with the numbers, and apply one instrument to
+both trees before claiming one is worse. Under a declared instrument MAIN carries two hedges and
+thirty-five stated limits; the candidate carries one and twenty-three. Cutting limits to improve a
+ratio would trade evidence for smoothness.
