@@ -28,9 +28,9 @@
 
 | Job | Итог | Комментарий |
 |---|---|---|
-| Accessibility axe (three engines) | success | три движка, не только Chromium |
+| Accessibility axe (three engines) | success | три движка, не только Chromium; локально подтверждён только Chromium (31 скан / 0) |
 | Actual AT (windows-2022) | success | реальный NVDA |
-| Actual AT (macos-15) | success на `1d69615`, failure на `bf568e5` | флейк: на 8 последних головах 6 success / 2 failure, а упавшая голова отличается от зелёной только `docs/**/*.md` |
+| Actual AT (macos-15) | success (повтор на том же коде) | на `bf568e5` — failure, на `9d27f07` с тем же кодом (разница только `docs/`) — success: флейк раннера, не дефект |
 | Rendered contrast (chromium / firefox) | failure | воспроизведён локально: `0 ranges`, `4 missing owners` × 2 состояния, причина — рил не прокручен (см. §3). В Firefox фикс плашки подтверждён (`7 → 4`) |
 | Rendered contrast (webkit) | без завершения | на момент проверки job ещё выполнялся; локально WebKit нет |
 | app-shell | failure | воспроизведён по шагам: единственный кандидат-зависимый красный — тест 34 |
