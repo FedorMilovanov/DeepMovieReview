@@ -22,7 +22,8 @@
 | Canonical-reader | **pass** | 91/91 путей, 94 с | `34464e8` |
 | axe, Chromium | **pass** | 31 скан / 0 нарушений | `34464e8` |
 | Rendered contrast (Chromium) | **pass** | после переноса R29 (`34464e8`): 23 замера, 5 872 диапазона, **0 ниже порога, 0 missing**, tileLimit false везде, exit 0. До переноса: 2 состояния с 4 `missing owners` при 0 диапазонов ниже нормы | `34464e8` |
-| Rendered contrast (Firefox / WebKit) | **NOT RUN здесь** | движков в песочнице нет; job в CI прогоняет оба, числа из логов недоступны — только конклюжен | — |
+| Rendered contrast (Firefox) | **pass** | CI, голова `c9d651b` (код `34464e8`): success. Локально NOT RUN — движка нет; числа недоступны | `c9d651b` |
+| Rendered contrast (WebKit) | **FAIL, причина не установлена** | CI: failure при успехе chromium и firefox. Локально движка нет, логи из песочницы недоступны (`EOF`), до фикса состояние WebKit на этой ветке тоже неизвестно (job не завершался) | `c9d651b` |
 | `tests/bundle-tools.test.mjs` | **не выполнен в валидной среде** | нужен ffmpeg ≥ 5.1 (`-fps_mode`); в песочнице только 4.0 | — |
 
 ## 2. CI (job-level, голова `34464e8` — до переноса R29 снято на `9d27f07`)
@@ -32,8 +33,9 @@
 | Accessibility axe (three engines) | success | три движка, не только Chromium; локально подтверждён только Chromium (31 скан / 0) |
 | Actual AT (windows-2022) | success | реальный NVDA |
 | Actual AT (macos-15) | success (повтор на том же коде) | на `bf568e5` — failure, на `9d27f07` с тем же кодом (разница только `docs/`) — success: флейк раннера, не дефект |
-| Rendered contrast (chromium / firefox) | failure | воспроизведён локально: `0 ranges`, `4 missing owners` × 2 состояния, причина — рил не прокручен (см. §3). В Firefox фикс плашки подтверждён (`7 → 4`) |
-| Rendered contrast (webkit) | без завершения | на момент проверки job ещё выполнялся; локально WebKit нет |
+| Rendered contrast (chromium) | success | после переноса R29 фикс подтверждён и в CI; локально 23 замера, 5 872 диапазона, 0 ниже порога, 0 missing |
+| Rendered contrast (firefox) | success | тот же фикс; локально Firefox нет, конклюжен без чисел |
+| Rendered contrast (webkit) | **failure** | открыто: chromium и firefox зелёные, WebKit красный; локально движка нет, логи недоступны |
 | app-shell | failure | воспроизведён по шагам: единственный кандидат-зависимый красный — тест 34 |
 | Native iOS Safari, Swift CodeQL | без завершения | висят и на прошлых головах |
 
@@ -102,7 +104,8 @@
 |---|---|---|---|
 | `app-shell` | failure | failure | `main` красный уже сейчас; у кандидата причина — **тест 34** |
 | `Rendered contrast (chromium)` | success | **pass локально после R29** (§3.19); конклюжен на новой голове — сверить | регресс сигнала снят переносом фикса, а не ослаблением порогов |
-| `Rendered contrast (firefox / webkit)` | success | в CI; локально NOT RUN | числа из логов недоступны — только конклюжен, без чисел |
+| `Rendered contrast (firefox)` | success | **pass** после R29 | регресс снят |
+| `Rendered contrast (webkit)` | success | **failure** | **остаётся один новый красный**: причина не установлена, чинится владельцем аудита — у меня нет движка |
 | `Actual AT (macos-15)` | failure | success | кандидат **лучше** `main` |
 | `Native iOS Safari` | failure | в процессе | унаследованный красный, не от кандидата |
 | `Accessibility axe (three engines)` | success | success | без изменений |
