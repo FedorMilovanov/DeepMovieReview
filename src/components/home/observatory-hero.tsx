@@ -73,7 +73,11 @@ export function ObservatoryHero({artwork,films}:{artwork:ObservatoryArtwork;film
       <div className="observatoryEditorial">
         <p className="observatoryKicker" lang="en"><span aria-hidden="true"/> CINEMA · HUMAN NATURE · WORLDVIEW</p>
         {/* РЕД.49: the owner asked for no trailing period on the headline. */}
-        <h1 id="hero-title" lang="en"><span>Look beyond</span><em>the frame</em></h1>
+        {/* РЕД.59 — a real space between the two block lines so the heading's
+            accessible name (and SEO text) reads «Look beyond the frame», not
+            «Look beyondthe frame» (SEXTANT DOM read). The span/em are display:block,
+            so the whitespace collapses visually and the two-line layout is unchanged. */}
+        <h1 id="hero-title" lang="en"><span>Look beyond</span>{" "}<em>the frame</em></h1>
         <p className="observatoryPromise">Здесь кино становится исследованием.</p>
         <p className="observatoryIntro">Мы разбираем, как устроена сцена, почему мы верим герою и какой нравственный вопрос фильм оставляет зрителю.</p>
         <div className="observatoryActions">

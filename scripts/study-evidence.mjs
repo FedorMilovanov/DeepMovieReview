@@ -329,6 +329,9 @@ for (const width of [1440, 390]) {
     record("РЕД.49 headline carries no trailing period",
       /the frame/i.test(comp.headline) && !/frame\./.test(comp.headline),
       `headline="${comp.headline}"`);
+    record("РЕД.59 hero heading accessible name keeps word spacing: «Look beyond the frame»",
+      comp.headline === "Look beyond the frame",
+      `headline="${comp.headline}"`);
     record("РЕД.54 biblical view: position, not excuses — no verse, no defensive caveats",
       comp.monument === 0 && comp.aside && comp.verseElements === 0 &&
       /не скрываем библейскую оценку/i.test(comp.asideWhy) &&
