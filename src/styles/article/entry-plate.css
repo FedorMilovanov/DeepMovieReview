@@ -113,8 +113,13 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* A phone plate is 263px tall at 390px wide while its copy needs 323px, and the
+   frame clips what does not fit: the kicker ("Разбор · 1998 · Питер Уир") was
+   painted above the frame's top edge and never reached the screen. The frame now
+   follows its copy, so the words the plate carries are all on the plate. */
 @media (max-width: 720px) {
-  .filmEntryPlate { aspect-ratio: 4 / 3; min-height: 16rem; }
+  .filmEntryPlate { aspect-ratio: auto; min-height: 16rem; }
+  .filmEntryPlateCopy { position: relative; inset: auto; }
   .filmEntryPlateQuestion { max-width: 24ch; }
 }
 

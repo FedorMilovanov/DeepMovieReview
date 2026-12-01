@@ -109,8 +109,22 @@ const browser = await chromium.launch({
   headless: true,
   args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"],
 });
-const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+// The site honours prefers-reduced-motion: with it, two frames of the same
+// region are byte-identical (checked on the home reel at 390px). Without it the
+// grain and the hero animations move the pixels and the "worst" case measures
+// the animation instead of the background.
+const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: "reduce" });
 await page.goto(`${base}${path}`, { waitUntil: waitFor, timeout: 90000 });
+
+// The measured background must hold still: the cover reel animates its posters,
+// and two frames of the same region then differ on their own. Without this the
+// difference is credited to the text being hidden and the worst case becomes
+// fiction (measured on the reel at 390px: "1.35:1" from a still 17:1 caption).
+await page.addStyleTag({
+  content: `*,*::before,*::after{animation-play-state:paused!important;animation-delay:0s!important;` +
+    `transition:none!important;caret-color:transparent!important}`,
+});
+await page.evaluate(() => document.querySelectorAll("video").forEach((video) => video.pause()));
 await page.addStyleTag({ content: "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}" });
 await page.waitForTimeout(300);
 
@@ -226,7 +240,13 @@ for (const selector of selectors) {
     failures += 1;
     continue;
   }
-  await handle.scrollIntoViewIfNeeded();
+  // A horizontally scrolled strip never yields its far tiles to a plain
+  // scrollIntoViewIfNeeded: the element already intersects the viewport, so the
+  // strip is left where it is and the glyphs are simply absent from the frame.
+  // Centring the element moves the strip too. Measured on the cover reel, 390px:
+  // without this the last card reports "no glyph pixels" at contrast 17:1.
+  await handle.evaluate((node) => node.scrollIntoView({ block: "center", inline: "center" }));
+  await page.waitForTimeout(120);
   const box = await handle.boundingBox();
   const style = await handle.evaluate((node) => {
     const computed = getComputedStyle(node);
@@ -237,7 +257,18 @@ for (const selector of selectors) {
       text: (node.textContent ?? "").trim().slice(0, 40),
     };
   });
-  const visibleShot = readPng(await page.screenshot({ clip: box }));
+  // Control pair: the same region twice with nothing changed. If it already
+  // differs, every later difference is untrustworthy and is not reported as a
+  // contrast figure.
+  const controlA = await page.screenshot({ clip: box });
+  await page.waitForTimeout(120);
+  const controlB = await page.screenshot({ clip: box });
+  if (!controlA.equals(controlB)) {
+    console.log(`${selector}: UNSTABLE FRAME (the region changes on its own; not measured)`);
+    failures += 1;
+    continue;
+  }
+  const visibleShot = readPng(controlA);
   await handle.evaluate((node) => {
     node.dataset.probeColor = node.style.color;
     node.dataset.probeFill = node.style.webkitTextFillColor;
@@ -268,7 +299,10 @@ for (const selector of selectors) {
   const large = style.fontSize >= 24 || (style.fontSize >= 18.66 && Number(style.fontWeight) >= 700);
   const threshold = large ? 3 : 4.5;
   if (samples.length === 0) {
-    console.log(`${selector}: NO GLYPH PIXELS (hidden or not painted)`);
+    console.log(
+      `${selector}: NO GLYPH PIXELS at ${Math.round(box.x)},${Math.round(box.y)} ` +
+        `${Math.round(box.width)}x${Math.round(box.height)} (hidden, not painted, or outside the frame)`,
+    );
     failures += 1;
     continue;
   }
