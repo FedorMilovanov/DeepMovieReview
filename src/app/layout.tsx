@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/oswald";
-import "@fontsource-variable/jetbrains-mono";
+import { fontPreloads } from "@/lib/self-hosted-fonts";
 import { ExperienceDiagnostics } from "@/components/experience/experience-diagnostics";
 import { ExperienceQualityProvider } from "@/components/experience/experience-quality-provider";
 import { MoralLensCursor } from "@/components/moral-lens-cursor";
+import { ReaderInitialAnchor } from "@/components/reader-initial-anchor";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { requireFilmPackageBySlug } from "@/data/film-registry";
@@ -13,6 +12,9 @@ import { resolveSiteOrigin } from "@/lib/site-publication-policy";
 import { siteIndexingEnabled } from "@/lib/site-indexing";
 // This side-effect import executes the fail-closed visual manifest registry assertion.
 import "@/data/visual-assets";
+// Self-hosted faces with stable URLs, so the two subsets a Russian page paints
+// with are preloaded below and the first paint is already the final typography.
+import "../styles/fonts.css";
 import "../styles/platform.css";
 import "../styles/tokens.css";
 import "./globals.css";
@@ -93,6 +95,17 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru">
+      <head>
+        {/* The bundler hashes the npm font URLs, so they cannot be named ahead of
+            time. Preloading the stable copies removes the fallback-metrics first
+            paint: the article title used to collapse 242px -> 145px on swap
+            (CLS 0.0896 at 390). These must be real elements in the served head —
+            react-dom's preload() only reached the flight payload on a prerendered
+            route, where the preload scanner never sees it. */}
+        {fontPreloads.map((href) => (
+          <link key={href} rel="preload" as="font" type="font/woff2" href={href} crossOrigin="anonymous" />
+        ))}
+      </head>
       <body>
         {/* Without scripting the streamed route never swaps its fallback, and
             the entrance choreography never runs — both leave the reader on a
@@ -116,6 +129,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <main id="main" tabIndex={-1}>{children}</main>
             <SiteFooter />
           </div>
+          {/* Every route owes a deep link its target: hold the landing line
+              while fonts and hydration finish moving the page. */}
+          <ReaderInitialAnchor />
           <ExperienceDiagnostics />
           <MoralLensCursor />
         </ExperienceQualityProvider>
