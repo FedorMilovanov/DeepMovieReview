@@ -58,7 +58,7 @@ Production; поведение после мержа на `main`.
 | Критерий | Статус | Доказательство | Где |
 |---|---|---|---|
 | Лок-установка | **pass** | `npm ci`, 0 уязвимостей после патча | `1d69615` |
-| Аудит зависимостей (все / прод) | **pass** | `npm audit --audit-level=info` → 0 | `1d69615` |
+| Аудит зависимостей (все / прод) | **pass** | `npm audit --audit-level=info` → **0**, `--omit=dev` → **0**. С 2026-11 приходил новый высокий `minimatch` (GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75; уязвимы 7.4.0–11.0.7): dev-цепочка eslint → `@eslint/config-array` → minimatch, прод не задет (`--omit=dev` был 0 и до правки). Закрыт существующим в репозитории `overrides`: 11.0.3 → **11.0.10** — без смены eslint/typescript-eslint | `a4a2c63` + фикс |
 | Типы | **pass** | `tsc --noEmit` → 0 | `1d69615` |
 | Линт | **pass** | eslint + oxlint, 0/0 | `1d69615` |
 | Контракт стилей | **pass** | `style-contract` 74 CSS-файла; `--test` **101/101** (R29 +3 поведенческих, R37 +1 контракт переноса) | `c182ef1` |
