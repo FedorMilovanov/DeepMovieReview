@@ -1,0 +1,38 @@
+1440 home                auto     tier=high/webgpu mode=auto red=false words=363 details=1/0 ctrl=17 canvas=0 blur=0/focusable-in-blur=0 running=11 14000ms/Infinity,40000ms/Infinity,5000ms/Infinity,NaNms/1 CLS=0.0001/1 h1=1 ovX=false err=0
+1440 home                lite     tier=lite/webgpu mode=lite red=false words=363 details=1/0 ctrl=17 canvas=0 blur=0/focusable-in-blur=0 running=8 NaNms/1,NaNms/1,NaNms/1,NaNms/1 CLS=0/2 h1=1 ovX=false err=0
+1440 home                reduced  tier=high/webgpu mode=auto red=true words=363 details=1/0 ctrl=17 canvas=0 blur=0/focusable-in-blur=0 running=0  CLS=0/2 h1=1 ovX=false err=0
+1440 film-full           auto     tier=high/webgpu mode=auto red=false words=6378 details=353/11 ctrl=515 canvas=1 732x1444 blur=17/focusable-in-blur=0 running=69 14000ms/Infinity,40000ms/Infinity,5000ms/Infinity,NaNms/1 CLS=0.0302/3 h1=1 ovX=false err=0
+1440 film-full           lite     tier=lite/webgpu mode=lite red=false words=6378 details=353/11 ctrl=515 canvas=0 blur=0/focusable-in-blur=0 running=65 NaNms/1,NaNms/1,NaNms/1,NaNms/1 CLS=0.0145/2 h1=1 ovX=false err=0
+1440 film-full           reduced  tier=high/webgpu mode=auto red=true words=6378 details=353/11 ctrl=515 canvas=1 732x1444 blur=0/focusable-in-blur=0 running=2 12000ms/1,12000ms/1 CLS=0.0302/3 h1=1 ovX=false err=0
+1440 dive-full           auto     tier=high/webgpu mode=auto red=false words=741 details=28/0 ctrl=79 canvas=0 blur=0/focusable-in-blur=0 running=3 14000ms/Infinity,40000ms/Infinity,5000ms/Infinity CLS=0.0018/1 h1=1 ovX=false err=0
+1440 dive-full           lite     tier=lite/webgpu mode=lite red=false words=741 details=28/0 ctrl=79 canvas=0 blur=0/focusable-in-blur=0 running=0  CLS=0.0018/1 h1=1 ovX=false err=0
+1440 dive-full           reduced  tier=high/webgpu mode=auto red=true words=741 details=28/0 ctrl=79 canvas=0 blur=0/focusable-in-blur=0 running=0  CLS=0.0018/1 h1=1 ovX=false err=0
+1440 labs-scene-autopsy  auto     tier=high/webgpu mode=auto red=false words=371 details=1/0 ctrl=15 canvas=0 blur=0/focusable-in-blur=0 running=3 14000ms/Infinity,40000ms/Infinity,5000ms/Infinity CLS=0.0539/1 h1=1 ovX=false err=0
+1440 labs-scene-autopsy  lite     tier=lite/webgpu mode=lite red=false words=371 details=1/0 ctrl=15 canvas=0 blur=0/focusable-in-blur=0 running=0  CLS=0.0539/1 h1=1 ovX=false err=0
+1440 labs-scene-autopsy  reduced  tier=high/webgpu mode=auto red=true words=371 details=1/0 ctrl=15 canvas=0 blur=0/focusable-in-blur=0 running=0  CLS=0.0542/1 h1=1 ovX=false err=0
+1440 labs-six-lenses     auto     tier=high/webgpu mode=auto red=false words=249 details=1/0 ctrl=18 canvas=0 blur=0/focusable-in-blur=0 running=3 14000ms/Infinity,40000ms/Infinity,5000ms/Infinity CLS=0.0041/1 h1=1 ovX=false err=0
+1440 labs-six-lenses     lite     tier=lite/webgpu mode=lite red=false words=249 details=1/0 ctrl=18 canvas=0 blur=0/focusable-in-blur=0 running=0  CLS=0.0041/1 h1=1 ovX=false err=0
+1440 labs-six-lenses     reduced  tier=high/webgpu mode=auto red=true words=249 details=1/0 ctrl=18 canvas=0 blur=0/focusable-in-blur=0 running=0  CLS=0.0042/1 h1=1 ovX=false err=0
+1440 labs-living-frame   auto     tier=high/webgpu mode=auto red=false words=481 details=1/0 ctrl=16 canvas=0 blur=2/focusable-in-blur=0 running=3 14000ms/Infinity,40000ms/Infinity,5000ms/Infinity CLS=0.0025/1 h1=1 ovX=false err=0
+1440 labs-living-frame   lite     tier=lite/webgpu mode=lite red=false words=481 details=1/0 ctrl=16 canvas=0 blur=2/focusable-in-blur=0 running=0  CLS=0.0025/1 h1=1 ovX=false err=0
+1440 labs-living-frame   reduced  tier=high/webgpu mode=auto red=true words=497 details=1/0 ctrl=16 canvas=0 blur=2/focusable-in-blur=0 running=0  CLS=0.0026/1 h1=1 ovX=false err=0
+390 home                auto     tier=medium/webgpu mode=auto red=false words=361 details=1/0 ctrl=16 canvas=0 blur=0/focusable-in-blur=0 running=11 14000ms/Infinity,40000ms/Infinity,5000ms/Infinity,NaNms/1 CLS=0.0001/1 h1=1 ovX=false err=0
+390 home                lite     tier=lite/webgpu mode=lite red=false words=361 details=1/0 ctrl=16 canvas=0 blur=0/focusable-in-blur=0 running=8 NaNms/1,NaNms/1,NaNms/1,NaNms/1 CLS=0.0001/1 h1=1 ovX=false err=0
+390 home                reduced  tier=medium/webgpu mode=auto red=true words=361 details=1/0 ctrl=16 canvas=0 blur=0/focusable-in-blur=0 running=0  CLS=0.0063/1 h1=1 ovX=false err=0
+390 film-full           auto     tier=medium/webgpu mode=auto red=false words=6376 details=353/11 ctrl=514 canvas=1 326x318 blur=17/focusable-in-blur=0 running=69 14000ms/Infinity,40000ms/Infinity,5000ms/Infinity,NaNms/1 CLS=0.0099/2 h1=1 ovX=false err=0
+390 film-full           lite     tier=lite/webgpu mode=lite red=false words=6376 details=353/11 ctrl=514 canvas=0 blur=0/focusable-in-blur=0 running=65 NaNms/1,NaNms/1,NaNms/1,NaNms/1 CLS=0.0099/2 h1=1 ovX=false err=0
+390 film-full           reduced  tier=medium/webgpu mode=auto red=true words=6376 details=353/11 ctrl=514 canvas=1 326x318 blur=0/focusable-in-blur=0 running=2 12000ms/1,12000ms/1 CLS=0.0099/2 h1=1 ovX=false err=0
+390 dive-full           auto     tier=medium/webgpu mode=auto red=false words=739 details=28/0 ctrl=78 canvas=0 blur=0/focusable-in-blur=0 running=3 14000ms/Infinity,40000ms/Infinity,5000ms/Infinity CLS=0.0192/1 h1=1 ovX=false err=0
+390 dive-full           lite     tier=lite/webgpu mode=lite red=false words=739 details=28/0 ctrl=78 canvas=0 blur=0/focusable-in-blur=0 running=0  CLS=0.0192/1 h1=1 ovX=false err=0
+390 dive-full           reduced  tier=medium/webgpu mode=auto red=true words=739 details=28/0 ctrl=78 canvas=0 blur=0/focusable-in-blur=0 running=0  CLS=0.0192/1 h1=1 ovX=false err=0
+390 labs-scene-autopsy  auto     tier=medium/webgpu mode=auto red=false words=369 details=1/0 ctrl=14 canvas=0 blur=0/focusable-in-blur=0 running=3 14000ms/Infinity,40000ms/Infinity,5000ms/Infinity CLS=0.0871/1 h1=1 ovX=false err=0
+390 labs-scene-autopsy  lite     tier=lite/webgpu mode=lite red=false words=369 details=1/0 ctrl=14 canvas=0 blur=0/focusable-in-blur=0 running=0  CLS=0.0871/1 h1=1 ovX=false err=0
+390 labs-scene-autopsy  reduced  tier=medium/webgpu mode=auto red=true words=369 details=1/0 ctrl=14 canvas=0 blur=0/focusable-in-blur=0 running=0  CLS=0.0871/1 h1=1 ovX=false err=0
+390 labs-six-lenses     auto     tier=medium/webgpu mode=auto red=false words=228 details=1/0 ctrl=17 canvas=0 blur=0/focusable-in-blur=0 running=3 14000ms/Infinity,40000ms/Infinity,5000ms/Infinity CLS=0.0022/1 h1=1 ovX=false err=0
+390 labs-six-lenses     lite     tier=lite/webgpu mode=lite red=false words=228 details=1/0 ctrl=17 canvas=0 blur=0/focusable-in-blur=0 running=0  CLS=0.0022/1 h1=1 ovX=false err=0
+390 labs-six-lenses     reduced  tier=medium/webgpu mode=auto red=true words=228 details=1/0 ctrl=17 canvas=0 blur=0/focusable-in-blur=0 running=0  CLS=0/1 h1=1 ovX=false err=0
+390 labs-living-frame   auto     tier=medium/webgpu mode=auto red=false words=479 details=1/0 ctrl=15 canvas=0 blur=2/focusable-in-blur=0 running=3 14000ms/Infinity,40000ms/Infinity,5000ms/Infinity CLS=0.03/1 h1=1 ovX=false err=0
+390 labs-living-frame   lite     tier=lite/webgpu mode=lite red=false words=479 details=1/0 ctrl=15 canvas=0 blur=2/focusable-in-blur=0 running=0  CLS=0.03/1 h1=1 ovX=false err=0
+390 labs-living-frame   reduced  tier=medium/webgpu mode=auto red=true words=495 details=1/0 ctrl=15 canvas=0 blur=2/focusable-in-blur=0 running=0  CLS=0.03/1 h1=1 ovX=false err=0
+written /tmp/acc/dod/dod.json 36 rows
+DOD_EXIT=0

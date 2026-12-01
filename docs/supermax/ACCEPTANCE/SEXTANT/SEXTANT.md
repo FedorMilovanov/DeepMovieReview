@@ -2,7 +2,7 @@
 
 Роль (назначение владельца: [#152, 7295292559](https://github.com/FedorMilovanov/DeepMovieReview/issues/152#issuecomment-7295292559)): пока IRIS интегрирует — готовить десктоп/мобильную матрицу для home, catalog, film, Reader, Study, DIVE, Session на кандидате IRIS: Chromium-проверка, рендерный контраст WCAG AA, axe, клавиатура/фокус, reduced-motion, forced-colors, no-JS, снимки до/после. Непроверенное (Firefox/WebKit/NVDA/VoiceOver/устройства) — явно **NOT RUN**, никогда не PASS. Только документация и харнесс; продуктовый код, тесты, зависимости и чужие ветки не трогаю; своих PR нет.
 
-**Дата-время последней правки:** 2026-12-01T03:54Z. Все замеры — **только Chromium 153.0.8010.0** (Playwright 1.64.1, `@sparticuz/chromium@153.0.0`), локальные production-сборки (`next build`, Turbopack), D = 1440×900, M = 390×844, если не указано иное.
+**Дата-время последней правки:** 2026-12-01T04:08Z. Все замеры — **только Chromium 153.0.8010.0** (Playwright 1.64.1, `@sparticuz/chromium@153.0.0`), локальные production-сборки (`next build`, Turbopack), D = 1440×900, M = 390×844, если не указано иное.
 
 ## Текущие SHA (на дату правки)
 
@@ -28,8 +28,9 @@
 | `harness/patches/iris-r1.2-3dbef7d.sextant-verify.diff` | 4 hunks / 52 строки / 3 файла; `git apply --check` на чистом `3dbef7d` — OK |
 | `baseline/{main,gm02,e81,gm04,gm02-2c39750,gm02-f81f24a}/` | результаты и снимки базовых линий |
 | `harness/accept.mjs` | приёмочный харнесс (режимы screen/reduced/forced/nojs/print, контраст по плиткам, axe, клавиатура, overflow) |
-| `harness/probes/*.mjs` | точечные пробы (все VERIFIED в сессии): backnav, deeplink, outlinenojs, storageroutes, firstframe, reelcard, reeltrio, caustics, headercollide, kicker, wide320b, reflow, h1probe, reel, fcprobe, opticsonly, allanim, hoverleak, plate (пары плашки до/после), badge01 (индекс «01» рила), autopsy-shots / autopsy-contrast (цифры шагов scene-autopsy: снимки и пиксельный контраст) |
+| `harness/probes/*.mjs` | точечные пробы (все VERIFIED в сессии): backnav, deeplink, outlinenojs, storageroutes, firstframe, reelcard, reeltrio, caustics, headercollide, kicker, wide320b, reflow, h1probe, reel, fcprobe, opticsonly, allanim, hoverleak, plate (пары плашки до/после), badge01 (индекс «01» рила), autopsy-shots / autopsy-contrast (цифры шагов scene-autopsy: снимки и пиксельный контраст), outline65 (РЕД.65 fallback-оглавление), dod (DoD опыт-контракта: тиры/Lite/reduced/blur/CLS) |
 | `harness/routes.candidate.json` | 15 маршрутов кандидата (`methodology` добавлен 03:14Z, `labs-scene-autopsy` — 03:26Z) |
+| `candidate/iris-head-aaccf74/DOD-STATUS.md` | **правила OCTANT R17 (опыт-контракт, docs/09 §26–27, DoD) и что они меняют для приёмки**; измеримое подмножество DoD на `aaccf74`: тиры `<html data-*>`, auto/Lite/reduced, focusable-in-blur, load CLS, инвентарь details/контролов; `dod/dod.json` |
 
 Регенерация матрицы — `MATRIX.md`, секция «Как воспроизвести» (9 `--in=`, `--notes=harness/sections/candidate.md`, `--sha=…`).
 
@@ -64,9 +65,13 @@
 
 Уровень спойлеров через URL, «Lite» → `localStorage`, DIVE → `localStorage['dmr:investigation:v1:<slug>']`, Session → `sessionStorage['dmr:session:<id>:<LEVEL>']` — переживают reload / навигацию / Back на кандидате (1440 и 390) и GM-02. Факты маршрута: контрол уровня спрятан в свёрнутом `details#film-evidence-appendix`; `/films/<slug>/article` → 308 на досье (отдельной страницы Reader нет; D7 IRIS); видимой ссылки film@FULL → Reader нет.
 
+## Правила OCTANT R17 (опыт-контракт) — прочитаны 04:00Z, введены в приёмку
+
+OCTANT `3d61c4c0` (ветка `arena/070bf537`, от main `4fc661b`, не смёржено): `AGENTS.md:47` «Experience target», `docs/09` §26–27, `docs/119` §5 «Опыт-контракт — приёмка по DoD контракта» / D11 / V7, новый `docs/supermax/EXPERIENCE-CONTRACT.md` с DoD (10 пунктов). Для SEXTANT: DoD-пункт «приёмка по контракту» — добавляю к критериям владельца **измеримое подмножество** (семантический DOM vs GPU: auto/Lite — слова, canvas, blur; reduced-motion; keyboard; focusable-inside-blur; тиры `<html data-quality-tier>`; CLS/axe на точном SHA; инвентарь details/контролов как факт); дизайн-пункты DoD (расследование vs квиз/простыня, переходы, примитивы) — вердикт OCTANT/владельца, SEXTANT даёт факты. Статус на `aaccf74` и разделение — `candidate/iris-head-aaccf74/DOD-STATUS.md`; ключевые факты: Lite — рабочий тир (canvas оптики 1→0, blur 17→0, слова те же), reduced на film-full/reader-full 2 твинa (находка 4), focusable-inside-blur 0 на 6 поверхностях, load CLS max 0.087 (`scene-autopsy` @390), тир `high`@1440/`medium`@390, backend `webgpu` (программный GL). INP / кадры / touch / устройства — NOT RUN.
+
 ## NOT RUN (сводно — не подменять PASS)
 
-Firefox, WebKit, NVDA, JAWS, VoiceOver, TalkBack, физические устройства, реальная Windows HC (только эмуляция Chromium), zoom 400 % (кроме 320-рефлоу и text-spacing), `/making`, `/labs/*` (кроме `/labs/scene-autopsy` на `aaccf74`), Reader на уровнях MINOR/MAJOR/ENDING (прогонялся film, не reader-URL — он 308), LCP/CLS полевые, PDF-печать глазами, tsc/eslint/tests на кандидатах и scratch (не моя роль), Vercel, Node 24; вариант «откатить только 16/11»; `diveEyebrow` при FULL; лик видео при hover на GPU-пути (в headless не воспроизводится — `VISUAL-SIGN.md`, «Попутно 2»); анимация появления карточек; fallback шрифтов; GM-02 `524cec5` (РЕД.64) и e81 `c72c56db8` — не собирались; `aaccf74` — только home/film/reader/film-full/reader-full/labs-scene-autopsy (остальные 9 маршрутов на этом SHA не прогонялись); `scripts/supermax/contrast-probe.mjs` IRIS — не запускался; патч на поверхностях, кроме home / film-full / reader-full; первый кадр под reduce — измерен (≤150 мс), но «на глаз» не оценивался.
+Firefox, WebKit, NVDA, JAWS, VoiceOver, TalkBack, физические устройства, реальная Windows HC (только эмуляция Chromium), zoom 400 % (кроме 320-рефлоу и text-spacing), `/making`, `/labs/*` (кроме `/labs/scene-autopsy` на `aaccf74`), Reader на уровнях MINOR/MAJOR/ENDING (прогонялся film, не reader-URL — он 308), LCP/CLS полевые, PDF-печать глазами, tsc/eslint/tests на кандидатах и scratch (не моя роль), Vercel, Node 24; вариант «откатить только 16/11»; `diveEyebrow` при FULL; лик видео при hover на GPU-пути (в headless не воспроизводится — `VISUAL-SIGN.md`, «Попутно 2»); анимация появления карточек; fallback шрифтов; GM-02 `524cec5` (РЕД.64) и e81 `c72c56db8` — не собирались; `aaccf74` — только home/film/reader/film-full/reader-full/labs-scene-autopsy (остальные 9 маршрутов на этом SHA не прогонялись); `scripts/supermax/contrast-probe.mjs` IRIS — не запускался; INP, frame intervals, input responsiveness, touch-жесты, тир ULTRA (cores < 8), forced WebGL2 (по docs/09 §13 — устройства и браузеры вне sandbox); `living-frame` canvas после скролла; патч на поверхностях, кроме home / film-full / reader-full; первый кадр под reduce — измерен (≤150 мс), но «на глаз» не оценивался.
 
 ## Публикации в #152 (хронология)
 
