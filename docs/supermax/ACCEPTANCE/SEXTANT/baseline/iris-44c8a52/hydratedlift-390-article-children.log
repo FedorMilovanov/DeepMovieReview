@@ -1,0 +1,48 @@
+== iris-44c8a52 /films/the-truman-show?spoilers=full docH blocked=56828 js=56037
+  B figure.filmEntryPlate                        top=92     h=325     → js: top=92 h=325 Δ=0
+  B header.sectionShell                          top=417    h=838     → js: top=417 h=838 Δ=0
+  B nav.sectionShell                             top=1256   h=791     → js: REMOVED
+  B div.readingOutline                           top=0      h=0       → js: REMOVED
+  B section.sectionShell                         top=2081   h=3375    → js: top=54423 h=812 Δ=52342
+  B section.sectionShell                         top=5456   h=6161    → js: top=54423 h=812 Δ=48967
+  B section.sectionShell                         top=11616  h=4440    → js: top=54423 h=812 Δ=42807
+  B section.sectionShell                         top=16057  h=9204    → js: top=54423 h=812 Δ=38366
+  B section.sectionShell                         top=25261  h=4496    → js: top=54423 h=812 Δ=29162
+  B section.sectionShell                         top=29756  h=2232    → js: top=54423 h=812 Δ=24667
+  B section.sectionShell                         top=31989  h=4614    → js: top=54423 h=812 Δ=22434
+  B section.sectionShell                         top=36603  h=11889   → js: top=54423 h=812 Δ=17820
+  B section.sectionShell                         top=48492  h=3914    → js: top=54423 h=812 Δ=5931
+  B section.sectionShell                         top=52407  h=2808    → js: top=54423 h=812 Δ=2016
+  B section.sectionShell                         top=55214  h=812     → js: top=54423 h=812 Δ=-791
+  B footer.sectionShell                          top=56026  h=236     → js: top=55235 h=236 Δ=-791
+== iris-44c8a52 /films docH blocked=2160 js=2068
+  B div.sectionIndex                             top=148    h=14      → js: top=148 h=14 Δ=0
+  B h1.                                          top=186    h=46      → js: top=186 h=46 Δ=0
+  B p.sectionIntro                               top=249    h=156     → js: top=249 h=156 Δ=0
+  B div.filmFilter                               top=437    h=165     → js: top=437 h=73 Δ=0
+  B p.filmFilterCount                            top=618    h=20      → js: top=526 h=20 Δ=-92
+  B div.filmList                                 top=663    h=960     → js: top=571 h=960 Δ=-92
+== gm02-627f967 /films/the-truman-show?spoilers=full docH blocked=52677 js=52620
+  B figure.filmEntryPlate                        top=92     h=550     → js: top=92 h=550 Δ=0
+  B header.sectionShell                          top=642    h=838     → js: top=642 h=838 Δ=0
+  B section.sectionShell                         top=1514   h=3282    → js: top=51007 h=812 Δ=49493
+  B section.sectionShell                         top=4796   h=5542    → js: top=51007 h=812 Δ=46211
+  B section.sectionShell                         top=10339  h=4292    → js: top=51007 h=812 Δ=40668
+  B section.sectionShell                         top=14631  h=8487    → js: top=51007 h=812 Δ=36376
+  B section.sectionShell                         top=23118  h=4226    → js: top=51007 h=812 Δ=27889
+  B section.sectionShell                         top=27344  h=2208    → js: top=51007 h=812 Δ=23663
+  B section.sectionShell                         top=29552  h=4268    → js: top=51007 h=812 Δ=21455
+  B section.sectionShell                         top=33819  h=10731   → js: top=51007 h=812 Δ=17188
+  B section.sectionShell                         top=44550  h=3742    → js: top=51007 h=812 Δ=6457
+  B section.sectionShell                         top=48292  h=2715    → js: top=51007 h=812 Δ=2715
+  B section.sectionShell                         top=51007  h=812     → js: top=51007 h=812 Δ=0
+  B footer.sectionShell                          top=51819  h=236     → js: top=51819 h=236 Δ=0
+  B details.sectionShell                         top=52021  h=57    open=false  → js: REMOVED
+  B div.readingOutline                           top=0      h=0       → js: REMOVED
+== gm02-627f967 /films docH blocked=2068 js=2068
+  B div.sectionIndex                             top=148    h=14      → js: top=148 h=14 Δ=0
+  B h1.                                          top=186    h=46      → js: top=186 h=46 Δ=0
+  B p.sectionIntro                               top=249    h=156     → js: top=249 h=156 Δ=0
+  B div.filmFilter                               top=437    h=73      → js: top=437 h=73 Δ=0
+  B p.filmFilterCount                            top=526    h=20      → js: top=526 h=20 Δ=0
+  B div.filmList                                 top=571    h=960     → js: top=571 h=960 Δ=0

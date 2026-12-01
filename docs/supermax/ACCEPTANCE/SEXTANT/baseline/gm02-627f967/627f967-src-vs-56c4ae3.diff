@@ -1,0 +1,181 @@
+diff --git a/src/components/film-comparison.tsx b/src/components/film-comparison.tsx
+index c285e5a..6215248 100644
+--- a/src/components/film-comparison.tsx
++++ b/src/components/film-comparison.tsx
+@@ -70,7 +70,7 @@ export function FilmComparisonView({ comparison, evidence: evidenceRecords }: {
+       <h2 id={`${comparison.id}-title`}>{comparison.heading}</h2>
+       <p className="sectionIntro">{comparison.introduction}</p>
+       <p className="comparisonLimitation">{comparison.limitation}</p>
+-      <div className="comparisonControls">
++      <div className="comparisonControls" aria-describedby={!hydrated ? `${comparison.id}-controls-unavailable` : undefined}>
+         <fieldset>
+           <legend>Первая сторона</legend>
+           <div className="comparisonChoices">
+@@ -99,7 +99,16 @@ export function FilmComparisonView({ comparison, evidence: evidenceRecords }: {
+           Поменять местами
+         </button>
+       </div>
+-      {!hydrated ? <p className="comparisonFallback">Выбор сторон доступен после загрузки скриптов; сравнение Трумана и Гавела приведено ниже.</p> : null}
++      {/* РЕД.73 / docs/09 §38: measured on this tree at spoilers=full — the
++          service paragraph owned 71px and hydration deleted it, lifting the
++          comparison section by 84px. Below the fold, so entry CLS never saw it.
++          The disabled controls already show their state; the wording stays
++          served for assistive technology and costs no layout. */}
++      {!hydrated ? (
++        <p id={`${comparison.id}-controls-unavailable`} className="visuallyHidden">
++          Выбор сторон недоступен, пока не загружены скрипты. Сравнение приведено ниже.
++        </p>
++      ) : null}
+       <p className="comparisonStatus" role="status">Сравниваются: {left.name} и {right.name}.</p>
+       <p className="microLabel comparisonScrollHint">Таблицу можно прокрутить по горизонтали.</p>
+       <div className="comparisonViewport" role="region" aria-label="Сравнительная таблица решений" tabIndex={0}>
+diff --git a/src/components/film-index-filter.tsx b/src/components/film-index-filter.tsx
+index 3660cc3..6be4498 100644
+--- a/src/components/film-index-filter.tsx
++++ b/src/components/film-index-filter.tsx
+@@ -34,12 +34,21 @@ export function FilmIndexFilter({ films }: { films: FilmIndexEntry[] }) {
+           aria-describedby={!hydrated ? "film-filter-unavailable" : undefined}
+           value={query}
+           onChange={(event) => setQuery(event.target.value)}
+-          placeholder="Название, год, статус…"
++          placeholder={hydrated ? "Название, год, статус…" : "Поиск пока недоступен"}
+           autoComplete="off"
+         />
+         {query ? <button type="button" className="filmFilterClear" aria-label="Очистить поиск" onClick={()=>{setQuery("");searchRef.current?.focus();}}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button> : null}
+         </div>
+-        {!hydrated ? <p id="film-filter-unavailable">Поиск доступен после загрузки скриптов; полный список ниже.</p> : null}
++        {/* РЕД.73 / docs/09 §38: this notice used to be a paragraph in the flow
++            that hydration deletes, lifting the whole list. The placeholder says
++            it inside the field — visible in every state including scripts off
++            and blocked, and costing no layout — while the longer wording stays
++            served for assistive technology via aria-describedby. */}
++        {!hydrated ? (
++          <p id="film-filter-unavailable" className="visuallyHidden">
++            Поиск недоступен, пока не загружены скрипты. Ниже — полный список фильмов.
++          </p>
++        ) : null}
+       </div>
+       <p className="filmFilterCount" aria-live="polite">
+         Показано {visible.length} из {films.length}
+diff --git a/src/components/film-study/study-reading-fallback.tsx b/src/components/film-study/study-reading-fallback.tsx
+index 4faf382..2ef374f 100644
+--- a/src/components/film-study/study-reading-fallback.tsx
++++ b/src/components/film-study/study-reading-fallback.tsx
+@@ -1,31 +1,33 @@
+-"use client";
+-
+ import Link from "next/link";
+-import { useHydrated } from "@/lib/use-hydrated";
+ import { EPISTEMIC_LABELS, type ProjectedSceneStudy } from "@/lib/scene-study";
+ 
+ /**
+- * РЕД.70 — the reading-mode fallback for the Double Exposure study (Step 1 of
+- * the experience contract). It used to live in <noscript>, which scripts-blocked
+- * browsers ignore: the interactive shutter was inert AND the textual version was
+- * hidden, leaving 356 words instead of 1029 (VERNIER 7301157253, −673 words).
++ * The reading version of the Double Exposure study.
++ *
++ * РЕД.70 introduced this as a hydration-gated block: it replaced a <noscript>
++ * (invisible to scripts-blocked browsers, which lost 673 words) with a closed
++ * native <details> that unmounted once React hydrated. That fixed the content
++ * hole but created the N15 class — measured on this tree, the block owned 153px
++ * and hydration deleted it, lifting everything below.
++ *
++ * РЕД.73 / docs/09 §38: transient state must cost no layout. This is not a
++ * service notice that can be moved out of the flow — it IS the investigation
++ * text. So it stops being transient: the disclosure is served permanently and
++ * never unmounts. A text version alongside an interactive stage is a real
++ * feature (screen readers, print, readers who prefer prose), not a scripts-only
++ * crutch, and it costs no layout because nothing is ever removed.
+  *
+- * Gate on hydration instead of <noscript>: the server, no-JS and scripts-blocked
+- * all render a closed native <details> that opens without any script, so the full
+- * investigation stays reachable in every non-hydrated mode. Once React hydrates
+- * the interactive study takes over and this compact row unmounts. It sits below
+- * the interactive stage and stays closed (a slim summary row), so its removal
+- * cannot move a deep-link landing or the first viewport (РЕД.65 / РЕД.68 pattern).
++ * It stays closed by default and sits below the interactive stage, so it does
++ * not compete with the instrument; the native disclosure opens without any
++ * script, in every mode.
+  */
+ export function StudyReadingFallback({ study, articleHref }: { study: ProjectedSceneStudy; articleHref: string }) {
+-  const hydrated = useHydrated();
+-  if (hydrated) return null;
+   return (
+     <details className="sectionShell studyNoScript">
+       <summary>{study.title} — текстовая версия</summary>
+       <p>
+-        Интерактивная двойная экспозиция требует JavaScript. Откройте раздел, чтобы
+-        прочитать то же содержание в обычном режиме чтения.
++        То же содержание в обычном режиме чтения: все опоры сцены и обе позиции
++        знания, без интерактивного затвора.
+       </p>
+       {study.beats.map((beat) => (
+         <article key={beat.id}>
+diff --git a/src/components/investigation/film-quest-engine.tsx b/src/components/investigation/film-quest-engine.tsx
+index c78ac00..8c4ce4a 100644
+--- a/src/components/investigation/film-quest-engine.tsx
++++ b/src/components/investigation/film-quest-engine.tsx
+@@ -140,7 +140,11 @@ export function FilmQuestEngine({
+     </div>
+   );
+   return (
+-    <article className={styles.engine} aria-labelledby="investigation-title">
++    <article
++      className={styles.engine}
++      aria-labelledby="investigation-title"
++      aria-describedby={!hydrated ? "investigation-scripts-unavailable" : undefined}
++    >
+       <header className={styles.header}>
+         <p className={styles.eyebrow}>
+           DEEP WATERS / ИССЛЕДОВАТЕЛЬСКАЯ ОБСЕРВАТОРИЯ
+@@ -662,17 +666,17 @@ export function FilmQuestEngine({
+         <p>Для выбранного уровня пока нет доступного акта.</p>
+       )}
+       <EvidencePanel card={selected} dialogRef={dialog} returnFocus={trigger} />
+-      {/* РЕД.68 — this hint must survive scripts-blocked, not just no-JS.
+-          <noscript> is ignored when scripting is enabled-but-blocked, leaving
+-          26 disabled controls with no explanation (the РЕД.63 anti-pattern).
+-          Gate on hydration instead: server + blocked + no-JS all render it;
+-          it unmounts only once React actually hydrates. It sits below every
+-          interactive node, so its removal cannot shift a deep-link landing. */}
++      {/* РЕД.68 kept this explanation alive for scripts-blocked readers, but as
++          a paragraph in the flow: measured on this tree, hydration removed it
++          and lifted everything below by 161px. РЕД.73 / docs/09 §38 — the
++          explanation stays served and bound to the region, but costs no layout.
++          The visible service sentence goes (editorial standard): the disabled
++          controls already show their state, and the article link is permanently
++          available in the header above, so no navigation is lost. */}
+       {!hydrated && (
+-        <p className={styles.limit}>
+-          Интерактивные выборы и заметки требуют JavaScript. Все каналы, шесть
+-          линз и возражения выше раскрываются без него.{" "}
+-          <a href={data.contextNavigation.articleHref}>Читать статью</a>.
++        <p id="investigation-scripts-unavailable" className="visuallyHidden">
++          Интерактивные выборы и заметки недоступны, пока не загружены скрипты.
++          Все каналы, шесть линз и возражения выше раскрываются без них.
+         </p>
+       )}
+     </article>
+diff --git a/src/styles/modules/comparison.css b/src/styles/modules/comparison.css
+index a154351..e5a9621 100644
+--- a/src/styles/modules/comparison.css
++++ b/src/styles/modules/comparison.css
+@@ -49,7 +49,7 @@
+   outline-offset: 2px;
+ }
+ .comparisonControls :disabled { cursor: not-allowed; }
+-.comparisonFallback, .comparisonStatus { color: var(--ink-3); font-size: 0.875rem; }
++.comparisonStatus { color: var(--ink-3); font-size: 0.875rem; }
+ .comparisonViewport { max-width: 100%; overflow-x: auto; border: 1px solid var(--stroke-default); }
+ .comparisonViewport table { width: 100%; min-width: 46rem; border-collapse: collapse; table-layout: fixed; }
+ .comparisonViewport th, .comparisonViewport td {
+@@ -91,7 +91,7 @@
+   .comparisonCellName { display: block; margin-bottom: 0.5rem; color: var(--ink-1); }
+ }
+ @media print {
+-  .comparisonControls, .comparisonFallback, .comparisonStatus { display: none; }
++  .comparisonControls, .comparisonStatus { display: none; }
+   .comparisonViewport { overflow: visible; }
+   .comparisonViewport table { min-width: 0; }
+   .comparisonViewport thead th:first-child { width: 18%; }

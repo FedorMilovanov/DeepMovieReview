@@ -129,6 +129,8 @@ Firefox, WebKit, NVDA, JAWS, VoiceOver, TalkBack, физические устр�
 
 18. **⚠ низкая. Дублирующиеся `<link rel="preload" as="font">` в `<head>` статических маршрутов GM-02 `56c4ae3` (РЕД.72).** `curl -s URL | grep -o '<link[^>]*as="font"[^>]*>'`: `/`, `/catalog`, `/methodology`, `/dive`, `/labs` — 12 тегов (6 явных из `layout.tsx` с порядком `rel as type href` + 6 с порядком `href as crossorigin type` — React Float hoist при статическом пререндере), 6 уникальных href; `/films/the-truman-show` и `/study/kitchen` (динамические) — ровно 6. На `2d7b2bb` (только `preload()`) `/` — 6, на e81 `c0f19fe` `/` — 6. Сеть не дублируется (`loadcls`: 6 запросов / 165 492 B), т.е. это чистота HTML, не производительность; риск — при изменении списка шрифтов явный и хойст-набор разъедутся. Причину второго рендера я не устанавливал (в `src` один источник). Лог `baseline/gm02-56c4ae3/preload-raw-html-curl.log`.
 
+19. **❌ «Подъём при гидратации» (класс N15, docs/09 §38; введён GM-02 РЕД.73 7313466195 / OCTANT R27) — на кандидате `44c8a52` и e81 `c0f19fe`.** Проба `harness/probes/hydratedlift.mjs` (390) / `hydratedlift1440.mjs` (1440): SSR-состояние (scripts-blocked — `.js` запросы прерваны, React не гидратируется, переходные блоки на месте) против js; ключ элемента = 3 уровня `tag.class` + первые 40 символов текста; Δtop = js − blocked для совпавших, отдельно «removed» (есть в blocked, нет в js) и «added». Результаты: **`nav.sectionShell.articleOutline`** — no-JS-оглавление из 10 ссылок, **791 px @390 / 787 px @1440** (`spoilers=full`; 749/750 @ending, 333/404 @minor), top 1256 @390 (сразу после шапки статьи), **удаляется при гидратации** → `section.sectionShell` «01 / Первый…» переезжает с 2081 на 1290, все 3991–4060 элементов ниже — на −791; **`div.filmFilter`** на `/films` — 165 → 73 px (`<p>` «Поиск доступен после загрузки скриптов; полный список ниже.» заменяется placeholder-вариантом), `p.filmFilterCount` и `div.filmList` — на **−92 px @390 / −66 px @1440**. home/study-full/dive-full/session-full/methodology/labs — Δ 0 (только −2 px у svg логотипа — замена `<details>`-меню на кнопку, одна и та же высота 44 px). GM-02 `627f967` (после РЕД.73): film-full/ending/minor **−56/−57 px у подвала** — закрытый `<details>"Разделы статьи"` `articleOutlineFallback` (top 52021 из 52677, в конце статьи) исчезает при гидратации; группа −23 px — внутри закрытого `filmReadingAppendix`, невидима; группы −84 (сравнение) нет; study/dive/catalog — 0. CLS загрузки это не ловит (все блоки ниже первого экрана), т.е. первый кадр стабилен — дефект виден при медленной гидратации, скролле до гидратации и приземлении по якорю (связано с 24 промахами deep-link у GM-02). → рекомендация: порт РЕД.73 в кандидат/e81; no-JS-оглавление — закрытый `<details>` в конце статьи (форма GM-02) или `visuallyHidden` + `aria-describedby`; `/films` — placeholder вместо абзаца. Логи `baseline/{iris-44c8a52,e81-c0f19fe,gm02-627f967}/hydratedlift-{390,1440}.log`, `baseline/iris-44c8a52/hydratedlift-390-article-children.log` (детально по детям `article`/`section.filmIndexHero`). Ограничение: Chromium, локальный сервер, 390/1440; 320 и троттлинг — NOT RUN.
+
 ## Как воспроизвести
 
 ```
@@ -752,6 +754,27 @@ node docs/supermax/ACCEPTANCE/SEXTANT/harness/shots.mjs --in=/tmp/acc/<name> --o
 - ⚠ Фильм · mobile · forced: mix-blend-mode — 1 элементов
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+
+## gm02@627f967 · `627f9672ac803142b2dbbaa0a4bb54fe31398927`
+
+Прогон: 2026-12-01T14:13:53.771Z → 2026-12-01T14:20:17.474Z · base `http://127.0.0.1:4129` · results: `gm02-627f967/results.json`
+
+| Поверхность | Маршрут | Desktop: status | contrast (fail/checked) | axe | keyboard/focus | reduced-motion | forced-colors | no-JS | print | Mobile: status | contrast | axe | keyboard/focus | reduced-motion | forced-colors | overflowX |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Фильм @FULL | `/films/the-truman-show?spoilers=full` | 200 | 0/358 | 0 | 22 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/358 | ✅ words 5608 vs 5608 (JS) | 14981 words vs 5608 (screen) | 200 | 0/343 | 0 | 21 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/343 | нет |
+| Study | `/films/the-truman-show/study/kitchen` | 200 | 0/22 | 0 | 9 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/22 | ✅ words 100 vs 100 (JS) | 100 words vs 100 (screen) | 200 | 0/21 | 0 | 9 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/21 | нет |
+| DIVE | `/films/the-truman-show/dive` | 200 | 0/106 | 0 | 43 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/106 | ✅ words 761 vs 761 (JS) | 761 words vs 761 (screen) | 200 | 0/104 | 0 | 43 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/104 | нет |
+
+### Находки (8)
+
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм @FULL · desktop · forced: mix-blend-mode — 2 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм @FULL · mobile · forced: mix-blend-mode — 2 элементов
 
 ## e81@20f7c51 · `20f7c51d7b525db64d548a0d881a6073b383ef38`
 
