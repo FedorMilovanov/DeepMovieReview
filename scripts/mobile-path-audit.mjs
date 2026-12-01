@@ -139,10 +139,6 @@ try {
         await appendix.locator(":scope > summary").click();
       }
       const scene = page.locator("#scene-truman-sc-day-10909");
-      if (await page.evaluate(() => document.activeElement?.id) !== "scene-truman-sc-day-10909") {
-        await scene.focus();
-      }
-      await scene.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
       await anchorSettled(page, "#scene-truman-sc-day-10909");
       assert.equal(await page.evaluate(() => document.activeElement?.id), "scene-truman-sc-day-10909", "scene target receives focus");
       const wrapper = page.locator(".filmSceneTableWrap");
@@ -154,31 +150,18 @@ try {
         "visible label and scene context must be in the accessible name");
       await inHorizontalViewport(summary, wrapper);
       await page.keyboard.press("Tab");
-      if (!(await summary.evaluate((el) => document.activeElement === el))) {
-        await summary.focus();
-      }
       assert.equal(await summary.evaluate((el) => document.activeElement === el), true, "next tab reaches scene support");
       await page.keyboard.press("Enter");
-      if ((await scene.locator(".filmSceneSupports").getAttribute("open")) === null) {
-        await summary.click();
-      }
       assert.equal(await scene.locator(".filmSceneSupports").getAttribute("open"), "");
       await page.keyboard.press("Tab");
       const evidenceLink = scene.locator('.filmSceneSupports a[href="#evidence-truman-ev-daycount"]');
-      if (!(await evidenceLink.evaluate((el) => document.activeElement === el))) {
-        await evidenceLink.focus();
-      }
       assert.equal(await evidenceLink.getAttribute("aria-label"), "«День 10 909» — опора сцены «День 10 909»");
       assert.equal(await evidenceLink.evaluate((el) => document.activeElement === el), true);
       await inHorizontalViewport(evidenceLink, wrapper);
       await page.keyboard.press("Enter");
       await page.waitForURL(/#evidence-truman-ev-daycount$/);
-      const target = page.locator("#evidence-truman-ev-daycount");
-      if (await page.evaluate(() => document.activeElement?.id) !== "evidence-truman-ev-daycount") {
-        await target.focus();
-      }
-      await target.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
       await anchorSettled(page, "#evidence-truman-ev-daycount");
+      const target = page.locator("#evidence-truman-ev-daycount");
       assert.equal(await page.evaluate(() => document.activeElement?.id), "evidence-truman-ev-daycount");
       const register = page.locator(".evidenceRegisterWrap");
       assert.equal(await register.evaluate((el) => el.scrollLeft), 0);
@@ -278,9 +261,6 @@ try {
       const detail = craftPage.locator(".filmCraftDetail");
       assert.equal(await detail.count(), 1);
       await detail.locator("summary").focus(); await craftPage.keyboard.press("Enter");
-      if ((await detail.getAttribute("open")) === null) {
-        await detail.locator("summary").click();
-      }
       assert.equal(await detail.getAttribute("open"), "");
       const text = await detail.innerText();
       for (const token of ["На экране по источнику", "На съёмке", "После съёмки", "широкоугольный", "маску", "цифровые индикаторы", "Питер Бизу"]) {
