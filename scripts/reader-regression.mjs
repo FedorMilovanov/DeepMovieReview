@@ -52,21 +52,17 @@ async function verifyArticleReturnNavigation(page) {
   const slug = "/films/the-truman-show";
   for (const level of ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"]) {
     const target = `${slug}${level === "NONE" ? "" : `?spoilers=${level.toLowerCase()}`}`;
-    for (const selector of [".articleHeader .breadcrumbs a", ".articleHeaderLinks a"]) {
-      await page.goto(`${base}${slug}/article?spoilers=${level}`, { waitUntil: "load" });
-      const link = selector.includes("breadcrumbs") ? page.locator(selector).nth(1) : page.locator(selector).first();
-      assert.equal(await link.getAttribute("href"), target, `${level}: ${selector} loses the reader's choice`);
-      await link.click();
-      await page.waitForURL(`${base}${target}`);
-      await page.locator(`.spoilerOptionActive[href="${target}"]`).waitFor({ state: "visible" });
-      assert.equal(await page.locator('.spoilerOptionActive').getAttribute('aria-current'), 'true');
-    }
+    await page.goto(`${base}${slug}/article?spoilers=${level}`, { waitUntil: "load" });
+    await page.waitForURL(`${base}${target}`);
+    await page.locator(`.spoilerOptionActive[href="${target}"]`).waitFor({ state: "visible" });
+    assert.equal(await page.locator('.spoilerOptionActive').getAttribute('aria-current'), 'true');
   }
 }
 
 async function verifyCorrectedEvidenceNavigation(page) {
   const film = `${base}/films/the-truman-show`;
-  await page.goto(`${film}/article?spoilers=MAJOR`, { waitUntil: "load" });
+  await page.goto(`${film}?spoilers=MAJOR`, { waitUntil: "load" });
+  await openReaderAppendix(page);
   const call = page.locator('.articleTimelineBasis a[href*="#evidence-truman-ev-knife-call"]').first();
   const callHref = await call.getAttribute("href");
   assert.match(callHref ?? "", /spoilers=major#evidence-truman-ev-knife-call/);
@@ -82,7 +78,8 @@ async function verifyCorrectedEvidenceNavigation(page) {
   await amnesia.locator(".evidenceRegisterBasis:visible > summary").click();
   assert.match(await amnesia.locator(".evidenceBasis:visible").innerText(), /встроенные субтитры.*4 наблюдения.*блоки 487–490/i);
 
-  await page.goto(`${film}/article?spoilers=FULL`, { waitUntil: "load" });
+  await page.goto(`${film}?spoilers=FULL`, { waitUntil: "load" });
+  await openReaderAppendix(page);
   const correction = page.locator(".articleCorrections tr").filter({ hasText: "FilmPlotHub" });
   assert.match(await correction.innerText(), /не подтверждают.*не доказывают отсутствия/i);
   const link = correction.locator('a[href*="#evidence-truman-ev-escape"]');
@@ -170,9 +167,6 @@ for (const engine of requested) {
                   return Boolean(controls && intro && (controls.compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING));
                 });
                 assert.ok(earlyControls, "spoiler controls must precede the article introduction");
-                const filmHref = `/films/the-truman-show${level === "NONE" ? "" : `?spoilers=${level.toLowerCase()}`}`;
-                assert.equal(await page.locator('.articleHeader .breadcrumbs a').nth(1).getAttribute('href'), filmHref);
-                assert.equal(await page.locator('.articleHeaderLinks a').first().getAttribute('href'), filmHref);
                 assert.ok(await page.locator(".articleSection:visible").count() > 0, "article sections must render without scripts");
                 assert.equal(await page.locator(".articleSceneStill img").count(), stillsAtLevel[level].length);
                 const raw = await response.text();
@@ -340,7 +334,8 @@ for (const engine of requested) {
             assert.match(await row.locator(".evidenceBasis:visible").innerText(), /субтитр.*эта основа не проверяет звук и интонацию/i);
           });
           await check(`${engine} no-js article evidence link and detailed basis`, page, async () => {
-            await page.goto(`${base}/films/the-truman-show/article?spoilers=FULL`, { waitUntil: "load" });
+            await page.goto(`${base}/films/the-truman-show?spoilers=FULL`, { waitUntil: "load" });
+            await openReaderAppendix(page);
             const link = page.locator('.articleTimelineBasis a[href*="#evidence-truman-ev-knife-tools"]').first();
             assert.ok(await link.count());
             assert.match(await link.getAttribute("href") ?? "", /spoilers=full#evidence-truman-ev-knife-tools/);
@@ -356,12 +351,14 @@ for (const engine of requested) {
           });
           await check(`${engine} no-js methodology states publication and review limits`, page, async () => {
             await page.goto(`${base}/films/the-truman-show?spoilers=NONE`, { waitUntil: "domcontentloaded" });
+            await openReaderAppendix(page);
             const method = await page.locator(".filmMethodMeta").innerText();
             assert.match(method, /фильм опубликован/i);
             assert.match(method, /SHA-256 всего MKV и размер повторно измерены и совпали с реестром/i);
             assert.match(method, /не непрерывное прослушивание фильма и не удостоверение голоса каждого говорящего/i);
             assert.doesNotMatch(method, /хеш повторно не пересчитан|не означает, что её прослушали|remains draft|scene-by-scene|Dialogue basis/i);
-            await page.goto(`${base}/films/the-truman-show/article?spoilers=FULL`, { waitUntil: "domcontentloaded" });
+            await page.goto(`${base}/films/the-truman-show?spoilers=FULL`, { waitUntil: "domcontentloaded" });
+            await openReaderAppendix(page);
             const closing = await page.locator(".articleClosing").innerText();
             assert.match(closing, /4 ноября 2026 года исходный MKV независимо пересчитан по SHA-256 и размеру/i);
             assert.match(closing, /полного непрерывного просмотра со звуком это не заменяет/i);
@@ -369,7 +366,7 @@ for (const engine of requested) {
         }
         if (width === 390) {
           await check(`${engine} ${mode} spoiler control loads projected article`, page, async () => {
-            const article = `${base}/films/the-truman-show/article`;
+            const article = `${base}/films/the-truman-show`;
             const baseline = await page.request.get(article);
             assert.equal(baseline.status(), 200);
             const expectedIds = parseArticleSectionIds(await baseline.text());
@@ -412,7 +409,7 @@ for (const engine of requested) {
       assert.equal(await page.locator(".articleShell").count(), 0, "Back must not leave a film under the home URL");
     });
     await check(`${engine} spoiler change loads the exact projected document`, page, async () => {
-      const article = `${base}/films/the-truman-show/article`;
+      const article = `${base}/films/the-truman-show`;
       const baseline = await page.request.get(article);
       assert.equal(baseline.status(), 200);
       const expectedIds = parseArticleSectionIds(await baseline.text());

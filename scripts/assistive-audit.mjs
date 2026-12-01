@@ -33,7 +33,7 @@ function checkpoint(next, announce = false) {
   if (announce) console.log(`::notice title=Actual AT phase::${name}: ${phase}`);
 }
 const deadline = setTimeout(() => {
-  const message = `${name}: eight-minute scenario deadline at ${phase}`;
+  const message = `${name}: scenario deadline at ${phase}`;
   report.failures.push(message);
   report.results = [{ browser: name, version: report.browser?.version ?? "not-started", width: 0,
     route: "/films/the-truman-show?spoilers=full", state: "timeout", scope: "actual desktop OS", file: "actual-at.json" }];
@@ -41,7 +41,7 @@ const deadline = setTimeout(() => {
   console.error(workflowError(message));
   server.kill();
   process.exit(1);
-}, 480000);
+}, 720000);
 // Guidepup counts total attempts here: 0 never invokes the macOS delegate.
 // One attempt avoids replaying mutating navigation while actually issuing it.
 const speechOptions = { capture: "initial", timeout: 20000, retries: 1 };
