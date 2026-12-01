@@ -1,0 +1,44 @@
+{
+ "screen": {
+  "leaf": 5065,
+  "visible": 4762,
+  "hidden": [
+   "SCRIPT:(function(){\n            function reveal",
+   "SCRIPT:(() => {\n  const hash = location.hash;\n ",
+   "SCRIPT:{\"@context\":\"https://schema.org\",\"@type\"",
+   "[object SVGAnimatedString]:Предмет и объяснение",
+   "[object SVGAnimatedString]:На осветительном приборе видна надпись S",
+   "SPAN:/",
+   "SPAN:×",
+   "comparisonCellName:Труман Бёрбанк",
+   "comparisonCellName:Вацлав Гавел",
+   "comparisonCellName:Труман Бёрбанк",
+   "comparisonCellName:Вацлав Гавел",
+   "comparisonCellName:Труман Бёрбанк"
+  ],
+  "details": 306,
+  "open": 11,
+  "words": 5348
+ },
+ "reduced": {
+  "leaf": 5065,
+  "visible": 4762,
+  "hidden": [
+   "SCRIPT:(function(){\n            function reveal",
+   "SCRIPT:(() => {\n  const hash = location.hash;\n ",
+   "SCRIPT:{\"@context\":\"https://schema.org\",\"@type\"",
+   "[object SVGAnimatedString]:Предмет и объяснение",
+   "[object SVGAnimatedString]:На осветительном приборе видна надпись S",
+   "SPAN:/",
+   "SPAN:×",
+   "comparisonCellName:Труман Бёрбанк",
+   "comparisonCellName:Вацлав Гавел",
+   "comparisonCellName:Труман Бёрбанк",
+   "comparisonCellName:Вацлав Гавел",
+   "comparisonCellName:Труман Бёрбанк"
+  ],
+  "details": 306,
+  "open": 11,
+  "words": 5348
+ }
+}

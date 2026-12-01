@@ -1,0 +1,1620 @@
+{
+ "label": "iris@3d51ada",
+ "base": "http://127.0.0.1:4128",
+ "startedAt": "2026-12-01T13:34:28.062Z",
+ "browser": "153.0.8010.0",
+ "modes": [
+  "screen",
+  "reduced",
+  "forced",
+  "nojs",
+  "print"
+ ],
+ "viewports": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "mobile": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "routes": [
+  {
+   "surface": "home",
+   "path": "/",
+   "resolve": "/→200",
+   "runs": [
+    {
+     "mode": "screen",
+     "viewport": "desktop",
+     "loadMs": 327,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4128/",
+      "htmlBytes": 39843,
+      "title": "CAUSTICS — За гранью увиденного — Анализ кино",
+      "lang": "ru",
+      "description": "CAUSTICS: За гранью увиденного. История, люди, отношения, форма, моральная структура и библейский синтез. Сначала фильм. Доказательства — потом вердикт.",
+      "canonical": "https://deepwaters.example.test/",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "Look beyond\nthe frame"
+      ],
+      "h2": 2,
+      "h3": 7,
+      "text": 2488,
+      "words": 363,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 3,
+      "imgNoAlt": 0,
+      "links": 15,
+      "buttons": 2,
+      "height": 2525,
+      "resources": 22,
+      "resourceKB": 641
+     },
+     "runningAfterSettle": 11,
+     "scroll": {
+      "height": 2525,
+      "maxRunning": 13,
+      "scrollY": 0
+     },
+     "contrast": {
+      "method": "tiles",
+      "tiles": 4,
+      "width": 1440,
+      "height": 2525,
+      "checked": 82,
+      "failed": 0,
+      "partial": 0,
+      "distinctFailures": 0,
+      "largeTextFailures": 0,
+      "worst": null,
+      "lowest": [
+       {
+        "text": "Журнал / Позиция",
+        "tag": "div",
+        "fs": 10.9,
+        "ratio": 6.62,
+        "required": 4.5,
+        "color": "#8f969e",
+        "bg": "#0a0a0a",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Как строится суждение",
+        "tag": "p",
+        "fs": 9.9,
+        "ratio": 6.62,
+        "required": 4.5,
+        "color": "#8f969e",
+        "bg": "#0a0a0a",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "02",
+        "tag": "span",
+        "fs": 9.9,
+        "ratio": 6.89,
+        "required": 4.5,
+        "color": "#8f969e",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "01",
+        "tag": "span",
+        "fs": 9.9,
+        "ratio": 6.9,
+        "required": 4.5,
+        "color": "#8f969e",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "STORY",
+        "tag": "span",
+        "fs": 9,
+        "ratio": 6.9,
+        "required": 4.5,
+        "color": "#8f969e",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "PEOPLE",
+        "tag": "span",
+        "fs": 9,
+        "ratio": 6.9,
+        "required": 4.5,
+        "color": "#8f969e",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       }
+      ],
+      "bgVariesCount": 0,
+      "pixelSourceCount": 0,
+      "failures": [],
+      "partialSamples": [],
+      "crops": 0,
+      "skipped": {
+       "parse": 0,
+       "offpage": 0,
+       "clipped": 0,
+       "hidden": 52
+      }
+     },
+     "axe": [],
+     "keyboard": {
+      "tabbable": 16,
+      "positiveTabindex": 0,
+      "steps": 60,
+      "distinct": 11,
+      "lostFocus": 4,
+      "invisibleFocus": [],
+      "offscreenFocus": 26,
+      "skipLinkFirst": true,
+      "firstFocus": {
+       "tag": "a",
+       "text": "Перейти к содержимому",
+       "color": "rgb(9, 9, 9)",
+       "bg": "rgb(242, 238, 230)",
+       "rect": [
+        16,
+        16,
+        225,
+        41
+       ],
+       "visibleFocus": true
+      },
+      "first12": [
+       "a \"Перейти к содержимому\"",
+       "a \"CAUSTICS\nBEYOND THE FRAME\"",
+       "a \"ФИЛЬМЫ\"",
+       "a \"О ЖУРНАЛЕ\"",
+       "a \"Выбрать фильм\nEXPLORE THE JOURNA\"",
+       "a \"О журнале\"",
+       "a \"01\nШОУ ТРУМАНА\n1998\nОПУБЛИКОВАНО\"",
+       "a \"«ШОУ ТРУМАНА»\"",
+       "a \"ВСЯ МЕТОДОЛОГИЯ\"",
+       "a \"ФИЛЬМЫ\"",
+       "a \"О ЖУРНАЛЕ\"",
+       "summary \"Качество\nАвто\""
+      ]
+     },
+     "consoleErrors": [],
+     "httpErrors": []
+    },
+    {
+     "mode": "reduced",
+     "viewport": "desktop",
+     "loadMs": 420,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4128/",
+      "htmlBytes": 39843,
+      "title": "CAUSTICS — За гранью увиденного — Анализ кино",
+      "lang": "ru",
+      "description": "CAUSTICS: За гранью увиденного. История, люди, отношения, форма, моральная структура и библейский синтез. Сначала фильм. Доказательства — потом вердикт.",
+      "canonical": "https://deepwaters.example.test/",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "Look beyond\nthe frame"
+      ],
+      "h2": 2,
+      "h3": 7,
+      "text": 2488,
+      "words": 363,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 3,
+      "imgNoAlt": 0,
+      "links": 15,
+      "buttons": 2,
+      "height": 2525,
+      "resources": 22,
+      "resourceKB": 641
+     },
+     "runningAtLoad": 0,
+     "scrollBehavior": "auto",
+     "scroll": {
+      "height": 2525,
+      "maxRunning": 0,
+      "scrollY": 0
+     },
+     "runningAfterScroll": 0,
+     "stuckInvisible": [],
+     "consoleErrors": [],
+     "httpErrors": []
+    },
+    {
+     "mode": "forced",
+     "viewport": "desktop",
+     "loadMs": 211,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4128/",
+      "htmlBytes": 39843,
+      "title": "CAUSTICS — За гранью увиденного — Анализ кино",
+      "lang": "ru",
+      "description": "CAUSTICS: За гранью увиденного. История, люди, отношения, форма, моральная структура и библейский синтез. Сначала фильм. Доказательства — потом вердикт.",
+      "canonical": "https://deepwaters.example.test/",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "Look beyond\nthe frame"
+      ],
+      "h2": 2,
+      "h3": 7,
+      "text": 2488,
+      "words": 363,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 3,
+      "imgNoAlt": 0,
+      "links": 13,
+      "buttons": 3,
+      "height": 2525,
+      "resources": 22,
+      "resourceKB": 641
+     },
+     "flags": {
+      "backgroundClipText": 0,
+      "backgroundClipTextSamples": [],
+      "textFillTransparent": 0,
+      "mixBlendMode": 1,
+      "decorativeBgImages": 0
+     },
+     "contrast": {
+      "method": "tiles",
+      "tiles": 4,
+      "width": 1440,
+      "height": 2525,
+      "checked": 82,
+      "failed": 0,
+      "partial": 0,
+      "distinctFailures": 0,
+      "largeTextFailures": 0,
+      "worst": null,
+      "lowest": [
+       {
+        "text": "Опубликовано",
+        "tag": "small",
+        "fs": 9.9,
+        "ratio": 13.97,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Beyond the frame",
+        "tag": "small",
+        "fs": 8.3,
+        "ratio": 13.98,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Фильмы",
+        "tag": "a",
+        "fs": 11.2,
+        "ratio": 13.98,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Шоу Трумана",
+        "tag": "strong",
+        "fs": 19.2,
+        "ratio": 13.98,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "1998",
+        "tag": "small",
+        "fs": 9.9,
+        "ratio": 13.98,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "CAUSTICS",
+        "tag": "strong",
+        "fs": 17.9,
+        "ratio": 13.99,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       }
+      ],
+      "bgVariesCount": 0,
+      "pixelSourceCount": 0,
+      "failures": [],
+      "partialSamples": [],
+      "crops": 0,
+      "skipped": {
+       "parse": 0,
+       "offpage": 0,
+       "clipped": 0,
+       "hidden": 52
+      }
+     },
+     "consoleErrors": [],
+     "httpErrors": []
+    },
+    {
+     "mode": "nojs",
+     "viewport": "desktop",
+     "loadMs": 169,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4128/",
+      "htmlBytes": 39843,
+      "title": "CAUSTICS — За гранью увиденного — Анализ кино",
+      "lang": "ru",
+      "description": "CAUSTICS: За гранью увиденного. История, люди, отношения, форма, моральная структура и библейский синтез. Сначала фильм. Доказательства — потом вердикт.",
+      "canonical": "https://deepwaters.example.test/",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "Look beyond\nthe frame"
+      ],
+      "h2": 2,
+      "h3": 7,
+      "text": 2488,
+      "words": 363,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 3,
+      "imgNoAlt": 0,
+      "links": 15,
+      "buttons": 2,
+      "height": 2525,
+      "resources": 24,
+      "resourceKB": 494
+     },
+     "consoleErrors": [],
+     "httpErrors": []
+    },
+    {
+     "mode": "print",
+     "viewport": "desktop",
+     "loadMs": 209,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4128/",
+      "htmlBytes": 39843,
+      "title": "CAUSTICS — За гранью увиденного — Анализ кино",
+      "lang": "ru",
+      "description": "CAUSTICS: За гранью увиденного. История, люди, отношения, форма, моральная структура и библейский синтез. Сначала фильм. Доказательства — потом вердикт.",
+      "canonical": "https://deepwaters.example.test/",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "Look beyond\nthe frame"
+      ],
+      "h2": 2,
+      "h3": 7,
+      "text": 2488,
+      "words": 363,
+      "overflowX": false,
+      "scrollWidth": 794,
+      "imgs": 3,
+      "imgNoAlt": 0,
+      "links": 15,
+      "buttons": 2,
+      "height": 3288,
+      "resources": 22,
+      "resourceKB": 641
+     },
+     "consoleErrors": [],
+     "httpErrors": []
+    },
+    {
+     "mode": "screen",
+     "viewport": "mobile",
+     "loadMs": 230,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4128/",
+      "htmlBytes": 39843,
+      "title": "CAUSTICS — За гранью увиденного — Анализ кино",
+      "lang": "ru",
+      "description": "CAUSTICS: За гранью увиденного. История, люди, отношения, форма, моральная структура и библейский синтез. Сначала фильм. Доказательства — потом вердикт.",
+      "canonical": "https://deepwaters.example.test/",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "Look beyond\nthe frame"
+      ],
+      "h2": 2,
+      "h3": 7,
+      "text": 2476,
+      "words": 361,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 3,
+      "imgNoAlt": 0,
+      "links": 15,
+      "buttons": 2,
+      "height": 3977,
+      "resources": 23,
+      "resourceKB": 690
+     },
+     "runningAfterSettle": 11,
+     "scroll": {
+      "height": 3977,
+      "maxRunning": 12,
+      "scrollY": 0
+     },
+     "contrast": {
+      "method": "tiles",
+      "tiles": 6,
+      "width": 390,
+      "height": 3977,
+      "checked": 77,
+      "failed": 0,
+      "partial": 0,
+      "distinctFailures": 0,
+      "largeTextFailures": 0,
+      "worst": null,
+      "lowest": [
+       {
+        "text": "Журнал / Позиция",
+        "tag": "div",
+        "fs": 10.9,
+        "ratio": 6.62,
+        "required": 4.5,
+        "color": "#8f969e",
+        "bg": "#0a0a0a",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Как строится суждение",
+        "tag": "p",
+        "fs": 9.9,
+        "ratio": 6.62,
+        "required": 4.5,
+        "color": "#8f969e",
+        "bg": "#0a0a0a",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "02",
+        "tag": "span",
+        "fs": 9.9,
+        "ratio": 6.89,
+        "required": 4.5,
+        "color": "#8f969e",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "01",
+        "tag": "span",
+        "fs": 9.9,
+        "ratio": 6.9,
+        "required": 4.5,
+        "color": "#8f969e",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "STORY",
+        "tag": "span",
+        "fs": 9,
+        "ratio": 6.9,
+        "required": 4.5,
+        "color": "#8f969e",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "PEOPLE",
+        "tag": "span",
+        "fs": 9,
+        "ratio": 6.9,
+        "required": 4.5,
+        "color": "#8f969e",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       }
+      ],
+      "bgVariesCount": 0,
+      "pixelSourceCount": 0,
+      "failures": [],
+      "partialSamples": [],
+      "crops": 0,
+      "skipped": {
+       "parse": 0,
+       "offpage": 0,
+       "clipped": 24,
+       "hidden": 84
+      }
+     },
+     "axe": [],
+     "keyboard": {
+      "tabbable": 15,
+      "positiveTabindex": 0,
+      "steps": 60,
+      "distinct": 11,
+      "lostFocus": 5,
+      "invisibleFocus": [],
+      "offscreenFocus": 30,
+      "skipLinkFirst": true,
+      "firstFocus": {
+       "tag": "a",
+       "text": "Перейти к содержимому",
+       "color": "rgb(9, 9, 9)",
+       "bg": "rgb(242, 238, 230)",
+       "rect": [
+        16,
+        16,
+        225,
+        41
+       ],
+       "visibleFocus": true
+      },
+      "first12": [
+       "a \"Перейти к содержимому\"",
+       "a \"CAUSTICS\nBEYOND THE FRAME\"",
+       "button \"МЕНЮ\"",
+       "a \"Выбрать фильм\nEXPLORE THE JOURNA\"",
+       "a \"О журнале\"",
+       "a \"01\nШОУ ТРУМАНА\n1998\nОПУБЛИКОВАНО\"",
+       "a \"«ШОУ ТРУМАНА»\"",
+       "a \"ВСЯ МЕТОДОЛОГИЯ\"",
+       "a \"ФИЛЬМЫ\"",
+       "a \"О ЖУРНАЛЕ\"",
+       "summary \"Качество\nАвто\"",
+       "(focus left document)"
+      ]
+     },
+     "consoleErrors": [],
+     "httpErrors": []
+    },
+    {
+     "mode": "reduced",
+     "viewport": "mobile",
+     "loadMs": 266,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4128/",
+      "htmlBytes": 39843,
+      "title": "CAUSTICS — За гранью увиденного — Анализ кино",
+      "lang": "ru",
+      "description": "CAUSTICS: За гранью увиденного. История, люди, отношения, форма, моральная структура и библейский синтез. Сначала фильм. Доказательства — потом вердикт.",
+      "canonical": "https://deepwaters.example.test/",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "Look beyond\nthe frame"
+      ],
+      "h2": 2,
+      "h3": 7,
+      "text": 2476,
+      "words": 361,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 3,
+      "imgNoAlt": 0,
+      "links": 15,
+      "buttons": 2,
+      "height": 3977,
+      "resources": 23,
+      "resourceKB": 690
+     },
+     "runningAtLoad": 0,
+     "scrollBehavior": "auto",
+     "scroll": {
+      "height": 3977,
+      "maxRunning": 0,
+      "scrollY": 0
+     },
+     "runningAfterScroll": 0,
+     "stuckInvisible": [],
+     "consoleErrors": [],
+     "httpErrors": []
+    },
+    {
+     "mode": "forced",
+     "viewport": "mobile",
+     "loadMs": 196,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4128/",
+      "htmlBytes": 39843,
+      "title": "CAUSTICS — За гранью увиденного — Анализ кино",
+      "lang": "ru",
+      "description": "CAUSTICS: За гранью увиденного. История, люди, отношения, форма, моральная структура и библейский синтез. Сначала фильм. Доказательства — потом вердикт.",
+      "canonical": "https://deepwaters.example.test/",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "Look beyond\nthe frame"
+      ],
+      "h2": 2,
+      "h3": 7,
+      "text": 2476,
+      "words": 361,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 3,
+      "imgNoAlt": 0,
+      "links": 13,
+      "buttons": 3,
+      "height": 3977,
+      "resources": 23,
+      "resourceKB": 690
+     },
+     "flags": {
+      "backgroundClipText": 0,
+      "backgroundClipTextSamples": [],
+      "textFillTransparent": 0,
+      "mixBlendMode": 1,
+      "decorativeBgImages": 0
+     },
+     "contrast": {
+      "method": "tiles",
+      "tiles": 6,
+      "width": 390,
+      "height": 3977,
+      "checked": 77,
+      "failed": 0,
+      "partial": 0,
+      "distinctFailures": 0,
+      "largeTextFailures": 0,
+      "worst": null,
+      "lowest": [
+       {
+        "text": "Опубликовано",
+        "tag": "small",
+        "fs": 9.9,
+        "ratio": 13.97,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Шоу Трумана",
+        "tag": "strong",
+        "fs": 15.2,
+        "ratio": 13.98,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "1998",
+        "tag": "small",
+        "fs": 9.9,
+        "ratio": 13.98,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "CAUSTICS",
+        "tag": "strong",
+        "fs": 14.4,
+        "ratio": 13.99,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Beyond the frame",
+        "tag": "small",
+        "fs": 7.4,
+        "ratio": 13.99,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "01",
+        "tag": "span",
+        "fs": 9.6,
+        "ratio": 13.99,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       }
+      ],
+      "bgVariesCount": 0,
+      "pixelSourceCount": 0,
+      "failures": [],
+      "partialSamples": [],
+      "crops": 0,
+      "skipped": {
+       "parse": 0,
+       "offpage": 0,
+       "clipped": 24,
+       "hidden": 84
+      }
+     },
+     "consoleErrors": [],
+     "httpErrors": []
+    },
+    {
+     "mode": "nojs",
+     "viewport": "mobile",
+     "loadMs": 200,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4128/",
+      "htmlBytes": 39843,
+      "title": "CAUSTICS — За гранью увиденного — Анализ кино",
+      "lang": "ru",
+      "description": "CAUSTICS: За гранью увиденного. История, люди, отношения, форма, моральная структура и библейский синтез. Сначала фильм. Доказательства — потом вердикт.",
+      "canonical": "https://deepwaters.example.test/",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "Look beyond\nthe frame"
+      ],
+      "h2": 2,
+      "h3": 7,
+      "text": 2476,
+      "words": 361,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 3,
+      "imgNoAlt": 0,
+      "links": 15,
+      "buttons": 2,
+      "height": 3977,
+      "resources": 25,
+      "resourceKB": 543
+     },
+     "consoleErrors": [],
+     "httpErrors": []
+    }
+   ]
+  },
+  {
+   "surface": "film",
+   "path": "/films/the-truman-show",
+   "resolve": "/films/the-truman-show→200",
+   "runs": [
+    {
+     "mode": "screen",
+     "viewport": "desktop",
+     "loadMs": 504,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4128/films/the-truman-show",
+      "htmlBytes": 241766,
+      "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS",
+      "lang": "ru",
+      "description": "Иллюстрированный разбор «Шоу Трумана»: как привычный мир, доверие и страх становятся предметом исследования. Сюжет раскрывается постепенно.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "Шоу Трумана: человек, который заметил камеру"
+      ],
+      "h2": 12,
+      "h3": 15,
+      "text": 3874,
+      "words": 570,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 4,
+      "imgNoAlt": 0,
+      "links": 90,
+      "buttons": 3,
+      "height": 5826,
+      "resources": 24,
+      "resourceKB": 1020
+     },
+     "runningAfterSettle": 5,
+     "scroll": {
+      "height": 5471,
+      "maxRunning": 6,
+      "scrollY": 0
+     },
+     "contrast": {
+      "method": "tiles",
+      "tiles": 7,
+      "width": 1440,
+      "height": 5471,
+      "checked": 72,
+      "failed": 0,
+      "partial": 0,
+      "distinctFailures": 0,
+      "largeTextFailures": 0,
+      "worst": null,
+      "lowest": [
+       {
+        "text": "Редакция Caustics",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 7.09,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "мин",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 7.09,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "«Шоу Трумана» (1998), реж. Питер Уир. Кадр приведён для критического р",
+        "tag": "small",
+        "fs": 12.2,
+        "ratio": 8.82,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#070707",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Редакционная иллюстрация · не кадр фильма",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 8.92,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#050505",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "102 мин 58 с издания",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 8.97,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#040404",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Фильмы",
+        "tag": "a",
+        "fs": 11.2,
+        "ratio": 9.02,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       }
+      ],
+      "bgVariesCount": 0,
+      "pixelSourceCount": 0,
+      "failures": [],
+      "partialSamples": [],
+      "crops": 0,
+      "skipped": {
+       "parse": 0,
+       "offpage": 0,
+       "clipped": 0,
+       "hidden": 5530
+      }
+     },
+     "axe": [],
+     "keyboard": {
+      "tabbable": 83,
+      "positiveTabindex": 0,
+      "steps": 60,
+      "distinct": 19,
+      "lostFocus": 2,
+      "invisibleFocus": [],
+      "offscreenFocus": 40,
+      "skipLinkFirst": true,
+      "firstFocus": {
+       "tag": "a",
+       "text": "Перейти к содержимому",
+       "color": "rgb(9, 9, 9)",
+       "bg": "rgb(242, 238, 230)",
+       "rect": [
+        16,
+        16,
+        225,
+        41
+       ],
+       "visibleFocus": true
+      },
+      "first12": [
+       "a \"Перейти к содержимому\"",
+       "a \"CAUSTICS\nBEYOND THE FRAME\"",
+       "a \"ФИЛЬМЫ\"",
+       "a \"О ЖУРНАЛЕ\"",
+       "button \"Разделы\n01\"",
+       "a \"ФИЛЬМЫ\"",
+       "a \"Начать погружение →\"",
+       "a \"ИССЛЕДОВАТЬ СЦЕНУ →\"",
+       "a \"СЕАНС НАБЛЮДЕНИЯ →\"",
+       "a \"КАК ЭТО СНИМАЛИ →\"",
+       "a \"СЦЕНЫ И ИСТОЧНИКИ ↓\"",
+       "summary \"Сцена и источники\""
+      ]
+     },
+     "consoleErrors": [],
+     "httpErrors": []
+    },
+    {
+     "mode": "reduced",
+     "viewport": "desktop",
+     "loadMs": 616,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4128/films/the-truman-show",
+      "htmlBytes": 241766,
+      "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS",
+      "lang": "ru",
+      "description": "Иллюстрированный разбор «Шоу Трумана»: как привычный мир, доверие и страх становятся предметом исследования. Сюжет раскрывается постепенно.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "Шоу Трумана: человек, который заметил камеру"
+      ],
+      "h2": 12,
+      "h3": 15,
+      "text": 3874,
+      "words": 570,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 4,
+      "imgNoAlt": 0,
+      "links": 90,
+      "buttons": 3,
+      "height": 5826,
+      "resources": 24,
+      "resourceKB": 1020
+     },
+     "runningAtLoad": 0,
+     "scrollBehavior": "auto",
+     "scroll": {
+      "height": 5471,
+      "maxRunning": 0,
+      "scrollY": 0
+     },
+     "runningAfterScroll": 0,
+     "stuckInvisible": [],
+     "consoleErrors": [],
+     "httpErrors": []
+    },
+    {
+     "mode": "forced",
+     "viewport": "desktop",
+     "loadMs": 622,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4128/films/the-truman-show",
+      "htmlBytes": 241766,
+      "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS",
+      "lang": "ru",
+      "description": "Иллюстрированный разбор «Шоу Трумана»: как привычный мир, доверие и страх становятся предметом исследования. Сюжет раскрывается постепенно.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "Шоу Трумана: человек, который заметил камеру"
+      ],
+      "h2": 12,
+      "h3": 15,
+      "text": 3874,
+      "words": 570,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 4,
+      "imgNoAlt": 0,
+      "links": 90,
+      "buttons": 3,
+      "height": 5826,
+      "resources": 24,
+      "resourceKB": 1020
+     },
+     "flags": {
+      "backgroundClipText": 0,
+      "backgroundClipTextSamples": [],
+      "textFillTransparent": 0,
+      "mixBlendMode": 1,
+      "decorativeBgImages": 1
+     },
+     "contrast": {
+      "method": "tiles",
+      "tiles": 7,
+      "width": 1440,
+      "height": 5471,
+      "checked": 72,
+      "failed": 0,
+      "partial": 0,
+      "distinctFailures": 0,
+      "largeTextFailures": 0,
+      "worst": null,
+      "lowest": [
+       {
+        "text": "Фильмы",
+        "tag": "a",
+        "fs": 11.2,
+        "ratio": 13.98,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Фильмы",
+        "tag": "a",
+        "fs": 10.9,
+        "ratio": 13.98,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Сцены и источники ↓",
+        "tag": "a",
+        "fs": 10.9,
+        "ratio": 13.98,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "CAUSTICS",
+        "tag": "strong",
+        "fs": 17,
+        "ratio": 13.99,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Beyond the frame",
+        "tag": "small",
+        "fs": 8,
+        "ratio": 13.99,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "О журнале",
+        "tag": "a",
+        "fs": 11.2,
+        "ratio": 13.99,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       }
+      ],
+      "bgVariesCount": 0,
+      "pixelSourceCount": 0,
+      "failures": [],
+      "partialSamples": [],
+      "crops": 0,
+      "skipped": {
+       "parse": 0,
+       "offpage": 0,
+       "clipped": 0,
+       "hidden": 5530
+      }
+     },
+     "consoleErrors": [],
+     "httpErrors": []
+    },
+    {
+     "mode": "nojs",
+     "viewport": "desktop",
+     "loadMs": 251,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4128/films/the-truman-show",
+      "htmlBytes": 241766,
+      "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS",
+      "lang": "ru",
+      "description": "Иллюстрированный разбор «Шоу Трумана»: как привычный мир, доверие и страх становятся предметом исследования. Сюжет раскрывается постепенно.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "Шоу Трумана: человек, который заметил камеру"
+      ],
+      "h2": 12,
+      "h3": 15,
+      "text": 3874,
+      "words": 570,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 4,
+      "imgNoAlt": 0,
+      "links": 90,
+      "buttons": 3,
+      "height": 5826,
+      "resources": 27,
+      "resourceKB": 561
+     },
+     "consoleErrors": [],
+     "httpErrors": []
+    },
+    {
+     "mode": "print",
+     "viewport": "desktop",
+     "loadMs": 408,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4128/films/the-truman-show",
+      "htmlBytes": 241766,
+      "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS",
+      "lang": "ru",
+      "description": "Иллюстрированный разбор «Шоу Трумана»: как привычный мир, доверие и страх становятся предметом исследования. Сюжет раскрывается постепенно.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "Шоу Трумана: человек, который заметил камеру"
+      ],
+      "h2": 12,
+      "h3": 15,
+      "text": 5347,
+      "words": 785,
+      "overflowX": false,
+      "scrollWidth": 794,
+      "imgs": 4,
+      "imgNoAlt": 0,
+      "links": 86,
+      "buttons": 4,
+      "height": 3733,
+      "resources": 24,
+      "resourceKB": 975
+     },
+     "consoleErrors": [],
+     "httpErrors": []
+    },
+    {
+     "mode": "screen",
+     "viewport": "mobile",
+     "loadMs": 461,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4128/films/the-truman-show",
+      "htmlBytes": 241766,
+      "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS",
+      "lang": "ru",
+      "description": "Иллюстрированный разбор «Шоу Трумана»: как привычный мир, доверие и страх становятся предметом исследования. Сюжет раскрывается постепенно.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "Шоу Трумана: человек, который заметил камеру"
+      ],
+      "h2": 12,
+      "h3": 15,
+      "text": 3862,
+      "words": 568,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 4,
+      "imgNoAlt": 0,
+      "links": 90,
+      "buttons": 3,
+      "height": 5929,
+      "resources": 24,
+      "resourceKB": 954
+     },
+     "runningAfterSettle": 5,
+     "scroll": {
+      "height": 5665,
+      "maxRunning": 6,
+      "scrollY": 0
+     },
+     "contrast": {
+      "method": "tiles",
+      "tiles": 8,
+      "width": 390,
+      "height": 5665,
+      "checked": 68,
+      "failed": 0,
+      "partial": 0,
+      "distinctFailures": 0,
+      "largeTextFailures": 0,
+      "worst": null,
+      "lowest": [
+       {
+        "text": "Разбор ·",
+        "tag": "p",
+        "fs": 10.9,
+        "ratio": 6.47,
+        "required": 4.5,
+        "color": "#d8c09d",
+        "bg": "#3c3a34",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Редакция Caustics",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 7.09,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "мин",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 7.09,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "102 мин 58 с издания",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 8.6,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#0c0b0a",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "«Шоу Трумана» (1998), реж. Питер Уир. Кадр приведён для критического р",
+        "tag": "small",
+        "fs": 12.2,
+        "ratio": 8.82,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#070707",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Редакционная иллюстрация · не кадр фильма",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 8.9,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#050505",
+        "bgVaries": false,
+        "src": "computed"
+       }
+      ],
+      "bgVariesCount": 0,
+      "pixelSourceCount": 0,
+      "failures": [],
+      "partialSamples": [],
+      "crops": 0,
+      "skipped": {
+       "parse": 0,
+       "offpage": 0,
+       "clipped": 0,
+       "hidden": 6264
+      }
+     },
+     "axe": [],
+     "keyboard": {
+      "tabbable": 82,
+      "positiveTabindex": 0,
+      "steps": 60,
+      "distinct": 19,
+      "lostFocus": 2,
+      "invisibleFocus": [],
+      "offscreenFocus": 43,
+      "skipLinkFirst": true,
+      "firstFocus": {
+       "tag": "a",
+       "text": "Перейти к содержимому",
+       "color": "rgb(9, 9, 9)",
+       "bg": "rgb(242, 238, 230)",
+       "rect": [
+        16,
+        16,
+        225,
+        41
+       ],
+       "visibleFocus": true
+      },
+      "first12": [
+       "a \"Перейти к содержимому\"",
+       "a \"CAUSTICS\nBEYOND THE FRAME\"",
+       "button \"Разделы\n01\"",
+       "button \"МЕНЮ\"",
+       "a \"ФИЛЬМЫ\"",
+       "a \"Начать погружение →\"",
+       "a \"ИССЛЕДОВАТЬ СЦЕНУ →\"",
+       "a \"СЕАНС НАБЛЮДЕНИЯ →\"",
+       "a \"КАК ЭТО СНИМАЛИ →\"",
+       "a \"СЦЕНЫ И ИСТОЧНИКИ ↓\"",
+       "summary \"Сцена и источники\"",
+       "summary \"Таймкод и основание\""
+      ]
+     },
+     "consoleErrors": [],
+     "httpErrors": []
+    },
+    {
+     "mode": "reduced",
+     "viewport": "mobile",
+     "loadMs": 460,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4128/films/the-truman-show",
+      "htmlBytes": 241766,
+      "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS",
+      "lang": "ru",
+      "description": "Иллюстрированный разбор «Шоу Трумана»: как привычный мир, доверие и страх становятся предметом исследования. Сюжет раскрывается постепенно.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "Шоу Трумана: человек, который заметил камеру"
+      ],
+      "h2": 12,
+      "h3": 15,
+      "text": 3862,
+      "words": 568,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 4,
+      "imgNoAlt": 0,
+      "links": 90,
+      "buttons": 3,
+      "height": 5929,
+      "resources": 24,
+      "resourceKB": 954
+     },
+     "runningAtLoad": 0,
+     "scrollBehavior": "auto",
+     "scroll": {
+      "height": 5665,
+      "maxRunning": 0,
+      "scrollY": 0
+     },
+     "runningAfterScroll": 0,
+     "stuckInvisible": [],
+     "consoleErrors": [],
+     "httpErrors": []
+    },
+    {
+     "mode": "forced",
+     "viewport": "mobile",
+     "loadMs": 282,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4128/films/the-truman-show",
+      "htmlBytes": 241766,
+      "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS",
+      "lang": "ru",
+      "description": "Иллюстрированный разбор «Шоу Трумана»: как привычный мир, доверие и страх становятся предметом исследования. Сюжет раскрывается постепенно.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "Шоу Трумана: человек, который заметил камеру"
+      ],
+      "h2": 12,
+      "h3": 15,
+      "text": 3862,
+      "words": 568,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 4,
+      "imgNoAlt": 0,
+      "links": 90,
+      "buttons": 3,
+      "height": 5929,
+      "resources": 24,
+      "resourceKB": 954
+     },
+     "flags": {
+      "backgroundClipText": 0,
+      "backgroundClipTextSamples": [],
+      "textFillTransparent": 0,
+      "mixBlendMode": 1,
+      "decorativeBgImages": 1
+     },
+     "contrast": {
+      "method": "tiles",
+      "tiles": 8,
+      "width": 390,
+      "height": 5665,
+      "checked": 68,
+      "failed": 0,
+      "partial": 0,
+      "distinctFailures": 0,
+      "largeTextFailures": 0,
+      "worst": null,
+      "lowest": [
+       {
+        "text": "Фильмы",
+        "tag": "a",
+        "fs": 10.9,
+        "ratio": 13.98,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Как это снимали →",
+        "tag": "a",
+        "fs": 10.9,
+        "ratio": 13.98,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Сцены и источники ↓",
+        "tag": "a",
+        "fs": 10.9,
+        "ratio": 13.98,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "CAUSTICS",
+        "tag": "strong",
+        "fs": 13.8,
+        "ratio": 13.99,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Beyond the frame",
+        "tag": "small",
+        "fs": 7,
+        "ratio": 13.99,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Исследовать сцену →",
+        "tag": "a",
+        "fs": 10.9,
+        "ratio": 13.99,
+        "required": 4.5,
+        "color": "#00009f",
+        "bg": "#ffffff",
+        "bgVaries": false,
+        "src": "computed"
+       }
+      ],
+      "bgVariesCount": 0,
+      "pixelSourceCount": 0,
+      "failures": [],
+      "partialSamples": [],
+      "crops": 0,
+      "skipped": {
+       "parse": 0,
+       "offpage": 0,
+       "clipped": 0,
+       "hidden": 6264
+      }
+     },
+     "consoleErrors": [],
+     "httpErrors": []
+    },
+    {
+     "mode": "nojs",
+     "viewport": "mobile",
+     "loadMs": 116,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4128/films/the-truman-show",
+      "htmlBytes": 241766,
+      "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS",
+      "lang": "ru",
+      "description": "Иллюстрированный разбор «Шоу Трумана»: как привычный мир, доверие и страх становятся предметом исследования. Сюжет раскрывается постепенно.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "Шоу Трумана: человек, который заметил камеру"
+      ],
+      "h2": 12,
+      "h3": 15,
+      "text": 3862,
+      "words": 568,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 4,
+      "imgNoAlt": 0,
+      "links": 90,
+      "buttons": 3,
+      "height": 5929,
+      "resources": 27,
+      "resourceKB": 365
+     },
+     "consoleErrors": [],
+     "httpErrors": []
+    }
+   ]
+  }
+ ],
+ "finishedAt": "2026-12-01T13:36:31.739Z"
+}

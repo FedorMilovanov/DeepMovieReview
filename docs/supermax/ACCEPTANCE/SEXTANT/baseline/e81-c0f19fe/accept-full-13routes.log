@@ -1,0 +1,135 @@
+13:32:40 browser 153.0.8010.0 · base http://127.0.0.1:4126 · label e81@c0f19fe-full
+13:32:40 [home] /
+13:32:54    desktop screen  200 h1=1 words=353 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:32:58    desktop reduced 200 h1=1 words=353 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:33:01    desktop forced  200 h1=1 words=353 overflowX=false clipText=0
+13:33:04    desktop nojs    200 h1=1 words=353 overflowX=false
+13:33:06    desktop print   200 h1=1 words=353 overflowX=false
+13:33:20    mobile  screen  200 h1=1 words=351 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:33:23    mobile  reduced 200 h1=1 words=351 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:33:27    mobile  forced  200 h1=1 words=351 overflowX=false clipText=0
+13:33:29    mobile  nojs    200 h1=1 words=351 overflowX=false
+13:33:30 [catalog] /films
+13:33:42    desktop screen  200 h1=1 words=149 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:33:44    desktop reduced 200 h1=1 words=149 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:33:47    desktop forced  200 h1=1 words=149 overflowX=false clipText=0
+13:33:49    desktop nojs    200 h1=1 words=149 overflowX=false
+13:33:50    desktop print   200 h1=1 words=149 overflowX=false
+13:34:01    mobile  screen  200 h1=1 words=147 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:34:03    mobile  reduced 200 h1=1 words=147 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:34:05    mobile  forced  200 h1=1 words=139 overflowX=false clipText=0
+13:34:07    mobile  nojs    200 h1=1 words=147 overflowX=false
+13:34:07 [film] /films/the-truman-show
+13:34:22    desktop screen  200 h1=1 words=574 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:34:27    desktop reduced 200 h1=1 words=574 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:34:38    desktop forced  200 h1=1 words=574 overflowX=false clipText=0
+13:34:42    desktop nojs    200 h1=1 words=574 overflowX=false
+13:34:45    desktop print   200 h1=1 words=597 overflowX=false
+13:34:58    mobile  screen  200 h1=1 words=572 overflowX=false contrast-fail=1 partial=0 axe=0 focus-invisible=0
+13:35:02    mobile  reduced 200 h1=1 words=572 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:35:11    mobile  forced  200 h1=1 words=572 overflowX=false clipText=0
+13:35:14    mobile  nojs    200 h1=1 words=572 overflowX=false
+13:35:14 [reader] /films/the-truman-show/article
+13:35:28    desktop screen  200 h1=1 words=574 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:35:34    desktop reduced 200 h1=1 words=574 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:35:44    desktop forced  200 h1=1 words=574 overflowX=false clipText=0
+13:35:48    desktop nojs    200 h1=1 words=574 overflowX=false
+13:35:50    desktop print   200 h1=1 words=597 overflowX=false
+13:36:04    mobile  screen  200 h1=1 words=572 overflowX=false contrast-fail=1 partial=0 axe=0 focus-invisible=0
+13:36:08    mobile  reduced 200 h1=1 words=572 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:36:16    mobile  forced  200 h1=1 words=572 overflowX=false clipText=0
+13:36:19    mobile  nojs    200 h1=1 words=572 overflowX=false
+13:36:19 [study] /films/the-truman-show/study/kitchen
+13:36:30    desktop screen  200 h1=1 words=102 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:36:32    desktop reduced 200 h1=1 words=102 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:36:34    desktop forced  200 h1=1 words=102 overflowX=false clipText=0
+13:36:35    desktop nojs    200 h1=1 words=102 overflowX=false
+13:36:36    desktop print   200 h1=1 words=102 overflowX=false
+13:36:46    mobile  screen  200 h1=1 words=100 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:36:48    mobile  reduced 200 h1=1 words=100 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:36:50    mobile  forced  200 h1=1 words=100 overflowX=false clipText=0
+13:36:51    mobile  nojs    200 h1=1 words=100 overflowX=false
+13:36:51 [dive] /films/the-truman-show/dive
+13:37:05    desktop screen  200 h1=1 words=743 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:37:10    desktop reduced 200 h1=1 words=743 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:37:16    desktop forced  200 h1=1 words=743 overflowX=false clipText=0
+13:37:19    desktop nojs    200 h1=1 words=761 overflowX=false
+13:37:22    desktop print   200 h1=1 words=743 overflowX=false
+13:37:37    mobile  screen  200 h1=1 words=741 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:37:43    mobile  reduced 200 h1=1 words=741 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:37:49    mobile  forced  200 h1=1 words=741 overflowX=false clipText=0
+13:37:52    mobile  nojs    200 h1=1 words=759 overflowX=false
+13:37:52 [session] unavailable: /films/the-truman-show/session→404, /session→404
+13:37:52 [session-entry] unavailable: /films/the-truman-show/session/truman-session-02→404, /films/the-truman-show/session/02→404
+13:37:53 [film-full] /films/the-truman-show?spoilers=full
+13:38:41    desktop screen  200 h1=1 words=5917 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:39:08    desktop reduced 200 h1=1 words=5917 overflowX=false running@load=2 maxRunning=2 stuck=0
+13:39:48    desktop forced  200 h1=1 words=5917 overflowX=false clipText=0
+13:40:11    desktop nojs    200 h1=1 words=5917 overflowX=false
+13:40:29    desktop print   200 h1=1 words=13077 overflowX=false
+13:41:14    mobile  screen  200 h1=1 words=5915 overflowX=false contrast-fail=1 partial=0 axe=0 focus-invisible=0
+13:41:40    mobile  reduced 200 h1=1 words=5915 overflowX=false running@load=2 maxRunning=2 stuck=0
+13:42:19    mobile  forced  200 h1=1 words=5915 overflowX=false clipText=0
+13:42:36    mobile  nojs    200 h1=1 words=5915 overflowX=false
+13:42:36 [film-minor] /films/the-truman-show?spoilers=minor
+13:42:55    desktop screen  200 h1=1 words=1176 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:43:03    desktop reduced 200 h1=1 words=1176 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:43:16    desktop forced  200 h1=1 words=1176 overflowX=false clipText=0
+13:43:23    desktop nojs    200 h1=1 words=1176 overflowX=false
+13:43:26    desktop print   200 h1=1 words=1866 overflowX=false
+13:43:43    mobile  screen  200 h1=1 words=1174 overflowX=false contrast-fail=1 partial=0 axe=0 focus-invisible=0
+13:43:50    mobile  reduced 200 h1=1 words=1174 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:44:01    mobile  forced  200 h1=1 words=1174 overflowX=false clipText=0
+13:44:05    mobile  nojs    200 h1=1 words=1174 overflowX=false
+13:44:06 [film-major] /films/the-truman-show?spoilers=major
+13:44:34    desktop screen  200 h1=1 words=2667 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:44:49    desktop reduced 200 h1=1 words=2667 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:45:11    desktop forced  200 h1=1 words=2667 overflowX=false clipText=0
+13:45:23    desktop nojs    200 h1=1 words=2667 overflowX=false
+13:45:31    desktop print   200 h1=1 words=5561 overflowX=false
+13:45:57    mobile  screen  200 h1=1 words=2665 overflowX=false contrast-fail=1 partial=0 axe=0 focus-invisible=0
+13:46:10    mobile  reduced 200 h1=1 words=2665 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:46:30    mobile  forced  200 h1=1 words=2665 overflowX=false clipText=0
+13:46:38    mobile  nojs    200 h1=1 words=2665 overflowX=false
+13:46:39 [film-ending] /films/the-truman-show?spoilers=ending
+13:47:26    desktop screen  200 h1=1 words=5461 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:47:53    desktop reduced 200 h1=1 words=5400 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:48:31    desktop forced  200 h1=1 words=5461 overflowX=false clipText=0
+13:48:52    desktop nojs    200 h1=1 words=5461 overflowX=false
+13:49:08    desktop print   200 h1=1 words=11926 overflowX=false
+13:49:52    mobile  screen  200 h1=1 words=5459 overflowX=false contrast-fail=1 partial=0 axe=0 focus-invisible=0
+13:50:16    mobile  reduced 200 h1=1 words=5459 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:50:52    mobile  forced  200 h1=1 words=5459 overflowX=false clipText=0
+13:51:08    mobile  nojs    200 h1=1 words=5459 overflowX=false
+13:51:09 [reader-full] /films/the-truman-show/article?spoilers=full
+13:51:57    desktop screen  200 h1=1 words=5917 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:52:26    desktop reduced 200 h1=1 words=5917 overflowX=false running@load=2 maxRunning=2 stuck=0
+13:53:06    desktop forced  200 h1=1 words=5917 overflowX=false clipText=0
+13:53:27    desktop nojs    200 h1=1 words=5917 overflowX=false
+13:53:44    desktop print   200 h1=1 words=13077 overflowX=false
+13:54:29    mobile  screen  200 h1=1 words=5915 overflowX=false contrast-fail=1 partial=0 axe=0 focus-invisible=0
+13:54:54    mobile  reduced 200 h1=1 words=5915 overflowX=false running@load=2 maxRunning=2 stuck=0
+13:55:32    mobile  forced  200 h1=1 words=5915 overflowX=false clipText=0
+13:55:49    mobile  nojs    200 h1=1 words=5915 overflowX=false
+13:55:49 [methodology] /methodology
+13:56:03    desktop screen  200 h1=1 words=535 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:56:08    desktop reduced 200 h1=1 words=535 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:56:18    desktop forced  200 h1=1 words=535 overflowX=false clipText=0
+13:56:21    desktop nojs    200 h1=1 words=535 overflowX=false
+13:56:24    desktop print   200 h1=1 words=535 overflowX=false
+13:56:38    mobile  screen  200 h1=1 words=533 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:56:42    mobile  reduced 200 h1=1 words=533 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:56:51    mobile  forced  200 h1=1 words=533 overflowX=false clipText=0
+13:56:53    mobile  nojs    200 h1=1 words=533 overflowX=false
+13:56:54 [labs-scene-autopsy] /labs/scene-autopsy
+13:57:02    desktop screen  200 h1=1 words=373 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:57:06    desktop reduced 200 h1=1 words=373 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:57:09    desktop forced  200 h1=1 words=373 overflowX=false clipText=0
+13:57:11    desktop nojs    200 h1=1 words=373 overflowX=false
+13:57:14    desktop print   200 h1=1 words=373 overflowX=false
+13:57:26    mobile  screen  200 h1=1 words=371 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:57:30    mobile  reduced 200 h1=1 words=371 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:57:33    mobile  forced  200 h1=1 words=371 overflowX=false clipText=0
+13:57:35    mobile  nojs    200 h1=1 words=371 overflowX=false
+13:57:35 done → /tmp/acc/final/e81-c0f19fe-full/results.json
+E81FULL_EXIT=0

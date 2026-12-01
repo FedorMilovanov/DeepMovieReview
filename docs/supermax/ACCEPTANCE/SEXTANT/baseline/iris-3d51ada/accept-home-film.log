@@ -1,0 +1,23 @@
+13:34:28 browser 153.0.8010.0 · base http://127.0.0.1:4128 · label iris@3d51ada
+13:34:28 [home] /
+13:34:43    desktop screen  200 h1=1 words=363 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:34:47    desktop reduced 200 h1=1 words=363 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:34:54    desktop forced  200 h1=1 words=363 overflowX=false clipText=0
+13:34:57    desktop nojs    200 h1=1 words=363 overflowX=false
+13:35:00    desktop print   200 h1=1 words=363 overflowX=false
+13:35:12    mobile  screen  200 h1=1 words=361 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:35:15    mobile  reduced 200 h1=1 words=361 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:35:23    mobile  forced  200 h1=1 words=361 overflowX=false clipText=0
+13:35:25    mobile  nojs    200 h1=1 words=361 overflowX=false
+13:35:25 [film] /films/the-truman-show
+13:35:41    desktop screen  200 h1=1 words=570 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:35:47    desktop reduced 200 h1=1 words=570 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:35:56    desktop forced  200 h1=1 words=570 overflowX=false clipText=0
+13:36:00    desktop nojs    200 h1=1 words=570 overflowX=false
+13:36:03    desktop print   200 h1=1 words=785 overflowX=false
+13:36:16    mobile  screen  200 h1=1 words=568 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+13:36:20    mobile  reduced 200 h1=1 words=568 overflowX=false running@load=0 maxRunning=0 stuck=0
+13:36:29    mobile  forced  200 h1=1 words=568 overflowX=false clipText=0
+13:36:31    mobile  nojs    200 h1=1 words=568 overflowX=false
+13:36:31 done → /tmp/acc/final/iris-3d51ada/results.json
+IRISHACC_EXIT=0

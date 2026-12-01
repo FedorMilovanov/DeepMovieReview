@@ -199,3 +199,7 @@ node $A/harness/probes/kickerclip.mjs
 
 **Вывод:** контраст-метрика в forced-режиме — 0 провалов (находка 17 в `candidate.md`, ⚠): это не провал WCAG 1.4.3, а зависимость от подложек Chromium; в Edge (Chromium) ожидается то же, в реальной Windows HC и Firefox — NOT RUN. Рекомендация IRIS/владельцу: `@media (forced-colors: active)` — сплошная подложка `Canvas` под копией (или скрыть иллюстрацию), чтобы результат не зависел от UA. Пункт «forced-colors плашки глазами» из NOT RUN выше — закрыт в объёме эмуляции Chromium.
 
+
+## Добавка 13:59Z — forced-colors: рилка обложек home и пустой блок hero (тот же класс, что находка 17)
+
+`forcedpage.mjs` + снимок элемента `.coverReelLink` @1440 под `forcedColors: 'active'`: на `44c8a52` и e81 `c0f19fe` `.coverReelScrim` → `background-image: none`, подпись «ШОУ ТРУМАНА / 1998 · ОПУБЛИКОВАНО / ОТКРЫТЬ РАЗБОР →" лежит на постере и читаема только за счёт подложек Chromium; GM-02 `56c4ae3` (подпись на панели под фото) — чисто. Снимки: `plate/forced-reel-pair-reel-1440-normal-vs-forced.jpg` (normal | forced), `plate/forced-reel-trio-reel-1440-forced-iris-e81-gm02.jpg`. Hero: `.observatoryScene{display:none}` (`observatory.css:112`), но `.observatoryHero`/`.observatoryMain` сохраняют высоту 782/822 px → пустой блок под forced на всех трёх сборках. DIVE/Session/catalog @390, home @1440 — чисто (`plate/forcedpage-*.jpg`). Лог: `baseline/iris-44c8a52/forced-home-media-dom.log`.

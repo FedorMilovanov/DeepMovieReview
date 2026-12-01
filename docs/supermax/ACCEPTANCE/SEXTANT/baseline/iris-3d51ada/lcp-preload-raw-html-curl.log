@@ -1,0 +1,29 @@
+== iris-44c8a52 ==
+image-preloads in <head>: 1
+   <link rel="preload" as="image" imageSrcSet="/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&amp;w=640&amp;q=75 640w, /_next/image?url=%2Fart%2Ftruman-home-hero.jpg&amp;w=750&amp;q=75 750w, /_next/image?url=%2Fart%2Ftruman-home-hero
+image-preloads in body: 0
+fetchpriority attrs anywhere: 1 | img fetchpriority=high: 0
+<img for plate: <img alt="" decoding="async" data-nimg="fill" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" sizes="(max-width: 900px) 100vw, 1100px" srcSet="/_next/i
+== iris-17fcb5c ==
+image-preloads in <head>: 1
+   <link rel="preload" as="image" imageSrcSet="/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&amp;w=640&amp;q=75 640w, /_next/image?url=%2Fart%2Ftruman-home-hero.jpg&amp;w=750&amp;q=75 750w, /_next/image?url=%2Fart%2Ftruman-home-hero
+image-preloads in body: 0
+fetchpriority attrs anywhere: 1 | img fetchpriority=high: 0
+<img for plate: <img alt="" decoding="async" data-nimg="fill" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" sizes="(max-width: 900px) 100vw, 1100px" srcSet="/_next/i
+== iris-3d51ada ==
+image-preloads in <head>: 1
+   <link rel="preload" as="image" imageSrcSet="/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&amp;w=640&amp;q=75 640w, /_next/image?url=%2Fart%2Ftruman-home-hero.jpg&amp;w=750&amp;q=75 750w, /_next/image?url=%2Fart%2Ftruman-home-hero
+image-preloads in body: 0
+fetchpriority attrs anywhere: 4 | img fetchpriority=high: 1
+<img for plate: <img alt="" fetchPriority="high" decoding="async" data-nimg="fill" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" sizes="(max-width: 900px) 100vw, 110
+2026-12-01T13:33Z — method: curl raw HTML of /films/the-truman-show?spoilers=full, regex over <head>
+== iris-44c8a52 ==
+   <link rel="preload" as="script" fetchPriority="low" href="…"/>
+  preload link has fetchpriority: False
+== iris-3d51ada ==
+   <link rel="preload" as="image" imageSrcSet="…" imageSizes="(max-width: 900px) 100vw, 1100px" fetchPriority="high"/>
+   <link rel="preload" as="script" fetchPriority="low" href="…"/>
+   <img alt="" fetchPriority="high" decoding="async" data-nimg="fill" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" sizes="(max-width: 900px) 100vw, 110
+  preload link has fetchpriority: True
+iris-44c8a52 {"attrs":["decoding=async"],"complete":true,"natural":[390,217],"currentSrc":"http://127.0.0.1:4122/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=640&q=75"} reqs: 1 [ '- %2Fart%2Ftruman-home-hero.jpg&w=640&q=75' ] console warn/err: 0 []
+iris-3d51ada {"attrs":["fetchpriority=high","decoding=async"],"complete":true,"natural":[390,217],"currentSrc":"http://127.0.0.1:4128/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=640&q=75"} reqs: 1 [ '- %2Fart%2Ftruman-home-hero.jpg&w=640&q=75' ] console warn/err: 0 []
