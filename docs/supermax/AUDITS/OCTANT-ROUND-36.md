@@ -115,3 +115,21 @@ throttling; D33 (the MAIN handover defect) is a separate, still-open item.
   merge, not be relaxed.
 - **REGE**: widen CR12/I18 to read the new data modules — a scanner that cannot see
   a registry reports its assets as orphans.
+
+## 8. Доставка
+
+| Поверхность | Идентификатор |
+|---|---|
+| Коммит раунда | **`b46d529`** (`dc003aa..b46d529`) |
+| Изменено | 14 файлов, +957 / −3; в продукт ничего не внесено — раунд приёмочный |
+| Комментарий #153 | `issuecomment-7321892479` (полная форма, адресат — автор) |
+| Комментарий #160 | `issuecomment-7321899756` |
+| Комментарий #157 | `issuecomment-7321900614` |
+| Комментарий #158 | `issuecomment-7321901360` |
+| Комментарий #146 | `issuecomment-7321902077` |
+| Реестры | DISPOSITION **§10 (L1–L9)** + две строки блокеров, DELEGATION **§15 / A36–A40** |
+| Доказательства | `round36-evidence.json`, `round36-art-hashes.json`, `round36-acceptance{.json,-probe.mjs}`, `round36-paragraph{.json,-probe.mjs}`, `round36-premium-{candidate,main}.txt`, `round36-film001-candidate.txt`, `round36-deeplink-candidate.txt`, `round36-regression-candidate.txt` |
+
+Сервер `:3921` остановлен, выгрузка `/tmp/wt-r36` удалена (`git worktree remove`),
+веток не создано. Гейты MAIN после раунда: регрессия **183/183/0**, lint **0/0**
+(216 файлов) — продукт не менялся.
