@@ -690,6 +690,35 @@ for (const width of [1440, 390]) {
   }
 }
 
+// РЕД.69 (owner bug, image-12.png): the DIVE channel/lens grids used the default
+// align-items:stretch, so opening Канал 01 grew the CLOSED Канал 02 to the same
+// height — a huge empty panel the owner read as «Канал 2 открывается пустой».
+// align-items:start keeps each <details> at its own height. Lock it: after
+// opening channel 1, the closed channel 2 must stay short, not match its neighbour.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/films/the-truman-show/dive?spoilers=full", { waitUntil: "load" });
+    await page.waitForTimeout(1200);
+    await page.locator("main details summary", { hasText: "Канал 01" }).click();
+    await page.waitForTimeout(400);
+    const m = await page.evaluate(() => {
+      const byTitle = (t) => Array.from(document.querySelectorAll("main details"))
+        .find((d) => d.querySelector("summary")?.textContent.includes(t));
+      const ch1 = byTitle("Канал 01"), ch2 = byTitle("Канал 02");
+      const h = (d) => (d ? Math.round(d.getBoundingClientRect().height) : null);
+      return { ch1Open: ch1?.open, ch2Open: ch2?.open, ch1H: h(ch1), ch2H: h(ch2) };
+    });
+    record("РЕД.69 DIVE open channel does not stretch its closed neighbour into an empty box",
+      m.ch1Open === true && m.ch2Open === false && m.ch1H > 400 && m.ch2H !== null && m.ch2H < m.ch1H * 0.5,
+      JSON.stringify(m));
+  } catch (e) {
+    record("РЕД.69 DIVE open channel does not stretch its closed neighbour into an empty box", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
 await browser.close();
 const failed = results.filter(r => !r.ok);
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ base: BASE, generatedAt: new Date().toISOString(), results }, null, 2));

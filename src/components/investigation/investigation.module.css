@@ -87,6 +87,11 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+  /* РЕД.69 — each channel/lens is an independent <details>. Without this, the
+     default align-items:stretch grows a CLOSED panel to the height of its open
+     neighbour, rendering a huge empty box (owner: «Канал 2 открывается пустой»).
+     start keeps every panel at its own content height. */
+  align-items: start;
 }
 .panel {
   background: var(--surface-2);
