@@ -140,7 +140,11 @@ export function FilmQuestEngine({
     </div>
   );
   return (
-    <article className={styles.engine} aria-labelledby="investigation-title">
+    <article
+      className={styles.engine}
+      aria-labelledby="investigation-title"
+      aria-describedby={!hydrated ? "investigation-scripts-unavailable" : undefined}
+    >
       <header className={styles.header}>
         <p className={styles.eyebrow}>
           DEEP WATERS / ИССЛЕДОВАТЕЛЬСКАЯ ОБСЕРВАТОРИЯ
@@ -662,17 +666,17 @@ export function FilmQuestEngine({
         <p>Для выбранного уровня пока нет доступного акта.</p>
       )}
       <EvidencePanel card={selected} dialogRef={dialog} returnFocus={trigger} />
-      {/* РЕД.68 — this hint must survive scripts-blocked, not just no-JS.
-          <noscript> is ignored when scripting is enabled-but-blocked, leaving
-          26 disabled controls with no explanation (the РЕД.63 anti-pattern).
-          Gate on hydration instead: server + blocked + no-JS all render it;
-          it unmounts only once React actually hydrates. It sits below every
-          interactive node, so its removal cannot shift a deep-link landing. */}
+      {/* РЕД.68 kept this explanation alive for scripts-blocked readers, but as
+          a paragraph in the flow: measured on this tree, hydration removed it
+          and lifted everything below by 161px. РЕД.73 / docs/09 §38 — the
+          explanation stays served and bound to the region, but costs no layout.
+          The visible service sentence goes (editorial standard): the disabled
+          controls already show their state, and the article link is permanently
+          available in the header above, so no navigation is lost. */}
       {!hydrated && (
-        <p className={styles.limit}>
-          Интерактивные выборы и заметки требуют JavaScript. Все каналы, шесть
-          линз и возражения выше раскрываются без него.{" "}
-          <a href={data.contextNavigation.articleHref}>Читать статью</a>.
+        <p id="investigation-scripts-unavailable" className="visuallyHidden">
+          Интерактивные выборы и заметки недоступны, пока не загружены скрипты.
+          Все каналы, шесть линз и возражения выше раскрываются без них.
         </p>
       )}
     </article>

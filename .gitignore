@@ -66,3 +66,6 @@ at-report/
 
 # Generated entry-path landing report (scripts/deep-link-landing-audit.mjs)
 deep-link-report/
+
+# Generated route-stability report (scripts/route-stability-audit.mjs)
+route-stability-report/

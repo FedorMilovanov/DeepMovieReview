@@ -669,11 +669,14 @@ for (const width of [1440, 390]) {
     try {
       await page.goto(BASE + "/films/the-truman-show/dive?spoilers=full", { waitUntil: "load" });
       if (mode === "js") await page.waitForTimeout(1200);
-      const hint = page.locator('main p', { hasText: "требуют JavaScript" });
+      // РЕД.73 / docs/09 §38: the explanation is still served in every non-hydrated
+      // mode, but visuallyHidden and bound with aria-describedby so it owns no flow.
+      const hint = page.locator("#investigation-scripts-unavailable");
       const count = await hint.count();
-      const visible = count > 0 ? await hint.first().isVisible() : false;
+      const hidden = count > 0 ? await hint.first().evaluate((el) => el.classList.contains("visuallyHidden")) : false;
+      const bound = await page.locator('[aria-describedby="investigation-scripts-unavailable"]').count();
       const disabled = await page.locator("main button:disabled").count();
-      return { present: count > 0, visible, disabled };
+      return { present: count > 0, hidden, bound, disabled };
     } finally {
       await ctx.close();
     }
@@ -682,11 +685,11 @@ for (const width of [1440, 390]) {
     const nojs = await diveHint("nojs");
     const blocked = await diveHint("blocked");
     const js = await diveHint("js");
-    record("РЕД.68 DIVE no-JS hint survives scripts-blocked, unmounts after hydration",
-      nojs.visible && blocked.visible && blocked.disabled > 0 && !js.present,
+    record("РЕД.68/73 DIVE explanation served in no-JS and blocked, zero-flow, unmounts after hydration",
+      nojs.present && nojs.hidden && nojs.bound > 0 && blocked.present && blocked.hidden && blocked.bound > 0 && blocked.disabled > 0 && !js.present,
       JSON.stringify({ nojs, blocked, js }));
   } catch (e) {
-    record("РЕД.68 DIVE no-JS hint survives scripts-blocked, unmounts after hydration", false, String(e).split("\n")[0]);
+    record("РЕД.68/73 DIVE explanation served in no-JS and blocked, zero-flow, unmounts after hydration", false, String(e).split("\n")[0]);
   }
 }
 
@@ -747,11 +750,15 @@ for (const width of [1440, 390]) {
     const nojs = await studyFallback("nojs");
     const blocked = await studyFallback("blocked");
     const js = await studyFallback("js");
-    record("РЕД.70 SceneStudy reading fallback opens in no-JS and scripts-blocked, unmounts in JS",
-      nojs.present && nojs.articles === 5 && nojs.words > 900 && blocked.present && blocked.articles === 5 && blocked.words > 900 && !js.present,
+    // РЕД.73 / docs/09 §38: the reading version is no longer transient. It is a
+    // permanent disclosure served in EVERY mode, so hydration removes nothing and
+    // the 153px lift is gone. Contract updated from "unmounts in JS" to "present
+    // and openable in all three modes" — stronger on availability, not weaker.
+    record("РЕД.70/73 SceneStudy reading version served in all modes, opens natively, never unmounts",
+      nojs.present && nojs.articles === 5 && nojs.words > 900 && blocked.present && blocked.articles === 5 && blocked.words > 900 && js.present && js.articles === 5 && js.words > 900,
       JSON.stringify({ nojs, blocked, js }));
   } catch (e) {
-    record("РЕД.70 SceneStudy reading fallback opens in no-JS and scripts-blocked, unmounts in JS", false, String(e).split("\n")[0]);
+    record("РЕД.70/73 SceneStudy reading version served in all modes, opens natively, never unmounts", false, String(e).split("\n")[0]);
   }
 }
 

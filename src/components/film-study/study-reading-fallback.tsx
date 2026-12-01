@@ -1,31 +1,33 @@
-"use client";
-
 import Link from "next/link";
-import { useHydrated } from "@/lib/use-hydrated";
 import { EPISTEMIC_LABELS, type ProjectedSceneStudy } from "@/lib/scene-study";
 
 /**
- * РЕД.70 — the reading-mode fallback for the Double Exposure study (Step 1 of
- * the experience contract). It used to live in <noscript>, which scripts-blocked
- * browsers ignore: the interactive shutter was inert AND the textual version was
- * hidden, leaving 356 words instead of 1029 (VERNIER 7301157253, −673 words).
+ * The reading version of the Double Exposure study.
  *
- * Gate on hydration instead of <noscript>: the server, no-JS and scripts-blocked
- * all render a closed native <details> that opens without any script, so the full
- * investigation stays reachable in every non-hydrated mode. Once React hydrates
- * the interactive study takes over and this compact row unmounts. It sits below
- * the interactive stage and stays closed (a slim summary row), so its removal
- * cannot move a deep-link landing or the first viewport (РЕД.65 / РЕД.68 pattern).
+ * РЕД.70 introduced this as a hydration-gated block: it replaced a <noscript>
+ * (invisible to scripts-blocked browsers, which lost 673 words) with a closed
+ * native <details> that unmounted once React hydrated. That fixed the content
+ * hole but created the N15 class — measured on this tree, the block owned 153px
+ * and hydration deleted it, lifting everything below.
+ *
+ * РЕД.73 / docs/09 §38: transient state must cost no layout. This is not a
+ * service notice that can be moved out of the flow — it IS the investigation
+ * text. So it stops being transient: the disclosure is served permanently and
+ * never unmounts. A text version alongside an interactive stage is a real
+ * feature (screen readers, print, readers who prefer prose), not a scripts-only
+ * crutch, and it costs no layout because nothing is ever removed.
+ *
+ * It stays closed by default and sits below the interactive stage, so it does
+ * not compete with the instrument; the native disclosure opens without any
+ * script, in every mode.
  */
 export function StudyReadingFallback({ study, articleHref }: { study: ProjectedSceneStudy; articleHref: string }) {
-  const hydrated = useHydrated();
-  if (hydrated) return null;
   return (
     <details className="sectionShell studyNoScript">
       <summary>{study.title} — текстовая версия</summary>
       <p>
-        Интерактивная двойная экспозиция требует JavaScript. Откройте раздел, чтобы
-        прочитать то же содержание в обычном режиме чтения.
+        То же содержание в обычном режиме чтения: все опоры сцены и обе позиции
+        знания, без интерактивного затвора.
       </p>
       {study.beats.map((beat) => (
         <article key={beat.id}>

@@ -34,12 +34,21 @@ export function FilmIndexFilter({ films }: { films: FilmIndexEntry[] }) {
           aria-describedby={!hydrated ? "film-filter-unavailable" : undefined}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Название, год, статус…"
+          placeholder={hydrated ? "Название, год, статус…" : "Поиск пока недоступен"}
           autoComplete="off"
         />
         {query ? <button type="button" className="filmFilterClear" aria-label="Очистить поиск" onClick={()=>{setQuery("");searchRef.current?.focus();}}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button> : null}
         </div>
-        {!hydrated ? <p id="film-filter-unavailable">Поиск доступен после загрузки скриптов; полный список ниже.</p> : null}
+        {/* РЕД.73 / docs/09 §38: this notice used to be a paragraph in the flow
+            that hydration deletes, lifting the whole list. The placeholder says
+            it inside the field — visible in every state including scripts off
+            and blocked, and costing no layout — while the longer wording stays
+            served for assistive technology via aria-describedby. */}
+        {!hydrated ? (
+          <p id="film-filter-unavailable" className="visuallyHidden">
+            Поиск недоступен, пока не загружены скрипты. Ниже — полный список фильмов.
+          </p>
+        ) : null}
       </div>
       <p className="filmFilterCount" aria-live="polite">
         Показано {visible.length} из {films.length}

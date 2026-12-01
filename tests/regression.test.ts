@@ -6660,7 +6660,13 @@ test("comparison is source-bound, symmetric, static without scripts and server-p
   const markup = renderToStaticMarkup(createElement(FilmComparisonView, { comparison, evidence: film.evidence ?? [] }));
   assert.match(markup, /Труман Бёрбанк/);
   assert.match(markup, /Вацлав Гавел/);
-  assert.match(markup, /Выбор сторон доступен после загрузки скриптов/);
+  // РЕД.73 / docs/09 §38 (declared contract change, same shape as OCTANT round 27):
+  // the explanation must still be SERVED, but it may no longer own layout — the
+  // paragraph used to sit in the flow and hydration deleted it, lifting the
+  // comparison by 84px at spoilers=full. The requirement is kept and strengthened:
+  // wording present AND visuallyHidden AND bound to the controls via aria-describedby.
+  assert.match(markup, /<p id="truman-comparison-controls-unavailable" class="visuallyHidden">[^<]*Выбор сторон недоступен, пока не загружены скрипты/);
+  assert.match(markup, /aria-describedby="truman-comparison-controls-unavailable"/);
   assert.match(markup, /Сила бессильных/);
   assert.equal((markup.match(/scope="row"/g) ?? []).length, 7);
   assert.match(markup, /id="truman-comparison"/);
