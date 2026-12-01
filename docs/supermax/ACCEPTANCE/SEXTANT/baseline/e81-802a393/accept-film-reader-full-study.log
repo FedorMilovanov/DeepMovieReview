@@ -1,0 +1,33 @@
+06:05:32 browser 153.0.8010.0 · base http://127.0.0.1:4125 · label e81@802a393
+06:05:32 [film] /films/the-truman-show
+06:05:47    desktop screen  200 h1=1 words=574 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+06:05:52    desktop reduced 200 h1=1 words=574 overflowX=false running@load=0 maxRunning=0 stuck=0
+06:06:01    desktop forced  200 h1=1 words=574 overflowX=false clipText=0
+06:06:05    desktop nojs    200 h1=1 words=574 overflowX=false
+06:06:07    desktop print   200 h1=1 words=597 overflowX=false
+06:06:20    mobile  screen  200 h1=1 words=572 overflowX=false contrast-fail=1 partial=0 axe=0 focus-invisible=0
+06:06:24    mobile  reduced 200 h1=1 words=572 overflowX=false running@load=0 maxRunning=0 stuck=0
+06:06:32    mobile  forced  200 h1=1 words=566 overflowX=false clipText=0
+06:06:34    mobile  nojs    200 h1=1 words=572 overflowX=false
+06:06:34 [study] /films/the-truman-show/study/kitchen
+06:06:45    desktop screen  200 h1=1 words=102 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+06:06:47    desktop reduced 200 h1=1 words=102 overflowX=false running@load=0 maxRunning=0 stuck=0
+06:06:49    desktop forced  200 h1=1 words=102 overflowX=false clipText=0
+06:06:50    desktop nojs    200 h1=1 words=102 overflowX=false
+06:06:51    desktop print   200 h1=1 words=102 overflowX=false
+06:07:02    mobile  screen  200 h1=1 words=100 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+06:07:03    mobile  reduced 200 h1=1 words=100 overflowX=false running@load=0 maxRunning=0 stuck=0
+06:07:05    mobile  forced  200 h1=1 words=100 overflowX=false clipText=0
+06:07:06    mobile  nojs    200 h1=1 words=100 overflowX=false
+06:07:07 [reader-full] /films/the-truman-show/article?spoilers=full
+06:07:55    desktop screen  200 h1=1 words=5917 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+06:08:25    desktop reduced 200 h1=1 words=5917 overflowX=false running@load=2 maxRunning=2 stuck=0
+06:09:04    desktop forced  200 h1=1 words=5917 overflowX=false clipText=0
+06:09:26    desktop nojs    200 h1=1 words=5917 overflowX=false
+06:09:43    desktop print   200 h1=1 words=13077 overflowX=false
+06:10:29    mobile  screen  200 h1=1 words=5915 overflowX=false contrast-fail=1 partial=0 axe=0 focus-invisible=0
+06:10:55    mobile  reduced 200 h1=1 words=5915 overflowX=false running@load=2 maxRunning=2 stuck=0
+06:11:33    mobile  forced  200 h1=1 words=5915 overflowX=false clipText=0
+06:11:50    mobile  nojs    200 h1=1 words=5915 overflowX=false
+06:11:50 done → /tmp/acc/final/e81-802a393/results.json
+E81BACC_EXIT=0

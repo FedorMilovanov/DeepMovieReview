@@ -183,3 +183,19 @@ node $A/harness/probes/kickerclip.mjs
 **Приёмка `44c8a52` (`accept.mjs --only=film,reader,film-full,reader-full --routes=harness/routes.candidate.json`, 4 маршрута × 9 прогонов = 36, exit 0, 0 ошибок, 04:57–05:10Z):** HTTP 200 везде; contrast film/reader 1440 0/72 · 390 0/68, film-full/reader-full 1440 0/444 · 390 0/434 (на `aaccf74` было 0/427 — плашка выше, проверок больше); axe 0; keyboard film 19/83 · 19/82, film-full 24/513 · 23/512, skip-link первым, невидимого фокуса 0; reduced film/reader 0/0, film-full/reader-full 2/2 (находка 4 — оптика `verdict-core`, к плашке отношения не имеет, на линии IRIS открыта); forced clipText 0; console/http 0; h1 1; слова film 570/568, film-full 6440/6438, print 785/15746. Артефакты `baseline/iris-44c8a52/` (results.json, лог, 8 jpg).
 
 **NOT RUN на `44c8a52`:** остальные 10 маршрутов; кикер на 320/360/375/414 (снимаю только 390/768/1440); forced-colors плашки глазами; печать плашки глазами; CLS Back/Forward (на `aaccf74` — находка 12, правка `90c0930` её не касается по diff, но это не замер); tsc/eslint/tests; всё не-Chromium (Firefox/WebKit/NVDA/VoiceOver/устройства).
+
+## Добавка 06:12Z — forced-colors плашки (эмуляция Chromium `forcedColors: 'active'`) — прочитано глазами
+
+Проба `harness/probes/forcedplate.mjs`, `/films/the-truman-show`, 390 и 1440, DPR 2; сборки `44c8a52` (:4122), `17fcb5c` (:4123), GM-02 `2d7b2bb` (:4124), e81 `8fff6af` (:4119) / `802a393` (:4125).
+
+| | `44c8a52` / `17fcb5c` | GM-02 `2d7b2bb` (РЕД.60) | e81 `8fff6af` / `802a393` |
+|---|---|---|---|
+| Плашка | `background: Canvas` (белый), `background-image: none` — скрим срезан; рамка 1 px `CanvasText` | то же | то же |
+| `.filmEntryPlateCopy` | `background-color: rgba(255,255,255,0)` — текст **на иллюстрации** (`img` 349×323 @390, 1352×590 @1440) | `background: rgb(255,255,255)` — текст на сплошной панели под иллюстрацией (349×218) | как у `44c8a52` |
+| Кикер / вопрос / мета | `color: CanvasText` (чёрный); на снимках за каждым блоком — **белая подложка Chromium** (backplate), боксы разной ширины с жёсткими краями | чёрный по белой панели, без подложек | как у `44c8a52` |
+| Читаемость | есть (чёрное по белым подложкам) — **только благодаря UA** | есть, макетом | как у `44c8a52` |
+
+Снимки: `plate/forced-390-iris-17fcb5c.jpg`, `plate/forced-1440-iris-17fcb5c.jpg`, `plate/forced-pair-390-iris-17fcb5c-vs-gm02-2d7b2bb.jpg` (слева кандидат — белые боксы поверх иллюстрации; справа GM-02 — чистая панель), `plate/forced-390-e81-8fff6af.jpg`. Лог: `baseline/iris-17fcb5c/forcedplate-390-1440-17fcb5c-44c8a52-2d7b2bb-8fff6af-802a393.log`.
+
+**Вывод:** контраст-метрика в forced-режиме — 0 провалов (находка 17 в `candidate.md`, ⚠): это не провал WCAG 1.4.3, а зависимость от подложек Chromium; в Edge (Chromium) ожидается то же, в реальной Windows HC и Firefox — NOT RUN. Рекомендация IRIS/владельцу: `@media (forced-colors: active)` — сплошная подложка `Canvas` под копией (или скрыть иллюстрацию), чтобы результат не зависел от UA. Пункт «forced-colors плашки глазами» из NOT RUN выше — закрыт в объёме эмуляции Chromium.
+

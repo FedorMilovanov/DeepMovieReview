@@ -83,6 +83,8 @@
 
 16. **❌ (найдено при проверке GM-02 РЕД.70 по прямому запросу; DoD-пункт 8 — CLS) Study (`/films/the-truman-show/study/kitchen?spoilers=full`): CLS загрузки 0,163–0,180 @390 (три повтора на сборку), 0,009 @1440 — «needs improvement» (>0,1).** Источники сдвигов на «до» — `div.studyPorthole`, `p.studyStandfirst`, `h1` на 130–220 мс: подмена шрифта (`font-display: swap`, 6 core-фейсов из `@fontsource-variable` с хешированными URL, без preload). Проба `harness/probes/loadcls.mjs` (`<base> <label> <path>…`, layout-shift без `hadRecentInput`, load → fonts.ready → +3 с, 3 повтора × 390/1440): **кандидат `44c8a52` 0,180/0,180/0,163 @390** (на `17fcb5c` правки шрифтов нет), e81 `8fff6af` 0,203/0,187/0,187, GM-02 `fb7d86c` 0,176/0,164/0,164; GM-02 HEAD `2d7b2bb` (РЕД.70: self-host 6 woff2 + `ReactDOM.preload`) — **0/0/0 @390 и @1440**, ровно 6 woff2 (165 492 B), дублей нет, 6 preload-ссылок. Home 0–0,0001 на всех линиях. → порт РЕД.70 (`layout.tsx` + `styles/fonts.css` + `public/fonts/`) в кандидат. Логи `baseline/gm02-2d7b2bb/loadcls-{2d7b2bb,fb7d86c-iris-44c8a52-e81-8fff6af}.log`. Ограничение: локальный сервер без троттлинга; под медленной сетью swap-рефлоу возвращается (оговорка GM-02), я не измерял.
 
+17. **⚠ (найдено, когда закрыл пункт NOT RUN «forced-colors плашки глазами») Плашка входа под `forced-colors: active` (эмуляция Chromium): скрим срезан, текст — на иллюстрации, читаемость только за счёт подложек UA.** Проба `harness/probes/forcedplate.mjs` (`label:port …`, `/films/the-truman-show`, 390 и 1440, `forcedColors: 'active'`, DPR 2, кроп плашки): на `44c8a52`/`17fcb5c` `background-image: none` у плашки, у копии `background-color: rgba(255,255,255,0)`, `img` виден 349×323 (@390) / 1352×590 (@1440) — текст `rgb(0,0,0)` лежит на иллюстрации; на снимках читаемо **только потому, что Chromium рисует белые подложки за каждым текстовым блоком** (кикер, вопрос, мета — боксы разной ширины, с жёсткими краями поверх картинки). На GM-02 `2d7b2bb` (РЕД.60: иллюстрация сверху, текст на панели `--surface-1`) копия получает `background: rgb(255,255,255)` — чисто, без подложек. На e81 `8fff6af`/`802a393` — как у кандидата. Контраст-метрика в forced-режиме даёт 0 провалов (чёрное на белых подложках), т.е. это не провал WCAG 1.4.3, а зависимость от поведения UA (реальная Windows HC/Edge — NOT RUN, Firefox — NOT RUN). → рекомендация: `@media (forced-colors: active)` — сплошная подложка `Canvas` под `.filmEntryPlateCopy` (или скрыть иллюстрацию). Снимки `candidate/iris-head-aaccf74/plate/forced-{390,1440}-iris-17fcb5c.jpg`, пара `forced-pair-390-iris-17fcb5c-vs-gm02-2d7b2bb.jpg`; лог `baseline/iris-17fcb5c/forcedplate-*.log`.
+
 ### Проверка фиксов (scratch, вне репо): `candidate/iris-r1.2-3dbef7d/FIX-VERIFY.md`
 
 Четыре дефекта, у которых нет фикса ни в одной линии (№ 1, 4, 9/10, 13), закрыты минимальным патчем `harness/patches/iris-r1.2-3dbef7d.sextant-verify.diff` (**4 hunks, 52 строки, 3 файла**, `git apply --check` на чистом `3dbef7d` OK) и прогнаны приёмкой на scratch-сборке **A/B2/C/D** (BUILD_ID `3o-2cv4CPAi6RPXXjlbZt`, 27 прогонов, exit 0, `/tmp/acc/final/iris-fix-verify-abcd`): reduced-motion film-full/reader-full **2/2 → 0/0** (декор в обычном режиме сохранён — вариант VERNIER с `initial={false}` его глушит, измерено и отвергнут); кикер `<h2>` **57.6/32 px → 10.88 px, box 146×14 = GM-02**; 320 px + text-spacing **6 → 0**; таб-цели главной **11/16 → 13/17** (= GM-02; M 13/16); мобильная карточка рила **320/312 → 312/312** (наложение ≤375 → нет). Контраст home 0/82·0/77, film-full/reader-full 0/444·1/427 (плашка, без изменений), axe 0, forced clipText 0, nojs/print OK, console/http 0. Прогоны A/B2/C без D: `/tmp/acc/final/iris-fix-verify`; доказательства `candidate/iris-r1.2-3dbef7d/fix-verify/` (`results.abcd.json`, `accept.abcd.log`).
@@ -869,6 +871,37 @@ node docs/supermax/ACCEPTANCE/SEXTANT/harness/shots.mjs --in=/tmp/acc/<name> --o
 - ⚠ Reader @FULL · desktop · forced: mix-blend-mode — 2 элементов
 - ❌ Reader @FULL · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
   - всего узлов с провалом: 1 из 361 проверенных (1 уникальных сочетаний); кропы: `reader-full.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Reader @FULL · mobile · reduced: анимаций выполняется при load — 2
+- ❌ Reader @FULL · mobile · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Reader @FULL · mobile · forced: mix-blend-mode — 2 элементов
+
+## e81@802a393 · `802a393fb6a781eb7d678134e124fdb305a206df`
+
+Прогон: 2026-12-01T06:05:32.395Z → 2026-12-01T06:11:50.117Z · base `http://127.0.0.1:4125` · results: `e81-802a393/results.json`
+
+| Поверхность | Маршрут | Desktop: status | contrast (fail/checked) | axe | keyboard/focus | reduced-motion | forced-colors | no-JS | print | Mobile: status | contrast | axe | keyboard/focus | reduced-motion | forced-colors | overflowX |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Фильм | `/films/the-truman-show` | 200 | 0/74 | 0 | 25 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/74 | ✅ words 574 vs 574 (JS) | 597 words vs 574 (screen) | 200 | ❌ 1/72 | 0 | 25 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/72 | нет |
+| Reader @FULL | `/films/the-truman-show/article?spoilers=full` → `/films/the-truman-show?spoilers=full` (редирект) | 200 | 0/364 | 0 | 35 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/364 | ✅ words 5917 vs 5917 (JS) | 13077 words vs 5917 (screen) | 200 | ❌ 1/347 | 0 | 35 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/347 | нет |
+| Study | `/films/the-truman-show/study/kitchen` | 200 | 0/22 | 0 | 9 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/22 | ✅ words 102 vs 102 (JS) | 102 words vs 102 (screen) | 200 | 0/21 | 0 | 9 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/21 | нет |
+
+### Находки (18)
+
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм · desktop · forced: mix-blend-mode — 1 элементов
+- ❌ Фильм · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 72 проверенных (1 уникальных сочетаний); кропы: `film.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Reader @FULL · desktop · reduced: анимаций выполняется при load — 2
+- ❌ Reader @FULL · desktop · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Reader @FULL · desktop · forced: mix-blend-mode — 2 элементов
+- ❌ Reader @FULL · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 347 проверенных (1 уникальных сочетаний); кропы: `reader-full.mobile.failNN.png`
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
 - ❌ Reader @FULL · mobile · reduced: анимаций выполняется при load — 2
 - ❌ Reader @FULL · mobile · reduced: анимаций во время прокрутки (reveal) — до 2
