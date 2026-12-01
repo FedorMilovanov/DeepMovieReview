@@ -5893,6 +5893,113 @@ test("The moral account names the grey zones and the complicity of watching", ()
   }
 });
 
+test("reader-facing prose carries no internal process tokens", () => {
+  // Two independent editors found the same class on the candidate: a tracker id,
+  // a hash algorithm, an editorial status word and a note about how numbers are
+  // produced, all inside text a reader reads. The registry is where method
+  // belongs; the article is where the reading belongs. This walks the surfaces a
+  // reader actually sees, so a new film package cannot reintroduce the leak.
+  const forbidden: Array<[RegExp, string]> = [
+    [/задач[аеи]\s*№\s*\d+/i, "a tracker issue number"],
+    [/\bSHA-?256\b/i, "a hash algorithm name"],
+    [/залоченн/i, "the internal status word instead of «зафиксированное»"],
+    [/не набираются руками/i, "a note about how the numbers are produced"],
+    [/на делегированных полномочиях/i, "the delegation behind the byline"],
+    [/\bСхема\s*\{?\s*(?:filmPackage\.)?schemaVersion/i, "the package schema serial"],
+    [/\bMatroska\b|\bDTS-HD\b/i, "container/codec identifiers"],
+  ];
+  const offenders: string[] = [];
+  // Reader-facing data: the article, the dossier and the interactive sessions.
+  const surfaces = globSync("src/data/films/*.ts").filter((file) =>
+    /-(article|production|kitchen-session|session|scene-studies)\.ts$/.test(file));
+  assert.ok(surfaces.length > 0, "the walk finds reader-facing packages");
+  for (const file of surfaces) {
+    const source = readFileSync(file, "utf8");
+    // Only string literals a reader can see, not comments about the method.
+    for (const match of source.matchAll(/"((?:[^"\\]|\\.){25,})"/g)) {
+      const text = match[1];
+      for (const [pattern, label] of forbidden) {
+        if (pattern.test(text)) offenders.push(`${file}: ${label} — ${text.slice(0, 70)}…`);
+      }
+    }
+  }
+  // The public crumb is a reader surface too.
+  const filmPage = readFileSync("src/app/films/[slug]/page.tsx", "utf8");
+  if (/Схема\s*\{/.test(filmPage)) offenders.push("src/app/films/[slug]/page.tsx: schema serial in the crumb");
+  assert.deepEqual(offenders, []);
+});
+
+test("a timecode written next to a measured second count agrees with it", () => {
+  // The kitchen session labelled frame 3265.943 s as 53:46, which is the neighbouring
+  // plate's time: 3265.943 s is 54:25. A reader who seeks by that label lands on the
+  // wrong shot. Arithmetic catches this without anyone re-watching the film.
+  const measurementOf = (text: string): number | null => {
+    const field = /timecodeSeconds:\s*([0-9]+(?:\.[0-9]+)?)/.exec(text);
+    if (field) return Number(field[1]);
+    // A plate may carry its measurement as prose ("Отметка 3265 с") instead of a
+    // field. That is still a measured second count.
+    const prose = /Отметка\s*([0-9]+(?:[.,][0-9]+)?)\s*с/.exec(text);
+    return prose ? Number(prose[1].replace(",", ".")) : null;
+  };
+  const scan = (source: string, file: string): string[] => {
+    const found: string[] = [];
+    const spans: Array<{ start: number; end: number }> = [];
+    const stack: number[] = [];
+    for (let index = 0; index < source.length; index += 1) {
+      if (source[index] === "{") stack.push(index);
+      else if (source[index] === "}" && stack.length) spans.push({ start: stack.pop()!, end: index });
+    }
+    for (const owner of spans) {
+      // This object's own text, with nested objects cut out. A child plate's
+      // measurement is not this label's alibi, and a parent session's time is not
+      // a cross-reference's verdict — both directions produced false defects.
+      const nested = spans.filter((span) => span.start > owner.start && span.end < owner.end);
+      let own = source.slice(owner.start, owner.end + 1);
+      for (const child of nested.sort((a, b) => b.start - a.start)) {
+        own = own.slice(0, child.start - owner.start) + " " + own.slice(child.end - owner.start + 1);
+      }
+      const seconds = measurementOf(own);
+      if (seconds === null) continue;
+      for (const label of own.matchAll(/\b(\d{1,3}:\d{2}(?::\d{2})?)\b/g)) {
+        // "Марк 10:43–44" is scripture, not a timecode.
+        const before = own.slice(Math.max(0, (label.index ?? 0) - 24), label.index ?? 0);
+        if (/(?:Марк|Матфе|Мф|Лук[аи]|Лк|Иоанн|Ин|Псал|Пс|Быт|Исх|Ион[аы]|Рим|Кор|Евр)[\s.]*$/i.test(before)) continue;
+        const parts = label[1].split(":").map(Number);
+        const labelled = parts.length === 3
+          ? parts[0] * 3600 + parts[1] * 60 + parts[2]
+          : parts[0] * 60 + parts[1];
+        // Labels are whole seconds, so allow the truncation, never a minute.
+        if (Math.abs(labelled - Math.floor(seconds)) > 1) {
+          found.push(`${file}: ${seconds}s, label ${label[1]} points at ${labelled}s`);
+        }
+      }
+    }
+    return found;
+  };
+
+  // Prove the detector on a fixture first, so a tree without sessions still
+  // exercises it instead of passing by having nothing to look at. The fixture
+  // reproduces the real defect: a plate whose label was copied from its neighbour.
+  const fixture = [
+    'const bad = { label: "Кадр 53:46 · инструменты", sourceLine: "Отметка 3265 с по журналу",',
+    '  markers: [{ id: "k", x: 50 }] };',
+    'const good = { timecodeSeconds: 3226.152, label: "Реклама какао · 53:46" };',
+    'const hours = { timecodeSeconds: 2110, label: "Сеанс 00:35:10" };',
+    'const crossRef = { timecodeSeconds: 3265.943, next: { text: "кадр 35:10 в первом сеансе" } };',
+    'const scripture = { timecodeSeconds: 2110, text: "кто хочет быть первым (Марк 10:43–44)" };',
+  ].join("\n");
+  const fixtureFindings = scan(fixture, "fixture");
+  assert.equal(fixtureFindings.length, 1, "the copied label is caught");
+  assert.match(fixtureFindings[0], /3265s, label 53:46/);
+
+  const offenders: string[] = [];
+  for (const file of globSync("src/data/films/*.ts")) {
+    offenders.push(...scan(readFileSync(file, "utf8"), file));
+  }
+  assert.deepEqual(offenders, []);
+});
+
+
 test("a breadcrumb names the film, never the edition's state", () => {
   // The trail is what a reader who lands from search uses to understand where
   // they are; "залоченное издание" is an editorial status, not a place in the
@@ -6876,8 +6983,24 @@ test("published methodology does not turn supplied metadata into a viewing or au
   assert.ok(verdict && verdict.kind === "final-synthesis");
   assert.ok(verdict.qualifications.some((item) => /не заменяют просмотр со звуком/.test(item)));
   assert.doesNotMatch(verdict.qualifications.join(" "), /фильм при этом остаётся черновиком/);
-  assert.match(theTrumanShowArticle.closing?.text ?? "", /4 ноября 2026 года.*независимо пересчитан по SHA-256.*полного непрерывного просмотра со звуком это не заменяет/i);
+  // The substance is enforced, not the algorithm's name: the reader is told when
+  // the file was re-counted, that it was independent, and what selective checks
+  // do not replace. The method itself stays in the registry, asserted above, so
+  // dropping "SHA-256" from reader prose loses no evidence and no guarantee.
+  assert.match(theTrumanShowArticle.closing?.text ?? "", /4 ноября 2026 года.*независимо пересчитан.*полного непрерывного просмотра со звуком это не заменяет/i);
+  assert.match(theTrumanShowArticle.closing?.text ?? "", /30 октября 2026 года/);
   assert.doesNotMatch(theTrumanShowArticle.closing?.text ?? "", /исходный файл здесь повторно не проверялся/i);
+  // The same fact must not be told two ways on two surfaces. The registry and the
+  // closing both record the independent re-count of 2026-11-04; the canonical
+  // card's editorial note still said the file "was not re-checked here", so a
+  // reader who trusted the card reached the opposite conclusion.
+  const canonicalNote = theTrumanShowCanonicalPackage.modules
+    .flatMap((module) => ("sources" in module ? module.sources : []))
+    .find((source) => source.id === "truman-src-note-research");
+  assert.ok(canonicalNote, "the card keeps its editorial note");
+  assert.doesNotMatch(canonicalNote?.locator ?? "", /повторно не проверялся|здесь повторно не/i);
+  assert.match(canonicalNote?.locator ?? "", /4 ноября 2026 года/);
+  assert.doesNotMatch(canonicalNote?.locator ?? "", /\bLOCKED\b|\bSHA-?256\b/);
   assert.doesNotMatch(theTrumanShowArticle.standfirst, /на измеренном файле/i);
   const productionMethod = theTrumanShowProductionDossier.sections.flatMap((section) => section.blocks)
     .find((block) => block.id === "prod-met-1");

@@ -746,3 +746,46 @@ When two branches fix the same defect, the ledger records a decision, not a merg
   site indexing flag. A new route may not invent its own policy.
 - **Write the gate so it travels.** The check walks route files rather than naming them, so it passes
   on a tree that has no session routes today and fails on the tree that adds them wrongly.
+
+## 43. A label must agree with the measurement it sits beside
+
+A reader navigates a film by the timecode we print. In the kitchen session three labels read
+`53:46` beside a frame measured at `3265.943 s`, which is `54:25`; `53:46` belongs to the
+neighbouring cocoa plate at `3226.152 s`. Every one of those labels sends a reader to the wrong
+shot, and none of them looks wrong on the page.
+
+Arithmetic catches this without anyone re-watching the film, so it is a gate, not a note in a
+review. Compare in seconds, take the whole timecode (`00:35:10` is not `00:35`), and judge a label
+only against the measurement in its own record — a parent session's time is not a cross-reference's
+verdict, and a sibling plate's measurement is not this label's alibi. Scripture (`Марк 10:43–44`)
+is not a timecode.
+
+A gate that invents defects is worse than no gate: it trains everyone to ignore red. Each
+false-positive class found while building this one is now a fixture inside the test, so the
+detector proves it catches the copied label and proves it leaves the cross-reference and the
+verse alone. A tree without sessions still exercises the detector instead of passing because
+there was nothing to look at.
+
+## 44. One fact, one answer across surfaces
+
+The registry and the article's closing recorded an independent re-count of the master on
+2026-11-04. The canonical card's editorial note still said the file "was not re-checked here".
+Both sentences were well written; together they told a reader two opposite things about whether
+we had verified our own source.
+
+Cross-surface agreement is therefore asserted, not assumed. When a measurement is updated, every
+surface that speaks about it is part of the change. And when a paragraph carries two dates —
+publication and a later check — it must say which event is which: a note update is not a new
+edition, and a reader must not have to guess.
+
+## 45. Method belongs in the registry, the reading belongs in the article
+
+Reader-facing prose carried a tracker issue number, a hash algorithm, the word "залоченное", a
+package schema serial in a breadcrumb, and a sentence explaining that numbers are computed rather
+than typed. None of it helps a reader understand the film; all of it exposes our plumbing.
+
+The fix is not to delete the evidence. The method stays required — in the registry, where it is
+asserted record by record. When a gate demands a technical token in reader prose, the gate has
+mistaken its subject: move the requirement to the surface that owns it and keep the substance
+(the date, the independence, the limits of selective checking) mandatory where the reader is.
+Never weaken the assertion to make the prose pass.

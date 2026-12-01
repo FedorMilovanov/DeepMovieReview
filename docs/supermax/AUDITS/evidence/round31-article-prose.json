@@ -1,0 +1,50 @@
+{
+  "NONE": {
+    "final_url": "/films/the-truman-show/article?spoilers=NONE",
+    "visible_chars": 3654,
+    "hidden_sections": 9,
+    "closing_rendered": false,
+    "publication_date": false,
+    "recount": false,
+    "stale_denial": false,
+    "internal_status": false,
+    "tracker_id": false,
+    "numbers_note": false
+  },
+  "MAJOR": {
+    "final_url": "/films/the-truman-show/article?spoilers=MAJOR",
+    "visible_chars": 23569,
+    "hidden_sections": 6,
+    "closing_rendered": false,
+    "publication_date": false,
+    "recount": false,
+    "stale_denial": false,
+    "internal_status": false,
+    "tracker_id": false,
+    "numbers_note": false
+  },
+  "ENDING": {
+    "final_url": "/films/the-truman-show/article?spoilers=ENDING",
+    "visible_chars": 54797,
+    "hidden_sections": 1,
+    "closing_rendered": false,
+    "publication_date": false,
+    "recount": true,
+    "stale_denial": false,
+    "internal_status": false,
+    "tracker_id": false,
+    "numbers_note": false
+  },
+  "FULL": {
+    "final_url": "/films/the-truman-show/article?spoilers=FULL",
+    "visible_chars": 62089,
+    "hidden_sections": 0,
+    "closing_rendered": true,
+    "publication_date": true,
+    "recount": true,
+    "stale_denial": false,
+    "internal_status": false,
+    "tracker_id": false,
+    "numbers_note": false
+  }
+}
