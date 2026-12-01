@@ -38,7 +38,7 @@
 
 Провалы контраста «до» (кропы `candidate/iris-r1-a47aaaa/*.fail0*.png` — просмотрены): индекс «01» `#e8cba1` на `#656669` 3.69:1 (D, 9.6 px) и 4.02:1 (M); заголовок «Шоу Трумана» `#f4f0e9` на `#adbbca` **1.72:1** (M, 15.2 px, светлое небо постера). В R1.2 все три закрыты (✅ FIXED в COMPARE.md).
 
-### Остальные поверхности (R1.2, все 13 маршрутов; «Reader» = `/films/the-truman-show/article` → **308** на досье, отдельной страницы нет: HTTP 200, HTTP ≥400 — нет, console errors — нет, axe 0, h1 = 1, overflowX нет, невидимый фокус 0, forced clip/fill 0/0, skip-link первый, ловушек и tabindex > 0 нет)
+### Остальные поверхности (R1.2, все 14 маршрутов, `/methodology` добавлен 01.12 03:14Z; «Reader» = `/films/the-truman-show/article` → **308** на досье, отдельной страницы нет: HTTP 200, HTTP ≥400 — нет, console errors — нет, axe 0, h1 = 1, overflowX нет, невидимый фокус 0, forced clip/fill 0/0, skip-link первый, ловушек и tabindex > 0 нет)
 
 | Поверхность | contrast D · M | focus D/M | слова D | reduced |
 |---|---|---|---|---|
@@ -70,7 +70,7 @@
 10. **⚠ 320 CSS px + text-spacing (WCAG 1.4.12):** на кандидате под инъекцией `line-height 1.5 / letter-spacing .12em / word-spacing .16em` `div.coverReelHead` («Выбор фильма» + `div.coverReelNav` с кнопками) занимает 332–349 px внутри `div.appShell { overflow-x: clip }` → кнопка «Следующая обложка» обрезается на 29 px. Без text-spacing — чисто; у GM-02 (`2c39750`, `f81f24a`) чисто в обоих случаях. Следствие № 9 (32-px заголовок + nav не помещаются). Проба `harness/probes/wide320b.mjs` (порт внутри).
 11. **✅ Reflow 320 px (WCAG 1.4.10), все 13 маршрутов кандидата:** горизонтального переполнения страницы нет (`scrollWidth = 320`), в т.ч. под text-spacing; обрезанного текста в `overflow:hidden`-контейнерах — 0 (единственный ⚠ — № 10). `candidate/iris-r1.2-3dbef7d/reflow-320.json`, проба `harness/probes/reflow.mjs`.
 
-12. **❌ Back/forward и deep-link на film@FULL: CLS 0.41–0.47 на 1440, 0.84 на 390 (poor > 0.25) — маршрут «storage/back-navigation» по указанию владельца [7298572909](https://github.com/FedorMilovanov/DeepMovieReview/issues/152#issuecomment-7298572909).** Проба `harness/probes/backnav.mjs` (VERIFIED в сессии; детали и сырые данные — `candidate/iris-r1.2-3dbef7d/BACKNAV.md`): Back → film@FULL восстанавливает URL/слова/scrollY, но даёт **CLS 0.4113** (обычная загрузка 0.0009; **на 390 — 0.8435**), reload в глубокой прокрутке — 0.47 (390 — 0.84), deep-link `#truman-article-method` — 0.43 с уходом якоря на −627 px (= N10 VERNIER, первопричина — SSR-оглавление в потоке). Одинаково на R1, R1.2 и GM-02 `2c39750`/`f81f24a`; **GM-02 РЕД.63 `615b6d6` (11 строк) проверен мною: 0.0009 / 0.0009 / 0.028 и якорь +160 px** — в кандидате и в IRIS HEAD `7af99da` его нет. **Предусловие порта** (независимо воспроизвёл VERNIER [7298739219](https://github.com/FedorMilovanov/DeepMovieReview/issues/152#issuecomment-7298739219), `harness/probes/outlinenojs.mjs`): на `615b6d6` в режиме `scripts-blocked` (JS on, `.js` заблокированы) `nav.sectionShell.articleOutline` → `display:none`/0 px — оглавление исчезает и из AX; на кандидате и `2c39750` в этом режиме fallback на месте (grid 787 px), no-JS и JS режимы у всех в норме. Storage-часть маршрута чистая: режим «Lite» → `localStorage['dmr:experience-mode']`, переживает reload / навигацию / Back на всех 5 сборках. Попутные факты: контрол уровня спойлеров спрятан в свернутом `details#film-evidence-appendix` внизу страницы (пользователь должен открыть «Приложение»); **`/films/the-truman-show/article` → 308 на досье** — отдельной страницы Reader на этих линиях нет, строки «Reader» в матрице = досье после редиректа (колонка маршрута теперь это показывает); видимой ссылки film@FULL → Reader нет (= R1-DEF-03 VERNIER).
+12. **❌ Back/forward и deep-link на film@FULL: CLS 0.41–0.47 на 1440, 0.84 на 390 (poor > 0.25) — маршрут «storage/back-navigation» по указанию владельца [7298572909](https://github.com/FedorMilovanov/DeepMovieReview/issues/152#issuecomment-7298572909).** Проба `harness/probes/backnav.mjs` (VERIFIED в сессии; детали и сырые данные — `candidate/iris-r1.2-3dbef7d/BACKNAV.md`): Back → film@FULL восстанавливает URL/слова/scrollY, но даёт **CLS 0.4113** (обычная загрузка 0.0009; **на 390 — 0.8435**), reload в глубокой прокрутке — 0.47 (390 — 0.84), deep-link `#truman-article-method` — 0.43 с уходом якоря на −627 px (= N10 VERNIER, первопричина — SSR-оглавление в потоке). Одинаково на R1, R1.2 и GM-02 `2c39750`/`f81f24a`; **GM-02 РЕД.63 `615b6d6` (11 строк) проверен мною: 0.0009 / 0.0009 / 0.028 и якорь +160 px** — в кандидате и в IRIS HEAD `7af99da` его нет. **Предусловие порта** (независимо воспроизвёл VERNIER [7298739219](https://github.com/FedorMilovanov/DeepMovieReview/issues/152#issuecomment-7298739219), `harness/probes/outlinenojs.mjs`): на `615b6d6` в режиме `scripts-blocked` (JS on, `.js` заблокированы) `nav.sectionShell.articleOutline` → `display:none`/0 px — оглавление исчезает и из AX; на кандидате и `2c39750` в этом режиме fallback на месте (grid 787 px), no-JS и JS режимы у всех в норме. Storage-часть маршрута чистая: режим «Lite» → `localStorage['dmr:experience-mode']`, переживает reload / навигацию / Back на всех 5 сборках; **DIVE** — «Зафиксировать исследование» → `localStorage['dmr:investigation:v1:the-truman-show']` (schemaVersion 1), переживает reload / главную / Back (кандидат и GM-02 `615b6d6`); **Session** — клик по зоне «1 Инструменты в руках» → `sessionStorage['dmr:session:truman-session-02:FULL']` = `{"marked":["k-tools"],…}`, `aria-pressed false→true`, после reload и Back — pressed=true, значение то же (на GM-02 маршрута `session/truman-session-02` нет — 404); при уровне NONE Session закрыт гейтом (104 слова, без кнопок) — `BACKNAV.md`, проба `storageroutes.mjs`. Попутные факты: контрол уровня спойлеров спрятан в свернутом `details#film-evidence-appendix` внизу страницы (пользователь должен открыть «Приложение»); **`/films/the-truman-show/article` → 308 на досье** — отдельной страницы Reader на этих линиях нет, строки «Reader» в матрице = досье после редиректа (колонка маршрута теперь это показывает); видимой ссылки film@FULL → Reader нет (= R1-DEF-03 VERNIER).
 
 13. **❌ Мобильная карточка рила шире своей колонки (`aspect-ratio:16/11` + `min-height:220px` → перенесённый min-width 320 px при колонке `min(420px, 90%)`).** На 390 карточка 320 px в колонке 311.7 px → зазор до соседа 8 px вместо 16; на **375 / 360 / 320 карточка заезжает на соседнюю на 4 / 16 / 32 px**, на 360 следующий кадр выглядит щелью ≈18 px (affordance прокрутки теряется). GM-02 `2c39750`: карточка fluid = колонке на всех ширинах. 1440: 680 = 680, дефекта нет. Снимки `candidate/iris-r1.2-3dbef7d/visual-sign/{reel-trio-390,reel-trio-360}.jpg`, `overlap-360-candidate.png`. → рецепт **D** (убрать `min-height`), проверен на scratch: карточка = колонке на 430/390/375/360/320, зазор 16 px (`VISUAL-SIGN.md` п. 1).
 
@@ -106,7 +106,7 @@ node harness/shots.mjs --in=/tmp/acc/final/iris-r12 --out=candidate/iris-r1.2-3d
 
 ### NOT RUN на кандидате (не подменять PASS)
 
-Firefox, WebKit, NVDA, JAWS, VoiceOver, TalkBack, физические устройства, реальная Windows High Contrast (только эмуляция Chromium `forcedColors: 'active'`), zoom 400 % (320 px reflow и text-spacing — прогнаны пробами выше), маршруты `/making`, `/labs/*`, `/methodology`, Reader на уровнях MINOR/MAJOR/ENDING (гонялся film), LCP/CLS, PDF-печать, tsc/eslint/tests (не моя роль — IRIS/VERNIER/GAUGE), Vercel. Для `gm02@f81f24a` прогнаны только `home`, `film`, `reader`; `e277464` (R1.4) не перегонялся (src идентичен `3dbef7d`).
+Firefox, WebKit, NVDA, JAWS, VoiceOver, TalkBack, физические устройства, реальная Windows High Contrast (только эмуляция Chromium `forcedColors: 'active'`), zoom 400 % (320 px reflow и text-spacing — прогнаны пробами выше), маршруты `/making`, `/labs/*`, Reader на уровнях MINOR/MAJOR/ENDING (гонялся film), LCP/CLS, PDF-печать, tsc/eslint/tests (не моя роль — IRIS/VERNIER/GAUGE), Vercel. Для `gm02@f81f24a` прогнаны только `home`, `film`, `reader`; `e277464` (R1.4) не перегонялся (src идентичен `3dbef7d`).
 
 ## Как воспроизвести
 
@@ -182,8 +182,9 @@ node docs/supermax/ACCEPTANCE/SEXTANT/harness/shots.mjs --in=/tmp/acc/<name> --o
 | DIVE | `/films/the-truman-show/dive` | 200 | 0/106 | 0 | 43 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/106 | ⚠ words 759 vs 741 (JS) | 741 words vs 741 (screen) | 200 | 0/104 | 0 | 43 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/104 | нет |
 | Session (индекс) | `/films/the-truman-show/session` | 200 | 0/27 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/27 | ✅ words 152 vs 152 (JS) | 97 words vs 152 (screen) | 200 | 0/26 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/26 | нет |
 | Session (вход) | `/films/the-truman-show/session/truman-session-02` | 200 | 0/27 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/27 | ✅ words 152 vs 152 (JS) | 97 words vs 152 (screen) | 200 | 0/26 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/26 | нет |
+| Методология | `/methodology` | 200 | 0/105 | 0 | 6 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/105 | ✅ words 650 vs 650 (JS) | 650 words vs 650 (screen) | 200 | 0/103 | 0 | 6 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/103 | нет |
 
-### Находки (68)
+### Находки (70)
 
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
 - ⚠ Главная · desktop · forced: mix-blend-mode — 1 элементов
@@ -253,6 +254,8 @@ node docs/supermax/ACCEPTANCE/SEXTANT/harness/shots.mjs --in=/tmp/acc/<name> --o
   - всего узлов с провалом: 1 из 220 проверенных (1 уникальных сочетаний); кропы: `film-major.mobile.failNN.png`
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
 - ⚠ Фильм @MAJOR · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
 
 ## iris-r1@a47aaaa · `a47aaaa0559a2ae5a8b792dc90844831fceec528`
 
@@ -350,8 +353,9 @@ node docs/supermax/ACCEPTANCE/SEXTANT/harness/shots.mjs --in=/tmp/acc/<name> --o
 | DIVE | `/films/the-truman-show/dive` | 200 | 0/106 | 0 | 43 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | ⚠ words 760 vs 742 (JS) | 742 words vs 742 (screen) | 200 | 0/104 | 0 | 43 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | нет |
 | Session (индекс) | — | нет на этом SHA (/films/the-truman-show/session→404, /session→404) | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Session (вход) | — | нет на этом SHA (/films/the-truman-show/session/truman-session-02→404, /films/the-truman-show/session/02→404) | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Методология | `/methodology` | 200 | 0/105 | 0 | 6 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/105 | ✅ words 651 vs 651 (JS) | 651 words vs 651 (screen) | 200 | 0/104 | 0 | 6 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/104 | нет |
 
-### Находки (29)
+### Находки (31)
 
 - ❌ Главная · desktop · screen: контраст 3.68:1 (мин. 2.2:1), нужно 4.5, доля площади ниже нормы 100 % — #e8cba1 на #666669, span 9.6px/500, «01», box 101,1014,15,13
   - всего узлов с провалом: 1 из 82 проверенных (1 уникальных сочетаний); кропы: `home.desktop.failNN.png`
@@ -382,6 +386,8 @@ node docs/supermax/ACCEPTANCE/SEXTANT/harness/shots.mjs --in=/tmp/acc/<name> --o
 - ⚠ DIVE · desktop · nojs: без JS слов 760 vs 742 с JS (Δ18)
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
 - ⚠ DIVE · mobile · nojs: без JS слов 758 vs 740 с JS (Δ18)
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
 
 ## gm02@f81f24a · `f81f24abcbfdda1f889323b649c9a45cd947b0d7`
 
@@ -420,8 +426,9 @@ node docs/supermax/ACCEPTANCE/SEXTANT/harness/shots.mjs --in=/tmp/acc/<name> --o
 | DIVE | — | нет на этом SHA (/films/the-truman-show/dive→404, /dive→404) | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Session (индекс) | — | нет на этом SHA (/films/the-truman-show/session→404, /session→404) | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Session (вход) | — | нет на этом SHA (discover source /films/the-truman-show/session → 404) | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Методология | `/methodology` | 200 | 0/98 | 0 | 7 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/98 | ✅ words 523 vs 523 (JS) | 521 words vs 523 (screen) | 200 | 0/95 | 0 | 7 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/95 | нет |
 
-### Находки (14)
+### Находки (16)
 
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
 - ⚠ Главная · desktop · forced: mix-blend-mode — 2 элементов
@@ -436,6 +443,8 @@ node docs/supermax/ACCEPTANCE/SEXTANT/harness/shots.mjs --in=/tmp/acc/<name> --o
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
 - ⚠ Reader · desktop · nojs: без JS слов 457 vs 452 с JS (Δ5)
 - ⚠ Reader · desktop · print: print скрывает часть контента — 369 слов vs 452 на экране
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
 
 ## gm02@73ee7ab · `73ee7aba4686eac16ae83332d344929de15a305c`

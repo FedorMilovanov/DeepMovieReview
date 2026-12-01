@@ -51,15 +51,28 @@
 
 Вывод: РЕД.63 «как есть» закрывает N10/Back-CLS, но ломает контракт `scripts/reader-regression.mjs` (JS включён, скрипты не загрузились → оглавление должно оставаться). Порту в кандидат должна предшествовать правка GM-02 (варианты — в 7298739219 п. 2). На кандидате этот режим не затронут — там fallback работает во всех трёх режимах.
 
+## Маршруты C/D — DIVE (`localStorage`) и Session (`sessionStorage`), проба `harness/probes/storageroutes.mjs` (VERIFIED в сессии)
+
+| Шаг | DIVE `/films/the-truman-show/dive?spoilers=full` | Session `/films/the-truman-show/session/truman-session-02?spoilers=full` |
+|---|---|---|
+| действие | «Зафиксировать исследование» | клик по зоне «1 Инструменты в руках» |
+| запись | `localStorage['dmr:investigation:v1:the-truman-show']` = `{schemaVersion:1, filmSlug, acts{…}}` | `sessionStorage['dmr:session:truman-session-02:FULL']` = `{marked:['k-tools'], zones:{}, question:null}`; `aria-pressed false→true` |
+| reload | ключ на месте | pressed=true, значение то же |
+| главная → Back | ключ на месте, nav `back_forward` | pressed=true, значение то же |
+| GM-02 `615b6d6` | так же | маршрута нет (404, 17 слов) — сравнивать не с чем |
+
+Наблюдения (не дефекты): Session при уровне «без спойлеров» закрыт гейтом — 104 слова, кнопок нет; DIVE пишет `recordedSpoilerLevel: "NONE"` в сохранённое состояние, хотя URL был `?spoilers=full` — у DIVE своя настройка уровня («Настройки исследования · Без спойлеров»), не проверял, меняется ли она от параметра. Проба ключи удаляет за собой. Сырые данные: `backnav/storage-{iris-r12,gm02-615b6d6}.json`.
+
 ## Как воспроизвести
 
 ```
 LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node harness/probes/backnav.mjs http://127.0.0.1:<port> <label>   # BACKNAV_OUT=<path>.json, BACKNAV_VW/BACKNAV_VH (по умолчанию 1440×900)
 LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node harness/probes/deeplink.mjs "/films/the-truman-show?spoilers=full#truman-article-method" <port> [<port>…]
 node harness/probes/outlinenojs.mjs   # порты заданы в файле: 4112/4111/4115/4114
+node harness/probes/storageroutes.mjs http://127.0.0.1:<port> <label>   # STORAGE_OUT=<path>.json; DIVE → Session, чистит ключи
 curl -s -o /dev/null -w "%{http_code} → %{redirect_url}\n" http://127.0.0.1:<port>/films/the-truman-show/article
 ```
 
 ## NOT RUN
 
-Firefox/WebKit (bfcache и `history.scrollRestoration` зависят от браузера), скринридеры, устройства, маршрут DIVE (состояние расследования в `localStorage` — требует реального прохождения шагов), Session (`sessionStorage`), уровень «Финал»/MINOR/MAJOR через контрол, CLS с реальным вводом (`hadRecentInput` исключён намеренно), Core Web Vitals полевые данные (CrUX), tsc/lint/tests.
+Firefox/WebKit (bfcache и `history.scrollRestoration` зависят от браузера), скринридеры, устройства, уровень «Финал»/MINOR/MAJOR через контрол, CLS с реальным вводом (`hadRecentInput` исключён намеренно), Core Web Vitals полевые данные (CrUX), tsc/lint/tests.

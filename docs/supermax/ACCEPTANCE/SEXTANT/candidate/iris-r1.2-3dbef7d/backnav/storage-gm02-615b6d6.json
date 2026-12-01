@@ -1,0 +1,122 @@
+[
+ {
+  "step": "D1 dive FULL (empty storage)",
+  "note": "",
+  "ls": {},
+  "ss": {},
+  "url": "/films/the-truman-show/dive?spoilers=full",
+  "navType": "navigate",
+  "words": 694,
+  "pressed": [],
+  "h1": "ШОУ ТРУМАНА"
+ },
+ {
+  "step": "D2 «Зафиксировать исследование»",
+  "note": "",
+  "ls": {
+   "dmr:investigation:v1:the-truman-show": "{\"schemaVersion\":1,\"filmSlug\":\"the-truman-show\",\"acts\":{\"truman-act-sirius\":{\"actId\":\"truman-act-sirius\",\"actSlug\":\"sirius\",\"recordedSpoilerLevel\":\"NONE\",\"explo"
+  },
+  "ss": {},
+  "url": "/films/the-truman-show/dive?spoilers=full",
+  "navType": "navigate",
+  "words": 692,
+  "pressed": [],
+  "h1": "ШОУ ТРУМАНА"
+ },
+ {
+  "step": "D3 evidence clicked (+dialog action)",
+  "note": "",
+  "ls": {
+   "dmr:investigation:v1:the-truman-show": "{\"schemaVersion\":1,\"filmSlug\":\"the-truman-show\",\"acts\":{\"truman-act-sirius\":{\"actId\":\"truman-act-sirius\",\"actSlug\":\"sirius\",\"recordedSpoilerLevel\":\"NONE\",\"explo"
+  },
+  "ss": {},
+  "url": "/films/the-truman-show/dive?spoilers=full",
+  "navType": "navigate",
+  "words": 768,
+  "pressed": [],
+  "h1": "ШОУ ТРУМАНА"
+ },
+ {
+  "step": "D4 reload",
+  "note": "state restored from localStorage?",
+  "ls": {
+   "dmr:investigation:v1:the-truman-show": "{\"schemaVersion\":1,\"filmSlug\":\"the-truman-show\",\"acts\":{\"truman-act-sirius\":{\"actId\":\"truman-act-sirius\",\"actSlug\":\"sirius\",\"recordedSpoilerLevel\":\"NONE\",\"explo"
+  },
+  "ss": {},
+  "url": "/films/the-truman-show/dive?spoilers=full",
+  "navType": "reload",
+  "words": 692,
+  "pressed": [],
+  "h1": "ШОУ ТРУМАНА"
+ },
+ {
+  "step": "D5 home",
+  "note": "",
+  "ls": {
+   "dmr:investigation:v1:the-truman-show": "{\"schemaVersion\":1,\"filmSlug\":\"the-truman-show\",\"acts\":{\"truman-act-sirius\":{\"actId\":\"truman-act-sirius\",\"actSlug\":\"sirius\",\"recordedSpoilerLevel\":\"NONE\",\"explo"
+  },
+  "ss": {},
+  "url": "/",
+  "navType": "navigate",
+  "words": 315,
+  "pressed": [],
+  "h1": "Look beyond\nthe frame"
+ },
+ {
+  "step": "D6 BACK → dive",
+  "note": "state restored?",
+  "ls": {
+   "dmr:investigation:v1:the-truman-show": "{\"schemaVersion\":1,\"filmSlug\":\"the-truman-show\",\"acts\":{\"truman-act-sirius\":{\"actId\":\"truman-act-sirius\",\"actSlug\":\"sirius\",\"recordedSpoilerLevel\":\"NONE\",\"explo"
+  },
+  "ss": {},
+  "url": "/films/the-truman-show/dive?spoilers=full",
+  "navType": "back_forward",
+  "words": 692,
+  "pressed": [],
+  "h1": "ШОУ ТРУМАНА"
+ },
+ {
+  "step": "S1 session-02 FULL (empty)",
+  "note": "",
+  "ls": {},
+  "ss": {},
+  "url": "/films/the-truman-show/session/truman-session-02?spoilers=full",
+  "navType": "navigate",
+  "words": 17,
+  "pressed": [],
+  "h1": "В ЭТОМ КАДРЕ ПУСТО."
+ },
+ {
+  "step": "S3 reload",
+  "note": "",
+  "ls": {},
+  "ss": {},
+  "url": "/films/the-truman-show/session/truman-session-02?spoilers=full",
+  "navType": "reload",
+  "words": 17,
+  "pressed": [],
+  "h1": "В ЭТОМ КАДРЕ ПУСТО."
+ },
+ {
+  "step": "S4 home",
+  "note": "",
+  "ls": {},
+  "ss": {},
+  "url": "/",
+  "navType": "navigate",
+  "words": 315,
+  "pressed": [],
+  "h1": "Look beyond\nthe frame"
+ },
+ {
+  "step": "S5 BACK → session",
+  "note": "",
+  "ls": {},
+  "ss": {},
+  "url": "/films/the-truman-show/session/truman-session-02?spoilers=full",
+  "navType": "back_forward",
+  "words": 17,
+  "pressed": [],
+  "h1": "В ЭТОМ КАДРЕ ПУСТО."
+ }
+]

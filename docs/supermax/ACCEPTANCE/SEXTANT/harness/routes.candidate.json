@@ -85,5 +85,11 @@
       "/films/the-truman-show/article?spoilers=full"
     ],
     "note": "Reader на уровне FULL"
+  },
+  {
+    "surface": "methodology",
+    "paths": [
+      "/methodology"
+    ]
   }
 ]

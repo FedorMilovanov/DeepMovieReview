@@ -45,7 +45,7 @@
 - скрыто: `span.diveEyebrow` «Caustics DIVE» (0×0 при NONE — внутри свернутой секции; при FULL не проверял);
 - на карточках `/films` «Caustics» нет — строки «Pilot Film · 2026 · фикстура · ПРЕДПРОСМОТР→».
 
-Сирот, разрывов, переполнений (`scrollWidth > clientWidth+1`) нет ни в одном вхождении. `/methodology` не входит в маршруты приёмочного харнесса — контраст/axe там **NOT RUN**.
+Сирот, разрывов, переполнений (`scrollWidth > clientWidth+1`) нет ни в одном вхождении. `/methodology` добавлен в `routes.candidate.json` и прогнан приёмкой (5 режимов, D/M): контраст **0/105 · 0/103**, axe 0, reduce running@load 0 · max 0, forced clipText 0, nojs/print 200, tab 6/10 · 6/9, console/http 0 — так же чисто на GM-02 `2c39750` и main `4fc661b`.
 
 ## 4. Композиция главной — `visual-sign/reel-1440-stack.jpg` (сверху GM-02, в центре кандидат, снизу + B2)
 
@@ -65,4 +65,4 @@ A `verdict-core.tsx` (reduced-motion), C `cover-reel.tsx` (tabIndex), B2 + D `co
 
 ## NOT RUN
 
-Firefox, WebKit, скринридеры, реальные устройства; вариант «откатить только 16/11» (не собирался); `diveEyebrow` при FULL; `/methodology` — контраст/axe; `/labs/*`; hover-состояния рила (РЕД.62/64 — линия GM-02, на кандидате не перепроверял); анимация появления карточек на 390 (снимки статичны); шрифты на устройствах без Inter/Oswald/JetBrains Mono (fallback не проверял).
+Firefox, WebKit, скринридеры, реальные устройства; вариант «откатить только 16/11» (не собирался); `diveEyebrow` при FULL; `/labs/*`; hover-состояния рила (РЕД.62/64 — линия GM-02, на кандидате не перепроверял); анимация появления карточек на 390 (снимки статичны); шрифты на устройствах без Inter/Oswald/JetBrains Mono (fallback не проверял).

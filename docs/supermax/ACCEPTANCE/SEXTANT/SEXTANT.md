@@ -1,0 +1,71 @@
+# SEXTANT — визуальная и браузерная приёмка · канонический отчёт
+
+Роль (назначение владельца: [#152, 7295292559](https://github.com/FedorMilovanov/DeepMovieReview/issues/152#issuecomment-7295292559)): пока IRIS интегрирует — готовить десктоп/мобильную матрицу для home, catalog, film, Reader, Study, DIVE, Session на кандидате IRIS: Chromium-проверка, рендерный контраст WCAG AA, axe, клавиатура/фокус, reduced-motion, forced-colors, no-JS, снимки до/после. Непроверенное (Firefox/WebKit/NVDA/VoiceOver/устройства) — явно **NOT RUN**, никогда не PASS. Только документация и харнесс; продуктовый код, тесты, зависимости и чужие ветки не трогаю; своих PR нет.
+
+**Дата-время последней правки:** 2026-12-01 03:25Z. Все замеры — **только Chromium 153.0.8010.0** (Playwright 1.64.1, `@sparticuz/chromium@153.0.0`), локальные production-сборки (`next build`, Turbopack), D = 1440×900, M = 390×844, если не указано иное.
+
+## Текущие SHA (на дату правки)
+
+| Линия | SHA | Что проверено |
+|---|---|---|
+| Кандидат IRIS R1.2 | `3dbef7deb7f4299bb8e8c8e550290c647ce77233` (код `1356568`) | все 14 маршрутов, 5 режимов; storage/back-nav; визуальный знак §3.5.1 |
+| IRIS R1 → R1.4 → HEAD | `a47aaaa0559a…` → `e277464` → `f675107` (02:54Z) | R1 — 13 маршрутов; R1.4 и HEAD: `src/` = `3dbef7d` (R1.4) либо отличается только путём og:image `.jpg→.png` (3 строки, HEAD) — `git diff --stat … -- src`, вывод виден |
+| GM-02 (dcd) | `2c39750…` (база кандидата), `f81f24a…` (РЕД.57–61), `615b6d68…` (РЕД.62–63), HEAD `524cec5` (РЕД.64) | `2c39750` — 13 маршрутов; `f81f24a` — home/film/reader; `615b6d6` — backnav/deeplink/outline-режимы; `524cec5` — не собирал |
+| main | `4fc661bf…` | 14 маршрутов |
+| e81 (PR #157) | `20f7c51…` | 13 маршрутов (порт в кандидат — «до» для рила) |
+| GM-04 | `6380bc3…` | 13 маршрутов |
+
+## Где что лежит
+
+| Файл | Содержание |
+|---|---|
+| `MATRIX.md` | каноническая матрица: секции по сборкам (все маршруты × 5 режимов, contrast fail/checked, axe, keyboard, reduced, forced, no-JS, print, overflowX), заметки `harness/sections/candidate.md` (находки 1–13, ответ D4, знак §3.5.1, проверка фиксов), NOT RUN |
+| `candidate/iris-r1.2-3dbef7d/VISUAL-SIGN.md` | **визуальный знак по IRIS §3.5.1 (5 пунктов)**, снимки `visual-sign/` |
+| `candidate/iris-r1.2-3dbef7d/FIX-VERIFY.md` | проверка фиксов A/B2/C/D на scratch-сборке, рецепты, приёмочный прогон ABCD, `fix-verify/` (results.abcd.json, логи, firstframe.txt, кропы) |
+| `candidate/iris-r1.2-3dbef7d/BACKNAV.md` | маршруты storage / back-forward / deep-link (film, home, DIVE, Session), 1440 и 390, `backnav/*.json` |
+| `candidate/iris-r1.2-3dbef7d/COMPARE.md` | до/после R1 → R1.2 по снимкам (Phase B) |
+| `harness/patches/iris-r1.2-3dbef7d.sextant-verify.diff` | 4 hunks / 52 строки / 3 файла; `git apply --check` на чистом `3dbef7d` — OK |
+| `baseline/{main,gm02,e81,gm04,gm02-2c39750,gm02-f81f24a}/` | результаты и снимки базовых линий |
+| `harness/accept.mjs` | приёмочный харнесс (режимы screen/reduced/forced/nojs/print, контраст по плиткам, axe, клавиатура, overflow) |
+| `harness/probes/*.mjs` | точечные пробы (все VERIFIED в сессии): backnav, deeplink, outlinenojs, storageroutes, firstframe, reelcard, reeltrio, caustics, headercollide, kicker, wide320b, reflow, h1probe, reel, fcprobe, opticsonly, allanim |
+| `harness/routes.candidate.json` | 14 маршрутов кандидата (`methodology` добавлен 03:14Z) |
+
+Регенерация матрицы — `MATRIX.md`, секция «Как воспроизвести» (9 `--in=`, `--notes=harness/sections/candidate.md`, `--sha=…`).
+
+## Статус кандидата R1.2 (`3dbef7d` = `src/` IRIS HEAD `f675107`)
+
+**Чисто (Chromium):** HTTP ≥ 400 — 0, console — 0, axe — 0 на всех 14 маршрутах; forced-colors clip/fill — 0; reflow 320 — 0; reduced-motion running@load/max — 0 на всех маршрутах, кроме optics на film/reader @FULL (находка 4); контраст — 0 провалов на home (0/82·0/77), catalog (0/38·0/37), study, dive, session, `/methodology` (0/105·0/103); film/reader — единственный провал на M — плашка (находка 3).
+
+**Находки (подробно — `candidate.md`, № = там же):**
+
+| № | Что | Статус |
+|---|---|---|
+| 1 | рил: кнопки/трек вне таб-порядка (`tabIndex={-1}`) | ✅ рецепт **C** проверен (11/16 → 13/17) |
+| 2 | мобильный рил 16/11 из `20f7c51` (блок +87 px на 390) | дизайн-решение владельца; знак: принять можно с B2+D |
+| 3 | плашка входа 2.16:1 на 390 (все film/reader) | ❌ в кандидате; фикс GM-02 РЕД.60 `8a871ea`→`f81f24a` проверен (0/68·0/67) |
+| 4 | optics под reduce: 12-секундный твин (2 running) | ✅ рецепт **A** проверен (0/0); первый кадр ≤150 мс, ≈1 % прогресса |
+| 5 | h1 «Look beyond**the** frame» без пробела | ❌ на обеих линиях при `2c39750`; РЕД.59 `2f34934` в GM-02 позже |
+| 6 | forced-colors подпись рила (caption/title) | ❌ в кандидате; РЕД.58 `47979dd` в GM-02 (на `f81f24a` — 0 clip/fill) |
+| 7 | три провала контраста на home R1 | ✅ закрыты в R1.2 |
+| 8 | mix-blend на home | РЕД.61 (GM-02 `f81f24a` — blend 0) |
+| 9 | кикер рила `<h2>` 57.6 / 32 px (2 строки на 390) | ✅ рецепт **B2** проверен (10.88 px, 146×14) |
+| 10 | 320 px + text-spacing: клип 332–349 px | ✅ закрыт B2 (6 → 0) |
+| 11 | reflow 320 | ✅ 0 |
+| 12 | Back/forward/reload/deep-link на film@FULL: CLS 0.41 (1440) / **0.84** (390), якорь −627 px | ❌ в кандидате; GM-02 РЕД.63 `615b6d6` проверен (0 / 0 / 0.028, якорь +160); **предусловие порта — `scripts-blocked`** (оглавление исчезает) |
+| 13 | мобильная карточка рила шире колонки: наложение 4/16/32 px на 375/360/320 | ✅ рецепт **D** проверен (карточка = колонке 430–320) |
+
+Попутно (не мои находки, подтверждены визуально): коллизия «Разделы 01» × «МЕНЮ» на досье при 375/390 (VERNIER 7299204248) — на снимках край кнопки под «МЕНЮ»; одинаково на GM-02.
+
+**Патч A/B2/C/D** — scratch-сборка, **не** коммит и не PR; приёмочный прогон 27 runs exit 0 (`FIX-VERIFY.md`). Рецепты для IRIS/владельца; порт РЕД.57–64 GM-02 — отдельный список в `candidate.md` (D4).
+
+## Маршруты storage / back-navigation (указание 7298572909)
+
+Уровень спойлеров через URL, «Lite» → `localStorage`, DIVE → `localStorage['dmr:investigation:v1:<slug>']`, Session → `sessionStorage['dmr:session:<id>:<LEVEL>']` — переживают reload / навигацию / Back на кандидате (1440 и 390) и GM-02. Факты маршрута: контрол уровня спрятан в свёрнутом `details#film-evidence-appendix`; `/films/<slug>/article` → 308 на досье (отдельной страницы Reader нет; D7 IRIS); видимой ссылки film@FULL → Reader нет.
+
+## NOT RUN (сводно — не подменять PASS)
+
+Firefox, WebKit, NVDA, JAWS, VoiceOver, TalkBack, физические устройства, реальная Windows HC (только эмуляция Chromium), zoom 400 % (кроме 320-рефлоу и text-spacing), `/making`, `/labs/*`, Reader на уровнях MINOR/MAJOR/ENDING (прогонялся film, не reader-URL — он 308), LCP/CLS полевые, PDF-печать глазами, tsc/eslint/tests на кандидатах и scratch (не моя роль), Vercel, Node 24; вариант «откатить только 16/11»; `diveEyebrow` при FULL; hover-состояния рила (РЕД.62/64); анимация появления карточек; fallback шрифтов; GM-02 `524cec5` (РЕД.64) и e81 `c72c56db8` — не собирались; патч на поверхностях, кроме home / film-full / reader-full; первый кадр под reduce — измерен (≤150 мс), но «на глаз» не оценивался.
+
+## Публикации в #152 (хронология)
+
+7296647756 — Phase A handoff (базовые линии) · 7297872958 — Phase B handoff + ответ на D4 · 7298292552 — аддендум (РЕД.60, снимки до/после) · 7298885953 — проверка фиксов A/B2/C + backnav + РЕД.63 · 7299331977 — визуальный знак §3.5.1 + D + поправка к 7298885953 (цепочка `src/` IRIS HEAD) · далее — в момент появления материалa или на handoff.

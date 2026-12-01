@@ -1,0 +1,147 @@
+[
+ {
+  "step": "D1 dive FULL (empty storage)",
+  "note": "",
+  "ls": {},
+  "ss": {},
+  "url": "/films/the-truman-show/dive?spoilers=full",
+  "navType": "navigate",
+  "words": 693,
+  "pressed": [],
+  "h1": "ШОУ ТРУМАНА"
+ },
+ {
+  "step": "D2 «Зафиксировать исследование»",
+  "note": "",
+  "ls": {
+   "dmr:investigation:v1:the-truman-show": "{\"schemaVersion\":1,\"filmSlug\":\"the-truman-show\",\"acts\":{\"truman-act-sirius\":{\"actId\":\"truman-act-sirius\",\"actSlug\":\"sirius\",\"recordedSpoilerLevel\":\"NONE\",\"explo"
+  },
+  "ss": {},
+  "url": "/films/the-truman-show/dive?spoilers=full",
+  "navType": "navigate",
+  "words": 691,
+  "pressed": [],
+  "h1": "ШОУ ТРУМАНА"
+ },
+ {
+  "step": "D3 evidence clicked (+dialog action)",
+  "note": "",
+  "ls": {
+   "dmr:investigation:v1:the-truman-show": "{\"schemaVersion\":1,\"filmSlug\":\"the-truman-show\",\"acts\":{\"truman-act-sirius\":{\"actId\":\"truman-act-sirius\",\"actSlug\":\"sirius\",\"recordedSpoilerLevel\":\"NONE\",\"explo"
+  },
+  "ss": {},
+  "url": "/films/the-truman-show/dive?spoilers=full",
+  "navType": "navigate",
+  "words": 767,
+  "pressed": [],
+  "h1": "ШОУ ТРУМАНА"
+ },
+ {
+  "step": "D4 reload",
+  "note": "state restored from localStorage?",
+  "ls": {
+   "dmr:investigation:v1:the-truman-show": "{\"schemaVersion\":1,\"filmSlug\":\"the-truman-show\",\"acts\":{\"truman-act-sirius\":{\"actId\":\"truman-act-sirius\",\"actSlug\":\"sirius\",\"recordedSpoilerLevel\":\"NONE\",\"explo"
+  },
+  "ss": {},
+  "url": "/films/the-truman-show/dive?spoilers=full",
+  "navType": "reload",
+  "words": 691,
+  "pressed": [],
+  "h1": "ШОУ ТРУМАНА"
+ },
+ {
+  "step": "D5 home",
+  "note": "",
+  "ls": {
+   "dmr:investigation:v1:the-truman-show": "{\"schemaVersion\":1,\"filmSlug\":\"the-truman-show\",\"acts\":{\"truman-act-sirius\":{\"actId\":\"truman-act-sirius\",\"actSlug\":\"sirius\",\"recordedSpoilerLevel\":\"NONE\",\"explo"
+  },
+  "ss": {},
+  "url": "/",
+  "navType": "navigate",
+  "words": 315,
+  "pressed": [],
+  "h1": "Look beyond\nthe frame"
+ },
+ {
+  "step": "D6 BACK → dive",
+  "note": "state restored?",
+  "ls": {
+   "dmr:investigation:v1:the-truman-show": "{\"schemaVersion\":1,\"filmSlug\":\"the-truman-show\",\"acts\":{\"truman-act-sirius\":{\"actId\":\"truman-act-sirius\",\"actSlug\":\"sirius\",\"recordedSpoilerLevel\":\"NONE\",\"explo"
+  },
+  "ss": {},
+  "url": "/films/the-truman-show/dive?spoilers=full",
+  "navType": "back_forward",
+  "words": 691,
+  "pressed": [],
+  "h1": "ШОУ ТРУМАНА"
+ },
+ {
+  "step": "S1 session-02 FULL (empty)",
+  "note": "",
+  "ls": {},
+  "ss": {},
+  "url": "/films/the-truman-show/session/truman-session-02?spoilers=full",
+  "navType": "navigate",
+  "words": 714,
+  "pressed": [],
+  "h1": "УПАКОВКА"
+ },
+ {
+  "step": "S2 zone «1 Инструменты в руках» clicked",
+  "note": "pressed false→true",
+  "ls": {},
+  "ss": {
+   "dmr:session:truman-session-02:FULL": "{\"marked\":[\"k-tools\"],\"zones\":{},\"question\":null}"
+  },
+  "url": "/films/the-truman-show/session/truman-session-02?spoilers=full",
+  "navType": "navigate",
+  "words": 714,
+  "pressed": [
+   "1 Инструменты в руках ПЛОЩАДКА"
+  ],
+  "h1": "УПАКОВКА"
+ },
+ {
+  "step": "S3 reload",
+  "note": "",
+  "ls": {},
+  "ss": {
+   "dmr:session:truman-session-02:FULL": "{\"marked\":[\"k-tools\"],\"zones\":{},\"question\":null}"
+  },
+  "url": "/films/the-truman-show/session/truman-session-02?spoilers=full",
+  "navType": "reload",
+  "words": 714,
+  "pressed": [
+   "1 Инструменты в руках ПЛОЩАДКА"
+  ],
+  "h1": "УПАКОВКА"
+ },
+ {
+  "step": "S4 home",
+  "note": "",
+  "ls": {},
+  "ss": {
+   "dmr:session:truman-session-02:FULL": "{\"marked\":[\"k-tools\"],\"zones\":{},\"question\":null}"
+  },
+  "url": "/",
+  "navType": "navigate",
+  "words": 315,
+  "pressed": [],
+  "h1": "Look beyond\nthe frame"
+ },
+ {
+  "step": "S5 BACK → session",
+  "note": "",
+  "ls": {},
+  "ss": {
+   "dmr:session:truman-session-02:FULL": "{\"marked\":[\"k-tools\"],\"zones\":{},\"question\":null}"
+  },
+  "url": "/films/the-truman-show/session/truman-session-02?spoilers=full",
+  "navType": "back_forward",
+  "words": 714,
+  "pressed": [
+   "1 Инструменты в руках ПЛОЩАДКА"
+  ],
+  "h1": "УПАКОВКА"
+ }
+]
