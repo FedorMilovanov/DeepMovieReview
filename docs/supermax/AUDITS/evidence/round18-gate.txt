@@ -1,0 +1,9 @@
+ROUND 18 — GATE AFTER VISUAL-SAMPLE RULE CODIFICATION (main working tree)
+  ℹ tests 169
+  ℹ pass 168
+  ℹ fail 1
+  SAME single pre-existing failure as round 17 (cross-branch paths in docs/119):
+    src/app/films/[slug]/study/[studyId]/page.tsx ; src/lib/evidence-reliability.ts
+  No NEW missing paths: round-18 backticked references (EXPERIENCE-CONTRACT.md, drafts-round18/) resolve.
+  ✔ documentation preserves the SECONDARY_SOURCES pre-lock exception (2.418186ms)
+  Product code/tests/deps untouched; docs + vision drafts only.
