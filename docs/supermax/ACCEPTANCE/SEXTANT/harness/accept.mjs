@@ -452,7 +452,7 @@ async function runMode(browser, mode, vpName, vp, url, outPrefix) {
         const bgImgNoText = all.filter((e) => { const cs = getComputedStyle(e); return cs.backgroundImage && cs.backgroundImage !== 'none' && !(e.innerText || '').trim() && e.getBoundingClientRect().width > 40; }).length;
         return { backgroundClipText: clipText.length, backgroundClipTextSamples: clipText, textFillTransparent: fillT, mixBlendMode: blend, decorativeBgImages: bgImgNoText };
       });
-      await stitchedScreenshot(page, `${outPrefix}-full.png`);
+      res.contrast = await tiledContrast(page, outPrefix); // rendered contrast inside forced-colors (readability over posters)
     } else {
       // screen
       const s = await settle(page);

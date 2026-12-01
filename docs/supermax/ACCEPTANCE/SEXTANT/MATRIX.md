@@ -4,6 +4,84 @@
 
 Окружение сборок: `DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test`, Node 22.22.3, Turbopack (`next build`), `next start` локально. Все SHA — актуальные HEAD исходных веток на момент прогона (проверены `git ls-remote`).
 
+## До / после — кандидат IRIS R1 (`a47aaaa` / код `0b6b864`) и R1.2 (`3dbef7d` / код `1356568`)
+
+### Что с чем сравнивается (выбор «до» доказан git-ом, не на глаз)
+
+| Прогон | SHA | Роль | Сборка |
+|---|---|---|---|
+| `iris-r1@a47aaaa` | docs `a47aaaa0559a2ae5a8b792dc90844831fceec528`, код `0b6b8644299b436c5902e1eadb21707d32892d9c` | кандидат R1 «после» | `/tmp/wt/iris-r1-a47aaaa`, `npm ci` 13 s, `next build` EXIT 0 |
+| `iris-r1.2@3dbef7d` | docs `3dbef7d…`, код `1356568` (порт CSS из e81 `3e480ef` + brand rename) | кандидат R1.2 «после» | `/tmp/wt/iris-r1.2-3dbef7d`, `npm ci` 12 s, `next build` 30 s EXIT 0, BUILD_ID `W7B1hYIcN2tFaXYggCAXa` |
+| `gm02@2c39750` | `2c397508662b259d6c324df71da9d3638792e9d5` (РЕД.56) | **точное «до» главной** — единственный GM-02 SHA внутри R1 (`git merge-base --is-ancestor 2c39750 a47aaaa` = yes; `73ee7ab`, `47979dd`, `2f34934`, `8a871ea`, `f81f24a` = **no** и для `3dbef7d` тоже) | `/tmp/wt/gm02-2c39750`, BUILD_ID `Xh9GbSEjUWjldxX5V8bYw` |
+| `gm02@f81f24a` | `f81f24abcbfdda1f889323b649c9a45cd947b0d7` (РЕД.57–61) | текущая линия GM-02, только `--only=home` — «что уже есть у GM-02 и чего нет в кандидате» | `/tmp/wt/gm02-f81f24a`, BUILD_ID `18D2_WdJRAjG162XSWnEs` |
+| `gm02@73ee7ab`, `e81@20f7c51`, `gm04@6380bc3`, `main@4fc661b` | см. разделы ниже | базовые прогоны фазы A (не «до» для кандидата) | см. `baseline/` |
+
+Сравнения: `candidate/iris-r1-a47aaaa/COMPARE.md`, `candidate/iris-r1.2-3dbef7d/COMPARE.md` (+ `pairs/*.before-after.jpg`, 32 пары каждый: до | после, 640 px, magenta-разделитель). В каталогах кандидатов оставлены `results.json` (все числа всех режимов), viewport-снимки `*.screen.jpg`, полные `*.screen-full.jpg` обычных поверхностей и кропы провалов `*.failNN.png`; полные снимки режимов reduced/forced/nojs/print не хранятся (только числа).
+
+### Главная `/` — до → после (Chromium 153.0.8010.0; D = 1440×900, M = 390×844)
+
+| Критерий | gm02@2c39750 «до» | iris-r1 @a47aaaa | iris-r1.2 @3dbef7d | gm02@f81f24a (линия GM-02) |
+|---|---|---|---|---|
+| contrast fail/checked D · M | **1**/82 · **2**/77 | **1**/82 · **2**/77 (🔁 те же) | **0**/82 · **0**/77 ✅ | 0/82 · 0/77 |
+| axe | 0 | 0 | 0 | 0 |
+| tab-цели (distinct / tabbable) D | 13 / 17 | **11 / 16** ❌ | **11 / 16** ❌ | 13 / 17 |
+| `<h1>` accessible name | «Look beyond**the** frame» (без пробела) | то же | то же | «Look beyond the frame» ✅ |
+| рил `ul.coverReelTrack` tabindex | 0 | **−1** | **−1** | 0 |
+| карточка рила на 390 px | 304.75×127.5 (2.39:1) | 304.75×127.5 | **320×220 (16/11, min-height 220)** ⚠ | 304.75×127.5 |
+| forced-colors: подпись рила | без плашки, поверх постера | то же | то же ⚠ | Canvas-плашка (РЕД.58) ✅ |
+| reduced-motion (load/max/stuck) | 0/0/0 | 0/0/0 | 0/0/0 | 0/0/0 |
+| слова D | 363 | 363 | 363 | 363 |
+
+Провалы контраста «до» (кропы `candidate/iris-r1-a47aaaa/*.fail0*.png` — просмотрены): индекс «01» `#e8cba1` на `#656669` 3.69:1 (D, 9.6 px) и 4.02:1 (M); заголовок «Шоу Трумана» `#f4f0e9` на `#adbbca` **1.72:1** (M, 15.2 px, светлое небо постера). В R1.2 все три закрыты (✅ FIXED в COMPARE.md).
+
+### Остальные поверхности (R1.2, все 11 маршрутов: HTTP 200, HTTP ≥400 — нет, console errors — нет, axe 0, h1 = 1, overflowX нет, невидимый фокус 0, forced clip/fill 0/0, skip-link первый, ловушек и tabindex > 0 нет)
+
+| Поверхность | contrast D · M | focus D/M | слова D | reduced |
+|---|---|---|---|---|
+| catalog `/films` | 0/38 · 0/37 | 11/11 | 147 | 0 |
+| film (NONE) | 0/72 · **1**/68 🔁 | 19/19 | 571 | 0 |
+| reader (NONE) | 0/72 · **1**/68 🔁 | 19/19 | 571 | 0 |
+| study `/study/kitchen` | 0/22 · 0/21 | 9/9 | 100 | 0 |
+| dive | 0/106 · 0/104 | 43/43 | 742 | 0 |
+| session · session-entry | 0/27 · 0/26 | 8/8 | 152 | 0 |
+| film-full `?spoilers=full` | 0/444 · **1**/427 | 24/23 | 6440 | **2/2/0** ❌ |
+| film-ending `?spoilers=ending` | 0/421 · **1**/409 | 24/23 | 5983 | 0 |
+| reader-full | 0/444 · **1**/427 | 24/23 | 6440 | **2/2/0** ❌ |
+
+### Находки по кандидату (R1.2 = `3dbef7d`; для R1 — те же, кроме № 7)
+
+1. **❌ Клавиатура, главная: рил потерял две таб-цели (13 → 11).** `button «Предыдущая обложка»`, `button «Следующая обложка»` и `ul.coverReelTrack` имеют `tabIndex={-1}` (`src/components/home/cover-reel.tsx:86, 89, 94` @3dbef7d). Внедрено e81-коммитом `fcc671a` («align cover reel with journal req…»), в кандидат попало через cherry-pick IRIS `009ecde`; в GM-02 (`2c39750`, `f81f24a`) — `tabindex` нет / `0` (проба `harness/probes/reel.mjs`). Карточки остаются достижимы Tab-ом (фокус автоскроллит трек), но `aria-label` «Обложки фильмов — листайте стрелками или свайпом» теперь вводит в заблуждение: стрелки работают только с фокусом на треке. Это не контраст и не axe-нарушение — решение за владельцем/IRIS: либо принять паттерн e81 и убрать «стрелками» из label, либо вернуть `tabindex=0` как в GM-02.
+2. **⚠ Мобильная геометрия карточки рила изменена вместе с портом контраста:** `cover-reel.css` @3dbef7d:56–59 `grid-auto-columns:min(420px, 90%)`, `aspect-ratio:16/11`, `min-height:220px` → карточка 320×220 вместо 304.75×127.5 (+73 % высоты, кропы `candidate/iris-r1.2-3dbef7d/reel.mobile.r1.2.png` vs `reel.mobile.gm02-2c39750.png`). Desktop не изменился (трек 1278.7×312.5 на обеих). Это видимая redesign-перемена канонической карточки GM-02 — не контраст-фикс; предупреждение NOEMA о конфликте `cover-reel.css` подтверждается. У самого GM-02 контраст главной закрыт РЕД.57 (`73ee7ab`) **только scrim-ом** — без геометрии, семантики и tabindex (мой базовый прогон gm02@73ee7ab: 0/82 · 0/77, focus 13/13).
+3. **❌ (🔁 унаследовано) Плашка входа фильма на 390 px — 2.16:1** `#f2eee6` на `#aca393`, `p` 20.8 px/400, «Что дороже: безопасная клетка…» — на film, reader, film-full, film-ending, reader-full (один и тот же элемент). IRIS P0; фикс GM-02 `8a871ea` (РЕД.60, вопрос уведён с фото) в кандидате **нет**. Расхождение с цифрой IRIS 1.28:1 объясняю разной точкой замера (IRIS: `#F2EEE6` на `rgb(220,212,193)` — светлее); не привожу к одному числу намеренно.
+4. **❌ reduced-motion на film-full и reader-full (D и M): 2 анимации выполняются при загрузке** под `prefers-reduced-motion: reduce` — WAAPI `Animation` на `div.*_optics`, duration 12000 ms, iterations 1 (проба `/tmp/arena-browser/anim.mjs`, `document.getAnimations()`). Источник: `src/components/experience/verdict-core.tsx:174–177, 218–222` — Framer Motion `transition={{ duration: 12, repeat: reducedMotion ? 0 : Infinity }}`: `repeat: 0` оставляет конечный 12-секундный tween. Элемент декоративный (`aria-hidden`), stuck 0, на NONE/ENDING — 0. Предложение: `duration: reducedMotion ? 0 : 12` или `initial={false}`.
+5. **⚠ `<h1>` accessible name «Look beyondthe frame»** — `<span>Look beyond</span><em>the frame</em>` без пробела (проба `harness/probes/h1probe.mjs`): 2c39750, R1, R1.2 — одинаково; в GM-02 `f81f24a` — с пробелом (РЕД.59 `2f34934`). Независимо подтверждает VERNIER R1-DEF-02; axe это не помечает.
+6. **⚠ forced-colors, рил главной:** эмуляция Chromium применяет системные цвета по-настоящему (body → `rgb(255,255,255)`/`rgb(0,0,0)`, ссылки → `rgb(0,0,159)`, градиент scrim срезан: `backgroundImage: none`), но подпись `.coverReelCaption` на R1/R1.2 — `rgba(255,255,255,0)`: текст лежит прямо на постере. Мой rendered-contrast в режиме forced даёт **0** провалов на текущих постерах (под подписью «Шоу Трумана» — светлая дорога), то есть читаемость держится на конкретном арте, не на CSS. В GM-02 `47979dd` (РЕД.58) подпись получает Canvas-плашку (`captionBg rgb(255,255,255)` на f81f24a). Кропы: `candidate/iris-r1.2-3dbef7d/forced-colors.reel.desktop.r1.2.png` vs `…gm02-f81f24a.png`. Подтверждает VERNIER R1-DEF-02 (forced-colors). С правки от 2026-12-01 harness меряет rendered-contrast и в режиме forced (раньше — только CSS-эвристики clip/fill/blend).
+7. **✅ В R1.2 закрыто (vs 2c39750):** «01» D 3.69 → pass, «01» M 4.02 → pass, «Шоу Трумана» M 1.72 → pass. Новый `summary «Качество / Авто»` (ExperienceControls) — законная таб-цель.
+8. **Наблюдения ⚠ (не провалы):** `mix-blend-mode` 1–2 элемента на home/film/reader (forced-режим, GM-02 закрыл РЕД.61 — в кандидате нет); Session print 97 слов vs 152; DIVE no-JS Δ18 слов.
+
+### Ответ на запрос IRIS о «знаке SEXTANT» (D4, порт `20f7c51`)
+
+- **R1 `a47aaaa` (до порта): порт `20f7c51` целым коммитом — не подписываю.** `git diff a47aaaa 20f7c51 -- src/components/home/cover-reel.tsx src/styles/home/cover-reel.css`: помимо контраста (индекс `#f2eee6`, плотнее scrim, явные цвета заголовка) e81 **откатывает РЕД.56** (убирает `.coverReelMeta/.coverReelAvailability`, возвращает `.coverReelStatus` + тизер), меняет мобильную геометрию и ставит `tabIndex={-1}`. Это не «контраст-фикс», а другая версия компонента.
+- **R1.2 `3dbef7d` (IRIS портировал только CSS из `3e480ef`, до этого знака): по критерию контраста — подтверждаю.** Измерено: главная 0/82 · 0/77, axe 0, семантика РЕД.56 сохранена. Два условия, пришедшие с портом и требующие явного решения владельца (не мой): № 1 (`tabIndex=-1`, 13 → 11 таб-целей) и № 2 (мобильная геометрия 16/11).
+- **Альтернатива с меньшим риском для того же результата по контрасту** — GM-02 РЕД.57 `73ee7ab` (только scrim): измерено 0/82 · 0/77, focus 13/13, геометрия и tabindex не тронуты. Оба измерения — только Chromium 153, 1440/390.
+- **Готовые фиксы линии GM-02, которых всё ещё нет в кандидате (все проверены мною на `f81f24a`, home):** РЕД.57 контраст, РЕД.58 forced-colors плашка, РЕД.59 h1 name, РЕД.60 P0-плашка фильма (не на home — NOT RUN мною, принимается по отчёту GM-02 7296791881), РЕД.61 blend 0.
+
+### Команды (R1.2; R1 — аналогично с `a47aaaa`/порт 4110)
+
+```
+bash /tmp/dmr/build-candidate.sh                      # name=iris-r1.2-3dbef7d ref=3dbef7d: git archive → npm ci (12 s) → next build (30 s, EXIT 0)
+cd /tmp/wt/iris-r1.2-3dbef7d && DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test npx next start -p 4112
+LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node harness/accept.mjs --base=http://127.0.0.1:4112 --label="iris-r1.2@3dbef7d" --out=/tmp/acc/final/iris-r12 --routes=harness/routes.candidate.json   # exit 0; 11 поверхностей × 2 вьюпорта × 5 режимов
+LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node harness/accept.mjs --base=http://127.0.0.1:4113 --label="gm02@f81f24a" --only=home --out=/tmp/acc/final/gm02-f81f24a   # exit 0
+node harness/compare.mjs --candidate=/tmp/acc/final/iris-r12 --baseline=/tmp/acc/final/gm02-2c39750 --baseline=/tmp/acc/final/gm04 --out=candidate/iris-r1.2-3dbef7d/COMPARE.md --pairs=candidate/iris-r1.2-3dbef7d/pairs
+node harness/shots.mjs --in=/tmp/acc/final/iris-r12 --out=candidate/iris-r1.2-3dbef7d --width=640 --quality=55 && cp /tmp/acc/final/iris-r12/results.json candidate/iris-r1.2-3dbef7d/
+# пробы: harness/probes/{h1probe,reel,fcprobe}.mjs (порт в коде пробы)
+```
+
+### NOT RUN на кандидате (не подменять PASS)
+
+Firefox, WebKit, NVDA, JAWS, VoiceOver, TalkBack, физические устройства, реальная Windows High Contrast (только эмуляция Chromium `forcedColors: 'active'`), zoom/reflow 320 px / 400 %, уровни спойлеров MINOR/MAJOR, маршруты `/making`, `/labs/*`, `/methodology`, LCP/CLS, PDF-печать, tsc/eslint/tests (не моя роль — IRIS/VERNIER/GAUGE), Vercel. Для `gm02@f81f24a` прогнана только главная (`--only=home`), РЕД.60 (плашка фильма) мною не измерялся.
+
 ## Как воспроизвести
 
 ```
@@ -13,7 +91,9 @@ npm install --prefix /tmp/arena-browser --no-audit --no-fund @sparticuz/chromium
 export LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib:$LD_LIBRARY_PATH
 node docs/supermax/ACCEPTANCE/SEXTANT/harness/accept.mjs --base=http://127.0.0.1:<port> --label=<name>@<sha> --out=/tmp/acc/<name>
 # кропы провалов контраста accept.mjs пишет сам: <surface>.<vp>.screen.failNN.png (из того же тайла, в котором измерен узел)
-node docs/supermax/ACCEPTANCE/SEXTANT/harness/report.mjs --in=/tmp/acc/<name> --out=docs/supermax/ACCEPTANCE/SEXTANT/MATRIX.md
+# кандидат: --routes=docs/supermax/ACCEPTANCE/SEXTANT/harness/routes.candidate.json (11 поверхностей); частичный прогон: --only=home
+# compare: node …/harness/compare.mjs --candidate=/tmp/acc/<cand> --baseline=/tmp/acc/<before> --out=…/candidate/<name>/COMPARE.md --pairs=…/candidate/<name>/pairs
+node docs/supermax/ACCEPTANCE/SEXTANT/harness/report.mjs --in=/tmp/acc/<name> [--in=…] --out=docs/supermax/ACCEPTANCE/SEXTANT/MATRIX.md --sha=<label>=<full sha>,… --notes=docs/supermax/ACCEPTANCE/SEXTANT/harness/sections/candidate.md
 node docs/supermax/ACCEPTANCE/SEXTANT/harness/shots.mjs --in=/tmp/acc/<name> --out=docs/supermax/ACCEPTANCE/SEXTANT/baseline/<name>
 ```
 
@@ -27,6 +107,225 @@ node docs/supermax/ACCEPTANCE/SEXTANT/harness/shots.mjs --in=/tmp/acc/<name> --o
 - Печать в PDF (проверена только print-media эмуляция; разрывы страниц не оценивались).
 - Node 24 (как в CI) — сборки и прогоны на Node 22.
 - Визуальное сравнение «до/после» будет выполнено на candidate SHA IRIS; ниже — baseline «до».
+
+## iris-r1.2@3dbef7d · `3dbef7deb7f4299bb8e8c8e550290c647ce77233`
+
+Прогон: 2026-12-01T01:17:36.615Z → 2026-12-01T01:38:16.368Z · base `http://127.0.0.1:4112` · results: `iris-r12/results.json`
+
+| Поверхность | Маршрут | Desktop: status | contrast (fail/checked) | axe | keyboard/focus | reduced-motion | forced-colors | no-JS | print | Mobile: status | contrast | axe | keyboard/focus | reduced-motion | forced-colors | overflowX |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Главная | `/` | 200 | 0/82 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/82 | ✅ words 363 vs 363 (JS) | 363 words vs 363 (screen) | 200 | 0/77 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/77 | нет |
+| Каталог | `/films` | 200 | 0/38 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/38 | ✅ words 147 vs 147 (JS) | 147 words vs 147 (screen) | 200 | 0/37 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/37 | нет |
+| Фильм | `/films/the-truman-show` | 200 | 0/72 | 0 | 19 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/72 | ✅ words 570 vs 570 (JS) | 785 words vs 570 (screen) | 200 | ❌ 1/68 | 0 | 19 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/68 | нет |
+| Фильм @FULL | `/films/the-truman-show?spoilers=full` | 200 | 0/444 | 0 | 24 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/444 | ✅ words 6440 vs 6440 (JS) | 15746 words vs 6440 (screen) | 200 | ❌ 1/427 | 0 | 23 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/427 | нет |
+| Фильм @ENDING | `/films/the-truman-show?spoilers=ending` | 200 | 0/421 | 0 | 24 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/421 | ✅ words 5983 vs 5983 (JS) | 14440 words vs 5983 (screen) | 200 | ❌ 1/409 | 0 | 23 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/409 | нет |
+| Reader | `/films/the-truman-show/article` | 200 | 0/72 | 0 | 19 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/72 | ✅ words 570 vs 570 (JS) | 785 words vs 570 (screen) | 200 | ❌ 1/68 | 0 | 19 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/68 | нет |
+| Reader @FULL | `/films/the-truman-show/article?spoilers=full` | 200 | 0/444 | 0 | 24 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/444 | ✅ words 6440 vs 6440 (JS) | 15746 words vs 6440 (screen) | 200 | ❌ 1/427 | 0 | 23 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/427 | нет |
+| Study | `/films/the-truman-show/study/kitchen` | 200 | 0/22 | 0 | 9 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/22 | ✅ words 100 vs 100 (JS) | 100 words vs 100 (screen) | 200 | 0/21 | 0 | 9 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/21 | нет |
+| DIVE | `/films/the-truman-show/dive` | 200 | 0/106 | 0 | 43 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/106 | ⚠ words 759 vs 741 (JS) | 741 words vs 741 (screen) | 200 | 0/104 | 0 | 43 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/104 | нет |
+| Session (индекс) | `/films/the-truman-show/session` | 200 | 0/27 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/27 | ✅ words 152 vs 152 (JS) | 97 words vs 152 (screen) | 200 | 0/26 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/26 | нет |
+| Session (вход) | `/films/the-truman-show/session/truman-session-02` | 200 | 0/27 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/27 | ✅ words 152 vs 152 (JS) | 97 words vs 152 (screen) | 200 | 0/26 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/26 | нет |
+
+### Находки (56)
+
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Главная · desktop · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Главная · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм · desktop · forced: mix-blend-mode — 1 элементов
+- ❌ Фильм · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 68 проверенных (1 уникальных сочетаний); кропы: `film.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Reader · desktop · forced: mix-blend-mode — 1 элементов
+- ❌ Reader · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 68 проверенных (1 уникальных сочетаний); кропы: `reader.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Reader · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ DIVE · desktop · nojs: без JS слов 759 vs 741 с JS (Δ18)
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ DIVE · mobile · nojs: без JS слов 757 vs 739 с JS (Δ18)
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Session (индекс) · desktop · print: print скрывает часть контента — 97 слов vs 152 на экране
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Session (вход) · desktop · print: print скрывает часть контента — 97 слов vs 152 на экране
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Фильм @FULL · desktop · reduced: анимаций выполняется при load — 2
+- ❌ Фильм @FULL · desktop · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Фильм @FULL · desktop · forced: mix-blend-mode — 2 элементов
+- ❌ Фильм @FULL · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 427 проверенных (1 уникальных сочетаний); кропы: `film-full.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Фильм @FULL · mobile · reduced: анимаций выполняется при load — 2
+- ❌ Фильм @FULL · mobile · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Фильм @FULL · mobile · forced: mix-blend-mode — 2 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм @ENDING · desktop · forced: mix-blend-mode — 1 элементов
+- ❌ Фильм @ENDING · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 409 проверенных (1 уникальных сочетаний); кропы: `film-ending.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм @ENDING · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Reader @FULL · desktop · reduced: анимаций выполняется при load — 2
+- ❌ Reader @FULL · desktop · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Reader @FULL · desktop · forced: mix-blend-mode — 2 элементов
+- ❌ Reader @FULL · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 427 проверенных (1 уникальных сочетаний); кропы: `reader-full.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Reader @FULL · mobile · reduced: анимаций выполняется при load — 2
+- ❌ Reader @FULL · mobile · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Reader @FULL · mobile · forced: mix-blend-mode — 2 элементов
+
+## iris-r1@a47aaaa · `a47aaaa0559a2ae5a8b792dc90844831fceec528`
+
+Прогон: 2026-12-01T00:45:02.118Z → 2026-12-01T01:04:50.168Z · base `http://127.0.0.1:4110` · results: `iris/results.json`
+
+| Поверхность | Маршрут | Desktop: status | contrast (fail/checked) | axe | keyboard/focus | reduced-motion | forced-colors | no-JS | print | Mobile: status | contrast | axe | keyboard/focus | reduced-motion | forced-colors | overflowX |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Главная | `/` | 200 | ❌ 1/82 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | ✅ words 363 vs 363 (JS) | 363 words vs 363 (screen) | 200 | ❌ 2/77 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | нет |
+| Каталог | `/films` | 200 | 0/38 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | ✅ words 147 vs 147 (JS) | 147 words vs 147 (screen) | 200 | 0/37 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | нет |
+| Фильм | `/films/the-truman-show` | 200 | 0/72 | 0 | 19 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | ✅ words 571 vs 571 (JS) | 786 words vs 571 (screen) | 200 | ❌ 1/68 | 0 | 19 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | нет |
+| Фильм @FULL | `/films/the-truman-show?spoilers=full` | 200 | 0/444 | 0 | 24 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 | ✅ words 6441 vs 6441 (JS) | 15747 words vs 6441 (screen) | 200 | ❌ 1/427 | 0 | 23 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 | нет |
+| Фильм @ENDING | `/films/the-truman-show?spoilers=ending` | 200 | 0/421 | 0 | 24 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | ✅ words 5984 vs 5984 (JS) | 14441 words vs 5984 (screen) | 200 | ❌ 1/409 | 0 | 23 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | нет |
+| Reader | `/films/the-truman-show/article` | 200 | 0/72 | 0 | 19 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | ✅ words 571 vs 571 (JS) | 786 words vs 571 (screen) | 200 | ❌ 1/68 | 0 | 19 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | нет |
+| Reader @FULL | `/films/the-truman-show/article?spoilers=full` | 200 | 0/444 | 0 | 24 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 | ✅ words 6441 vs 6441 (JS) | 15747 words vs 6441 (screen) | 200 | ❌ 1/427 | 0 | 23 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 | нет |
+| Study | `/films/the-truman-show/study/kitchen` | 200 | 0/22 | 0 | 9 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | ✅ words 100 vs 100 (JS) | 100 words vs 100 (screen) | 200 | 0/21 | 0 | 9 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | нет |
+| DIVE | `/films/the-truman-show/dive` | 200 | 0/106 | 0 | 43 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | ⚠ words 760 vs 742 (JS) | 742 words vs 742 (screen) | 200 | 0/104 | 0 | 43 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | нет |
+| Session (индекс) | `/films/the-truman-show/session` | 200 | 0/27 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | ✅ words 152 vs 152 (JS) | 97 words vs 152 (screen) | 200 | 0/26 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | нет |
+| Session (вход) | `/films/the-truman-show/session/truman-session-02` | 200 | 0/27 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | ✅ words 152 vs 152 (JS) | 97 words vs 152 (screen) | 200 | 0/26 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | нет |
+
+### Находки (61)
+
+- ❌ Главная · desktop · screen: контраст 3.69:1 (мин. 2.2:1), нужно 4.5, доля площади ниже нормы 100 % — #e8cba1 на #656669, span 9.6px/500, «01», box 101,1040,15,13
+  - всего узлов с провалом: 1 из 82 проверенных (1 уникальных сочетаний); кропы: `home.desktop.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Главная · desktop · forced: mix-blend-mode — 1 элементов
+- ❌ Главная · mobile · screen: контраст 4.02:1 (мин. 2.32:1), нужно 4.5, доля площади ниже нормы 100 % — #e8cba1 на #5c6169, span 9.6px/500, «01», box 42,988,15,13
+- ❌ Главная · mobile · screen: контраст 1.72:1 (мин. 1.44:1), нужно 4.5, доля площади ниже нормы 100 % — #f4f0e9 на #adbbca, strong 15.2px/500, «Шоу Трумана», box 35,1020,111,22
+  - всего узлов с провалом: 2 из 77 проверенных (2 уникальных сочетаний); кропы: `home.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Главная · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм · desktop · forced: mix-blend-mode — 1 элементов
+- ❌ Фильм · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 68 проверенных (1 уникальных сочетаний); кропы: `film.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Reader · desktop · forced: mix-blend-mode — 1 элементов
+- ❌ Reader · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 68 проверенных (1 уникальных сочетаний); кропы: `reader.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Reader · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ DIVE · desktop · nojs: без JS слов 760 vs 742 с JS (Δ18)
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ DIVE · mobile · nojs: без JS слов 758 vs 740 с JS (Δ18)
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Session (индекс) · desktop · print: print скрывает часть контента — 97 слов vs 152 на экране
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Session (вход) · desktop · print: print скрывает часть контента — 97 слов vs 152 на экране
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Фильм @FULL · desktop · reduced: анимаций выполняется при load — 2
+- ❌ Фильм @FULL · desktop · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Фильм @FULL · desktop · forced: mix-blend-mode — 2 элементов
+- ❌ Фильм @FULL · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 427 проверенных (1 уникальных сочетаний); кропы: `film-full.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Фильм @FULL · mobile · reduced: анимаций выполняется при load — 2
+- ❌ Фильм @FULL · mobile · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Фильм @FULL · mobile · forced: mix-blend-mode — 2 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм @ENDING · desktop · forced: mix-blend-mode — 1 элементов
+- ❌ Фильм @ENDING · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 409 проверенных (1 уникальных сочетаний); кропы: `film-ending.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм @ENDING · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Reader @FULL · desktop · reduced: анимаций выполняется при load — 2
+- ❌ Reader @FULL · desktop · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Reader @FULL · desktop · forced: mix-blend-mode — 2 элементов
+- ❌ Reader @FULL · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 427 проверенных (1 уникальных сочетаний); кропы: `reader-full.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Reader @FULL · mobile · reduced: анимаций выполняется при load — 2
+- ❌ Reader @FULL · mobile · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Reader @FULL · mobile · forced: mix-blend-mode — 2 элементов
+
+## gm02@2c39750 · `2c397508662b259d6c324df71da9d3638792e9d5`
+
+Прогон: 2026-12-01T01:04:56.413Z → 2026-12-01T01:09:48.479Z · base `http://127.0.0.1:4111` · results: `gm02-2c39750/results.json`
+
+| Поверхность | Маршрут | Desktop: status | contrast (fail/checked) | axe | keyboard/focus | reduced-motion | forced-colors | no-JS | print | Mobile: status | contrast | axe | keyboard/focus | reduced-motion | forced-colors | overflowX |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Главная | `/` | 200 | ❌ 1/82 | 0 | 13 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | ✅ words 363 vs 363 (JS) | 363 words vs 363 (screen) | 200 | ❌ 2/77 | 0 | 13 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | нет |
+| Каталог | `/films` | 200 | 0/38 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | ✅ words 147 vs 147 (JS) | 147 words vs 147 (screen) | 200 | 0/37 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | нет |
+| Фильм | `/films/the-truman-show` | 200 | 0/68 | 0 | 18 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | ✅ words 552 vs 552 (JS) | 770 words vs 552 (screen) | 200 | ❌ 1/66 | 0 | 18 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | нет |
+| Reader | `/films/the-truman-show/article` | 200 | 0/68 | 0 | 18 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | ✅ words 552 vs 552 (JS) | 770 words vs 552 (screen) | 200 | ❌ 1/66 | 0 | 18 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | нет |
+| Study | `/films/the-truman-show/study/kitchen` | 200 | 0/22 | 0 | 9 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | ✅ words 100 vs 100 (JS) | 100 words vs 100 (screen) | 200 | 0/21 | 0 | 9 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | нет |
+| DIVE | `/films/the-truman-show/dive` | 200 | 0/106 | 0 | 43 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | ⚠ words 760 vs 742 (JS) | 742 words vs 742 (screen) | 200 | 0/104 | 0 | 43 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | нет |
+| Session (индекс) | — | нет на этом SHA (/films/the-truman-show/session→404, /session→404) | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Session (вход) | — | нет на этом SHA (/films/the-truman-show/session/truman-session-02→404, /films/the-truman-show/session/02→404) | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+
+### Находки (29)
+
+- ❌ Главная · desktop · screen: контраст 3.68:1 (мин. 2.2:1), нужно 4.5, доля площади ниже нормы 100 % — #e8cba1 на #666669, span 9.6px/500, «01», box 101,1014,15,13
+  - всего узлов с провалом: 1 из 82 проверенных (1 уникальных сочетаний); кропы: `home.desktop.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Главная · desktop · forced: mix-blend-mode — 1 элементов
+- ❌ Главная · mobile · screen: контраст 4.02:1 (мин. 2.31:1), нужно 4.5, доля площади ниже нормы 100 % — #e8cba1 на #5c6168, span 9.6px/500, «01», box 42,955,15,13
+- ❌ Главная · mobile · screen: контраст 1.72:1 (мин. 1.44:1), нужно 4.5, доля площади ниже нормы 100 % — #f4f0e9 на #adbbca, strong 15.2px/500, «Шоу Трумана», box 35,987,111,22
+  - всего узлов с провалом: 2 из 77 проверенных (2 уникальных сочетаний); кропы: `home.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Главная · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм · desktop · forced: mix-blend-mode — 1 элементов
+- ❌ Фильм · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 66 проверенных (1 уникальных сочетаний); кропы: `film.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Reader · desktop · forced: mix-blend-mode — 1 элементов
+- ❌ Reader · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 66 проверенных (1 уникальных сочетаний); кропы: `reader.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Reader · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ DIVE · desktop · nojs: без JS слов 760 vs 742 с JS (Δ18)
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ DIVE · mobile · nojs: без JS слов 758 vs 740 с JS (Δ18)
+
+## gm02@f81f24a · `f81f24abcbfdda1f889323b649c9a45cd947b0d7`
+
+Прогон: 2026-12-01T01:38:24.798Z → 2026-12-01T01:39:17.902Z · base `http://127.0.0.1:4113` · results: `gm02-f81f24a/results.json`
+
+| Поверхность | Маршрут | Desktop: status | contrast (fail/checked) | axe | keyboard/focus | reduced-motion | forced-colors | no-JS | print | Mobile: status | contrast | axe | keyboard/focus | reduced-motion | forced-colors | overflowX |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Главная | `/` | 200 | 0/82 | 0 | 13 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/82 | ✅ words 363 vs 363 (JS) | 363 words vs 363 (screen) | 200 | 0/77 | 0 | 13 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 · contrast 0/77 | нет |
+
+### Находки (2)
+
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
 
 ## main@4fc661b · `4fc661bfb564318bee37c0df771a5e32c9069dd6`
 
@@ -188,7 +487,7 @@ node docs/supermax/ACCEPTANCE/SEXTANT/harness/shots.mjs --in=/tmp/acc/<name> --o
 - ⚠ DIVE · mobile · nojs: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
 - ⚠ DIVE · mobile · nojs: без JS слов 759 vs 741 с JS (Δ18)
 
-## gm04@6380bc3 · `6380bc3`
+## gm04@6380bc3 · `6380bc3c09891f4c9537d9516738751964804a18`
 
 Прогон: 2026-12-01T00:35:37.636Z → 2026-12-01T00:39:27.438Z · base `http://127.0.0.1:4109` · results: `gm04/results.json`
 
