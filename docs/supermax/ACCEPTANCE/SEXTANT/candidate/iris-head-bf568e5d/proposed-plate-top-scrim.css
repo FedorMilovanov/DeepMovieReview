@@ -1,0 +1,1 @@
+.filmEntryPlateCopy::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 42%; background: linear-gradient(to bottom, rgb(3 3 3 / 0.66) 0%, rgb(3 3 3 / 0.34) 45%, transparent 100%); z-index: -1; pointer-events: none; }
