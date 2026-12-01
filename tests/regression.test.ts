@@ -6231,6 +6231,147 @@ test("a claim may not assert what its own cited evidence says it cannot establis
   assert.deepEqual(offenders, []);
 });
 
+test("Scripture is cited for what the cited text actually says", () => {
+  // R35. Three defects of one class, all in the biblical surfaces: a crowd was
+  // asserted to be one and the same crowd that shouted both «осанна» and
+  // «распни» (the Gospels do not report that, and no entry/Passion verse was
+  // declared at all); «Бытие 1:3» was quoted inline but never declared; and a
+  // purpose — «чтобы очнуться и вернуться» — rested on Иона 1:4, which reports
+  // the storm, not its goal. The outcome verses (1:16, 3:10) carry the purpose;
+  // the event verse alone does not.
+  //
+  // Book abbreviations are normalised because the prose writes «Ин 8:31–32»
+  // while scriptureRefs writes «Иоанна 8:31–32»: a gate comparing raw strings
+  // would report every abbreviation as an undeclared citation.
+  const books: Record<string, string> = {
+    "бытие": "gen", "быт": "gen",
+    "исход": "exod", "исх": "exod",
+    "псалом": "ps", "псал": "ps", "пс": "ps",
+    "деяния": "acts", "деян": "acts",
+    "иоанна": "john", "иоанн": "john", "ин": "john",
+    "римлянам": "rom", "рим": "rom",
+    "галатам": "gal", "гал": "gal",
+    "матфея": "matt", "матфе": "matt", "мф": "matt",
+    "марка": "mark", "марк": "mark", "мк": "mark",
+    "луки": "luke", "лука": "luke", "лк": "luke",
+    "коринфянам": "cor", "кор": "cor",
+    "иона": "jonah", "ионы": "jonah", "ион": "jonah",
+    "притчи": "prov", "притч": "prov",
+    "иаков": "james", "иак": "james",
+    "судей": "judg", "суд": "judg",
+    "тимофею": "tim", "тим": "tim",
+    "ефесянам": "eph", "еф": "eph",
+    "второзаконие": "deut", "втор": "deut",
+    "евреям": "heb", "евр": "heb",
+  };
+  const citations = (text: string): string[] => {
+    const found: string[] = [];
+    for (const match of text.matchAll(/([А-Я][а-яё]+)\s(\d+):(\d+(?:[–-]\d+)?)/g)) {
+      const id = books[match[1].toLowerCase()];
+      if (id) found.push(`${id} ${match[2]}:${match[3].replace(/-/g, "–")}`);
+    }
+    return found;
+  };
+
+  // A quoted cry needs a verse for that cry, not merely a Gospel reference.
+  const cries: Record<string, string[]> = {
+    "осанна": ["matt 21:9", "mark 11:9", "john 12:13"],
+    "распни": ["luke 23:21", "john 19:15", "matt 27:22"],
+  };
+  // Verses that report an act without stating its purpose. A purpose claimed
+  // from one of these needs a second verse from the same book that carries it.
+  const eventOnly = new Set(["jonah 1:4"]);
+  const purpose = /с другой целью|чтобы очнуться и вернуться/i;
+  // Two crowds, one identity: the wording that asserts what the text leaves open.
+  const sameCrowd = /та толпа, что кричала/i;
+
+  type Surface = { where: string; text: string; refs: string[] };
+  const scan = (surfaces: Surface[]): string[] => {
+    const found: string[] = [];
+    for (const surface of surfaces) {
+      const declared = new Set(surface.refs.flatMap(citations));
+      for (const cite of new Set(citations(surface.text))) {
+        if (!declared.has(cite)) found.push(`${surface.where}: inline ${cite} is not declared`);
+      }
+      for (const [cry, allowed] of Object.entries(cries)) {
+        if (!new RegExp(`«${cry}»`, "i").test(surface.text)) continue;
+        if (!allowed.some((ref) => declared.has(ref))) {
+          found.push(`${surface.where}: «${cry}» is quoted without a verse for it`);
+        }
+      }
+      if (purpose.test(surface.text)) {
+        const events = surface.refs.flatMap(citations).filter((cite) => eventOnly.has(cite));
+        const eventBooks = new Set(events.map((cite) => cite.split(" ")[0]));
+        const carries = surface.refs.flatMap(citations)
+          .some((cite) => eventBooks.has(cite.split(" ")[0]) && !eventOnly.has(cite));
+        if (events.length && !carries) {
+          found.push(`${surface.where}: a purpose rests on ${events.join(",")} alone`);
+        }
+      }
+      if (sameCrowd.test(surface.text)) {
+        found.push(`${surface.where}: asserts one crowd shouted both cries`);
+      }
+    }
+    return found;
+  };
+
+  // Self-proof, both directions, one fixture per rule. Without this the gate
+  // could be green because it matches nothing at all — the R33 §50 failure.
+  // One fixture per rule, asserted separately: a single total would let one
+  // rule go silent while another double-counted and kept the sum right.
+  const rules: Array<[string, Surface, RegExp]> = [
+    ["undeclared citation", { where: "undeclared", text: "эхо «да будет свет» (Бытие 1:3)", refs: ["Бытие 1:26–27"] }, /is not declared/],
+    ["cry without a verse", { where: "cry", text: "толпа кричала «распни»", refs: ["Иоанна 8:31–32"] }, /without a verse for it/],
+    ["purpose on an event verse", { where: "purpose", text: "буря посылается с другой целью", refs: ["Иона 1:4"] }, /purpose rests on/],
+    ["one crowd, two cries", { where: "crowd", text: "та толпа, что кричала «распни» и «осанна»", refs: ["Матфея 21:9", "Луки 23:21"] }, /one crowd shouted both/],
+  ];
+  for (const [name, fixture, expected] of rules) {
+    const found = scan([fixture]);
+    assert.equal(found.length, 1, `${name}: exactly one finding, got ${found.join(" | ")}`);
+    assert.match(found[0], expected, `${name}: the finding names its own rule`);
+  }
+  assert.deepEqual(
+    scan([
+      { where: "declared", text: "эхо «да будет свет» (Быт 1:3)", refs: ["Бытие 1:3"] },
+      { where: "cry-cited", text: "кричала «распни» (Луки 23:21)", refs: ["Луки 23:21"] },
+      { where: "purpose-carried", text: "буря посылается с другой целью", refs: ["Иона 1:4", "Иона 3:10"] },
+      { where: "no-purpose", text: "Господь воздвигнул ветер (Иона 1:4)", refs: ["Иона 1:4"] },
+      { where: "two-crowds", text: "и те, кто кричал «осанна», и те, кто кричал «распни»", refs: ["Матфея 21:9", "Луки 23:21"] },
+    ]),
+    [],
+    "an abbreviated citation, a cited cry, a carried purpose and two distinct crowds are left alone",
+  );
+
+  const surfaces: Surface[] = [];
+  for (const pkg of filmPackages) {
+    for (const filmModule of pkg.modules ?? []) {
+      const record = filmModule as unknown as Record<string, unknown>;
+      if (record.kind !== "biblical-synthesis") continue;
+      surfaces.push({
+        where: `${pkg.film.slug}/${filmModule.id}`,
+        text: ["observation", "principle", "application", "qualification"]
+          .map((field) => (typeof record[field] === "string" ? (record[field] as string) : ""))
+          .join("\n"),
+        refs: (record.scriptureRefs as string[] | undefined) ?? [],
+      });
+    }
+    const article = (pkg as unknown as Record<string, unknown>).article as
+      | { sections?: Array<{ blocks?: Array<Record<string, unknown>> }> }
+      | undefined;
+    for (const section of article?.sections ?? []) {
+      for (const block of section.blocks ?? []) {
+        if (typeof block.text !== "string") continue;
+        const refs = (block.scriptureRefs as string[] | undefined) ?? [];
+        if (!refs.length) continue;
+        surfaces.push({ where: `${pkg.film.slug}/${String(block.id)}`, text: block.text, refs });
+      }
+    }
+  }
+  // Coverage must be real: the walk has to reach the surfaces it claims to guard.
+  assert.ok(surfaces.length >= 3, `the walk reaches the biblical surfaces: ${surfaces.length}`);
+  assert.deepEqual(scan(surfaces), []);
+});
+
 test("no surface denies a verification the registry records", () => {
   // Film 001's registry records an independent re-count of the master on
   // 2026-11-04. Three other surfaces still told the reader the file had not been
