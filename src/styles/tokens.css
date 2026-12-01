@@ -39,9 +39,9 @@
   --amber: var(--accent-restoration);
 
   /* Typography roles */
-  --font-display: "Oswald Variable", "Arial Narrow", "Aptos Narrow", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Inter Variable", Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-meta: "JetBrains Mono Variable", ui-monospace, "Cascadia Mono", "Segoe UI Mono", Roboto Mono, monospace;
+  --font-display: "Oswald Variable", "Oswald Fallback", "Arial Narrow", "Aptos Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter Variable", "Inter Fallback", Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-meta: "JetBrains Mono Variable", "JetBrains Mono Fallback", ui-monospace, "Cascadia Mono", "Segoe UI Mono", Roboto Mono, monospace;
   --display: var(--font-display);
   --body: var(--font-body);
 

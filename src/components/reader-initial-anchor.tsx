@@ -33,8 +33,10 @@ function hashId(): string | null {
  */
 export function ReaderInitialAnchor() {
   useEffect(() => {
+    const win = window as Window & { __dmrAnchorMounted?: boolean; __dmrReaderInput?: boolean };
+    win.__dmrAnchorMounted = true;
     const id = hashId();
-    if (!id) return;
+    if (!id || win.__dmrReaderInput) return;
 
     const root = document.documentElement;
     const previousBehavior = root.style.scrollBehavior;

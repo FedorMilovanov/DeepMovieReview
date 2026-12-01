@@ -17,6 +17,7 @@ export function ReadingOutline({ sections }: { sections: ReadingSection[] }) {
   const pendingLanding = useRef<(() => void) | null>(null);
 
   useEffect(() => {
+    delete document.documentElement.dataset.scriptsBlocked;
     // Read the section boundaries, not just the most recent observer batch.
     // A section can span several screens; reverse scroll and hash jumps must
     // still identify the last section that crossed the reading line.

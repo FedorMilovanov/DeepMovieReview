@@ -80,7 +80,7 @@ export function FilmComparisonView({ comparison, evidence: evidenceRecords }: {
       <p className="comparisonLimitation">{comparison.limitation}</p>
       <div
         className="comparisonControls"
-        aria-describedby={!hydrated ? `${comparison.id}-fallback` : undefined}
+        aria-describedby={!hydrated ? `${comparison.id}-controls-unavailable` : undefined}
       >
         <fieldset>
           <legend>Первая сторона</legend>
@@ -111,9 +111,9 @@ export function FilmComparisonView({ comparison, evidence: evidenceRecords }: {
         </button>
       </div>
       {!hydrated ? (
-        <span id={`${comparison.id}-fallback`} className="visuallyHidden">
-          Выбор сторон доступен после загрузки скриптов; сравнение Трумана и Гавела приведено ниже.
-        </span>
+        <p id={`${comparison.id}-controls-unavailable`} className="visuallyHidden">
+          Выбор сторон недоступен, пока не загружены скрипты. Сравнение приведено ниже.
+        </p>
       ) : null}
       <p className="comparisonStatus" role="status">Сравниваются: {left.name} и {right.name}.</p>
       <p className="microLabel comparisonScrollHint">Таблицу можно прокрутить по горизонтали.</p>

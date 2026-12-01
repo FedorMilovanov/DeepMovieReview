@@ -113,7 +113,7 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
           trail={[{ label: "Фильмы", href: "/films" }, { label: film.title }]}
         />
         <FilmMediaFrame slug={film.slug} variant="hero" />
-        <div className="sectionIndex">Фильм / {researchDraft ? "исследовательский черновик" : statusLabels[film.status]} / Схема {filmPackage.schemaVersion}</div>
+        <div className="sectionIndex">Фильм / {researchDraft ? "исследовательский черновик" : statusLabels[film.status]}</div>
         <h1 id="film-title">{film.title}</h1>
         <p className="sectionIntro">{film.premise}</p>
         <div className="meaningGrid">

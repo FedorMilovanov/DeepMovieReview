@@ -3,7 +3,7 @@
    list remains available even when JavaScript is disabled or blocked. */
 .articleShell > .readingOutline { display: none; }
 
-@media (scripting: enabled) {
+@media screen and (scripting: enabled) {
   /* Hide the server-rendered fallback contents before first paint so hydration
      handover does not collapse the reading column by 688px. If external scripts
      fail to load, [data-scripts-blocked] restores the in-flow list immediately. */

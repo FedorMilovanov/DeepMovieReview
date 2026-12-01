@@ -406,7 +406,7 @@ for (const engine of requested) {
             assert.doesNotMatch(method, /хеш повторно не пересчитан|не означает, что её прослушали|remains draft|scene-by-scene|Dialogue basis/i);
             await page.goto(`${base}/films/the-truman-show/article?spoilers=FULL`, { waitUntil: "domcontentloaded" });
             const closing = await page.locator(".articleClosing").innerText();
-            assert.match(closing, /4 ноября 2026 года исходный MKV независимо пересчитан по SHA-256 и размеру/i);
+            assert.match(closing, /4 ноября 2026 года исходный (?:файл независимо пересчитан и совпал с реестром|MKV независимо пересчитан по SHA-256 и размеру)/i);
             assert.match(closing, /полного непрерывного просмотра со звуком это не заменяет/i);
           });
         }

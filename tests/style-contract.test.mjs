@@ -1162,3 +1162,22 @@ test("a region without snapping is scrolled directly and never restyled", async 
   }
 });
 
+test("metric-compatible fallback faces and outline slot geometry keep cold-font and hydration handover neutral", () => {
+  const fontsCss = readFileSync("src/styles/fonts.css", "utf8");
+  for (const family of ["Inter Fallback", "Oswald Fallback", "JetBrains Mono Fallback"]) {
+    assert.ok(fontsCss.includes(`font-family: "${family}"`), `${family} must be declared in fonts.css`);
+  }
+  assert.match(fontsCss, /unicode-range:\s*U\+0030;\s*size-adjust:\s*99\.6%/);
+  assert.match(fontsCss, /unicode-range:\s*U\+0400-0437;\s*size-adjust:\s*92\.5%/);
+  assert.match(fontsCss, /unicode-range:\s*U\+0438-04FF;\s*size-adjust:\s*92\.4%/);
+
+  const headerCss = readFileSync("src/styles/shell/header.css", "utf8");
+  assert.match(headerCss, /\.readingOutlineSlot:empty::before\s*\{[^}]*padding-inline-start:\s*calc\(0\.8rem \+ 1px\)/);
+  assert.match(headerCss, /\.readingOutlineSlot:empty::after\s*\{[^}]*padding-inline-end:\s*calc\(0\.8rem \+ 1px\)/);
+
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  assert.match(layout, /window\.__next_f\.push===Array\.prototype\.push/);
+  assert.match(layout, /window\.__dmrAnchorMounted/);
+});
+
+
