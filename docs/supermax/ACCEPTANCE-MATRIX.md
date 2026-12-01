@@ -14,13 +14,13 @@
 | Аудит зависимостей (все / прод) | **pass** | `npm audit --audit-level=info` → 0 | `1d69615` |
 | Типы | **pass** | `tsc --noEmit` → 0 | `1d69615` |
 | Линт | **pass** | eslint + oxlint, 0/0 | `1d69615` |
-| Контракт стилей | **pass** | `style-contract` 74 CSS-файла; `--test` 97/97 | `1d69615` |
+| Контракт стилей | **pass** | `style-contract` 74 CSS-файла; `--test` **100/100** (после R29 +3 поведенческих) | `34464e8` |
 | Домен | **FAIL 255/256** | единственный красный — **тест 34**, владелец REGE | `1d69615` |
 | Сборка (публичная) | **pass** | `next build` → 0 | `1d69615` |
-| Сборка (CI-конфигурация) | **pass** | `DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=…` | `61eedf8` |
-| Production smoke (210 строк из workflow) | **pass** | `Verified homepage state: published-preview` | `61eedf8` |
-| Canonical-reader | **pass** | 91/91 путей | `1d69615` |
-| axe, Chromium | **pass** | 31 скан / 0 нарушений | `1d69615` |
+| Сборка (CI-конфигурация) | **pass** | `DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=…` | `34464e8` |
+| Production smoke (210 строк из workflow) | **pass** | `Verified homepage state: published-preview`, exit 0 | `34464e8` |
+| Canonical-reader | **pass** | 91/91 путей, 94 с | `34464e8` |
+| axe, Chromium | **pass** | 31 скан / 0 нарушений | `34464e8` |
 | Rendered contrast (Chromium) | **pass** | после переноса R29 (`34464e8`): 23 замера, 5 872 диапазона, **0 ниже порога, 0 missing**, tileLimit false везде, exit 0. До переноса: 2 состояния с 4 `missing owners` при 0 диапазонов ниже нормы | `34464e8` |
 | Rendered contrast (Firefox / WebKit) | **NOT RUN здесь** | движков в песочнице нет; job в CI прогоняет оба, числа из логов недоступны — только конклюжен | — |
 | `tests/bundle-tools.test.mjs` | **не выполнен в валидной среде** | нужен ffmpeg ≥ 5.1 (`-fps_mode`); в песочнице только 4.0 | — |
