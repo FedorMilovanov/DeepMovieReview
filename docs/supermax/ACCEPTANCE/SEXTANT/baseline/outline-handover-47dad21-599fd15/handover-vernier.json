@@ -1,0 +1,78 @@
+{
+  "base": "http://127.0.0.1:4138",
+  "route": "/films/the-truman-show/article?spoilers=major#truman-article-bonds",
+  "target": "truman-article-bonds",
+  "maxCls": 0.02,
+  "width": 1440,
+  "rows": [
+    {
+      "rate": 1,
+      "run": 1,
+      "width": 1440,
+      "cls": 0,
+      "shifts": [],
+      "listHeightBeforeHydration": 0,
+      "listStillPresent": false,
+      "landingTop": 194
+    },
+    {
+      "rate": 1,
+      "run": 2,
+      "width": 1440,
+      "cls": 0,
+      "shifts": [],
+      "listHeightBeforeHydration": 0,
+      "listStillPresent": false,
+      "landingTop": 194
+    },
+    {
+      "rate": 1,
+      "run": 3,
+      "width": 1440,
+      "cls": 0,
+      "shifts": [],
+      "listHeightBeforeHydration": 0,
+      "listStillPresent": false,
+      "landingTop": 194
+    },
+    {
+      "rate": 8,
+      "run": 1,
+      "width": 1440,
+      "cls": 0,
+      "shifts": [],
+      "listHeightBeforeHydration": 0,
+      "listStillPresent": false,
+      "landingTop": 194
+    },
+    {
+      "rate": 8,
+      "run": 2,
+      "width": 1440,
+      "cls": 0,
+      "shifts": [],
+      "listHeightBeforeHydration": 0,
+      "listStillPresent": false,
+      "landingTop": 194
+    },
+    {
+      "rate": 8,
+      "run": 3,
+      "width": 1440,
+      "cls": 0.0008,
+      "shifts": [
+        {
+          "value": 0.0008,
+          "startTime": 495,
+          "sources": [
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "listHeightBeforeHydration": 0,
+      "listStillPresent": false,
+      "landingTop": 194
+    }
+  ],
+  "failures": 0
+}

@@ -1,0 +1,8 @@
+1x run1 cls=0 list=0px survived=false landing=194px
+1x run2 cls=0 list=0px survived=false landing=194px
+1x run3 cls=0 list=0px survived=false landing=194px
+8x run1 cls=0 list=0px survived=false landing=194px
+8x run2 cls=0 list=0px survived=false landing=194px
+8x run3 cls=0.0008 list=0px survived=false landing=194px
+
+6 runs, 0 over budget (max CLS 0.02). Raw rows in reader-handover-report/summary.json

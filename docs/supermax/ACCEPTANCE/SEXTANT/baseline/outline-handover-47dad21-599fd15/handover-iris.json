@@ -1,0 +1,205 @@
+{
+  "base": "http://127.0.0.1:4137",
+  "route": "/films/the-truman-show/article?spoilers=major#truman-article-bonds",
+  "target": "truman-article-bonds",
+  "maxCls": 0.02,
+  "width": 1440,
+  "rows": [
+    {
+      "rate": 1,
+      "run": 1,
+      "width": 1440,
+      "cls": 0.2924,
+      "shifts": [
+        {
+          "value": 0,
+          "startTime": 675,
+          "sources": [
+            "NAV.siteNav",
+            "."
+          ]
+        },
+        {
+          "value": 0.0292,
+          "startTime": 816,
+          "sources": [
+            "::before."
+          ]
+        },
+        {
+          "value": 0.2632,
+          "startTime": 913,
+          "sources": [
+            "SECTION.sectionShell sectionRule articleSection",
+            "SECTION.sectionShell sectionRule articleSection",
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "listHeightBeforeHydration": 502,
+      "listStillPresent": false,
+      "landingTop": 160
+    },
+    {
+      "rate": 1,
+      "run": 2,
+      "width": 1440,
+      "cls": 0.2768,
+      "shifts": [
+        {
+          "value": 0.0136,
+          "startTime": 352,
+          "sources": [
+            "::before.",
+            "NAV.siteNav",
+            ".",
+            "SPAN."
+          ]
+        },
+        {
+          "value": 0.2632,
+          "startTime": 607,
+          "sources": [
+            "SECTION.sectionShell sectionRule articleSection",
+            "SECTION.sectionShell sectionRule articleSection",
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "listHeightBeforeHydration": 502,
+      "listStillPresent": false,
+      "landingTop": 160
+    },
+    {
+      "rate": 1,
+      "run": 3,
+      "width": 1440,
+      "cls": 0.2768,
+      "shifts": [
+        {
+          "value": 0.0136,
+          "startTime": 395,
+          "sources": [
+            "::before.",
+            "NAV.siteNav",
+            ".",
+            "SPAN."
+          ]
+        },
+        {
+          "value": 0.2632,
+          "startTime": 741,
+          "sources": [
+            "SECTION.sectionShell sectionRule articleSection",
+            "SECTION.sectionShell sectionRule articleSection",
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "listHeightBeforeHydration": 502,
+      "listStillPresent": false,
+      "landingTop": 160
+    },
+    {
+      "rate": 8,
+      "run": 1,
+      "width": 1440,
+      "cls": 0.2924,
+      "shifts": [
+        {
+          "value": 0,
+          "startTime": 933,
+          "sources": [
+            "NAV.siteNav",
+            "."
+          ]
+        },
+        {
+          "value": 0.0292,
+          "startTime": 1323,
+          "sources": [
+            "::before."
+          ]
+        },
+        {
+          "value": 0.2632,
+          "startTime": 2408,
+          "sources": [
+            "SECTION.sectionShell sectionRule articleSection",
+            "SECTION.sectionShell sectionRule articleSection",
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "listHeightBeforeHydration": 502,
+      "listStillPresent": false,
+      "landingTop": 160
+    },
+    {
+      "rate": 8,
+      "run": 2,
+      "width": 1440,
+      "cls": 0.2924,
+      "shifts": [
+        {
+          "value": 0,
+          "startTime": 563,
+          "sources": [
+            "NAV.siteNav",
+            "."
+          ]
+        },
+        {
+          "value": 0.0292,
+          "startTime": 1110,
+          "sources": [
+            "::before."
+          ]
+        },
+        {
+          "value": 0.2632,
+          "startTime": 2478,
+          "sources": [
+            "SECTION.sectionShell sectionRule articleSection",
+            "SECTION.sectionShell sectionRule articleSection",
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "listHeightBeforeHydration": 502,
+      "listStillPresent": false,
+      "landingTop": 160
+    },
+    {
+      "rate": 8,
+      "run": 3,
+      "width": 1440,
+      "cls": 0.2768,
+      "shifts": [
+        {
+          "value": 0.0136,
+          "startTime": 1501,
+          "sources": [
+            "::before.",
+            "NAV.siteNav",
+            ".",
+            "SPAN."
+          ]
+        },
+        {
+          "value": 0.2632,
+          "startTime": 2666,
+          "sources": [
+            "SECTION.sectionShell sectionRule articleSection",
+            "SECTION.sectionShell sectionRule articleSection",
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "listHeightBeforeHydration": 502,
+      "listStillPresent": false,
+      "landingTop": 160
+    }
+  ],
+  "failures": 6
+}

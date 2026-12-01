@@ -1,0 +1,14 @@
+1x run1 cls=0.2924 list=502px survived=false landing=160px  OVER BUDGET
+   sources: [{"value":0,"startTime":675,"sources":["NAV.siteNav","."]},{"value":0.0292,"startTime":816,"sources":["::before."]},{"value":0.2632,"startTime":913,"sources":["SECTION.sectionShell sectionRule articleSection","SECTION.sectionShell sectionRule articleSection","NAV.siteNav"]}]
+1x run2 cls=0.2768 list=502px survived=false landing=160px  OVER BUDGET
+   sources: [{"value":0.0136,"startTime":352,"sources":["::before.","NAV.siteNav",".","SPAN."]},{"value":0.2632,"startTime":607,"sources":["SECTION.sectionShell sectionRule articleSection","SECTION.sectionShell sectionRule articleSection","NAV.siteNav"]}]
+1x run3 cls=0.2768 list=502px survived=false landing=160px  OVER BUDGET
+   sources: [{"value":0.0136,"startTime":395,"sources":["::before.","NAV.siteNav",".","SPAN."]},{"value":0.2632,"startTime":741,"sources":["SECTION.sectionShell sectionRule articleSection","SECTION.sectionShell sectionRule articleSection","NAV.siteNav"]}]
+8x run1 cls=0.2924 list=502px survived=false landing=160px  OVER BUDGET
+   sources: [{"value":0,"startTime":933,"sources":["NAV.siteNav","."]},{"value":0.0292,"startTime":1323,"sources":["::before."]},{"value":0.2632,"startTime":2408,"sources":["SECTION.sectionShell sectionRule articleSection","SECTION.sectionShell sectionRule articleSection","NAV.siteNav"]}]
+8x run2 cls=0.2924 list=502px survived=false landing=160px  OVER BUDGET
+   sources: [{"value":0,"startTime":563,"sources":["NAV.siteNav","."]},{"value":0.0292,"startTime":1110,"sources":["::before."]},{"value":0.2632,"startTime":2478,"sources":["SECTION.sectionShell sectionRule articleSection","SECTION.sectionShell sectionRule articleSection","NAV.siteNav"]}]
+8x run3 cls=0.2768 list=502px survived=false landing=160px  OVER BUDGET
+   sources: [{"value":0.0136,"startTime":1501,"sources":["::before.","NAV.siteNav",".","SPAN."]},{"value":0.2632,"startTime":2666,"sources":["SECTION.sectionShell sectionRule articleSection","SECTION.sectionShell sectionRule articleSection","NAV.siteNav"]}]
+
+6 runs, 6 over budget (max CLS 0.02). Raw rows in reader-handover-report/summary.json
