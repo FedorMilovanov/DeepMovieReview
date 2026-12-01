@@ -779,6 +779,45 @@ for (const width of [1440, 390]) {
   }
 }
 
+// РЕД.71 (WORK-ORDER-COPY P1/P3, EDITORIAL-STANDARD §1.1/§1.6): the medium type
+// («Авторская иллюстрация», «Кадр фильма ·») is a service label answering the
+// editors' question, not the reader's. It must not be printed under pictures,
+// while the drawing≠frame provenance MUST survive in alt for screen readers.
+// Prose paragraphs are excluded: an article sentence may legitimately discuss a
+// frame. Lock both halves so neither the label nor the honesty can regress.
+{
+  try {
+    const probe = async (path) => {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+      const page = await ctx.newPage();
+      try {
+        await page.goto(BASE + path, { waitUntil: "load" });
+        await page.waitForTimeout(1200);
+        return await page.evaluate(() => {
+          let labels = 0;
+          const walker = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement?.closest("p.articleParagraph")) continue;
+            if (/Авторская иллюстрация|Кадр фильма\s*·/.test(node.textContent)) labels += 1;
+          }
+          const alts = Array.from(document.querySelectorAll("main img[alt]")).map((i) => i.alt);
+          return { labels, altProvenance: alts.filter((a) => /не кадр из фильма/.test(a)).length };
+        });
+      } finally {
+        await ctx.close();
+      }
+    };
+    const article = await probe("/films/the-truman-show/article?spoilers=full");
+    const study = await probe("/films/the-truman-show/study/kitchen?spoilers=full");
+    record("РЕД.71 no visible medium-type labels under pictures, provenance kept in alt",
+      article.labels === 0 && study.labels === 0 && article.altProvenance >= 17 && study.altProvenance >= 1,
+      JSON.stringify({ article, study }));
+  } catch (e) {
+    record("РЕД.71 no visible medium-type labels under pictures, provenance kept in alt", false, String(e).split("\n")[0]);
+  }
+}
+
 await browser.close();
 const failed = results.filter(r => !r.ok);
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ base: BASE, generatedAt: new Date().toISOString(), results }, null, 2));

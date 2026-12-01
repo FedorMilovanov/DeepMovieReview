@@ -851,8 +851,14 @@ test("reading layout wraps inset artwork and preserves accessible navigation", (
   assert.doesNotMatch(css, /border-top:\s*1px solid var\(--stroke-warm\);\s*padding-top:\s*var\(--space-2\)/);
   const view = readFileSync("src/components/film-article/article-view.tsx", "utf8");
   assert.match(view, /<ReadingOutline sections=\{readingSections\}/);
+  // Provenance is still mandatory — but in the accessible layer, not as visible
+  // prose. WORK-ORDER-COPY P1 / EDITORIAL-STANDARD §1.1 (OCTANT round 24) retired
+  // the visible «Авторская иллюстрация · …» figcaption: it answers the editors'
+  // question, not the reader's. The assertion below is re-pointed from "the
+  // service caption is printed" to "the service caption is NOT printed", so the
+  // guard keeps its force on the new contract instead of locking the old defect.
   assert.match(view, /Авторская иллюстрация, не кадр из фильма/);
-  assert.match(view, /<figcaption>Авторская иллюстрация · \{block.caption\}<\/figcaption>/);
+  assert.doesNotMatch(view, /<figcaption>Авторская иллюстрация ·/);
   const outline = readFileSync("src/components/film-article/reading-outline.tsx", "utf8");
   assert.match(outline, /aria-label="Разделы статьи без JavaScript"/);
   assert.match(outline, /href=\{`#\$\{id\}`\}/);

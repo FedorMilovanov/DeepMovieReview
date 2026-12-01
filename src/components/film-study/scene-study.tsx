@@ -124,16 +124,19 @@ export function SceneStudy({ study }: { study: ProjectedSceneStudy }) {
               </div>
             </div>
             <figcaption className="studyStageCaption">
+              {/* WORK-ORDER-COPY P3 / EDITORIAL-STANDARD §1.6: the medium type
+                  («Кадр фильма», «Авторская иллюстрация») is a service label, not
+                  meaning. The still keeps its substantive caption; the drawing
+                  keeps only the line that adds meaning (the timecode belongs to
+                  the canonical anchor, not to the picture). The drawing≠frame
+                  distinction stays in the alt of StageImage. */}
               {stageIsStill && beat.still ? (
                 <>
-                  <span>Кадр фильма · {beat.still.caption}</span>
+                  <span>{beat.still.caption}</span>
                   <small>{beat.still.credit} Отметка {beat.still.samplingKind === "grid" ? "сетки" : "выборки"} приблизительна.</small>
                 </>
               ) : (
-                <>
-                  <span>Авторская иллюстрация · не кадр фильма</span>
-                  <small>Рисунок сопровождает сцену; таймкод ниже относится к канонической опоре.</small>
-                </>
+                <small>Рисунок сопровождает сцену; таймкод ниже относится к канонической опоре.</small>
               )}
             </figcaption>
           </figure>

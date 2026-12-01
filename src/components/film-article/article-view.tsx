@@ -83,7 +83,12 @@ function ArticleIllustration({
           decoding="async"
         />
       </picture>
-      <figcaption>Авторская иллюстрация · {block.caption}</figcaption>
+      {/* WORK-ORDER-COPY P1 / EDITORIAL-STANDARD §1.1: «Авторская иллюстрация · …»
+          answers the editors' question ("is this a frame?"), not the reader's
+          ("what does it mean?"). The provenance stays in the model `caption`
+          (required by film-article-integrity) and in the alt above, so screen
+          readers keep the drawing≠frame distinction; the visible service line
+          is gone, as in the main tree. */}
     </figure>
   );
 }
@@ -260,7 +265,11 @@ function ArticleBlockView({
                   <img src={still.src} width={still.width} height={still.height} alt={still.alt} loading="lazy" decoding="async" />
                 </picture>
                 <figcaption>
-                  <span>Кадр фильма · {still.caption}</span>
+                  {/* Same rule as WORK-ORDER-COPY P3 / EDITORIAL-STANDARD §1.6:
+                      the medium type is a service label. The caption keeps its
+                      substance; credit and the timecode basis stay below, on
+                      demand, so nothing honest is lost. */}
+                  <span>{still.caption}</span>
                   <small>{still.credit}</small>
                   <details className="articleSupport">
                     <summary>Таймкод и основание</summary>
