@@ -62,7 +62,7 @@ async function verifyArticleReturnNavigation(page) {
 async function verifyCorrectedEvidenceNavigation(page) {
   const film = `${base}/films/the-truman-show`;
   await page.goto(`${film}?spoilers=MAJOR`, { waitUntil: "load" });
-  const support = page.locator('details.articleSupport').filter({ has: page.locator('a[href*="#evidence-truman-ev-knife-call"]') });
+  const support = page.locator('details.articleSupport').filter({ has: page.locator('.articleTimelineBasis a[href*="#evidence-truman-ev-knife-call"]') }).first();
   if (await support.count()) await support.locator('summary').click();
   const call = page.locator('.articleTimelineBasis a[href*="#evidence-truman-ev-knife-call"]').first();
   const callHref = await call.getAttribute("href");
@@ -343,7 +343,7 @@ for (const engine of requested) {
           });
           await check(`${engine} no-js article evidence link and detailed basis`, page, async () => {
             await page.goto(`${base}/films/the-truman-show?spoilers=FULL`, { waitUntil: "load" });
-            const support = page.locator('details.articleSupport').filter({ has: page.locator('a[href*="#evidence-truman-ev-knife-tools"]') });
+            const support = page.locator('details.articleSupport').filter({ has: page.locator('.articleTimelineBasis a[href*="#evidence-truman-ev-knife-tools"]') }).first();
             if (await support.count()) await support.locator('summary').click();
             const link = page.locator('.articleTimelineBasis a[href*="#evidence-truman-ev-knife-tools"]').first();
             assert.ok(await link.count());
