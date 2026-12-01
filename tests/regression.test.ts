@@ -5020,9 +5020,10 @@ test("Film 001 page metadata describes the page, not the site, and cannot spoil 
   assert.equal(filmPage.openGraph.siteName, SITE_NAME);
 
   // A film without its own art still gets a card: the site image, never nothing.
+  // The site image is published as og-home.png (1200×630); .jpg never existed.
   const siteFallback = filmPageMetadata(theTrumanShowCanonicalPackage);
-  assert.equal(siteFallback.openGraph.images[0].url, "/og-home.jpg");
-  assert.equal(siteFallback.twitter.images[0], "/og-home.jpg");
+  assert.equal(siteFallback.openGraph.images[0].url, "/og-home.png");
+  assert.equal(siteFallback.twitter.images[0], "/og-home.png");
 
   const articlePage = articlePageMetadata(theTrumanShowCanonicalPackage, shareImage);
   assert.ok(articlePage);
