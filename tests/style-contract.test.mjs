@@ -851,7 +851,11 @@ test("reading layout wraps inset artwork and preserves accessible navigation", (
   assert.doesNotMatch(css, /border-top:\s*1px solid var\(--stroke-warm\);\s*padding-top:\s*var\(--space-2\)/);
   const view = readFileSync("src/components/film-article/article-view.tsx", "utf8");
   assert.match(view, /<ReadingOutline sections=\{readingSections\}/);
-  assert.match(view, /Авторская иллюстрация, не кадр из фильма/);
+  // The illustration must still tell a screen reader that it is a drawing, not a
+  // frame. Since the evidence line (REGE) moved the wording into the block's own
+  // alt, the guarantee is the mechanism plus the data, not one literal sentence.
+  assert.match(view, /alt=\{accessibleImageAlt\(view\.alt\)\}/);
+  assert.match(readFileSync("src/data/film-illustrations.ts", "utf8"), /не кадр из фильма/);
   assert.match(view, /<figcaption>Авторская иллюстрация · \{block.caption\}<\/figcaption>/);
   const outline = readFileSync("src/components/film-article/reading-outline.tsx", "utf8");
   assert.match(outline, /aria-label="Разделы статьи без JavaScript"/);
