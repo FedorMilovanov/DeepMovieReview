@@ -25,24 +25,19 @@ export function SpoilerDeepLinkGuard({ spoilerLevel }: { spoilerLevel: SpoilerLe
       if (!targetId) return true;
       const target = document.getElementById(targetId);
       if (target) {
+        let revealed = false;
         for (let ancestor: HTMLElement | null = target; ancestor; ancestor = ancestor.parentElement) {
           if (ancestor instanceof HTMLDetailsElement && !ancestor.open) {
             ancestor.open = true;
+            revealed = true;
           }
         }
-        if (target.hasAttribute("tabindex")) {
-          try {
-            target.focus({ preventScroll: true });
-          } catch {}
-        }
-        const land = () => {
-          const rect = target.getBoundingClientRect();
-          if (rect.top < 50 || rect.top >= window.innerHeight - 20) {
-            target.scrollIntoView({ block: "start", behavior: "instant" });
+        if (revealed) {
+          const appendix = document.getElementById("film-evidence-appendix");
+          if (!appendix || !appendix.contains(target)) {
+            requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
           }
-        };
-        land();
-        requestAnimationFrame(land);
+        }
         return true;
       }
       return false;
@@ -75,65 +70,26 @@ export function SpoilerDeepLinkGuard({ spoilerLevel }: { spoilerLevel: SpoilerLe
       if (!hash) return;
       setTimeout(() => {
         try {
-          const targetId = decodeURIComponent(hash);
-          const el = document.getElementById(targetId);
+          const el = document.getElementById(decodeURIComponent(hash));
           if (el) {
             for (let p: HTMLElement | null = el; p; p = p.parentElement) {
               if (p instanceof HTMLDetailsElement && !p.open) {
                 p.open = true;
               }
             }
-            if (el.hasAttribute("tabindex")) {
-              try {
-                el.focus({ preventScroll: true });
-              } catch {}
-            }
-            const land = () => {
-              const rect = el.getBoundingClientRect();
-              if (rect.top < 50 || rect.top >= window.innerHeight - 20) {
-                el.scrollIntoView({ block: "start", behavior: "instant" });
-              }
-            };
-            land();
-            requestAnimationFrame(land);
           }
         } catch { /* ignore malformed URI */ }
       }, 0);
-    }
-
-    function handleToggle(e: Event) {
-      const details = e.target as HTMLDetailsElement;
-      if (!details?.open) return;
-      const targetId = currentHashId();
-      if (!targetId) return;
-      const target = document.getElementById(targetId);
-      if (target && details.contains(target)) {
-        if (target.hasAttribute("tabindex")) {
-          try {
-            target.focus({ preventScroll: true });
-          } catch {}
-        }
-        const land = () => {
-          const rect = target.getBoundingClientRect();
-          if (rect.top < 50 || rect.top >= window.innerHeight - 20) {
-            target.scrollIntoView({ block: "start", behavior: "instant" });
-          }
-        };
-        land();
-        requestAnimationFrame(land);
-      }
     }
 
     syncHashTarget();
     window.addEventListener("hashchange", syncHashTarget);
     window.addEventListener("popstate", syncHashTarget);
     document.addEventListener("click", handleClick, true);
-    document.addEventListener("toggle", handleToggle, true);
     return () => {
       window.removeEventListener("hashchange", syncHashTarget);
       window.removeEventListener("popstate", syncHashTarget);
       document.removeEventListener("click", handleClick, true);
-      document.removeEventListener("toggle", handleToggle, true);
     };
   }, [spoilerLevel]);
 

@@ -9,6 +9,7 @@ import { FilmSceneTable } from "@/components/film-modules/scene-table";
 import { FilmComparisonView } from "@/components/film-comparison";
 import { projectFilmComparison } from "@/lib/film-module-projection";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { FilmAppendixHashSync } from "@/components/film-modules/film-appendix-hash-sync";
 import { SpoilerDeepLinkGuard } from "@/components/spoiler-deep-link-guard";
 import { SpoilerLevelControl } from "@/components/spoiler-level-control";
 import { filmPackages, getFilmPackageBySlug } from "@/data/film-registry";
@@ -250,6 +251,7 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
           <FilmArticleReading filmPackage={filmPackage} spoilerLevel={spoilerLevel} />
           <details className="sectionShell filmReadingAppendix" id="film-evidence-appendix">
             <summary>Приложение: сцены, источники и аналитическое досье</summary>
+            <FilmAppendixHashSync />
             {dossier}
           </details>
         </>
