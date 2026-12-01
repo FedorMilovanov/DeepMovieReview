@@ -22,6 +22,10 @@
 .filmEntryPlateShade {
   position: absolute;
   inset: 0;
+  /* The copy sits in the lower half, so that half carries a dense scrim of its
+     own: the question is 20,8 px body text and needs 4,5:1 against whatever the
+     illustration does there (measured 1,31:1 with the old 0.55 stop). The top of
+     the plate keeps the picture — the feather ends before the ring. */
   background:
     linear-gradient(to top, rgb(3 3 3 / 0.92) 0%, rgb(3 3 3 / 0.55) 34%, rgb(3 3 3 / 0.12) 62%, rgb(3 3 3 / 0.28) 100%),
     radial-gradient(120% 90% at 50% 0%, transparent 55%, rgb(3 3 3 / 0.5) 100%);
@@ -45,6 +49,26 @@
   display: grid;
   gap: var(--space-2);
   padding: clamp(var(--space-4), 4vw, var(--space-6));
+  isolation: isolate;
+}
+
+/* The words need 4,5:1 against whatever the illustration does underneath: the
+   question is 20,8 px body text and met a bright seam at 1,31:1. The scrim
+   belongs to the copy block itself, so it always covers the kicker line at the
+   top as well as the last meta line, and feathers out above the block instead of
+   flattening the whole picture. */
+.filmEntryPlateCopy::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * clamp(var(--space-4), 4vw, var(--space-6))) 0 0 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    rgb(3 3 3 / 0.72) 0%,
+    rgb(3 3 3 / 0.70) 80%,
+    rgb(3 3 3 / 0) 100%
+  );
+  pointer-events: none;
 }
 
 .filmEntryPlateKicker {
