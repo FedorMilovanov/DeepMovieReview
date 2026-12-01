@@ -207,6 +207,26 @@ making, шесть линз). Внутренних не-200 — один: `/film
 Линзы `/labs/*` закрыты `noindex, nofollow` и не линкуются с главной — это внутренние прототипы,
 попадания в индекс не будет даже без `Disallow` в robots.txt.
 
+### 2.6. Гигиена рантайма
+
+| Проверка | Результат |
+|---|---|
+| CSP | `default-src 'self'; frame-ancestors 'none'; object-src 'none'` — есть |
+| `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` | есть |
+| Source maps | `/_next/static/chunks/*.js.map` → **404**, карты не отдаются |
+| `Cache-Control` `/` и `/films` | `s-maxage=31536000` (статика; Vercel чистит кэш при деплое) |
+| `Cache-Control` фильм и сессия | `private, no-cache, no-store` (динамика) |
+| Метаданные 9 маршрутов | `lang="ru"`, один `h1`, свои `title`/`description` |
+
+**Ручной режим «Уменьшенное» не доходит до CSS-анимаций.** Переключатель в панели качества
+пишет `data-motion-preference` на корень (`experience-quality-provider.tsx:245`), но ни один
+CSS-файл на этот атрибут не опирается — там только `@media (prefers-reduced-motion: reduce)`.
+Замер: до переключения 16 работающих анимаций, после — 8 (остаются `lensReveal` на
+`sixLensCard/methodChain/proverbsAside`, `src/styles/home/lenses.css:67-70`, scroll-driven
+`animation-timeline: view()`); при системной настройке — 0. То есть выбор пользователя в интерфейсе
+подавляет только JS-движение, но не CSS. Не P0, но это ровно тот класс, который проверяет
+редьюсед-моушн-приёмка. Владелец: ENG/GM-02.
+
 ### 3.4.1. Среда: сброс песочницы и восстановление (01.12)
 
 Песочница между ходами сбросилась: исчезли `node_modules`, `.next` и весь `/tmp` (браузер,
@@ -308,7 +328,9 @@ module view; порог `printed >= 1 && printed <= measured.citing` сохра�
 порт `20f7c51` после знака SEXTANT; тест 34 по §3.6; бюджет FULL (2,33 МБ, 354 `<details>`).
 
 **P2 — продукт.**
-Двери (`/films/…/dive`, `/labs/*`, `/session`) свести к одной после решения владельца; канонический
+Ручной режим «Уменьшенное» должен гасить и CSS-анимации (`[data-motion-preference="reduced"]` с
+`animation:none` для `lensReveal`) — сейчас гасит только JS (§2.6);
+двери (`/films/…/dive`, `/labs/*`, `/session`) свести к одной после решения владельца; канонический
 URL для spoiler-уровней; мобильная иерархия первого экрана.
 
 ---
