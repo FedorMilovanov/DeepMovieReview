@@ -117,3 +117,22 @@ the route and width as parameters.
   `RATES=1,4,8`, `MAX_CLS=0.02` — no threshold relaxation.
 - Still open from earlier rounds: «распни/осанна» `canonical.ts:1299`, Jonah
   teleology `article.ts:1242`, #153 acceptance walk.
+
+## 8. Доставка
+
+| Поверхность | Идентификатор |
+|---|---|
+| Коммит раунда | **`b2cffb1`** (`e33d25e..b2cffb1`, ветка `arena/070bf537-deepmoviereview`) |
+| Изменено | 11 файлов, +522 / −6; рабочее дерево чистое |
+| Комментарий #160 | `issuecomment-7320613832` (полная форма + замер кандидата) |
+| Комментарий #157 | `issuecomment-7320618504` |
+| Комментарий #159 | `issuecomment-7320619103` |
+| Комментарий #153 | `issuecomment-7320619734` |
+| Комментарий #146 | `issuecomment-7320620338` |
+| Реестры | DISPOSITION **§8 / D33** (строка блокера заменена), DELEGATION **§13 / A28–A31** |
+| Доказательства | `evidence/round34-evidence.json`, `round34-handover-before.txt`, `round34-handover-candidate.txt`, `round34-throttle-probe.mjs` |
+| Инструмент | `scripts/reader-handover-audit.mjs`, `npm run audit:handover` |
+
+Замер кандидата (§7) выполнен **после** написания §1–§7 и подтвердил гипотезу числом:
+502px / CLS 0.2924 / 3 из 3. Утверждение «кандидат несёт тот же дефект» было проверено,
+а не унаследовано из чтения кода.
