@@ -1,0 +1,38 @@
+{
+  "claim1": {
+    "what": "I18 calls a component-referenced asset an orphan",
+    "verdict": "CONFIRMED — the detector walked only src/data/*.ts",
+    "mainReferencesNew": 73,
+    "mainReferencesOld": 73,
+    "mainOrphans": [],
+    "fixtureProof": {
+      "files": [
+        "from-data.jpg",
+        "from-poster.png",
+        "from-video.mp4",
+        "from-import.jpg",
+        "truly-orphan.webp"
+      ],
+      "oldDetectorOrphans": [
+        "from-poster.png",
+        "from-video.mp4",
+        "from-import.jpg",
+        "truly-orphan.webp"
+      ],
+      "newDetectorOrphans": [
+        "truly-orphan.webp"
+      ]
+    }
+  },
+  "claim2": {
+    "what": "the visual baseline predates the candidate and cannot pass",
+    "verdict": "CONFIRMED — and older than reported",
+    "baselineSha": "8804d72a7116b160539763c1174796c368bc8640",
+    "baselineDate": "2026-10-29T18:37:11+00:00",
+    "baselineIsAncestorOfMain": true,
+    "commitsBehindMain": "38",
+    "commitsBehindHead": "66",
+    "head": "f54a4b3b4652a110b93e212285c246faca743a97",
+    "baselineHadRevisionField": false
+  }
+}

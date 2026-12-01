@@ -21,7 +21,9 @@ const { readStylesheet } = createRequire(`${process.cwd()}/package.json`)(
 ) as { readStylesheet: (path: string) => string };
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { projectFilmComparison, projectFilmModule } from "../src/lib/film-module-projection";
 import { filmStillsServable, publishedFilmStillsEnabled } from "../src/data/site-config";
 import { trumanArticleStills } from "../src/data/films/the-truman-show-stills";
@@ -7589,4 +7591,50 @@ test("pre-hydration notices never own the reading flow", () => {
   // The hidden helper must really be out of the flow, not merely small.
   const primitives = readStylesheet("src/styles/primitives.css");
   assert.match(primitives, /\.visuallyHidden \{[^}]*position: absolute;/);
+});
+
+test("art orphan detection sees component references, not only data files", () => {
+  const { collectArtReferences, orphanArtFiles } = createRequire(`${process.cwd()}/package.json`)(
+    "./scripts/lib/art-references.mjs",
+  ) as {
+    collectArtReferences: (root: string) => Set<string>;
+    orphanArtFiles: (artDir: string, root: string) => string[];
+  };
+  const root = mkdtempSync(join(tmpdir(), "art-refs-"));
+  try {
+    mkdirSync(join(root, "src", "data"), { recursive: true });
+    mkdirSync(join(root, "src", "components"), { recursive: true });
+    mkdirSync(join(root, "public", "art"), { recursive: true });
+    writeFileSync(join(root, "src", "data", "registry.ts"), 'export const a = "/art/from-data.jpg";');
+    // The three shapes a component actually uses. The old detector walked only
+    // src/data/*.ts and called all of them orphans, blocking a candidate over
+    // media that the rules forbid deleting.
+    writeFileSync(join(root, "src", "components", "header.tsx"),
+      'export const H = () => <video poster="/art/from-poster.png" src="/art/from-video.mp4" />;');
+    writeFileSync(join(root, "src", "components", "imported.tsx"),
+      'import master from "../../public/art/from-import.jpg";\nexport const I = () => <img src={master} />;');
+    for (const name of ["from-data.jpg", "from-poster.png", "from-video.mp4", "from-import.jpg", "truly-orphan.webp"]) {
+      writeFileSync(join(root, "public", "art", name), "fixture");
+    }
+    assert.deepEqual([...collectArtReferences(join(root, "src"))].sort(),
+      ["from-data.jpg", "from-import.jpg", "from-poster.png", "from-video.mp4"]);
+    assert.deepEqual(orphanArtFiles(join(root, "public", "art"), join(root, "src")), ["truly-orphan.webp"]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a visual baseline carries authorship and a mismatch names its age", () => {
+  const script = readFileSync("scripts/style-fingerprint.mjs", "utf8");
+  // A baseline is the owner's sign: it must point at a commit, and a mismatch
+  // must not be blamed on the candidate when the sign predates the work.
+  assert.match(script, /revision: git\(\["rev-parse", "HEAD"\]\)/);
+  assert.match(script, /recordedAt: new Date\(\)\.toISOString\(\)/);
+  assert.match(script, /dirty: dirtyTree/);
+  assert.match(script, /--allow-dirty/);
+  assert.match(script, /git\(\["log", "-1", "--format=%H", "--", BASELINE\]\)/);
+  assert.match(script, /rev-list", "--count", `\$\{sha\}\.\.HEAD`/);
+  assert.match(script, /расхождение не атрибутируется/);
+  // The gate is not weakened: a mismatch still exits non-zero.
+  assert.match(script, /process\.exit\(problems\.length === 0 \? 0 : 1\)/);
 });

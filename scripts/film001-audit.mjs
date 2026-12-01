@@ -1,4 +1,5 @@
 import { readStylesheet, listStyles } from "./lib/style-sources.mjs";
+import { orphanArtFiles } from "./lib/art-references.mjs";
 /**
  * Film 001 audit: one run, one verdict.
  *
@@ -10,7 +11,7 @@ import { readStylesheet, listStyles } from "./lib/style-sources.mjs";
  * Usage: node scripts/film001-audit.mjs [--json]
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 
 const tsc = resolve("node_modules", "@typescript", "native", "bin", "tsc");
@@ -351,20 +352,10 @@ check("I17", "только одна врезка открывает раздел
 });
 
 check("I18", "в public/art нет файлов, на которые никто не ссылается", () => {
-  const referenced = new Set();
-  const walk = (dir) => {
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      const path = `${dir}/${entry.name}`;
-      if (entry.isDirectory()) walk(path);
-      else if (entry.name.endsWith(".ts")) {
-        const text = readFileSync(path, "utf8");
-        for (const match of text.matchAll(/\/art\/([\w.-]+)/g)) referenced.add(match[1]);
-      }
-    }
-  };
-  walk("src/data");
-  const files = readdirSync("public/art");
-  const orphans = files.filter((f) => !referenced.has(f));
+  // Scans all of src, .tsx included: an asset used only by a component (poster,
+  // video.src, static import) is in use, and calling it an orphan blocks a
+  // candidate over a file that media rules forbid deleting.
+  const orphans = orphanArtFiles();
   return orphans.length === 0 || orphans.join(",");
 });
 

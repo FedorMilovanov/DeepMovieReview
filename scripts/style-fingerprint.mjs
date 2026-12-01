@@ -23,7 +23,7 @@
  * Requires a Chrome/Chromium binary: `CHROME_BIN`, or one on PATH. In CI the
  * browser-audit step already provides one.
  */
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { gzipSync, gunzipSync } from "node:zlib";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -441,6 +441,46 @@ function compare(baseline, current) {
   return problems;
 }
 
+
+function git(args) {
+  try {
+    return execFileSync("git", args, { encoding: "utf8" }).trim();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Whose sign is this baseline, and how far behind is it?
+ *
+ * A visual baseline is the owner's acceptance of how the product should look.
+ * Without provenance a mismatch is unattributable: the reader cannot tell a
+ * candidate that changed the appearance from a baseline that predates the work
+ * by a month. Older baselines carry no revision field, so fall back to the last
+ * commit that touched the file.
+ */
+function baselineProvenance(recorded) {
+  const sha = recorded?.revision ?? git(["log", "-1", "--format=%H", "--", BASELINE]);
+  const date = recorded?.recordedAt ?? git(["log", "-1", "--format=%aI", "--", BASELINE]);
+  return {
+    sha,
+    date,
+    head: git(["rev-parse", "HEAD"]),
+    distance: sha ? git(["rev-list", "--count", `${sha}..HEAD`]) : null,
+    source: recorded?.revision ? "записана в самом отпечатке" : "выведена по истории файла",
+    dirty: recorded?.dirty ?? null,
+  };
+}
+
+function reportProvenance(provenance) {
+  const short = (value) => (value ? value.slice(0, 7) : "неизвестно");
+  console.log(
+    `Базовая линия: ${short(provenance.sha)} от ${provenance.date ?? "?"} (${provenance.source}); ` +
+      `HEAD ${short(provenance.head)}, между ними ${provenance.distance ?? "?"} коммитов.`,
+  );
+  if (provenance.dirty) console.log("Внимание: базовая линия записана с незакоммиченными правками.");
+}
+
 if (DIFF_INDEX !== -1) {
   const left = readFingerprint(process.argv[DIFF_INDEX + 1]);
   const right = readFingerprint(process.argv[DIFF_INDEX + 2]);
@@ -459,9 +499,23 @@ for (const route of ROUTES) {
     console.log(`${route} @${viewport.width}: ${page.digest} (${page.elements.length} элементов)`);
   }
 }
-const payload = { baseUrl: BASE_URL, chromeEnvNote: "chrome:" + binary, pages };
+const dirtyTree = Boolean(git(["status", "--porcelain"]));
+const payload = {
+  baseUrl: BASE_URL,
+  chromeEnvNote: "chrome:" + binary,
+  revision: git(["rev-parse", "HEAD"]),
+  recordedAt: new Date().toISOString(),
+  dirty: dirtyTree,
+  pages,
+};
 
 if (ARG_WRITE) {
+  // The baseline is a sign, so it must be attributable to a commit. A dirty tree
+  // produces a sign nobody can point at later.
+  if (dirtyTree && !process.argv.includes("--allow-dirty")) {
+    console.error("Дерево не чистое: базовая линия была бы без авторства. Закоммитьте правки или передайте --allow-dirty осознанно.");
+    process.exit(1);
+  }
   // A baseline is only worth having if the same build produces it twice. Run
   // the whole sweep a second time and refuse to write a racy baseline.
   const replay = [];
@@ -486,8 +540,17 @@ if (!existsSync(BASELINE)) {
   process.exit(2);
 }
 const baseline = readFingerprint(BASELINE);
+const provenance = baselineProvenance(baseline);
+reportProvenance(provenance);
 const problems = compare(baseline, payload);
 for (const problem of problems) console.error("• " + problem);
+if (problems.length && Number(provenance.distance) > 0) {
+  console.error(
+    `Базовая линия старше кандидата на ${provenance.distance} коммитов: расхождение не атрибутируется ` +
+      "кандидату автоматически. Переподписание базовой линии — знак владельца визуальной приёмки, " +
+      "а не способ позеленить гейт.",
+  );
+}
 console.log(
   problems.length === 0
     ? `Отпечаток совпадает с базовой линией: ${pages.length} страниц`

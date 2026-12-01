@@ -662,3 +662,23 @@ A state that exists only until scripts run must not own space in the reading flo
   gate that only opened the article. Leave the sweep behind as a runnable script.
 - **Remove what the change orphans.** A class left behind by a deleted element fails the dead-style
   check; delete it in the same change.
+
+## 39. Gates must be attributable
+
+A gate that produces a red nobody can clear is not a gate, it is a wall.
+
+- **Verify a claim about a gate before accepting it.** When an executor says "this red is not mine",
+  reproduce the cause: read the detector, build a fixture, measure the distance. Accept or reject on
+  that evidence, not on the tone of the report.
+- **A detector must scan where references actually live.** The art orphan check walked only
+  `src/data/*.ts`, so an asset used from a component — a `poster`, a `video.src`, a static import —
+  was called an orphan. Media may not be deleted to silence a check, so a false orphan blocks a
+  candidate with no way out. Scan the whole source tree and prove the fix with a fixture.
+- **An acceptance artefact carries authorship.** A visual baseline is the owner's sign. Record the
+  revision, the timestamp and whether the tree was dirty; refuse to record a sign that points at
+  nothing. When the artefact predates the work, print the distance.
+- **Attribute the red, do not erase it.** A stale baseline still fails. The report must say that the
+  mismatch is not automatically the candidate's fault and that re-signing belongs to the owner.
+  Never rewrite someone else's acceptance artefact to make a gate green.
+- **A gate nobody runs is not a gate.** Audits outside CI produce surprises months later. Wiring them
+  in is part of shipping the gate, and belongs in the assignment that owns the pipeline.
