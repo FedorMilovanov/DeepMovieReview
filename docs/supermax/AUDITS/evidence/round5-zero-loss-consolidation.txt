@@ -1,0 +1,15 @@
+ZERO-LOSS consolidation audit: ENG d820fae (b698036e) vs sources GM-03 46ec183 (spoilers) + GM-04 6380bc3 (session)
+Note: GM-03/GM-04 are NOT git-ancestors of ENG; consolidation was manual re-implementation, so loss risk was real.
+
+spoiler-contract.test.ts: GM-03 == ENG (diff 0 lines, identical)
+investigation-contract.test.ts: GM-03 == ENG (diff 0 lines, identical)
+regression.test.ts: GM-03 170 test titles, GM-04 (session), ENG 184 titles
+  GM-03 titles absent from ENG: NONE (comm -23 empty)
+  GM-04 titles absent from ENG: NONE (comm -23 empty)
+  => ENG regression is a SUPERSET (union) of GM-03 + GM-04; 92 session assertions preserved (92==92)
+
+Session components GM-04 vs ENG: threshold/gate/plate/vantage/invitation/screen diff=0 (identical);
+  session-experience only change: <HashTarget settleScroll={false}/> -> <HashTarget/> (focus-only repair)
+spoilers.ts GM-03 vs ENG: only ADDITION of SPOILER_LEVEL_NAMES map + spoilerLevelName() (single source of level names); core canRevealSpoiler/SPOILER_RANK unchanged
+
+CONCLUSION: ENG consolidation is ZERO-LOSS — every protective test from GM-03 and GM-04 preserved, plus focus-only HashTarget repair and unified level-names map.

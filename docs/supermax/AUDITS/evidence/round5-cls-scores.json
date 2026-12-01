@@ -1,0 +1,62 @@
+{
+  "home-1440": {
+    "cls": 0,
+    "shiftCount": 2,
+    "largest": [
+      {
+        "value": 0,
+        "time": 165
+      },
+      {
+        "value": 0,
+        "time": 279
+      }
+    ]
+  },
+  "home-390": {
+    "cls": 0.0001,
+    "shiftCount": 1,
+    "largest": [
+      {
+        "value": 0.0001,
+        "time": 194
+      }
+    ]
+  },
+  "article-deeplink-1440": {
+    "cls": 0.2893,
+    "shiftCount": 3,
+    "largest": [
+      {
+        "value": 0.2624,
+        "time": 740
+      },
+      {
+        "value": 0.0269,
+        "time": 461
+      },
+      {
+        "value": 0,
+        "time": 397
+      }
+    ]
+  },
+  "article-deeplink-390": {
+    "cls": 0.5079,
+    "shiftCount": 3,
+    "largest": [
+      {
+        "value": 0.498,
+        "time": 607
+      },
+      {
+        "value": 0.0098,
+        "time": 367
+      },
+      {
+        "value": 0,
+        "time": 296
+      }
+    ]
+  }
+}
