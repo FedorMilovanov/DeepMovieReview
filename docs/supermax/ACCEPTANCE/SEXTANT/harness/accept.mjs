@@ -512,7 +512,7 @@ if (argv['merge-into']) {
   for (const e of results.routes) {
     const pe = prev.routes.find((x) => x.surface === e.surface);
     if (!pe) { prev.routes.push(e); continue; }
-    if (pe.unavailable || !pe.path) { Object.assign(pe, e); continue; } // route became resolvable (e.g. explicit path added)
+    if (pe.unavailable || !pe.path) { prev.routes[prev.routes.indexOf(pe)] = e; continue; } // route became resolvable (e.g. explicit path added)
     pe.runs = pe.runs.filter((x) => !modes.has(x.mode)).concat(e.runs.filter((x) => modes.has(x.mode)));
   }
   prev.merges = [...(prev.merges || []), { at: results.finishedAt, modes: [...modes], only: only ? [...only] : null }];

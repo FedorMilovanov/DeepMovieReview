@@ -3672,7 +3672,7 @@
     {
      "mode": "screen",
      "viewport": "desktop",
-     "loadMs": 196,
+     "loadMs": 206,
      "metrics": {
       "status": 200,
       "url": "http://127.0.0.1:4109/films/the-truman-show/session/truman-session-02",
@@ -3835,12 +3835,13 @@
        "a \"DEEP WATERS\nГлубокие воды\""
       ]
      },
-     "consoleErrors": []
+     "consoleErrors": [],
+     "httpErrors": []
     },
     {
      "mode": "reduced",
      "viewport": "desktop",
-     "loadMs": 195,
+     "loadMs": 225,
      "metrics": {
       "status": 200,
       "url": "http://127.0.0.1:4109/films/the-truman-show/session/truman-session-02",
@@ -3877,12 +3878,13 @@
      },
      "runningAfterScroll": 0,
      "stuckInvisible": [],
-     "consoleErrors": []
+     "consoleErrors": [],
+     "httpErrors": []
     },
     {
      "mode": "forced",
      "viewport": "desktop",
-     "loadMs": 178,
+     "loadMs": 148,
      "metrics": {
       "status": 200,
       "url": "http://127.0.0.1:4109/films/the-truman-show/session/truman-session-02",
@@ -3917,12 +3919,13 @@
       "mixBlendMode": 0,
       "decorativeBgImages": 0
      },
-     "consoleErrors": []
+     "consoleErrors": [],
+     "httpErrors": []
     },
     {
      "mode": "nojs",
      "viewport": "desktop",
-     "loadMs": 50,
+     "loadMs": 47,
      "metrics": {
       "status": 200,
       "url": "http://127.0.0.1:4109/films/the-truman-show/session/truman-session-02",
@@ -3950,12 +3953,13 @@
       "resources": 20,
       "resourceKB": 208
      },
-     "consoleErrors": []
+     "consoleErrors": [],
+     "httpErrors": []
     },
     {
      "mode": "print",
      "viewport": "desktop",
-     "loadMs": 154,
+     "loadMs": 191,
      "metrics": {
       "status": 200,
       "url": "http://127.0.0.1:4109/films/the-truman-show/session/truman-session-02",
@@ -3983,12 +3987,13 @@
       "resources": 18,
       "resourceKB": 359
      },
-     "consoleErrors": []
+     "consoleErrors": [],
+     "httpErrors": []
     },
     {
      "mode": "screen",
      "viewport": "mobile",
-     "loadMs": 179,
+     "loadMs": 238,
      "metrics": {
       "status": 200,
       "url": "http://127.0.0.1:4109/films/the-truman-show/session/truman-session-02",
@@ -4151,12 +4156,13 @@
        "button \"МЕНЮ\""
       ]
      },
-     "consoleErrors": []
+     "consoleErrors": [],
+     "httpErrors": []
     },
     {
      "mode": "reduced",
      "viewport": "mobile",
-     "loadMs": 154,
+     "loadMs": 181,
      "metrics": {
       "status": 200,
       "url": "http://127.0.0.1:4109/films/the-truman-show/session/truman-session-02",
@@ -4193,12 +4199,13 @@
      },
      "runningAfterScroll": 0,
      "stuckInvisible": [],
-     "consoleErrors": []
+     "consoleErrors": [],
+     "httpErrors": []
     },
     {
      "mode": "forced",
      "viewport": "mobile",
-     "loadMs": 147,
+     "loadMs": 205,
      "metrics": {
       "status": 200,
       "url": "http://127.0.0.1:4109/films/the-truman-show/session/truman-session-02",
@@ -4233,12 +4240,13 @@
       "mixBlendMode": 0,
       "decorativeBgImages": 0
      },
-     "consoleErrors": []
+     "consoleErrors": [],
+     "httpErrors": []
     },
     {
      "mode": "nojs",
      "viewport": "mobile",
-     "loadMs": 48,
+     "loadMs": 78,
      "metrics": {
       "status": 200,
       "url": "http://127.0.0.1:4109/films/the-truman-show/session/truman-session-02",
@@ -4262,14 +4270,14 @@
       "imgNoAlt": 0,
       "links": 12,
       "buttons": 0,
-      "height": 1316,
-      "resources": 20,
-      "resourceKB": 208
+      "height": 1318,
+      "resources": 16,
+      "resourceKB": 90
      },
-     "consoleErrors": []
+     "consoleErrors": [],
+     "httpErrors": []
     }
-   ],
-   "unavailable": true
+   ]
   }
  ],
  "finishedAt": "2026-12-01T00:39:27.438Z",
@@ -4289,6 +4297,19 @@
   },
   {
    "at": "2026-12-01T00:40:24.408Z",
+   "modes": [
+    "screen",
+    "reduced",
+    "forced",
+    "nojs",
+    "print"
+   ],
+   "only": [
+    "session-entry"
+   ]
+  },
+  {
+   "at": "2026-12-01T00:42:14.962Z",
    "modes": [
     "screen",
     "reduced",

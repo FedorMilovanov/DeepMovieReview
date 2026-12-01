@@ -201,9 +201,9 @@ node docs/supermax/ACCEPTANCE/SEXTANT/harness/shots.mjs --in=/tmp/acc/<name> --o
 | Study | — | нет на этом SHA (/films/the-truman-show/study/kitchen→404, /study/kitchen→404) | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | DIVE | `/films/the-truman-show/dive` | 200 | 0/105 | 0 | 44 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | ⚠ words 762 vs 744 (JS) | 740 words vs 744 (screen) | 200 | 0/101 | 0 | 43 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | нет |
 | Session (индекс) | `/films/the-truman-show/session` | 200 | 0/26 | 0 | 9 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | ✅ words 154 vs 154 (JS) | 97 words vs 154 (screen) | 200 | 0/23 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | нет |
-| Session (вход) | — | нет на этом SHA (/films/the-truman-show/session/truman-session-02→200) | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Session (вход) | `/films/the-truman-show/session/truman-session-02` | 200 | 0/26 | 0 | 9 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | ✅ words 154 vs 154 (JS) | 97 words vs 154 (screen) | 200 | 0/23 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | нет |
 
-### Находки (22)
+### Находки (25)
 
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
 - ⚠ Главная · desktop · forced: mix-blend-mode — 2 элементов
@@ -226,6 +226,9 @@ node docs/supermax/ACCEPTANCE/SEXTANT/harness/shots.mjs --in=/tmp/acc/<name> --o
 - ⚠ DIVE · mobile · nojs: без JS слов 756 vs 738 с JS (Δ18)
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
 - ⚠ Session (индекс) · desktop · print: print скрывает часть контента — 97 слов vs 154 на экране
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Session (вход) · desktop · print: print скрывает часть контента — 97 слов vs 154 на экране
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
 
 ## Легенда
