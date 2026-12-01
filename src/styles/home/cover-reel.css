@@ -27,15 +27,26 @@
 /* The card outline is an inset box-shadow, not a physical border: it is
    composited with the card on the GPU and cannot flicker or round away at
    sub-pixel positions. translate3d + backface-visibility promote the card to
-   its own layer so the rounded clip never re-rasterises mid-animation. */
-.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:none; background:#0a141c; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:transform,box-shadow; }
+   its own layer so the rounded clip never re-rasterises mid-animation.
+   РЕД.62 — contain:paint pins the rounded clip in the card's own coordinate
+   space on the compositor. Without it, a composited descendant (the playing
+   video texture) can escape overflow:hidden + border-radius while the card
+   lifts on hover, leaking a bright slice of the loop below the bottom edge.
+   Paint containment clips descendants only — the card's own hover shadow and
+   focus outline are unaffected. */
+.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; contain:paint; border:none; background:#0a141c; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:transform,box-shadow; }
 .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.85),0 20px 44px -8px rgba(0,0,0,.75); }
 .coverReelIndex { position:absolute; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:#e8cba1; padding:.3em .55em; border:1px solid rgba(232,203,161,.3); border-radius:5px; background:rgba(4,9,15,.84); pointer-events:none; }
 .coverReelLink:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:3px; }
 .coverReelPoster { position:absolute; inset:0; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:transform .6s cubic-bezier(.16,1,.3,1); will-change:transform; }
 .coverReelPoster img { display:block; width:100%; height:100%; object-fit:cover; }
 .coverReelLink:hover .coverReelPoster { transform:scale3d(1.02,1.02,1); }
-.coverReelVideo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:opacity .8s ease; pointer-events:none; }
+/* РЕД.62 — the loop copies carry no permanent translate3d/backface-visibility
+   layer hints: those forced a render surface that lagged the card's hover lift,
+   shifting the video a few pixels out of the rounded frame. Playback and the
+   opacity crossfade still composite on their own; contain:paint on the card
+   keeps every frame inside the rounded clip. */
+.coverReelVideo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .8s ease; pointer-events:none; }
 .coverReelVideo[data-playing] { opacity:1; }
 /* РЕД.57 — a stronger lower scrim keeps the small cream/gold captions readable
    over bright poster art (IRIS rendered-contrast: the mobile title fell to

@@ -467,6 +467,38 @@ for (const width of [1440, 390]) {
   await ctx.close();
 }
 
+// РЕД.62: the cover reel's rounded clip must be compositor-safe. On hover the
+// card lifts; a composited video texture used to escape overflow:hidden +
+// border-radius and leak a bright slice of the loop below the bottom edge.
+// contain:paint pins the clip in the card's space; the loop copies drop the
+// permanent translate3d/backface hints that lagged the lift. Lock both so the
+// fix cannot regress (the leak itself is hardware-GPU-specific).
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.waitForSelector(".coverReelLink", { timeout: 10000 });
+    await page.locator(".coverReelLink").first().hover();
+    await page.waitForTimeout(400);
+    const clip = await page.evaluate(() => {
+      const link = document.querySelector(".coverReelLink");
+      const video = document.querySelector(".coverReelVideo");
+      const ls = link ? getComputedStyle(link) : null;
+      const vs = video ? getComputedStyle(video) : null;
+      return { contain: ls?.contain || "", overflow: ls?.overflow || "", radius: ls?.borderRadius || "",
+        videoBackface: vs?.backfaceVisibility || "", videoTransform: vs?.transform || "" };
+    });
+    record("РЕД.62 cover reel rounded clip is compositor-safe (contain:paint; no lagging video layer)",
+      clip.contain === "paint" && clip.overflow === "hidden" && clip.radius === "14px" &&
+      clip.videoBackface === "visible" && clip.videoTransform === "none",
+      JSON.stringify(clip));
+  } catch (e) {
+    record("РЕД.62 cover reel rounded clip is compositor-safe (contain:paint; no lagging video layer)", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
 await browser.close();
 const failed = results.filter(r => !r.ok);
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ base: BASE, generatedAt: new Date().toISOString(), results }, null, 2));
