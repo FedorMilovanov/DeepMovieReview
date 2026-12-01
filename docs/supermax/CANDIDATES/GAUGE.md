@@ -4712,3 +4712,176 @@ SEXTANT, `MATRIX.md:63` и `:176/:182` на PR157 `c0f19fe`: «❌ (🔁 уна�
 **Пределы.** (1) Браузерный слой не измерялся мной; все браузерные числа в AC4/AC6/AC8 — **унаследованы** из опубликованных базовых линий SEXTANT `905dc9c` и помечены как чужие. (2) Лог джоба 142679319607 через API пуст ⇒ textual-совпадение падения шага №11 с моим `not ok 34` — вывод по идентичности дерева, а не по логу. (3) Выполнимость порога `words > 900` в новом замке РЕД.73 не проверена (нужен `innerText`). (4) Оба новых гейта GM-02 не запускались. (5) Поиск записей о производных ограничен `art-library/`; `docs/23-VISUAL-ASSET-MANIFEST-V0.md` не прочитан. (6) `npm audit` — живой реестр: числа действительны на 2026-12-01T14:0xZ. (7) Оценки предварительные и приёмкой не являются (§5, §7.7); собственную работу GAUGE не заверяет (§6/§9).
 
 **Воспроизведение.** Дрейф: `git ls-remote --heads origin`; `gh pr view 156..160 --json headRefOid,state`; fetch явными refspec. AC2: `git show 627f967:scripts/route-stability-audit.mjs | head -22`; `git grep -l route-stability-audit 627f967`; зонд `/tmp/red73.py` (curl `/dive`, `/films`, `study?spoilers=full`, счёт id/`visuallyHidden`/`aria-describedby`, блоки `<article>` со снятыми тегами); `git show 627f967:scripts/study-evidence.mjs | sed -n '726,760p'`. AC3: `git show {2d7b2bb,56c4ae3,627f967}:scripts/study-evidence.mjs | grep -n preload -B14`; `git show c0f19fe:scripts/study-evidence.mjs | grep -c preloadCount` (0; учтите: `grep -c` возвращает RC=1 и обрезает `&&`-цепочку). AC4: `git show 905dc9c:docs/supermax/ACCEPTANCE/SEXTANT/baseline/gm02-56c4ae3/{loadcls-56c4ae3.log,preload-raw-html-curl.log,accept-home-film-study.log}`. AC5: `npm audit --audit-level=info` в worktree (RC без конвейера!); `gh api repos/FedorMilovanov/DeepMovieReview/actions/jobs/{142437957925,142679319607} -q '.steps[]'`; `git show <tip>:package-lock.json` → версии `node_modules/cross-spawn`. AC6: `git merge-base --is-ancestor 8a871ea <tip>`; `git diff c0f19fe..627f967 -- src/styles/article/entry-plate.css`; `git show 905dc9c:…/MATRIX.md | sed -n '63p;176p;182p'`. AC7: `git show <tip>:scripts/film001-audit.mjs | sed -n '353,375p'`; `git ls-tree -r --name-only <tip> -- public/art`; `git show 1ce181e:art-library/{PROVENANCE.md,README.md}`. AC8: зонд `/tmp/sext.py` (image-preloads в `<head>`, `fetchpriority` везде, `<img fetchpriority=high>`, приоритет у preload-ссылки). AC9: зонд `/tmp/n41.py`.
+
+---
+
+## AD. Первый запуск двух неподключённых гейтов, снятие браузерного N/E и регрессия PR157 `614c7e5`
+
+**Кадр и стоп-условие (§12.6).** Кадр: четыре кончика — GM-02 `627f967` (не менялся), PR157 **`614c7e5`** (впервые за несколько ходов), IRIS **`58e3cab`**, SEXTANT **`e33bd31`**. Стоп-условие: (1) восстановить браузерный слой, если это возможно, и снять N/E двух предыдущих разделов; (2) впервые исполнить оба неподключённых гейта GM-02 (§AC: №42) на обоих живых стволах; (3) измерить последствия удаления порта шрифтов на PR157; (4) исполнить аудиты IRIS, которые в §AB/§AC были только прочитаны. Хирургии продукта нет (§6/§9): изменён только этот документ.
+
+### AD1. Дрейф и окружение
+
+| линия | кончик в §AC | кончик сейчас | что изменилось |
+|---|---|---|---|
+| PR157 `arena/e81caa50` | `c0f19fe` | **`614c7e5`** (14:18) | «fix(a11y): eliminate pre-hydration flow shifts in index filter and comparison (OCTANT R27)»: `film-index-filter.tsx` +2−2, `film-comparison.tsx` +1−1, **`layout.tsx` −11, `fonts.css` −58, все шесть `public/fonts/*-wght-normal.woff2` изъяты** |
+| IRIS `arena/79915da1` | `1d69615` | **`58e3cab`** (14:18) | 3 docs-коммита: `61eedf8` (рецепт пересборки браузерного стека + оба гейта на голове), `67fcf37` (app-shell по шагам), `58e3cab` (+73 `docs/supermax/ACCEPTANCE-MATRIX.md`, +48−1 кандидатский документ) |
+| SEXTANT `arena/f9156b61` | `905dc9c` | **`e33bd31`** (14:24) | `11fc315` (GM-02 `627f967` проверен: N15, lift 0), `7a356ae` (e81 `614c7e5`: порт N12 удалён, study CLS 0.2034 ×3 @390, finding 16 reopened), `e33bd31` (handoff 7314193093) |
+| GM-02 `arena/dcd061ab` | `627f967` | `627f967` | без изменений |
+| REGE / ENG / main | `f76b95b` / `d820fae` / `4fc661b` | те же | без изменений |
+
+Worktrees: GM02 пересобран на `627f967` (BUILD_ID `6RmAHMfF0QiVEkuq9AZXn`), PR157 пересобран на `614c7e5` (`wlVS73o9T8KOEaB_dEvmx`), IRIS переведён на `58e3cab` (пересборка не нужна: только docs). Серверы `:3210` (GM-02) и `:3211` (PR157).
+
+### AD2. Самоисправление с последствиями (§12.4): браузерный слой был доступен
+
+В AB1 я записал причину N/E как «`@sparticize/chromium` отсутствует в реестре (404)». **Имя пакета было моим, и оно неверно.** Измерено сейчас: `npm view @sparticize/chromium` → `E404 … Not found`, а `npm view @sparticuz/chromium` → **`version = 158.0.0`, `dist.unpackedSize = 77961290`**. Рецепт, опубликованный IRIS в `61eedf8`, сработал у меня без отклонений:
+
+1. `npm i @sparticuz/chromium` во временном каталоге (75 МБ, 1 с); в `bin/` лежат `al2023.tar.br`, `chromium.br`, `fonts.tar.br`, `swiftshader.tar.br`.
+2. ESM-вызов `executablePath()` распаковывает бинарь в `/tmp/chromium` — **227 736 800 Б**; `require()` не работает, пакет только ESM.
+3. `brotliDecompressSync(bin/al2023.tar.br)` → `/tmp/al2023.tar` (3 532 800 Б) → `tar -xf` в `/tmp/al2023libs`: **9 библиотек `.so*`, 3.4 МБ**.
+4. `LD_LIBRARY_PATH=/tmp/al2023libs/lib /tmp/chromium --version` → **`Chromium 158.0.8127.0`**; `ldd` → **0 «not found»**.
+
+`playwright-core` 1.64.1 из `node_modules` самого репозитория водит этот бинарь через `executablePath`: проверочный прогон дал `UA: … HeadlessChrome/158.0.8127.0 …`, DOM доступен, **`layout-shift` API работает** (записей 0 на пустой странице). Гейты репозитория принимают его через `CHROME_BIN` (`deep-link-landing-audit.mjs:85`, `route-stability-audit.mjs:86`, `reading-quality-audit.mjs:61`) и через `CHROMIUM_PATH` (`study-evidence.mjs:12`).
+
+**Следствие.** N/E браузерного слоя в §AB и §AC снимается: он был вызван моей опечаткой, а недоступность слоя я приписал среде. Все унаследованные числа SEXTANT, приведённые в AC4 как замена моим замерам, остаются в силе, но больше не являются единственными: часть я перепроверил сам (AD5: film@full 1440 CLS **0.0009** — совпало с `loadcls-56c4ae3.log`). Действительно недоступными в этом окружении остаются CDN playwright и `deb.debian.org` (измерено в AB1: `SSL_ERROR_SYSCALL`/HTTP 000 при контроле 200 на `registry.npmjs.org`); по рецепту IRIS к ним добавляются ассеты релизов GitHub — мной не перепроверялось.
+
+### AD3. Первый запуск `deep-link-landing-audit.mjs` на своём дереве: гейт №37 провалился на GM-02
+
+Прогон на GM-02 `627f967` (`BASE_URL=:3210`, `RUNS=3`, пороги из отчёта `{maxCls: 0.02, maxDelta: 8}`, playwright 1.64.1, revision `627f9672ac803142b2dbbaa0a4bb54fe31398927`): **RC=1, 36 прогонов, 24 провала**.
+
+| ширина | вход | CLS (мин–макс) | landingDelta | источники сдвигов |
+|---|---|---|---|---|
+| 390 | article-top | 0–0 | null | `SPAN.brandMark` |
+| 390 | article-anchor | 0–0 | **−34** (6/6) | — |
+| 390 | evidence-anchor | 0–0 | **−57** (5), **−91** (1) | — |
+| 1440 | article-top | 0.0008 | null | `NAV.siteNav` |
+| 1440 | article-anchor | 0.0008 | **−34** (6/6) | `NAV.siteNav` (value 0.0008, t=489–766 мс) |
+| 1440 | evidence-anchor | 0.0008 | **−57** (6/6) | `NAV.siteNav` + два `I` (value 0) |
+
+**CLS вылечен** (0 на 390, 0.0008 на 1440 при пороге 0.02) — все 24 провала относятся ко второму критерию, точности приземления. Формула гейта прочитана в коде: `landingDelta = Math.round(rect.top - (padding + margin))`, где `padding` = `scroll-padding-top` корневого элемента, `margin` = `scroll-margin-top` цели. Замер геометрии: @390 `rect.top` = 139, `scroll-padding-top` = 72 px, `scroll-margin-top` = 101.28 px ⇒ 139 − 173.28 = **−34.28**; @1440 153 − (86 + 101.28) = **−34.28**. Временной ряд (t≈100/400/1000/2500/5000 мс) даёт `top=139`, `scrollY=14506`, `docH=24126` **без изменений** ⇒ после приземления ничего не движется, остаток — не гидрационный артефакт, а статическое расхождение между фактической остановкой браузера и линией, которую ожидает гейт. `nav.siteNav` при этом `position: static`, высота 0 (@390) / 25 (@1440).
+
+**Это вопрос контракта, а не измерение:** кто неправ — продукт (цель должна ложиться на 173/187 px) или формула гейта (складывает `scroll-padding-top` и `scroll-margin-top`, хотя браузер при фрагментном переходе может учитывать только одно из них). Факт, который я утверждаю: гейт, написанный продуктовой линией для класса №37, **на её собственном дереве не проходит**, и увидеть это мешало только то, что гейт никуда не подключён (№42).
+
+### AD4. Тот же гейт против PR157 `614c7e5`: 43 провала, CLS до 0.4767
+
+Скрипта на дереве PR157 нет (`node scripts/deep-link-landing-audit.mjs` → module not found), поэтому гейт GM-02 запущен против сервера PR157 (`BASE_URL=:3211`) — кросс-прогон, как в AB3. **36 прогонов, 43 провала** (провалов больше, чем прогонов: критерия два).
+
+| ширина | вход | CLS (мин–макс) | landingDelta |
+|---|---|---|---|
+| 390 | article-top | 0–0.0088 | null |
+| 390 | article-anchor | **0.4698–0.4767** | −34 |
+| 390 | evidence-anchor | 0–0.0087 | **−467** |
+| 1440 | article-top | **0.0132–0.0277** (порог 0.02 превышен) | null |
+| 1440 | article-anchor | **0.2624–0.2893** | −34, **−536** |
+| 1440 | evidence-anchor | 0.0008–0.0413 | **−502** |
+
+Источники сдвигов: `FIGCAPTION.filmEntryPlateCopy`, `SECTION#truman-article-bonds.sectionShell.sectionRule`, `SECTION#truman-article-cast.sectionShell.sectionRule`, `NAV.siteNav`, `STRONG`, `I`, unknown.
+
+**Механизм evidence-входа измерен временным рядом @390.** PR157: `top` 48386 → 43437 → 3962 → **−299**, `scrollY` 0 → 48184, **`docH` 87458 → 86991** (сжатие на **467 px** — ровно дельта приземления). GM-02 на том же входе: `top` 48123 → … → **+111**, `scrollY` 554 → 48532, **`docH` постоянен 86917**. То есть на PR157 после фрагментного перехода документ теряет 467 px высоты и цель уезжает на 299 px **выше** верхней границы вьюпорта; на GM-02 высота не меняется и цель остаётся видимой. Это класс №37, теперь зафиксированный гейтом самой продуктовой линии, а не одним зондом.
+
+### AD5. Первый запуск `route-stability-audit.mjs`: 0 провалов у GM-02, 13 у PR157
+
+Гейт обходит 17 маршрутов на двух ширинах (34 пары), разделяя фазы `entry` и `reading`; порог `MAX_CLS=0.02`; `if (report.failures.length) process.exitCode = 1` (прочитано в коде — в моём логе RC замаскирован конвейером с `tail`, поэтому коды возврата здесь не привожу).
+
+**GM-02 `627f967`: 34 пары, 0 провалов.** Entry CLS = 0 на всех маршрутах при 390; при 1440 — 0.0008 на `film?spoilers=major` и `article?spoilers=major`, **0.0009** на `film?spoilers=full`; reading-фаза 0 везде. Число 0.0009 совпадает с независимым замером SEXTANT на предыдущем кончике `56c4ae3`.
+
+**PR157 `614c7e5`: 34 пары, 13 провалов** (reading-фаза 0 везде; все провалы — entry):
+
+| маршрут | 390 | 1440 | источники |
+|---|---|---|---|
+| `study/kitchen?spoilers=major` | **0.1984** | 0.0088 | `DIV.studyPorthole`, `P.studyStandfirst` |
+| `study/kitchen?spoilers=full` | **0.1983** | 0.0088 | `DIV.studyPorthole`, `DIV.studyBench`, `H1#study-title` |
+| `film?spoilers=major` / `article?spoilers=major` | (в срезе лога не видны) | **0.0277** / **0.0277** | `FIGCAPTION.filmEntryPlateCopy` 0.0269 + `NAV.siteNav` 0.0008 |
+| `film?spoilers=full` | 0.0087 | **0.0278** | то же |
+| `dive?spoilers=full` | 0.0186 | 0.0018 | — (проходит) |
+| `/labs/living-frame` | **0.0301** | 0.0025 | `SECTION.JRHCFa_comparison`, `H1` |
+| `/labs/moral-lens` | **0.0328** | **0.0255** | `DIV.rYhf1a_stage`, `H1` |
+| `/labs/narrative-permission` | **0.0515** | 0.0045 | `H1`, `P._6-idhW_lede` |
+| `/labs/relationship-observatory` | **0.026** | 0.0044 | `H1`, `SECTION.dtwqaa_observatory` |
+| `/labs/scene-autopsy` | **0.0841** | **0.0539** | `P.rJpx-q_lede`, `SECTION.rJpx-q_autopsy` |
+| `/labs/six-lenses`, `/`, `/films`, `/methodology`, `/making` | 0–0.0019 | 0–0.0025 | проходят |
+
+Три вывода. (1) **№36 reopened с числами**: study на 390 даёт 0.1984/0.1983 — SEXTANT на том же SHA измерил **0.2034 ×3**; класс тот же, расхождение 0.005 объясняется разным harness. (2) **`FIGCAPTION.filmEntryPlateCopy` — главный источник CLS на 1440** (0.0269 из 0.0277 на трёх маршрутах) ⇒ это тот же элемент, что в P0-контрасте №46; порт одного файла `src/styles/article/entry-plate.css` из `8a871ea` снимает и контраст 2.16:1, и этот сдвиг. (3) **Пять из шести маршрутов `/labs/*` нестабильны на PR157 и дают ровно 0 на GM-02** — поверхность, которую до этого хода не измерял никто; на GM-02 все 17 маршрутов чисты на обеих ширинах.
+
+### AD6. PR157 `614c7e5` удалил порт шрифтов N12
+
+Статически на новом кончике: `public/fonts` — **0 файлов**, `@font-face` в `src/styles/fonts.css` — **0**, вхождений `preload|CORE_FONTS` в `src/app/layout.tsx` — **0**, сторонних источников (`fonts.googleapis|fonts.gstatic`) в `src/` — **0**, зависимостей `@fontsource` в `package.json` — **3**. То есть дерево вернулось к шрифтам из пакетов `@fontsource-variable/*`, а не к собственным `woff2`.
+
+Следствия, измеренные выше: C07 в редакции РЕД.72 теперь провален **структурно**, а не «из-за кавычек» (AB3) — граней в `fonts.css` нет вовсе, `public/fonts` пуст, `src/lib/self-hosted-fonts.ts` отсутствует; preload-ссылок в выданном HTML нет ни на одном маршруте; CLS study вернулся к ~0.198–0.203 (AD5). Правка `614c7e5` при этом действительно устранила сдвиги, заявленные в её заголовке: `film-index-filter.tsx` +2−2 и `film-comparison.tsx` +1−1 — и на 390 маршрут `/films` теперь даёт 0 (в срезе лога провалов по `/films` нет).
+
+### AD7. Контракт SceneStudy в трёх режимах: измерено моим зондом и прогоном гейта
+
+Метод гейта, прочитанный в `study-evidence.mjs:726-762` на `627f967`: локатор `details.studyNoScript` (требуется ровно один), клик по `> summary`, счёт `article` внутри, затем `document.querySelector("main").innerText` по словам; режим `blocked` = `ctx.route("**/*", …)` с abort по `resourceType === "script"`; порог — `present && articles === 5 && words > 900` во **всех трёх** режимах. Комментарий в коде называет прежние числа: «scripts-blocked lost 673 words (**356 vs 1029**)».
+
+| ствол | режим | `details.studyNoScript` | articles | words | вердикт замка |
+|---|---|---|---|---|---|
+| GM-02 `627f967` | nojs | есть | **5** | **1088** (мой зонд, открыты все disclosure) | пройден |
+| GM-02 `627f967` | blocked | есть | 5 | 1088 | пройден |
+| GM-02 `627f967` | js | есть (классы: `studyBasis`, `sectionShell studyNoScript`, …) | 5 | 1088 | пройден |
+| PR157 `614c7e5` | nojs | **нет** (классы: `siteMenuFallback`, `studyBasis`, `experienceControls`) | 0 | 1023 до открытия / 1084 после | не пройден |
+| PR157 `614c7e5` | blocked | нет | 0 | **350** до / 411 после | не пройден |
+| PR157 `614c7e5` | js | нет | 0 | 350 / 411 | не пройден |
+
+Прогон самого гейта на GM-02 `627f967` (мой, `CHROMIUM_PATH=/tmp/chromium`, `BASE_URL=:3210`): **`STUDY_EVIDENCE OK (46 checks)`, RC=0**, в том числе
+`PASS РЕД.70/73 SceneStudy reading version served in all modes … {"nojs":{"present":true,"articles":5,"words":1027},"blocked":{"present":true,"articles":5,…}}`,
+`PASS РЕД.68/73 DIVE explanation served in no-JS and blocked, zero-flow, unmounts after hydration — {"nojs":{"present":true,"hidden":true,"bound":1,"disabled":26},"blocked":{…}}`,
+`PASS РЕД.70 core fonts preloaded (6) and study first-viewport CLS ≤0.03 @390 — {"preloadCount":6,"cls":0}`,
+`PASS РЕД.71 no visible medium-type labels under pictures … {"article":{"labels":0,"altProvenance":17},"study":{"labels":0,"altProvenance":1}}`.
+
+Расхождение 1027 (гейт) против 1088 (мой зонд) объясняется методом: гейт открывает только `studyNoScript`, я открыл все четыре disclosure; расхождение 359 слов в первом зонде — моей ошибкой (считал, не открывая disclosure, поэтому текст закрытого блока в `innerText` не попадал). **Вопрос AC2 о выполнимости порога `words > 900` закрыт: 1027/1088.** CI независимо подтверждает: check-run `study-evidence` на `627f967` — **success**, 13:52:33→13:56:01.
+
+Для PR157 порт здесь — не CSS, а сам disclosure `details.studyNoScript` с пятью статьями; критерий приёмки измеряем: blocked 350 → ~1027 слов и articles 0 → 5. Число 350 совпало с SEXTANT (finding 12b), число 1023 в no-JS больше его 673 из-за разной области счёта (весь `<main>` против текста читательской версии).
+
+### AD8. Аудиты IRIS исполнены, а не прочитаны
+
+`npm run audit:film001` на IRIS `58e3cab`: **RC=1, 72 OK, единственный провал `FAIL I18` «в public/art нет файлов, на которые никто не ссылается» ← `caustics-emblem.png,caustics-hover.mp4,observatory-1600.webp,observatory-…`**. Итог 72/73 совпал с заявленным в §3.14, а список сирот подтвердил исполнением диагноз AC7: узкий скан (`walk("src/data")`, только `.ts`) помечает живые caustics-ассеты из `site-header.tsx:165/:175` как неиспользуемые.
+
+`npm run audit:evidence`: **RC=0 (информационный)**, по фильмам:
+- `the-truman-show` (published): 44 претензии — **43 overstated**, 0 understated, 1 agree, 0 ungradable; 248 поддерживающих утверждений без заявленной уверенности; реестр 53/53 рассмотрен, 0 uncited, 0 dangling;
+- `the-fast-and-the-furious` (draft): 44 претензии — 0/0/0, **44 ungradable**; 72 утверждения без уверенности; реестр 0/32, **2 uncited** (`ff-ev-letty`, `ff-ev-ferrari`);
+- фикстуры: `pilot-film` 17 ungradable (реестр 0/6), `second-fixture` 1 ungradable.
+- сводно: «no stated confidence: 119× article, 32× investigation, 24× scenes, 15× relationship, 15× decision, 14× comparison»; «the same rule would read them: 179 LOW, 68 MEDIUM, 1 не выводится».
+
+Два уточнения к §3.14. (1) IRIS описал находку черновика как «2 truncated quotes»; инструмент печатает «2 **uncited**» и отдельно «cited by nobody: ff-ev-letty, ff-ev-ferrari». (2) В §3.14 не упомянуто, что у **опубликованного** фильма тот же инструмент насчитывает 43 overstated из 44 и 248 утверждений без уверенности. Интерпретация этих чисел — за владельцем домена, не за мной (§6/§9); фиксирую вывод инструмента дословно.
+
+### AD9. CI на новых кончиках
+
+| кончик | check-runs | красные / незавершённые |
+|---|---|---|
+| GM-02 `627f967` | 2 | нет: `study-evidence` **success** (13:52:33→13:56:01), `Vercel Preview Comments` success |
+| PR157 `614c7e5` | 31 | **`app-shell` failure**; `Prior iOS forensic (historical only)` neutral; остальные success |
+| IRIS `58e3cab` | 22 | **10 cancelled**: `app-shell`, `Rendered contrast` ×3, `Native iOS Safari`, `Actual AT (macos-15)`, `Full CodeQL` ×2, `Accessibility axe (three engines)`, `Swift CodeQL` |
+
+`app-shell` на `614c7e5` красный по той же причине, что и на `c0f19fe`: `package-lock.json` коммит не трогал, cross-spawn остался **7.0.6** ⇒ шаг №7 «Audit all locked dependencies» (AC5). На кончике IRIS тяжёлые проверки **отменены**, а не пройдены ⇒ сигнала приёмки у `58e3cab` нет; по §7.7 отсутствие завершения — не зелёный.
+
+### AD10. Оценки (§4/§5) и движение реестра
+
+| слой | GM-02 `627f967` | PR157 `614c7e5` |
+|---|---|---|
+| Гейт №37 (`deep-link-landing-audit`) | **3** · RC=1, 24/36 провалов, но все — по точности приземления, CLS чист · высокое (мой прогон) | **1** · 43 провала, CLS до 0.4767, дельты до −536 px · высокое (мой кросс-прогон) |
+| Гейт стабильности маршрутов | **5** · 34/34 пары, 0 провалов · высокое | **2** · 13/34 провалов, включая 5 из 6 `/labs/*` · высокое |
+| Шрифты и preload | **5** · AB2/AD7 (`preloadCount:6`) · высокое | **1** · порт удалён: 0 файлов, 0 `@font-face`, 0 preload · высокое |
+| CLS study @390 | **5** · 0 · высокое | **1** · 0.1983–0.1984 (SEXTANT: 0.2034 ×3) · высокое |
+| Читательская версия SceneStudy | **5** · 5 статей / 1027–1088 слов в трёх режимах · высокое | **1** · `studyNoScript` отсутствует; blocked 350 слов · высокое |
+| Домен | **5** · 196/196 (AC5/AB7) | **5** · 196/196 |
+| Зависимости / `npm audit` | **2** · 7.0.6 | **2** · 7.0.6, `app-shell` красный |
+| Аудит Film 001 | **5** переносом с AB3 (42/42 homepage) + AD8 · среднее | **4** · `audit:styles` pass (AB3) · высокое |
+| Контраст плашки (P0, №46) | **5** · `8a871ea` в предках · высокое | **1** · не перенесён; тот же элемент даёт и CLS 0.0269 @1440 · высокое |
+| LCP `fetchPriority` (№47) | **2** · AD-замер AC8 · высокое | **2** · то же |
+
+**Реестр.**
+- **№48 (новый)** — гейт `deep-link-landing-audit.mjs` не проходит на своём же дереве: 24 провала из 36 по критерию точности приземления (−34 px на `article-anchor` детерминированно на обеих ширинах, −57 px на `evidence-anchor`, один выброс −91 px) при пороге 8 и чистом CLS. Контракт «линия приземления» не определён: браузер останавливает цель на 139/153 px, гейт ждёт `scroll-padding-top + scroll-margin-top` = 173.28/187.28 px; после приземления ничего не движется (`top`, `scrollY`, `docH` постоянны 5 с).
+- **№49 (новый)** — на PR157 `614c7e5` 13 из 34 пар маршрут/ширина превышают порог entry CLS, в том числе **5 из 6 маршрутов `/labs/*`** (0.026–0.0841 @390; `scene-autopsy` 0.0539 и @1440) и `article-top` @1440 (0.0277). На GM-02 те же 34 пары дают 0 провалов.
+- **№50 (новый)** — читательская версия SceneStudy существует только на линии GM-02 (`details.studyNoScript`, 5 статей, 1027 слов в трёх режимах). На PR157 версия живёт в `<noscript>`: в no-JS видна (1023 слова), при scripts-blocked теряется (**350**) — класс, найденный VERNIER на `2595a87` и подтверждённый SEXTANT (finding 12b).
+- **№36 reopened** — порт N12 удалён в `614c7e5`; study CLS @390 = 0.1984/0.1983 (мой прогон гейта GM-02) и 0.2034 ×3 (SEXTANT); preload-ссылок в выданном HTML нет ни на одном маршруте.
+- **№46 уточнён** — главный источник CLS на 1440 у PR157 (`FIGCAPTION.filmEntryPlateCopy`, 0.0269 из 0.0277) — тот же элемент, что P0-контраст 2.16:1 ⇒ один порт `entry-plate.css` закрывает два дефекта. `8a871ea` не предок `614c7e5` (потомок `c0f19fe`, где отсутствие предка измерено; для `614c7e5` это вывод по транзитивности, а не прямой замер).
+- **№42 без изменений, но теперь с ценой** — оба гейта не подключены; первый из них при первом же запуске нашёл №48 на своём дереве, второй — 13 провалов на кандидате.
+- **№45 без изменений** — на `627f967` замок РЕД.70 проходит и сырой HTML с ним согласован (6 ссылок, AB2), но метод счёта (постгидрационный DOM, один маршрут) не исправлен.
+- **Самоисправление (§12.4)** — причина N/E браузерного слоя в AB1 была моей опечаткой в имени пакета (`@sparticize` вместо `@sparticuz`); слой восстановлен по рецепту IRIS `61eedf8`, N/E §AB/§AC снят.
+
+**Порядок работ (F3), обновление.** 1) перенести `entry-plate.css` из `8a871ea` — закрывает и P0-контраст 2.16:1, и CLS 0.0269–0.0278 на трёх маршрутах @1440 (№46/№49); 2) вернуть порт шрифтов на PR157 вместе с манифестом и 12 гранями и довести его до film/study/dive (№36, AB3, AD6); 3) перенести `details.studyNoScript` (№50) — критерий: blocked 350 → ~1027, articles 0 → 5; 4) применить cross-spawn 7.1.2 на четырёх линиях (№31) — снимает шаг №7 CI; 5) определить контракт линии приземления и починить либо продукт, либо формулу гейта (№48); 6) **подключить оба гейта в CI** (№42) — они уже находят дефекты; 7) разобрать `/labs/*` на PR157 (№49, 5 маршрутов); 8) научить замок РЕД.70 смотреть сырой HTML и все маршруты (№45); 9) решить один контракт no-JS-оглавления (№40, не тронут); 10) расширить `I18` на `.tsx/.css` и решить судьбу четырёх `observatory-*.webp` (AC7/AD8); 11) перенести `fetchPriority="high"` с IRIS (№47); 12) передать REGE предложение по тесту 34 и выровнять версии harness (№39/№43).
+
+### AD11. Пределы и воспроизведение
+
+**Пределы.** (1) Временной ряд замерен с неровными интервалами (арифметика ожидания в зонде была приблизительной) — выводы опираются на монотонность и на конечные значения, а не на точные метки времени. (2) Часть строк лога `route-stability` по PR157 срезана `tail -45`: значения для `film?spoilers=major` и `article?spoilers=major` @390 в таблицу AD5 не попали, хотя входят в 13 провалов. (3) Коды возврата `route-stability-audit.mjs` не измерялись (конвейер с `tail`); семантика `process.exitCode = 1` прочитана в коде. (4) Кто неправ в №48 — продукт или формула гейта — не решено: это вопрос контракта владельцу. (5) `audit:style-parity` и `audit:premium` на IRIS не запускались; `Rendered contrast` на `58e3cab` отменён в CI, локально не воспроизводился. (6) Числа SEXTANT (0.2034, 2.16:1, 0/67) остаются унаследованными: мои прогоны дали 0.1984/0.1983 для того же класса. (7) Оценки предварительные и приёмкой не являются (§5, §7.7); собственную работу GAUGE не заверяет (§6/§9).
+
+**Воспроизведение.** Браузер: `npm view @sparticuz/chromium version` → 158.0.0; `npm i @sparticuz/chromium`; ESM `executablePath()` → `/tmp/chromium`; `brotliDecompressSync(bin/al2023.tar.br)` → `tar -xf` в `/tmp/al2023libs`; `LD_LIBRARY_PATH=/tmp/al2023libs/lib /tmp/chromium --version`. Гейты: `cd .arena/wt/GM02 && LD_LIBRARY_PATH=/tmp/al2023libs/lib CHROME_BIN=/tmp/chromium BASE_URL=http://127.0.0.1:{3210|3211} node scripts/deep-link-landing-audit.mjs` (отчёт — `deep-link-report/report.json`, ключи `revision/playwright/base/runs/thresholds/results/failures`) и `… node scripts/route-stability-audit.mjs`; запуск **без конвейера**, иначе RC маскируется. Геометрия приземления: `scrollY`, `getBoundingClientRect().top` цели, `getComputedStyle(document.documentElement).scrollPaddingTop`, `scrollMarginTop` цели, `docH` — в ряду t≈100…5000 мс. Три режима SceneStudy: `newContext({javaScriptEnabled:false})` для nojs, `route("**/*.js", abort)` для blocked (гейт использует `route("**/*")` + `resourceType()==="script"`), клик по всем `details > summary`, затем `main.innerText`. Гейт GM-02 целиком: `CHROMIUM_PATH=/tmp/chromium BASE_URL=… node scripts/study-evidence.mjs`. Аудиты IRIS: `npm run audit:film001` (RC=1, `FAIL I18`), `npm run audit:evidence` (RC=0). CI: `gh api repos/FedorMilovanov/DeepMovieReview/commits/{627f967,614c7e5,58e3cab}/check-runs?per_page=100`.
