@@ -1,0 +1,7 @@
+iris-4a09e96-node24 /films/the-truman-show/article ids=truman-article-method,truman-mod-story,truman-mod-meaning
+  390   #truman-article-method        samples=t300:173 t1500:-125 t4000:-125 headerH=64 headingTop=12 scrollY=1453 docH=5665 → MISS drift=0px
+  390   #truman-mod-story             samples=t300:16775 t1500:490 t4000:-154 headerH=64 headingTop=-31 scrollY=16631 docH=25245 → MISS drift=644px
+  390   #truman-mod-meaning           samples=t300:19144 t1500:814 t4000:-154 headerH=64 headingTop=-31 scrollY=19000 docH=25245 → MISS drift=968px
+  1440  #truman-article-method        samples=t300:1988 t1500:-195 t4000:-195 headerH=78 headingTop=12 scrollY=1794 docH=5471 → MISS drift=0px
+  1440  #truman-mod-story             samples=t300:14376 t1500:610 t4000:-211 headerH=78 headingTop=-19 scrollY=14198 docH=20508 → MISS drift=821px
+  1440  #truman-mod-meaning           samples=t300:16472 t1500:738 t4000:-211 headerH=78 headingTop=-19 scrollY=16294 docH=20508 → MISS drift=949px

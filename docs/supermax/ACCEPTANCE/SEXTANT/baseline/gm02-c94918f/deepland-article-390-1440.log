@@ -1,0 +1,7 @@
+gm02-c94918f /films/the-truman-show/article ids=truman-article-method,truman-mod-story,truman-mod-meaning
+  390   #truman-article-method        samples=t300:1577 t1500:174 t4000:174 headerH=64 headingTop=311 scrollY=1379 docH=5796 → LANDED drift=0px
+  390   #truman-mod-story             samples=t300:16847 t1500:144 t4000:144 headerH=64 headingTop=267 scrollY=16405 docH=25279 → LANDED drift=0px
+  390   #truman-mod-meaning           samples=t300:19216 t1500:144 t4000:144 headerH=64 headingTop=267 scrollY=18773 docH=25279 → LANDED drift=0px
+  1440  #truman-article-method        samples=t300:1633 t1500:194 t4000:194 headerH=78 headingTop=401 scrollY=1405 docH=5378 → LANDED drift=0px
+  1440  #truman-mod-story             samples=t300:14228 t1500:178 t4000:178 headerH=78 headingTop=370 scrollY=13676 docH=20375 → LANDED drift=0px
+  1440  #truman-mod-meaning           samples=t300:16339 t1500:178 t4000:178 headerH=78 headingTop=370 scrollY=15772 docH=20375 → LANDED drift=0px
