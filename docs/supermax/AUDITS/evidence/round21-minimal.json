@@ -1,0 +1,62 @@
+{
+  "sets": {
+    "cyrillic-only(2)": [
+      "http://127.0.0.1:3313/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+      "http://127.0.0.1:3313/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2"
+    ],
+    "inter+oswald(4)": [
+      "http://127.0.0.1:3313/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+      "http://127.0.0.1:3313/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+      "http://127.0.0.1:3313/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+      "http://127.0.0.1:3313/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2"
+    ],
+    "inter-only(2)": [
+      "http://127.0.0.1:3313/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+      "http://127.0.0.1:3313/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2"
+    ]
+  },
+  "rows": [
+    {
+      "set": "cyrillic-only(2)",
+      "files": 2,
+      "cls": 0.162,
+      "n": 1,
+      "words": 342
+    },
+    {
+      "set": "cyrillic-only(2)",
+      "files": 2,
+      "cls": 0.162,
+      "n": 1,
+      "words": 342
+    },
+    {
+      "set": "inter+oswald(4)",
+      "files": 4,
+      "cls": 0.1603,
+      "n": 1,
+      "words": 342
+    },
+    {
+      "set": "inter+oswald(4)",
+      "files": 4,
+      "cls": 0.1603,
+      "n": 1,
+      "words": 342
+    },
+    {
+      "set": "inter-only(2)",
+      "files": 2,
+      "cls": 0.1612,
+      "n": 1,
+      "words": 342
+    },
+    {
+      "set": "inter-only(2)",
+      "files": 2,
+      "cls": 0.1612,
+      "n": 1,
+      "words": 342
+    }
+  ]
+}

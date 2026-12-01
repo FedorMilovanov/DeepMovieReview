@@ -482,3 +482,27 @@ A quality number is only admissible when the method that produced it is admissib
   with the reason, rather than silently replacing it.
 
 Reference implementation and first application: `docs/supermax/AUDITS/evidence/round20-gate.txt`.
+
+## 31. Font loading standard
+
+Web fonts must not move the layout after first paint.
+
+- **Preload every font file the surface uses above the fold**, for every family that participates in
+  that layout (display, body and mono), for every subset the content needs (Latin and Cyrillic).
+  A partial preload leaves residual shift: measured 0.16 CLS with 2 or 4 of 6 files versus 0.0000
+  with all 6.
+- Prefer `next/font` (local or google) over hand-imported font CSS: it emits the preload links, owns
+  the content-hashed filenames and generates a metric-matched fallback. Importing `@fontsource-*`
+  CSS directly ships `font-display: swap` with no preload, which is the defect this rule prevents.
+- **A metric-matched fallback is not a substitute for preload.** Overrides (`size-adjust`,
+  `ascent-override`, `descent-override`, `line-gap-override`) equalise average advance width, but line
+  breaking is per word: measured fallback text 0.5 percent narrower than the target still wrapped to
+  six lines instead of five, leaving CLS unchanged at 390 while helping at 1440.
+- **`font-display: optional` removes the shift by keeping the fallback on the first visit.** That is a
+  typography decision, not a free fix; it needs explicit owner approval.
+- Reserving space for one text block is not enough when several blocks re-wrap; reserve the whole
+  affected region or remove the swap.
+- Verify by measuring CLS at 390 and 1440 with at least three runs on the exact SHA, and isolate the
+  cause by blocking fonts and images separately before naming a root cause.
+
+Measured comparison of five remedies: `docs/supermax/AUDITS/evidence/round21-n12-experiment.txt`.

@@ -1,0 +1,84 @@
+{
+  "fontUrls": [
+    "http://127.0.0.1:3313/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "http://127.0.0.1:3313/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "http://127.0.0.1:3313/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "http://127.0.0.1:3313/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "http://127.0.0.1:3313/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "http://127.0.0.1:3313/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2"
+  ],
+  "rows": [
+    {
+      "variant": "preload",
+      "width": 390,
+      "cls": 0,
+      "shifts": 0,
+      "top": [],
+      "ledeH": 130.16,
+      "h1H": 67.38,
+      "interUsed": true,
+      "oswaldUsed": true,
+      "words": 342
+    },
+    {
+      "variant": "preload",
+      "width": 390,
+      "cls": 0,
+      "shifts": 0,
+      "top": [],
+      "ledeH": 130.16,
+      "h1H": 67.38,
+      "interUsed": true,
+      "oswaldUsed": true,
+      "words": 342
+    },
+    {
+      "variant": "preload",
+      "width": 390,
+      "cls": 0,
+      "shifts": 0,
+      "top": [],
+      "ledeH": 130.16,
+      "h1H": 67.38,
+      "interUsed": true,
+      "oswaldUsed": true,
+      "words": 342
+    },
+    {
+      "variant": "preload",
+      "width": 1440,
+      "cls": 0,
+      "shifts": 0,
+      "top": [],
+      "ledeH": 100.41,
+      "h1H": 124.38,
+      "interUsed": true,
+      "oswaldUsed": true,
+      "words": 342
+    },
+    {
+      "variant": "preload",
+      "width": 1440,
+      "cls": 0,
+      "shifts": 0,
+      "top": [],
+      "ledeH": 100.41,
+      "h1H": 124.38,
+      "interUsed": true,
+      "oswaldUsed": true,
+      "words": 342
+    },
+    {
+      "variant": "preload",
+      "width": 1440,
+      "cls": 0,
+      "shifts": 0,
+      "top": [],
+      "ledeH": 100.41,
+      "h1H": 124.38,
+      "interUsed": true,
+      "oswaldUsed": true,
+      "words": 342
+    }
+  ]
+}
