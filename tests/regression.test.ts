@@ -8212,6 +8212,42 @@ test("entry path keeps its geometry: critical font subsets are self-hosted and p
   }
 });
 
+test("the contents handover leaves the flow before paint, and only for a scripting reader", () => {
+  // R37. The no-JS list used to be painted in flow and deleted at hydration,
+  // lifting every section below it by 446px (CLS up to 0.2365 under CPU load).
+  // The fix must not become a way to hide the list from the readers who need it,
+  // so each half of the mechanism is pinned here.
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  const css = readStylesheet("src/styles/article/outline.css");
+
+  // The marker is set before the first paint, by script execution itself.
+  assert.match(layout, /document\.documentElement\.dataset\.js="on"/);
+  // `noscript` cannot be the mechanism: it fires when scripting is disabled, not
+  // when it is enabled but blocked, and the blocked reader must keep the list.
+  // A failed bundle fires an error on its own element — that revokes at once.
+  assert.match(layout, /tagName==="SCRIPT"\)delete document\.documentElement\.dataset\.js/);
+  // Backstop for a bundle that loads and then throws. Measured slot delivery is
+  // 0.35s at 1x and 2.7s at 12x, so the deadline must stay above hydration.
+  const backstop = layout.match(/reading-outline-slot[\s\S]{0,140}?\},\s*(\d+)\);/);
+  assert.ok(backstop, "the backstop checks the header slot");
+  assert.ok(Number(backstop![1]) >= 4000, `the backstop outlives slow hydration: ${backstop![1]}ms`);
+
+  // Selected by the exact accessible name. The header panel and the production
+  // view's outline both carry `articleOutline`; hiding by class cost `/making`
+  // its 836px contents and produced CLS 0.5459 when the marker was revoked.
+  assert.match(css, /html\[data-js="on"\] \.articleOutline\[aria-label="Разделы статьи без JavaScript"\] \{ display: none; \}/);
+  assert.doesNotMatch(css, /html\[data-js="on"\] \.sectionShell\.articleOutline/);
+  // Print is untouched: the no-JS contents is the only outline on paper.
+  assert.match(css, /@media print \{ \.readingOutline \{ display: none; \} \}/);
+  const screenScoped = css.slice(css.indexOf("@media screen"));
+  assert.ok(screenScoped.includes('aria-label="Разделы статьи без JavaScript"'), "the rule is screen-scoped");
+
+  // The selector's precision depends on the two outlines having different names.
+  const production = readFileSync("src/components/film-article/production-view.tsx", "utf8");
+  assert.match(production, /className="sectionShell sectionRule articleOutline" aria-label="Разделы материала"/);
+  assert.notEqual("Разделы материала", "Разделы статьи без JavaScript");
+});
+
 test("no-JS contents stays an open list, and a deep link holds its landing line", () => {
   const outline = renderToStaticMarkup(createElement(ReadingOutline, {
     sections: [{ id: "first", number: 1, heading: "Первый раздел" }, { id: "second", number: 2, heading: "Второй раздел" }],
@@ -8220,12 +8256,20 @@ test("no-JS contents stays an open list, and a deep link holds its landing line"
   // or blocked must see the contents without interacting (reading-quality audit).
   // It is not hidden from the readers who depend on it.
   //
-  // Measured correction (OCTANT R34): the handover is 446px, not 412px, and
-  // landing after the structure settles does NOT make it harmless. Landing and
-  // stability are separate contracts — under CPU throttling the target still
-  // settles 194px from the top in every run while CLS reaches 0.2365, because the
-  // list is painted and then removed above the reader. Reproduce with
-  // `node scripts/reader-handover-audit.mjs`; the fix is an open reader decision.
+  // Measured history (OCTANT R34/R37): the handover was 446px, not the 412px this
+  // comment once claimed, and landing after the structure settles did NOT make it
+  // harmless — landing and stability are separate contracts. Under CPU throttling
+  // the target settled 194px from the top in every run while CLS reached 0.2365,
+  // because the list was painted and then removed above the reader.
+  //
+  // R37 closed it without touching this contract: the list now leaves the reading
+  // column before the first paint, keyed on a marker only real script execution
+  // sets. The end state for a scripting reader is unchanged (hydration already
+  // removed this list); only the interval when it was painted and then deleted is
+  // gone. Measured after: 12 runs across 1x/4x/8x/12x, CLS 0.0008 in every run,
+  // landing still 194px. The two protected reader classes were verified in a real
+  // browser: scripting disabled and scripting enabled-but-blocked both still get
+  // the open 446px list with four links and no collapsed ancestor.
   // The assertions below are unchanged: they protect the list, not the shift.
   assert.match(outline, /<nav class="sectionShell articleOutline" aria-label="Разделы статьи без JavaScript">/);
   assert.doesNotMatch(outline, /<details/);

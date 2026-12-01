@@ -96,6 +96,29 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ru">
       <head>
+        {/* The no-JS contents list is 446px of in-flow markup. Handing it to the
+            header at hydration deleted it above the reader: CLS 0.2365 under CPU
+            load, while the landing itself stayed correct (OCTANT R34/R37). The
+            marker is set only when scripting actually runs, so the list leaves
+            the reading column before the first paint instead of after it.
+            `noscript` cannot be used for this: it fires when scripting is
+            disabled, not when it is enabled but blocked, and the blocked reader
+            must keep the list. No reader-visible end state changes — hydration
+            already removed this list; only the interval when it was painted and
+            then deleted is gone. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: [
+              'document.documentElement.dataset.js="on";',
+              // A blocked or failed bundle fires an error on its own element. That
+              // reader must get the list back at once, not after a timeout.
+              'addEventListener("error",function(e){if(e.target&&e.target.tagName==="SCRIPT")delete document.documentElement.dataset.js},true);',
+              // Backstop for a bundle that loads and then throws: measured slot
+              // delivery is 0.35s at 1x and 2.7s at 12x, so 5s is past hydration.
+              'setTimeout(function(){var s=document.getElementById("reading-outline-slot");if(!s||!s.childElementCount)delete document.documentElement.dataset.js},5000);',
+            ].join("\n"),
+          }}
+        />
         {/* The bundler hashes the npm font URLs, so they cannot be named ahead of
             time. Preloading the stable copies removes the fallback-metrics first
             paint: the article title used to collapse 242px -> 145px on swap

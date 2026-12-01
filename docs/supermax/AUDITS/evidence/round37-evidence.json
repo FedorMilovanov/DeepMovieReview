@@ -1,0 +1,133 @@
+{
+  "round": 37,
+  "date": "2026-12-01",
+  "tree": "0b1cd1a + round 37 fix",
+  "subject": "D33 closed: the 446px contents handover no longer moves the page",
+  "correction_of_my_own_disposition": {
+    "r34_claim": "Direction 2 (take the list out of the flow for scripting readers) was recorded as forbidden by the test comment, so D33 was left BLOCKED_WITH_EVIDENCE on a reader decision.",
+    "why_it_was_wrong": "The contract protects 'a reader whose scripts are absent or blocked'. A reader whose scripts run is not the protected class: hydration already removes that list today. Moving the removal before the first paint changes no reader-visible end state — it only deletes the interval in which the list was painted and then deleted.",
+    "consequence": "No reader decision was needed. The fix is inside the existing contract; no assertion, forbidden-markup rule or threshold was changed."
+  },
+  "mechanism": {
+    "marker": "an inline head script sets document.documentElement.dataset.js='on' before the first paint",
+    "css": "@media screen { html[data-js=\"on\"] .articleOutline[aria-label=\"Разделы статьи без JavaScript\"] { display: none; } }",
+    "why_not_noscript": "noscript fires when scripting is disabled, not when it is enabled but blocked. The contract explicitly protects the blocked reader, so the signal must be real script execution.",
+    "revoke_paths": [
+      "a failed or blocked bundle fires an error on its own SCRIPT element — the marker is deleted at once",
+      "a 5000ms backstop revokes the marker if the header slot never filled (bundle loads then throws)"
+    ],
+    "why_the_exact_accessible_name": "the header panel and the production view's outline both carry the articleOutline class; the production one is never handed to the header"
+  },
+  "measurements": {
+    "handover_before": {
+      "rates": [
+        1,
+        4,
+        8
+      ],
+      "runs": 12,
+      "over_budget": 6,
+      "max_cls": 0.2365,
+      "list_px": 446
+    },
+    "handover_after": {
+      "rates": [
+        1,
+        4,
+        8,
+        12
+      ],
+      "runs": 12,
+      "over_budget": 0,
+      "max_cls": 0.0008,
+      "list_px_at_first_paint": 0,
+      "landing_px": 194
+    },
+    "slot_delivery_ms": {
+      "1x": [
+        364,
+        351,
+        332
+      ],
+      "4x": [
+        766,
+        970,
+        840
+      ],
+      "8x": [
+        1627,
+        1562,
+        1741
+      ],
+      "12x": [
+        2317,
+        2628,
+        2686
+      ]
+    },
+    "three_reader_classes": {
+      "scripting_disabled": {
+        "list": "open, display grid, 446px, 4 links",
+        "collapsed_ancestor": false,
+        "marker": null
+      },
+      "scripting_enabled_but_blocked": {
+        "list": "open, display grid, 446px, 4 links",
+        "collapsed_ancestor": false,
+        "marker": "revoked by the SCRIPT error listener"
+      },
+      "scripting_runs": {
+        "list_at_first_paint_px": 0,
+        "panel_in_header": true
+      }
+    },
+    "making_route": {
+      "list_px": 836,
+      "constant_at_ms": [
+        1500,
+        4500,
+        6000
+      ],
+      "sources_top_constant": 36962
+    },
+    "route_stability": "28 pairs, 8 absent, 0 failures",
+    "deep_link": "72 runs, 0 failures",
+    "axe": "33 Chromium scans, 0 violations; 2 failures = missing Firefox/WebKit binaries",
+    "regression": "184/184/0",
+    "lint": "0/0 (216 files)",
+    "tsc": 0,
+    "build": 0
+  },
+  "my_own_errors_this_round": [
+    {
+      "error": "The first version hid the list by bare class and broke the scripts-enabled-but-blocked reader: the inline marker ran, the bundle never did, so the reader got neither list nor panel.",
+      "found_by": "a three-reader-class browser probe, not by the CLS number — CLS was already perfect at that point",
+      "fix": "revoke the marker on a SCRIPT element error, immediately"
+    },
+    {
+      "error": "The 5000ms backstop assumed an empty header slot means failed hydration. On /making the slot legitimately never fills, so the marker was revoked at 5s and an 836px list appeared: reading CLS 0.878 at 390 and 0.5459 at 1440.",
+      "found_by": "route-stability audit, 2 failures at startTime ~5070ms",
+      "fix": "select by the exact accessible name so the production outline is never hidden; the backstop then has nothing to reveal on that route"
+    },
+    {
+      "error": "R35 committed a probe into evidence/ and the build's type check picked it up: TS2307 on '../src/data/film-registry'. R35's build had passed because the copy happened after it.",
+      "fix": "tsconfig.json excludes docs/supermax/AUDITS/evidence/**, matching the existing eslint ignore for the same reason"
+    }
+  ],
+  "gate": {
+    "name": "the contents handover leaves the flow before paint, and only for a scripting reader",
+    "pins": [
+      "the pre-paint marker",
+      "the SCRIPT-error revoke",
+      "a backstop deadline above measured hydration",
+      "the exact-accessible-name selector",
+      "no bare-class selector",
+      "the print rule",
+      "the production outline's distinct name"
+    ],
+    "mutation_replay": "widening the selector back to the bare class turns the gate red (184/183/1); restoring it returns 184/184/0",
+    "own_error": "the first backstop regex could not cross a semicolon inside the inline string and required a space after the comma; fixed and re-run"
+  },
+  "limits": "Chromium READY_VERIFIED; Firefox/WebKit BLOCKED_WITH_EVIDENCE; physical devices and AT UNKNOWN. CPU throttling reproduces load, not a real phone. The blocked-reader case was emulated by aborting every .js request, which is one failure mode, not all.",
+  "disposition": "D33 CLOSED. The R34 blocker row and the 'open reader decision' wording are superseded by measurement."
+}

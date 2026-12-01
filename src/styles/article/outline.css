@@ -3,6 +3,21 @@
    list remains available even when JavaScript is disabled or blocked. */
 .articleShell > .readingOutline { display: none; }
 
+/* Scripting confirmed before the first paint: the contents list is on its way to
+   the header, so it must not occupy the reading column first and vanish later.
+   Removing it at hydration lifted every section below it by its own height
+   (446px, CLS up to 0.2365 under CPU load).
+   Keyed on a marker only real script execution sets, so a reader whose scripts
+   are enabled but blocked keeps the open list — `noscript` cannot tell that case
+   from scripting being off. Scoped to screen so print is untouched.
+   Selected by the exact accessible name, not by class: the header panel and the
+   production view's own outline both carry `articleOutline`, and that one is
+   never handed to the header. Hiding it by class cost `/making` its 836px
+   contents and produced CLS 0.5459 when the marker was later revoked. */
+@media screen {
+  html[data-js="on"] .articleOutline[aria-label="Разделы статьи без JavaScript"] { display: none; }
+}
+
 .readingOutline {
   /* The sticky header is the panel's containing block at every breakpoint. */
   position: static;

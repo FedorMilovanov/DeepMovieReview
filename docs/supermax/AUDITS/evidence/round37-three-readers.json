@@ -1,0 +1,31 @@
+{
+  "scriptingDisabled": {
+    "listPresent": true,
+    "listDisplay": "grid",
+    "listHeight": 446,
+    "links": 4,
+    "collapsedAncestor": false,
+    "marker": null,
+    "panelInHeader": false
+  },
+  "scriptingBlocked": {
+    "listPresent": true,
+    "listDisplay": "grid",
+    "listHeight": 446,
+    "links": 4,
+    "collapsedAncestor": false,
+    "marker": null,
+    "panelInHeader": false
+  },
+  "scriptingRuns": {
+    "listPresent": false,
+    "listDisplay": null,
+    "listHeight": 0,
+    "links": 0,
+    "collapsedAncestor": false,
+    "marker": "on",
+    "panelInHeader": true,
+    "firstPaintListHeight": 0
+  },
+  "printRule": "list portalled away (unchanged behaviour)"
+}
