@@ -571,6 +571,29 @@ SEXTANT, а не действие интегратора. Пока знака н
 (000), ассеты релизов GitHub (`release-assets.githubusercontent.com` — EOF). Работает только npm-реестр,
 и он один содержит и бинарь, и AL2023-библиотеки.
 
+### Как запускать Playwright-скрипты после восстановления браузера
+
+Скрипты (`scripts/session-evidence.mjs:28`, `canonical-reader-audit.mjs` и родственные) берут
+исполняемый файл либо из `CHROMIUM_PATH`/`CHROME_BIN`, либо из жёстко прописанного
+`~/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell`.
+`CHROME_BIN` **не** закрывает второй путь, поэтому после пересборки браузера нужен симлинк:
+
+```
+mkdir -p ~/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64
+ln -sf /tmp/chromium ~/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell
+```
+
+Проверенный на `1d69615` вызов:
+
+```
+LD_LIBRARY_PATH=/tmp/al2023libs/lib CHROMIUM_PATH=/tmp/chromium \
+  BASE_URL=http://127.0.0.1:3210 npm run -s evidence:session      # 141/141, exit 0
+```
+
+Сервер должен быть собран с `DMR_PREVIEW_CONTENT_ENABLED=true` — маршруты `/session/…` в обычной
+сборке отсутствуют. Важно: workflow `session-evidence.yml` висит на `workflow_dispatch` и на ветку
+GM-04, поэтому для этой ветки прогон выше — единственный, автоматического подтверждения нет.
+
 ## 3.16. Критическая уязвимость в зависимостях — исправлена
 
 `npm ci` в начале этого прохода дал `1 critical severity vulnerability`; в начале сессии тот же
@@ -705,6 +728,10 @@ URL для spoiler-уровней; мобильная иерархия перв�
 | D11 | Плашка получает собственный скрим: интеграция несёт правку GM-02/ENG | 01.12 | вертикаль неактивна; спецификация §4 авторская, реализация помечена; знак SEXTANT остаётся |
 | D12 | РЕД.66 (`57104e4`) и РЕД.69 (`fb7d86c`) перенесены product-файлами, автор GM-02 сохранён | 01.12 | VERNIER назвал оба при разборе CI на `44c8a52`; дефекты живые. Взяты только `outline.css` и `investigation.module.css`: их `scripts/study-evidence.mjs` в этом дереве разошёлся на 287 строк. Из РЕД.66 не взята правка `.articleOutlineFallback` — элемента из РЕД.65 здесь нет, это отдельное решение о переносе |
 | D10 | Интеграция чинит унаследованный og-home.jpg → .png | 01.12 | метаданные главной ссылались на несуществующий файл с релиза v1; `public/og-home.png` — валидный 1200×630, отдача 200. Гейт `regression.test.ts` закреплял битый путь и обновлён тем же правилом: проверяем опубликованный ресурс, а не литерал |
+| D19 | Тест 34 не правим — только предложение владельцу REGE | 01.12 | правило: чужие вертикали не трогаем без разрешения |
+| D20 | `style-parity` не используется как гейт | 01.12 | базовая линия v1 против 145 коммитов; перезапись — знак SEXTANT, не интегратора |
+| D21 | `bundle-tools` считается «не выполненным в валидной среде», а не красным | 01.12 | нужен ffmpeg ≥ 5.1, в песочнице 4.0; CI на ubuntu-24.04 даёт 7.x |
+| D22 | Провенанс-аудит `audit:truman-source` вынесен в «не автоматизировано» | 01.12 | нет сети до `paramount.com` и нет job в CI |
 
 ---
 
