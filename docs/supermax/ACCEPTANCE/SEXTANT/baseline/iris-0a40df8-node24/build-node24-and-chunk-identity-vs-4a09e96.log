@@ -1,0 +1,7 @@
+node=v24.22.3 npm=10.9.8 engine-strict=true (no bypass)
+npm ci: added 316 packages in 12s; EBADENGINE=0
+BUILD_ID=7TFtOG4-0UQ5OUnS-1xit
+client chunks static/chunks: 29 js files, aggregate sha256=3d9924b15a327924
+4a09e96 build (135-run matrix): client chunks 29 js files, aggregate sha256=3d9924b15a327924
+served sizes :4134 vs :4131 — / 39843|39843, /films 24860|24860, film-full 2330997|2330997, /article 308/14238|308/14238; fetchPriority=high present
+git diff 4a09e96 0a40df8 -- src: 0 lines; changed files: docs/supermax/ACCEPTANCE-MATRIX.md docs/supermax/INTEGRATION-CANDIDATE.md docs/supermax/PROPOSALS/RENDERED-CONTRAST-REEL.md scripts/lib/rendered-contrast.mjs tests/style-contract.test.mjs 
