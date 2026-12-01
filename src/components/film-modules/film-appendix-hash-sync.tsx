@@ -18,10 +18,17 @@ export function FilmAppendixHashSync() {
       const id = getHashTargetId();
       if (!id) return;
       const appendix = document.getElementById("film-evidence-appendix") as HTMLDetailsElement | null;
-      // The appendix is an initially collapsed disclosure; only position target when open.
-      if (!appendix || !appendix.open) return;
+      if (!appendix) return;
       const target = document.getElementById(id);
       if (!target || !appendix.contains(target)) return;
+
+      // Evidence anchors (or direct appendix links) must reveal the appendix so the cited record is visible.
+      // Scene anchors arriving from the homepage preserve the initially collapsed disclosure until the reader reveals it.
+      if (!appendix.open && (id.startsWith("evidence-") || id === "film-evidence-appendix")) {
+        appendix.open = true;
+      }
+
+      if (!appendix.open) return;
 
       if (target.hasAttribute("tabindex") && document.activeElement !== target) {
         try {

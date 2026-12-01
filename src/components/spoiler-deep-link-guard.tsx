@@ -27,7 +27,10 @@ export function SpoilerDeepLinkGuard({ spoilerLevel }: { spoilerLevel: SpoilerLe
       if (target) {
         let revealed = false;
         for (let ancestor: HTMLElement | null = target; ancestor; ancestor = ancestor.parentElement) {
-          if (ancestor instanceof HTMLDetailsElement && !ancestor.open && ancestor.id !== "film-evidence-appendix") {
+          if (ancestor instanceof HTMLDetailsElement && !ancestor.open) {
+            if (ancestor.id === "film-evidence-appendix" && !targetId.startsWith("evidence-") && targetId !== "film-evidence-appendix") {
+              continue;
+            }
             ancestor.open = true;
             revealed = true;
           }
@@ -70,10 +73,14 @@ export function SpoilerDeepLinkGuard({ spoilerLevel }: { spoilerLevel: SpoilerLe
       if (!hash) return;
       setTimeout(() => {
         try {
-          const el = document.getElementById(decodeURIComponent(hash));
+          const decoded = decodeURIComponent(hash);
+          const el = document.getElementById(decoded);
           if (el) {
             for (let p: HTMLElement | null = el; p; p = p.parentElement) {
-              if (p instanceof HTMLDetailsElement && !p.open && p.id !== "film-evidence-appendix") {
+              if (p instanceof HTMLDetailsElement && !p.open) {
+                if (p.id === "film-evidence-appendix" && !decoded.startsWith("evidence-") && decoded !== "film-evidence-appendix") {
+                  continue;
+                }
                 p.open = true;
               }
             }
