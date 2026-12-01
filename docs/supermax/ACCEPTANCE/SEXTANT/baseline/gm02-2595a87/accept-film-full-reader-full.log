@@ -1,0 +1,23 @@
+04:40:07 browser 153.0.8010.0 · base http://127.0.0.1:4120 · label gm02@2595a87
+04:40:08 [film-full] /films/the-truman-show?spoilers=full
+04:40:58    desktop screen  200 h1=1 words=6020 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+04:41:29    desktop reduced 200 h1=1 words=6020 overflowX=false running@load=0 maxRunning=0 stuck=0
+04:42:08    desktop forced  200 h1=1 words=6020 overflowX=false clipText=0
+04:42:30    desktop nojs    200 h1=1 words=6020 overflowX=false
+04:42:50    desktop print   200 h1=1 words=15393 overflowX=false
+04:43:36    mobile  screen  200 h1=1 words=6018 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+04:44:02    mobile  reduced 200 h1=1 words=6018 overflowX=false running@load=1 maxRunning=0 stuck=0
+04:44:42    mobile  forced  200 h1=1 words=6018 overflowX=false clipText=0
+04:44:59    mobile  nojs    200 h1=1 words=6018 overflowX=false
+04:44:59 [reader-full] /films/the-truman-show/article?spoilers=full
+04:45:48    desktop screen  200 h1=1 words=6020 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+04:46:17    desktop reduced 200 h1=1 words=6020 overflowX=false running@load=0 maxRunning=0 stuck=0
+04:46:57    desktop forced  200 h1=1 words=6020 overflowX=false clipText=0
+04:47:19    desktop nojs    200 h1=1 words=6020 overflowX=false
+04:47:39    desktop print   200 h1=1 words=15393 overflowX=false
+04:48:25    mobile  screen  200 h1=1 words=6018 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+04:48:51    mobile  reduced 200 h1=1 words=6018 overflowX=false running@load=0 maxRunning=0 stuck=0
+04:49:30    mobile  forced  200 h1=1 words=6018 overflowX=false clipText=0
+04:49:47    mobile  nojs    200 h1=1 words=6018 overflowX=false
+04:49:47 done → /tmp/acc/final/gm02-2595a87/results.json
+GM67ACC_EXIT=0

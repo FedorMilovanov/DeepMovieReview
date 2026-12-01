@@ -1,0 +1,9 @@
+gm02-2595a87     reduce         #1 {"samples":184,"spanMs":3997,"opticsFrames":3,"firstOpticsAt":932,"lastOpticsAt":1138,"opticsSpanMs":206,"maxOptics":2,"maxOther":4,"opticsAnims":["DIV.QOROZW_optics|Animation|12000ms"],"finalRunning":0}
+gm02-2595a87     reduce         #2 {"samples":192,"spanMs":3992,"opticsFrames":3,"firstOpticsAt":781,"lastOpticsAt":980,"opticsSpanMs":199,"maxOptics":2,"maxOther":4,"opticsAnims":["DIV.QOROZW_optics|Animation|12000ms"],"finalRunning":0}
+gm02-2595a87     no-preference  #1 {"samples":181,"spanMs":3996,"opticsFrames":171,"firstOpticsAt":910,"lastOpticsAt":3996,"opticsSpanMs":3086,"maxOptics":2,"maxOther":67,"opticsAnims":["DIV.QOROZW_optics|Animation|12000ms"],"finalRunning":69}
+gm02-2595a87     no-preference  #2 {"samples":190,"spanMs":3987,"opticsFrames":180,"firstOpticsAt":812,"lastOpticsAt":3987,"opticsSpanMs":3175,"maxOptics":2,"maxOther":70,"opticsAnims":["DIV.QOROZW_optics|Animation|12000ms"],"finalRunning":69}
+iris-aaccf74     reduce         #1 {"samples":180,"spanMs":3988,"opticsFrames":174,"firstOpticsAt":939,"lastOpticsAt":3988,"opticsSpanMs":3049,"maxOptics":2,"maxOther":4,"opticsAnims":["DIV.QOROZW_optics|Animation|12000ms"],"finalRunning":2}
+iris-aaccf74     reduce         #2 {"samples":187,"spanMs":3987,"opticsFrames":178,"firstOpticsAt":907,"lastOpticsAt":3987,"opticsSpanMs":3080,"maxOptics":2,"maxOther":4,"opticsAnims":["DIV.QOROZW_optics|Animation|12000ms"],"finalRunning":2}
+iris-aaccf74     no-preference  #1 {"samples":174,"spanMs":4000,"opticsFrames":162,"firstOpticsAt":1145,"lastOpticsAt":4000,"opticsSpanMs":2855,"maxOptics":2,"maxOther":68,"opticsAnims":["DIV.QOROZW_optics|Animation|12000ms"],"finalRunning":69}
+iris-aaccf74     no-preference  #2 {"samples":184,"spanMs":3999,"opticsFrames":174,"firstOpticsAt":972,"lastOpticsAt":3999,"opticsSpanMs":3027,"maxOptics":2,"maxOther":68,"opticsAnims":["DIV.QOROZW_optics|Animation|12000ms"],"finalRunning":69}
+FIRSTFRAME_EXIT=0
