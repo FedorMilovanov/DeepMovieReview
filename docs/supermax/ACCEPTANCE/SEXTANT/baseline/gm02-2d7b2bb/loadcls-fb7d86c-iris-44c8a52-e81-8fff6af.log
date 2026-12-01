@@ -1,0 +1,36 @@
+gm02-fb7d86c    /films/the-truman-show/study/kitchen?spoiler  390   rep1 load=261ms CLS=0.1761 shifts=[{"t":168,"v":0.1759,"s":["div.studyPorthole","p.studyStandfirst","div.studyMeta"]},{"t":248,"v":0
+gm02-fb7d86c    /films/the-truman-show/study/kitchen?spoiler  390   rep2 load=237ms CLS=0.1639 shifts=[{"t":148,"v":0.1561,"s":["div.studyPorthole","p.studyStandfirst","h1"]},{"t":225,"v":0.0078,"s":[
+gm02-fb7d86c    /films/the-truman-show/study/kitchen?spoiler  390   rep3 load=240ms CLS=0.1639 shifts=[{"t":146,"v":0.1561,"s":["div.studyPorthole","p.studyStandfirst","h1"]},{"t":231,"v":0.0078,"s":[
+gm02-fb7d86c    /films/the-truman-show/study/kitchen?spoiler  1440  rep1 load=282ms CLS=0.0092 shifts=[{"t":270,"v":0.0092,"s":["h1","div.studyReading","nav.spoilerControl"]}] fonts=6/165492B dup=[] p
+gm02-fb7d86c    /films/the-truman-show/study/kitchen?spoiler  1440  rep2 load=344ms CLS=0.009 shifts=[{"t":160,"v":0.0077,"s":["h1","div.studyReading","h2.studyBeatLabel"]},{"t":332,"v":0.0013,"s":["n
+gm02-fb7d86c    /films/the-truman-show/study/kitchen?spoiler  1440  rep3 load=372ms CLS=0.0092 shifts=[{"t":267,"v":0.0092,"s":["h1","div.studyReading","nav.spoilerControl"]}] fonts=6/165492B dup=[] p
+gm02-fb7d86c    /                                             390   rep1 load=297ms CLS=0.0001 shifts=[{"t":153,"v":0.0001,"s":["strong","::after"]}] fonts=6/165492B dup=[] preload=0 [] words=361 deta
+gm02-fb7d86c    /                                             390   rep2 load=245ms CLS=0.0001 shifts=[{"t":231,"v":0.0001,"s":["strong","::after"]}] fonts=6/165492B dup=[] preload=0 [] words=361 deta
+gm02-fb7d86c    /                                             390   rep3 load=260ms CLS=0.0001 shifts=[{"t":142,"v":0.0001,"s":["strong","::after"]}] fonts=6/165492B dup=[] preload=0 [] words=361 deta
+gm02-fb7d86c    /                                             1440  rep1 load=272ms CLS=0 shifts=[{"t":146,"v":0,"s":["strong"]},{"t":251,"v":0,"s":["nav.siteNav"]}] fonts=6/165492B dup=[] preload=0 [
+gm02-fb7d86c    /                                             1440  rep2 load=270ms CLS=0 shifts=[{"t":148,"v":0,"s":["strong"]},{"t":244,"v":0,"s":["nav.siteNav"]}] fonts=6/165492B dup=[] preload=0 [
+gm02-fb7d86c    /                                             1440  rep3 load=243ms CLS=0.0001 shifts=[{"t":154,"v":0.0001,"s":["nav.siteNav","strong"]}] fonts=6/165492B dup=[] preload=0 [] words=363 
+iris-44c8a52    /films/the-truman-show/study/kitchen?spoiler  390   rep1 load=212ms CLS=0.1799 shifts=[{"t":217,"v":0.1799,"s":["div.studyPorthole","p.studyStandfirst","h1"]}] fonts=6/165492B dup=[] p
+iris-44c8a52    /films/the-truman-show/study/kitchen?spoiler  390   rep2 load=261ms CLS=0.1799 shifts=[{"t":203,"v":0.1799,"s":["div.studyPorthole","p.studyStandfirst","h1"]}] fonts=6/165492B dup=[] p
+iris-44c8a52    /films/the-truman-show/study/kitchen?spoiler  390   rep3 load=223ms CLS=0.1629 shifts=[{"t":129,"v":0.1551,"s":["div.studyPorthole","p.studyStandfirst","h1"]},{"t":214,"v":0.0078,"s":[
+iris-44c8a52    /films/the-truman-show/study/kitchen?spoiler  1440  rep1 load=349ms CLS=0.0092 shifts=[{"t":188,"v":0.0092,"s":["h1","div.studyReading","nav.spoilerControl"]}] fonts=6/165492B dup=[] p
+iris-44c8a52    /films/the-truman-show/study/kitchen?spoiler  1440  rep2 load=323ms CLS=0.0092 shifts=[{"t":178,"v":0.0092,"s":["h1","div.studyReading","nav.spoilerControl"]}] fonts=6/165492B dup=[] p
+iris-44c8a52    /films/the-truman-show/study/kitchen?spoiler  1440  rep3 load=342ms CLS=0.0092 shifts=[{"t":199,"v":0.0092,"s":["h1","div.studyReading","nav.spoilerControl"]}] fonts=6/165492B dup=[] p
+iris-44c8a52    /                                             390   rep1 load=233ms CLS=0.0001 shifts=[{"t":222,"v":0.0001,"s":["strong","::after"]}] fonts=6/165492B dup=[] preload=0 [] words=361 deta
+iris-44c8a52    /                                             390   rep2 load=291ms CLS=0.0001 shifts=[{"t":175,"v":0.0001,"s":["strong","::after"]}] fonts=6/165492B dup=[] preload=0 [] words=361 deta
+iris-44c8a52    /                                             390   rep3 load=285ms CLS=0.0001 shifts=[{"t":173,"v":0.0001,"s":["strong","::after"]}] fonts=6/165492B dup=[] preload=0 [] words=361 deta
+iris-44c8a52    /                                             1440  rep1 load=253ms CLS=0.0001 shifts=[{"t":157,"v":0.0001,"s":["nav.siteNav","strong"]}] fonts=6/165492B dup=[] preload=0 [] words=363 
+iris-44c8a52    /                                             1440  rep2 load=267ms CLS=0.0001 shifts=[{"t":159,"v":0.0001,"s":["nav.siteNav","strong"]}] fonts=6/165492B dup=[] preload=0 [] words=363 
+iris-44c8a52    /                                             1440  rep3 load=259ms CLS=0.0001 shifts=[{"t":149,"v":0.0001,"s":["nav.siteNav","strong"]}] fonts=6/165492B dup=[] preload=0 [] words=363 
+e81-8fff6af     /films/the-truman-show/study/kitchen?spoiler  390   rep1 load=243ms CLS=0.2033 shifts=[{"t":231,"v":0.2024,"s":["div.studyPorthole","p.studyStandfirst","div.studyBench"]},{"t":143,"v":
+e81-8fff6af     /films/the-truman-show/study/kitchen?spoiler  390   rep2 load=237ms CLS=0.1867 shifts=[{"t":148,"v":0.1766,"s":["div.studyPorthole","p.studyStandfirst","div.studyBench"]},{"t":226,"v":
+e81-8fff6af     /films/the-truman-show/study/kitchen?spoiler  390   rep3 load=225ms CLS=0.1867 shifts=[{"t":133,"v":0.1766,"s":["div.studyPorthole","p.studyStandfirst","div.studyBench"]},{"t":214,"v":
+e81-8fff6af     /films/the-truman-show/study/kitchen?spoiler  1440  rep1 load=315ms CLS=0.0088 shifts=[{"t":150,"v":0.0077,"s":["h1","div.studyReading","h2.studyBeatLabel"]},{"t":303,"v":0.0011,"s":["
+e81-8fff6af     /films/the-truman-show/study/kitchen?spoiler  1440  rep2 load=275ms CLS=0.0088 shifts=[{"t":265,"v":0.0088,"s":["h1","div.studyReading","nav.spoilerControl"]}] fonts=6/165492B dup=[] p
+e81-8fff6af     /films/the-truman-show/study/kitchen?spoiler  1440  rep3 load=253ms CLS=0.0088 shifts=[{"t":242,"v":0.0088,"s":["h1","div.studyReading","nav.spoilerControl"]}] fonts=6/165492B dup=[] p
+e81-8fff6af     /                                             390   rep1 load=229ms CLS=0.0001 shifts=[{"t":220,"v":0.0001,"s":["strong","::after"]}] fonts=6/165492B dup=[] preload=0 [] words=351 deta
+e81-8fff6af     /                                             390   rep2 load=238ms CLS=0.0001 shifts=[{"t":156,"v":0.0001,"s":["strong","::after"]}] fonts=6/165492B dup=[] preload=0 [] words=351 deta
+e81-8fff6af     /                                             390   rep3 load=224ms CLS=0.0001 shifts=[{"t":170,"v":0.0001,"s":["strong","::after"]}] fonts=6/165492B dup=[] preload=0 [] words=351 deta
+e81-8fff6af     /                                             1440  rep1 load=314ms CLS=0 shifts=[{"t":149,"v":0,"s":["strong"]},{"t":301,"v":0,"s":["nav.siteNav"]}] fonts=6/165492B dup=[] preload=0 [
+e81-8fff6af     /                                             1440  rep2 load=316ms CLS=0.0001 shifts=[{"t":173,"v":0.0001,"s":["nav.siteNav","strong"]}] fonts=6/165492B dup=[] preload=0 [] words=353 
+e81-8fff6af     /                                             1440  rep3 load=249ms CLS=0.0001 shifts=[{"t":237,"v":0.0001,"s":["nav.siteNav","strong"]}] fonts=6/165492B dup=[] preload=0 [] words=353 

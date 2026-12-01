@@ -1,0 +1,50 @@
+gm02-2d7b2bb    nojs             390 words 405 → 1170 (Δ765); details before: [{"open":false,"shutter":false,"summary":"Меню","articles":0,"h":44},{"open":false,"shutter":false,"summary":"Что установлено и на каком материале","articles":0,"h":55},{"open":false,"shutter":false,"summary":"Кухня: одна сцена — два фильма — текстовая версия","articles":5,"h":153},{"open":false,"shutter":false,"summary":"КачествоАвто","articles":0,"h":44}]; after: [{"open":true,"shutter":false,"summary":"Меню","articles":0,"h":44},{"open":true,"shutter":false,"summary":"Что установлено и на каком материале","articles":0,"h":375},{"open":true,"shutter":false,"summary":"Кухня: одна сцена — два фильма — текстовая версия","articles":5,"h":3755},{"o
+gm02-2d7b2bb    scripts-blocked  390 words 405 → 1170 (Δ765); details before: [{"open":false,"shutter":false,"summary":"Меню","articles":0,"h":44},{"open":false,"shutter":false,"summary":"Что установлено и на каком материале","articles":0,"h":55},{"open":false,"shutter":false,"summary":"Кухня: одна сцена — два фильма — текстовая версия","articles":5,"h":153},{"open":false,"shutter":false,"summary":"КачествоАвто","articles":0,"h":44}]; after: [{"open":true,"shutter":false,"summary":"Меню","articles":0,"h":44},{"open":true,"shutter":false,"summary":"Что установлено и на каком материале","articles":0,"h":375},{"open":true,"shutter":false,"summary":"Кухня: одна сцена — два фильма — текстовая версия","articles":5,"h":3755},{"o
+click err locator.click: Element is not visible
+Call log:
+  - waiting for locator('details
+click err locator.click: Element is not visible
+Call log:
+  - waiting for locator('details
+click err locator.click: Element is not visible
+Call log:
+  - waiting for locator('details
+click err locator.click: Element is not visible
+Call log:
+  - waiting for locator('details
+gm02-2d7b2bb    nojs             1440 words 407 → 407 (Δ0); details before: [{"open":false,"shutter":false,"summary":"Меню","articles":0,"h":0},{"open":false,"shutter":false,"summary":"Что установлено и на каком материале","articles":0,"h":41},{"open":false,"shutter":false,"summary":"Кухня: одна сцена — два фильма — текстовая версия","articles":5,"h":126},{"open":false,"shutter":false,"summary":"КачествоАвто","articles":0,"h":44}]; after: [{"open":false,"shutter":false,"summary":"Меню","articles":0,"h":0},{"open":false,"shutter":false,"summary":"Что установлено и на каком материале","articles":0,"h":41},{"open":false,"shutter":false,"summary":"Кухня: одна сцена — два фильма — текстовая версия","articles":5,"h":126},{"open
+click err locator.click: Element is not visible
+Call log:
+  - waiting for locator('details
+click err locator.click: Element is not visible
+Call log:
+  - waiting for locator('details
+click err locator.click: Element is not visible
+Call log:
+  - waiting for locator('details
+click err locator.click: Element is not visible
+Call log:
+  - waiting for locator('details
+gm02-2d7b2bb    scripts-blocked  1440 words 407 → 407 (Δ0); details before: [{"open":false,"shutter":false,"summary":"Меню","articles":0,"h":0},{"open":false,"shutter":false,"summary":"Что установлено и на каком материале","articles":0,"h":41},{"open":false,"shutter":false,"summary":"Кухня: одна сцена — два фильма — текстовая версия","articles":5,"h":126},{"open":false,"shutter":false,"summary":"КачествоАвто","articles":0,"h":44}]; after: [{"open":false,"shutter":false,"summary":"Меню","articles":0,"h":0},{"open":false,"shutter":false,"summary":"Что установлено и на каком материале","articles":0,"h":41},{"open":false,"shutter":false,"summary":"Кухня: одна сцена — два фильма — текстовая версия","articles":5,"h":126},{"open
+gm02-fb7d86c    nojs             390 words 1075 → 1173 (Δ98); details before: [{"open":false,"shutter":false,"summary":"Меню","articles":0,"h":44},{"open":false,"shutter":false,"summary":"Что установлено и на каком материале","articles":0,"h":55},{"open":false,"shutter":false,"summary":"КачествоАвто","articles":0,"h":44}]; after: [{"open":true,"shutter":false,"summary":"Меню","articles":0,"h":44},{"open":true,"shutter":false,"summary":"Что установлено и на каком материале","articles":0,"h":375},{"open":true,"shutter":false,"summary":"КачествоАвто","articles":0,"h":44}]
+gm02-fb7d86c    scripts-blocked  390 words 402 → 500 (Δ98); details before: [{"open":false,"shutter":false,"summary":"Меню","articles":0,"h":44},{"open":false,"shutter":false,"summary":"Что установлено и на каком материале","articles":0,"h":55},{"open":false,"shutter":false,"summary":"КачествоАвто","articles":0,"h":44}]; after: [{"open":true,"shutter":false,"summary":"Меню","articles":0,"h":44},{"open":true,"shutter":false,"summary":"Что установлено и на каком материале","articles":0,"h":375},{"open":true,"shutter":false,"summary":"КачествоАвто","articles":0,"h":44}]
+click err locator.click: Element is not visible
+Call log:
+  - waiting for locator('details
+click err locator.click: Element is not visible
+Call log:
+  - waiting for locator('details
+click err locator.click: Element is not visible
+Call log:
+  - waiting for locator('details
+gm02-fb7d86c    nojs             1440 words 1077 → 1077 (Δ0); details before: [{"open":false,"shutter":false,"summary":"Меню","articles":0,"h":0},{"open":false,"shutter":false,"summary":"Что установлено и на каком материале","articles":0,"h":41},{"open":false,"shutter":false,"summary":"КачествоАвто","articles":0,"h":44}]; after: [{"open":false,"shutter":false,"summary":"Меню","articles":0,"h":0},{"open":false,"shutter":false,"summary":"Что установлено и на каком материале","articles":0,"h":41},{"open":false,"shutter":false,"summary":"КачествоАвто","articles":0,"h":44}]
+click err locator.click: Element is not visible
+Call log:
+  - waiting for locator('details
+click err locator.click: Element is not visible
+Call log:
+  - waiting for locator('details
+click err locator.click: Element is not visible
+Call log:
+  - waiting for locator('details
+gm02-fb7d86c    scripts-blocked  1440 words 404 → 404 (Δ0); details before: [{"open":false,"shutter":false,"summary":"Меню","articles":0,"h":0},{"open":false,"shutter":false,"summary":"Что установлено и на каком материале","articles":0,"h":41},{"open":false,"shutter":false,"summary":"КачествоАвто","articles":0,"h":44}]; after: [{"open":false,"shutter":false,"summary":"Меню","articles":0,"h":0},{"open":false,"shutter":false,"summary":"Что установлено и на каком материале","articles":0,"h":41},{"open":false,"shutter":false,"summary":"КачествоАвто","articles":0,"h":44}]
