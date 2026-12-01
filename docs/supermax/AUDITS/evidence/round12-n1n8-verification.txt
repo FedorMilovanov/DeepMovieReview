@@ -1,0 +1,38 @@
+ROUND 12 — N1/N8 CHEAP WINS VERIFIED ON E81 (PR157, a273cd0)
+Applied: N1 study route (5859B page.tsx from GM-02 dcd061ab/42232aa) + N8 header assets (38544B png + 45221B mp4).
+All route imports resolve in E81 (filmPackages, getSceneStudyConfig, projectSceneStudy, SceneStudy, etc.).
+
+N8 HEADER ASSETS (baseline 404 -> fixed):
+  /art/caustics-emblem.png: 200 38544B image/png
+  /art/caustics-hover.mp4:  200 45221B video/mp4
+  Homepage/film page references:       1 caustics-emblem.png 
+
+N1 STUDY ROUTE (baseline 404 -> fixed):
+  Correct studyId = 'kitchen' (trumanSceneStudies = [trumanKitchenStudy], id:'kitchen').
+  /films/the-truman-show/study/kitchen?spoilers=MAJOR: 200
+  /films/the-truman-show/study/kitchen?spoilers=FULL:  200 (75366B, SCENE STUDY, kitchen-cocoa stills)
+  /films/the-truman-show/study/kitchen (no spoilers):  200 spoiler-gate (Порог спойлеров, study-gate-title)
+  /films/the-truman-show/study/bogus: 404 (correct notFound for unknown study)
+  noindex: present (robots noindex — study is a research instrument, canonical article stays indexed)
+  NOTE: early 404s were from WRONG studyId (truman/duel-kitchen), not the route. Route works with 'kitchen'.
+
+GATES ON E81+N1/N8 BUILD:
+  ℹ tests 196
+  ℹ pass 196
+  ℹ fail 0
+  axe: 25 scans; 0 separate rendered assessments; 4 failures. Raw incomplete results retained; see a11y-report/summary.json.
+  E81 baseline axe was 25/4 => N1/N8 add NO axe failures (pre-existing landmark-unique + AXE-2 persist).
+
+CONCLUSION: the two cheapest release wins are verified. N1 = restore 1 route file (5859B); N8 = restore 2 assets (83765B).
+Both close 404s, render correctly, preserve spoiler-gate + noindex, add no test/axe regressions.
+CAVEAT: N8 verified by URL reachability + HTML reference + codec (round 4 ffprobe h264 baseline); actual header
+hover playback not visually measured. N1 verified by HTTP + content + gate + noindex; physical AT not run.
+Experiment reverted (route file + assets removed); worktree clean; server stopped. Not a delivery.
+
+HEADER ASSET REFERENCES (site-header.tsx, confirmed in E81 source):
+  :175 poster="/art/caustics-emblem.png" width=144 height=144 muted loop playsInline preload="none"
+  :165 if (!video.getAttribute("src")) video.src = "/art/caustics-hover.mp4";  (lazy on hover)
+  => emblem is the SSR poster (1 ref in HTML); hover video src is set lazily on hover (0 SSR refs, expected).
+  Both URLs now return 200 with correct bytes/type; the header's poster + hover-video are no longer broken.
+
+REVERT STATUS: route file + 2 assets removed; /tmp/wt-e81 git-clean @ a273cd0; server :3212 stopped.
