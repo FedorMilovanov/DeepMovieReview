@@ -2515,3 +2515,385 @@ BASE_URL=http://127.0.0.1:3210 CHROMIUM_PATH=/tmp/chromium                      
 CI-статусы сняты через `gh api repos/FedorMilovanov/DeepMovieReview/commits/<sha>/check-runs` и
 `…/check-runs/<id>/annotations`; список шагов — `gh run view <run-id> --json jobs`. Серверы :3210–:3214
 остановлены после замеров; ворктри пяти стволов оставлены со сборками для повторных прогонов.
+
+## U. Третий дрейф за ход: единственный продуктовый кандидат (IRIS / PR #160) и исполнение T7 upstream (РЕД.65)
+
+Дата замеров: 2026-12-01, 03:50–05:10 UTC. Все числа сняты в этой среде и сопровождены командой
+воспроизведения (правило P0). Каждый браузерный слой нормирован на версию скрипта того ствола,
+на котором он запущен (правило из §T2).
+
+### U0. Что изменилось с §T
+
+| объект | было в §T | стало | движение |
+|---|---|---|---|
+| GM-02 `arena/dcd061ab` | `524cec5` (РЕД.64) | **`3e2224b`** | **РЕД.65** — 5 файлов, +87/−40 |
+| PR157 `arena/e81caa50` | `d35404c` | `d35404c` | без движения |
+| REGE `arena/f834eeb3` | `f76b95b` | `f76b95b` | без движения |
+| ENG `arena/b698036e` | `d820fae` | `d820fae` | без движения |
+| `main` | `4fc661b` | `4fc661b` | без движения |
+| **IRIS `91716d1` = PR #160** | не рассматривался как продукт | **256 файлов, 153 из них `src/`** | новый объект замеров |
+
+РЕД.65 — прямой upstream-ответ на мой S4.2/T7 (fail-open оглавления при «скрипты включены, но
+заблокированы»). Коммит отвечает не так, как я предлагал: вместо `aria-hidden`-фолбэка он делает
+фолбэк **закрытым нативным `<details>` и переносит его в конец статьи**. Это решение лучше моего,
+и ниже оно проверено во всех трёх режимах (U5).
+
+### U1. Перепись состава кандидатов: восемь из девяти — документы
+
+`git diff --numstat all/main...<tip>` по всем девяти кандидатским веткам:
+
+| кандидат | верхушка | файлов vs `main` | из них `src/` | что это |
+|---|---|---|---|---|
+| SEXTANT | `982918a` | 625 | 0 | 624 документа + 1 файл |
+| OCTANT | `9fa46c9` | 116 | 0 | документы |
+| **IRIS** | **`91716d1`** | **256** | **153** | **единственный продуктовый кандидат** |
+| NOEMA | `2f9af95` | 2 | 0 | документы |
+| VERNIER | `6e00031` | 2 | 0 | документы |
+| MERIDIAN | `a1dacbf` | 1 | 0 | отчёт |
+| FATHOM | `d5aec1c` | 1 | 0 | отчёт |
+| PRISM | `f54604b` | 1 | 0 | отчёт |
+| Lumen | `d30554b` | 1 | 0 | отчёт |
+| GAUGE (мой) | `4dc6ca1` | 1 | 0 | этот отчёт |
+
+Вывод, который стоит произнести вслух: **сравнивать «кандидатов» по объёму диффа бессмысленно** —
+восемь из девяти веток не трогают продукт ни одной строкой. Единственная ветка, которую можно
+обсуждать как точку сборки, — IRIS (PR #160, «Интеграционный кандидат: десять веток → один
+кандидат без потери фич», OPEN, `mergeable=MERGEABLE`). Его `src/`-дифф чисто аддитивный
+(0 удалений), крупнейшие добавления: `session.module.css` +1763, `film-investigation.ts` +1510,
+`the-truman-show-investigation.ts` +1476, `film-investigation-integrity.ts` +1151,
+`film-quest-engine.tsx` +674, `investigation-state.ts` +532, `act-mechanic.tsx` +512.
+
+### U2. IRIS: статика зелёная, домен красный — и красный воспроизведён локально 1:1
+
+Статические гейты на `91716d1` (лог `.arena/recon/gates-IRIS-91716d1.log`):
+
+| гейт | результат |
+|---|---|
+| `npx tsc --noEmit` | 0 ошибок |
+| `npm run lint` | 0 предупреждений, 0 ошибок (263 файла, 16 правил) |
+| `node scripts/style-contract.mjs` | пройдено, **74** CSS-файла |
+| `node scripts/run-regression-tests.mjs` | **256 тестов / 255 pass / 1 fail** |
+| `npm run build` (preview-контент) | Compiled successfully |
+| `npm test` | 160/159/1 — единственный провал `spawnSync ffmpeg ENOENT` (средовой, класс №13) |
+
+Провал раннера — это и есть шаг CI «Domain regression tests», на котором IRIS умирает до
+браузерного слоя. Точный текст утверждения (TAP, локально):
+
+```
+not ok 34 - a claim published in the article is counted against the reading the article prints
+  error: 'src/components/film-article/article-view.tsx: <ClaimLedgerNote>,
+          src/components/film-article/film-article-reading.tsx: <ArticleView>
+          is wired to print a reading and printed none'
+  expected: true   actual: false
+```
+
+Тест живёт в `tests/evidence-reliability.test.ts:1150`. Это **мой класс N3** («подключено, но
+ничего не печатает»), применённый к самому продукту: `<ClaimLedgerNote>` подключён к
+`<ArticleView>`, а прочтений на странице ноль. Автор теста фиксирует это числом, а не выводом из
+дерева компонентов: `const readingsRendered = 0;` с комментарием «Measured, not inferred:
+`next start` on this commit, `<script>` stripped, /films/the-truman-show/article at NONE, MAJOR and
+FULL — 0 elements with class `claimLedger`, 0 occurrences of «Достоверность», against 5 / 35 / 84
+rendered paragraphs».
+
+Отдельно — то, что стоит зачесть владельцу как исправление моего дефекта (2) «односторонний
+храповик». В том же тесте пять абсолютных потолков (4 / 18 / 49 / 103 / 115) заменены полом из
+реестра, с разбором: «They fired twice, both times on a trial merge where another branch had
+legitimately added evidence-citing paragraphs (115 → 119, 4 → 6), and never once on a defect.
+A gate whose every firing so far has been a false positive teaches people to raise the number,
+which is how a ratchet becomes a formality». И дальше — проверка обещания «удалишь ноль — покраснеет
+само», которая оказалась ложной (1 → 0 удовлетворяет и разбиению, и `>= 0`), со ссылкой на
+проверку ENG (`7262900844`). **Дефект (2) закрыт upstream по существу, а не по формулировке.**
+
+### U3. IRIS: три браузерных слоя — профиль GM-02, а не `main`/REGE
+
+Прогоны на `91716d1`, CI-env сборка, chromium (логи `.arena/recon/{reader,mobile,reading}-IRIS-91716d1.log`):
+
+| слой | IRIS `91716d1` | для сравнения: GM-02 `3e2224b` | REGE `f76b95b` | `main` `4fc661b` |
+|---|---|---|---|---|
+| `reader-regression.mjs` | **47/93, 46 fail** | 47/93, 46 fail | 93/93 | 93/93 |
+| `mobile-path-audit.mjs` | **1/16** | 1/16 | 16/16 | 16/16 |
+| `reading-quality-audit.mjs` | **24 passed / 9 FAIL** (24 чека) | 21 / 12 FAIL (24 чека) | 23 / 0 (17 чеков) | 22 / 1 (17 чеков) |
+
+Состав reader-провалов IRIS: 15 × `scripts-blocked` + 15 × `no-js` на
+`/films/the-truman-show/article?spoilers=<уровень>` и 16 штучных; из 46 провалов **30 — утверждение
+«spoiler controls must precede the article introduction»** (контракт idx 56, §S3). Mobile 1/16 —
+та же первопричина T3: на главной IRIS нет ни одной ссылки `a[href$="#scene-…"]` (статически
+подтверждено: в `src/app/page.tsx` IRIS нет шаблона `#scene-`), поэтому клавиатурный обход не
+попадает на страницу фильма и 14 проверок падают каскадом.
+
+Прогноз, сделанный до запуска сервера, сбылся полностью: четыре статических зонда
+(`git grep`/`git show` по `91716d1`) дали `articleSupportSingle` = **0 JSX-употреблений** (профиль
+дефекта №22), `lensFrameWrap` = 0 JSX, отсутствие `#scene-` в `page.tsx` (профиль №26) — то есть
+профиль GM-02/ENG читался из дерева без единого браузерного прогона.
+
+Сравнение reading-quality IRIS и GM-02 (обе версии скрипта содержат по 24 `await check(`,
+поэтому сравнение корректно): **9 провалов IRIS — точное подмножество 12 провалов GM-02,
+уникальных у IRIS нет**. Общие: SIRIUS round trip (телефон и десктоп), hero motion contract,
+journal/catalogue jacket, outline, outline small-phone, reader journey (телефон и десктоп),
+safe-area insets. Три провала GM-02 у IRIS отсутствуют: «Chromium A4 PDFs», «desktop navigation
+reselects the journal fragment with keyboard focus» и «fallback contents works when scripts are
+blocked» — последний по причине, которая разбирается в U6 (у IRIS оглавление вообще другое).
+
+**Итог по заявке PR #160.** Формулировка «десять веток → один кандидат без потери фич» в
+измеренном виде не подтверждается: интеграция несёт профиль GM-02/ENG (№25, №26), не проходит
+собственный доменный тест (U2) и теряет фикс CLS (U6). Потерянные «фичи» — ровно те две, которые
+я назвал в T3/T9: вход в сцену с главной и порядок органа спойлеров в потоке статьи.
+
+### U4. Контраст IRIS: два независимых красных, разнесённые по двум стволам
+
+CI на `91716d1`: `Rendered contrast` — **failure на всех трёх движках** (chromium `142376127751`,
+firefox `142376127680`, webkit `142376127798`). Это отличает IRIS от №27 (один webkit, flake):
+
+| верхушка | chromium | firefox | webkit |
+|---|---|---|---|
+| `main` `4fc661b` | success | success | success |
+| REGE `f76b95b` | success | success | success |
+| PR157 `d35404c` | success | success | **failure** (flake №27) |
+| **IRIS `91716d1`** | **failure** | **failure** | **failure** |
+
+Локальное воспроизведение (chromium, env джобы контраста: `DMR_SITE_INDEXING_ENABLED=false`,
+`DMR_PREVIEW_CONTENT_ENABLED=true`; `scripts/run-contrast-audit.mjs` сам поднимает
+`next start -H 0.0.0.0 -p 3214` и зовёт `scripts/accessibility-audit.mjs` с
+`A11Y_RENDERED_CONTRAST=true`) дало **ровно те же четыре строки**, что и аннотации CI:
+
+```
+chromium-390-0/page:              rendered contrast requires review: 0 ranges, 4 missing owners, tileLimit=false
+chromium-390-0/journal-selection: rendered contrast requires review: 0 ranges, 4 missing owners, tileLimit=false
+FAIL chromium-390-2 /films/the-truman-show?spoilers=ENDING   (menu-open: 1 ranges, 0 missing owners)
+FAIL chromium-390-3 /films/the-truman-show?spoilers=full     (menu-open: 1 ranges, 0 missing owners)
+```
+
+Попутная методическая поправка, из-за которой я сам сначала прочитал сообщение неверно:
+**первое число — это провальные диапазоны, а не все диапазоны**
+(`assessment.ranges.filter(range => !range.pass).length`, `scripts/accessibility-audit.mjs:108`).
+На `/` у IRIS всего 33 диапазона и 28 целей, провальных — 0; краснота создаётся вторым числом.
+Условие pass целиком: `!missing.length && !failed.length && !tileLimit && ranges.length > 0`
+(`scripts/lib/rendered-contrast.mjs:711`).
+
+**Причина A — интеграционная (новая).** Четыре непокрытых owner'а, идентичные на `/` и `/#films`:
+
+| цель (axe-target) | текст | цвет | фон | кегль |
+|---|---|---|---|---|
+| `div[data-upcoming="true"] > .coverReelIndex[aria-hidden="true"]` | «02» | `rgb(242,238,230)` | `rgb(3,8,14)` | 9.6 px |
+| `… > .coverReelCaption > .coverReelTitle > strong` | «Форсаж» | `rgb(242,238,230)` | **прозрачный** | 15.2 px |
+| `… > .coverReelTitle > .coverReelMeta > small:nth-child(1)` | «2001» | `rgb(232,203,161)` | **прозрачный** | 9.92 px |
+| `small[data-state="draft"]` (`.coverReelAvailability`) | «В разработке» | `rgb(154,161,169)` | **прозрачный** | 9.92 px |
+
+Все четыре — карусель «Выбор фильма — оживлённые обложки» (`section.coverReel`) на главной IRIS,
+в состоянии `data-upcoming="true"`. Три подписи имеют прозрачный фон поверх живого media
+(`picture`/`video`), поэтому axe отдаёт их в `incomplete`, а зонд не находит измеримого
+текстового диапазона и помечает owner непокрытым. Отдельная деталь, полезная для решения:
+`.coverReelIndex` имеет `aria-hidden="true"` (декоративный номер «02»), но **всё равно попадает
+в список целей и в `missing`** — то есть на этом уровне оснастка не освобождает скрытый от
+ассистивных технологий текст.
+
+Атрибуция: на GM-02 `3e2224b` элементов `div[data-upcoming="true"]` **нет вовсе**
+(замер DOM: `upcoming: 0`, три первых селектора — `present: false`), а `small[data-state="draft"]`
+есть. Значит три из четырёх непокрытых owner'ов **внесены интеграцией**, а не унаследованы.
+
+**Причина B — унаследованная от линии GM-02.** Провальный диапазон в состоянии `menu-open`
+назван точно: это **`.readingOutlinePosition`** — позиция в липком оглавлении, 14 px, порог 4.5,
+диагноз «Text paint survived both masks», `minimum: null`:
+
+```
+цели menu-open (обе верхушки, порядок тот же):
+  [0] .brandText > strong[lang="en"]   [1] small[lang="en"]   [2] .readingOutlineWord
+  [3] .readingOutlinePosition  ← ПРОВАЛ  [4] .menuButton > span
+```
+
+Прогон того же скрипта на **GM-02 `3e2224b`** дал ровно этот же единственный провал
+(`chromium-390-2/menu-open` и `-3/menu-open`, 5 диапазонов, 1 провальный, 0 missing owners) и
+**ни одного** провала на `/` и `/#films` (лог `.arena/recon/contrast-GM02-3e2224b.log`). При
+зелёных `main`/REGE/PR157-chromium это означает: дефект `.readingOutlinePosition` в открытом меню
+принадлежит линии GM-02 и переехал в IRIS вместе с ней.
+
+**Следствие для №24 (слепая зона CI GM-02).** Контраст GM-02 красный локально, а `ci.yml` на ветке
+`arena/dcd061ab` исполняет только `study-evidence`. К 46 + 15 + 12 провалам, которые владелец не
+видит, добавляется ещё один красный слой — и он тоже не измеряется.
+
+### U5. РЕД.65: механизм и проверка во всех трёх режимах
+
+Дифф `524cec5..3e2224b` (5 файлов, +87/−40), продуктовая часть:
+
+* `src/app/layout.tsx` −4: удалён `<noscript>`-override `.sectionShell.articleOutline { display: grid !important; }`;
+* `src/components/film-article/article-view.tsx`: `<ReadingOutline …>` перенесён **из-под `<header>` в конец `<article>`**;
+* `src/components/film-article/reading-outline.tsx` +28: серверный/не-гидратированный вид — закрытый
+  `<details className="sectionShell articleOutlineFallback">` с `<summary>Разделы статьи</summary>`,
+  внутри прежний `<nav className="articleOutline" aria-label="Разделы статьи без JavaScript">`;
+* `src/styles/article/outline.css` +23: правило `.sectionShell.articleOutline { display: none; }`
+  (РЕД.63) заменено оформлением `.articleOutlineFallback`.
+
+Замер на `3e2224b`, CI-env сборка, chromium (лог `.arena/recon/red65-probes.log`):
+
+| режим | `details.articleOutlineFallback` | `.readingOutline` | фолбэк ниже последнего блока | ссылок | pageerror |
+|---|---|---|---|---|---|
+| обычный | **нет в DOM** (размонтирован порталом) | в слоте `#reading-outline-slot`, top 17, h 44 | — | 560 ссылок на странице | 0 |
+| scripting off | есть, `open=false`, `display=block`, **h 28 px**, top 44975 | `display:none`, h 0 | **да** (блоков `[data-reading-block]` 83) | 11 | 0 |
+| скрипты включены, но заблокированы (11 chunk'ов aborted) | есть, `open=false`, **h 28 px**, top 44975 | `display:none`, h 0 | **да** | 11 | 0 |
+
+Клик по `<summary>` **без JavaScript** даёт `open=true`, высоту 564 px и 11 видимых ссылок —
+в обоих не-гидратированных режимах. Содержимое сверено: `hashes === ids` — 11 хэшей фолбэка против
+11 идентификаторов `.articleSection`, полное совпадение (лог `.arena/recon/red65-fallback-asserts.log`).
+
+**Вердикт по T7: fail-open закрыт.** При заблокированных скриптах оглавление теперь существует и
+раскрывается; РЕД.63 оставлял в этом режиме `display:none` в потоке (h = 0) плюс портал (h = 0), то
+есть не оставлял ничего. Решение структурное: фолбэк переехал **ниже всех якорей**, поэтому его
+коллапс при гидратации физически не может сдвинуть то, что выше.
+
+### U6. Цена интеграции: IRIS не несёт ни РЕД.63, ни РЕД.65 — и откатывает VERNIER N10
+
+В дереве IRIS `91716d1`: `articleOutlineFallback` отсутствует, `.sectionShell.articleOutline`
+встречается только в `reading-outline.tsx`, а в `src/styles/article/outline.css` **нет** правила
+`display: none` для in-flow списка (есть лишь `.articleShell > .readingOutline { display: none; }`),
+и `<ReadingOutline …>` стоит на строке **500**, сразу за `</header>`. Это состояние **до РЕД.63**.
+
+Замер deep link на IRIS, 390×844 (лог `.arena/recon/iris-deeplink-cls.log`):
+
+| якорь | до гидратации | после | CLS | top якоря |
+|---|---|---|---|---|
+| `#truman-article-craft-1` | in-flow `nav.sectionShell.articleOutline`, `display=grid`, **791 px**, 11 ссылок, **выше якоря** (top 1194 против 30170), docH 56766 | список размонтирован, docH 55975 | **0.8631** (сдвиги 0.0001 + 0.01 + 0.8531) | **−652 px — вне экрана** |
+| `#truman-article-verdict-weakness` | то же, 791 px выше якоря | docH 55975 | **0.8622** (0.0098 + 0.8523) | **−651 px — вне экрана** |
+
+Для сравнения, GM-02 `3e2224b` (РЕД.65) в том же замере: **CLS 0.0015**, единственный сдвиг 0.0015,
+top якоря **139 px** — якорь в экране; высота документа 53959 → 53931 (коллапс 28 px, ниже якоря).
+
+Таким образом, «интеграционный кандидат без потери фич» потерял именно фикс: читатель, пришедший
+по глубокой ссылке на статью в IRIS, получает сдвиг 0.86 и целевой заголовок на 652 px выше
+видимой области. Это тот самый дефект VERNIER N10, из-за которого вводились РЕД.63 и РЕД.65.
+
+### U7. Цена варианта «открыт по умолчанию» — измерена, чтобы рекомендация не была гаданием
+
+РЕД.65 оставляет фолбэк закрытым, и именно это роняет два утверждения оснастки (U8). Вариант
+«`open` по умолчанию» проверен подменой HTML (`articleOutlineFallback"` → `articleOutlineFallback" open`,
+1 подмен на страницу; лог `.arena/recon/red65-open-variant.log`):
+
+| вариант | до гидратации | после гидратации | CLS | top якоря |
+|---|---|---|---|---|
+| закрыт (поставочный) | фолбэк h **28 px**, docH 53959 | размонтирован, docH 53931 | **0.0015** | 139 px |
+| открыт | фолбэк h **659 px**, docH 54591 | размонтирован, docH 53931 | **0.0016** | 139 px |
+
+Разница 0.0001 — уровень шума: поскольку фолбэк лежит **ниже всех якорей**, его коллапс на 631 px
+ничего не сдвигает выше. Значит раскрытие по умолчанию ничего не стоит по CLS и чинит оба красных
+утверждения без их ослабления. В не-гидратированных режимах читатель при этом сразу видит список
+из 11 разделов в конце статьи — это скорее плюс, чем минус.
+
+### U8. Побочный эффект РЕД.65 на оснастку: 22/11 → 21/12 при неизменном скрипте
+
+`git diff --numstat 524cec5..3e2224b -- scripts/reading-quality-audit.mjs scripts/reader-regression.mjs
+scripts/mobile-path-audit.mjs` — **пусто**: оснастка не менялась, на обеих верхушках по 24
+`await check(`, поэтому сравнение корректно.
+
+| верхушка GM-02 | passed | FAIL |
+|---|---|---|
+| `524cec5` (РЕД.64) | 22 | 11 |
+| `3e2224b` (РЕД.65) | **21** | **12** |
+
+* **Новый провал** — «Chromium A4 PDFs: all spoiler levels, with and without JavaScript»: то же
+  утверждение `assert.ok(await fallback.isVisible())` в no-JS ветке PDF-матрицы,
+  `scripts/reading-quality-audit.mjs:1104`.
+* **Провал «fallback contents works when scripts are blocked» (:1119–1124) остался, но причина
+  изменилась.** При РЕД.63 он падал потому, что показывать было нечего (фолбэк `display:none`,
+  fail-open). При РЕД.65 фолбэк существует и работает, но лежит внутри закрытого `<details>`,
+  поэтому `nav[aria-label="Разделы статьи без JavaScript"]` невидим до клика по `<summary>` —
+  измерено в обоих режимах: `nav виден ДО раскрытия = false`, `ПОСЛЕ клика = true, ссылок = 11`,
+  `hashes === ids` (11 против 11). Вторая часть утверждения (совпадение хэшей с `.articleSection`)
+  и переход по последней ссылке выполняются.
+
+Минимальная правка — две строки, без ослабления: перед `assert.ok(await fallback.isVisible())`
+раскрыть `details.articleOutlineFallback > summary` (в обоих местах, `:1104` и `:1124`) — либо
+поставить `open` в JSX (U7 показывает, что это бесплатно). Оцениваю это как **отставание проверки
+от продукта**, а не как дефект продукта; но факт остаётся фактом: зелёным по reading-quality GM-02
+от РЕД.65 не стал.
+
+### U9. Реестр дефектов: что закрыто, что добавлено
+
+**Закрыто и подтверждено замером:**
+
+* **S4.2 / T7 fail-open** — закрыт РЕД.65 на `3e2224b` (U5): оглавление доступно и раскрывается
+  при заблокированных скриптах, CLS deep link при этом 0.0015.
+* **Дефект (2) «односторонний храповик»** — закрыт upstream в `tests/evidence-reliability.test.ts:1150`
+  (U2): потолки заменены полом из реестра, ложные срабатывания разобраны в комментарии.
+
+**Уточнено:**
+
+* **№28 разбит на два**, потому что причины разные и лечатся разными людьми:
+  **№28a** — IRIS, 4 непокрытых owner'а контраста на главной (карусель `data-upcoming`, подписи
+  поверх живого media); внесено интеграцией, на GM-02 отсутствует.
+  **№28b** — `.readingOutlinePosition` в состоянии `menu-open` (14 px, порог 4.5, «Text paint
+  survived both masks»): линия GM-02, у IRIS унаследовано, `main`/REGE/PR157-chromium зелёные.
+
+**Новые:**
+
+* **№29 — PR #160 откатывает фикс CLS.** IRIS несёт состояние до РЕД.63: in-flow список 791 px выше
+  якоря, CLS 0.8631/0.8622, якорь −652 px вне экрана (U6).
+* **№30 — оснастка reading-quality отстаёт от РЕД.65**: 2 провала (1 новый) при неизменном скрипте;
+  правка — две строки (U8).
+* **№24 усилен**: красный контраст GM-02 (причина B) существует и CI этой ветки не измеряется вовсе.
+
+**Уроки метода, внесённые в этот раздел:**
+
+* `pkill -f "<строка>"` убивает собственную оболочку, если эта строка есть в её командной строке —
+  так был потерян один прогон; снимать процессы нужно по pid или по порту.
+* Формулировка `0 ranges, N missing owners` читается как «диапазонов нет», но означает «провальных
+  диапазонов нет, а N целей не покрыты»; без чтения `accessibility-audit.mjs:108` вывод был бы
+  противоположным.
+* Четыре статических зонда (`git grep`/`git show`) предсказали браузерный профиль IRIS до единого
+  провала — но только потому, что заранее было известно, **что** искать (№22, №26). Для нового
+  ствола зонды не заменяют прогон.
+
+### U10. Последствия для плана F3 (обновление T9)
+
+1. **P2 (REGE, PR #156) остаётся единственным измеренно-зелёным стволом** по всем трём браузерным
+   слоям и по контрасту на трёх движках. IRIS его не заменяет: у IRIS красны домен, reader, mobile,
+   reading и контраст на трёх движках.
+2. **IRIS как точка сборки не проходит.** Порядок, который следует из замеров: сначала T3 (одна
+   ссылка `#scene-…` на главной — снимает 15 mobile-провалов) и S3 (орган спойлеров в поток статьи —
+   снимает 30 reader-провалов), затем перенос РЕД.65 вместо отката к pre-РЕД.63 (снимает №29),
+   затем 2 строки в reading-quality (U8) и решение по №28a/№28b. Без этого «один кандидат» собирает
+   красноту десяти веток, а не их фичи.
+3. **РЕД.65 стоит переносить на любой ствол** — он закрывает fail-open, не ломает CLS (0.0015) и не
+   требует отмены ни одного содержательного утверждения; переносить вместе с правкой U8.
+4. **G15/G17 подтверждены практикой третий раз**: оба красных IRIS (домен и контраст) воспроизведены
+   локально за один прогон, без доступа к CI-артефактам и с побайтовым совпадением строк с аннотациями.
+5. **№28b — самый дешёвый красный из всех найденных за шесть разделов**: один элемент
+   (`.readingOutlinePosition`, 14 px) в одном состоянии (`menu-open`) на двух стволах, при этом
+   `main` и REGE зелёные, то есть исправление известно и уже существует в дереве `main`.
+
+### U11. Ограничения и воспроизведение
+
+Локально доступен только chromium: firefox и webkit для контраста не запускались, их CI-красные
+приняты по аннотациям; причины A и B подтверждены на chromium. Джоба контраста собирает с
+`DMR_SITE_INDEXING_ENABLED=false` — локальные прогоны повторены с тем же env, иначе DOM другой.
+`run-contrast-audit.mjs` сам поднимает `next start` на порту **3214**: порт должен быть свободен.
+`inspect-reading-pdf.py` (четвёртый скрипт шага app-shell) и ffmpeg-тесты не исполнялись.
+`Native iOS Safari` на `91716d1` в момент снятия статуса был `in_progress`.
+
+```
+# IRIS / PR #160 — домен, три слоя, контраст
+git worktree add --detach .arena/wt/IRIS 91716d1 && cd .arena/wt/IRIS && npm ci --engine-strict=false
+node scripts/run-regression-tests.mjs                       # 256 / 255 / 1
+DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test npm run build
+DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test npx next start -p 3215 -H 0.0.0.0
+BASE_URL=http://127.0.0.1:3215 CHROME_BIN=/tmp/chromium READER_BROWSERS=chromium  node scripts/reader-regression.mjs
+BASE_URL=http://127.0.0.1:3215 CHROME_BIN=/tmp/chromium MOBILE_BROWSER=chromium   node scripts/mobile-path-audit.mjs
+BASE_URL=http://127.0.0.1:3215 CHROME_BIN=/tmp/chromium READING_BROWSER=chromium  node scripts/reading-quality-audit.mjs
+DMR_SITE_INDEXING_ENABLED=false DMR_PREVIEW_CONTENT_ENABLED=true npm run build
+CHROME_BIN=/tmp/chromium A11Y_BROWSERS=chromium DMR_SITE_INDEXING_ENABLED=false \
+  DMR_PREVIEW_CONTENT_ENABLED=true node scripts/run-contrast-audit.mjs            # тот же прогон на GM-02 даёт атрибуцию
+
+# РЕД.65 — три режима оглавления, deep-link CLS, цена «open»
+git worktree add --detach .arena/wt/GM02 3e2224b && cd .arena/wt/GM02 && npm ci --engine-strict=false
+node scripts/run-regression-tests.mjs                                            # 196 / 196 / 0
+DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test npm run build
+BASE_URL=http://127.0.0.1:3210 CHROME_BIN=/tmp/chromium READING_BROWSER=chromium  node scripts/reading-quality-audit.mjs
+```
+
+Логи раздела в `.arena/recon/`: `gates-IRIS-91716d1.log`, `reader-IRIS-91716d1.log`,
+`mobile-IRIS-91716d1.log`, `reading-IRIS-91716d1.log`, `contrast-IRIS-91716d1.log`,
+`iris-missing-owners.log`, `iris-deeplink-cls.log`, `gates-GM02-3e2224b.log`,
+`reader-GM02-3e2224b.log`, `mobile-GM02-3e2224b.log`, `reading-GM02-3e2224b.log`,
+`contrast-GM02-3e2224b.log`, `gm02-missing-owners.log`, `red65-probes.log`,
+`red65-fallback-asserts.log`, `red65-open-variant.log`. CI-статусы сняты через
+`gh api repos/FedorMilovanov/DeepMovieReview/commits/<sha>/check-runs` и
+`…/check-runs/<id>/annotations`; детали доменного провала — из TAP-вывода раннера.
+Серверы остановлены после замеров; ворктри IRIS и GM-02 оставлены со сборками.
