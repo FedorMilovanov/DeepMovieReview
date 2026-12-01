@@ -22,11 +22,11 @@
 1440 article-top warm#1                  cls=0.0008 delta=null
 1440 article-top warm#2                  cls=0.0008 delta=null
 1440 article-top warm#3                  cls=0.0008 delta=null
-1440 article-anchor cold#1               cls=0.0008 delta=0
+1440 article-anchor cold#1               cls=0.0118 delta=0
 1440 article-anchor cold#2               cls=0.0008 delta=0
 1440 article-anchor cold#3               cls=0.0008 delta=0
 1440 article-anchor warm#1               cls=0.0008 delta=0
-1440 article-anchor warm#2               cls=0.0008 delta=0
+1440 article-anchor warm#2               cls=0.0118 delta=0
 1440 article-anchor warm#3               cls=0.0008 delta=0
 1440 evidence-anchor cold#1              cls=0 delta=0
 1440 evidence-anchor cold#2              cls=0 delta=0

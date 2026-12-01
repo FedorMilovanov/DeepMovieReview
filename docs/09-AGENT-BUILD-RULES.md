@@ -789,3 +789,10 @@ asserted record by record. When a gate demands a technical token in reader prose
 mistaken its subject: move the requirement to the surface that owns it and keep the substance
 (the date, the independence, the limits of selective checking) mandatory where the reader is.
 Never weaken the assertion to make the prose pass.
+
+A gate that under-reports is the more dangerous failure. The first version of the prose gate used
+a regex for quoted literals; a quotation mark inside a comment shifted every later pairing, so it
+reported zero hash names in a file that contained three. Green that lies is worse than red. Scan
+literals with a comment-aware pass, and keep a fixture proving a literal after a quoted comment is
+still seen. When a corrected gate raises the defect count, publish the corrected number and say
+which earlier number was wrong.

@@ -5893,6 +5893,52 @@ test("The moral account names the grey zones and the complicity of watching", ()
   }
 });
 
+/**
+ * Collect string and template literals, skipping comments.
+ *
+ * A regex for "..." pairs quotes left to right, so a quotation mark inside a
+ * comment shifts every later pairing and real prose gets skipped: the first
+ * version of this gate reported 0 SHA-256 hits in a file that contained three.
+ * A gate that silently under-reports is worse than a loud one.
+ */
+function stringLiterals(source: string): string[] {
+  const out: string[] = [];
+  let index = 0;
+  while (index < source.length) {
+    const char = source[index];
+    const next = source[index + 1];
+    if (char === "/" && next === "/") {
+      const end = source.indexOf("\n", index);
+      index = end === -1 ? source.length : end + 1;
+      continue;
+    }
+    if (char === "/" && next === "*") {
+      const end = source.indexOf("*/", index + 2);
+      index = end === -1 ? source.length : end + 2;
+      continue;
+    }
+    if (char === '"' || char === "'" || char === "`") {
+      let cursor = index + 1;
+      let value = "";
+      while (cursor < source.length) {
+        if (source[cursor] === "\\") {
+          value += source[cursor + 1] ?? "";
+          cursor += 2;
+          continue;
+        }
+        if (source[cursor] === char) break;
+        value += source[cursor];
+        cursor += 1;
+      }
+      out.push(value);
+      index = cursor + 1;
+      continue;
+    }
+    index += 1;
+  }
+  return out;
+}
+
 test("reader-facing prose carries no internal process tokens", () => {
   // Two independent editors found the same class on the candidate: a tracker id,
   // a hash algorithm, an editorial status word and a note about how numbers are
@@ -5908,6 +5954,18 @@ test("reader-facing prose carries no internal process tokens", () => {
     [/\bСхема\s*\{?\s*(?:filmPackage\.)?schemaVersion/i, "the package schema serial"],
     [/\bMatroska\b|\bDTS-HD\b/i, "container/codec identifiers"],
   ];
+  // Prove the literal scanner first. A comment containing quotation marks used to
+  // shift every later quote pairing, so the gate reported zero hits in a file that
+  // carried three. Under-reporting is the dangerous direction: it looks green.
+  const scannerFixture = [
+    '// a comment with "quotes" that must not swallow the next literal',
+    'const note = "пересчитан по SHA-256 и совпал с реестром издания";',
+    '/* another "quoted" comment */ const clean = "обычная читательская фраза без служебных слов";',
+  ].join("\n");
+  const scanned = stringLiterals(scannerFixture).filter((text) => text.length >= 25);
+  assert.ok(scanned.some((text) => /SHA-256/.test(text)), "the scanner sees a literal after a quoted comment");
+  assert.ok(scanned.some((text) => /обычная читательская фраза/.test(text)), "the scanner sees a literal after a block comment");
+
   const offenders: string[] = [];
   // Reader-facing data: the article, the dossier and the interactive sessions.
   const surfaces = globSync("src/data/films/*.ts").filter((file) =>
@@ -5915,9 +5973,8 @@ test("reader-facing prose carries no internal process tokens", () => {
   assert.ok(surfaces.length > 0, "the walk finds reader-facing packages");
   for (const file of surfaces) {
     const source = readFileSync(file, "utf8");
-    // Only string literals a reader can see, not comments about the method.
-    for (const match of source.matchAll(/"((?:[^"\\]|\\.){25,})"/g)) {
-      const text = match[1];
+    for (const text of stringLiterals(source)) {
+      if (text.length < 25) continue;
       for (const [pattern, label] of forbidden) {
         if (pattern.test(text)) offenders.push(`${file}: ${label} — ${text.slice(0, 70)}…`);
       }
@@ -5926,6 +5983,32 @@ test("reader-facing prose carries no internal process tokens", () => {
   // The public crumb is a reader surface too.
   const filmPage = readFileSync("src/app/films/[slug]/page.tsx", "utf8");
   if (/Схема\s*\{/.test(filmPage)) offenders.push("src/app/films/[slug]/page.tsx: schema serial in the crumb");
+  assert.deepEqual(offenders, []);
+});
+
+test("no surface denies a verification the registry records", () => {
+  // Film 001's registry records an independent re-count of the master on
+  // 2026-11-04. Three other surfaces still told the reader the file had not been
+  // re-checked or was unavailable — each well written, together contradictory.
+  // The denial phrases are the defect class, so the walk covers every surface of
+  // this package, not just the one an editor happened to quote.
+  const denials = [
+    /повторно не проверялся/i,
+    /в этой проверке недоступен/i,
+    /исходный файл здесь повторно не/i,
+    /повторно сам мастер мы не проверяли/i,
+    /хеш повторно не пересчитан/i,
+  ];
+  const files = globSync("src/data/films/the-truman-show*.ts");
+  assert.ok(files.length >= 3, "the walk covers the article, the card and the dossier");
+  const offenders: string[] = [];
+  for (const file of files) {
+    for (const text of stringLiterals(readFileSync(file, "utf8"))) {
+      for (const denial of denials) {
+        if (denial.test(text)) offenders.push(`${file}: ${text.slice(0, 90)}…`);
+      }
+    }
+  }
   assert.deepEqual(offenders, []);
 });
 
@@ -7042,9 +7125,12 @@ test("Film 001 reader distinguishes local master verification from detector reru
 
   const totals = blocks.find((item) => item.id === "truman-article-craft-totals");
   assert.ok(totals && totals.kind === "measurement");
-  assert.match(totals.text, /SHA-256 исходного файла независимо пересчитан.*детектор кадровой разницы заново не запускался/);
+  assert.match(totals.text, /исходный файл независимо пересчитан.*детектор кадровой разницы заново не запускался/i);
   const craftLimit = paragraph("truman-article-craft-4");
-  assert.match(craftLimit, /повторная проверка SHA-256.*не означает повторного запуска самого детектора/);
+  // The limitation is the requirement, not the algorithm's name: a re-count of the
+  // file is not a re-run of the detector. The method itself is asserted in the
+  // registry, so reader prose keeps the caveat without the plumbing.
+  assert.match(craftLimit, /повторная проверка исходного файла.*не означает повторного запуска самого детектора/);
   assert.doesNotMatch([totals.text, craftLimit].join(" "), /сам файл здесь повторно не проверялся|повторно сам мастер мы не проверяли/);
 });
 
