@@ -76,7 +76,7 @@ Production; поведение после мержа на `main`.
 |---|---|---|
 | Accessibility axe (three engines) | **success** на `520534f` | три движка, не только Chromium; локально подтверждён только Chromium (31 скан / 0) |
 | Actual AT (windows-2022) | success | реальный NVDA |
-| Actual AT (macos-15) | cancelled на `520534f`; на `c9d651b` — failure по **таймауту** | аннотация: `safari-voiceover: eight-minute scenario deadline at mobile evidence outcome`. Тот же job проходит на других головах (`1d69615`, `9d27f07`) → тайминг раннера, не дефект доступности. Но и доказательством для этой головы не является: сценарий не дошёл до конца |
+| Actual AT (macos-15) | **нестабилен везде, включая `main`** | на `main` `4fc661b` — assertion `mobile evidence link in scene`; на `c9d651b` — таймаут (`eight-minute scenario deadline`), на `47dad21` — assertion `mobile VoiceOver Item Chooser: actual spoken output`, на `1d69615`/`9d27f07` — success. Четыре разных исхода на одном коде вокруг → реальный VoiceOver этой головы **не подтверждён**, но и дефектом кандидата не является: на `main` он тоже красный |
 | Rendered contrast (chromium) | **success** | после переноса R29; локально 23 замера, 5 872 диапазона, 0 ниже порога, 0 missing |
 | Rendered contrast (firefox) | **success** | тот же фикс; локально Firefox нет, конклюжен без чисел |
 | Rendered contrast (webkit) | **success** на `520534f` | но на `c9d651b` тот же код падал: `254 !== 255` в `leaked()`. Нестабильный путь инструмента, не WCAG; оба исхода зафиксированы |

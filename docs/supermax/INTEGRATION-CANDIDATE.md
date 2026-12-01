@@ -813,6 +813,28 @@ chromium-390-0/journal-selection: 0 ranges, 4 missing owners, tileLimit=false
 Чего в переносе нет: их отчёты и ledger (остаются на их ветке), а также их версии других файлов —
 ветка `070bf537` расходится с кандидатом на 31 коммит, поэтому переносились только эти хунки.
 
+## 3.23. CI на голове `47dad21`: что подтверждено, а что нет
+
+Полный прогон после продуктовых правок `128e770`/`f2e8bd0`:
+
+| Job | Итог |
+|---|---|
+| `Accessibility axe (three engines)` | **success** |
+| `Rendered contrast (chromium / firefox / webkit)` | **success / success / success** |
+| Accessibility evidence (axe, chrome-nvda, ios-safari, ios-gesture, contrast ×3) | success |
+| Actual AT (windows-2022) | success |
+| CodeQL ×4, Analyze ×3, Gitleaks, Security evidence ×3 | success |
+| `app-shell` | failure — **тест 34** |
+| `Native iOS Safari` | failure — унаследован (`main` тоже) |
+| `Actual AT (macos-15)` | failure — см. ниже |
+
+**Про macOS VoiceOver.** Этот job красный **и на `main`**, но каждый раз по-разному: на `4fc661b` —
+assertion `mobile evidence link in scene`, на `c9d651b` — таймаут сценария, на `47dad21` — assertion
+`mobile VoiceOver Item Chooser: actual spoken output`, а на `1d69615` и `9d27f07` — success на том же
+коде. Четыре разных исхода при неизменном коде означают, что job нестабилен как измеритель. Из этого
+следует ровно одно: **реальный VoiceOver на этой голове не подтверждён** — и не может считаться
+доказанным дефектом.
+
 ## 4. P0/P1/P2
 
 **P0 — плашка входа фильма: исправлено в кандидате (`74a46e0`).**
