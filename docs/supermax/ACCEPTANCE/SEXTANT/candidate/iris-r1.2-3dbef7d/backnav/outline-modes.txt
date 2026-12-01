@@ -1,0 +1,25 @@
+# node harness/probes/outlinenojs.mjs   (4112 iris-r1.2@3dbef7d · 4111 gm02@2c39750 · 4115 gm02@615b6d6 РЕД.63 · 4114 iris-r1.2+SEXTANT patch scratch)
+iris-r1.2         nojs             1440 → {"outlineDisplay":"grid","outlineH":787,"outlineLabel":"Разделы статьи без JavaScript","triggerVisible":false,"targetTop":160,"scrollY":2201,"words":6392} errs=0
+iris-r1.2         nojs             390 → {"outlineDisplay":"grid","outlineH":791,"outlineLabel":"Разделы статьи без JavaScript","triggerVisible":false,"targetTop":146,"scrollY":1839,"words":6392} errs=0
+iris-r1.2         scripts-blocked  1440 → {"outlineDisplay":"grid","outlineH":787,"outlineLabel":"Разделы статьи без JavaScript","triggerVisible":false,"targetTop":160,"scrollY":2201,"words":6392} errs=0
+iris-r1.2         scripts-blocked  390 → {"outlineDisplay":"grid","outlineH":791,"outlineLabel":"Разделы статьи без JavaScript","triggerVisible":false,"targetTop":146,"scrollY":1839,"words":6392} errs=0
+iris-r1.2         js               1440 → {"outlineDisplay":"absent","outlineH":null,"outlineLabel":"","triggerVisible":true,"targetTop":-627,"scrollY":2201,"words":6328} errs=0
+iris-r1.2         js               390 → {"outlineDisplay":"absent","outlineH":null,"outlineLabel":"","triggerVisible":true,"targetTop":-645,"scrollY":1839,"words":6328} errs=0
+gm02@2c39750      nojs             1440 → {"outlineDisplay":"grid","outlineH":787,"outlineLabel":"Разделы статьи без JavaScript","triggerVisible":false,"targetTop":160,"scrollY":2201,"words":6034} errs=0
+gm02@2c39750      nojs             390 → {"outlineDisplay":"grid","outlineH":791,"outlineLabel":"Разделы статьи без JavaScript","triggerVisible":false,"targetTop":146,"scrollY":1839,"words":6034} errs=0
+gm02@2c39750      scripts-blocked  1440 → {"outlineDisplay":"grid","outlineH":787,"outlineLabel":"Разделы статьи без JavaScript","triggerVisible":false,"targetTop":160,"scrollY":2201,"words":6034} errs=0
+gm02@2c39750      scripts-blocked  390 → {"outlineDisplay":"grid","outlineH":791,"outlineLabel":"Разделы статьи без JavaScript","triggerVisible":false,"targetTop":146,"scrollY":1839,"words":6034} errs=0
+gm02@2c39750      js               1440 → {"outlineDisplay":"absent","outlineH":null,"outlineLabel":"","triggerVisible":true,"targetTop":-627,"scrollY":2201,"words":5970} errs=0
+gm02@2c39750      js               390 → {"outlineDisplay":"absent","outlineH":null,"outlineLabel":"","triggerVisible":true,"targetTop":-645,"scrollY":1839,"words":5970} errs=0
+gm02@615b6d6      nojs             1440 → {"outlineDisplay":"grid","outlineH":787,"outlineLabel":"Разделы статьи без JavaScript","triggerVisible":false,"targetTop":160,"scrollY":2201,"words":6034} errs=0
+gm02@615b6d6      nojs             390 → {"outlineDisplay":"grid","outlineH":791,"outlineLabel":"Разделы статьи без JavaScript","triggerVisible":false,"targetTop":146,"scrollY":2125,"words":6034} errs=0
+gm02@615b6d6      scripts-blocked  1440 → {"outlineDisplay":"none","outlineH":0,"outlineLabel":"Разделы статьи без JavaScript","triggerVisible":false,"targetTop":160,"scrollY":1414,"words":5970} errs=0
+gm02@615b6d6      scripts-blocked  390 → {"outlineDisplay":"none","outlineH":0,"outlineLabel":"Разделы статьи без JavaScript","triggerVisible":false,"targetTop":146,"scrollY":1334,"words":5970} errs=0
+gm02@615b6d6      js               1440 → {"outlineDisplay":"absent","outlineH":null,"outlineLabel":"","triggerVisible":true,"targetTop":160,"scrollY":1414,"words":5970} errs=0
+gm02@615b6d6      js               390 → {"outlineDisplay":"absent","outlineH":null,"outlineLabel":"","triggerVisible":true,"targetTop":146,"scrollY":1334,"words":5970} errs=0
+iris+patch(4114)  nojs             1440 → {"outlineDisplay":"grid","outlineH":787,"outlineLabel":"Разделы статьи без JavaScript","triggerVisible":false,"targetTop":160,"scrollY":2201,"words":6392} errs=0
+iris+patch(4114)  nojs             390 → {"outlineDisplay":"grid","outlineH":791,"outlineLabel":"Разделы статьи без JavaScript","triggerVisible":false,"targetTop":146,"scrollY":1839,"words":6392} errs=0
+iris+patch(4114)  scripts-blocked  1440 → {"outlineDisplay":"grid","outlineH":787,"outlineLabel":"Разделы статьи без JavaScript","triggerVisible":false,"targetTop":160,"scrollY":2201,"words":6392} errs=0
+iris+patch(4114)  scripts-blocked  390 → {"outlineDisplay":"grid","outlineH":791,"outlineLabel":"Разделы статьи без JavaScript","triggerVisible":false,"targetTop":146,"scrollY":1839,"words":6392} errs=0
+iris+patch(4114)  js               1440 → {"outlineDisplay":"absent","outlineH":null,"outlineLabel":"","triggerVisible":true,"targetTop":-627,"scrollY":2201,"words":6328} errs=0
+iris+patch(4114)  js               390 → {"outlineDisplay":"absent","outlineH":null,"outlineLabel":"","triggerVisible":true,"targetTop":-645,"scrollY":1839,"words":6328} errs=0

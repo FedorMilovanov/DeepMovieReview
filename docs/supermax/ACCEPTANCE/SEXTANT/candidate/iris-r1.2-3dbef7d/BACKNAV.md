@@ -31,11 +31,23 @@
 
 РЕД.63 (`615b6d6`, «stop the article outline collapsing deep-links on hydration (N10)») — 11 строк: `outline.css` прячет no-JS-оглавление `.sectionShell.articleOutline` из первого кадра, `<noscript>` в `layout.tsx` возвращает его при отключённом JS. Независимо подтверждено: закрывает и Back/reload-сдвиг, и deep-link. В кандидате (`a47aaaa`, `3dbef7d`) и в IRIS HEAD `7af99da` — отсутствует (`git merge-base --is-ancestor`); ещё один готовый порт-кандидат вместе с РЕД.57–61.
 
+## Предусловие порта РЕД.63 — режим `scripts-blocked` (проба `harness/probes/outlinenojs.mjs`, VERIFIED)
+
+Независимое воспроизведение находки VERNIER [7298739219](https://github.com/FedorMilovanov/DeepMovieReview/issues/152#issuecomment-7298739219) — те же числа. Маршрут `?spoilers=full#truman-article-method`, три режима × 1440/390, `nav.sectionShell.articleOutline` (сырой вывод — `backnav/outline-modes.txt`):
+
+| Сборка | no-JS (`javaScriptEnabled:false`) | scripts-blocked (JS on, `.js` aborted) | JS |
+|---|---|---|---|
+| iris-r1.2 `3dbef7d`, GM-02 `2c39750`, scratch+patch | grid 787/791 px, якорь +160/+146 | **grid 787/791 px, якорь +160/+146** (fallback на месте) | absent (portal в шапку), триггер виден; **якорь −627/−645** |
+| GM-02 `615b6d6` (РЕД.63) | grid 787/791 px (через `<noscript>`), якорь +160/+146 | **`display:none`, 0 px — оглавление исчезает и визуально, и из дерева доступности**; триггер не виден | absent, триггер виден; якорь +160/+146 ✅ |
+
+Вывод: РЕД.63 «как есть» закрывает N10/Back-CLS, но ломает контракт `scripts/reader-regression.mjs` (JS включён, скрипты не загрузились → оглавление должно оставаться). Порту в кандидат должна предшествовать правка GM-02 (варианты — в 7298739219 п. 2). На кандидате этот режим не затронут — там fallback работает во всех трёх режимах.
+
 ## Как воспроизвести
 
 ```
 LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node harness/probes/backnav.mjs http://127.0.0.1:<port> <label>   # BACKNAV_OUT=<path>.json
 LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node harness/probes/deeplink.mjs "/films/the-truman-show?spoilers=full#truman-article-method" <port> [<port>…]
+node harness/probes/outlinenojs.mjs   # порты заданы в файле: 4112/4111/4115/4114
 curl -s -o /dev/null -w "%{http_code} → %{redirect_url}\n" http://127.0.0.1:<port>/films/the-truman-show/article
 ```
 
