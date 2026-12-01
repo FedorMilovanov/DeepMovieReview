@@ -443,8 +443,15 @@ try {
   assert.equal(supportState, true, "The real screen reader must open the named scene disclosure");
   // Navigate by the real link command: VoiceOver can otherwise read the
   // summary name one word at a time and falsely stop on its day number.
-  await action("mobile evidence link in scene", () => perform(mac ? reader.keyboardCommands.findNextLink : reader.keyboardCommands.moveToNextLink, navigationOptions),
-    [/день\s*10\s*909/i, /link|ссылк/i]);
+  if (mac) await delay(200);
+  await action("mobile evidence link in scene", async () => {
+    const first = await perform(mac ? reader.keyboardCommands.findNextLink : reader.keyboardCommands.moveToNextLink, navigationOptions);
+    if (mac && /Link not found/i.test(first.join(" "))) {
+      await delay(250);
+      return perform(reader.keyboardCommands.findNextLink, navigationOptions);
+    }
+    return first;
+  }, [/день\s*10\s*909/i, /link|ссылк/i]);
   if (mac) {
     // The evidence link sits inside a disclosure list inside a scene table.
     // One VO-Shift-Up may exit only the inner group, leaving the table as the
