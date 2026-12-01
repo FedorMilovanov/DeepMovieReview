@@ -135,7 +135,7 @@
 }
 .articleCorrectionEvidence { margin: 0.7rem 0 0; padding-inline-start: 1.1rem; }
 .articleCorrectionEvidence li + li { margin-top: 0.55rem; }
-.articleCorrectionEvidence a { color: var(--ink-1); text-underline-offset: 0.2em; }
+.articleCorrectionEvidence a { display: inline-flex; align-items: center; min-height: 24px; color: var(--ink-1); text-underline-offset: 0.2em; }
 .articleCorrectionEvidence small { display: block; margin-top: 0.15rem; color: var(--ink-3); }
 
 @media print {

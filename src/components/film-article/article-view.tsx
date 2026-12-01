@@ -354,9 +354,9 @@ function ArticleBlockView({
                           type="button"
                           className="articleStillZoomBtn"
                           data-still-open={stillIndex}
-                          aria-label={`Открыть кадр на весь экран: ${item.label}`}
+                          aria-label={`Увеличить кадр: ${item.label}`}
                         >
-                          Увеличить кадр ⤢
+                          Увеличить кадр <span aria-hidden="true">⤢</span>
                         </button>
                       ) : null}
                     </div>

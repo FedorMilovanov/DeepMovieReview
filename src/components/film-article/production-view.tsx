@@ -70,7 +70,7 @@ function ParagraphClaims({ ids, lookup }: { ids?: string[]; lookup: ProductionLo
                   type="button"
                   className="telescopicLensChip"
                   data-source-lens={id}
-                  aria-label={`Карточка источника: ${source.label}`}
+                  aria-label={`Карточка · ${source.publisher}: ${source.label}`}
                 >
                   Карточка · {source.publisher}
                 </button>
