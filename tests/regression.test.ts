@@ -5283,7 +5283,7 @@ test("Film 001 source tiers and confirmed claims use independent research", () =
   for (const source of nov4) {
     assert.ok(RECHECKED_ON_NOVEMBER_4.has(source.id), source.id + " must be documented");
   }
-  const audited = ["claim-niccol-direct","claim-robin-williams","claim-hopper-cast","claim-hopper-two-days","claim-harris-hunchback","claim-cgi-upper-floors","claim-dallwitz-hired","claim-glass-cameo","claim-bafta-wins","claim-weir-irony","claim-day-count"];
+  const audited = ["claim-niccol-direct","claim-robin-williams","claim-hopper-cast","claim-hopper-one-day","claim-harris-hunchback","claim-cgi-upper-floors","claim-dallwitz-hired","claim-glass-cameo","claim-bafta-wins","claim-weir-irony","claim-day-count"];
   for (const id of audited) {
     const claim = dossier.claims.find((item) => item.id === id);
     assert.ok(claim, "retained claim " + id);
@@ -5293,7 +5293,7 @@ test("Film 001 source tiers and confirmed claims use independent research", () =
       return source && source.tier !== "TERTIARY" && !/(^|\.)wikipedia\.org$/u.test(new URL(source.url).hostname);
     }), id + " must have independently credible support");
   }
-  const hopper = dossier.claims.find((claim) => claim.id === "claim-hopper-two-days");
+  const hopper = dossier.claims.find((claim) => claim.id === "claim-hopper-one-day");
   assert.ok(hopper?.text.includes("одном съёмочном дне"));
   assert.ok(!dossier.sections.some((section) => section.heading === "Семь имён на одну режиссёрскую ставку"));
   assert.doesNotMatch(JSON.stringify(dossier.sections), /пресс-джуне/);
@@ -6056,6 +6056,105 @@ test("reader-facing prose carries no internal process tokens", () => {
       const at = hit.index ?? 0;
       offenders.push(`${file}: ${label} — ${text.slice(Math.max(0, at - 40), at + 50).replace(/\s+/g, " ")}`);
     }
+  }
+  assert.deepEqual(offenders, []);
+});
+
+test("a claim id that encodes a quantity agrees with its own text", () => {
+  // Stable ids own cross-entity references, so an id is read as a fact by everyone
+  // who cites it. `claim-hopper-two-days` carried a text about ONE shooting day —
+  // the content had been corrected and the id had not, so the ledger kept
+  // republishing the refuted number to anyone writing new prose against it.
+  // Regex literals, not RegExp-from-string: \w and \b are ASCII-only and never
+  // match Cyrillic, and building the pattern from a string doubled the escapes on
+  // top of that. Both mistakes made the first version of this gate match nothing.
+  const dayCount: Record<string, RegExp> = {
+    one: /одн[а-яё]*\s+(?:съёмочн[а-яё]*\s+)?дн/i,
+    two: /дв[а-яё]*\s+(?:съёмочн[а-яё]*\s+)?дн/i,
+    three: /тр[а-яё]*\s+(?:съёмочн[а-яё]*\s+)?дн/i,
+    four: /четыр[а-яё]*\s+(?:съёмочн[а-яё]*\s+)?дн/i,
+    five: /пят[а-яё]*\s+(?:съёмочн[а-яё]*\s+)?дн/i,
+    six: /шест[а-яё]*\s+(?:съёмочн[а-яё]*\s+)?дн/i,
+    seven: /сем[а-яё]*\s+(?:съёмочн[а-яё]*\s+)?дн/i,
+    ten: /десят[а-яё]*\s+(?:съёмочн[а-яё]*\s+)?дн/i,
+  };
+  const scan = (claims: Array<{ id: string; text: string }>): string[] => {
+    const found: string[] = [];
+    for (const claim of claims) {
+      const match = /-([a-z]+)-days?$/.exec(claim.id);
+      if (!match || !dayCount[match[1]]) continue;
+      if (!dayCount[match[1]].test(claim.text)) {
+        found.push(`${claim.id}: id says ${match[1]}, text disagrees — ${claim.text.slice(0, 70)}…`);
+      }
+    }
+    return found;
+  };
+
+  assert.equal(
+    scan([{ id: "claim-x-two-days", text: "рассказывал об одном съёмочном дне" }]).length,
+    1,
+    "an id whose number contradicts the text is caught",
+  );
+  assert.deepEqual(
+    scan([
+      { id: "claim-x-one-day", text: "рассказывал об одном съёмочном дне" },
+      { id: "claim-x-two-days", text: "пересказы называют два дня" },
+      { id: "claim-x-cast", text: "без числа в id" },
+    ]),
+    [],
+    "agreeing ids and ids without a number are left alone",
+  );
+
+  assert.deepEqual(scan(theTrumanShowProductionDossier.claims ?? []), []);
+});
+
+test("an institution named as the authority is a declared source, not a mention inside another one", () => {
+  // Film 002 said «по данным NHTSA» while the only declared source carrying that
+  // number was an AskMen overview relaying it. researchRole is provenance
+  // classification: naming the agency as the data owner upgrades a secondary relay
+  // to a primary authority the package never declared.
+  const scan = (
+    texts: string[],
+    sources: Array<{ label?: string; publisher?: string; href?: string; url?: string; locator?: string }>,
+  ): string[] => {
+    const declared = sources
+      .map((source) => `${source.label ?? ""} ${source.publisher ?? ""} ${source.href ?? source.url ?? ""}`)
+      .join(" ")
+      .toLowerCase();
+    const found: string[] = [];
+    for (const text of texts) {
+      for (const match of text.matchAll(/по данным\s+([A-ZА-Я][A-Za-zА-Яа-яЁё]{2,})/g)) {
+        const name = match[1];
+        if (declared.includes(name.toLowerCase())) continue;
+        const relayed = sources.some((source) => (source.locator ?? "").includes(name));
+        found.push(
+          `«по данным ${name}» is not a declared source${relayed ? " — it appears only inside another source's locator" : ""}`,
+        );
+      }
+    }
+    return found;
+  };
+
+  const relay = [{ label: "AskMen — хроника последствий", href: "https://www.askmen.com/x", locator: "NHTSA: не менее 135 погибших" }];
+  assert.equal(scan(["по данным NHTSA, погибло 135 человек"], relay).length, 1, "a relayed authority is caught");
+  assert.deepEqual(
+    scan(["по данным NHTSA, погибло 135 человек"], [{ label: "NHTSA — отчёт", href: "https://www.nhtsa.gov/report" }]),
+    [],
+    "a declared primary source is left alone",
+  );
+  assert.deepEqual(scan(["обзор AskMen со ссылкой на NHTSA сообщает"], relay), [], "an honest relay attribution is left alone");
+
+  const offenders: string[] = [];
+  for (const pkg of filmPackages) {
+    const sources: Array<{ label?: string; publisher?: string; href?: string; url?: string; locator?: string }> = [];
+    const texts: string[] = [];
+    for (const filmModule of pkg.modules ?? []) {
+      const record = filmModule as unknown as Record<string, unknown>;
+      for (const source of (record.sources as typeof sources | undefined) ?? []) sources.push(source);
+      for (const item of (record.qualifications as string[] | undefined) ?? []) texts.push(item);
+      if (typeof record.summary === "string") texts.push(record.summary);
+    }
+    for (const finding of scan(texts, sources)) offenders.push(`${pkg.film.slug}: ${finding}`);
   }
   assert.deepEqual(offenders, []);
 });

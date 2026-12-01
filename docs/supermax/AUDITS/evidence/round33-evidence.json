@@ -1,0 +1,71 @@
+{
+  "round": 33,
+  "date": "2026-12-01",
+  "base_head": "baba1cdccf859c0db842c749ae9dcb917c93b0ef",
+  "candidate": "4a09e96a5102164998b601711d89788c3fea56f7",
+  "corrected_the_editors": [
+    {
+      "claim": "NHTSA «не менее 135» has no claimId/source ⇒ source it or delete it",
+      "measured": "a declared source DOES exist: ff-src-askmen, researchRole professional-reference, href askmen.com, and its locator carries the NHTSA number",
+      "real_defect": "the reader text said «по данным NHTSA», presenting a federal agency as the data owner while the declared provenance is a lifestyle-site relay; the module's support cited four scene records unrelated to the statistic",
+      "remedy": "attribution rewritten to name the actual source and state that it is a secondary relay, not our verification of agency statistics. The number is kept; nothing invented, nothing deleted.",
+      "still_editorial": "whether to obtain and cite the primary NHTSA report remains the editor's call"
+    },
+    {
+      "claim": "Hopper: dossier proves one day while three source records say two",
+      "measured": "the CONFIRMED claim text already says one day and a test asserts it; src-awakeinthedark faithfully summarises what that tertiary source says",
+      "real_defects": [
+        "the id claim-hopper-two-days was a fossil: it asserted the refuted number while its own text said one day, and ids own cross-entity references",
+        "claim-hopper-was-fired-or-left attributed «два дня» to Hopper himself, contradicting the package's own CONFIRMED record of his account"
+      ],
+      "remedy": "id renamed to claim-hopper-one-day across all 3 reference sites atomically; the DISPUTED record now separates Hopper's one-day account from the two-day retellings and keeps its DISPUTED status"
+    }
+  ],
+  "new_gates": [
+    {
+      "name": "a claim id that encodes a quantity agrees with its own text",
+      "main_before": 1,
+      "main_after": 0,
+      "candidate": 1,
+      "self_proof": "a contradicting id is caught; agreeing ids and ids without a number are left alone"
+    },
+    {
+      "name": "an institution named as the authority is a declared source, not a mention inside another one",
+      "main_before": 1,
+      "main_after": 0,
+      "candidate": 1,
+      "self_proof": "a relayed authority is caught; a declared primary source and an honest relay attribution are left alone"
+    }
+  ],
+  "own_error": "I wrote the ASCII-only rule in R32 and then broke it again: \\w does not match Cyrillic, and building the pattern from a string doubled the escapes on top. The first version of the id gate matched nothing. Rewritten with regex literals and explicit Cyrillic classes; proven before/after on the real defect.",
+  "cls_investigation": {
+    "observation": "deep-link 72 runs produced 1 failure: 1440 article-anchor warm#6, CLS 0.0354 > 0.02, sources P.sectionShell.spoilerOmissionNotice and NAV.siteNav",
+    "history": "R32 36-run: 1 failure (390, CLS 0.021, spoilerOmissionNotice); R32 72-run: 0; R33 72-run: 1",
+    "isolation_attempts": {
+      "fresh_context_runs": 12,
+      "shared_warm_context_runs": 14,
+      "over_budget_hits": 0,
+      "typical_cls": 0.0008
+    },
+    "conclusion": "intermittent and load-dependent: it appears while the full suite runs many routes in one browser, and does not reproduce in 26 isolated runs. Not caused by this round's text edits.",
+    "threshold": "UNCHANGED. No re-run-until-green is reported as a pass.",
+    "reproduction_recipe": "evidence/round33-cls-cold-probe.mjs and round33-cls-warm-probe.mjs; run the full deep-link audit with RUNS=6 to see it under load",
+    "disposition": "watch item with named sources, assigned; not claimed fixed"
+  },
+  "draft_inaccessibility_confirmed": {
+    "public_build": "/films/the-fast-and-the-furious → 404",
+    "preview_build": "200 with the honest relay attribution visible",
+    "note": "film 002 stays draft; the corrected text was verified on a preview-content build, then the public build was restored"
+  },
+  "final_gates": {
+    "regression": "182/182/0",
+    "premium": "69/69 (100/100)",
+    "film001": "73/73",
+    "route_stability": "28 measured / 8 absent / 0",
+    "deep_link": "72 runs / 1 intermittent failure (see cls_investigation)",
+    "axe": "33 Chromium scans / 0 violations; 2 failures are missing Firefox/WebKit executables",
+    "lint": "0/0 on 209 files",
+    "tsc": 0,
+    "build": 0
+  }
+}

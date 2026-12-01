@@ -832,3 +832,41 @@ Measure them separately, publish the marker list with the numbers, and apply one
 both trees before claiming one is worse. Under a declared instrument MAIN carries two hedges and
 thirty-five stated limits; the candidate carries one and twenty-three. Cutting limits to improve a
 ratio would trade evidence for smoothness.
+
+## 49. Provenance is a claim, and so is an identifier
+
+Film 002 said «по данным NHTSA» while the only declared source carrying that number was an AskMen
+overview relaying it. The number was sourced; the authority was not. Naming the agency as the data
+owner upgrades a secondary relay to a primary source the package never declared — the same class of
+overreach as asserting an intent the evidence disclaims. State the provenance you actually hold:
+name the relay, say it is a relay, keep the number.
+
+Identifiers carry the same weight. `claim-hopper-two-days` held a text about one shooting day: the
+content had been corrected and the id had not. Because stable ids own cross-entity references,
+everyone writing new prose against the ledger reads the id as a fact and inherits the refuted
+number. Rename atomically across every reference, or the id keeps republishing the error.
+
+A disputed record must also keep its attributions straight: it may report that tertiary retellings
+say two days, but it may not put those two days into the mouth of the person whose one-day account
+the same package holds as confirmed.
+
+## 50. Prove a new pattern on a positive example before trusting its silence
+
+R32 recorded that `\b` is ASCII-only. R33 then used `\w`, which has the same limitation, and built
+the pattern from a string, which doubled the escapes on top. The gate matched nothing and would
+have passed on emptiness. Writing a rule down does not apply it.
+
+Every new matcher ships with a positive fixture that it must catch and a negative one it must
+leave alone, and it is run against the real defect before and after the fix. A green that has never
+been shown to go red is not evidence.
+
+## 51. An intermittent failure is a finding, not a flake to re-run away
+
+The reader path produced CLS 0.021 at 390px in one 36-run pass and 0.0354 at 1440px in a later
+72-run pass, while 26 isolated runs — twelve fresh contexts and fourteen sharing a warm one — stayed
+at 0.0008. The shift appears under the load of the full suite, names its sources, and does not
+reproduce alone.
+
+Report it with its rate, its widths, its attributed nodes and a reproduction recipe. Do not lower
+the threshold, and do not present a re-run that came back green as a pass. "Flake" is a
+classification you earn by measurement, not a word that closes a ticket.
