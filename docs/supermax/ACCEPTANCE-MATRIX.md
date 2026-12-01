@@ -42,7 +42,8 @@ Production; поведение после мержа на `main`.
 | Домен | **FAIL 255/256** | единственный красный — **тест 34**, владелец REGE | `1d69615` |
 | Сборка (публичная) | **pass** | `next build` → 0 | `1d69615` |
 | Сборка (CI-конфигурация) | **pass** | `DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=…` | `34464e8` |
-| Production smoke (210 строк из workflow) | **pass** | `Verified homepage state: published-preview`, exit 0 | `34464e8` |
+| Production smoke, превью-конфигурация (210 строк) | **pass** | `Verified homepage state: published-preview`, exit 0 | `34464e8` |
+| Public surface smoke (191 строка, `ci.yml:459+`) | **pass** | после `128e770`: `Verified public homepage state: published`, exit 0. До правки — `exit 1, leaked marker: Форсаж` (черновик на публичной главной) | `128e770` |
 | Canonical-reader | **pass** | 91/91 путей, 94 с | `34464e8` |
 | axe, Chromium | **pass** | 31 скан / 0 нарушений | `34464e8` |
 | Rendered contrast (Chromium) | **pass** | после переноса R29 (`34464e8`): 23 замера, 5 872 диапазона, **0 ниже порога, 0 missing**, tileLimit false везде, exit 0. До переноса: 2 состояния с 4 `missing owners` при 0 диапазонов ниже нормы | `34464e8` |
@@ -131,6 +132,7 @@ Production; поведение после мержа на `main`.
 | Job | `main` `4fc661b` | кандидат `9d27f07` | Вывод |
 |---|---|---|---|
 | `app-shell` | failure | failure | `main` красный уже сейчас; у кандидата причина — **тест 34** |
+| Public surface smoke (шаг `app-shell`) | pass | **pass после `128e770`** | до правки шаг упал бы сразу после теста 34: черновик `Форсаж` на публичной главной |
 | `Rendered contrast (chromium)` | success | **pass локально после R29** (§3.19); конклюжен на новой голове — сверить | регресс сигнала снят переносом фикса, а не ослаблением порогов |
 | `Rendered contrast (firefox)` | success | **pass** после R29 | регресс снят |
 | `Rendered contrast (webkit)` | success | **success** на `520534f` | нового красного нет; нестабильность инструмента (был один упавший прогон на том же коде) описана отдельно |
