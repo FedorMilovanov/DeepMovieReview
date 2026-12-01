@@ -1,0 +1,53 @@
+P4 conflict surface — ENG d820fae (b698036e) x MAX2 a273cd0 (e81caa50); merge-base = main 4fc661b.
+Reproduce: git merge-tree --write-tree --name-only <ENG> <E81>  => 33 content conflicts (P2 had 8).
+Cost column = diff(ENG version, E81 version) in changed lines.
+
+Handoff scope prescription (docs/READER-VERTICAL-HANDOFF.md:8-11):
+  INCLUDES session definitions, projection, film routes, invitation/return links, scoped styles,
+           browser evidence script/workflow, negative spoiler controls.
+  EXCLUDES homepage, journal-lead, header, Observatory styles, unrelated audit rewrites, dependency updates.
+Recency check (last commit touching the file): e81 = 2026-11-30 for observatory-hero/observatory.css/site-header/header.css;
+  ENG = 2026-11-28/29 for the same => taking E81 in the excluded zones is supported by BOTH the prescription and recency.
+
+COST   FILE                                                       CLASS
+612    tests/regression.test.ts                                   C shared infra -> UNION
+165    src/styles/home/observatory.css                            A excluded-by-handoff -> take E81
+105    src/components/home/observatory-hero.tsx                   A excluded-by-handoff -> take E81
+76     src/styles/shell/header.css                                A excluded-by-handoff -> take E81
+48     src/app/films/[slug]/page.tsx                              B reader/session core -> UNION
+45     src/app/layout.tsx                                         B reader/session core -> UNION
+42     src/components/site-header.tsx                             A excluded-by-handoff -> take E81
+42     src/components/film-article/article-view.tsx               B reader/session core -> UNION
+39     scripts/reading-quality-audit.mjs                          C audit gate -> UNION/decide
+39     scripts/accessibility-audit.mjs                            C audit gate -> UNION/decide
+36     src/data/visual-assets.ts                                  B reader/session core -> UNION
+35     src/components/spoiler-deep-link-guard.tsx                 B reader/session core -> UNION
+34     src/data/film-registry.ts                                  B reader/session core -> UNION
+24     src/data/observatory-manifests.ts                          A excluded-by-handoff -> take E81
+24     AGENTS.md                                                  C shared infra -> UNION
+23     tests/style-contract.test.mjs                              C shared infra -> UNION
+21     src/data/observatory-artwork.ts                            A excluded-by-handoff -> take E81
+21     src/components/film-article/film-article-reading.tsx       B reader/session core -> UNION
+21     src/app/page.tsx                                           A excluded-by-handoff -> take E81
+18     src/styles/shell/footer.css                                B reader/session core -> UNION
+6      src/styles/shell/catalog.css                               B reader/session core -> UNION
+6      scripts/lib/ios-gesture-probe.mjs                          C audit gate -> UNION/decide
+4      src/styles/verdict/composition.css                         B reader/session core -> UNION
+4      src/styles/modules/analysis.css                            B reader/session core -> UNION
+4      src/styles/article/dive.css                                B reader/session core -> UNION
+4      scripts/homepage-audit.mjs                                 A excluded-by-handoff -> take E81
+3      src/styles/homepage.css                                    A excluded-by-handoff -> take E81
+3      src/styles/film-article.css                                B reader/session core -> UNION
+2      src/styles/article/reading-apparatus.css                   B reader/session core -> UNION
+2      src/components/investigation/film-quest-engine.tsx         B reader/session core -> UNION
+2      src/components/film-article/dive-entry.tsx                 B reader/session core -> UNION
+2      scripts/canonical-reader-audit.mjs                         C audit gate -> UNION/decide
+1      scripts/run-regression-tests.mjs                           C shared infra -> UNION
+
+SUMMARY (33 conflicts total)
+  A excluded-by-handoff -> take E81 :  9 files, 461 lines  (observatory hero/css/artwork/manifests, site-header, header.css, app/page.tsx, homepage.css, homepage-audit)
+  B reader/session core -> UNION    : 16 files, 306 lines  (film page composition, article-view, film-article-reading, spoiler-deep-link-guard, layout, registry, visual-assets, scoped styles)
+  C shared infra/audit  -> UNION    :  8 files, 746 lines  (regression.test.ts 612, style-contract 23, AGENTS.md 24, test runner 1; audit scripts 86)
+=> Effective hand-written reconciliation is class B (306 lines across 16 files) plus the test/audit unions of class C.
+   Class A is a straight "take E81" per the handoff prescription, independently supported by recency.
+   The single largest item overall is tests/regression.test.ts (612 lines) - a test-suite UNION, not product logic.

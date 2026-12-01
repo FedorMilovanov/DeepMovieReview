@@ -1,0 +1,52 @@
+{
+  "motion-normal": {
+    "timeline": [
+      {
+        "t": 544,
+        "y": 2059,
+        "docY": 2219,
+        "docH": 22139
+      },
+      {
+        "t": 798,
+        "y": 2059,
+        "docY": 1717,
+        "docH": 21637
+      }
+    ],
+    "scrollEvents": 1,
+    "lastScrolls": [
+      {
+        "t": 525,
+        "y": 2059
+      }
+    ]
+  },
+  "motion-reduce": {
+    "timeline": [
+      {
+        "t": 517,
+        "y": 2025,
+        "docY": 2219,
+        "docH": 22139
+      },
+      {
+        "t": 790,
+        "y": 1523,
+        "docY": 1717,
+        "docH": 21637
+      }
+    ],
+    "scrollEvents": 2,
+    "lastScrolls": [
+      {
+        "t": 560,
+        "y": 2025
+      },
+      {
+        "t": 725,
+        "y": 1523
+      }
+    ]
+  }
+}
