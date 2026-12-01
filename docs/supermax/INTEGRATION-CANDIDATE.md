@@ -48,6 +48,9 @@
 | `npm run lint` (eslint + oxlint) | **0 ошибок, 0 предупреждений** | `--max-warnings=0`, 262 файла |
 | `npm audit` | **0 уязвимостей** (prod и dev, 448 пакетов) | расходится с Dependabot (14) — см. §2.1 |
 | Гейт имени | **чисто** | 13 вхождений удалено в 18 файлах; HTML проверен |
+| reduced-motion | **0 работающих анимаций** (baseline 11), axe 0 | отдельный сценарий, 390×844 |
+| forced-colors | **NOT RUN** | эмуляция Playwright меняет media query, но не палитру ОС; axe видит авторские цвета на белом Canvas — артефакт, не дефект |
+| LCP / CLS (lab, без throttling) | **196–344 мс / 0–0,002** | локальный `next start`, не Lighthouse |
 | rendered contrast, кандидат | **`/` 1440: 0/60; `/` 390: 0/45; film 390 NONE: 5/118, худший 1,28; film 1440 ENDING: 4/753, худший 2,23** | главная закрыта; плашка — P0 |
 
 Не прогнано и **не называется PASS**: eslint/oxlint, Firefox, WebKit, NVDA, VoiceOver, forced-colors,
@@ -89,6 +92,27 @@ BRAND, поэтому 13 вхождений старого имени жили �
 **`npm audit` даёт 0** на 448 пакетах, тогда как GAUGE сообщал 7 moderate на `next@16.4.3`, а
 Dependabot — 14. Расхождение означает, что база advisory в песочнице неполная; цифру **нельзя**
 считать приёмкой, порог надо считать по Dependabot.
+
+### 2.2. SEO: механизм проверен с `DMR_SITE_URL`
+
+Сборка и запуск с `DMR_SITE_URL=https://caustics.example` (production build, отдельный worktree):
+
+| Маршрут | robots | canonical |
+|---|---|---|
+| `/` | `index, follow` | `https://caustics.example` |
+| `/films` | `index, follow` | `…/films` |
+| `/films/the-truman-show` | наследует `index, follow` | `…/films/the-truman-show` |
+| `/methodology` | `index, follow` | `…/methodology` |
+| `/films/…?spoilers=minor` | `noindex, follow` | `…/films/the-truman-show` |
+| `/session?spoilers=minor` | `noindex, follow` | `…/films/the-truman-show` |
+
+Дизайн правильный: каноническая страница индексируется, варианты уровня — `noindex, follow` с
+каноникой на чистый URL.
+
+**Но переменная нужна и на build, и на runtime.** Без `DMR_SITE_URL` при запуске статическая
+главная сохраняет build-time значение, а динамические страницы падают в `localhost:3000` и
+`noindex, nofollow` — расхождение static/dynamic, воспроизведено. На Vercel это условие приёмки,
+а не дефект кода.
 
 ### 3.5. A/B переноса `20f7c51` (код `3e480ef`)
 
