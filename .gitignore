@@ -69,3 +69,6 @@ deep-link-report/
 
 # Generated route-stability report (scripts/route-stability-audit.mjs)
 route-stability-report/
+
+# Generated reader-input report (scripts/reader-input-wins-audit.mjs)
+reader-input-report/

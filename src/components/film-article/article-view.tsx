@@ -570,12 +570,12 @@ export function ArticleView({
         </footer>
       ) : null}
 
-      {/* РЕД.65 — the outline lives at the foot of the article so its no-JS/blocked
-          fallback sits BELOW every section anchor. Hydration portals the interactive
-          control into the reserved header slot and unmounts the fallback; with the
-          fallback below the reader's anchor, that removal shifts nothing above the
-          viewport, keeping deep-link CLS good (VERNIER N10). The fallback is a closed
-          native <details>, available with scripting off AND on-but-blocked. */}
+      {/* РЕД.65/РЕД.74 — the outline lives at the foot of the article so its no-JS/
+          blocked fallback sits BELOW every section anchor: hydration's handover
+          shifts nothing above the reader's landing (VERNIER N10). Since РЕД.74 the
+          fallback is an ordinary OPEN list, visible without interaction in every
+          non-hydrated mode (docs/09 §37); the landing hold, not a collapsed
+          disclosure, is what keeps the entry stable. */}
       <ReadingOutline sections={readingSections} fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")} />
     </article>
   );

@@ -200,29 +200,24 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
       </nav>
     </div>
   );
-  // The server/failed-hydration view is a compact native <details> contents list.
-  // It works with scripting off AND with scripting on but blocked — React never
-  // hydrates in either case, and <details> opens without any script. It is closed
-  // by default, so only a slim summary row sits in flow: when hydration portals
-  // the interactive control into the reserved header slot and unmounts this
-  // fallback, the collapse is a few dozen pixels rather than ~791px, keeping a
-  // deep-link's CLS good and its anchor on-screen (VERNIER N10). РЕД.63's
-  // display:none + <noscript> hid the list in the scripts-blocked mode (JS on,
-  // .js aborted); the closed <details> stays available there (РЕД.65). The inert
-  // button stays hidden until hydration moves it into the header slot.
+  // The server/failed-hydration view is an ordinary OPEN list of hash links:
+  // a reader whose scripts are absent or blocked sees the contents without
+  // interacting (docs/09 §37, reading-quality audit). РЕД.65's closed <details>
+  // bought CLS by making those readers click — the rejected remedy of OCTANT
+  // round 26. РЕД.74 retires it: the list stays at the foot of the article,
+  // BELOW every section anchor, and the single landing hold (ReaderInitialAnchor)
+  // absorbs the handover when hydration portals the interactive control into
+  // the reserved header slot. The inert button stays hidden until then.
   const slot = hydrated ? document.getElementById("reading-outline-slot") : null;
   if (slot) return createPortal(outline, slot);
   return (
     <>
-      <details className="sectionShell articleOutlineFallback">
-        <summary>Разделы статьи</summary>
-        <nav className="articleOutline" aria-label="Разделы статьи без JavaScript">
-          {sections.map(({ id, number, heading }) => (
-            <a key={id} href={`#${id}`}><span>{number}</span><strong>{heading}</strong></a>
-          ))}
-          {fullHref ? <a className="readingOutlineFull" href={fullHref}>Читать всё, включая финал</a> : null}
-        </nav>
-      </details>
+      <nav className="sectionShell articleOutline" aria-label="Разделы статьи без JavaScript">
+        {sections.map(({ id, number, heading }) => (
+          <a key={id} href={`#${id}`}><span>{number}</span><strong>{heading}</strong></a>
+        ))}
+        {fullHref ? <a className="readingOutlineFull" href={fullHref}>Читать всё, включая финал</a> : null}
+      </nav>
       {outline}
     </>
   );

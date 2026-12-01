@@ -1,22 +1,10 @@
 /* The control lives in the sticky header, not on top of the reading column.
-   Until hydration the server-rendered button is inert; a compact native
-   <details> contents list remains available even when JavaScript is disabled
-   or blocked (it opens without any script). */
+   Until hydration the server-rendered button is inert; an ordinary OPEN list
+   of hash links (nav.articleOutline at the article foot) remains visible
+   without interaction when JavaScript is disabled or blocked. РЕД.74 retired
+   РЕД.65's closed <details> fallback: the landing hold absorbs the handover,
+   so stability is no longer bought from the readers who have least (§37). */
 .articleShell > .readingOutline { display: none; }
-/* РЕД.65 — the no-JS/blocked fallback is a closed <details>: only a slim summary
-   row occupies flow, so hydration's portal move collapses a few dozen pixels
-   instead of ~791px and a deep-link keeps good CLS with an on-screen anchor
-   (VERNIER N10). Unlike РЕД.63's display:none + <noscript> — which wrongly hid
-   the list when scripting was on but blocked — the closed <details> stays
-   visible and expandable in every non-hydrated mode. */
-.articleOutlineFallback { padding-block: var(--space-1); border-top: 1px solid var(--stroke-subtle); }
-/* РЕД.66 — the summary is a touch control: 1rem block padding lifts the target
-   from ~16px to ~44px (WCAG 2.5.8). The row sits below every section anchor, so
-   its height cannot move a deep-link landing (VERNIER 7299856270). */
-.articleOutlineFallback > summary { cursor: pointer; padding-block: 1rem; font: 500 0.6rem/1.3 var(--font-meta); letter-spacing: var(--tracking-meta); text-transform: uppercase; color: var(--ink-2); }
-.articleOutlineFallback > summary:hover,
-.articleOutlineFallback > summary:focus-visible { color: var(--ink-1); }
-.articleOutlineFallback .articleOutline { margin-top: var(--space-2); border-top: none; }
 
 .readingOutline {
   /* The sticky header is the panel's containing block at every breakpoint. */
