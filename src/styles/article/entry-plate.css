@@ -53,6 +53,14 @@
   letter-spacing: var(--tracking-meta);
   text-transform: uppercase;
   color: var(--instrument-gold);
+  /* РЕД.60 (IRIS P0): the gold kicker sat on the frame at 2.23–3.11:1. A local
+     obsidian backing by line height (α 0.66, IRIS scrim arithmetic) clears AA
+     without darkening the whole image — the same instrument-label grammar as
+     the reel index. justify-self hugs the chip to the text in the copy grid. */
+  justify-self: start;
+  padding: 0.25em 0.6em;
+  border-radius: 0.4rem;
+  background: rgb(3 3 3 / 0.66);
 }
 
 .filmEntryPlateQuestion {
@@ -89,11 +97,31 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* РЕД.60 (IRIS P0): on phones the thesis question read 1.28–1.48:1 over the
+   bright sky — a scrim strong enough for AA (α 0.73–0.77) would destroy the
+   frame. So the question leaves the photograph: the plate stacks the image on
+   top and the copy on a dense obsidian panel below it, inside the same bronze
+   frame. The image keeps its cinematic shade; every caption now sits on solid
+   --surface-1, far above AA. This is the mobile hierarchy IRIS prescribed, not
+   a CSS patch over the photo. */
 @media (max-width: 720px) {
-  .filmEntryPlate { aspect-ratio: 4 / 3; min-height: 16rem; }
-  .filmEntryPlateQuestion { max-width: 24ch; }
+  .filmEntryPlate { aspect-ratio: auto; min-height: 0; display: flex; flex-direction: column; }
+  .filmEntryPlateMedia { position: relative; inset: auto; aspect-ratio: 16 / 10; }
+  .filmEntryPlateCopy { position: static; inset: auto; background: var(--surface-1); border-top: 1px solid var(--stroke-warm); }
+  .filmEntryPlateQuestion { max-width: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .filmEntryPlateCopy > * { animation: none; }
+}
+
+/* РЕД.60 — forced-colors strips the shade but keeps the illustration, so the
+   desktop copy would sit on raw art. Give the copy a solid Canvas plate and
+   system ink (the mobile panel is already solid). The bronze ring becomes a
+   system hairline. Same instrument-card branch as the home reel. */
+@media (forced-colors: active) {
+  .filmEntryPlateCopy { background: Canvas; }
+  .filmEntryPlateKicker { background: Canvas; color: CanvasText; }
+  .filmEntryPlateQuestion, .filmEntryPlateMeta { color: CanvasText; }
+  .filmEntryPlateRing { border-color: CanvasText; }
 }

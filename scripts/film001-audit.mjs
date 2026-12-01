@@ -356,13 +356,17 @@ check("I18", "в public/art нет файлов, на которые никто 
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const path = `${dir}/${entry.name}`;
       if (entry.isDirectory()) walk(path);
-      else if (entry.name.endsWith(".ts")) {
+      // РЕД.60 — scan all of src/ (.ts/.tsx/.css), not only src/data: live brand
+      // assets are referenced from components too (the caustics emblem poster and
+      // hover loop in site-header.tsx). The narrow data-only scan falsely flagged
+      // them as orphans.
+      else if (/\.(ts|tsx|css)$/.test(entry.name)) {
         const text = readFileSync(path, "utf8");
         for (const match of text.matchAll(/\/art\/([\w.-]+)/g)) referenced.add(match[1]);
       }
     }
   };
-  walk("src/data");
+  walk("src");
   const files = readdirSync("public/art");
   const orphans = files.filter((f) => !referenced.has(f));
   return orphans.length === 0 || orphans.join(",");

@@ -63,7 +63,10 @@ try {
         1,
         "Back must restore journal DOM, not just its URL",
       );
-      assert.ok((await page.locator("#films .filmRow").count()) > 0);
+      // РЕД.60 — the canonical home #films target is the cover reel (.coverReelLink),
+      // not the catalog .filmRow list (which lives on /films). Same staleness as the
+      // accessibility-audit keyboard assertion fixed in РЕД.57.
+      assert.ok((await page.locator("#films .coverReelLink").count()) > 0);
       assert.equal(await page.locator(".articleShell").count(), 0);
       if (width === 390 || width === 1440)
         await page.screenshot({ path: `${out}/home-back-${width}.png` });
@@ -72,7 +75,7 @@ try {
       await page.locator(".articleShell").waitFor();
       await page.goBack({ waitUntil: "load" });
       await page.waitForURL(`${base}/#films`);
-      await page.locator("#films .filmRow").first().click();
+      await page.locator("#films .coverReelLink").first().click();
       await page.waitForURL(`${base}/films/the-truman-show`);
       await page.locator(".articleShell").waitFor();
       results.push({

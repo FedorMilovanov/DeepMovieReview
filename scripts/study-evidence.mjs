@@ -434,6 +434,34 @@ for (const width of [1440, 390]) {
   await ctx.close();
 }
 
+// РЕД.60 (IRIS P0): on phones the film entry plate stacks the image above a dense
+// obsidian panel carrying the thesis question, so the question leaves the bright
+// photograph (it read 1.28:1 over the sky). Lock the mobile hierarchy: the copy is
+// static (off the photo) on an opaque --surface-1 panel, not an absolute overlay.
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/films/the-truman-show?spoilers=none", { waitUntil: "networkidle" });
+    await page.waitForSelector(".filmEntryPlate", { timeout: 15000 });
+    const plate = await page.evaluate(() => {
+      const copy = document.querySelector(".filmEntryPlateCopy");
+      const media = document.querySelector(".filmEntryPlateMedia");
+      const q = document.querySelector("#film-entry-plate-question");
+      const cs = copy ? getComputedStyle(copy) : null;
+      return { position: cs?.position || "", bg: cs?.backgroundColor || "",
+        mediaPosition: media ? getComputedStyle(media).position : "",
+        question: (q?.textContent || "").trim().length > 0 };
+    });
+    record("РЕД.60 film entry plate: mobile question on a dense panel off the photo",
+      plate.position === "static" && plate.bg === "rgb(7, 7, 7)" && plate.mediaPosition === "relative" && plate.question,
+      JSON.stringify(plate));
+  } catch (e) {
+    record("РЕД.60 film entry plate: mobile question on a dense panel off the photo", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
 await browser.close();
 const failed = results.filter(r => !r.ok);
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ base: BASE, generatedAt: new Date().toISOString(), results }, null, 2));
