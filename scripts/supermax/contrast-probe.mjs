@@ -29,6 +29,9 @@ const height = Number(arg("height", "844"));
 const waitFor = arg("wait", "networkidle");
 const selectors = arg("selectors", ".filmEntryPlateQuestion").split(",").map((s) => s.trim());
 const sweep = argv.includes("--sweep");
+// The site ships prefers-contrast:more tokens, so the plate can be measured the
+// way a reader who asks for more contrast gets it.
+const contrastPref = arg("contrast", null);
 const sweepLimit = Number(arg("limit", "400"));
 
 /** Minimal PNG reader: 8-bit, non-interlaced, RGB or RGBA — what Chromium writes. */
@@ -113,7 +116,12 @@ const browser = await chromium.launch({
 // region are byte-identical (checked on the home reel at 390px). Without it the
 // grain and the hero animations move the pixels and the "worst" case measures
 // the animation instead of the background.
-const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: "reduce" });
+const page = await browser.newPage({
+  viewport: { width, height },
+  deviceScaleFactor: 1,
+  reducedMotion: "reduce",
+  ...(contrastPref ? { contrast: contrastPref } : {}),
+});
 await page.goto(`${base}${path}`, { waitUntil: waitFor, timeout: 90000 });
 
 // The measured background must hold still: the cover reel animates its posters,
