@@ -1,0 +1,70 @@
+{
+  "declaredSourceReference": "sha256:abeeefd70519b7cd02fb4a6951d2e65c3bb1096b9c101a61c789118af5189565",
+  "matchesAnyShippedFile": false,
+  "files": [
+    {
+      "file": "deep-waters-emblem.png",
+      "bytes": 38544,
+      "sha256": "0cdfbee3b00657ac2af9581c9192e0691c738bb5d5de48215c14169490f4f8ac"
+    },
+    {
+      "file": "deep-waters-hover.mp4",
+      "bytes": 45221,
+      "sha256": "06d6facbfb8eae1bddd0e2c3e9105c45618d24defad4390a17c8c938dffe0a1a"
+    },
+    {
+      "file": "observatory-1600.webp",
+      "bytes": 127114,
+      "sha256": "b8514f45ca2e868373f98891a43928cd3add62c49213190acf3c8041797e6c60"
+    },
+    {
+      "file": "observatory-960.webp",
+      "bytes": 59322,
+      "sha256": "ef8be621dd7d8e0e5fb4f998c388e2433fc4d50a26133ef579610881c0b37a36"
+    },
+    {
+      "file": "observatory-desktop.mp4",
+      "bytes": 1697319,
+      "sha256": "85ca61b0fe783f4cd709b032325bce8f12aa06beb485b657bc3f1f34efe73628"
+    },
+    {
+      "file": "observatory-mobile-540.webp",
+      "bytes": 28390,
+      "sha256": "0767a87174d8662f926b1f040fa565e89ae9c6bdf13cfd5730b7e00cb5379384"
+    },
+    {
+      "file": "observatory-mobile-720.webp",
+      "bytes": 39904,
+      "sha256": "8a9d63555f57fd72a659560a56d76c187311b86530b5ae159932ef24743a0a67"
+    },
+    {
+      "file": "observatory-mobile.mp4",
+      "bytes": 529866,
+      "sha256": "079fd3f2546eeca4355c8a0eca2fcd1b10ab9bec71a408302dee12dc07eaf0a4"
+    }
+  ],
+  "totalBytes": 2565680,
+  "unmanifested": [
+    {
+      "file": "deep-waters-emblem.png",
+      "bytes": 38544,
+      "sha256": "0cdfbee3b00657ac2af9581c9192e0691c738bb5d5de48215c14169490f4f8ac"
+    },
+    {
+      "file": "deep-waters-hover.mp4",
+      "bytes": 45221,
+      "sha256": "06d6facbfb8eae1bddd0e2c3e9105c45618d24defad4390a17c8c938dffe0a1a"
+    },
+    {
+      "file": "observatory-desktop.mp4",
+      "bytes": 1697319,
+      "sha256": "85ca61b0fe783f4cd709b032325bce8f12aa06beb485b657bc3f1f34efe73628"
+    },
+    {
+      "file": "observatory-mobile.mp4",
+      "bytes": 529866,
+      "sha256": "079fd3f2546eeca4355c8a0eca2fcd1b10ab9bec71a408302dee12dc07eaf0a4"
+    }
+  ],
+  "unmanifestedBytes": 2310950
+}

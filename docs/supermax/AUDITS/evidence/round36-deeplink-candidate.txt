@@ -1,0 +1,54 @@
+390 article-top cold#1                   cls=0.0458 delta=null
+390 article-top cold#1: CLS 0.0458 > 0.02 ([{"value":0.0458,"startTime":495,"sources":["DIV.articleHeaderLinks","P.articleReadingNote"]}])
+390 article-top cold#2                   cls=0.0458 delta=null
+390 article-top cold#2: CLS 0.0458 > 0.02 ([{"value":0.0458,"startTime":378,"sources":["DIV.articleHeaderLinks","P.articleReadingNote"]}])
+390 article-top warm#1                   cls=0.0458 delta=null
+390 article-top warm#1: CLS 0.0458 > 0.02 ([{"value":0.0458,"startTime":346,"sources":["DIV.articleHeaderLinks","P.articleReadingNote"]}])
+390 article-top warm#2                   cls=0.0458 delta=null
+390 article-top warm#2: CLS 0.0458 > 0.02 ([{"value":0.0458,"startTime":265,"sources":["DIV.articleHeaderLinks","P.articleReadingNote"]}])
+390 article-anchor cold#1                cls=0.0531 delta=-502
+390 article-anchor cold#1: CLS 0.0531 > 0.02 ([{"value":0.0458,"startTime":346,"sources":["DIV.articleHeaderLinks","P.articleReadingNote"]},{"value":0.0073,"startTime":574,"sources":["SECTION#truman-article-method.sectionShell.sectionRule"]}])
+390 article-anchor cold#1: landed -502px from the target line (limit 8)
+390 article-anchor cold#2                cls=0.0458 delta=-502
+390 article-anchor cold#2: CLS 0.0458 > 0.02 ([{"value":0.0458,"startTime":336,"sources":["DIV.articleHeaderLinks","P.articleReadingNote"]}])
+390 article-anchor cold#2: landed -502px from the target line (limit 8)
+390 article-anchor warm#1                cls=0.0728 delta=-502
+390 article-anchor warm#1: CLS 0.0728 > 0.02 ([{"value":0.0458,"startTime":323,"sources":["DIV.articleHeaderLinks","P.articleReadingNote"]},{"value":0.027,"startTime":539,"sources":["SECTION#truman-article-method.sectionShell.sectionRule"]}])
+390 article-anchor warm#1: landed -502px from the target line (limit 8)
+390 article-anchor warm#2                cls=0.0458 delta=-502
+390 article-anchor warm#2: CLS 0.0458 > 0.02 ([{"value":0.0458,"startTime":315,"sources":["DIV.articleHeaderLinks","P.articleReadingNote"]}])
+390 article-anchor warm#2: landed -502px from the target line (limit 8)
+390 evidence-anchor cold#1               cls=0.1522 delta=-502
+390 evidence-anchor cold#1: CLS 0.1522 > 0.02 ([{"value":0.1064,"startTime":758,"sources":["SECTION#truman-article-method.sectionShell.sectionRule"]},{"value":0.0458,"startTime":391,"sources":["DIV.articleHeaderLinks","P.articleReadingNote"]}])
+390 evidence-anchor cold#1: landed -502px from the target line (limit 8)
+390 evidence-anchor cold#2               cls=0.1522 delta=-502
+390 evidence-anchor cold#2: CLS 0.1522 > 0.02 ([{"value":0.1064,"startTime":804,"sources":["SECTION#truman-article-method.sectionShell.sectionRule"]},{"value":0.0458,"startTime":367,"sources":["DIV.articleHeaderLinks","P.articleReadingNote"]}])
+390 evidence-anchor cold#2: landed -502px from the target line (limit 8)
+390 evidence-anchor warm#1               cls=0.2186 delta=-502
+390 evidence-anchor warm#1: CLS 0.2186 > 0.02 ([{"value":0.1728,"startTime":844,"sources":["SECTION#truman-article-method.sectionShell.sectionRule"]},{"value":0.0458,"startTime":320,"sources":["DIV.articleHeaderLinks","P.articleReadingNote"]}])
+390 evidence-anchor warm#1: landed -502px from the target line (limit 8)
+390 evidence-anchor warm#2               cls=0.1522 delta=-468
+390 evidence-anchor warm#2: CLS 0.1522 > 0.02 ([{"value":0.1064,"startTime":677,"sources":["SECTION#truman-article-method.sectionShell.sectionRule"]},{"value":0.0458,"startTime":276,"sources":["DIV.articleHeaderLinks","P.articleReadingNote"]}])
+390 evidence-anchor warm#2: landed -468px from the target line (limit 8)
+1440 article-top cold#1                  cls=0.0022 delta=null
+1440 article-top cold#2                  cls=0.0022 delta=null
+1440 article-top warm#1                  cls=0.0022 delta=null
+1440 article-top warm#2                  cls=0.0022 delta=null
+1440 article-anchor cold#1               cls=0.0022 delta=-536
+1440 article-anchor cold#1: landed -536px from the target line (limit 8)
+1440 article-anchor cold#2               cls=0.0022 delta=-536
+1440 article-anchor cold#2: landed -536px from the target line (limit 8)
+1440 article-anchor warm#1               cls=0.0022 delta=-536
+1440 article-anchor warm#1: landed -536px from the target line (limit 8)
+1440 article-anchor warm#2               cls=0.0022 delta=-536
+1440 article-anchor warm#2: landed -536px from the target line (limit 8)
+1440 evidence-anchor cold#1              cls=0.0022 delta=-536
+1440 evidence-anchor cold#1: landed -536px from the target line (limit 8)
+1440 evidence-anchor cold#2              cls=0.0022 delta=-536
+1440 evidence-anchor cold#2: landed -536px from the target line (limit 8)
+1440 evidence-anchor warm#1              cls=0.0022 delta=-536
+1440 evidence-anchor warm#1: landed -536px from the target line (limit 8)
+1440 evidence-anchor warm#2              cls=0.0022 delta=-502
+1440 evidence-anchor warm#2: landed -502px from the target line (limit 8)
+
+24 runs, 28 failures

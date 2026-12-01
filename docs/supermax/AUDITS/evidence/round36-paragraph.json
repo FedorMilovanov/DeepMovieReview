@@ -1,0 +1,17 @@
+{
+ "before": {
+  "top": -244,
+  "y": 1497,
+  "text": "Синяя вещь на тротуаре не похожа на то, "
+ },
+ "after": {
+  "url": "?spoilers=full",
+  "top": 1287,
+  "y": 0,
+  "text": "Синяя вещь на тротуаре не похожа на то, "
+ },
+ "paragraphPresent": true,
+ "sameParagraph": true,
+ "scrollDelta": -1497,
+ "landedNear": false
+}
