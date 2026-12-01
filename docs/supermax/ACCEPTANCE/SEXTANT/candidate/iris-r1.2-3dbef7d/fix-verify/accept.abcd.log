@@ -1,0 +1,37 @@
+02:53:26 browser 153.0.8010.0 · base http://127.0.0.1:4114 · label iris-r1.2+fix@scratch
+02:53:26 [home] /
+02:53:39    desktop screen  200 h1=1 words=363 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+02:53:42    desktop reduced 200 h1=1 words=363 overflowX=false running@load=0 maxRunning=0 stuck=0
+02:53:49    desktop forced  200 h1=1 words=363 overflowX=false clipText=0
+02:53:52    desktop nojs    200 h1=1 words=363 overflowX=false
+02:53:54    desktop print   200 h1=1 words=363 overflowX=false
+02:54:06    mobile  screen  200 h1=1 words=361 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+02:54:09    mobile  reduced 200 h1=1 words=361 overflowX=false running@load=0 maxRunning=0 stuck=0
+02:54:17    mobile  forced  200 h1=1 words=361 overflowX=false clipText=0
+02:54:19    mobile  nojs    200 h1=1 words=361 overflowX=false
+02:54:19 done → /tmp/acc/final/iris-fix-verify-abcd/results.json
+ABCDACC_EXIT=0
+02:54:44 browser 153.0.8010.0 · base http://127.0.0.1:4114 · label iris-r1.2+fix@scratch
+02:54:45 [film-full] /films/the-truman-show?spoilers=full
+02:55:36    desktop screen  200 h1=1 words=6440 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+02:56:07    desktop reduced 200 h1=1 words=6440 overflowX=false running@load=0 maxRunning=0 stuck=0
+02:56:49    desktop forced  200 h1=1 words=6440 overflowX=false clipText=0
+02:57:13    desktop nojs    200 h1=1 words=6440 overflowX=false
+02:57:34    desktop print   200 h1=1 words=15746 overflowX=false
+02:58:23    mobile  screen  200 h1=1 words=6438 overflowX=false contrast-fail=1 partial=0 axe=0 focus-invisible=0
+02:58:51    mobile  reduced 200 h1=1 words=6438 overflowX=false running@load=0 maxRunning=0 stuck=0
+02:59:31    mobile  forced  200 h1=1 words=6438 overflowX=false clipText=0
+02:59:49    mobile  nojs    200 h1=1 words=6438 overflowX=false
+02:59:50 [reader-full] /films/the-truman-show/article?spoilers=full
+03:00:42    desktop screen  200 h1=1 words=6440 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+03:01:12    desktop reduced 200 h1=1 words=6440 overflowX=false running@load=0 maxRunning=0 stuck=0
+03:01:55    desktop forced  200 h1=1 words=6440 overflowX=false clipText=0
+03:02:19    desktop nojs    200 h1=1 words=6440 overflowX=false
+03:02:39    desktop print   200 h1=1 words=15746 overflowX=false
+03:03:27    mobile  screen  200 h1=1 words=6438 overflowX=false contrast-fail=1 partial=0 axe=0 focus-invisible=0
+03:03:55    mobile  reduced 200 h1=1 words=6438 overflowX=false running@load=0 maxRunning=0 stuck=0
+03:04:35    mobile  forced  200 h1=1 words=6438 overflowX=false clipText=0
+03:04:54    mobile  nojs    200 h1=1 words=6438 overflowX=false
+03:04:54 merged modes screen,reduced,forced,nojs,print into /tmp/acc/final/iris-fix-verify-abcd/results.json
+03:04:54 done → /tmp/acc/final/iris-fix-verify-abcd/results.json
+ABCDACC2_EXIT=0
