@@ -130,7 +130,7 @@ export function ReadingOutline({ sections }: { sections: ReadingSection[] }) {
         if (!pinned && !root.current?.contains(document.activeElement)) setOpen(false);
       }}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) {
+        if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) {
           setOpen(false);
           setPinned(false);
         }

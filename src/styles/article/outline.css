@@ -3,6 +3,15 @@
    list remains available even when JavaScript is disabled or blocked. */
 .articleShell > .readingOutline { display: none; }
 
+@media (scripting: enabled) {
+  /* Hide the server-rendered fallback contents before first paint so hydration
+     handover does not collapse the reading column by 688px. If external scripts
+     fail to load, [data-scripts-blocked] restores the in-flow list immediately. */
+  html:not([data-scripts-blocked]) .articleShell > .articleOutline:has(+ .readingOutline) {
+    display: none;
+  }
+}
+
 .readingOutline {
   /* The sticky header is the panel's containing block at every breakpoint. */
   position: static;

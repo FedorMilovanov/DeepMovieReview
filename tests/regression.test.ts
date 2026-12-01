@@ -7664,4 +7664,43 @@ test("pre-hydration notices stay visually hidden and evidence claim map starts c
   assert.doesNotMatch(mapHtml, /<details class="evidenceMapDrawer"[^>]*\bopen\b/);
 });
 
+test("geometrically neutral outline handover and frame-locked deep-link anchor", () => {
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  assert.match(layout, /scriptsBlocked="true"/);
+  assert.equal((layout.match(/<ReaderInitialAnchor \/>/g) ?? []).length, 1);
+
+  const outlineCss = readFileSync("src/styles/article/outline.css", "utf8");
+  assert.match(
+    outlineCss,
+    /html:not\(\[data-scripts-blocked\]\) \.articleShell > \.articleOutline:has\(\+ \.readingOutline\)/,
+  );
+  assert.doesNotMatch(outlineCss, /articleOutlineFallback/);
+
+  const headerCss = readFileSync("src/styles/shell/header.css", "utf8");
+  assert.match(
+    headerCss,
+    /html:not\(\[data-scripts-blocked\]\) body:has\(\.articleShell > \.readingOutline\) \.readingOutlineSlot:empty/,
+  );
+
+  const outlineTsx = readFileSync("src/components/film-article/reading-outline.tsx", "utf8");
+  assert.match(
+    outlineTsx,
+    /event\.relatedTarget instanceof Node && !event\.currentTarget\.contains\(event\.relatedTarget\)/,
+  );
+
+  const anchor = readFileSync("src/components/reader-initial-anchor.tsx", "utf8");
+  assert.match(anchor, /behavior: "instant"/);
+  assert.match(anchor, /HTMLDetailsElement/);
+  assert.match(anchor, /scrollPaddingTop/);
+  assert.match(anchor, /scrollMarginBlockStart/);
+  for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+    assert.ok(anchor.includes(`"${event}"`), `${event} must stop the hold`);
+  }
+  assert.match(anchor, /window\.addEventListener\("hashchange", stop\)/);
+  assert.match(anchor, /root\.style\.scrollBehavior = previousBehavior/);
+  assert.match(anchor, /document\.fonts\.ready\.then\(start, start\)/);
+  assert.equal((anchor.match(/\bland\(\);/g) ?? []).length, 4);
+});
+
+
 

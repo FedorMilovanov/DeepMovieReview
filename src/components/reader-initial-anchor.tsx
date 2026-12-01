@@ -107,6 +107,7 @@ export function ReaderInitialAnchor() {
 
     const wait = () => {
       if (stopped) return;
+      land();
       const now = performance.now();
       if (now - lastStructuralChange >= QUIET_MS || now - requestedAt > MAX_WAIT_MS) {
         startedAt = now;
@@ -118,13 +119,16 @@ export function ReaderInitialAnchor() {
 
     const start = () => {
       if (stopped) return;
+      land();
       frame = requestAnimationFrame(wait);
     };
 
     for (const type of inputEvents) window.addEventListener(type, stop, { passive: true });
     window.addEventListener("hashchange", stop);
 
-    // Fonts change the height of every heading above the target.
+    // Aim immediately on mount (opening any ancestor <details> disclosure at once)
+    // and keep holding across font swap and structural settling.
+    land();
     document.fonts.ready.then(start, start);
 
     return () => {

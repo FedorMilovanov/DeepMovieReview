@@ -83,8 +83,39 @@
 .readingOutlineSlot:empty { display: none; }
 .readingOutlineSlot:not(:empty) { margin-inline-start: 1.25rem; }
 
+@media (scripting: enabled) {
+  /* Reserve the exact header footprint of .readingOutlineTrigger before hydration
+     so .siteNav never shifts left by 103px when the portal mounts. */
+  html:not([data-scripts-blocked]) body:has(.articleShell > .readingOutline) .readingOutlineSlot:empty {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-inline-start: 1.25rem;
+    min-height: 2.75rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid transparent;
+    visibility: hidden;
+  }
+
+  html:not([data-scripts-blocked]) body:has(.articleShell > .readingOutline) .readingOutlineSlot:empty::before {
+    content: "Разделы";
+    font-family: var(--font-meta);
+    font-size: var(--type-meta);
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
+  }
+
+  html:not([data-scripts-blocked]) body:has(.articleShell > .readingOutline) .readingOutlineSlot:empty::after {
+    content: "01";
+    font-family: var(--font-meta);
+    font-size: var(--type-meta);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
 @media (max-width: 720px) {
-  .readingOutlineSlot:not(:empty) {
+  .readingOutlineSlot:not(:empty),
+  html:not([data-scripts-blocked]) body:has(.articleShell > .readingOutline) .readingOutlineSlot:empty {
     margin-inline-start: auto;
     margin-inline-end: var(--space-2);
   }

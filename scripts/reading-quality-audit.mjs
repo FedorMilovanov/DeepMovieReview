@@ -575,7 +575,7 @@ try {
           context.waitForEvent("page"),
           page.locator(".readingOutlinePanel a").first().click({ modifiers: ["Control"] }),
         ]);
-        await newPage.waitForLoadState("domcontentloaded");
+        await newPage.waitForURL(url => url.hash === hash, { waitUntil: "domcontentloaded" });
         const original = new URL(page.url());
         const opened = new URL(newPage.url());
         assert.equal(original.hash, "", "modified click changed the original tab");

@@ -96,6 +96,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ru">
       <head>
+        {/* When scripting is enabled in the browser but external *.js bundles are
+            blocked by a content blocker or network policy, mark the root so the
+            in-flow fallback contents list reappears immediately. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.addEventListener("error",function(e){if(e.target&&e.target.tagName==="SCRIPT")document.documentElement.dataset.scriptsBlocked="true"},true);`,
+          }}
+        />
         {/* The bundler hashes the npm font URLs, so they cannot be named ahead of
             time. Preloading the stable copies removes the fallback-metrics first
             paint: the article title used to collapse 242px -> 145px on swap
