@@ -420,14 +420,19 @@ for (const width of [1440, 390]) {
       const link = document.querySelector('.coverReelLink[href$="the-truman-show"]');
       const cs = (s) => { const e = link?.querySelector(s); return e ? getComputedStyle(e) : null; };
       const caption = cs(".coverReelCaption"), title = cs(".coverReelTitle strong"), cta = cs(".coverReelCta"), index = cs(".coverReelIndex");
+      const blend = [...document.querySelectorAll("main *")].filter((e) => {
+        const m = getComputedStyle(e).mixBlendMode; return m && m !== "normal";
+      }).map((e) => e.className);
       return { active: matchMedia("(forced-colors: active)").matches,
         captionBg: caption?.backgroundColor || "", titleColor: title?.color || "",
-        ctaColor: cta?.color || "", indexBg: index?.backgroundColor || "" };
+        ctaColor: cta?.color || "", indexBg: index?.backgroundColor || "", blend };
     });
     record("РЕД.58 reel captions readable in forced-colors: Canvas plate + system ink",
       fc.active && fc.captionBg === "rgb(255, 255, 255)" && fc.titleColor === "rgb(0, 0, 0)" &&
       fc.indexBg === "rgb(255, 255, 255)" && !!fc.ctaColor && fc.ctaColor !== "rgb(0, 0, 0)",
-      JSON.stringify(fc));
+      JSON.stringify({ ...fc, blend: undefined }));
+    record("РЕД.61 homepage forced-colors has no blend-mode elements (SEXTANT scan)",
+      fc.active && fc.blend.length === 0, `blend=${JSON.stringify(fc.blend)}`);
   } catch (e) {
     record("РЕД.58 reel captions readable in forced-colors: Canvas plate + system ink", false, String(e).split("\n")[0]);
   }

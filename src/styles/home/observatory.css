@@ -109,7 +109,11 @@
   .observatoryMain { padding-block-start:1.1rem; padding-block-end:2.5rem; }
 }
 
-@media (forced-colors:active) { .observatoryScene { display:none; } .observatoryHero,.observatoryHero .observatoryCta,.observatoryRead { color:CanvasText; background:Canvas; border-color:CanvasText; box-shadow:none; } }
+/* РЕД.61 — the decorative film grain blends in overlay; although the scene is
+   hidden in forced-colors, its computed mix-blend-mode still reads as a blend
+   element (SEXTANT forced-colors scan). Neutralize it so the branch is clean:
+   blend modes are incompatible with forced system colors. */
+@media (forced-colors:active) { .observatoryScene { display:none; } .heroGrain { mix-blend-mode:normal; } .observatoryHero,.observatoryHero .observatoryCta,.observatoryRead { color:CanvasText; background:Canvas; border-color:CanvasText; box-shadow:none; } }
 
 /* Editorial optical system: one decisive entrance, quiet utilities, no duplicate arrows. */
 .observatoryHero { --obs-brass:#e7c99e; }
