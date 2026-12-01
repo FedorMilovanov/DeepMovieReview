@@ -716,3 +716,33 @@ the surface a reader actually reaches.
 - **Dependency repair is surgical.** `npm update <pkg> --package-lock-only` rewrote unrelated
   entries and stripped `libc` from eight platform bindings. Splice the target block, compare the
   changed-entry set, and restore anything the tool touched without being asked.
+
+## 41. One implementation wins on principle, not on arrival order
+
+When two branches fix the same defect, the ledger records a decision, not a merge of both.
+
+- **Measure both on the same surface before choosing.** Two remedies for the home reel's snap-back
+  produced identical numbers: 33 → 37 ranges, 4 → 0 missing owners, 0 below threshold. Equal results
+  mean the choice is about principle, and the principle must be stated.
+- **Prefer the remedy that does not touch the reader's state.** Suspending `scroll-snap-type` for the
+  measurement works, but it samples an offset that mandatory snapping forbids the reader to hold.
+  Landing on the snap position of the aligned child measures where a reader's own swipe settles and
+  never writes a style. The second is truer, so it wins even though the first was written here first.
+- **Withdraw your own variant explicitly.** The loser is recorded as rejected with the reason and the
+  measurement, not silently deleted. What the losing branch still owns — the missing axis, the
+  ratchets, the tests — is transferred separately.
+- **A fixture must reproduce the defect it guards.** A snap fixture that does not actually spring
+  back proves nothing; assert the spring-back before asserting the remedy.
+
+## 42. An indexable build must know its own origin, and noindex must not leak `follow`
+
+- **Fail closed on the one dangerous combination.** A localhost fallback is right on a developer
+  machine, where indexing is off. With `DMR_SITE_INDEXING_ENABLED=true` and no configured origin it
+  publishes canonical URLs, sitemap entries and share cards pointing at a laptop. Refuse to build:
+  one variable fixes that, being indexed at localhost does not.
+- **`follow` is the half of robots that leaks.** Auxiliary research surfaces are `noindex` by design;
+  on a closed build `follow: true` invites a crawler to walk from a preview host into the rest of the
+  site. One rule for every such route: `follow` is either `false` or an expression that includes the
+  site indexing flag. A new route may not invent its own policy.
+- **Write the gate so it travels.** The check walks route files rather than naming them, so it passes
+  on a tree that has no session routes today and fails on the tree that adds them wrongly.

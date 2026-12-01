@@ -26,6 +26,16 @@ const routes = [
   "/", "/films", "/methodology",
   "/films/the-truman-show?spoilers=major",
   "/films/the-truman-show/article?spoilers=major",
+  // РЕД.73 (dcd): the comparison section only exists at ENDING/FULL, so sweeping
+  // only spoilers=major hides the one surface that actually moves. Coverage is
+  // extended, never narrowed. Routes this tree does not publish are skipped by
+  // the reader below rather than counted as passes.
+  "/films/the-truman-show?spoilers=full",
+  "/films/the-truman-show/article?spoilers=full",
+  "/films/the-truman-show/dive?spoilers=major",
+  "/films/the-truman-show/dive?spoilers=full",
+  "/films/the-truman-show/study/kitchen?spoilers=major",
+  "/films/the-truman-show/study/kitchen?spoilers=full",
   "/films/the-truman-show/making",
   "/labs/living-frame", "/labs/moral-lens", "/labs/narrative-permission",
   "/labs/relationship-observatory", "/labs/scene-autopsy", "/labs/six-lenses",
@@ -88,7 +98,17 @@ try {
       const row = { width, route };
       const label = `${width} ${route}`;
       try {
-        await page.goto(base + route, { waitUntil: "load", timeout: 45000 });
+        const response = await page.goto(base + route, { waitUntil: "load", timeout: 45000 });
+        row.status = response?.status() ?? 0;
+        // A route this tree does not publish must be reported as absent, never
+        // measured: a 404 page has no layout shift and would read as a pass.
+        if (row.status === 404) {
+          row.absent = true;
+          report.results.push(row);
+          console.log(`${label.padEnd(52)} absent in this tree (404)`);
+          await context.close();
+          continue;
+        }
         await page.waitForTimeout(2600);
         row.entry = await page.evaluate(() => Number((window.__cls?.entry ?? -1).toFixed(4)));
         await page.evaluate(() => { window.__phase = "reading"; });
@@ -121,5 +141,7 @@ try {
 }
 
 writeFileSync(`${out}/report.json`, `${JSON.stringify(report, null, 2)}\n`);
-console.log(`\n${report.results.length} route/width pairs, ${report.failures.length} failures`);
+const measured = report.results.filter((row) => !row.absent).length;
+const absent = report.results.length - measured;
+console.log(`\n${measured} route/width pairs measured${absent ? `, ${absent} absent in this tree` : ""}, ${report.failures.length} failures`);
 if (report.failures.length) process.exitCode = 1;

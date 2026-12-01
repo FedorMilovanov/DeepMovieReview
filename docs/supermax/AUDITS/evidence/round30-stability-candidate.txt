@@ -1,0 +1,52 @@
+390 /                                                entry=0.0001 reading=0
+390 /films                                           entry=0.0001 reading=0
+390 /methodology                                     entry=0.0216 reading=0
+390 /methodology: entry CLS 0.0216 > 0.02 ([{"phase":"entry","value":0.0216,"startTime":178,"sources":["P.fixtureNotice","SECTION.sectionShell.methodologyArch"]}])
+390 /films/the-truman-show?spoilers=major            entry=0.0032 reading=0
+390 /films/the-truman-show/article?spoilers=major    entry=0.0161 reading=0
+390 /films/the-truman-show?spoilers=full             entry=0.0032 reading=0
+390 /films/the-truman-show/article?spoilers=full     entry=0.0161 reading=0
+390 /films/the-truman-show/dive?spoilers=major       entry=0.0017 reading=0
+390 /films/the-truman-show/dive?spoilers=full        entry=0.0186 reading=0
+390 /films/the-truman-show/study/kitchen?spoilers=major entry=0.1655 reading=0
+390 /films/the-truman-show/study/kitchen?spoilers=major: entry CLS 0.1655 > 0.02 ([{"phase":"entry","value":0.1568,"startTime":167,"sources":["DIV.studyPorthole","P.studyStandfirst"]},{"phase":"entry","value":0.0087,"startTime":256,"sources":["DIV.studyPorthole","DIV.studyMeta"]}])
+390 /films/the-truman-show/study/kitchen?spoilers=full entry=0.1655 reading=0
+390 /films/the-truman-show/study/kitchen?spoilers=full: entry CLS 0.1655 > 0.02 ([{"phase":"entry","value":0.1568,"startTime":139,"sources":["DIV.studyPorthole","P.studyStandfirst"]},{"phase":"entry","value":0.0087,"startTime":233,"sources":["DIV.studyPorthole","DIV.studyMeta"]}])
+390 /films/the-truman-show/making                    entry=0.0018 reading=0
+390 /labs/living-frame                               entry=0.0301 reading=0
+390 /labs/living-frame: entry CLS 0.0301 > 0.02 ([{"phase":"entry","value":0.0301,"startTime":259,"sources":["SECTION.JRHCFa_comparison","H1"]}])
+390 /labs/moral-lens                                 entry=0.0328 reading=0
+390 /labs/moral-lens: entry CLS 0.0328 > 0.02 ([{"phase":"entry","value":0.0328,"startTime":128,"sources":["DIV.rYhf1a_stage","H1"]},{"phase":"entry","value":0,"startTime":250,"sources":["::after"]}])
+390 /labs/narrative-permission                       entry=0.0515 reading=0
+390 /labs/narrative-permission: entry CLS 0.0515 > 0.02 ([{"phase":"entry","value":0.0515,"startTime":295,"sources":["H1","P._6-idhW_lede"]}])
+390 /labs/relationship-observatory                   entry=0.026 reading=0
+390 /labs/relationship-observatory: entry CLS 0.026 > 0.02 ([{"phase":"entry","value":0.026,"startTime":214,"sources":["H1","SECTION.dtwqaa_observatory"]}])
+390 /labs/scene-autopsy                              entry=0.0841 reading=0
+390 /labs/scene-autopsy: entry CLS 0.0841 > 0.02 ([{"phase":"entry","value":0.0841,"startTime":159,"sources":["P.rJpx-q_lede","SECTION.rJpx-q_autopsy"]}])
+390 /labs/six-lenses                                 entry=0.0019 reading=0
+1440 /                                               entry=0.0001 reading=0
+1440 /films                                          entry=0.0001 reading=0
+1440 /methodology                                    entry=0 reading=0
+1440 /films/the-truman-show?spoilers=major           entry=0.0301 reading=0
+1440 /films/the-truman-show?spoilers=major: entry CLS 0.0301 > 0.02 ([{"phase":"entry","value":0.0292,"startTime":516,"sources":["::before"]},{"phase":"entry","value":0.0008,"startTime":633,"sources":["NAV.siteNav"]},{"phase":"entry","value":0,"startTime":390,"sources":["NAV.siteNav","STRONG"]}])
+1440 /films/the-truman-show/article?spoilers=major   entry=0.0301 reading=0
+1440 /films/the-truman-show/article?spoilers=major: entry CLS 0.0301 > 0.02 ([{"phase":"entry","value":0.0292,"startTime":455,"sources":["::before"]},{"phase":"entry","value":0.0008,"startTime":827,"sources":["NAV.siteNav"]},{"phase":"entry","value":0,"startTime":392,"sources":["NAV.siteNav","STRONG"]}])
+1440 /films/the-truman-show?spoilers=full            entry=0.0302 reading=0
+1440 /films/the-truman-show?spoilers=full: entry CLS 0.0302 > 0.02 ([{"phase":"entry","value":0.0292,"startTime":615,"sources":["::before"]},{"phase":"entry","value":0.0009,"startTime":1097,"sources":["NAV.siteNav"]},{"phase":"entry","value":0,"startTime":527,"sources":["NAV.siteNav","STRONG"]}])
+1440 /films/the-truman-show/article?spoilers=full    entry=0.0302 reading=0
+1440 /films/the-truman-show/article?spoilers=full: entry CLS 0.0302 > 0.02 ([{"phase":"entry","value":0.0292,"startTime":592,"sources":["::before"]},{"phase":"entry","value":0.0009,"startTime":1054,"sources":["NAV.siteNav"]},{"phase":"entry","value":0,"startTime":506,"sources":["NAV.siteNav","STRONG"]}])
+1440 /films/the-truman-show/dive?spoilers=major      entry=0.0018 reading=0
+1440 /films/the-truman-show/dive?spoilers=full       entry=0.0018 reading=0
+1440 /films/the-truman-show/study/kitchen?spoilers=major entry=0.0092 reading=0
+1440 /films/the-truman-show/study/kitchen?spoilers=full entry=0.0092 reading=0
+1440 /films/the-truman-show/making                   entry=0.0001 reading=0
+1440 /labs/living-frame                              entry=0.0025 reading=0
+1440 /labs/moral-lens                                entry=0.0255 reading=0
+1440 /labs/moral-lens: entry CLS 0.0255 > 0.02 ([{"phase":"entry","value":0.0255,"startTime":201,"sources":["H1","DIV.rYhf1a_stage"]}])
+1440 /labs/narrative-permission                      entry=0.0045 reading=0
+1440 /labs/relationship-observatory                  entry=0.0044 reading=0
+1440 /labs/scene-autopsy                             entry=0.0539 reading=0
+1440 /labs/scene-autopsy: entry CLS 0.0539 > 0.02 ([{"phase":"entry","value":0.0539,"startTime":263,"sources":["H1","P.rJpx-q_lede"]}])
+1440 /labs/six-lenses                                entry=0.0041 reading=0
+
+36 route/width pairs measured, 14 failures

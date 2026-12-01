@@ -1,0 +1,56 @@
+{
+ "measuredAt": "2026-12-01",
+ "candidateServer": "next start :3818, production build of 1d69615b (code identical to 4a09e96a)",
+ "gatesRunFrom": "arena/070bf537-deepmoviereview (the candidate does not contain these scripts)",
+ "routeStability": {
+  "gateVersion": "extended with the dcd РЕД.73 superset (spoilers=full, dive, study) plus 404 handling",
+  "candidateSummary": "36 route/width pairs measured, 14 failures",
+  "mainSummary": "28 route/width pairs measured, 8 absent in this tree, 0 failures",
+  "candidateFailures": [
+   "390 /methodology: entry CLS 0.0216 > 0.02",
+   "390 /films/the-truman-show/study/kitchen?spoilers=major: entry CLS 0.1655 > 0.02",
+   "390 /films/the-truman-show/study/kitchen?spoilers=full: entry CLS 0.1655 > 0.02",
+   "390 /labs/living-frame: entry CLS 0.0301 > 0.02",
+   "390 /labs/moral-lens: entry CLS 0.0328 > 0.02",
+   "390 /labs/narrative-permission: entry CLS 0.0515 > 0.02",
+   "390 /labs/relationship-observatory: entry CLS 0.026 > 0.02",
+   "390 /labs/scene-autopsy: entry CLS 0.0841 > 0.02",
+   "1440 /films/the-truman-show?spoilers=major: entry CLS 0.0301 > 0.02",
+   "1440 /films/the-truman-show/article?spoilers=major: entry CLS 0.0301 > 0.02",
+   "1440 /films/the-truman-show?spoilers=full: entry CLS 0.0302 > 0.02",
+   "1440 /films/the-truman-show/article?spoilers=full: entry CLS 0.0302 > 0.02",
+   "1440 /labs/moral-lens: entry CLS 0.0255 > 0.02",
+   "1440 /labs/scene-autopsy: entry CLS 0.0539 > 0.02"
+  ],
+  "selfCorrection": "the first run used the narrower 070 route list and reported 10 failures; dcd's list adds spoilers=full and the two reader routes, which raises the candidate to 14. A 404 is now reported as absent instead of being measured as a pass."
+ },
+ "deepLinkLanding": {
+  "summary": "36 runs, 44 failures",
+  "landingOffsets": [
+   "-33",
+   "-34",
+   "-468",
+   "-501"
+  ],
+  "anchors": [
+   "article-anchor",
+   "article-top",
+   "evidence-anchor",
+   "runs,"
+  ]
+ },
+ "mainSameGates": {
+  "routeStability": "24 route/width pairs, 0 failures",
+  "deepLinkLanding": "36 runs, 0 failures"
+ },
+ "routesVerifiedPresentOnBoth": [
+  "/methodology",
+  "/labs/living-frame",
+  "/labs/moral-lens",
+  "/labs/narrative-permission",
+  "/labs/relationship-observatory",
+  "/labs/scene-autopsy",
+  "/labs/six-lenses",
+  "/films/the-truman-show?spoilers=major"
+ ]
+}

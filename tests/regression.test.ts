@@ -242,6 +242,60 @@ test("a deployment indexes itself without anyone setting a variable", () => {
   );
 });
 
+test("an indexable build refuses to guess its own public origin", () => {
+  // The localhost fallback is correct for a developer machine, where indexing is
+  // off. With indexing on it would publish canonical URLs, sitemap entries and
+  // share cards pointing at a laptop, so that one combination must fail closed.
+  assert.throws(
+    () => resolveSiteOrigin(undefined, undefined, { DMR_SITE_INDEXING_ENABLED: "true" }),
+    /no public origin is configured/,
+  );
+  assert.throws(
+    () => resolveSiteOrigin(undefined, undefined, { DMR_SITE_INDEXING_ENABLED: "true", DMR_SITE_URL: "   " }),
+    /no public origin is configured/,
+  );
+  // Every honest way of naming the origin still works.
+  assert.equal(
+    resolveSiteOrigin(undefined, undefined, { DMR_SITE_INDEXING_ENABLED: "true", DMR_SITE_URL: "https://public.example/x" }),
+    "https://public.example",
+  );
+  assert.equal(
+    resolveSiteOrigin(undefined, undefined, { DMR_SITE_INDEXING_ENABLED: "true", VERCEL_PROJECT_PRODUCTION_URL: "public.vercel.app" }),
+    "https://public.vercel.app",
+  );
+  // A preview deployment stays closed and still resolves, so local work and
+  // preview builds are not broken by the new guard.
+  assert.equal(
+    resolveSiteOrigin(undefined, undefined, { VERCEL_ENV: "preview", DMR_SITE_INDEXING_ENABLED: "true", VERCEL_URL: "p.vercel.app" }),
+    "https://p.vercel.app",
+  );
+  assert.equal(resolveSiteOrigin(undefined, undefined, {}), "http://localhost:3000");
+});
+
+test("a noindex route may only follow links when the build itself is public", () => {
+  // Auxiliary research surfaces (labs, session, study, dive, spoiler projections)
+  // are noindex by design. `follow` is the half that leaks: on a closed build it
+  // invites a crawler to walk from a preview host into the rest of the site.
+  // One rule for all of them, so a new route cannot invent its own policy.
+  const offenders: string[] = [];
+  const pages = globSync("src/app/**/*.tsx");
+  assert.ok(pages.length > 0, "the walk actually finds route files");
+  for (const page of pages) {
+    const source = readFileSync(page, "utf8");
+    // Every robots object that turns indexing off, however it is written.
+    for (const match of source.matchAll(/\{[^{}]*index:\s*false[^{}]*\}/g)) {
+      const object = match[0];
+      const follow = /follow:\s*([^,}]+)/.exec(object);
+      if (!follow) continue;
+      const value = follow[1].trim();
+      if (value === "false") continue;
+      if (value.includes("siteIndexingEnabled()")) continue;
+      offenders.push(`${page}: follow: ${value}`);
+    }
+  }
+  assert.deepEqual(offenders, []);
+});
+
 test("site origin normalization keeps only a safe http(s) origin", () => {
   assert.equal(resolveSiteOrigin("https://example.com/path?query=1#hash"), "https://example.com");
   assert.equal(resolveSiteOrigin("http://localhost:3000/preview"), "http://localhost:3000");
