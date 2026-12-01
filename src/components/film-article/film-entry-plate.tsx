@@ -27,7 +27,7 @@ export function FilmEntryPlate({ filmPackage }: { filmPackage: FilmPackage }) {
   return (
     <figure className="filmEntryPlate" aria-labelledby="film-entry-plate-question">
       <div className="filmEntryPlateMedia" aria-hidden="true">
-        <Image src={art.src} alt="" fill sizes="(max-width: 900px) 100vw, 1100px" priority />
+        <Image src={art.src} alt="" fill sizes="(max-width: 900px) 100vw, 1100px" priority fetchPriority="high" />
         <div className="filmEntryPlateShade" />
         <div className="filmEntryPlateRing" />
       </div>
