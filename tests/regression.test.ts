@@ -23,6 +23,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { projectFilmComparison, projectFilmModule } from "../src/lib/film-module-projection";
+import { buildEvidenceLensPayload } from "../src/lib/evidence-lens";
 import { filmStillsServable, publishedFilmStillsEnabled } from "../src/data/site-config";
 import { trumanArticleStills } from "../src/data/films/the-truman-show-stills";
 import { getFilmHomeAsset } from "../src/data/film-home-assets";
@@ -7497,3 +7498,85 @@ test("atomic FilmPackage promotion delegates verifiedAt validity to the canonica
   );
   assert.equal(source.ingest?.edition.state, "MASTER_IDENTIFIED");
 });
+
+test("telescopic evidence lens payload obeys spoiler boundaries and reverse-indexes claims", () => {
+  const film = theTrumanShowCanonicalPackage;
+  const visibleNone = film.modules
+    .map((filmModule) => projectFilmModule(filmModule, "NONE"))
+    .filter((filmModule): filmModule is NonNullable<typeof filmModule> => filmModule !== null);
+  const visibleFull = film.modules
+    .map((filmModule) => projectFilmModule(filmModule, "FULL"))
+    .filter((filmModule): filmModule is NonNullable<typeof filmModule> => filmModule !== null);
+
+  const nonePayload = buildEvidenceLensPayload({
+    filmPackage: film,
+    visibleModules: visibleNone,
+    spoilerLevel: "NONE",
+    samePageRegister: true,
+  });
+  const fullPayload = buildEvidenceLensPayload({
+    filmPackage: film,
+    visibleModules: visibleFull,
+    spoilerLevel: "FULL",
+    samePageRegister: false,
+  });
+
+  assert.ok(nonePayload.records.length > 0 && nonePayload.records.length < fullPayload.records.length);
+  for (const record of nonePayload.records) {
+    assert.equal(record.spoilerLevel, "NONE");
+  }
+  assert.equal(nonePayload.records.some((record) => record.id === "truman-ev-exit"), false);
+  assert.equal(nonePayload.scenes.some((scene) => /Край неба/i.test(scene.shortLabel)), false);
+  assert.equal(nonePayload.claimsByEvidenceId["truman-ev-exit"], undefined);
+
+  assert.equal(fullPayload.registerBaseHref, "/films/the-truman-show?spoilers=full");
+  assert.ok(fullPayload.records.some((record) => record.id === "truman-ev-exit"));
+  assert.ok((fullPayload.claimsByEvidenceId["truman-ev-light"]?.length ?? 0) >= 1);
+});
+
+test("production sources cabinet renders three collapsed tiers with all source anchors intact", () => {
+  const html = renderToStaticMarkup(
+    createElement(ProductionDossierView, {
+      dossier: theTrumanShowProductionDossier,
+      filmSlug: "the-truman-show",
+      filmTitle: "Шоу Трумана",
+    }),
+  );
+
+  const tierTags = [...html.matchAll(/<details id="sources-tier-(primary|secondary|tertiary)" class="productionSourceGroup"([^>]*)>/g)];
+  assert.equal(tierTags.length, 3, "all three source tiers render as telescopic details");
+  for (const [, tier, attrs] of tierTags) {
+    assert.doesNotMatch(attrs ?? "", /\bopen\b/, `${tier} tier starts collapsed at first glance`);
+  }
+
+  for (const [index, source] of theTrumanShowProductionDossier.sources.entries()) {
+    assert.ok(html.includes(`id="source-${source.id}"`), `missing source anchor ${source.id}`);
+    assert.ok(
+      html.includes(`<span class="productionSourceNumber">${index + 1}.</span>`),
+      `missing numbered heading for source ${index + 1}`,
+    );
+  }
+  assert.match(html, /class="telescopicSearchInput"/);
+  assert.match(html, /aria-describedby="/);
+});
+
+test("telescopic lens triggers stay distinct from canonical evidence anchors", () => {
+  const film = theTrumanShowCanonicalPackage;
+  const sceneHtml = renderToStaticMarkup(
+    createElement(FilmSceneTable, {
+      evidence: film.evidence ?? [],
+      scenes: film.scenes ?? [],
+      researchDraft: false,
+      spoilerLevel: "NONE",
+    }),
+  );
+
+  assert.match(sceneHtml, /data-evidence-lens="truman-ev-daycount"/);
+  const canonicalLinks = sceneHtml.match(/href="#evidence-truman-ev-daycount"/g) ?? [];
+  assert.equal(
+    canonicalLinks.length,
+    1,
+    "telescopic button must not duplicate the canonical evidence anchor inside scene supports",
+  );
+});
+

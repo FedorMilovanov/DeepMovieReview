@@ -1,25 +1,13 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ProductionSourcesCabinet } from "@/components/telescopic/production-sources-cabinet";
 import type {
   ProductionBlock,
   ProductionClaim,
   ProductionDossier,
   ProductionSource,
-  ProductionSourceTier,
 } from "@/lib/production-dossier";
 import type { PageHeroImage } from "@/lib/page-metadata";
-
-const tierLabels: Record<ProductionSourceTier, string> = {
-  PRIMARY: "первичный",
-  SECONDARY: "вторичный",
-  TERTIARY: "третичный",
-};
-
-const tierNotes: Record<ProductionSourceTier, string> = {
-  PRIMARY: "Люди, делавшие фильм, и студия: интервью, отраслевой журнал, оригинальные авторские тексты и официальные документы.",
-  SECONDARY: "Редакционная проверка: справочные и отраслевые издания, кассовые сводки, газетные рецензии.",
-  TERTIARY: "Наводки и пересказы: вики, списки, любительские разборы. Никогда не держат утверждение в одиночку.",
-};
 
 /** `2026-10-28` → `28.10.2026`. */
 function formatDate(iso: string): string {
@@ -73,6 +61,21 @@ function ParagraphClaims({ ids, lookup }: { ids?: string[]; lookup: ProductionLo
             <span>{claim.text}</span>
             <small>{claimStatusLabels[claim.status]}</small>
             <SourceRefs ids={claim.sourceIds} lookup={lookup} />
+            {claim.sourceIds.map((id) => {
+              const source = lookup.sources.get(id);
+              if (!source) return null;
+              return (
+                <button
+                  key={`lens-${id}`}
+                  type="button"
+                  className="telescopicLensChip"
+                  data-source-lens={id}
+                  aria-label={`Карточка источника: ${source.label}`}
+                >
+                  Карточка · {source.publisher}
+                </button>
+              );
+            })}
           </li>
         ))}
       </ul>
@@ -155,8 +158,6 @@ export function ProductionDossierView({
   /** The page's own cover. Absent only if the edition has no art at all. */
   cover?: PageHeroImage;
 }) {
-  const byTier = (tier: ProductionSourceTier) =>
-    dossier.sources.filter((source) => source.tier === tier);
   const lookup: ProductionLookup = {
     claims: new Map(dossier.claims.map((claim) => [claim.id, claim])),
     sources: new Map(dossier.sources.map((source) => [source.id, source])),
@@ -264,37 +265,13 @@ export function ProductionDossierView({
           <div className="sectionIndex">Реестр</div>
           <h2 id="production-sources-title">Источники: {dossier.sources.length}</h2>
           <p className="sectionIntro">
-            Дата последнего обращения указана у каждого источника. Запись объясняет, на какое
-            утверждение он направлен; связь из реестра не заменяет самостоятельной проверки текста.
+            Источники сгруппированы по трём уровням доверия и раскрываются по мере надобности.
+            Дата последнего обращения указана внутри каждой карточки; связь из реестра не заменяет
+            самостоятельной проверки текста.
           </p>
         </div>
 
-        {(["PRIMARY", "SECONDARY", "TERTIARY"] as const).map((tier) => {
-          const sources = byTier(tier);
-          if (sources.length === 0) return null;
-          return (
-            <div key={tier} className="productionSourceGroup">
-              <h3>
-                {tierLabels[tier]} · {sources.length}
-              </h3>
-              <p className="microLabel">{tierNotes[tier]}</p>
-              <ol>
-                {sources.map((source) => (
-                  <li key={source.id} id={`source-${source.id}`}>
-                    <div className="productionSourceEntry">
-                      <h4><span className="productionSourceNumber">{lookup.sourceNumbers.get(source.id)}.</span> {source.label}</h4>
-                      <small>{source.publisher} · проверено <time dateTime={source.checkedOn}>{formatDate(source.checkedOn)}</time></small>
-                      <p>{source.supports}</p>
-                      <a href={source.url} rel="noreferrer noopener" target="_blank">
-                        Открыть источник: {source.publisher} ↗
-                      </a>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          );
-        })}
+        <ProductionSourcesCabinet sources={dossier.sources} claims={dossier.claims} />
       </section>
     </article>
   );

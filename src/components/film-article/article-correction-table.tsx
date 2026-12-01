@@ -35,14 +35,25 @@ export function ArticleCorrectionTable({ block, filmSlug, spoilerLevel, evidence
                 <span>{row.onScreen}</span>
                 {records.length ? (
                   <ul className="articleCorrectionEvidence" aria-label="Опоры этой поправки">
-                    {records.map((record) => (
-                      <li key={record.id}>
-                        <a href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>
-                          {record.label} →
-                        </a>
-                        {record.basis ? <small>{evidenceBasisMaterialLabels[record.basis.material]} · {evidenceBasisOutcomeLabels[record.basis.outcome]}</small> : <small>основа проверки не записана</small>}
-                      </li>
-                    ))}
+                    {records.map((record) => {
+                      const evidenceHref = `${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`;
+                      return (
+                        <li key={record.id}>
+                          <a href={evidenceHref}>
+                            {record.label} →
+                          </a>
+                          <button
+                            type="button"
+                            className="telescopicLensChip"
+                            data-evidence-lens={record.id}
+                            aria-label={`Карточка опоры: ${record.label}`}
+                          >
+                            Карточка
+                          </button>
+                          {record.basis ? <small>{evidenceBasisMaterialLabels[record.basis.material]} · {evidenceBasisOutcomeLabels[record.basis.outcome]}</small> : <small>основа проверки не записана</small>}
+                        </li>
+                      );
+                    })}
                   </ul>
                 ) : null}
                 {measured ? <small className="articleTableNote">{measured.title}: {measured.primary} · {measured.secondary} · {measured.detail}</small> : null}

@@ -1,0 +1,392 @@
+/* ---- Native <dialog> telescopic drawer (right rail desktop / bottom sheet) */
+
+.telescopicDialog {
+  position: fixed;
+  inset: 0;
+  margin: 0 0 0 auto;
+  padding: 0;
+  width: min(32rem, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  border: 0;
+  border-left: 1px solid var(--stroke-strong);
+  background: var(--surface-1);
+  color: var(--ink-1);
+  overflow: hidden;
+}
+
+.telescopicDialog::backdrop {
+  background: var(--surface-media-caption);
+}
+
+.telescopicSurface {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  height: 100%;
+  background: var(--surface-1);
+}
+
+.telescopicGrabBar {
+  display: none;
+}
+
+.telescopicHeader {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--stroke-default);
+  background: var(--surface-2);
+}
+
+.telescopicNavRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.telescopicEyebrow {
+  color: var(--ink-3);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.telescopicBackButton,
+.telescopicCloseButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-control);
+  background: var(--surface-1);
+  color: var(--ink-1);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.telescopicBackButton {
+  max-width: 18rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.telescopicBackButton:hover,
+.telescopicBackButton:focus-visible,
+.telescopicCloseButton:hover,
+.telescopicCloseButton:focus-visible {
+  border-color: var(--accent-restoration);
+  background: var(--surface-3);
+}
+
+.telescopicMetaStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.telescopicTimePill,
+.telescopicScenePill,
+.telescopicOutcomeBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-control);
+  background: var(--surface-1);
+  color: var(--ink-2);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.telescopicTimePill {
+  border-color: var(--stroke-warm);
+  color: var(--accent-restoration);
+}
+
+.telescopicOutcomeBadge[data-outcome="refused"] {
+  border-color: var(--accent-fracture-bright);
+  color: var(--ink-1);
+}
+
+.telescopicTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--type-display-3);
+  line-height: 1.15;
+  color: var(--ink-1);
+}
+
+.telescopicLead {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--type-meta);
+  line-height: 1.5;
+}
+
+.telescopicBody {
+  overflow-y: auto;
+  padding: var(--space-5);
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.telescopicObservation {
+  padding: var(--space-4);
+  border-left: 2px solid var(--accent-restoration);
+  background: var(--surface-2);
+}
+
+.telescopicObservation p {
+  margin: 0;
+  color: var(--ink-1);
+  line-height: var(--leading-body);
+}
+
+.telescopicLayers {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.telescopicLayer {
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-panel);
+  background: var(--surface-2);
+}
+
+.telescopicLayer > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 3rem;
+  padding: var(--space-3) var(--space-4);
+  color: var(--ink-1);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.telescopicLayer > summary small {
+  color: var(--ink-3);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.telescopicLayerBody {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--stroke-subtle);
+}
+
+.telescopicSceneNote {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.telescopicSiblingList,
+.telescopicClaimList,
+.telescopicSourceList,
+.telescopicExplorerList {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.telescopicSiblingButton,
+.telescopicExplorerItem {
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-3);
+  border: 1px solid var(--stroke-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface-1);
+  color: var(--ink-1);
+  text-align: left;
+  cursor: pointer;
+}
+
+.telescopicSiblingButton {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.telescopicSiblingButton:hover,
+.telescopicSiblingButton:focus-visible,
+.telescopicExplorerItem:hover,
+.telescopicExplorerItem:focus-visible {
+  border-color: var(--accent-restoration);
+  background: var(--surface-3);
+}
+
+.telescopicSiblingTime,
+.telescopicSiblingArrow {
+  color: var(--ink-3);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.telescopicClaimList li {
+  display: grid;
+  gap: 0.25rem;
+  padding: var(--space-2) var(--space-3);
+  border-left: 2px solid var(--stroke-warm);
+  background: var(--surface-1);
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.telescopicClaimList li[data-role="counter"] {
+  border-left-color: var(--accent-fracture-bright);
+}
+
+.telescopicClaimRole {
+  color: var(--ink-3);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.telescopicSourceList li {
+  display: grid;
+  gap: 0.2rem;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--stroke-subtle);
+}
+
+.telescopicSourceList li:last-child {
+  border-bottom: 0;
+}
+
+.telescopicSourceList small {
+  color: var(--ink-4);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+}
+
+.telescopicSourceList a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ink-1);
+  text-underline-offset: 3px;
+}
+
+.telescopicExplorerMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--ink-3);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+}
+
+.telescopicExplorerPreview {
+  color: var(--ink-3);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.telescopicFooter {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--stroke-default);
+  background: var(--surface-2);
+}
+
+.telescopicFooterSplit {
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.telescopicRegisterLink,
+.telescopicSecondaryLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-control);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+}
+
+.telescopicRegisterLink {
+  border: 1px solid var(--accent-restoration);
+  background: var(--surface-warm);
+  color: var(--ink-1);
+}
+
+.telescopicSecondaryLink {
+  border: 1px solid var(--stroke-default);
+  background: var(--surface-1);
+  color: var(--ink-2);
+}
+
+.telescopicRegisterLink:hover,
+.telescopicRegisterLink:focus-visible,
+.telescopicSecondaryLink:hover,
+.telescopicSecondaryLink:focus-visible {
+  border-color: var(--ink-1);
+  background: var(--surface-3);
+  color: var(--ink-1);
+}
+
+@media (max-width: 720px) {
+  .telescopicDialog {
+    margin: auto 0 0 0;
+    width: 100vw;
+    height: min(84dvh, 100dvh);
+    border-left: 0;
+    border-top: 1px solid var(--stroke-strong);
+    border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  }
+
+  .telescopicGrabBar {
+    display: block;
+    width: 3rem;
+    height: 0.25rem;
+    margin: var(--space-2) auto 0;
+    border-radius: var(--radius-control);
+    background: var(--stroke-strong);
+  }
+}
+
+@media (forced-colors: active) {
+  .telescopicDialog,
+  .telescopicLayer {
+    border: 1px solid CanvasText;
+  }
+}

@@ -148,14 +148,23 @@ function ArticleDuel({
               {side.evidenceIds.map((id) => {
                 const record = evidenceById?.get(id);
                 if (!record) return null;
+                const evidenceHref = `${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`;
                 return (
                   <li key={id}>
-                    <a href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>
+                    <a href={evidenceHref}>
                       {record.timestampSeconds !== undefined ? (
                         <span className="articleDuelTime">{formatTimecode(record.timestampSeconds)} · </span>
                       ) : null}
                       {record.label}
                     </a>
+                    <button
+                      type="button"
+                      className="telescopicLensChip"
+                      data-evidence-lens={record.id}
+                      aria-label={`Карточка опоры: ${record.label}`}
+                    >
+                      Карточка
+                    </button>
                   </li>
                 );
               })}
@@ -211,27 +220,47 @@ function ArticleBlockView({
           ) : null}
           {supports.length === 1 ? (() => {
             const record = supports[0];
-            return <p className="articleSupportSingle"><a href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>
+            const evidenceHref = `${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`;
+            return <p className="articleSupportSingle"><a href={evidenceHref}>
               Опора · {record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)} · {record.label}
               {record.basis?.material === "clip-frames" ? " · отдельные кадры фрагмента" : ""}
               {!record.basis ? " · основа не записана" : record.basis.outcome !== "seen" ? ` · ${evidenceBasisOutcomeLabels[record.basis.outcome]}` : ""}
-            </a></p>;
+            </a>{" "}
+            <button
+              type="button"
+              className="telescopicLensChip"
+              data-evidence-lens={record.id}
+              aria-label={`Карточка опоры: ${record.label}`}
+            >
+              Карточка
+            </button></p>;
           })() : supports.length > 1 ? (
             <details className="articleSupport">
               <summary>
                 {supports.length === 1 ? "Опора этого абзаца" : `Опоры этого абзаца · ${supports.length}`}
               </summary>
               <ul>
-                {supports.map((record, index) => (
-                  <li key={index}>
-                    <span>{record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)}</span>
-                    <a href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>
-                      {record.label}
-                      {record.basis?.material === "clip-frames" ? " · отдельные кадры фрагмента" : ""}
-                      {!record.basis ? " · основа не записана" : record.basis.outcome !== "seen" ? ` · ${evidenceBasisOutcomeLabels[record.basis.outcome]}` : ""}
-                    </a>
-                  </li>
-                ))}
+                {supports.map((record, index) => {
+                  const evidenceHref = `${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`;
+                  return (
+                    <li key={index}>
+                      <span>{record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)}</span>
+                      <a href={evidenceHref}>
+                        {record.label}
+                        {record.basis?.material === "clip-frames" ? " · отдельные кадры фрагмента" : ""}
+                        {!record.basis ? " · основа не записана" : record.basis.outcome !== "seen" ? ` · ${evidenceBasisOutcomeLabels[record.basis.outcome]}` : ""}
+                      </a>
+                      <button
+                        type="button"
+                        className="telescopicLensChip"
+                        data-evidence-lens={record.id}
+                        aria-label={`Карточка опоры: ${record.label}`}
+                      >
+                        Карточка
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             </details>
           ) : null}
@@ -271,6 +300,14 @@ function ArticleBlockView({
                   return (
                     <div className="articleTimelineBasis">
                       <a className="articleTimelineBasisLabel" href={evidenceHref}>{record.label}</a>
+                      <button
+                        type="button"
+                        className="telescopicLensChip"
+                        data-evidence-lens={record.id}
+                        aria-label={`Карточка опоры: ${record.label}`}
+                      >
+                        Карточка
+                      </button>
                       <EvidenceBasisLine basis={record.basis} />
                     </div>
                   );
@@ -283,6 +320,14 @@ function ArticleBlockView({
                         : "основа проверки не записана"}
                       {record.basis?.refusedAncestor ? " · исходная запись отклонена и переписана" : ""}
                     </a>
+                    <button
+                      type="button"
+                      className="telescopicLensChip"
+                      data-evidence-lens={record.id}
+                      aria-label={`Карточка опоры: ${record.label}`}
+                    >
+                      Карточка
+                    </button>
                   </p>
                 );
               })()}
@@ -401,6 +446,15 @@ export function ArticleView({
         <div className="articleHeaderLinks">
           <Link className="microLabel" href={withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}>← Разбор фильма</Link>
           <Link className="microLabel" href={`/films/${filmSlug}/making`}>Как это снимали →</Link>
+          {evidenceById && evidenceById.size > 0 ? (
+            <a
+              className="telescopicExplorerTrigger"
+              href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-register-title`}
+              data-evidence-explorer="true"
+            >
+              Опоры разбора · {evidenceById.size}
+            </a>
+          ) : null}
           {complete && synthesis ? <a className="microLabel" href="#article-verdict">Редакционная оценка ↓</a> : null}
         </div>
       </header>

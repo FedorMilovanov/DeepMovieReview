@@ -87,7 +87,17 @@ export function FilmSceneTable({
                         <summary aria-label={`Опоры · ${supports.length} — сцена «${scene.shortLabel}»`}>Опоры · {supports.length}</summary>
                         <ul>
                           {supports.map((record) => (
-                            <li key={record.id}><a href={`#evidence-${record.id}`} aria-label={`${record.label} — опора сцены «${scene.shortLabel}»`}>{record.label} →</a></li>
+                            <li key={record.id}>
+                              <a href={`#evidence-${record.id}`} aria-label={`${record.label} — опора сцены «${scene.shortLabel}»`}>{record.label} →</a>
+                              <button
+                                type="button"
+                                className="telescopicLensChip"
+                                data-evidence-lens={record.id}
+                                aria-label={`Карточка опоры: ${record.label}`}
+                              >
+                                Карточка
+                              </button>
+                            </li>
                           ))}
                         </ul>
                       </details>

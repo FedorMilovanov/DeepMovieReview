@@ -1,11 +1,12 @@
 import type {
-  ClaimSupport,
   EvidenceRecord,
   FilmModule,
   FilmSceneRecord,
   SourcesMethodModule,
 } from "@/lib/film-package";
 import { EvidenceBasisLine } from "@/components/evidence-basis";
+import { EvidenceRegisterControls } from "@/components/telescopic/evidence-register-controls";
+import { collectModuleSupports } from "@/lib/evidence-lens";
 import { tallyReviewBasis } from "@/lib/evidence-review";
 import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
 import { pluralRu } from "@/lib/plural-ru";
@@ -17,12 +18,6 @@ import {
 } from "@/lib/presentation-labels";
 import { formatTimecode } from "@/lib/timecode";
 
-type SupportEntry = {
-  id: string;
-  label: string;
-  support: ClaimSupport;
-};
-
 type FilmEvidenceMapProps = {
   modules: FilmModule[];
   evidence: EvidenceRecord[];
@@ -32,81 +27,6 @@ type FilmEvidenceMapProps = {
   /** The reader's level. The register lists only records this level may see. */
   spoilerLevel: SpoilerLevel;
 };
-
-function addSupport(entries: SupportEntry[], id: string, label: string, support: ClaimSupport | undefined) {
-  if (!support) return;
-  if (support.evidenceIds.length === 0 && (support.counterevidenceIds?.length ?? 0) === 0) return;
-  entries.push({ id, label, support });
-};
-
-function collectModuleSupports(module: FilmModule): SupportEntry[] {
-  const entries: SupportEntry[] = [];
-
-  switch (module.kind) {
-    case "story":
-      addSupport(entries, `${module.id}-summary`, `${module.heading}: общий тезис`, module.summarySupport);
-      for (const beat of module.beats) addSupport(entries, `${module.id}-${beat.id}`, beat.label, beat.support);
-      break;
-    case "characters":
-      for (const character of module.characters) {
-        addSupport(entries, `${module.id}-${character.id}-profile`, `${character.name}: профиль`, character.profileSupport);
-        addSupport(entries, `${module.id}-${character.id}-interpretation`, `${character.name}: интерпретация`, character.interpretiveSupport);
-      }
-      break;
-    case "relationship":
-      addSupport(entries, `${module.id}-summary`, `${module.label}: общий тезис`, module.summarySupport);
-      for (const event of module.events) addSupport(entries, `${module.id}-${event.id}`, event.label, event.support);
-      break;
-    case "family-youth":
-      addSupport(entries, `${module.id}-summary`, `${module.heading}: общий тезис`, module.summarySupport);
-      for (const observation of module.observations) addSupport(entries, `${module.id}-${observation.id}`, observation.subject, observation.support);
-      break;
-    case "meaning":
-      addSupport(entries, `${module.id}-meaning`, module.apparentClaim, module.support);
-      if (module.additionalReading) addSupport(entries, `${module.id}-additional`, "После просмотра: зрелище и освобождение", module.additionalReading.support);
-      break;
-    case "teaching-signals":
-      for (const signal of module.signals) addSupport(entries, `${module.id}-${signal.id}`, signal.subject, signal.support);
-      break;
-    case "permission":
-      for (const assessment of module.assessments) addSupport(entries, `${module.id}-${assessment.id}`, assessment.subject, assessment.support);
-      break;
-    case "craft":
-      for (const observation of module.observations) {
-        addSupport(entries, `${module.id}-${observation.id}`, observation.interpretiveEffect, observation.support);
-      }
-      for (const assessment of module.pressureAssessments ?? []) {
-        addSupport(entries, `${module.id}-${assessment.id}`, assessment.rationale, assessment.support);
-      }
-      break;
-    case "autopsy":
-      addSupport(entries, `${module.id}-claim`, module.claim, module.support);
-      break;
-    case "decision":
-      for (const option of module.options) addSupport(entries, `${module.id}-${option.id}`, option.label, option.support);
-      for (const fact of module.facts) addSupport(entries, `${module.id}-${fact.id}`, fact.text, fact.support);
-      for (const pressure of module.pressures) addSupport(entries, `${module.id}-${pressure.id}`, pressure.summary, pressure.support);
-      for (const duty of module.dutiesOrGoods) addSupport(entries, `${module.id}-${duty.id}`, duty.label, duty.support);
-      if (module.editorialJudgment) {
-        addSupport(entries, `${module.id}-judgment`, module.editorialJudgment.claim, module.editorialJudgment.support);
-      }
-      break;
-    case "moral-analysis":
-      addSupport(entries, `${module.id}-summary`, `${module.heading}: общий тезис`, module.summarySupport);
-      for (const event of module.events) addSupport(entries, `${module.id}-${event.id}`, event.act, event.support);
-      break;
-    case "biblical-synthesis":
-      addSupport(entries, `${module.id}-synthesis`, module.observation, module.support);
-      break;
-    case "final-synthesis":
-      addSupport(entries, `${module.id}-final`, module.thesis, module.support);
-      break;
-    case "sources-method":
-      break;
-  }
-
-  return entries;
-}
 
 function formatTime(seconds: number | undefined) {
   if (seconds === undefined) return "таймкод не указан";
@@ -309,6 +229,7 @@ function EvidenceRegister({
   const ordered = [...evidence].sort(
     (a, b) => (a.timestampSeconds ?? 0) - (b.timestampSeconds ?? 0) || a.id.localeCompare(b.id),
   );
+  const tally = tallyReviewBasis(ordered);
 
   return (
     <div className="evidenceRegister">
@@ -318,9 +239,21 @@ function EvidenceRegister({
         кадры предоставленного фрагмента или субтитры — либо отмечает, что он не записан. Выборочные наблюдения
         не заменяют непрерывный просмотр со звуком.
       </p>
+      <EvidenceRegisterControls
+        tableId="evidence-register-table"
+        counts={{
+          total: tally.records,
+          seen: tally.seen,
+          subtitle: tally.subtitle,
+          rewritten: tally.rewritten,
+          pending: tally.pending,
+          refused: tally.refused,
+          unrecorded: tally.unrecorded,
+        }}
+      />
       <p className="microLabel">На узком экране запись и её основа собраны вместе.</p>
       <div className="evidenceRegisterWrap" role="region" aria-label="Реестр проверок, горизонтальная прокрутка" tabIndex={0}>
-        <table aria-labelledby="evidence-register-title">
+        <table id="evidence-register-table" aria-labelledby="evidence-register-title">
           <caption className="visuallyHidden">
             Реестр проверок: таймкод, сцена, запись, материал и итог проверки
           </caption>
@@ -339,7 +272,10 @@ function EvidenceRegister({
               return (
                 <tr
                   key={record.id}
+                  data-evidence-row="true"
+                  data-material={record.basis?.material ?? "missing"}
                   data-outcome={record.basis?.outcome ?? "missing"}
+                  data-rewritten={record.basis?.refusedAncestor ? "true" : "false"}
                   // The register row is the one canonical target for a record: the
                   // same record can appear as a card under six claims, and six cards
                   // carrying one id is invalid HTML that lands the reader somewhere
@@ -349,6 +285,14 @@ function EvidenceRegister({
                 >
                   <th scope="row">
                     {record.label}
+                    <button
+                      type="button"
+                      className="telescopicLensChip"
+                      data-evidence-lens={record.id}
+                      aria-label={`Карточка опоры: ${record.label}`}
+                    >
+                      Карточка
+                    </button>
                     <p className="evidenceRegisterObservation">{record.observation}</p>
                     <div className="evidenceRegisterMobileMeta">
                       <span>Таймкод: {record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)}</span>

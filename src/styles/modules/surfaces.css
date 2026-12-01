@@ -203,10 +203,22 @@
 
 .sceneLensDetails > p,
 .sceneLensDetails li p { color: var(--ink-2); line-height: 1.55; }
-.sceneLensDetails ul { margin: 1rem 0 0; padding: 0; list-style: none; }
-.sceneLensDetails li { padding: 1rem 0; border-top: 1px solid var(--stroke-subtle); }
+.sceneLensDetails ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  gap: var(--space-3);
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sceneLensDetails li {
+  padding: var(--space-4);
+  border: 1px solid var(--stroke-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+}
 .sceneLensDetails li p { margin: 0.4rem 0; }
-.sceneLensDetails li a { display: inline-block; min-height: 2.75rem; padding: 0.6rem 0.7rem 0.6rem 0; color: var(--ink-1); text-underline-offset: 3px; }
+.sceneLensDetails li a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 0.7rem 0.4rem 0; color: var(--ink-1); text-underline-offset: 3px; }
 
 .characterCard[id] { scroll-margin-top: 6rem; }
 

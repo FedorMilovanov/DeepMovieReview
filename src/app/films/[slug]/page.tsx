@@ -6,6 +6,8 @@ import { FilmEvidenceMap } from "@/components/film-modules/evidence-map";
 import { FilmModuleList, getVisibleFilmModules } from "@/components/film-modules/film-module-renderer";
 import { FilmSceneTable } from "@/components/film-modules/scene-table";
 import { FilmComparisonView } from "@/components/film-comparison";
+import { EvidenceLensProvider } from "@/components/telescopic/evidence-lens-provider";
+import { buildEvidenceLensPayload } from "@/lib/evidence-lens";
 import { projectFilmComparison } from "@/lib/film-module-projection";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { SpoilerDeepLinkGuard } from "@/components/spoiler-deep-link-guard";
@@ -95,9 +97,15 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
     spoilerLevel,
     sourcesById: new Map(sourceRecords.map((source) => [source.id, source])),
   };
+  const lensPayload = buildEvidenceLensPayload({
+    filmPackage,
+    visibleModules,
+    spoilerLevel,
+    samePageRegister: true,
+  });
 
   return (
-    <>
+    <EvidenceLensProvider payload={lensPayload}>
       <SpoilerDeepLinkGuard spoilerLevel={spoilerLevel} />
 
       <section className="sectionShell filmPageHero" aria-labelledby="film-title">
@@ -156,6 +164,15 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
               {decision ? <Link href={`${outlineBase}#${decision.id}`}>По решениям</Link> : null}
               {hasVisibleScenes ? <Link href={`${outlineBase}#film-scene-table-title`}>По сценам</Link> : null}
               {hasVisibleEvidence ? <Link href={`${outlineBase}#evidence-register-title`}>По опорам</Link> : null}
+              {hasVisibleEvidence ? (
+                <a
+                  className="telescopicExplorerTrigger"
+                  href={`${outlineBase}#evidence-register-title`}
+                  data-evidence-explorer="true"
+                >
+                  Опоры по слоям · {lensPayload.records.length}
+                </a>
+              ) : null}
             </nav>
           ) : null}
         </div>
@@ -215,6 +232,6 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
       />
 
       <FilmModuleList context={moduleContext} modules={visibleModules} />
-    </>
+    </EvidenceLensProvider>
   );
 }
