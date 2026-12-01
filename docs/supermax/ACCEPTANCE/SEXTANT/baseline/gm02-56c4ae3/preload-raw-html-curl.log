@@ -1,0 +1,7 @@
+gm02-56c4ae3 /films/the-truman-show/study/kitchen?spoilers=full: preload-as-font total=6, inside <head>=6; :HL=10; @font-face=0
+gm02-56c4ae3 /films/the-truman-show?spoilers=full: preload-as-font total=6, inside <head>=6; :HL=11; @font-face=0
+gm02-56c4ae3 /: preload-as-font total=12, inside <head>=12; :HL=10; @font-face=0
+gm02-2d7b2bb /films/the-truman-show/study/kitchen?spoilers=full: preload-as-font total=0, inside <head>=0; :HL=10; @font-face=0
+gm02-2d7b2bb /films/the-truman-show?spoilers=full: preload-as-font total=0, inside <head>=0; :HL=11; @font-face=0
+gm02-2d7b2bb /: preload-as-font total=6, inside <head>=6; :HL=10; @font-face=0
+404/23270 404/23270 404/23270 404/23270 404/23270 404/23270 2026-12-01T06:26Z — static routes (/, /catalog, /methodology, /dive, /labs) on 56c4ae3: 12 <link as=font> in <head> = 6 explicit (layout.tsx, 'rel as type href' order) + 6 hoisted duplicates ('href as crossorigin type' order, React Float at prerender), 6 unique hrefs; dynamic study/film: exactly 6. 2d7b2bb /: 6 (preload() hoisted). e81 c0f19fe /: 6 (preload() hoisted), study: 0. Old URLs /fonts/*-wght-normal.woff2 → 404 on 56c4ae3 (renamed to /fonts/<family>-<subset>.woff2, 12 faces 335 300 B; @fontsource-variable imports removed).

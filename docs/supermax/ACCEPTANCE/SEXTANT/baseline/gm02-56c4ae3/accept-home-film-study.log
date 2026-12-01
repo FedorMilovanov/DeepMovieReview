@@ -1,0 +1,33 @@
+06:28:13 browser 153.0.8010.0 · base http://127.0.0.1:4127 · label gm02@56c4ae3
+06:28:13 [home] /
+06:28:27    desktop screen  200 h1=1 words=363 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+06:28:30    desktop reduced 200 h1=1 words=363 overflowX=false running@load=0 maxRunning=0 stuck=0
+06:28:37    desktop forced  200 h1=1 words=363 overflowX=false clipText=0
+06:28:40    desktop nojs    200 h1=1 words=363 overflowX=false
+06:28:42    desktop print   200 h1=1 words=363 overflowX=false
+06:28:54    mobile  screen  200 h1=1 words=361 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+06:28:57    mobile  reduced 200 h1=1 words=361 overflowX=false running@load=0 maxRunning=0 stuck=0
+06:29:05    mobile  forced  200 h1=1 words=361 overflowX=false clipText=0
+06:29:06    mobile  nojs    200 h1=1 words=361 overflowX=false
+06:29:07 [film] /films/the-truman-show
+06:29:21    desktop screen  200 h1=1 words=543 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+06:29:26    desktop reduced 200 h1=1 words=543 overflowX=false running@load=0 maxRunning=0 stuck=0
+06:29:35    desktop forced  200 h1=1 words=543 overflowX=false clipText=0
+06:29:39    desktop nojs    200 h1=1 words=543 overflowX=false
+06:29:41    desktop print   200 h1=1 words=769 overflowX=false
+06:29:54    mobile  screen  200 h1=1 words=541 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+06:29:58    mobile  reduced 200 h1=1 words=541 overflowX=false running@load=0 maxRunning=0 stuck=0
+06:30:06    mobile  forced  200 h1=1 words=541 overflowX=false clipText=0
+06:30:09    mobile  nojs    200 h1=1 words=541 overflowX=false
+06:30:09 [study] /films/the-truman-show/study/kitchen
+06:30:19    desktop screen  200 h1=1 words=100 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+06:30:21    desktop reduced 200 h1=1 words=100 overflowX=false running@load=0 maxRunning=0 stuck=0
+06:30:23    desktop forced  200 h1=1 words=100 overflowX=false clipText=0
+06:30:25    desktop nojs    200 h1=1 words=100 overflowX=false
+06:30:26    desktop print   200 h1=1 words=100 overflowX=false
+06:30:36    mobile  screen  200 h1=1 words=98 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+06:30:38    mobile  reduced 200 h1=1 words=98 overflowX=false running@load=0 maxRunning=0 stuck=0
+06:30:39    mobile  forced  200 h1=1 words=98 overflowX=false clipText=0
+06:30:40    mobile  nojs    200 h1=1 words=98 overflowX=false
+06:30:40 done → /tmp/acc/final/gm02-56c4ae3/results.json
+GM72ACC_EXIT=0
