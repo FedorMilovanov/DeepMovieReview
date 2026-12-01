@@ -218,7 +218,12 @@ export function VerdictCore() {
         className={styles.optics}
         aria-hidden="true"
         animate={opticsAnimate}
-        transition={{ duration: 12, repeat: reducedMotion ? 0 : Infinity, ease: "easeInOut" }}
+        // РЕД.67 (SEXTANT finding 4 / recipe A, experience-contract DoD): under
+        // reduced motion the rest pose must snap, not glide — `repeat: 0` alone
+        // still ran the 12s rotate/opacity tweens once. duration 0 stops them;
+        // everyone else keeps the full 12s loop. Never `initial={false}` here:
+        // that would kill the animation for all readers (SEXTANT 7298885953).
+        transition={reducedMotion ? { duration: 0 } : { duration: 12, repeat: Infinity, ease: "easeInOut" }}
       />
       <div className={styles.meta} aria-hidden="true">
         <span>Ядро вердикта / адаптивно</span>

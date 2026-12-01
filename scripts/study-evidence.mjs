@@ -623,6 +623,40 @@ for (const width of [1440, 390]) {
   record("РЕД.66 header outline trigger clears the menu button at 320/375/390 (44px touch)", ok, JSON.stringify(rows));
 }
 
+// РЕД.67 (SEXTANT finding 4 / recipe A; experience-contract DoD «reduced-motion
+// equivalent»): the verdict-core optics used to run two 12s tweens even under
+// prefers-reduced-motion (`repeat: 0` still glided to the rest pose over 12s).
+// Lock both directions: reduce → no running optics animation; auto → the 12s
+// loop is alive (guards against an `initial={false}`-style kill for everyone).
+{
+  const opticsProbe = async (reducedMotion) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion });
+    const page = await ctx.newPage();
+    try {
+      await page.goto(BASE + "/films/the-truman-show?spoilers=full", { waitUntil: "load" });
+      await page.waitForTimeout(2500);
+      return await page.evaluate(() => {
+        const el = document.querySelector('[class*="optics"]');
+        const running = document.getAnimations().filter((a) => a.playState === "running"
+          && a.effect?.target instanceof Element && a.effect.target.matches('[class*="optics"]'));
+        return { present: !!el, running: running.length,
+          durations: running.map((a) => a.effect?.getTiming?.().duration) };
+      });
+    } finally {
+      await ctx.close();
+    }
+  };
+  try {
+    const reduced = await opticsProbe("reduce");
+    const auto = await opticsProbe("no-preference");
+    record("РЕД.67 verdict-core optics: reduced-motion snaps to rest, auto keeps the 12s loop",
+      reduced.present && reduced.running === 0 && auto.present && auto.running >= 1 && auto.durations.includes(12000),
+      JSON.stringify({ reduced, auto }));
+  } catch (e) {
+    record("РЕД.67 verdict-core optics: reduced-motion snaps to rest, auto keeps the 12s loop", false, String(e).split("\n")[0]);
+  }
+}
+
 await browser.close();
 const failed = results.filter(r => !r.ok);
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ base: BASE, generatedAt: new Date().toISOString(), results }, null, 2));
