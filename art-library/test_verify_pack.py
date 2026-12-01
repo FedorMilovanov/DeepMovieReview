@@ -108,6 +108,17 @@ class VerifyPackTests(unittest.TestCase):
         self.assertIn("unexpected: assets/extra.txt", failures)
         self.assertIn("archive fileCount: expected 1, got 2", failures)
 
+    def test_rejects_corrupt_zip_member_crc(self) -> None:
+        self.write_fixture([("assets/a.txt", b"alpha")])
+        corrupted = self.archive.read_bytes().replace(b"alpha", b"omega", 1)
+        self.archive.write_bytes(corrupted)
+        manifest = json.loads(self.manifest.read_text(encoding="utf-8"))
+        manifest["archiveSha256"] = hashlib.sha256(corrupted).hexdigest()
+        manifest["archiveBytes"] = len(corrupted)
+        self.manifest.write_text(json.dumps(manifest), encoding="utf-8")
+        failures = VERIFY_PACK.verify_archive(self.archive, self.manifest)
+        self.assertIn("archive CRC: corrupt member: assets/a.txt", failures)
+
 
 if __name__ == "__main__":
     unittest.main()
