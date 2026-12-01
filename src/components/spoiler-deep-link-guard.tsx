@@ -27,7 +27,7 @@ export function SpoilerDeepLinkGuard({ spoilerLevel }: { spoilerLevel: SpoilerLe
       if (target) {
         let revealed = false;
         for (let ancestor: HTMLElement | null = target; ancestor; ancestor = ancestor.parentElement) {
-          if (ancestor instanceof HTMLDetailsElement && !ancestor.open) {
+          if (ancestor instanceof HTMLDetailsElement && !ancestor.open && ancestor.id !== "film-evidence-appendix") {
             ancestor.open = true;
             revealed = true;
           }
@@ -73,7 +73,7 @@ export function SpoilerDeepLinkGuard({ spoilerLevel }: { spoilerLevel: SpoilerLe
           const el = document.getElementById(decodeURIComponent(hash));
           if (el) {
             for (let p: HTMLElement | null = el; p; p = p.parentElement) {
-              if (p instanceof HTMLDetailsElement && !p.open) {
+              if (p instanceof HTMLDetailsElement && !p.open && p.id !== "film-evidence-appendix") {
                 p.open = true;
               }
             }
