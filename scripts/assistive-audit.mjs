@@ -445,12 +445,12 @@ try {
   // summary name one word at a time and falsely stop on its day number.
   if (mac) await delay(200);
   await action("mobile evidence link in scene", async () => {
-    const first = await perform(mac ? reader.keyboardCommands.findNextLink : reader.keyboardCommands.moveToNextLink, navigationOptions);
-    if (mac && /Link not found/i.test(first.join(" "))) {
+    await perform(mac ? reader.keyboardCommands.findNextLink : reader.keyboardCommands.moveToNextLink, navigationOptions);
+    const speech = await reader.spokenPhraseLog();
+    if (mac && (!speech?.length || /Link not found/i.test(speech.join(" ")))) {
       await delay(250);
-      return perform(reader.keyboardCommands.findNextLink, navigationOptions);
+      await perform(reader.keyboardCommands.findNextLink, navigationOptions);
     }
-    return first;
   }, [/день\s*10\s*909/i, /link|ссылк/i]);
   if (mac) {
     // The evidence link sits inside a disclosure list inside a scene table.
