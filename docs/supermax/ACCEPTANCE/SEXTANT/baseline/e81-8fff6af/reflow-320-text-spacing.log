@@ -1,0 +1,15 @@
+home          200  320px: scrollWidth 320 ✓   text-spacing: 320 ✓   clipped text: 0 ⚠ +1 div.appShell «CAUSTICS BEYOND THE FRAME МЕ» 320x4795/349x4795
+catalog       200  320px: scrollWidth 320 ✓   text-spacing: 320 ✓   clipped text: 0
+film          200  320px: scrollWidth 320 ✓   text-spacing: 320 ✓   clipped text: 0
+reader        200  320px: scrollWidth 320 ✓   text-spacing: 320 ✓   clipped text: 0
+study         200  320px: scrollWidth 320 ✓   text-spacing: 320 ✓   clipped text: 0
+dive          200  320px: scrollWidth 320 ✓   text-spacing: 320 ✓   clipped text: 0
+session       404  320px: scrollWidth 320 ✓   text-spacing: 320 ✓   clipped text: 0
+session-entry 404  320px: scrollWidth 320 ✓   text-spacing: 320 ✓   clipped text: 0
+film-full     200  320px: scrollWidth 320 ✓   text-spacing: 320 ✓   clipped text: 0
+film-minor    200  320px: scrollWidth 320 ✓   text-spacing: 320 ✓   clipped text: 0
+film-major    200  320px: scrollWidth 320 ✓   text-spacing: 320 ✓   clipped text: 0
+film-ending   200  320px: scrollWidth 320 ✓   text-spacing: 320 ✓   clipped text: 0
+reader-full   200  320px: scrollWidth 320 ✓   text-spacing: 320 ✓   clipped text: 0
+methodology   200  320px: scrollWidth 320 ✓   text-spacing: 320 ✓   clipped text: 0 ⚠ +1 div.appShell «CAUSTICS BEYOND THE FRAME МЕ» 320x10152/324x10152
+labs-scene-autopsy 200  320px: scrollWidth 320 ✓   text-spacing: 320 ✓   clipped text: 0 ⚠ +1 div.appShell «CAUSTICS BEYOND THE FRAME МЕ» 320x6802/326x6802

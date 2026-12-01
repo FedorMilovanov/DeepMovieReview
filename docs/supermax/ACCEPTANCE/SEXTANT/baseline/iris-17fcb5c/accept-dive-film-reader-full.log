@@ -1,0 +1,33 @@
+05:32:57 browser 153.0.8010.0 · base http://127.0.0.1:4123 · label iris@17fcb5c
+05:32:58 [film] /films/the-truman-show
+05:33:12    desktop screen  200 h1=1 words=570 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+05:33:17    desktop reduced 200 h1=1 words=570 overflowX=false running@load=0 maxRunning=0 stuck=0
+05:33:26    desktop forced  200 h1=1 words=570 overflowX=false clipText=0
+05:33:29    desktop nojs    200 h1=1 words=570 overflowX=false
+05:33:32    desktop print   200 h1=1 words=785 overflowX=false
+05:33:45    mobile  screen  200 h1=1 words=568 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+05:33:49    mobile  reduced 200 h1=1 words=568 overflowX=false running@load=0 maxRunning=0 stuck=0
+05:33:57    mobile  forced  200 h1=1 words=568 overflowX=false clipText=0
+05:33:59    mobile  nojs    200 h1=1 words=568 overflowX=false
+05:34:00 [dive] /films/the-truman-show/dive
+05:34:10    desktop screen  200 h1=1 words=741 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+05:34:15    desktop reduced 200 h1=1 words=741 overflowX=false running@load=0 maxRunning=0 stuck=0
+05:34:20    desktop forced  200 h1=1 words=741 overflowX=false clipText=0
+05:34:24    desktop nojs    200 h1=1 words=759 overflowX=false
+05:34:27    desktop print   200 h1=1 words=741 overflowX=false
+05:34:37    mobile  screen  200 h1=1 words=739 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+05:34:43    mobile  reduced 200 h1=1 words=739 overflowX=false running@load=0 maxRunning=0 stuck=0
+05:34:49    mobile  forced  200 h1=1 words=739 overflowX=false clipText=0
+05:34:52    mobile  nojs    200 h1=1 words=757 overflowX=false
+05:34:53 [reader-full] /films/the-truman-show/article?spoilers=full
+05:35:44    desktop screen  200 h1=1 words=6440 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+05:36:13    desktop reduced 200 h1=1 words=6440 overflowX=false running@load=2 maxRunning=2 stuck=0
+05:36:55    desktop forced  200 h1=1 words=6440 overflowX=false clipText=0
+05:37:18    desktop nojs    200 h1=1 words=6440 overflowX=false
+05:37:37    desktop print   200 h1=1 words=15746 overflowX=false
+05:38:26    mobile  screen  200 h1=1 words=6438 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+05:38:54    mobile  reduced 200 h1=1 words=6438 overflowX=false running@load=2 maxRunning=2 stuck=0
+05:39:35    mobile  forced  200 h1=1 words=6438 overflowX=false clipText=0
+05:39:53    mobile  nojs    200 h1=1 words=6438 overflowX=false
+05:39:53 done → /tmp/acc/final/iris-17fcb5c/results.json
+IRIS17ACC_EXIT=0

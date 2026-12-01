@@ -1,0 +1,14 @@
+05:30:56 browser 153.0.8010.0 · base http://127.0.0.1:4122 · label iris@44c8a52
+05:30:57 [home] /
+05:31:12    desktop screen  200 h1=1 words=363 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+05:31:16    desktop reduced 200 h1=1 words=363 overflowX=false running@load=0 maxRunning=0 stuck=0
+05:31:24    desktop forced  200 h1=1 words=363 overflowX=false clipText=0
+05:31:27    desktop nojs    200 h1=1 words=363 overflowX=false
+05:31:30    desktop print   200 h1=1 words=363 overflowX=false
+05:31:42    mobile  screen  200 h1=1 words=361 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+05:31:45    mobile  reduced 200 h1=1 words=361 overflowX=false running@load=0 maxRunning=0 stuck=0
+05:31:52    mobile  forced  200 h1=1 words=361 overflowX=false clipText=0
+05:31:54    mobile  nojs    200 h1=1 words=361 overflowX=false
+05:31:54 merged modes screen,reduced,forced,nojs,print into /tmp/acc/final/iris-44c8a52/results.json
+05:31:54 done → /tmp/acc/final/iris-44c8a52-home/results.json
+IRIS44HOME_EXIT=0

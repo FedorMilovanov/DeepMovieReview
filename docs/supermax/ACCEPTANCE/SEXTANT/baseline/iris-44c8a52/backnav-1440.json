@@ -1,0 +1,537 @@
+{
+ "base": "http://127.0.0.1:4122",
+ "label": "iris@44c8a52",
+ "rows": [
+  {
+   "step": "A1 film NONE",
+   "note": "",
+   "url": "/films/the-truman-show",
+   "navType": "navigate",
+   "h1": "Шоу Трумана: человек, который заметил камеру",
+   "words": 564,
+   "detailsOpen": 3,
+   "detailsTotal": 31,
+   "spoilerCtrl": {
+    "label": "Уровень спойлеров в досье",
+    "current": [
+     "Без спойлеров"
+    ],
+    "links": [
+     "Без спойлеров→/films/the-truman-show",
+     "Небольшие→?spoilers=minor",
+     "Значительные→?spoilers=major",
+     "Финал→?spoilers=ending",
+     "Полный разбор→?spoilers=full"
+    ]
+   },
+   "toNone": 0,
+   "toFull": 1,
+   "quality": {
+    "summary": "Качество Авто",
+    "open": false
+   },
+   "scrollY": 0,
+   "scrollRestoration": "auto",
+   "historyLength": 2,
+   "cls": 0.0008,
+   "shifts": [
+    {
+     "t": 227,
+     "v": 0,
+     "src": [
+      "nav.siteNav",
+      "#text"
+     ]
+    },
+    {
+     "t": 469,
+     "v": 0.0007,
+     "src": [
+      "nav.siteNav"
+     ]
+    }
+   ],
+   "stored": {},
+   "errorsSoFar": 0
+  },
+  {
+   "step": "A2 film FULL",
+   "note": "opened details#film-evidence-appendix («Приложение: сцены, источники и аналитическое досье») → clicked FULL link",
+   "url": "/films/the-truman-show?spoilers=full",
+   "navType": "navigate",
+   "h1": "Шоу Трумана: человек, который заметил камеру",
+   "words": 6378,
+   "detailsOpen": 11,
+   "detailsTotal": 353,
+   "spoilerCtrl": {
+    "label": "Уровень спойлеров в досье",
+    "current": [
+     "Полный разбор"
+    ],
+    "links": [
+     "Без спойлеров→/films/the-truman-show",
+     "Небольшие→?spoilers=minor",
+     "Значительные→?spoilers=major",
+     "Финал→?spoilers=ending",
+     "Полный разбор→?spoilers=full"
+    ]
+   },
+   "toNone": 0,
+   "toFull": 195,
+   "quality": {
+    "summary": "Качество Авто",
+    "open": false
+   },
+   "scrollY": 0,
+   "scrollRestoration": "auto",
+   "historyLength": 3,
+   "cls": 0.0009,
+   "shifts": [
+    {
+     "t": 816,
+     "v": 0.0009,
+     "src": [
+      "nav.siteNav"
+     ]
+    }
+   ],
+   "stored": {},
+   "errorsSoFar": 0
+  },
+  {
+   "step": "A3 reader FULL",
+   "note": "no visible film→reader link with spoilers=full → direct URL",
+   "url": "/films/the-truman-show?spoilers=full",
+   "navType": "navigate",
+   "h1": "Шоу Трумана: человек, который заметил камеру",
+   "words": 6378,
+   "detailsOpen": 11,
+   "detailsTotal": 353,
+   "spoilerCtrl": {
+    "label": "Уровень спойлеров в досье",
+    "current": [
+     "Полный разбор"
+    ],
+    "links": [
+     "Без спойлеров→/films/the-truman-show",
+     "Небольшие→?spoilers=minor",
+     "Значительные→?spoilers=major",
+     "Финал→?spoilers=ending",
+     "Полный разбор→?spoilers=full"
+    ]
+   },
+   "toNone": 0,
+   "toFull": 195,
+   "quality": {
+    "summary": "Качество Авто",
+    "open": false
+   },
+   "scrollY": 0,
+   "scrollRestoration": "auto",
+   "historyLength": 4,
+   "cls": 0.0009,
+   "shifts": [
+    {
+     "t": 682,
+     "v": 0.0009,
+     "src": [
+      "nav.siteNav"
+     ]
+    }
+   ],
+   "stored": {},
+   "errorsSoFar": 3
+  },
+  {
+   "step": "A4 BACK → film FULL",
+   "note": "scrollY before leaving=1800",
+   "url": "/films/the-truman-show?spoilers=full",
+   "navType": "back_forward",
+   "h1": "Шоу Трумана: человек, который заметил камеру",
+   "words": 6378,
+   "detailsOpen": 11,
+   "detailsTotal": 353,
+   "spoilerCtrl": {
+    "label": "Уровень спойлеров в досье",
+    "current": [
+     "Полный разбор"
+    ],
+    "links": [
+     "Без спойлеров→/films/the-truman-show",
+     "Небольшие→?spoilers=minor",
+     "Значительные→?spoilers=major",
+     "Финал→?spoilers=ending",
+     "Полный разбор→?spoilers=full"
+    ]
+   },
+   "toNone": 0,
+   "toFull": 195,
+   "quality": {
+    "summary": "Качество Авто",
+    "open": false
+   },
+   "scrollY": 1800,
+   "scrollRestoration": "auto",
+   "historyLength": 4,
+   "cls": 0.4113,
+   "shifts": [
+    {
+     "t": 904,
+     "v": 0.4113,
+     "src": [
+      "section.sectionShell",
+      "nav.siteNav"
+     ]
+    }
+   ],
+   "stored": {},
+   "errorsSoFar": 6
+  },
+  {
+   "step": "A5 FORWARD → reader FULL",
+   "note": "",
+   "url": "/films/the-truman-show?spoilers=full",
+   "navType": "back_forward",
+   "h1": "Шоу Трумана: человек, который заметил камеру",
+   "words": 6378,
+   "detailsOpen": 11,
+   "detailsTotal": 353,
+   "spoilerCtrl": {
+    "label": "Уровень спойлеров в досье",
+    "current": [
+     "Полный разбор"
+    ],
+    "links": [
+     "Без спойлеров→/films/the-truman-show",
+     "Небольшие→?spoilers=minor",
+     "Значительные→?spoilers=major",
+     "Финал→?spoilers=ending",
+     "Полный разбор→?spoilers=full"
+    ]
+   },
+   "toNone": 0,
+   "toFull": 195,
+   "quality": {
+    "summary": "Качество Авто",
+    "open": false
+   },
+   "scrollY": 0,
+   "scrollRestoration": "auto",
+   "historyLength": 4,
+   "cls": 0.0009,
+   "shifts": [
+    {
+     "t": 634,
+     "v": 0.0009,
+     "src": [
+      "nav.siteNav"
+     ]
+    }
+   ],
+   "stored": {},
+   "errorsSoFar": 6
+  },
+  {
+   "step": "A6 home",
+   "note": "via header brand link",
+   "url": "/",
+   "navType": "back_forward",
+   "h1": "Look beyondthe frame",
+   "words": 363,
+   "detailsOpen": 0,
+   "detailsTotal": 1,
+   "spoilerCtrl": null,
+   "toNone": 0,
+   "toFull": 0,
+   "quality": {
+    "summary": "Качество Авто",
+    "open": false
+   },
+   "scrollY": 724,
+   "scrollRestoration": "auto",
+   "historyLength": 5,
+   "cls": 0.0009,
+   "shifts": [
+    {
+     "t": 634,
+     "v": 0.0009,
+     "src": [
+      "nav.siteNav"
+     ]
+    }
+   ],
+   "stored": {},
+   "errorsSoFar": 6
+  },
+  {
+   "step": "A7 BACK → reader FULL",
+   "note": "",
+   "url": "/films/the-truman-show?spoilers=full",
+   "navType": "back_forward",
+   "h1": "Шоу Трумана: человек, который заметил камеру",
+   "words": 6378,
+   "detailsOpen": 11,
+   "detailsTotal": 353,
+   "spoilerCtrl": {
+    "label": "Уровень спойлеров в досье",
+    "current": [
+     "Полный разбор"
+    ],
+    "links": [
+     "Без спойлеров→/films/the-truman-show",
+     "Небольшие→?spoilers=minor",
+     "Значительные→?spoilers=major",
+     "Финал→?spoilers=ending",
+     "Полный разбор→?spoilers=full"
+    ]
+   },
+   "toNone": 0,
+   "toFull": 195,
+   "quality": {
+    "summary": "Качество Авто",
+    "open": false
+   },
+   "scrollY": 0,
+   "scrollRestoration": "auto",
+   "historyLength": 5,
+   "cls": 0.0009,
+   "shifts": [
+    {
+     "t": 634,
+     "v": 0.0009,
+     "src": [
+      "nav.siteNav"
+     ]
+    }
+   ],
+   "stored": {},
+   "errorsSoFar": 9
+  },
+  {
+   "step": "B1 film FULL (storage empty)",
+   "note": "",
+   "url": "/films/the-truman-show?spoilers=full",
+   "navType": "navigate",
+   "h1": "Шоу Трумана: человек, который заметил камеру",
+   "words": 6378,
+   "detailsOpen": 11,
+   "detailsTotal": 353,
+   "spoilerCtrl": {
+    "label": "Уровень спойлеров в досье",
+    "current": [
+     "Полный разбор"
+    ],
+    "links": [
+     "Без спойлеров→/films/the-truman-show",
+     "Небольшие→?spoilers=minor",
+     "Значительные→?spoilers=major",
+     "Финал→?spoilers=ending",
+     "Полный разбор→?spoilers=full"
+    ]
+   },
+   "toNone": 0,
+   "toFull": 195,
+   "quality": {
+    "summary": "Качество Авто",
+    "open": false
+   },
+   "scrollY": 0,
+   "scrollRestoration": "auto",
+   "historyLength": 5,
+   "cls": 0.0009,
+   "shifts": [
+    {
+     "t": 578,
+     "v": 0.0009,
+     "src": [
+      "nav.siteNav"
+     ]
+    }
+   ],
+   "stored": {},
+   "errorsSoFar": 9
+  },
+  {
+   "step": "B2 after choosing Lite",
+   "note": "[\"АВТО Подстраиваться под устройство и изм\",\"LITE Статичная подача без дорогих GPU-эф\",\"СИСТЕМНОЕ Следовать настройке «уменьшенн\",\"УМЕНЬШЕННОЕ Сократить кинематографичное \"]",
+   "url": "/films/the-truman-show?spoilers=full",
+   "navType": "navigate",
+   "h1": "Шоу Трумана: человек, который заметил камеру",
+   "words": 6412,
+   "detailsOpen": 12,
+   "detailsTotal": 353,
+   "spoilerCtrl": {
+    "label": "Уровень спойлеров в досье",
+    "current": [
+     "Полный разбор"
+    ],
+    "links": [
+     "Без спойлеров→/films/the-truman-show",
+     "Небольшие→?spoilers=minor",
+     "Значительные→?spoilers=major",
+     "Финал→?spoilers=ending",
+     "Полный разбор→?spoilers=full"
+    ]
+   },
+   "toNone": 0,
+   "toFull": 195,
+   "quality": {
+    "summary": "Качество Lite",
+    "open": true
+   },
+   "scrollY": 47359,
+   "scrollRestoration": "auto",
+   "historyLength": 5,
+   "cls": 0.0009,
+   "shifts": [
+    {
+     "t": 578,
+     "v": 0.0009,
+     "src": [
+      "nav.siteNav"
+     ]
+    }
+   ],
+   "stored": {
+    "dmr:experience-mode": "lite"
+   },
+   "errorsSoFar": 12
+  },
+  {
+   "step": "B3 reload",
+   "note": "",
+   "url": "/films/the-truman-show?spoilers=full",
+   "navType": "reload",
+   "h1": "Шоу Трумана: человек, который заметил камеру",
+   "words": 6378,
+   "detailsOpen": 11,
+   "detailsTotal": 353,
+   "spoilerCtrl": {
+    "label": "Уровень спойлеров в досье",
+    "current": [
+     "Полный разбор"
+    ],
+    "links": [
+     "Без спойлеров→/films/the-truman-show",
+     "Небольшие→?spoilers=minor",
+     "Значительные→?spoilers=major",
+     "Финал→?spoilers=ending",
+     "Полный разбор→?spoilers=full"
+    ]
+   },
+   "toNone": 0,
+   "toFull": 195,
+   "quality": {
+    "summary": "Качество Lite",
+    "open": false
+   },
+   "scrollY": 47359,
+   "scrollRestoration": "auto",
+   "historyLength": 5,
+   "cls": 0.4719,
+   "shifts": [
+    {
+     "t": 518,
+     "v": 0.4719,
+     "src": [
+      "section.sectionShell",
+      "footer.sectionShell",
+      "section.sectionShell"
+     ]
+    }
+   ],
+   "stored": {
+    "dmr:experience-mode": "lite"
+   },
+   "errorsSoFar": 12
+  },
+  {
+   "step": "B4 home",
+   "note": "",
+   "url": "/",
+   "navType": "navigate",
+   "h1": "Look beyondthe frame",
+   "words": 363,
+   "detailsOpen": 0,
+   "detailsTotal": 1,
+   "spoilerCtrl": null,
+   "toNone": 0,
+   "toFull": 0,
+   "quality": {
+    "summary": "Качество Lite",
+    "open": false
+   },
+   "scrollY": 0,
+   "scrollRestoration": "auto",
+   "historyLength": 5,
+   "cls": 0,
+   "shifts": [],
+   "stored": {
+    "dmr:experience-mode": "lite"
+   },
+   "errorsSoFar": 12
+  },
+  {
+   "step": "B5 BACK → film FULL",
+   "note": "",
+   "url": "/films/the-truman-show?spoilers=full",
+   "navType": "back_forward",
+   "h1": "Шоу Трумана: человек, который заметил камеру",
+   "words": 6378,
+   "detailsOpen": 11,
+   "detailsTotal": 353,
+   "spoilerCtrl": {
+    "label": "Уровень спойлеров в досье",
+    "current": [
+     "Полный разбор"
+    ],
+    "links": [
+     "Без спойлеров→/films/the-truman-show",
+     "Небольшие→?spoilers=minor",
+     "Значительные→?spoilers=major",
+     "Финал→?spoilers=ending",
+     "Полный разбор→?spoilers=full"
+    ]
+   },
+   "toNone": 0,
+   "toFull": 195,
+   "quality": {
+    "summary": "Качество Lite",
+    "open": false
+   },
+   "scrollY": 47359,
+   "scrollRestoration": "auto",
+   "historyLength": 5,
+   "cls": 0.4719,
+   "shifts": [
+    {
+     "t": 655,
+     "v": 0.4719,
+     "src": [
+      "section.sectionShell",
+      "footer.sectionShell",
+      "section.sectionShell"
+     ]
+    }
+   ],
+   "stored": {
+    "dmr:experience-mode": "lite"
+   },
+   "errorsSoFar": 12
+  }
+ ],
+ "errors": [
+  "console.warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+  "console.warning: No available adapters.",
+  "console.warning: THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.",
+  "console.warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+  "console.warning: No available adapters.",
+  "console.warning: THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.",
+  "console.warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+  "console.warning: No available adapters.",
+  "console.warning: THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.",
+  "console.warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+  "console.warning: No available adapters.",
+  "console.warning: THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend."
+ ]
+}
