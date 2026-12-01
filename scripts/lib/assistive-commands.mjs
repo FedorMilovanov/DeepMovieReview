@@ -19,7 +19,7 @@ export const sceneSupportDisclosureCollapsed = /\bcollapsed\b|св[её]рнут
 // VoiceOver may announce the selected skip link and Safari's Page Menu rather
 // than saying "Item Chooser" (observed on bab389e). This only gates the setup:
 // selecting web content, entering it, and speaking the real link remain required.
-export const voiceOverChooserSpeech = /item chooser|VoiceOver Menu|On item\s+Перейти к содержимому\.\s*Page Menu/i;
+export const voiceOverChooserSpeech = /item chooser|VoiceOver Menu|On item\s+(?:vertical splitter|Перейти к содержимому\.\s*Page Menu)/i;
 
 // A generic VoiceOver table-help hint proves neither the expected caption nor
 // the role. A read-only Describe Item can request the missing announcement.
