@@ -1,0 +1,25 @@
+diff --git a/src/components/spoiler-level-control.tsx b/src/components/spoiler-level-control.tsx
+index 21d73e2..a1668e1 100644
+--- a/src/components/spoiler-level-control.tsx
++++ b/src/components/spoiler-level-control.tsx
+@@ -3,6 +3,8 @@ import { SPOILER_LEVELS, type SpoilerLevel, withSpoilerQuery } from "@/lib/spoil
+ type SpoilerLevelControlProps = {
+   pathname: string;
+   current: SpoilerLevel;
++  /** Distinct accessible name when more than one control renders on a page. */
++  label?: string;
+ };
+ 
+ const LABELS: Record<SpoilerLevel, string> = {
+@@ -15,9 +17,9 @@ const LABELS: Record<SpoilerLevel, string> = {
+ 
+ // Use ordinary document navigation for a spoiler boundary: the next view is the
+ // independently projected response, even before hydration or when scripts fail.
+-export function SpoilerLevelControl({ pathname, current }: SpoilerLevelControlProps) {
++export function SpoilerLevelControl({ pathname, current, label = "Уровень спойлеров" }: SpoilerLevelControlProps) {
+   return (
+-    <nav className="spoilerControl" aria-label="Уровень спойлеров">
++    <nav className="spoilerControl" aria-label={label}>
+       <span className="microLabel">Спойлеры</span>
+       <div className="spoilerOptions">
+         {SPOILER_LEVELS.map((level, index) => (
