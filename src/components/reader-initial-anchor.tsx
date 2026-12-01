@@ -118,6 +118,7 @@ export function ReaderInitialAnchor() {
 
     const start = () => {
       if (stopped) return;
+      land();
       frame = requestAnimationFrame(wait);
     };
 
