@@ -1,0 +1,36 @@
+[
+  {
+    "hash": "#truman-article-bonds",
+    "early": {
+      "slot": 0,
+      "outline": 0,
+      "cls": "readingOutline",
+      "targetAbs": 14844,
+      "docH": 24492
+    },
+    "late": {
+      "slot": 44,
+      "outline": 44,
+      "cls": "readingOutline",
+      "targetAbs": 14376,
+      "docH": 24024
+    }
+  },
+  {
+    "hash": "(top)",
+    "early": {
+      "slot": 0,
+      "outline": 0,
+      "cls": "readingOutline",
+      "targetAbs": 14844,
+      "docH": 24492
+    },
+    "late": {
+      "slot": 44,
+      "outline": 44,
+      "cls": "readingOutline",
+      "targetAbs": 14376,
+      "docH": 24024
+    }
+  }
+]

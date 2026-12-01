@@ -1,0 +1,30 @@
+{
+  "early": {
+    "words": 2517,
+    "sections": 13,
+    "details": 197,
+    "openDetails": 4,
+    "hidden": 2,
+    "ariaHidden": 28,
+    "docH": 23999,
+    "readingMode": [
+      "readingOutlineSlot",
+      "readingOutlineFull",
+      "readingOutline"
+    ]
+  },
+  "late": {
+    "words": 2486,
+    "sections": 23,
+    "details": 204,
+    "openDetails": 10,
+    "hidden": 2,
+    "ariaHidden": 37,
+    "docH": 24024,
+    "readingMode": [
+      "readingOutlineSlot",
+      "readingOutline",
+      "readingOutlineTrigger"
+    ]
+  }
+}

@@ -531,3 +531,24 @@ A spatial surface is only as deep as the content its nodes can actually deliver.
   a surface is before applying the floor in `docs/supermax/QUALITY-BAR.md`.
 
 Measured binding audit and the landing defect: `docs/supermax/AUDITS/evidence/round22-binding-audit.txt`.
+
+## 33. Entry paths are part of the measurement
+
+A page is not measured until every way a reader enters it is measured.
+
+- **Measure CLS on deep-link entry, not only at the top.** A global post-hydration height change is
+  invisible when the reader starts at the top and severe when it happens above their position.
+  Measured on one page: 0.0192 at top entry versus 0.4766 entering at a section anchor.
+- **Cover at least two deep anchors of different classes** (a prose block and a table row) at 390 and
+  1440, and check where the target settles, not just the score.
+- **Measure remedies in combination.** Fixing one defect can expose another: correcting the anchor
+  landing moved the reader into a region where an existing shift became visible (0.0086 -> 0.4677).
+  Report the matrix baseline / fix A / fix B / A+B.
+- **Stabilise structure across hydration.** Server-render the final structure or reserve the space the
+  hydrated apparatus will occupy, so content above a deep-link target cannot change height. A DOM
+  census before and after hydration (element counts and index paths) reveals restructuring that a
+  height-only diff misses.
+- **Attribute honestly.** When the symptom is measured but the responsible component is not yet
+  identified, publish the magnitude, timing and entry-path dependence and say the attribution is open.
+
+Measured landing matrix and the deep-link CLS defect: `docs/supermax/AUDITS/evidence/round23-anchor-fix.txt`.

@@ -1,0 +1,98 @@
+[
+  {
+    "width": 390,
+    "variant": "baseline",
+    "id": "evidence-truman-ev-cocoa-subtitles",
+    "cls": 0.0086,
+    "top": -300,
+    "comfortable": false
+  },
+  {
+    "width": 390,
+    "variant": "baseline",
+    "id": "truman-article-bonds",
+    "cls": 0.4949,
+    "top": 146,
+    "comfortable": true
+  },
+  {
+    "width": 390,
+    "variant": "preload",
+    "id": "evidence-truman-ev-cocoa-subtitles",
+    "cls": 0,
+    "top": -300,
+    "comfortable": false
+  },
+  {
+    "width": 390,
+    "variant": "preload",
+    "id": "truman-article-bonds",
+    "cls": 0.468,
+    "top": 146,
+    "comfortable": true
+  },
+  {
+    "width": 390,
+    "variant": "preload+fix",
+    "id": "evidence-truman-ev-cocoa-subtitles",
+    "cls": 0.4677,
+    "top": 168,
+    "comfortable": true
+  },
+  {
+    "width": 390,
+    "variant": "preload+fix",
+    "id": "truman-article-bonds",
+    "cls": 0.468,
+    "top": 146,
+    "comfortable": true
+  },
+  {
+    "width": 1440,
+    "variant": "baseline",
+    "id": "evidence-truman-ev-cocoa-subtitles",
+    "cls": 0.0277,
+    "top": -320,
+    "comfortable": false
+  },
+  {
+    "width": 1440,
+    "variant": "baseline",
+    "id": "truman-article-bonds",
+    "cls": 0.2893,
+    "top": 160,
+    "comfortable": true
+  },
+  {
+    "width": 1440,
+    "variant": "preload",
+    "id": "evidence-truman-ev-cocoa-subtitles",
+    "cls": 0.0008,
+    "top": -320,
+    "comfortable": false
+  },
+  {
+    "width": 1440,
+    "variant": "preload",
+    "id": "truman-article-bonds",
+    "cls": 0.2624,
+    "top": 125,
+    "comfortable": true
+  },
+  {
+    "width": 1440,
+    "variant": "preload+fix",
+    "id": "evidence-truman-ev-cocoa-subtitles",
+    "cls": 0.3278,
+    "top": 182,
+    "comfortable": true
+  },
+  {
+    "width": 1440,
+    "variant": "preload+fix",
+    "id": "truman-article-bonds",
+    "cls": 0.2624,
+    "top": 194,
+    "comfortable": true
+  }
+]
