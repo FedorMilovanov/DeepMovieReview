@@ -143,11 +143,17 @@ Sitemap: https://caustics.example/sitemap.xml
 | `/` | 0 из 82 | 0 из 79 |
 | `/films` | 0 из 23 | 0 из 22 |
 | `/methodology` | 0 из 105 | 0 из 104 |
-| `/dive` | 0 из 19 | 0 из 18 |
-| `/session` | — | 0 из 18 |
+| `/films/the-truman-show/dive` | 0 из 106 | 0 из 105 |
+| `/session` | 0 из 19 | 0 из 18 |
 | `/films/the-truman-show` (NONE) | 1 из 70 (кикер) | 2 из 68 (вопрос, мета) |
 | `/films/the-truman-show` (FULL) | — | 2 из 116 (вопрос, мета) |
 | `/films/the-truman-show/making` | — | 0 из 199 |
+
+Маршрутная поправка: корневых `/dive`, `/study`, `/labs` и `/labs/dive` **нет** — все четыре дают
+404. Двери живут на уровне фильма (`/films/…/dive`, `/films/…/session`, `/session`) и в именованных
+линзах `/labs/six-lenses`, `/labs/scene-autopsy`, `/labs/moral-lens`, `/labs/narrative-permission`,
+`/labs/relationship-observatory`, `/labs/living-frame` — все 200. В прежних отчётах эти двери
+назывались короче, чем есть.
 
 Оговорки метода: считаются только элементы с прямым текстовым узлом, видимые, не в `opacity:0`;
 анимации замораживаются; `--limit` ограничивает число элементов (для FULL на 390 измерено 116 из
@@ -254,7 +260,7 @@ module view; порог `printed >= 1 && printed <= measured.citing` сохра�
 порт `20f7c51` после знака SEXTANT; тест 34 по §3.6; бюджет FULL (2,33 МБ, 354 `<details>`).
 
 **P2 — продукт.**
-Три двери (`/dive`, `/study`, `/session`) свести к одной после решения владельца; канонический
+Двери (`/films/…/dive`, `/labs/*`, `/session`) свести к одной после решения владельца; канонический
 URL для spoiler-уровней; мобильная иерархия первого экрана.
 
 ---
@@ -309,11 +315,11 @@ BASE_URL=http://127.0.0.1:3240 A11Y_BROWSERS=chromium CHROME_BIN=/tmp/chromium \
 | Мета рила (`coverReelMeta`, `coverReelAvailability`) | dcd `2c39750` | `/` | A/B переноса `20f7c51`: контент не изменился, менялась только высота рила на 390 |
 | Статья: 2 333 слова, чтение, досье | ENG `d820fae` | `/films/the-truman-show` | 200, canonical 91/91, style-contract 97/97 |
 | Полная версия: 28 124 слова, 354 `<details>` | ENG | `?spoilers=full` | 200, sweep измеряет 116 элементов без новых провалов |
-| Гейт сессии | ENG | `/session` | 200, 169 слов, canonical 91/91 |
+| Гейт сессии | ENG | `/session` | 200, 137 слов на странице, canonical 91/91 |
 | Доказательная база, `accessibleImageAlt`, цитаты | REGE `f76b95b` | статья | investigation 0, acts 0, style-contract 97/97 |
 | Идентичность и имя «Caustics» | BRAND `fcc671a` | все маршруты | 0 вхождений старого имени в HTML 5 маршрутов; гейт `--check` 0 |
 | a11y-правка контраста рила | `20f7c51` | `/` | A/B: 1→0 и 3→0 провалов тогдашним методом; sweep 0/82 и 0/79 сейчас |
 | Дедупликация hash-guard | recon | код | домен 255/256 (красный — тест 34) |
-| DIVE / STUDY лаборатории | — | `/dive`, `/study` | 200; решение о сведении трёх дверей — P2, не интегратор |
+| DIVE и линзы лабораторий | — | `/films/…/dive`, `/labs/*` | 200 у всех шести линз; sweep 0 из 106 на dive; решение о сведении дверей — P2, не интегратор |
 
 Строка «не доехало»: пустая. Всё, что было в составе, наблюдается на живом маршруте или в гейте.
