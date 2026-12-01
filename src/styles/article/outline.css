@@ -2,6 +2,13 @@
    Until hydration the server-rendered button is inert; an ordinary in-flow
    list remains available even when JavaScript is disabled or blocked. */
 .articleShell > .readingOutline { display: none; }
+/* РЕД.63 — the no-JS fallback list (.sectionShell.articleOutline) is ~791px of
+   in-flow content. With scripting on it is hidden from first paint (the layout
+   <noscript> block restores it when scripting is off), so hydration's portal
+   move cannot collapse 791px above a deep-link reader and throw CLS ~0.85 /
+   drag the anchor off-screen (VERNIER N10). The no-JS list itself is unchanged
+   and still renders for scripting-off readers. */
+.sectionShell.articleOutline { display: none; }
 
 .readingOutline {
   /* The sticky header is the panel's containing block at every breakpoint. */

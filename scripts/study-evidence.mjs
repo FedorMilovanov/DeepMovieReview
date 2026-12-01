@@ -499,6 +499,54 @@ for (const width of [1440, 390]) {
   await ctx.close();
 }
 
+// РЕД.63 (VERNIER N10): the no-JS article outline list (~791px in flow) used to
+// unmount on hydration's portal move, collapsing the flow above a deep-link
+// reader (CLS ~0.85 mobile, anchor dragged ~650px off-screen). It is now hidden
+// from first paint when scripting is on and restored via <noscript> when off.
+// Lock both: a deep-link lands with good CLS and an on-screen anchor, and the
+// scripting-off reader still gets the full in-flow outline list.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  try {
+    await page.addInitScript(() => {
+      window.__cls = 0;
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries()) if (!e.hadRecentInput) window.__cls += e.value;
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    await page.goto(BASE + "/films/the-truman-show?spoilers=full#truman-article-method", { waitUntil: "networkidle" });
+    await page.waitForTimeout(3000);
+    const dl = await page.evaluate(() => {
+      const t = document.getElementById("truman-article-method");
+      return { cls: +window.__cls.toFixed(4), targetTop: t ? Math.round(t.getBoundingClientRect().top) : null,
+        fallbackAbsent: !document.querySelector("nav.sectionShell.articleOutline") };
+    });
+    record("РЕД.63 film deep-link: good CLS + on-screen anchor (no outline collapse)",
+      dl.cls < 0.1 && dl.targetTop !== null && dl.targetTop >= 0 && dl.targetTop < 900 && dl.fallbackAbsent,
+      JSON.stringify(dl));
+  } catch (e) {
+    record("РЕД.63 film deep-link: good CLS + on-screen anchor (no outline collapse)", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+  const nojs = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
+  const np = await nojs.newPage();
+  try {
+    await np.goto(BASE + "/films/the-truman-show?spoilers=full", { waitUntil: "networkidle" });
+    const nj = await np.evaluate(() => {
+      const n = document.querySelector("nav.sectionShell.articleOutline");
+      return { present: !!n, display: n ? getComputedStyle(n).display : "absent",
+        links: n ? n.querySelectorAll("a").length : 0, label: n?.getAttribute("aria-label") || "" };
+    });
+    record("РЕД.63 scripting-off reader keeps the full in-flow article outline",
+      nj.present && nj.display === "grid" && nj.links > 0 && nj.label === "Разделы статьи без JavaScript",
+      JSON.stringify(nj));
+  } catch (e) {
+    record("РЕД.63 scripting-off reader keeps the full in-flow article outline", false, String(e).split("\n")[0]);
+  }
+  await nojs.close();
+}
+
 await browser.close();
 const failed = results.filter(r => !r.ok);
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ base: BASE, generatedAt: new Date().toISOString(), results }, null, 2));

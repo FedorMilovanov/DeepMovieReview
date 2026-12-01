@@ -95,6 +95,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             .heroEnter .heroGrid .livingFrame,
             .heroEnter .heroScrollCue { animation: none !important; }
             .tiltSurface[data-tilt-surface] { transform: none !important; }
+            /* РЕД.63 — scripting off: restore the in-flow article outline list
+               that is hidden by default (outline.css) so hydration's portal move
+               cannot shift a deep-link. With scripting on it stays hidden. */
+            .sectionShell.articleOutline { display: grid !important; }
           `}</style>
         </noscript>
         <a className="skipLink" href="#main">Перейти к содержимому</a>
