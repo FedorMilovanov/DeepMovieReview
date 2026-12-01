@@ -34,12 +34,12 @@ export function FilmIndexFilter({ films }: { films: FilmIndexEntry[] }) {
           aria-describedby={!hydrated ? "film-filter-unavailable" : undefined}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Название, год, статус…"
+          placeholder={!hydrated ? "Поиск доступен после загрузки скриптов…" : "Название, год, статус…"}
           autoComplete="off"
         />
         {query ? <button type="button" className="filmFilterClear" aria-label="Очистить поиск" onClick={()=>{setQuery("");searchRef.current?.focus();}}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button> : null}
         </div>
-        {!hydrated ? <p id="film-filter-unavailable">Поиск доступен после загрузки скриптов; полный список ниже.</p> : null}
+        {!hydrated ? <p id="film-filter-unavailable" className="visuallyHidden">Поиск доступен после загрузки скриптов; полный список ниже.</p> : null}
       </div>
       <p className="filmFilterCount" aria-live="polite">
         Показано {visible.length} из {films.length}
