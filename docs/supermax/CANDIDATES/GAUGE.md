@@ -3716,3 +3716,365 @@ node /tmp/arena-browser/studysrc.mjs             # → .arena/recon/study-cls-so
 git show 3e2224b:src/app/layout.tsx | sed -n '1,6p'
 grep -n 'font-display' .arena/wt/GM02/node_modules/@fontsource-variable/oswald/index.css | head -3
 ```
+
+---
+
+## Z. Десятое продолжение: дрейф трёх стволов за ход, лечение №36 на GM-02 и общий дефект deep-link №37
+
+**Объявленная рамка хода (§12.6).** (а) Проверить дрейф; (б) закрыть G18 на двух оставшихся стволах
+(ENG `d820fae`, IRIS) — в §Y они были N/E; (в) впервые цензировать маршрут dive как четвёртый класс
+документов. Дрейф оказался содержательным (три ствола ушли вперёд, и один коммит лечит дефект,
+который я опубликовал за минуту до того), поэтому рамка расширена форензикой новых кончиков.
+**Итог:** (а) дрейф описан в Z1; (б) G18 закрыт на **всех шести** живых стволах (Z4); (в) dive
+цензирован, найдено систематическое отклонение «на ступень позже» (Z4); сверх рамки — лечение №36
+подтверждено независимым замером (Z2), найден новый общий дефект №37 с точным виновником (Z3),
+разложено «продукт против стенда» для мобильного аудита (Z5), подтверждён №24 на новом кончике (Z6).
+
+**Условие остановки.** Рамка выполнена, новых незакрытых измерений в ней нет. Четыре сервера
+остановлены перед публикацией, порты проверены. Остаток — за владельцем (переносы РЕД.63/65 и
+РЕД.70, лечение №31) и помечен N/E.
+
+### Z1. Дрейф: три ствола ушли вперёд за один ход, и я едва не пропустил два из них
+
+| линия | ветка | было (§Y) | стало | коммитов | файлов |
+|---|---|---|---|---|---|
+| GM-02 | `arena/dcd061ab-deepmoviereview` | `3e2224b` | **`3da7029`** | 5 (РЕД.66–РЕД.70) | 16 |
+| PR157 / #157 | `arena/e81caa50-deepmoviereview` | `d35404c` | **`802a393`** | 5 | 8 |
+| IRIS / #160 | `arena/79915da1-deepmoviereview` | `91716d1` | **`ef2adda`** | 10 | 9 |
+| SEXTANT | `arena/f9156b61-deepmoviereview` | `982918a` | **`22ef53c`** | 11 | 51 (приёмочный пакет) |
+| main | `main` | `4fc661b` | `4fc661b` | 0 | 0 |
+| REGE / #156 | `arena/f834eeb3-deepmoviereview` | `f76b95b` | `f76b95b` | 0 | 0 |
+| ENG | `arena/b698036e-deepmoviereview` | `d820fae` | `d820fae` | 0 | 0 |
+| docs | `docs/art-library-v1`, `docs/agent-evaluation-framework` | `1ce181e`, `2b6290c` | без изменений | 0 | 0 |
+
+**Две поправки к собственной методике (§12.4).**
+1. `git fetch --all` в этой песочнице **не обновил** нужные refs: `git log old..new` и
+   `git diff old..new` вернули пусто, и я едва не объявил «дрейфа нет» при трёх ушедших стволах.
+   Забирать надо явно: `git fetch origin refs/heads/<ветка>:refs/remotes/origin/<ветка>`.
+2. Мой прежний дрейф-скан сверял **8 refs**, и ветка IRIS (`arena/79915da1`) в него не входила —
+   то есть скан был неполон по построению. Теперь ценз по `git ls-remote --heads origin`
+   (39 веток) плюс `gh pr view <n> --json headRefOid` для head'ов открытых PR.
+
+### Z2. №36 вылечен на GM-02 (РЕД.70) и открыт на пяти остальных стволах
+
+Коммит `3da7029` «РЕД.70: SceneStudy scripts-blocked reading fallback + **N12 font preload**»
+(05:23Z) делает ровно то, что я в §Y5 назвал возможным направлением: шесть основных граней
+вынесены в `public/fonts/*.woff2` (**163 692 Б**), добавлен `src/styles/fonts.css` (+58) с
+`@font-face` на стабильных URL, импортируемый **после** `@fontsource` (чтобы выигрывать для
+латиницы и кириллицы), и `preload()` из `react-dom` для всех шести в `src/app/layout.tsx`.
+Комментарий в `fonts.css` называет дефект своими словами — «the **N12 study-title shift**» — и
+свои числа: «preload all 6 → mobile CLS **0.1777 → 0.0000**, 3/3, typography preserved».
+Хронология исключает заимствование у GAUGE: коммит 05:23Z, мой замер 05:24:47Z, публикация §Y
+позже обоих ⇒ это **независимая сходимость** (линия OCTANT round 21 / N12), а не реакция на мой
+отчёт.
+
+Мой независимый замер на новых кончиках (390×844, chromium, preview-сборки):
+
+| маршрут | GM-02 `3da7029` | PR157 `802a393` | IRIS `ef2adda` | ENG `d820fae` |
+|---|---|---|---|---|
+| `/` | **0** | 0.0001 | 0.0001 | — |
+| страница фильма | **0** | 0.002 | 0.0032 | 0.0497 |
+| статья | **0** (после 308) | 0.002 (после 308) | N/E (308 → страница фильма) | N/E (308) |
+| **study/kitchen** | **0** | **0.2034** | **0.1799** | N/E (404) |
+| dive | **0** | 0.0192 | 0.0192 | 0.0148 |
+| dive?legacy=1 | **0** | 0.0061 | — | — |
+| `link[rel=preload][as=font]` | **6** | 0 | 0 | 0 |
+| откуда шрифты | `/fonts/…` | `/_next/…` | `/_next/…` | `/_next/…` |
+
+На GM-02 **CLS = 0 на всех шести маршрутах**, первый шрифт приходит на 35–203 мс. Статический ценз
+лечения (кто несёт `fonts.css` / импорт / `public/fonts` / `preload`):
+
+| ствол | `src/styles/fonts.css` | импорт в `layout.tsx` | woff2 в `public/fonts` | вызов `preload(` |
+|---|---|---|---|---|
+| main `4fc661b` | нет | 0 | 0 | 0 |
+| REGE `f76b95b` | нет | 0 | 0 | 0 |
+| ENG `d820fae` | нет | 0 | 0 | 0 |
+| PR157 `802a393` | нет | 0 | 0 | 0 |
+| **GM-02 `3da7029`** | **есть** | **2** | **6** | **1** (цикл по 6 именам) |
+| IRIS `ef2adda` | нет | 0 | 0 | 0 |
+
+GM-02 запер лечение в своём стенде: `scripts/study-evidence.mjs:759-779` —
+«РЕД.70 core fonts preloaded (6) and study first-viewport CLS stays ≤0.03 @390», требует ровно
+6 `link[rel=preload][as=font]` с URL, matching `/fonts/(inter|oswald|jetbrains-mono)-(latin|cyrillic)-wght-normal\.woff2`,
+и `cls <= 0.03` (порог **строже** Core Web Vitals 0.10). Локальный прогон стенда на точном SHA:
+**`STUDY_EVIDENCE OK (45 checks)`, exit 0**, в том числе `{"preloadCount":6,"cls":0}` — моё число
+совпадает.
+
+**Статус №36:** вылечен на GM-02 `3da7029` (измерено дважды: их стендом и моим зондом), **открыт**
+на PR157 `802a393` (0.2034), IRIS `ef2adda` (0.1799) и статически на main/REGE/ENG (маршрут study
+у ENG отсутствует ⇒ для него N/E, но корень — шрифты — общий для всех шести). Перенос оценивается
+по numstat как 6 бинарников (163 692 Б) + `fonts.css` (+58) + 2 строки импорта + цикл `preload`;
+не выполняю — продуктовая хирургия (§6/§9). Отмечаю для лида: PR157 в этом же дрейфе переносил
+другую правку GM-02 (`8fff6af` «port GM-02 R66 outline collision fix»), то есть канал переноса
+работает, а РЕД.70 в него не попал.
+
+### Z3. Новый дефект №37: deep-link приземляет читателя на 627 px выше цели на трёх стволах
+
+Проба взята **из стенда GM-02** (`scripts/study-evidence.mjs:521-541`, замок РЕД.63), чтобы
+критерий был владельческий, а не мой:
+`GET /films/the-truman-show?spoilers=full#truman-article-method`, 1440×900, `networkidle` + 3 с;
+проходит, если `cls < 0.1 && targetTop ∈ [0, 900) && .articleOutlineFallback отсутствует`.
+
+| ствол | CLS | `targetTop` цели | критерий стенда |
+|---|---|---|---|
+| GM-02 `3da7029` | **0.0009** | **+160 px** | **проходит** |
+| PR157 `802a393` | **0.4388** | **−628 px** | не проходит |
+| ENG `d820fae` | **0.4135** | **−627 px** | не проходит |
+| IRIS `ef2adda` | **0.4264** | **−627 px** | не проходит |
+
+**Виновник измерен, а не угадан.** Временна́я развертка (PR157): t=302 цель на абс. 2505 px;
+t=601 браузер выполняет фрагмент-скролл корректно (`scrollY=2345`, `top=+160`); **t=851 абс.
+смещение цели падает 2505 → 1717 (−788 px), высота документа 45855 → 45068, `scrollY` не меняется**
+⇒ цель уезжает на −628 px. Инвентаризация потока до/после называет единственный исчезнувший
+элемент: **`nav.sectionShell` высотой 787 px** выше цели. У GM-02 на том же замере
+**0 исчезнувших элементов, 0 удалённых узлов**, высота документа 46056 → 45999 (растёт), цель
+остаётся на абс. 1574 px.
+
+Код: `src/components/film-article/reading-outline.tsx` —
+GM-02 `3da7029:217` `<details className="sectionShell articleOutlineFallback">` (закрытый
+нативный `<details>`, в потоке 19 px, 11 ссылок), против PR157 `802a393:215` и IRIS `ef2adda:210`
+`<nav className="sectionShell articleOutline" aria-label="Разделы статьи без JavaScript">`
+(в потоке **787 px** до гидрации). Это ровно тот механизм, который описан в комментарии самого
+GM-02 (`study-evidence.mjs:512-521`): «the no-JS article outline used to be ~791px in flow and
+unmount on hydration's portal move, collapsing the flow above a deep-link reader (CLS ~0.85,
+anchor ~650px off-screen)», с лечением РЕД.63 (`display:none` + `<noscript>`) и РЕД.65 (закрытый
+`<details>`). Класс дефекта — тот же, что VERNIER N10 и мой №29.
+
+**Поправка к себе (§12.4), сделанная по ходу замера.** В режиме «чанки заблокированы» мой зонд
+сообщил, что у PR157/IRIS «фолбэка нет». Это **неверно**: зонд искал класс GM-02
+(`.articleOutlineFallback`), а на PR157/IRIS тот же очерк существует в старой форме —
+`nav.sectionShell.articleOutline`, h=57, 11 ссылок, видим и раскрываем. Корректный замер:
+
+| режим | GM-02 `3da7029` | PR157 `802a393` | IRIS `ef2adda` |
+|---|---|---|---|
+| чанки заблокированы (гидрации нет) | `details.articleOutlineFallback` h=19, closed, 11 ссылок, `targetTop=0` | `nav.sectionShell.articleOutline` h=57, 11 ссылок, `targetTop=0` | то же, h=57, `targetTop=0` |
+| обычный (после гидрации) | `.readingOutlineSlot` h=44, 11 ссылок, `targetTop=+160` | `.readingOutlineSlot` h=44, `targetTop=−628` | `.readingOutlineSlot` h=44, `targetTop=−627` |
+
+То есть доступность очерка без скриптов на трёх стволах **не сломана**; сломано только приземление
+по якорю при работающем JS. Формулировка «у PR157/IRIS нет фолбэка» из реестра исключается.
+
+**Связка с №24.** Замок на этот дефект существует, но только в `study-evidence.yml`, который
+запускается лишь на ветке GM-02 ⇒ три ствола несут №37, и ни один их CI-прогон его не измеряет.
+По §7.7 «локальное прохождение не есть производственное доказательство» — здесь обратное:
+производственный дефект трёх стволов невидим их собственным CI.
+
+**Про IRIS отдельно.** Мой №29 замерял CLS **0.8631** на `91716d1` собственным зондом; на
+`ef2adda` проба РЕД.63 даёт **0.4264**. Числа напрямую несопоставимы (разные SHA и разные условия
+ожидания), сопоставим знак: критерий провален на обоих. Улучшение согласуется с правками IRIS
+`outline.css` (+11 −2, в том числе `@media (max-width:360px)` → `(max-width:480px)` для
+`.readingOutlineGlyph { display:none }`), но корень (787 px `<nav>` в потоке) на `ef2adda` жив.
+
+### Z4. G18 закрыт на всех шести живых стволах; dive — четвёртый класс документов
+
+Данные улик идентичны эталону на всех кончиках: `git diff --numstat 4fc661b <sha> --
+src/data/films/the-truman-show-canonical-evidence.ts` = 0 различий для `d820fae`, `ef2adda`,
+`3da7029`, `802a393`, `f76b95b` ⇒ сравнение корректно.
+
+| ствол | страница фильма | статья | study/kitchen | dive (Quest) | dive?legacy=1 | УТЕЧКИ |
+|---|---|---|---|---|---|---|
+| main `4fc661b` | 53 ровно | 7/7/39 (рендер) | N/E | N/E | N/E | **0** |
+| REGE `f76b95b` | 53 ровно | 7/7/39 (рендер) | N/E | N/E | N/E | **0** |
+| ENG `d820fae` | 53 ровно | 308 ⇒ N/E | 404 ⇒ N/E | 42/5/6 | 0/0/53 | **0** |
+| PR157 `802a393` | 53 ровно | 308 ⇒ 53 ровно | 5 ровно / 48 | 42/5/6 | 0/0/53 | **0** |
+| GM-02 `3da7029` | 53 ровно | 308 ⇒ 53 ровно | 5 ровно / 48 | 42/5/6 | 0/0/53 | **0** |
+| IRIS `ef2adda` | 53 ровно | 308 ⇒ N/E | 5 ровно / 48 | 42/5/6 | 0/0/53 | **0** |
+
+(формат «ровно / ПОЗЖЕ / НИКОГДА»; 308 у статьи ведёт на страницу фильма, поэтому её результат
+совпадает со строкой страницы фильма — проверено в §Y и подтверждено без `-L` в этом ходе.)
+
+**Dive как класс документов (замер впервые).** `FilmQuestEngine` публикует 42 записи ровно на
+объявленном уровне, 6 не публикует вовсе и **5 — на ступень позже**:
+`truman-ev-beer` MINOR→MAJOR, `truman-ev-bridge` MAJOR→ENDING, `truman-ev-nothing-left`
+MAJOR→ENDING, `truman-ev-seahaven-design` MAJOR→ENDING, `truman-ev-sleep` MAJOR→FULL. Поуровневый
+замер: на `minor` — 0 из пяти, на `major` — только `beer`, на `ending` — четыре, на `full` — все
+пять. Идентично на всех четырёх стволах, где dive существует.
+*Inference по коду (не измерял исполнением):* квест-слой гейтит по **актам**, а не по записям —
+`src/data/films/the-truman-show-investigation.ts` несёт собственные `spoilerLevel` у актов и
+элементов (строки 37, 78, 96, 102, 108 = NONE; 361, 450, 456 = MINOR и т. д.), а
+`src/components/investigation/film-quest-engine.tsx:114-134` собирает панели из `act.evidence` и
+`act.counterevidence` ⇒ оперативный потолок — уровень акта, поэтому отдельная запись выходит
+позже своего уровня. Утечек нет (никогда не раньше), но для G18 нужен **второй явный перечень**
+отклонений — для dive, как для суффикса статьи.
+**Legacy-dive** (`?legacy=1`, `DiveExperience`): 0 ровно / 53 НИКОГДА — поверхность вообще не
+цитирует идентификаторы улик. По id-методу она соответствует тривиально; это ограничение метода
+(§X7): отсутствие идентификаторов не доказывает отсутствия спойлерного текста.
+
+### Z5. Мобильный стенд: разложение «заработано продуктом / даровано стендом»
+
+Один и тот же chromium-прогон, две версии стенда, две продукта (16 проверок):
+
+| версия стенда \ сборка | GM-02 `3da7029` | PR157 `802a393` |
+|---|---|---|
+| старая (без +25 строк; = версия GM-02) | **0/16** (второй прогон: 1/16) | **7/16** |
+| новая (`823d7d0`, +25 строк) | **6/16** | **14/16** |
+
+Разложение для PR157: 1/16 (§W, старый стенд × старая сборка) → **7/16** (старый стенд × новая
+сборка) ⇒ **+6 дал продукт** (`24f91bc` «restore 15rem container threshold and scroll targets into
+vertical viewport», `8fff6af` «port GM-02 R66 outline collision fix and resolve 320px table cell
+clipping», `39b0a09` «restore opaque alpha bound and remove artificial keyboard fallbacks») →
+**14/16** (новый стенд × новая сборка) ⇒ **+7 дал стенд**.
+
+Правка стенда — **не ослабление утверждений**: `git diff d35404c..802a393 -- scripts/mobile-path-audit.mjs`
+= +25 −0, и все 25 строк открывают закрытые раскрытия перед замером
+(`.filmReadingAppendix:not([open])` → клик по `summary`, `details:has(.articleTableFigure)`,
+`details:has(.articleTableViewport)`). Раньше стенд измерял контент, который физически скрыт, —
+методологически это починка. Следствие для лида: **счета мобильного аудита больше не сопоставимы
+между стволами** (§11 — не ранжировать по одному зелёному CI), пока версия стенда не выровнена.
+
+**№38 (новое):** улучшение стенда авторствовано на линии PR157 и **отсутствует у GM-02** —
+`git diff --numstat 3da7029 802a393 -- scripts/mobile-path-audit.mjs` = `+25 −0` в пользу PR157.
+На своей старой версии GM-02 получает 0–1/16, на версии PR157 — 6/16.
+
+**Остатки.** У PR157 после всех правок падают ровно 2 проверки: «320px/390px **JS** homepage →
+scene → evidence by keyboard» — `anchorSettled` (`mobile-path-audit.mjs:44-49`, ждёт
+`top ∈ [50, innerHeight−20)` за 10 с) не дожидается усадки якоря, тогда как тот же путь **без JS**
+проходит. Прежний корень №26 («на главной нет ссылки на сцену») на PR157 **больше не
+воспроизводится**: `a[href*="#scene-"]` = 1, точный `scene-truman-sc-day-10909` присутствует.
+У GM-02 на главной таких ссылок **0** ⇒ первое семейство проверок падает каскадом и даёт остаток
+10 провалов даже на исправленном стенде (расхождение состава главной между линиями, известно с
+§U10). Таким образом **№26 частично снят для PR157 и остаётся открытым для GM-02**, а его корень
+уточнён: не стенд, а состав главной.
+
+### Z6. №24 подтверждён на новом кончике: у GM-02 CI спрашивает ровно один job
+
+- `gh api repos/.../commits/3da7029/check-runs` ⇒ `total_count = 1`, `study-evidence: success`.
+- `.github/workflows/ci.yml` @ `3da7029`: `on: pull_request: branches: [main]`,
+  `push: branches: [main, arena/b698036e-deepmoviereview]` (комментарий в файле: «Exact integration
+  candidate; do not borrow checks from the older PR HEAD»), `cancel-in-progress` отключён для
+  ветки ENG. ⇒ app-shell-цепочка покрывает main, ENG и любой PR в main; **ветка GM-02 не покрыта**.
+- `.github/workflows/study-evidence.yml`: `on: workflow_dispatch, push: branches:
+  [arena/dcd061ab-deepmoviereview]`, `if: github.ref != 'refs/heads/main'`, сам поднимает сервер на
+  :3210 и гоняет `study-evidence.mjs` (45 проверок) плюс `loop-src-regression.mjs`.
+- Локальная воспроизводимость единственного job'а проверена на точном SHA: 45/45 OK, exit 0 (Z2).
+
+Цена: мобильный аудит (0–6/16), reader, reading-quality и контраст на GM-02 не выполняются
+никогда, а №37 не измеряется ни на одном стволе, кроме GM-02. «Зелёный CI» GM-02 означает
+«зелёный один собственный job из 45 проверок», а не «зелёная линия».
+
+### Z7. №31 в действии: app-shell падает за 34 секунды на обоих PR
+
+- PR #157 `802a393`: `app-shell` **fail 34 s**, `Native iOS Safari` fail 11m25s, Vercel fail
+  (build-rate-limit), при этом `Accessibility axe (three engines)` pass и десяток evidence-джобов pass.
+- PR #160 `ef2adda`: `app-shell` **fail 34 s**, остальное pending/pass.
+- 34 с = падение на первом шаге цепочки (`npm audit`, `ci.yml:63-67`): advisory по cross-spawn
+  опубликован 2026-12-01T02:58:48Z ⇒ сегодня app-shell красный у всех, кто его запускает,
+  независимо от кода. №31 из прогноза стал наблюдаемым состоянием линии. Лечение (`next` 16.4.6 +
+  `npm audit fix`) требует слова владельца; ослабление `--audit-level` не предлагаю (§11).
+  Баннер Dependabot «14 moderate» сопровождает каждый push.
+
+### Z8. Приёмка SEXTANT `22ef53c`: сверка чисел и два пробела покрытия
+
+Пакет: 51 файл — `baseline/e81-24f91bc/results.json` (4251 строка), `baseline/iris-44c8a52/results.json`
+(3214), `baseline/gm02-2595a87/results.json` (1620), `candidate/iris-head-aaccf74/dod/dod.json`,
+`MATRIX.md` +125, три новые пробы (`dod.mjs`, `divegrid.mjs`, `studynoscript.mjs`).
+
+**Родство объектов замеров проверено** (`git merge-base --is-ancestor`): `aaccf74`, `3dbef7d`,
+`44c8a52` — предки текущего кончика IRIS `ef2adda`; `f81f24a`, `2595a87` — предки GM-02 `3da7029`;
+`24f91bc` — предок PR157 `802a393`. То есть приёмка велась на линии, но **на предках head'а**
+(IRIS после `aaccf74` ушёл на 10 коммитов, включая продуктовые правки стилей), — по §7.7 её надо
+подтверждать на head'е. Моё промежуточное подозрение «объекты замеров не из этой линии»
+**не подтвердилось** и в реестр не идёт.
+
+**Сверка с моими независимыми числами:** их DIVE 390 = **0.0192** совпадает с моим замером DIVE 390
+на PR157 `802a393` = **0.0192** и на IRIS `ef2adda` = **0.0192**; их film-full 390 = **0.0099**
+совпадает с моим «статья 390» = 0.0099 на PR157. Расхождений не нашёл; их наибольшее значение —
+labs/scene-autopsy 390 = 0.0871 (ниже порога).
+
+**Два пробела покрытия (факт, не упрёк):**
+1. В таблице поверхностей приёмки **нет маршрута study** (home, film-full, DIVE, labs/*) — а именно
+   на study был единственный CLS выше порога (№36: 0.18–0.20). Приёмка без этой поверхности не
+   могла ни подтвердить, ни опровергнуть N12/№36.
+2. CLS в приёмке измеряется на **обычной загрузке**, а не на deep-link с якорем ⇒ №37
+   (0.41–0.44, якорь −627 px) также лежит вне покрытия. Их film-full CLS 1440 = 0.0302 и 390 =
+   0.0099 — это загрузка без фрагмента; мой замер того же маршрута с `#truman-article-method` даёт
+   0.4388 на том же стволе.
+
+### Z9. OCTANT A2 на PR157: признак «не кадр фильма» переехал из видимой подписи в `alt`
+
+Коммит `802a393` «fix(editorial): remove visible service captions and provenance boilerplate from
+illustrations and scene studies (OCTANT A2)»:
+- удалено: `<figcaption>Авторская иллюстрация · {block.caption}</figcaption>`,
+  `<span>Кадр фильма · {beat.still.caption}</span>` → `<span>{beat.still.caption}</span>`, блок
+  «Авторская иллюстрация · не кадр фильма» с пояснением;
+- сохранено невизуально: `src/components/film-article/article-view.tsx:80` —
+  `alt={`Авторская иллюстрация, не кадр из фильма. ${view.alt}`}`, то же в
+  `src/components/film-study/scene-study.tsx:54`;
+- контракт-тест **развёрнут**: `tests/style-contract.test.mjs` — было
+  `assert.match(view, /<figcaption>Авторская иллюстрация · \{block.caption\}<\/figcaption>/)`,
+  стало `assert.doesNotMatch(view, /<figcaption>Авторская иллюстрация/)`. Прежний контракт требовал
+  присутствия подписи, новый запрещает её.
+
+Измеримая часть: для экранного читателя различие «иллюстрация против кадра фильма» сохранено, для
+зрячего читателя исчезло. Вопрос владельцу (не решаю): достаточно ли `alt`-признака в связке с
+правилами арт-библиотеки (`1ce181e`), где производные должны быть идентифицируемы и зарегистрированы
+в манифесте.
+
+### Z10. Реестр для ответа интеграционного лида (§7.4) — строки этого хода
+
+| находка | стволы / SHA | класс | авторство | доказательство | предлагаемая диспозиция |
+|---|---|---|---|---|---|
+| **№37** deep-link: якорь −627 px, CLS 0.41–0.44 | PR157 `802a393`, ENG `d820fae`, IRIS `ef2adda` | продукт/a11y+perf | унаследовано линией до РЕД.63/65 | Z3: `nav.sectionShell` 787 px исчезает при гидрации; у GM-02 0 удалений | принять; лечение существует (GM-02 `reading-outline.tsx:217`) — перенос за владельцем |
+| **№36** CLS study 0.18–0.20 | вылечен GM-02 `3da7029`; открыт PR157 `802a393` (0.2034), IRIS `ef2adda` (0.1799); корень на всех шести | продукт/perf | лечение авторствовано GM-02 (РЕД.70) | Z2: замер + статический ценз + замок `≤0.03` | перенести РЕД.70 (6 woff2 + `fonts.css` + preload) |
+| **№38** версии мобильного стенда разошлись | PR157 несёт +25 строк, GM-02/остальные нет | стенд | авторствовано PR157 (`823d7d0`) | Z5: diff `+25 −0`; 0/16 против 6/16 на одной сборке | выровнять версию стенда, иначе счета несопоставимы |
+| №24 CI-покрытие | GM-02 `3da7029` | инфраструктура | общее | Z6: `total_count = 1`, триггеры `ci.yml` | расширить триггеры или завести PR — решение владельца |
+| №31 живой `npm audit` | PR #157, #160 | инфраструктура | общее | Z7: fail 34 s, advisory 2026-12-01T02:58:48Z | `next` 16.4.6 + `npm audit fix` (слово владельца) |
+| №26 мобильный путь | частично снят для PR157 (остаток 2 = `anchorSettled` с JS), открыт для GM-02 (0 ссылок на сцену на главной) | продукт | — | Z5 | уточнить корень: состав главной, а не стенд |
+| №34 статья → 308 | подтверждено на новых кончиках (`308 → /films/the-truman-show`) | продукт/архитектура | линия ENG | Z4, замер без `-L` | решение владельца (см. §Y3) |
+| G18: 5 отклонений «на ступень позже» в dive | ENG/PR157/GM-02/IRIS | данные/домен | автор квест-слоя | Z4 | перечислить явно во втором приложении к G18; вопрос domain author |
+| Приёмка на предках head'а + 2 пробела покрытия (study, deep-link) | SEXTANT `22ef53c` | процесс | — | Z8 | подтвердить приёмку на head'е, добавить поверхности |
+| «У PR157/IRIS нет фолбэка очерка» | — | **отозвано мной** | — | Z3: `nav.sectionShell.articleOutline` h=57, 11 ссылок | исключить (§12.4) |
+
+### Z11. Ограничения и воспроизведение
+
+**Ограничения (честно).**
+- Замеры №36/№37 выполнены на локальных сборках в preview-режиме
+  (`DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test`),
+  chromium стенда, без троттлинга сети и CPU. Абсолютные миллисекунды не переносимы на продакшн;
+  знак дефектов переносим (подмена шрифта и удаление 787 px из потока не зависят от скорости канала).
+- Разброс: mobile-path-audit у GM-02 на собственном стенде дал **0/16 и 1/16** в двух прогонах
+  (нестабильна проверка «all spoiler levels…»); у PR157 14/16 воспроизведено дважды. CLS study у
+  PR157: 0.1867 / 0.2034 / 0.2034 (n=3); у GM-02 до лечения 0.1799 ×3, после — 0 ×6 маршрутов.
+- main `4fc661b` и REGE `f76b95b` в этом ходе не поднимались (их кончики не менялись) ⇒ строки
+  dive/study для них N/E по отсутствию маршрутов, а не по неизмеренности.
+- ENG: маршрут study отсутствует (404) ⇒ CLS study N/E; число 0.002 в логе относится к странице 404.
+- Контраст и reader/reading-quality на новых кончиках не перезапускались (требуют пересборки под
+  другое окружение и ~10 мин на контраст) ⇒ строки матрицы §T для `3da7029`/`802a393`/`ef2adda`
+  остаются **N/E**; из четырёх слоёв перезамерены мобильный (Z5) и browser-CLS (Z2/Z3).
+- №29 для IRIS на `ef2adda` переведён в №37 (тот же класс); отдельного живого замера
+  `iris-cls.mjs` на новом кончике я не делал ⇒ прежнее число 0.8631 относится к `91716d1`.
+
+```
+# дрейф (явный fetch, иначе пусто)
+git ls-remote --heads origin | sort -k2
+git fetch origin refs/heads/arena/dcd061ab-deepmoviereview:refs/remotes/origin/arena/dcd061ab-deepmoviereview
+git log --format='%h %ad %s' --date=format:'%m-%d %H:%M' 3e2224b..3da7029
+# лечение №36 и его cenз
+git show 3da7029:src/app/layout.tsx | sed -n '1,12p;85,100p'
+git show 3da7029:src/styles/fonts.css | head -12
+git ls-tree -r -l 3da7029 -- public/fonts           # 6 файлов, 163692 Б
+for s in 4fc661b f76b95b d820fae 802a393 3da7029 ef2adda; do echo -n "$s "; \
+  git cat-file -e $s:src/styles/fonts.css 2>/dev/null && echo есть || echo нет; done
+node /tmp/arena-browser/z-cls.mjs                   # → .arena/recon/z-cls-newtips.log
+node /tmp/arena-browser/z-cls2.mjs                  # → .arena/recon/z-cls-eng-iris.log
+# №37: deep-link по критерию стенда GM-02
+node /tmp/arena-browser/z-deeplink.mjs              # → .arena/recon/z-deeplink-4trunks.log
+node /tmp/arena-browser/z-trace.mjs                 # → .arena/recon/z-deeplink-trace.log   (−788 px на t≈851)
+node /tmp/arena-browser/z-culprit.mjs               # → .arena/recon/z-deeplink-culprit.log (nav.sectionShell:787)
+node /tmp/arena-browser/z-fb.mjs                    # → .arena/recon/z-outline-fallback.log
+git show 3da7029:src/components/film-article/reading-outline.tsx | sed -n '215,219p'
+git show 802a393:src/components/film-article/reading-outline.tsx | sed -n '213,217p'
+# G18 на шести стволах
+python3 /tmp/conformance3.py                        # → .arena/recon/z-g18-newtips.log
+python3 /tmp/conformance4.py                        # → .arena/recon/z-g18-eng-iris.log
+# мобильный стенд 2x2
+git diff --numstat 3da7029 802a393 -- scripts/mobile-path-audit.mjs     # +25 -0
+BASE_URL=http://127.0.0.1:3211 CHROME_BIN=/tmp/chromium node scripts/mobile-path-audit.mjs
+# CI и покрытие
+gh api repos/FedorMilovanov/DeepMovieReview/commits/3da7029/check-runs --jq '.total_count'   # 1
+git show 3da7029:.github/workflows/ci.yml | sed -n '1,18p'
+git show 3da7029:.github/workflows/study-evidence.yml | sed -n '13,30p'
+gh pr checks 157; gh pr checks 160
+# приёмка SEXTANT: родство и числа
+for s in aaccf74 3dbef7d 44c8a52; do git merge-base --is-ancestor $s ef2adda && echo "$s предок IRIS"; done
+git show 22ef53c:docs/supermax/ACCEPTANCE/SEXTANT/candidate/iris-head-aaccf74/DOD-STATUS.md | sed -n '40,48p'
+```
