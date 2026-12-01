@@ -140,7 +140,11 @@ export function FilmQuestEngine({
     </div>
   );
   return (
-    <article className={styles.engine} aria-labelledby="investigation-title">
+    <article
+      className={styles.engine}
+      aria-labelledby="investigation-title"
+      aria-describedby={!loaded ? "investigation-scripts-unavailable" : undefined}
+    >
       <header className={styles.header}>
         <p className={styles.eyebrow}>
           caustics / ИССЛЕДОВАТЕЛЬСКАЯ ОБСЕРВАТОРИЯ
@@ -662,13 +666,12 @@ export function FilmQuestEngine({
         <p>Для выбранного уровня пока нет доступного акта.</p>
       )}
       <EvidencePanel card={selected} dialogRef={dialog} returnFocus={trigger} />
-      <noscript>
-        <p>
-          Интерактивные выборы и заметки требуют JavaScript. Все каналы, шесть
-          линз и возражения выше раскрываются без него.{" "}
-          <a href={data.contextNavigation.articleHref}>Читать статью</a>.
+      {!loaded && (
+        <p id="investigation-scripts-unavailable" className="visuallyHidden">
+          Интерактивные выборы и заметки недоступны, пока не загружены скрипты.
+          Все каналы, шесть линз и возражения выше раскрываются без них.
         </p>
-      </noscript>
+      )}
     </article>
   );
 }

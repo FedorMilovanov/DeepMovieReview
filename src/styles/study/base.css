@@ -232,15 +232,25 @@
 }
 
 .studyNoScript {
-  display: grid;
-  gap: var(--space-4);
   max-width: 70rem;
   padding-block: var(--space-6);
 }
 
+.studyNoScript > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--instrument-gold);
+}
+
+.studyNoScript > p { margin-block: var(--space-3); color: var(--ink-2); }
+
 .studyNoScript article {
   border-top: 1px solid var(--stroke-subtle);
   padding-top: var(--space-3);
+  margin-top: var(--space-4);
 }
 
 .studyNoScript dt {

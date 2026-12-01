@@ -492,8 +492,6 @@ export function ArticleView({
         </div>
       </header>
 
-      <ReadingOutline sections={readingSections} fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")} />
-
       {visibleSections.map((section) => (
         <section
           key={section.id}
@@ -575,6 +573,13 @@ export function ArticleView({
           </details>
         </footer>
       ) : null}
+
+      {/* Keep the no-JS fallback available without pushing the article down: the
+          fallback sits BELOW every section anchor. Hydration portals the interactive
+          control into the reserved header slot and unmounts the fallback; with the
+          fallback below the reader's anchor, that removal shifts nothing above the
+          viewport, keeping deep-link CLS at 0 (docs/09 §38, VERNIER N10, N15). */}
+      <ReadingOutline sections={readingSections} fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")} />
     </article>
   );
 }

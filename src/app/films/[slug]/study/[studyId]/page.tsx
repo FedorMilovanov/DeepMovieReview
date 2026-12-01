@@ -93,27 +93,28 @@ export default async function FilmStudyPage({ params, searchParams }: StudyPageP
         <SpoilerLevelControl pathname={pathname} current={level} />
       </div>
       <SceneStudy study={study} />
-      <noscript>
-        <section className="sectionShell studyNoScript" aria-label="Исследование сцены в режиме чтения">
-          <h2>{study.title} — текстовая версия</h2>
-          <p>Интерактивная двойная экспозиция требует JavaScript. Ниже то же содержание в обычном режиме чтения.</p>
-          {study.beats.map((beat) => (
-            <article key={beat.id}>
-              <h3>{beat.timecode} · {beat.label}</h3>
-              <p>{beat.observation}</p>
-              <dl>
-                {study.positions.map((position) => (
-                  <div key={position.id}>
-                    <dt>{position.label} · {EPISTEMIC_LABELS[beat.readings[position.id].status]}</dt>
-                    <dd>{beat.readings[position.id].text}</dd>
-                  </div>
-                ))}
-              </dl>
-            </article>
-          ))}
-          <p><Link href={withSpoilerQuery(`/films/${slug}`, level)}>Читать полную статью →</Link></p>
-        </section>
-      </noscript>
+      <details className="sectionShell studyNoScript">
+        <summary>{study.title} — текстовая версия</summary>
+        <p>
+          То же содержание в обычном режиме чтения: все опоры сцены и обе позиции
+          знания, без интерактивного затвора.
+        </p>
+        {study.beats.map((beat) => (
+          <article key={beat.id}>
+            <h3>{beat.timecode} · {beat.label}</h3>
+            <p>{beat.observation}</p>
+            <dl>
+              {study.positions.map((position) => (
+                <div key={position.id}>
+                  <dt>{position.label} · {EPISTEMIC_LABELS[beat.readings[position.id].status]}</dt>
+                  <dd>{beat.readings[position.id].text}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))}
+        <p><Link href={withSpoilerQuery(`/films/${slug}`, level)}>Читать полную статью →</Link></p>
+      </details>
     </>
   );
 }
