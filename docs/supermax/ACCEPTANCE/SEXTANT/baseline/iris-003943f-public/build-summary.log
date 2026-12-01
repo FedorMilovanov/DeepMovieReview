@@ -1,0 +1,10 @@
+source=003943f2a22cee28d24377dd54679d58da116fae
+node=v24.22.3
+npm=10.9.8
+engine_strict=true
+npm ci exit=0
+DMR_SITE_INDEXING_ENABLED=true
+DMR_PREVIEW_CONTENT_ENABLED=false
+DMR_SITE_URL=https://deepwaters.example.test
+build exit=0
+BUILD_ID=e5tn_1ciqd-J3CURwInnm
