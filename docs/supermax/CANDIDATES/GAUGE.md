@@ -4078,3 +4078,271 @@ gh pr checks 157; gh pr checks 160
 for s in aaccf74 3dbef7d 44c8a52; do git merge-base --is-ancestor $s ef2adda && echo "$s предок IRIS"; done
 git show 22ef53c:docs/supermax/ACCEPTANCE/SEXTANT/candidate/iris-head-aaccf74/DOD-STATUS.md | sed -n '40,48p'
 ```
+
+---
+
+## AA. Одиннадцатое продолжение: второй дрейф за ход, расхождение версий стендов и конфликт двух контрактов оглавления
+
+**Объявленная рамка хода (§12.6).** (а) Дрейф-ценз полным методом, введённым в §Z1; (б) закрыть N/E
+из §Z11 — перезамерить слои **reader** и **reading-quality** на новых кончиках; (в) сверить версии
+стендов, чтобы любое сравнение счётов было законным. **Итог:** (а) второй дрейф за ход — GM-02
+`3da7029` → `2d7b2bb`, IRIS `ef2adda` → `fb35870`, SEXTANT `22ef53c` → `52fb582`; (б) оба слоя
+перезамерены на четырёх стволах; (в) версии стендов разошлись — введено правило групп сравнимости
+(№39). Сверх рамки: найден **конфликт контрактов** (№40), из-за которого лечение №37 ломает общий
+стенд, и **неполнота** одной из двух реализаций общего рабочего задания (№41).
+
+**Условие остановки.** Рамка выполнена; четыре сервера остановлены перед публикацией, порты
+проверены. Остаток требует слова владельца (единый контракт оглавления, перенос РЕД.70/71,
+лечение №31) и помечен N/E.
+
+### AA1. Второй дрейф за ход: что именно изменилось
+
+| линия | было (§Z) | стало | коммитов | файлов | характер |
+|---|---|---|---|---|---|
+| GM-02 | `3da7029` | **`2d7b2bb`** | 1 (РЕД.71) | 4 | продукт + стенд + тест |
+| IRIS / #160 | `ef2adda` | **`fb35870`** | 3 | 2 | **только docs** |
+| SEXTANT | `22ef53c` | **`52fb582`** | 4 | 51 | приёмочный пакет |
+| PR157 / #157 | `802a393` | `802a393` | 0 | 0 | — |
+| main / REGE / ENG / docs | `4fc661b` / `f76b95b` / `d820fae` / `1ce181e`,`2b6290c` | без изменений | 0 | 0 | — |
+
+РЕД.71 на GM-02 — «remove visible medium-type captions (WORK-ORDER-COPY P1/P3)»:
+`src/components/film-article/article-view.tsx` +11 −2, `src/components/film-study/scene-study.tsx`
++8 −5, `tests/style-contract.test.mjs` +7 −1, `scripts/study-evidence.mjs` +39.
+IRIS `fb35870` меняет только `docs/supermax/INTEGRATION-CANDIDATE.md` (+53 −1) и
+`docs/supermax/PR-BODY.md` (+32) ⇒ **продуктовых изменений нет**, и все замеры §Z, сделанные на
+сборке `ef2adda`, законно переносятся на `fb35870` (проверено `git diff --numstat`).
+
+### AA2. №39: версии стендов разошлись, сравнивать счёты можно только внутри групп
+
+Хэши содержимого `scripts/` по кончикам (md5 первых 8 знаков / число строк):
+
+| стенд | main `4fc661b` | REGE `f76b95b` | ENG `d820fae` | PR157 `802a393` | GM-02 `2d7b2bb` | IRIS `ef2adda` |
+|---|---|---|---|---|---|---|
+| `reader-regression.mjs` | `efd3fc87` 658 | `efd3fc87` 658 | `e3ca76ed` 613 | **`30978bed` 595** | `e3ca76ed` 613 | `e3ca76ed` 613 |
+| `reading-quality-audit.mjs` | `dc3dd67d` 788 | `dc3dd67d` 788 | **`75ec5aa3` 1121** | `dd84884f` 1144 | `dd84884f` 1144 | `dd84884f` 1144 |
+| `accessibility-audit.mjs` | `8d3ac9c7` 397 | `8d3ac9c7` 397 | `96f7f846` 369 | **`cc6c8685` 370** | **`55b4d3df` 372** | `96f7f846` 369 |
+| `mobile-path-audit.mjs` | `ce94dfe4` 271 | `ce94dfe4` 271 | `ce94dfe4` 271 | **`6f9dc0a7` 296** | `ce94dfe4` 271 | `ce94dfe4` 271 |
+| `study-evidence.mjs` | нет | нет | нет | `5cfa124f` 368 | **`54d7e9bd`→786+39** | `6da0c465` 410 |
+
+**Законные группы сравнимости в этом ходе:** reader — {GM-02, ENG, IRIS} (`e3ca76ed`, 93 проверки);
+reading-quality — {GM-02, PR157, IRIS} (`dd84884f`, 33 проверки). PR157 в reader-группу не входит
+(собственная версия, 92 проверки), ENG — в reading-quality-группу.
+Следствие для лида (§11): сравнение счётов между стволами вне этих групп измеряет **стенд**, а не
+продукт. Отдельно: четыре разные версии `accessibility-audit.mjs` означают, что axe-числа в матрице
+§T также несопоставимы между main/REGE, ENG/IRIS, PR157 и GM-02.
+
+### AA3. Слои reader и reading-quality на новых кончиках (закрытие N/E из §Z11)
+
+| слой | GM-02 `2d7b2bb` | PR157 `802a393` | ENG `d820fae` | IRIS `ef2adda` | было (§T) |
+|---|---|---|---|---|---|
+| reader (своя версия стенда) | **47/93** | **92/92** | **47/93** | **47/93** | GM-02 47/93 · PR157 92/92 · ENG 47/93 · IRIS 47/93 |
+| reading-quality (33 проверки, общая версия) | **22/11** | **25/8** | не гонял (своя версия) | **25/8** | GM-02 21/12 · PR157 23/10 · IRIS 24/9 |
+
+Reader-слой дрейфом **не сдвинут**: те же 47/93 в группе `e3ca76ed` и те же места провалов —
+`reader-regression.mjs:423` (клик по невидимому элементу, «element is not visible») и `:569`
+(«chromium simulated no-:has CSS fallback», `0 !== 6`). Число PR157 (92/92) получено его
+собственной версией и с 93-проверочной группой не сравнивается.
+Reading-quality подрос у всех трёх: GM-02 21/12 → **22/11**, PR157 23/10 → **25/8**, IRIS 24/9 →
+**25/8**. В общей группе PR157 и IRIS идут ровно, GM-02 отстаёт на три проверки — и причины
+разобраны ниже.
+
+### AA4. Разбор 33 проверок общего стенда: четыре из семи общих провалов — лаг стенда, а не продукта
+
+Общие для всех трёх стволов (7):
+
+| проверка | текст ошибки | квалификация |
+|---|---|---|
+| SIRIUS round trip phone/desktop | `locator.waitFor: Timeout 30000ms … waiting for locator('.diveStandalone[data-room="sirius"]')` | **стенд** (AA5) |
+| reader journey phone/desktop | `actual 'Look beyond the frame'` против `expected 'Look beyond the frame.'` (`:498`) | **стенд**: продукт убрал точку (РЕД.49), собственный стенд GM-02 это запирает («headline carries no trailing period») — один символ стоит 2 проверок на трёх стволах (класс №30) |
+| hero motion contract | `arch plays the owner's Gemini film as a seamless two-copy loop 0 !== 2` | продукт — требует разбора |
+| outline: modified click | `'' !== '#truman-arti…'` | продукт — требует разбора |
+| safe-area insets | одинаковая геометрия на всех трёх (`{"button":{"x":667.21875,…}}`) | продукт — требует разбора |
+
+Особые провалы: GM-02 — 4 (`journal and catalogue show the same published jacket`;
+`desktop navigation reselects the journal fragment` с ошибкой **самого стенда**
+`TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'`;
+`Chromium A4 PDFs` и `fallback contents works when scripts are blocked` — оба
+`assert.ok(await fallback.isVisible())` на `:1104` и `:1124`); IRIS — 1 (jacket); PR157 — 1
+(`footer: settings panel is opaque over underlying text`). Итого 7 + 4 = 11 у GM-02, 7 + 1 = 8 у
+PR157 и IRIS — сходится с счётчиками.
+
+**Поправка к §Y4 (§12.4), существенная.** Я утверждал, что стенд идёт на
+`/films/the-truman-show/article/dive` и получает 404, а ссылку «Начать погружение» продукт не
+рендерит. **Оба утверждения неверны.** В стенде `const article = "/films/the-truman-show"`
+(строка 18), поэтому `${base}${article}/dive` = `/films/the-truman-show/dive` и отдаёт 200;
+ссылка «Начать погружение» на странице фильма **есть** на всех трёх стволах и ведёт на
+`/films/the-truman-show/dive?act=sirius&spoilers=full`. Настоящая причина провала — ровно один
+параметр:
+
+| URL стенда/продукта | `diveStandalone` | `investigation-title` | что ждёт стенд |
+|---|---|---|---|
+| `/dive?act=sirius&spoilers=full` (как ведёт ссылка) | **0** | 1 (FilmQuestEngine) | `.diveStandalone[data-room="sirius"]` — нет ⇒ timeout |
+| `/dive?spoilers=full` (шаг 6 стенда) | **0** | 1 | `.diveStandalone[data-room="fear"]` — нет |
+| `/dive?legacy=1&act=sirius&spoilers=full` | 1, `data-room="sirius"` | 0 | есть всё: `data-room`, «Читать статью вместо погружения» (1), `#article-verdict` (1) |
+
+Дополнение к картине: в версиях стенда main/REGE (788 строк) проверок на `diveStandalone` **нет**
+(0 вхождений), в версии ENG (1121) — 8 ⇒ проверка принадлежит семейству ENG-линии и падает на всех
+четырёх её стволах. 404 на `/article/dive`, который я измерял в §Y, реален, но стенд туда не ходит.
+
+### AA5. №40: общий стенд требует ту самую разметку, которая создаёт №37
+
+`reading-quality-audit.mjs:1119-1131` (общая версия `dd84884f`):
+```js
+await check("fallback contents works when scripts are blocked", () =>
+  withPage({ viewport: { width: 390, height: 844 }, blockedScripts: true }, "blocked", async page => {
+    await page.route("**/*.js", route => route.abort());
+    await page.goto(`${base}${article}?spoilers=FULL`, { waitUntil: "domcontentloaded" });
+    const fallback = page.locator('nav[aria-label="Разделы статьи без JavaScript"]');
+    assert.ok(await fallback.isVisible());          // ← без всякого взаимодействия
+    const hashes = await fallback.locator('a[href^="#"]').evaluateAll(links => links.map(link => link.hash));
+    const ids = await page.locator(".articleSection").evaluateAll(sections => sections.map(section => `#${section.id}`));
+    assert.deepEqual(hashes, ids);
+    await fallback.locator('a[href^="#"]').last().click();
+    assert.equal(new URL(page.url()).hash, ids.at(-1));
+```
+Формы оглавления в продукте:
+
+| ствол | код | форма до гидрации | `isVisible()` у стенда | проверка |
+|---|---|---|---|---|
+| GM-02 `2d7b2bb` | `reading-outline.tsx:217-224` | `<details class="sectionShell articleOutlineFallback"><summary>Разделы статьи</summary><nav class="articleOutline" aria-label="Разделы статьи без JavaScript">…` — **закрыт**, в потоке 57 px | **false** (nav внутри закрытого details) | **FAIL** (и в PDF-проверке `:1104` тоже) |
+| PR157 `802a393` | `reading-outline.tsx:215` | `<nav class="sectionShell articleOutline" aria-label="…">` прямо в потоке, **787 px** | true | PASS |
+| IRIS `ef2adda` | `reading-outline.tsx:210` | то же, 787 px | true | PASS |
+
+Собственный стенд GM-02 проверяет то же поведение иначе и проходит:
+«РЕД.65 scripts-blocked reader keeps a visible, expandable article outline» —
+`{"present":true,"visible":true,"closedHeight":57,"summaryH":44.5,"links":11,"opens":true}`
+(то есть он **кликает** по `summary` перед проверкой).
+
+**Существо конфликта.** Форма «`<nav>` в потоке» проходит общий стенд, но именно она создаёт №37
+(787 px удаляется при гидрации ⇒ якорь −627 px, CLS 0.41–0.44). Форма «закрытый `<details>`»
+лечит №37 (у GM-02 CLS 0.0009, `targetTop` +160), но рвёт две проверки общего стенда. Значит
+**перенос РЕД.63/РЕД.65 на PR157/IRIS/main/REGE автоматически даст им 2 новых провала
+reading-quality**, если стенд не научить открывать `summary`. Прецедент такой правки уже есть:
+`823d7d0` на линии PR157 добавил ровно это — открытие закрытых `<details>` перед замером — в
+`mobile-path-audit.mjs` (+25 строк, §Z5). Решение (единый контракт no-JS оглавления + правка
+стенда) — за владельцем; не выполняю (§6/§9).
+
+### AA6. №41: две реализации одного рабочего задания разошлись по полноте
+
+WORK-ORDER-COPY P1/P3 исполнен дважды независимо: GM-02 «РЕД.71» (`2d7b2bb`, 05:48Z) и PR157
+«OCTANT A2» (`802a393`, 05:28Z). Сравнение **по рендеру**, а не по коду:
+
+| ствол | видимых «Авторская иллюстрация ·» | видимых «Кадр фильма ·» | `<figcaption>Авторская…` | alt-признак «Авторская иллюстрация, не кадр из фильма» |
+|---|---|---|---|---|
+| GM-02 `2d7b2bb` (РЕД.71) | **0** | **0** | 0 | 26 (страница фильма) / 1 (study) |
+| PR157 `802a393` (OCTANT A2) | **0** | **34** | 0 | 26 / 1 |
+| IRIS `ef2adda` (не получал) | 26 | 34 | 13 | **0** / 0 |
+
+То есть PR157 закрыл P1 (служебные подписи иллюстраций), но **не закрыл P3**: ярлык типа носителя
+«Кадр фильма · » остался в 34 местах страницы фильма. GM-02 закрыл оба; IRIS не получал правку.
+Замок на это есть только у GM-02 — «РЕД.71 no visible medium-type labels under pictures, provenance
+kept in alt» с исходом `{"article":{"labels":0,"altProvenance":17},"study":{"labels":0,"altProvenance":1}}`;
+в `study-evidence.mjs` PR157 (368 строк) и IRIS (410 строк) слова «РЕД.71» нет вовсе. Неполнота
+PR157 невидима и его CI: `app-shell` падает на 34-й секунде (№31), поэтому нижележащие слои не
+выполняются.
+
+Код-различие двух реализаций: `git diff 802a393 2d7b2bb -- src/components/film-article/article-view.tsx`
+= +25 −23, `-- src/components/film-study/scene-study.tsx` = +6 −0; у PR157 на 9 вхождений
+`SpoilerLevelControl` и 7 `articleSupportSingle` в 3 файлах против 7 и 6 в 2 файлах у GM-02.
+Стражи в `tests/style-contract.test.mjs`: позитивный есть у обоих —
+`assert.match(view, /Авторская иллюстрация, не кадр из фильма/)` (PR157 `:854`, GM-02 `:860`);
+негативный у GM-02 **уже** — `doesNotMatch(/<figcaption>Авторская иллюстрация ·/)` (с интерпунктом)
+против `doesNotMatch(/<figcaption>Авторская иллюстрация/)` у PR157.
+
+**Поправка к §Z9 (§12.4).** Я описал только разворот негативного стража и не отметил, что обе линии
+ввели **позитивное** требование alt-признака; утверждение «контракт развёрнут» без этого неполно.
+Одновременно снято подозрение, возникшее при чтении диффа: `.articleSupportSingle` у GM-02
+**на месте** (2 файла / 6 вхождений на `2d7b2bb`, как и на `3da7029`) ⇒ **№22 не reopened**.
+
+### AA7. Собственный CI-job GM-02 на точном SHA: 46/46, но это один слой из трёх
+
+Локальный прогон `scripts/study-evidence.mjs` на сборке `2d7b2bb`: **`STUDY_EVIDENCE OK (46
+checks)`**, exit 0 (на `3da7029` было 45 — добавился замок РЕД.71). Ключевые исходы:
+РЕД.63 `{"cls":0.0009,"targetTop":160,"fallbackAbsent":true}`; РЕД.65
+`{"closedHeight":57,"summaryH":44.5,"links":11,"opens":true}`; РЕД.66 зазор 7.9/9.6/9.6 px при
+`triggerH=44` на 320/375/390; РЕД.69 `{"ch1H":848,"ch2H":96}`; РЕД.70
+`{"preloadCount":6,"cls":0}`; РЕД.71 `{"article":{"labels":0,"altProvenance":17},"study":{"labels":0,"altProvenance":1}}`.
+Те же сборки дают **47/93** reader и **22/11** reading-quality ⇒ «зелёный CI» GM-02 (№24: один
+check-run) покрывает один слой из трёх, и именно в непокрытых слоях лежит №40.
+
+### AA8. Сверка заявлений соседей (§3: измеряемое против заявленного)
+
+- **SEXTANT `52fb582`, «finding 16» — это мой №36.** Их формулировка: «Study (`/study/*`): CLS
+  загрузки **0,16–0,18 @390** (font-swap: `div.studyPorthole`/`p.studyStandfirst`/`h1` на ~150 мс),
+  **0,009 @1440** — needs improvement». Мои числа: 0,1799 @390 и **0.009 @1440** (совпадение до
+  тысячных на десктопе), те же три элемента в источниках сдвига. Третье независимое подтверждение —
+  комментарий РЕД.70 («0.1777 → 0.0000, 3/3»). Их же коммит `d1a0f74` фиксирует лечение: «N12 font
+  preload: study CLS 0.16–0.20 → 0 @390 confirmed on my build».
+- **SEXTANT «finding 15»** (растяжение закрытой панели DIVE) закрыт замком РЕД.69 — локально
+  проходит (`ch1H 848 / ch2H 96`).
+- **IRIS `fb35870`**: заявление «`revealHorizontalScroll` (`scripts/lib/rendered-contrast.mjs:241`)
+  **уже есть** … дыра не в отсутствии логики прокрутки, а раньше: в захвате кадра или в
+  маскировании» — **подтверждено**: функция экспортируется на `fb35870` (3 вхождения), её
+  комментарий совпадает по смыслу («Revisit the actual unmeasured line by scrolling its horizontal
+  reader viewports, innermost first»). Это уточняет корень моего №28a: четыре невладельца —
+  покрытие инструмента, а не отсутствие прокрутки.
+- Таблица интерактивного смока IRIS (320/375/390/768: триггер оглавления, «Меню», плашка 349/325/
+  325/316 px) мною в этом ходе **не перепроверялась** ⇒ N/E.
+
+### AA9. Реестр для ответа интеграционного лида (§7.4) — строки этого хода
+
+| находка | стволы / SHA | класс | авторство | доказательство | предлагаемая диспозиция |
+|---|---|---|---|---|---|
+| **№39** версии стендов разошлись (reader — 3 версии, reading-quality — 3, axe — 4, mobile — 2, study-evidence — 3) | все шесть | процесс/стенд | общее наследие линии | AA2 (md5-ценз) | закрепить общую версию стендов до любых сравнений; до этого сравнивать только внутри групп |
+| **№40** конфликт контрактов no-JS оглавления: общий стенд требует `<nav>` в потоке (= причина №37), GM-02 держит закрытый `<details>` | общий стенд `dd84884f` против GM-02 `2d7b2bb` | продукт + стенд | GM-02 (РЕД.63/65) против общего стенда | AA5: `:1119-1131`, `reading-outline.tsx:217/215/210`, 2 провала GM-02 | выбрать один контракт; научить стенд открывать `summary` (прецедент — `823d7d0`) |
+| **№41** неполнота OCTANT A2: 34 видимых «Кадр фильма · » на странице фильма | PR157 `802a393` | продукт/редактура | линия PR157 | AA6: замер по рендеру; у GM-02 0, замок РЕД.71 | довести P3 до конца или перенести РЕД.71 целиком |
+| Лаг общего стенда на одну точку в заголовке (класс №30) | GM-02, PR157, IRIS | стенд | общее | AA4: `actual 'Look beyond the frame'` vs `expected 'Look beyond the frame.'` (`:498`) | одна правка строки в стенде ⇒ +2 проверки на трёх стволах |
+| SIRIUS: расхождение ровно в одном параметре `legacy=1` | ENG-линия (4 ствола) | стенд | общее | AA4/§Y4 с поправкой | решить, остаётся ли legacy-обход контрактом; иначе переписать проверку под QuestEngine |
+| TypeError в самом стенде (`getComputedStyle` on non-Element) | GM-02 `2d7b2bb`, `desktop navigation reselects the journal fragment` | стенд | общее | AA4 | защита от отсутствия узла, иначе проверка падает не по существу |
+| №24 усилен: 46/46 собственного job'а против 47/93 и 22/11 в непокрытых слоях | GM-02 `2d7b2bb` | инфраструктура | общее | AA7 | расширить CI-покрытие GM-02 или завести PR |
+| Поправки к себе: §Y4 (URL стенда и наличие ссылки) и §Z9 (позитивный страж alt); №22 не reopened | — | — | — | AA4, AA6 | учесть при чтении §Y/§Z |
+
+### AA10. Ограничения и воспроизведение
+
+**Ограничения (честно).**
+- Прогоны локальные: preview-сборки (`DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true
+  DMR_SITE_URL=https://deepwaters.example.test`), chromium стенда, без `GITHUB_ACTIONS` ⇒ проверка
+  `panelStops` не выполняется (`reading-quality-audit.mjs:367`), локальный вывод не CI-идентичен
+  (известно с §T). Каждый прогон — n=1, разброс не измерялся.
+- `accessibility-audit` (axe) и контраст на новых кончиках **не перезамерялись**: axe-стенд
+  существует в четырёх версиях (сравнение незаконно без выравнивания), а контраст требует
+  пересборки под `indexing=false` ⇒ оба N/E.
+- reading-quality для ENG не гонял: его версия (`75ec5aa3`, 1121 строка) отличается от общей ⇒
+  число было бы несопоставимо; это отдельный ход.
+- IRIS reader 47/93 измерен на сборке `ef2adda`; перенос на `fb35870` законен (docs-only diff).
+- Серверы (:3210 GM-02, :3211 PR157, :3212 ENG, :3215 IRIS) остановлены перед публикацией,
+  порты проверены.
+
+```
+# дрейф полным методом (§Z1)
+git ls-remote --heads origin | sort -k2
+for n in 156 157 158 159 160; do gh pr view $n --json headRefOid,state -q '.headRefOid[0:7]'; done
+git fetch origin refs/heads/arena/dcd061ab-deepmoviereview:refs/remotes/origin/arena/dcd061ab-deepmoviereview
+git log --format='%h %ad %s' --date=format:'%m-%d %H:%M' 3da7029..2d7b2bb
+# №39: ценз версий стендов
+for f in reader-regression.mjs reading-quality-audit.mjs accessibility-audit.mjs mobile-path-audit.mjs study-evidence.mjs; do
+  for s in 4fc661b f76b95b d820fae 802a393 2d7b2bb ef2adda; do
+    printf '%s %s %s\n' "$f" "$s" "$(git show $s:scripts/$f 2>/dev/null | md5sum | cut -c1-8)"; done; done
+# слои (нужны серверы четырех стволов в preview-режиме)
+cd .arena/wt/GM02  && BASE_URL=http://127.0.0.1:3210 node scripts/reading-quality-audit.mjs   # 22/11
+cd .arena/wt/PR157 && BASE_URL=http://127.0.0.1:3211 node scripts/reading-quality-audit.mjs   # 25/8
+cd .arena/wt/IRIS  && BASE_URL=http://127.0.0.1:3215 node scripts/reading-quality-audit.mjs   # 25/8
+cd .arena/wt/GM02  && BASE_URL=http://127.0.0.1:3210 node scripts/reader-regression.mjs       # 47/93
+# итоги лежат в артефактах, а не только в консоли:
+python3 -c "import json;d=json.load(open('.arena/wt/GM02/browser-audit/reading-chromium/results.json'));\
+print(len(d['results']),'pass /',len(d['failures']),'fail');[print(' ',f['label'],'|',' '.join(str(f.get('error','')).split())[:90]) for f in d['failures']]"
+# №40: контракт оглавления
+git show 2d7b2bb:scripts/reading-quality-audit.mjs | sed -n '1119,1131p'
+git show 2d7b2bb:src/components/film-article/reading-outline.tsx | sed -n '210,226p'
+git show 802a393:src/components/film-article/reading-outline.tsx | sed -n '212,220p'
+# №41: исход рабочего задания по рендеру
+for p in 3210 3211 3215; do curl -sL "http://127.0.0.1:$p/films/the-truman-show?spoilers=full" -o /tmp/o.html; \
+  echo "$p: иллюстрация=$(grep -c 'Авторская иллюстрация ·' /tmp/o.html) кадр=$(grep -c 'Кадр фильма ·' /tmp/o.html) alt=$(grep -c 'Авторская иллюстрация, не кадр из фильма' /tmp/o.html)"; done
+# SIRIUS: один параметр
+curl -sL 'http://127.0.0.1:3210/films/the-truman-show/dive?act=sirius&spoilers=full' | grep -c diveStandalone          # 0
+curl -sL 'http://127.0.0.1:3210/films/the-truman-show/dive?legacy=1&act=sirius&spoilers=full' | grep -o 'data-room="[a-z]*"'  # sirius
+git show 2d7b2bb:scripts/reading-quality-audit.mjs | sed -n '18p;480,492p'
+# собственный job GM-02
+cd .arena/wt/GM02 && BASE_URL=http://127.0.0.1:3210 EVIDENCE_DIR=/tmp/se-71 CHROME_BIN=/tmp/chromium \
+  node scripts/study-evidence.mjs | tail -3                                                     # OK (46 checks)
+```
