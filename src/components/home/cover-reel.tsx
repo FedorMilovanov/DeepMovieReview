@@ -24,10 +24,19 @@ function ReelCard({ film, motion, index }: { film: CoverReelEntry; motion: boole
         native art direction without a second optimization pass. The cover is
         decorative inside the labelled link/group: the film title carries the
         accessible name, so the alt stays empty (WCAG 2.5.3 label-content). */}
-    <picture className="coverReelPoster"><img src={film.poster} alt="" width={film.width} height={film.height} loading="lazy" decoding="async" /></picture>
-    <SeamlessLoop className="coverReelVideo" src={film.video} poster={film.poster}
-      width={film.width} height={film.height} playing={motion && inView} />
-    <span className="coverReelScrim" aria-hidden="true" />
+    {/* РЕД.64 — the poster, loop copies and scrim live in one media wrapper that
+        carries a hard clip-path rounded clip. On hardware GPUs a playing video
+        texture can escape the card's overflow:hidden + border-radius (and even
+        contain:paint) while the card lifts on hover, leaking a slice of the loop
+        below the frame. clip-path is a compositor clip node every descendant
+        layer must honour, so the media stays inside the rounded frame. The card
+        keeps its own shadow/outline; the caption and index sit above this wrapper. */}
+    <span className="coverReelMedia" aria-hidden="true">
+      <picture className="coverReelPoster"><img src={film.poster} alt="" width={film.width} height={film.height} loading="lazy" decoding="async" /></picture>
+      <SeamlessLoop className="coverReelVideo" src={film.video} poster={film.poster}
+        width={film.width} height={film.height} playing={motion && inView} />
+      <span className="coverReelScrim" />
+    </span>
     <span className="coverReelIndex" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
     <span className="coverReelCaption">
       <span className="coverReelTitle">

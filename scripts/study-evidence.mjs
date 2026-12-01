@@ -467,12 +467,14 @@ for (const width of [1440, 390]) {
   await ctx.close();
 }
 
-// РЕД.62: the cover reel's rounded clip must be compositor-safe. On hover the
-// card lifts; a composited video texture used to escape overflow:hidden +
-// border-radius and leak a bright slice of the loop below the bottom edge.
-// contain:paint pins the clip in the card's space; the loop copies drop the
-// permanent translate3d/backface hints that lagged the lift. Lock both so the
-// fix cannot regress (the leak itself is hardware-GPU-specific).
+// РЕД.62 / РЕД.64: the cover reel's rounded clip must be compositor-safe. On
+// hover the card lifts; a playing video texture used to escape overflow:hidden +
+// border-radius (and even contain:paint) on hardware GPUs and leak a bright
+// slice of the loop below the bottom edge. РЕД.62 added contain:paint and dropped
+// the loop's lagging translate3d/backface hints; the owner confirmed the leak
+// persisted, so РЕД.64 wraps the media in a hard clip-path rounded clip (a
+// compositor clip node every descendant layer must honour). Lock both layers so
+// the fix cannot regress (the leak itself is hardware-GPU-specific).
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
@@ -484,17 +486,26 @@ for (const width of [1440, 390]) {
     const clip = await page.evaluate(() => {
       const link = document.querySelector(".coverReelLink");
       const video = document.querySelector(".coverReelVideo");
+      const media = document.querySelector(".coverReelMedia");
       const ls = link ? getComputedStyle(link) : null;
       const vs = video ? getComputedStyle(video) : null;
+      const ms = media ? getComputedStyle(media) : null;
       return { contain: ls?.contain || "", overflow: ls?.overflow || "", radius: ls?.borderRadius || "",
-        videoBackface: vs?.backfaceVisibility || "", videoTransform: vs?.transform || "" };
+        videoBackface: vs?.backfaceVisibility || "", videoTransform: vs?.transform || "",
+        mediaPresent: !!media, mediaClip: ms?.clipPath || "", mediaOverflow: ms?.overflow || "",
+        videoInMedia: !!(media && video && media.contains(video)) };
     });
-    record("РЕД.62 cover reel rounded clip is compositor-safe (contain:paint; no lagging video layer)",
+    record("РЕД.62 cover reel card clip is compositor-safe (contain:paint; no lagging video layer)",
       clip.contain === "paint" && clip.overflow === "hidden" && clip.radius === "14px" &&
       clip.videoBackface === "visible" && clip.videoTransform === "none",
-      JSON.stringify(clip));
+      JSON.stringify({ contain: clip.contain, overflow: clip.overflow, radius: clip.radius, videoBackface: clip.videoBackface, videoTransform: clip.videoTransform }));
+    record("РЕД.64 cover reel media has a hard clip-path rounded clip wrapping the loop",
+      clip.mediaPresent && /inset/.test(clip.mediaClip) && /14px/.test(clip.mediaClip) &&
+      clip.mediaOverflow === "hidden" && clip.videoInMedia,
+      JSON.stringify({ mediaClip: clip.mediaClip, mediaOverflow: clip.mediaOverflow, videoInMedia: clip.videoInMedia }));
   } catch (e) {
-    record("РЕД.62 cover reel rounded clip is compositor-safe (contain:paint; no lagging video layer)", false, String(e).split("\n")[0]);
+    record("РЕД.62 cover reel card clip is compositor-safe (contain:paint; no lagging video layer)", false, String(e).split("\n")[0]);
+    record("РЕД.64 cover reel media has a hard clip-path rounded clip wrapping the loop", false, String(e).split("\n")[0]);
   }
   await ctx.close();
 }
