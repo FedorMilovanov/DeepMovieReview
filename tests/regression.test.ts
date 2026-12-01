@@ -8212,6 +8212,65 @@ test("entry path keeps its geometry: critical font subsets are self-hosted and p
   }
 });
 
+test("CI keeps every required job and gates the reader's landing and stability", () => {
+  // R38. Two defects of the same kind, both about an unguarded workflow.
+  //
+  // First, coverage: the deep-link, route-stability and contents-handover
+  // instruments caught a 446px handover (CLS 0.2365 under CPU load) and a
+  // candidate's 502px variant, and none of them was gating anything. A reader
+  // could lose their place or watch the page move while CI stayed green.
+  //
+  // Second, truth: because no test read this file, a claim that a PR "removes the
+  // accessibility-axe job, 7 jobs vs 6" survived several rounds unchallenged. It
+  // was false — MAIN has six jobs and axe runs as a step inside app-shell; the
+  // seventh job is an addition by the candidate, not a deletion by that PR. A
+  // contract nobody asserts is a contract nobody can check.
+  const ci = readFileSync(".github/workflows/ci.yml", "utf8");
+
+  // Every job that exists today must stay. Names, not a count: a count would let
+  // one job be swapped for another and still pass.
+  const requiredJobs = [
+    "app-shell", "assistive-desktop", "swift-codeql",
+    "full-codeql", "native-ios", "rendered-contrast",
+  ];
+  for (const job of requiredJobs) {
+    assert.match(ci, new RegExp(`^  ${job}:$`, "m"), `${job} must remain a job`);
+  }
+
+  // axe is a step, not a job. Asserting the invocation is what actually protects
+  // it; asserting a job named accessibility-axe would enshrine the false claim.
+  assert.match(ci, /npm run test:a11y/);
+  assert.match(ci, /for engine in chromium firefox webkit; do/);
+  for (const script of ["reader-regression.mjs", "mobile-path-audit.mjs", "reading-quality-audit.mjs", "browser-audit.mjs"]) {
+    assert.ok(ci.includes(script), `${script} must keep running`);
+  }
+
+  // The three reader-stability instruments must gate, and their evidence must be
+  // uploaded, or a failure cannot be diagnosed from the run.
+  for (const script of ["deep-link-landing-audit.mjs", "route-stability-audit.mjs", "reader-handover-audit.mjs"]) {
+    assert.ok(ci.includes(`node scripts/${script}`), `${script} must gate CI`);
+  }
+  for (const report of ["deep-link-report/", "route-stability-report/", "reader-handover-report/"]) {
+    assert.ok(ci.includes(report), `${report} must be uploaded as evidence`);
+  }
+
+  // Thresholds may be tightened, never relaxed. Parse every override so a new
+  // line cannot smuggle a looser budget past this gate.
+  const budgets = (source: string): string[] => {
+    const found: string[] = [];
+    for (const match of source.matchAll(/\b(MAX_CLS|MAX_LANDING_DELTA)=([0-9.]+)/g)) {
+      const limit = match[1] === "MAX_CLS" ? 0.02 : 8;
+      if (Number(match[2]) > limit) found.push(`${match[1]}=${match[2]} exceeds ${limit}`);
+    }
+    return found;
+  };
+  // Self-proof in both directions, including a tightened value that must pass.
+  assert.equal(budgets("MAX_CLS=0.05").length, 1, "a looser CLS budget is caught");
+  assert.equal(budgets("MAX_LANDING_DELTA=40").length, 1, "a looser landing budget is caught");
+  assert.deepEqual(budgets("MAX_CLS=0.01 MAX_LANDING_DELTA=4 MAX_CLS=0.02"), [], "tighter and equal budgets are allowed");
+  assert.deepEqual(budgets(ci), []);
+});
+
 test("the contents handover leaves the flow before paint, and only for a scripting reader", () => {
   // R37. The no-JS list used to be painted in flow and deleted at hydration,
   // lifting every section below it by 446px (CLS up to 0.2365 under CPU load).

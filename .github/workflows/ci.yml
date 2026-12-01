@@ -358,7 +358,17 @@ jobs:
           BASE_URL=http://127.0.0.1:3212 node scripts/browser-audit.mjs 2>&1 | tee /tmp/dmr-browser-audit.log
           echo '::notice title=CI progress::Browser audit finished; starting axe scans'
           BASE_URL=http://127.0.0.1:3212 npm run test:a11y 2>&1 | tee /tmp/dmr-axe-audit.log
-          echo '::notice title=CI progress::Browser and accessibility audits finished'
+          echo '::notice title=CI progress::Accessibility scans finished; starting reader landing and stability gates'
+          # These three instruments caught a 446px contents handover (CLS 0.2365
+          # under CPU load) and a candidate's 502px variant, yet none of them was
+          # gating anything: the reader could lose their place or watch the page
+          # move and CI stayed green. Thresholds are the instruments' own defaults
+          # and are not relaxed here. Measured locally on a 2-vCPU sandbox:
+          # landing 72 runs ~4m, stability 28 pairs ~3m, handover 12 runs ~1m.
+          timeout 8m env BASE_URL=http://127.0.0.1:3212 RUNS=6 node scripts/deep-link-landing-audit.mjs 2>&1 | tee /tmp/dmr-deep-link-audit.log
+          timeout 6m env BASE_URL=http://127.0.0.1:3212 node scripts/route-stability-audit.mjs 2>&1 | tee /tmp/dmr-route-stability-audit.log
+          timeout 4m env BASE_URL=http://127.0.0.1:3212 RATES=1,4,8,12 RUNS=3 node scripts/reader-handover-audit.mjs 2>&1 | tee /tmp/dmr-reader-handover-audit.log
+          echo '::notice title=CI progress::Browser, accessibility and reader-stability audits finished'
 
       - name: Preserve interrupted reader diagnostics
         if: always() && steps.browser_audit.outcome == 'failure'
@@ -404,6 +414,9 @@ jobs:
           path: |
             browser-audit/
             a11y-report/
+            deep-link-report/
+            route-stability-report/
+            reader-handover-report/
           if-no-files-found: warn
           retention-days: 7
 
