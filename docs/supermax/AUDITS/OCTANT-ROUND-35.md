@@ -108,3 +108,19 @@ says so instead of filling the silence.
   red there. The fixes are three prose edits and five declared references.
 - **D33** remains open on a reader decision (R34 §3) — unchanged by this round.
 - **#153** acceptance walk still outstanding.
+
+## 9. Доставка
+
+| Поверхность | Идентификатор |
+|---|---|
+| Коммит раунда | **`843f6ec`** (`ede384d..843f6ec`) |
+| Изменено | 13 файлов, +861 / −6; рабочее дерево чистое |
+| Комментарий #160 | `issuecomment-7321194783` (полная форма) |
+| Комментарий #157 | `issuecomment-7321199049` |
+| Комментарий #159 | `issuecomment-7321199622` |
+| Комментарий #153 | `issuecomment-7321200186` |
+| Реестры | DISPOSITION **§9 / D34–D36** (+ строка блокера), DELEGATION **§14 / A32–A35** |
+| Доказательства | `round35-evidence.json`, `round35-probe.ts`, `round35-rendered.json`, `round35-regression.txt`, `round35-route-stability.txt`, `round35-deeplink-72runs.txt`, `round35-handover-still-open.txt` |
+
+Публичная сборка на `:3717` пересобрана и перезапущена после правок данных
+(`main-preview-de3fb56e`); рендер проверен на ней, а не на исходниках.
