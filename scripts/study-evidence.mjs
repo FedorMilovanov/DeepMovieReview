@@ -719,6 +719,66 @@ for (const width of [1440, 390]) {
   await ctx.close();
 }
 
+// РЕД.70 (VERNIER 7301157253, experience-contract Step 1 «Double Exposure»): the
+// SceneStudy reading fallback was a <noscript>, so scripts-blocked lost 673 words
+// (356 vs 1029) — inert shutter AND hidden text. Gate on hydration: a closed native
+// <details> opens without script in no-JS AND scripts-blocked, unmounts after real
+// hydration. Lock all three: the full beat corpus is reachable when scripts cannot run.
+{
+  const studyFallback = async (mode) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: mode !== "nojs" });
+    if (mode === "blocked") await ctx.route("**/*", (r) => (r.request().resourceType() === "script" ? r.abort() : r.continue()));
+    const page = await ctx.newPage();
+    try {
+      await page.goto(BASE + "/films/the-truman-show/study/kitchen?spoilers=full", { waitUntil: "load" });
+      if (mode === "js") await page.waitForTimeout(1200);
+      const det = page.locator("details.studyNoScript");
+      const present = (await det.count()) === 1;
+      if (!present) return { present, articles: 0, words: 0 };
+      await det.locator("> summary").click();
+      const articles = await det.locator("article").count();
+      const words = await page.evaluate(() => document.querySelector("main").innerText.trim().split(/\s+/).filter(Boolean).length);
+      return { present, articles, words };
+    } finally {
+      await ctx.close();
+    }
+  };
+  try {
+    const nojs = await studyFallback("nojs");
+    const blocked = await studyFallback("blocked");
+    const js = await studyFallback("js");
+    record("РЕД.70 SceneStudy reading fallback opens in no-JS and scripts-blocked, unmounts in JS",
+      nojs.present && nojs.articles === 5 && nojs.words > 900 && blocked.present && blocked.articles === 5 && blocked.words > 900 && !js.present,
+      JSON.stringify({ nojs, blocked, js }));
+  } catch (e) {
+    record("РЕД.70 SceneStudy reading fallback opens in no-JS and scripts-blocked, unmounts in JS", false, String(e).split("\n")[0]);
+  }
+}
+
+// РЕД.70 (docs/09 §31, OCTANT round 21): the six core faces are self-hosted with
+// stable URLs and preloaded so the first paint uses the real fonts (no swap reflow).
+// Lock the six preload links and the measured study CLS so the N12 fix cannot regress.
+{
+  try {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    await page.addInitScript(() => {
+      window.__cls = 0;
+      new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: "layout-shift", buffered: true });
+    });
+    await page.goto(BASE + "/films/the-truman-show/study/kitchen?spoilers=full", { waitUntil: "load" });
+    await page.waitForTimeout(1800);
+    const preloads = await page.evaluate(() => Array.from(document.querySelectorAll('link[rel="preload"][as="font"]')).map((l) => l.getAttribute("href")));
+    const cls = await page.evaluate(() => +window.__cls.toFixed(4));
+    record("РЕД.70 core fonts preloaded (6) and study first-viewport CLS stays ≤0.03 @390",
+      preloads.length === 6 && preloads.every((h) => /\/fonts\/(inter|oswald|jetbrains-mono)-(latin|cyrillic)-wght-normal\.woff2$/.test(h)) && cls <= 0.03,
+      JSON.stringify({ preloadCount: preloads.length, cls }));
+    await ctx.close();
+  } catch (e) {
+    record("РЕД.70 core fonts preloaded (6) and study first-viewport CLS stays ≤0.03 @390", false, String(e).split("\n")[0]);
+  }
+}
+
 await browser.close();
 const failed = results.filter(r => !r.ok);
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ base: BASE, generatedAt: new Date().toISOString(), results }, null, 2));

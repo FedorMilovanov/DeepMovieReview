@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/oswald";
 import "@fontsource-variable/jetbrains-mono";
+// РЕД.70 — self-hosted core faces (stable URLs) imported after @fontsource so they
+// win for Latin + Cyrillic and can be preloaded below; rare subsets still fall
+// back to @fontsource on demand. See src/styles/fonts.css and docs/09 §31.
+import "../styles/fonts.css";
 import { ExperienceDiagnostics } from "@/components/experience/experience-diagnostics";
 import { ExperienceQualityProvider } from "@/components/experience/experience-quality-provider";
 import { MoralLensCursor } from "@/components/moral-lens-cursor";
@@ -80,7 +85,19 @@ export const metadata: Metadata = {
       },
 };
 
+// РЕД.70 — preload the six core faces so the first paint already uses the real
+// fonts (no swap reflow). React 19 hoists these <link rel="preload"> into <head>;
+// crossorigin must match the @font-face fetch mode so the preload is reused.
+const CORE_FONTS = [
+  "inter-latin", "inter-cyrillic",
+  "oswald-latin", "oswald-cyrillic",
+  "jetbrains-mono-latin", "jetbrains-mono-cyrillic",
+] as const;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  for (const name of CORE_FONTS) {
+    preload(`/fonts/${name}-wght-normal.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  }
   return (
     <html lang="ru">
       <body>

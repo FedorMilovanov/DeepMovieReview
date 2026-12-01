@@ -10,10 +10,11 @@ import {
   listSceneStudies,
   resolveStudyIllustration,
 } from "@/data/scene-studies";
-import { projectSceneStudy, EPISTEMIC_LABELS } from "@/lib/scene-study";
+import { projectSceneStudy } from "@/lib/scene-study";
 import { parseSpoilerLevel, withSpoilerQuery } from "@/lib/spoilers";
 import { siteIndexingEnabled } from "@/lib/site-indexing";
 import { SceneStudy } from "@/components/film-study/scene-study";
+import { StudyReadingFallback } from "@/components/film-study/study-reading-fallback";
 import { SpoilerLevelControl } from "@/components/spoiler-level-control";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 
@@ -93,27 +94,7 @@ export default async function FilmStudyPage({ params, searchParams }: StudyPageP
         <SpoilerLevelControl pathname={pathname} current={level} />
       </div>
       <SceneStudy study={study} />
-      <noscript>
-        <section className="sectionShell studyNoScript" aria-label="Исследование сцены в режиме чтения">
-          <h2>{study.title} — текстовая версия</h2>
-          <p>Интерактивная двойная экспозиция требует JavaScript. Ниже то же содержание в обычном режиме чтения.</p>
-          {study.beats.map((beat) => (
-            <article key={beat.id}>
-              <h3>{beat.timecode} · {beat.label}</h3>
-              <p>{beat.observation}</p>
-              <dl>
-                {study.positions.map((position) => (
-                  <div key={position.id}>
-                    <dt>{position.label} · {EPISTEMIC_LABELS[beat.readings[position.id].status]}</dt>
-                    <dd>{beat.readings[position.id].text}</dd>
-                  </div>
-                ))}
-              </dl>
-            </article>
-          ))}
-          <p><Link href={withSpoilerQuery(`/films/${slug}`, level)}>Читать полную статью →</Link></p>
-        </section>
-      </noscript>
+      <StudyReadingFallback study={study} articleHref={withSpoilerQuery(`/films/${slug}`, level)} />
     </>
   );
 }
