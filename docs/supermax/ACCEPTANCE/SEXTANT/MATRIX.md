@@ -630,6 +630,59 @@ node docs/supermax/ACCEPTANCE/SEXTANT/harness/shots.mjs --in=/tmp/acc/<name> --o
 - ⚠ DIVE · mobile · nojs: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
 - ⚠ DIVE · mobile · nojs: без JS слов 759 vs 741 с JS (Δ18)
 
+## e81@24f91bc · `24f91bc388d43e84d3b8ca623a5ec874a8465c2e`
+
+Прогон: 2026-12-01T04:15:16.973Z → 2026-12-01T04:27:42.891Z · base `http://127.0.0.1:4119` · results: `e81-24f91bc/results.json`
+
+| Поверхность | Маршрут | Desktop: status | contrast (fail/checked) | axe | keyboard/focus | reduced-motion | forced-colors | no-JS | print | Mobile: status | contrast | axe | keyboard/focus | reduced-motion | forced-colors | overflowX |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Главная | `/` | 200 | 0/73 | 0 | 10 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/73 | ✅ words 353 vs 353 (JS) | 353 words vs 353 (screen) | 200 | 0/69 | 0 | 10 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/69 | нет |
+| Фильм | `/films/the-truman-show` | 200 | 0/74 | 0 | 25 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/74 | ✅ words 574 vs 574 (JS) | 597 words vs 574 (screen) | 200 | ❌ 1/72 | 0 | 25 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/72 | нет |
+| Фильм @FULL | `/films/the-truman-show?spoilers=full` | 200 | 0/377 | 0 | 35 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/377 | ✅ words 6278 vs 6278 (JS) | 13438 words vs 6278 (screen) | 200 | ❌ 1/361 | 0 | 35 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/361 | нет |
+| Reader | `/films/the-truman-show/article` → `/films/the-truman-show` (редирект) | 200 | 0/74 | 0 | 25 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/74 | ✅ words 574 vs 574 (JS) | 597 words vs 574 (screen) | 200 | ❌ 1/72 | 0 | 25 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/72 | нет |
+| Reader @FULL | `/films/the-truman-show/article?spoilers=full` → `/films/the-truman-show?spoilers=full` (редирект) | 200 | 0/377 | 0 | 35 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/377 | ⚠ words 6278 vs 6216 (JS) | 13438 words vs 6216 (screen) | 200 | ❌ 1/361 | 0 | 35 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/361 | нет |
+
+### Находки (38)
+
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Главная · desktop · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Главная · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм · desktop · forced: mix-blend-mode — 1 элементов
+- ❌ Фильм · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 72 проверенных (1 уникальных сочетаний); кропы: `film.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Reader · desktop · forced: mix-blend-mode — 1 элементов
+- ❌ Reader · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 72 проверенных (1 уникальных сочетаний); кропы: `reader.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Reader · mobile · forced: mix-blend-mode — 1 элементов
+- ⚠ Reader · mobile · nojs: без JS слов 572 vs 566 с JS (Δ6)
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Фильм @FULL · desktop · reduced: анимаций выполняется при load — 2
+- ❌ Фильм @FULL · desktop · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Фильм @FULL · desktop · forced: mix-blend-mode — 2 элементов
+- ❌ Фильм @FULL · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 361 проверенных (1 уникальных сочетаний); кропы: `film-full.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Фильм @FULL · mobile · reduced: анимаций выполняется при load — 2
+- ❌ Фильм @FULL · mobile · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Фильм @FULL · mobile · forced: mix-blend-mode — 2 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Reader @FULL · desktop · reduced: анимаций выполняется при load — 2
+- ❌ Reader @FULL · desktop · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Reader @FULL · desktop · forced: mix-blend-mode — 2 элементов
+- ⚠ Reader @FULL · desktop · nojs: без JS слов 6278 vs 6216 с JS (Δ62)
+- ❌ Reader @FULL · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 361 проверенных (1 уникальных сочетаний); кропы: `reader-full.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Reader @FULL · mobile · reduced: анимаций выполняется при load — 2
+- ❌ Reader @FULL · mobile · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Reader @FULL · mobile · forced: mix-blend-mode — 2 элементов
+
 ## gm04@6380bc3 · `6380bc3c09891f4c9537d9516738751964804a18`
 
 Прогон: 2026-12-01T00:35:37.636Z → 2026-12-01T00:39:27.438Z · base `http://127.0.0.1:4109` · results: `gm04/results.json`

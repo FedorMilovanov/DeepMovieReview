@@ -1,0 +1,13 @@
+gm02-57104e4b  1440 idle  r=14 bg=10,10,10 video={"playing":true,"opacity":"1","transform":"none","ready":4} corners(outside-radius px: leak/n, maxDiff) TL 0/685,0 TR 0/391,2 BL 0/339,0 BR 0/125,2
+gm02-57104e4b  1440 hover r=14 bg=10,10,10 video={"playing":false,"opacity":"0","transform":"none","ready":4} corners(outside-radius px: leak/n, maxDiff) TL 0/685,0 TR 0/391,2 BL 0/339,0 BR 0/125,2
+gm02-57104e4b  390 idle  r=14 bg=10,10,10 video={"playing":true,"opacity":"1","transform":"none","ready":4} corners(outside-radius px: leak/n, maxDiff) TL 0/685,0 TR 0/315,2 BL 0/339,0 BR 0/79,2
+gm02-57104e4b  390 hover r=14 bg=10,10,10 video={"playing":true,"opacity":"1","transform":"none","ready":4} corners(outside-radius px: leak/n, maxDiff) TL 0/685,0 TR 0/315,2 BL 0/339,0 BR 0/79,2
+gm02-3e2224b   1440 idle  r=14 bg=10,10,10 video={"playing":false,"opacity":"0","transform":"none","ready":0} corners(outside-radius px: leak/n, maxDiff) TL 0/685,0 TR 0/391,2 BL 0/339,0 BR 0/125,2
+gm02-3e2224b   1440 hover r=14 bg=10,10,10 video={"playing":true,"opacity":"1","transform":"none","ready":4} corners(outside-radius px: leak/n, maxDiff) TL 0/685,0 TR 0/391,2 BL 0/339,0 BR 0/125,2
+gm02-3e2224b   390 idle  r=14 bg=10,10,10 video={"playing":true,"opacity":"1","transform":"none","ready":4} corners(outside-radius px: leak/n, maxDiff) TL 0/685,0 TR 0/315,2 BL 0/339,0 BR 0/79,2
+gm02-3e2224b   390 hover r=14 bg=10,10,10 video={"playing":true,"opacity":"1","transform":"none","ready":4} corners(outside-radius px: leak/n, maxDiff) TL 0/685,0 TR 0/315,2 BL 0/339,0 BR 0/79,2
+iris-aaccf74   1440 idle  r=14 bg=10,10,10 video={"playing":true,"opacity":"1","transform":"matrix(1, 0, 0, 1, 0, 0)","ready":4} corners(outside-radius px: leak/n, maxDiff) TL 0/685,0 TR 0/391,2 BL 0/339,0 BR 0/125,2
+iris-aaccf74   1440 hover r=14 bg=10,10,10 video={"playing":true,"opacity":"1","transform":"matrix(1, 0, 0, 1, 0, 0)","ready":4} corners(outside-radius px: leak/n, maxDiff) TL 0/685,0 TR 0/391,2 BL 0/339,0 BR 0/125,2
+iris-aaccf74   390 idle  r=14 bg=10,10,10 video={"playing":true,"opacity":"1","transform":"matrix(1, 0, 0, 1, 0, 0)","ready":4} corners(outside-radius px: leak/n, maxDiff) TL 0/685,0 TR 0/391,2 BL 0/391,0 BR 0/161,2
+iris-aaccf74   390 hover r=14 bg=10,10,10 video={"playing":true,"opacity":"1","transform":"matrix(1, 0, 0, 1, 0, 0)","ready":4} corners(outside-radius px: leak/n, maxDiff) TL 0/685,0 TR 0/391,2 BL 0/391,0 BR 0/161,2
+HOVER_EXIT=0

@@ -1,0 +1,53 @@
+04:15:16 browser 153.0.8010.0 · base http://127.0.0.1:4119 · label e81@24f91bc
+04:15:17 [home] /
+04:15:30    desktop screen  200 h1=1 words=353 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+04:15:34    desktop reduced 200 h1=1 words=353 overflowX=false running@load=0 maxRunning=0 stuck=0
+04:15:36    desktop forced  200 h1=1 words=353 overflowX=false clipText=0
+04:15:39    desktop nojs    200 h1=1 words=353 overflowX=false
+04:15:41    desktop print   200 h1=1 words=353 overflowX=false
+04:15:54    mobile  screen  200 h1=1 words=351 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+04:15:57    mobile  reduced 200 h1=1 words=351 overflowX=false running@load=0 maxRunning=0 stuck=0
+04:16:00    mobile  forced  200 h1=1 words=351 overflowX=false clipText=0
+04:16:02    mobile  nojs    200 h1=1 words=351 overflowX=false
+04:16:02 [film] /films/the-truman-show
+04:16:16    desktop screen  200 h1=1 words=574 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+04:16:21    desktop reduced 200 h1=1 words=574 overflowX=false running@load=0 maxRunning=0 stuck=0
+04:16:30    desktop forced  200 h1=1 words=574 overflowX=false clipText=0
+04:16:34    desktop nojs    200 h1=1 words=574 overflowX=false
+04:16:36    desktop print   200 h1=1 words=597 overflowX=false
+04:16:49    mobile  screen  200 h1=1 words=572 overflowX=false contrast-fail=1 partial=0 axe=0 focus-invisible=0
+04:16:52    mobile  reduced 200 h1=1 words=572 overflowX=false running@load=0 maxRunning=0 stuck=0
+04:17:00    mobile  forced  200 h1=1 words=572 overflowX=false clipText=0
+04:17:03    mobile  nojs    200 h1=1 words=572 overflowX=false
+04:17:03 [reader] /films/the-truman-show/article
+04:17:18    desktop screen  200 h1=1 words=574 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+04:17:22    desktop reduced 200 h1=1 words=574 overflowX=false running@load=0 maxRunning=0 stuck=0
+04:17:31    desktop forced  200 h1=1 words=574 overflowX=false clipText=0
+04:17:35    desktop nojs    200 h1=1 words=574 overflowX=false
+04:17:37    desktop print   200 h1=1 words=597 overflowX=false
+04:17:50    mobile  screen  200 h1=1 words=566 overflowX=false contrast-fail=1 partial=0 axe=0 focus-invisible=0
+04:17:54    mobile  reduced 200 h1=1 words=572 overflowX=false running@load=0 maxRunning=0 stuck=0
+04:18:02    mobile  forced  200 h1=1 words=572 overflowX=false clipText=0
+04:18:05    mobile  nojs    200 h1=1 words=572 overflowX=false
+04:18:05 [film-full] /films/the-truman-show?spoilers=full
+04:18:59    desktop screen  200 h1=1 words=6278 overflowX=false contrast-fail=0 partial=0 axe=? focus-invisible=? ERROR=page.addScriptTag: Target crashed 
+04:19:28    desktop reduced 200 h1=1 words=6278 overflowX=false running@load=2 maxRunning=2 stuck=0
+04:20:08    desktop forced  200 h1=1 words=6278 overflowX=false clipText=0
+04:20:30    desktop nojs    200 h1=1 words=6278 overflowX=false
+04:20:48    desktop print   200 h1=1 words=13438 overflowX=false
+04:21:34    mobile  screen  200 h1=1 words=6276 overflowX=false contrast-fail=1 partial=0 axe=0 focus-invisible=0
+04:22:00    mobile  reduced 200 h1=1 words=6276 overflowX=false running@load=2 maxRunning=2 stuck=0
+04:22:39    mobile  forced  200 h1=1 words=6276 overflowX=false clipText=0
+04:22:56    mobile  nojs    200 h1=1 words=6276 overflowX=false
+04:22:57 [reader-full] /films/the-truman-show/article?spoilers=full
+04:23:42    desktop screen  200 h1=1 words=6278 overflowX=false contrast-fail=0 partial=0 axe=? focus-invisible=? ERROR=page.addScriptTag: Target crashed 
+04:24:11    desktop reduced 200 h1=1 words=6278 overflowX=false running@load=2 maxRunning=2 stuck=0
+04:24:54    desktop forced  200 h1=1 words=6278 overflowX=false clipText=0
+04:25:17    desktop nojs    200 h1=1 words=6278 overflowX=false
+04:25:34    desktop print   200 h1=1 words=13438 overflowX=false
+04:26:20    mobile  screen  200 h1=1 words=6276 overflowX=false contrast-fail=1 partial=0 axe=0 focus-invisible=0
+04:26:47    mobile  reduced 200 h1=1 words=6276 overflowX=false running@load=2 maxRunning=2 stuck=0
+04:27:25    mobile  forced  200 h1=1 words=6276 overflowX=false clipText=0
+04:27:42    mobile  nojs    200 h1=1 words=6276 overflowX=false
+04:27:42 done → /tmp/acc/final/e81-24f91bc/results.json
+E81ACC_EXIT=0
