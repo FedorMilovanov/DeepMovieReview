@@ -129,7 +129,7 @@
 .articleTable thead th:first-child { z-index: 2; }
 /* At extreme zoom a pinned row label would consume almost the entire viewport.
    Let it scroll instead; native row/column headers remain in the table. */
-@container (max-width: 18rem) {
+@container (max-width: 15rem) {
   .articleTable thead th:first-child,
   .articleTable tbody th[scope="row"] { position: static; }
 }

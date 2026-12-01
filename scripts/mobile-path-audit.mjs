@@ -142,6 +142,7 @@ try {
       if (await page.evaluate(() => document.activeElement?.id) !== "scene-truman-sc-day-10909") {
         await scene.focus();
       }
+      await scene.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
       await anchorSettled(page, "#scene-truman-sc-day-10909");
       assert.equal(await page.evaluate(() => document.activeElement?.id), "scene-truman-sc-day-10909", "scene target receives focus");
       const wrapper = page.locator(".filmSceneTableWrap");
@@ -176,6 +177,7 @@ try {
       if (await page.evaluate(() => document.activeElement?.id) !== "evidence-truman-ev-daycount") {
         await target.focus();
       }
+      await target.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
       await anchorSettled(page, "#evidence-truman-ev-daycount");
       assert.equal(await page.evaluate(() => document.activeElement?.id), "evidence-truman-ev-daycount");
       const register = page.locator(".evidenceRegisterWrap");
