@@ -376,3 +376,46 @@ If implementation intentionally diverges from these foundations, document:
 - version/date.
 
 Do not let code become the only documentation of product philosophy.
+## 26. Experience & presentation anti-simplification rule
+
+The film analysis is experienced as a **spatial, nonlinear, cinematic investigation with a deep
+content base**, not as a quiz, a flat table, or a linear document with drawers.
+
+Forbidden as the PRIMARY experience of an analysis surface:
+
+- flat data tables whose only interaction is sorting/filtering rows;
+- "rectangle with text + choose one of N options" quiz/test cards (the analysis is not a
+  multiple-choice test with a correct answer; it is inquiry with support and limitations);
+- a linear scroll of "paragraph → disclosure drawer → paragraph" as the only interaction rhythm;
+- two-word cards / empty visual shells with no connected deep content;
+- effects before meaning (GPU/blur/animation without a semantic primitive and without content);
+- six disconnected cards instead of one cinematic frame reused across lenses.
+
+Tables, segmented controls, claim ledgers and disclosure drawers are allowed as SUPPORTING
+instruments (spoiler control, evidence registry, timecode detail). They support the investigation;
+they must not BE the investigation.
+
+Positive reference: the product's own labs already prototype the target — scene-autopsy (spatial
+evidence anchors with observation/supports/limitation + ACT/MOTIVE/KNOWLEDGE/PRESSURE), six-lenses
+(one frame, six questions, hotspot → structured reading), living-frame (depth that earns its cost).
+The target visual and the gradual playbook are illustrated in `docs/supermax/EXPERIENCE-CONTRACT.md`.
+
+Before merging an analysis surface, confirm it is an investigation, not a quiz/table/scroll, and that
+deep content is connected beneath the visual nodes. See the Definition of Done in the Experience
+Contract.
+
+## 27. Gradual migration and refactor discretion
+
+Move toward the Experience Contract incrementally by default; do not rewrite the product in one pass.
+
+- Promote existing labs into the canonical reading path behind quality tiers, one surface per step.
+- Content before effects: connect the deep corpus and semantic DOM first, then add space/focus/GPU.
+- Every step passes the correctness gates (typecheck, domain regression, lint, build, axe, CLS/INP).
+- First steps: double-exposure reveal (cheapest), then the evidence map, then the verdict chamber.
+
+Hard refactoring is permitted, at the implementer's discretion, when a surface is fundamentally a
+quiz/scroll and incremental edits cannot change the interaction model, when a layer cannot be lifted
+without breaking (duplicate schemas, film-registry bypass, a second state machine), or when a product
+contract is structurally violated. Record such a decision and its migration impact in
+`docs/119-SUPERMAX-CANONICAL-PLAN.md` §6 (see §25). Small steps are preferred; a large one is allowed
+when a small one cannot cure the defect.

@@ -1,0 +1,28 @@
+ROUND 17 — RULE CODIFICATION GATE (main repo working tree, arena branch HEAD + round-17 edits)
+Runner: node scripts/run-regression-tests.mjs (Node 24, main node_modules).
+
+  ℹ tests 169
+  ℹ pass 168
+  ℹ fail 1
+
+DOCUMENTATION TESTS:
+  ✔ documentation preserves the SECONDARY_SOURCES pre-lock exception (2.245621ms)
+  ✖ documentation concrete repository file references resolve (10.083532ms)
+  ✖ documentation concrete repository file references resolve (10.083532ms)
+
+THE 1 FAILURE IS PRE-EXISTING AND UNRELATED TO ROUND-17 EDITS:
+  missing paths reported by 'documentation concrete repository file references resolve':
+    docs/119-SUPERMAX-CANONICAL-PLAN.md: src/app/films/[slug]/study/[studyId]/page.tsx
+    docs/119-SUPERMAX-CANONICAL-PLAN.md: src/lib/evidence-reliability.ts
+  These live at docs/119 lines 89/105/147 (merge analysis: e81 LACKS the study route; evidence-reliability
+  is a stale REGE copy). They reference files present in OTHER branches (GM-02 / REGE), absent in main src.
+  git show HEAD:docs/119 contains 3 occurrences => failure exists BEFORE round-17 edits.
+  git diff docs/119 added lines containing these paths: NONE (round-17 edits are gate-neutral).
+  The path-existence test is branch-relative; previous rounds ran it in candidate worktrees where the
+  files exist. Running against the main-based working tree exposes this pre-existing cross-branch reference.
+
+ROUND-17 NEW BACKTICK PATHS (all resolve, add nothing to missing list):
+  docs/supermax/EXPERIENCE-CONTRACT.md (created) | docs/09-AGENT-BUILD-RULES.md | docs/119-SUPERMAX-CANONICAL-PLAN.md
+
+SECONDARY_SOURCES pre-lock test: PASS (AGENTS.md still contains MASTER_IDENTIFIED + DRAFT phrase).
+Conclusion: round-17 rule codification introduces no new gate failure; the single failure is pre-existing.
