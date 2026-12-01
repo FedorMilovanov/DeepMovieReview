@@ -4885,3 +4885,415 @@ Worktrees: GM02 пересобран на `627f967` (BUILD_ID `6RmAHMfF0QiVEkuq9
 **Пределы.** (1) Временной ряд замерен с неровными интервалами (арифметика ожидания в зонде была приблизительной) — выводы опираются на монотонность и на конечные значения, а не на точные метки времени. (2) Часть строк лога `route-stability` по PR157 срезана `tail -45`: значения для `film?spoilers=major` и `article?spoilers=major` @390 в таблицу AD5 не попали, хотя входят в 13 провалов. (3) Коды возврата `route-stability-audit.mjs` не измерялись (конвейер с `tail`); семантика `process.exitCode = 1` прочитана в коде. (4) Кто неправ в №48 — продукт или формула гейта — не решено: это вопрос контракта владельцу. (5) `audit:style-parity` и `audit:premium` на IRIS не запускались; `Rendered contrast` на `58e3cab` отменён в CI, локально не воспроизводился. (6) Числа SEXTANT (0.2034, 2.16:1, 0/67) остаются унаследованными: мои прогоны дали 0.1984/0.1983 для того же класса. (7) Оценки предварительные и приёмкой не являются (§5, §7.7); собственную работу GAUGE не заверяет (§6/§9).
 
 **Воспроизведение.** Браузер: `npm view @sparticuz/chromium version` → 158.0.0; `npm i @sparticuz/chromium`; ESM `executablePath()` → `/tmp/chromium`; `brotliDecompressSync(bin/al2023.tar.br)` → `tar -xf` в `/tmp/al2023libs`; `LD_LIBRARY_PATH=/tmp/al2023libs/lib /tmp/chromium --version`. Гейты: `cd .arena/wt/GM02 && LD_LIBRARY_PATH=/tmp/al2023libs/lib CHROME_BIN=/tmp/chromium BASE_URL=http://127.0.0.1:{3210|3211} node scripts/deep-link-landing-audit.mjs` (отчёт — `deep-link-report/report.json`, ключи `revision/playwright/base/runs/thresholds/results/failures`) и `… node scripts/route-stability-audit.mjs`; запуск **без конвейера**, иначе RC маскируется. Геометрия приземления: `scrollY`, `getBoundingClientRect().top` цели, `getComputedStyle(document.documentElement).scrollPaddingTop`, `scrollMarginTop` цели, `docH` — в ряду t≈100…5000 мс. Три режима SceneStudy: `newContext({javaScriptEnabled:false})` для nojs, `route("**/*.js", abort)` для blocked (гейт использует `route("**/*")` + `resourceType()==="script"`), клик по всем `details > summary`, затем `main.innerText`. Гейт GM-02 целиком: `CHROMIUM_PATH=/tmp/chromium BASE_URL=… node scripts/study-evidence.mjs`. Аудиты IRIS: `npm run audit:film001` (RC=1, `FAIL I18`), `npm run audit:evidence` (RC=0). CI: `gh api repos/FedorMilovanov/DeepMovieReview/commits/{627f967,614c7e5,58e3cab}/check-runs?per_page=100`.
+
+---
+
+## AE. Кадр 2026-12-01 15:2x-16:0x: новые кончики, ответы на №40/№45/№48/№50 и классификация расхождений по требованию #159
+
+### AE0. Объявление кадра и стоп-условие (§12.6)
+
+Кадр открыт после чтения комментариев владельца от 12-01 14:54-15:19 (PR #153, #156, #157, #158, #159, #160).
+Установки кадра взяты из этих комментариев буквально: #160 `9d27f07` — единственная линия продуктовой консолидации;
+#157 / `070bf537` / `dcd061ab` — источники ограниченных переносов, не альтернативные релизы; один ledger disposition
+(SHA → принято / уже есть / отклонено / отложено + причина + проверка); старые красные контрастные числа текущими не
+считать; гейты ради зелёного статуса не ослаблять; чужой baseline ради PASS не перезаписывать; каждое расхождение
+классифицировать как «кандидат сломал / гейт неисправен / baseline устарел / среда недоступна»; возвращать точный SHA,
+результат и минимальный воспроизводимый дефект.
+
+Стенд кадра: два worktree с реальным `npm ci --engine-strict=false` (225 пакетов) и продакшен-сборками
+(`DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test`):
+`.arena/wt/IRIS` на `9d27f07` (порты 3212 без runtime-env и 3213 с runtime-env CI) и `.arena/wt/GM02` на `c94918f6`
+(порт 3210). Браузер: Chromium 158.0.8127.0 из `@sparticuz/chromium` 158.0.0 + `playwright-core` 1.64.1 из worktree,
+`LD_LIBRARY_PATH=/tmp/al2023libs/lib`, `ldd` — 0 «not found». Рецепт тот же, что в §AD2 и в комментарии #153 от 29.11.
+
+Стоп-условие кадра: оба гейта и замок прогнаны на новом кончике GM-02 и на кандидате; каждое расхождение с отчётом
+`OCTANT-ROUND-29.md` получило причину; все четыре ответа владельца на мои находки (№40, №45, №48, №50) получили статус.
+Кадр закрывается публикацией этого раздела; firefox/webkit-ветки контраста, AT-окна и шаги с ffmpeg остались N/E (AE14).
+
+### AE1. Ценз кончиков и топология (проверено `git log -1`, `merge-base --is-ancestor`, `rev-list --count`)
+
+| Линия | Ref | Кончик | Время | Сообщение |
+|---|---|---|---|---|
+| main | — | `4fc661b` | не двигался | база моей ветки |
+| #160 кандидат | `arena/79915da1` | `9d27f07` | 12-01 14:56 | docs(supermax): контраст-аудит воспроизведён дважды побайтно |
+| #157 | `arena/e81caa50` | `6602e844` | 14:58 | fix(a11y): eliminate article outline hydration lift and noscript content holes (SEXTANT 19, 12b) |
+| GM-02 | `arena/dcd061ab` | `c94918f6` | 14:50 | РЕД.74: deep links land on their target — one scroll owner, open no-JS outline (docs/09 §37) |
+| OCTANT | `arena/070bf537` | `2a369470` | 14:57 | (отчёт аудита лежит на `ecc6acf`) |
+| #156 REGE | — | `f76b95b` | — | предок `9d27f07` — подтверждено |
+| #153 | — | `06c699a` | — | предок `9d27f07` — подтверждено |
+| GAUGE (моя) | `arena/d4787676` | `01b0ccb` → этот раздел | — | PR не открыт |
+
+Топология, сверенная с заявлением #160 15:17: #157 расходится с кандидатом — **54 впереди / 267 позади**; `070bf537` —
+**31 коммит вне** истории кандидата; `dcd061ab` — **18 коммитов вне**; `git diff --stat 1d69615..9d27f07 -- src` **пуст**,
+то есть продуктовый код кандидата по-прежнему равен `1d69615`, а `9d27f07` добавляет только документацию и evidence.
+Вывод для ledger: мерить «кандидат» надо на `9d27f07`, но attribuровать продуктовые дефекты следует коду `1d69615`.
+
+### AE2. №48 закрыт: гейт не менялся, вылечен продукт
+
+Главное сомнение §AD («кто неправ — продукт или формула гейта») снято побайтово. `md5sum` скрипта
+`scripts/deep-link-landing-audit.mjs`:
+
+| SHA | md5 | Результат прогона |
+|---|---|---|
+| `627f967` (GM-02, §AD) | `ed39ab1fcd5f` | RC=1, 36 прогонов, **24 провала**, все по точности приземления (delta −34.28 детерминированно) |
+| `c94918f6` (GM-02, РЕД.74) | `ed39ab1fcd5f` | **RC=0, 36 прогонов, 0 провалов**; delta 0 или null, CLS 0 / 0.0008 |
+| `ecc6acf` (OCTANT) | `ed39ab1fcd5f` | (их отчёт: 36 прогонов, 0 провалов — тот же гейт) |
+| `9d27f07` (кандидат) | файла нет | см. AE3 |
+
+Скрипт идентичен, формула `landingDelta = round(rect.top − (scroll-padding-top + scroll-margin-top))` не менялась,
+пороги те же (`maxCls 0.02`, `maxDelta 8`). Значит 24 провала на `627f967` были дефектом продукта, а РЕД.74 их вылечил:
+один владелец скролла + `ReaderInitialAnchor` (`src/components/reader-initial-anchor.tsx`, +137 строк, вместо удалённого
+`src/lib/reader-initial-anchor.ts`, −31). **№48 закрыт как «кандидат сломал — исправлено на ветке GM-02».**
+
+То же для второго гейта: `route-stability-audit.mjs` md5 `f86a2feb8f86` и на `627f967`, и на `c94918f6`; список маршрутов
+в обоих — 17 (34 пары). Прогон на `c94918f6`: **34 пары, 0 провалов** (в §AD на `627f967` тоже 0 — этот гейт там и не
+падал). Новый гейт РЕД.74 `scripts/reader-input-wins-audit.mjs` (146 строк) прогнан впервые: **RC=0, 24 прогона,
+0 провалов** — `pointerdown`/`touchstart` ×3 на 390 и 1440, `settled=500 final=500 behavior=smooth`, то есть ввод
+читателя побеждает удержание якоря. Это и есть защита решения из AE7.
+
+### AE3. Кандидат `9d27f07` проваливает оба гейта, и самих гейтов в его дереве нет
+
+Прогон скриптами из worktree GM-02 (`BASE_URL=http://127.0.0.1:3212`, тот же md5, что в AE2):
+
+`deep-link-landing-audit.mjs` → **RC=1, 36 прогонов, 43 провала**:
+- по типам: 19 «CLS > порога» (0.0301 … **0.4886**) + 24 «точность приземления» (delta **−33 … −501** px при лимите 8);
+- по входам: `article-anchor` 24, `evidence-anchor` 15, `article-top` 4; по ширинам: 390 → 18, 1440 → 25;
+- источники сдвигов: `NAV.siteNav`, `SECTION#truman-article-cast.sectionShell.sectionRule`,
+  `HEADER#article-top.sectionShell.articleHeader`, `SPAN.brandMark`; `pageErrors` 0.
+
+`route-stability-audit.mjs` → **RC=1, 34 пары, 13 провалов** (порог 0.02, все в фазе entry, reading-фаза чиста — №49
+подтверждён и на этом SHA):
+
+| Ширина | Маршрут | entry CLS | Источники |
+|---|---|---|---|
+| 390 | `/films` | 0.0383 | `DIV.filmList`, `A.filmRow`, `SPAN.filmRowRead` |
+| 390 | `/methodology` | 0.0216 | `P.fixtureNotice`, `SECTION.sectionShell.methodologyArch` |
+| 390 | `/films/the-truman-show/study/kitchen?spoilers=major` | **0.1777** | `DIV.studyPorthole`, `P.studyStandfirst` |
+| 390 | `/films/the-truman-show/study/kitchen?spoilers=full` | **0.1776** | `DIV.studyPorthole`, `P.studyStandfirst` |
+| 390 | `/labs/living-frame` | 0.0301 | `SECTION.JRHCFa_comparison`, `H1` |
+| 390 | `/labs/moral-lens` | 0.0328 | `DIV.rYhf1a_stage`, `H1` |
+| 390 | `/labs/narrative-permission` | 0.0515 | `H1`, `P._6-idhW_lede` |
+| 390 | `/labs/relationship-observatory` | 0.026 | `H1`, `SECTION.dtwqaa_observatory` |
+| 390 | `/labs/scene-autopsy` | **0.0841** | `SECTION.rJpx-q_autopsy`, `H1` |
+| 1440 | `/films/the-truman-show?spoilers=major` | 0.0301 | `NAV.siteNav`, `STRONG` |
+| 1440 | `/films/the-truman-show?spoilers=full` | 0.0302 | `NAV.siteNav`, `STRONG` |
+| 1440 | `/labs/moral-lens` | 0.0255 | `H1`, `DIV.rYhf1a_stage` |
+| 1440 | `/labs/scene-autopsy` | 0.0539 | `H1`, `SECTION.rJpx-q_autopsy` |
+
+Профиль кандидата отличается от профиля PR157 `614c7e5` из §AD (там 13 провалов включали `film/article` @1440 0.0277 с
+`FIGCAPTION.filmEntryPlateCopy`): у кандидата вместо article-плашки падают `/films` и `/methodology` @390, а study
+чуть ниже (0.1776-0.1777 против 0.1984). Совпадает главное: `/labs/*` — 5 из 6, study — худшая поверхность.
+
+**№42 усиливается.** `git cat-file -e` показывает, что в дереве кандидата отсутствуют ВСЕ три инструмента R73:
+
+| Файл | `9d27f07` кандидат | `c94918f6` GM-02 |
+|---|---|---|
+| `scripts/deep-link-landing-audit.mjs` | НЕТ | есть |
+| `scripts/route-stability-audit.mjs` | НЕТ | есть |
+| `scripts/reader-input-wins-audit.mjs` | НЕТ | есть (новый) |
+| `src/components/reader-initial-anchor.tsx` | НЕТ | есть (новый) |
+| `src/lib/self-hosted-fonts.ts` | НЕТ | есть |
+| `scripts/study-evidence.mjs` | есть (30 проверок) | есть (46 проверок) |
+
+То есть №42 — уже не «гейты не подключены к CI», а «кандидат физически не может самопроверить R73», который владелец
+в #160 15:17 назвал зоной особого внимания. Переносить надо пару «скрипт + лечение», иначе наряд A5 раунда 29
+(подключить гейты в CI) на кандидате невыполним: подключать нечего.
+
+### AE4. Расхождение «0 провалов / 24 пары» из `OCTANT-ROUND-29.md` разрешено
+
+Отчёт на `ecc6acf` (строки 65-66) заявляет `deep-link-landing-audit → 36 прогонов, 0 провалов` и
+`route-stability-audit → 24 пары маршрут/ширина, 0 провалов`; мои §AD-замеры дали 24 провала и 34 пары. Причина не в
+гейте и не в физике, а в дереве:
+
+- `route-stability-audit.mjs` на `ecc6acf` — другая версия (md5 `e3d5d372dfef`) со списком из **12 маршрутов** (24 пары);
+- изменён список коммитом `f54a4b3 fix(stability): pre-hydration notices cost no layout; sweep every route (OCTANT round 27)`;
+- пять маршрутов, которых у них нет: `/films/the-truman-show/dive?spoilers=major`, `…/dive?spoilers=full`,
+  `…/study/kitchen?spoilers=major`, `…/study/kitchen?spoilers=full`, `/films/the-truman-show?spoilers=full`;
+- причина отсутствия: в дереве `ecc6acf` **нет самих страниц** — `git cat-file -e ecc6acf:src/app/films/[slug]/dive/page.tsx`
+  и `…/study/[studyId]/page.tsx` отвечают НЕТ, тогда как на `9d27f07` и `c94918f6` обе есть.
+
+Классификация по #159: **baseline устарел / другое дерево**, не «гейт неисправен» и не «кандидат сломал». Их число
+«24 пары, 0 провалов» честно для их дерева и не переносится на кандидата: ровно в исключённую пятёрку попадает худшая
+поверхность кандидата (study/kitchen 0.1776-0.1777). Строка 269 отчёта («условие аудитора снято: 24/36 провалов
+приземления исправлены в раундах 26-27») подтверждается моим замером — но исправление лежит на `c94918f6` (GM-02),
+а не в кандидате, и в кандидат его ещё надо перенести вместе со скриптом (AE3).
+
+### AE5. Замок SceneStudy: 30 проверок кандидата против 46 строгой версии
+
+Собственный гейт кандидата `scripts/study-evidence.mjs` (md5 `6da0c4654b99`) на `:3212`: **RC=0, `STUDY_EVIDENCE OK
+(30 checks)`**. Та же проверка версией РЕД.74 (md5 `941b7b07c88a`, 46 проверок) против того же сервера кандидата:
+**RC=1, `STUDY_EVIDENCE FAILURES=12 (46 checks)`, 34 PASS**. Все 12 провалов:
+
+| # | Проверка | Измеренное |
+|---|---|---|
+| 1 | RÉД.59 hero heading accessible name keeps word spacing | headline=`Look beyondthe frame` (потерян пробел в доступном имени) |
+| 2 | RÉД.58 reel captions readable in forced-colors | `captionBg: rgba(255,255,255,0)`, `titleColor: rgb(0,0,159)` — подпись на голом арте |
+| 3 | RÉД.61 homepage forced-colors has no blend-mode elements | `blend=["heroGrain"]` |
+| 4 | RÉД.60 film entry plate: mobile question on a dense panel off the photo | `bg: rgba(0,0,0,0)`, `mediaPosition: absolute`, `question: true` |
+| 5 | RÉД.62 cover reel card clip is compositor-safe | `contain: none`, `overflow: hidden`, `radius: 14px` |
+| 6 | RÉД.64 cover reel media has a hard clip-path rounded clip | `mediaClip: ""`, `videoInMedia: false` |
+| 7 | **РЕД.74 film deep-link: CLS < 0.03 + on-screen anchor, fallback handed over** | **`cls: 0.4264`, `targetTop: −627`, `fallbackAbsent: true`** |
+| 8 | RÉД.67 verdict-core optics: reduced-motion snaps to rest | `reduced.running: 2`, `durations: [12000,12000]` — цикл не останавливается |
+| 9 | RÉД.68/73 DIVE explanation served in no-JS and blocked | `nojs.present: false`, `bound: 0`, `disabled: 26` |
+| 10 | **РЕД.70/73 SceneStudy reading version served in all modes** | **`nojs.present: false, articles: 0, words: 0`; `blocked.present: false`** |
+| 11 | **РЕД.70 core fonts preloaded (6) and study CLS ≤0.03 @390** | **`preloadCount: 0`, `cls: 0.1799`** |
+| 12 | RÉД.71 no visible medium-type labels under pictures | `article: labels 30 / altProvenance 18`, `study: labels 1 / altProvenance 1` |
+
+16 проверок, которых в замке кандидата нет вовсе (список по меткам PASS/FAIL обоих прогонов): RÉД.58, RÉД.59, RÉД.60,
+RÉД.61, RÉД.62, RÉД.64, RÉД.66, RÉД.67, RÉД.68/73, RÉД.69, RÉД.70 (шрифты+CLS), RÉД.70/73 (SceneStudy), RÉД.71,
+RÉД.74 (deep-link), RÉД.74 (scripting-off OPEN outline), RÉД.74 (scripts-blocked OPEN outline).
+
+Вывод для владельца: зелёный `STUDY_EVIDENCE OK` в CI кандидата не означает, что кандидат держит контракт R73 — он
+означает, что в его версии замка этих проверок нет. Строгая версия independent-прогоняема (я запустил её из чужого
+worktree против чужого сервера), её провалы — это список того, что надо перенести. **№45 остаётся открытым как заметка
+о методе:** версия RÉД.74 считает прелоады DOM-запросом (`study-evidence.mjs:772`,
+`document.querySelectorAll('link[rel="preload"][as="font"]')`), а не по сырому HTML, поэтому split head/body по-прежнему
+невидим; на кандидате это не важно — `preloadCount: 0` при любом методе (AE11).
+
+### AE6. №50 диагностирован точно: no-JS-версия Study у кандидата лежит внутри `<noscript>`
+
+Минимальный воспроизводимый дефект. Кандидат, `src/app/films/[slug]/study/[studyId]/page.tsx:96-116`:
+
+```
+<noscript>
+  <section className="sectionShell studyNoScript" aria-label="Исследование сцены в режиме чтения">
+  …
+</noscript>
+```
+
+`<noscript>` раскрывается только когда JavaScript выключен. В режиме «скрипты включены, но
+заблокированы» (JS on, `.js` оборван — именно этот режим SEXTANT назвал finding 12b, и именно его проверяет замок
+РЕД.70/73) содержимое не рендерится вовсе: `nojs.present: false, articles: 0, words: 0`. Оба источника
+лечения пришли к одной разметке — `<details className="sectionShell studyNoScript">` с `<summary>{study.title} —
+текстовая версия</summary>`: #157 `6602e844` (+22/−21 в этом файле) и GM-02 `c94918f6`. Вхождения `studyNoScript` в
+`src`: кандидат 5 (одно в разметке, четыре в CSS), #157 — 7, GM-02 — 7.
+
+Минимальный порт для кандидата — замена обёртки `<noscript><section>` на `<details><summary>` в одном файле; после неё
+замок РЕД.70/73 получает `details.studyNoScript` ровно один раз, клик по `> summary` открывает статью, и порог
+`articles === 5 && words > 900` проверяется во всех трёх режимах. Напоминание из §AD: порог выполним — на GM-02
+`627f967` гейт дал `OK (46 checks)`, `nojs words 1027`, мой зонд 5 статей / 1088 слов; AC2 закрыт.
+
+### AE7. №40: два источника приняли ПРОТИВОПОЛОЖНЫЕ решения — переносить можно только одно
+
+Это главный конфликт переноса в кадре, и он прямо отвечает на просьбу #157 15:17 «передать только отсутствующие
+проверенные дельты».
+
+- **#157 `6602e844`** возвращает оглавление к закрытому нативному `<details>`: комментарий в `reading-outline.tsx`
+  изменён с «ordinary list of hash links» обратно на «compact native `<details>` contents list … closed by default, so
+  only a slim summary row sits in flow» — то есть CLS покупается ценой клика читателя.
+- **GM-02 `c94918f6` (РЕД.74)** закрытый `<details>` **отменяет**: «The server/failed-hydration view is an ordinary OPEN
+  list of hash links … РЕД.65's closed `<details>` bought CLS by making those readers click — the rejected remedy of
+  OCTANT round 26. RÉД.74 retires it: the list stays at the foot of the article, BELOW every section anchor, and the
+  single landing hold (`ReaderInitialAnchor`) absorbs the handover». Удалён `<details className="sectionShell
+  articleOutlineFallback">` с `<summary>Разделы статьи</summary>`, `outline.css` −22 строки, добавлены
+  `reader-initial-anchor.tsx` (+137) и гейт `reader-input-wins-audit.mjs` (+146).
+
+Обе дельты несовместимы: одна закрывает список, вторая открывает. Моя рекомендация как аудитора — **линия RÉД.74**,
+по трём проверяемым причинам: (1) она даёт читателю без скриптов содержимое без взаимодействия, то есть закрывает и
+№40, и требование reading-quality; (2) её CLS-цена не измерена на глаз, а защищена новым гейтом
+`reader-input-wins-audit` — 24 прогона, 0 провалов (AE2) — и двумя проверками RÉД.74 в замке (scripting-off /
+scripts-blocked OPEN outline); (3) оба гейта при ней зелёные на всём списке из 17 маршрутов. У #157 из этой пары
+брать надо только `<details className="studyNoScript">` для Study (AE6) — это дельта про другой файл и другой режим.
+Статус №40: **решение принято на GM-02, в кандидат не перенесено**; дельту #157 по оглавлению — отклонить как
+противоречащую (запись в ledger AE13).
+
+### AE8. Rendered contrast на кандидате воспроизведён CI-скриптом; 4 missing owners локализованы
+
+Прогон тем же скриптом, что и job CI (`node scripts/run-contrast-audit.mjs`, он сам поднимает `next start -p 3214` и
+зовёт `scripts/accessibility-audit.mjs` с `A11Y_RENDERED_CONTRAST=true`), `A11Y_BROWSERS=chromium`,
+`CHROME_BIN=/tmp/chromium`:
+
+- кандидат `9d27f07`: **RC=1**; итог скрипта — `axe: 31 scans; 23 separate rendered assessments; 2 failures`;
+  проваливается только `chromium-390-0 /` (домашняя @390), в двух состояниях — `/page` и `/journal-selection`,
+  оба с формулировкой `rendered contrast requires review: 0 ranges, 4 missing owners, tileLimit=false`;
+  остальные 10 сканов (5 на 1440 и 4 на 390) — PASS;
+- GM-02 `c94918f6`: **RC=0**, все 10 PASS тем же прогоном.
+
+Числа владельца из #160 15:18 («2 состояния, 4 missing owners, 0 ranges») подтверждаются независимо. Минимальный
+воспроизводимый дефект — четыре цели, все внутри «upcoming»-карточки кавер-рила (`a11y-report/chromium-390-0-page-rendered.json`,
+`actions[0].assessment.missing`):
+
+1. `div[data-upcoming="true"] > .coverReelIndex[aria-hidden="true"]` (ids [16])
+2. `div[data-upcoming="true"] > .coverReelCaption > .coverReelTitle > strong` (ids [17])
+3. `div[data-upcoming="true"] > .coverReelCaption > .coverReelTitle > .coverReelMeta > small:nth-child(1)` (ids [18])
+4. `small[data-state="draft"]` (ids [19])
+
+Важно для классификации: **0 провальных диапазонов** — ни один измеренный диапазон не упал ниже 4.5; красным гейт делает
+не измеренное нарушение WCAG, а отсутствие владельца фона у четырёх текстовых узлов. Поэтому «не ослаблять гейт» здесь
+означает дать тексту владельца фона, а не поднять порог и не расширить список исключений.
+
+Лечащая дельта лежит в `src/styles/home/cover-reel.css` на GM-02 и помечена самим продуктом:
+
+| Объявление | кандидат `9d27f07` | GM-02 `c94918f6` |
+|---|---|---|
+| `.coverReelScrim` | `linear-gradient(180deg, transparent 20%, rgba(3,8,14,.72) 48%, rgba(3,8,14,.96) 75%, #03080e 95%)` | РЕД.57: `transparent 28%, rgba(4,10,16,.66) 48%, rgba(3,8,14,.95) 68%, rgba(2,6,11,.99) 84%` |
+| `@media (max-width:760px)` | только `grid-auto-columns:min(420px,90%)`, `aspect-ratio:16/11`, `flex-wrap:wrap` | + отдельный ранний скрим `transparent 16%, rgba(4,10,16,.74) 36%, rgba(3,8,14,.96) 60%, rgba(2,6,11,.99) 78%` |
+| `.coverReelIndex` | `color:#f2eee6; border:1px solid rgba(232,203,161,.5); background:#03080e` | `color:#e8cba1; border-color rgba(232,203,161,.3); background:rgba(4,9,15,.84)` |
+| `.coverReelTitle small` | `color:#e8cba1` (золото по арту) | `color:#c9cdd2` (золото уехало в `.coverReelCta` и `[data-state="published"]`) |
+| `@media (forced-colors:active)` | нет плашек | РЕД.58: `.coverReelCaption{background:Canvas}`, `.coverReelIndex{background:Canvas;color:CanvasText}`, `.coverReelTitle strong,small{color:CanvasText}` |
+
+Комментарий РЕД.57 в дереве GM-02 называет источник прямо: «IRIS rendered-contrast: the mobile title fell to 1.24:1 over
+a light sky. The fix is the scrim, never a brighter gold, so the palette holds». Комментарий РЕД.58 — «Give every text
+owner a solid Canvas plate and system ink», то есть механика missing owners. Порт для кандидата: один CSS-файл
+(`src/styles/home/cover-reel.css`), палитра не меняется, пороги WCAG не трогаются. Заявленные владельцем два реальных
+горизонтальных скроллера (`ul.coverReelTrack` 346→648 и `div.articleTableViewport` 326→368) я не перемерял — кадр был
+про приземление, замок и контраст; это остаётся открытым пунктом (AE14).
+
+### AE9. Canonical host, robots и SEO-политика DIVE/STUDY/SESSION (проверка требования #160 15:17)
+
+Первый замер я сделал на сервере без runtime-переменных и получил `canonical=http://localhost:3000` и `Disallow: /`;
+это был артефакт моего стенда. Перемерено на `:3213` с окружением CI (`DMR_SITE_INDEXING_ENABLED=true
+DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test`):
+
+- **canonical fail-closed по значению:** при `Host: evil.example.com` и при `X-Forwarded-Host: evil.example.com` ответ
+  `200`, а canonical остаётся `https://deepwaters.example.test/films` — чужой хост в разметку не проникает.
+  **Запрос при этом не отклоняется** (200, редиректа нет), и `middleware` в дереве кандидата отсутствует вовсе
+  (`git ls-tree` по имени middleware — пусто). Если контракт «fail-closed» подразумевает отказ обслуживать чужой хост,
+  его сейчас нечем обеспечить; если контракт только про canonical — он выполнен. Требуется решение владельца, какой из
+  двух контрактов имеется в виду.
+- **`Disallow: /` при включённом флаге — политика, а не дефект (среда):** `src/lib/site-publication-policy.ts:14-20`,
+  `canIndexSite = siteIndexingRequested && !previewContentEnabled && homepageStatus === "published"`. У меня
+  `previewContentEnabled=true`, поэтому `robots.ts` отдаёт `disallow: "/"`, `sitemap.ts` возвращает `[]`, а все маршруты
+  `noindex`. При индексации тот же `robots.ts:18-22` отдаёт `allow: "/"` + `disallow: ["/labs/"]`. Классификация:
+  **среда недоступна для проверки индексной сборки** (нужна отдельная сборка с `DMR_PREVIEW_CONTENT_ENABLED=false`, как
+  в job CI на строках 454-465).
+- **Реальное расхождение политики найдено и оно в коде:** `/session` — единственный маршрут, который не учитывает
+  `siteIndexingEnabled()`.
+
+| Маршрут | robots в коде | Отданный meta при моём env |
+|---|---|---|
+| `/films/[slug]/dive` | `dive/page.tsx:50-53` — `index:false, follow: pkg.film.status === "published" && siteIndexingEnabled()` | `noindex, nofollow` |
+| `/films/[slug]/study/[studyId]` | `study/[studyId]/page.tsx:43` — та же формула с `&& siteIndexingEnabled()` | `noindex, nofollow` |
+| `/films/[slug]/session` | `session/page.tsx:35` — `index:false, follow: filmPackage.film.status === "published"` **без `siteIndexingEnabled()`** | **`noindex, follow`** |
+| `/films/[slug]/session/[sessionId]` | `session/[sessionId]/page.tsx:43` — то же, без `siteIndexingEnabled()` | **`noindex, follow`** |
+| `/films/[slug]/making` | `making/page.tsx:60` — тернарно `: { index:false, follow:false }` | `noindex, nofollow` |
+
+`siteIndexingEnabled` импортирован в `dive`, `making`, `films/[slug]` и `study/[studyId]` — и отсутствует в `session`.
+Итог: в неиндексируемой сборке session приглашает краулера идти по ссылкам (`follow`) с поверхности, которую сборка
+объявила неиндексируемой. Тяжесть низкая (все три маршрута `noindex`, canonical у всех трёх ведёт на
+`/films/the-truman-show`), но требование «одинаковая SEO-политика DIVE/STUDY/SESSION» на `9d27f07` **не выполнено**;
+лечение — один конъюнкт в двух файлах session.
+
+Попутно: `/films/the-truman-show/session/kitchen` → **404** (идентификаторы сессий не совпадают со study-id — ожидаемо,
+но в отчётах о «паритете маршрутов» это надо учитывать), `/films/the-truman-show/article?spoilers=full` → **308**
+(подтверждение §AD: article редиректит), `/dive?spoilers=full` и `/study/kitchen?spoilers=full` → 200 с canonical на
+родительскую страницу фильма.
+
+Старое имя DEEP WATERS: в `src` кандидата 2 вхождения, оба в комментариях, а не в пользовательских строках —
+`src/data/site-identity.ts:5` («the header said «Deep Waters», the metadata said «Глубокие…» — описание уже
+исправленного дрейфа) и `src/styles/platform.css:6` («Deep Waters platform bridge»). Требования #160 «не переносить
+старое имя» кандидат не нарушает; переносить из других веток его не следует.
+
+### AE10. Зависимости, доменные тесты, Film 001 на кандидате
+
+- **`npm audit --audit-level=info` (CI шаг №7): RC=0, `found 0 vulnerabilities`** — независимо подтверждает заявление
+  #160 15:19. `package-lock.json` кандидата: `next 16.4.5`, `cross-spawn 7.1.2`, `playwright-core 1.64.1`,
+  `react 19.3.1`, всего 449 пакетов. То есть security-патч cross-spawn (advisory GHSA-ghv9-86vm-4v8m от
+  2026-12-01T02:58:48Z) в кандидате **уже есть** — №31 для линии #160 закрыт; открытым он остаётся для PR157 `614c7e5`
+  (там `npm audit` RC=1, §AC). Бамп `next` до 16.4.6, который показывает отчёт OCTANT, для гейта не требуется: на 16.4.5
+  аудиторский отчёт чист.
+- **Доменные регрессии: `node scripts/run-regression-tests.mjs` → RC=1, `# tests 256`, `# pass 255`, `# fail 1`,
+  `not ok 34 - a claim published in the article is counted against the reading the article prints`** (duration 2274 мс).
+  Это ровно тот блокер, который владелец в #160 15:18 назвал единственным кандидат-зависимым, и ровно тот же результат,
+  что я получил в §AC на `1d69615` — ожидаемо, поскольку продуктовый код кандидата не менялся (AE1). Подтверждает и
+  строку §6 матрицы: `app-shell` красен и на main, и на кандидате, «мерж не делает main зелёным».
+- **`npm run audit:film001` на кандидате: RC=1, 72 OK, 1 FAIL — `FAIL I18 в public/art нет файлов, на которые никто не
+  ссылается ← caustics-emblem.png, caustics-hover.mp4, observatory-*`**. У OCTANT заявлено 73/73; причина расхождения
+  та же, что в AE4, — другое дерево: `public/art` у кандидата **79 файлов**, у `ecc6acf` **73**, и самих сирот
+  (`caustics-emblem.png`, `caustics-hover.mp4`) там нет; md5 скрипта тоже разный (`c7bc2226af9b` против
+  `eb9acb259ec3`). Классификация: **не гейт неисправен и не baseline устарел, а реальный дефект инвентаря кандидата** —
+  шесть файлов лежат в поставке и никем не используются. Решение по существу (сослаться или снять с поставки) — за
+  владельцем #158: его комментарий 15:18 касается прав на арт, а не удаления, и моё прежнее прочтение «удалять медиа
+  запрещено» в §AA было шире написанного — здесь я его не применяю.
+
+### AE11. Шрифты: R71/R72 в кандидат не перенесены (№36 открыт на текущем SHA)
+
+Замер на `9d27f07`: `public/fonts` — **0 файлов**, `@font-face` в `src/styles` — **0**, `preload|CORE_FONTS` в
+`src/app/layout.tsx` — **0**, `src/lib/self-hosted-fonts.ts` — **отсутствует**, `@fontsource` в `package.json` — 3.
+Независимое подтверждение замком: `РЕД.70 … preloadCount: 0`. Значит состояние шрифтов у кандидата то же, что я снял в
+§AD для PR157 `614c7e5` (откат порта N12), а не то, что у GM-02 `56c4ae3`/`627f967` (6 прелоадов, 12 граней,
+`self-hosted-fonts.ts`). №36 остаётся открытым и в кандидатной линии; перенос R71/R72 владелец в отчёте раунда 29 §7.4
+п.2 прямо обусловил переносом фиксов приземления — оба лежат на `c94918f6`, так что условие выполнимо одним портом.
+
+### AE12. Классификация всех расхождений кадра по требованию #159 15:18
+
+| Наблюдение | Класс | Основание |
+|---|---|---|
+| deep-link 24 провала на `627f967` → 0 на `c94918f6` | **кандидат сломал (исправлено на ветке GM-02)** | md5 гейта идентичен, пороги те же |
+| deep-link 43 провала и route-stability 13 провалов на `9d27f07` | **кандидат сломал** | тот же гейт на `c94918f6` даёт 0; среда доступна, браузер тот же |
+| отсутствие трёх скриптов R73 в дереве кандидата | **кандидат не укомплектован** (усиление №42) | `git cat-file -e` НЕТ |
+| «24 пары» в отчёте round-29 против моих 34 | **baseline устарел / другое дерево** | 12 маршрутов против 17; страниц dive/study в `ecc6acf` нет |
+| «audit:film001 73/73» против моих 72 OK + FAIL I18 | **другое дерево** (у них нет сирот) | public/art 73 против 79, md5 скрипта различается |
+| «next 16.4.6, 0 уязвимостей» против кандидата | **уже есть в кандидате частично** | cross-spawn 7.1.2 есть, `npm audit` RC=0 на 16.4.5 |
+| `STUDY_EVIDENCE OK (30)` у кандидата против `FAILURES=12 (46)` | **гейт кандидата неполон**, не «гейт неисправен» | 16 меток отсутствуют; строгая версия прогоняема независимо |
+| `Disallow: /` и `noindex` при флаге true | **среда** (preview включён в моём стенде) | `canIndexSite` требует `!previewContentEnabled` |
+| canonical `localhost:3000` в первом замере | **среда** (мой сервер без runtime-env) | перемерено на `:3213` с env CI |
+| contrast `0 ranges, 4 missing owners` @390 | **кандидат сломал** (атрибуция фона), не нарушение WCAG | 0 провальных диапазонов; GM-02 тем же прогоном RC=0 |
+| `noindex, follow` у `/session` | **кандидат сломал** (расхождение политики в коде) | `session/page.tsx:35` без `siteIndexingEnabled()` |
+| firefox/webkit-ветки контраста, AT-окна, ffmpeg-шаги | **среда недоступна** | нет CDN playwright, apt, release assets (AE14) |
+
+Ни один пункт не требует ослабления гейта и ни один чужой baseline я не перезаписывал: все прогоны шли из worktree
+GM-02 против серверов кандидата и GM-02, отчёты копировались в `/tmp`, `a11y-report/` и `deep-link-report/` внутри
+worktree остались рабочими артефактами сборки, а не правкой чужих файлов.
+
+### AE13. Ledger disposition и обновлённый порядок работ
+
+Disposition по SHA (как просил #157 15:17 и #160 15:17):
+
+| SHA / источник | Дельта | Решение | Причина | Проверка |
+|---|---|---|---|---|
+| `c94918f6` GM-02 RÉД.74 | `reader-initial-anchor.tsx` + `outline.css` + `reading-outline.tsx` + `article-view.tsx` + `layout.tsx` | **принято к переносу в #160, первым** | лечит 24 провала приземления и `cls 0.4264 / targetTop −627` | deep-link 36/0, route-stability 34/0, reader-input-wins 24/0 |
+| `c94918f6` GM-02 RÉД.74 | три скрипта R73 (deep-link, route-stability, reader-input-wins) | **принято к переносу вместе с лечением** | без них наряд A5 раунда 29 на кандидате невыполним | `git cat-file -e` на кандидате — НЕТ |
+| `c94918f6` GM-02 | `study-evidence.mjs` 46 проверок | **принято** | заменяет неполные 30; даёт 12 конкретных провалов как список работ | RC=1 FAILURES=12 против RC=0 OK(30) на одном сервере |
+| `c94918f6` GM-02 RÉД.57/58 | `src/styles/home/cover-reel.css` | **принято** | лечит 4 missing owners @390 без смены палитры и порогов | run-contrast-audit RC=0 на GM-02 против RC=1 на кандидате |
+| `c94918f6`/`56c4ae3` GM-02 R71/R72 | `self-hosted-fonts.ts`, `fonts.css`, 6 прелоадов | **принято, вторым** | `preloadCount: 0` у кандидата; №36 открыт | замок RÉД.70 + `public/fonts` 0 файлов |
+| `6602e844` #157 | `<details className="studyNoScript">` в study-странице | **принято (единственная дельта #157 в этом кадре)** | лечит №50 в режиме scripts-blocked | `nojs.present:false, words:0` у кандидата |
+| `6602e844` #157 | закрытый `<details>` для оглавления статьи | **отклонено** | противоречит RÉД.74, который называет закрытый details отвергнутым лечением round 26; у RÉД.74 есть гейт | reader-input-wins 24/0 + 2 проверки RÉД.74 |
+| `6602e844` #157 | `outline.css +7`, `base.css +12`, `film-quest-engine.tsx +10` | **отложено** | не перемерено в этом кадре; переносить только после того, как линия оглавления выбрана | — |
+| `ecc6acf`/`2a369470` OCTANT | отчёт round-29 + наряд A5 | **принято как наряд**, числа не переносимы | их 24 пары и 73/73 сняты на дереве без dive/study и без сирот | AE4, AE10 |
+| `9d27f07` кандидат | `next` 16.4.5, cross-spawn 7.1.2 | **уже есть** | `npm audit` RC=0 | AE10 |
+| `9d27f07` кандидат | `session` robots без `siteIndexingEnabled()` | **принято к исправлению** | расхождение политики DIVE/STUDY/SESSION | AE9, file:line |
+| `9d27f07` кандидат | шесть сирот в `public/art` (I18) | **отложено владельцу #158** | решение по существу за ним | AE10 |
+
+Порядок работ F3 обновляется так (прежний список §AD10 — пункты 1-12 — заменяется):
+
+1. Перенести RÉД.74 целиком (лечение + `ReaderInitialAnchor` + три скрипта R73) — закрывает 43 провала deep-link,
+   13 провалов route-stability, проверку RÉД.74 в замке и даёт инструмент для наряда A5.
+2. Перенести `study-evidence.mjs` версии 46 проверок — после шага 1 из 12 провалов останутся те, что про шрифты,
+   forced-colors, оптику и подписи.
+3. Перенести `<details className="studyNoScript">` из `6602e844` — закрывает №50 (РЕД.70/73).
+4. Перенести R71/R72 (шрифты, 6 прелоадов) — закрывает №36 и `preloadCount: 0`.
+5. Перенести `cover-reel.css` RÉД.57/58 — закрывает `Rendered contrast (chromium)` на домашней @390 без ослабления
+   порогов.
+6. Добавить `&& siteIndexingEnabled()` в `session/page.tsx:35` и `session/[sessionId]/page.tsx:43` — паритет
+   DIVE/STUDY/SESSION.
+7. Починить RÉД.59 (доступное имя `Look beyondthe frame`) и RÉД.71 (30 подписей medium под изображениями при 18
+   provenance в alt) — обе видимы читателю, обе не про пороги.
+8. Подключить три скрипта R73 в CI (наряд A5 раунда 29 = мой №42) — после шага 1 есть что подключать.
+9. Тест 34 (`not ok 34`) — единственный кандидат-зависимый блокер `app-shell`; адресат `claim-ledger-note.tsx:66` и
+   `docs/supermax/PROPOSALS/TEST-34-REGE.md` (предложение владельца #156 15:18: считать утверждения по реальному HTML
+   в ArticleView, а не по неполному helper).
+10. Судьба шести сирот `public/art` (I18) — решение владельца #158.
+11. `/labs/*` — 5 из 6 маршрутов с entry CLS 0.026-0.0841 (№49): отдельный разбор, в этом кадре не начат.
+12. Контракт «fail-closed canonical host»: решить, нужен ли отказ обслуживать чужой `Host` (middleware отсутствует),
+    или достаточно того, что canonical не принимает чужой хост.
+
+### AE14. Что осталось N/E и чем кадр закрыт
+
+Не выполнено по среде (не по продукту): ветки `firefox` и `webkit` в `Rendered contrast` — `npx playwright-core install
+--with-deps` недоступен (CDN закрыт), у меня только chromium из `@sparticuz/chromium`; `Actual AT (macos/windows)` и
+VoiceOver — нет ОС; шаги с ffmpeg — нет пакета и нет apt; job «public» с `DMR_PREVIEW_CONTENT_ENABLED=false` — требует
+отдельной сборки, в кадре не поднималась; два горизонтальных скроллера из #160 15:18 (`ul.coverReelTrack` 346→648,
+`div.articleTableViewport` 326→368) и `.readingOutlinePosition` (axe `incomplete`, фактический контраст 11.46:1) — не
+перемерял, беру заявление владельца как есть и помечаю непроверенным.
+
+Не перемерено сознательно: `Native iOS Safari` (унаследованный красный по матрице §6), шесть снап-регионов из
+предложения `RENDERED-CONTRAST-REEL.md`, SEXTANT `e33bd31` (базовый `results.json` на 2417 строк) и арт-манифест #158
+(237 записей, архив 50 859 773 Б вне репо).
+
+Кадр закрыт: четыре ответа владельца на мои находки получили статус — **№48 закрыт** (гейт не менялся, продукт вылечен
+на `c94918f6`), **№50 диагностирован** (`<noscript>` у кандидата, минимальный порт — одна обёртка), **№40 сведён к
+конфликту двух дельт** с рекомендацией линии RÉД.74, **№45 остался заметкой о методе** (счёт прелоадов по DOM, а не по
+сырому HTML; на кандидате не влияет — прелоадов 0). Все числа этого раздела сняты на точных SHA `9d27f07` и `c94918f6`
+с продакшен-сборками и Chromium 158.0.8127.0; ранжировать ветки по длине отчёта или по числу зелёных job я не стал —
+вместо этого у каждого утверждения есть класс из AE12 и проверка из AE13.
