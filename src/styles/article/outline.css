@@ -3,6 +3,17 @@
    list remains available even when JavaScript is disabled or blocked. */
 .articleShell > .readingOutline { display: none; }
 
+/* A reader whose scripts really execute gets the header control, so the plain
+   list leaves the flow *before* the first paint instead of being painted and
+   then removed by hydration. The marker is set by an executed script and is
+   withdrawn when a script fails or the control never arrives — see
+   src/lib/reading-outline-handover.ts. Screen only: paper keeps the list.
+   The selector is the exact accessible name, never a shared class: /making has
+   its own "Разделы материала" list that must stay visible on every device. */
+@media screen {
+  html[data-scripting-reader="1"] nav[aria-label="Разделы статьи без JavaScript"] { display: none; }
+}
+
 .readingOutline {
   /* The sticky header is the panel's containing block at every breakpoint. */
   position: static;

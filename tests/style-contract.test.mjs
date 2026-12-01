@@ -1397,3 +1397,46 @@ test("a vertical snap region is measured too, and a plain region is never restyl
   assert.equal(plain.state.snapSuspended.size, 0, "a region without snapping is left exactly as it was");
   assert.equal(plain.track.style.scrollSnapType, "");
 });
+
+test("the contents list leaves the flow before paint, and only for a scripting reader", () => {
+  // Screen only, exact accessible name, and the marker attribute — never a shared
+  // class: /making has its own "Разделы материала" list that must stay visible.
+  const css = postcss.parse(readStylesheet("src/styles/article/outline.css"));
+  const handover = [];
+  const hiding = [];
+  css.walkRules((rule) => {
+    const hidesList = rule.nodes.some((node) => node.type === "decl" && node.prop === "display" && node.value === "none")
+      && /без JavaScript|articleOutline/.test(rule.selector);
+    if (!hidesList) return;
+    const ancestors = [];
+    for (let node = rule.parent; node; node = node.parent) ancestors.push(node);
+    const screen = ancestors.some((node) => node.type === "atrule" && node.name === "media" && /^screen\b/.test(node.params.trim()));
+    hiding.push(rule.selector);
+    if (rule.selector.includes('[data-scripting-reader="1"]')) handover.push({ selector: rule.selector, screen });
+  });
+  assert.equal(handover.length, 1, `one pre-paint handover rule, found ${hiding.join(" | ")}`);
+  assert.equal(handover[0].selector, 'html[data-scripting-reader="1"] nav[aria-label="Разделы статьи без JavaScript"]');
+  assert.ok(handover[0].screen, "paper keeps the list: the rule lives inside @media screen");
+  assert.equal(hiding.length, 1, "nothing else hides the plain list");
+
+  // The marker means *executed*, so it is set while parsing, before any timer,
+  // and withdrawn both when a script element fails and when the control never
+  // arrives. A bundle that loaded and threw fires nothing on its element.
+  const lib = readFileSync("src/lib/reading-outline-handover.ts", "utf8");
+  const body = /String\.raw`([\s\S]*)`;/.exec(lib)?.[1];
+  assert.ok(body, "the bootstrap is a static template");
+  assert.ok(!body.includes("${"), "no value is interpolated into the bootstrap");
+  const set = body.indexOf("setAttribute(marker, '1')");
+  assert.ok(set > 0 && set < body.indexOf("setTimeout"), "the marker is set before the first timer");
+  assert.match(body, /addEventListener\('error', event => \{\s*if \(event\.target instanceof HTMLScriptElement\) withdraw\(\);\s*\}, true\)/);
+  assert.match(body, /getElementById\(slotId\)/);
+  assert.match(body, /slot\.querySelector\('\.readingOutlineTrigger'\)/, "the backstop asks for the replacement, not for a timer of hope");
+  assert.match(body, /setTimeout\(verify, 15000\)/);
+  assert.match(body, /setTimeout\(verify, 5000\)/);
+
+  // The bootstrap must be emitted before the subtree that renders the list.
+  const reading = readFileSync("src/components/film-article/film-article-reading.tsx", "utf8");
+  assert.match(reading, /import \{ readingOutlineHandoverScript \} from "@\/lib\/reading-outline-handover"/);
+  assert.ok(reading.indexOf("readingOutlineHandoverScript }}") > 0);
+  assert.ok(reading.indexOf("readingOutlineHandoverScript }}") < reading.indexOf("<ArticleView"));
+});

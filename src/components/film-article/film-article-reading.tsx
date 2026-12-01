@@ -1,4 +1,5 @@
 import { readerInitialAnchorScript } from "@/lib/reader-initial-anchor";
+import { readingOutlineHandoverScript } from "@/lib/reading-outline-handover";
 import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/film-article/article-view";
 import { FilmEntryPlate } from "@/components/film-article/film-entry-plate";
@@ -45,7 +46,10 @@ export function FilmArticleReading({ filmPackage, spoilerLevel, sessionInvite, b
 
   return (
     <>
+      {/* Both bootstraps run while parsing, before the contents list and the
+          article body below them exist, so neither can flash-then-vanish. */}
       <script id="reader-initial-anchor" dangerouslySetInnerHTML={{ __html: readerInitialAnchorScript }} />
+      <script id="reading-outline-handover" dangerouslySetInnerHTML={{ __html: readingOutlineHandoverScript }} />
       <script
         type="application/ld+json"
         // The object is built from the film package, never from user input.
