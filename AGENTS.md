@@ -62,3 +62,43 @@ Any new dependency with an install lifecycle script requires explicit review and
 ## Next.js specifics
 
 Route `params` and `searchParams` are asynchronous. Keep client boundaries narrow and serializable. Film slugs are generated from the validated registry; unknown slugs are not valid dynamic content. Remember that Next.js streamed `notFound()` responses can carry HTTP 200 while rendering the canonical not-found boundary, so tests must verify the semantic not-found result rather than assuming status alone.
+
+## Environment and workstation policy
+
+Single edition for #147 / #151 / #158 / #159 / #160. The normative source is AuditRepo
+`references/ARENA_AGENT_MASTER_PROMPT.md` at MAIN `f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8`
+(PR #602, merged), with `CAPABILITY_MATRIX.md` as the registry and the subject modules
+(`ARENA_BROWSER_READINESS.md`, `ARENA_HOST_TOOLS_NETWORK.md`, `ARENA_GIT_WORKFLOW.md`) read on demand.
+It is linked, not copied here. `ARENA_ENVIRONMENT_PASSPORT.md` is dated history, not a guarantee for
+the current instance.
+
+- Discover before installing, enable safely, then verify with a real task-relevant operation — not
+  `--version`. Classify and never merge states: `READY_VERIFIED`, `INSTALLED_SMOKE_TEST_PASS`,
+  `AVAILABLE_NOT_TESTED`, `BLOCKED_WITH_EVIDENCE`, `NOT_REQUIRED`, `UNKNOWN`. "Not verified" is not
+  "unavailable"; a binary on disk is not a working browser; Chromium proves nothing about
+  Firefox, WebKit or a physical device.
+- A tool is not absent merely because it is missing from `PATH` or invisible in the UI. Before
+  reporting `BLOCKED_WITH_EVIDENCE`, check the plausible alternate routes and record the exact error
+  class for each. A `403` from a rate-limited API is not a `404`: it does not prove a file or
+  repository is missing.
+- Browser fallback, verified in this repository's audit rounds: `@sparticuz/chromium` +
+  `playwright-core` installed **outside** the repository (`npm install --prefix /tmp/arena-browser`),
+  its bundled `bin/al2023.tar.br` unpacked to a private directory, and that directory **prepended**
+  to `LD_LIBRARY_PATH`. Never `LD_PRELOAD`, never copying libraries into system directories, never a
+  browser dependency in `package.json`. Decompress with Node's `zlib.brotliDecompressSync` (the
+  sandbox Python has no `brotli` module) and extract with an explicit guard: reject path escapes,
+  devices and links pointing outside the destination. Python here is 3.11, so `tarfile`'s `filter=`
+  argument does not exist — check each member yourself rather than calling bare `extractall()`.
+- `playwright install` cannot work here: its CDNs are outside the allowed egress. Do not retry it in
+  a loop, and do not install `@playwright/browser-*` hoping for a binary — those packages are ~15 KB
+  install-time downloaders for the same blocked CDN. The fallback does not replace the native
+  Firefox/WebKit/AT gates; three-engine and assistive-technology claims stay CI-attributed.
+- Remote Desktop and other paid or heavyweight surfaces are for a **proven blocker**, never to repeat
+  a check an available API already answers. Classify real load before running it, one heavy job at a
+  time, with a deadline and controlled cleanup of your own processes only — no blanket kills.
+- Long-lived servers go through the host process lifecycle and are stopped explicitly. After any host
+  tool that writes into the worktree, check `git status` and stage **explicit paths**, never
+  `git add -A`.
+- Attribute every environment measurement to the exact SHA and the surface it ran on (sandbox shell,
+  host tool, browser, remote desktop are different surfaces with different files, network and
+  persistence). Report what was not proven alongside what was.

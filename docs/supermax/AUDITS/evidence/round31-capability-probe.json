@@ -94,5 +94,21 @@
   "honest_gaps": [
     "Firefox and WebKit have not been run in this sandbox; every three-engine claim remains CI-only",
     "physical assistive technology, Lighthouse, field CLS/INP and GPU budgets remain unproven locally"
-  ]
+  ],
+  "owner_broadcast_vocabulary_mapping": {
+    "chromium": "READY_VERIFIED (33 axe scans, 28 route pairs, 36 deep-link runs, plus a fresh smoke test on re-extracted libraries)",
+    "firefox": "BLOCKED_WITH_EVIDENCE on measured routes; the GitHub-mirror route is UNKNOWN",
+    "webkit": "BLOCKED_WITH_EVIDENCE on measured routes; the GitHub-mirror route is UNKNOWN",
+    "github_api": "BLOCKED_WITH_EVIDENCE during the exhausted window (core 5000/0, reset 16:23:38Z); recovered afterwards",
+    "physical_AT": "UNKNOWN locally; CI-attributed only",
+    "lighthouse": "UNKNOWN"
+  },
+  "safe_extraction_recipe_verified": {
+    "reason": "the #147 recipe used bare tarfile.extractall(), which the owner's standard forbids for unverified archives",
+    "python": "3.11.2 — tarfile has no filter= argument, so each member must be checked explicitly",
+    "brotli": "the sandbox Python has no brotli module; decompress with Node zlib.brotliDecompressSync",
+    "result": "12 members kept, 0 rejected, 0 path-escape attempts; lib dir with 12 files",
+    "smoke": "Chromium launched against the freshly extracted libraries and read /films/the-truman-show/article?spoilers=FULL; title returned, SHA-256 absent from visible text",
+    "classification": "INSTALLED_SMOKE_TEST_PASS for the recipe, READY_VERIFIED for the resulting browser"
+  }
 }
