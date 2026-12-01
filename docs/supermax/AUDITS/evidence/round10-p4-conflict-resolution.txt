@@ -1,0 +1,55 @@
+ROUND 10 — P4 UNION: EXACT CONFLICT RESOLUTION (ENG d820fae x E81 a273cd0, base 4fc661b)
+Worktree /tmp/wt-p4, `git merge --no-commit --no-ff a273cd0` => exactly 33 conflicts (round-7 prediction confirmed).
+Merge direction: HEAD=ENG (ours), a273cd0=E81 (theirs). Classes per round-7: A=9 take-E81, B=16 UNION reader-core, C=8 UNION infra/audit.
+
+CLASS A — take E81 (handoff-excluded zones: homepage/header/observatory; E81 newer 30.11 vs ENG 28-29.11):
+  scripts/homepage-audit.mjs, src/app/page.tsx, src/components/home/observatory-hero.tsx,
+  src/components/site-header.tsx, src/data/observatory-artwork.ts, src/data/observatory-manifests.ts,
+  src/styles/home/observatory.css, src/styles/homepage.css, src/styles/shell/header.css
+  => git checkout --theirs (9 files, mechanical).
+
+CLASS C — UNION infra/audit (8 files):
+  scripts/run-regression-tests.mjs — UNION: keep ENG spoiler-contract.test.js (+ regression + investigation-contract).
+  tests/regression.test.ts — 4 hunks: (1) E81 SITE_NAME import; (2) E81 rename-safe wordmark test
+    (N11: matches E81 caustics header; ENG hard-coded deep-waters bilingual shape obsolete);
+    (3) ENG session-test suite (~265 lines, projectFilmSession); (4) E81 scene-study suite (~290 lines,
+    projectSceneStudy). UNION of both additive suites. Imports auto-merged present.
+  AGENTS.md — ENG version (more accurate: corrects E81 "never from argv" overgeneralization;
+    canonical-reader-audit.mjs DOES accept a URL arg; adds MAX2 attribution). Decision, not pure union.
+  scripts/lib/ios-gesture-probe.mjs — E81 (superset: Array.isArray guard + labels fallback for renamed header).
+  scripts/canonical-reader-audit.mjs — E81 (superset selector "#films a, #films .filmRow" works with cover-reel home).
+  tests/style-contract.test.mjs — E81 (adds "entry-plate" to expected article CSS list; entry-plate.css present).
+  scripts/accessibility-audit.mjs — 3 hunks: (1) E81 whitespace; (2) E81 conditional journal-selection
+    (#films a, matches cover-reel home); (3) ENG .articleQualifications selector = AXE-2 FIX (E81 .articleVerdictContext stale).
+  scripts/reading-quality-audit.mjs — 3 hunks all E81 (observatory/homepage zone, consistent with class A;
+    hunk3 N11 caustics-emblem poster; hero motion contract checks match E81 observatory-hero).
+
+CLASS B — UNION reader-core (16 files):
+  src/app/films/[slug]/page.tsx — ENG (passes sessionInvite/bondsInvite to FilmArticleReading; invites defined lines 79/95).
+  src/app/layout.tsx — E81 imports (SITE_* metadata); then removed 3 unused (requireFilmPackageBySlug,
+    homepageFeaturedFilmSlug, isPreviewContentEnabled) — ENG body doesn't use them (lint-caught).
+  src/components/film-article/article-view.tsx — 8-hunk UNION: E81 imports (SpoilerLevelControl, Fragment/ReactNode)
+    + BOTH SessionInvitation/SessionInvite (ENG) + StudyEntry (E81); ALL 4 props (sessionInvite, bondsInvite,
+    entryPlate, sceneStudyEntry); ENG SessionInvitation rendering at bonds-anchors/machine-5; E81 articleSpoilerBar;
+    union CTA links (sessionInvite + dive + sceneStudyEntry); Fragment wrapper + ArticleReadingBlock with invites + StudyEntry.
+  src/components/film-article/film-article-reading.tsx — 4-hunk UNION: HashTarget (ENG) + FilmEntryPlate (E81)
+    + listSceneStudies/sceneStudyEntry (E81) + sessionInvite/bondsInvite props (ENG). All coexist.
+  src/components/film-article/dive-entry.tsx — E81 (N11 rename "Caustics / DIVE").
+  src/components/investigation/film-quest-engine.tsx — E81 (N11 rename "caustics / ...").
+  src/components/spoiler-deep-link-guard.tsx — ENG (superset: opens ALL nested details ancestors + scrollIntoView;
+    E81 opens only closest details, no scroll).
+  src/data/film-registry.ts — ENG (session imports: trumanDoorSession/trumanKitchenSession + stills; files present).
+  src/data/visual-assets.ts — E81 (adds causticsHeroMasterAsset; drops observatory assets from array — they live in
+    observatory-manifests.ts, used by observatory-artwork.ts directly). Removed unused observatory-manifest import.
+  7 CSS files — E81 (supersets/refinements: dive.css -webkit-backdrop-filter; film-article.css @import study.css;
+    analysis.css + composition.css :not(.claimLedger) protects ledger-note typography; catalog.css animated filmRow
+    + reduced-motion guard; cosmetic newer values: reading-apparatus line-height 1.16, footer display-font brand,
+    filmRowRead gold). Single-value cosmetic conflicts pick E81 (newer); noted as owner-revisitable.
+
+POST-CONFLICT SEMANTIC FIXES (round10-p4-semantic-fixes.patch, 30 lines / 2 files):
+  src/lib/content.ts — merge-born DUPLICATE catalogTeaser?: string in ShellFilm type (auto-merged, NO conflict
+    marker; both branches added it at different positions). tsc caught it (TS2300 duplicate identifier). Removed
+    the bare duplicate, kept ENG's documented one.
+  src/app/layout.tsx — removed 3 unused E81 imports (lint-caught, see above).
+  module-components.tsx ledger-duplicate detector: 0 duplicates (ENG x E81 did NOT reproduce the P2 REGE x E81
+    ClaimLedgerNote duplication pattern; module-components was not a P4 conflict).

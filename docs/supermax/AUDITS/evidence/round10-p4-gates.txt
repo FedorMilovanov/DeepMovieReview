@@ -1,0 +1,30 @@
+ROUND 10 — P4 UNION FINAL GATES (worktree /tmp/wt-p4, ENG d820fae x E81 a273cd0)
+State: 33 conflicts resolved (A9 take-E81 / B16 UNION / C8 UNION) + catalogTeaser dedup + layout unused-import removal.
+
+tsc --noEmit: exit 0 (after fixing merge-born catalogTeaser duplicate in content.ts)
+npm run lint (eslint + oxlint): exit 0
+Found 0 warnings and 0 errors.
+Finished in 316ms on 257 files with 16 rules using 2 threads.
+
+Domain tests (scripts/run-regression-tests.mjs, UNION regression + investigation-contract + spoiler-contract):
+ℹ tests 214
+ℹ pass 214
+ℹ fail 0
+
+Production build (DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_INDEXING_ENABLED=true): exit 0
+✓ Compiled successfully in 13.7s
+
+Native axe gate (chromium, BASE_URL=:3919):
+axe: 31 scans; 0 separate rendered assessments; 2 failures. Raw incomplete results retained; see a11y-report/summary.json.
+  vs baseline E81 25 scans / 4 failures => P4 31 scans / 2 failures.
+  FIXED by ENG: breadcrumbs landmark duplicate + AXE-2 canonical-qualifications.
+  RESIDUAL (pre-existing E81): spoilerControl landmark duplicate (2 render sites). See round10-p4-axe-attribution.txt.
+
+N10 deep-link CLS (n10-ab.mjs, :3919):
+  deeplink-1440: CLS=0.2902 targetTop=-342 focused=True
+  deeplink-390: CLS=0.5135 targetTop=-328 focused=True
+  plain-1440: CLS=0.0277 targetTop=1751 focused=False
+  FOCUS TRANSFER FIXED: focused=true (ENG HashTarget), vs baseline E81 focused=false.
+  CLS / visual landing PERSIST: 0.2902/0.5135, targetTop -342/-328 (reading-outline.tsx unchanged in ENG).
+  => N10 = two complementary defects: focus (fixed by P4) + CLS/landing (needs round-8 variant B).
+  no-JS fallback preserved: 5 links.
