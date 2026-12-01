@@ -8212,6 +8212,53 @@ test("entry path keeps its geometry: critical font subsets are self-hosted and p
   }
 });
 
+test("print drops every outline surface, and the two stylesheets agree about it", () => {
+  // R39. Two files write the print contract and one of them described it wrongly.
+  // outline.css claimed "print keeps the no-JS contents" while reading.css hid
+  // `.articleOutline` along with the breadcrumbs and the spoiler bar. Measured in
+  // a browser with print media emulated: 0 visible outline links, both with
+  // scripting running and with it disabled.
+  //
+  // The behaviour is coherent — paper has no use for a navigation menu — so this
+  // pins the measured contract instead of changing it. Whether a printed table of
+  // contents should survive is the owner's design call, recorded as open.
+  const outline = readStylesheet("src/styles/article/outline.css");
+  const reading = readStylesheet("src/styles/article/reading.css");
+
+  const printBlock = (css: string): string => {
+    const start = css.indexOf("@media print");
+    assert.ok(start >= 0, "a print block exists");
+    let depth = 0;
+    for (let index = css.indexOf("{", start); index < css.length; index += 1) {
+      if (css[index] === "{") depth += 1;
+      else if (css[index] === "}") {
+        depth -= 1;
+        if (depth === 0) return css.slice(start, index + 1);
+      }
+    }
+    throw new Error("unbalanced print block");
+  };
+
+  // Self-proof: the extractor must return one block, not the rest of the file.
+  const fixture = printBlock("@media print { .a { display: none; } }\n.b { display: grid; }");
+  assert.ok(fixture.includes(".a"), "the block's own rule is inside");
+  assert.ok(!fixture.includes(".b"), "rules after the block are outside");
+
+  const readingPrint = printBlock(reading);
+  for (const surface of [".articleOutline", ".readingOutline"]) {
+    assert.ok(readingPrint.includes(surface), `reading.css hides ${surface} on paper`);
+  }
+  assert.match(readingPrint, /display: none;/);
+  assert.match(printBlock(outline), /\.readingOutline \{ display: none; \}/);
+
+  // The file must record the measurement, not merely avoid the old wording.
+  // A phrase ban was my first attempt and it failed on my own comment, which
+  // quotes the refuted claim in order to refute it — a negative match cannot
+  // tell an assertion from a quotation. Requiring the measured fact is positive
+  // and the old file cannot satisfy it.
+  assert.match(outline, /zero visible outline links on paper/i);
+});
+
 test("CI keeps every required job and gates the reader's landing and stability", () => {
   // R38. Two defects of the same kind, both about an unguarded workflow.
   //
@@ -8335,7 +8382,10 @@ test("no-JS contents stays an open list, and a deep link holds its landing line"
   assert.doesNotMatch(outline, /articleOutlineFallback/);
 
   const outlineCss = readStylesheet("src/styles/article/outline.css");
-  // Print keeps the no-JS contents: it is the only outline on that page.
+  // Measured correction (OCTANT R39): this comment used to claim print keeps the
+  // no-JS contents. It does not — reading.css hides `.articleOutline` in print as
+  // navigation chrome, so paper shows zero visible outline links with scripting
+  // on and with it off. The assertion below is unchanged; only the claim is fixed.
   assert.match(outlineCss, /@media print \{ \.readingOutline \{ display: none; \} \}/);
   assert.doesNotMatch(outlineCss, /articleOutlineFallback/);
 

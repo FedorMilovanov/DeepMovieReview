@@ -1,0 +1,54 @@
+{
+  "round": 39,
+  "date": "2026-12-01",
+  "tree": "33ff0a3 + round 39",
+  "actions": [
+    {
+      "id": "PR-162",
+      "title": "Opened the pull request so CI runs on the exact SHA",
+      "why": "ci.yml triggers only on pull_request to main and push to main. This branch had no PR, so CI had never run on any of its 51 commits — R38's UNKNOWN was structural, not an oversight of one run.",
+      "url": "https://github.com/FedorMilovanov/DeepMovieReview/pull/162",
+      "head_at_open": "33ff0a315858ee0e141eb85831530ef52cb09cc2",
+      "state_at_measurement": "queued (hosted runners busy); no self-merge"
+    },
+    {
+      "id": "D39",
+      "title": "A print comment claimed the no-JS contents survives paper; it does not",
+      "state": "READY_VERIFIED",
+      "claim": "outline.css: 'Print keeps the no-JS contents: it is the only outline on that page.' The regression test repeated it.",
+      "measurement": {
+        "medium": "print emulated in Chromium",
+        "scripting_runs": {
+          "visible_outline_links": 0
+        },
+        "scripting_disabled": {
+          "visible_outline_links": 0
+        },
+        "screen_scripting_disabled": {
+          "no_js_list": "grid, 446px, 4 links"
+        }
+      },
+      "cause": "src/styles/article/reading.css:87 hides .articleOutline in print alongside .breadcrumbs, .articleHeaderLinks and .articleSpoilerBar — navigation chrome. outline.css only hides .readingOutline, so its comment described a survival the other stylesheet cancels.",
+      "disposition": "Behaviour NOT changed: dropping navigation chrome on paper is coherent, and revealing a printed table of contents is a reader-visible design decision for the owner. Both false comments corrected; the measured contract is now pinned by a gate.",
+      "open_question": "Should a printed table of contents survive? Owner's call, recorded rather than decided silently."
+    }
+  ],
+  "gate": {
+    "name": "print drops every outline surface, and the two stylesheets agree about it",
+    "asserts": [
+      "reading.css print block hides .articleOutline and .readingOutline",
+      "outline.css print block hides .readingOutline",
+      "outline.css records the measured fact"
+    ],
+    "extractor_self_proof": "the print-block extractor is tested on a fixture so it cannot swallow the rest of the file",
+    "mutation_replay": "removing .articleOutline from reading.css's print list -> 186/185/1 'reading.css hides .articleOutline on paper'; restored -> 186/186/0",
+    "own_error": "my first version banned the phrase 'Print keeps the no-JS contents' and failed on my own comment, which quotes the claim in order to refute it. A negative match cannot distinguish an assertion from a quotation; replaced with a positive requirement that the old file cannot satisfy."
+  },
+  "gates": {
+    "regression": "186/186/0",
+    "lint": "0/0 (219 files)",
+    "tsc": 0,
+    "build": 0
+  },
+  "limits": "Print measured by media emulation in Chromium, not on paper or in a print preview of Firefox/WebKit. CI on PR #162 was still queued at measurement time, so hosted-runner results remain UNKNOWN. Chromium READY_VERIFIED; Firefox/WebKit BLOCKED_WITH_EVIDENCE locally."
+}
