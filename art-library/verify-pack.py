@@ -107,9 +107,19 @@ def verify_archive(archive: Path, manifest_path: Path) -> list[str]:
                         f"archive fileCount: expected {manifest['fileCount']}, got {len(file_infos)}"
                     )
 
+            try:
+                corrupt_member = pack.testzip()
+            except (OSError, zipfile.BadZipFile, RuntimeError) as error:
+                failures.append(f"archive CRC: could not complete test: {error}")
+                corrupt_member = "unreadable"
+            else:
+                if corrupt_member is not None:
+                    failures.append(f"archive CRC: corrupt member: {corrupt_member}")
+
             # Never read by filename when duplicate members exist: zipfile's name lookup
-            # selects one occurrence and could conceal the other.
-            if not actual_duplicates:
+            # selects one occurrence and could conceal the other. Skip member hashes when
+            # CRC validation has already shown that the archive payload is corrupt.
+            if not actual_duplicates and corrupt_member is None:
                 for info in file_infos:
                     item = expected_by_path.get(info.filename)
                     if item is None:
@@ -126,14 +136,6 @@ def verify_archive(archive: Path, manifest_path: Path) -> list[str]:
                             failures.append(
                                 f"sha256: {info.filename}: expected {expected_digest}, got {digest}"
                             )
-
-            try:
-                corrupt_member = pack.testzip()
-            except (OSError, zipfile.BadZipFile, RuntimeError) as error:
-                failures.append(f"archive CRC: could not complete test: {error}")
-            else:
-                if corrupt_member is not None:
-                    failures.append(f"archive CRC: corrupt member: {corrupt_member}")
     except (OSError, zipfile.BadZipFile) as error:
         failures.append(f"archive: invalid ZIP: {error}")
 
