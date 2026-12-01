@@ -1,0 +1,40 @@
+P3 same-date tie-breakers — 18 files changed by both GM-02 (42232aa) and e81 (a273cd0) with the same last-commit date.
+Binary assets: compare blob size + content hash. Text: diff line count. Recency cannot decide these.
+
+FILE                                                 GM02-B     E81-B      KIND     DELTA
+AGENTS.md                                            10499      10519      TEXT     24 changed lines
+public/covers/kling-hypnotic-mobile.webp             49760      63962      BINARY   different bytes (size delta 14202)
+public/covers/kling-hypnotic-motion.mp4              1757847    2333756    BINARY   different bytes (size delta 575909)
+public/covers/kling-hypnotic.webp                    44920      114470     BINARY   different bytes (size delta 69550)
+scripts/homepage-audit.mjs                           32162      31139      TEXT     18 changed lines
+scripts/loop-src-regression.mjs                      10473      9138       TEXT     25 changed lines
+scripts/study-evidence.mjs                           20835      21207      TEXT     21 changed lines
+src/app/methodology/page.tsx                         11161      11119      TEXT     4 changed lines
+src/app/page.tsx                                     1019       1028       TEXT     6 changed lines
+src/components/home/cover-reel.tsx                   4951       4972       TEXT     2 changed lines
+src/components/home/proverbs-plaque.tsx              1564       1847       TEXT     33 changed lines
+src/data/observatory-artwork.ts                      2729       1959       TEXT     25 changed lines
+src/data/observatory-manifests.ts                    1860       1761       TEXT     16 changed lines
+src/styles/home/cover-reel.css                       6966       6565       TEXT     7 changed lines
+src/styles/home/lenses.css                           5801       3647       TEXT     33 changed lines
+src/styles/home/plaque.css                           823        1809       TEXT     21 changed lines
+src/styles/study/bench.css                           12724      12613      TEXT     9 changed lines
+src/styles/study/timeline.css                        2678       2635       TEXT     3 changed lines
+
+COVER-MEDIA NUANCE (measured, corrects the naive "GM-02 is leaner, take it" reading)
+  public/covers/kling-hypnotic.webp        GM-02 1280x720 (44920 B)   E81 1904x1088 (114470 B)
+    => the size gap is RESOLUTION, not compression. Taking GM-02's would DOWNGRADE the desktop cover.
+       This is a quality decision for the owner, not a free saving. (E81's 111 KB is the LCP asset measured in round 6.)
+  public/covers/kling-hypnotic-mobile.webp GM-02 720x1280 (49760 B)   E81 720x1280 (63962 B)
+    => SAME resolution, GM-02 is 22% smaller. A genuine encoding difference worth reviewing
+       (better compression vs more lossy — needs a visual check, size alone does not prove quality).
+  public/covers/kling-hypnotic-motion.mp4  GM-02 1757847 B (1.68 MB)  E81 2333756 B (2.23 MB)  => -0.55 MB
+    => resolution NOT verified (tkhd parse unreliable in this probe); needs ffprobe/visual comparison
+       before adopting. Do not treat as a free saving.
+
+TEXT tie-breakers (changed lines, GM-02 vs E81): AGENTS.md 24, homepage-audit 18, loop-src-regression 25,
+  study-evidence 21, methodology/page 4, app/page 6, cover-reel.tsx 2, proverbs-plaque.tsx 33,
+  observatory-artwork 25, observatory-manifests 16, cover-reel.css 7, lenses.css 33, plaque.css 21,
+  study/bench.css 9, study/timeline.css 3.
+  Note: lenses.css (GM-02 5801 B vs E81 3647 B) and plaque.css (823 vs 1809) diverge in opposite directions —
+  neither branch is uniformly "ahead"; these need per-file content decisions.

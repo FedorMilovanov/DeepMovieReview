@@ -1,0 +1,18 @@
+{
+  "baseline-candidate-3111": {
+    "fallbackOutlineVisible": true,
+    "fallbackLinks": 5,
+    "compactTriggerPresent": true,
+    "compactTriggerVisible": false,
+    "articleTextChars": 17785,
+    "sectionLinksInArticle": 8
+  },
+  "variantB-3717": {
+    "fallbackOutlineVisible": true,
+    "fallbackLinks": 5,
+    "compactTriggerPresent": true,
+    "compactTriggerVisible": false,
+    "articleTextChars": 17785,
+    "sectionLinksInArticle": 8
+  }
+}
