@@ -433,3 +433,7 @@ Quality should adapt; meaning should not.
 ## 22. Primary references
 
 See `docs/08-REFERENCE-AUDIT.md` for the research bank and what to borrow from each source.
+
+## Asset library and promotion
+
+The maintained source inventory, contact sheets, provenance rules and integration contract live in [art-library/](../art-library/README.md). Treat that library as a source pool, not as production output. Only individually reviewed, optimized and registered derivatives may enter application asset directories. The current visual constitution remains authoritative; legacy marks and source-pack recommendations do not override it.
