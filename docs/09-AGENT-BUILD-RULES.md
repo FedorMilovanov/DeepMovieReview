@@ -614,3 +614,29 @@ Work is distributed by measured strength, and accepted by measurement.
   matrix, the SHA and the artefacts; re-run the gate yourself when the claim is load-bearing.
 - **Publish your own misses.** When the integrator's own gate had a hole, record it and close it in
   the same round; the ledger is dated history, not a rewritten narrative.
+
+## 37. Entry-path stability
+
+A page is not one product. The same URL entered from the top and entered at a fragment are
+different experiences, and they must be measured separately.
+
+- **Measure per entry path.** Top, in-page fragment, cross-page fragment; cold and warm; at least
+  three runs each; at both reader widths. A gate that only opens pages from the top cannot see this
+  class of defect: one page measured CLS 0.0192 from the top and 0.4766 at a fragment.
+- **The first paint is the final paint.** Text must not be laid out in fallback metrics and then
+  re-laid out. Ship the critical font subsets from stable same-origin URLs and preload them. A
+  bundler-hashed URL cannot be preloaded, so it cannot be the delivery mechanism for text fonts.
+- **Assert the served head, not the API call.** `react-dom`'s `preload()` reached only the flight
+  payload on a prerendered route, where the preload scanner never looks. Verify the emitted HTML.
+- **A link owes the reader its target.** Land on the fragment, then hold the landing line until the
+  document stops being rebuilt. Aim only after structural mutations go quiet; a smooth scroll aimed
+  at old geometry finishes hundreds of pixels away. The reader's own input ends the hold at once and
+  restores the page's scroll behaviour.
+- **Never buy stability from the readers who have least.** The no-script and blocked-script fallback
+  is a contract, not a decoration: it stays visible without interaction. If a fallback's handover
+  shifts the page, fix the order of landing — do not hide the fallback. A collapsed disclosure that
+  passes a CLS gate but fails the blocked-script contract is a regression, not a fix.
+- **Measure remedies in combination.** Baseline, A, B, A+B. A remedy can expose a shift that a slower
+  path was hiding: instant landing made a 44px handover visible that smooth scrolling had masked.
+- **Leave the gate behind.** Every stability fix ships with a runnable audit that fails on the
+  measured defect, with its thresholds and its uncovered engines stated in the file.

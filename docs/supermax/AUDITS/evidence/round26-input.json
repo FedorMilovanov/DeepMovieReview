@@ -1,0 +1,26 @@
+[
+  {
+    "label": "wheel-after-land",
+    "before": 13485,
+    "justAfter": 10485,
+    "y": 10485,
+    "behavior": "smooth",
+    "inline": ""
+  },
+  {
+    "label": "key-after-land",
+    "before": 13485,
+    "justAfter": 12761,
+    "y": 12761,
+    "behavior": "smooth",
+    "inline": ""
+  },
+  {
+    "label": "wheel-during-wait",
+    "before": 13485,
+    "justAfter": 10485,
+    "y": 10485,
+    "behavior": "smooth",
+    "inline": ""
+  }
+]

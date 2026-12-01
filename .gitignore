@@ -57,6 +57,7 @@ public/og/*.png
 
 # Portable accessibility audit evidence
 a11y-report/
+deep-link-report/
 
 # Actual desktop screen-reader transcripts and screenshots
 at-report/

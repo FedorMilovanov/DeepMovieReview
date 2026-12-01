@@ -7497,3 +7497,68 @@ test("atomic FilmPackage promotion delegates verifiedAt validity to the canonica
   );
   assert.equal(source.ingest?.edition.state, "MASTER_IDENTIFIED");
 });
+
+test("entry path keeps its geometry: critical font subsets are self-hosted and preloaded", () => {
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  const faces = readFileSync("src/styles/fonts.css", "utf8");
+  const preloads = readFileSync("src/lib/self-hosted-fonts.ts", "utf8");
+  const hrefs = [...faces.matchAll(/src:\s*url\("([^"]+)"\)/g)].map((match) => match[1]);
+
+  // A hashed bundler URL cannot be named in a preload, and without the preload
+  // the first paint uses fallback metrics: the article title collapsed 242->145px
+  // on swap, CLS 0.0896 at 390. Stable same-origin URLs are the contract.
+  assert.ok(hrefs.length >= 12, `only ${hrefs.length} faces declared`);
+  for (const href of hrefs) {
+    assert.ok(href.startsWith("/fonts/"), `${href} must be same-origin`);
+    assert.ok(existsSync(`public${href}`), `${href} is declared but not shipped`);
+  }
+  for (const href of hrefs.filter((name) => /-(latin|cyrillic)\.woff2$/.test(name))) {
+    assert.ok(preloads.includes(`"${href}"`), `${href} must be preloaded`);
+  }
+  // Real elements in the served head: react-dom's preload() only reached the
+  // flight payload on a prerendered route, where the preload scanner never looks.
+  assert.match(layout, /<link key=\{href\} rel="preload" as="font" type="font\/woff2" href=\{href\} crossOrigin="anonymous" \/>/);
+  assert.match(layout, /fontPreloads\.map/);
+  assert.doesNotMatch(layout, /fonts\.googleapis|@import url\(http/);
+
+  // The families and weight ranges the tokens ask for must still be declared.
+  const tokens = readFileSync("src/styles/tokens.css", "utf8");
+  for (const family of ["Inter Variable", "Oswald Variable", "JetBrains Mono Variable"]) {
+    assert.ok(tokens.includes(family), `${family} lost from tokens`);
+    assert.ok(faces.includes(`font-family: "${family}"`), `${family} lost from faces`);
+  }
+});
+
+test("no-JS contents stays an open list, and a deep link holds its landing line", () => {
+  const outline = renderToStaticMarkup(createElement(ReadingOutline, {
+    sections: [{ id: "first", number: 1, heading: "Первый раздел" }, { id: "second", number: 2, heading: "Второй раздел" }],
+  }));
+  // The fallback stays an open, ordinary list: a reader whose scripts are absent
+  // or blocked must see the contents without interacting (reading-quality audit).
+  // Its 412px handover is made harmless by landing after the structure settles,
+  // not by hiding the list from the readers who depend on it.
+  assert.match(outline, /<nav class="sectionShell articleOutline" aria-label="Разделы статьи без JavaScript">/);
+  assert.doesNotMatch(outline, /<details/);
+  assert.doesNotMatch(outline, /articleOutlineFallback/);
+
+  const outlineCss = readStylesheet("src/styles/article/outline.css");
+  // Print keeps the no-JS contents: it is the only outline on that page.
+  assert.match(outlineCss, /@media print \{ \.readingOutline \{ display: none; \} \}/);
+  assert.doesNotMatch(outlineCss, /articleOutlineFallback/);
+
+  const anchor = readFileSync("src/components/reader-initial-anchor.tsx", "utf8");
+  assert.match(anchor, /behavior: "instant"/);
+  assert.match(anchor, /HTMLDetailsElement/);
+  assert.match(anchor, /scrollPaddingTop/);
+  assert.match(anchor, /scrollMarginBlockStart/);
+  // The reader's own input ends the hold; so does navigating to another fragment.
+  for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+    assert.ok(anchor.includes(`"${event}"`), `${event} must stop the hold`);
+  }
+  assert.match(anchor, /window\.addEventListener\("hashchange", stop\)/);
+  assert.match(anchor, /root\.style\.scrollBehavior = previousBehavior/);
+  assert.match(anchor, /document\.fonts\.ready\.then\(start, start\)/);
+
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  assert.match(layout, /<ReaderInitialAnchor \/>/);
+});
