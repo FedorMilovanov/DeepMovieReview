@@ -1977,3 +1977,314 @@ Lighthouse на 8 страницах. Остаются открытыми и н�
 каталоге вне репозитория, `LD_LIBRARY_PATH` с распакованным `al2023`) и командами из Q0.
 Пороги G5/G6 — базовые линии, а не целевые значения продукта: они зафиксированы, чтобы ловить
 ухудшение, пока владелец не утвердит цели.
+
+---
+
+## S. Стволы ушли вперёд между ходами: CI-правда и проверка четырёх новых коммитов
+
+Заголовок раздела: измерено 2026-12-01 02:33–03:05 UTC на `arena/dcd061ab-deepmoviereview` = **`615b6d6`**
+(ствол GM-02, +2 коммита к `f81f24a` из §Q) и `arena/e81caa50-deepmoviereview` = **`3a6f8e1`** (head PR #157,
++2 коммита к `255f53d`). Обе сборки — production, `next start`, `DMR_PREVIEW_CONTENT_ENABLED=true`
+(как job-env CI), `DMR_SITE_INDEXING_ENABLED=true`, `DMR_SITE_URL=https://deepwaters.example.test`.
+Логи: `.arena/recon/reader-{GM02-615b6d6,PR157-3a6f8e1,ENG-d820fae,REGE-f76b95b}.log`,
+`verify-newtips-0237.log`, `red63-ab-preview.log`, `spoilerbar-idx56.log`, `disclosure-supportsingle.log`,
+`gates-{GM02-615b6d6,PR157-3a6f8e1}.log`, `build-{GM02-615b6d6,PR157-3a6f8e1,ENG,REGE}-*.log`.
+Продуктовый код не менялся; все измерения — на scratch-ворктри `.arena/wt/{GM02,PR157,ENG,REGE}`.
+
+### S0. Перепись: шесть веток, которых не было в §A/§K
+
+`git fetch origin '+refs/heads/*:refs/remotes/all/*'` показал шесть refs `arena/*`, отсутствовавших в моей
+переписи. Четыре из них — неродственные истории (нет merge-base с `main`, `git diff main...tip` = 0 файлов;
+темы — Swift/Simulator harness): `99ef03e9` `bab389e` (2026-11-02), `b538422b` `788189c` (2026-10-22),
+`c42c166b` `b149845` (2026-11-03), `f1fa4e24` `498b45a` (2026-11-01). К продукту они отношения не имеют.
+
+Оставшиеся две — **мои собственные стволы, ушедшие вперёд**:
+
+| что я звал | ветка | было в §P/§Q | стало | новые коммиты |
+|---|---|---|---|---|
+| GM-02 | `arena/dcd061ab-deepmoviereview` | `f81f24a` | **`615b6d6`** | `5e65c68` РЕД.62 (02:06), `615b6d6` РЕД.63 (02:21) |
+| PR #157 | `arena/e81caa50-deepmoviereview` | `255f53d` | **`3a6f8e1`** | `9a0ee3f` (02:13), `3a6f8e1` (02:26) |
+
+Проверка: `git branch -r --contains f81f24a` → только `all/arena/dcd061ab-deepmoviereview`;
+`git branch -r --contains 255f53d` → только `all/arena/e81caa50-deepmoviereview`. PR #157 открыт
+(`gh pr list`: `#157 [OPEN] arena/e81caa50-deepmoviereview`), PR #156 — REGE `arena/f834eeb3-deepmoviereview`.
+Следствие: числа §P и §Q устарели на два коммита на каждом стволе; раздел S их перекрывает.
+
+### S1. Как получена CI-правда и почему её можно использовать
+
+До этого хода я не имел данных CI и публиковал только локальные гейты. `ci.yml` на обеих новых верхушках:
+
+```
+on:
+  pull_request: { branches: [main] }
+  push:         { branches: [main, arena/b698036e-deepmoviereview] }
+```
+
+Отсюда три факта, проверенных через `gh api …/commits/<sha>/check-runs` и `…/check-runs/<id>/annotations`:
+
+1. **На ветке GM-02 CI не запускается вообще.** На `615b6d6` ровно два check-run: `study-evidence` (success)
+   и `Vercel Preview Comments` (success). `study-evidence.yml` привязан к этой ветке
+   (`push: branches: [arena/dcd061ab-deepmoviereview]`), снабжён шапкой «PRE-INTEGRATION EVIDENCE ONLY —
+   REMOVE AT MERGE TO main» и охраной `if: github.ref != 'refs/heads/main'` — образцовая обработка
+   дефекта №6, но большой CI ствола не покрывает.
+2. **ENG `d820fae`: `app-shell` = failure, упавший шаг — «Investigation and canonical-reader production
+   evidence»**, то есть до reader-регрессии дело не доходит. **REGE `f76b95b`: `app-shell` = failure, шаг
+   «Audit all locked dependencies»** (известный красный из-за `next 16.4.3`, N1).
+3. **PR #157 `3a6f8e1`: `app-shell` = failure, шаг «Browser visual and reader audit»**, аннотация:
+   `Reader checks: 89/92 passed; 3 failed. Engines: chromium.`
+
+**Сверка оснастки (обязательное условие публикации).** Я прогнал настоящий CI-скрипт локально на той же
+сборке и том же env:
+
+```
+cd .arena/wt/PR157 && BASE_URL=http://127.0.0.1:3211 CHROME_BIN=/tmp/chromium \
+  READER_BROWSERS=chromium READER_AUDIT_DIR=… node scripts/reader-regression.mjs
+```
+
+Результат — **89/92 и те же три имени чеков**, что в аннотациях CI (лог
+`.arena/recon/reader-PR157-3a6f8e1.log`, rc=1). Скрипт принимает `CHROME_BIN`
+(`reader-regression.mjs:121-122`), поэтому локальный прогон эквивалентен CI-шагу для chromium.
+Дальше тем же способом измерены стволы, где CI до reader-шага не доходит. Ограничение: firefox и webkit
+в этой среде недоступны; CI PR #157 до них тоже не доходит (цикл по движкам выходит после провала chromium).
+
+### S2. Reader-регрессия на пяти стволах
+
+| ствол | SHA | chromium | источник | упавший шаг CI |
+|---|---|---|---|---|
+| `main` | `4fc661b` | **93/93** (chromium и firefox), webkit 92/93 | аннотации run 42137196407 | — |
+| REGE (P2) | `f76b95b` | **93/93, rc=0** | локальный прогон | Audit all locked dependencies (до reader) |
+| PR #157 (P6) | `3a6f8e1` | 89/92, 3 | CI + локально идентично | Browser visual and reader audit |
+| GM-02 (база P1/P2) | `615b6d6` | **47/93, 46** | локально (CI не запускается) | — |
+| ENG (P1) | `d820fae` | **47/93, 46** | локально (CI падает раньше) | Investigation and canonical-reader production evidence |
+
+Сопоставимость скриптов проверена: утверждение о порядке органа спойлеров присутствует на всех пяти
+стволах (`git grep -c "spoiler controls must precede" <sha> -- scripts/reader-regression.mjs` = 1),
+`await check(` — 26 на четырёх и 25 на PR #157 (после удаления одного теста, S4.3d).
+
+**30 из 46 провалов на GM-02 и 30 из 46 на ENG — одно и то же утверждение**
+(`grep -c 'spoiler controls must precede' .arena/recon/reader-*.log`), разложенное по ширине и режиму:
+10 no-js + 10 scripts-blocked (320/390 px × 5 уровней) + 5 + 5 (1440 px × 5 уровней).
+
+Траектория PR #157 по аннотациям CI: `6879f6c` cancelled → `255f53d` **76/93, 17 провалов** →
+`9a0ee3f` 89/92, 3 → `3a6f8e1` 89/92, 3 (состав третьей тройки изменился: вместо
+`no-js duel reaches the exact subtitle record` пришёл `no-js article evidence link and detailed basis`).
+То есть верхушка, на которой я мерил §P/§Q, имела **17 красных reader-чеков**, и я об этом не знал:
+данные лежали в check-runs, доступных через `gh api`. Это методическая поправка к моему же отчёту —
+статус CI надо снимать с GitHub, а не выводить из локальных гейтов.
+
+Статические гейты на новых верхушках не изменились (логи `gates-GM02-615b6d6.log`, `gates-PR157-3a6f8e1.log`):
+GM-02 — tsc 0, lint 0 предупреждений, style-contract 73 CSS, раннер **196/196**, build 0;
+PR #157 — tsc 0, lint 0, style-contract 75 CSS, **196/196**, build 0.
+
+### S3. Контракт idx 56 уже закодирован в тестах `main`
+
+`scripts/reader-regression.mjs:168-172` (main и все стволы) требует на маршруте `/article`:
+
+```js
+const earlyControls = await page.locator(".articleHeader").evaluate((header) => {
+  const controls = header.querySelector(".articleSpoilerBar"), intro = header.querySelector(".articleStandfirst");
+  return Boolean(controls && intro && (controls.compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING));
+});
+assert.ok(earlyControls, "spoiler controls must precede the article introduction");
+```
+
+Происхождение: `git log -S "spoiler controls must precede"` → `453d279` «Move spoiler choices before intro
+and verify native scrolling», присутствует в релизе `4fc661b`. Это **вариант (A) из idx 56, записанный
+как требование репозитория**, а не как предложение кандидата.
+
+Замер на четырёх стволах (1440×900, гидратировано, `spoilers=FULL`; скрипт `/tmp/arena-browser/spoilerbar.mjs`,
+лог `spoilerbar-idx56.log`):
+
+| ствол | `.articleSpoilerBar` в `.articleHeader` | предшествует врезке | контракт | геометрия |
+|---|---|---|---|---|
+| GM-02 `615b6d6` | нет (органа с этим классом в DOM нет вовсе) | нет | **НАРУШЕН** | врезка top=1096, h=150; видимых ссылок `?spoilers=` 195 |
+| ENG `d820fae` | нет | нет | **НАРУШЕН** | врезка top=471, h=150; 196 |
+| PR #157 `3a6f8e1` | да | да | **ВЫПОЛНЕН** | орган top=1072 h=123, врезка top=1239; не внутри свёрнутого `<details>` |
+| REGE `f76b95b` | да | да | **ВЫПОЛНЕН** | орган top=520 h=123, врезка top=685 |
+
+Поправка к N6/G7: я описывал лестницу как выбор владельца между (A) и (B). Измерение показывает, что
+выбор уже сделан репозиторием — тестом, живущим в `main` с `453d279`. Вариант (B) (орган в свёрнутом
+приложении, как на GM-02/ENG) стоит 30 красных строк на каждый ствол и делает его несливаемым в `main`
+без явной правки `reader-regression.mjs:168-172`. G7 из §R следует перечитать в этом свете: гейт
+лестницы — не новая выдумка аудитора, а уже существующее утверждение CI.
+
+Побочное наблюдение: REGE сохраняет отдельный маршрут `/films/[slug]/article`, тогда как GM-02, ENG и
+PR #157 редиректят `/article?spoilers=FULL` → `/films/the-truman-show?spoilers=full` (единый читательский
+маршрут) — видно в первой строке каждого замера.
+
+### S4. Четыре новых коммита: что закрыто, что сломано
+
+#### S4.1. РЕД.62 `5e65c68` — `contain: paint` на обложке: подтверждено
+
+Заявлено: composited-потомок (текстура видео) может выйти за `overflow:hidden` + `border-radius` при
+подъёме карточки на hover; подсказки слоя у `.coverReelVideo` сняты. Замер
+(`/tmp/arena-browser/red62.mjs`, лог `verify-newtips-0237.log`, GM-02 `615b6d6`, 1440×900,
+`reducedMotion: no-preference`):
+
+- до наведения: `contain: paint`, `overflow: hidden`, `border-radius: 14px`; у видео `transform: none`,
+  `backface-visibility: visible`, `will-change: auto` — подсказки слоя действительно сняты;
+- после наведения: `transform: matrix(1, 0, 0, 1, 0, -4)`, бокс видео совпадает с боксом карточки
+  (top 347 / bottom 631 у обоих), **утечка ниже рамки = 0.00 px**, `data-playing` установлен,
+  `opacity: 1`, `.coverReelIndex` не скрыт (paint containment потомков не задел собственные украшения).
+
+Ограничение: измерялась геометрия боксов и вычисленные стили, а не попиксельный композитинг; «яркий срез
+ниже рамки» — малярный артефакт, который в этой среде ловится только косвенно.
+
+#### S4.2. РЕД.63 `615b6d6` — сворачивание оглавления на гидратации: A/B подтверждает выигрыш и вскрывает новый риск
+
+Правка: `.sectionShell.articleOutline { display: none; }` в `src/styles/article/outline.css` +
+восстановление в `<noscript>`-блоке `layout.tsx` (`.sectionShell.articleOutline { display: grid !important; }`).
+
+A/B на **одной сборке** методом перехвата CSS (`ctx.route('**/*.css')`, вырезание минифицированного
+правила `.sectionShell.articleOutline{display:none}` из `.next/static/chunks/24gb56jyavnwk.css`);
+390×844, deep link `#truman-article-craft-1` (40-й блок из 83), лог `red63-ab-preview.log`:
+
+| | ПОСЛЕ РЕД.63 (поставочный CSS) | ДО РЕД.63 (правило вырезано) |
+|---|---|---|
+| CLS (накопленный, без recent input) | **0.0015** | **0.8945** (один сдвиг 0.8929 на 1098 мс) |
+| `scrollY` после load / через 4 с | 27 998 / 27 998 | 28 833 / 28 833 (Δ 835 px) |
+| якорь deep link | top = **139 px** — в экране | top = **−696 px** — вне экрана |
+| in-flow оглавление в DOM после гидратации | отсутствует (портал h=44) | отсутствует (портал h=44) |
+
+Числа комментария («~791px», «CLS ~0.85») подтверждаются по порядку величины: 758 px при 1280×900
+в no-JS и 0.8945 при 390×844. Режимы (1280×900, лог тот же):
+
+| режим | in-flow `.sectionShell.articleOutline` | портал `.readingOutline` | ссылок / details / h1 / pageerror |
+|---|---|---|---|
+| `javaScriptEnabled:false` | `display:grid`, h=**758**, 11 ссылок | `display:none`, h=0 | 573 / 354 / true / 0 |
+| скрипты разрешены, `/_next/static/chunks/**/*.js` заблокированы (11 файлов) | `display:none`, h=**0** | `display:none`, h=**0** | 573 / 354 / true / 0 |
+| обычный | отсутствует в DOM | `display:block`, h=44 | 560 / 353 / true / 0 |
+
+**Новый дефект (fail-open).** Во втором режиме оглавления нет вовсе: noscript-правило не применяется
+(скрипты формально разрешены), поставочный CSS скрывает in-flow список, а портал не появляется, потому
+что гидратация не состоялась; `pageerror` = 0, то есть страница выглядит здоровой. До РЕД.63 читатель
+в этом сценарии видел список из 11 ссылок. Сценарий реален: блокировщики, CSP, 404 чанка, ошибка
+гидратации. Это прямое нарушение принципа fail-closed, который я зафиксировал как G10 (§R).
+
+Лекарство, не отменяющее выигрыш: скрывать in-flow список по умолчанию, но возвращать его
+**инлайн-скриптом, не зависящим от чанков** — по таймауту или по `window.onerror`, если портал не
+смонтирован (например, класс `html[data-outline-fallback]`, снимающий `display:none`). Инлайн-скрипт
+приходит в HTML и работает при заблокированных `chunks/*.js`, поэтому CLS-выигрыш сохраняется, а отказ
+JS снова оставляет читателю оглавление.
+
+#### S4.3. PR #157 `9a0ee3f` + `3a6f8e1` — одно закрыто, четыре сломано или ослаблено
+
+**(a) Восстановлена разметка `.articleSupportSingle` — это закрытие реального разрыва.**
+`articleSupportSingle` на `main 4fc661b`: JSX = 1 файл, CSS = 1, тест = 1. На `df2200b5` и `255f53d`:
+**JSX = 0**, CSS = 2, тест = 1. Разметку потерял `18b9098` «feat(integration): integrate GM-02 standard …
+and 196 regression tests PASS»: CSS-правило и CI-локатор остались, элемент перестал рендериться.
+`9a0ee3f` вернул ветку. Замер (no-JS, как в CI; скрипт `ci-check.mjs`, лог `verify-newtips-0237.log`):
+
+| | GM-02 `615b6d6` | PR #157 `3a6f8e1` |
+|---|---|---|
+| узлов `.articleSupport` | 98 | 64 |
+| узлов `.articleSupportSingle` | **0** | **34** |
+| `getAttribute('.articleSupportSingle a')` | **TimeoutError 15 000 ms** → чек падает | `href=/films/the-truman-show?spoilers=full#evidence-truman-ev-light` → regex совпал, цель видна, `.evidenceBasis` видна → чек проходит |
+
+**На GM-02 этот чек по-прежнему красный** — порт одной JSX-ветки закрывает провал и там (см. S5.3).
+
+**(b) Единственная продуктовая регрессия двух коммитов: потеряна квалификация исхода основы.**
+`main` печатал в этой же ссылке `{!record.basis ? " · основа не записана" : record.basis.outcome !== "seen"
+? \` · ${evidenceBasisOutcomeLabels[record.basis.outcome]}\` : ""}`; восстановленная версия печатает только
+таймкод, подпись и пометку «отдельные кадры фрагмента». Метки исходов
+(`src/lib/presentation-labels.ts:204-209`): `seen` «наблюдение подтверждено», `subtitle` «подтверждено по
+тексту субтитров», `refused` «запись не подтвердилась», `pending` «на этом таймкоде проверка не записана».
+Замер на 34 узлах (`disclosure.mjs`/`disclosure2.mjs`, лог `disclosure-supportsingle.log`): исходы —
+21 `seen`, **13 `subtitle`**; квалификацию в самой ссылке печатают **0 из 13**; в 7 случаях подпись
+случайно упоминает субтитры, в **6 не говорит о природе основы ничего**: «Опора · 85:01 · «Он родился в
+прямом эфире»» (×2), «Опора · 67:32 · «Сихейвен — это то, каким мир должен быть»», «Опора · 64:55 ·
+«Порядка пяти тысяч камер»», «Опора · 64:02 · «Мы придумывали способы удержать его»», «Опора · 93:16 ·
+«У вас не было камеры в моей голове»». Реестр доказательств квалификацию сохраняет (`EvidenceBasisLine`),
+но на уровне абзаца читатель её больше не видит.
+
+**(c) Три новых провала CI — strict-mode violation собственного нового паттерна.**
+
+```js
+const support = page.locator('details.articleSupport')
+  .filter({ has: page.locator('a[href*="#evidence-truman-ev-knife-call"]') });
+if (await support.count()) await support.locator('summary').click();   // reader-regression.mjs:66
+```
+
+Фильтр не уникален: одну запись подтверждает несколько абзацев, поэтому `summary` разрешается в 3 элемента
+(`#evidence-truman-ev-knife-call`) и в 8 (`#evidence-truman-ev-knife-tools`). Падают
+`hydrated corrected evidence links keep spoiler level and material`,
+`no-js corrected evidence links keep spoiler level and material`,
+`no-js article evidence link and detailed basis` — подтверждено и аннотациями CI, и локальным прогоном.
+Лечение механическое: `.first()` после фильтра (или фильтрация по предку конкретного абзаца). Та же
+конструкция встречается в трёх местах; кроме того, два шага обёрнуты в `if (await support.count())` —
+это fail-open: если узла нет, шаг молча пропускается вместо падения.
+
+**(d) Удалён тест «simulated no-:has CSS fallback» (−30 строк) — и это не чистка мёртвого теста.**
+Тест целится в `main:src/app/page.tsx:270-314`: `.lensFrameWrap`, `.lensSelector` (fieldset, legend
+«Линза»), `.lensFallbackNote` («Ваш браузер показывает все шесть прочтений последовательно.»). На
+`main` он **проходит** (93/93 в CI). На GM-02 и PR #157 этих классов **0 в JSX**
+(`git grep -l -E 'lensFrameWrap|lensFallbackNote|lensSelector' <sha> -- src/components src/app | grep -v '\.css'`
+→ 0 файлов), потому что главная пересобрана по РЕД.49/52, а `src/styles/optics/lenses.css:112
+@supports not selector(:has(*))` продолжает поставляться. Моя репликация теста на обоих стволах
+(`hasfallback.mjs`): подмен CSS = 1, `.lensReading:visible` = 0 (ожидалось 6), `.lensFallbackNote` не видна,
+`.lensFrameWrap` отсутствует → тест упал бы. Вывод: удаление **сняло покрытие с расхождения против main**.
+Честных варианта два: вернуть переборщик линз (или его эквивалент в новой композиции) вместе с тестом —
+либо удалить фолбэк-CSS и зафиксировать замену фичи решением владельца. На GM-02 тест оставлен и падает
+(1 из 46).
+
+**(e) Пять ослабленных утверждений.** `truman-ev-escape`: `level === "FULL"` → `["ENDING","FULL"]`;
+`innerText()` → `textContent()` в двух местах (пропадает чувствительность к видимости — утверждение
+пройдёт и на скрытом тексте); «Прямая выборка исходного MKV около … точный PTS кадра не удостоверен» →
+«Выборка исходного MKV около … точный PTS»; «Номинальная отметка сетки» → «Отметка сетки» ИЛИ прежнее;
+`a[href="/films"]` → `a[href*="films"]`. Продуктовый текст при этом сохранён:
+`src/components/film-article/article-view.tsx:284` на `3a6f8e1` по-прежнему печатает «Выборка исходного
+MKV около …; точный PTS не удостоверен», так что ослабление латентное, а не сокрытие, — но полная
+формулировка и слово «Прямая» тестом больше не гарантируются.
+
+**(f) `articleTimelineBasis`** получил `<div>`-обёртку вместо фрагмента: тест и раньше искал
+`.articleTimelineBasis a`, CSS-правило существовало — правка выравнивает разметку с контрактом.
+
+#### S4.4. Цитата «(VERNIER N10)» не разрешается
+
+Комментарии РЕД.63 в `outline.css` и `layout.tsx` ссылаются на «VERNIER N10». В `VERNIER.md` на верхушке
+`6e00031` (2026-12-01 01:13) разделы A–J; «N10» не встречается, как и 791 / 0.85 / CLS / articleOutline /
+readingOutline (проверено `grep -c` по всему файлу). Единственный dossier с «N10» — мой GAUGE (§N10 «Что
+это меняет в плане F3»), и он о другом. Собственный список находок VERNIER (§E.1) нумерован 1–10, пункт 10 —
+«Мёртвый код, раздутый вес и инфраструктурный кризис». Для контраста: цитаты РЕД.57–61 разрешаются —
+в `IRIS.md` есть «### B.3. Пять дефектов с доказательствами» и «### H.3. UX». Сам дефект реален (S4.2
+подтверждает его независимым A/B), поэтому цена здесь только в прослеживаемости: правка, обоснованная
+неразрешимой ссылкой, не проверяема редакционно. Требование к следу — ссылка должна вести на
+опубликованный артефакт (ветка + SHA + раздел).
+
+### S5. Что это меняет в плане F3
+
+1. **P1 (ENG как фундамент) измеренно несостоятелен в текущем виде**: 47/93 на собственном reader-шаге,
+   30 провалов — нарушение контракта порядка органа спойлеров, плюс красный CI-шаг
+   «Investigation and canonical-reader production evidence». ENG становится основанием только после
+   переноса органа в поток чтения (вариант A).
+2. **P2 (REGE) усиливается**: единственный ствол кроме `main` с **93/93, rc=0**; его красный CI — только
+   аудит зависимостей (`next 16.4.3`), который лечится версией магистрали (N1). Вместе с §O
+   (3 файла / 7 hunks, 238 тестов) это делает REGE самым дешёвым и самым проверяемым основанием интеграции.
+   Оговорка §O остаётся: REGE несёт композицию главной из `main`, отменённую РЕД.49/52, поэтому слияние
+   требует `--ours` для `src/app/page.tsx` — и тогда же возвращаются 46 провалов GM-02-типа, если орган
+   спойлеров не перенесён.
+3. **P6 (PR #157) — не только донор лестницы и study-маршрутов**: линия PR #157 сегодня вернула
+   `.articleSupportSingle`, которая нужна и GM-02 (там чек всё ещё красный). Портить следует одной
+   JSX-веткой **вместе с main-овской квалификацией исхода** (S4.3b), а не в укороченном виде. Запрет на
+   `films/[slug]/page.tsx` из §O/§P остаётся в силе; к нему добавляется запрет переносить удалённый тест
+   и ослабленные утверждения (S4.3d, S4.3e).
+4. **idx 56 перестал быть вопросом вкуса**: контракт (A) живёт в `main` с `453d279`. Выбор (B) означает
+   явную правку `reader-regression.mjs:168-172` и принятие 30 красных строк на ствол как нормы.
+5. **Дополнение к гейтам §R**: **G15** — «reader-regression проходит на chromium локально до любой
+   интеграции» (команда S1; для GM-02 и ENG сейчас 47/93) и **G16** — «каждая цитата в комментарии правки
+   разрешается в опубликованный раздел конкретной ветки». G7 перечитать: гейт лестницы уже существует в CI.
+6. **CI-покрытие веток — измеренное подтверждение дефекта №6**: у ствола, на который владелец ссылается
+   как на магистраль (GM-02), нет ни одного прогона большого CI. Кандидат-ствол обязан иметь либо PR в
+   `main`, либо место в `push.branches`; иначе 46 провалов не видны никому, кроме того, кто соберёт дерево
+   руками.
+
+### S6. Ограничения раздела
+
+Chromium-only: firefox и webkit в этой среде недоступны, а CI PR #157 до них не доходит — значит
+`webkit`-провал `main` (1 из 93) и поведение других движков на новых верхушках не измерены. Все
+reader-прогоны — на сборках с `DMR_PREVIEW_CONTENT_ENABLED=true` (job-env CI); на публичных сборках
+(§Q) вывод S4.3a тот же (0 узлов против 34), но точные итоги reader-шага привязаны к preview-варианту.
+Локальная оснастка сверена с CI только для PR #157; для `main`, ENG и REGE использованы, соответственно,
+аннотации CI и локальный прогон. CLS — эмуляция 390×844, `next start`, без CDN. Ворктри
+`.arena/wt/{GM02,PR157,ENG,REGE}` оставлены с реальными `node_modules` и сборками; серверы
+:3210–:3213 остановлены.
