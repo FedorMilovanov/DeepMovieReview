@@ -891,6 +891,15 @@ R37 (OCTANT, `034d351`) закрывал у себя D33 и предложил �
 Backstop `load + 5 с` означает: у читателя, чей бандл упал молча, список возвращается с задержкой ~5 с;
 это цена защиты, а не её отсутствие. Печать список сохраняет (`@media screen`).
 
+**CI на `c182ef1` (head `3d259e3`), после переноса R37.** Зелёные: axe (три движка), rendered
+contrast chromium и firefox, все шесть `Accessibility evidence`, `Actual AT (windows-2022)`, CodeQL ×4,
+Analyze, Gitleaks, Security ×3, Vercel. Красные — те же три, что и раньше, и ни одного нового:
+`app-shell` (тест 34), `Rendered contrast (webkit)` — `254 !== 255` в диагностическом `leaked()`
+(`webkit-390-0 /`), то есть уже описанный нестабильный путь инструмента, и `Actual AT (macos-15)` —
+`mobile VoiceOver Item Chooser: actual spoken output`, то есть та же нестабильность измерителя, что и
+на `47dad21`. `Native iOS Safari` — `cancelled`, не failure. Правка оглавления на эти три исхода не
+влияет: контраст считается по пикселям фона, а VoiceOver-сценарий ходит по мобильному разбору.
+
 ## 4. P0/P1/P2
 
 **P0 — плашка входа фильма: исправлено в кандидате (`74a46e0`).**
