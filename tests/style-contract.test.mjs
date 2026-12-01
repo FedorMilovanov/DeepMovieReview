@@ -852,7 +852,7 @@ test("reading layout wraps inset artwork and preserves accessible navigation", (
   const view = readFileSync("src/components/film-article/article-view.tsx", "utf8");
   assert.match(view, /<ReadingOutline sections=\{readingSections\}/);
   assert.match(view, /Авторская иллюстрация, не кадр из фильма/);
-  assert.match(view, /<figcaption>Авторская иллюстрация · \{block.caption\}<\/figcaption>/);
+  assert.doesNotMatch(view, /<figcaption>Авторская иллюстрация/);
   const outline = readFileSync("src/components/film-article/reading-outline.tsx", "utf8");
   assert.match(outline, /aria-label="Разделы статьи без JavaScript"/);
   assert.match(outline, /href=\{`#\$\{id\}`\}/);

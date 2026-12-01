@@ -84,7 +84,6 @@ function ArticleIllustration({
           decoding="async"
         />
       </picture>
-      <figcaption>Авторская иллюстрация · {block.caption}</figcaption>
     </figure>
   );
 }

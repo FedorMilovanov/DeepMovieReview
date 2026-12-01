@@ -126,14 +126,11 @@ export function SceneStudy({ study }: { study: ProjectedSceneStudy }) {
             <figcaption className="studyStageCaption">
               {stageIsStill && beat.still ? (
                 <>
-                  <span>Кадр фильма · {beat.still.caption}</span>
+                  <span>{beat.still.caption}</span>
                   <small>{beat.still.credit} Отметка {beat.still.samplingKind === "grid" ? "сетки" : "выборки"} приблизительна.</small>
                 </>
               ) : (
-                <>
-                  <span>Авторская иллюстрация · не кадр фильма</span>
-                  <small>Рисунок сопровождает сцену; таймкод ниже относится к канонической опоре.</small>
-                </>
+                <small>Рисунок сопровождает сцену; таймкод ниже относится к канонической опоре.</small>
               )}
             </figcaption>
           </figure>
