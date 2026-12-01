@@ -1,0 +1,176 @@
+{
+  "candidateCommit": "1d69615b9b8b336a34462b6df38a998a3225ca20",
+  "pullRequest": 160,
+  "server": "next start, production build, Node 24.22.3",
+  "surface": "/films/the-truman-show/article?spoilers=LEVEL",
+  "redirect": "308 -> /films/the-truman-show?spoilers=<level> (legacy address, permanentRedirect in src/app/films/[slug]/article/page.tsx)",
+  "measurement": {
+    "origin": "http://127.0.0.1:3818",
+    "rows": [
+      {
+        "level": "NONE",
+        "served": {
+          "claimLedgerClass": 4,
+          "dostovernost": 2,
+          "paragraphs": 117
+        },
+        "hydrated": {
+          "claimLedgerEls": 4,
+          "dostovernost": 0,
+          "paragraphs": 28,
+          "words": 494
+        }
+      },
+      {
+        "level": "MINOR",
+        "served": {
+          "claimLedgerClass": 20,
+          "dostovernost": 8,
+          "paragraphs": 294
+        },
+        "hydrated": {
+          "claimLedgerEls": 20,
+          "dostovernost": 0,
+          "paragraphs": 87,
+          "words": 1129
+        }
+      },
+      {
+        "level": "MAJOR",
+        "served": {
+          "claimLedgerClass": 44,
+          "dostovernost": 24,
+          "paragraphs": 651
+        },
+        "hydrated": {
+          "claimLedgerEls": 44,
+          "dostovernost": 0,
+          "paragraphs": 219,
+          "words": 2695
+        }
+      },
+      {
+        "level": "ENDING",
+        "served": {
+          "claimLedgerClass": 92,
+          "dostovernost": 50,
+          "paragraphs": 1183
+        },
+        "hydrated": {
+          "claimLedgerEls": 92,
+          "dostovernost": 0,
+          "paragraphs": 443,
+          "words": 5754
+        }
+      },
+      {
+        "level": "FULL",
+        "served": {
+          "claimLedgerClass": 99,
+          "dostovernost": 54,
+          "paragraphs": 1263
+        },
+        "hydrated": {
+          "claimLedgerEls": 99,
+          "dostovernost": 0,
+          "paragraphs": 465,
+          "words": 6200
+        }
+      }
+    ],
+    "making": {
+      "claimLedger": 0,
+      "dostovernost": 0
+    }
+  },
+  "visibility": [
+    {
+      "width": 390,
+      "total": 99,
+      "visible": 99,
+      "sample": [
+        {
+          "cls": "claimLedger",
+          "w": 351,
+          "h": 38,
+          "display": "block",
+          "vis": "visible",
+          "text": "проверки дают: низкая · момент указан приблизительно, не отдельным кадром"
+        },
+        {
+          "cls": "claimLedger",
+          "w": 351,
+          "h": 19,
+          "display": "block",
+          "vis": "visible",
+          "text": "проверки дают: низкая"
+        },
+        {
+          "cls": "claimLedger",
+          "w": 351,
+          "h": 19,
+          "display": "block",
+          "vis": "visible",
+          "text": "проверки дают: низкая"
+        },
+        {
+          "cls": "claimLedger",
+          "w": 351,
+          "h": 19,
+          "display": "block",
+          "vis": "visible",
+          "text": "проверки дают: низкая"
+        }
+      ],
+      "firstVisibleText": [
+        "проверки дают: низкая · момент указан приблизительно, не отдельным кадром",
+        "проверки дают: низкая",
+        "проверки дают: низкая"
+      ]
+    },
+    {
+      "width": 1440,
+      "total": 99,
+      "visible": 99,
+      "sample": [
+        {
+          "cls": "claimLedger",
+          "w": 414,
+          "h": 38,
+          "display": "block",
+          "vis": "visible",
+          "text": "проверки дают: низкая · момент указан приблизительно, не отдельным кадром"
+        },
+        {
+          "cls": "claimLedger",
+          "w": 414,
+          "h": 19,
+          "display": "block",
+          "vis": "visible",
+          "text": "проверки дают: низкая"
+        },
+        {
+          "cls": "claimLedger",
+          "w": 414,
+          "h": 19,
+          "display": "block",
+          "vis": "visible",
+          "text": "проверки дают: низкая"
+        },
+        {
+          "cls": "claimLedger",
+          "w": 414,
+          "h": 19,
+          "display": "block",
+          "vis": "visible",
+          "text": "проверки дают: низкая"
+        }
+      ],
+      "firstVisibleText": [
+        "проверки дают: низкая · момент указан приблизительно, не отдельным кадром",
+        "проверки дают: низкая",
+        "проверки дают: низкая"
+      ]
+    }
+  ]
+}

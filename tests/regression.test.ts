@@ -21,7 +21,7 @@ const { readStylesheet } = createRequire(`${process.cwd()}/package.json`)(
 ) as { readStylesheet: (path: string) => string };
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, globSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { projectFilmComparison, projectFilmModule } from "../src/lib/film-module-projection";
@@ -2998,6 +2998,17 @@ test("documentation preserves the SECONDARY_SOURCES pre-lock exception", () => {
   ));
 });
 
+// Paths a document names *because* they are missing or stale in another branch.
+// Declared here, with the reason, so a new broken reference still fails. Each
+// entry expires by itself: once the path exists, or the citation is gone, the
+// leftover declaration is a failure too. Nothing is silently skipped.
+const documentedAbsentPaths = new Map<string, string>([
+  ["src/app/films/[slug]/study/[studyId]/page.tsx",
+    "docs/119 records that this route is absent in e81; the plan asks for it, it does not claim it exists."],
+  ["src/lib/evidence-reliability.ts",
+    "docs/119 records the stale REGE copy in e81; the file is not part of this branch."],
+]);
+
 test("documentation concrete repository file references resolve", () => {
   const markdownFiles = [
     "README.md",
@@ -3009,16 +3020,33 @@ test("documentation concrete repository file references resolve", () => {
   const concreteRepoPath =
     /`((?:src|scripts|tests|docs|\.github)\/[^`\n]+?\.(?:ts|tsx|md|mjs|cjs|js|jsx|json|yml|yaml|css))`/g;
   const missing: string[] = [];
+  const citedAbsent = new Set<string>();
 
   for (const markdownFile of markdownFiles) {
     const markdown = readFileSync(markdownFile, "utf8");
 
     for (const match of markdown.matchAll(concreteRepoPath)) {
       const reference = match[1];
-      if (reference && !existsSync(reference)) {
-        missing.push(markdownFile + ": " + reference);
+      if (!reference) continue;
+      // A glob is a pattern, not a concrete path. It must still match something:
+      // an empty glob is a broken reference just like a missing file.
+      if (reference.includes("*")) {
+        if (globSync(reference).length === 0) missing.push(markdownFile + ": " + reference);
+        continue;
       }
+      if (existsSync(reference)) continue;
+      if (documentedAbsentPaths.has(reference)) {
+        citedAbsent.add(reference);
+        continue;
+      }
+      missing.push(markdownFile + ": " + reference);
     }
+  }
+
+  // A declaration that no longer describes reality must be removed, not kept.
+  for (const [path] of documentedAbsentPaths) {
+    if (existsSync(path)) missing.push("stale absent-path declaration, the file now exists: " + path);
+    else if (!citedAbsent.has(path)) missing.push("stale absent-path declaration, no document cites it: " + path);
   }
 
   assert.deepEqual(missing, []);

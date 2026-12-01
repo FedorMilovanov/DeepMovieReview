@@ -1,0 +1,97 @@
+{
+  "measuredAt": "2026-12-01",
+  "branch": "arena/070bf537-deepmoviereview",
+  "baseCommit": "a9359a1",
+  "node": "24.22.3",
+  "before": {
+    "tool": "npm audit --json",
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 0,
+      "critical": 1,
+      "total": 2
+    },
+    "packages": {
+      "cross-spawn": {
+        "severity": "critical",
+        "range": "7.0.0 - 7.0.6",
+        "fixAvailable": true,
+        "advisories": [
+          "https://github.com/advisories/GHSA-ghv9-86vm-4v8m"
+        ]
+      },
+      "next": {
+        "severity": "moderate",
+        "range": "16.0.0 - 16.4.4",
+        "fixAvailable": {
+          "name": "next",
+          "version": "16.4.6",
+          "isSemVerMajor": false
+        },
+        "advisories": [
+          "https://github.com/advisories/GHSA-mfr8-8qww-v76h",
+          "https://github.com/advisories/GHSA-vc7v-qv4w-wrv8",
+          "https://github.com/advisories/GHSA-7qx7-33qx-rqx2",
+          "https://github.com/advisories/GHSA-f3mh-rxg3-f5g2",
+          "https://github.com/advisories/GHSA-pc58-hwjq-p385",
+          "https://github.com/advisories/GHSA-rhh4-g77r-r9qj",
+          "https://github.com/advisories/GHSA-vvgp-ww4w-46vf"
+        ]
+      }
+    }
+  },
+  "after": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 0,
+      "critical": 0,
+      "total": 1
+    },
+    "installed": {
+      "cross-spawn": "7.1.2",
+      "next": "16.4.6"
+    }
+  },
+  "method": "surgical lock edit; npm update was rejected because it stripped libc from 8 @oxlint/binding-linux-* entries",
+  "lockEntriesChanged": [
+    "(root)",
+    "node_modules/@next/env",
+    "node_modules/@next/swc-darwin-arm64",
+    "node_modules/@next/swc-darwin-x64",
+    "node_modules/@next/swc-linux-arm64-gnu",
+    "node_modules/@next/swc-linux-arm64-musl",
+    "node_modules/@next/swc-linux-x64-gnu",
+    "node_modules/@next/swc-linux-x64-musl",
+    "node_modules/@next/swc-win32-arm64-msvc",
+    "node_modules/@next/swc-win32-x64-msvc",
+    "node_modules/next"
+  ],
+  "lockEntriesAddedOrRemoved": [],
+  "exposureAnalysis": {
+    "useCache": false,
+    "cacheComponents": false,
+    "unstable_cache": false,
+    "edgeRuntime": false,
+    "nextImageUsed": true,
+    "imagesConfigBlock": false,
+    "routeHandlers": [
+      "src/app/film-stills/[file]/route.ts"
+    ],
+    "note": "5 of 7 Next advisories describe cache/edge features this app does not use; image optimisation is on with default config, so the patch is taken rather than argued."
+  },
+  "gatesAfter": {
+    "regression": "174/174/0",
+    "styleContract": "85/85/0",
+    "tsc": 0,
+    "lint": "0 warnings 0 errors / 209 files",
+    "build": 0,
+    "auditFilm001": "73/73",
+    "deepLinkLanding": "36 runs, 0 failures",
+    "routeStability": "24 pairs, 0 failures",
+    "accessibilityRenderedContrast": "33 scans, 33 rendered assessments, 0 failures"
+  }
+}

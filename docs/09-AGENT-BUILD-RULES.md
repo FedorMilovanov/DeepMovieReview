@@ -682,3 +682,37 @@ A gate that produces a red nobody can clear is not a gate, it is a wall.
   Never rewrite someone else's acceptance artefact to make a gate green.
 - **A gate nobody runs is not a gate.** Audits outside CI produce surprises months later. Wiring them
   in is part of shipping the gate, and belongs in the assignment that owns the pipeline.
+
+## 40. Measure the surface the reader lands on
+
+A number in a test is a claim about the product. Before it is trusted, the surface it names must be
+the surface a reader actually reaches.
+
+- **Follow the redirect.** `/films/[slug]/article` is a legacy address that answers `308` to the film
+  page. A measurement taken at the address instead of the destination measures nothing. Record the
+  final URL, the exact SHA and the build mode.
+- **Count what is painted, not what is served.** A string can appear 54 times in the served HTML and
+  zero times in hydrated `innerText`, because it lives in the RSC payload. Count rendered elements
+  and check geometry and visibility at the widths a reader uses.
+- **The detector and the counter must speak the same vocabulary.** A walk that reports
+  `<ClaimLedgerNote>` and a counter that filters for `*ModuleView` produce an empty set by
+  construction, and `assert.ok(printed > 0)` then demands a positive number from nothing. No product
+  change can clear that red. When a detector finds something the counter cannot render, fail with
+  "the counter cannot render this mount" — never with a silent zero.
+- **A measurement constant carries its provenance.** A hard-coded `0` with a comment is a claim that
+  expires. Re-record it with the SHA, the destination URL and the method, and keep the reviewed
+  inventory as the floor. Never lower a floor, delete an assert or fit the expectation to the fact.
+- **Suspend the reader's snapping, not the reader's CSS.** A mandatory scroll-snap point undoes a
+  partial `scrollTo`, so a reachable line is reported as a missing owner. Suspend snapping for the
+  measurement, restore it after the positions are back, and prove the restore. Thresholds stay put.
+- **A page-serialised probe is alone in the browser.** Playwright ships `fn.toString()`, so a
+  module-scope helper is a `ReferenceError` there — invisible to `node --check` and to lint. Derive
+  the probe list and the helper list from the source instead of keeping a hand-written denylist:
+  a list exempts everything added after it.
+- **A document may name a path because it is absent.** A gate that demands existence of every
+  backticked path turns an honest statement of absence into a permanent red. Resolve globs as globs
+  and require at least one match; let an absence be declared explicitly, with a reason, and make the
+  declaration expire when the file appears or the citation is removed.
+- **Dependency repair is surgical.** `npm update <pkg> --package-lock-only` rewrote unrelated
+  entries and stripped `libc` from eight platform bindings. Splice the target block, compare the
+  changed-entry set, and restore anything the tool touched without being asked.

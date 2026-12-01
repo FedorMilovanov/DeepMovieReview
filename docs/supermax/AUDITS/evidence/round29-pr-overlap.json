@@ -1,0 +1,81 @@
+{
+  "measuredAt": "2026-12-01",
+  "method": "gh pr diff <n> --name-only, set intersection with #160",
+  "pullRequests": {
+    "160": {
+      "head": "bf568e5d985aa3913a494a26c0ed1b86b7072ebb arena/79915da1-deepmoviereview",
+      "files": 259,
+      "sharedWith160": 259,
+      "percentShared": 100,
+      "uniqueFiles": null
+    },
+    "157": {
+      "head": "614c7e5c6cfcd22427d67cda2fb411c5a7fd0586 arena/e81caa50-deepmoviereview",
+      "files": 211,
+      "sharedWith160": 176,
+      "percentShared": 83,
+      "uniqueFiles": [
+        ".github/workflows/max2-evidence.yml",
+        "brand-explorations/01-caustic-window.png",
+        "brand-explorations/02-water-lens.png",
+        "brand-explorations/03-sirius-prism.png",
+        "brand-explorations/04-lacquer-mark.png",
+        "brand-explorations/g01-convergence.png",
+        "brand-explorations/g02-drop-lens.png",
+        "brand-explorations/g03-ripple-aperture.png",
+        "brand-explorations/g04-monogram-c.png",
+        "brand-explorations/g05-water-column.png",
+        "brand-explorations/g06-engraved-seal.png",
+        "brand-explorations/g07-high-key.png",
+        "brand-explorations/g08-vertical-wave.png",
+        "brand-explorations/g09-caustic-grid.png",
+        "brand-explorations/g10-arc-lamp.png",
+        "docs/100-THE-GOLD-VAULT-AND-AGENT-AUDIT.md",
+        "docs/98-GOLD-FROM-EDITORIAL-BRIEF.md",
+        "docs/99-COMPASS-NOT-CAGE-RULES.md",
+        "patches/README.md",
+        "patches/font-policy.test.mjs.txt",
+        "patches/fonts-optional.css",
+        "patches/homepage-audit-c07.patch",
+        "patches/layout-fonts.patch",
+        "public/art/caustics-hero-master.jpg",
+        "public/og-home.jpg",
+        "public/og-home.png",
+        "scripts/lib/contrast-pixels.mjs",
+        "scripts/mobile-path-audit.mjs",
+        "src/app/globals.css",
+        "src/components/film-comparison.tsx",
+        "src/components/home/caustics-cover-hero.tsx",
+        "src/components/scripture-plate.tsx",
+        "src/lib/hero-scene.ts",
+        "src/styles/article/spoiler-break.css",
+        "src/styles/shell/scripture.css"
+      ]
+    },
+    "153": {
+      "head": "06c699adcee45154031607ea92bf3fc832252693 max/152-truman-reading",
+      "files": 89,
+      "sharedWith160": 85,
+      "percentShared": 96,
+      "uniqueFiles": [
+        "public/art/deep-waters-emblem.png",
+        "public/art/deep-waters-hover.mp4",
+        "public/art/observatory-desktop.mp4",
+        "public/art/observatory-mobile.mp4"
+      ]
+    },
+    "156": {
+      "head": "f76b95b45bd32f889a11756801fa7c866aaa6d7b arena/f834eeb3-deepmoviereview",
+      "files": 37,
+      "sharedWith160": 37,
+      "percentShared": 100,
+      "uniqueFiles": []
+    }
+  },
+  "auditorClaim": {
+    "157": "176/217 = 81%",
+    "153": "85/89 = 96%",
+    "156": "37/37 = 100%"
+  },
+  "correction": "The numerator 176 reproduces exactly; the denominator is 211 at the head measured here, not 217. #153 and #156 reproduce exactly."
+}

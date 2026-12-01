@@ -1,0 +1,25 @@
+PASS chromium-1440-0 /
+PASS chromium-1440-1 /films
+PASS chromium-1440-2 /films/the-truman-show?spoilers=ENDING
+PASS chromium-1440-3 /films/the-truman-show/article?spoilers=full
+PASS chromium-1440-4 /films/the-truman-show/making
+PASS chromium-390-0 /
+PASS chromium-390-1 /films
+PASS chromium-390-2 /films/the-truman-show?spoilers=ENDING
+PASS chromium-390-3 /films/the-truman-show/article?spoilers=full
+PASS chromium-390-4 /films/the-truman-show/making
+axe: 33 scans; 33 separate rendered assessments; 0 failures. Raw incomplete results retained; see a11y-report/summary.json.
+MAIN_A11Y_EXIT=0
+
+=== MAIN, next 16.4.6 + cross-spawn 7.1.2, Node 24.22.3 ===
+npm ci                     → 0 vulnerabilities
+npm audit                  → total 0
+regression                 → 174 / 174 / 0
+style-contract --test      → 85 / 85 / 0
+tsc --noEmit               → 0
+lint                       → 0 warnings, 0 errors, 209 files
+next build                 → exit 0
+audit:film001              → 73/73
+deep-link-landing-audit    → 36 runs, 0 failures
+route-stability-audit      → 24 route/width pairs, 0 failures
+accessibility + contrast   → 33 scans, 33 rendered assessments, 0 failures (above)
