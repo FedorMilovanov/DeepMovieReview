@@ -1,0 +1,17 @@
+02:19:01 browser 153.0.8010.0 · base http://127.0.0.1:4114 · label iris-r1.2+fix@scratch
+02:19:01 [home] /
+02:19:14    desktop screen  200 h1=1 words=363 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+02:19:17    desktop reduced 200 h1=1 words=363 overflowX=false running@load=0 maxRunning=0 stuck=0
+02:19:30    mobile  screen  200 h1=1 words=361 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+02:19:33    mobile  reduced 200 h1=1 words=361 overflowX=false running@load=0 maxRunning=0 stuck=0
+02:19:34 [film-full] /films/the-truman-show?spoilers=full
+02:20:25    desktop screen  200 h1=1 words=6440 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+02:20:56    desktop reduced 200 h1=1 words=6440 overflowX=false running@load=0 maxRunning=0 stuck=0
+02:21:43    mobile  screen  200 h1=1 words=6438 overflowX=false contrast-fail=1 partial=0 axe=0 focus-invisible=0
+02:22:11    mobile  reduced 200 h1=1 words=6438 overflowX=false running@load=0 maxRunning=0 stuck=0
+02:22:11 [reader-full] /films/the-truman-show/article?spoilers=full
+02:23:01    desktop screen  200 h1=1 words=6440 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+02:23:31    desktop reduced 200 h1=1 words=6440 overflowX=false running@load=0 maxRunning=0 stuck=0
+02:24:19    mobile  screen  200 h1=1 words=6438 overflowX=false contrast-fail=1 partial=0 axe=0 focus-invisible=0
+02:24:47    mobile  reduced 200 h1=1 words=6438 overflowX=false running@load=0 maxRunning=0 stuck=0
+02:24:47 done → /tmp/acc/final/iris-fix-verify/results.json

@@ -68,11 +68,16 @@
 10. **⚠ 320 CSS px + text-spacing (WCAG 1.4.12):** на кандидате под инъекцией `line-height 1.5 / letter-spacing .12em / word-spacing .16em` `div.coverReelHead` («Выбор фильма» + `div.coverReelNav` с кнопками) занимает 332–349 px внутри `div.appShell { overflow-x: clip }` → кнопка «Следующая обложка» обрезается на 29 px. Без text-spacing — чисто; у GM-02 (`2c39750`, `f81f24a`) чисто в обоих случаях. Следствие № 9 (32-px заголовок + nav не помещаются). Проба `harness/probes/wide320b.mjs` (порт внутри).
 11. **✅ Reflow 320 px (WCAG 1.4.10), все 13 маршрутов кандидата:** горизонтального переполнения страницы нет (`scrollWidth = 320`), в т.ч. под text-spacing; обрезанного текста в `overflow:hidden`-контейнерах — 0 (единственный ⚠ — № 10). `candidate/iris-r1.2-3dbef7d/reflow-320.json`, проба `harness/probes/reflow.mjs`.
 
+### Проверка фиксов (scratch, вне репо): `candidate/iris-r1.2-3dbef7d/FIX-VERIFY.md`
+
+Три дефекта, у которых нет фикса ни в одной линии (№ 1, 4, 9/10), закрыты минимальным патчем `harness/patches/iris-r1.2-3dbef7d.sextant-verify.diff` (3 файла, `git apply --check` на чистом `3dbef7d` OK) и прогнаны приёмкой на scratch-сборке: reduced-motion film-full/reader-full **2/2 → 0/0** (декор в обычном режиме сохранён — вариант VERNIER с `initial={false}` его глушит, измерено и отвергнуто); кикер `<h2>` **57.6/32 px → 10.88 px, box 146×14 = GM-02**; 320 px + text-spacing **6 → 0**; таб-цели главной **11/16 → 13/17** (= GM-02). Contrast/axe/home без изменений. Прогоны: `/tmp/acc/final/iris-fix-verify` (метка `iris-r1.2+fix@scratch`, раздел в MATRIX ниже), доказательства `candidate/iris-r1.2-3dbef7d/fix-verify/`.
+
 ### Ответ на запрос IRIS о «знаке SEXTANT» (D4, порт `20f7c51`)
 
 - **R1 `a47aaaa` (до порта): порт `20f7c51` целым коммитом — не подписываю.** `git diff a47aaaa 20f7c51 -- src/components/home/cover-reel.tsx src/styles/home/cover-reel.css`: помимо контраста (индекс `#f2eee6`, плотнее scrim, явные цвета заголовка) e81 **откатывает РЕД.56** (убирает `.coverReelMeta/.coverReelAvailability`, возвращает `.coverReelStatus` + тизер), меняет мобильную геометрию и ставит `tabIndex={-1}`. Это не «контраст-фикс», а другая версия компонента.
 - **R1.2 `3dbef7d` (IRIS портировал только CSS из `3e480ef`, до этого знака): по критерию контраста — подтверждаю.** Измерено: главная 0/82 · 0/77, axe 0, семантика РЕД.56 сохранена. Условия, требующие явного решения владельца: № 2 — мобильная геометрия 16/11 (пришла **с портом** `3e480ef`; IRIS в §3.5 сам называет её предметом знака: «рил выше на 92 px»), № 1 — `tabIndex=-1` и № 9 — типографика кикера (пришли **не с портом**, а с cherry-pick `009ecde` в R1; в R1.2 сохраняются). Утверждение IRIS «всё остальное — чистый выигрыш контраста без потери функций» верно для R1 → R1.2, но не для GM-02 → кандидат: относительно линии GM-02 (`2c39750`/`f81f24a`, tabindex 0, кикер 10.88 px) клавиатура теряет 2 таб-цели и стрелочную прокрутку трека, которую обещает `aria-label`, а композиция рила меняется дважды.
 - **Альтернатива с меньшим риском для того же результата по контрасту** — GM-02 РЕД.57 `73ee7ab` (только scrim): измерено 0/82 · 0/77, focus 13/13, геометрия и tabindex не тронуты. Оба измерения — только Chromium 153, 1440/390.
+- **Из трёх условий два (`tabIndex=-1`, кикер) закрываются проверенным патчем выше (№ 1 и № 9/10), третье (геометрия 16/11) — решение дизайна.** С патчем кандидат по главной совпадает с линией GM-02 по tabindex и кикеру и превосходит её по контрасту рила (0/82 · 0/77), проигрывая по forced-colors плашке (РЕД.58) и h1 name (РЕД.59) до их порта.
 - **Готовые фиксы линии GM-02, которых всё ещё нет в кандидате (проверены мною на `f81f24a`: home, film, reader):** РЕД.57 контраст главной, РЕД.58 forced-colors плашка рила, РЕД.59 h1 name, РЕД.60 **P0-плашка фильма (0/67 на 390)**, РЕД.61 blend 0 — РЕД.61 и РЕД.58 проверены на home, остальные поверхности `f81f24a` (study/dive/session/спойлер-уровни) мною не гонялись.
 
 ### Команды (R1.2; R1 — аналогично с `a47aaaa`/порт 4110)
@@ -118,6 +123,29 @@ node docs/supermax/ACCEPTANCE/SEXTANT/harness/shots.mjs --in=/tmp/acc/<name> --o
 - Печать в PDF (проверена только print-media эмуляция; разрывы страниц не оценивались).
 - Node 24 (как в CI) — сборки и прогоны на Node 22.
 - Визуальное сравнение «до/после» будет выполнено на candidate SHA IRIS; ниже — baseline «до».
+
+## iris-r1.2+fix@scratch
+
+Прогон: 2026-12-01T02:19:01.391Z → 2026-12-01T02:24:47.226Z · base `http://127.0.0.1:4114` · results: `iris-fix-verify/results.json`
+
+| Поверхность | Маршрут | Desktop: status | contrast (fail/checked) | axe | keyboard/focus | reduced-motion | forced-colors | no-JS | print | Mobile: status | contrast | axe | keyboard/focus | reduced-motion | forced-colors | overflowX |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Главная | `/` | 200 | 0/82 | 0 | 13 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | — | — | — | 200 | 0/77 | 0 | 13 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | — | нет |
+| Фильм @FULL | `/films/the-truman-show?spoilers=full` | 200 | 0/444 | 0 | 24 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | — | — | — | 200 | ❌ 1/427 | 0 | 23 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | — | нет |
+| Reader @FULL | `/films/the-truman-show/article?spoilers=full` | 200 | 0/444 | 0 | 24 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | — | — | — | 200 | ❌ 1/427 | 0 | 23 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | — | нет |
+
+### Находки (10)
+
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Фильм @FULL · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 427 проверенных (1 уникальных сочетаний); кропы: `film-full.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Reader @FULL · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
+  - всего узлов с провалом: 1 из 427 проверенных (1 уникальных сочетаний); кропы: `reader-full.mobile.failNN.png`
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
 
 ## iris-r1.2@3dbef7d · `3dbef7deb7f4299bb8e8c8e550290c647ce77233`
 

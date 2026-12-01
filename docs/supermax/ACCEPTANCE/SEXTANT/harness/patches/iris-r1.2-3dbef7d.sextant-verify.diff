@@ -1,0 +1,43 @@
+--- a/src/components/experience/verdict-core.tsx
++++ b/src/components/experience/verdict-core.tsx
+@@ -218,7 +218,7 @@
+         className={styles.optics}
+         aria-hidden="true"
+         animate={opticsAnimate}
+-        transition={{ duration: 12, repeat: reducedMotion ? 0 : Infinity, ease: "easeInOut" }}
++        transition={reducedMotion ? { duration: 0 } : { duration: 12, repeat: Infinity, ease: "easeInOut" }}
+       />
+       <div className={styles.meta} aria-hidden="true">
+         <span>Ядро вердикта / адаптивно</span>
+--- a/src/components/home/cover-reel.tsx
++++ b/src/components/home/cover-reel.tsx
+@@ -83,15 +83,15 @@
+     <div className="coverReelHead">
+       <h2 className="coverReelKicker"><span aria-hidden="true" />ВЫБОР ФИЛЬМА</h2>
+       <div className="coverReelNav">
+-        <button type="button" tabIndex={-1} aria-label="Предыдущая обложка" disabled={edges.start} onClick={() => nudge(-1)}>
++        <button type="button" aria-label="Предыдущая обложка" disabled={edges.start} onClick={() => nudge(-1)}>
+           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H5m6 5-5-5 5-5" /></svg>
+         </button>
+-        <button type="button" tabIndex={-1} aria-label="Следующая обложка" disabled={edges.end} onClick={() => nudge(1)}>
++        <button type="button" aria-label="Следующая обложка" disabled={edges.end} onClick={() => nudge(1)}>
+           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg>
+         </button>
+       </div>
+     </div>
+-    <ul ref={trackRef} className="coverReelTrack" tabIndex={-1} onScroll={updateEdges}
++    <ul ref={trackRef} className="coverReelTrack" tabIndex={0} onScroll={updateEdges}
+       aria-label="Обложки фильмов — листайте стрелками или свайпом">
+       {films.map((film, index) => <ReelCard key={film.slug} film={film} motion={motion} index={index} />)}
+     </ul>
+--- a/src/styles/home/cover-reel.css
++++ b/src/styles/home/cover-reel.css
+@@ -11,7 +11,7 @@
+ .coverReelSection:focus, .journalFilms:focus, .journalFilms:focus-visible { outline:none; }
+ .coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; gap:.85rem; }
+ .coverReelHead { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+-.coverReelKicker { position:relative; margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
++.coverReelHead .coverReelKicker { position:relative; margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; max-width:none; }
+ .coverReelKicker > span { width:2.1rem; height:1px; flex:none; background:#e3c18f; }
+ .coverReelNav { display:flex; gap:.5rem; }
+ .coverReelNav button { width:40px; height:40px; display:grid; place-items:center; border:1px solid rgba(232,203,161,.35); border-radius:50%; background:rgba(6,16,24,.55); color:#e8cba1; cursor:pointer; transition:border-color .25s ease,background .25s ease,opacity .25s ease; }

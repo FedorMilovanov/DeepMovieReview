@@ -1,0 +1,17 @@
+# node opticsonly.mjs '/films/the-truman-show?spoilers=full' 4112 4114  (4112 = iris-r1.2@3dbef7d, 4114 = 3dbef7d + harness/patches/iris-r1.2-3dbef7d.sextant-verify.diff)
+:4112 reduce         t+600ms {"total":2,"optics":2,"opticsRunning":2,"opticsDur":[12000,12000],"opticsIter":[1,1],"opticsCurrent":[173,173]}
+:4112 reduce         t+2100ms {"total":2,"optics":2,"opticsRunning":2,"opticsDur":[12000,12000],"opticsIter":[1,1],"opticsCurrent":[1689,1689]}
+:4112 no-preference  t+600ms {"total":69,"optics":2,"opticsRunning":2,"opticsDur":[12000,12000],"opticsIter":[null,null],"opticsCurrent":[140,138]}
+:4112 no-preference  t+2100ms {"total":69,"optics":2,"opticsRunning":2,"opticsDur":[12000,12000],"opticsIter":[null,null],"opticsCurrent":[1657,1655]}
+:4114 reduce         t+600ms {"total":0,"optics":0,"opticsRunning":0,"opticsDur":[],"opticsIter":[],"opticsCurrent":[]}
+:4114 reduce         t+2100ms {"total":0,"optics":0,"opticsRunning":0,"opticsDur":[],"opticsIter":[],"opticsCurrent":[]}
+:4114 no-preference  t+600ms {"total":69,"optics":2,"opticsRunning":2,"opticsDur":[12000,12000],"opticsIter":[null,null],"opticsCurrent":[142,140]}
+:4114 no-preference  t+2100ms {"total":69,"optics":2,"opticsRunning":2,"opticsDur":[12000,12000],"opticsIter":[null,null],"opticsCurrent":[1642,1640]}
+# V1 (initial={false} + conditional transition) — superseded: optics 0 in BOTH modes
+:4114-V1 reduce t+600ms {"total":0,"optics":0}  /  no-preference {"total":67,"optics":0}  ← decoration lost
+
+# node allanim.mjs "/films/the-truman-show?spoilers=full" 4114 (reduce) — residual animations on the fix (full 4 samples; also t+3600/+5100 identical)
+:4114 reduce t+600ms n=1
+    CSSAnimation dmrGrainJitter target=span.lfGrain dur=0.01 iter=1 play=finished cur=233
+:4114 reduce t+2100ms n=1
+    CSSAnimation dmrGrainJitter target=span.lfGrain dur=0.01 iter=1 play=finished cur=1750
