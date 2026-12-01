@@ -171,4 +171,8 @@
  .articleTable th:not(:first-child),.articleTable td:not(:first-child) { padding-inline-start:.6rem; }
  .articleCorrections .articleTable tbody th { min-inline-size:8rem; max-inline-size:11rem; overflow-wrap:anywhere; }
 }
+@media screen and (max-width:360px) {
+ .articleCorrections .articleTable tbody th { min-inline-size:6.8rem; }
+ .articleTable td:nth-child(2) { min-inline-size:7.5rem; }
+}
 @media (forced-colors:active) { .articleTable tbody tr:focus-within > *,.articleTable tbody tr:target > * { outline:1px solid Highlight; outline-offset:-1px; } }

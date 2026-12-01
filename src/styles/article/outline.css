@@ -34,7 +34,7 @@
 .readingOutlineRail i[data-read="true"] { background:var(--accent-restoration-soft); }
 .readingOutlineRail i[data-active="true"] { background:var(--accent-restoration); height:19px; }
 @media (max-width:1020px) { .readingOutlineRail { display:none; } }
-@media (max-width:360px) { .readingOutlineGlyph { display:none; } }
+@media (max-width:480px) { .readingOutlineGlyph { display:none; } }
 @media (forced-colors:active) { .readingOutlineRail i { background:GrayText; } .readingOutlineRail i[data-active="true"] { background:Highlight; } }
 
 .readingOutlinePosition {
@@ -148,5 +148,9 @@
  .readingOutlineTrigger { padding:.45rem .55rem; gap:.35rem; }
  .readingOutlineWord { font-size:.75rem; color:var(--ink-1); }
  .readingOutlinePosition { font-size:.72rem; color:var(--ink-1); }
+}
+@media (max-width:360px) {
+ .readingOutlineTrigger { padding:.4rem; gap:.2rem; }
+ .readingOutlineWord { font-size:.7rem; }
 }
 @media (forced-colors:active) { .readingOutlineTrigger[aria-expanded="true"],.readingOutlinePanel a[aria-current="location"] { outline:2px solid Highlight; outline-offset:-2px; } }
