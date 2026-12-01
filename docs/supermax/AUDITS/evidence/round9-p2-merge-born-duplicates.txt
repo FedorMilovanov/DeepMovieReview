@@ -1,0 +1,32 @@
+ROUND 9 — P2 UNION: SILENT MERGE-BORN DUPLICATES (no conflict marker; tsc/lint pass; only ratchets catch)
+
+ROOT CAUSE
+  REGE and E81 both added <ClaimLedgerNote> to the same observation/event cards, but in different positions:
+    REGE: stated-grade <span>Достоверность / {confidenceLabels[X.confidence]}</span> INSIDE the Meta/Topline
+          div, and a single <ClaimLedgerNote> OUTSIDE (after </div>).
+    E81:  <ClaimLedgerNote> INSIDE the Meta/Topline div (replacing REGE's stated-grade span), nothing outside.
+  git auto-merge (no conflict in these regions) kept BOTH notes — E81's inside + REGE's outside — and dropped
+  REGE's stated-grade span. Result: TWO ledger readings per card, and the stated grade lost.
+
+DETECTION
+  The domain ratchet "every stated confidence on the published film carries its ledger reading" asserts
+  printed <= claims per module. It failed first on family-youth (16 readings for 9 supported statements),
+  then — after fixing that — on craft (14 for 8). A systematic detector (Meta/Topline div containing a note
+  whose stated arg equals the note immediately after </div>) found exactly 3 duplicates:
+    FamilyYouthModuleView   stated=observation.confidence
+    CraftModuleView         stated=observation.confidence
+    MoralAnalysisModuleView stated=event.confidence
+  StoryModuleView's 2 notes are legitimate (module summary + story beats), NOT a duplicate.
+
+FIX (take REGE's structure in each of the 3 cards)
+  Replace the inner <ClaimLedgerNote> with <span>Достоверность / {confidenceLabels[X.confidence]}</span>;
+  keep the single <ClaimLedgerNote> outside the div. Restores the stated grade AND removes the duplicate.
+  After fix: family-youth 1 note/card, craft 2 notes total (observations + pressure), moral 1 note/event.
+
+WHY THIS MATTERS FOR THE RELEASE
+  These defects live OUTSIDE the 8 conflict-marker regions. tsc and lint pass without fixing them. Only the
+  domain ratchets (REGE's evidence-reliability.test.ts) catch them, because they scan E81's rendered markup.
+  => Resolving conflict markers is NOT package completion. Every auto-merged region that both sides touched
+     needs a semantic review, and the domain gate must run on the union, not just tsc/lint.
+  Both branches pass their OWN suites (REGE 211/211, E81 196/196); the union fails because REGE's ratchets
+  scan E81's markup. This is the classic merge-born defect class (cf. N2 ledger appendix, ruling 7256944353).

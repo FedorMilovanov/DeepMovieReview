@@ -1,0 +1,55 @@
+ROUND 9 — P2 UNION: EXACT CONFLICT RESOLUTION (REGE d51648b x E81 a273cd0, base 4fc661b)
+Worktree /tmp/wt-p2, `git merge --no-commit --no-ff a273cd0` => exactly 8 conflicts (round-6 prediction confirmed).
+Merge direction: HEAD=REGE (ours), a273cd0=E81 (theirs).
+
+1. scripts/run-regression-tests.mjs — UNION (round-6 disposition confirmed)
+   Keep all 5 suites: regression.test.js + evidence-reliability.test.js + evidence-audit.test.js
+   + docs-numbering.test.js (REGE) + investigation-contract.test.js (E81). Neither side's tests dropped.
+
+2. src/lib/evidence-reliability.ts — REGE superset (confirmed)
+   REGE adds 3 mappings absent in E81: interview:"mediated", secondary:"reported", "production-doc":"reported".
+   The "heavy" conflict (239/236 lines vs main) is 3 real lines. Take REGE.
+
+3. src/lib/presentation-labels.ts — REGE wholesale (confirmed + verified)
+   Export-set check: E81 exports missing in REGE = [] ; REGE exports missing in E81 = 6 (REGE strict superset).
+   evidenceUnreadableLabels body byte-identical on both sides; only the comment differs (REGE longer).
+   The 2 conflict hunks are comment/whitespace only. Take REGE.
+
+4. src/app/page.tsx — E81 wholesale (CORRECTION to round-6 disposition)
+   Round 6 said "take E81 + restore REGE alt-delta". NOT APPLICABLE: E81 rewrote the homepage from
+   1005 lines (REGE) to 24 lines (ObservatoryHero + SixLenses). REGE's alt-delta patches markup E81 deleted.
+   E81's images use documented decorative alt="" (cover-reel.tsx: WCAG 2.5.3 label-content, title carries
+   the accessible name; observatory-hero scene aria-hidden="true"). No hand-written provenance alt remains
+   on the E81 homepage. Take E81 as-is; the REGE alt-delta has no target.
+
+5. src/components/film-article/article-view.tsx — E81 structure + port accessibleImageAlt (N3)
+   Take E81 (theirs). E81 replaced REGE's inline supportLineQualifiers with the richer <EvidenceBasisLine>
+   component; the auto-merged evidence-basis.tsx == REGE superset (carries refusedAncestor/inheritedFrom/
+   anchorBetween caveat labels), so REGE's semantic intent (show weaknesses on the support line) is preserved.
+   Port the one applicable REGE delta: import accessibleImageAlt + replace
+   alt={`Авторская иллюстрация, не кадр из фильма. ${view.alt}`} -> alt={accessibleImageAlt(view.alt)}.
+
+6. src/components/film-modules/film-module-renderer.tsx — E81 (confirmed)
+   Conflict is prop order only; the one functional delta (context passed to StoryModuleView) auto-merged.
+   Take E81.
+
+7. src/components/film-modules/final-synthesis-view.tsx — UNION: REGE stated-label + ledger note
+   Keep REGE microLabel "Итоговый синтез / достоверность {confidenceLabels[module.confidence]}" (stated grade)
+   + ClaimLedgerNote (present on both sides, derived reading). RESTORE the confidenceLabels import that the
+   auto-merge dropped (E81 had removed it). Stated beside derived, per ruling 7256944353.
+
+8. src/components/film-modules/module-components.tsx — UNION: REGE stated grades + single ledger note
+   4 conflict hunks, all the same pattern (REGE keeps stated confidenceLabels, E81 removed it):
+   - meaning: keep REGE stated-grade div WITHOUT inner ledger note (E81's post-grid note survives outside
+     the conflict) => exactly one note.
+   - teaching-signals / permission / decision: take REGE side (stated grade in microLabel/small); the
+     ClaimLedgerNote is common outside the conflict.
+   RESTORE the confidenceLabels import dropped by auto-merge.
+   accessibleImageAlt already present (REGE, auto-merged) at the art img.
+
+POST-CONFLICT SEMANTIC FIXES (see round9-p2-semantic-fixes.patch, round9-p2-merge-born-duplicates.txt):
+   The auto-merge silently duplicated ClaimLedgerNote in 3 modules (family-youth, craft, moral-analysis)
+   and dropped REGE's stated-grade span in each. Fixed by taking REGE's structure (stated span inside the
+   Meta/Topline div + single note outside). Plus N3 in scene-study.tsx (4th file) and the N2 candidate
+   resolution in the film page. These are NOT conflict-marker regions — tsc/lint pass without them; only
+   the domain ratchets catch them.

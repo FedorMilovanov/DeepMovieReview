@@ -1,0 +1,95 @@
+diff --git a/src/app/films/[slug]/page.tsx b/src/app/films/[slug]/page.tsx
+index 85f99be..7426647 100644
+--- a/src/app/films/[slug]/page.tsx
++++ b/src/app/films/[slug]/page.tsx
+@@ -211,22 +211,24 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps)
+         spoilerLevel={spoilerLevel}
+       />
+ 
+-      <FilmModuleList context={moduleContext} modules={visibleModules} />
+     </>
+   );
+ 
++  const moduleList = <FilmModuleList context={moduleContext} modules={visibleModules} />;
++
+   return (
+     <>
+       <SpoilerDeepLinkGuard spoilerLevel={spoilerLevel} />
+       {filmPackage.article ? (
+         <>
+           <FilmArticleReading filmPackage={filmPackage} spoilerLevel={spoilerLevel} />
++          {moduleList}
+           <details className="sectionShell filmReadingAppendix" id="film-evidence-appendix">
+             <summary>Приложение: сцены, источники и аналитическое досье</summary>
+             {dossier}
+           </details>
+         </>
+-      ) : dossier}
++      ) : <>{dossier}{moduleList}</>}
+     </>
+   );
+ }
+diff --git a/src/components/film-modules/module-components.tsx b/src/components/film-modules/module-components.tsx
+index 0213d54..2805192 100644
+--- a/src/components/film-modules/module-components.tsx
++++ b/src/components/film-modules/module-components.tsx
+@@ -22,6 +22,7 @@ import {
+   accessibleImageAlt,
+   arcCredibilityLabels,
+   characterPresentationLabels,
++  confidenceLabels,
+   craftMechanismLabels,
+   decisionKnowledgeLabels,
+   decisionPressureLabels,
+@@ -266,11 +267,7 @@ export function FamilyYouthModuleView({ module, context }: { module: FamilyYouth
+           <article key={observation.id}>
+             <div className="filmObservationMeta">
+               <span>{socialFormationLabels[observation.domain]}</span>
+-              <ClaimLedgerNote
+-                stated={observation.confidence}
+-                support={observation.support}
+-                evidenceById={context?.evidenceById}
+-              />
++              <span>Достоверность / {confidenceLabels[observation.confidence]}</span>
+             </div>
+             <ClaimLedgerNote stated={observation.confidence} support={observation.support} evidenceById={context?.evidenceById} />
+             <h3>{observation.subject}</h3>
+@@ -357,7 +354,7 @@ export function CraftModuleView({ module, context }: { module: CraftModule; cont
+           <article key={observation.id}>
+             <div className="filmObservationMeta">
+               <span>{craftMechanismLabels[observation.mechanism]}</span>
+-              <ClaimLedgerNote stated={observation.confidence} support={observation.support} evidenceById={context?.evidenceById} />
++              <span>Достоверность / {confidenceLabels[observation.confidence]}</span>
+             </div>
+             <ClaimLedgerNote stated={observation.confidence} support={observation.support} evidenceById={context?.evidenceById} />
+             <p>{observation.observation}</p>
+@@ -497,7 +494,7 @@ export function MoralAnalysisModuleView({ module, context }: { module: MoralAnal
+               <span>{String(index + 1).padStart(2, "0")}</span>
+               <span>{event.category}</span>
+               <span>{moralValenceLabels[event.valence]}</span>
+-              <ClaimLedgerNote stated={event.confidence} support={event.support} evidenceById={context?.evidenceById} />
++              <span>Достоверность / {confidenceLabels[event.confidence]}</span>
+             </div>
+             <ClaimLedgerNote stated={event.confidence} support={event.support} evidenceById={context?.evidenceById} />
+             <h3>{event.act}</h3>
+diff --git a/src/components/film-study/scene-study.tsx b/src/components/film-study/scene-study.tsx
+index 5bb546f..6675781 100644
+--- a/src/components/film-study/scene-study.tsx
++++ b/src/components/film-study/scene-study.tsx
+@@ -4,6 +4,7 @@ import Link from "next/link";
+ import { useMemo, useState } from "react";
+ import { useExperienceQuality } from "@/components/experience/experience-quality-provider";
+ import { EvidenceBasisLine } from "@/components/evidence-basis";
++import { accessibleImageAlt } from "@/lib/presentation-labels";
+ import {
+   EPISTEMIC_LABELS,
+   isStudySynthesisUnlocked,
+@@ -51,7 +52,7 @@ function StageImage({ beat, study }: { beat: ProjectedStudyBeat; study: Projecte
+     return (
+       <picture>
+         {view.sources.map((source) => <source key={source.type} type={source.type} srcSet={source.srcSet} />)}
+-        <img src={view.src} srcSet={view.srcSet} sizes={view.sizes} width={view.width} height={view.height} alt={`Авторская иллюстрация, не кадр из фильма. ${view.alt}`} decoding="async" />
++        <img src={view.src} srcSet={view.srcSet} sizes={view.sizes} width={view.width} height={view.height} alt={accessibleImageAlt(view.alt)} decoding="async" />
+       </picture>
+     );
+   }

@@ -1,0 +1,29 @@
+ROUND 9 — P2 UNION (REGE d51648b x E81 a273cd0) DOMAIN-TEST PROGRESSION
+Runner: scripts/run-regression-tests.mjs (UNION of 5 suites). Total tests: 238.
+
+STAGE 0 — 8 conflicts resolved per round-6 disposition, tsc/lint green:
+ℹ tests 238
+ℹ pass 235
+ℹ fail 3
+  FAIL: AssertionError [ERR_ASSERTION]: family-youth: 16 readings printed for 9 supported statements
+  FAIL: AssertionError [ERR_ASSERTION]: src/app/films/[slug]/page.tsx: <FilmModuleList is rendered inside a closed <details>. Ruling 7256944353: a gap visible only in a
+  FAIL: AssertionError [ERR_ASSERTION]: an accessible name is given its provenance by hand in: src/components/film-study/scene-study.tsx
+
+STAGE 1 — fixed family-youth duplicate + scene-study N3 (accessibleImageAlt):
+ℹ tests 238
+ℹ pass 236
+ℹ fail 2
+  FAIL: AssertionError [ERR_ASSERTION]: craft: 14 readings printed for 8 supported statements
+  FAIL: AssertionError [ERR_ASSERTION]: src/app/films/[slug]/page.tsx: <FilmModuleList is rendered inside a closed <details>. Ruling 7256944353: a gap visible only in a
+
+STAGE 2 — fixed craft + moral-analysis duplicates (systematic detector):
+ℹ tests 238
+ℹ pass 237
+ℹ fail 1
+  FAIL: AssertionError [ERR_ASSERTION]: src/app/films/[slug]/page.tsx: <FilmModuleList is rendered inside a closed <details>. Ruling 7256944353: a gap visible only in a
+
+STAGE 3 — N2 candidate resolution (FilmModuleList rendered visibly outside closed appendix):
+ℹ tests 238
+ℹ pass 238
+ℹ fail 0
+  FAIL: none
