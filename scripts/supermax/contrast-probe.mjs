@@ -28,6 +28,8 @@ const width = Number(arg("width", "390"));
 const height = Number(arg("height", "844"));
 const waitFor = arg("wait", "networkidle");
 const selectors = arg("selectors", ".filmEntryPlateQuestion").split(",").map((s) => s.trim());
+const sweep = argv.includes("--sweep");
+const sweepLimit = Number(arg("limit", "400"));
 
 /** Minimal PNG reader: 8-bit, non-interlaced, RGB or RGBA — what Chromium writes. */
 function readPng(buffer) {
@@ -109,8 +111,114 @@ const browser = await chromium.launch({
 });
 const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
 await page.goto(`${base}${path}`, { waitUntil: waitFor, timeout: 90000 });
+await page.addStyleTag({ content: "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}" });
+await page.waitForTimeout(300);
 
 let failures = 0;
+
+if (sweep) {
+  const targets = await page.evaluate((limit) => {
+    const found = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const seen = new Set();
+    while (walker.nextNode() && found.length < limit) {
+      const node = walker.currentNode;
+      if (!node.nodeValue || !node.nodeValue.trim()) continue;
+      const element = node.parentElement;
+      if (!element || seen.has(element)) continue;
+      const rect = element.getBoundingClientRect();
+      const computed = getComputedStyle(element);
+      if (rect.width < 4 || rect.height < 4) continue;
+      if (computed.visibility === "hidden" || computed.opacity === "0") continue;
+      if (typeof element.checkVisibility === "function" && !element.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+      let faded = false;
+      for (let cursor = element; cursor && cursor !== document.documentElement; cursor = cursor.parentElement) {
+        if (Number(getComputedStyle(cursor).opacity) < 0.05) { faded = true; break; }
+      }
+      if (faded) continue;
+      seen.add(element);
+      element.id = element.id || `probe-${found.length}`;
+      found.push({
+        id: element.id,
+        x: rect.x + window.scrollX,
+        y: rect.y + window.scrollY,
+        width: rect.width,
+        height: rect.height,
+        color: computed.color,
+        fontSize: Number.parseFloat(computed.fontSize),
+        fontWeight: computed.fontWeight,
+        text: node.nodeValue.trim().slice(0, 40),
+      });
+    }
+    return found;
+  }, sweepLimit);
+
+  const ids = targets.map((t) => t.id);
+  const visibleShot = readPng(await page.screenshot({ fullPage: true }));
+  await page.evaluate((list) => {
+    for (const id of list) {
+      const element = document.getElementById(id);
+      element.dataset.probeColor = element.style.color;
+      element.dataset.probeFill = element.style.webkitTextFillColor;
+      element.style.color = "transparent";
+      element.style.webkitTextFillColor = "transparent";
+    }
+  }, ids);
+  await page.waitForTimeout(120);
+  const emptyShot = readPng(await page.screenshot({ fullPage: true }));
+  await page.evaluate((list) => {
+    for (const id of list) {
+      const element = document.getElementById(id);
+      element.style.color = element.dataset.probeColor ?? "";
+      element.style.webkitTextFillColor = element.dataset.probeFill ?? "";
+      delete element.dataset.probeColor;
+      delete element.dataset.probeFill;
+    }
+  }, ids);
+
+  let measured = 0;
+  const failed = [];
+  for (const target of targets) {
+    const text = parseColor(target.color);
+    if (!text) continue;
+    const textLuminance = luminance(text.r, text.g, text.b);
+    const x0 = Math.max(0, Math.round(target.x));
+    const y0 = Math.max(0, Math.round(target.y));
+    const x1 = Math.min(visibleShot.width, Math.round(target.x + target.width));
+    const y1 = Math.min(visibleShot.height, Math.round(target.y + target.height));
+    if (x1 <= x0 || y1 <= y0) continue;
+    const samples = [];
+    for (let y = y0; y < y1; y++) {
+      for (let x = x0; x < x1; x++) {
+        const i = (y * visibleShot.width + x) * 4;
+        const p = (y * emptyShot.width + x) * 4;
+        const delta =
+          Math.abs(visibleShot.data[i] - emptyShot.data[i]) +
+          Math.abs(visibleShot.data[i + 1] - emptyShot.data[i + 1]) +
+          Math.abs(visibleShot.data[i + 2] - emptyShot.data[i + 2]);
+        if (delta < 90) continue;
+        samples.push(luminance(emptyShot.data[p], emptyShot.data[p + 1], emptyShot.data[p + 2]));
+      }
+    }
+    if (samples.length < 12) continue;
+    samples.sort((a, b) => a - b);
+    const worst = contrastOf(textLuminance, samples[samples.length - 1]);
+    const typical = contrastOf(textLuminance, samples[Math.floor(samples.length / 2)]);
+    measured += 1;
+    const large = target.fontSize >= 24 || (target.fontSize >= 18.66 && Number(target.fontWeight) >= 700);
+    const threshold = large ? 3 : 4.5;
+    if (worst < threshold) failed.push({ worst, typical, threshold, target, glyphs: samples.length });
+  }
+  failed.sort((a, b) => a.worst - b.worst);
+  for (const item of failed) {
+    console.log(
+      `FAIL ${item.worst.toFixed(2)}:1 worst / ${item.typical.toFixed(2)} typical (need ${item.threshold}, ` +
+        `${item.target.fontSize}px ${item.target.fontWeight}, ${item.glyphs} glyph px) «${item.target.text}»`,
+    );
+  }
+  console.log(`sweep: ${measured} text elements measured, ${failed.length} below threshold`);
+  failures += failed.length;
+} else {
 for (const selector of selectors) {
   const handle = page.locator(selector).first();
   if ((await handle.count()) === 0) {
@@ -129,37 +237,50 @@ for (const selector of selectors) {
       text: (node.textContent ?? "").trim().slice(0, 40),
     };
   });
+  const visibleShot = readPng(await page.screenshot({ clip: box }));
   await handle.evaluate((node) => {
-    node.dataset.probeVisibility = getComputedStyle(node).visibility;
-    node.style.visibility = "hidden";
+    node.dataset.probeColor = node.style.color;
+    node.dataset.probeFill = node.style.webkitTextFillColor;
+    node.style.color = "transparent";
+    node.style.webkitTextFillColor = "transparent";
   });
-  const background = readPng(await page.screenshot({ clip: box }));
+  await page.waitForTimeout(80);
+  const emptyShot = readPng(await page.screenshot({ clip: box }));
   await handle.evaluate((node) => {
-    node.style.visibility = node.dataset.probeVisibility ?? "visible";
-    delete node.dataset.probeVisibility;
+    node.style.color = node.dataset.probeColor ?? "";
+    node.style.webkitTextFillColor = node.dataset.probeFill ?? "";
+    delete node.dataset.probeColor;
+    delete node.dataset.probeFill;
   });
 
-  let sum = 0;
-  let count = 0;
-  let brightest = 0;
-  for (let i = 0; i < background.data.length; i += 4) {
-    const l = luminance(background.data[i], background.data[i + 1], background.data[i + 2]);
-    sum += l;
-    count += 1;
-    if (l > brightest) brightest = l;
-  }
   const text = parseColor(style.color);
   const textLuminance = luminance(text.r, text.g, text.b);
-  const averageContrast = contrastOf(textLuminance, sum / count);
-  const worstContrast = contrastOf(textLuminance, brightest);
+  const samples = [];
+  for (let i = 0; i < visibleShot.data.length; i += 4) {
+    const delta =
+      Math.abs(visibleShot.data[i] - emptyShot.data[i]) +
+      Math.abs(visibleShot.data[i + 1] - emptyShot.data[i + 1]) +
+      Math.abs(visibleShot.data[i + 2] - emptyShot.data[i + 2]);
+    if (delta < 90) continue;
+    samples.push(luminance(emptyShot.data[i], emptyShot.data[i + 1], emptyShot.data[i + 2]));
+  }
+  samples.sort((a, b) => a - b);
   const large = style.fontSize >= 24 || (style.fontSize >= 18.66 && Number(style.fontWeight) >= 700);
   const threshold = large ? 3 : 4.5;
+  if (samples.length === 0) {
+    console.log(`${selector}: NO GLYPH PIXELS (hidden or not painted)`);
+    failures += 1;
+    continue;
+  }
+  const worstContrast = contrastOf(textLuminance, samples[samples.length - 1]);
+  const typicalContrast = contrastOf(textLuminance, samples[Math.floor(samples.length / 2)]);
   const verdict = worstContrast >= threshold ? "PASS" : "FAIL";
   if (verdict === "FAIL") failures += 1;
   console.log(
-    `${selector}: ${verdict} worst ${worstContrast.toFixed(2)}:1 / avg ${averageContrast.toFixed(2)}:1 ` +
-      `(need ${threshold}, ${style.fontSize}px ${style.fontWeight}, text ${style.color}, box ${Math.round(box.width)}×${Math.round(box.height)}) «${style.text}»`,
+    `${selector}: ${verdict} worst ${worstContrast.toFixed(2)}:1 / typical ${typicalContrast.toFixed(2)}:1 ` +
+      `(need ${threshold}, ${style.fontSize}px ${style.fontWeight}, ${samples.length} glyph px) «${style.text}»`,
   );
+  }
 }
 
 await browser.close();
