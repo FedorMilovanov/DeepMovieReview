@@ -588,6 +588,40 @@ SEXTANT, а не действие интегратора. Пока знака н
 
 ---
 
+## 3.17. `app-shell` воспроизведён по шагам: красный только на тесте 34
+
+Логи CI из песочницы не скачиваются, поэтому я не читал `app-shell`, а выполнил его шаги
+(`.github/workflows/ci.yml`, job `app-shell`) на голове `61eedf8`, каждый отдельно.
+
+| Шаг CI | Результат здесь |
+|---|---|
+| `Verify npm policy` | pass: `strict-allow-scripts=true`, `engine-strict=true` |
+| `npm ci --no-audit --no-fund` | pass **с `--engine-strict=false`** — в песочнице node 22, CI ставит 24 |
+| `npm audit --audit-level=info` | pass — 0 уязвимостей (после патча `cross-spawn`) |
+| `npm audit --omit=dev --audit-level=info` | pass |
+| `npm run typecheck` | pass 0 |
+| `Install and verify FFmpeg` | **невыполнимо**: apt в песочнице недоступен, `deb.debian.org` закрыт |
+| `npm test` | 159/160 node-проверок + домен **255/1** |
+| `npm run lint` | pass 0/0 |
+| `npm run build` | pass 0 |
+| `Production route smoke test` | **pass**, `Verified homepage state: published-preview` |
+
+Единственная node-проверка, падающая локально, — `tests/bundle-tools.test.mjs` («preserve source
+PTS…»): скрипт зовёт `ffmpeg … -fps_mode passthrough`, а опция появилась в ffmpeg 5.1, тогда как
+единственный доступный здесь бинарь — статическая сборка 4.0 (2018). Доказательство:
+`ffmpeg -fps_mode passthrough …` → `Unrecognized option 'fps_mode'`. На CI `apt-get install ffmpeg` на
+ubuntu-24.04 ставит 7.x, где опция есть.
+
+Смоук-шаг воспроизведён целиком (210 строк из workflow, скрипт извлечён из YAML без правок): заголовки
+безопасности, состояние главной, `noindex` на превью-маршрутах, отсутствие утечек в `sitemap.xml`,
+абсолютные canonical, черновики Film 002 и их `noindex`, содержимое `spoilers=FULL`, отсутствие
+внутренних токенов (`WRONGDOING`, `>primary-material<` и т.п.) в HTML, редирект `/article` → 308,
+мягкий 404 с `noindex` и канонический экран «404 / Не найдено», проекция спойлеров у `pilot-film`.
+
+**Вывод:** на этой голове у `app-shell` нет ни одного кандидат-зависимого красного, кроме теста 34.
+
+---
+
 ## 4. P0/P1/P2
 
 **P0 — плашка входа фильма: исправлено в кандидате (`74a46e0`).**
