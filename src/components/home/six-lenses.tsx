@@ -31,7 +31,7 @@ export function SixLenses() {
           </ol>
           <p className="sixLensesApply">
             Метод в действии — исследование № 1 «День 10 909»:
-            <Link className="sixLensesLink" href="/films/the-truman-show">
+            <Link className="sixLensesLink" href="/films/the-truman-show#scene-truman-sc-day-10909">
               «Шоу Трумана»
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg>
             </Link>

@@ -233,6 +233,7 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
               for(var p=el;p;p=p.parentElement){
                 if(p.tagName==='DETAILS'&&!p.open){p.open=true;}
               }
+              try{el.focus();}catch(e){}
             }
             if(document.readyState==='loading'){
               document.addEventListener('DOMContentLoaded',reveal);
