@@ -1,0 +1,2478 @@
+{
+ "label": "main@4fc661b",
+ "base": "http://127.0.0.1:4106",
+ "startedAt": "2026-12-01T00:21:46.916Z",
+ "browser": "153.0.8010.0",
+ "modes": [
+  "screen",
+  "reduced",
+  "forced",
+  "nojs",
+  "print"
+ ],
+ "viewports": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "mobile": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "routes": [
+  {
+   "surface": "home",
+   "path": "/",
+   "resolve": "/→200",
+   "runs": [
+    {
+     "mode": "screen",
+     "viewport": "desktop",
+     "loadMs": 250,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/",
+      "htmlBytes": 66020,
+      "title": "Глубокие воды — исследование кино через библейскую картину мира",
+      "lang": "ru",
+      "description": "Глубокие воды: глубокий анализ кино — история, люди, отношения, идеи, форма, моральная структура и библейский синтез. Сначала фильм — потом вердикт.",
+      "canonical": "https://deepwaters.example.test/",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА"
+      ],
+      "h2": 7,
+      "h3": 7,
+      "text": 3904,
+      "words": 567,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 3,
+      "imgNoAlt": 0,
+      "links": 37,
+      "buttons": 0,
+      "height": 6419,
+      "resources": 20,
+      "resourceKB": 461
+     },
+     "runningAfterSettle": 9,
+     "scroll": {
+      "height": 6419,
+      "maxRunning": 9,
+      "scrollY": 0
+     },
+     "contrast": {
+      "method": "tiles",
+      "tiles": 9,
+      "width": 1440,
+      "height": 6419,
+      "checked": 109,
+      "failed": 0,
+      "partial": 0,
+      "distinctFailures": 0,
+      "largeTextFailures": 0,
+      "worst": null,
+      "lowest": [
+       {
+        "text": "Разбор / История",
+        "tag": "div",
+        "fs": 10.9,
+        "ratio": 7.19,
+        "required": 4.5,
+        "color": "#b9925b",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Разбор / Люди",
+        "tag": "div",
+        "fs": 10.9,
+        "ratio": 7.19,
+        "required": 4.5,
+        "color": "#b9925b",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Разбор / Отношения",
+        "tag": "div",
+        "fs": 10.9,
+        "ratio": 7.19,
+        "required": 4.5,
+        "color": "#b9925b",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Разбор / Смысл",
+        "tag": "div",
+        "fs": 10.9,
+        "ratio": 7.19,
+        "required": 4.5,
+        "color": "#b9925b",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Разбор / Навигация",
+        "tag": "div",
+        "fs": 10.9,
+        "ratio": 7.19,
+        "required": 4.5,
+        "color": "#b9925b",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "редакционная",
+        "tag": "span",
+        "fs": 9.3,
+        "ratio": 8.91,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#050505",
+        "bgVaries": false,
+        "src": "computed"
+       }
+      ],
+      "bgVariesCount": 0,
+      "pixelSourceCount": 0,
+      "failures": [],
+      "partialSamples": [],
+      "crops": 0,
+      "skipped": {
+       "parse": 0,
+       "offpage": 0,
+       "clipped": 0,
+       "hidden": 117
+      }
+     },
+     "axe": [],
+     "keyboard": {
+      "tabbable": 35,
+      "positiveTabindex": 0,
+      "steps": 60,
+      "distinct": 25,
+      "lostFocus": 2,
+      "invisibleFocus": [],
+      "offscreenFocus": 36,
+      "skipLinkFirst": true,
+      "firstFocus": {
+       "tag": "a",
+       "text": "Перейти к содержимому",
+       "color": "rgb(9, 9, 9)",
+       "bg": "rgb(242, 238, 230)",
+       "rect": [
+        16,
+        16,
+        225,
+        41
+       ],
+       "visibleFocus": true
+      },
+      "first12": [
+       "a \"Перейти к содержимому\"",
+       "a \"Deep Waters\"",
+       "a \"ФИЛЬМЫ\"",
+       "a \"ОБЗОР\"",
+       "a \"МЕТОДОЛОГИЯ\"",
+       "a \"ОТКРЫТЬ РАЗБОР\"",
+       "a \"ЧИТАТЬ ТЕКСТ\"",
+       "a \"Сцены и опоры →\"",
+       "a \"Шесть прочтений одной сцены ↓\"",
+       "a \"ГЕРОЙ\nПортрет: Труман Бёрбанк\nБе\"",
+       "a \"СЦЕНЫ И ОПОРЫ\nОт наблюдения к ег\"",
+       "a \"ОТНОШЕНИЯ\nДоверие, роли и власть\""
+      ]
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "reduced",
+     "viewport": "desktop",
+     "loadMs": 219,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/",
+      "htmlBytes": 66020,
+      "title": "Глубокие воды — исследование кино через библейскую картину мира",
+      "lang": "ru",
+      "description": "Глубокие воды: глубокий анализ кино — история, люди, отношения, идеи, форма, моральная структура и библейский синтез. Сначала фильм — потом вердикт.",
+      "canonical": "https://deepwaters.example.test/",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА"
+      ],
+      "h2": 7,
+      "h3": 7,
+      "text": 3904,
+      "words": 567,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 3,
+      "imgNoAlt": 0,
+      "links": 37,
+      "buttons": 0,
+      "height": 6419,
+      "resources": 20,
+      "resourceKB": 461
+     },
+     "runningAtLoad": 0,
+     "scrollBehavior": "auto",
+     "scroll": {
+      "height": 6419,
+      "maxRunning": 0,
+      "scrollY": 0
+     },
+     "runningAfterScroll": 0,
+     "stuckInvisible": [],
+     "consoleErrors": []
+    },
+    {
+     "mode": "forced",
+     "viewport": "desktop",
+     "loadMs": 198,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/",
+      "htmlBytes": 66020,
+      "title": "Глубокие воды — исследование кино через библейскую картину мира",
+      "lang": "ru",
+      "description": "Глубокие воды: глубокий анализ кино — история, люди, отношения, идеи, форма, моральная структура и библейский синтез. Сначала фильм — потом вердикт.",
+      "canonical": "https://deepwaters.example.test/",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА"
+      ],
+      "h2": 7,
+      "h3": 7,
+      "text": 3904,
+      "words": 567,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 3,
+      "imgNoAlt": 0,
+      "links": 37,
+      "buttons": 0,
+      "height": 6419,
+      "resources": 20,
+      "resourceKB": 461
+     },
+     "flags": {
+      "backgroundClipText": 0,
+      "backgroundClipTextSamples": [],
+      "textFillTransparent": 0,
+      "mixBlendMode": 2,
+      "decorativeBgImages": 0
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "nojs",
+     "viewport": "desktop",
+     "loadMs": 43,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/",
+      "htmlBytes": 66020,
+      "title": "Глубокие воды — исследование кино через библейскую картину мира",
+      "lang": "ru",
+      "description": "Глубокие воды: глубокий анализ кино — история, люди, отношения, идеи, форма, моральная структура и библейский синтез. Сначала фильм — потом вердикт.",
+      "canonical": "https://deepwaters.example.test/",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА"
+      ],
+      "h2": 7,
+      "h3": 7,
+      "text": 3904,
+      "words": 567,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 3,
+      "imgNoAlt": 0,
+      "links": 37,
+      "buttons": 0,
+      "height": 6419,
+      "resources": 22,
+      "resourceKB": 305
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "print",
+     "viewport": "desktop",
+     "loadMs": 237,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/",
+      "htmlBytes": 66020,
+      "title": "Глубокие воды — исследование кино через библейскую картину мира",
+      "lang": "ru",
+      "description": "Глубокие воды: глубокий анализ кино — история, люди, отношения, идеи, форма, моральная структура и библейский синтез. Сначала фильм — потом вердикт.",
+      "canonical": "https://deepwaters.example.test/",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА"
+      ],
+      "h2": 7,
+      "h3": 7,
+      "text": 3892,
+      "words": 565,
+      "overflowX": false,
+      "scrollWidth": 794,
+      "imgs": 3,
+      "imgNoAlt": 0,
+      "links": 37,
+      "buttons": 0,
+      "height": 6549,
+      "resources": 20,
+      "resourceKB": 464
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "screen",
+     "viewport": "mobile",
+     "loadMs": 214,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/",
+      "htmlBytes": 66020,
+      "title": "Глубокие воды — исследование кино через библейскую картину мира",
+      "lang": "ru",
+      "description": "Глубокие воды: глубокий анализ кино — история, люди, отношения, идеи, форма, моральная структура и библейский синтез. Сначала фильм — потом вердикт.",
+      "canonical": "https://deepwaters.example.test/",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА"
+      ],
+      "h2": 7,
+      "h3": 7,
+      "text": 3872,
+      "words": 563,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 3,
+      "imgNoAlt": 0,
+      "links": 37,
+      "buttons": 0,
+      "height": 7384,
+      "resources": 20,
+      "resourceKB": 439
+     },
+     "runningAfterSettle": 9,
+     "scroll": {
+      "height": 7384,
+      "maxRunning": 9,
+      "scrollY": 0
+     },
+     "contrast": {
+      "method": "tiles",
+      "tiles": 11,
+      "width": 390,
+      "height": 7384,
+      "checked": 107,
+      "failed": 0,
+      "partial": 0,
+      "distinctFailures": 0,
+      "largeTextFailures": 0,
+      "worst": null,
+      "lowest": [
+       {
+        "text": "Разбор / История",
+        "tag": "div",
+        "fs": 10.9,
+        "ratio": 7.19,
+        "required": 4.5,
+        "color": "#b9925b",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Разбор / Люди",
+        "tag": "div",
+        "fs": 10.9,
+        "ratio": 7.19,
+        "required": 4.5,
+        "color": "#b9925b",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Разбор / Отношения",
+        "tag": "div",
+        "fs": 10.9,
+        "ratio": 7.19,
+        "required": 4.5,
+        "color": "#b9925b",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Разбор / Смысл",
+        "tag": "div",
+        "fs": 10.9,
+        "ratio": 7.19,
+        "required": 4.5,
+        "color": "#b9925b",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Разбор / Навигация",
+        "tag": "div",
+        "fs": 10.9,
+        "ratio": 7.19,
+        "required": 4.5,
+        "color": "#b9925b",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "редакционная",
+        "tag": "span",
+        "fs": 9.3,
+        "ratio": 8.55,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#0c0c0c",
+        "bgVaries": false,
+        "src": "computed"
+       }
+      ],
+      "bgVariesCount": 0,
+      "pixelSourceCount": 0,
+      "failures": [],
+      "partialSamples": [],
+      "crops": 0,
+      "skipped": {
+       "parse": 0,
+       "offpage": 0,
+       "clipped": 0,
+       "hidden": 176
+      }
+     },
+     "axe": [],
+     "keyboard": {
+      "tabbable": 33,
+      "positiveTabindex": 0,
+      "steps": 60,
+      "distinct": 25,
+      "lostFocus": 2,
+      "invisibleFocus": [],
+      "offscreenFocus": 40,
+      "skipLinkFirst": true,
+      "firstFocus": {
+       "tag": "a",
+       "text": "Перейти к содержимому",
+       "color": "rgb(9, 9, 9)",
+       "bg": "rgb(242, 238, 230)",
+       "rect": [
+        16,
+        16,
+        225,
+        41
+       ],
+       "visibleFocus": true
+      },
+      "first12": [
+       "a \"Перейти к содержимому\"",
+       "a \"Deep Waters — на главную\"",
+       "button \"МЕНЮ\"",
+       "a \"ОТКРЫТЬ РАЗБОР\"",
+       "a \"ЧИТАТЬ ТЕКСТ\"",
+       "a \"Сцены и опоры →\"",
+       "a \"Шесть прочтений одной сцены ↓\"",
+       "a \"ГЕРОЙ\nПортрет: Труман Бёрбанк\nБе\"",
+       "a \"СЦЕНЫ И ОПОРЫ\nОт наблюдения к ег\"",
+       "a \"ОТНОШЕНИЯ\nДоверие, роли и власть\"",
+       "a \"СРАВНЕНИЕ РЕШЕНИЙ\nРазные позиции\"",
+       "input#lens-radio-story \"\""
+      ]
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "reduced",
+     "viewport": "mobile",
+     "loadMs": 229,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/",
+      "htmlBytes": 66020,
+      "title": "Глубокие воды — исследование кино через библейскую картину мира",
+      "lang": "ru",
+      "description": "Глубокие воды: глубокий анализ кино — история, люди, отношения, идеи, форма, моральная структура и библейский синтез. Сначала фильм — потом вердикт.",
+      "canonical": "https://deepwaters.example.test/",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА"
+      ],
+      "h2": 7,
+      "h3": 7,
+      "text": 3872,
+      "words": 563,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 3,
+      "imgNoAlt": 0,
+      "links": 37,
+      "buttons": 0,
+      "height": 7384,
+      "resources": 20,
+      "resourceKB": 439
+     },
+     "runningAtLoad": 0,
+     "scrollBehavior": "auto",
+     "scroll": {
+      "height": 7384,
+      "maxRunning": 0,
+      "scrollY": 0
+     },
+     "runningAfterScroll": 0,
+     "stuckInvisible": [],
+     "consoleErrors": []
+    },
+    {
+     "mode": "forced",
+     "viewport": "mobile",
+     "loadMs": 199,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/",
+      "htmlBytes": 66020,
+      "title": "Глубокие воды — исследование кино через библейскую картину мира",
+      "lang": "ru",
+      "description": "Глубокие воды: глубокий анализ кино — история, люди, отношения, идеи, форма, моральная структура и библейский синтез. Сначала фильм — потом вердикт.",
+      "canonical": "https://deepwaters.example.test/",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА"
+      ],
+      "h2": 7,
+      "h3": 7,
+      "text": 3872,
+      "words": 563,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 3,
+      "imgNoAlt": 0,
+      "links": 37,
+      "buttons": 0,
+      "height": 7384,
+      "resources": 20,
+      "resourceKB": 439
+     },
+     "flags": {
+      "backgroundClipText": 0,
+      "backgroundClipTextSamples": [],
+      "textFillTransparent": 0,
+      "mixBlendMode": 2,
+      "decorativeBgImages": 0
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "nojs",
+     "viewport": "mobile",
+     "loadMs": 37,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/",
+      "htmlBytes": 66020,
+      "title": "Глубокие воды — исследование кино через библейскую картину мира",
+      "lang": "ru",
+      "description": "Глубокие воды: глубокий анализ кино — история, люди, отношения, идеи, форма, моральная структура и библейский синтез. Сначала фильм — потом вердикт.",
+      "canonical": "https://deepwaters.example.test/",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА"
+      ],
+      "h2": 7,
+      "h3": 7,
+      "text": 3872,
+      "words": 563,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 3,
+      "imgNoAlt": 0,
+      "links": 37,
+      "buttons": 0,
+      "height": 7384,
+      "resources": 22,
+      "resourceKB": 283
+     },
+     "consoleErrors": []
+    }
+   ]
+  },
+  {
+   "surface": "catalog",
+   "path": "/films",
+   "resolve": "/films→200",
+   "runs": [
+    {
+     "mode": "screen",
+     "viewport": "desktop",
+     "loadMs": 227,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films",
+      "htmlBytes": 28345,
+      "title": "Фильмы · Глубокие воды",
+      "lang": "ru",
+      "description": "Разборы фильмов «Глубокие воды».",
+      "canonical": "https://deepwaters.example.test/films",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ФИЛЬМЫ"
+      ],
+      "h2": 0,
+      "h3": 0,
+      "text": 912,
+      "words": 134,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 4,
+      "imgNoAlt": 0,
+      "links": 18,
+      "buttons": 0,
+      "height": 1629,
+      "resources": 21,
+      "resourceKB": 562
+     },
+     "runningAfterSettle": 0,
+     "scroll": {
+      "height": 1537,
+      "maxRunning": 1,
+      "scrollY": 0
+     },
+     "contrast": {
+      "method": "tiles",
+      "tiles": 2,
+      "width": 1440,
+      "height": 1537,
+      "checked": 31,
+      "failed": 0,
+      "partial": 0,
+      "distinctFailures": 0,
+      "largeTextFailures": 0,
+      "worst": null,
+      "lowest": [
+       {
+        "text": "Поиск по индексу",
+        "tag": "label",
+        "fs": 9.9,
+        "ratio": 9.02,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "2026",
+        "tag": "span",
+        "fs": 11.5,
+        "ratio": 9.02,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "002",
+        "tag": "span",
+        "fs": 11.5,
+        "ratio": 9.02,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "2026",
+        "tag": "span",
+        "fs": 11.5,
+        "ratio": 9.02,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "003",
+        "tag": "span",
+        "fs": 11.5,
+        "ratio": 9.02,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "2001",
+        "tag": "span",
+        "fs": 11.5,
+        "ratio": 9.02,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       }
+      ],
+      "bgVariesCount": 0,
+      "pixelSourceCount": 0,
+      "failures": [],
+      "partialSamples": [],
+      "crops": 0,
+      "skipped": {
+       "parse": 0,
+       "offpage": 0,
+       "clipped": 0,
+       "hidden": 26
+      }
+     },
+     "axe": [],
+     "keyboard": {
+      "tabbable": 17,
+      "positiveTabindex": 0,
+      "steps": 60,
+      "distinct": 12,
+      "lostFocus": 4,
+      "invisibleFocus": [],
+      "offscreenFocus": 24,
+      "skipLinkFirst": true,
+      "firstFocus": {
+       "tag": "a",
+       "text": "Перейти к содержимому",
+       "color": "rgb(9, 9, 9)",
+       "bg": "rgb(242, 238, 230)",
+       "rect": [
+        16,
+        16,
+        225,
+        41
+       ],
+       "visibleFocus": true
+      },
+      "first12": [
+       "a \"Перейти к содержимому\"",
+       "a \"Deep Waters\"",
+       "a \"ФИЛЬМЫ\"",
+       "a \"ОБЗОР\"",
+       "a \"МЕТОДОЛОГИЯ\"",
+       "input#film-filter \"\"",
+       "a \"001\nPilot Film\n2026 · фикстура ·\"",
+       "a \"002\nSecond Fixture\n2026 · фиксту\"",
+       "a \"003\nШоу Трумана\n1998 · опубликов\"",
+       "a \"004\nФорсаж\n2001 · исследовательс\"",
+       "a \"ФИЛЬМЫ\"",
+       "a \"ШЕСТЬ ЛИНЗ\""
+      ]
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "reduced",
+     "viewport": "desktop",
+     "loadMs": 252,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films",
+      "htmlBytes": 28345,
+      "title": "Фильмы · Глубокие воды",
+      "lang": "ru",
+      "description": "Разборы фильмов «Глубокие воды».",
+      "canonical": "https://deepwaters.example.test/films",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ФИЛЬМЫ"
+      ],
+      "h2": 0,
+      "h3": 0,
+      "text": 912,
+      "words": 134,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 4,
+      "imgNoAlt": 0,
+      "links": 18,
+      "buttons": 0,
+      "height": 1629,
+      "resources": 21,
+      "resourceKB": 562
+     },
+     "runningAtLoad": 0,
+     "scrollBehavior": "auto",
+     "scroll": {
+      "height": 1537,
+      "maxRunning": 0,
+      "scrollY": 0
+     },
+     "runningAfterScroll": 0,
+     "stuckInvisible": [],
+     "consoleErrors": []
+    },
+    {
+     "mode": "forced",
+     "viewport": "desktop",
+     "loadMs": 156,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films",
+      "htmlBytes": 28345,
+      "title": "Фильмы · Глубокие воды",
+      "lang": "ru",
+      "description": "Разборы фильмов «Глубокие воды».",
+      "canonical": "https://deepwaters.example.test/films",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ФИЛЬМЫ"
+      ],
+      "h2": 0,
+      "h3": 0,
+      "text": 912,
+      "words": 134,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 4,
+      "imgNoAlt": 0,
+      "links": 18,
+      "buttons": 0,
+      "height": 1629,
+      "resources": 21,
+      "resourceKB": 562
+     },
+     "flags": {
+      "backgroundClipText": 0,
+      "backgroundClipTextSamples": [],
+      "textFillTransparent": 0,
+      "mixBlendMode": 0,
+      "decorativeBgImages": 4
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "nojs",
+     "viewport": "desktop",
+     "loadMs": 86,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films",
+      "htmlBytes": 28345,
+      "title": "Фильмы · Глубокие воды",
+      "lang": "ru",
+      "description": "Разборы фильмов «Глубокие воды».",
+      "canonical": "https://deepwaters.example.test/films",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ФИЛЬМЫ"
+      ],
+      "h2": 0,
+      "h3": 0,
+      "text": 912,
+      "words": 134,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 4,
+      "imgNoAlt": 0,
+      "links": 18,
+      "buttons": 0,
+      "height": 1629,
+      "resources": 23,
+      "resourceKB": 204
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "print",
+     "viewport": "desktop",
+     "loadMs": 190,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films",
+      "htmlBytes": 28345,
+      "title": "Фильмы · Глубокие воды",
+      "lang": "ru",
+      "description": "Разборы фильмов «Глубокие воды».",
+      "canonical": "https://deepwaters.example.test/films",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ФИЛЬМЫ"
+      ],
+      "h2": 0,
+      "h3": 0,
+      "text": 900,
+      "words": 132,
+      "overflowX": false,
+      "scrollWidth": 794,
+      "imgs": 4,
+      "imgNoAlt": 0,
+      "links": 18,
+      "buttons": 0,
+      "height": 1542,
+      "resources": 21,
+      "resourceKB": 562
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "screen",
+     "viewport": "mobile",
+     "loadMs": 191,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films",
+      "htmlBytes": 28345,
+      "title": "Фильмы · Глубокие воды",
+      "lang": "ru",
+      "description": "Разборы фильмов «Глубокие воды».",
+      "canonical": "https://deepwaters.example.test/films",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ФИЛЬМЫ"
+      ],
+      "h2": 0,
+      "h3": 0,
+      "text": 880,
+      "words": 130,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 4,
+      "imgNoAlt": 0,
+      "links": 18,
+      "buttons": 0,
+      "height": 1644,
+      "resources": 21,
+      "resourceKB": 562
+     },
+     "runningAfterSettle": 0,
+     "scroll": {
+      "height": 1552,
+      "maxRunning": 1,
+      "scrollY": 0
+     },
+     "contrast": {
+      "method": "tiles",
+      "tiles": 2,
+      "width": 390,
+      "height": 1552,
+      "checked": 28,
+      "failed": 0,
+      "partial": 0,
+      "distinctFailures": 0,
+      "largeTextFailures": 0,
+      "worst": null,
+      "lowest": [
+       {
+        "text": "Фильмы / Индекс",
+        "tag": "div",
+        "fs": 10.9,
+        "ratio": 9.02,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Поиск по индексу",
+        "tag": "label",
+        "fs": 9.9,
+        "ratio": 9.02,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "2026",
+        "tag": "span",
+        "fs": 11.5,
+        "ratio": 9.02,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "002",
+        "tag": "span",
+        "fs": 11.5,
+        "ratio": 9.02,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "2026",
+        "tag": "span",
+        "fs": 11.5,
+        "ratio": 9.02,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "003",
+        "tag": "span",
+        "fs": 11.5,
+        "ratio": 9.02,
+        "required": 4.5,
+        "color": "#b0aba2",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       }
+      ],
+      "bgVariesCount": 0,
+      "pixelSourceCount": 0,
+      "failures": [],
+      "partialSamples": [],
+      "crops": 0,
+      "skipped": {
+       "parse": 0,
+       "offpage": 0,
+       "clipped": 0,
+       "hidden": 32
+      }
+     },
+     "axe": [],
+     "keyboard": {
+      "tabbable": 15,
+      "positiveTabindex": 0,
+      "steps": 60,
+      "distinct": 12,
+      "lostFocus": 4,
+      "invisibleFocus": [],
+      "offscreenFocus": 21,
+      "skipLinkFirst": true,
+      "firstFocus": {
+       "tag": "a",
+       "text": "Перейти к содержимому",
+       "color": "rgb(9, 9, 9)",
+       "bg": "rgb(242, 238, 230)",
+       "rect": [
+        16,
+        16,
+        225,
+        41
+       ],
+       "visibleFocus": true
+      },
+      "first12": [
+       "a \"Перейти к содержимому\"",
+       "a \"Deep Waters — на главную\"",
+       "button \"МЕНЮ\"",
+       "input#film-filter \"\"",
+       "a \"001\nPilot Film\n2026 · фикстура ·\"",
+       "a \"002\nSecond Fixture\n2026 · фиксту\"",
+       "a \"003\nШоу Трумана\n1998 · опубликов\"",
+       "a \"004\nФорсаж\n2001 · исследовательс\"",
+       "a \"ФИЛЬМЫ\"",
+       "a \"ШЕСТЬ ЛИНЗ\"",
+       "a \"МЕТОДОЛОГИЯ\"",
+       "summary \"КАЧЕСТВО\nMEDIUM / WEBGPU\""
+      ]
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "reduced",
+     "viewport": "mobile",
+     "loadMs": 168,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films",
+      "htmlBytes": 28345,
+      "title": "Фильмы · Глубокие воды",
+      "lang": "ru",
+      "description": "Разборы фильмов «Глубокие воды».",
+      "canonical": "https://deepwaters.example.test/films",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ФИЛЬМЫ"
+      ],
+      "h2": 0,
+      "h3": 0,
+      "text": 880,
+      "words": 130,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 4,
+      "imgNoAlt": 0,
+      "links": 18,
+      "buttons": 0,
+      "height": 1644,
+      "resources": 21,
+      "resourceKB": 562
+     },
+     "runningAtLoad": 0,
+     "scrollBehavior": "auto",
+     "scroll": {
+      "height": 1552,
+      "maxRunning": 0,
+      "scrollY": 0
+     },
+     "runningAfterScroll": 0,
+     "stuckInvisible": [],
+     "consoleErrors": []
+    },
+    {
+     "mode": "forced",
+     "viewport": "mobile",
+     "loadMs": 170,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films",
+      "htmlBytes": 28345,
+      "title": "Фильмы · Глубокие воды",
+      "lang": "ru",
+      "description": "Разборы фильмов «Глубокие воды».",
+      "canonical": "https://deepwaters.example.test/films",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ФИЛЬМЫ"
+      ],
+      "h2": 0,
+      "h3": 0,
+      "text": 819,
+      "words": 122,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 4,
+      "imgNoAlt": 0,
+      "links": 15,
+      "buttons": 1,
+      "height": 1552,
+      "resources": 21,
+      "resourceKB": 562
+     },
+     "flags": {
+      "backgroundClipText": 0,
+      "backgroundClipTextSamples": [],
+      "textFillTransparent": 0,
+      "mixBlendMode": 0,
+      "decorativeBgImages": 4
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "nojs",
+     "viewport": "mobile",
+     "loadMs": 31,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films",
+      "htmlBytes": 28345,
+      "title": "Фильмы · Глубокие воды",
+      "lang": "ru",
+      "description": "Разборы фильмов «Глубокие воды».",
+      "canonical": "https://deepwaters.example.test/films",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ФИЛЬМЫ"
+      ],
+      "h2": 0,
+      "h3": 0,
+      "text": 880,
+      "words": 130,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 4,
+      "imgNoAlt": 0,
+      "links": 18,
+      "buttons": 0,
+      "height": 1644,
+      "resources": 23,
+      "resourceKB": 204
+     },
+     "consoleErrors": []
+    }
+   ]
+  },
+  {
+   "surface": "film",
+   "path": "/films/the-truman-show",
+   "resolve": "/films/the-truman-show→200",
+   "runs": [
+    {
+     "mode": "screen",
+     "viewport": "desktop",
+     "loadMs": 372,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films/the-truman-show",
+      "htmlBytes": 183966,
+      "title": "Шоу Трумана · Глубокие воды",
+      "lang": "ru",
+      "description": "Шоу Трумана (1998) — Труман живёт в тихом Сихейвене и не знает, что его город — декорация телешоу. Первые сбои дают ему повод усомниться в привычном мире.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА"
+      ],
+      "h2": 9,
+      "h3": 14,
+      "text": 14611,
+      "words": 2077,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 2,
+      "imgNoAlt": 0,
+      "links": 77,
+      "buttons": 0,
+      "height": 14983,
+      "resources": 21,
+      "resourceKB": 926
+     },
+     "runningAfterSettle": 10,
+     "scroll": {
+      "height": 14983,
+      "maxRunning": 11,
+      "scrollY": 0
+     },
+     "contrast": {
+      "method": "tiles",
+      "tiles": 20,
+      "width": 1440,
+      "height": 14983,
+      "checked": 325,
+      "failed": 0,
+      "partial": 0,
+      "distinctFailures": 0,
+      "largeTextFailures": 0,
+      "worst": null,
+      "lowest": [
+       {
+        "text": "00:02:43",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 6.87,
+        "required": 4.5,
+        "color": "#b9925b",
+        "bg": "#0b0b0b",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "00:02:49",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 6.87,
+        "required": 4.5,
+        "color": "#b9925b",
+        "bg": "#0b0b0b",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "00:02:50",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 6.87,
+        "required": 4.5,
+        "color": "#b9925b",
+        "bg": "#0b0b0b",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Читать разбор целиком",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 6.92,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#070707",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "История создания",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 6.92,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#070707",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Основа проверки",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 7.09,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       }
+      ],
+      "bgVariesCount": 0,
+      "pixelSourceCount": 0,
+      "failures": [],
+      "partialSamples": [],
+      "crops": 0,
+      "skipped": {
+       "parse": 0,
+       "offpage": 0,
+       "clipped": 0,
+       "hidden": 6840
+      }
+     },
+     "axe": [],
+     "keyboard": {
+      "tabbable": 70,
+      "positiveTabindex": 0,
+      "steps": 60,
+      "distinct": 49,
+      "lostFocus": 0,
+      "invisibleFocus": [],
+      "offscreenFocus": 54,
+      "skipLinkFirst": true,
+      "firstFocus": {
+       "tag": "a",
+       "text": "Перейти к содержимому",
+       "color": "rgb(9, 9, 9)",
+       "bg": "rgb(242, 238, 230)",
+       "rect": [
+        16,
+        16,
+        225,
+        41
+       ],
+       "visibleFocus": true
+      },
+      "first12": [
+       "a \"Перейти к содержимому\"",
+       "a \"Deep Waters\"",
+       "a \"ФИЛЬМЫ\"",
+       "a \"ОБЗОР\"",
+       "a \"МЕТОДОЛОГИЯ\"",
+       "a \"ФИЛЬМЫ\"",
+       "a \"ЧИТАТЬ РАЗБОР ЦЕЛИКОМ\nШоу Труман\"",
+       "a \"ИСТОРИЯ СОЗДАНИЯ\nКак снимали «Шо\"",
+       "a \"Текст целиком\"",
+       "a \"По героям\"",
+       "a \"По сценам\"",
+       "a \"По опорам\""
+      ]
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "reduced",
+     "viewport": "desktop",
+     "loadMs": 386,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films/the-truman-show",
+      "htmlBytes": 183966,
+      "title": "Шоу Трумана · Глубокие воды",
+      "lang": "ru",
+      "description": "Шоу Трумана (1998) — Труман живёт в тихом Сихейвене и не знает, что его город — декорация телешоу. Первые сбои дают ему повод усомниться в привычном мире.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА"
+      ],
+      "h2": 9,
+      "h3": 14,
+      "text": 14611,
+      "words": 2077,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 2,
+      "imgNoAlt": 0,
+      "links": 77,
+      "buttons": 0,
+      "height": 14983,
+      "resources": 21,
+      "resourceKB": 926
+     },
+     "runningAtLoad": 0,
+     "scrollBehavior": "auto",
+     "scroll": {
+      "height": 14983,
+      "maxRunning": 0,
+      "scrollY": 0
+     },
+     "runningAfterScroll": 0,
+     "stuckInvisible": [],
+     "consoleErrors": []
+    },
+    {
+     "mode": "forced",
+     "viewport": "desktop",
+     "loadMs": 224,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films/the-truman-show",
+      "htmlBytes": 183966,
+      "title": "Шоу Трумана · Глубокие воды",
+      "lang": "ru",
+      "description": "Шоу Трумана (1998) — Труман живёт в тихом Сихейвене и не знает, что его город — декорация телешоу. Первые сбои дают ему повод усомниться в привычном мире.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА"
+      ],
+      "h2": 9,
+      "h3": 14,
+      "text": 14611,
+      "words": 2077,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 2,
+      "imgNoAlt": 0,
+      "links": 77,
+      "buttons": 0,
+      "height": 14983,
+      "resources": 21,
+      "resourceKB": 926
+     },
+     "flags": {
+      "backgroundClipText": 0,
+      "backgroundClipTextSamples": [],
+      "textFillTransparent": 0,
+      "mixBlendMode": 1,
+      "decorativeBgImages": 0
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "nojs",
+     "viewport": "desktop",
+     "loadMs": 59,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films/the-truman-show",
+      "htmlBytes": 183966,
+      "title": "Шоу Трумана · Глубокие воды",
+      "lang": "ru",
+      "description": "Шоу Трумана (1998) — Труман живёт в тихом Сихейвене и не знает, что его город — декорация телешоу. Первые сбои дают ему повод усомниться в привычном мире.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА"
+      ],
+      "h2": 9,
+      "h3": 14,
+      "text": 14611,
+      "words": 2077,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 2,
+      "imgNoAlt": 0,
+      "links": 77,
+      "buttons": 0,
+      "height": 14983,
+      "resources": 24,
+      "resourceKB": 340
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "print",
+     "viewport": "desktop",
+     "loadMs": 358,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films/the-truman-show",
+      "htmlBytes": 183966,
+      "title": "Шоу Трумана · Глубокие воды",
+      "lang": "ru",
+      "description": "Шоу Трумана (1998) — Труман живёт в тихом Сихейвене и не знает, что его город — декорация телешоу. Первые сбои дают ему повод усомниться в привычном мире.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА"
+      ],
+      "h2": 9,
+      "h3": 14,
+      "text": 14599,
+      "words": 2075,
+      "overflowX": false,
+      "scrollWidth": 794,
+      "imgs": 2,
+      "imgNoAlt": 0,
+      "links": 77,
+      "buttons": 0,
+      "height": 14188,
+      "resources": 21,
+      "resourceKB": 855
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "screen",
+     "viewport": "mobile",
+     "loadMs": 430,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films/the-truman-show",
+      "htmlBytes": 183966,
+      "title": "Шоу Трумана · Глубокие воды",
+      "lang": "ru",
+      "description": "Шоу Трумана (1998) — Труман живёт в тихом Сихейвене и не знает, что его город — декорация телешоу. Первые сбои дают ему повод усомниться в привычном мире.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА"
+      ],
+      "h2": 9,
+      "h3": 14,
+      "text": 14788,
+      "words": 2112,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 2,
+      "imgNoAlt": 0,
+      "links": 77,
+      "buttons": 0,
+      "height": 19414,
+      "resources": 21,
+      "resourceKB": 834
+     },
+     "runningAfterSettle": 10,
+     "scroll": {
+      "height": 19414,
+      "maxRunning": 11,
+      "scrollY": 0
+     },
+     "contrast": {
+      "method": "tiles",
+      "tiles": 27,
+      "width": 390,
+      "height": 19414,
+      "checked": 310,
+      "failed": 0,
+      "partial": 0,
+      "distinctFailures": 0,
+      "largeTextFailures": 0,
+      "worst": null,
+      "lowest": [
+       {
+        "text": "00:02:43",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 6.87,
+        "required": 4.5,
+        "color": "#b9925b",
+        "bg": "#0b0b0b",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "00:02:49",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 6.87,
+        "required": 4.5,
+        "color": "#b9925b",
+        "bg": "#0b0b0b",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "00:02:50",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 6.87,
+        "required": 4.5,
+        "color": "#b9925b",
+        "bg": "#0b0b0b",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Читать разбор целиком",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 6.92,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#070707",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "История создания",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 6.92,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#070707",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Основа проверки",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 7.09,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       }
+      ],
+      "bgVariesCount": 0,
+      "pixelSourceCount": 0,
+      "failures": [],
+      "partialSamples": [],
+      "crops": 0,
+      "skipped": {
+       "parse": 0,
+       "offpage": 0,
+       "clipped": 0,
+       "hidden": 8343
+      }
+     },
+     "axe": [],
+     "keyboard": {
+      "tabbable": 68,
+      "positiveTabindex": 0,
+      "steps": 60,
+      "distinct": 50,
+      "lostFocus": 0,
+      "invisibleFocus": [],
+      "offscreenFocus": 56,
+      "skipLinkFirst": true,
+      "firstFocus": {
+       "tag": "a",
+       "text": "Перейти к содержимому",
+       "color": "rgb(9, 9, 9)",
+       "bg": "rgb(242, 238, 230)",
+       "rect": [
+        16,
+        16,
+        225,
+        41
+       ],
+       "visibleFocus": true
+      },
+      "first12": [
+       "a \"Перейти к содержимому\"",
+       "a \"Deep Waters — на главную\"",
+       "button \"МЕНЮ\"",
+       "a \"ФИЛЬМЫ\"",
+       "a \"ЧИТАТЬ РАЗБОР ЦЕЛИКОМ\nШоу Труман\"",
+       "a \"ИСТОРИЯ СОЗДАНИЯ\nКак снимали «Шо\"",
+       "a \"Текст целиком\"",
+       "a \"По героям\"",
+       "a \"По сценам\"",
+       "a \"По опорам\"",
+       "a \"01\n01 / ИСТОРИЯ\nКак устроена ист\"",
+       "a \"02\n02 / ПЕРСОНАЖИ\nКто есть кто в\""
+      ]
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "reduced",
+     "viewport": "mobile",
+     "loadMs": 416,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films/the-truman-show",
+      "htmlBytes": 183966,
+      "title": "Шоу Трумана · Глубокие воды",
+      "lang": "ru",
+      "description": "Шоу Трумана (1998) — Труман живёт в тихом Сихейвене и не знает, что его город — декорация телешоу. Первые сбои дают ему повод усомниться в привычном мире.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА"
+      ],
+      "h2": 9,
+      "h3": 14,
+      "text": 14788,
+      "words": 2112,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 2,
+      "imgNoAlt": 0,
+      "links": 77,
+      "buttons": 0,
+      "height": 19414,
+      "resources": 21,
+      "resourceKB": 834
+     },
+     "runningAtLoad": 0,
+     "scrollBehavior": "auto",
+     "scroll": {
+      "height": 19414,
+      "maxRunning": 0,
+      "scrollY": 0
+     },
+     "runningAfterScroll": 0,
+     "stuckInvisible": [],
+     "consoleErrors": []
+    },
+    {
+     "mode": "forced",
+     "viewport": "mobile",
+     "loadMs": 307,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films/the-truman-show",
+      "htmlBytes": 183966,
+      "title": "Шоу Трумана · Глубокие воды",
+      "lang": "ru",
+      "description": "Шоу Трумана (1998) — Труман живёт в тихом Сихейвене и не знает, что его город — декорация телешоу. Первые сбои дают ему повод усомниться в привычном мире.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА"
+      ],
+      "h2": 9,
+      "h3": 14,
+      "text": 14788,
+      "words": 2112,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 2,
+      "imgNoAlt": 0,
+      "links": 77,
+      "buttons": 0,
+      "height": 19414,
+      "resources": 21,
+      "resourceKB": 834
+     },
+     "flags": {
+      "backgroundClipText": 0,
+      "backgroundClipTextSamples": [],
+      "textFillTransparent": 0,
+      "mixBlendMode": 1,
+      "decorativeBgImages": 0
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "nojs",
+     "viewport": "mobile",
+     "loadMs": 248,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films/the-truman-show",
+      "htmlBytes": 183966,
+      "title": "Шоу Трумана · Глубокие воды",
+      "lang": "ru",
+      "description": "Шоу Трумана (1998) — Труман живёт в тихом Сихейвене и не знает, что его город — декорация телешоу. Первые сбои дают ему повод усомниться в привычном мире.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА"
+      ],
+      "h2": 9,
+      "h3": 14,
+      "text": 14788,
+      "words": 2112,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 2,
+      "imgNoAlt": 0,
+      "links": 77,
+      "buttons": 0,
+      "height": 19414,
+      "resources": 24,
+      "resourceKB": 248
+     },
+     "consoleErrors": []
+    }
+   ]
+  },
+  {
+   "surface": "reader",
+   "path": "/films/the-truman-show/article",
+   "resolve": "/films/the-truman-show/article→200",
+   "runs": [
+    {
+     "mode": "screen",
+     "viewport": "desktop",
+     "loadMs": 344,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films/the-truman-show/article",
+      "htmlBytes": 41562,
+      "title": "Шоу Трумана: человек, который заметил камеру · Глубокие воды",
+      "lang": "ru",
+      "description": "Разбор «Шоу Трумана» по предоставленным измерениям, кадрам и субтитрам — с указанием оснований и границ проверки.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show/article",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ"
+      ],
+      "h2": 1,
+      "h3": 0,
+      "text": 3161,
+      "words": 452,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 1,
+      "imgNoAlt": 0,
+      "links": 26,
+      "buttons": 2,
+      "height": 3735,
+      "resources": 20,
+      "resourceKB": 841
+     },
+     "runningAfterSettle": 1,
+     "scroll": {
+      "height": 3735,
+      "maxRunning": 2,
+      "scrollY": 0
+     },
+     "contrast": {
+      "method": "tiles",
+      "tiles": 5,
+      "width": 1440,
+      "height": 3735,
+      "checked": 56,
+      "failed": 0,
+      "partial": 0,
+      "distinctFailures": 0,
+      "largeTextFailures": 0,
+      "worst": null,
+      "lowest": [
+       {
+        "text": "Редакция «Глубоких вод»",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 7.09,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "редакция article-v2 · 28.10.2026",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 7.09,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "мин основного текста",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 7.09,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "точка зрения:",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 7.09,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Номинальная отметка сетки",
+        "tag": "small",
+        "fs": 10.9,
+        "ratio": 7.09,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "«Шоу Трумана» (1998), реж. Питер Уир. Кадр приведён для критического р",
+        "tag": "small",
+        "fs": 10.9,
+        "ratio": 7.09,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       }
+      ],
+      "bgVariesCount": 0,
+      "pixelSourceCount": 0,
+      "failures": [],
+      "partialSamples": [],
+      "crops": 0,
+      "skipped": {
+       "parse": 0,
+       "offpage": 0,
+       "clipped": 0,
+       "hidden": 80
+      }
+     },
+     "axe": [],
+     "keyboard": {
+      "tabbable": 27,
+      "positiveTabindex": 0,
+      "steps": 60,
+      "distinct": 21,
+      "lostFocus": 2,
+      "invisibleFocus": [],
+      "offscreenFocus": 18,
+      "skipLinkFirst": true,
+      "firstFocus": {
+       "tag": "a",
+       "text": "Перейти к содержимому",
+       "color": "rgb(9, 9, 9)",
+       "bg": "rgb(242, 238, 230)",
+       "rect": [
+        16,
+        16,
+        225,
+        41
+       ],
+       "visibleFocus": true
+      },
+      "first12": [
+       "a \"Перейти к содержимому\"",
+       "a \"Deep Waters\"",
+       "a \"ФИЛЬМЫ\"",
+       "a \"ОБЗОР\"",
+       "a \"МЕТОДОЛОГИЯ\"",
+       "button \"РАЗДЕЛЫ\n01\"",
+       "a \"ФИЛЬМЫ\"",
+       "a \"ШОУ ТРУМАНА\"",
+       "a \"БЕЗ СПОЙЛЕРОВ\"",
+       "a \"НЕБОЛЬШИЕ\"",
+       "a \"ЗНАЧИТЕЛЬНЫЕ\"",
+       "a \"ФИНАЛ\""
+      ]
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "reduced",
+     "viewport": "desktop",
+     "loadMs": 310,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films/the-truman-show/article",
+      "htmlBytes": 41562,
+      "title": "Шоу Трумана: человек, который заметил камеру · Глубокие воды",
+      "lang": "ru",
+      "description": "Разбор «Шоу Трумана» по предоставленным измерениям, кадрам и субтитрам — с указанием оснований и границ проверки.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show/article",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ"
+      ],
+      "h2": 1,
+      "h3": 0,
+      "text": 3182,
+      "words": 457,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 1,
+      "imgNoAlt": 0,
+      "links": 30,
+      "buttons": 1,
+      "height": 4034,
+      "resources": 20,
+      "resourceKB": 841
+     },
+     "runningAtLoad": 0,
+     "scrollBehavior": "auto",
+     "scroll": {
+      "height": 3735,
+      "maxRunning": 0,
+      "scrollY": 0
+     },
+     "runningAfterScroll": 0,
+     "stuckInvisible": [],
+     "consoleErrors": []
+    },
+    {
+     "mode": "forced",
+     "viewport": "desktop",
+     "loadMs": 226,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films/the-truman-show/article",
+      "htmlBytes": 41562,
+      "title": "Шоу Трумана: человек, который заметил камеру · Глубокие воды",
+      "lang": "ru",
+      "description": "Разбор «Шоу Трумана» по предоставленным измерениям, кадрам и субтитрам — с указанием оснований и границ проверки.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show/article",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ"
+      ],
+      "h2": 1,
+      "h3": 0,
+      "text": 3182,
+      "words": 457,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 1,
+      "imgNoAlt": 0,
+      "links": 30,
+      "buttons": 1,
+      "height": 4034,
+      "resources": 20,
+      "resourceKB": 841
+     },
+     "flags": {
+      "backgroundClipText": 0,
+      "backgroundClipTextSamples": [],
+      "textFillTransparent": 0,
+      "mixBlendMode": 0,
+      "decorativeBgImages": 0
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "nojs",
+     "viewport": "desktop",
+     "loadMs": 39,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films/the-truman-show/article",
+      "htmlBytes": 41562,
+      "title": "Шоу Трумана: человек, который заметил камеру · Глубокие воды",
+      "lang": "ru",
+      "description": "Разбор «Шоу Трумана» по предоставленным измерениям, кадрам и субтитрам — с указанием оснований и границ проверки.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show/article",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ"
+      ],
+      "h2": 1,
+      "h3": 0,
+      "text": 3182,
+      "words": 457,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "imgs": 1,
+      "imgNoAlt": 0,
+      "links": 30,
+      "buttons": 1,
+      "height": 4034,
+      "resources": 22,
+      "resourceKB": 243
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "print",
+     "viewport": "desktop",
+     "loadMs": 261,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films/the-truman-show/article",
+      "htmlBytes": 41562,
+      "title": "Шоу Трумана: человек, который заметил камеру · Глубокие воды",
+      "lang": "ru",
+      "description": "Разбор «Шоу Трумана» по предоставленным измерениям, кадрам и субтитрам — с указанием оснований и границ проверки.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show/article",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ"
+      ],
+      "h2": 1,
+      "h3": 0,
+      "text": 2573,
+      "words": 369,
+      "overflowX": false,
+      "scrollWidth": 794,
+      "imgs": 1,
+      "imgNoAlt": 0,
+      "links": 26,
+      "buttons": 2,
+      "height": 1792,
+      "resources": 20,
+      "resourceKB": 841
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "screen",
+     "viewport": "mobile",
+     "loadMs": 237,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films/the-truman-show/article",
+      "htmlBytes": 41562,
+      "title": "Шоу Трумана: человек, который заметил камеру · Глубокие воды",
+      "lang": "ru",
+      "description": "Разбор «Шоу Трумана» по предоставленным измерениям, кадрам и субтитрам — с указанием оснований и границ проверки.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show/article",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ"
+      ],
+      "h2": 1,
+      "h3": 0,
+      "text": 3150,
+      "words": 453,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 1,
+      "imgNoAlt": 0,
+      "links": 30,
+      "buttons": 1,
+      "height": 4467,
+      "resources": 20,
+      "resourceKB": 841
+     },
+     "runningAfterSettle": 1,
+     "scroll": {
+      "height": 4259,
+      "maxRunning": 2,
+      "scrollY": 0
+     },
+     "contrast": {
+      "method": "tiles",
+      "tiles": 6,
+      "width": 390,
+      "height": 4259,
+      "checked": 54,
+      "failed": 0,
+      "partial": 0,
+      "distinctFailures": 0,
+      "largeTextFailures": 0,
+      "worst": null,
+      "lowest": [
+       {
+        "text": "Редакция «Глубоких вод»",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 7.09,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "редакция article-v2 · 28.10.2026",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 7.09,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "мин основного текста",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 7.09,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "точка зрения:",
+        "tag": "span",
+        "fs": 10.9,
+        "ratio": 7.09,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "Номинальная отметка сетки",
+        "tag": "small",
+        "fs": 10.9,
+        "ratio": 7.09,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       },
+       {
+        "text": "«Шоу Трумана» (1998), реж. Питер Уир. Кадр приведён для критического р",
+        "tag": "small",
+        "fs": 10.9,
+        "ratio": 7.09,
+        "required": 4.5,
+        "color": "#9b978f",
+        "bg": "#030303",
+        "bgVaries": false,
+        "src": "computed"
+       }
+      ],
+      "bgVariesCount": 0,
+      "pixelSourceCount": 0,
+      "failures": [],
+      "partialSamples": [],
+      "crops": 0,
+      "skipped": {
+       "parse": 0,
+       "offpage": 0,
+       "clipped": 0,
+       "hidden": 114
+      }
+     },
+     "axe": [],
+     "keyboard": {
+      "tabbable": 25,
+      "positiveTabindex": 0,
+      "steps": 60,
+      "distinct": 21,
+      "lostFocus": 2,
+      "invisibleFocus": [],
+      "offscreenFocus": 25,
+      "skipLinkFirst": true,
+      "firstFocus": {
+       "tag": "a",
+       "text": "Перейти к содержимому",
+       "color": "rgb(9, 9, 9)",
+       "bg": "rgb(242, 238, 230)",
+       "rect": [
+        16,
+        16,
+        225,
+        41
+       ],
+       "visibleFocus": true
+      },
+      "first12": [
+       "a \"Перейти к содержимому\"",
+       "a \"Deep Waters — на главную\"",
+       "button \"РАЗДЕЛЫ\n01\"",
+       "button \"МЕНЮ\"",
+       "a \"ФИЛЬМЫ\"",
+       "a \"ШОУ ТРУМАНА\"",
+       "a \"БЕЗ СПОЙЛЕРОВ\"",
+       "a \"НЕБОЛЬШИЕ\"",
+       "a \"ЗНАЧИТЕЛЬНЫЕ\"",
+       "a \"ФИНАЛ\"",
+       "a \"ПОЛНЫЙ РАЗБОР\"",
+       "a \"← РАЗБОР ФИЛЬМА\""
+      ]
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "reduced",
+     "viewport": "mobile",
+     "loadMs": 204,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films/the-truman-show/article",
+      "htmlBytes": 41562,
+      "title": "Шоу Трумана: человек, который заметил камеру · Глубокие воды",
+      "lang": "ru",
+      "description": "Разбор «Шоу Трумана» по предоставленным измерениям, кадрам и субтитрам — с указанием оснований и границ проверки.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show/article",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ"
+      ],
+      "h2": 1,
+      "h3": 0,
+      "text": 3150,
+      "words": 453,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 1,
+      "imgNoAlt": 0,
+      "links": 30,
+      "buttons": 1,
+      "height": 4467,
+      "resources": 20,
+      "resourceKB": 841
+     },
+     "runningAtLoad": 0,
+     "scrollBehavior": "auto",
+     "scroll": {
+      "height": 4259,
+      "maxRunning": 0,
+      "scrollY": 0
+     },
+     "runningAfterScroll": 0,
+     "stuckInvisible": [],
+     "consoleErrors": []
+    },
+    {
+     "mode": "forced",
+     "viewport": "mobile",
+     "loadMs": 231,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films/the-truman-show/article",
+      "htmlBytes": 41562,
+      "title": "Шоу Трумана: человек, который заметил камеру · Глубокие воды",
+      "lang": "ru",
+      "description": "Разбор «Шоу Трумана» по предоставленным измерениям, кадрам и субтитрам — с указанием оснований и границ проверки.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show/article",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ"
+      ],
+      "h2": 1,
+      "h3": 0,
+      "text": 3129,
+      "words": 448,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 1,
+      "imgNoAlt": 0,
+      "links": 26,
+      "buttons": 2,
+      "height": 4259,
+      "resources": 20,
+      "resourceKB": 841
+     },
+     "flags": {
+      "backgroundClipText": 0,
+      "backgroundClipTextSamples": [],
+      "textFillTransparent": 0,
+      "mixBlendMode": 0,
+      "decorativeBgImages": 0
+     },
+     "consoleErrors": []
+    },
+    {
+     "mode": "nojs",
+     "viewport": "mobile",
+     "loadMs": 39,
+     "metrics": {
+      "status": 200,
+      "url": "http://127.0.0.1:4106/films/the-truman-show/article",
+      "htmlBytes": 41562,
+      "title": "Шоу Трумана: человек, который заметил камеру · Глубокие воды",
+      "lang": "ru",
+      "description": "Разбор «Шоу Трумана» по предоставленным измерениям, кадрам и субтитрам — с указанием оснований и границ проверки.",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show/article",
+      "robots": "noindex, nofollow",
+      "h1": 1,
+      "h1text": [
+       "ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ"
+      ],
+      "h2": 1,
+      "h3": 0,
+      "text": 3150,
+      "words": 453,
+      "overflowX": false,
+      "scrollWidth": 390,
+      "imgs": 1,
+      "imgNoAlt": 0,
+      "links": 30,
+      "buttons": 1,
+      "height": 4467,
+      "resources": 22,
+      "resourceKB": 243
+     },
+     "consoleErrors": []
+    }
+   ]
+  },
+  {
+   "surface": "study",
+   "path": null,
+   "resolve": "/films/the-truman-show/study/kitchen→404, /study/kitchen→404",
+   "runs": [],
+   "unavailable": true
+  },
+  {
+   "surface": "dive",
+   "path": null,
+   "resolve": "/films/the-truman-show/dive→404, /dive→404",
+   "runs": [],
+   "unavailable": true
+  },
+  {
+   "surface": "session",
+   "path": null,
+   "resolve": "/films/the-truman-show/session→404, /session→404",
+   "runs": [],
+   "unavailable": true
+  },
+  {
+   "surface": "session-entry",
+   "path": null,
+   "resolve": "discover source /films/the-truman-show/session → 404",
+   "runs": [],
+   "unavailable": true
+  }
+ ],
+ "finishedAt": "2026-12-01T00:25:50.108Z"
+}

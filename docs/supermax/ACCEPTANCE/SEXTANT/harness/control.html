@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>control</title></head>
+<body style="background:#ffffff;font-family:sans-serif">
+<h1>Contrast control page</h1>
+<p id="bad" style="color:#595959;background:#606060;padding:8px">Bad normal text should fail (≈1.2:1)</p>
+<p id="good" style="color:#000000;background:#ffffff;padding:8px">Good normal text should pass (21:1)</p>
+<p id="large" style="color:#767676;background:#ffffff;padding:8px;font-size:30px">Large text 30px #767676 on white ≈ 4.5:1 should pass</p>
+<p id="largebad" style="color:#8a8a8a;background:#ffffff;padding:8px;font-size:30px">Large text 30px #8a8a8a on white ≈ 3.5:1 passes as large (≥3)</p>
+<p id="smallbad" style="color:#8a8a8a;background:#ffffff;padding:8px;font-size:14px">Small text 14px #8a8a8a on white ≈ 3.5:1 should FAIL (needs 4.5)</p>
+<p id="op" style="color:#000000;background:#ffffff;padding:8px;opacity:0.12">Black at opacity 0.12 on white ≈ 1.6:1 should FAIL</p>
+<a href="#" style="display:inline-block;padding:12px;background:#f2eee6;color:#090909">Dark text on cream button should pass</a>
+</body></html>

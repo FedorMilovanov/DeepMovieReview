@@ -1,0 +1,10 @@
+[
+  { "surface": "home",          "paths": ["/"] },
+  { "surface": "catalog",       "paths": ["/films"] },
+  { "surface": "film",          "paths": ["/films/the-truman-show"] },
+  { "surface": "reader",        "paths": ["/films/the-truman-show/article", "/article"] },
+  { "surface": "study",         "paths": ["/films/the-truman-show/study/kitchen", "/study/kitchen"] },
+  { "surface": "dive",          "paths": ["/films/the-truman-show/dive", "/dive"] },
+  { "surface": "session",       "paths": ["/films/the-truman-show/session", "/session"] },
+  { "surface": "session-entry", "paths": ["__discover__"], "discoverFrom": "/films/the-truman-show/session", "pattern": "/session/" }
+]
