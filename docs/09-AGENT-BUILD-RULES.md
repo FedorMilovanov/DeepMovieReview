@@ -506,3 +506,28 @@ Web fonts must not move the layout after first paint.
   cause by blocking fonts and images separately before naming a root cause.
 
 Measured comparison of five remedies: `docs/supermax/AUDITS/evidence/round21-n12-experiment.txt`.
+
+## 32. Content binding and deep-link contract
+
+A spatial surface is only as deep as the content its nodes can actually deliver.
+
+- **Stable ids, verified across branches.** Every visual node carries the ids it binds to (scene,
+  evidence record, article block, still asset). Before promotion, check that each id resolves in the
+  corpus that will ship, not only in the branch where the surface was built.
+- **Same id is not same text.** Branches can carry different prose under one id (measured: 68 vs 43
+  words for the same block). Reconcile and re-measure content before promotion; never assume depth
+  transfers with the identifier.
+- **A verified link means the reader arrives.** Existence of the target element is not enough. A deep
+  link counts as verified only when, after layout settles: the target is inside the viewport, and its
+  content is revealed (not inside a closed disclosure). Measured failure: 10 of 10 targets existed,
+  5 landed 320 px above the viewport and one more depended on timing.
+- **Anchor correction must cover every target class and every surface.** A bootstrap that re-scrolls
+  only targets inside one container leaves table rows and other targets broken. Install it on every
+  route that accepts deep links, and do not let smooth scrolling race late layout changes.
+- **Measure reachable depth, not first paint.** Drive every state (positions, beats, tabs) and count
+  unique prose. Measured: 342 words at first paint versus 970 reachable. Report both numbers.
+- **Depth floor is per surface class.** A focused instrument may satisfy the depth condition through
+  verified deep links into the corpus; a reading surface must carry its own corpus. State which class
+  a surface is before applying the floor in `docs/supermax/QUALITY-BAR.md`.
+
+Measured binding audit and the landing defect: `docs/supermax/AUDITS/evidence/round22-binding-audit.txt`.

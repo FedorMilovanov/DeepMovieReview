@@ -1,0 +1,68 @@
+ROUND 22 — CONTENT BINDING AUDIT: CAN THE DOUBLE EXPOSURE REACH THE DEEP CORPUS?
+Targets: study/kitchen (GM-02 42232aa, :3313) bound against GM-02's corpus AND the main-based arena corpus.
+Runtime: chromium 153 headless, 1440x900. Raw: round22-{join,reachable,links,anchor-state,hash-preload,hash-timing}.json
+Probes: round22-probe-join.cjs, round22-probe-links.mjs, round22-probe-hash-timing.mjs
+
+== 1. ID JOIN (source analysis, both trees) ==
+study kitchen: sceneId=truman-sc-mococoa, anchor=truman-article-duel-kitchen, 5 beats.
+  kitchen-cocoa   -> ev truman-ev-cocoa-subtitles | article truman-article-bonds-marriage
+  kitchen-package -> ev truman-ev-knife          | article truman-article-bonds-marriage-2
+  kitchen-tools   -> ev truman-ev-knife-tools    | article truman-article-camera-film   (still merylTools)
+  kitchen-call    -> ev truman-ev-knife-call     | article truman-article-bonds-marriage-2
+  kitchen-held    -> ev truman-ev-meryl-held     | article truman-article-camera-show   (still merylHeld)
+Resolution: scene 1/1, evidence 5/5, article 5/5 — IN BOTH TREES. Promotion will not orphan these ids.
+
+== 2. CONTENT DIVERGENCE FOR THE SAME IDS (merge risk) ==
+Same block id, different prose length across branches:
+  truman-article-bonds-marriage   GM-02 68 words vs main 43
+  truman-article-bonds-marriage-2 GM-02 52 words vs main 31
+  containing section "Брак, у которого есть спонсор": GM-02 313 words vs main 264
+  section "Чья камера? Кухня и монитор": 74 words in both
+Totals behind the five bindings: GM-02 241 block words / 387 section words; main 174 / 338.
+=> ids are stable, TEXT IS NOT. Reconcile content before promotion; do not assume equal depth.
+
+== 3. REACHABLE DEPTH (runtime, two independent methods agree) ==
+Initial DOM of the study page: 342 words.
+Driving all 3 knowledge positions x 5 beats: 33 unique paragraphs, 970 words reachable.
+Source estimate: 634 words of own per-position readings + 338 words of linked sections ~= 972.
+=> the instrument's reading universe is ~970 words, below the 1500-word floor proposed in round 19.
+   The floor must therefore be applied to the surface class (focused instrument vs reading surface),
+   or satisfied through the verified-deep-link branch of gate condition 1.
+
+== 4. DEEP LINKS: EXISTENCE vs LANDING ==
+Across all states the study exposes 10 unique anchor links (5 article blocks + 5 evidence records),
+all to /films/the-truman-show?spoilers=major#... . All 10 return HTTP 200 and the element EXISTS (10/10).
+BUT landing is broken:
+  evidence rows (TR ids): final rect.top = -320 px, inView FALSE, deterministic, 5 of 5.
+  article paragraph: baseline rect.top = +160 (in view); WITH FONT PRELOAD rect.top = -342 (out of view).
+=> a link that resolves is not a link that works. 5/10 fail always, 1/10 fails depending on timing.
+
+== 5. ROOT CAUSE OF THE LANDING DEFECT (new defect N13) ==
+Timing sample for #evidence-truman-ev-cocoa-subtitles (1440x900):
+  t=300ms  scrollY 0     absOffset 38657  docHeight 60544
+  t=700ms  scrollY 11144 absOffset 38155  docHeight 60042   <- document shrank 502px mid-scroll
+  t=1200ms scrollY 35297 absOffset 38155
+  t=2000ms scrollY 38477 absOffset 38155  rect.top -320     <- settled, overshoot
+  correct scrollY would be 38155 - 96 (scroll-margin-top) = 38059; actual 38477 => overshoot 418px.
+Computed: html scroll-behavior: smooth; scroll-padding-top 86px; row scroll-margin-top 96px.
+Attribution (GM-02 42232aa):
+  src/styles/shell/base.css:9                     global scroll-behavior: smooth animates hash navigation
+  src/lib/reader-initial-anchor.ts (guard)        corrective re-scroll after document.fonts.ready runs ONLY
+                                                  when target.closest('.articleSection') — evidence table
+                                                  rows are NOT inside .articleSection, so they never get it
+  src/components/film-article/film-article-reading.tsx:46  the bootstrap is installed only here
+Presence of the bootstrap by route (curl, occurrences of 'reader-initial-anchor'):
+  /films/the-truman-show?spoilers=major        2  (present, but guard excludes evidence rows)
+  /films/the-truman-show/article?spoilers=full 0  (ABSENT — no correction at all)
+  /films/the-truman-show/study/kitchen         0  (absent)
+Font preload does NOT fix it (identical scrollY 38477 with and without), so N13 is independent of N12.
+Fix recipe (NOT applied): re-assert the hash target after layout settles for ANY resolvable target, not
+only .articleSection; install the bootstrap on every surface that accepts deep links; or disable smooth
+behaviour for hash navigation. Verify: after settle, all 10 targets have rect within the viewport.
+
+== 6. HONEST LIMITS ==
+Word counts from source are prose-string estimates (string literals with spaces, ids excluded), not
+parser-exact; the runtime number (970) is measured and is the authoritative one.
+Single viewport 1440x900 for landing checks; mobile landing not measured this round.
+The two trees compared are GM-02 42232aa and the arena working tree; other candidate branches not compared.
+No production measurement; product code, tests and dependencies untouched.

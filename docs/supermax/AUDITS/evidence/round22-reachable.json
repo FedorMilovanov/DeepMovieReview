@@ -1,0 +1,62 @@
+{
+  "inventory": {
+    "btns": [
+      {
+        "i": 0,
+        "label": "Труманчеловек внутри сцены",
+        "pressed": "true",
+        "group": "Позиция знания"
+      },
+      {
+        "i": 1,
+        "label": "Зритель шоузнает, что это эфир",
+        "pressed": "false",
+        "group": "Позиция знания"
+      },
+      {
+        "i": 2,
+        "label": "Аппаратнаяте, кто ведёт эфир",
+        "pressed": "false",
+        "group": "Позиция знания"
+      },
+      {
+        "i": 3,
+        "label": "53:46Реклама какаоточка разрыва",
+        "pressed": null,
+        "group": "Моменты сцены"
+      },
+      {
+        "i": 4,
+        "label": "54:15Упаковка на столе",
+        "pressed": null,
+        "group": "Моменты сцены"
+      },
+      {
+        "i": 5,
+        "label": "54:25Инструменты к камеререшающий жест",
+        "pressed": null,
+        "group": "Моменты сцены"
+      },
+      {
+        "i": 6,
+        "label": "54:32«Сделай же что-нибудь!»",
+        "pressed": null,
+        "group": "Моменты сцены"
+      },
+      {
+        "i": 7,
+        "label": "54:35Удержание на мониторе",
+        "pressed": null,
+        "group": "Моменты сцены"
+      }
+    ],
+    "links": [
+      "/films/the-truman-show?spoilers=major#truman-article-bonds-marriage",
+      "/films/the-truman-show?spoilers=major#evidence-truman-ev-cocoa-subtitles"
+    ],
+    "initialWords": 342
+  },
+  "uniqueParagraphs": 33,
+  "reachableWords": 970,
+  "checks": []
+}
