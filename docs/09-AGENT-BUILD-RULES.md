@@ -419,3 +419,41 @@ without breaking (duplicate schemas, film-registry bypass, a second state machin
 contract is structurally violated. Record such a decision and its migration impact in
 `docs/119-SUPERMAX-CANONICAL-PLAN.md` §6 (see §25). Small steps are preferred; a large one is allowed
 when a small one cannot cure the defect.
+
+## 28. Promotion gate: lab to canonical reading path
+
+A `/labs/*` prototype may enter the canonical reading path only when every condition below is met
+and measured on the exact SHA being merged. The full bar with thresholds and the current measured
+scoreboard lives in `docs/supermax/QUALITY-BAR.md`.
+
+1. Real content is wired: at least 1500 words of its own reading, or every node links into a deep
+   canonical block and that link is verified. Zero fixture strings (for example "Character A/B").
+2. Assets are legal and real: licensed stills or commissioned art, edition LOCKED, no empty shells.
+   AI artwork is never presented as a film frame.
+3. Layout stability: CLS at most 0.03 at 1440 and 0.05 at 390 (top-tier target 0.01).
+4. Accessibility: zero axe violations at 1440 and 390; reduced-motion preserves the semantic content
+   (word-count delta at most 2 percent); full keyboard reachability; focus stays visible inside blur.
+5. Performance: the quality-tier frame budget is measured and respected; INP is measured; the GPU
+   layer has a working fallback.
+6. Nonlinearity: at least two independent entry paths to the same content, and investigation state
+   survives navigation back.
+7. Meaning first: the semantic DOM carries the whole content with the canvas disabled.
+8. Craft: art direction approved through a battle of two candidates from different models.
+9. The promotion decision and its evidence are recorded in `docs/119-SUPERMAX-CANONICAL-PLAN.md` §6.
+
+Until then the surface stays under `/labs` with noindex and a prototype label. Measured baseline
+(2026-11-30): labs render 176-425 words with 0 images and 6 fixture strings in scene-autopsy, while
+canonical pages render 5438-12378 words; axe is clean on all 15 scans; 5 of 6 labs exceed 0.025 CLS
+on mobile. See `docs/supermax/AUDITS/evidence/round19-labs-audit.txt`.
+
+## 29. A prototype is not a feature
+
+Never report a fixture-backed demo as delivered product capability.
+
+- A surface whose content is placeholder, whose stills are missing, or whose corpus is not wired is
+  a prototype: label it, keep it noindex, and describe it as a prototype in every report.
+- Depth claims are measured on rendered content, not on source-file word counts and not on mockups.
+- A vision mockup proves direction, never feasibility; feasibility is proven by a running surface
+  plus measurements.
+- Top level is the product of canonical depth and lab spatiality. Ten demos of 200 words do not add
+  up to one top-level surface, and a deep linear document alone is not top level either.
