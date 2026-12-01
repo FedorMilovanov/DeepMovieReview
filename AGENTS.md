@@ -56,3 +56,7 @@ Any new dependency with an install lifecycle script requires explicit review and
 ## Next.js specifics
 
 Route `params` and `searchParams` are asynchronous. Keep client boundaries narrow and serializable. Film slugs are generated from the validated registry; unknown slugs are not valid dynamic content. Remember that Next.js streamed `notFound()` responses can carry HTTP 200 while rendering the canonical not-found boundary, so tests must verify the semantic not-found result rather than assuming status alone.
+
+## Multi-agent work and evaluation
+
+For agent selection, role assignment, evidence attribution, provisional ratings and real-work trials, follow docs/AGENT-EVALUATION-AND-ROLE-GOVERNANCE.md. First-round audits are provisional; do not infer sustained implementation or delivery ability without observing real work cycles.
