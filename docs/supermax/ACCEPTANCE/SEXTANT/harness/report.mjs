@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const argv = Object.fromEntries(process.argv.slice(2).map((a) => { const m = a.match(/^--([^=]+)=(.*)$/s); return m ? [m[1], m[2]] : [a.replace(/^--/, ''), '1']; }));
-const dirs = [].concat(argv.in || []);
+const dirs = process.argv.slice(2).filter((a) => a.startsWith('--in=')).map((a) => a.slice(5)); // repeatable
 if (!dirs.length || !argv.out) { console.error('need --in (repeatable) and --out'); process.exit(2); }
 const fullShas = Object.fromEntries((argv.sha || '').split(',').filter(Boolean).map((p) => p.split('=')));
 const SURFACES = ['home', 'catalog', 'film', 'reader', 'study', 'dive', 'session', 'session-entry'];
@@ -76,6 +76,7 @@ for (const { d, r } of results) {
       if (x.metrics && x.metrics.imgNoAlt) findings.push(`- ⚠ ${tag}: img без alt — ${x.metrics.imgNoAlt}`);
       if (x.metrics && x.metrics.canonical && /localhost/.test(x.metrics.canonical)) findings.push(`- ❌ ${tag}: canonical указывает на localhost (${x.metrics.canonical})`);
       if (x.metrics && x.metrics.lang === null) findings.push(`- ❌ ${tag}: нет \`<html lang>\``);
+      if (x.httpErrors && x.httpErrors.length) findings.push(`- ❌ ${tag}: HTTP ≥400 — ${x.httpErrors.slice(0, 5).join(' ; ')}`);
       if (x.consoleErrors && x.consoleErrors.length) findings.push(`- ⚠ ${tag}: console errors — ${x.consoleErrors.length} (первое: \`${x.consoleErrors[0].slice(0, 120)}\`)`);
       if (x.contrast && x.contrast.failed) {
         const seen = new Set();

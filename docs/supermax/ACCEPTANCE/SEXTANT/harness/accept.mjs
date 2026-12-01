@@ -405,6 +405,8 @@ async function runMode(browser, mode, vpName, vp, url, outPrefix) {
   const ctx = await browser.newContext(opts);
   const page = await ctx.newPage();
   const consoleErrors = [];
+  const httpErrors = [];
+  page.on('response', (r) => { if (r.status() >= 400) httpErrors.push(`${r.status()} ${r.url().replace(base, '')}`); });
   page.on('pageerror', (e) => consoleErrors.push(String(e.message).slice(0, 200)));
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text().slice(0, 200)); });
   const res = { mode, viewport: vpName };
@@ -462,6 +464,7 @@ async function runMode(browser, mode, vpName, vp, url, outPrefix) {
       res.keyboard = await keyboardWalk(page, url);
     }
     res.consoleErrors = consoleErrors.slice(0, 10);
+    res.httpErrors = [...new Set(httpErrors)].slice(0, 10);
   } catch (e) {
     res.error = String(e && e.message || e).slice(0, 300);
   } finally { await ctx.close(); }
