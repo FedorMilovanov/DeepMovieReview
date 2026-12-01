@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Ветка | `arena/79915da1-deepmoviereview` |
-| Кандидат (код) | **`3e480ef3cda8c6cc2f744e1fff82f46801ac3ffe`** |
+| Кандидат (код) | **`1356568a9f7fa0174e40c9557645896a41a6f936`** |
 | Дата | 2026-12-01 (UTC) |
 | PR | не открыт: решение о стволе за владельцем |
 | Авторство | переносы cherry-pick/merge с сохранением авторов; правки интегратора помечены |
@@ -25,6 +25,7 @@
 | Бренд | BRAND | `fcc671a` (файлы `site-identity`, `layout`, `page-metadata`) | перенос файлов |
 | a11y-пакет | BRAND | `fcc671a` (9 файлов) | cherry-pick, 3 конфликта |
 | a11y CSS рила/меню/оглавления | BRAND | **`20f7c51`** | cherry-pick + union-разрешение, автор сохранён |
+| Гейт имени | BRAND | `scripts/brand/rename-legacy-name.mjs` | перенесён + тест `tests/brand-name.test.mjs` |
 | Документация | IRIS | `a82e443`, `1558d19`, `f1975fe`, `4d8e958` | в той же ветке |
 
 Не вошло осознанно: домашняя страница `e81` (проигрывает GM-02), `20f7c51` (см. §4),
@@ -44,6 +45,9 @@
 | `investigation-acts-audit` | **EXIT 0** | все подпроверки `passed` |
 | `reader-gate-mutation-audit` | **6 / 6** | негативные контроли |
 | `test:a11y` (axe, Chromium, 31 скан) | **0 нарушений** | второй прогон; первый упал `Target crashed` на ENDING/1440 (инфраструктура, не дефект) |
+| `npm run lint` (eslint + oxlint) | **0 ошибок, 0 предупреждений** | `--max-warnings=0`, 262 файла |
+| `npm audit` | **0 уязвимостей** (prod и dev, 448 пакетов) | расходится с Dependabot (14) — см. §2.1 |
+| Гейт имени | **чисто** | 13 вхождений удалено в 18 файлах; HTML проверен |
 | rendered contrast, кандидат | **`/` 1440: 0/60; `/` 390: 0/45; film 390 NONE: 5/118, худший 1,28; film 1440 ENDING: 4/753, худший 2,23** | главная закрыта; плашка — P0 |
 
 Не прогнано и **не называется PASS**: eslint/oxlint, Firefox, WebKit, NVDA, VoiceOver, forced-colors,
@@ -67,6 +71,24 @@ LCP/CLS, `npm audit`, видео/LOOP, Vercel Preview/Production, SEO-индек
 | **`20f7c51`** (контраст рила/меню/оглавления) | **Ported** (`3e480ef`) | A/B показал: контент сохранён, изменений два — контраст и высота рила на 390 |
 | **DIVE / STUDY** | **Keep as is, P2** | три двери в исследование: продуктовое решение, не техническое |
 | **docs/98–100 (e81)** | **Не переносил** | документационная линия `652db278`; конфликт канонов не решаю в одиночку |
+
+### 2.1. Бренд, SEO и зависимости
+
+**Бренд был недоделан, и это моя интеграционная ошибка:** я перенёс `site-identity`, но не гейт
+BRAND, поэтому 13 вхождений старого имени жили в публичной выдаче — описания `/films` и
+`/methodology`, подпись «Редакция …», eyebrow DIVE, подвалы лабораторий, подпись иллюстрации,
+страница ошибки. Гейт перенесён (`scripts/brand/rename-legacy-name.mjs`), применён, обёрнут тестом
+`tests/brand-name.test.mjs`; в HTML `/films`, `/methodology`, `/dive` — **0 вхождений**.
+
+**SEO-механика работает как задумано, но зависит от окружения.** `noindex` на локальной сборке —
+следствие `indexingEnabled` в `layout.tsx`: без `DMR_SITE_URL`/`VERCEL_PROJECT_PRODUCTION_URL`
+публикация считается неразвёрнутой, canonical и OG уходят на `http://localhost:3000`. Это не дефект
+кода, а **условие деплоя**: на Vercel должен быть задан `DMR_SITE_URL`, иначе сайт уедет в noindex
+с localhost-каноникой.
+
+**`npm audit` даёт 0** на 448 пакетах, тогда как GAUGE сообщал 7 moderate на `next@16.4.3`, а
+Dependabot — 14. Расхождение означает, что база advisory в песочнице неполная; цифру **нельзя**
+считать приёмкой, порог надо считать по Dependabot.
 
 ### 3.5. A/B переноса `20f7c51` (код `3e480ef`)
 
@@ -142,7 +164,7 @@ URL для spoiler-уровней; мобильная иерархия перв�
 ## 7. Воспроизведение
 
 ```bash
-git checkout arena/79915da1-deepmoviereview   # 3e480ef
+git checkout arena/79915da1-deepmoviereview   # 1356568
 npm ci && npx tsc --noEmit
 node scripts/run-regression-tests.mjs          # 255/256, красный = тест 34
 npm run build && npx next start -p 3240
