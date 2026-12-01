@@ -2288,3 +2288,230 @@ reader-прогоны — на сборках с `DMR_PREVIEW_CONTENT_ENABLED=tr
 аннотации CI и локальный прогон. CLS — эмуляция 390×844, `next start`, без CDN. Ворктри
 `.arena/wt/{GM02,PR157,ENG,REGE}` оставлены с реальными `node_modules` и сборками; серверы
 :3210–:3213 остановлены.
+
+---
+
+## T. Второй дрейф за ход: полная CI-цепочка на пяти стволах и проверка РЕД.64
+
+Заголовок раздела: измерено 2026-12-01 03:10–03:40 UTC на `arena/dcd061ab-deepmoviereview` = **`524cec5`**
+(РЕД.64, +1 коммит к `615b6d6` из §S) и `arena/e81caa50-deepmoviereview` = **`d35404c`** (+1 коммит к
+`3a6f8e1`). Сборки production, `DMR_PREVIEW_CONTENT_ENABLED=true` (job-env CI), `DMR_SITE_INDEXING_ENABLED=true`,
+`DMR_SITE_URL=https://deepwaters.example.test`. Ворктри: `.arena/wt/{MAIN,REGE,ENG,GM02,PR157}`.
+Логи: `.arena/recon/reader-{MAIN-4fc661b,REGE-f76b95b,GM02-524cec5,PR157-d35404c}.log`,
+`mobile-{MAIN-4fc661b,REGE-f76b95b,ENG-d820fae,GM02-524cec5,PR157-d35404c}.log`,
+`reading-{MAIN-4fc661b,REGE-f76b95b,GM02-524cec5,PR157-d35404c}.log`, `study-evidence-GM02-524cec5.log`,
+`red64-probes.log`, `red64-ariatext.log`, `homelink-scene-entry.log`, `gates-{GM02-524cec5,PR157-d35404c}.log`.
+
+### T0. Что изменилось с §S
+
+Оба ствола ушли вперёд ещё на коммит, пока писался §S:
+
+| ствол | было в §S | стало | коммит |
+|---|---|---|---|
+| GM-02 | `615b6d6` | **`524cec5`** | РЕД.64 «hard clip-path media clip» (02:38) |
+| PR #157 | `3a6f8e1` | **`d35404c`** | «fix(reader): open corrections details before verifying» (03:03) |
+
+Кандидаты тоже публикуются: SEXTANT `255ad3c` (03:07), OCTANT `ccfa6f6` (03:09), IRIS `f675107` (02:54).
+`main` не двигался (`4fc661b`, 2026-11-05).
+
+### T1. Лечение из §S4.3c применено и подтверждено дважды
+
+`d35404c` меняет **только** `scripts/reader-regression.mjs` (+7/−2): `.first()` после `filter({ has: … })`
+и сужение `has` до `.articleTimelineBasis a[…]`, плюс раскрытие `details.articleVerdictContext` перед
+чтением `.articleCorrections` и повторное раскрытие приложения после перехода. Продуктовое дерево не
+изменено: `git diff --numstat 3a6f8e1..d35404c -- src` = **0 файлов**.
+
+Результат: локальный прогон — **`Reader checks: 92/92 passed; 0 failed`, rc=0**; аннотация CI на том же
+SHA — **`Reader checks: 92/92 passed; 0 failed. Engines: chromium.`** Это вторая независимая сверка моей
+оснастки с CI (первая — 89/92 на `3a6f8e1`). Третья и четвёртая получены в этом же разделе: собственный
+CI-скрипт GM-02 `study-evidence.mjs` дал локально **38/38 PASS, rc=0** при `study-evidence: success` в CI,
+а `main` дал локально **93/93, rc=0** при тех же 93/93 в аннотациях CI.
+
+### T2. Краснота переехала на следующий слой: цепочка целиком
+
+Шаг CI «Browser visual and reader audit» исполняет по каждому движку три скрипта подряд
+(`reader-regression.mjs` → `mobile-path-audit.mjs` → `reading-quality-audit.mjs`), и провал любого
+обрывает шаг. Пока reader падал, следующие слои не исполнялись вовсе. Теперь они видны. Все прогоны —
+chromium, локально, тем же способом, что и в §S1:
+
+| ствол | reader-regression | mobile-path-audit | reading-quality-audit |
+|---|---|---|---|
+| `main` `4fc661b` | **93/93** ✓ (CI совпал) | **16/16** ✓ | 22 passed / **1 fail** (в CI chromium этот слой прошёл) |
+| REGE `f76b95b` (P2) | **93/93** ✓ | **16/16** ✓ | 23 passed / **0 fail** ✓ |
+| ENG `d820fae` (P1) | **47/93** (46 fail) | **1/16** (15 fail) | не прогонялся |
+| GM-02 `524cec5` | **47/93** (46 fail) | **1/16** (15 fail) | 22 passed / **11 fail** |
+| PR #157 `d35404c` (P6) | **92/92** ✓ (CI совпал) | **1/16** (15 fail) | 23 passed / **10 fail** |
+
+Сопоставимость: reader — 93 чека на четырёх стволах и 92 на PR #157 (после удаления теста, S4.3d);
+mobile-path — 6 `await check(` × 4 контекста (320/390 px × JS/no-JS) = 16 на всех пяти.
+**reading-quality между стволами несопоставим**: 17 `await check(` на `main`/REGE, 23 на ENG,
+24 на GM-02/PR #157 — каждый ствол гоняет свою версию скрипта, поэтому в таблице имеют смысл только
+строки GM-02 и PR #157 между собой и строка REGE сама по себе.
+
+**REGE — единственный ствол, зелёный на всех трёх слоях.** Его собственный CI красный только на шаге
+«Audit all locked dependencies» (`next 16.4.3`, N1), до браузерных слоёв дело не доходит.
+
+### T3. Первопричина 15 провалов mobile-path — одна ссылка на главной
+
+Сигнатуры провалов на GM-02, ENG и PR #157 **идентичны** (по 10 `AssertionError`, 5 `false !== true`,
+4 таймаута `locator.getAttribute` в ожидании `#scene-lenses-truman-sc-day-10909`, 4 `0 !== 1`,
+2 `null !== ''`), то есть причина общая и унаследованная, а не созданная сегодняшними коммитами.
+
+Первый чек цепочки (`${width}px ${js} homepage → scene → evidence by keyboard`) начинает с главной:
+
+```js
+await page.goto(`${base}/`, { waitUntil: "load" });
+const entry = page.locator('a[href$="#scene-truman-sc-day-10909"]');
+assert.equal(await entry.count(), 1);          // ← здесь 0 !== 1
+```
+
+Живой замер (`homelink.mjs`, 390×844, лог `homelink-scene-entry.log`):
+
+| ствол | `a[href$="#scene-truman-sc-day-10909"]` на главной | любых `a[href*="#scene-"]` | `#scene-lenses-…` |
+|---|---|---|---|
+| `main` `4fc661b` | **1** — «Сцены и опоры / От наблюдения к его основанию / Без спойлеров →» | 2 | 1 |
+| REGE `f76b95b` | **1** — та же карточка | 2 | 1 |
+| ENG `d820fae` | **0** | 0 | 0 |
+| GM-02 `524cec5` | **0** | 0 | 0 |
+| PR #157 `d35404c` | **0** | 0 | 0 |
+
+Источник: `main:src/app/page.tsx:681` (`href={`${base}#scene-${data.sceneExample.sceneId}`}`) и
+`page.tsx:330` («К сцене и её прочтениям →» на `#scene-lenses-${example.sceneId}`); у REGE те же строки
+под номерами 682 и 331. На интегрированных стволах главная пересобрана по РЕД.49/52, и обеих ссылок нет —
+рендерер `<details className="sceneLensDetails" id={`scene-lenses-${scene.id}`} open>` в
+`src/components/film-modules/scene-table.tsx:116` при этом **сохранён на всех стволах**: блок шести
+прочтений существует, но войти в него с главной нечем. Остальные 14 провалов — каскад: путешествие
+клавиатурой не прибывает на страницу фильма, поэтому `#scene-lenses-…`, колонки статьи и таблицы не
+находятся (те самые 4 таймаута и `false !== true`).
+
+Это не «продукт сломан», а **столкновение продуктового решения с контрактом**: контракт требует вход в
+сцену с главной, композиция РЕД.49/52 его убрала. Дешёвых выходов два — вернуть эквивалентную ссылку
+(достаточно одного `a[href$="#scene-<id>"]` в существующей композиции, что не противоречит РЕД.49/52)
+либо явно править `mobile-path-audit.mjs` решением владельца. Каскадность делает эту точку самой
+выгодной из всех измеренных: одна ссылка стоит 15 красных строк на ствол.
+
+### T4. reading-quality: общий набор провалов и одна средовая оговорка
+
+Общие для GM-02 и PR #157 (то есть унаследованные от GM-02-стандарта):
+
+| чек | причина в логе |
+|---|---|
+| `full article and SIRIUS round trip on phone` / `on desktop` | `locator.waitFor: Timeout 30000ms` — `.diveStandalone[data-room="sirius"]` не становится видимой |
+| `reader journey phone` / `desktop` | `0 !== 2` |
+| `hero motion contract: still plate, owner's films via seamless loop` | «arch plays the owner's Gemini film as a seamless two-copy loop» |
+| `journal and catalogue show the same published jacket` | на PR #157 «requests did not settle» (три `_rsc`-запроса), на GM-02 таймаут |
+| `outline` / `outline small-phone` | «outline and menu overlap» |
+| `safe-area insets` | — |
+
+Только GM-02: `fallback contents works when scripts are blocked`, `desktop navigation reselects the
+journal fragment with keyboard focus` (`TypeError: Failed to execute 'getComputedStyle' on 'Window':
+parameter 1 is not of type 'Element'` — скрипт аудита падает на отсутствующем элементе). Только PR #157:
+`footer`. `main`: единственный провал `outline: modified click opens the projected fragment in a new tab`.
+
+**Средовая оговорка, обязательная к этому слою.** Провал `main` локален: в CI на `4fc661b` chromium прошёл
+reader (93/93) и дошёл до firefox и webkit, значит слой reading-quality в CI на chromium был зелёным.
+Следовательно, как минимум один чек этого слоя чувствителен к среде (модифицированный клик в headless),
+и отдельные провалы GM-02/PR #157 нельзя объявлять продуктовыми дефектами без перепроверки. Контроль
+здесь слабее, чем в T2/T3: REGE зелёный в той же оснастке, но его версия скрипта содержит 17 чеков
+против 24, то есть пересекается с падающими не полностью.
+
+Отдельный новый пункт матрицы: комната SIRIUS (`.diveStandalone[data-room="sirius"]`) не открывается в
+сценарии «полная статья → SIRIUS → обратно» ни на GM-02, ни на PR #157. В §Q я мерил `/dive` как маршрут
+(200, perf 99/100) и deep link `#dive-entry-title`, но не этот сценарий — пробел мой, а не только их.
+
+### T5. РЕД.64: что подтверждено и что подтвердить нельзя
+
+Правка заворачивает постер, обе копии лупа и скрим в `<span className="coverReelMedia" aria-hidden="true">`
+с `clip-path: inset(0 round 14px)`; индекс и подпись остаются снаружи. Замеры
+(`red64.mjs`, `ariatext.mjs`, 1440×900 и 390×844):
+
+- обёртка: `clip-path: inset(0px round 14px)`, `overflow: hidden`; внутри `picture.coverReelPoster`,
+  **2×** `video.coverReelVideo`, `span.coverReelScrim`; снаружи `span.coverReelIndex`, `span.coverReelCaption`;
+- **текст внутри обёртки = ""**, фокусируемых потомков = **0**, элементов с доступным именем
+  (`img[alt]:not([alt=""])`, `[aria-label]`) = **0** ⇒ `aria-hidden` ничего не скрывает от AT;
+  доступное имя ссылки-карточки не затронуто (текст «01 Шоу Трумана 1998 Опубликовано Открыть разбор»,
+  `aria-label` отсутствует);
+- axe на обеих ширинах: **1 moderate** `landmark-complementary-is-top-level` на `aside` — тот же узел, что
+  в §Q и K2.2; новых нарушений РЕД.64 не добавил (`aria-hidden-focus` не сработал, потому что
+  фокусируемых внутри нет);
+- hover: `transform: matrix(1,0,0,1,0,-4)`, бокс видео совпадает с боксами карточки и обёртки,
+  **утечка 0 px**, `data-playing` установлен, `opacity: 1`;
+- собственный evidence-скрипт ветки: `PASS РЕД.62 … {"contain":"paint","overflow":"hidden","radius":"14px",
+  "videoBackface":"visible","videoTransform":"none"}` и `PASS РЕД.64 … {"mediaClip":"inset(0px round 14px)",
+  "mediaOverflow":"hidden","videoInMedia":true}` — локально 38/38, в CI `study-evidence: success`.
+
+**Что подтвердить нельзя.** Комментарий коммита прямо говорит, что утечка «hardware-GPU-specific» и что
+владелец подтвердил её сохранение после РЕД.62. Моя среда — headless Chromium с программным
+композитингом: я измерял 0 px утечки и на РЕД.62, то есть **воспроизвести сам дефект здесь невозможно,
+а значит невозможно и подтвердить лечение**. Всё, что этот раздел доказывает: клип присутствует,
+корректной формы, оборачивает видео, не ломает раскладку, axe и доступное имя. Ответ на вопрос «течёт ли
+по-прежнему» даёт только железо владельца — строка F5 «только реальное устройство» получает второй
+экземпляр.
+
+### T6. `Rendered contrast (webkit)`: единственное опрокидывание на коммите без продуктового diff
+
+История чека на линии PR #157 и соседних стволах (`gh api …/check-runs`):
+
+| SHA | 255f53d | 9a0ee3f | 3a6f8e1 | **d35404c** | ENG d820fae | REGE f76b95b | PR153 06c699a |
+|---|---|---|---|---|---|---|---|
+| `Rendered contrast (webkit)` | success | success | success | **failure** | success | success | success |
+
+Продуктовое дерево между `3a6f8e1` (success) и `d35404c` (failure) идентично — изменён только тестовый
+скрипт (T1). Аннотация провала — утверждение оснастки, а не продукта:
+`webkit-390-0 /: AssertionError [ERR_ASSERTION]: Background PNG must be opaque`
+(`scripts/lib/contrast-pixels.mjs:33` ← `scripts/lib/rendered-contrast.mjs:463 leaked()`).
+Вывод: провал не атрибутируем коммиту; нужен повторный прогон, а чек следует считать нестабильным до
+двух зелёных подряд. Блокирующий PR красный такого рода дороже продуктового: он обесценивает сигнал.
+
+### T7. Fail-open из S4.2 не закрыт
+
+Повтор на `524cec5`: скрипты разрешены, `/_next/static/chunks/**/*.js` заблокированы (11 файлов,
+`pageerror` 0) → in-flow оглавление `display:none, h=0`, портал `display:none, h=0` ⇒ оглавления нет
+вовсе. РЕД.64 `outline.css` и `layout.tsx` не трогал.
+
+### T8. Гейты на новых верхушках
+
+Оба ствола: `tsc --noEmit` 0, `npm run lint` 0 предупреждений, `style-contract` прошёл (73 CSS на GM-02,
+75 на PR #157), раннер **196/196**, `npm run build` (preview) 0. Логи
+`gates-GM02-524cec5.log`, `gates-PR157-d35404c.log`. То есть статический слой по-прежнему не видит
+ни одной из проблем T2–T4: все они браузерные.
+
+### T9. Последствия для плана F3 (обновление S5)
+
+1. **P2 (REGE) — единственный измеренно зелёный ствол по всей браузерной цепочке** (93/93, 16/16, 0 fail).
+   Оговорки §O/N4 в силе: его главная — композиция `main`, отменённая РЕД.49/52, поэтому слияние требует
+   `--ours` для `src/app/page.tsx`, а это возвращает вопрос T3 (вход в сцену с главной) в явном виде.
+2. **P6 (PR #157)**: reader-контракт закрыт и подтверждён CI; мобильные пути и качество чтения красные,
+   но унаследованы от GM-02-стандарта, а не созданы сегодняшними коммитами. Перенос лестницы и
+   study-маршрутов из PR #157 не лечит ни один из 15 mobile-провалов.
+3. **P1 (ENG)**: 47/93 reader и 1/16 mobile — профиль идентичен GM-02. Как фундамент без предварительного
+   переноса органа спойлеров в поток (S3) и входа в сцену с главной (T3) ENG не проходит собственную CI-цепочку.
+4. **Слепая зона GM-02 измерена полностью**: 46 + 15 + 11 провалов при том, что на ветке исполняется
+   только `study-evidence` (38/38). Ветка, на которую владелец ссылается как на магистраль, не имеет
+   Coverage ни по одному из трёх браузерных слоёв.
+5. **G15 (§S) подтверждён практикой**: локальный прогон всей цепочки на одном стволе занимает ~10 минут
+   и заменяет отсутствующий CI; команда воспроизведения — в T10.
+6. **Две самые выгодные точки ремонта** из всех измеренных за пять разделов: одна ссылка на главной
+   (15 красных строк, T3) и `.first()` в трёх локаторах (уже сделано владельцем, T1). Обе — не продуктовые
+   решения, а механика; обе закрывают слой целиком.
+
+### T10. Ограничения и воспроизведение
+
+Chromium-only: firefox и webkit в этой среде недоступны, поэтому webkit-провал `main` (1 из 93) и
+T6 не перепроверены; CI PR #157 до других движков не доходит. Все прогоны — на сборках с preview-контентом
+(job-env CI); `inspect-reading-pdf.py` (четвёртый скрипт шага, требует python-библиотеки PDF) не
+прогонялся; тесты, требующие ffmpeg, по-прежнему не исполняются. Локальная reading-quality на `main` дала
+1 провал, которого нет в CI, — средовая чувствительность этого слоя доказана, а не предполагается.
+
+Воспроизведение (одна строка на слой, `CHROME_BIN` — путь к Chromium, сервер — `next start` в preview-режиме):
+
+```
+BASE_URL=http://127.0.0.1:3210 CHROME_BIN=/tmp/chromium READER_BROWSERS=chromium  node scripts/reader-regression.mjs
+BASE_URL=http://127.0.0.1:3210 CHROME_BIN=/tmp/chromium MOBILE_BROWSER=chromium    node scripts/mobile-path-audit.mjs
+BASE_URL=http://127.0.0.1:3210 CHROME_BIN=/tmp/chromium READING_BROWSER=chromium   node scripts/reading-quality-audit.mjs
+BASE_URL=http://127.0.0.1:3210 CHROMIUM_PATH=/tmp/chromium                          node scripts/study-evidence.mjs
+```
+
+CI-статусы сняты через `gh api repos/FedorMilovanov/DeepMovieReview/commits/<sha>/check-runs` и
+`…/check-runs/<id>/annotations`; список шагов — `gh run view <run-id> --json jobs`. Серверы :3210–:3214
+остановлены после замеров; ворктри пяти стволов оставлены со сборками для повторных прогонов.
