@@ -640,3 +640,25 @@ different experiences, and they must be measured separately.
   path was hiding: instant landing made a 44px handover visible that smooth scrolling had masked.
 - **Leave the gate behind.** Every stability fix ships with a runnable audit that fails on the
   measured defect, with its thresholds and its uncovered engines stated in the file.
+
+## 38. Transient state costs no layout
+
+A state that exists only until scripts run must not own space in the reading flow.
+
+- **No service paragraph that hydration deletes.** A notice rendered before hydration and removed
+  after it lifts everything below it. On the film index one sentence owned 53px of text plus margins
+  and moved the whole list by 92px — CLS 0.0399 at 390, on a route the article-only gate never opened.
+- **Put the explanation where it costs nothing.** A field's placeholder is visible in every state,
+  including scripts off and scripts blocked, and occupies no flow. Longer wording belongs in
+  `visuallyHidden` text bound with `aria-describedby`, so assistive technology keeps it.
+- **Keep the explanation served.** Moving a notice out of the flow is not deleting it: the server
+  markup must still contain it, still reference it, and still describe the disabled state. A contract
+  that asked for the wording is updated to ask for the wording *and* the zero-flow placement, never
+  weakened to silence.
+- **Do not state the obvious in the page body.** «Доступен после загрузки скриптов» is the class of
+  sentence the editorial standard bans. A disabled control already shows its state.
+- **Coverage is every published route, both phases.** Measure entry and reading (scroll to the end),
+  at both reader widths. Eleven of twelve routes were already clean; the twelfth was invisible to a
+  gate that only opened the article. Leave the sweep behind as a runnable script.
+- **Remove what the change orphans.** A class left behind by a deleted element fails the dead-style
+  check; delete it in the same change.

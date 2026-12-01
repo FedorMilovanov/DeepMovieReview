@@ -6614,7 +6614,11 @@ test("comparison is source-bound, symmetric, static without scripts and server-p
   const markup = renderToStaticMarkup(createElement(FilmComparisonView, { comparison, evidence: film.evidence ?? [] }));
   assert.match(markup, /Труман Бёрбанк/);
   assert.match(markup, /Вацлав Гавел/);
-  assert.match(markup, /Выбор сторон доступен после загрузки скриптов/);
+  // The no-script explanation must still be served, but it may not own the
+  // reading flow: a paragraph deleted at hydration lifts the table below it.
+  assert.match(markup, /Выбор сторон недоступен, пока не загружены скрипты/);
+  assert.match(markup, /id="truman-comparison-controls-unavailable" class="visuallyHidden"/);
+  assert.match(markup, /aria-describedby="truman-comparison-controls-unavailable"/);
   assert.match(markup, /Сила бессильных/);
   assert.equal((markup.match(/scope="row"/g) ?? []).length, 7);
   assert.match(markup, /id="truman-comparison"/);
@@ -7561,4 +7565,28 @@ test("no-JS contents stays an open list, and a deep link holds its landing line"
 
   const layout = readFileSync("src/app/layout.tsx", "utf8");
   assert.match(layout, /<ReaderInitialAnchor \/>/);
+});
+
+test("pre-hydration notices never own the reading flow", () => {
+  const filter = readFileSync("src/components/film-index-filter.tsx", "utf8");
+  const comparison = readFileSync("src/components/film-comparison.tsx", "utf8");
+
+  // A service sentence rendered in the flow and deleted at hydration lifts
+  // everything below it: the index list moved 92px, CLS 0.0399 at 390. The
+  // explanation must live where it costs no layout, and stay reachable.
+  assert.match(filter, /<p id="film-filter-unavailable" className="visuallyHidden">/);
+  assert.match(filter, /placeholder=\{hydrated \? "Название, год, статус…" : "Поиск пока недоступен"\}/);
+  assert.match(filter, /aria-describedby=\{!hydrated \? "film-filter-unavailable" : undefined\}/);
+  assert.match(comparison, /className="visuallyHidden"/);
+  assert.match(comparison, /aria-describedby=\{!hydrated \? `\$\{comparison\.id\}-controls-unavailable` : undefined\}/);
+
+  // The visible wording is gone from both, and no orphan class is left behind.
+  assert.doesNotMatch(filter + comparison, /доступен после загрузки скриптов|доступна после загрузки скриптов/);
+  assert.doesNotMatch(filter + comparison, /comparisonFallback/);
+  const comparisonCss = readStylesheet("src/styles/modules/comparison.css");
+  assert.doesNotMatch(comparisonCss, /comparisonFallback/);
+
+  // The hidden helper must really be out of the flow, not merely small.
+  const primitives = readStylesheet("src/styles/primitives.css");
+  assert.match(primitives, /\.visuallyHidden \{[^}]*position: absolute;/);
 });

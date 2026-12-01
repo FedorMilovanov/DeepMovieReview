@@ -70,7 +70,7 @@ export function FilmComparisonView({ comparison, evidence: evidenceRecords }: {
       <h2 id={`${comparison.id}-title`}>{comparison.heading}</h2>
       <p className="sectionIntro">{comparison.introduction}</p>
       <p className="comparisonLimitation">{comparison.limitation}</p>
-      <div className="comparisonControls">
+      <div className="comparisonControls" aria-describedby={!hydrated ? `${comparison.id}-controls-unavailable` : undefined}>
         <fieldset>
           <legend>Первая сторона</legend>
           <div className="comparisonChoices">
@@ -99,7 +99,15 @@ export function FilmComparisonView({ comparison, evidence: evidenceRecords }: {
           Поменять местами
         </button>
       </div>
-      {!hydrated ? <p className="comparisonFallback">Выбор сторон доступен после загрузки скриптов; сравнение Трумана и Гавела приведено ниже.</p> : null}
+      {/* Same class of defect as the index filter: a service sentence in the
+          flow that hydration deletes, lifting the table below it. The disabled
+          controls already show their state; the wording stays for assistive
+          technology and costs no layout. */}
+      {!hydrated ? (
+        <p id={`${comparison.id}-controls-unavailable`} className="visuallyHidden">
+          Выбор сторон недоступен, пока не загружены скрипты. Сравнение приведено ниже.
+        </p>
+      ) : null}
       <p className="comparisonStatus" role="status">Сравниваются: {left.name} и {right.name}.</p>
       <p className="microLabel comparisonScrollHint">Таблицу можно прокрутить по горизонтали.</p>
       <div className="comparisonViewport" role="region" aria-label="Сравнительная таблица решений" tabIndex={0}>

@@ -1,0 +1,212 @@
+{
+  "revision": "5710a020bb1e9dcc216836ed35bde5224abb82a1",
+  "playwright": "1.64.1",
+  "base": "http://127.0.0.1:3717",
+  "thresholds": {
+    "maxCls": 0.02
+  },
+  "results": [
+    {
+      "width": 390,
+      "route": "/",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "route": "/films",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "route": "/methodology",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "route": "/films/the-truman-show?spoilers=major",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "route": "/films/the-truman-show/article?spoilers=major",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "route": "/films/the-truman-show/making",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "route": "/labs/living-frame",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "route": "/labs/moral-lens",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "route": "/labs/narrative-permission",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "route": "/labs/relationship-observatory",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "route": "/labs/scene-autopsy",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "route": "/labs/six-lenses",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "route": "/films",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "route": "/methodology",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "route": "/films/the-truman-show?spoilers=major",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "route": "/films/the-truman-show/article?spoilers=major",
+      "entry": 0.0008,
+      "reading": 0,
+      "shifts": [
+        {
+          "phase": "entry",
+          "value": 0.0008,
+          "startTime": 302,
+          "sources": [
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "route": "/films/the-truman-show/making",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "route": "/labs/living-frame",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "route": "/labs/moral-lens",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "route": "/labs/narrative-permission",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "route": "/labs/relationship-observatory",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "route": "/labs/scene-autopsy",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "route": "/labs/six-lenses",
+      "entry": 0,
+      "reading": 0,
+      "shifts": [],
+      "pageErrors": []
+    }
+  ],
+  "failures": []
+}
