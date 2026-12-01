@@ -29,7 +29,7 @@ class VerifyPackTests(unittest.TestCase):
         self.temp.cleanup()
 
     def write_fixture(self, entries: list[tuple[str, bytes]], manifest_entries=None) -> None:
-        with zipfile.ZipFile(self.archive, "w", compression=zipfile.ZIP_DEFLATED) as pack:
+        with zipfile.ZipFile(self.archive, "w", compression=zipfile.ZIP_STORED) as pack:
             for name, data in entries:
                 pack.writestr(name, data)
 
