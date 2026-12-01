@@ -1,0 +1,2 @@
+no-preference {"kickerColor":"rgb(216, 192, 157)","kickerFont":"10.88px","gold":"#d8c09d","matches":false,"scrim":"linear-gradient(rgba(3, 3, 3, 0) 0%, rgba(3, 3, 3, 0.7) 20%, rgba(3, 3, 3, 0.72) 100%)","scrimOpacity":"1"}
+prefers-contrast:more {"kickerColor":"rgb(216, 192, 157)","kickerFont":"10.88px","gold":"#d8c09d","matches":true,"scrim":"linear-gradient(rgba(3, 3, 3, 0) 0%, rgba(3, 3, 3, 0.7) 20%, rgba(3, 3, 3, 0.72) 100%)","scrimOpacity":"1"}
