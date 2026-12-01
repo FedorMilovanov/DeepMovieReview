@@ -11,7 +11,7 @@ import { GET as getFilmStill } from "../src/app/film-stills/[file]/route";
 import { EvidenceBasisLine } from "../src/components/evidence-basis";
 import { FilmEvidenceMap } from "../src/components/film-modules/evidence-map";
 import { SourcesMethodModuleView } from "../src/components/film-modules/module-components";
-import { requireFilmPackageBySlug } from "../src/data/film-registry";
+import { filmPackages, requireFilmPackageBySlug } from "../src/data/film-registry";
 import { FilmSceneTable } from "../src/components/film-modules/scene-table";
 import { FilmComparisonView } from "../src/components/film-comparison";
 import { theFastAndTheFuriousDraftPackage } from "../src/data/films/the-fast-and-the-furious";
@@ -7914,4 +7914,76 @@ test("scene study announces the whole statement, not only the prose, when the be
     "exactly one live region spans the statement");
   assert.match(view, /className="studyCoverage" aria-live="polite"/,
     "the coverage panel keeps its own separate announcement");
+});
+
+test("a claim may not assert what its own cited evidence says it cannot establish", () => {
+  // Film 001's evidence record for the kitchen frame states outright that the
+  // gesture's intent cannot be determined from stills. Two claims citing that very
+  // record asserted it anyway: the moral summary called the tools "a threat", and a
+  // character field said they "betray panic". The corrections table in the article
+  // already ruled the opposite. A summary is an interpretive claim, so its support
+  // has to carry it — this walks the real registry, not the source text.
+  const disclaimed = /нельзя определить намерение|не доказывает намерений|нельзя установить|не устанавливают|не устанавливает|не доказывает отсутствие/i;
+  const asserts = /угроза|угрожает|выдают панику|намеренно|собирается ударить|заносит для удара/i;
+
+  const scan = (
+    evidence: Map<string, string>,
+    claims: Array<{ where: string; text: string; ids: readonly string[] }>,
+  ): string[] => {
+    const found: string[] = [];
+    for (const claim of claims) {
+      const limits = claim.ids.filter((id) => disclaimed.test(evidence.get(id) ?? ""));
+      if (!limits.length || !asserts.test(claim.text)) continue;
+      found.push(`${claim.where} cites ${limits.join(",")}: ${claim.text.slice(0, 80)}…`);
+    }
+    return found;
+  };
+
+  // Self-proof: the detector must catch an overreach and must leave alone both a
+  // claim that stays inside the limit and one whose evidence carries no limit.
+  const fixtureEvidence = new Map([
+    ["limited", "Мэрил держит инструменты перед собой. По отдельным кадрам нельзя определить намерение этого жеста."],
+    ["plain", "На столе лежит упаковка."],
+  ]);
+  assert.equal(
+    scan(fixtureEvidence, [{ where: "overreach", text: "инструменты — тоже угроза", ids: ["limited"] }]).length,
+    1,
+    "an assertion beyond a disclaiming record is caught",
+  );
+  assert.deepEqual(
+    scan(fixtureEvidence, [
+      { where: "inside", text: "намерение жеста по кадрам не установить", ids: ["limited"] },
+      { where: "unlimited", text: "упаковка — угроза", ids: ["plain"] },
+    ]),
+    [],
+    "a claim inside the limit, and one whose evidence sets no limit, are left alone",
+  );
+
+  const offenders: string[] = [];
+  for (const pkg of filmPackages) {
+    const evidence = new Map<string, string>();
+    for (const record of pkg.evidence ?? []) evidence.set(record.id, record.observation ?? "");
+    const claims: Array<{ where: string; text: string; ids: readonly string[] }> = [];
+    for (const filmModule of pkg.modules ?? []) {
+      const record = filmModule as unknown as Record<string, unknown>;
+      if (typeof record.summary === "string") {
+        const support = record.summarySupport as { evidenceIds?: string[] } | undefined;
+        claims.push({ where: `${pkg.film.slug} ${filmModule.kind}.summary`, text: record.summary, ids: support?.evidenceIds ?? [] });
+      }
+      for (const character of (record.characters as Array<Record<string, unknown>> | undefined) ?? []) {
+        const support = (character.interpretiveSupport ?? character.profileSupport) as { evidenceIds?: string[] } | undefined;
+        for (const field of ["selfDeception", "believes", "contradiction", "arcSummary", "wants", "fears"] as const) {
+          const value = character[field];
+          if (typeof value !== "string") continue;
+          claims.push({
+            where: `${pkg.film.slug} ${String(character.id ?? "?")}.${field}`,
+            text: value,
+            ids: support?.evidenceIds ?? [],
+          });
+        }
+      }
+    }
+    offenders.push(...scan(evidence, claims));
+  }
+  assert.deepEqual(offenders, []);
 });
