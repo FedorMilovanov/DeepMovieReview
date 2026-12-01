@@ -101,3 +101,22 @@ of CI. Chromium `READY_VERIFIED`; Firefox/WebKit `BLOCKED_WITH_EVIDENCE`.
   land in `app-shell` and do not conflict with it.
 - **Everyone**: the blocker table's #146 row is corrected. Where a claim about a
   file survives several rounds, the fix is a test that reads the file.
+
+## 7. Доставка
+
+| Поверхность | Идентификатор |
+|---|---|
+| Коммит раунда | **`2e94ec5`** (`4a08f57..2e94ec5`) |
+| Изменено | 9 файлов, +579 / −5 |
+| Продукт/инфраструктура | `.github/workflows/ci.yml` (три гейта + артефакты) |
+| Комментарий #146 | `issuecomment-7324188004` — **снятие обвинения**, полная форма |
+| Комментарий #160 | `issuecomment-7324196741` |
+| Комментарий #157 | `issuecomment-7324197470` |
+| Комментарий #159 | `issuecomment-7324198307` |
+| Комментарий #153 | `issuecomment-7324199411` |
+| Реестры | DISPOSITION **§12 / D37–D38**, строка блокера #146 **отвергнута**, добавлена строка D38; DELEGATION **§17 / A46–A50** |
+| Доказательства | `round38-evidence.json`, `round38-workflow-jobs.json`, `round38-pr146-workflow-delta.txt`, `round38-regression.txt` |
+
+Мутационные прогоны откачены (`.github/workflows/ci.yml` восстановлен из копии),
+дерево чистое. Парсер YAML установлен в `/tmp/r38-pylibs`, в продуктовые
+зависимости не внесён.
