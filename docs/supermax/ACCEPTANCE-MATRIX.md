@@ -23,20 +23,24 @@
 | axe, Chromium | **pass** | 31 скан / 0 нарушений | `34464e8` |
 | Rendered contrast (Chromium) | **pass** | после переноса R29 (`34464e8`): 23 замера, 5 872 диапазона, **0 ниже порога, 0 missing**, tileLimit false везде, exit 0. До переноса: 2 состояния с 4 `missing owners` при 0 диапазонов ниже нормы | `34464e8` |
 | Rendered contrast (Firefox) | **pass** | CI, голова `c9d651b` (код `34464e8`): success. Локально NOT RUN — движка нет; числа недоступны | `c9d651b` |
-| Rendered contrast (WebKit) | **FAIL: инвариант захвата, не WCAG** | аннотация: `Background PNG must be opaque 254 !== 255`, `contrast-pixels.mjs:33` из `leaked()`; вердикта по диапазонам нет. До переноса R29 WebKit падал раньше и по другой причине (те же 4 `missing owners`, что у chromium). Разбор и варианты — `PROPOSALS/WEBKIT-OPAQUE-CAPTURE.md` | `c9d651b` |
+| Rendered contrast (WebKit) | **pass, но нестабильно** | на одном коде два исхода: `c9d651b` — failure `Background PNG must be opaque 254 !== 255` (`contrast-pixels.mjs:33` из диагностического `leaked()`), `520534f` — **success**. Вердикта по диапазонам в упавшем прогоне не было. Разбор — `PROPOSALS/WEBKIT-OPAQUE-CAPTURE.md` | `520534f` |
 | `tests/bundle-tools.test.mjs` | **не выполнен в валидной среде** | нужен ffmpeg ≥ 5.1 (`-fps_mode`); в песочнице только 4.0 | — |
 
-## 2. CI (job-level, голова `34464e8` — до переноса R29 снято на `9d27f07`)
+## 2. CI (job-level)
+
+Логи CI из песочницы не скачиваются (`blob.core.windows.net` → `EOF`), но **аннотации check-run читаются** —
+формулировки причин ниже взяты оттуда, а не выведены по конклюжену. Где замер снят на другой голове,
+это указано: голова `9d27f07` — код до переноса R29, `34464e8`/`c9d651b` — после.
 
 | Job | Итог | Комментарий |
 |---|---|---|
-| Accessibility axe (three engines) | success | три движка, не только Chromium; локально подтверждён только Chromium (31 скан / 0) |
+| Accessibility axe (three engines) | **success** на `520534f` | три движка, не только Chromium; локально подтверждён только Chromium (31 скан / 0) |
 | Actual AT (windows-2022) | success | реальный NVDA |
-| Actual AT (macos-15) | success (повтор на том же коде) | на `bf568e5` — failure, на `9d27f07` с тем же кодом (разница только `docs/`) — success: флейк раннера, не дефект |
-| Rendered contrast (chromium) | success | после переноса R29 фикс подтверждён и в CI; локально 23 замера, 5 872 диапазона, 0 ниже порога, 0 missing |
-| Rendered contrast (firefox) | success | тот же фикс; локально Firefox нет, конклюжен без чисел |
-| Rendered contrast (webkit) | **failure** | открыто: chromium и firefox зелёные, WebKit красный; локально движка нет, логи недоступны |
-| app-shell | failure | воспроизведён по шагам: единственный кандидат-зависимый красный — тест 34 |
+| Actual AT (macos-15) | cancelled на `520534f`; на `c9d651b` — failure по **таймауту** | аннотация: `safari-voiceover: eight-minute scenario deadline at mobile evidence outcome`. Тот же job проходит на других головах (`1d69615`, `9d27f07`) → тайминг раннера, не дефект доступности. Но и доказательством для этой головы не является: сценарий не дошёл до конца |
+| Rendered contrast (chromium) | **success** | после переноса R29; локально 23 замера, 5 872 диапазона, 0 ниже порога, 0 missing |
+| Rendered contrast (firefox) | **success** | тот же фикс; локально Firefox нет, конклюжен без чисел |
+| Rendered contrast (webkit) | **success** на `520534f` | но на `c9d651b` тот же код падал: `254 !== 255` в `leaked()`. Нестабильный путь инструмента, не WCAG; оба исхода зафиксированы |
+| app-shell | failure | воспроизведён по шагам; единственный кандидат-зависимый красный — тест 34 |
 | Native iOS Safari, Swift CodeQL | без завершения | висят и на прошлых головах |
 
 ## 3. Качество, не входящее в блокирующие
@@ -105,7 +109,7 @@
 | `app-shell` | failure | failure | `main` красный уже сейчас; у кандидата причина — **тест 34** |
 | `Rendered contrast (chromium)` | success | **pass локально после R29** (§3.19); конклюжен на новой голове — сверить | регресс сигнала снят переносом фикса, а не ослаблением порогов |
 | `Rendered contrast (firefox)` | success | **pass** после R29 | регресс снят |
-| `Rendered contrast (webkit)` | success | **failure** | **остаётся один новый красный**: падает инвариант непрозрачности захвата (254 ≠ 255) из v1-кода, впервые достигнутый; вердикта по контрасту нет |
+| `Rendered contrast (webkit)` | success | **success** на `520534f` | нового красного нет; нестабильность инструмента (был один упавший прогон на том же коде) описана отдельно |
 | `Actual AT (macos-15)` | failure | success | кандидат **лучше** `main` |
 | `Native iOS Safari` | failure | в процессе | унаследованный красный, не от кандидата |
 | `Accessibility axe (three engines)` | success | success | без изменений |
@@ -115,8 +119,8 @@
 `npm audit` даёт **0** (`1d69615`). Полного исчезновения алертов я не обещаю — они считаются по манифесту
 default branch, — но зависимости кандидата чище, чем у v1.
 
-Отсюда честная формулировка для решения: мерж **не делает `main` зелёным** (`app-shell` уже красный) и
-**добавляет один новый красный** — `Rendered contrast`, из-за дырки в аудите, которую я не имею права
-закрыть сам. Оба пункта имеют владельцев (§5).
+Отсюда честная формулировка для решения: мерж **не делает `main` зелёным** (`app-shell` и `Native iOS Safari`
+красные уже там) и, по последнему прогону на `520534f`, **не добавляет ни одного нового красного**: три движка
+`Rendered contrast` зелёные, `app-shell` падает по тесту 34 — тому же, что блокирует приёмку.
 
 Пока пункт 1 (тест 34) открыт, кандидат **не готов к мержу** — независимо от всего зелёного выше.
