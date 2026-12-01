@@ -193,16 +193,13 @@ export function ProductionDossierView({
               ))}
               <img
                 src={cover.src}
-                alt={cover.alt}
+                alt={`Авторская иллюстрация, не кадр из фильма. ${cover.alt}`}
                 width={cover.width}
                 height={cover.height}
                 loading="eager"
                 decoding="async"
               />
             </picture>
-            <figcaption className="microLabel">
-              Оригинальная иллюстрация «Глубоких вод» · не кадр из фильма
-            </figcaption>
           </figure>
         ) : null}
         <p className="articleStandfirst">{dossier.standfirst}</p>

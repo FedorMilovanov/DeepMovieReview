@@ -552,3 +552,45 @@ A page is not measured until every way a reader enters it is measured.
   identified, publish the magnitude, timing and entry-path dependence and say the attribution is open.
 
 Measured landing matrix and the deep-link CLS defect: `docs/supermax/AUDITS/evidence/round23-anchor-fix.txt`.
+
+## 34. Reader-facing prose standard
+
+Write for an adult who has seen the film. Never explain what the reader can already see.
+
+Forbidden in reader-facing copy:
+
+- service provenance printed under a picture ("Авторская иллюстрация · Карикатура: … Рисунок, не кадр
+  из фильма."); the model caption answers the editors' question, not the reader's;
+- explaining the obvious: "это означает, что", "простыми словами", "напомним, что", "как мы видим",
+  "важно понимать", "стоит отметить", "читатель поймёт";
+- bureaucratese: "является", "представляет собой", "осуществляется", "в рамках", "данный",
+  "имеет место", "в целях", "посредством";
+- empty AI-style scaffolding: "погрузимся", "давайте разберём", "в мире кино", "поистине",
+  "ключевой аспект", "играет важную роль", "это не просто X, это Y" with no fact inside. Ordinary
+  Russian contrast that carries a fact is allowed and must not be flagged;
+- engineering vocabulary as reader headings: OBSERVATION / SUPPORTS / LIMITATION, ACT / MOTIVE /
+  KNOWLEDGE / PRESSURE, FEATURED CLAIM, PASS / FAIL RULES, ACCEPTANCE CONTRACT, PHASE A GATES,
+  NO DEPTH / NO GPU, INSPECT DEPTH, RUN BENCHMARK, "тир качества", "проекция знания", "семантический
+  DOM". In the canonical reading path use human words ("Что видно", "Чем подтверждено", "Чего это
+  не доказывает"). Inside `/labs` prototypes such labels are allowed: a lab is a bench, not an issue;
+- captions that name the medium instead of the meaning ("Иллюстрация", "редакционная",
+  "платформенный арт") as a visible service line.
+
+Before publishing copy: delete the first sentence and check whether meaning survives; delete the
+sentence that explains the conclusion and keep the fact; read a picture caption aloud and ask whose
+question it answers. Full standard with before/after examples: `docs/supermax/EDITORIAL-STANDARD.md`.
+
+## 35. Provenance belongs to the model, not to the visible caption
+
+Removing a banality must never remove honesty.
+
+- The distinction "commissioned drawing, not a film frame" stays in the model caption and in the
+  accessible text (`alt` or screen-reader-only label). It must not be deleted to improve style:
+  `src/lib/film-article-integrity.ts` requires the model caption to state it, and the regression suite
+  asserts that a caption without it fails.
+- Render the meaning, keep the provenance. If a validator requires a string in the model, change
+  where it is shown, never whether it exists.
+- Verification status (observation / inference / unverified) stays available, in human words, where
+  it changes the reader's judgement — not as a ritual disclaimer under every image.
+- Layer separation is architecture: model = provenance and support; alt = honest description;
+  visible prose = meaning and argument; `/labs` = schemas and gates. Mixing the layers is a defect.

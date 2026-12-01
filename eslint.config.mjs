@@ -40,5 +40,7 @@ export default defineConfig([
       "@typescript-eslint/no-unused-expressions": "warn",
     },
   },
-  globalIgnores([".next/**", "out/**", "build/**", ".test-build/**", ".audit-build/**", "next-env.d.ts"]),
+  // Audit evidence probes are reproducible artifacts, not product code: they are
+  // run by hand against a candidate server and are not part of the app bundle.
+  globalIgnores([".next/**", "out/**", "build/**", ".test-build/**", ".audit-build/**", "next-env.d.ts", "docs/supermax/AUDITS/evidence/**"]),
 ]);
