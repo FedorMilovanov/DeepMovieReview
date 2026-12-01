@@ -4517,3 +4517,198 @@ cd .arena/wt/GM02 && BASE_URL=http://127.0.0.1:3210 EVIDENCE_DIR=/tmp/se-71 CHRO
 **Пределы.** (1) Визуальный слой не измерялся: причина и команды-свидетели в AB1. (2) Гейт `deep-link-landing-audit.mjs` не запускался. (3) Аудиты IRIS `audit:film001`, `audit:evidence`, `audit:style-parity` не перепроверены. (4) SEXTANT `a193e9b` в этом ходу только зарегистрирован по кончику, его базовые линии не считались. (5) Оценки AB9 предварительные и не являются приёмкой (§5, §7.7): ветка — не поставка, PR — не приёмка, локальный проход — не производственное доказательство. (6) Собственную работу GAUGE не заверяет (§6/§9).
 
 **Воспроизведение.** Кончики: `git ls-remote --heads origin`; `gh pr view 156..160 --json number,headRefOid,state`. Worktrees: `git worktree add --detach .arena/wt/{GM02,PR157,IRIS} {56c4ae3,c0f19fe,3d51ada}`; `npm ci --engine-strict=false`; `DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test npm run build`; `npm run start -- -p 3210 -H 0.0.0.0`. AB2: `curl -sL http://127.0.0.1:{3210,3211}{/,/films/the-truman-show,/films/the-truman-show/study/kitchen,/films/the-truman-show/dive?legacy=1}`, счёт `<link[^>]*rel="preload"[^>]*as="font"` и `:HL\[[^\]]*?font[^\]]*?\]` (кавычки в payload экранированы — не искать буквальное `"font"`); статика против SSR — `curl -sI` (`x-nextjs-prerender`, `Cache-Control`) и `.next/prerender-manifest.json`. AB3: `cd .arena/wt/PR157 && node ../GM02/scripts/homepage-audit.mjs`; контроль `cd .arena/wt/GM02 && npm run audit:homepage`. AB4: `git grep -l deep-link-landing-audit 56c4ae3`; `grep -c deep-link-landing-audit .github/workflows/*.yml`. AB5: `curl -sL … | grep -o 'Кадр фильма ·' | wc -l`. AB6: зонд `/tmp/g18.py` (объявленные уровни из `the-truman-show-canonical-evidence.ts`, пять значений `?spoilers=` на маршрут). AB7: `node scripts/run-regression-tests.mjs` в каждом worktree; `git grep -n moduleKindToView 3d51ada -- tests`; `git cat-file -e {56c4ae3,c0f19fe}:tests/evidence-reliability.test.ts`. AB8: `git grep -n 'caustics-\|observatory-' 3d51ada -- src`; `git log -1 3d51ada -- tests/visual-fingerprint.json.gz`; `git rev-list --count 4fc661b..3d51ada -- src`.
+
+---
+
+## AC. Кончики 2026-12-01 (вторая половина): РЕД.73, слепой замок РЕД.70, P0-контраст и соседские базовые линии по моим SHA
+
+**Кадр и стоп-условие (§12.6).** Кадр: три линии, дрейфнувшие **внутри одного хода** после §AB, — GM-02 `627f967` (РЕД.73), IRIS `1d69615` (cross-spawn), SEXTANT `905dc9c` (cycle 16), — плюс неизменный PR157 `c0f19fe`. Стоп-условие: снять всё, что доступно без браузера (домен, `npm audit`, CI-шаги, выданный HTML, состав `public/art`, тела проверок), и использовать опубликованные соседские базовые линии SEXTANT как источник браузерных чисел для **моих** SHA, помечая их как унаследованные, а не свои. Хирургии продукта нет (§6/§9): правки только в этом документе.
+
+### AC1. Дрейф и окружение
+
+| линия | кончик в §AB | кончик сейчас | что изменилось |
+|---|---|---|---|
+| GM-02 `arena/dcd061ab` | `56c4ae3` (РЕД.72) | **`627f967`** (РЕД.73, 13:52) | +135 `scripts/route-stability-audit.mjs`, продукты: `study-reading-fallback.tsx` +19−17, `film-quest-engine.tsx` +15−11, `film-comparison.tsx` +11−2, `film-index-filter.tsx` +11−2, `study-evidence.mjs` +16−9, `regression.test.ts` +7−1 |
+| IRIS `arena/79915da1` | `3d51ada` | **`1d69615`** (13:35) | 1 коммит: `package-lock.json` +3−3 (cross-spawn 7.0.6 → 7.1.2) и `INTEGRATION-CANDIDATE.md` +36 |
+| SEXTANT `arena/f9156b61` | `a193e9b` | **`905dc9c`** (cycle 16, 13:59) | +10 793 `results-full-13routes.json`, +1 620 `iris-3d51ada/results.json`, +113−2 `MATRIX.md`, зонды `noscriptscan.mjs`, `forcedpage.mjs` |
+| PR157 `arena/e81caa50` | `c0f19fe` | `c0f19fe` | без изменений |
+| REGE / ENG / main | `f76b95b` / `d820fae` / `4fc661b` | те же | без изменений |
+
+PR #156–160 все OPEN; head #160 теперь `1d69615`. В реестр добавляются SHA из отчётов соседей, все существуют локально и являются предками своих линий: РЕД.56 `2c39750` (11-30 22:56), РЕД.60 `8a871ea` (12-01 00:46), РЕД.61 `f81f24a` (12-01 01:08), IRIS docs `44c8a52` (04:52, предок `3d51ada` и `1d69615`) и `17fcb5c` (05:17).
+
+**Окружение.** Песочница в этом ходу **не** пересоздавалась: `.arena/wt/{GM02,PR157,IRIS}` с `node_modules` уцелели. GM02 переставлен на `627f967` и пересобран (`GM02-627f967-BUILD-OK`, сервер `:3210`), PR157 поднят на `:3211` (`c0f19fe`), IRIS переведён на `1d69615` (пересборка не нужна: правка только в lock и docs). Браузерный слой по-прежнему **N/E** по той же измеренной причине (AB1): `@sparticize/chromium` — 404 в реестре, CDN playwright — `SSL_ERROR_SYSCALL`/HTTP 000 при контроле 200 на `registry.npmjs.org`.
+
+### AC2. РЕД.73: переходящие состояния больше не стоят разметки
+
+Коммит `627f967` «transient state costs no layout — N15 class swept on this tree (docs/09 §38)». Содержимое, прочитанное в диффе:
+
+- `film-index-filter.tsx`: анонс «Поиск доступен после загрузки скриптов…» был абзацем в потоке, который гидрация удаляла; теперь короткое сообщение живёт в `placeholder` поля (`placeholder={hydrated ? "Название, год, статус…" : "Поиск пока недоступен"}`), а полная формулировка отдаётся как `<p id="film-filter-unavailable" className="visuallyHidden">`. Комментарий в коде: «this notice used to be a paragraph in the flow that hydration deletes, lifting the whole list».
+- `film-comparison.tsx`: тот же приём плюс `aria-describedby={!hydrated ? `${comparison.id}-controls-unavailable` : undefined}`; комментарий называет числа — «the service paragraph owned **71px** and hydration deleted it, lifting the comparison section by **84px**. Below the fold, so entry CLS never saw it».
+- Заголовок нового гейта `route-stability-audit.mjs` называет числа каталога: «A pre-hydration notice on the film index owned **53px** of text plus margins and was deleted at hydration, lifting the whole list by **92px** (CLS **0.0399** at 390) — invisible to a gate that only opened the article».
+- `study-reading-fallback.tsx` +19−17: «the reading version is no longer transient. It is a permanent disclosure served in EVERY mode, so hydration removes nothing and the **153px** lift is gone. Contract updated from "unmounts in JS" to "present and openable in all three modes" — stronger on availability, not weaker».
+
+**Проверка на выданном HTML (режим без JS = сырой HTML), без браузера:**
+
+| признак | GM-02 `627f967` :3210 | PR157 `c0f19fe` :3211 |
+|---|---|---|
+| `/dive`: `investigation-scripts-unavailable` | **2** (id + ссылка `aria-describedby`) | **0** |
+| `/dive`: `visuallyHidden` / связка `aria-describedby="investigation-scripts-unavailable"` | 1 / **1** | 0 / 0 |
+| `/films`: `film-filter-unavailable` / `visuallyHidden` / `placeholder="Поиск пока недоступен"` / гидрационный placeholder | 2 / 1 / **1** / 0 | — (класс отсутствует) |
+| `study?spoilers=full`: блоков `<article>` / слов внутри них (теги сняты) | 5 / 647 | 5 / 647 |
+
+⇒ Лечение РЕД.73 присутствует в выданном HTML на GM-02 и отсутствует на PR157; по DIVE это не «не портировано», а **непортируемо копированием**: на `c0f19fe` слоя investigation нет вовсе (0 вхождений id, а SEXTANT фиксирует `/films/the-truman-show/session*` → 404 на этом SHA).
+
+**Область счёта нового замка (важно для сопоставимости).** Замок «РЕД.70/73 SceneStudy reading version served in all modes» требует `articles === 5 && words > 900`, где `words` считается как `document.querySelector("main").innerText.trim().split(/\s+/).filter(Boolean).length` (`study-evidence.mjs:743`) — то есть **весь видимый текст `<main>`**, а не текст внутри `<article>`. Мои 647 слов внутри `<article>` therefore не сопоставимы с порогом 900; верхняя граница по сырому HTML (весь `<main>`, теги сняты, включая скрытое) = **1091** у GM-02 и **1087** у PR157. Выполнимость порога 900 в режиме `innerText` — N/E без браузера; комментарий `study-evidence.mjs:726` сам цитирует «scripts-blocked lost **673 words**», что совпадает с браузерным счётом SEXTANT (AC4).
+
+**№42 расширен: не подключённых гейтов уже два.** `route-stability-audit.mjs` (+135, `BASE_URL` по умолчанию `:3212`, `MAX_CLS=0.02`, chromium из `playwright-core`, «Not covered here: Firefox/WebKit, throttled networks, field data, INP») на `627f967` встречается только в `.gitignore` и в самом файле; вхождений в `.github/workflows` — 0, скрипта в `package.json` — 0. Ровно та же картина у `deep-link-landing-audit.mjs`. Оба гейта написаны в один день и оба ничего не обеспечивают.
+
+**№40 не тронут.** `git diff 56c4ae3..627f967 -- src/components/film-article/reading-outline.tsx` = **0 строк** ⇒ конфликт контракта оглавления (AB5/§AA5) остаётся как был: две дополнительные проверки reading-quality при порте лечения №37 никуда не делись.
+
+### AC3. №45 — замок РЕД.70 считает постгидрационный DOM и потому слеп к SSR-пробелу preload
+
+Замок в `scripts/study-evidence.mjs` на **всех трёх** SHA GM-02 (`2d7b2bb`, `56c4ae3`, `627f967`) устроен одинаково:
+
+```js
+await page.goto(BASE + "/films/the-truman-show/study/kitchen?spoilers=full", { waitUntil: "load" });
+await page.waitForTimeout(1800);
+const preloads = await page.evaluate(() => Array.from(
+  document.querySelectorAll('link[rel="preload"][as="font"]')).map((l) => l.getAttribute("href")));
+record("РЕД.70 core fonts preloaded (6) …", preloads.length === 6 && … && cls <= 0.03,
+  JSON.stringify({ preloadCount: preloads.length, cls }));
+```
+
+Счёт идёт **после `load` + 1800 мс**, то есть по DOM после гидрации, и только на одном маршруте (study). React вставляет `<link rel=preload as=font>` в head на клиенте, поэтому замок видит 6 даже тогда, когда в выданном HTML их 0. Три независимых свидетельства сходятся:
+
+1. **curl SEXTANT** (`baseline/gm02-56c4ae3/preload-raw-html-curl.log`): `gm02-2d7b2bb /films/the-truman-show/study/kitchen?spoilers=full: preload-as-font total=0, inside <head>=0`; то же для film — `total=0`; на `/` — `total=6`.
+2. **собственный прогон GM-02** на `2d7b2bb` (§AA): `STUDY_EVIDENCE OK (46 checks)` с `РЕД.70 {preloadCount:6, cls:0}` — зелёный замок на дереве, где в HTML preload не было.
+3. **комментарий РЕД.72** в `layout.tsx` (AB2): `preload()` «only reached the flight payload … never the head — so the first paint still used fallback metrics».
+
+Между `56c4ae3` и `627f967` в замке изменился только шаблон href (`-(latin|cyrillic)-wght-normal.woff2` → `-(latin|cyrillic).woff2`, под переименованные 12 граней); **метод счёта не изменился** ⇒ слепота сохраняется и на текущем кончике: возврат к `preload()` снова прошёл бы замок. На PR157 `c0f19fe` замка нет вовсе: вхождений `preloadCount` — **0**, а сам `study-evidence.mjs` — **368 строк против 832** у GM-02 `627f967` (№39 в новых числах).
+
+### AC4. Соседские базовые линии SEXTANT по моим SHA (унаследованные числа, не мои прогоны)
+
+SEXTANT в cycle 16 опубликовал замеры **того самого** `56c4ae3`, который я разбирал в §AB, но не мог измерить браузером. Числа ниже — его, источник указан, мой браузерный слой остаётся N/E.
+
+`baseline/gm02-56c4ae3/loadcls-56c4ae3.log` (3 повтора × 2 ширины, 390/1440):
+
+| маршрут | 390 | 1440 |
+|---|---|---|
+| `/films/the-truman-show/study/kitchen?spoilers=…` | **CLS 0** (201/222/204 мс) | **CLS 0** (238/221/273 мс) |
+| `/films/the-truman-show?spoilers=full` | **CLS 0** (742/665/764 мс) | **CLS 0.0009** (655/728/672 мс), сдвиги `nav.siteNav` при t=883/950/955 |
+| `/` | **CLS 0** (208/225/207 мс) | **CLS 0** (230/224/203 мс) |
+
+Во всех строках `fonts=6/165492B`, `preload=6` на film/study и **`preload=12` на `/`** ⇒ моё №44 (12 ссылок = 6 уникальных × 2 на предрендеренной главной) подтверждено независимым замером; при этом поле `dup=[]` у SEXTANT пустое — его «дубли» означают не повтор элементов `<link>`, а нечто иное, расхождения в фактах нет.
+
+`baseline/gm02-56c4ae3/accept-home-film-study.log`: `GM72ACC_EXIT=0`; study — desktop и mobile: `200 h1=1 contrast-fail=0 partial=0 axe=0 focus-invisible=0 overflowX=false`, reduced-motion `running@load=0 maxRunning=0 stuck=0`, слова 100 (desktop) / 98 (mobile).
+
+`baseline/e81-c0f19fe-*` (PR157 `c0f19fe`, 13 маршрутов, 117 прогонов, окно 13:32:40→13:57:35Z, exit 0): contrast desktop **0 провалов** на всех строках (0/73 главная, 0/38 каталог, 0/74 фильм, 0/364 фильм@FULL, 0/22 study, 0/106 dive, 0/99 методология, 0/75 scene-autopsy), axe **0** везде, `/article` → редирект на `/films/the-truman-show` (подтверждает №34), session-маршруты → 404, reduced-motion **❌ `running@load 2 · max 2 · stuck 0`** на «Фильм @FULL» и «Reader @FULL» — та же поверхность, где мой reading-quality стабильно давал провал «hero motion `0 !== 2`» (§AA3): два независимых источника указывают на две неуважающие reduced-motion анимации именно при `spoilers=full`.
+
+### AC5. №31 закрыт измерением: причина, лекарство и кто его применил
+
+`npm audit --audit-level=info` — первый содержательный шаг `app-shell` (`ci.yml:63-67`). Живой прогон в worktree:
+
+| дерево | cross-spawn в lock | `npm audit` | RC |
+|---|---|---|---|
+| PR157 `c0f19fe` | **7.0.6** | «Severity: critical — cross-spawn: Command injection on Windows when spawning batch files (GHSA-ghv9-86vm-4v8m), fix available via `npm audit fix`», «1 critical severity vulnerability» | **1** |
+| IRIS `1d69615` | **7.1.2** | «found 0 vulnerabilities» | **0** |
+| GM-02 `627f967`, REGE `f76b95b`, ENG `d820fae`, IRIS `3d51ada` | 7.0.6 | — (не гонял) | — |
+
+CI на тех же SHA: **#157 (`c0f19fe`, run 46587832360, job 142437957925, создан 06:05:54Z)** — шаги 1–6 success, **fall на шаге №7 «Audit all locked dependencies»**, шаг №8 пропущен; **#160 (`1d69615`, run 46657927960, job 142679319607, создан 13:35:23Z)** — шаги №7 и №8 **success** (13:35:48→13:35:48, 0 с), typecheck №9 success, FFmpeg №10 success, **fall на шаге №11 «Domain regression tests»** (13:36:21→13:36:34, 13 с), а шаги №12–16 (Lint, Build, Production route smoke test, установка браузеров, PDF-инструменты) **пропущены**.
+
+⇒ (1) Причина №31 воспроизведена локально вместе с кодом возврата: на 7.0.6 `npm audit` даёт 1 critical и RC=1, на 7.1.2 — 0 и RC=0; шаг №7 в CI падает ровно там. (2) Лекарство применено **только на IRIS** `1d69615` (commit «fix(deps): cross-spawn 7.0.6 -> 7.1.2, and record the sandbox reset»); GM-02 `627f967`, PR157 `c0f19fe`, REGE и ENG остаются на 7.0.6 ⇒ для них №31 жив. (3) Красный `app-shell` у IRIS теперь имеет **другую** причину: доменные тесты. Мой локальный прогон того же дерева `1d69615` даёт **256 тестов, 255 pass, 1 fail — тот же `not ok 34`**, что и на `3d51ada` (AB7). Лог джоба через API недоступен (пустой ответ) ⇒ прямое textual-совпадение с CI-логом — N/E, но дерево то же и провал тот же. (4) До браузерных шагов IRIS в `app-shell` не доходит вовсе: они пропущены, поэтому красные `Rendered contrast (chromium/firefox/webkit)` на #160 — это отдельные джобы, не эта цепочка.
+
+### AC6. P0-контраст 2.16:1: лечение существует, локализовано и не перенесено
+
+SEXTANT, `MATRIX.md:63` и `:176/:182` на PR157 `c0f19fe`: «❌ (🔁 унаследовано) Плашка входа фильма на 390 px — **2.16:1** `#f2eee6` на `#aca393`, `p` 20.8 px/400, «Что дороже: безопасная клетка…» — на film, reader, film-full, film-minor, film-major, film-ending, reader-full (один и тот же элемент). **IRIS P0**… box 41,117,258,103, доля площади ниже нормы 100 %». Там же: «Фикс GM-02 **РЕД.60 `8a871ea`** проверен мною на `f81f24a`: film/reader mobile **0/67** (было 1/66 @`2c39750`), desktop 0/68».
+
+Проверено мной статически и на выданном HTML:
+
+- `git merge-base --is-ancestor 8a871ea <кончик>`: **ПРЕДОК** для GM-02 `56c4ae3` и `627f967`; **не предок** для PR157 `c0f19fe`, IRIS `1d69615`, REGE `f76b95b`, ENG `d820fae` и main `4fc661b`. Сам коммит: `8a871ea` (12-01 00:46) «РЕД.60: film entry plate contrast — IRIS P0 handoff (**question off the photo**)».
+- Разметка плашки на обоих живых стволах **идентична**: класс `filmEntryPlate` — 16 вхождений, «Что дороже» — 4, ближайшие классы `filmEntryPlateKicker`, `filmEntryPlateQuestion` ⇒ различие не в разметке, а в стилях.
+- Цель порта — один файл `src/styles/article/entry-plate.css` (есть на обоих кончиках), мобильный блок: у PR157 `.filmEntryPlate { aspect-ratio: 4 / 3; min-height: 16rem; }` и `.filmEntryPlateQuestion { max-width: 24ch; }` (текст поверх фото); у GM-02 `.filmEntryPlate { aspect-ratio: auto; min-height: 0; display: flex; flex-direction: column; }`, `.filmEntryPlateMedia { position: relative; inset: auto; aspect-ratio: 16 / 10; }`, `.filmEntryPlateCopy { position: static; inset: auto; background: var(--surface-1); border-top: 1px solid var(--stroke-warm); }`, `.filmEntryPlateQuestion { max-width: none; }` плюс блок для `forced-colors` (`Canvas`/`CanvasText` для Copy, Kicker, Question, Meta, Ring).
+- IRIS сам не претендует на правку: `INTEGRATION-CANDIDATE.md:653` — «Плашку не переписываю | 01.12 | **P0-владение GM-02/ENG**; альтернатива запрещена».
+
+⇒ P0-дефект, унаследованный от main, вылечен в одной линии одним CSS-файлом; на интеграционном кандидате `c0f19fe` он жив на семи вариантах маршрута. Контраст я сам не измерял (N/E): числа 2.16:1 и 0/67 — SEXTANT.
+
+### AC7. `I18` излечим, а не «красный по наследству навсегда»
+
+Тело проверки `film001-audit.mjs:353` на трёх линиях:
+
+| кончик | область скан | расширения | строк в файле |
+|---|---|---|---|
+| IRIS `1d69615` | `walk("src/data")` | только `.ts` (`entry.name.endsWith(".ts")`) | 605 у PR157; у IRIS тот же узкий вариант |
+| PR157 `c0f19fe` | `walk("src/data")` | только `.ts` | **605** |
+| GM-02 `627f967` | `walk("src")` | `.ts|.tsx|.css` (`/\.(ts|tsx|css)$/`) | — |
+
+У GM-02 расширение появилось в том же `8a871ea` (РЕД.60) и снабжено комментарием: «scan all of src/ (.ts/.tsx/.css), not only src/data: live brand assets are referenced from components too (**the caustics emblem poster and hover loop in site-header.tsx**). The narrow data-only scan falsely flagged them as orphans» — то есть ровно тот диагноз, который IRIS в §3.14 сформулировал как непреодолимый («проверка не видит строковых литералов в TSX»), на линии GM-02 уже применён. Тот же коммит удалил четыре мёртвых файла.
+
+Состав `public/art`: main `4fc661b` — **73** файла (0 `observatory-*`, 0 `caustics-*`), PR157 `c0f19fe` — **76** (`caustics-emblem.png`, `caustics-hero-master.jpg`, `caustics-hover.mp4`; 0 `observatory-*`), IRIS `1d69615` — **79** (4 `observatory-*.webp` + 2 `caustics-*`), GM-02 `627f967` — **75** (2 `caustics-*`, 0 `observatory-*`). Четыре файла, на которые IRIS не нашёл ссылок (AB8: 0 вхождений в `src/`), существуют **только на дереве IRIS**; `caustics-hero-master.jpg` у PR157 не сирота — 2 ссылки в `src/`.
+
+**Про запрет удаления.** IRIS пишет (`INTEGRATION-CANDIDATE.md:526`): «…действительно нигде не упоминаются. **Удалять медиа запрещено**». В пакете #158 (`1ce181e`, единственный новый файл — `art-library/PROVENANCE.md`, +33) такого запрета нет: правило 1 — «Preserve the **source archive** unchanged. Its SHA-256 is the identity of this delivery», `README.md:7` — «`DMR-art-pool-v1` is preserved as an **immutable source pack**». Оба связывают целостность архива, а не `public/art`. Удаление четырёх производных из `public/art` на линии GM-02 этому не противоречит; архив (50 859 773 Б, SHA-256 `3689571f…f00ee7f6`, 237 файлов) лежит вне репозитория и не менялся. Формулировка «удалять медиа запрещено» шире написанного правила — фиксирую как расхождение чтения и текста, а не как нарушение.
+
+**Попутно (вопрос владельцу, не вывод).** Правило 6 `PROVENANCE.md` требует для каждой производной записывать «source file path, source SHA-256, derivative settings, output SHA-256, reviewer and approval status». В `art-library/MANIFEST.json` (237 записей) ни одно из пяти отгружаемых имён не встречается: `caustics-emblem.png`, `caustics-hover.mp4`, `truman-home-hero.jpg`, `observatory-1600.webp`, `kling-hypnotic.webp` — **0 вхождений каждое**; других реестров производных в `art-library/` нет (CATALOG.md, INTEGRATION.md, README.md, PROVENANCE.md, previews/). Поиск по `docs/23-VISUAL-ASSET-MANIFEST-V0.md` не проводился ⇒ полнота картины N/E.
+
+### AC8. `fetchPriority="high"` на LCP есть только у IRIS
+
+Метод SEXTANT (`lcp-preload-raw-html-curl.log`: «curl raw HTML of /films/the-truman-show?spoilers=full, regex over `<head>`») воспроизведён мной 1:1 на двух живых сборках:
+
+| линия | image-preloads в `<head>` | атрибутов fetchpriority | `<img fetchpriority=high>` | preload-ссылка несёт приоритет |
+|---|---|---|---|---|
+| IRIS `44c8a52` (SEXTANT) | 1 | 1 | 0 | False |
+| IRIS `17fcb5c` (SEXTANT) | 1 | 1 | 0 | False |
+| IRIS **`3d51ada`** (SEXTANT) | 1 | **4** | **1** | **True** |
+| GM-02 **`627f967`** (моё) | 1 | 1 | 0 | **False** |
+| PR157 **`c0f19fe`** (моё) | 1 | 1 | 0 | **False** |
+
+У IRIS `3d51ada` в head появляется `<link rel="preload" as="image" imageSrcSet="…" imageSizes="(max-width: 900px) 100vw, 1100px" fetchPriority="high"/>`, а `<img>` несёт `fetchPriority="high"`; браузерный замер SEXTANT на том же SHA: `attrs:["fetchpriority=high","decoding=async"], complete:true, natural:[390,217]`. Оба интеграционных ствола остаются в состоянии IRIS `44c8a52` ⇒ улучшение существует, измерено чужим браузером и curl-ом, и **не перенесено** ни на GM-02, ни на PR157. Это конкретный кандидат на cherry-pick в одну строку (атрибут), а не на «доработку LCP».
+
+### AC9. №41: полная матрица по уровням спойлеров и уточнение воспроизведения
+
+Счёт по выданному HTML, 4 маршрута × 5 уровней (`spoilers=none|minor|major|ending|full`):
+
+| маршрут | GM-02 `627f967`: «Авторская иллюстрация» / «Кадр фильма ·» | PR157 `c0f19fe`: то же |
+|---|---|---|
+| фильм | none 0/0 · minor 0/0 · major 4/0 · ending **26/0** · full **26/0** | none 0/**2** · minor 0/**10** · major 4/**18** · ending **26/34** · full **26/34** |
+| study/kitchen | 0/0 · 0/0 · 1/0 · 1/0 · 1/0 | 0/0 · 0/0 · 1/0 · 1/0 · 1/0 |
+| dive?legacy=1 | 0/0 на всех пяти | 0/0 на всех пяти |
+| статья (308 → фильм) | 0/0 · 0/0 · 4/0 · 26/0 · 26/0 | 0/2 · 0/10 · 4/18 · 26/34 · 26/34 |
+| **итого** | **115 / 0** | **115 / 196** |
+
+Позитивная часть контракта («Авторская иллюстрация, не кадр из фильма») **идентична** на обоих стволах — 115 вхождений в обеих матрицах; различие полностью исчерпывается 196 метками «Кадр фильма ·» у PR157 (у GM-02 — 0).
+
+**Уточнение моего же воспроизведения (§12.4).** Таблица AB5 («26 / 0 против 26 / 34») верна по существу, но в ней не был указан уровень спойлеров, и при перепроверке голым URL (уровень по умолчанию = none) я получил 0/0 — что выглядит как исчезновение меток. На самом деле обе строки AB5 соответствуют `spoilers=ending|full` на странице фильма. Выводы не меняются; воспроизведение дополнено: **уровень спойлеров обязателен** при счёте меток происхождения.
+
+### AC10. Оценки (§4/§5) и движение реестра
+
+Предварительные оценки только по вновь измеренному; браузерный слой — N/E (AC1).
+
+| слой | GM-02 `627f967` | PR157 `c0f19fe` | IRIS `1d69615` |
+|---|---|---|---|
+| Домен | **5** · 196/196 · высокое | **5** · 196/196 · высокое | **4** · 255/256, провал = счётчик в тесте (AB7) · высокое |
+| Зависимости и `npm audit` | **2** · cross-spawn 7.0.6, шаг №7 CI упал бы · высокое | **2** · 7.0.6, RC=1, 1 critical · высокое (измерено) | **5** · 7.1.2, RC=0, 0 уязвимостей, шаги 7–8 CI прошли · высокое |
+| Переходящие состояния (N15/РЕД.73) | **5** · лечение в выданном HTML подтверждено · среднее (CLS унаследован от SEXTANT) | **2** · DIVE-анонса нет вовсе; слой investigation отсутствует · высокое | N/E |
+| Шрифты и preload | **5** · 6 ссылок на всех маршрутах; №44 (12 на предрендере) открыт · высокое | **2** · AB2/AB3 · высокое | N/E (по curl SEXTANT — image-preload есть, font-preload не проверялся) |
+| LCP-приоритет | **2** · fetchpriority 1, приоритета нет · высокое | **2** · то же · высокое | **5** · `fetchPriority="high"` на img и на preload · высокое (метод SEXTANT, повторён мной на двух других) |
+| Контраст плашки входа (P0) | **5** · РЕД.60 в предках, стили изменены · высокое (числа 0/67 — SEXTANT) | **1** · 2.16:1 на 7 вариантах маршрута · высокое (числа — SEXTANT) | **1** · `8a871ea` не предок; IRIS сам признаёт владение GM-02/ENG · среднее |
+| Аудит `film001` / I18 | **5** · скан расширен на `.tsx/.css`, 4 мёртвых файла удалены · высокое | **2** · узкий скан `src/data`+`.ts` · высокое | **2** · узкий скан, 4 мёртвых файла на дереве · высокое |
+| Обеспечение гейтов в CI | **2** · два новых гейта не подключены (№42) · высокое | **3** · гейтов нет · высокое | **3** · красные аудиты объяснены документом · среднее |
+| Визуальный/браузерный слой | **N/E** (унаследовано: CLS `56c4ae3` по SEXTANT — 0/0/0.0009) | **N/E** (унаследовано: 13 маршрутов SEXTANT, contrast desktop 0, mobile 2.16:1) | **N/E** |
+
+**Реестр.**
+- **№45 (новый)** — замок РЕД.70 в `study-evidence.mjs` считает preload по DOM после `load`+1800 мс и только на study ⇒ не видит SSR-пробел, из-за которого потребовался РЕД.72; на `2d7b2bb` он был зелёным при 0 ссылок в HTML. Метод счёта не исправлен и на `627f967`.
+- **№42 (расширен)** — не подключённых гейтов два: `deep-link-landing-audit.mjs` (AB4) и `route-stability-audit.mjs` (AC2); оба только в `.gitignore` и в самих файлах.
+- **№31 (уточнён и частично закрыт)** — причина воспроизведена локально с RC (7.0.6 → RC=1, 1 critical; 7.1.2 → RC=0); лекарство применено только на IRIS `1d69615`; для GM-02/PR157/REGE/ENG дефект жив. Красный `app-shell` IRIS теперь объясняется доменным тестом 34 (AB7), а браузерные шаги в этой цепочке пропущены.
+- **№44 (подтверждён соседом)** — `preload=12` на `/` у `56c4ae3` независимо зафиксирован в `loadcls-56c4ae3.log`.
+- **№41 (уточнён)** — полная матрица 4×5; позитивная часть контракта идентична (115/115), расхождение только в «Кадр фильма ·» (0 против 196).
+- **№46 (новый)** — P0-контраст 2.16:1 на плашке входа вылечен в одной линии (`8a871ea`, `src/styles/article/entry-plate.css`) и не перенесён; унаследован от main; на `c0f19fe` жив на 7 вариантах маршрута.
+- **№47 (новый)** — `fetchPriority="high"` на LCP существует только на IRIS `3d51ada`; оба интеграционных ствола в состоянии `44c8a52`.
+- **№40** — без изменений (дифф `reading-outline.tsx` = 0 строк).
+- **Уточнение чтения (не дефект)** — «удалять медиа запрещено» (IRIS `:526`) шире написанного в #158: правила связывают исходный архив, а не `public/art`.
+
+**Порядок работ (F3), обновление.** 1) перенести `entry-plate.css` из `8a871ea` (P0, один файл, №46); 2) перенести `fetchPriority="high"` с IRIS (одна строка, №47); 3) применить cross-spawn 7.1.2 на остальных четырёх линиях (№31, снимает первый шаг CI); 4) научить замок РЕД.70 смотреть сырой HTML, а не постгидрационный DOM, и расширить его на film/dive (№45); 5) подключить оба новых гейта в CI (№42); 6) перенести расширение `I18` на `.tsx/.css` и решить судьбу четырёх `observatory-*.webp` (AC7); 7) решить один контракт no-JS-оглавления и научить harness открывать `summary` (№40); 8) довести порт шрифтов до film/study/dive (№36) и снять дубли на предрендере (№44); 9) передать REGE предложение по тесту 34; 10) выровнять версии harness (№39/№38/№43).
+
+### AC11. Пределы и воспроизведение
+
+**Пределы.** (1) Браузерный слой не измерялся мной; все браузерные числа в AC4/AC6/AC8 — **унаследованы** из опубликованных базовых линий SEXTANT `905dc9c` и помечены как чужие. (2) Лог джоба 142679319607 через API пуст ⇒ textual-совпадение падения шага №11 с моим `not ok 34` — вывод по идентичности дерева, а не по логу. (3) Выполнимость порога `words > 900` в новом замке РЕД.73 не проверена (нужен `innerText`). (4) Оба новых гейта GM-02 не запускались. (5) Поиск записей о производных ограничен `art-library/`; `docs/23-VISUAL-ASSET-MANIFEST-V0.md` не прочитан. (6) `npm audit` — живой реестр: числа действительны на 2026-12-01T14:0xZ. (7) Оценки предварительные и приёмкой не являются (§5, §7.7); собственную работу GAUGE не заверяет (§6/§9).
+
+**Воспроизведение.** Дрейф: `git ls-remote --heads origin`; `gh pr view 156..160 --json headRefOid,state`; fetch явными refspec. AC2: `git show 627f967:scripts/route-stability-audit.mjs | head -22`; `git grep -l route-stability-audit 627f967`; зонд `/tmp/red73.py` (curl `/dive`, `/films`, `study?spoilers=full`, счёт id/`visuallyHidden`/`aria-describedby`, блоки `<article>` со снятыми тегами); `git show 627f967:scripts/study-evidence.mjs | sed -n '726,760p'`. AC3: `git show {2d7b2bb,56c4ae3,627f967}:scripts/study-evidence.mjs | grep -n preload -B14`; `git show c0f19fe:scripts/study-evidence.mjs | grep -c preloadCount` (0; учтите: `grep -c` возвращает RC=1 и обрезает `&&`-цепочку). AC4: `git show 905dc9c:docs/supermax/ACCEPTANCE/SEXTANT/baseline/gm02-56c4ae3/{loadcls-56c4ae3.log,preload-raw-html-curl.log,accept-home-film-study.log}`. AC5: `npm audit --audit-level=info` в worktree (RC без конвейера!); `gh api repos/FedorMilovanov/DeepMovieReview/actions/jobs/{142437957925,142679319607} -q '.steps[]'`; `git show <tip>:package-lock.json` → версии `node_modules/cross-spawn`. AC6: `git merge-base --is-ancestor 8a871ea <tip>`; `git diff c0f19fe..627f967 -- src/styles/article/entry-plate.css`; `git show 905dc9c:…/MATRIX.md | sed -n '63p;176p;182p'`. AC7: `git show <tip>:scripts/film001-audit.mjs | sed -n '353,375p'`; `git ls-tree -r --name-only <tip> -- public/art`; `git show 1ce181e:art-library/{PROVENANCE.md,README.md}`. AC8: зонд `/tmp/sext.py` (image-preloads в `<head>`, `fetchpriority` везде, `<img fetchpriority=high>`, приоритет у preload-ссылки). AC9: зонд `/tmp/n41.py`.
