@@ -12,8 +12,9 @@ The archive SHA-256 and per-file hashes are recorded in [`MANIFEST.json`](./MANI
 
 ## Browse first
 
-- [`previews/`](./previews/) — contact sheets and visual inventories for quick inspection.
+- [`previews/`](./previews/) — all 18 original contact sheets and visual inventories for quick inspection.
 - [`CATALOG.md`](./CATALOG.md) — asset families, intended uses and restrictions.
+- [`source-notes/`](./source-notes/) — original audit, inventory, prompt bank, QA and repo-fit notes, preserved as historical source material.
 - [`PROVENANCE.md`](./PROVENANCE.md) — source, brand and redistribution rules.
 - [`INTEGRATION.md`](./INTEGRATION.md) — how agents should evaluate and integrate assets.
 

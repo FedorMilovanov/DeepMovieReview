@@ -1,6 +1,6 @@
 # Asset catalog
 
-This catalog describes the source families in `DMR-art-pool-v1`. Exact paths, byte sizes and SHA-256 hashes are in [`MANIFEST.json`](./MANIFEST.json).
+This catalog describes the source families in `DMR-art-pool-v1`. Exact paths, byte sizes and SHA-256 hashes are in [`MANIFEST.json`](./MANIFEST.json). The original audit, inventory, prompt bank, QA report, bug list, reserve and repo-fit notes are preserved in [`source-notes/`](./source-notes/); treat them as historical inputs, not current authority.
 
 | Family | Contents | Initial handling |
 |---|---|---|
