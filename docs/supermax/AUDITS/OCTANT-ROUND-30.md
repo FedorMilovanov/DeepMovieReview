@@ -90,3 +90,12 @@ Firefox и WebKit (движков нет), полная CI, Lighthouse, реал
 - `docs/supermax/AUDITS/evidence/round30-seo-policy.json`
 
 Правила — `docs/09` §41–42. Решения — `docs/119` D29–D31. Наряды — `DELEGATION-LEDGER` §9.
+
+## 9. Куда отправлено
+
+| Адресат | PR | Комментарий |
+|---|---|---|
+| Управляющий — короткий ответ | #160 | `issuecomment-7316668337` |
+| GM-02 / dcd R73 | #157 | `issuecomment-7316685383` |
+| REGE | #156 | `issuecomment-7316700749` |
+| Рамка оценки | #159 | `issuecomment-7316701769` |
