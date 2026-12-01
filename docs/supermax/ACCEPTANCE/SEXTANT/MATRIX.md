@@ -74,8 +74,12 @@
 
 12a. **❌ (под-пункт 12; найдено при перепроверке GM-02 РЕД.68 по прямому запросу) DIVE-подсказка «Интерактивные выборы и заметки требуют JavaScript…» на кандидате `aaccf74` лежит в `<noscript>` и не показывается, когда скрипты загружены, но заблокированы (scripts-blocked).** Проба `harness/probes/divehint.mjs` (`label:port …`, `/films/the-truman-show/dive?spoilers=full`, 1440 и 390, режимы nojs / scripts-blocked / js): на `aaccf74` и GM-02 `57104e4b` под nojs подсказка видна (источник — `<noscript>`), под scripts-blocked — **hintVisible=0, 742/741 слово, 26 disabled-контролов без объяснения**; на GM-02 `2595a87` (РЕД.68: `{!hydrated && <p className={styles.limit}>…</p>}`) подсказка видна в обоих режимах (760/758 слова, 26/27 disabled объяснены), под js — 742/740 слова, 0 disabled. → порт `film-quest-engine.tsx` (РЕД.68) в кандидат. CLS подсказки на `2595a87` я не измерял (0.0006 — цифра GM-02). Лог `baseline/gm02-2595a87/divehint-2595a87-57104e4b-aaccf74.log`.
 
+12b. **❌ (под-пункт 12; класс тот же, что 12a; найдено VERNIER 7301157253 на GM-02 `2595a87`, подтверждено мною на кандидате) SceneStudy: блок чтения без скриптов `.studyNoScript` лежит в `<noscript>` (`src/app/films/[slug]/study/[studyId]/page.tsx:96`) и не показывается при scripts-blocked.** Проба `harness/probes/studynoscript.mjs` (`label:port …`, `/films/the-truman-show/study/kitchen?spoilers=full`, 1440 и 390, js / nojs / scripts-blocked; одинаково на `aaccf74`, GM-02 `2595a87` и `fb7d86c`): js — `.studyNoScript` нет, 356 слов в `main`, один закрытый `.studyShutter`; nojs — `.studyNoScript` виден (в `<noscript>`, 5 статей, 673 слова), 1029 слов, подсказка «Интерактивная двойная экспозиция требует JavaScript. Ниже то же содержание в обычном режиме чтения.» видна; **scripts-blocked — `.studyNoScript` отсутствует, подсказки нет, 356 слов (−673 к no-JS), shutter инертен** — пользователь без работающих скриптов получает страницу без объяснения и без 673 слов содержания. → перевод в hydration-gated блок (паттерн РЕД.65 + РЕД.68; предложение VERNIER — компактный `<details>` внизу `<SceneStudy>`); в `src/` кандидата ещё `<noscript>` в `layout.tsx:106`, `dive-experience.tsx:79`, `session-experience.tsx:165`, `film-quest-engine.tsx:665` — содержимое каждого под scripts-blocked не проверял (NOT RUN). Лог `baseline/gm02-fb7d86c/studynoscript-aaccf74-2595a87-fb7d86c.log`.
+
 13. **❌ Мобильная карточка рила шире своей колонки (`aspect-ratio:16/11` + `min-height:220px` → перенесённый min-width 320 px при колонке `min(420px, 90%)`).** На 390 карточка 320 px в колонке 311.7 px → зазор до соседа 8 px вместо 16; на **375 / 360 / 320 карточка заезжает на соседнюю на 4 / 16 / 32 px**, на 360 следующий кадр выглядит щелью ≈18 px (affordance прокрутки теряется). GM-02 `2c39750`: карточка fluid = колонке на всех ширинах. 1440: 680 = 680, дефекта нет. Снимки `candidate/iris-r1.2-3dbef7d/visual-sign/{reel-trio-390,reel-trio-360}.jpg`, `overlap-360-candidate.png`. → рецепт **D** (убрать `min-height`), проверен на scratch: карточка = колонке на 430/390/375/360/320, зазор 16 px (`VISUAL-SIGN.md` п. 1).
-14. **❌ (🔁 унаследовано, найдено при знаке `aaccf74`) Кикер плашки входа «Разбор · 1998 · Питер Уир» на 390 полностью обрезан.** `figcaption.filmEntryPlateCopy` — оверлей `position:absolute; display:grid`, выше картинки на 390 (323 px при плашке 261 px), прижат к низу → первая строка (кикер `p.filmEntryPlateKicker` 309×18) оказывается **на 30 px выше верхней кромки плашки** и срезается её `overflow:hidden` (видимая высота 0). Одинаково на `3dbef7d` и `aaccf74` (`harness/probes/kickerclip.mjs`: kicker y62..80 при plate top 92; 768 и 1440 — виден 18/18 px; GM-02 `f81f24a` — текст под картинкой, виден на всех ширинах). Это не контраст и не регрессия `aaccf74`: `checkVisibility()` = true (overflow не учитывает), текст остаётся в a11y-дереве — скринридер читает год и режиссёра, зрячий на телефоне их не видит. Снимки `candidate/iris-head-aaccf74/plate/kicker-clipped-390-{3dbef7d,aaccf74}.jpg`, `kicker-visible-390-gm02-f81f24a.jpg`. Решение за владельцем/IRIS: либо дать блоку текста место (как РЕД.60), либо скрыть кикер на мобильном явно (`display:none` — тогда и из a11y-дерева).
+14. **❌ (🔁 унаследовано, найдено при знаке `aaccf74`) Кикер плашки входа «Разбор · 1998 · Питер Уир» на 390 полностью обрезан.** `figcaption.filmEntryPlateCopy` — оверлей `position:absolute; display:grid`, выше картинки на 390 (323 px при плашке 261 px), прижат к низу → первая строка (кикер `p.filmEntryPlateKicker` 309×18) оказывается **на 30 px выше верхней кромки плашки** и срезается её `overflow:hidden` (видимая высота 0). Одинаково на `3dbef7d` и `aaccf74` (`harness/probes/kickerclip.mjs`: kicker y62..80 при plate top 92; 768 и 1440 — виден 18/18 px; GM-02 `f81f24a` — текст под картинкой, виден на всех ширинах). Это не контраст и не регрессия `aaccf74`: `checkVisibility()` = true (overflow не учитывает), текст остаётся в a11y-дереве — скринридер читает год и режиссёра, зрячий на телефоне их не видит. Снимки `candidate/iris-head-aaccf74/plate/kicker-clipped-390-{3dbef7d,aaccf74}.jpg`, `kicker-visible-390-gm02-f81f24a.jpg`. Решение за владельцем/IRIS: либо дать блоку текста место (как РЕД.60), либо скрыть кикер на мобильном явно (`display:none` — тогда и из a11y-дерева). **Статус (04:58Z):** фикс IRIS `90c0930` (в HEAD `44c8a52`, `entry-plate.css` @≤720px: `.filmEntryPlate { aspect-ratio: auto }`, `.filmEntryPlateCopy { position: relative; inset: auto }`) проверен моей сборкой (BUILD_ID `7ba9XH1KUiZGnzpNysg6P`, :4122, `kickerclip.mjs`): на 390 плашка 263 → 325 px, кикер `visibleH` 0 → **18** (целиком), `clippedAbove` 30 → −32, `copyPos` absolute → relative; 768 и 1440 побайтово те же, что на `aaccf74` (316/592 px, кикер виден). **На IRIS HEAD `44c8a52` закрыто; на `aaccf74` открыто.** Остальная приёмка `44c8a52` — см. SEXTANT.md.
+
+15. **❌ (найдено при проверке GM-02 РЕД.69 по прямому запросу; баг владельца «Канал 2 открывается пустой») DIVE, сетки каналов и линз на 1440: закрытая панель `<details>` растягивается до высоты открытого соседа — пустой ящик с одним заголовком.** `investigation.module.css:86–90` `.grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)) }` без `align-items` → дефолт `stretch`. Проба `harness/probes/divegrid.mjs` (`label:port …`, `/films/the-truman-show/dive?spoilers=full`, js, 1440/390; все закрыты → клик `summary` первой → клик второй): на `aaccf74` после открытия «Канал 01» (848 px) закрытый «Канал 02» = **848 px**, «Канал 03» 96; в сетке линз «История» 339 px → закрытая «Люди» **339 px**; на GM-02 `fb7d86c` (РЕД.69, `align-items: start`) — 848 / 96 / 96 и 339 / 96, растягивания нет; на 390 обе сетки в одну колонку — не затронуто ни до, ни после. Чисто визуально: переполнения, контраста и axe это не касается (стандартные гейты не ловят — совпадает с диагнозом GM-02). → порт `investigation.module.css` одним файлом (РЕД.69) в кандидат. Лог `baseline/gm02-fb7d86c/divegrid-aaccf74-2595a87-fb7d86c.log`, diff `baseline/gm02-fb7d86c/fb7d86c-investigation.module.css.diff`.
 
 ### Проверка фиксов (scratch, вне репо): `candidate/iris-r1.2-3dbef7d/FIX-VERIFY.md`
 
@@ -219,6 +223,44 @@ node docs/supermax/ACCEPTANCE/SEXTANT/harness/shots.mjs --in=/tmp/acc/<name> --o
 - ⚠ Reader @FULL · mobile · forced: mix-blend-mode — 2 элементов
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+
+## iris@44c8a52 · `44c8a521ba014c72044a285c52655633e865859e`
+
+Прогон: 2026-12-01T04:57:50.266Z → 2026-12-01T05:10:12.202Z · base `http://127.0.0.1:4122` · results: `iris-44c8a52/results.json`
+
+| Поверхность | Маршрут | Desktop: status | contrast (fail/checked) | axe | keyboard/focus | reduced-motion | forced-colors | no-JS | print | Mobile: status | contrast | axe | keyboard/focus | reduced-motion | forced-colors | overflowX |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Фильм | `/films/the-truman-show` | 200 | 0/72 | 0 | 19 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/72 | ✅ words 570 vs 570 (JS) | 785 words vs 570 (screen) | 200 | 0/68 | 0 | 19 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/68 | нет |
+| Фильм @FULL | `/films/the-truman-show?spoilers=full` | 200 | 0/444 | 0 | 24 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/444 | ✅ words 6440 vs 6440 (JS) | 15746 words vs 6440 (screen) | 200 | 0/434 | 0 | 23 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/434 | нет |
+| Reader | `/films/the-truman-show/article` → `/films/the-truman-show` (редирект) | 200 | 0/72 | 0 | 19 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/72 | ✅ words 570 vs 570 (JS) | 785 words vs 570 (screen) | 200 | 0/68 | 0 | 19 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 · contrast 0/68 | нет |
+| Reader @FULL | `/films/the-truman-show/article?spoilers=full` → `/films/the-truman-show?spoilers=full` (редирект) | 200 | 0/444 | 0 | 24 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/444 | ✅ words 6440 vs 6440 (JS) | 15746 words vs 6440 (screen) | 200 | 0/434 | 0 | 23 targets; skip-link ✅ | ❌ running@load 2 · max 2 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 · contrast 0/434 | нет |
+
+### Находки (24)
+
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм · desktop · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Фильм · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Reader · desktop · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Reader · mobile · forced: mix-blend-mode — 1 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Фильм @FULL · desktop · reduced: анимаций выполняется при load — 2
+- ❌ Фильм @FULL · desktop · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Фильм @FULL · desktop · forced: mix-blend-mode — 2 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Фильм @FULL · mobile · reduced: анимаций выполняется при load — 2
+- ❌ Фильм @FULL · mobile · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Фильм @FULL · mobile · forced: mix-blend-mode — 2 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Reader @FULL · desktop · reduced: анимаций выполняется при load — 2
+- ❌ Reader @FULL · desktop · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Reader @FULL · desktop · forced: mix-blend-mode — 2 элементов
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ❌ Reader @FULL · mobile · reduced: анимаций выполняется при load — 2
+- ❌ Reader @FULL · mobile · reduced: анимаций во время прокрутки (reveal) — до 2
+- ⚠ Reader @FULL · mobile · forced: mix-blend-mode — 2 элементов
 
 ## iris-r1.2@3dbef7d · `3dbef7deb7f4299bb8e8c8e550290c647ce77233`
 

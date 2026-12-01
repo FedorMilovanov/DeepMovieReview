@@ -1,0 +1,43 @@
+04:57:50 browser 153.0.8010.0 · base http://127.0.0.1:4122 · label iris@44c8a52
+04:57:50 [film] /films/the-truman-show
+04:58:05    desktop screen  200 h1=1 words=570 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+04:58:10    desktop reduced 200 h1=1 words=570 overflowX=false running@load=0 maxRunning=0 stuck=0
+04:58:19    desktop forced  200 h1=1 words=570 overflowX=false clipText=0
+04:58:22    desktop nojs    200 h1=1 words=570 overflowX=false
+04:58:24    desktop print   200 h1=1 words=785 overflowX=false
+04:58:38    mobile  screen  200 h1=1 words=568 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+04:58:41    mobile  reduced 200 h1=1 words=568 overflowX=false running@load=0 maxRunning=0 stuck=0
+04:58:50    mobile  forced  200 h1=1 words=568 overflowX=false clipText=0
+04:58:52    mobile  nojs    200 h1=1 words=568 overflowX=false
+04:58:52 [reader] /films/the-truman-show/article
+04:59:07    desktop screen  200 h1=1 words=570 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+04:59:12    desktop reduced 200 h1=1 words=570 overflowX=false running@load=0 maxRunning=0 stuck=0
+04:59:21    desktop forced  200 h1=1 words=570 overflowX=false clipText=0
+04:59:25    desktop nojs    200 h1=1 words=570 overflowX=false
+04:59:27    desktop print   200 h1=1 words=785 overflowX=false
+04:59:40    mobile  screen  200 h1=1 words=568 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+04:59:44    mobile  reduced 200 h1=1 words=568 overflowX=false running@load=0 maxRunning=0 stuck=0
+04:59:52    mobile  forced  200 h1=1 words=568 overflowX=false clipText=0
+04:59:55    mobile  nojs    200 h1=1 words=568 overflowX=false
+04:59:56 [film-full] /films/the-truman-show?spoilers=full
+05:00:46    desktop screen  200 h1=1 words=6440 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+05:01:16    desktop reduced 200 h1=1 words=6440 overflowX=false running@load=2 maxRunning=2 stuck=0
+05:01:59    desktop forced  200 h1=1 words=6440 overflowX=false clipText=0
+05:02:23    desktop nojs    200 h1=1 words=6440 overflowX=false
+05:02:44    desktop print   200 h1=1 words=15746 overflowX=false
+05:03:35    mobile  screen  200 h1=1 words=6438 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+05:04:03    mobile  reduced 200 h1=1 words=6438 overflowX=false running@load=2 maxRunning=2 stuck=0
+05:04:45    mobile  forced  200 h1=1 words=6438 overflowX=false clipText=0
+05:05:03    mobile  nojs    200 h1=1 words=6438 overflowX=false
+05:05:04 [reader-full] /films/the-truman-show/article?spoilers=full
+05:05:56    desktop screen  200 h1=1 words=6440 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+05:06:27    desktop reduced 200 h1=1 words=6440 overflowX=false running@load=2 maxRunning=2 stuck=0
+05:07:10    desktop forced  200 h1=1 words=6440 overflowX=false clipText=0
+05:07:34    desktop nojs    200 h1=1 words=6440 overflowX=false
+05:07:55    desktop print   200 h1=1 words=15746 overflowX=false
+05:08:44    mobile  screen  200 h1=1 words=6438 overflowX=false contrast-fail=0 partial=0 axe=0 focus-invisible=0
+05:09:12    mobile  reduced 200 h1=1 words=6438 overflowX=false running@load=2 maxRunning=2 stuck=0
+05:09:53    mobile  forced  200 h1=1 words=6438 overflowX=false clipText=0
+05:10:12    mobile  nojs    200 h1=1 words=6438 overflowX=false
+05:10:12 done → /tmp/acc/final/iris-44c8a52/results.json
+IRIS44ACC_EXIT=0

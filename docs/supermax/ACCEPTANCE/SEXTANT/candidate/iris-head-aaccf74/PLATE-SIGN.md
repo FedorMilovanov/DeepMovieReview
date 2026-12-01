@@ -165,3 +165,21 @@ node $A/harness/probes/kickerclip.mjs
 - Кикер плашки: обрезан только на 390 (замер); на 320/360/375/414 — не снимал (ожидаемо так же при `display:grid`-оверлее, но это не замер).
 - Пиксельная метрика контраста кикера на 768/1440 — пробовал (`platepix.mjs`, порог по яркости), шумная: на «до» в прямоугольник кикера попадает небо, мета темнее порога; в репозиторий не кладу и выводов на ней не строю — сужу по снимку `pair-768.jpg`.
 - Первый кадр под reduce на `aaccf74` — не измерял (на `3dbef7d` ≤150 мс с A, без A оптика стартует ≈750 мс и крутится весь окно — правка `aaccf74` этого не касается, `running@load=2` подтверждает).
+
+## Добавка 05:10Z — IRIS HEAD `44c8a52`: кикер плашки на 390 возвращён (находка 14 закрыта)
+
+**Что изменилось.** Единственная правка `src` между `aaccf74` и `44c8a52` (полный `44c8a521ba014c72044a285c52655633e865859e`) — `90c0930` (04:37Z), `src/styles/article/entry-plate.css` +6/−1: в `@media (max-width: 720px)` `.filmEntryPlate { aspect-ratio: 4 / 3 }` → `aspect-ratio: auto` и `.filmEntryPlateCopy { position: relative; inset: auto }` (был `absolute`-оверлей, прижатый к низу, из-за чего первая строка уезжала на 30 px выше рамки и срезалась `overflow: hidden`). Остальные коммиты до `44c8a52` — docs.
+
+**Замер (сборка моя, BUILD_ID `7ba9XH1KUiZGnzpNysg6P`, :4122; `harness/probes/kickerclip.mjs` с таблицей `['3dbef7d',4112], ['aaccf74',4116], ['iris-44c8a52',4122]`; DPR 2; `/films/the-truman-show`):**
+
+| Ширина | `3dbef7d` / `aaccf74` | `44c8a52` |
+|---|---|---|
+| 390 | плашка 263 px; кикер top 62 (30 px выше плашки), `visibleH` **0**, `copyPos` absolute | плашка **325 px**; кикер top 124 (32 px ниже верхней кромки), `visibleH` **18** (полная высота строки), `copyPos` relative |
+| 768 | 316 px; кикер виден (18) | то же |
+| 1440 | 592 px; кикер виден (18) | то же |
+
+Снимки: `plate/kicker-visible-390-iris-44c8a52.jpg`, пара «до/после» `plate/kicker-pair-390-aaccf74-vs-44c8a52.jpg` (слева `aaccf74` — вопрос начинается у верхней кромки, кикера нет; справа `44c8a52` — «РАЗБОР · 1998 · ПИТЕР УИР» над вопросом, та же иллюстрация, тот же скрим под текстом). Лог: `baseline/iris-44c8a52/kickerclip-390-768-1440.log`.
+
+**Приёмка `44c8a52` (`accept.mjs --only=film,reader,film-full,reader-full --routes=harness/routes.candidate.json`, 4 маршрута × 9 прогонов = 36, exit 0, 0 ошибок, 04:57–05:10Z):** HTTP 200 везде; contrast film/reader 1440 0/72 · 390 0/68, film-full/reader-full 1440 0/444 · 390 0/434 (на `aaccf74` было 0/427 — плашка выше, проверок больше); axe 0; keyboard film 19/83 · 19/82, film-full 24/513 · 23/512, skip-link первым, невидимого фокуса 0; reduced film/reader 0/0, film-full/reader-full 2/2 (находка 4 — оптика `verdict-core`, к плашке отношения не имеет, на линии IRIS открыта); forced clipText 0; console/http 0; h1 1; слова film 570/568, film-full 6440/6438, print 785/15746. Артефакты `baseline/iris-44c8a52/` (results.json, лог, 8 jpg).
+
+**NOT RUN на `44c8a52`:** остальные 10 маршрутов; кикер на 320/360/375/414 (снимаю только 390/768/1440); forced-colors плашки глазами; печать плашки глазами; CLS Back/Forward (на `aaccf74` — находка 12, правка `90c0930` её не касается по diff, но это не замер); tsc/eslint/tests; всё не-Chromium (Firefox/WebKit/NVDA/VoiceOver/устройства).
