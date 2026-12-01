@@ -3160,3 +3160,170 @@ npm view next version                                                  # 16.4.6
 for sha in 4fc661b 2b6290c 1ce181e; do git ls-tree -r -l $sha | \
   awk '$4>1048576 && $5 !~ /^public\// && $5 !~ /^assets\/film-stills\// {s+=$4; n++} END {print n" файлов, "s/1048576" МБ"}'; done
 ```
+
+## W. Седьмое продолжение: закрытие четырёх старых строк матрицы и две поправки к собственным выводам
+
+**Рамка и условие остановки (§12.6).** Дрейфа нет ни по одной из девяти отслеживаемых веток
+(впервые за семь продолжений), bump `next` из №31 не сделан ⇒ продуктовых новостей нет, и ход
+потрачен на бэклог: закрыты строки `truman-ev-escape` (§S4.2e), N3, `fetchpriority`/LCP (§M)
+и M2 частично. Не сделано: study-CLS (маршрут есть не на всех стволах — перенесён), K2.2
+(уже закрыт в §Q как «в силе, 2 узла»), повторные прогоны трёх слоёв (§12.6, §7.5).
+Формат — evidence-карточки. Продуктовых правок нет; оба сервера остановлены после замеров.
+
+### W1. `truman-ev-escape`: ослабление или исправление? Решение по §11 правил
+
+Вопрос возник из §S4.2(e): в линии PR #157 утверждение `assert.equal(raw.includes("truman-ev-escape"),
+level === "FULL")` заменено на `["ENDING","FULL"].includes(level)`. Правила (§11) относят
+«weakens gates to claim success» к дисквалифицирующим признакам, поэтому строку надо было
+разрешить по существу, а не по формулировке.
+
+**Данные объявляют уровень ENDING — на всех стволах и без изменений:**
+
+```
+src/data/films/the-truman-show-canonical-evidence.ts   record("truman-ev-escape", …, 4642.986, "ENDING", …)
+src/data/films/the-truman-show-article.ts              id: "truman-article-correction-tunnel",
+                                                       contentSpoilerLevel: "ENDING",
+                                                       evidenceId: "truman-ev-escape"
+```
+(`4fc661b`, `d35404c`, `3e2224b` — одинаково.)
+
+**Что реально печатается (curl по серверному рендеру, лог `.arena/recon/evescape-levels.log`):**
+
+| ствол | маршрут | NONE | MINOR | MAJOR | ENDING | FULL |
+|---|---|---|---|---|---|---|
+| `main` `4fc661b` | `/films/the-truman-show/article` (HTTP 200) | 0 | 0 | 0 | **0** | 3 (+блок tunnel 1) |
+| PR #157 `d35404c` | `/article` → **HTTP 308** на `/films/the-truman-show?spoilers=<уровень>` | 0 | 0 | 0 | **14** | 17 (+блок tunnel 3) |
+
+Причина расхождения — не гейтирование, а **маршрут**. `d35404c:src/app/films/[slug]/article/page.tsx`:
+
+```ts
+/** Legacy address; a fragment is inherited by the browser across this redirect. */
+export default async function FilmArticlePage({ params, searchParams }: ArticlePageProps) {
+  …
+  permanentRedirect(withSpoilerQuery(`/films/${slug}`, parseSpoilerLevel(query.spoilers)));
+}
+```
+
+Файл существует в дереве всех пяти стволов, но на PR #157 он **не рендерит статью**, а отдаёт
+постоянный редирект на страницу фильма; `main` рендерит `<ArticleView>`. Коммит, поменявший
+утверждение (`9a0ee3f`, 2026-12-01 02:13), тронул `scripts/reader-regression.mjs` (−61/+34) и
+`src/components/film-article/article-view.tsx` (+16/−4: возврат `.articleSupportSingle` — мой №22 —
+и обёртка `.articleTimelineBasis`), **уровневого гейтирования не менял**.
+
+**Вердикт.** Это **не** ослабление гейта ради зелёного: утверждение описывает другой документ,
+который скрипт теперь реально получает, а уровень ENDING соответствует объявленным данным.
+По классам §3 — **design disagreement** (упразднение отдельного маршрута статьи), а не integrity
+concern. Одновременно вскрылся продукт-дефект на `main`: элемент, объявленный ENDING, публикуется
+только на FULL — читатель, выбравший ENDING, не получает то, на что имеет право по данным.
+Это не утечка, а **недораскрытие**; строгое утверждение `level === "FULL"` его узаконивает.
+
+### W2. Поправка к моим §T2/§T9: сравнение reader-слоя между стволами было некорректным
+
+Из W1 следует больше, чем решение по одному утверждению. Ветка `route === "/article"` в
+`reader-regression.mjs` на PR #157 исполняется **на странице фильма после 308**, а на `main` —
+на отдельной статье. Значит строки §T2 «PR157 92/92 против main 93/93» сравнивают разные
+документы под одним именем маршрута; контракт idx 56 (`.articleSpoilerBar` до `.articleStandfirst`)
+на PR #157 проверен на странице фильма, а не на статье. Формулировку P6 в §T9 следует читать так:
+**«reader-контракт закрыт на документе, в который PR #157 превратил статью»**. Числа при этом
+остаются верными для своих стволов (проверено локально и в CI), неверной была только их
+сопоставимость. По §12.4 правил фиксирую поправку немедленно и явно, а не тихой правкой текста.
+
+Следствие для приёмки: если владелец принимает P6, он принимает и упразднение отдельного адреса
+статьи (308 — постоянный, кэш-и-SEO-значимый). Это решение уровня владельца, не лида.
+
+### W3. N3 закрыт: это не «потерянная фича», а две разные конструкции
+
+Серверный HTML (curl, `?spoilers=full`):
+
+| ствол | `claimLedger` (вхождений в HTML+RSC) | «Достоверность» | как устроено |
+|---|---|---|---|
+| `main` `4fc661b` | **0** | **54** | `.filmObservationMeta > span`: «Достоверность / высокая» — метка **на наблюдение** |
+| PR #157 `d35404c` | **92** | 0 | `<p class="claimLedger" data-derived="MEDIUM">проверки дают: средняя</p>` — строка **на утверждение** |
+
+DOM-подсчёт из §N остаётся в силе и не противоречит: 0 узлов `.claimLedger` на `main`/GM-02 против
+46 на PR #157 (в сыром HTML вдвое больше из-за дубля в RSC-payload — поэтому сравнивать надо
+DOM-числа, а не grep). Содержательный вывод меняется: **сведения о достоверности есть на обоих
+стволах**, но выражены разными конструкциями с разной гранулярностью (наблюдение против утверждения)
+и разной лексикой («Достоверность / высокая» против «проверки дают: средняя»). Класс по §3 —
+**design disagreement + documentation inconsistency**; дефект «ledger печатается без CSS-правила»
+(G2: 27 классов без определяющего правила на PR #157) остаётся в силе отдельно.
+
+### W4. LCP и `fetchpriority`: строка §M закрыта числами, плюс поправка к моему же замеру
+
+Chromium, 1440×900, локальные `next start` в preview-режиме (лог `.arena/recon/lcp-fetchpriority.log`):
+
+| ствол · маршрут | LCP-элемент | LCP, мс | `<img>` | lazy | с `fetchpriority` |
+|---|---|---|---|---|---|
+| PR #157 · `/` | `<img>` `/covers/kling-hypnotic.webp` | **284** | 3 | 2 | **1** (LCP-изображение) |
+| PR #157 · страница фильма | `<img>` `_next/image?url=/art/truman-home-hero.jpg&w=1200` | 668 | 36 | 35 | 0 |
+| `main` · `/` | **`<h1>`** (текст, 57 477 px²) | 728 | 3 | 1 | 0 |
+| `main` · страница фильма | `img.lfImage` `…truman-home-hero.jpg&w=1920` | **864** | 5 | **5** | 0 |
+
+Три факта, которые меняют рекомендацию §M:
+
+1. **На PR #157 подсказка уже реализована** — `src/components/home/observatory-hero.tsx:59`
+   (`<img … fetchPriority="high" …>`), компонента в `main` нет вовсе. LCP главной там — изображение
+   за 284 мс; у `main` LCP главной — текст `<h1>` за 728 мс.
+2. **На странице фильма подсказки нет ни у кого**, а у `main` LCP-изображение к тому же
+   `loading="lazy"` (все 5 изображений lazy). Разница LCP на этом маршруте 864 → 668 мс
+   складывается из двух причин, и их надо разделять: PR #157 просит rendition `w=1200`
+   против `w=1920` у `main` **и** не помечает изображение lazy. Одна строка `fetchPriority`
+   дешевле обеих, но не заменяет их.
+3. **Методическая поправка (моя ошибка).** Первый подсчёт `grep -o fetchpriority` дал 0 и я
+   чуть не записал «не реализовано»: SSR-разметка несёт атрибут в camelCase
+   (`fetchPriority="high"`), а HTML-парсер приводит имена атрибутов к нижнему регистру, поэтому
+   в DOM `getAttribute('fetchpriority') === "high"` — проверено. Правило для будущих замеров:
+   **атрибуты в HTML нельзя считать регистрозависимым grep'ом**; только DOM или grep в обоих
+   регистрах.
+
+Оговорка: локальный стенд (2 CPU, изображения с диска, без сетевой задержки) не даёт полевых
+чисел; доказательство — разница и наличие/отсутствие атрибута, а не абсолютные миллисекунды.
+
+### W5. Реестр lid-acknowledgement по §7.4 — черновик для заполнения лидом
+
+Правила требуют, чтобы лид отметил каждое finding как accepted / rejected with evidence / deferred /
+duplicate; реестра нет ни у кого (§V3). Ниже — форма, заполненная с моей стороны (последняя колонка
+оставлена пустой намеренно: её заполняет не аудитор).
+
+| № | SHA, где найдено | класс по §3 | предложенная диспозиция | ack лида |
+|---|---|---|---|---|
+| (2) храповик | закрыт в `91716d1` | — | **closed upstream** (§U2) | |
+| (17) арт в дереве | частично снят `1ce181e` | stale evidence | **partial** (§V5) | |
+| №21 подписи без исхода | `d35404c` | product defect | принять; редакционная правка 34 ссылок | |
+| №22 `articleSupportSingle` | `18b9098`→`9a0ee3f` | product defect | **восстановлен в PR #157**; на GM-02/IRIS нет | |
+| №23 траектория CI PR #157 | `d35404c` | test gap | deferred до зелёного app-shell | |
+| №24 слепая зона CI GM-02 | `ci.yml:1-28` | infrastructure failure | принять; триггеры или PR | |
+| №25 порядок органа (idx 56) | `3e2224b`, `d820fae`, `91716d1` | product defect | принять; S3 | |
+| №26 mobile 1/16, нет входа в сцену | `d820fae`, `3e2224b`, `91716d1` | product defect | принять; T3, одна ссылка | |
+| №27 webkit-contrast flake | `d35404c` | infrastructure failure | duplicate/наблюдение; два зелёных подряд | |
+| №28a 4 owner'а карусели | `91716d1` | product defect | принять; решение по тексту поверх media | |
+| №28b `.readingOutlinePosition` | `3e2224b`, `91716d1` | product defect | принять; эталон в `main` | |
+| №29 откат CLS в PR #160 | `91716d1` | product defect | принять; перенос РЕД.65 | |
+| №30 оснастка отстала от РЕД.65 | `3e2224b` | test gap | принять; 2 строки (§U8) | |
+| №31 живой `npm audit` | `ci.yml:64` | infrastructure failure | принять; bump `next` 16.4.6 + `npm audit fix` | |
+| №32 python-тест не подключён | `1ce181e` | test gap | принять; строка по образцу `ci.yml:368` | |
+| №33 G14: 3,46 МБ вне `public/` | `1ce181e` | design disagreement | решение: исключение или внешнее хранилище | |
+| **№34** статья упразднена 308 | `d35404c` | **design disagreement** | **решение владельца**: отдельная статья или страница фильма | |
+| **№35** ENDING-элемент только на FULL | `4fc661b` | **product defect (недораскрытие)** | принять; сверить проекцию с данными | |
+
+### W6. Ограничения и воспроизведение
+
+Маршрут `/dive` и study-строки на этих стволах не измерялись (перенесено). Замеры W1/W3/W4 —
+на сборках `DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true`; редирект 308
+проверен и без `-L`. Абсолютные миллисекунды LCP локальные, не полевые.
+
+```
+# W1: данные против публикации
+git show 4fc661b:src/data/films/the-truman-show-canonical-evidence.ts | grep -A5 '"truman-ev-escape"'
+for lvl in "" minor major ending full; do for p in 3212 3211; do \
+  curl -sL -w ' %{http_code} %{url_effective}\n' -o /tmp/b "http://127.0.0.1:$p/films/the-truman-show/article${lvl:+?spoilers=$lvl}"; \
+  echo "$p ${lvl:-none}: $(grep -o 'truman-ev-escape' /tmp/b | wc -l)"; done; done
+curl -s -o /dev/null -w '%{http_code} → %{redirect_url}\n' 'http://127.0.0.1:3211/films/the-truman-show/article?spoilers=ending'
+git show d35404c:'src/app/films/[slug]/article/page.tsx' | tail -8
+
+# W3/W4: классы и LCP
+curl -sL 'http://127.0.0.1:3212/films/the-truman-show?spoilers=full' | grep -o 'Достоверность' | wc -l   # 54
+curl -sL 'http://127.0.0.1:3211/films/the-truman-show?spoilers=full' | grep -o 'claimLedger' | wc -l      # 92 (HTML+RSC)
+git show d35404c:src/components/home/observatory-hero.tsx | grep -n fetchPriority                          # :59
+# DOM-проверка атрибута (регистр!) — .arena/recon/lcp-fetchpriority.log
+```
