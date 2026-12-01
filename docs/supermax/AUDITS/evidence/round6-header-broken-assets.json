@@ -1,0 +1,54 @@
+{
+  "pr157": {
+    "before": {
+      "headerVideo": true,
+      "videoSrc": null,
+      "videoPoster": "/art/caustics-emblem.png",
+      "headerImg": false,
+      "imgSrc": null,
+      "logoText": "CAUSTICS Beyond the frame"
+    },
+    "after": {
+      "videoSrcAfterHover": null,
+      "readyState": 0,
+      "error": null,
+      "networkState": 0
+    },
+    "failedRequests": [
+      {
+        "url": "/art/caustics-emblem.png",
+        "status": 404
+      },
+      {
+        "url": "/art/caustics-hover.mp4",
+        "status": 404
+      }
+    ]
+  },
+  "candidate": {
+    "before": {
+      "headerVideo": true,
+      "videoSrc": null,
+      "videoPoster": "/art/caustics-emblem.png",
+      "headerImg": false,
+      "imgSrc": null,
+      "logoText": "CAUSTICS Beyond the frame"
+    },
+    "after": {
+      "videoSrcAfterHover": null,
+      "readyState": 0,
+      "error": null,
+      "networkState": 0
+    },
+    "failedRequests": [
+      {
+        "url": "/art/caustics-emblem.png",
+        "status": 404
+      },
+      {
+        "url": "/art/caustics-hover.mp4",
+        "status": 404
+      }
+    ]
+  }
+}
