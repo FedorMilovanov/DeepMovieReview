@@ -82,6 +82,10 @@ async function verifyCorrectedEvidenceNavigation(page) {
 
   await page.goto(`${film}?spoilers=FULL`, { waitUntil: "load" });
   await openReaderAppendix(page);
+  const correctionsDetails = page.locator("details.articleVerdictContext").filter({ has: page.locator(".articleCorrections") });
+  if (await correctionsDetails.count()) {
+    await correctionsDetails.locator("summary").click();
+  }
   const correction = page.locator(".articleCorrections tr").filter({ hasText: "FilmPlotHub" });
   assert.match(await correction.innerText(), /не подтверждают.*не доказывают отсутствия/i);
   const link = correction.locator('a[href*="#evidence-truman-ev-escape"]');
@@ -89,6 +93,7 @@ async function verifyCorrectedEvidenceNavigation(page) {
   assert.match(href ?? "", /spoilers=full#evidence-truman-ev-escape/);
   await link.click();
   await page.waitForURL(`${base}${href}`);
+  await openReaderAppendix(page);
   const escape = page.locator("#evidence-truman-ev-escape");
   await escape.waitFor({ state: "visible" });
   await escape.locator(".evidenceRegisterBasis:visible > summary").click();
