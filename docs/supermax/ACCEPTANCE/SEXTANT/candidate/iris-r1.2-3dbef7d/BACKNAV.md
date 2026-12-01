@@ -63,6 +63,10 @@
 
 Backnav (`backnav.mjs`, `backnav/backnav-gm02-3e2224b-{1440,390}.json`): Back → film@FULL **CLS 0.0009 (1440) / 0 (390)**, Forward 0.0009/0, home→Back 0.0009/0, reload в глубокой прокрутке 0.038 / 0.0193, уровень/scrollY/Lite переживают все шаги — то же, что на `615b6d6` (0.0009 / 0 / 0.028). Вывод: порт N10 = РЕД.63 + РЕД.65 вместе, предусловие `scripts-blocked` выполнено.
 
+### РЕД.66 `57104e4b` (GM-02, 04:00Z) — свернуто с РЕД.65 (проверено SEXTANT 04:12Z)
+
+Сборка моя (BUILD_ID `iV5YzDOqcsvv0uJU1Y5fy`, :4118; `git diff --stat 3e2224b 57104e4b` = 2 файла +52/−5: `outline.css`, `study-evidence.mjs`). `outline65.mjs`: fallback-`details` «Разделы статьи» на месте в no-JS и scripts-blocked, `<summary>` **44 px** (на `3e2224b` было 16), блок 57 px, якорь deep-link +160 / +146 во всех режимах. `headercollide.mjs` (375/390): «Разделы 01» 90,4 px, зазор до «МЕНЮ» **+9,6 px** на обеих ширинах (на `3e2224b` и кандидате `aaccf74` — коллизия −13,7 / −0,3 px). CLS Back на `57104e4b` не гонял (NOT RUN; РЕД.65 — 0,0009 / 0).
+
 ## Маршруты C/D — DIVE (`localStorage`) и Session (`sessionStorage`), проба `harness/probes/storageroutes.mjs` (VERIFIED в сессии)
 
 | Шаг | DIVE `/films/the-truman-show/dive?spoilers=full` | Session `/films/the-truman-show/session/truman-session-02?spoilers=full` |
