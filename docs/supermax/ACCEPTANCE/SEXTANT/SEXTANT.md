@@ -2,7 +2,7 @@
 
 Роль (назначение владельца: [#152, 7295292559](https://github.com/FedorMilovanov/DeepMovieReview/issues/152#issuecomment-7295292559)): пока IRIS интегрирует — готовить десктоп/мобильную матрицу для home, catalog, film, Reader, Study, DIVE, Session на кандидате IRIS: Chromium-проверка, рендерный контраст WCAG AA, axe, клавиатура/фокус, reduced-motion, forced-colors, no-JS, снимки до/после. Непроверенное (Firefox/WebKit/NVDA/VoiceOver/устройства) — явно **NOT RUN**, никогда не PASS. Только документация и харнесс; продуктовый код, тесты, зависимости и чужие ветки не трогаю; своих PR нет.
 
-**Дата-время последней правки:** 2026-12-01 03:32Z. Все замеры — **только Chromium 153.0.8010.0** (Playwright 1.64.1, `@sparticuz/chromium@153.0.0`), локальные production-сборки (`next build`, Turbopack), D = 1440×900, M = 390×844, если не указано иное.
+**Дата-время последней правки:** 2026-12-01T03:21Z. Все замеры — **только Chromium 153.0.8010.0** (Playwright 1.64.1, `@sparticuz/chromium@153.0.0`), локальные production-сборки (`next build`, Turbopack), D = 1440×900, M = 390×844, если не указано иное.
 
 ## Текущие SHA (на дату правки)
 
