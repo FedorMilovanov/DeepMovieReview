@@ -81,3 +81,20 @@ Chromium `READY_VERIFIED`; Firefox/WebKit `BLOCKED_WITH_EVIDENCE` locally.
 - **Next measurable step**: read the hosted run on the exact SHA and record which
   jobs pass, which fail, and whether any failure is infrastructure rather than
   product — without weakening a check to make it green.
+
+## 7. Доставка
+
+| Поверхность | Идентификатор |
+|---|---|
+| Коммит раунда | **`beabf10`** (`33ff0a3..beabf10`) |
+| Pull request | **#162** — <https://github.com/FedorMilovanov/DeepMovieReview/pull/162>, head `beabf10` |
+| Прогоны CI | `46759810118` (CI), `46759810127` (Secret scanning) — **queued** на момент записи |
+| Отменённые прогоны | `46759050890`, `46759051002` на `33ff0a3` — сняты `concurrency: cancel-in-progress`, вычислений не потратили |
+| Реестры | DISPOSITION **§13 / D39** + две строки блокеров, DELEGATION **§18 / A51–A54** |
+| Доказательства | `round39-evidence.json`, `round39-print-probe.mjs`, `round39-print-measurement.txt`, `round39-regression.txt` |
+
+**Очередь и коммиты.** Каждый следующий push в эту ветку отменяет текущий прогон и
+ставит новый в очередь. Пока прогоны `queued`, дальнейшие коммиты отложены: таблица
+доставки записана одним коммитом, чтобы не переставлять очередь повторно. Чтение
+hosted-прогона на `beabf10` — следующий измеримый шаг; ослаблять проверки ради
+зелёного цвета нельзя, даже если отказ окажется инфраструктурным.
