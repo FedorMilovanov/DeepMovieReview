@@ -14,7 +14,7 @@ const C = chromiumPkg.default && typeof chromiumPkg.default.executablePath === '
 const [base, label] = process.argv.slice(2);
 if (!base || !label) { console.error('usage: backnav.mjs <base> <label>'); process.exit(2); }
 const browser = await chromium.launch({ executablePath: await C.executablePath(), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
-const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const ctx = await browser.newContext({ viewport: { width: Number(process.env.BACKNAV_VW || 1440), height: Number(process.env.BACKNAV_VH || 900) } });
 await ctx.addInitScript(() => {
   window.__cls = 0; window.__shifts = [];
   // attribution.node may be a Text node (no tagName) — never let the probe itself throw into the page

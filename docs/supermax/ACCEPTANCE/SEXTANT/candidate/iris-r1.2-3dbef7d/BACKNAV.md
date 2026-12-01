@@ -13,6 +13,15 @@
 - Back → film@FULL: URL ✓, слова ✓, **scrollY восстановлен** (1800 → 1800) ✓, уровень в контроле ✓; Forward ✓; главная по шапке → Back → film@FULL ✓ (URL, слова).
 - **CLS на Back = 0.4113** (обычная загрузка той же страницы — 0.0009): источник сдвига — `section.sectionShell` (+ `nav.siteNav`). На reload в глубокой прокрутке (y ≈ 45–47k) — **0.47**. Deep-link `?spoilers=full#truman-article-method`: **CLS 0.43, якорь уходит на −627 px** (цель выше окна) — ровно сценарий VERNIER N10 (7298304487 п. 1). Это одна и та же первопричина: SSR-оглавление `.sectionShell.articleOutline` в потоке схлопывается при гидратации (portal), когда страница уже восстановлена/прокручена.
 
+### Тот же маршрут на 390×844 (`BACKNAV_VW=390 BACKNAV_VH=844`, `backnav/backnav-{iris-r12,gm02-615b6d6}-390.json`)
+
+| Сборка | Back → film@FULL, CLS (scrollY) | reload deep-scroll, CLS | storage «Lite» |
+|---|---|---|---|
+| iris-r1.2 `3dbef7d` | **0.8435** (1800 ✓) | **0.8435** | ✓ (reload / главная / Back) |
+| gm02 `615b6d6` (РЕД.63) | **0** (1800 ✓) | **0** | ✓ |
+
+На мобильном сдвиг вдвое больше, чем на 1440 (0.41): no-JS-оглавление `.sectionShell.articleOutline` здесь 791 px — при гидратации схлопывается ещё больше потока. Forward / главная по шапке / Back → film@FULL — URL и текст восстанавливаются на обеих сборках.
+
 ## Маршрут B — «режим качества → storage → reload → навигация → Back»
 
 - Контрол `details` с `summary «Качество / Авто»` (ExperienceControls) находится внизу страницы (в области приложения), не в шапке; опции: «АВТО», «LITE», «СИСТЕМНОЕ».
@@ -45,7 +54,7 @@
 ## Как воспроизвести
 
 ```
-LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node harness/probes/backnav.mjs http://127.0.0.1:<port> <label>   # BACKNAV_OUT=<path>.json
+LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node harness/probes/backnav.mjs http://127.0.0.1:<port> <label>   # BACKNAV_OUT=<path>.json, BACKNAV_VW/BACKNAV_VH (по умолчанию 1440×900)
 LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node harness/probes/deeplink.mjs "/films/the-truman-show?spoilers=full#truman-article-method" <port> [<port>…]
 node harness/probes/outlinenojs.mjs   # порты заданы в файле: 4112/4111/4115/4114
 curl -s -o /dev/null -w "%{http_code} → %{redirect_url}\n" http://127.0.0.1:<port>/films/the-truman-show/article
@@ -53,4 +62,4 @@ curl -s -o /dev/null -w "%{http_code} → %{redirect_url}\n" http://127.0.0.1:<p
 
 ## NOT RUN
 
-Firefox/WebKit (bfcache и `history.scrollRestoration` зависят от браузера), скринридеры, устройства, 390 px для этого маршрута (гонялось только 1440), маршрут DIVE (состояние расследования в `localStorage` — требует реального прохождения шагов), Session (`sessionStorage`), уровень «Финал»/MINOR/MAJOR через контрол, CLS с реальным вводом (`hadRecentInput` исключён намеренно), Core Web Vitals полевые данные (CrUX), tsc/lint/tests.
+Firefox/WebKit (bfcache и `history.scrollRestoration` зависят от браузера), скринридеры, устройства, маршрут DIVE (состояние расследования в `localStorage` — требует реального прохождения шагов), Session (`sessionStorage`), уровень «Финал»/MINOR/MAJOR через контрол, CLS с реальным вводом (`hadRecentInput` исключён намеренно), Core Web Vitals полевые данные (CrUX), tsc/lint/tests.
