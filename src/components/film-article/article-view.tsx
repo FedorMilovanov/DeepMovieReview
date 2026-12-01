@@ -192,7 +192,17 @@ function ArticleBlockView({
       return (
         <>
           <p id={block.id} data-reading-block className="articleParagraph">{block.text}</p>
-          {supports.length || counter.length ? (
+          {supports.length === 1 && !counter.length ? (() => {
+            const record = supports[0];
+            return (
+              <p className="articleSupportSingle">
+                <a href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>
+                  Опора · {record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)} · {record.label}
+                  {record.basis?.material === "clip-frames" ? " · отдельные кадры фрагмента" : ""}
+                </a>
+              </p>
+            );
+          })() : supports.length || counter.length ? (
             <details className="articleSupport">
               <summary>Сцена и источники</summary>
               <ul>
@@ -240,10 +250,10 @@ function ArticleBlockView({
             <span className="articleTimecode">{formatTimecode(item.timestampSeconds)}</span>
             <p>{item.label}</p>
             {record ? (
-              <>
+              <div className="articleTimelineBasis">
                 <a className="articleTimelineBasisLabel" href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>{record.label}</a>
                 {record.basis ? <EvidenceBasisLine basis={record.basis} /> : <small>Материал проверки не записан.</small>}
-              </>
+              </div>
             ) : null}
           </>
         );
