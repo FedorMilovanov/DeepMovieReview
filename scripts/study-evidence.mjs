@@ -577,15 +577,50 @@ for (const width of [1440, 390]) {
     const box = present ? await det.boundingBox() : null;
     const visible = !!box && box.height > 0;
     const links = await det.locator("nav.articleOutline a").count();
+    // РЕД.66 (VERNIER 7299856270): the summary is a touch control — WCAG 2.5.8
+    // asks for at least a 24×24 target; the site standard is 44px high.
+    const sumBox = await det.locator("> summary").boundingBox();
+    const tapOk = !!sumBox && sumBox.height >= 24 && sumBox.width >= 24;
     await det.locator("> summary").click();
     const opens = await det.locator("nav.articleOutline").isVisible();
     record("РЕД.65 scripts-blocked reader keeps a visible, expandable article outline",
-      present && visible && links > 0 && opens,
-      JSON.stringify({ present, visible, closedHeight: box ? Math.round(box.height) : 0, links, opens }));
+      present && visible && links > 0 && tapOk && opens,
+      JSON.stringify({ present, visible, closedHeight: box ? Math.round(box.height) : 0, summaryH: sumBox ? +sumBox.height.toFixed(1) : 0, links, opens }));
   } catch (e) {
     record("РЕД.65 scripts-blocked reader keeps a visible, expandable article outline", false, String(e).split("\n")[0]);
   }
   await blocked.close();
+}
+
+// РЕД.66 (VERNIER 7299204248, SEXTANT 7299331977): the header outline trigger
+// must never overlap the menu button on phone widths. The collision hides from
+// scrollWidth guards — the flex slot shrinks below the button while the button
+// overhangs its slot — so assert the rectangles directly at 320/375/390 and
+// keep the 44px touch height. Also lock the no-JS summary tap target at 390.
+{
+  const widths = [320, 375, 390];
+  const rows = [];
+  for (const width of widths) {
+    const ctx = await browser.newContext({ viewport: { width, height: 844 } });
+    const page = await ctx.newPage();
+    try {
+      await page.goto(BASE + "/films/the-truman-show?spoilers=full", { waitUntil: "networkidle" });
+      await page.waitForSelector(".readingOutlineTrigger", { state: "visible" });
+      const m = await page.evaluate(() => {
+        const r = (s) => { const el = document.querySelector(s); if (!el) return null; const b = el.getBoundingClientRect(); return { left: b.left, right: b.right, height: b.height }; };
+        const trigger = r(".readingOutlineTrigger"), menu = r(".menuButton");
+        return { gap: trigger && menu ? +(menu.left - trigger.right).toFixed(1) : null,
+          triggerH: trigger ? Math.round(trigger.height) : 0,
+          scrollW: document.documentElement.scrollWidth, innerW: innerWidth };
+      });
+      rows.push({ width, ...m });
+    } catch (e) {
+      rows.push({ width, error: String(e).split("\n")[0] });
+    }
+    await ctx.close();
+  }
+  const ok = rows.every((r) => r.gap !== null && r.gap !== undefined && r.gap >= 0 && r.triggerH >= 44 && r.scrollW <= r.innerW + 1);
+  record("РЕД.66 header outline trigger clears the menu button at 320/375/390 (44px touch)", ok, JSON.stringify(rows));
 }
 
 await browser.close();

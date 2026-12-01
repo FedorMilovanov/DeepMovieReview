@@ -10,7 +10,10 @@
    the list when scripting was on but blocked — the closed <details> stays
    visible and expandable in every non-hydrated mode. */
 .articleOutlineFallback { padding-block: var(--space-1); border-top: 1px solid var(--stroke-subtle); }
-.articleOutlineFallback > summary { cursor: pointer; padding-block: 0.1rem; font: 500 0.6rem/1.3 var(--font-meta); letter-spacing: var(--tracking-meta); text-transform: uppercase; color: var(--ink-2); }
+/* РЕД.66 — the summary is a touch control: 1rem block padding lifts the target
+   from ~16px to ~44px (WCAG 2.5.8). The row sits below every section anchor, so
+   its height cannot move a deep-link landing (VERNIER 7299856270). */
+.articleOutlineFallback > summary { cursor: pointer; padding-block: 1rem; font: 500 0.6rem/1.3 var(--font-meta); letter-spacing: var(--tracking-meta); text-transform: uppercase; color: var(--ink-2); }
 .articleOutlineFallback > summary:hover,
 .articleOutlineFallback > summary:focus-visible { color: var(--ink-1); }
 .articleOutlineFallback .articleOutline { margin-top: var(--space-2); border-top: none; }
@@ -46,7 +49,10 @@
 .readingOutlineRail i[data-read="true"] { background:var(--accent-restoration-soft); }
 .readingOutlineRail i[data-active="true"] { background:var(--accent-restoration); height:19px; }
 @media (max-width:1020px) { .readingOutlineRail { display:none; } }
-@media (max-width:360px) { .readingOutlineGlyph { display:none; } }
+/* РЕД.66 (VERNIER 7299204248): the compact trigger must hold through 480px —
+   at 375/390 the full-width trigger overran «Меню» by up to 18px without any
+   scrollWidth overflow, so overflow guards never caught it. */
+@media (max-width:480px) { .readingOutlineGlyph { display:none; } }
 @media (forced-colors:active) { .readingOutlineRail i { background:GrayText; } .readingOutlineRail i[data-active="true"] { background:Highlight; } }
 
 .readingOutlinePosition {
@@ -155,8 +161,14 @@
 .readingOutlinePanel a[aria-current="location"],.readingOutlinePanel a:hover { color:var(--instrument-text); background:var(--instrument-raised); }
 .readingOutlinePanel a[aria-current="location"] { background:var(--instrument-selected); box-shadow:inset 2px 0 var(--instrument-gold); }
 .readingOutlinePanel a[aria-current="location"] > span { color:var(--instrument-gold); }
-@media (max-width:360px) {
+@media (max-width:480px) {
  .readingOutlineTrigger { padding:.5rem .55rem; gap:.3rem; }
  .readingOutlineWord { font-size:.75rem; }
+}
+/* РЕД.66: at 320px even the compact trigger overran «Меню» by 1.5px on this
+   line (brand 133.3px). Tighten one more step; the 44px touch height stays. */
+@media (max-width:360px) {
+ .readingOutlineTrigger { padding:.5rem .4rem; gap:.2rem; }
+ .readingOutlineWord { font-size:.7rem; }
 }
 @media (forced-colors:active) { .readingOutlineTrigger[aria-expanded="true"],.readingOutlinePanel a[aria-current="location"] { outline:2px solid Highlight; outline-offset:-2px; } }
