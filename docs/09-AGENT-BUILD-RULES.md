@@ -457,3 +457,28 @@ Never report a fixture-backed demo as delivered product capability.
   plus measurements.
 - Top level is the product of canonical depth and lab spatiality. Ten demos of 200 words do not add
   up to one top-level surface, and a deep linear document alone is not top level either.
+
+## 30. Measurement protocol for quality claims
+
+A quality number is only admissible when the method that produced it is admissible.
+
+- **Interaction latency.** Report INP-like latency from Event Timing entries grouped by
+  `interactionId > 0`, taking the maximum duration per interaction. Never report `pointerover`,
+  `pointerenter`, `pointerleave` or other hover entries as interaction latency: they are not discrete
+  interactions and their presentation delay inflates the number. State the interaction count.
+  Lab latency under scripted input is not field INP; say so.
+- **Layout stability.** Measure CLS at 1440 and 390 and attribute every significant shift to its
+  `sources` nodes with previous/current rects. A single early shift (~150 ms) with text height changes
+  is a font-swap reflow, not an animation defect; name the responsible type role and CSS.
+- **Keyboard.** Traverse with Tab, count unique stops, check that each stop has a visible focus ring,
+  and confirm focus is not trapped. Report the tab cap and that no physical assistive tech was used.
+- **GPU.** Headless browsers usually expose no GPU, so R3F/WebGPU layers do not mount and `canvas`
+  count is zero. A headless run measures the semantic/DOM layer only; never claim frame-budget or
+  GPU-cost results from it.
+- **Repetition and scope.** One run per cell is a smoke measurement, not a distribution. Name the exact
+  SHA, server, viewport, browser and script. Save the probe alongside the numbers so the run is
+  reproducible.
+- **Honesty.** When a method is corrected, publish both the wrong first number and the corrected one
+  with the reason, rather than silently replacing it.
+
+Reference implementation and first application: `docs/supermax/AUDITS/evidence/round20-gate.txt`.

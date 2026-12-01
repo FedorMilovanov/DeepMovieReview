@@ -1,0 +1,63 @@
+ROUND 20 — FIRST RUN OF THE PROMOTION GATE (docs/09 §28) ON REAL CANDIDATES
+Targets: study-kitchen = GM-02 double-exposure seed, wt-dcd 42232aa, server :3313
+         lab-scene-autopsy / lab-six-lenses = wt-eng d820fae, server :3111
+Chromium 153 headless, playwright 1.64.1. axe config identical to scripts/accessibility-audit.mjs.
+Raw: round20-gate.json (9 rows), round20-inp-cls.json (6 rows). Probes saved for reproducibility:
+     round20-probe-gate.mjs, round20-probe-inp-cls.mjs
+
+== METHOD CORRECTION (important) ==
+First pass reported "INP" from raw Event Timing maxima: study 248ms, autopsy 184ms, six-lenses 304ms.
+Those maxima were pointerover/pointerenter (hover) with processing time 0 — hover is NOT a discrete
+interaction and must not be reported as INP. Re-measured grouping by interactionId > 0:
+  study-kitchen      1440: 10 interactions, p95/max 144 ms  | 390: 12 interactions, 64 ms
+  lab-scene-autopsy  1440:  7 interactions, p95/max 184 ms  | 390:  8 interactions, 64 ms
+  lab-six-lenses     1440:  8 interactions, p95/max 240 ms  | 390: 10 interactions, 48 ms
+Hover maxima for comparison (NOT INP): study 144, autopsy 264, six-lenses 424 ms.
+Worst discrete events are pointerdown/pointerup/click triples sharing one interactionId.
+
+== GATE SCORECARD ==
+Condition (docs/09 §28)                | study-kitchen        | scene-autopsy      | six-lenses
+1 depth >=1500 words / verified links  | FAIL 342 words       | FAIL 317 words     | FAIL 198 words
+2 real licensed assets, zero fixtures  | PARTIAL img=1 fix=0  | FAIL img=0 fix=6   | FAIL img=0 fix=0
+3 CLS <=0.03 @1440 / <=0.05 @390       | FAIL 0.0092 / 0.1777 | FAIL 0.0539/0.0841 | PASS 0.0041/0.0019
+4 axe 0 both widths + RM parity + keys | PASS 0/0, 342=342    | PASS 0/0, 317=317  | PASS 0/0, 198=198
+5 INP measured <=200ms + frame budget  | PARTIAL 144/64 ms OK | PARTIAL 184/64 OK  | FAIL 240 ms @1440
+                                       | GPU unmeasured       | GPU unmeasured     | GPU unmeasured
+6 >=2 entry paths + state survives     | UNVERIFIED           | UNVERIFIED         | UNVERIFIED
+7 meaning in DOM without canvas        | PASS canvas=0        | PASS canvas=0      | PASS canvas=0
+8 craft approved by battle             | FAIL no sample       | FAIL no sample     | FAIL no sample
+9 decision recorded in docs/119 §6     | not yet              | not yet            | not yet
+VERDICT: 0 of 3 candidates pass the gate. study-kitchen is closest (fails 3, partial 2, unverified 1).
+
+== KEYBOARD (first time measured) ==
+study-kitchen:     25 tabs, 21 unique stops, 0 stops without a focus ring, focus-visible 24/25
+lab-scene-autopsy: 13 tabs, 10 unique stops, 0 without ring
+lab-six-lenses:     11 tabs,  8 unique stops, 0 without ring
+All three end by returning focus to the browser (no trap). Interactive counts in main: 18 / 5 / 8.
+Caveat: 60-tab cap, computed-style ring check, no physical assistive technology.
+
+== ROOT CAUSE OF THE MOBILE CLS BLOCKER (new defect N12) ==
+study-kitchen @390: ONE shift of 0.1777 at t=151ms, then nothing. Sources:
+  H1#study-title      height 69.69 -> 79.69 px (+10px, one extra wrapped line)
+  P.studyStandfirst   height 156.19 -> 130.16 px (-26px)
+  DIV.studyPorthole   y 695.69 -> 674.66, height 204.31 -> 225.34
+  DIV.studyBench      y 800.69 -> 779.66
+Signature = web-font swap reflow, not animation and not images.
+lab-scene-autopsy @390: same signature, one shift 0.0841 at t=164ms (lede 161.25 -> 134.38).
+Attribution (GM-02 tree wt-dcd 42232aa):
+  src/app/layout.tsx:2-4                        imports @fontsource-variable inter/oswald/jetbrains-mono
+  node_modules/@fontsource-variable/oswald/index.css:5,15,25   font-display: swap
+  src/styles/tokens.css:56-58                   fallback stacks with NO metric overrides
+                                                (Oswald -> "Arial Narrow" often absent on Android -> Arial)
+  src/styles/study/base.css:54-60               .studyHeader h1 uses --font-display, max-width 24ch, lh 1.08
+  src/styles/study/base.css:62-67               .studyStandfirst lede reflows on Inter swap
+  src/components/labs/scene-autopsy-lab.module.css:42,412  same --font-display usage (wt-eng d820fae)
+Fix recipe (NOT applied; product code untouched): metric-matched fallback @font-face with size-adjust /
+ascent-override / descent-override / line-gap-override for Oswald and Inter, or font-display: optional for
+the display face, or reserve block size for h1/standfirst at <=430px. Then re-measure CLS @390 on the exact SHA.
+
+== HONEST LIMITS ==
+canvas=0 on every target in headless => GPU/R3F layer did not mount; frame budgets NOT measured.
+"INP" here is lab Event Timing grouped by interactionId under scripted clicks, not field INP (no real users).
+Condition 6 (nonlinearity/state) not instrumented this round. Asset licensing/edition not re-verified.
+No Firefox/WebKit, no physical AT, no production measurement. Single run per cell (no repetition/variance).
