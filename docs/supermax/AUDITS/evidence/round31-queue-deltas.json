@@ -1,0 +1,38 @@
+{
+  "round": 31,
+  "date": "2026-12-01",
+  "branch_head": "81cb6a4d9f6b989efc8ff005a444c3a45264f88e",
+  "method": "compared each queue PR's manifest/workflow against candidate 4a09e96a line by line",
+  "pr146": {
+    "head": "28fa7c076e087afe3e680e6232c6c53731aa7525",
+    "identical_pins": [
+      "actions/checkout@3d3c42e5 v7",
+      "actions/setup-node@949feb24 v7.1.0",
+      "actions/upload-artifact@cf430e03 v7.0.2"
+    ],
+    "only_delta": "github/codeql-action/* 9b3254085494b55a0f7c4c2b3d2d52cc712ce370 (v4.39.1) -> 33d7b85da1a04171e211befe2c739303b9a4c066 (v4.39.3), 5 occurrences",
+    "blocker": "candidate has 7 jobs, #146 has 6: accessibility-axe is absent (candidate ci.yml:643); #146 folds axe into app-shell, an older structure. 993 vs 873 lines.",
+    "disposition": "do not merge the file; transfer the CodeQL pin only, then close superseded after #160 acceptance"
+  },
+  "pr144": {
+    "head": "ca88a7986608c471db9c1d0ee78228caee0cb314",
+    "useful_delta": "motion 14.9.0 -> 14.9.1 (one line)",
+    "hazard": "esbuild absent in the PR manifest but pinned 0.25.10 in the candidate (devDependencies and allowScripts:false); a wholesale merge deletes it"
+  },
+  "pr155": {
+    "head": "f2d9cb4dc7af7c2eaca3a1905d53d8aec396a7d1",
+    "differing_devDependencies": 14,
+    "hazards": [
+      "next 16.4.3 in the PR vs 16.4.5 in the candidate — a wholesale merge drops Next below the security fix; this branch is already 16.4.6",
+      "esbuild absent — pin would be deleted",
+      "playwright-core 1.64.1 -> 1.65.1 changes the browser-gate engine version; needs a three-engine CI run",
+      "oxlint 1.90.0 -> 1.95.0 is five minor steps; new rules may add lint errors",
+      "@next/eslint-plugin-next 16.4.6 disagrees with the Next version in the same manifest"
+    ],
+    "disposition": "transfer line by line into #160, never the file"
+  },
+  "pr149": {
+    "disposition": "superseded — 16.4.6 selected, not 16.4.5"
+  },
+  "standing": "work on 070 does not update MAIN; remote main is still 4fc661b"
+}
