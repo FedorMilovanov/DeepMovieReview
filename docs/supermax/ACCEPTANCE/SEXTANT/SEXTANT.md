@@ -2,7 +2,7 @@
 
 Роль (назначение владельца: [#152, 7295292559](https://github.com/FedorMilovanov/DeepMovieReview/issues/152#issuecomment-7295292559)): пока IRIS интегрирует — готовить десктоп/мобильную матрицу для home, catalog, film, Reader, Study, DIVE, Session на кандидате IRIS: Chromium-проверка, рендерный контраст WCAG AA, axe, клавиатура/фокус, reduced-motion, forced-colors, no-JS, снимки до/после. Непроверенное (Firefox/WebKit/NVDA/VoiceOver/устройства) — явно **NOT RUN**, никогда не PASS. Только документация и харнесс; продуктовый код, тесты, зависимости и чужие ветки не трогаю; своих PR нет.
 
-**Дата-время последней правки:** 2026-12-01 03:25Z. Все замеры — **только Chromium 153.0.8010.0** (Playwright 1.64.1, `@sparticuz/chromium@153.0.0`), локальные production-сборки (`next build`, Turbopack), D = 1440×900, M = 390×844, если не указано иное.
+**Дата-время последней правки:** 2026-12-01 03:32Z. Все замеры — **только Chromium 153.0.8010.0** (Playwright 1.64.1, `@sparticuz/chromium@153.0.0`), локальные production-сборки (`next build`, Turbopack), D = 1440×900, M = 390×844, если не указано иное.
 
 ## Текущие SHA (на дату правки)
 
@@ -64,7 +64,7 @@
 
 ## NOT RUN (сводно — не подменять PASS)
 
-Firefox, WebKit, NVDA, JAWS, VoiceOver, TalkBack, физические устройства, реальная Windows HC (только эмуляция Chromium), zoom 400 % (кроме 320-рефлоу и text-spacing), `/making`, `/labs/*`, Reader на уровнях MINOR/MAJOR/ENDING (прогонялся film, не reader-URL — он 308), LCP/CLS полевые, PDF-печать глазами, tsc/eslint/tests на кандидатах и scratch (не моя роль), Vercel, Node 24; вариант «откатить только 16/11»; `diveEyebrow` при FULL; hover-состояния рила (РЕД.62/64); анимация появления карточек; fallback шрифтов; GM-02 `524cec5` (РЕД.64) и e81 `c72c56db8` — не собирались; патч на поверхностях, кроме home / film-full / reader-full; первый кадр под reduce — измерен (≤150 мс), но «на глаз» не оценивался.
+Firefox, WebKit, NVDA, JAWS, VoiceOver, TalkBack, физические устройства, реальная Windows HC (только эмуляция Chromium), zoom 400 % (кроме 320-рефлоу и text-spacing), `/making`, `/labs/*`, Reader на уровнях MINOR/MAJOR/ENDING (прогонялся film, не reader-URL — он 308), LCP/CLS полевые, PDF-печать глазами, tsc/eslint/tests на кандидатах и scratch (не моя роль), Vercel, Node 24; вариант «откатить только 16/11»; `diveEyebrow` при FULL; лик видео при hover на GPU-пути (в headless не воспроизводится — `VISUAL-SIGN.md`, «Попутно 2»); анимация появления карточек; fallback шрифтов; GM-02 `524cec5` (РЕД.64) и e81 `c72c56db8` — не собирались; патч на поверхностях, кроме home / film-full / reader-full; первый кадр под reduce — измерен (≤150 мс), но «на глаз» не оценивался.
 
 ## Публикации в #152 (хронология)
 
