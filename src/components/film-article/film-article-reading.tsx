@@ -1,4 +1,3 @@
-import { readerInitialAnchorScript } from "@/lib/reader-initial-anchor";
 import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/film-article/article-view";
 import { FilmEntryPlate } from "@/components/film-article/film-entry-plate";
@@ -43,7 +42,6 @@ export function FilmArticleReading({ filmPackage, spoilerLevel }: { filmPackage:
 
   return (
     <>
-      <script id="reader-initial-anchor" dangerouslySetInnerHTML={{ __html: readerInitialAnchorScript }} />
       <script
         type="application/ld+json"
         // The object is built from the film package, never from user input.

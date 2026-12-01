@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/oswald";
 import "@fontsource-variable/jetbrains-mono";
+import { ReaderInitialAnchor } from "@/components/reader-initial-anchor";
 import { ExperienceDiagnostics } from "@/components/experience/experience-diagnostics";
 import { ExperienceQualityProvider } from "@/components/experience/experience-quality-provider";
 import { MoralLensCursor } from "@/components/moral-lens-cursor";
@@ -121,6 +122,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <main id="main" tabIndex={-1}>{children}</main>
             <SiteFooter />
           </div>
+          <ReaderInitialAnchor />
           <ExperienceDiagnostics />
           <MoralLensCursor />
         </ExperienceQualityProvider>

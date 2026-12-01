@@ -1,6 +1,5 @@
 import { SITE_NAME } from "../src/data/site-identity";
-import { readerInitialAnchorScript } from "../src/lib/reader-initial-anchor";
-import { runInNewContext } from "node:vm";
+import { ReaderInitialAnchor } from "../src/components/reader-initial-anchor";
 import { ArticleContextSources } from "../src/components/film-article/article-context-sources";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -7583,41 +7582,49 @@ test("article contextual bibliography is visible, resolved and not scene-proof d
 });
 
 
-test("early reader anchor bootstrap runs after load and fonts, but never overrides reader input", async () => {
-  function setup({ hash = "#camera", state = "loading", missing = false, closed = false } = {}) {
-    const listeners = new Map<string, () => void>();
-    const calls: unknown[] = [];
-    let ready!: () => void;
-    const fontPromise = new Promise<void>(resolve => { ready = resolve; });
-    const location = { hash };
-    const context = { location,
-      addEventListener: (name: string, callback: () => void) => listeners.set(name, callback),
-      removeEventListener: (name: string) => listeners.delete(name),
-      document: { readyState: state, fonts: { ready: fontPromise }, getElementById: () => missing ? null : ({
-        closest: (selector: string) => selector === ".articleSection" ? {} : closed ? {} : null,
-        scrollIntoView: (options: unknown) => calls.push(options),
-      }) },
-    };
-    runInNewContext(readerInitialAnchorScript, context);
-    return { listeners, calls, location, async finish() { ready(); await Promise.resolve(); await Promise.resolve(); } };
+test("a deep link holds its landing line, and the landing has exactly one owner", () => {
+  // Ported from OCTANT round 26 (5710a02) with the РЕД.74 single-owner rule.
+  // The old VM-mocked bootstrap test is re-pointed here: its behavioural
+  // guarantees (land after fonts, reader input wins, scroll-behavior restored)
+  // now live in the runnable gates scripts/deep-link-landing-audit.mjs and
+  // scripts/reader-input-wins-audit.mjs, measured in a real browser.
+  const anchor = readFileSync("src/components/reader-initial-anchor.tsx", "utf8");
+  assert.match(anchor, /behavior: "instant"/);
+  assert.match(anchor, /HTMLDetailsElement/);
+  assert.match(anchor, /scrollPaddingTop/);
+  assert.match(anchor, /scrollMarginBlockStart/);
+  // The reader's own input ends the hold; so does navigating to another fragment.
+  for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+    assert.ok(anchor.includes(`"${event}"`), `${event} must stop the hold`);
   }
-  const loaded = setup(); assert.equal(loaded.calls.length, 0);
-  loaded.listeners.get("load")!(); await loaded.finish();
-  assert.equal(loaded.calls.length, 1); assert.equal(loaded.listeners.size, 0);
-  assert.equal(JSON.stringify(loaded.calls[0]), JSON.stringify({ block: "start", behavior: "instant" }));
-  for (const event of ["wheel", "touchstart", "pointerdown", "keydown", "hashchange", "pagehide"]) {
-    const cancelled = setup(); const load = cancelled.listeners.get("load")!;
-    cancelled.listeners.get(event)!(); load(); await cancelled.finish();
-    assert.equal(cancelled.calls.length, 0, event); assert.equal(cancelled.listeners.size, 0);
-  }
-  for (const options of [{ hash: "" }, { hash: "#%invalid" }, { missing: true }, { closed: true }]) {
-    const absent = setup(options); absent.listeners.get("load")?.(); await absent.finish(); assert.equal(absent.calls.length, 0);
-  }
-  const changed = setup({ state: "complete" }); changed.location.hash = "#other";
-  await changed.finish(); assert.equal(changed.calls.length, 0);
-  const complete = setup({ state: "complete" }); await complete.finish(); assert.equal(complete.calls.length, 1);
-  assert.ok(!readerInitialAnchorScript.includes("</script"), "static inline script cannot terminate its own element");
-  assert.ok(!readerInitialAnchorScript.includes("history.")); assert.ok(!readerInitialAnchorScript.includes(".focus("));
+  assert.match(anchor, /window\.addEventListener\("hashchange", stop\)/);
+  assert.match(anchor, /root\.style\.scrollBehavior = previousBehavior/);
+  assert.match(anchor, /document\.fonts\.ready\.then\(start, start\)/);
+
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  assert.equal((layout.match(/<ReaderInitialAnchor \/>/g) ?? []).length, 1, "one mount in the root layout covers every route");
+
+  // РЕД.74 retired the early SSR bootstrap: it aimed once, only inside
+  // .articleSection, and could not hold a landing that moved afterwards.
+  // Two scroll owners must never race; the reference hold is the single owner.
+  assert.ok(!existsSync("src/lib/reader-initial-anchor.ts"), "the retired SSR bootstrap must not return");
+  const reading = readFileSync("src/components/film-article/film-article-reading.tsx", "utf8");
+  assert.doesNotMatch(reading, /reader-initial-anchor|scrollIntoView/);
+
+  // The hold is client-only and SSR-neutral: no markup, no inline script.
+  assert.equal(renderToStaticMarkup(createElement(ReaderInitialAnchor)), "");
+
+  // The no-JS contents stays an open list (docs/09 §37, reading-quality audit):
+  // landing order, not a collapsed disclosure, makes the handover harmless.
+  const outline = renderToStaticMarkup(createElement(ReadingOutline, {
+    sections: [{ id: "first", number: 1, heading: "Первый раздел" }, { id: "second", number: 2, heading: "Второй раздел" }],
+  }));
+  assert.match(outline, /<nav class="sectionShell articleOutline" aria-label="Разделы статьи без JavaScript">/);
+  assert.doesNotMatch(outline, /<details/);
+  assert.doesNotMatch(outline, /articleOutlineFallback/);
+  const outlineCss = readFileSync("src/styles/article/outline.css", "utf8");
+  assert.match(outlineCss, /@media print \{ \.readingOutline \{ display: none; \} \}/);
+  assert.doesNotMatch(outlineCss, /articleOutlineFallback/, "the retired fallback's CSS must not linger");
 });
 
 // --- Scene Study: the double-exposure research instrument -------------------
