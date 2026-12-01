@@ -28,90 +28,45 @@ node docs/supermax/ACCEPTANCE/SEXTANT/harness/shots.mjs --in=/tmp/acc/<name> --o
 - Node 24 (как в CI) — сборки и прогоны на Node 22.
 - Визуальное сравнение «до/после» будет выполнено на candidate SHA IRIS; ниже — baseline «до».
 
-## e81@20f7c51 · `20f7c51d7b525db64d548a0d881a6073b383ef38`
+## gm04@6380bc3 · `6380bc3`
 
-Прогон: 2026-12-01T00:30:39.796Z → 2026-12-01T00:34:55.993Z · base `http://127.0.0.1:4108` · results: `e81/results.json`
+Прогон: 2026-12-01T00:35:37.636Z → 2026-12-01T00:39:27.438Z · base `http://127.0.0.1:4109` · results: `gm04/results.json`
 
 | Поверхность | Маршрут | Desktop: status | contrast (fail/checked) | axe | keyboard/focus | reduced-motion | forced-colors | no-JS | print | Mobile: status | contrast | axe | keyboard/focus | reduced-motion | forced-colors | overflowX |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Главная | `/` | 200 | 0/73 | 0 | 10 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | ✅ words 353 vs 353 (JS) | 353 words vs 353 (screen) | 200 | 0/69 | 0 | 10 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | нет |
-| Каталог | `/films` | 200 | 0/38 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | ✅ words 149 vs 149 (JS) | 149 words vs 149 (screen) | 200 | 0/37 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | нет |
-| Фильм | `/films/the-truman-show` | 200 | 0/74 | 0 | 23 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | ✅ words 561 vs 561 (JS) | 769 words vs 561 (screen) | 200 | ❌ 1/72 | 0 | 23 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | нет |
-| Reader | `/films/the-truman-show/article` | 200 | 0/74 | 0 | 23 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | ✅ words 561 vs 561 (JS) | 769 words vs 561 (screen) | 200 | ❌ 1/72 | 0 | 23 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | нет |
+| Главная | `/` | 200 | 0/35 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 | ✅ words 171 vs 171 (JS) | 171 words vs 171 (screen) | 200 | 0/33 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 2 | нет |
+| Каталог | `/films` | 200 | 0/37 | 0 | 12 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | ⚠ words 149 vs 141 (JS) | 145 words vs 141 (screen) | 200 | 0/34 | 0 | 11 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | нет |
+| Фильм | `/films/the-truman-show` | 200 | 0/63 | 0 | 20 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | ✅ words 520 vs 520 (JS) | 736 words vs 520 (screen) | 200 | 0/60 | 0 | 19 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | нет |
+| Reader | `/films/the-truman-show/article` | 200 | 0/63 | 0 | 20 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | ✅ words 520 vs 520 (JS) | 736 words vs 520 (screen) | 200 | 0/60 | 0 | 19 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 1 | нет |
 | Study | — | нет на этом SHA (/films/the-truman-show/study/kitchen→404, /study/kitchen→404) | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| DIVE | `/films/the-truman-show/dive` | 200 | 0/106 | 0 | 43 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | ⚠ words 761 vs 743 (JS) | 743 words vs 743 (screen) | 200 | 0/104 | 0 | 43 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | нет |
-| Session (индекс) | — | нет на этом SHA (/films/the-truman-show/session→404, /session→404) | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Session (вход) | — | нет на этом SHA (discover source /films/the-truman-show/session → 404) | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| DIVE | `/films/the-truman-show/dive` | 200 | 0/105 | 0 | 44 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | ⚠ words 762 vs 744 (JS) | 740 words vs 744 (screen) | 200 | 0/101 | 0 | 43 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | нет |
+| Session (индекс) | `/films/the-truman-show/session` | 200 | 0/26 | 0 | 9 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | ✅ words 154 vs 154 (JS) | 97 words vs 154 (screen) | 200 | 0/23 | 0 | 8 targets; skip-link ✅ | running@load 0 · max 0 · stuck 0 | clip-text 0 · fill-transparent 0 · blend 0 | нет |
+| Session (вход) | — | нет на этом SHA (/films/the-truman-show/session/truman-session-02→200) | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
-### Находки (67)
+### Находки (22)
 
-- ⚠ Главная · desktop · screen: console errors — 2 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
-- ⚠ Главная · desktop · reduced: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Главная · desktop · forced: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Главная · desktop · forced: mix-blend-mode — 1 элементов
-- ⚠ Главная · desktop · nojs: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Главная · desktop · print: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Главная · mobile · screen: console errors — 2 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
+- ⚠ Главная · desktop · forced: mix-blend-mode — 2 элементов
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
-- ⚠ Главная · mobile · reduced: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Главная · mobile · forced: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Главная · mobile · forced: mix-blend-mode — 1 элементов
-- ⚠ Главная · mobile · nojs: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Каталог · desktop · screen: console errors — 2 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
+- ⚠ Главная · mobile · forced: mix-blend-mode — 2 элементов
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
-- ⚠ Каталог · desktop · reduced: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Каталог · desktop · forced: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Каталог · desktop · nojs: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Каталог · desktop · print: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Каталог · mobile · screen: console errors — 2 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
+- ⚠ Каталог · desktop · nojs: без JS слов 149 vs 141 с JS (Δ8)
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
-- ⚠ Каталог · mobile · reduced: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Каталог · mobile · forced: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Каталог · mobile · nojs: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Фильм · desktop · screen: console errors — 3 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
-- ⚠ Фильм · desktop · reduced: console errors — 2 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Фильм · desktop · forced: console errors — 2 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
 - ⚠ Фильм · desktop · forced: mix-blend-mode — 1 элементов
-- ⚠ Фильм · desktop · nojs: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Фильм · desktop · print: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Фильм · mobile · screen: console errors — 3 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ❌ Фильм · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
-  - всего узлов с провалом: 1 из 72 проверенных (1 уникальных сочетаний); кропы: `film.mobile.failNN.png`
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
-- ⚠ Фильм · mobile · reduced: console errors — 2 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Фильм · mobile · forced: console errors — 2 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
 - ⚠ Фильм · mobile · forced: mix-blend-mode — 1 элементов
-- ⚠ Фильм · mobile · nojs: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Reader · desktop · screen: console errors — 3 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
-- ⚠ Reader · desktop · reduced: console errors — 2 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Reader · desktop · forced: console errors — 2 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
 - ⚠ Reader · desktop · forced: mix-blend-mode — 1 элементов
-- ⚠ Reader · desktop · nojs: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Reader · desktop · print: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Reader · mobile · screen: console errors — 3 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ❌ Reader · mobile · screen: контраст 2.16:1, нужно 4.5, доля площади ниже нормы 100 % — #f2eee6 на #aca393, p 20.8px/400, «Что дороже: безопасная клетка, где всё у», box 41,117,258,103
-  - всего узлов с провалом: 1 из 72 проверенных (1 уникальных сочетаний); кропы: `reader.mobile.failNN.png`
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
-- ⚠ Reader · mobile · reduced: console errors — 2 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ Reader · mobile · forced: console errors — 2 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
 - ⚠ Reader · mobile · forced: mix-blend-mode — 1 элементов
-- ⚠ Reader · mobile · nojs: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ DIVE · desktop · screen: console errors — 2 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
-- ⚠ DIVE · desktop · reduced: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ DIVE · desktop · forced: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ DIVE · desktop · nojs: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ DIVE · desktop · nojs: без JS слов 761 vs 743 с JS (Δ18)
-- ⚠ DIVE · desktop · print: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ DIVE · mobile · screen: console errors — 2 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
+- ⚠ DIVE · desktop · nojs: без JS слов 762 vs 744 с JS (Δ18)
   - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
-- ⚠ DIVE · mobile · reduced: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ DIVE · mobile · forced: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ DIVE · mobile · nojs: console errors — 1 (первое: `Failed to load resource: the server responded with a status of 404 (Not Found)`)
-- ⚠ DIVE · mobile · nojs: без JS слов 759 vs 741 с JS (Δ18)
+- ⚠ DIVE · mobile · nojs: без JS слов 756 vs 738 с JS (Δ18)
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
+- ⚠ Session (индекс) · desktop · print: print скрывает часть контента — 97 слов vs 154 на экране
+  - skip-link в фокусе: rgb(9, 9, 9) на rgb(242, 238, 230), rect 16,16,225,41, индикатор фокуса виден
 
 ## Легенда
 

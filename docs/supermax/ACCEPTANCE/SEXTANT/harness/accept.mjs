@@ -508,7 +508,8 @@ if (argv['merge-into']) {
   else {
   for (const e of results.routes) {
     const pe = prev.routes.find((x) => x.surface === e.surface);
-    if (!pe) continue;
+    if (!pe) { prev.routes.push(e); continue; }
+    if (pe.unavailable || !pe.path) { Object.assign(pe, e); continue; } // route became resolvable (e.g. explicit path added)
     pe.runs = pe.runs.filter((x) => !modes.has(x.mode)).concat(e.runs.filter((x) => modes.has(x.mode)));
   }
   prev.merges = [...(prev.merges || []), { at: results.finishedAt, modes: [...modes], only: only ? [...only] : null }];

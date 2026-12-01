@@ -1,10 +1,56 @@
 [
-  { "surface": "home",          "paths": ["/"] },
-  { "surface": "catalog",       "paths": ["/films"] },
-  { "surface": "film",          "paths": ["/films/the-truman-show"] },
-  { "surface": "reader",        "paths": ["/films/the-truman-show/article", "/article"] },
-  { "surface": "study",         "paths": ["/films/the-truman-show/study/kitchen", "/study/kitchen"] },
-  { "surface": "dive",          "paths": ["/films/the-truman-show/dive", "/dive"] },
-  { "surface": "session",       "paths": ["/films/the-truman-show/session", "/session"] },
-  { "surface": "session-entry", "paths": ["__discover__"], "discoverFrom": "/films/the-truman-show/session", "pattern": "/session/" }
+  {
+    "surface": "home",
+    "paths": [
+      "/"
+    ]
+  },
+  {
+    "surface": "catalog",
+    "paths": [
+      "/films"
+    ]
+  },
+  {
+    "surface": "film",
+    "paths": [
+      "/films/the-truman-show"
+    ]
+  },
+  {
+    "surface": "reader",
+    "paths": [
+      "/films/the-truman-show/article",
+      "/article"
+    ]
+  },
+  {
+    "surface": "study",
+    "paths": [
+      "/films/the-truman-show/study/kitchen",
+      "/study/kitchen"
+    ]
+  },
+  {
+    "surface": "dive",
+    "paths": [
+      "/films/the-truman-show/dive",
+      "/dive"
+    ]
+  },
+  {
+    "surface": "session",
+    "paths": [
+      "/films/the-truman-show/session",
+      "/session"
+    ]
+  },
+  {
+    "surface": "session-entry",
+    "paths": [
+      "/films/the-truman-show/session/truman-session-02",
+      "/films/the-truman-show/session/02"
+    ],
+    "note": "id из src/data/films/the-truman-show-kitchen-session.ts (GM-04/ENG); индекс /session не содержит <a href> на вход"
+  }
 ]
