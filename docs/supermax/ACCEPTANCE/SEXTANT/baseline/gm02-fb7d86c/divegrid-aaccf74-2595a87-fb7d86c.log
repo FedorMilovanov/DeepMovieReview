@@ -1,0 +1,36 @@
+aaccf74         1440 http=200 grids=2
+  [0] cls=B6x6uG_grid align=normal cols=2 initial: closed 96px «Канал 01 · Предмет в кадре» | closed 96px «Канал 02 · Сообщение в субтитрах» | closed 96px «Канал 03 · Условие независимой прове»
+      allClosed=96/96/96 → open#1=848px, others=848/96 STRETCHED=1 («Канал 02 · Сообщение в субтитрах» 848px > 424px)
+      open#1+#2=912/912px, others=96
+  [1] cls=B6x6uG_grid align=normal cols=2 initial: closed 96px «История» | closed 96px «Люди» | closed 96px «Отношения» | closed 96px «Идеи» | closed 96px «Моральный мир» | closed 96px «Мастерство»
+      allClosed=96/96/96/96/96/96 → open#1=339px, others=339/96/96/96/96 STRETCHED=1 («Люди» 339px > 170px)
+      open#1+#2=339/339px, others=96/96/96/96
+aaccf74         390 http=200 grids=2
+  [0] cls=B6x6uG_grid align=normal cols=1 initial: closed 75px «Канал 01 · Предмет в кадре» | closed 75px «Канал 02 · Сообщение в субтитрах» | closed 102px «Канал 03 · Условие независимой прове»
+      (single column — stretch cannot apply)
+  [1] cls=B6x6uG_grid align=normal cols=1 initial: closed 75px «История» | closed 75px «Люди» | closed 75px «Отношения» | closed 75px «Идеи» | closed 75px «Моральный мир» | closed 75px «Мастерство»
+      (single column — stretch cannot apply)
+2595a87         1440 http=200 grids=2
+  [0] cls=B6x6uG_grid align=normal cols=2 initial: closed 96px «Канал 01 · Предмет в кадре» | closed 96px «Канал 02 · Сообщение в субтитрах» | closed 96px «Канал 03 · Условие независимой прове»
+      allClosed=96/96/96 → open#1=848px, others=848/96 STRETCHED=1 («Канал 02 · Сообщение в субтитрах» 848px > 424px)
+      open#1+#2=912/912px, others=96
+  [1] cls=B6x6uG_grid align=normal cols=2 initial: closed 96px «История» | closed 96px «Люди» | closed 96px «Отношения» | closed 96px «Идеи» | closed 96px «Моральный мир» | closed 96px «Мастерство»
+      allClosed=96/96/96/96/96/96 → open#1=339px, others=339/96/96/96/96 STRETCHED=1 («Люди» 339px > 170px)
+      open#1+#2=339/339px, others=96/96/96/96
+2595a87         390 http=200 grids=2
+  [0] cls=B6x6uG_grid align=normal cols=1 initial: closed 75px «Канал 01 · Предмет в кадре» | closed 75px «Канал 02 · Сообщение в субтитрах» | closed 102px «Канал 03 · Условие независимой прове»
+      (single column — stretch cannot apply)
+  [1] cls=B6x6uG_grid align=normal cols=1 initial: closed 75px «История» | closed 75px «Люди» | closed 75px «Отношения» | closed 75px «Идеи» | closed 75px «Моральный мир» | closed 75px «Мастерство»
+      (single column — stretch cannot apply)
+fb7d86c         1440 http=200 grids=2
+  [0] cls=B6x6uG_grid align=start cols=2 initial: closed 96px «Канал 01 · Предмет в кадре» | closed 96px «Канал 02 · Сообщение в субтитрах» | closed 96px «Канал 03 · Условие независимой прове»
+      allClosed=96/96/96 → open#1=848px, others=96/96 STRETCHED=0
+      open#1+#2=848/912px, others=96
+  [1] cls=B6x6uG_grid align=start cols=2 initial: closed 96px «История» | closed 96px «Люди» | closed 96px «Отношения» | closed 96px «Идеи» | closed 96px «Моральный мир» | closed 96px «Мастерство»
+      allClosed=96/96/96/96/96/96 → open#1=339px, others=96/96/96/96/96 STRETCHED=0
+      open#1+#2=339/275px, others=96/96/96/96
+fb7d86c         390 http=200 grids=2
+  [0] cls=B6x6uG_grid align=start cols=1 initial: closed 75px «Канал 01 · Предмет в кадре» | closed 75px «Канал 02 · Сообщение в субтитрах» | closed 102px «Канал 03 · Условие независимой прове»
+      (single column — stretch cannot apply)
+  [1] cls=B6x6uG_grid align=start cols=1 initial: closed 75px «История» | closed 75px «Люди» | closed 75px «Отношения» | closed 75px «Идеи» | closed 75px «Моральный мир» | closed 75px «Мастерство»
+      (single column — stretch cannot apply)
