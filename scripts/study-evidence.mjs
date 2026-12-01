@@ -657,6 +657,39 @@ for (const width of [1440, 390]) {
   }
 }
 
+// РЕД.68 (РЕД.63 anti-pattern in DIVE): the «interactive choices need JavaScript»
+// hint was a <noscript>, which scripts-blocked browsers ignore — leaving 26
+// disabled controls with no explanation. Gate on hydration so the hint survives
+// no-JS AND scripts-blocked, and unmounts only after real hydration. Lock all three.
+{
+  const diveHint = async (mode) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: mode !== "nojs" });
+    if (mode === "blocked") await ctx.route("**/*", (r) => (r.request().resourceType() === "script" ? r.abort() : r.continue()));
+    const page = await ctx.newPage();
+    try {
+      await page.goto(BASE + "/films/the-truman-show/dive?spoilers=full", { waitUntil: "load" });
+      if (mode === "js") await page.waitForTimeout(1200);
+      const hint = page.locator('main p', { hasText: "требуют JavaScript" });
+      const count = await hint.count();
+      const visible = count > 0 ? await hint.first().isVisible() : false;
+      const disabled = await page.locator("main button:disabled").count();
+      return { present: count > 0, visible, disabled };
+    } finally {
+      await ctx.close();
+    }
+  };
+  try {
+    const nojs = await diveHint("nojs");
+    const blocked = await diveHint("blocked");
+    const js = await diveHint("js");
+    record("РЕД.68 DIVE no-JS hint survives scripts-blocked, unmounts after hydration",
+      nojs.visible && blocked.visible && blocked.disabled > 0 && !js.present,
+      JSON.stringify({ nojs, blocked, js }));
+  } catch (e) {
+    record("РЕД.68 DIVE no-JS hint survives scripts-blocked, unmounts after hydration", false, String(e).split("\n")[0]);
+  }
+}
+
 await browser.close();
 const failed = results.filter(r => !r.ok);
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ base: BASE, generatedAt: new Date().toISOString(), results }, null, 2));

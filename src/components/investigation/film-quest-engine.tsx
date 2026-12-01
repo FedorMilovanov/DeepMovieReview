@@ -662,13 +662,19 @@ export function FilmQuestEngine({
         <p>Для выбранного уровня пока нет доступного акта.</p>
       )}
       <EvidencePanel card={selected} dialogRef={dialog} returnFocus={trigger} />
-      <noscript>
-        <p>
+      {/* РЕД.68 — this hint must survive scripts-blocked, not just no-JS.
+          <noscript> is ignored when scripting is enabled-but-blocked, leaving
+          26 disabled controls with no explanation (the РЕД.63 anti-pattern).
+          Gate on hydration instead: server + blocked + no-JS all render it;
+          it unmounts only once React actually hydrates. It sits below every
+          interactive node, so its removal cannot shift a deep-link landing. */}
+      {!hydrated && (
+        <p className={styles.limit}>
           Интерактивные выборы и заметки требуют JavaScript. Все каналы, шесть
           линз и возражения выше раскрываются без него.{" "}
           <a href={data.contextNavigation.articleHref}>Читать статью</a>.
         </p>
-      </noscript>
+      )}
     </article>
   );
 }
