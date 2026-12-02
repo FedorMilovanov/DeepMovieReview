@@ -1077,6 +1077,17 @@ two invitations must read the clock of its own session definition`. Домен �
 
 **Гейты на `504c627`.** `reader-regression` **93/93** (58 с), домен **261/261**, `tsc` 0, lint 0/0, `style-contract` PASS. Соседняя вертикаль в это же время добавила `874415c` (рендер claim-доказательств в `canonical-reader-audit.mjs`) и `361ef0c` (reduced motion / forced colors в scroll-reveal) — они вошли в голову, и аудит после ребейза перемерен заново, а не унаследован.
 
+**Но шаг 20 на этом не заканчивается, и это надо записать до вердикта CI.** Тот же шаг исполняет ещё три аудита, и все три написаны против продукта до #152:
+
+| скрипт | chromium |
+|---|---|
+| `reader-regression.mjs` | **93/93** после выравнивания |
+| `mobile-path-audit.mjs` | **1/16** (15 отказов): `.articleSpoilerBar`, `a[href="/films"]`, «radio craft disclosure», «table viewport must receive keyboard focus» |
+| `reading-quality-audit.mjs` | **26 pass / 7 fail**: `.diveStandalone[data-room="sirius"]` не появляется, `filmRowTeaser` не находится, hero-loop `0 !== 2`, safe-area вставки в landscape, и расхождение на точку: ожидается «Look beyond the frame.», печатается без точки |
+| `browser-audit.mjs` | **5 отказов**: «published home: the film hero replaces the prelaunch workbench», «home lenses: opacity transition instead of display snapping» — это ожидания главной страницы, которой больше нет |
+
+То есть шаг 20 — не один гейт, а четыре, и три из них мёртвые ровно так же. Часть отказов там похожа на **настоящие дефекты** (safe-area в landscape, hero-loop, исчезнувший teaser в журнале, точка в заголовке), и их нельзя «выровнять» правкой аудита — их надо чинить в продукте или явно объявить решением. Это отдельная работа, и я её не смешиваю с этой головой.
+
 **Формулировка для матрицы, которую считаю главной.** Три месяца гейт читателя числился «иногда красным» и не исполнялся ни разу; 46 отказов, которые он бы показал, были списаны на «нестабильный инструмент». Это тот же класс, что §AN4 (цепочка `npm test`), только дороже: мёртвый гейт выглядит как зелёный или как «известная нестабильность», и отличить одно от другого можно только запуском.
 
 ## 4. P0/P1/P2
