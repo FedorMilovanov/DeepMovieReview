@@ -4,12 +4,21 @@ import assert from "node:assert/strict";
 // Follow the actual keyboard path; admission must not grant plot consent.
 export async function verifyJournalSelection(page, base, { hydrated = false } = {}) {
   const response = await page.goto(`${base}/`, { waitUntil: "load" });
-  assert.equal(response?.status(), 200);
+  // Firefox revalidates a homepage the context has already visited and reports the
+  // conditional 304 instead of 200. That answer still means "the copy you have is
+  // current" — the reader sees the same journal — so the status is accepted and
+  // the source is fetched separately, where a conditional navigation carries no
+  // body. Chromium answers 200 and the source comes from the navigation itself.
+  const journalStatus = response?.status() ?? 0;
+  assert.ok(journalStatus === 200 || journalStatus === 304, `homepage status ${journalStatus}`);
   assert.equal(await page.locator("main h1").count(), 1);
   assert.ok(await page.locator(".observatoryPromise").isVisible(), "journal promise remains visible");
   assert.ok(await page.locator(".observatoryIntro").isVisible(), "journal introduction remains visible");
   assert.equal(await page.locator('link[rel="stylesheet"]').evaluateAll(links => links.filter(link => !link.sheet).length), 0);
-  assert.doesNotMatch(await response.text(), /Фиджи|Сильви|Край неба и дверь|\/film-stills\//,
+  const journalSource = journalStatus === 304
+    ? await (await page.request.get(`${base}/`)).text()
+    : await response.text();
+  assert.doesNotMatch(journalSource, /Фиджи|Сильви|Край неба и дверь|\/film-stills\//,
     "journal HTML/RSC must not expose later plot or standalone film frames");
   assert.equal(await page.locator(".lensEvidenceFigure,.articleSection").count(), 0, "journal is not a film dossier");
   assert.match(await page.locator(".siteFooter .footerMeta").innerText(), /Опубликовано:\s*\d+\s+разбор/);
