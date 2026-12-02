@@ -2660,3 +2660,170 @@ test("D76: the living-frame overlays clear AA on the media pixel the width fix e
   // Text on the canvas is untouched: the shared rule still owns it.
   assert.equal(effective.get(".ruleGrid article > span").color, "var(--ink-3)");
 });
+
+// ── D77 (R58): visual acceptance criteria for the two OPEN owner defects ──────────
+// The candidate's 58 screenshot sites carry no criterion for either defect, and its
+// only CoverReel assertion (study-evidence РЕД.56) checks text, not place or pixels.
+// These tests plant both defects and the legitimate look-alikes into synthetic
+// crops, so the criterion is proven to separate them before it judges a real head.
+
+const visualLib = resolve("scripts/lib/visual-acceptance.mjs");
+
+/** A near-black crop with a one-device-pixel bottom contour drawn by `paint`. */
+function contourImage(width, paint, height = 14) {
+  const data = Buffer.alloc(width * height * 4);
+  for (let i = 0; i < width * height; i += 1) {
+    data[i * 4] = 5; data[i * 4 + 1] = 5; data[i * 4 + 2] = 5; data[i * 4 + 3] = 255;
+  }
+  const y = height - 3;
+  for (let x = 0; x < width; x += 1) {
+    const colour = paint(x, width);
+    if (!colour) continue;
+    const index = (width * y + x) * 4;
+    data[index] = colour[0]; data[index + 1] = colour[1]; data[index + 2] = colour[2];
+  }
+  return { width, height, data };
+}
+
+const GOLD_BRIGHT = [232, 203, 161];
+const GOLD_DIM = [55, 48, 38];
+
+test("D77: a continuous light-gold bottom ring is the affordance, not a defect", async () => {
+  const { edgeVerdict } = await import(visualLib);
+  const verdict = edgeVerdict(contourImage(860, () => GOLD_BRIGHT));
+  assert.equal(verdict.pass, true, verdict.reasons.join("; "));
+  assert.equal(verdict.row.bright.runs, 1);
+  assert.equal(verdict.row.bright.maxGap, 0);
+  assert.equal(verdict.measured, true);
+});
+
+test("D77: the owner's broken light-gold bottom stripe is caught at every DPR width", async () => {
+  const { edgeVerdict } = await import(visualLib);
+  // 60px of gold, 18px hole — the pattern measured on the candidate's hover frame.
+  for (const width of [488, 860, 1032, 1720]) {
+    const verdict = edgeVerdict(contourImage(width, (x) => (x % 78 < 60 ? GOLD_BRIGHT : null)));
+    assert.equal(verdict.pass, false, `width ${width} was not caught`);
+    assert.ok(verdict.row.bright.maxGap >= 8);
+    assert.ok(verdict.row.bright.runs >= 2);
+    assert.equal(verdict.reasons.length, 3, "all three conditions must be reported, not one");
+  }
+});
+
+test("D77: a dim dithered ring and corner-only ink are not the owner's stripe", async () => {
+  const { edgeVerdict } = await import(visualLib);
+  const dim = edgeVerdict(contourImage(860, (x) => (x % 3 === 0 ? GOLD_DIM : null)));
+  assert.equal(dim.pass, true, "the resting dithered ring must not be reported as a defect");
+  assert.equal(dim.row.bright.ink, 0);
+  const corners = edgeVerdict(contourImage(860, (x) => (x < 3 || x > 856 ? GOLD_BRIGHT : null)));
+  assert.equal(corners.pass, true, "the rounded-corner arcs are intentional");
+  assert.ok(corners.row.bright.coverage < 0.05);
+});
+
+test("D77: a crop without a contour is unmeasured, never a pass", async () => {
+  const { edgeVerdict, cellVerdict } = await import(visualLib);
+  const blank = edgeVerdict(contourImage(860, () => null));
+  assert.equal(blank.measured, false);
+  assert.equal(blank.pass, false, "an empty crop must not be accepted");
+  const cell = cellVerdict([{ at: 0, file: "blank.png", image: contourImage(860, () => null) }]);
+  assert.equal(cell.verdict, "NOT REVIEWED");
+});
+
+test("D77: one bad frame inside a transition fails the whole cell", async () => {
+  const { cellVerdict, FRAME_PLAN } = await import(visualLib);
+  const clean = contourImage(860, () => GOLD_BRIGHT);
+  const broken = contourImage(860, (x) => (x % 78 < 60 ? GOLD_BRIGHT : null));
+  const frames = FRAME_PLAN.hover.map((at) => ({ at, file: `f${at}.png`, image: at === 450 ? broken : clean }));
+  const cell = cellVerdict(frames);
+  assert.equal(cell.verdict, "FAIL");
+  assert.equal(cell.failedFrames, 1);
+  assert.equal(cell.worst.at, 450);
+  assert.equal(cell.persistent, false, "a mid-transition flicker is not a settled defect");
+  const settled = cellVerdict(FRAME_PLAN.hover.map((at) => ({ at, file: `f${at}.png`, image: broken })));
+  assert.equal(settled.persistent, true);
+  assert.equal(settled.failedFrames, FRAME_PLAN.hover.length);
+  assert.equal(cellVerdict([]).verdict, "NOT REVIEWED");
+});
+
+test("D77: the frame plan samples the crossfade, not one settled frame", async () => {
+  const { FRAME_PLAN } = await import(visualLib);
+  assert.deepEqual([...FRAME_PLAN.hover], [0, 200, 450, 700, 1000, 1500]);
+  assert.ok(FRAME_PLAN.hover.length >= 4, "a single settled frame lets the artifact escape by luck");
+  assert.ok(Math.max(...FRAME_PLAN.hover) >= 1000, "the 0.8s video crossfade must be covered");
+  assert.ok(FRAME_PLAN.leave.length >= 3 && FRAME_PLAN.normal.length >= 2);
+  assert.ok(FRAME_PLAN.crossfade.length >= 4, "the poster-to-loop crossfade is a required cell, not a bonus");
+});
+
+test("D77: the ink calibration is the measured one and may not be relaxed", async () => {
+  const { EDGE_INK, REQUIRED_CELLS } = await import(visualLib);
+  assert.equal(EDGE_INK.brightRed, 90);
+  assert.equal(EDGE_INK.brightCoverage, 0.05);
+  assert.equal(EDGE_INK.gapPx, 8);
+  assert.equal(EDGE_INK.minRuns, 2);
+  assert.deepEqual([...REQUIRED_CELLS.deviceScaleFactors], [1, 1.25, 2], "fractional DPR is where the owner's stripe lives");
+  assert.deepEqual([...REQUIRED_CELLS.states], ["crossfade", "normal", "hover", "leave"]);
+  assert.deepEqual([...REQUIRED_CELLS.widths], [390, 820, 1440]);
+});
+
+test("D77: the draft status must sit bottom-right on the published CTA axis", async () => {
+  const { captionVerdict } = await import(visualLib);
+  const card = { cardLeft: 776.64, cardRight: 1456.64, cardTop: 1024.81, cardBottom: 1309.33 };
+  const published = { state: "published", href: "/films/the-truman-show", cardLeft: 80.64, cardRight: 760.64, cardTop: 1024.81, cardBottom: 1309.33, cta: { left: 620, right: 740.64, top: 1278.73, bottom: 1291.73 }, status: { left: 142.19, right: 241.85, top: 1278.73, bottom: 1291.73, parent: "coverReelMeta", text: "Разбор доступен" } };
+  const placed = { ...card, state: "draft", href: null, cta: null, status: { left: 1330, right: 1436.64, top: 1278.73, bottom: 1291.73, parent: "coverReelCaption", text: "В разработке" } };
+  assert.equal(captionVerdict({ cards: [published, placed] }).pass, true);
+  // The measured candidate: same text, same data-state, wrong place.
+  const mislaid = { ...placed, status: { left: 838.19, right: 937.84, top: 1278.73, bottom: 1291.73, parent: "coverReelMeta", text: "В разработке" } };
+  const verdict = captionVerdict({ cards: [published, mislaid] });
+  assert.equal(verdict.pass, false);
+  assert.ok(verdict.failures.some((line) => /left meta row/.test(line)));
+  assert.ok(verdict.failures.some((line) => /off by 498\.80px/.test(line)));
+});
+
+test("D77: a draft card may not gain a link, a CTA or a missing status", async () => {
+  const { captionVerdict } = await import(visualLib);
+  const published = { state: "published", href: "/films/x", cardLeft: 0, cardRight: 680, cardTop: 0, cardBottom: 284, cta: { left: 540, right: 660, top: 250, bottom: 263 }, status: null };
+  const draft = { state: "draft", href: null, cta: null, cardLeft: 700, cardRight: 1380, cardTop: 0, cardBottom: 284, status: { left: 1250, right: 1360, top: 250, bottom: 263, parent: "coverReelCaption", text: "В разработке" } };
+  assert.equal(captionVerdict({ cards: [published, draft] }).pass, true);
+  assert.equal(captionVerdict({ cards: [published, { ...draft, href: "/films/y" }] }).pass, false);
+  assert.equal(captionVerdict({ cards: [published, { ...draft, cta: { left: 1, right: 2, top: 3, bottom: 4 } }] }).pass, false);
+  assert.equal(captionVerdict({ cards: [published, { ...draft, status: null }] }).pass, false);
+  assert.equal(captionVerdict({ cards: [published] }).pass, false, "an absent draft card is not a pass");
+  assert.throws(() => captionVerdict({ cards: [] }), /absent surface is not a pass/);
+});
+
+test("D77: coverage counts verdicts, not files", async () => {
+  const { coverageVerdict, REQUIRED_CELLS } = await import(visualLib);
+  const all = [];
+  for (const width of REQUIRED_CELLS.widths) {
+    for (const deviceScaleFactor of REQUIRED_CELLS.deviceScaleFactors) {
+      for (const state of REQUIRED_CELLS.states) all.push({ width, deviceScaleFactor, state, verdict: "PASS" });
+    }
+  }
+  assert.equal(coverageVerdict(all).pass, true);
+  assert.equal(coverageVerdict(all).required, 36);
+  assert.equal(coverageVerdict(all.slice(1)).pass, false, "a missing cell fails");
+  assert.equal(coverageVerdict(all.slice(1)).missing.length, 1);
+  const unreviewed = all.map((cell, index) => (index === 4 ? { ...cell, verdict: "NOT REVIEWED" } : cell));
+  assert.equal(coverageVerdict(unreviewed).pass, false, "captured without a verdict is not reviewed");
+  assert.equal(coverageVerdict(unreviewed).unreviewed.length, 1);
+  const noVerdict = all.map((cell, index) => (index === 4 ? { width: cell.width, deviceScaleFactor: cell.deviceScaleFactor, state: cell.state } : cell));
+  assert.equal(coverageVerdict(noVerdict).unreviewed.length, 1);
+  const failed = all.map((cell, index) => (index === 4 ? { ...cell, verdict: "FAIL" } : cell));
+  assert.equal(coverageVerdict(failed).failed.length, 1);
+  assert.equal(coverageVerdict(failed).pass, false);
+});
+
+test("D77: the visual audit is an instrument, not a product edit, and is not wired into CI", async () => {
+  const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+  assert.equal(pkg.scripts["audit:visual"], "node scripts/visual-acceptance-audit.mjs");
+  const { wiringInventory } = await import("../scripts/lib/audit-wiring.mjs");
+  const workflows = readdirSync(".github/workflows").filter((name) => name.endsWith(".yml") || name.endsWith(".yaml"))
+    .map((name) => ({ name, text: readFileSync(join(".github/workflows", name), "utf8") }));
+  const inventory = wiringInventory({ scripts: pkg.scripts, workflows });
+  const visual = inventory.find((item) => item.alias === "audit:visual");
+  assert.ok(visual, "the instrument must appear in the wiring inventory");
+  assert.equal(visual.wired, false, "CI wiring is the owner's decision (#146), not the auditor's");
+  const source = readFileSync("scripts/visual-acceptance-audit.mjs", "utf8");
+  assert.ok(!/writeFileSync\([^)]*src\//.test(source), "the audit must not write product sources");
+  assert.ok(source.includes("NOT REVIEWED"), "an absent surface must be reported, not passed");
+  assert.ok(source.includes("VISUAL_MEASURED_REVISION"), "the measured head must be recorded separately from the instrument head");
+});

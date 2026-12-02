@@ -1,0 +1,17 @@
+[
+  {
+    "engine": "chromium",
+    "available": true,
+    "version": "153.0.8010.0"
+  },
+  {
+    "engine": "firefox",
+    "available": false,
+    "error": "browserType.launch: Executable doesn't exist at /home/user/.cache/ms-playwright/firefox-1555/firefox/firefox | ╔════════════════════════════════════════════════════════════╗ | ║ Looks like Playwright was just installed or updated.       ║"
+  },
+  {
+    "engine": "webkit",
+    "available": false,
+    "error": "browserType.launch: Executable doesn't exist at /home/user/.cache/ms-playwright/webkit-2370/pw_run.sh | ╔════════════════════════════════════════════════════════════╗ | ║ Looks like Playwright was just installed or updated.       ║"
+  }
+]

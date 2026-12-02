@@ -1,0 +1,59 @@
+PASS chromium-390-dpr1 crossfade: 4 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+PASS chromium-390-dpr1 normal: 2 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+chromium-390-dpr1 hover: 1/6 frames fail, persistent=false — frame 0ms: light-gold coverage 0.614 >= 0.05, 7 separate runs >= 2, hole 57px >= 8
+FAIL chromium-390-dpr1 hover: 6 frames, 1 fail, persistent=false, worst f0 bright=196 runs=7 hole=57
+PASS chromium-390-dpr1 leave: 3 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+chromium-390-dpr1: caption placement — the draft status is inside the left meta row (coverReelMeta); the draft status right edge is 503.52, the CTA axis is 656.72 (off by 153.20px)
+PASS chromium-390-dpr1.25 crossfade: 4 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+PASS chromium-390-dpr1.25 normal: 2 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+chromium-390-dpr1.25 hover: 1/6 frames fail, persistent=false — frame 0ms: light-gold coverage 0.253 >= 0.05, 6 separate runs >= 2, hole 33px >= 8
+FAIL chromium-390-dpr1.25 hover: 6 frames, 1 fail, persistent=false, worst f0 bright=101 runs=6 hole=33
+chromium-390-dpr1.25 leave: 1/3 frames fail, persistent=false — frame 0ms: light-gold coverage 0.391 >= 0.05, 15 separate runs >= 2, hole 19px >= 8
+FAIL chromium-390-dpr1.25 leave: 3 frames, 1 fail, persistent=false, worst f0 bright=156 runs=15 hole=19
+chromium-390-dpr1.25: caption placement — the draft status is inside the left meta row (coverReelMeta); the draft status right edge is 503.52, the CTA axis is 656.72 (off by 153.20px)
+PASS chromium-390-dpr2 crossfade: 4 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+PASS chromium-390-dpr2 normal: 2 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+PASS chromium-390-dpr2 hover: 6 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+chromium-390-dpr2 leave: 1/3 frames fail, persistent=false — frame 0ms: light-gold coverage 0.417 >= 0.05, 7 separate runs >= 2, hole 26px >= 8
+FAIL chromium-390-dpr2 leave: 3 frames, 1 fail, persistent=false, worst f0 bright=266 runs=7 hole=26
+chromium-390-dpr2: caption placement — the draft status is inside the left meta row (coverReelMeta); the draft status right edge is 503.52, the CTA axis is 656.72 (off by 153.20px)
+PASS chromium-820-dpr1 crossfade: 4 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+PASS chromium-820-dpr1 normal: 2 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+chromium-820-dpr1 hover: 2/6 frames fail, persistent=false — frame 0ms: light-gold coverage 0.667 >= 0.05, 32 separate runs >= 2, hole 21px >= 8; frame 200ms: light-gold coverage 0.257 >= 0.05, 9 separate runs >= 2, hole 16px >= 8
+FAIL chromium-820-dpr1 hover: 6 frames, 2 fail, persistent=false, worst f0 bright=423 runs=32 hole=21
+PASS chromium-820-dpr1 leave: 3 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+chromium-820-dpr1: caption placement — the draft status is inside the left meta row (coverReelMeta); the draft status right edge is 847.36, the CTA axis is 1296.30 (off by 448.94px)
+PASS chromium-820-dpr1.25 crossfade: 4 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+PASS chromium-820-dpr1.25 normal: 2 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+chromium-820-dpr1.25 hover: 6/6 frames fail, persistent=true — frame 0ms: light-gold coverage 0.414 >= 0.05, 16 separate runs >= 2, hole 94px >= 8; frame 200ms: light-gold coverage 0.148 >= 0.05, 9 separate runs >= 2, hole 59px >= 8
+FAIL chromium-820-dpr1.25 hover: 6 frames, 6 fail, persistent=true, worst f0 bright=328 runs=16 hole=94
+PASS chromium-820-dpr1.25 leave: 3 frames, 0 fail, persistent=false, worst f0 bright=1 runs=1 hole=0
+chromium-820-dpr1.25: caption placement — the draft status is inside the left meta row (coverReelMeta); the draft status right edge is 847.36, the CTA axis is 1296.30 (off by 448.94px)
+PASS chromium-820-dpr2 crossfade: 4 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+PASS chromium-820-dpr2 normal: 2 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+PASS chromium-820-dpr2 hover: 6 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+PASS chromium-820-dpr2 leave: 3 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+chromium-820-dpr2: caption placement — the draft status is inside the left meta row (coverReelMeta); the draft status right edge is 847.36, the CTA axis is 1296.30 (off by 448.94px)
+PASS chromium-1440-dpr1 crossfade: 4 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+PASS chromium-1440-dpr1 normal: 2 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+chromium-1440-dpr1 hover: 2/6 frames fail, persistent=false — frame 0ms: light-gold coverage 0.378 >= 0.05, 34 separate runs >= 2, hole 24px >= 8; frame 200ms: light-gold coverage 0.260 >= 0.05, 7 separate runs >= 2, hole 17px >= 8
+FAIL chromium-1440-dpr1 hover: 6 frames, 2 fail, persistent=false, worst f0 bright=260 runs=34 hole=24
+PASS chromium-1440-dpr1 leave: 3 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+chromium-1440-dpr1: caption placement — the draft status is inside the left meta row (coverReelMeta); the draft status right edge is 937.84, the CTA axis is 1436.64 (off by 498.80px)
+PASS chromium-1440-dpr1.25 crossfade: 4 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+PASS chromium-1440-dpr1.25 normal: 2 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+chromium-1440-dpr1.25 hover: 5/6 frames fail, persistent=true — frame 200ms: light-gold coverage 0.433 >= 0.05, 15 separate runs >= 2, hole 43px >= 8; frame 450ms: light-gold coverage 0.407 >= 0.05, 15 separate runs >= 2, hole 86px >= 8
+FAIL chromium-1440-dpr1.25 hover: 6 frames, 5 fail, persistent=true, worst f700 bright=341 runs=15 hole=95
+PASS chromium-1440-dpr1.25 leave: 3 frames, 0 fail, persistent=false, worst f0 bright=40 runs=9 hole=88
+chromium-1440-dpr1.25: caption placement — the draft status is inside the left meta row (coverReelMeta); the draft status right edge is 937.84, the CTA axis is 1436.64 (off by 498.80px)
+PASS chromium-1440-dpr2 crossfade: 4 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+PASS chromium-1440-dpr2 normal: 2 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+chromium-1440-dpr2 hover: 1/6 frames fail, persistent=false — frame 0ms: light-gold coverage 0.518 >= 0.05, 35 separate runs >= 2, hole 69px >= 8
+FAIL chromium-1440-dpr2 hover: 6 frames, 1 fail, persistent=false, worst f0 bright=713 runs=35 hole=69
+PASS chromium-1440-dpr2 leave: 3 frames, 0 fail, persistent=false, worst f0 bright=0 runs=0 hole=0
+chromium-1440-dpr2: caption placement — the draft status is inside the left meta row (coverReelMeta); the draft status right edge is 937.84, the CTA axis is 1436.64 (off by 498.80px)
+coverage: 0 missing, 0 unreviewed, 9 failed cells of 36
+
+36 cells (36 reviewed), 135 frames: 9 FAIL (2 persistent), 9 caption failures, 27 controls (0 mismatched), 19 failures.
+Evidence: /home/user/DeepMovieReview/docs/supermax/AUDITS/evidence/round58-visual/manifest.json
+VISUAL_EXIT=1

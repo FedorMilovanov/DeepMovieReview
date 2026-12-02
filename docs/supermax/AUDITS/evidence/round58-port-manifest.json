@@ -1,0 +1,499 @@
+{
+  "round": "R58",
+  "instrumentBranch": "arena/070bf537-deepmoviereview",
+  "instrumentHead": "91e6b8550eedaec0fcebc2ede97bb8c58b2966c7",
+  "integrationCandidate": {
+    "pr": 160,
+    "branch": "arena/79915da1-deepmoviereview",
+    "head": "b5b9dae7716f6453c6f6ee36d96baa83b1119c07"
+  },
+  "trunkBase": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+  "generatedFrom": "git diff base..instrumentHead, per-path blob comparison against the candidate",
+  "rule": "Ни один порог, бюджет или таймаут не повышается; измеренный прямоугольник не уменьшается. Порядок — по зависимостям импорта.",
+  "entries": [
+    {
+      "order": 1,
+      "id": "P1",
+      "area": "Общий контракт axe (единая выборка правил)",
+      "files": [
+        {
+          "path": "scripts/lib/axe-contract.mjs",
+          "baseBlob": null,
+          "irisBlob": null,
+          "mineBlob": "ecd3d955c99376544733592d334969263cd2ec2f",
+          "blobSource": "commit",
+          "octantDelta": {
+            "added": 20,
+            "removed": 0
+          },
+          "candidateDeltaFromBase": null,
+          "conflict": "ABSENT_ON_CANDIDATE",
+          "hunks": [
+            "@@ -0,0 +1,20 @@"
+          ],
+          "action": "COPY_FILE"
+        }
+      ],
+      "alias": null,
+      "controls": "D66: tests/style-contract.test.mjs — выборка содержит label-content-name-mismatch; оба сканера импортируют один модуль",
+      "round": "R54"
+    },
+    {
+      "order": 2,
+      "id": "P2",
+      "area": "Обнаружение labs-маршрутов",
+      "files": [
+        {
+          "path": "scripts/lib/lab-routes.mjs",
+          "baseBlob": null,
+          "irisBlob": null,
+          "mineBlob": "6e423dd23a372f88708b5b38d357d3a9592db889",
+          "blobSource": "commit",
+          "octantDelta": {
+            "added": 19,
+            "removed": 0
+          },
+          "candidateDeltaFromBase": null,
+          "conflict": "ABSENT_ON_CANDIDATE",
+          "hunks": [
+            "@@ -0,0 +1,19 @@"
+          ],
+          "action": "COPY_FILE"
+        }
+      ],
+      "alias": null,
+      "controls": "D67/D68: discoverLabs() читает реестр, а не readdirSync; мутация «пропущенный маршрут» ловится",
+      "round": "R54"
+    },
+    {
+      "order": 3,
+      "id": "P3",
+      "area": "Разрешение контраста UNKNOWN в измеренный диапазон",
+      "files": [
+        {
+          "path": "scripts/lib/rendered-contrast.mjs",
+          "baseBlob": "23bd2085756ff7fcb23fe72cb68633f0e72871bb",
+          "irisBlob": "328b50c294925c4f54c79f8297f6d4e689764e70",
+          "mineBlob": "c3429ebfb881e1a048c88d3ded3a08efdf7b70cf",
+          "blobSource": "commit",
+          "octantDelta": {
+            "added": 109,
+            "removed": 14
+          },
+          "candidateDeltaFromBase": {
+            "added": 37,
+            "removed": 1
+          },
+          "conflict": "DIVERGED_ON_CANDIDATE",
+          "hunks": [
+            "@@ -41,0 +42,19 @@ export function restoreTextPaint(s) {",
+            "@@ -125,0 +145,29 @@ export function exposedRows(height, isOverlay) {",
+            "@@ -191,10 +239,9 @@ export function snapshotTextPaint(s) {",
+            "@@ -220 +267 @@ export function snapshotTextPaint(s) {",
+            "@@ -279 +326,20 @@ export function revealHorizontalScroll({ s, id, line }) {",
+            "@@ -316 +382,19 @@ export function revealVerticalScroll({ s, id, line }) {",
+            "@@ -324,0 +409,9 @@ export function revealVerticalScroll({ s, id, line }) {",
+            "@@ -392 +485,3 @@ export async function renderedContrast(page, nodes, directory, id, options = {})"
+          ],
+          "action": "HUNK_MERGE_REQUIRED"
+        }
+      ],
+      "alias": null,
+      "controls": "D69/D70: пиксельный фон учитывает границы; incomplete ≠ pass; худший фон rgb(100,101,99), ink-1 5.0643",
+      "round": "R55"
+    },
+    {
+      "order": 4,
+      "id": "P4",
+      "area": "Диагностика загрузки (общая для аудитов)",
+      "files": [
+        {
+          "path": "scripts/lib/load-diagnostics.mjs",
+          "baseBlob": null,
+          "irisBlob": null,
+          "mineBlob": "d47fa9003c9a084c63bb9fc21318fb3356eeb79c",
+          "blobSource": "commit",
+          "octantDelta": {
+            "added": 98,
+            "removed": 0
+          },
+          "candidateDeltaFromBase": null,
+          "conflict": "ABSENT_ON_CANDIDATE",
+          "hunks": [
+            "@@ -0,0 +1,98 @@"
+          ],
+          "action": "COPY_FILE"
+        }
+      ],
+      "alias": null,
+      "controls": "D65: Resource Timing не видит незавершённые запросы; мутация «висящий запрос» ловится",
+      "round": "R53"
+    },
+    {
+      "order": 5,
+      "id": "P5",
+      "area": "Labs a11y-скан",
+      "files": [
+        {
+          "path": "scripts/labs-accessibility-audit.mjs",
+          "baseBlob": null,
+          "irisBlob": null,
+          "mineBlob": "b91aaca5196f8857470bdb9c15dc65e417684620",
+          "blobSource": "commit",
+          "octantDelta": {
+            "added": 133,
+            "removed": 0
+          },
+          "candidateDeltaFromBase": null,
+          "conflict": "ABSENT_ON_CANDIDATE",
+          "hunks": [
+            "@@ -0,0 +1,133 @@"
+          ],
+          "action": "COPY_FILE"
+        }
+      ],
+      "alias": "audit:labs-a11y",
+      "controls": "12 сканов, 508 неопределённых → 809 диапазонов; living-frame@390 min 5.064",
+      "round": "R54"
+    },
+    {
+      "order": 6,
+      "id": "P6",
+      "area": "Контракт движения",
+      "files": [
+        {
+          "path": "scripts/lib/motion-contract.mjs",
+          "baseBlob": null,
+          "irisBlob": null,
+          "mineBlob": "d339ea807353c64801c090ea113b989a265c8af1",
+          "blobSource": "commit",
+          "octantDelta": {
+            "added": 119,
+            "removed": 0
+          },
+          "candidateDeltaFromBase": null,
+          "conflict": "ABSENT_ON_CANDIDATE",
+          "hunks": [
+            "@@ -0,0 +1,119 @@"
+          ],
+          "action": "COPY_FILE"
+        }
+      ],
+      "alias": null,
+      "controls": "D71/D72: 16/16 мутаций; контроль, который инструмент уже ловит, ничего не доказывает",
+      "round": "R56"
+    },
+    {
+      "order": 7,
+      "id": "P7",
+      "area": "Движение, вызванное взаимодействием",
+      "files": [
+        {
+          "path": "scripts/lib/motion-interactions.mjs",
+          "baseBlob": null,
+          "irisBlob": null,
+          "mineBlob": "c6439acb34ef659ce9370b4b9735099344faafc5",
+          "blobSource": "commit",
+          "octantDelta": {
+            "added": 188,
+            "removed": 0
+          },
+          "candidateDeltaFromBase": null,
+          "conflict": "ABSENT_ON_CANDIDATE",
+          "hunks": [
+            "@@ -0,0 +1,188 @@"
+          ],
+          "action": "COPY_FILE"
+        }
+      ],
+      "alias": null,
+      "controls": "D72: reduce проверяется после hover/focus/scroll, а не только при загрузке",
+      "round": "R56"
+    },
+    {
+      "order": 8,
+      "id": "P8",
+      "area": "Аудит сокращённого движения (11 маршрутов / 22 контроля)",
+      "files": [
+        {
+          "path": "scripts/reduced-motion-audit.mjs",
+          "baseBlob": null,
+          "irisBlob": null,
+          "mineBlob": "0ef6180d0f8be502a0c7a4fea318086ea13e7996",
+          "blobSource": "commit",
+          "octantDelta": {
+            "added": 198,
+            "removed": 0
+          },
+          "candidateDeltaFromBase": null,
+          "conflict": "ABSENT_ON_CANDIDATE",
+          "hunks": [
+            "@@ -0,0 +1,198 @@"
+          ],
+          "action": "COPY_FILE"
+        }
+      ],
+      "alias": "audit:motion",
+      "controls": "11 маршрутов, 22 контроля, 0 ощутимого движения; пороги не менялись",
+      "round": "R56"
+    },
+    {
+      "order": 9,
+      "id": "P9",
+      "area": "Инвентаризация подключённых аудитов",
+      "files": [
+        {
+          "path": "scripts/lib/audit-wiring.mjs",
+          "baseBlob": null,
+          "irisBlob": null,
+          "mineBlob": "c3d8f65677d48b8b148ac369c32cea18474bb38f",
+          "blobSource": "commit",
+          "octantDelta": {
+            "added": 60,
+            "removed": 0
+          },
+          "candidateDeltaFromBase": null,
+          "conflict": "ABSENT_ON_CANDIDATE",
+          "hunks": [
+            "@@ -0,0 +1,60 @@"
+          ],
+          "action": "COPY_FILE"
+        }
+      ],
+      "alias": null,
+      "controls": "D61: объявленный, но не запускаемый гейт — не гейт; audit:premium.wired === false",
+      "round": "R52"
+    },
+    {
+      "order": 10,
+      "id": "P10",
+      "area": "Бюджет сценария",
+      "files": [
+        {
+          "path": "scripts/lib/scenario-budget.mjs",
+          "baseBlob": null,
+          "irisBlob": null,
+          "mineBlob": "7b6ce183e1a0111ed09f92258302c374b315c39b",
+          "blobSource": "commit",
+          "octantDelta": {
+            "added": 84,
+            "removed": 0
+          },
+          "candidateDeltaFromBase": null,
+          "conflict": "ABSENT_ON_CANDIDATE",
+          "hunks": [
+            "@@ -0,0 +1,84 @@"
+          ],
+          "action": "COPY_FILE"
+        }
+      ],
+      "alias": null,
+      "controls": "D61/D65: бюджет сценария считается по фактическому маршруту, не по одному HTML",
+      "round": "R53"
+    },
+    {
+      "order": 11,
+      "id": "P11",
+      "area": "Бюджет полезной нагрузки",
+      "files": [
+        {
+          "path": "scripts/lib/payload-budget.mjs",
+          "baseBlob": null,
+          "irisBlob": null,
+          "mineBlob": "4ba742cb7ab86c0c19168b01df0db46b154cc46f",
+          "blobSource": "commit",
+          "octantDelta": {
+            "added": 142,
+            "removed": 0
+          },
+          "candidateDeltaFromBase": null,
+          "conflict": "ABSENT_ON_CANDIDATE",
+          "hunks": [
+            "@@ -0,0 +1,142 @@"
+          ],
+          "action": "COPY_FILE"
+        }
+      ],
+      "alias": null,
+      "controls": "D61: PE01 317 Ki против 300 Ki — красный гейт остаётся красным",
+      "round": "R52"
+    },
+    {
+      "order": 12,
+      "id": "P12",
+      "area": "Аудит полезной нагрузки",
+      "files": [
+        {
+          "path": "scripts/payload-budget-audit.mjs",
+          "baseBlob": null,
+          "irisBlob": null,
+          "mineBlob": "41ae2a6fb63c8d47a747ad60b5648201689e98bd",
+          "blobSource": "commit",
+          "octantDelta": {
+            "added": 105,
+            "removed": 0
+          },
+          "candidateDeltaFromBase": null,
+          "conflict": "ABSENT_ON_CANDIDATE",
+          "hunks": [
+            "@@ -0,0 +1,105 @@"
+          ],
+          "action": "COPY_FILE"
+        }
+      ],
+      "alias": "audit:payload",
+      "controls": "101 маршрут; порог 90000/100 не поднимался",
+      "round": "R52"
+    },
+    {
+      "order": 13,
+      "id": "P13",
+      "area": "Межбуквенные/межсловные интервалы (WCAG 1.4.12)",
+      "files": [
+        {
+          "path": "scripts/lib/text-spacing.mjs",
+          "baseBlob": null,
+          "irisBlob": null,
+          "mineBlob": "f104f09218e57f69f52b8dad17754288f2e833f4",
+          "blobSource": "commit",
+          "octantDelta": {
+            "added": 316,
+            "removed": 0
+          },
+          "candidateDeltaFromBase": null,
+          "conflict": "ABSENT_ON_CANDIDATE",
+          "hunks": [
+            "@@ -0,0 +1,316 @@"
+          ],
+          "action": "COPY_FILE"
+        },
+        {
+          "path": "scripts/text-spacing-audit.mjs",
+          "baseBlob": null,
+          "irisBlob": null,
+          "mineBlob": "78375087b34a9066850c65babe4d7ff7b1272482",
+          "blobSource": "commit",
+          "octantDelta": {
+            "added": 158,
+            "removed": 0
+          },
+          "candidateDeltaFromBase": null,
+          "conflict": "ABSENT_ON_CANDIDATE",
+          "hunks": [
+            "@@ -0,0 +1,158 @@"
+          ],
+          "action": "COPY_FILE"
+        }
+      ],
+      "alias": "audit:text-spacing",
+      "controls": "D73–D76: 28/28 мутаций; 39 маршрутов / 78 контролей / 0 слепых зон",
+      "round": "R57"
+    },
+    {
+      "order": 14,
+      "id": "P14",
+      "area": "Регрессия читателя: устаревшее ожидание закрывающего текста",
+      "files": [
+        {
+          "path": "scripts/reader-regression.mjs",
+          "baseBlob": "3e86298cfe9f0e423e31ed4fd3b6ea29df71fc71",
+          "irisBlob": "469fba224451b6271cfc3441351b03bfba6fc304",
+          "mineBlob": "288fb9cf1fad827d4bb7d844a34eca7b609e0d4a",
+          "blobSource": "commit",
+          "octantDelta": {
+            "added": 12,
+            "removed": 1
+          },
+          "candidateDeltaFromBase": {
+            "added": 190,
+            "removed": 136
+          },
+          "conflict": "DIVERGED_ON_CANDIDATE",
+          "hunks": [
+            "@@ -409 +409,12 @@ for (const engine of requested) {"
+          ],
+          "action": "HUNK_MERGE_REQUIRED"
+        }
+      ],
+      "alias": null,
+      "controls": "D47: дата пересчёта, факт пересчёта, совпадение с реестром и оговорка о выборке обязательны",
+      "round": "R42"
+    },
+    {
+      "order": 15,
+      "id": "P15",
+      "area": "Визуальная приёмка двух дефектов владельца",
+      "files": [
+        {
+          "path": "scripts/lib/visual-acceptance.mjs",
+          "baseBlob": null,
+          "irisBlob": null,
+          "mineBlob": "7d104b6efd2878ecefef48c900c633e2fef9d2f2",
+          "blobSource": "worktree (content-addressed; identical to the blob this round commits)",
+          "octantDelta": {
+            "added": 253,
+            "removed": 0
+          },
+          "candidateDeltaFromBase": null,
+          "conflict": "ABSENT_ON_CANDIDATE",
+          "hunks": [
+            "@@ -0,0 +1,253 @@"
+          ],
+          "action": "COPY_FILE"
+        },
+        {
+          "path": "scripts/visual-acceptance-audit.mjs",
+          "baseBlob": null,
+          "irisBlob": null,
+          "mineBlob": "d8cac4b65535ce844cc5d9c6031abd71a368f89e",
+          "blobSource": "worktree (content-addressed; identical to the blob this round commits)",
+          "octantDelta": {
+            "added": 324,
+            "removed": 0
+          },
+          "candidateDeltaFromBase": null,
+          "conflict": "ABSENT_ON_CANDIDATE",
+          "hunks": [
+            "@@ -0,0 +1,324 @@"
+          ],
+          "action": "COPY_FILE"
+        }
+      ],
+      "alias": "audit:visual",
+      "controls": "D77: 11 тестов; 27 подставных контролов (9 рваных, 9 непрерывных, 9 позиционных) — все совпали с ожиданием",
+      "round": "R58"
+    }
+  ],
+  "noPort": [
+    {
+      "path": "scripts/reading-quality-audit.mjs",
+      "reason": "OCTANT не менял этот файл с 4fc661b; версия кандидата новее (+498 строк GM-02). Полная замена откатила бы работу GM-02.",
+      "octantDelta": {
+        "added": 0,
+        "removed": 0
+      },
+      "candidateDelta": {
+        "added": 498,
+        "removed": 52
+      }
+    },
+    {
+      "path": "scripts/homepage-audit.mjs",
+      "reason": "Проверка coverReel на кандидате (:528) принадлежит GM-02; OCTANT добавляет пиксельный критерий отдельно, не переписывая DOM-проверку.",
+      "octantDelta": {
+        "added": 14,
+        "removed": 1
+      },
+      "candidateDelta": {
+        "added": 43,
+        "removed": 117
+      }
+    },
+    {
+      "path": "scripts/study-evidence.mjs",
+      "reason": "Файл существует только на кандидате (РЕД.56). OCTANT не переносит и не изменяет его: новый критерий проверяет место и пиксели, а не текст.",
+      "octantDelta": null,
+      "candidateDelta": null
+    }
+  ]
+}
