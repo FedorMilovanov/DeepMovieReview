@@ -83,3 +83,17 @@ route-stability and reader-handover remain `UNKNOWN` in CI.
   branches — infrastructure, not a product regression.
 - **Next measurable step**: read the run on the new SHA and confirm the browser
   step is actually reached, then record the three gates' hosted results.
+
+## 7. Доставка
+
+| Поверхность | Идентификатор |
+|---|---|
+| Коммит раунда | **`58a5e41`** (`827907b..58a5e41`), 33 файла, +683 / −36 |
+| Продукт | `package.json` (override minimatch 11.0.10), `package-lock.json` (8 `libc` сохранены) |
+| Артефакты | 22 зонда переведены на приватный временный каталог |
+| Комментарий PR #162 | `issuecomment-7330297126` |
+| Реестры | DISPOSITION **§14 / D40–D42** + строка блокера iOS, DELEGATION **§19 / A55–A59** |
+| Доказательства | `round40-evidence.json`, `round40-codeql-findings.json`, `round40-codeql-annotations.json`, `round40-lock-delta.txt`, `round40-audit-after.json`, `round40-regression.txt` |
+
+Прочитанный прогон: **46760005406** на `827907b`. Новый прогон ставится в очередь на
+`58a5e41`; его чтение — следующий измеримый шаг. Дерево чистое.
