@@ -1,0 +1,540 @@
+{
+  "engine": "chromium",
+  "baseUrl": "http://127.0.0.1:3919",
+  "outDir": "/home/user/DeepMovieReview/docs/supermax/AUDITS/evidence/round63",
+  "note": "WebKit недоступен; это негативный контроль подсказки и структурный замер, не воспроизведение отказа",
+  "routes": [
+    {
+      "level": "major",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/article?spoilers=major",
+      "gotoError": null,
+      "immediate": {
+        "loadFired": true,
+        "declared": {
+          "scripts": 11,
+          "styles": 4,
+          "images": 1
+        },
+        "recorded": {
+          "scripts": 11,
+          "styles": 4,
+          "images": 1
+        },
+        "suspected": [],
+        "lazyIncomplete": 14,
+        "imageCount": 17,
+        "navigation": {
+          "type": "navigate",
+          "responseEnd": 186,
+          "domContentLoaded": 557,
+          "loadEventStart": 560,
+          "loadEventEnd": 560
+        }
+      },
+      "afterWait": {
+        "loadFired": true,
+        "declared": {
+          "scripts": 13,
+          "styles": 4,
+          "images": 1
+        },
+        "recorded": {
+          "scripts": 13,
+          "styles": 4,
+          "images": 1
+        },
+        "suspected": [],
+        "lazyIncomplete": 14
+      },
+      "lazyTotal": 16,
+      "lazyInClosedDetails": 5,
+      "lazyWithHiddenAncestor": 0,
+      "lazyIncompleteInViewport": 0,
+      "lazyStillIncompleteAfter8s": [
+        {
+          "src": "truman-rain-750.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-ghost-913.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-newspaper-1842.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-elevator-2110.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-sylvia-1605.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-grater-800.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-meryl-tools-3265.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-kitchen-screen-3275.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-reunion-3591.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-trophy-800.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-tag-800.jpg",
+          "inClosedDetails": true,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-trophy-800.jpg",
+          "inClosedDetails": true,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-grater-800.jpg",
+          "inClosedDetails": true,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-friend-800.jpg",
+          "inClosedDetails": true,
+          "hiddenAncestor": null,
+          "inViewport": false
+        }
+      ],
+      "changedByWait": 0,
+      "missingScripts": [],
+      "missingScriptAttributes": [],
+      "missingScriptEntries": [],
+      "scriptElements": [
+        {
+          "src": "1f0kui785itr3.js",
+          "type": "classic",
+          "async": true,
+          "defer": false
+        },
+        {
+          "src": "2qwy2m6rn-eon.js",
+          "type": "classic",
+          "async": true,
+          "defer": false
+        },
+        {
+          "src": "2b23rnl5a4r7f.js",
+          "type": "classic",
+          "async": true,
+          "defer": false
+        },
+        {
+          "src": "turbopack-2u1d16houkiyo.js",
+          "type": "classic",
+          "async": true,
+          "defer": false
+        }
+      ],
+      "scriptResources": [
+        "1f0kui785itr3.js",
+        "2b23rnl5a4r7f.js",
+        "2qwy2m6rn-eon.js",
+        "turbopack-2u1d16houkiyo.js"
+      ],
+      "requestsObservedAfterProbe": [
+        {
+          "url": "?_rsc=qfjQClLDYc0DtMbV",
+          "type": "fetch",
+          "outcome": "finished"
+        },
+        {
+          "url": "films?_rsc=qfjQClLDYc0DtMbV",
+          "type": "fetch",
+          "outcome": "finished"
+        },
+        {
+          "url": "?_rsc=IuSw93eEfJzFXMwS",
+          "type": "fetch",
+          "outcome": "finished"
+        },
+        {
+          "url": "films?_rsc=qvn-7NRdE03DApgK",
+          "type": "fetch",
+          "outcome": "finished"
+        },
+        {
+          "url": "39cb8oec_--vg.js",
+          "type": "script",
+          "outcome": "finished"
+        },
+        {
+          "url": "148e-jffm0eym.js",
+          "type": "script",
+          "outcome": "finished"
+        }
+      ]
+    },
+    {
+      "level": "full",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/article?spoilers=full",
+      "gotoError": null,
+      "immediate": {
+        "loadFired": true,
+        "declared": {
+          "scripts": 11,
+          "styles": 4,
+          "images": 1
+        },
+        "recorded": {
+          "scripts": 11,
+          "styles": 4,
+          "images": 1
+        },
+        "suspected": [],
+        "lazyIncomplete": 33,
+        "imageCount": 36,
+        "navigation": {
+          "type": "navigate",
+          "responseEnd": 287,
+          "domContentLoaded": 714,
+          "loadEventStart": 716,
+          "loadEventEnd": 716
+        }
+      },
+      "afterWait": {
+        "loadFired": true,
+        "declared": {
+          "scripts": 13,
+          "styles": 4,
+          "images": 1
+        },
+        "recorded": {
+          "scripts": 13,
+          "styles": 4,
+          "images": 1
+        },
+        "suspected": [],
+        "lazyIncomplete": 33
+      },
+      "lazyTotal": 35,
+      "lazyInClosedDetails": 5,
+      "lazyWithHiddenAncestor": 0,
+      "lazyIncompleteInViewport": 0,
+      "lazyStillIncompleteAfter8s": [
+        {
+          "src": "truman-rain-750.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-ghost-913.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-newspaper-1842.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-elevator-2110.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-sylvia-1605.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-grater-800.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-meryl-tools-3265.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-kitchen-screen-3275.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-reunion-3591.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-trophy-800.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-mococoa-3230.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-kitchen-3240.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-wall-stairs-5510.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-sky-800.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-canvas-800.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-storm-800.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-santa-maria-4981.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-sail-139-5235.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-exit-5700.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-tag-800.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-christof-monitor-4052.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-school-3848.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-born-800.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-friend-800.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-illu-shadows-800.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-shift-800.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-row-800.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-illu-watching-800.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-window-800.jpg",
+          "inClosedDetails": false,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-tag-800.jpg",
+          "inClosedDetails": true,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-trophy-800.jpg",
+          "inClosedDetails": true,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-grater-800.jpg",
+          "inClosedDetails": true,
+          "hiddenAncestor": null,
+          "inViewport": false
+        },
+        {
+          "src": "truman-caric-friend-800.jpg",
+          "inClosedDetails": true,
+          "hiddenAncestor": null,
+          "inViewport": false
+        }
+      ],
+      "changedByWait": 0,
+      "missingScripts": [],
+      "missingScriptAttributes": [],
+      "missingScriptEntries": [],
+      "scriptElements": [
+        {
+          "src": "1f0kui785itr3.js",
+          "type": "classic",
+          "async": true,
+          "defer": false
+        },
+        {
+          "src": "2qwy2m6rn-eon.js",
+          "type": "classic",
+          "async": true,
+          "defer": false
+        },
+        {
+          "src": "2b23rnl5a4r7f.js",
+          "type": "classic",
+          "async": true,
+          "defer": false
+        },
+        {
+          "src": "turbopack-2u1d16houkiyo.js",
+          "type": "classic",
+          "async": true,
+          "defer": false
+        }
+      ],
+      "scriptResources": [
+        "1f0kui785itr3.js",
+        "2b23rnl5a4r7f.js",
+        "turbopack-2u1d16houkiyo.js",
+        "2qwy2m6rn-eon.js"
+      ],
+      "requestsObservedAfterProbe": [
+        {
+          "url": "?_rsc=qfjQClLDYc0DtMbV",
+          "type": "fetch",
+          "outcome": "finished"
+        },
+        {
+          "url": "films?_rsc=qfjQClLDYc0DtMbV",
+          "type": "fetch",
+          "outcome": "finished"
+        },
+        {
+          "url": "dive?act=sirius&spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+          "type": "fetch",
+          "outcome": "finished"
+        },
+        {
+          "url": "?_rsc=IuSw93eEfJzFXMwS",
+          "type": "fetch",
+          "outcome": "finished"
+        },
+        {
+          "url": "films?_rsc=qvn-7NRdE03DApgK",
+          "type": "fetch",
+          "outcome": "finished"
+        },
+        {
+          "url": "39cb8oec_--vg.js",
+          "type": "script",
+          "outcome": "finished"
+        },
+        {
+          "url": "dive?act=sirius&spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+          "type": "fetch",
+          "outcome": "failed",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "148e-jffm0eym.js",
+          "type": "script",
+          "outcome": "finished"
+        },
+        {
+          "url": "dive?_rsc=qfjQClLDYc0DtMbV",
+          "type": "fetch",
+          "outcome": "finished"
+        }
+      ]
+    }
+  ]
+}

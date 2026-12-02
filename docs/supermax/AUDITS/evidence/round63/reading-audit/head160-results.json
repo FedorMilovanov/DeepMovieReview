@@ -1,0 +1,1760 @@
+{
+  "browser": "chromium",
+  "base": "http://127.0.0.1:3919",
+  "revision": "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
+  "worktreeDirty": true,
+  "results": [
+    {
+      "label": "DIVE Sirius phone: inspect, branch, classify, reconsider, return",
+      "status": "pass",
+      "detail": {
+        "viewport": "phone",
+        "resumed": true
+      }
+    },
+    {
+      "label": "DIVE Sirius desktop: inspect, branch, classify, reconsider, return",
+      "status": "pass",
+      "detail": {
+        "viewport": "desktop",
+        "resumed": true
+      }
+    },
+    {
+      "label": "full article and SIRIUS round trip on phone",
+      "status": "pass"
+    },
+    {
+      "label": "reader journey phone: entry, opening, evidence, full text and legacy links",
+      "status": "pass",
+      "detail": {
+        "resumed": "truman-article-method-1",
+        "legacy": true,
+        "viewport": "phone"
+      }
+    },
+    {
+      "label": "full article and SIRIUS round trip on desktop",
+      "status": "pass"
+    },
+    {
+      "label": "reader journey desktop: entry, opening, evidence, full text and legacy links",
+      "status": "pass",
+      "detail": {
+        "resumed": "truman-article-method-1",
+        "legacy": true,
+        "viewport": "desktop"
+      }
+    },
+    {
+      "label": "outline phone: real wheel, panel, Escape, every link",
+      "status": "pass",
+      "detail": {
+        "bounds": {
+          "header": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 64,
+            "top": 0,
+            "right": 390,
+            "bottom": 64,
+            "left": 0
+          },
+          "button": {
+            "x": 193.421875,
+            "y": 9.5,
+            "width": 90.390625,
+            "height": 44,
+            "top": 9.5,
+            "right": 283.8125,
+            "bottom": 53.5,
+            "left": 193.421875
+          },
+          "menu": {
+            "x": 293.40625,
+            "y": 9.5,
+            "width": 77.09375,
+            "height": 44,
+            "top": 9.5,
+            "right": 370.5,
+            "bottom": 53.5,
+            "left": 293.40625
+          },
+          "scrollWidth": 390,
+          "width": 390
+        },
+        "wheel": {
+          "wheels": 60,
+          "maximumScroll": 55193,
+          "behindOpaqueHeader": 53,
+          "visibleOverlaps": [],
+          "firstBehind": {
+            "text": "У зрителя с самого начала другое положение. Интервью в начале фильма предлагает рамку, которой у Тру",
+            "x": 238.6171875,
+            "y": 26.359375,
+            "top": 16.859375,
+            "bottom": 35.859375,
+            "headerBottom": 64,
+            "background": "rgb(3, 3, 3)"
+          }
+        },
+        "panel": {
+          "box": {
+            "x": 0,
+            "y": 72.59375,
+            "width": 390,
+            "height": 573.90625
+          },
+          "beforeScroll": {
+            "panel": 0,
+            "page": 0
+          },
+          "afterScroll": {
+            "panel": 272,
+            "page": 0,
+            "max": 272
+          },
+          "panelStops": 0
+        },
+        "reached": [
+          {
+            "hash": "#truman-article-method",
+            "active": "truman-article-method-title",
+            "headingTop": 311.109375,
+            "headerBottom": 64,
+            "height": 844
+          },
+          {
+            "hash": "#truman-article-machine",
+            "active": "truman-article-machine-title",
+            "headingTop": 310.921875,
+            "headerBottom": 64,
+            "height": 844
+          },
+          {
+            "hash": "#truman-article-cast",
+            "active": "truman-article-cast-title",
+            "headingTop": 310.828125,
+            "headerBottom": 64,
+            "height": 844
+          },
+          {
+            "hash": "#truman-article-bonds",
+            "active": "truman-article-bonds-title",
+            "headingTop": 311.015625,
+            "headerBottom": 64,
+            "height": 844
+          },
+          {
+            "hash": "#truman-article-props",
+            "active": "truman-article-props-title",
+            "headingTop": 310.9375,
+            "headerBottom": 64,
+            "height": 844
+          },
+          {
+            "hash": "#truman-article-craft",
+            "active": "truman-article-craft-title",
+            "headingTop": 310.8125,
+            "headerBottom": 64,
+            "height": 844
+          },
+          {
+            "hash": "#truman-article-decision",
+            "active": "truman-article-decision-title",
+            "headingTop": 310.234375,
+            "headerBottom": 64,
+            "height": 844
+          },
+          {
+            "hash": "#truman-article-morality",
+            "active": "truman-article-morality-title",
+            "headingTop": 310.5625,
+            "headerBottom": 64,
+            "height": 844
+          },
+          {
+            "hash": "#truman-article-biblical",
+            "active": "truman-article-biblical-title",
+            "headingTop": 310.703125,
+            "headerBottom": 64,
+            "height": 844
+          },
+          {
+            "hash": "#truman-article-verdict",
+            "active": "truman-article-verdict-title",
+            "headingTop": 311.078125,
+            "headerBottom": 64,
+            "height": 844
+          },
+          {
+            "hash": "#article-verdict",
+            "active": "article-verdict-title",
+            "headingTop": 310.703125,
+            "headerBottom": 64,
+            "height": 844
+          }
+        ]
+      }
+    },
+    {
+      "label": "outline small-phone: real wheel, panel, Escape, every link",
+      "status": "pass",
+      "detail": {
+        "bounds": {
+          "header": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 64,
+            "top": 0,
+            "right": 320,
+            "bottom": 64,
+            "left": 0
+          },
+          "button": {
+            "x": 149.25,
+            "y": 9.5,
+            "width": 80.96875,
+            "height": 44,
+            "top": 9.5,
+            "right": 230.21875,
+            "bottom": 53.5,
+            "left": 149.25
+          },
+          "menu": {
+            "x": 238.078125,
+            "y": 9.5,
+            "width": 65.921875,
+            "height": 44,
+            "top": 9.5,
+            "right": 304,
+            "bottom": 53.5,
+            "left": 238.078125
+          },
+          "scrollWidth": 320,
+          "width": 320
+        },
+        "wheel": {
+          "wheels": 60,
+          "maximumScroll": 61566,
+          "behindOpaqueHeader": 63,
+          "visibleOverlaps": [],
+          "firstBehind": {
+            "text": "У зрителя с самого начала другое положение. Интервью в начале фильма предлагает рамку, которой у Тру",
+            "x": 189.734375,
+            "y": 27.171875,
+            "top": 17.671875,
+            "bottom": 36.671875,
+            "headerBottom": 64,
+            "background": "rgb(3, 3, 3)"
+          }
+        },
+        "panel": {
+          "box": {
+            "x": 0,
+            "y": 72.59375,
+            "width": 320,
+            "height": 326.390625
+          },
+          "beforeScroll": {
+            "panel": 0,
+            "page": 0
+          },
+          "afterScroll": {
+            "panel": 480,
+            "page": 0,
+            "max": 585
+          },
+          "panelStops": 0
+        },
+        "reached": [
+          {
+            "hash": "#truman-article-method",
+            "active": "truman-article-method-title",
+            "headingTop": 281.28125,
+            "headerBottom": 64,
+            "height": 480
+          },
+          {
+            "hash": "#truman-article-machine",
+            "active": "truman-article-machine-title",
+            "headingTop": 281.125,
+            "headerBottom": 64,
+            "height": 480
+          },
+          {
+            "hash": "#truman-article-cast",
+            "active": "truman-article-cast-title",
+            "headingTop": 281.140625,
+            "headerBottom": 64,
+            "height": 480
+          },
+          {
+            "hash": "#truman-article-bonds",
+            "active": "truman-article-bonds-title",
+            "headingTop": 281.625,
+            "headerBottom": 64,
+            "height": 480
+          },
+          {
+            "hash": "#truman-article-props",
+            "active": "truman-article-props-title",
+            "headingTop": 281.375,
+            "headerBottom": 64,
+            "height": 480
+          },
+          {
+            "hash": "#truman-article-craft",
+            "active": "truman-article-craft-title",
+            "headingTop": 281.15625,
+            "headerBottom": 64,
+            "height": 480
+          },
+          {
+            "hash": "#truman-article-decision",
+            "active": "truman-article-decision-title",
+            "headingTop": 281.796875,
+            "headerBottom": 64,
+            "height": 480
+          },
+          {
+            "hash": "#truman-article-morality",
+            "active": "truman-article-morality-title",
+            "headingTop": 281.125,
+            "headerBottom": 64,
+            "height": 480
+          },
+          {
+            "hash": "#truman-article-biblical",
+            "active": "truman-article-biblical-title",
+            "headingTop": 281.515625,
+            "headerBottom": 64,
+            "height": 480
+          },
+          {
+            "hash": "#truman-article-verdict",
+            "active": "truman-article-verdict-title",
+            "headingTop": 281.015625,
+            "headerBottom": 64,
+            "height": 480
+          },
+          {
+            "hash": "#article-verdict",
+            "active": "article-verdict-title",
+            "headingTop": 281.125,
+            "headerBottom": 64,
+            "height": 480
+          }
+        ]
+      }
+    },
+    {
+      "label": "outline landscape: real wheel, panel, Escape, every link",
+      "status": "pass",
+      "detail": {
+        "bounds": {
+          "header": {
+            "x": 0,
+            "y": 0,
+            "width": 844,
+            "height": 70,
+            "top": 0,
+            "right": 844,
+            "bottom": 70,
+            "left": 0
+          },
+          "button": {
+            "x": 685.90625,
+            "y": 12.5,
+            "width": 132.78125,
+            "height": 44,
+            "top": 12.5,
+            "right": 818.6875,
+            "bottom": 56.5,
+            "left": 685.90625
+          },
+          "menu": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "scrollWidth": 844,
+          "width": 844
+        },
+        "wheel": {
+          "wheels": 60,
+          "maximumScroll": 44740,
+          "behindOpaqueHeader": 19,
+          "visibleOverlaps": [],
+          "firstBehind": {
+            "text": "Вскоре английские субтитры передают объяснение: с самолёта упали детали. Предмет тот же, а его смысл",
+            "x": 726.4453125,
+            "y": 27.109375,
+            "top": 17.609375,
+            "bottom": 36.609375,
+            "headerBottom": 70,
+            "background": "rgb(3, 3, 3)"
+          }
+        },
+        "panel": {
+          "box": {
+            "x": 464,
+            "y": 78.59375,
+            "width": 380,
+            "height": 265.1875
+          },
+          "beforeScroll": {
+            "panel": 0,
+            "page": 0
+          },
+          "afterScroll": {
+            "panel": 390,
+            "page": 0,
+            "max": 603
+          },
+          "panelStops": 0
+        },
+        "reached": [
+          {
+            "hash": "#truman-article-method",
+            "active": "truman-article-method-title",
+            "headingTop": 300.734375,
+            "headerBottom": 70,
+            "height": 390
+          },
+          {
+            "hash": "#truman-article-machine",
+            "active": "truman-article-machine-title",
+            "headingTop": 301.15625,
+            "headerBottom": 70,
+            "height": 390
+          },
+          {
+            "hash": "#truman-article-cast",
+            "active": "truman-article-cast-title",
+            "headingTop": 301.109375,
+            "headerBottom": 70,
+            "height": 390
+          },
+          {
+            "hash": "#truman-article-bonds",
+            "active": "truman-article-bonds-title",
+            "headingTop": 301.25,
+            "headerBottom": 70,
+            "height": 390
+          },
+          {
+            "hash": "#truman-article-props",
+            "active": "truman-article-props-title",
+            "headingTop": 301.21875,
+            "headerBottom": 70,
+            "height": 390
+          },
+          {
+            "hash": "#truman-article-craft",
+            "active": "truman-article-craft-title",
+            "headingTop": 301.328125,
+            "headerBottom": 70,
+            "height": 390
+          },
+          {
+            "hash": "#truman-article-decision",
+            "active": "truman-article-decision-title",
+            "headingTop": 300.90625,
+            "headerBottom": 70,
+            "height": 390
+          },
+          {
+            "hash": "#truman-article-morality",
+            "active": "truman-article-morality-title",
+            "headingTop": 301.125,
+            "headerBottom": 70,
+            "height": 390
+          },
+          {
+            "hash": "#truman-article-biblical",
+            "active": "truman-article-biblical-title",
+            "headingTop": 301.15625,
+            "headerBottom": 70,
+            "height": 390
+          },
+          {
+            "hash": "#truman-article-verdict",
+            "active": "truman-article-verdict-title",
+            "headingTop": 300.9375,
+            "headerBottom": 70,
+            "height": 390
+          },
+          {
+            "hash": "#article-verdict",
+            "active": "article-verdict-title",
+            "headingTop": 300.890625,
+            "headerBottom": 70,
+            "height": 390
+          }
+        ]
+      }
+    },
+    {
+      "label": "outline desktop: real wheel, panel, Escape, every link",
+      "status": "pass",
+      "detail": {
+        "bounds": {
+          "header": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 78,
+            "top": 0,
+            "right": 1440,
+            "bottom": 78,
+            "left": 0
+          },
+          "button": {
+            "x": 1201.4375,
+            "y": 16.5,
+            "width": 195.375,
+            "height": 44,
+            "top": 16.5,
+            "right": 1396.8125,
+            "bottom": 60.5,
+            "left": 1201.4375
+          },
+          "menu": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "scrollWidth": 1440,
+          "width": 1440
+        },
+        "wheel": {
+          "wheels": 59,
+          "maximumScroll": 47359,
+          "behindOpaqueHeader": 0,
+          "visibleOverlaps": [],
+          "firstBehind": null
+        },
+        "panel": {
+          "box": {
+            "x": 1060,
+            "y": 86.59375,
+            "width": 380,
+            "height": 612
+          },
+          "beforeScroll": {
+            "panel": 0,
+            "page": 0
+          },
+          "afterScroll": {
+            "panel": 255,
+            "page": 0,
+            "max": 256
+          },
+          "panelStops": 0
+        },
+        "reached": [
+          {
+            "hash": "#truman-article-method",
+            "active": "truman-article-method-title",
+            "headingTop": 401.203125,
+            "headerBottom": 78,
+            "height": 900
+          },
+          {
+            "hash": "#truman-article-machine",
+            "active": "truman-article-machine-title",
+            "headingTop": 400.65625,
+            "headerBottom": 78,
+            "height": 900
+          },
+          {
+            "hash": "#truman-article-cast",
+            "active": "truman-article-cast-title",
+            "headingTop": 401.171875,
+            "headerBottom": 78,
+            "height": 900
+          },
+          {
+            "hash": "#truman-article-bonds",
+            "active": "truman-article-bonds-title",
+            "headingTop": 401.046875,
+            "headerBottom": 78,
+            "height": 900
+          },
+          {
+            "hash": "#truman-article-props",
+            "active": "truman-article-props-title",
+            "headingTop": 401.421875,
+            "headerBottom": 78,
+            "height": 900
+          },
+          {
+            "hash": "#truman-article-craft",
+            "active": "truman-article-craft-title",
+            "headingTop": 400.671875,
+            "headerBottom": 78,
+            "height": 900
+          },
+          {
+            "hash": "#truman-article-decision",
+            "active": "truman-article-decision-title",
+            "headingTop": 401.25,
+            "headerBottom": 78,
+            "height": 900
+          },
+          {
+            "hash": "#truman-article-morality",
+            "active": "truman-article-morality-title",
+            "headingTop": 401.109375,
+            "headerBottom": 78,
+            "height": 900
+          },
+          {
+            "hash": "#truman-article-biblical",
+            "active": "truman-article-biblical-title",
+            "headingTop": 400.640625,
+            "headerBottom": 78,
+            "height": 900
+          },
+          {
+            "hash": "#truman-article-verdict",
+            "active": "truman-article-verdict-title",
+            "headingTop": 401.453125,
+            "headerBottom": 78,
+            "height": 900
+          },
+          {
+            "hash": "#article-verdict",
+            "active": "article-verdict-title",
+            "headingTop": 401.4375,
+            "headerBottom": 78,
+            "height": 900
+          }
+        ]
+      }
+    },
+    {
+      "label": "menu / keyboard: hash, focus, next Tab, history",
+      "status": "pass",
+      "detail": {
+        "landing": {
+          "hash": "#films",
+          "active": "films",
+          "y": 682,
+          "top": 162,
+          "headerBottom": 62,
+          "height": 844,
+          "expanded": "false"
+        },
+        "next": {
+          "id": "",
+          "inside": true,
+          "y": 682
+        },
+        "back": "/",
+        "forward": "#films"
+      }
+    },
+    {
+      "label": "menu / mouse: hash, focus, next Tab, history",
+      "status": "pass",
+      "detail": {
+        "landing": {
+          "hash": "#films",
+          "active": "films",
+          "y": 682,
+          "top": 162,
+          "headerBottom": 62,
+          "height": 844,
+          "expanded": "false"
+        },
+        "next": {
+          "id": "",
+          "inside": true,
+          "y": 682
+        },
+        "back": "/",
+        "forward": "#films"
+      }
+    },
+    {
+      "label": "menu /films keyboard: hash, focus, next Tab, history",
+      "status": "pass",
+      "detail": {
+        "landing": {
+          "hash": "#films",
+          "active": "films",
+          "y": 682,
+          "top": 162,
+          "headerBottom": 62,
+          "height": 844,
+          "expanded": "false"
+        },
+        "next": {
+          "id": "",
+          "inside": true,
+          "y": 682
+        },
+        "back": "/films",
+        "forward": "#films"
+      }
+    },
+    {
+      "label": "menu /films mouse: hash, focus, next Tab, history",
+      "status": "pass",
+      "detail": {
+        "landing": {
+          "hash": "#films",
+          "active": "films",
+          "y": 682,
+          "top": 162,
+          "headerBottom": 62,
+          "height": 844,
+          "expanded": "false"
+        },
+        "next": {
+          "id": "",
+          "inside": true,
+          "y": 682
+        },
+        "back": "/films",
+        "forward": "#films"
+      }
+    },
+    {
+      "label": "headlines: article and making retain readable line spacing",
+      "status": "pass",
+      "detail": [
+        {
+          "label": "article",
+          "fontSize": 34.4,
+          "lineHeight": 39.904
+        },
+        {
+          "label": "making",
+          "fontSize": 34.4,
+          "lineHeight": 39.904
+        }
+      ]
+    },
+    {
+      "label": "journal card stays spoiler-free while the catalogue carries the jacket",
+      "status": "pass",
+      "detail": {
+        "jacket": "Каждое утро Труман здоровается с соседями. Что заставляет нас всматриваться в этот обыкновенный ритуал?"
+      }
+    },
+    {
+      "label": "hero motion contract: still plate, owner's films via seamless loop",
+      "status": "pass",
+      "detail": {
+        "plateAnim": "none",
+        "depthSrc": "/covers/kling-hypnotic-motion.mp4?v=b5c33165"
+      }
+    },
+    {
+      "label": "journal emblem is a single frozen video surface with natural playback",
+      "status": "pass",
+      "detail": {
+        "muted": true,
+        "loop": true,
+        "width": 144,
+        "height": 144,
+        "duration": 10.722222,
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none"
+      }
+    },
+    {
+      "label": "touch and reduced-motion entry keep the emblem as its poster",
+      "status": "pass"
+    },
+    {
+      "label": "desktop navigation reselects the journal fragment with keyboard focus",
+      "status": "pass",
+      "detail": {
+        "top": 176,
+        "header": 78,
+        "keyboard": true,
+        "outline": "none",
+        "marker": "3px"
+      }
+    },
+    {
+      "label": "footer: settings panel is opaque over underlying text",
+      "status": "pass",
+      "detail": {
+        "background": "rgb(7, 7, 7)"
+      }
+    },
+    {
+      "label": "menu: Escape returns focus; a repeated same-hash link scrolls back to the section",
+      "status": "pass",
+      "detail": {
+        "top": 162,
+        "header": 62
+      }
+    },
+    {
+      "label": "outline mouse: repeated hash and back/forward history",
+      "status": "pass",
+      "detail": {
+        "first": "#truman-article-method",
+        "last": "#article-verdict",
+        "historyBefore": 2,
+        "historyFirst": 3,
+        "back": "#truman-article-method",
+        "forward": "#article-verdict"
+      }
+    },
+    {
+      "label": "outline keyboard: first and last projected links at every spoiler level",
+      "status": "pass",
+      "detail": [
+        {
+          "level": "NONE",
+          "links": 1
+        },
+        {
+          "level": "MINOR",
+          "links": 2
+        },
+        {
+          "level": "MAJOR",
+          "links": 4
+        },
+        {
+          "level": "ENDING",
+          "links": 9
+        },
+        {
+          "level": "FULL",
+          "links": 11
+        }
+      ]
+    },
+    {
+      "label": "outline: delayed fragment completion retains heading focus",
+      "status": "pass",
+      "detail": {
+        "hash": "#truman-article-method",
+        "simulatedDelay": true,
+        "before": {
+          "hash": "",
+          "active": ""
+        }
+      }
+    },
+    {
+      "label": "outline: long-distance and repeated same-hash jumps with motion enabled",
+      "status": "pass",
+      "detail": {
+        "hash": "#truman-article-method",
+        "repeated": true
+      }
+    },
+    {
+      "label": "print media exposes closed support and context without changing screen state",
+      "status": "pass",
+      "detail": {
+        "closedDetails": 115,
+        "printVisibleItems": 131
+      }
+    },
+    {
+      "label": "safe-area insets: landscape and portrait controls, text, and panel",
+      "status": "pass",
+      "detail": [
+        {
+          "label": "safe-landscape",
+          "viewport": {
+            "width": 844,
+            "height": 390
+          },
+          "insets": {
+            "top": 24,
+            "left": 44,
+            "right": 20,
+            "bottom": 21
+          },
+          "measurements": {
+            "button": {
+              "x": 667.21875,
+              "y": 24.5,
+              "width": 132.78125,
+              "height": 44,
+              "top": 24.5,
+              "right": 800,
+              "bottom": 68.5,
+              "left": 667.21875
+            },
+            "panel": {
+              "x": 444,
+              "y": 78.59375,
+              "width": 380,
+              "height": 233,
+              "top": 78.59375,
+              "right": 824,
+              "bottom": 311.59375,
+              "left": 444
+            },
+            "text": {
+              "x": 44,
+              "y": 428.75,
+              "width": 756,
+              "height": 678.5,
+              "top": 428.75,
+              "right": 800,
+              "bottom": 1107.25,
+              "left": 44
+            },
+            "scrollWidth": 844
+          }
+        },
+        {
+          "label": "safe-portrait",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "insets": {
+            "top": 44,
+            "left": 20,
+            "right": 0,
+            "bottom": 34
+          },
+          "measurements": {
+            "button": {
+              "x": 192.921875,
+              "y": 44,
+              "width": 90.390625,
+              "height": 44,
+              "top": 44,
+              "right": 283.3125,
+              "bottom": 88,
+              "left": 192.921875
+            },
+            "panel": {
+              "x": 20,
+              "y": 97.59375,
+              "width": 370,
+              "height": 573.90625,
+              "top": 97.59375,
+              "right": 390,
+              "bottom": 671.5,
+              "left": 20
+            },
+            "text": {
+              "x": 20,
+              "y": 442.375,
+              "width": 350,
+              "height": 838.34375,
+              "top": 442.375,
+              "right": 370,
+              "bottom": 1280.71875,
+              "left": 20
+            },
+            "scrollWidth": 390
+          }
+        }
+      ]
+    },
+    {
+      "label": "zoom reflow equivalents at 200% and 400%",
+      "status": "pass",
+      "detail": [
+        {
+          "viewport": {
+            "width": 640,
+            "height": 450
+          },
+          "panel": {
+            "x": 0,
+            "y": 72.59375,
+            "width": 640,
+            "height": 306
+          },
+          "overflow": {
+            "width": 640,
+            "scrollWidth": 640
+          },
+          "focused": {
+            "isLink": true,
+            "link": {
+              "x": 21,
+              "y": 146.78125,
+              "width": 598,
+              "height": 51.59375,
+              "top": 146.78125,
+              "right": 619,
+              "bottom": 198.375,
+              "left": 21
+            },
+            "panel": {
+              "x": 0,
+              "y": 72.59375,
+              "width": 640,
+              "height": 306,
+              "top": 72.59375,
+              "right": 640,
+              "bottom": 378.59375,
+              "left": 0
+            }
+          },
+          "note": "reflow-equivalent viewport; not an actual browser zoom control"
+        },
+        {
+          "viewport": {
+            "width": 320,
+            "height": 225
+          },
+          "panel": {
+            "x": 0,
+            "y": 72.59375,
+            "width": 320,
+            "height": 113
+          },
+          "overflow": {
+            "width": 320,
+            "scrollWidth": 320
+          },
+          "focused": {
+            "isLink": true,
+            "link": {
+              "x": 10.59375,
+              "y": 83.1875,
+              "width": 298.8125,
+              "height": 51.59375,
+              "top": 83.1875,
+              "right": 309.40625,
+              "bottom": 134.78125,
+              "left": 10.59375
+            },
+            "panel": {
+              "x": 0,
+              "y": 72.59375,
+              "width": 320,
+              "height": 113,
+              "top": 72.59375,
+              "right": 320,
+              "bottom": 185.59375,
+              "left": 0
+            }
+          },
+          "note": "reflow-equivalent viewport; not an actual browser zoom control"
+        }
+      ]
+    },
+    {
+      "label": "Chromium A4 PDFs: light/dark × backgrounds × open/closed",
+      "status": "pass",
+      "detail": {
+        "files": 8
+      }
+    },
+    {
+      "label": "Chromium A4 PDFs: all spoiler levels, with and without JavaScript",
+      "status": "pass",
+      "detail": {
+        "files": 9
+      }
+    },
+    {
+      "label": "fallback contents works when scripts are blocked",
+      "status": "pass",
+      "detail": {
+        "links": 11
+      }
+    }
+  ],
+  "failures": [
+    {
+      "label": "outline: modified click opens the projected fragment in a new tab",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ ''\n- '#truman-article-method'\n\n    at file:///tmp/wt-iris/r63-rqa-160.mjs:1033:16\n    at async withPage (file:///tmp/wt-iris/r63-rqa-160.mjs:173:20)\n    at async check (file:///tmp/wt-iris/r63-rqa-160.mjs:193:20)\n    at async file:///tmp/wt-iris/r63-rqa-160.mjs:1020:5"
+    }
+  ],
+  "console": [],
+  "expectedConsole": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "pageErrors": [],
+  "pageErrorContexts": [],
+  "requests": [
+    {
+      "kind": "cancelled-rsc-navigation",
+      "url": "http://127.0.0.1:3919/films/the-truman-show?spoilers=full&_rsc=9UoC23W0Z7Opmj2v",
+      "error": "net::ERR_ABORTED",
+      "prefetch": false
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show?_rsc=XZU75GhzvXyyva6f",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-navigation",
+      "url": "http://127.0.0.1:3919/films/the-truman-show?_rsc=1rYmwQ5GAOhKnXMe",
+      "error": "net::ERR_ABORTED",
+      "prefetch": false
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show?spoilers=minor&_rsc=0W6bL_JCj3jZt8Xk",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?act=sirius&spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show?spoilers=full&_rsc=0W6bL_JCj3jZt8Xk",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show?_rsc=5CB68i4pnAekjehf",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show?_rsc=tXyZJ52UQVBCVsD3",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show?_rsc=XZU75GhzvXyyva6f",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session/truman-session-02?spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session/truman-session-02?spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?act=sirius&spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session/truman-session-02?spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session/truman-session-02?_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?act=sirius&spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?act=sirius&spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?act=sirius&spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?act=sirius&spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session/truman-session-02?spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session/truman-session-02?spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?act=sirius&spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?act=sirius&spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session/truman-session-02?_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?act=sirius&spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?act=sirius&spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show?_rsc=tXyZJ52UQVBCVsD3",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show?_rsc=U3buQYqNgxhou3zu",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/article?_rsc=U3buQYqNgxhou3zu",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show?_rsc=5CB68i4pnAekjehf",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show?_rsc=tXyZJ52UQVBCVsD3",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show?_rsc=tXyZJ52UQVBCVsD3",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show?_rsc=tXyZJ52UQVBCVsD3",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?act=sirius&spoilers=minor&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=minor&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?spoilers=minor&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?act=sirius&spoilers=minor&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=minor&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?spoilers=minor&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?act=sirius&spoilers=major&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=major&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?spoilers=major&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?spoilers=major&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?act=sirius&spoilers=major&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=major&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?act=sirius&spoilers=ending&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=ending&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?spoilers=ending&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=ending&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?act=sirius&spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?spoilers=full&_rsc=zXFn44GSsvMiN5gh",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/study/kitchen?spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/session?spoilers=full&_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:3919/films/the-truman-show/dive?_rsc=qfjQClLDYc0DtMbV",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "javascript-disabled-by-test",
+      "url": "http://127.0.0.1:3919/_next/static/chunks/2_xf99yxhp4od.js",
+      "error": "csp",
+      "prefetch": false
+    },
+    {
+      "kind": "javascript-disabled-by-test",
+      "url": "http://127.0.0.1:3919/_next/static/chunks/2_xf99yxhp4od.js",
+      "error": "csp",
+      "prefetch": false
+    },
+    {
+      "kind": "javascript-disabled-by-test",
+      "url": "http://127.0.0.1:3919/_next/static/chunks/2_xf99yxhp4od.js",
+      "error": "csp",
+      "prefetch": false
+    },
+    {
+      "kind": "javascript-disabled-by-test",
+      "url": "http://127.0.0.1:3919/_next/static/chunks/2_xf99yxhp4od.js",
+      "error": "csp",
+      "prefetch": false
+    },
+    {
+      "kind": "javascript-disabled-by-test",
+      "url": "http://127.0.0.1:3919/_next/static/chunks/2_xf99yxhp4od.js",
+      "error": "csp",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:3919/_next/static/chunks/2_xf99yxhp4od.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:3919/_next/static/chunks/1f0kui785itr3.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:3919/_next/static/chunks/2qwy2m6rn-eon.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:3919/_next/static/chunks/2b23rnl5a4r7f.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:3919/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:3919/_next/static/chunks/25w6ob7-15fjl.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:3919/_next/static/chunks/3318ucnvk76xj.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:3919/_next/static/chunks/19bap4ozzxiwj.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:3919/_next/static/chunks/3y9t26c_6d8w0.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:3919/_next/static/chunks/34pemys09nxkg.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:3919/_next/static/chunks/3d4jpgm3ls9r4.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    }
+  ],
+  "httpErrors": [],
+  "inProgress": null,
+  "completed": true,
+  "version": "153.0.8010.0"
+}

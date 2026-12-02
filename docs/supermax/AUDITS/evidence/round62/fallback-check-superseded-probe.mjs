@@ -1,6 +1,10 @@
 // Проверка предложенной страховки: правило :has() инертно + блок @supports not.
-import { writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { chromium } from "/tmp/wt-iris/node_modules/playwright-core/index.mjs";
+const out = process.env.DMR_PROBE_DIR ?? mkdtempSync(join(tmpdir(), "dmr-probe-"));
+mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: "/tmp/chromium", headless: true, args: ["--no-sandbox"] });
 const rows = [];
 for (const width of [320, 390, 820, 1440]) {
@@ -34,4 +38,4 @@ for (const width of [320, 390, 820, 1440]) {
   }
 }
 await browser.close();
-writeFileSync("/tmp/r62-fallback-check.json", JSON.stringify({ head: "9bd677f524057f7c9a8a88f325ce4b49a1e846f5", modelling: "правило :has() снято; блок страховки добавлен как @supports not selector(:has(*)) сработал бы", rows }, null, 2) + "\n");
+writeFileSync(join(out, "r62-fallback-check.json"), JSON.stringify({ head: "9bd677f524057f7c9a8a88f325ce4b49a1e846f5", modelling: "правило :has() снято; блок страховки добавлен как @supports not selector(:has(*)) сработал бы", rows }, null, 2) + "\n");

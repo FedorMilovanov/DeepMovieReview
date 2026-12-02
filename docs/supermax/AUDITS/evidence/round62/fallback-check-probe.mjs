@@ -1,8 +1,12 @@
 // R62 — точная модель движка без :has(): правило УДАЛЯЕТСЯ из CSSOM, а не
 // перебивается сбросом. Сброс тем же селектором имел бы большую специфичность
 // (0,3,0 против 0,2,0 у :focus-within) и ложно «опроверг» бы страховку.
-import { writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { chromium } from "/tmp/wt-iris/node_modules/playwright-core/index.mjs";
+const out = process.env.DMR_PROBE_DIR ?? mkdtempSync(join(tmpdir(), "dmr-probe-"));
+mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: "/tmp/chromium", headless: true, args: ["--no-sandbox"] });
 const rows = [];
 for (const width of [320, 390, 820, 1440]) {
@@ -45,7 +49,7 @@ for (const width of [320, 390, 820, 1440]) {
   }
 }
 await browser.close();
-writeFileSync("/tmp/r62-fallback-check2.json", JSON.stringify({ head: "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
+writeFileSync(join(out, "r62-fallback-check2.json"), JSON.stringify({ head: "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
   modelling: "правило :has() удалено из CSSOM (как это делает движок без поддержки селектора); страховка добавлена отдельным листом",
   firstAttemptNote: "первая попытка перебивала правило сбросом с тем же селектором — специфичность 0,3,0 против 0,2,0 у :focus-within, поэтому страховка ложно выглядела неработающей; ошибка модели, не продукта",
   rows }, null, 2) + "\n");

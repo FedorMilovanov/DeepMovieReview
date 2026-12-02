@@ -1,7 +1,9 @@
-import { writeFileSync, mkdirSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { PNG } from "/home/user/DeepMovieReview/node_modules/pngjs/lib/png.js";
 import { chromium } from "/tmp/wt-iris/node_modules/playwright-core/index.mjs";
-const out = "/tmp/r62-ring"; mkdirSync(out, { recursive: true });
+const out = process.env.DMR_PROBE_DIR ?? mkdtempSync(join(tmpdir(), "dmr-probe-")); mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: "/tmp/chromium", headless: true, args: ["--no-sandbox"] });
 for (const has of [true, false]) {
   const ctx = await browser.newContext({ viewport: { width: 320, height: 720 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: "dark" });

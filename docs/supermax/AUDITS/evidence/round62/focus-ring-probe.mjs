@@ -1,11 +1,13 @@
 // R62 — кольцо фокуса на ДАЛЬНЕМ конце ленты и в браузере без поддержки :has().
 // Решение владельца W13: контур фокуса обязан оставаться целиком видимым.
 // Продукт не меняется; отсутствие :has() моделируется снятием только этого правила.
-import { writeFileSync, mkdirSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { chromium } from "/tmp/wt-iris/node_modules/playwright-core/index.mjs";
 
 const base = process.env.BASE_URL ?? "http://127.0.0.1:3919";
-const out = "/tmp/r62-focus";
+const out = process.env.DMR_PROBE_DIR ?? mkdtempSync(join(tmpdir(), "dmr-probe-"));
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: "/tmp/chromium", headless: true, args: ["--no-sandbox"] });
 
@@ -76,4 +78,4 @@ for (const width of [320, 390, 820, 1440]) {
   }
 }
 await browser.close();
-writeFileSync("/tmp/r62-focus.json", JSON.stringify(results, null, 2) + "\n");
+writeFileSync(join(out, "r62-focus.json"), JSON.stringify(results, null, 2) + "\n");

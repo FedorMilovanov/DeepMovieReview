@@ -1,11 +1,13 @@
 // R62 — независимая проверка объяснения GM-02: на 1440 утечка скрыта ФАЗОЙ
 // (дробная часть физического низа карты), а не средой. Мой D89 назвал расхождение
 // средовым; если сдвиг на доли пикселя открывает утечку, моя атрибуция неверна.
-import { writeFileSync, mkdirSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { PNG } from "/home/user/DeepMovieReview/node_modules/pngjs/lib/png.js";
 import { chromium } from "/tmp/wt-iris/node_modules/playwright-core/index.mjs";
 const SAT = 24;
-const out = "/tmp/r62-phase"; mkdirSync(out, { recursive: true });
+const out = process.env.DMR_PROBE_DIR ?? mkdtempSync(join(tmpdir(), "dmr-probe-")); mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: "/tmp/chromium", headless: true, args: ["--no-sandbox"] });
 const rowStats = (png, y) => {
   const colours = new Set(); let saturated = 0;
@@ -52,5 +54,5 @@ for (const width of [1440, 820]) {
   }
 }
 await browser.close();
-writeFileSync("/tmp/r62-phase.json", JSON.stringify({ head: "9bd677f524057f7c9a8a88f325ce4b49a1e846f5", dpr: 1.25, saturationThreshold: SAT,
+writeFileSync(join(out, "r62-phase.json"), JSON.stringify({ head: "9bd677f524057f7c9a8a88f325ce4b49a1e846f5", dpr: 1.25, saturationThreshold: SAT,
   question: "Скрыта ли утечка на 1440 фазой растеризации, а не средой?", rows }, null, 2) + "\n");

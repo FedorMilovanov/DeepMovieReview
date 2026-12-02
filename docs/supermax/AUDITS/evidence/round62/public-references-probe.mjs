@@ -1,7 +1,10 @@
 // R62 — покрытие ссылками всего public/, не только public/art.
 // Только чтение; продукт не меняется.
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
+const out = process.env.DMR_PROBE_DIR ?? mkdtempSync(join(tmpdir(), "dmr-probe-"));
+mkdirSync(out, { recursive: true });
 
 const root = process.cwd();
 const walk = (dir, out = []) => {
@@ -41,4 +44,4 @@ for (const dir of ["art", "covers", "og"]) {
   console.log(`${dir}: ${rows.length} files, ${(rows.reduce((s, r) => s + r.bytes, 0) / 1048576).toFixed(2)} MiB; unreferenced ${dead.length} (${(dead.reduce((s, r) => s + r.bytes, 0) / 1048576).toFixed(2)} MiB)`);
   for (const d of dead) console.log(`   DEAD ${d.name} ${(d.bytes / 1024).toFixed(0)} KiB`);
 }
-writeFileSync("/tmp/r62-public-refs.json", JSON.stringify(report, null, 2) + "\n");
+writeFileSync(join(out, "r62-public-refs.json"), JSON.stringify(report, null, 2) + "\n");

@@ -42,19 +42,50 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
   const all = [...document.images];
   const eager = all.filter(i => i.loading !== 'lazy');
   const images = eager.filter(i => !i.complete).slice(0, 5).map(i => ({ src: short(i.currentSrc || i.src), loading: i.loading }));
-  const scriptNodes = [...document.querySelectorAll('script[src]')];
+  // R63 / W21. Measured root cause of the false 'suspected: [scripts]' hint:
+  // <script src nomodule> is counted by querySelectorAll but a module-supporting
+  // browser never fetches it, so Resource Timing can never record it. On the
+  // integration candidate every healthy page therefore reported declared 12 /
+  // recorded 10 and suspected ['scripts'] with loadFired true — the hint fired by
+  // construction, which is why the WebKit receipt looked like it named a cause.
+  // The exclusion is CONDITIONAL: an engine without module support does fetch
+  // nomodule scripts and they do block load, so there they stay counted. The
+  // excluded count is reported, never silently dropped.
+  const supportsModules = typeof HTMLScriptElement !== 'undefined' && 'noModule' in HTMLScriptElement.prototype;
+  const allScriptNodes = [...document.querySelectorAll('script[src]')];
+  const noModuleSkipped = supportsModules ? allScriptNodes.filter(s => s.noModule === true).length : 0;
+  const scriptNodes = supportsModules ? allScriptNodes.filter(s => s.noModule !== true) : allScriptNodes;
   const scriptElements = scriptNodes.slice(0, 4).map(s => ({ src: short(s.src), type: s.type || 'classic', async: !!s.async, defer: !!s.defer }));
   const recordedNames = new Set(entries.map(e => e.name));
   const missingScripts = scriptNodes.filter(s => s.src && !recordedNames.has(s.src)).slice(0, 4).map(s => short(s.src));
-  const scriptResources = entries.filter(e => e.initiatorType === 'script').slice(0, 4).map(e => short(e.name));
-  const styles = document.querySelectorAll('link[rel~="stylesheet"][href]').length;
-  const declared = { scripts: scriptNodes.length, styles, images: eager.length };
+  // R63: D57 forbids naming a FINISHED resource as a holder. The field added in
+  // 71d6e10 listed every script entry, finished ones included, which broke that
+  // invariant (test 'native Safari readiness timeout names the holder' failed on
+  // that commit). Only unfinished script resources are holders.
+  const scriptResources = entries.filter(e => e.initiatorType === 'script' && e.responseEnd === 0).slice(0, 4).map(e => short(e.name));
+  const styleNodes = [...document.querySelectorAll('link[rel~="stylesheet"][href]')];
+  const declared = { scripts: scriptNodes.length, styles: styleNodes.length, images: eager.length };
   const count = t => entries.filter(e => e.initiatorType === t).length;
-  const recorded = { scripts: count('script'), styles: count('link') + count('css'), images: count('img') };
+  // R63 / W21, second and third measured causes of a wrong 'suspected' hint:
+  //  * a preloaded script is recorded with initiatorType 'link', never 'script'
+  //    (measured: 2_xf99yxhp4od.js), so counting by initiatorType undercounts and
+  //    reports a stall that is not there;
+  //  * counting styles as ALL 'link' + 'css' entries overcounts (measured 12
+  //    recorded against 4 declared), which would HIDE a genuinely stalled
+  //    stylesheet — a false negative, the more dangerous direction.
+  // Both sides now count the same thing: declared URLs that Resource Timing has
+  // recorded at all. The initiatorType breakdown is kept as a separate diagnostic
+  // so the old reading is still available and nothing is silently dropped.
+  const recordedByUrl = nodes => nodes.filter(n => {
+    const url = n.src || n.href;
+    return url && recordedNames.has(url);
+  }).length;
+  const recorded = { scripts: recordedByUrl(scriptNodes), styles: recordedByUrl(styleNodes), images: count('img') };
+  const initiatorCounts = { script: count('script'), link: count('link'), css: count('css') };
   const suspected = Object.keys(declared).filter(k => declared[k] > recorded[k]);
   const nav = performance.getEntriesByType('navigation')[0] || null;
   const round = v => (typeof v === 'number' ? Math.round(v) : null);
-  return { resources, images, scriptElements, scriptResources, missingScripts, resourceCount: entries.length, imageCount: all.length,
+  return { resources, images, scriptElements, scriptResources, missingScripts, noModuleSkipped, supportsModules, initiatorCounts, resourceCount: entries.length, imageCount: all.length,
     lazyIncomplete: all.filter(i => !i.complete && i.loading === 'lazy').length,
     declared, recorded, suspected,
     loadFired: nav ? nav.loadEventStart > 0 : null,

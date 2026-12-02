@@ -1,0 +1,67 @@
+[
+  {
+    "id": "N1",
+    "mutation": "nomodule исключается безусловно (слепое пятно для старого движка)",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 139 - W21: nomodule and preloaded scripts no longer fabricate a suspected holder"
+    ]
+  },
+  {
+    "id": "N2",
+    "mutation": "исключённые nomodule больше не сообщаются",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 139 - W21: nomodule and preloaded scripts no longer fabricate a suspected holder"
+    ]
+  },
+  {
+    "id": "N3",
+    "mutation": "скрипты снова считаются по initiatorType (предзагрузка обвиняется)",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 139 - W21: nomodule and preloaded scripts no longer fabricate a suspected holder"
+    ]
+  },
+  {
+    "id": "N4",
+    "mutation": "стили снова считаются как все link+css (зависшая таблица маскируется)",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 139 - W21: nomodule and preloaded scripts no longer fabricate a suspected holder"
+    ]
+  },
+  {
+    "id": "N5",
+    "mutation": "завершённые скрипты снова называются держателями (нарушение D57)",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 90 - native Safari readiness timeout names the holder, not only the stuck leg (D57)",
+      "not ok 140 - W21: a finished script resource is never named as a holder (D57 kept)"
+    ]
+  },
+  {
+    "id": "N6",
+    "mutation": "обход снова чувствителен к регистру",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 105 - D70: script extraction follows HTML raw-text end-tag boundaries",
+      "not ok 127 - D81: the flight split reads the same script tags the markup split removes"
+    ]
+  },
+  {
+    "id": "N7",
+    "mutation": "зонд снова пишет в предсказуемый /tmp",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 142 - W21: evidence probes never create a predictable file in a shared temp directory"
+    ]
+  }
+]

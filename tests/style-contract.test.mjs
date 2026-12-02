@@ -1844,15 +1844,23 @@ test("D65: an empty resource list is not proof — the probe names the suspected
   // enumerate in-flight requests, so declared-vs-recorded is the discriminator.
   // Both transports serialise the result (Apple Events returns JSON, Playwright
   // structured-clones it), so the fixture round-trips it the same way.
-  const probe = ({ entries = [], images = [], scripts = 0, styles = 0, nav = null }) => {
+  const probe = ({ entries = [], images = [], scripts = 0, styles = 0, nav = null, supportsModules = true }) => {
     const scriptNodes = Array.isArray(scripts) ? scripts : Array.from({ length: scripts }, (_, index) => ({
-      src: `http://x/script-${index}.js`, type: "classic", async: false, defer: false,
+      src: `http://x/script-${index}.js`, type: "classic", async: false, defer: false, noModule: false,
+    }));
+    // R63: the probe now counts recorded stylesheets by URL, so the fixture must
+    // give real link nodes with href instead of a bare length.
+    const styleNodes = Array.isArray(styles) ? styles : Array.from({ length: styles }, (_, index) => ({
+      href: `http://x/style-${index}.css`,
     }));
     return JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
       performance: { getEntriesByType: kind => (kind === "resource" ? entries : kind === "navigation" && nav ? [nav] : []) },
+      HTMLScriptElement: { prototype: supportsModules ? { noModule: false } : {} },
       document: {
         images,
-        querySelectorAll: selector => selector === "script[src]" ? scriptNodes : new Array(selector.includes("stylesheet") ? styles : 0),
+        querySelectorAll: selector => selector === "script[src]" ? scriptNodes
+          : selector.includes("stylesheet") ? styleNodes
+            : new Array(0),
       },
     })));
   };
@@ -1888,7 +1896,8 @@ test("D65: an empty resource list is not proof — the probe names the suspected
 
   // Balanced: every declared subresource is recorded, so nothing is suspected.
   const healthy = probe({
-    scripts: [{ src: "http://x/a.js", type: "classic", async: false, defer: false }], styles: 1,
+    scripts: [{ src: "http://x/a.js", type: "classic", async: false, defer: false, noModule: false }],
+    styles: [{ href: "http://x/a.css" }],
     images: [{ complete: true, currentSrc: "http://x/a.avif", loading: "eager" }],
     entries: [
       { name: "http://x/a.js", responseEnd: 5, initiatorType: "script" },
@@ -1902,9 +1911,18 @@ test("D65: an empty resource list is not proof — the probe names the suspected
   assert.deepEqual(healthy.missingScripts, []);
   assert.equal(healthy.loadFired, true);
 
-  // A stylesheet imported from CSS is recorded as "css" and still counts.
-  const imported = probe({ styles: 1, entries: [{ name: "http://x/b.css", responseEnd: 4, initiatorType: "css" }] });
+  // A stylesheet imported from CSS is recorded as "css". R63: the declared link
+  // must also be recorded — the imported file is not a declared <link>, so it
+  // cannot stand in for it. The fixture now states both, as a real page does.
+  const imported = probe({
+    styles: [{ href: "http://x/a.css" }],
+    entries: [
+      { name: "http://x/a.css", responseEnd: 3, initiatorType: "link" },
+      { name: "http://x/b.css", responseEnd: 4, initiatorType: "css" },
+    ],
+  });
   assert.deepEqual(imported.suspected, []);
+  assert.equal(imported.initiatorCounts.css, 1, "the imported sheet is still visible in the breakdown");
 
   // Unknown stays unknown, and the payload still fits one annotation.
   const noNav = probe({ scripts: 1 });
@@ -3178,4 +3196,137 @@ test("D88: the reel focus gutter is the measured gap, and the repo already has t
   // Страховка не отменяет самого факта, что новое правило голое: она закрывает
   // только старый движок, поэтому детектор по-прежнему сообщает о правиле.
   assert.equal(hasSupportGaps(guardedReel, "x.css").length, 1);
+});
+
+// ── W21 (R63): прибор нагрузки не обвиняет здоровую страницу ───────────────────
+
+test("W21: nomodule and preloaded scripts no longer fabricate a suspected holder", async () => {
+  const { LOAD_PROBE_EXPRESSION } = await import("../scripts/lib/load-diagnostics.mjs");
+  const { runInNewContext } = await import("node:vm");
+  const nav = { type: "navigate", responseEnd: 7, domContentLoadedEventEnd: 10, loadEventStart: 20, loadEventEnd: 21 };
+  const probe = ({ scripts, styles = [], entries }) => JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
+    HTMLScriptElement: { prototype: { noModule: false } },
+    performance: { getEntriesByType: (kind) => (kind === "resource" ? entries : kind === "navigation" ? [nav] : []) },
+    document: { images: [], querySelectorAll: (s) => (s === "script[src]" ? scripts : s.includes("stylesheet") ? styles : []) },
+  })));
+
+  // Замерено на продукте: nomodule-скрипт объявлен, но никогда не запрашивается.
+  const withNoModule = probe({
+    scripts: [
+      { src: "http://x/a.js", noModule: false },
+      { src: "http://x/legacy.js", noModule: true },
+    ],
+    entries: [{ name: "http://x/a.js", responseEnd: 5, initiatorType: "script" }],
+  });
+  assert.deepEqual(withNoModule.suspected, [], "a never-fetched nomodule script is not a holder");
+  assert.equal(withNoModule.declared.scripts, 1);
+  assert.equal(withNoModule.noModuleSkipped, 1, "the exclusion is reported, not silent");
+  assert.deepEqual(withNoModule.missingScripts, []);
+
+  // Замерено: предзагруженный скрипт записан как initiatorType link.
+  const preloaded = probe({
+    scripts: [{ src: "http://x/a.js", noModule: false }, { src: "http://x/pre.js", noModule: false }],
+    entries: [
+      { name: "http://x/a.js", responseEnd: 5, initiatorType: "script" },
+      { name: "http://x/pre.js", responseEnd: 6, initiatorType: "link" },
+    ],
+  });
+  assert.deepEqual(preloaded.suspected, [], "a preloaded script is recorded, just under another initiator");
+  assert.equal(preloaded.recorded.scripts, 2);
+  assert.equal(preloaded.initiatorCounts.script, 1, "the old reading stays available");
+
+  // Положительный контроль: действительно зависший скрипт по-прежнему назван.
+  const stalled = probe({
+    scripts: [{ src: "http://x/a.js", noModule: false }, { src: "http://x/stuck.js", noModule: false }],
+    entries: [{ name: "http://x/a.js", responseEnd: 5, initiatorType: "script" }],
+  });
+  assert.deepEqual(stalled.suspected, ["scripts"]);
+  assert.deepEqual(stalled.missingScripts, ["stuck.js"]);
+
+  // Положительный контроль: зависшая таблица стилей больше не маскируется
+  // посторонними записями link (прежнее правило считало все link и css).
+  const stalledStyle = probe({
+    scripts: [],
+    styles: [{ href: "http://x/theme.css" }],
+    entries: [
+      { name: "http://x/font.woff2", responseEnd: 3, initiatorType: "css" },
+      { name: "http://x/icon.svg", responseEnd: 4, initiatorType: "link" },
+    ],
+  });
+  assert.deepEqual(stalledStyle.suspected, ["styles"], "unrelated link entries must not hide a stalled stylesheet");
+
+  // Движок без поддержки модулей запрашивает nomodule — там он остаётся в счёте.
+  const legacy = JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
+    HTMLScriptElement: { prototype: {} },
+    performance: { getEntriesByType: (kind) => (kind === "navigation" ? [nav] : []) },
+    document: { images: [], querySelectorAll: (s) => (s === "script[src]" ? [{ src: "http://x/legacy.js", noModule: true }] : []) },
+  })));
+  assert.equal(legacy.declared.scripts, 1, "an engine without modules does fetch nomodule");
+  assert.equal(legacy.noModuleSkipped, 0);
+  assert.deepEqual(legacy.suspected, ["scripts"]);
+});
+
+test("W21: a finished script resource is never named as a holder (D57 kept)", async () => {
+  const { LOAD_PROBE_EXPRESSION } = await import("../scripts/lib/load-diagnostics.mjs");
+  const { runInNewContext } = await import("node:vm");
+  const result = JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
+    HTMLScriptElement: { prototype: { noModule: false } },
+    performance: { getEntriesByType: (kind) => (kind === "resource" ? [
+      { name: "http://x/main.js", responseEnd: 12, initiatorType: "script" },
+      { name: "http://x/stuck.js", responseEnd: 0, initiatorType: "script" },
+    ] : []) },
+    document: { images: [], querySelectorAll: () => [] },
+  })));
+  assert.deepEqual(result.scriptResources, ["stuck.js"]);
+  assert.ok(!result.scriptResources.includes("main.js"));
+});
+
+test("W21: the payload split uses the shared scanner, and both divergences are pinned", async () => {
+  const { extractScripts, stripScripts } = await import("../scripts/lib/html-scan.mjs");
+  const { splitDocument } = await import("../scripts/lib/payload-budget.mjs");
+  const source = readFileSync("scripts/lib/payload-budget.mjs", "utf8");
+  assert.ok(!/<script\\b/.test(source), "no regular-expression tag filter in the payload split");
+  const retired = (html) => [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map((m) => m[0]);
+  const same = [
+    '<p>a</p><script>self.__next_f.push(1,"x")</script><p>b</p>',
+    '<SCRIPT>self.__next_f.push(1,"x")</SCRIPT>',
+    '<script async="">self.__next_f.push(1,"x")</script>',
+    '<script>self.__next_f.push(1,"x")</script >',
+    '<script>self.__next_f.push(1,"a</script>b")</script>',
+    '<script>self.__next_f.push(1,"a")</script><script>self.__next_f.push(1,"b")</script>',
+    "<p>plain</p>",
+  ];
+  for (const html of same) {
+    assert.deepEqual(extractScripts(html), retired(html), `scanner diverged: ${html}`);
+    assert.equal(splitDocument(html).flightUtf16, retired(html).filter((s) => s.includes("self.__next_f.push")).join("").length);
+  }
+  // Два намеренных расхождения с прежней регуляркой — закреплены, а не спрятаны.
+  const unterminated = '<p>a</p><script>self.__next_f.push(1,"x")';
+  assert.equal(retired(unterminated).length, 0);
+  assert.equal(extractScripts(unterminated).length, 1, "the shared scanner keeps the trailing raw text");
+  const closingWithAttribute = '<script>self.__next_f.push(1,"x")</script foo>';
+  assert.equal(retired(closingWithAttribute).length, 0);
+  assert.equal(extractScripts(closingWithAttribute).length, 1);
+  // Обе стороны используют один сканер, поэтому двойного счёта нет.
+  for (const html of [...same, unterminated, closingWithAttribute]) {
+    const split = splitDocument(html);
+    assert.ok(split.markupUtf16 + split.flightUtf16 <= html.length);
+    assert.equal(split.markupUtf16, stripScripts(html).length);
+  }
+});
+
+test("W21: evidence probes never create a predictable file in a shared temp directory", () => {
+  const offenders = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) { walk(path); continue; }
+      if (!path.endsWith(".mjs")) continue;
+      const text = readFileSync(path, "utf8");
+      if (/writeFileSync\(\s*"\/tmp\//.test(text)) offenders.push(`${path}: hardcoded /tmp write`);
+      if (/const out = "\/tmp\//.test(text)) offenders.push(`${path}: hardcoded /tmp output directory`);
+    }
+  };
+  walk("docs/supermax/AUDITS/evidence");
+  assert.deepEqual(offenders, [], "probes must use mkdtempSync (the repo convention since round 20)");
 });

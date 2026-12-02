@@ -1,10 +1,12 @@
 // R62 — фаза без трансформа: дробная прокрутка окна меняет растровую фазу,
 // не создавая композитного слоя (translateY может сам менять растеризацию).
-import { writeFileSync, mkdirSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { PNG } from "/home/user/DeepMovieReview/node_modules/pngjs/lib/png.js";
 import { chromium } from "/tmp/wt-iris/node_modules/playwright-core/index.mjs";
 const SAT = 24, dpr = 1.25;
-const out = "/tmp/r62-phase-scroll"; mkdirSync(out, { recursive: true });
+const out = process.env.DMR_PROBE_DIR ?? mkdtempSync(join(tmpdir(), "dmr-probe-")); mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: "/tmp/chromium", headless: true, args: ["--no-sandbox"] });
 const rowStats = (png, y) => { let s = 0; const c = new Set();
   for (let x = 0; x < png.width; x++) { const i = (png.width*y+x)<<2; const r=png.data[i],g=png.data[i+1],b=png.data[i+2];
@@ -43,4 +45,4 @@ for (const width of [1440, 820]) {
   await ctx.close();
 }
 await browser.close();
-writeFileSync("/tmp/r62-phase-scroll.json", JSON.stringify({head:"9bd677f524057f7c9a8a88f325ce4b49a1e846f5",dpr,saturationThreshold:SAT,rows},null,2)+"\n");
+writeFileSync(join(out, "r62-phase-scroll.json"), JSON.stringify({head:"9bd677f524057f7c9a8a88f325ce4b49a1e846f5",dpr,saturationThreshold:SAT,rows},null,2)+"\n");

@@ -1,8 +1,11 @@
 // R62 — независимая проверка гейта I18 (сироты public/art) на голове 9bd677f.
 // Продукт не меняется: только чтение и сравнение трёх вариантов обхода.
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+const out = process.env.DMR_PROBE_DIR ?? mkdtempSync(join(tmpdir(), "dmr-probe-"));
+mkdirSync(out, { recursive: true });
 const root = process.cwd();
 const walkFiles = (dir, out = []) => {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -64,7 +67,7 @@ for (const name of new Set([...orphans.current, ...orphans.proposed, ...orphans.
     prefixAnywhere: prefixHits[name].slice(0, 8),
   };
 }
-writeFileSync("/tmp/r62-orphans.json", JSON.stringify(report, null, 2) + "\n");
+writeFileSync(join(out, "r62-orphans.json"), JSON.stringify(report, null, 2) + "\n");
 console.log("art files:", artFiles.length, "src files:", srcFiles.length);
 for (const [key, list] of Object.entries(orphans)) console.log(`${key}: ${list.length} — ${list.join(", ")}`);
 console.log("--- detail ---");
