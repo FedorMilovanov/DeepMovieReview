@@ -1,0 +1,13 @@
+{
+  "candidate": "2bb8f418ed79da26de9d71826492dd13ee0750f9",
+  "source": "git archive; npm ci engine-strict; no source mutation",
+  "build": "Node 24.22.3, Next 16.4.5, DMR_PREVIEW_CONTENT_ENABLED=true, DMR_SITE_INDEXING_ENABLED=false",
+  "buildId": "_vUfWOg7DZGZ8DYcEoBP6",
+  "browser": "Chromium 153.0.8010.0",
+  "automation": "Playwright 1.64.1",
+  "readerSourceSha256": "b1d419a4a0eb7e3f33b9e0a06219094d1ef3d4aa347bc8139ee94cd16a0043b7",
+  "mobileSourceSha256": "bd01f276d67e5021f063bef9ed3240f2150cae59fef33fd9905113e72b597788",
+  "base": "http://127.0.0.1:4155",
+  "readerExit": 0,
+  "mobileExit": 0
+}

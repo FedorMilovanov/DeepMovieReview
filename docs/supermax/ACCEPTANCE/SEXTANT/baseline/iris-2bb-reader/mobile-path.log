@@ -1,0 +1,17 @@
+PASS 320px no JS homepage → scene → evidence by keyboard
+PASS 320px no JS six readings and native tables
+PASS 320px no JS article columns by keyboard
+PASS 320px JS homepage → scene → evidence by keyboard
+PASS 320px JS six readings and native tables
+PASS 320px JS article columns by keyboard
+PASS 390px no JS homepage → scene → evidence by keyboard
+PASS 390px no JS six readings and native tables
+PASS 390px no JS article columns by keyboard
+PASS 390px JS homepage → scene → evidence by keyboard
+PASS 390px JS six readings and native tables
+PASS 390px JS article columns by keyboard
+PASS all spoiler levels: projected scenes, lens readings and article server data
+PASS radio craft disclosure at MINOR, keyboard and no JS
+PASS radio craft disclosure at MINOR, keyboard and JS
+PASS CSS zoom 200% layout stress: measurement columns still reachable
+chromium: 16/16 passed

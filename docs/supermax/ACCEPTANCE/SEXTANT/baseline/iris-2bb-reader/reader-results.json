@@ -1,0 +1,380 @@
+{
+  "base": "http://127.0.0.1:4155",
+  "results": [
+    {
+      "name": "chromium no-js 320px /films/the-truman-show?spoilers=NONE",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 320px /films/the-truman-show/article?spoilers=NONE",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 320px /films/the-truman-show?spoilers=MINOR",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 320px /films/the-truman-show/article?spoilers=MINOR",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 320px /films/the-truman-show?spoilers=MAJOR",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 320px /films/the-truman-show/article?spoilers=MAJOR",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 320px /films/the-truman-show?spoilers=ENDING",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 320px /films/the-truman-show/article?spoilers=ENDING",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 320px /films/the-truman-show?spoilers=FULL",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 320px /films/the-truman-show/article?spoilers=FULL",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 320px journal keyboard admission without spoilers",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 390px /films/the-truman-show?spoilers=NONE",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 390px /films/the-truman-show/article?spoilers=NONE",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 390px /films/the-truman-show?spoilers=MINOR",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 390px /films/the-truman-show/article?spoilers=MINOR",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 390px /films/the-truman-show?spoilers=MAJOR",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 390px /films/the-truman-show/article?spoilers=MAJOR",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 390px /films/the-truman-show?spoilers=ENDING",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 390px /films/the-truman-show/article?spoilers=ENDING",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 390px /films/the-truman-show?spoilers=FULL",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 390px /films/the-truman-show/article?spoilers=FULL",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 390px journal keyboard admission without spoilers",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js article return links preserve all spoiler levels",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js journal admission and native scene readings",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js scene stills and provenance",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js article paragraph evidence link",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js reading time follows all five projected articles",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js scene to evidence and back",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js duel reaches the exact subtitle record",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js article evidence link and detailed basis",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js corrected evidence links keep spoiler level and material",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js methodology states publication and review limits",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js spoiler control loads projected article",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js native mobile menu",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 1440px /films/the-truman-show?spoilers=NONE",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 1440px /films/the-truman-show/article?spoilers=NONE",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 1440px /films/the-truman-show?spoilers=MINOR",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 1440px /films/the-truman-show/article?spoilers=MINOR",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 1440px /films/the-truman-show?spoilers=MAJOR",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 1440px /films/the-truman-show/article?spoilers=MAJOR",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 1440px /films/the-truman-show?spoilers=ENDING",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 1440px /films/the-truman-show/article?spoilers=ENDING",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 1440px /films/the-truman-show?spoilers=FULL",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 1440px /films/the-truman-show/article?spoilers=FULL",
+      "pass": true
+    },
+    {
+      "name": "chromium no-js 1440px journal keyboard admission without spoilers",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 320px /films/the-truman-show?spoilers=NONE",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 320px /films/the-truman-show/article?spoilers=NONE",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 320px /films/the-truman-show?spoilers=MINOR",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 320px /films/the-truman-show/article?spoilers=MINOR",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 320px /films/the-truman-show?spoilers=MAJOR",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 320px /films/the-truman-show/article?spoilers=MAJOR",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 320px /films/the-truman-show?spoilers=ENDING",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 320px /films/the-truman-show/article?spoilers=ENDING",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 320px /films/the-truman-show?spoilers=FULL",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 320px /films/the-truman-show/article?spoilers=FULL",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 320px journal keyboard admission without spoilers",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 390px /films/the-truman-show?spoilers=NONE",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 390px /films/the-truman-show/article?spoilers=NONE",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 390px /films/the-truman-show?spoilers=MINOR",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 390px /films/the-truman-show/article?spoilers=MINOR",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 390px /films/the-truman-show?spoilers=MAJOR",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 390px /films/the-truman-show/article?spoilers=MAJOR",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 390px /films/the-truman-show?spoilers=ENDING",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 390px /films/the-truman-show/article?spoilers=ENDING",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 390px /films/the-truman-show?spoilers=FULL",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 390px /films/the-truman-show/article?spoilers=FULL",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 390px journal keyboard admission without spoilers",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked spoiler control loads projected article",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked native mobile menu",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 1440px /films/the-truman-show?spoilers=NONE",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 1440px /films/the-truman-show/article?spoilers=NONE",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 1440px /films/the-truman-show?spoilers=MINOR",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 1440px /films/the-truman-show/article?spoilers=MINOR",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 1440px /films/the-truman-show?spoilers=MAJOR",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 1440px /films/the-truman-show/article?spoilers=MAJOR",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 1440px /films/the-truman-show?spoilers=ENDING",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 1440px /films/the-truman-show/article?spoilers=ENDING",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 1440px /films/the-truman-show?spoilers=FULL",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 1440px /films/the-truman-show/article?spoilers=FULL",
+      "pass": true
+    },
+    {
+      "name": "chromium scripts-blocked 1440px journal keyboard admission without spoilers",
+      "pass": true
+    },
+    {
+      "name": "chromium hydrated article return links preserve all spoiler levels",
+      "pass": true
+    },
+    {
+      "name": "chromium hydrated corrected evidence links keep spoiler level and material",
+      "pass": true
+    },
+    {
+      "name": "chromium journal selection works by keyboard",
+      "pass": true
+    },
+    {
+      "name": "chromium spoiler change loads the exact projected document",
+      "pass": true
+    },
+    {
+      "name": "chromium interactive comparison and keyboard",
+      "pass": true
+    },
+    {
+      "name": "chromium character evidence and mobile art",
+      "pass": true
+    },
+    {
+      "name": "chromium article source and keyboard table",
+      "pass": true
+    },
+    {
+      "name": "chromium production dossier source anchor",
+      "pass": true
+    },
+    {
+      "name": "chromium print comparison is not clipped",
+      "pass": true
+    },
+    {
+      "name": "chromium character art leaves room for analysis on desktop",
+      "pass": true
+    },
+    {
+      "name": "chromium lens board survives an engine without :has",
+      "pass": true
+    },
+    {
+      "name": "chromium slow client navigation (reduce)",
+      "pass": true
+    },
+    {
+      "name": "chromium slow client navigation (no-preference)",
+      "pass": true
+    }
+  ],
+  "failures": 0,
+  "inProgress": null,
+  "completed": true
+}
