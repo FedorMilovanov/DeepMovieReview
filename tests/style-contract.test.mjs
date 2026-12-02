@@ -3067,3 +3067,58 @@ test("D86: the audit pins the leak row and the criterion cannot be satisfied by 
   assert.match(lib, /Number\.isInteger\(frame\.firstOutsideRow\) \? leakVerdict/);
   assert.match(lib, /const pass = edge\.pass && \(!leak \|\| leak\.pass\)/);
 });
+
+// ── D88 (R62): голое :has() без страховки для старого движка ─────────────────────
+
+test("D88: a bare :has() rule is reported, a guarded one is not", async () => {
+  const { hasSupportGaps, supportGuardReport } = await import("../scripts/lib/css-support-guard.mjs");
+  const bare = ".track:has(.card:focus-visible) { padding-inline: 5px; }";
+  const gaps = hasSupportGaps(bare, "x.css");
+  assert.equal(gaps.length, 1);
+  assert.equal(gaps[0].focusCritical, true);
+  assert.equal(gaps[0].selector, ".track:has(.card:focus-visible)");
+  assert.equal(gaps[0].line, 1);
+
+  const guarded = "@supports selector(:has(*)) { .track:has(.card:focus-visible) { padding-inline: 5px; } }";
+  assert.deepEqual(hasSupportGaps(guarded, "x.css"), [], "a guarded rule is not a gap");
+  const negated = "@supports not selector(:has(*)) { .track:focus-within { padding-inline: 5px; } }";
+  assert.deepEqual(hasSupportGaps(negated, "x.css"), [], "the fallback block itself is not a gap");
+
+  // Сам предикат запроса поддержки — не использование селектора.
+  assert.deepEqual(hasSupportGaps("@supports selector(:has(*)) { .a { color: red; } }", "x.css"), []);
+
+  // Декоративное использование отделяется от фокусного, чтобы не раздувать отчёт.
+  const decorative = hasSupportGaps(".label:has(input:checked) { background: gold; }", "x.css");
+  assert.equal(decorative.length, 1);
+  assert.equal(decorative[0].focusCritical, false);
+
+  // Номера строк обязаны переживать многострочный комментарий.
+  const commented = "/* одна\nдве\nтри */\n.track:has(.card:focus-visible) { padding: 0; }";
+  assert.equal(hasSupportGaps(commented, "x.css")[0].line, 4);
+  // Комментарий перед правилом не должен затекать в селектор.
+  assert.equal(hasSupportGaps("/* хвост */ .track:has(.card:focus-visible) { padding: 0; }", "x.css")[0].selector, ".track:has(.card:focus-visible)");
+
+  const report = supportGuardReport([{ file: "a.css", css: bare }, { file: "b.css", css: guarded }, { file: "c.css", css: ".label:has(input:checked){}" }]);
+  assert.equal(report.files, 3);
+  assert.equal(report.gaps, 2);
+  assert.equal(report.focusCritical.length, 1);
+  assert.equal(report.decorative.length, 1);
+  assert.throws(() => hasSupportGaps(null), TypeError);
+  assert.throws(() => supportGuardReport("nope"), TypeError);
+});
+
+test("D88: the reel focus gutter is the measured gap, and the repo already has the fallback convention", async () => {
+  const { hasSupportGaps } = await import("../scripts/lib/css-support-guard.mjs");
+  // Форма правила из интегрированной головы: жёлоб — единственное, что держит
+  // кольцо внутри обрезающего трека. Без :has() оно обрезано на 5.00 px.
+  const reel = ".coverReelTrack:has(.coverReelLink:focus-visible) { margin-inline:-5px; padding-inline:5px; scroll-padding-inline:5px; }";
+  const gap = hasSupportGaps(reel, "src/styles/home/cover-reel.css")[0];
+  assert.equal(gap.focusCritical, true);
+  // Конвенция самого репозитория: явная страховка для движка без :has().
+  const convention = readFileSync("scripts/lib/css-support-guard.mjs", "utf8");
+  assert.match(convention, /@supports not selector\(:has\(\*\)\)/);
+  const guardedReel = `@supports not selector(:has(*)) { .coverReelTrack:focus-within { margin-inline:-5px; padding-inline:5px; } }\n${reel}`;
+  // Страховка не отменяет самого факта, что новое правило голое: она закрывает
+  // только старый движок, поэтому детектор по-прежнему сообщает о правиле.
+  assert.equal(hasSupportGaps(guardedReel, "x.css").length, 1);
+});

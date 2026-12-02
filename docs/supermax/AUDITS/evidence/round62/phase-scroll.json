@@ -1,0 +1,677 @@
+{
+  "head": "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
+  "dpr": 1.25,
+  "saturationThreshold": 24,
+  "rows": [
+    {
+      "width": 1440,
+      "deltaCss": 0,
+      "scrollY": 676,
+      "cardBottomCss": 629.3281,
+      "phase": 0.6601,
+      "firstOutsideRow": 15,
+      "worstOutsideSaturated": 0,
+      "overhang": 2.845,
+      "profile": [
+        {
+          "y": 12,
+          "saturated": 0,
+          "distinctRgb": 10,
+          "position": "inside"
+        },
+        {
+          "y": 13,
+          "saturated": 0,
+          "distinctRgb": 17,
+          "position": "inside"
+        },
+        {
+          "y": 14,
+          "saturated": 0,
+          "distinctRgb": 15,
+          "position": "inside"
+        },
+        {
+          "y": 15,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 16,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "below"
+        },
+        {
+          "y": 17,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        },
+        {
+          "y": 18,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        },
+        {
+          "y": 19,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        },
+        {
+          "y": 20,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r62-phase-scroll/1440-scroll0.png"
+    },
+    {
+      "width": 1440,
+      "deltaCss": 0.2,
+      "scrollY": 676,
+      "cardBottomCss": 629.3281,
+      "phase": 0.6601,
+      "firstOutsideRow": 15,
+      "worstOutsideSaturated": 0,
+      "overhang": 2.845,
+      "profile": [
+        {
+          "y": 12,
+          "saturated": 0,
+          "distinctRgb": 10,
+          "position": "inside"
+        },
+        {
+          "y": 13,
+          "saturated": 0,
+          "distinctRgb": 17,
+          "position": "inside"
+        },
+        {
+          "y": 14,
+          "saturated": 0,
+          "distinctRgb": 15,
+          "position": "inside"
+        },
+        {
+          "y": 15,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 16,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "below"
+        },
+        {
+          "y": 17,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        },
+        {
+          "y": 18,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        },
+        {
+          "y": 19,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        },
+        {
+          "y": 20,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r62-phase-scroll/1440-scroll0_2.png"
+    },
+    {
+      "width": 1440,
+      "deltaCss": 0.4,
+      "scrollY": 676,
+      "cardBottomCss": 629.3281,
+      "phase": 0.6601,
+      "firstOutsideRow": 15,
+      "worstOutsideSaturated": 0,
+      "overhang": 2.845,
+      "profile": [
+        {
+          "y": 12,
+          "saturated": 0,
+          "distinctRgb": 10,
+          "position": "inside"
+        },
+        {
+          "y": 13,
+          "saturated": 0,
+          "distinctRgb": 17,
+          "position": "inside"
+        },
+        {
+          "y": 14,
+          "saturated": 0,
+          "distinctRgb": 15,
+          "position": "inside"
+        },
+        {
+          "y": 15,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 16,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "below"
+        },
+        {
+          "y": 17,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        },
+        {
+          "y": 18,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        },
+        {
+          "y": 19,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        },
+        {
+          "y": 20,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r62-phase-scroll/1440-scroll0_4.png"
+    },
+    {
+      "width": 1440,
+      "deltaCss": 0.6,
+      "scrollY": 677,
+      "cardBottomCss": 628.3281,
+      "phase": 0.4101,
+      "firstOutsideRow": 15,
+      "worstOutsideSaturated": 0,
+      "overhang": 2.845,
+      "profile": [
+        {
+          "y": 12,
+          "saturated": 0,
+          "distinctRgb": 9,
+          "position": "inside"
+        },
+        {
+          "y": 13,
+          "saturated": 0,
+          "distinctRgb": 10,
+          "position": "inside"
+        },
+        {
+          "y": 14,
+          "saturated": 0,
+          "distinctRgb": 17,
+          "position": "inside"
+        },
+        {
+          "y": 15,
+          "saturated": 0,
+          "distinctRgb": 15,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 16,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "below"
+        },
+        {
+          "y": 17,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "below"
+        },
+        {
+          "y": 18,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        },
+        {
+          "y": 19,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        },
+        {
+          "y": 20,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r62-phase-scroll/1440-scroll0_6.png"
+    },
+    {
+      "width": 1440,
+      "deltaCss": 0.8,
+      "scrollY": 677,
+      "cardBottomCss": 628.3281,
+      "phase": 0.4101,
+      "firstOutsideRow": 15,
+      "worstOutsideSaturated": 0,
+      "overhang": 2.845,
+      "profile": [
+        {
+          "y": 12,
+          "saturated": 0,
+          "distinctRgb": 10,
+          "position": "inside"
+        },
+        {
+          "y": 13,
+          "saturated": 0,
+          "distinctRgb": 9,
+          "position": "inside"
+        },
+        {
+          "y": 14,
+          "saturated": 0,
+          "distinctRgb": 17,
+          "position": "inside"
+        },
+        {
+          "y": 15,
+          "saturated": 0,
+          "distinctRgb": 15,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 16,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "below"
+        },
+        {
+          "y": 17,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "below"
+        },
+        {
+          "y": 18,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        },
+        {
+          "y": 19,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        },
+        {
+          "y": 20,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r62-phase-scroll/1440-scroll0_8.png"
+    },
+    {
+      "width": 820,
+      "deltaCss": 0,
+      "scrollY": 639,
+      "cardBottomCss": 617.5938,
+      "phase": 0.9923,
+      "firstOutsideRow": 15,
+      "worstOutsideSaturated": 503,
+      "overhang": 2.62,
+      "profile": [
+        {
+          "y": 12,
+          "saturated": 0,
+          "distinctRgb": 11,
+          "position": "inside"
+        },
+        {
+          "y": 13,
+          "saturated": 0,
+          "distinctRgb": 11,
+          "position": "inside"
+        },
+        {
+          "y": 14,
+          "saturated": 0,
+          "distinctRgb": 13,
+          "position": "inside"
+        },
+        {
+          "y": 15,
+          "saturated": 503,
+          "distinctRgb": 528,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 16,
+          "saturated": 0,
+          "distinctRgb": 7,
+          "position": "below"
+        },
+        {
+          "y": 17,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "below"
+        },
+        {
+          "y": 18,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "below"
+        },
+        {
+          "y": 19,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        },
+        {
+          "y": 20,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r62-phase-scroll/820-scroll0.png"
+    },
+    {
+      "width": 820,
+      "deltaCss": 0.2,
+      "scrollY": 639,
+      "cardBottomCss": 617.5938,
+      "phase": 0.9923,
+      "firstOutsideRow": 15,
+      "worstOutsideSaturated": 490,
+      "overhang": 2.62,
+      "profile": [
+        {
+          "y": 12,
+          "saturated": 0,
+          "distinctRgb": 11,
+          "position": "inside"
+        },
+        {
+          "y": 13,
+          "saturated": 0,
+          "distinctRgb": 11,
+          "position": "inside"
+        },
+        {
+          "y": 14,
+          "saturated": 0,
+          "distinctRgb": 13,
+          "position": "inside"
+        },
+        {
+          "y": 15,
+          "saturated": 490,
+          "distinctRgb": 538,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 16,
+          "saturated": 0,
+          "distinctRgb": 7,
+          "position": "below"
+        },
+        {
+          "y": 17,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "below"
+        },
+        {
+          "y": 18,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "below"
+        },
+        {
+          "y": 19,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        },
+        {
+          "y": 20,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r62-phase-scroll/820-scroll0_2.png"
+    },
+    {
+      "width": 820,
+      "deltaCss": 0.4,
+      "scrollY": 639,
+      "cardBottomCss": 617.5938,
+      "phase": 0.9923,
+      "firstOutsideRow": 15,
+      "worstOutsideSaturated": 479,
+      "overhang": 2.62,
+      "profile": [
+        {
+          "y": 12,
+          "saturated": 0,
+          "distinctRgb": 11,
+          "position": "inside"
+        },
+        {
+          "y": 13,
+          "saturated": 0,
+          "distinctRgb": 11,
+          "position": "inside"
+        },
+        {
+          "y": 14,
+          "saturated": 0,
+          "distinctRgb": 13,
+          "position": "inside"
+        },
+        {
+          "y": 15,
+          "saturated": 479,
+          "distinctRgb": 528,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 16,
+          "saturated": 0,
+          "distinctRgb": 7,
+          "position": "below"
+        },
+        {
+          "y": 17,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "below"
+        },
+        {
+          "y": 18,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "below"
+        },
+        {
+          "y": 19,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        },
+        {
+          "y": 20,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r62-phase-scroll/820-scroll0_4.png"
+    },
+    {
+      "width": 820,
+      "deltaCss": 0.6,
+      "scrollY": 640,
+      "cardBottomCss": 616.5938,
+      "phase": 0.7423,
+      "firstOutsideRow": 15,
+      "worstOutsideSaturated": 477,
+      "overhang": 2.62,
+      "profile": [
+        {
+          "y": 12,
+          "saturated": 0,
+          "distinctRgb": 11,
+          "position": "inside"
+        },
+        {
+          "y": 13,
+          "saturated": 0,
+          "distinctRgb": 11,
+          "position": "inside"
+        },
+        {
+          "y": 14,
+          "saturated": 0,
+          "distinctRgb": 13,
+          "position": "inside"
+        },
+        {
+          "y": 15,
+          "saturated": 477,
+          "distinctRgb": 506,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 16,
+          "saturated": 0,
+          "distinctRgb": 7,
+          "position": "below"
+        },
+        {
+          "y": 17,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "below"
+        },
+        {
+          "y": 18,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "below"
+        },
+        {
+          "y": 19,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        },
+        {
+          "y": 20,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r62-phase-scroll/820-scroll0_6.png"
+    },
+    {
+      "width": 820,
+      "deltaCss": 0.8,
+      "scrollY": 640,
+      "cardBottomCss": 616.5938,
+      "phase": 0.7423,
+      "firstOutsideRow": 15,
+      "worstOutsideSaturated": 476,
+      "overhang": 2.62,
+      "profile": [
+        {
+          "y": 12,
+          "saturated": 0,
+          "distinctRgb": 11,
+          "position": "inside"
+        },
+        {
+          "y": 13,
+          "saturated": 0,
+          "distinctRgb": 11,
+          "position": "inside"
+        },
+        {
+          "y": 14,
+          "saturated": 0,
+          "distinctRgb": 13,
+          "position": "inside"
+        },
+        {
+          "y": 15,
+          "saturated": 476,
+          "distinctRgb": 552,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 16,
+          "saturated": 0,
+          "distinctRgb": 7,
+          "position": "below"
+        },
+        {
+          "y": 17,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "below"
+        },
+        {
+          "y": 18,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "position": "below"
+        },
+        {
+          "y": 19,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        },
+        {
+          "y": 20,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r62-phase-scroll/820-scroll0_8.png"
+    }
+  ]
+}

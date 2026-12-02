@@ -1,0 +1,40 @@
+[
+  {
+    "id": "M1",
+    "mutation": "страховка @supports перестала учитываться",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 135 - D88: a bare :has() rule is reported, a guarded one is not"
+    ]
+  },
+  {
+    "id": "M2",
+    "mutation": "фокусные случаи больше не выделяются",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 135 - D88: a bare :has() rule is reported, a guarded one is not",
+      "not ok 136 - D88: the reel focus gutter is the measured gap, and the repo already has the fallback convention"
+    ]
+  },
+  {
+    "id": "M3",
+    "mutation": "переносы строк в комментариях затираются",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 135 - D88: a bare :has() rule is reported, a guarded one is not"
+    ]
+  },
+  {
+    "id": "M4",
+    "mutation": "предикат запроса поддержки считается использованием",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 135 - D88: a bare :has() rule is reported, a guarded one is not",
+      "not ok 136 - D88: the reel focus gutter is the measured gap, and the repo already has the fallback convention"
+    ]
+  }
+]

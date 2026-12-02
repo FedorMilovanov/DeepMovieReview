@@ -1,0 +1,464 @@
+{
+  "head": "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
+  "dpr": 1.25,
+  "saturationThreshold": 24,
+  "question": "Скрыта ли утечка на 1440 фазой растеризации, а не средой?",
+  "rows": [
+    {
+      "width": 1440,
+      "shiftCss": 0,
+      "cardBottomCss": 629.3281,
+      "physicalBottom": 786.6601,
+      "phase": 0.6601,
+      "posterOverhang": 2.845,
+      "firstOutsideRow": 15,
+      "worstOutsideSaturated": 0,
+      "profile": [
+        {
+          "y": 12,
+          "saturated": 0,
+          "distinctRgb": 10,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 13,
+          "saturated": 0,
+          "distinctRgb": 17,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 14,
+          "saturated": 0,
+          "distinctRgb": 15,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 15,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 16,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 17,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 18,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 19,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 20,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "share": 0,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r62-phase/1440-shift0.png"
+    },
+    {
+      "width": 1440,
+      "shiftCss": 0.2,
+      "cardBottomCss": 629.5281,
+      "physicalBottom": 786.9101,
+      "phase": 0.9101,
+      "posterOverhang": 2.845,
+      "firstOutsideRow": 15,
+      "worstOutsideSaturated": 0,
+      "profile": [
+        {
+          "y": 12,
+          "saturated": 0,
+          "distinctRgb": 9,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 13,
+          "saturated": 0,
+          "distinctRgb": 10,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 14,
+          "saturated": 0,
+          "distinctRgb": 17,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 15,
+          "saturated": 0,
+          "distinctRgb": 15,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 16,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 17,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 18,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 19,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 20,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "share": 0,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r62-phase/1440-shift0_2.png"
+    },
+    {
+      "width": 1440,
+      "shiftCss": 0.4,
+      "cardBottomCss": 629.7281,
+      "physicalBottom": 787.1601,
+      "phase": 0.1601,
+      "posterOverhang": 2.845,
+      "firstOutsideRow": 15,
+      "worstOutsideSaturated": 0,
+      "profile": [
+        {
+          "y": 12,
+          "saturated": 0,
+          "distinctRgb": 9,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 13,
+          "saturated": 0,
+          "distinctRgb": 10,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 14,
+          "saturated": 0,
+          "distinctRgb": 17,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 15,
+          "saturated": 0,
+          "distinctRgb": 15,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 16,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 17,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 18,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 19,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 20,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "share": 0,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r62-phase/1440-shift0_4.png"
+    },
+    {
+      "width": 820,
+      "shiftCss": 0,
+      "cardBottomCss": 617.5938,
+      "physicalBottom": 771.9923,
+      "phase": 0.9923,
+      "posterOverhang": 2.62,
+      "firstOutsideRow": 15,
+      "worstOutsideSaturated": 510,
+      "profile": [
+        {
+          "y": 12,
+          "saturated": 0,
+          "distinctRgb": 11,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 13,
+          "saturated": 0,
+          "distinctRgb": 11,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 14,
+          "saturated": 0,
+          "distinctRgb": 13,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 15,
+          "saturated": 510,
+          "distinctRgb": 514,
+          "share": 0.6513,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 16,
+          "saturated": 0,
+          "distinctRgb": 7,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 17,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 18,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 19,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 20,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "share": 0,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r62-phase/820-shift0.png"
+    },
+    {
+      "width": 820,
+      "shiftCss": 0.2,
+      "cardBottomCss": 617.7938,
+      "physicalBottom": 772.2423,
+      "phase": 0.2423,
+      "posterOverhang": 2.62,
+      "firstOutsideRow": 15,
+      "worstOutsideSaturated": 509,
+      "profile": [
+        {
+          "y": 12,
+          "saturated": 0,
+          "distinctRgb": 11,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 13,
+          "saturated": 0,
+          "distinctRgb": 11,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 14,
+          "saturated": 0,
+          "distinctRgb": 13,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 15,
+          "saturated": 509,
+          "distinctRgb": 516,
+          "share": 0.6501,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 16,
+          "saturated": 0,
+          "distinctRgb": 7,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 17,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 18,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 19,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 20,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "share": 0,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r62-phase/820-shift0_2.png"
+    },
+    {
+      "width": 820,
+      "shiftCss": 0.4,
+      "cardBottomCss": 617.9938,
+      "physicalBottom": 772.4923,
+      "phase": 0.4923,
+      "posterOverhang": 2.62,
+      "firstOutsideRow": 15,
+      "worstOutsideSaturated": 511,
+      "profile": [
+        {
+          "y": 12,
+          "saturated": 0,
+          "distinctRgb": 11,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 13,
+          "saturated": 0,
+          "distinctRgb": 11,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 14,
+          "saturated": 0,
+          "distinctRgb": 13,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 15,
+          "saturated": 511,
+          "distinctRgb": 541,
+          "share": 0.6526,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 16,
+          "saturated": 0,
+          "distinctRgb": 7,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 17,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 18,
+          "saturated": 0,
+          "distinctRgb": 5,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 19,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 20,
+          "saturated": 0,
+          "distinctRgb": 4,
+          "share": 0,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r62-phase/820-shift0_4.png"
+    }
+  ]
+}

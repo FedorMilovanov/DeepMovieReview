@@ -1,0 +1,123 @@
+{
+  "round": "R62",
+  "head": "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
+  "question": "Может ли расхождение с GAUGE на 1440 объясняться правилом округления строки (чересстрочная строка, содержащая и край карты, и полосу под ним)?",
+  "method": "Полный профиль строк вокруг края: три строки внутри, первая снаружи, две ниже. Порог насыщенности — разброс каналов > 24.",
+  "rows": [
+    {
+      "card": "Шоу Трумана",
+      "cardBottomCss": 629.328,
+      "posterBottomCss": 632.173,
+      "overhangCss": 2.845,
+      "firstOutsideRow": 6,
+      "profile": [
+        {
+          "y": 3,
+          "distinctRgb": 13,
+          "redRange": 58,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 4,
+          "distinctRgb": 18,
+          "redRange": 69,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 5,
+          "distinctRgb": 16,
+          "redRange": 27,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 6,
+          "distinctRgb": 6,
+          "redRange": 6,
+          "saturated": 0,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 7,
+          "distinctRgb": 6,
+          "redRange": 6,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 8,
+          "distinctRgb": 5,
+          "redRange": 5,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        }
+      ]
+    },
+    {
+      "card": "Форсаж",
+      "cardBottomCss": 629.328,
+      "posterBottomCss": 632.173,
+      "overhangCss": 2.845,
+      "firstOutsideRow": 6,
+      "profile": [
+        {
+          "y": 3,
+          "distinctRgb": 8,
+          "redRange": 37,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 4,
+          "distinctRgb": 11,
+          "redRange": 46,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 5,
+          "distinctRgb": 5,
+          "redRange": 4,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 6,
+          "distinctRgb": 5,
+          "redRange": 4,
+          "saturated": 0,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 7,
+          "distinctRgb": 5,
+          "redRange": 4,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 8,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        }
+      ]
+    }
+  ],
+  "conclusion": "Гипотеза опровергнута: на 1440 ВСЕ строки вокруг края — и внутри, и снаружи — дают 0 насыщенных пикселей, а строки снаружи имеют 5–6 различных RGB и разброс красного 4–6, то есть практически плоский тёмный фон. Никакого чернильного постера рядом с краем нет ни в одной строке, поэтому выбор строки не может объяснить 608–612 у GAUGE. Расхождение — средовое (растеризация), а не параметрическое."
+}

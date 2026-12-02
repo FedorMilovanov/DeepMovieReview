@@ -1,0 +1,103 @@
+{
+  "head": "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
+  "modelling": "правило :has() удалено из CSSOM (как это делает движок без поддержки селектора); страховка добавлена отдельным листом",
+  "firstAttemptNote": "первая попытка перебивала правило сбросом с тем же селектором — специфичность 0,3,0 против 0,2,0 у :focus-within, поэтому страховка ложно выглядела неработающей; ошибка модели, не продукта",
+  "rows": [
+    {
+      "width": 320,
+      "variant": "rule-removed",
+      "removedRules": 1,
+      "pad": "0px",
+      "marginInlineStart": "0px",
+      "clippedLeft": 5,
+      "cardOffsetInTrack": 0,
+      "trackLeft": 17.92,
+      "docScroll": 320,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "variant": "rule-removed-plus-fallback",
+      "removedRules": 1,
+      "pad": "5px",
+      "marginInlineStart": "-5px",
+      "clippedLeft": 0,
+      "cardOffsetInTrack": 5,
+      "trackLeft": 12.92,
+      "docScroll": 320,
+      "inner": 320
+    },
+    {
+      "width": 390,
+      "variant": "rule-removed",
+      "removedRules": 1,
+      "pad": "0px",
+      "marginInlineStart": "0px",
+      "clippedLeft": 5,
+      "cardOffsetInTrack": 0,
+      "trackLeft": 21.84,
+      "docScroll": 390,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "variant": "rule-removed-plus-fallback",
+      "removedRules": 1,
+      "pad": "5px",
+      "marginInlineStart": "-5px",
+      "clippedLeft": 0,
+      "cardOffsetInTrack": 5,
+      "trackLeft": 16.84,
+      "docScroll": 390,
+      "inner": 390
+    },
+    {
+      "width": 820,
+      "variant": "rule-removed",
+      "removedRules": 1,
+      "pad": "0px",
+      "marginInlineStart": "0px",
+      "clippedLeft": 5,
+      "cardOffsetInTrack": 0,
+      "trackLeft": 45.92,
+      "docScroll": 820,
+      "inner": 820
+    },
+    {
+      "width": 820,
+      "variant": "rule-removed-plus-fallback",
+      "removedRules": 1,
+      "pad": "5px",
+      "marginInlineStart": "-5px",
+      "clippedLeft": 0,
+      "cardOffsetInTrack": 5,
+      "trackLeft": 40.92,
+      "docScroll": 820,
+      "inner": 820
+    },
+    {
+      "width": 1440,
+      "variant": "rule-removed",
+      "removedRules": 1,
+      "pad": "0px",
+      "marginInlineStart": "0px",
+      "clippedLeft": 5,
+      "cardOffsetInTrack": 0,
+      "trackLeft": 80.64,
+      "docScroll": 1440,
+      "inner": 1440
+    },
+    {
+      "width": 1440,
+      "variant": "rule-removed-plus-fallback",
+      "removedRules": 1,
+      "pad": "5px",
+      "marginInlineStart": "-5px",
+      "clippedLeft": 0,
+      "cardOffsetInTrack": 5,
+      "trackLeft": 75.64,
+      "docScroll": 1440,
+      "inner": 1440
+    }
+  ]
+}
