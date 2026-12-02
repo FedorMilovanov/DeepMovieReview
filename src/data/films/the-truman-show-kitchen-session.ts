@@ -2,7 +2,7 @@ import type { FilmSessionDefinition } from "@/lib/film-session";
 import { trumanArticleStills } from "./the-truman-show-stills";
 
 /**
- * Second session: the kitchen at 53:46. It exists to test one question the
+ * Second session: the kitchen at 54:25. It exists to test one question the
  * first session deliberately leaves open — who a gesture in this film is
  * addressed to. Every claim below is a reading of an existing record; the
  * records themselves say what a frame and a subtitle cannot establish.
@@ -18,11 +18,11 @@ export const trumanKitchenSession: FilmSessionDefinition = {
   minSpoilerLevel: "MAJOR",
   opening: {
     timecodeSeconds: 3265.943,
-    line: "Кадр 53:46 · Мэрил держит инструменты перед собой",
+    line: "Кадр 54:25 · Мэрил держит инструменты перед собой",
     question: "Кому адресован жест: Труману, камере или самой Мэрил?",
   },
   plate: {
-    label: "Кадр 53:46 · инструменты в руках Мэрил",
+    label: "Кадр 54:25 · инструменты в руках Мэрил",
     stillKey: "meryl-tools",
     alt: "Мэрил держит кухонные инструменты перед собой в кухонной сцене",
     credit: "Кадр приведён для критического разбора",
@@ -101,7 +101,7 @@ export const trumanKitchenSession: FilmSessionDefinition = {
       {
         id: "k-plate-frame",
         kind: "frame",
-        label: "Кадр · 53:46",
+        label: "Кадр · 54:25",
         timecodeSeconds: 3265.943,
         stillKey: "meryl-tools",
         registerLine: "Изображение: жест и предмет",
@@ -206,7 +206,7 @@ export const trumanKitchenSession: FilmSessionDefinition = {
         uncertainty:
           "Кому принадлежит рекламный текст и знает ли Мэрил о камере, источник не устанавливает.",
         articleAnchor: "truman-article-props",
-        articleAnchorLabel: "Глава 05 · Вещи, которые помнят за героя",
+        articleAnchorLabel: "Глава 05 · Мир как реквизит: три предмета, которые всё объясняют",
         evidenceIds: ["truman-ev-mococoa", "truman-ev-knife"],
       },
       {

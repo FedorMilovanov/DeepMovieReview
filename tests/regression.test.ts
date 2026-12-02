@@ -12,6 +12,8 @@ import { EvidenceBasisLine } from "../src/components/evidence-basis";
 import { FilmEvidenceMap } from "../src/components/film-modules/evidence-map";
 import { SourcesMethodModuleView } from "../src/components/film-modules/module-components";
 import { requireFilmPackageBySlug } from "../src/data/film-registry";
+import { trumanDoorSession } from "../src/data/films/the-truman-show-session";
+import { trumanKitchenSession } from "../src/data/films/the-truman-show-kitchen-session";
 import { SITE_NAME } from "../src/data/site-identity";
 import { FilmSceneTable } from "../src/components/film-modules/scene-table";
 import { FilmComparisonView } from "../src/components/film-comparison";
@@ -8273,4 +8275,62 @@ test("an institution named as the authority is a declared source, not a mention 
     for (const finding of scan(texts, sources)) offenders.push(`${pkg.film.slug}: ${finding}`);
   }
   assert.deepEqual(offenders, []);
+});
+
+/**
+ * Two facts the sessions print for a reader, checked against the data they
+ * point at. Both were wrong in the candidate and both went green in
+ * `evidence:session`, which checks that a label *looks* like a chapter
+ * (`/Глава 0\d/`) and never that it names the section it links to.
+ */
+test("a session's anchor label names the article section it points to", () => {
+  const sections = new Map(
+    (requireFilmPackageBySlug("the-truman-show").article?.sections ?? []).map((section) => [section.id, section]),
+  );
+  let checked = 0;
+  for (const session of [trumanDoorSession, trumanKitchenSession]) {
+    for (const question of session.threshold.questions) {
+      const section = sections.get(question.articleAnchor);
+      assert.ok(section, `${session.id}/${question.id}: ${question.articleAnchor} is not an article section`);
+      assert.equal(
+        question.articleAnchorLabel,
+        `Глава ${String(section.number).padStart(2, "0")} · ${section.heading}`,
+        `${session.id}/${question.id}: the label must be the section's own heading, not a second title`,
+      );
+      checked += 1;
+    }
+  }
+  assert.ok(checked > 0, "no session names an article section, so this checks nothing");
+});
+
+test("a session's printed timecode agrees with the seconds it stores", () => {
+  const stamps = (label: string) => label.match(/\d{2}:\d{2}(?::\d{2})?/g) ?? [];
+  const printed = (seconds: number) => {
+    const total = Math.floor(seconds);
+    const pad = (value: number) => String(value).padStart(2, "0");
+    return new Set([
+      `${pad(Math.floor(total / 60))}:${pad(total % 60)}`,
+      `${pad(Math.floor(total / 3600))}:${pad(Math.floor((total % 3600) / 60))}:${pad(total % 60)}`,
+    ]);
+  };
+  let checked = 0;
+  for (const session of [trumanDoorSession, trumanKitchenSession]) {
+    // The plate has no mark of its own: it shows the frame the session opens on.
+    const cases: Array<[string, string, number]> = [
+      ["opening.line", session.opening.line, session.opening.timecodeSeconds],
+      ["plate.label", session.plate.label, session.opening.timecodeSeconds],
+      ...session.vantage.plates.map((plate): [string, string, number] => [`plate ${plate.id}`, plate.label, plate.timecodeSeconds]),
+    ];
+    for (const [where, label, seconds] of cases) {
+      const shown = stamps(label);
+      if (shown.length === 0) continue;
+      const allowed = printed(seconds);
+      assert.ok(
+        shown.some((stamp) => allowed.has(stamp)),
+        `${session.id} ${where}: label says ${shown.join(", ")}, the stored mark is ${[...allowed].join(" or ")} (${seconds})`,
+      );
+      checked += 1;
+    }
+  }
+  assert.ok(checked > 0, "no session prints a timecode, so this checks nothing");
 });
