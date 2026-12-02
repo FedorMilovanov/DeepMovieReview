@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- this probe runs as CommonJS
+   by design: it is invoked with `node <file>.cjs` against a candidate server. */
 const { join } = require("node:path");
 const { tmpdir } = require("node:os");
 const { mkdtempSync } = require("node:fs");

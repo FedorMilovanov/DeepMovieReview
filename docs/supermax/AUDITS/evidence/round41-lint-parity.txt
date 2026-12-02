@@ -1,0 +1,27 @@
+Both lint engines must visit the same project files (tests/lint-toolchain.test.mjs:249).
+
+BEFORE: eslint.config.mjs listed docs/supermax/AUDITS/evidence/** in globalIgnores while
+.oxlintrc.json did not, so oxlint visited 32 files that eslint skipped. The parity test
+failed with those 32 paths as the diff. `npm run lint` itself stayed green — each engine
+was happy with its own file set; only the parity assertion could see the divergence.
+
+AFTER (measured directly, ESLint.lintFiles('.') vs oxlint --debug=files '.'):
+  eslint files: 221
+  oxlint files: 221
+  lists equal: true
+  only-oxlint: 0   only-eslint: 0
+  evidence files now linted by both: 32
+
+Repair needed to lint them, not to exclude them:
+  round22-probe-join.cjs        4 x @typescript-eslint/no-require-imports
+  round24-probe-copy-census.cjs 5 x @typescript-eslint/no-require-imports
+  round23-probe-combined.mjs    1 x no-unused-vars (readFileSync imported, never used)
+  round28-probe-gates.mjs       1 x no-unused-vars (fixtureNew computed, never used)
+The two .cjs probes received the same justified file-level eslint-disable that
+scripts/test-path-alias.cjs already carries: they run as CommonJS by design. The two
+unused bindings were removed; neither participated in any reported output, so the
+archived measurements are unchanged. node --check passes on all four.
+
+Decision: parity was restored by linting the artifacts, not by blinding the second
+engine — the same principle as R40/D41, where CodeQL findings in these probes were
+fixed rather than excluded with paths-ignore.

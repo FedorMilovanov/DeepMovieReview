@@ -40,7 +40,11 @@ export default defineConfig([
       "@typescript-eslint/no-unused-expressions": "warn",
     },
   },
-  // Audit evidence probes are reproducible artifacts, not product code: they are
-  // run by hand against a candidate server and are not part of the app bundle.
-  globalIgnores([".next/**", "out/**", "build/**", ".test-build/**", ".audit-build/**", "next-env.d.ts", "docs/supermax/AUDITS/evidence/**"]),
+  // Build output only. Audit evidence probes used to be ignored here while
+  // oxlint kept visiting them, so the two engines disagreed about the project's
+  // file set by 32 files (measured). They are JavaScript in the repository, the
+  // security scanner reads them, and docs/61-AUDIT-EVIDENCE/*.mjs was already
+  // linted by both — so the parity is restored by linting them, not by blinding
+  // the second engine.
+  globalIgnores([".next/**", "out/**", "build/**", ".test-build/**", ".audit-build/**", "next-env.d.ts"]),
 ]);

@@ -368,7 +368,12 @@ jobs:
           timeout 8m env BASE_URL=http://127.0.0.1:3212 RUNS=6 node scripts/deep-link-landing-audit.mjs 2>&1 | tee /tmp/dmr-deep-link-audit.log
           timeout 6m env BASE_URL=http://127.0.0.1:3212 node scripts/route-stability-audit.mjs 2>&1 | tee /tmp/dmr-route-stability-audit.log
           timeout 4m env BASE_URL=http://127.0.0.1:3212 RATES=1,4,8,12 RUNS=3 node scripts/reader-handover-audit.mjs 2>&1 | tee /tmp/dmr-reader-handover-audit.log
-          echo '::notice title=CI progress::Browser, accessibility and reader-stability audits finished'
+          # A spoiler boundary that holds only in the DOM is not a boundary: the
+          # response can still carry the withheld prose in a script or the flight
+          # payload. Measured locally: 10 route x level rows, 1937 withheld
+          # sentences searched, 0 leaks, every detector's positive control green.
+          timeout 4m env BASE_URL=http://127.0.0.1:3212 node scripts/spoiler-byte-contract-audit.mjs 2>&1 | tee /tmp/dmr-spoiler-contract-audit.log
+          echo '::notice title=CI progress::Browser, accessibility, reader-stability and spoiler-contract audits finished'
 
       - name: Preserve interrupted reader diagnostics
         if: always() && steps.browser_audit.outcome == 'failure'
@@ -417,6 +422,7 @@ jobs:
             deep-link-report/
             route-stability-report/
             reader-handover-report/
+            spoiler-contract-report/
           if-no-files-found: warn
           retention-days: 7
 

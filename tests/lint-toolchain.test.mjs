@@ -22,6 +22,13 @@ const runOxlint = args => spawnSync(process.execPath, [oxlint, "--config", join(
 
 // The v11 override is deliberately narrow in its consumers, not a general
 // promise that old minimatch APIs or every glob behave identically.
+//
+// OCTANT R41: the reviewed pin moved 11.0.3 -> 11.0.10. The old pin fell inside
+// three advisories published after it was reviewed (GHSA-cf2h-pxjq-68xw,
+// GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75; affected 7.4.0-11.0.7), and CI audits
+// every locked dependency at --audit-level=info, so app-shell failed. The pin is
+// still an exact version and the reviewed consumer set is unchanged: only the
+// reviewed value moved, and it moved forward.
 test("reviewed lint consumers resolve the patched minimatch and no local adapter", () => {
   const reviewed = {
     "node_modules/@eslint/config-array": "0.23.5",
@@ -33,18 +40,18 @@ test("reviewed lint consumers resolve the patched minimatch and no local adapter
     .filter(([, entry]) => entry.dependencies?.minimatch)
     .map(([path, entry]) => [path, entry.version]));
   assert.deepEqual(consumers, reviewed);
-  assert.deepEqual(manifest.overrides, { minimatch: "11.0.3" });
+  assert.deepEqual(manifest.overrides, { minimatch: "11.0.10" });
   assert.equal(manifest.devDependencies.eslint, "10.14.0");
   assert.equal(manifest.devDependencies.oxlint, "1.90.0");
   assert.equal(manifest.devDependencies["eslint-config-next"], undefined);
   assert.equal(manifest.devDependencies["@deepmoviereview/minimatch-compat"], undefined);
   assert.equal(lock.packages["scripts/minimatch-compat"], undefined);
-  assert.equal(lock.packages["node_modules/minimatch"].version, "11.0.3");
-  assert.match(lock.packages["node_modules/minimatch"].resolved, /minimatch-11\.0\.3\.tgz$/);
+  assert.equal(lock.packages["node_modules/minimatch"].version, "11.0.10");
+  assert.match(lock.packages["node_modules/minimatch"].resolved, /minimatch-11\.0\.10\.tgz$/);
   assert.match(lock.packages["node_modules/minimatch"].integrity, /^sha512-/);
   for (const [path, entry] of Object.entries(lock.packages)) {
     if (path.endsWith("/minimatch") || entry.name === "minimatch") {
-      assert.equal(entry.version, "11.0.3", path);
+      assert.equal(entry.version, "11.0.10", path);
       assert.notEqual(entry.link, true, path);
     }
   }
@@ -96,12 +103,33 @@ test("current browser, Node and ECMAScript globals remain usable", async () => {
   assert.deepEqual(undefinedNames, ["'MissingProjectGlobal' is not defined."]);
 });
 
-test("patched minimatch bounds optimization-level-two expansion", () => {
+test("patched minimatch refuses pathological optimization-level-two expansion", () => {
+  // OCTANT R41. This test used to require `set.length === 64`: the old pin
+  // answered a 30-fold `**/../a/b` pattern by SILENTLY TRUNCATING the expansion
+  // to braceExpandMax. Measured in isolated prefixes: 11.0.3 n=30 -> 64 patterns
+  // in 7.87ms; 11.0.8, 11.0.9 and 11.0.10 all throw RangeError, 11.0.10 in 0.15ms.
+  // Every version that fixes the advisories refuses instead of truncating, so no
+  // version keeps the old answer.
+  //
+  // The contract protected here is "the expansion cannot blow up". Refusal is a
+  // stronger bound than truncation — a silently shortened pattern can match the
+  // wrong files — so the assertion follows the behaviour, and the legitimate
+  // expansions are pinned too so a future change cannot break them quietly:
+  // n=2 -> 4 and n=3 -> 8 are identical on both versions.
   const program = `
     const { Minimatch } = require('minimatch');
-    const pattern = Array(30).fill('**/../a/b').join('/');
-    const matcher = new Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 64 });
-    if (matcher.set.length !== 64) process.exit(1);
+    const build = n => new Minimatch(Array(n).fill('**/../a/b').join('/'),
+      { optimizationLevel: 2, braceExpandMax: 64 });
+    if (build(2).set.length !== 4) process.exit(2);
+    if (build(3).set.length !== 8) process.exit(3);
+    try {
+      build(30);
+    } catch (error) {
+      if (!(error instanceof RangeError)) process.exit(4);
+      if (!/too many patterns/.test(error.message)) process.exit(5);
+      process.exit(0);
+    }
+    process.exit(6);
   `;
   const result = spawnSync(process.execPath, ["-e", program], { cwd: root, encoding: "utf8", timeout: 8000 });
   assert.equal(result.error, undefined, result.error?.message);

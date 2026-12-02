@@ -60,6 +60,7 @@ a11y-report/
 deep-link-report/
 route-stability-report/
 reader-handover-report/
+spoiler-contract-report/
 
 # Actual desktop screen-reader transcripts and screenshots
 at-report/

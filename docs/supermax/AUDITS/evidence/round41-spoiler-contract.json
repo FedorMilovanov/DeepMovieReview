@@ -1,0 +1,211 @@
+{
+  "revision": "676049d714c2214a831e9a7228470668215aa505",
+  "playwright": "1.64.1",
+  "base": "http://127.0.0.1:3717",
+  "routes": [
+    "/films/the-truman-show/article",
+    "/films/the-truman-show"
+  ],
+  "levels": [
+    "NONE",
+    "MINOR",
+    "MAJOR",
+    "ENDING",
+    "FULL"
+  ],
+  "sentenceWindow": {
+    "min": 45,
+    "max": 300
+  },
+  "results": [
+    {
+      "route": "/films/the-truman-show/article",
+      "level": "NONE",
+      "bytes": 37795,
+      "domChars": 2744,
+      "fullSentences": 371,
+      "hiddenSentences": 357,
+      "leaked": {
+        "rendered": 0,
+        "withScripts": 0,
+        "flight": 0
+      },
+      "samples": [],
+      "controls": {
+        "rendered": true,
+        "withScripts": true,
+        "flight": true,
+        "renderedBlindToScript": true
+      }
+    },
+    {
+      "route": "/films/the-truman-show/article",
+      "level": "MINOR",
+      "bytes": 62981,
+      "domChars": 7335,
+      "fullSentences": 371,
+      "hiddenSentences": 319,
+      "leaked": {
+        "rendered": 0,
+        "withScripts": 0,
+        "flight": 0
+      },
+      "samples": [],
+      "controls": {
+        "rendered": true,
+        "withScripts": true,
+        "flight": true,
+        "renderedBlindToScript": true
+      }
+    },
+    {
+      "route": "/films/the-truman-show/article",
+      "level": "MAJOR",
+      "bytes": 134496,
+      "domChars": 20787,
+      "fullSentences": 371,
+      "hiddenSentences": 226,
+      "leaked": {
+        "rendered": 0,
+        "withScripts": 0,
+        "flight": 0
+      },
+      "samples": [],
+      "controls": {
+        "rendered": true,
+        "withScripts": true,
+        "flight": true,
+        "renderedBlindToScript": true
+      }
+    },
+    {
+      "route": "/films/the-truman-show/article",
+      "level": "ENDING",
+      "bytes": 293378,
+      "domChars": 47557,
+      "fullSentences": 371,
+      "hiddenSentences": 43,
+      "leaked": {
+        "rendered": 0,
+        "withScripts": 0,
+        "flight": 0
+      },
+      "samples": [],
+      "controls": {
+        "rendered": true,
+        "withScripts": true,
+        "flight": true,
+        "renderedBlindToScript": true
+      }
+    },
+    {
+      "route": "/films/the-truman-show/article",
+      "level": "FULL",
+      "bytes": 324584,
+      "domChars": 54359,
+      "fullSentences": 371,
+      "hiddenSentences": 0,
+      "leaked": {
+        "rendered": 0,
+        "withScripts": 0,
+        "flight": 0
+      },
+      "samples": []
+    },
+    {
+      "route": "/films/the-truman-show",
+      "level": "NONE",
+      "bytes": 150165,
+      "domChars": 14079,
+      "fullSentences": 418,
+      "hiddenSentences": 355,
+      "leaked": {
+        "rendered": 0,
+        "withScripts": 0,
+        "flight": 0
+      },
+      "samples": [],
+      "controls": {
+        "rendered": true,
+        "withScripts": true,
+        "flight": true,
+        "renderedBlindToScript": true
+      }
+    },
+    {
+      "route": "/films/the-truman-show",
+      "level": "MINOR",
+      "bytes": 319633,
+      "domChars": 23763,
+      "fullSentences": 418,
+      "hiddenSentences": 321,
+      "leaked": {
+        "rendered": 0,
+        "withScripts": 0,
+        "flight": 0
+      },
+      "samples": [],
+      "controls": {
+        "rendered": true,
+        "withScripts": true,
+        "flight": true,
+        "renderedBlindToScript": true
+      }
+    },
+    {
+      "route": "/films/the-truman-show",
+      "level": "MAJOR",
+      "bytes": 677805,
+      "domChars": 42741,
+      "fullSentences": 418,
+      "hiddenSentences": 248,
+      "leaked": {
+        "rendered": 0,
+        "withScripts": 0,
+        "flight": 0
+      },
+      "samples": [],
+      "controls": {
+        "rendered": true,
+        "withScripts": true,
+        "flight": true,
+        "renderedBlindToScript": true
+      }
+    },
+    {
+      "route": "/films/the-truman-show",
+      "level": "ENDING",
+      "bytes": 1151933,
+      "domChars": 77096,
+      "fullSentences": 418,
+      "hiddenSentences": 68,
+      "leaked": {
+        "rendered": 0,
+        "withScripts": 0,
+        "flight": 0
+      },
+      "samples": [],
+      "controls": {
+        "rendered": true,
+        "withScripts": true,
+        "flight": true,
+        "renderedBlindToScript": true
+      }
+    },
+    {
+      "route": "/films/the-truman-show",
+      "level": "FULL",
+      "bytes": 1226365,
+      "domChars": 85141,
+      "fullSentences": 418,
+      "hiddenSentences": 0,
+      "leaked": {
+        "rendered": 0,
+        "withScripts": 0,
+        "flight": 0
+      },
+      "samples": []
+    }
+  ],
+  "failures": []
+}

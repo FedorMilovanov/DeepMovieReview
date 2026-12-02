@@ -28,7 +28,6 @@ const files = ["from-data.jpg", "from-poster.png", "from-video.mp4", "from-impor
 for (const f of files) writeFileSync(join(root, "public/art", f), "fixture");
 const fixtureOld = new Set();
 for (const m of readFileSync(join(root, "src/data/registry.ts"), "utf8").matchAll(/\/art\/([\w.-]+)/g)) fixtureOld.add(m[1]);
-const fixtureNew = collectArtReferences(join(root, "src"));
 const proof = {
   files,
   oldDetectorOrphans: files.filter((f) => !fixtureOld.has(f)),

@@ -1,0 +1,1444 @@
+
+> deep-movie-review@0.1.0 test
+> node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs && node scripts/run-regression-tests.mjs
+
+Style contract passed: 59 CSS files; composition, size, identity, data boundary and imports checked.
+TAP version 13
+# Subtest: Node and shell bundle tools preserve source PTS, scan threshold and subtitle identity
+not ok 1 - Node and shell bundle tools preserve source PTS, scan threshold and subtitle identity
+  ---
+  duration_ms: 4.110206
+  type: 'test'
+  location: '/home/user/DeepMovieReview/tests/bundle-tools.test.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: 'spawnSync ffmpeg ENOENT'
+  code: 'ENOENT'
+  stack: |-
+    Object.spawnSync (node:internal/child_process:1120:20)
+    spawnSync (node:child_process:902:24)
+    run (file:///home/user/DeepMovieReview/tests/bundle-tools.test.mjs:14:18)
+    ok (file:///home/user/DeepMovieReview/tests/bundle-tools.test.mjs:19:18)
+    TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/bundle-tools.test.mjs:26:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: subtitle gaps use the union of nested, overlapping, touching and separate SRT cues
+ok 2 - subtitle gaps use the union of nested, overlapping, touching and separate SRT cues
+  ---
+  duration_ms: 202.188827
+  type: 'test'
+  ...
+# Subtest: a rounded CSV score must be consistent with the recorded strict detection threshold
+ok 3 - a rounded CSV score must be consistent with the recorded strict detection threshold
+  ---
+  duration_ms: 309.544176
+  type: 'test'
+  ...
+# Subtest: zero or one detected transition never invents an adjacent interval
+ok 4 - zero or one detected transition never invents an adjacent interval
+  ---
+  duration_ms: 74.582731
+  type: 'test'
+  ...
+# Subtest: runtime per detection differs from the mean of adjacent detection gaps
+ok 5 - runtime per detection differs from the mean of adjacent detection gaps
+  ---
+  duration_ms: 36.91536
+  type: 'test'
+  ...
+# Subtest: cue starts are counted in [from,to), not by interval intersection
+ok 6 - cue starts are counted in [from,to), not by interval intersection
+  ---
+  duration_ms: 39.995457
+  type: 'test'
+  ...
+# Subtest: measurement inputs stay within the rounded runtime and never produce a negative tail
+ok 7 - measurement inputs stay within the rounded runtime and never produce a negative tail
+  ---
+  duration_ms: 436.39887
+  type: 'test'
+  ...
+# Subtest: subtitle parsing ignores blanks and declared NOTE blocks but reports malformed cue location
+ok 8 - subtitle parsing ignores blanks and declared NOTE blocks but reports malformed cue location
+  ---
+  duration_ms: 250.57186
+  type: 'test'
+  ...
+# Subtest: multipart evidence publishes and reads back a lossless receipt over 1,000 chunks
+ok 9 - multipart evidence publishes and reads back a lossless receipt over 1,000 chunks
+  ---
+  duration_ms: 113.469886
+  type: 'test'
+  ...
+# Subtest: security evidence uses a distinct check and preserves a failed source verdict
+ok 10 - security evidence uses a distinct check and preserves a failed source verdict
+  ---
+  duration_ms: 1.322439
+  type: 'test'
+  ...
+# Subtest: eventually visible Checks annotations are verified without appending duplicates
+ok 11 - eventually visible Checks annotations are verified without appending duplicates
+  ---
+  duration_ms: 0.973197
+  type: 'test'
+  ...
+# Subtest: permanently invisible annotations fail closed after a finite read-back budget
+ok 12 - permanently invisible annotations fail closed after a finite read-back budget
+  ---
+  duration_ms: 1.161516
+  type: 'test'
+  ...
+# Subtest: new GitHub checks reconcile a 404 whether the first PATCH committed or not
+ok 13 - new GitHub checks reconcile a 404 whether the first PATCH committed or not
+  ---
+  duration_ms: 1.334808
+  type: 'test'
+  ...
+# Subtest: a transient annotation append is reconciled before any retry, including partial or complete writes
+ok 14 - a transient annotation append is reconciled before any retry, including partial or complete writes
+  ---
+  duration_ms: 7.234987
+  type: 'test'
+  ...
+# Subtest: reconciliation covers previous pages and a transient read without duplicating a later batch
+ok 15 - reconciliation covers previous pages and a transient read without duplicating a later batch
+  ---
+  duration_ms: 7.007846
+  type: 'test'
+  ...
+# Subtest: ambiguous or persistent annotation errors fail closed and retain the original source verdict
+ok 16 - ambiguous or persistent annotation errors fail closed and retain the original source verdict
+  ---
+  duration_ms: 2.536536
+  type: 'test'
+  ...
+# Subtest: corrupt multipart read-back marks every created check failed
+ok 17 - corrupt multipart read-back marks every created check failed
+  ---
+  duration_ms: 15.170641
+  type: 'test'
+  ...
+# Subtest: publisher and reader CLIs round-trip multipart evidence through a simulated Checks API
+ok 18 - publisher and reader CLIs round-trip multipart evidence through a simulated Checks API
+  ---
+  duration_ms: 1131.151582
+  type: 'test'
+  ...
+# Subtest: historical iOS diagnostics keep only bounded transport errors from that step
+ok 19 - historical iOS diagnostics keep only bounded transport errors from that step
+  ---
+  duration_ms: 4.256849
+  type: 'test'
+  ...
+# Subtest: historical app-shell diagnostics identify the step without copying arbitrary logs
+ok 20 - historical app-shell diagnostics identify the step without copying arbitrary logs
+  ---
+  duration_ms: 0.3837
+  type: 'test'
+  ...
+# Subtest: optional recovery does not fail when no previous successful CI run exists
+ok 21 - optional recovery does not fail when no previous successful CI run exists
+  ---
+  duration_ms: 35.12384
+  type: 'test'
+  ...
+# Subtest: historical diagnostic reports only an earlier failed publication, never the current head
+ok 22 - historical diagnostic reports only an earlier failed publication, never the current head
+  ---
+  duration_ms: 126.63586
+  type: 'test'
+  ...
+# Subtest: interrupted reading diagnostics expose the engine, revision and original failure
+ok 23 - interrupted reading diagnostics expose the engine, revision and original failure
+  ---
+  duration_ms: 33.020023
+  type: 'test'
+  ...
+# Subtest: publisher errors before check creation are visible in workflow annotations
+ok 24 - publisher errors before check creation are visible in workflow annotations
+  ---
+  duration_ms: 41.188587
+  type: 'test'
+  ...
+# Subtest: full CodeQL keeps the database upload permission without enabling conflicting SARIF upload
+ok 25 - full CodeQL keeps the database upload permission without enabling conflicting SARIF upload
+  ---
+  duration_ms: 2.207402
+  type: 'test'
+  ...
+# Subtest: full CodeQL security gate rejects diff/overlay, missing coverage, diagnostics and findings
+ok 26 - full CodeQL security gate rejects diff/overlay, missing coverage, diagnostics and findings
+  ---
+  duration_ms: 10.429908
+  type: 'test'
+  ...
+# Subtest: initial Simulator navigation recovery never retries input and never masks other errors
+ok 27 - initial Simulator navigation recovery never retries input and never masks other errors
+  ---
+  duration_ms: 3.36399
+  type: 'test'
+  ...
+# Subtest: Swift CodeQL gate rejects findings, extraction failures and vacuous reports
+ok 28 - Swift CodeQL gate rejects findings, extraction failures and vacuous reports
+  ---
+  duration_ms: 64.856341
+  type: 'test'
+  ...
+# Subtest: SafariDriver evidence retains only validated simulator identity
+ok 29 - SafariDriver evidence retains only validated simulator identity
+  ---
+  duration_ms: 0.859247
+  type: 'test'
+  ...
+# Subtest: simctl diagnostics preserve failure without treating command completion as page arrival
+ok 30 - simctl diagnostics preserve failure without treating command completion as page arrival
+  ---
+  duration_ms: 0.538145
+  type: 'test'
+  ...
+# Subtest: menu readiness barrier waits for a fresh observed route without treating it as a passing tap
+ok 31 - menu readiness barrier waits for a fresh observed route without treating it as a passing tap
+  ---
+  duration_ms: 2.699947
+  type: 'test'
+  ...
+# Subtest: native readiness barrier rejects stale articles and requires a new FULL document at each stage
+ok 32 - native readiness barrier rejects stale articles and requires a new FULL document at each stage
+  ---
+  duration_ms: 1.30939
+  type: 'test'
+  ...
+# Subtest: four native menus require distinct ordered documents and uninterrupted trusted open/close touches
+ok 33 - four native menus require distinct ordered documents and uninterrupted trusted open/close touches
+  ---
+  duration_ms: 4.451553
+  type: 'test'
+  ...
+# Subtest: menu navigation errors are never accepted without the subsequent distinct exact page
+ok 34 - menu navigation errors are never accepted without the subsequent distinct exact page
+  ---
+  duration_ms: 0.67278
+  type: 'test'
+  ...
+# Subtest: native gesture acceptance requires ordered trusted touch, real scroll and a visible rail activation
+ok 35 - native gesture acceptance requires ordered trusted touch, real scroll and a visible rail activation
+  ---
+  duration_ms: 4.316761
+  type: 'test'
+  ...
+# Subtest: native spoiler trace requires one completed trusted touch and the exact independent NONE projection
+ok 36 - native spoiler trace requires one completed trusted touch and the exact independent NONE projection
+  ---
+  duration_ms: 3.901818
+  type: 'test'
+  ...
+# Subtest: Safari bootstrap observes host-launched foreground and closes only real native onboarding
+ok 37 - Safari bootstrap observes host-launched foreground and closes only real native onboarding
+  ---
+  duration_ms: 0.316852
+  type: 'test'
+  ...
+# Subtest: native scene lookup retains the complete accessible name and emits failure diagnostics
+ok 38 - native scene lookup retains the complete accessible name and emits failure diagnostics
+  ---
+  duration_ms: 0.352914
+  type: 'test'
+  ...
+# Subtest: native scene trace requires trusted touches, the real disclosure, visible evidence and NONE projection
+ok 39 - native scene trace requires trusted touches, the real disclosure, visible evidence and NONE projection
+  ---
+  duration_ms: 3.347455
+  type: 'test'
+  ...
+# Subtest: native route markers match the XCTest source and must exist in rendered HTML, not scripts
+ok 40 - native route markers match the XCTest source and must exist in rendered HTML, not scripts
+  ---
+  duration_ms: 0.752079
+  type: 'test'
+  ...
+# Subtest: only a narrow, correlated menu cancellation can trigger one independent Simulator rerun
+ok 41 - only a narrow, correlated menu cancellation can trigger one independent Simulator rerun
+  ---
+  duration_ms: 4.238881
+  type: 'test'
+  ...
+# Subtest: fresh CI Simulator runs the complete callback once, uses another UDID and always deletes it
+ok 42 - fresh CI Simulator runs the complete callback once, uses another UDID and always deletes it
+  ---
+  duration_ms: 1.706694
+  type: 'test'
+  ...
+# Subtest: OS touch diagnostics are bounded, retain cancellation provenance and never infer a cause
+ok 43 - OS touch diagnostics are bounded, retain cancellation provenance and never infer a cause
+  ---
+  duration_ms: 1.289963
+  type: 'test'
+  ...
+# Subtest: touch forensics selects exactly the failed device archive and stays diagnostic-only
+ok 44 - touch forensics selects exactly the failed device archive and stays diagnostic-only
+  ---
+  duration_ms: 2.097585
+  type: 'test'
+  ...
+# Subtest: historical iOS recovery validates provenance and publishes only a neutral diagnostic
+ok 45 - historical iOS recovery validates provenance and publishes only a neutral diagnostic
+  ---
+  duration_ms: 359.642098
+  type: 'test'
+  ...
+# Subtest: a failed driver allows only one independent gesture on an established booted simulator
+ok 46 - a failed driver allows only one independent gesture on an established booted simulator
+  ---
+  duration_ms: 0.235851
+  type: 'test'
+  ...
+# Subtest: XCTest evidence must contain exactly one passed, unskipped test on the chosen iOS Simulator
+ok 47 - XCTest evidence must contain exactly one passed, unskipped test on the chosen iOS Simulator
+  ---
+  duration_ms: 0.895388
+  type: 'test'
+  ...
+# Subtest: XCTest exports only the explicitly named screenshots, not arbitrary failure images
+ok 48 - XCTest exports only the explicitly named screenshots, not arbitrary failure images
+  ---
+  duration_ms: 0.853763
+  type: 'test'
+  ...
+# Subtest: loopback observer is valid JavaScript, is passive and requires a fresh token
+ok 49 - loopback observer is valid JavaScript, is passive and requires a fresh token
+  ---
+  duration_ms: 125.445398
+  type: 'test'
+  ...
+# Subtest: reviewed lint consumers resolve the patched minimatch and no local adapter
+not ok 50 - reviewed lint consumers resolve the patched minimatch and no local adapter
+  ---
+  duration_ms: 2.831048
+  type: 'test'
+  location: '/home/user/DeepMovieReview/tests/lint-toolchain.test.mjs:25:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   minimatch: '11.0.10'
+    -   minimatch: '11.0.3'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    minimatch: '11.0.3'
+  actual:
+    minimatch: '11.0.10'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/lint-toolchain.test.mjs:36:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: reviewed TypeScript project-service glob uses the patched matcher
+ok 51 - reviewed TypeScript project-service glob uses the patched matcher
+  ---
+  duration_ms: 1417.07645
+  type: 'test'
+  ...
+# Subtest: current browser, Node and ECMAScript globals remain usable
+ok 52 - current browser, Node and ECMAScript globals remain usable
+  ---
+  duration_ms: 281.212705
+  type: 'test'
+  ...
+# Subtest: patched minimatch bounds optimization-level-two expansion
+not ok 53 - patched minimatch bounds optimization-level-two expansion
+  ---
+  duration_ms: 44.580876
+  type: 'test'
+  location: '/home/user/DeepMovieReview/tests/lint-toolchain.test.mjs:99:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    
+    /home/user/DeepMovieReview/node_modules/minimatch/dist/commonjs/index.js:1265
+                            throw new RangeError(`optimizationLevel 2: too many patterns from '**/..'`);
+                            ^
+    
+    RangeError: optimizationLevel 2: too many patterns from '**/..'
+        at Minimatch.firstPhasePreProcess (/home/user/DeepMovieReview/node_modules/minimatch/dist/commonjs/index.js:1265:31)
+        at Minimatch.preprocess (/home/user/DeepMovieReview/node_modules/minimatch/dist/commonjs/index.js:904:30)
+        at Minimatch.make (/home/user/DeepMovieReview/node_modules/minimatch/dist/commonjs/index.js:718:31)
+        at new Minimatch (/home/user/DeepMovieReview/node_modules/minimatch/dist/commonjs/index.js:609:14)
+        at [eval]:4:21
+        at runScriptInThisContext (node:internal/vm:209:10)
+        at node:internal/process/execution:446:12
+        at [eval]-wrapper:6:24
+        at runScriptInContext (node:internal/process/execution:444:60)
+        at evalFunction (node:internal/process/execution:279:30)
+    
+    Node.js v22.22.3
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    Minimatch.firstPhasePreProcess (/home/user/DeepMovieReview/node_modules/minimatch/dist/commonjs/index.js:1265:31)
+    Minimatch.preprocess (/home/user/DeepMovieReview/node_modules/minimatch/dist/commonjs/index.js:904:30)
+    Minimatch.make (/home/user/DeepMovieReview/node_modules/minimatch/dist/commonjs/index.js:718:31)
+    new Minimatch (/home/user/DeepMovieReview/node_modules/minimatch/dist/commonjs/index.js:609:14)
+    [eval]:4:21
+    runScriptInThisContext (node:internal/vm:209:10)
+    node:internal/process/execution:446:12
+    [eval]-wrapper:6:24
+    runScriptInContext (node:internal/process/execution:444:60)
+    evalFunction (node:internal/process/execution:279:30)
+    TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/lint-toolchain.test.mjs:108:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Next, Hooks, TypeScript and accessibility rules remain enabled
+ok 54 - Next, Hooks, TypeScript and accessibility rules remain enabled
+  ---
+  duration_ms: 417.827496
+  type: 'test'
+  ...
+# Subtest: JSX accessibility component glob matching uses the real v11 API
+ok 55 - JSX accessibility component glob matching uses the real v11 API
+  ---
+  duration_ms: 17.831394
+  type: 'test'
+  ...
+# Subtest: local React policy retains deprecated API and direct anonymous wrapper checks
+ok 56 - local React policy retains deprecated API and direct anonymous wrapper checks
+  ---
+  duration_ms: 207.334496
+  type: 'test'
+  ...
+# Subtest: native React and import rules reject representative legacy regressions
+ok 57 - native React and import rules reject representative legacy regressions
+  ---
+  duration_ms: 66.628389
+  type: 'test'
+  ...
+# Subtest: both lint engines visit the same project files
+not ok 58 - both lint engines visit the same project files
+  ---
+  duration_ms: 11316.667472
+  type: 'test'
+  location: '/home/user/DeepMovieReview/tests/lint-toolchain.test.mjs:249:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'docs/61-AUDIT-EVIDENCE/contrast-repro.mjs',
+        'docs/61-AUDIT-EVIDENCE/nojs-repro.mjs',
+        'docs/61-AUDIT-EVIDENCE/spoiler-repro.mjs',
+    +   'docs/supermax/AUDITS/evidence/round20-probe-gate.mjs',
+    +   'docs/supermax/AUDITS/evidence/round20-probe-inp-cls.mjs',
+    +   'docs/supermax/AUDITS/evidence/round21-probe-isolate.mjs',
+    +   'docs/supermax/AUDITS/evidence/round21-probe-preload.mjs',
+    +   'docs/supermax/AUDITS/evidence/round22-probe-hash-timing.mjs',
+    +   'docs/supermax/AUDITS/evidence/round22-probe-join.cjs',
+    +   'docs/supermax/AUDITS/evidence/round22-probe-links.mjs',
+    +   'docs/supermax/AUDITS/evidence/round23-probe-anchor-ab.mjs',
+    +   'docs/supermax/AUDITS/evidence/round23-probe-combined.mjs',
+    +   'docs/supermax/AUDITS/evidence/round24-probe-copy-census.cjs',
+    +   'docs/supermax/AUDITS/evidence/round25-probe-fix.mjs',
+    +   'docs/supermax/AUDITS/evidence/round25-probe-mutations.mjs',
+    +   'docs/supermax/AUDITS/evidence/round26-probe-attribution.mjs',
+    +   'docs/supermax/AUDITS/evidence/round26-probe-fonts-ab.mjs',
+    +   'docs/supermax/AUDITS/evidence/round26-probe-input.mjs',
+    +   'docs/supermax/AUDITS/evidence/round26-probe-matrix.mjs',
+    +   'docs/supermax/AUDITS/evidence/round26-probe-verify.mjs',
+    +   'docs/supermax/AUDITS/evidence/round27-probe-function.mjs',
+    +   'docs/supermax/AUDITS/evidence/round27-probe-n15.mjs',
+    +   'docs/supermax/AUDITS/evidence/round27-probe-routes.mjs',
+    +   'docs/supermax/AUDITS/evidence/round28-probe-gates.mjs',
+    +   'docs/supermax/AUDITS/evidence/round29-snap-probe.mjs',
+    +   'docs/supermax/AUDITS/evidence/round33-cls-cold-probe.mjs',
+    +   'docs/supermax/AUDITS/evidence/round33-cls-warm-probe.mjs',
+    +   'docs/supermax/AUDITS/evidence/round34-throttle-probe.mjs',
+    +   'docs/supermax/AUDITS/evidence/round35-probe.ts',
+    +   'docs/supermax/AUDITS/evidence/round36-acceptance-probe.mjs',
+    +   'docs/supermax/AUDITS/evidence/round36-paragraph-probe.mjs',
+    +   'docs/supermax/AUDITS/evidence/round37-making-probe.mjs',
+    +   'docs/supermax/AUDITS/evidence/round37-slot-timing-probe.mjs',
+    +   'docs/supermax/AUDITS/evidence/round37-three-readers-probe.mjs',
+    +   'docs/supermax/AUDITS/evidence/round39-print-probe.mjs',
+        'eslint.config.mjs',
+        'next.config.ts',
+        'postcss.config.mjs',
+        'scripts/accessibility-audit.mjs',
+        'scripts/assistive-audit.mjs',
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'docs/61-AUDIT-EVIDENCE/contrast-repro.mjs'
+    1: 'docs/61-AUDIT-EVIDENCE/nojs-repro.mjs'
+    2: 'docs/61-AUDIT-EVIDENCE/spoiler-repro.mjs'
+    3: 'eslint.config.mjs'
+    4: 'next.config.ts'
+    5: 'postcss.config.mjs'
+    6: 'scripts/accessibility-audit.mjs'
+    7: 'scripts/assistive-audit.mjs'
+    8: 'scripts/assistive-setup.mjs'
+    9: 'scripts/browser-audit.mjs'
+    10: 'scripts/check-full-codeql.mjs'
+    11: 'scripts/check-swift-codeql.mjs'
+    12: 'scripts/deep-link-landing-audit.mjs'
+    13: 'scripts/film001-audit.mjs'
+    14: 'scripts/film001-evidence-bundle/extract-frames.mjs'
+    15: 'scripts/film001-evidence-bundle/make-evidence-bundle.mjs'
+    16: 'scripts/film001-evidence-bundle/measure-master-windows.mjs'
+    17: 'scripts/homepage-audit.mjs'
+    18: 'scripts/ios-observer-smoke.mjs'
+    19: 'scripts/ios-safari-audit.mjs'
+    20: 'scripts/lib/apple-toolchain.mjs'
+    21: 'scripts/lib/art-references.mjs'
+    22: 'scripts/lib/assistive-commands.mjs'
+    23: 'scripts/lib/audit-report.mjs'
+    24: 'scripts/lib/browser-audit-exceptions.mjs'
+    25: 'scripts/lib/contrast-calibration.mjs'
+    26: 'scripts/lib/contrast-pixels.mjs'
+    27: 'scripts/lib/evidence-publisher.mjs'
+    28: 'scripts/lib/evidence-transfer.mjs'
+    29: 'scripts/lib/html-scan.mjs'
+    30: 'scripts/lib/html-size.mjs'
+    31: 'scripts/lib/ios-cancellation-retry.mjs'
+    32: 'scripts/lib/ios-fresh-simulator.mjs'
+    33: 'scripts/lib/ios-gesture-probe.mjs'
+    34: 'scripts/lib/ios-spoiler-observation.mjs'
+    35: 'scripts/lib/ios-touch-diagnostics.mjs'
+    36: 'scripts/lib/ios-transport-history.mjs'
+    37: 'scripts/lib/ios-xctest-gesture.mjs'
+    38: 'scripts/lib/native-safari.mjs'
+    39: 'scripts/lib/page-indexability.mjs'
+    40: 'scripts/lib/reader-image.mjs'
+    41: 'scripts/lib/rendered-contrast.mjs'
+    42: 'scripts/lib/safari-capabilities.mjs'
+    43: 'scripts/lib/safari-desktop.mjs'
+    44: 'scripts/lib/simulator-automation.mjs'
+    45: 'scripts/lib/style-compat.mjs'
+    46: 'scripts/lib/style-sources.mjs'
+    47: 'scripts/lib/style-tokens.mjs'
+    48: 'scripts/lint-rules/react-policy.mjs'
+    49: 'scripts/mobile-path-audit.mjs'
+    50: 'scripts/premium-audit.mjs'
+    51: 'scripts/publish-a11y-evidence.mjs'
+    52: 'scripts/publish-full-codeql-evidence.mjs'
+    53: 'scripts/publish-swift-codeql-evidence.mjs'
+    54: 'scripts/read-a11y-evidence.mjs'
+    55: 'scripts/reader-handover-audit.mjs'
+    56: 'scripts/reader-regression.mjs'
+    57: 'scripts/reading-quality-audit.mjs'
+    58: 'scripts/recover-ios-transport-history.mjs'
+    59: 'scripts/recover-prior-ios-touch.mjs'
+    60: 'scripts/report-interrupted-reader.mjs'
+    61: 'scripts/route-stability-audit.mjs'
+    62: 'scripts/run-contrast-audit.mjs'
+    63: 'scripts/run-regression-tests.mjs'
+    64: 'scripts/spoiler-byte-contract-audit.mjs'
+    65: 'scripts/style-contract.mjs'
+    66: 'scripts/style-fingerprint.mjs'
+    67: 'scripts/sync-self-hosted-fonts.mjs'
+    68: 'scripts/test-path-alias.cjs'
+    69: 'scripts/verify-truman-paramount.mjs'
+    70: 'src/app/error.tsx'
+    71: 'src/app/film-stills/[file]/route.ts'
+    72: 'src/app/films/[slug]/article/page.tsx'
+    73: 'src/app/films/[slug]/making/page.tsx'
+    74: 'src/app/films/[slug]/page.tsx'
+    75: 'src/app/films/page.tsx'
+    76: 'src/app/global-error.tsx'
+    77: 'src/app/labs/layout.tsx'
+    78: 'src/app/labs/living-frame/page.tsx'
+    79: 'src/app/labs/moral-lens/page.tsx'
+    80: 'src/app/labs/narrative-permission/page.tsx'
+    81: 'src/app/labs/relationship-observatory/page.tsx'
+    82: 'src/app/labs/scene-autopsy/page.tsx'
+    83: 'src/app/labs/six-lenses/page.tsx'
+    84: 'src/app/layout.tsx'
+    85: 'src/app/methodology/page.tsx'
+    86: 'src/app/not-found.tsx'
+    87: 'src/app/page.tsx'
+    88: 'src/app/robots.ts'
+    89: 'src/app/sitemap.ts'
+    90: 'src/components/analysis-workbench.tsx'
+    91: 'src/components/breadcrumbs.tsx'
+    92: 'src/components/evidence-basis.tsx'
+    93: 'src/components/experience/experience-controls.tsx'
+    94: 'src/components/experience/experience-diagnostics.tsx'
+    95: 'src/components/experience/experience-quality-provider.tsx'
+    96: 'src/components/experience/verdict-core.tsx'
+    97: 'src/components/film-article/article-correction-table.tsx'
+    98: 'src/components/film-article/article-table.tsx'
+    99: 'src/components/film-article/article-view.tsx'
+    100: 'src/components/film-article/production-view.tsx'
+    101: 'src/components/film-article/reading-outline.tsx'
+    102: 'src/components/film-comparison.tsx'
+    103: 'src/components/film-index-filter.tsx'
+    104: 'src/components/film-media-frame.tsx'
+    105: 'src/components/film-modules/evidence-map.tsx'
+    106: 'src/components/film-modules/film-module-renderer.tsx'
+    107: 'src/components/film-modules/final-synthesis-view.tsx'
+    108: 'src/components/film-modules/module-components.tsx'
+    109: 'src/components/film-modules/scene-table.tsx'
+    110: 'src/components/film-transition-link.tsx'
+    111: 'src/components/home/autopsy-examine.tsx'
+    112: 'src/components/home/pipeline-spy.tsx'
+    113: 'src/components/home/spoiler-ladder.tsx'
+    114: 'src/components/labs/living-frame-depth-mesh.tsx'
+    115: 'src/components/labs/living-frame-lab.tsx'
+    116: 'src/components/labs/moral-lens-lab.tsx'
+    117: 'src/components/labs/narrative-permission-lab.tsx'
+    118: 'src/components/labs/relationship-observatory-lab.tsx'
+    119: 'src/components/labs/scene-autopsy-lab.tsx'
+    120: 'src/components/labs/six-lenses-lab.tsx'
+    121: 'src/components/living-frame.tsx'
+    122: 'src/components/moral-lens-cursor.tsx'
+    123: 'src/components/reader-initial-anchor.tsx'
+    124: 'src/components/site-footer.tsx'
+    125: 'src/components/site-header.tsx'
+    126: 'src/components/spoiler-deep-link-guard.tsx'
+    127: 'src/components/spoiler-level-control.tsx'
+    128: 'src/components/tilt-surface.tsx'
+    129: 'src/data/article-measurements.ts'
+    130: 'src/data/film-fixtures.ts'
+    131: 'src/data/film-home-assets.ts'
+    132: 'src/data/film-illustrations.ts'
+    133: 'src/data/film-registry.ts'
+    134: 'src/data/film-share-assets.ts'
+    135: 'src/data/films/production-dossiers.ts'
+    136: 'src/data/films/the-fast-and-the-furious.ts'
+    137: 'src/data/films/the-truman-show-article.ts'
+    138: 'src/data/films/the-truman-show-canonical-evidence.ts'
+    139: 'src/data/films/the-truman-show-canonical.ts'
+    140: 'src/data/films/the-truman-show-comparison.ts'
+    141: 'src/data/films/the-truman-show-evidence-migration.ts'
+    142: 'src/data/films/the-truman-show-evidence-rewrite.ts'
+    143: 'src/data/films/the-truman-show-master-metrics.ts'
+    144: 'src/data/films/the-truman-show-master-reanchor.ts'
+    145: 'src/data/films/the-truman-show-master-segmentation.ts'
+    146: 'src/data/films/the-truman-show-master-windows.ts'
+    147: 'src/data/films/the-truman-show-production-sources.ts'
+    148: 'src/data/films/the-truman-show-production.ts'
+    149: 'src/data/films/the-truman-show-promotion-readiness.ts'
+    150: 'src/data/films/the-truman-show-scene-inventory.ts'
+    151: 'src/data/films/the-truman-show-stills.ts'
+    152: 'src/data/films/the-truman-show-visual-verification.ts'
+    153: 'src/data/films/the-truman-show.ts'
+    154: 'src/data/site-config.ts'
+    155: 'src/data/visual-assets.ts'
+    156: 'src/lib/content.ts'
+    157: 'src/lib/evidence-review.ts'
+    158: 'src/lib/experience-quality.ts'
+    159: 'src/lib/film-article-integrity.ts'
+    160: 'src/lib/film-article.ts'
+    161: 'src/lib/film-index.ts'
+    162: 'src/lib/film-module-projection.ts'
+    163: 'src/lib/film-package-integrity.ts'
+    164: 'src/lib/film-package-promotion.ts'
+    165: 'src/lib/film-package.ts'
+    166: 'src/lib/homepage-projection.ts'
+    167: 'src/lib/interval-benchmark.ts'
+    168: 'src/lib/page-metadata.ts'
+    169: 'src/lib/plural-ru.ts'
+    170: 'src/lib/presentation-labels.ts'
+    171: 'src/lib/production-dossier.ts'
+    172: 'src/lib/self-hosted-fonts.ts'
+    173: 'src/lib/site-indexing.ts'
+    174: 'src/lib/site-publication-policy.ts'
+    175: 'src/lib/spoilers.ts'
+    176: 'src/lib/timecode.ts'
+    177: 'src/lib/use-hydrated.ts'
+    178: 'src/lib/visual-asset-integrity.ts'
+    179: 'src/lib/visual-assets.ts'
+    180: 'tests/bundle-tools.test.mjs'
+    181: 'tests/evidence-transfer.test.mjs'
+    182: 'tests/full-codeql.test.mjs'
+    183: 'tests/ios-gesture.test.mjs'
+    184: 'tests/lint-toolchain.test.mjs'
+    185: 'tests/regression.test.ts'
+    186: 'tests/style-contract.test.mjs'
+    187: 'tests/truman-source-link.test.mjs'
+    188: 'tests/workflow-security-contract.test.mjs'
+  actual:
+    0: 'docs/61-AUDIT-EVIDENCE/contrast-repro.mjs'
+    1: 'docs/61-AUDIT-EVIDENCE/nojs-repro.mjs'
+    2: 'docs/61-AUDIT-EVIDENCE/spoiler-repro.mjs'
+    3: 'docs/supermax/AUDITS/evidence/round20-probe-gate.mjs'
+    4: 'docs/supermax/AUDITS/evidence/round20-probe-inp-cls.mjs'
+    5: 'docs/supermax/AUDITS/evidence/round21-probe-isolate.mjs'
+    6: 'docs/supermax/AUDITS/evidence/round21-probe-preload.mjs'
+    7: 'docs/supermax/AUDITS/evidence/round22-probe-hash-timing.mjs'
+    8: 'docs/supermax/AUDITS/evidence/round22-probe-join.cjs'
+    9: 'docs/supermax/AUDITS/evidence/round22-probe-links.mjs'
+    10: 'docs/supermax/AUDITS/evidence/round23-probe-anchor-ab.mjs'
+    11: 'docs/supermax/AUDITS/evidence/round23-probe-combined.mjs'
+    12: 'docs/supermax/AUDITS/evidence/round24-probe-copy-census.cjs'
+    13: 'docs/supermax/AUDITS/evidence/round25-probe-fix.mjs'
+    14: 'docs/supermax/AUDITS/evidence/round25-probe-mutations.mjs'
+    15: 'docs/supermax/AUDITS/evidence/round26-probe-attribution.mjs'
+    16: 'docs/supermax/AUDITS/evidence/round26-probe-fonts-ab.mjs'
+    17: 'docs/supermax/AUDITS/evidence/round26-probe-input.mjs'
+    18: 'docs/supermax/AUDITS/evidence/round26-probe-matrix.mjs'
+    19: 'docs/supermax/AUDITS/evidence/round26-probe-verify.mjs'
+    20: 'docs/supermax/AUDITS/evidence/round27-probe-function.mjs'
+    21: 'docs/supermax/AUDITS/evidence/round27-probe-n15.mjs'
+    22: 'docs/supermax/AUDITS/evidence/round27-probe-routes.mjs'
+    23: 'docs/supermax/AUDITS/evidence/round28-probe-gates.mjs'
+    24: 'docs/supermax/AUDITS/evidence/round29-snap-probe.mjs'
+    25: 'docs/supermax/AUDITS/evidence/round33-cls-cold-probe.mjs'
+    26: 'docs/supermax/AUDITS/evidence/round33-cls-warm-probe.mjs'
+    27: 'docs/supermax/AUDITS/evidence/round34-throttle-probe.mjs'
+    28: 'docs/supermax/AUDITS/evidence/round35-probe.ts'
+    29: 'docs/supermax/AUDITS/evidence/round36-acceptance-probe.mjs'
+    30: 'docs/supermax/AUDITS/evidence/round36-paragraph-probe.mjs'
+    31: 'docs/supermax/AUDITS/evidence/round37-making-probe.mjs'
+    32: 'docs/supermax/AUDITS/evidence/round37-slot-timing-probe.mjs'
+    33: 'docs/supermax/AUDITS/evidence/round37-three-readers-probe.mjs'
+    34: 'docs/supermax/AUDITS/evidence/round39-print-probe.mjs'
+    35: 'eslint.config.mjs'
+    36: 'next.config.ts'
+    37: 'postcss.config.mjs'
+    38: 'scripts/accessibility-audit.mjs'
+    39: 'scripts/assistive-audit.mjs'
+    40: 'scripts/assistive-setup.mjs'
+    41: 'scripts/browser-audit.mjs'
+    42: 'scripts/check-full-codeql.mjs'
+    43: 'scripts/check-swift-codeql.mjs'
+    44: 'scripts/deep-link-landing-audit.mjs'
+    45: 'scripts/film001-audit.mjs'
+    46: 'scripts/film001-evidence-bundle/extract-frames.mjs'
+    47: 'scripts/film001-evidence-bundle/make-evidence-bundle.mjs'
+    48: 'scripts/film001-evidence-bundle/measure-master-windows.mjs'
+    49: 'scripts/homepage-audit.mjs'
+    50: 'scripts/ios-observer-smoke.mjs'
+    51: 'scripts/ios-safari-audit.mjs'
+    52: 'scripts/lib/apple-toolchain.mjs'
+    53: 'scripts/lib/art-references.mjs'
+    54: 'scripts/lib/assistive-commands.mjs'
+    55: 'scripts/lib/audit-report.mjs'
+    56: 'scripts/lib/browser-audit-exceptions.mjs'
+    57: 'scripts/lib/contrast-calibration.mjs'
+    58: 'scripts/lib/contrast-pixels.mjs'
+    59: 'scripts/lib/evidence-publisher.mjs'
+    60: 'scripts/lib/evidence-transfer.mjs'
+    61: 'scripts/lib/html-scan.mjs'
+    62: 'scripts/lib/html-size.mjs'
+    63: 'scripts/lib/ios-cancellation-retry.mjs'
+    64: 'scripts/lib/ios-fresh-simulator.mjs'
+    65: 'scripts/lib/ios-gesture-probe.mjs'
+    66: 'scripts/lib/ios-spoiler-observation.mjs'
+    67: 'scripts/lib/ios-touch-diagnostics.mjs'
+    68: 'scripts/lib/ios-transport-history.mjs'
+    69: 'scripts/lib/ios-xctest-gesture.mjs'
+    70: 'scripts/lib/native-safari.mjs'
+    71: 'scripts/lib/page-indexability.mjs'
+    72: 'scripts/lib/reader-image.mjs'
+    73: 'scripts/lib/rendered-contrast.mjs'
+    74: 'scripts/lib/safari-capabilities.mjs'
+    75: 'scripts/lib/safari-desktop.mjs'
+    76: 'scripts/lib/simulator-automation.mjs'
+    77: 'scripts/lib/style-compat.mjs'
+    78: 'scripts/lib/style-sources.mjs'
+    79: 'scripts/lib/style-tokens.mjs'
+    80: 'scripts/lint-rules/react-policy.mjs'
+    81: 'scripts/mobile-path-audit.mjs'
+    82: 'scripts/premium-audit.mjs'
+    83: 'scripts/publish-a11y-evidence.mjs'
+    84: 'scripts/publish-full-codeql-evidence.mjs'
+    85: 'scripts/publish-swift-codeql-evidence.mjs'
+    86: 'scripts/read-a11y-evidence.mjs'
+    87: 'scripts/reader-handover-audit.mjs'
+    88: 'scripts/reader-regression.mjs'
+    89: 'scripts/reading-quality-audit.mjs'
+    90: 'scripts/recover-ios-transport-history.mjs'
+    91: 'scripts/recover-prior-ios-touch.mjs'
+    92: 'scripts/report-interrupted-reader.mjs'
+    93: 'scripts/route-stability-audit.mjs'
+    94: 'scripts/run-contrast-audit.mjs'
+    95: 'scripts/run-regression-tests.mjs'
+    96: 'scripts/spoiler-byte-contract-audit.mjs'
+    97: 'scripts/style-contract.mjs'
+    98: 'scripts/style-fingerprint.mjs'
+    99: 'scripts/sync-self-hosted-fonts.mjs'
+    100: 'scripts/test-path-alias.cjs'
+    101: 'scripts/verify-truman-paramount.mjs'
+    102: 'src/app/error.tsx'
+    103: 'src/app/film-stills/[file]/route.ts'
+    104: 'src/app/films/[slug]/article/page.tsx'
+    105: 'src/app/films/[slug]/making/page.tsx'
+    106: 'src/app/films/[slug]/page.tsx'
+    107: 'src/app/films/page.tsx'
+    108: 'src/app/global-error.tsx'
+    109: 'src/app/labs/layout.tsx'
+    110: 'src/app/labs/living-frame/page.tsx'
+    111: 'src/app/labs/moral-lens/page.tsx'
+    112: 'src/app/labs/narrative-permission/page.tsx'
+    113: 'src/app/labs/relationship-observatory/page.tsx'
+    114: 'src/app/labs/scene-autopsy/page.tsx'
+    115: 'src/app/labs/six-lenses/page.tsx'
+    116: 'src/app/layout.tsx'
+    117: 'src/app/methodology/page.tsx'
+    118: 'src/app/not-found.tsx'
+    119: 'src/app/page.tsx'
+    120: 'src/app/robots.ts'
+    121: 'src/app/sitemap.ts'
+    122: 'src/components/analysis-workbench.tsx'
+    123: 'src/components/breadcrumbs.tsx'
+    124: 'src/components/evidence-basis.tsx'
+    125: 'src/components/experience/experience-controls.tsx'
+    126: 'src/components/experience/experience-diagnostics.tsx'
+    127: 'src/components/experience/experience-quality-provider.tsx'
+    128: 'src/components/experience/verdict-core.tsx'
+    129: 'src/components/film-article/article-correction-table.tsx'
+    130: 'src/components/film-article/article-table.tsx'
+    131: 'src/components/film-article/article-view.tsx'
+    132: 'src/components/film-article/production-view.tsx'
+    133: 'src/components/film-article/reading-outline.tsx'
+    134: 'src/components/film-comparison.tsx'
+    135: 'src/components/film-index-filter.tsx'
+    136: 'src/components/film-media-frame.tsx'
+    137: 'src/components/film-modules/evidence-map.tsx'
+    138: 'src/components/film-modules/film-module-renderer.tsx'
+    139: 'src/components/film-modules/final-synthesis-view.tsx'
+    140: 'src/components/film-modules/module-components.tsx'
+    141: 'src/components/film-modules/scene-table.tsx'
+    142: 'src/components/film-transition-link.tsx'
+    143: 'src/components/home/autopsy-examine.tsx'
+    144: 'src/components/home/pipeline-spy.tsx'
+    145: 'src/components/home/spoiler-ladder.tsx'
+    146: 'src/components/labs/living-frame-depth-mesh.tsx'
+    147: 'src/components/labs/living-frame-lab.tsx'
+    148: 'src/components/labs/moral-lens-lab.tsx'
+    149: 'src/components/labs/narrative-permission-lab.tsx'
+    150: 'src/components/labs/relationship-observatory-lab.tsx'
+    151: 'src/components/labs/scene-autopsy-lab.tsx'
+    152: 'src/components/labs/six-lenses-lab.tsx'
+    153: 'src/components/living-frame.tsx'
+    154: 'src/components/moral-lens-cursor.tsx'
+    155: 'src/components/reader-initial-anchor.tsx'
+    156: 'src/components/site-footer.tsx'
+    157: 'src/components/site-header.tsx'
+    158: 'src/components/spoiler-deep-link-guard.tsx'
+    159: 'src/components/spoiler-level-control.tsx'
+    160: 'src/components/tilt-surface.tsx'
+    161: 'src/data/article-measurements.ts'
+    162: 'src/data/film-fixtures.ts'
+    163: 'src/data/film-home-assets.ts'
+    164: 'src/data/film-illustrations.ts'
+    165: 'src/data/film-registry.ts'
+    166: 'src/data/film-share-assets.ts'
+    167: 'src/data/films/production-dossiers.ts'
+    168: 'src/data/films/the-fast-and-the-furious.ts'
+    169: 'src/data/films/the-truman-show-article.ts'
+    170: 'src/data/films/the-truman-show-canonical-evidence.ts'
+    171: 'src/data/films/the-truman-show-canonical.ts'
+    172: 'src/data/films/the-truman-show-comparison.ts'
+    173: 'src/data/films/the-truman-show-evidence-migration.ts'
+    174: 'src/data/films/the-truman-show-evidence-rewrite.ts'
+    175: 'src/data/films/the-truman-show-master-metrics.ts'
+    176: 'src/data/films/the-truman-show-master-reanchor.ts'
+    177: 'src/data/films/the-truman-show-master-segmentation.ts'
+    178: 'src/data/films/the-truman-show-master-windows.ts'
+    179: 'src/data/films/the-truman-show-production-sources.ts'
+    180: 'src/data/films/the-truman-show-production.ts'
+    181: 'src/data/films/the-truman-show-promotion-readiness.ts'
+    182: 'src/data/films/the-truman-show-scene-inventory.ts'
+    183: 'src/data/films/the-truman-show-stills.ts'
+    184: 'src/data/films/the-truman-show-visual-verification.ts'
+    185: 'src/data/films/the-truman-show.ts'
+    186: 'src/data/site-config.ts'
+    187: 'src/data/visual-assets.ts'
+    188: 'src/lib/content.ts'
+    189: 'src/lib/evidence-review.ts'
+    190: 'src/lib/experience-quality.ts'
+    191: 'src/lib/film-article-integrity.ts'
+    192: 'src/lib/film-article.ts'
+    193: 'src/lib/film-index.ts'
+    194: 'src/lib/film-module-projection.ts'
+    195: 'src/lib/film-package-integrity.ts'
+    196: 'src/lib/film-package-promotion.ts'
+    197: 'src/lib/film-package.ts'
+    198: 'src/lib/homepage-projection.ts'
+    199: 'src/lib/interval-benchmark.ts'
+    200: 'src/lib/page-metadata.ts'
+    201: 'src/lib/plural-ru.ts'
+    202: 'src/lib/presentation-labels.ts'
+    203: 'src/lib/production-dossier.ts'
+    204: 'src/lib/self-hosted-fonts.ts'
+    205: 'src/lib/site-indexing.ts'
+    206: 'src/lib/site-publication-policy.ts'
+    207: 'src/lib/spoilers.ts'
+    208: 'src/lib/timecode.ts'
+    209: 'src/lib/use-hydrated.ts'
+    210: 'src/lib/visual-asset-integrity.ts'
+    211: 'src/lib/visual-assets.ts'
+    212: 'tests/bundle-tools.test.mjs'
+    213: 'tests/evidence-transfer.test.mjs'
+    214: 'tests/full-codeql.test.mjs'
+    215: 'tests/ios-gesture.test.mjs'
+    216: 'tests/lint-toolchain.test.mjs'
+    217: 'tests/regression.test.ts'
+    218: 'tests/style-contract.test.mjs'
+    219: 'tests/truman-source-link.test.mjs'
+    220: 'tests/workflow-security-contract.test.mjs'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/lint-toolchain.test.mjs:257:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: HTML budgets distinguish UTF-16 units, UTF-8 bytes and estimated gzip bytes
+ok 59 - HTML budgets distinguish UTF-16 units, UTF-8 bytes and estimated gzip bytes
+  ---
+  duration_ms: 4.143915
+  type: 'test'
+  ...
+# Subtest: article metadata audit distinguishes preview and published indexable builds
+ok 60 - article metadata audit distinguishes preview and published indexable builds
+  ---
+  duration_ms: 7.069772
+  type: 'test'
+  ...
+# Subtest: indexability audit checks the actual URL and never borrows another crawler's policy
+ok 61 - indexability audit checks the actual URL and never borrows another crawler's policy
+  ---
+  duration_ms: 0.9051
+  type: 'test'
+  ...
+# Subtest: indexability audit rejects malformed XML, wrong sitemap structure and ambiguous wildcard conflicts
+ok 62 - indexability audit rejects malformed XML, wrong sitemap structure and ambiguous wildcard conflicts
+  ---
+  duration_ms: 1.735893
+  type: 'test'
+  ...
+# Subtest: shared style contract accepts another data-only article
+ok 63 - shared style contract accepts another data-only article
+  ---
+  duration_ms: 162.995613
+  type: 'test'
+  ...
+# Subtest: composition entries reject appended rules
+ok 64 - composition entries reject appended rules
+  ---
+  duration_ms: 69.816833
+  type: 'test'
+  ...
+# Subtest: style imports reject cycles
+ok 65 - style imports reject cycles
+  ---
+  duration_ms: 71.58614
+  type: 'test'
+  ...
+# Subtest: style imports reject missing owners
+ok 66 - style imports reject missing owners
+  ---
+  duration_ms: 72.902456
+  type: 'test'
+  ...
+# Subtest: shared owners cannot grow beyond the line budget
+ok 67 - shared owners cannot grow beyond the line budget
+  ---
+  duration_ms: 71.928765
+  type: 'test'
+  ...
+# Subtest: new priority overrides fail closed
+ok 68 - new priority overrides fail closed
+  ---
+  duration_ms: 69.511583
+  type: 'test'
+  ...
+# Subtest: film-specific shared styles fail closed
+ok 69 - film-specific shared styles fail closed
+  ---
+  duration_ms: 67.964771
+  type: 'test'
+  ...
+# Subtest: film data cannot ship its own stylesheet
+ok 70 - film data cannot ship its own stylesheet
+  ---
+  duration_ms: 155.214482
+  type: 'test'
+  ...
+# Subtest: film data cannot import styles
+ok 71 - film data cannot import styles
+  ---
+  duration_ms: 159.748342
+  type: 'test'
+  ...
+# Subtest: film data cannot choose presentation classes
+ok 72 - film data cannot choose presentation classes
+  ---
+  duration_ms: 151.05741
+  type: 'test'
+  ...
+# Subtest: film data cannot bypass styles with inline declarations
+ok 73 - film data cannot bypass styles with inline declarations
+  ---
+  duration_ms: 164.712791
+  type: 'test'
+  ...
+# Subtest: import reader preserves declarations in cascade order
+ok 74 - import reader preserves declarations in cascade order
+  ---
+  duration_ms: 7.259777
+  type: 'test'
+  ...
+# Subtest: shell entry cannot become a new catch-all stylesheet
+ok 75 - shell entry cannot become a new catch-all stylesheet
+  ---
+  duration_ms: 69.78102
+  type: 'test'
+  ...
+# Subtest: vendor twins are accepted before or after the standard declaration
+ok 76 - vendor twins are accepted before or after the standard declaration
+  ---
+  duration_ms: 2.501601
+  type: 'test'
+  ...
+# Subtest: vendor twins cannot come from a neighbouring selector or a comment
+ok 77 - vendor twins cannot come from a neighbouring selector or a comment
+  ---
+  duration_ms: 0.781778
+  type: 'test'
+  ...
+# Subtest: migrated components cannot return to legacy tokens
+ok 78 - migrated components cannot return to legacy tokens
+  ---
+  duration_ms: 140.496082
+  type: 'test'
+  ...
+# Subtest: compatibility aliases cannot silently change meaning
+ok 79 - compatibility aliases cannot silently change meaning
+  ---
+  duration_ms: 65.341796
+  type: 'test'
+  ...
+# Subtest: compatibility aliases cannot reference missing canonical tokens
+ok 80 - compatibility aliases cannot reference missing canonical tokens
+  ---
+  duration_ms: 80.056556
+  type: 'test'
+  ...
+# Subtest: compatibility aliases cannot acquire per-component overrides
+ok 81 - compatibility aliases cannot acquire per-component overrides
+  ---
+  duration_ms: 76.366282
+  type: 'test'
+  ...
+# Subtest: src/styles/methodology.css: migrated styles reject legacy tokens
+ok 82 - src/styles/methodology.css: migrated styles reject legacy tokens
+  ---
+  duration_ms: 150.089846
+  type: 'test'
+  ...
+# Subtest: src/components/experience/verdict-core.module.css: migrated styles reject legacy tokens
+ok 83 - src/components/experience/verdict-core.module.css: migrated styles reject legacy tokens
+  ---
+  duration_ms: 74.519923
+  type: 'test'
+  ...
+# Subtest: src/styles/home/hero.css: migrated styles reject legacy tokens
+ok 84 - src/styles/home/hero.css: migrated styles reject legacy tokens
+  ---
+  duration_ms: 189.431213
+  type: 'test'
+  ...
+# Subtest: new CSS Modules cannot escape canonical token governance
+ok 85 - new CSS Modules cannot escape canonical token governance
+  ---
+  duration_ms: 78.815728
+  type: 'test'
+  ...
+# Subtest: components cannot redefine the legacy compatibility bridge
+ok 86 - components cannot redefine the legacy compatibility bridge
+  ---
+  duration_ms: 102.682762
+  type: 'test'
+  ...
+# Subtest: platform utilities cannot return to legacy tokens
+ok 87 - platform utilities cannot return to legacy tokens
+  ---
+  duration_ms: 160.815761
+  type: 'test'
+  ...
+# Subtest: Tailwind bridge emits canonical font and colour utilities without font self-reference
+ok 88 - Tailwind bridge emits canonical font and colour utilities without font self-reference
+  ---
+  duration_ms: 268.121208
+  type: 'test'
+  ...
+# Subtest: Apple toolchain selection ignores beta/default aliases and rejects incompatible iOS majors
+ok 89 - Apple toolchain selection ignores beta/default aliases and rejects incompatible iOS majors
+  ---
+  duration_ms: 9.074392
+  type: 'test'
+  ...
+# Subtest: Safari diagnostics are bounded and isolated to the actual driver pid
+ok 90 - Safari diagnostics are bounded and isolated to the actual driver pid
+  ---
+  duration_ms: 0.834932
+  type: 'test'
+  ...
+# Subtest: VoiceOver shortcuts retain native command codes without app activation
+ok 91 - VoiceOver shortcuts retain native command codes without app activation
+  ---
+  duration_ms: 244.079253
+  type: 'test'
+  ...
+# Subtest: host Simulator diagnostics do not get displaced by runtime daemon paths
+ok 92 - host Simulator diagnostics do not get displaced by runtime daemon paths
+  ---
+  duration_ms: 0.472168
+  type: 'test'
+  ...
+# Subtest: evidence transport verifies provenance and rejects corruption without hiding audit failures
+ok 93 - evidence transport verifies provenance and rejects corruption without hiding audit failures
+  ---
+  duration_ms: 4.798041
+  type: 'test'
+  ...
+# Subtest: SafariDriver log PIDs come from the observed launcher tree, not arithmetic
+ok 94 - SafariDriver log PIDs come from the observed launcher tree, not arithmetic
+  ---
+  duration_ms: 0.654342
+  type: 'test'
+  ...
+# Subtest: launchd SafariDriver listener ownership is checked independently of parent PID
+ok 95 - launchd SafariDriver listener ownership is checked independently of parent PID
+  ---
+  duration_ms: 0.443558
+  type: 'test'
+  ...
+# Subtest: native navigation has its own bounded deadline, not a generic 30s command timeout
+ok 96 - native navigation has its own bounded deadline, not a generic 30s command timeout
+  ---
+  duration_ms: 2.29561
+  type: 'test'
+  ...
+# Subtest: native Safari read-only probes preserve values without injected focus or CSS
+ok 97 - native Safari read-only probes preserve values without injected focus or CSS
+  ---
+  duration_ms: 2.305148
+  type: 'test'
+  ...
+# Subtest: native Safari restores CI-only JavaScript preference on close and setup failure
+ok 98 - native Safari restores CI-only JavaScript preference on close and setup failure
+  ---
+  duration_ms: 1.055828
+  type: 'test'
+  ...
+# Subtest: native Safari Apple Events adapter waits for real DOM/fonts and reads geometry
+ok 99 - native Safari Apple Events adapter waits for real DOM/fonts and reads geometry
+  ---
+  duration_ms: 1.641813
+  type: 'test'
+  ...
+# Subtest: native row capture observes the real phrase during one command without accepting stale speech
+ok 100 - native row capture observes the real phrase during one command without accepting stale speech
+  ---
+  duration_ms: 10.313967
+  type: 'test'
+  ...
+# Subtest: native row capture fails closed when the pre-command phrase is unavailable
+ok 101 - native row capture fails closed when the pre-command phrase is unavailable
+  ---
+  duration_ms: 1.003387
+  type: 'test'
+  ...
+# Subtest: native row capture preserves command failures and observation errors
+ok 102 - native row capture preserves command failures and observation errors
+  ---
+  duration_ms: 0.919352
+  type: 'test'
+  ...
+# Subtest: late native VoiceOver speech is awaited without replaying navigation
+ok 103 - late native VoiceOver speech is awaited without replaying navigation
+  ---
+  duration_ms: 0.524354
+  type: 'test'
+  ...
+# Subtest: VoiceOver entry and on-demand skip-link description remain distinct, with native focus required
+ok 104 - VoiceOver entry and on-demand skip-link description remain distinct, with native focus required
+  ---
+  duration_ms: 0.94994
+  type: 'test'
+  ...
+# Subtest: cold Simulator boot diagnostics preserve the bounded final output
+ok 105 - cold Simulator boot diagnostics preserve the bounded final output
+  ---
+  duration_ms: 0.292134
+  type: 'test'
+  ...
+# Subtest: native speech timeout never manufactures a semantic pass
+ok 106 - native speech timeout never manufactures a semantic pass
+  ---
+  duration_ms: 0.472343
+  type: 'test'
+  ...
+# Subtest: NVDA table captions are not mistaken for an active table cell
+ok 107 - NVDA table captions are not mistaken for an active table cell
+  ---
+  duration_ms: 0.697863
+  type: 'test'
+  ...
+# Subtest: scene disclosure speech identifies the visible count, scene, role, and collapsed state
+ok 108 - scene disclosure speech identifies the visible count, scene, role, and collapsed state
+  ---
+  duration_ms: 0.635605
+  type: 'test'
+  ...
+# Subtest: VoiceOver chooser may name its selected skip link but not generic page help alone
+ok 109 - VoiceOver chooser may name its selected skip link but not generic page help alone
+  ---
+  duration_ms: 0.479573
+  type: 'test'
+  ...
+# Subtest: VoiceOver table help is not a named table announcement
+ok 110 - VoiceOver table help is not a named table announcement
+  ---
+  duration_ms: 4.991811
+  type: 'test'
+  ...
+# Subtest: actual screen reader table assertion requires the named row and detected count
+ok 111 - actual screen reader table assertion requires the named row and detected count
+  ---
+  duration_ms: 0.535756
+  type: 'test'
+  ...
+# Subtest: scoped rendered contrast bounds skip unrelated page tiles without changing whole-document scope
+ok 112 - scoped rendered contrast bounds skip unrelated page tiles without changing whole-document scope
+  ---
+  duration_ms: 22.96583
+  type: 'test'
+  ...
+# Subtest: rendered contrast bounds use every background pixel, not averages or rounding
+ok 113 - rendered contrast bounds use every background pixel, not averages or rounding
+  ---
+  duration_ms: 12.435057
+  type: 'test'
+  ...
+# Subtest: contrast background isolation preserves color/currentColor paint and restores inline style
+ok 114 - contrast background isolation preserves color/currentColor paint and restores inline style
+  ---
+  duration_ms: 1.692434
+  type: 'test'
+  ...
+# Subtest: contrast coverage does not demand a line box that draws nothing
+ok 115 - contrast coverage does not demand a line box that draws nothing
+  ---
+  duration_ms: 0.624344
+  type: 'test'
+  ...
+# Subtest: contrast coverage rejects a disappearing target even after prior measurements
+ok 116 - contrast coverage rejects a disappearing target even after prior measurements
+  ---
+  duration_ms: 0.231727
+  type: 'test'
+  ...
+# Subtest: text decoration paint is isolated at its ancestor without changing background paint
+ok 117 - text decoration paint is isolated at its ancestor without changing background paint
+  ---
+  duration_ms: 1.352847
+  type: 'test'
+  ...
+# Subtest: Safari XPC diagnostic log requires exact system executable and actual TCP ownership
+ok 118 - Safari XPC diagnostic log requires exact system executable and actual TCP ownership
+  ---
+  duration_ms: 8.279391
+  type: 'test'
+  ...
+# Subtest: iOS automation switch is CI-only, verified, exactly restored and idempotent
+ok 119 - iOS automation switch is CI-only, verified, exactly restored and idempotent
+  ---
+  duration_ms: 1.9372
+  type: 'test'
+  ...
+# Subtest: macOS26 XPC diagnostic identity is still a sealed-system path, not a look-alike
+ok 120 - macOS26 XPC diagnostic identity is still a sealed-system path, not a look-alike
+  ---
+  duration_ms: 0.278775
+  type: 'test'
+  ...
+# Subtest: live text ranges refresh on the same node and old versions cannot cover new text
+ok 121 - live text ranges refresh on the same node and old versions cannot cover new text
+  ---
+  duration_ms: 0.482987
+  type: 'test'
+  ...
+# Subtest: native Safari probes reject arbitrary code and hostile URL data
+ok 122 - native Safari probes reject arbitrary code and hostile URL data
+  ---
+  duration_ms: 0.351641
+  type: 'test'
+  ...
+# Subtest: real VoiceOver CI preflight starts once and waits for actual service output
+ok 123 - real VoiceOver CI preflight starts once and waits for actual service output
+  ---
+  duration_ms: 0.523634
+  type: 'test'
+  ...
+# Subtest: reader image check waits for intrinsic data and rejects a blank render
+ok 124 - reader image check waits for intrinsic data and rejects a blank render
+  ---
+  duration_ms: 10.218939
+  type: 'test'
+  ...
+# Subtest: iOS spoiler audit requires the exact NONE projection, not just a changed URL
+ok 125 - iOS spoiler audit requires the exact NONE projection, not just a changed URL
+  ---
+  duration_ms: 2.814721
+  type: 'test'
+  ...
+# Subtest: reading layout wraps inset artwork and preserves accessible navigation
+ok 126 - reading layout wraps inset artwork and preserves accessible navigation
+  ---
+  duration_ms: 1.057543
+  type: 'test'
+  ...
+# Subtest: unavailable decision alternatives remain readable rather than opacity-disabled
+ok 127 - unavailable decision alternatives remain readable rather than opacity-disabled
+  ---
+  duration_ms: 2.450903
+  type: 'test'
+  ...
+# Subtest: disclosure touch policy is scoped to controls, not article selection
+ok 128 - disclosure touch policy is scoped to controls, not article selection
+  ---
+  duration_ms: 1.866713
+  type: 'test'
+  ...
+# Subtest: spoiler and scene links do not restrict native touch and zoom
+ok 129 - spoiler and scene links do not restrict native touch and zoom
+  ---
+  duration_ms: 3.044488
+  type: 'test'
+  ...
+# Subtest: counterevidence retains high-contrast secondary text
+ok 130 - counterevidence retains high-contrast secondary text
+  ---
+  duration_ms: 2.249312
+  type: 'test'
+  ...
+# Subtest: native touch waits for a stable hit target without repeating the gesture
+ok 131 - native touch waits for a stable hit target without repeating the gesture
+  ---
+  duration_ms: 0.822728
+  type: 'test'
+  ...
+# Subtest: native readiness accommodates slow observation but preserves strict bounded failure evidence
+ok 132 - native readiness accommodates slow observation but preserves strict bounded failure evidence
+  ---
+  duration_ms: 0.61502
+  type: 'test'
+  ...
+# Subtest: quaternary meta text clears AA on the lightest elevated surface
+ok 133 - quaternary meta text clears AA on the lightest elevated surface
+  ---
+  duration_ms: 0.465011
+  type: 'test'
+  ...
+# Subtest: sticky header is opaque so meta text never blends through it
+ok 134 - sticky header is opaque so meta text never blends through it
+  ---
+  duration_ms: 10.244113
+  type: 'test'
+  ...
+# Subtest: rendered contrast keeps the longest fully exposed band, not header paint
+ok 135 - rendered contrast keeps the longest fully exposed band, not header paint
+  ---
+  duration_ms: 0.405029
+  type: 'test'
+  ...
+# Subtest: contrast sampling snaps to whole exposed pixel rows
+ok 136 - contrast sampling snaps to whole exposed pixel rows
+  ---
+  duration_ms: 0.267831
+  type: 'test'
+  ...
+# Subtest: renderer mask fallback never hides an owner's gradient, pseudo-element or descendants
+ok 137 - renderer mask fallback never hides an owner's gradient, pseudo-element or descendants
+  ---
+  duration_ms: 1.596254
+  type: 'test'
+  ...
+# Subtest: a text-coloured background is a contrast failure, not a lost mask
+ok 138 - a text-coloured background is a contrast failure, not a lost mask
+  ---
+  duration_ms: 0.440968
+  type: 'test'
+  ...
+# Subtest: page-serialised probes never reference module-scope helpers
+ok 139 - page-serialised probes never reference module-scope helpers
+  ---
+  duration_ms: 1.941581
+  type: 'test'
+  ...
+# Subtest: browser audit exempts only the console log correlated to the requested 404 document
+ok 140 - browser audit exempts only the console log correlated to the requested 404 document
+  ---
+  duration_ms: 0.368957
+  type: 'test'
+  ...
+# Subtest: a line inside a mandatory snap track is reached at the position a reader would land on
+ok 141 - a line inside a mandatory snap track is reached at the position a reader would land on
+  ---
+  duration_ms: 1.711084
+  type: 'test'
+  ...
+# Subtest: the vertical axis gets the same remedy, and an unaligned owner stays missing
+ok 142 - the vertical axis gets the same remedy, and an unaligned owner stays missing
+  ---
+  duration_ms: 2.472457
+  type: 'test'
+  ...
+# Subtest: a region without snapping is scrolled directly and never restyled
+ok 143 - a region without snapping is scrolled directly and never restyled
+  ---
+  duration_ms: 1.676727
+  type: 'test'
+  ...
+# Subtest: Paramount card requires the final film URL and visible title, year and runtime
+ok 144 - Paramount card requires the final film URL and visible title, year and runtime
+  ---
+  duration_ms: 2.367773
+  type: 'test'
+  ...
+# Subtest: a 200 homepage after redirect is a failure, even if it mentions the film
+ok 145 - a 200 homepage after redirect is a failure, even if it mentions the film
+  ---
+  duration_ms: 0.707321
+  type: 'test'
+  ...
+# Subtest: a valid response passes through the same async verifier used by the CLI
+ok 146 - a valid response passes through the same async verifier used by the CLI
+  ---
+  duration_ms: 1.965725
+  type: 'test'
+  ...
+1..146
+# tests 146
+# suites 0
+# pass 142
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21714.36499

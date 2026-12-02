@@ -1,0 +1,121 @@
+{
+  "round": 41,
+  "date": "2026-12-02",
+  "branch": "arena/070bf537-deepmoviereview",
+  "hostedRunRead": {
+    "id": 46777070323,
+    "sha": "676049d",
+    "appShell": "failure at Domain regression tests",
+    "success": [
+      "Actual AT macos-15",
+      "Actual AT windows-2022",
+      "Rendered contrast chromium",
+      "Rendered contrast firefox",
+      "Rendered contrast webkit",
+      "Full CodeQL javascript",
+      "Full CodeQL python",
+      "Full CodeQL actions",
+      "Swift CodeQL"
+    ],
+    "stillRunning": [
+      "Native iOS Safari"
+    ]
+  },
+  "findings": {
+    "D43": {
+      "class": "fail-open spoiler boundary in resolveSupport",
+      "state": "FIXED, latent not live",
+      "measured": {
+        "withLevel": {
+          "pairs": 9,
+          "leaks": 0
+        },
+        "withoutLevel": {
+          "NONE": "ev-concealment (MINOR)",
+          "MINOR": "ev-repair (MAJOR)"
+        }
+      },
+      "zeroLoss": {
+        "responses": 15,
+        "identicalAfterBuildIdNormalization": 15
+      }
+    },
+    "D44": {
+      "class": "positional suffix in projectArticleSections rests on an unasserted integrity rule",
+      "state": "GATED, product correct",
+      "rule": "film-article-integrity.ts:603-608"
+    },
+    "D45": {
+      "class": "npm test red while the regression sub-suite was green",
+      "state": "FIXED",
+      "parts": {
+        "pin": "minimatch override 11.0.3 -> 11.0.10 not reflected in the reviewed pin test",
+        "behaviour": "11.0.8/9/10 refuse pathological expansion instead of truncating to 64",
+        "parity": "eslint ignored 32 evidence files that oxlint linted"
+      }
+    },
+    "D46": {
+      "class": "coverage of the CI test command itself",
+      "state": "GATED",
+      "note": "all 8 tests/*.test.mjs are invoked: 7 by npm test, 1 by secret-scan.yml"
+    }
+  },
+  "gates": {
+    "regression": "188/188/0",
+    "toolchain": "146/146/0",
+    "npmTestTotal": 334,
+    "lint": "0 errors / 0 warnings, 221 files, both engines equal",
+    "typecheck": 0,
+    "build": 0,
+    "spoilerByteContract": {
+      "rows": 10,
+      "withheldSentencesSearched": 1937,
+      "leaks": 0,
+      "controls": "8/8 ok"
+    }
+  },
+  "mutations": [
+    {
+      "gate": "module render context fail-closed",
+      "change": "restore !context.spoilerLevel ||",
+      "result": "188/187/1",
+      "message": "pilot-film NONE (level omitted): label of ev-concealment (MINOR) rendered"
+    },
+    {
+      "gate": "article suffix integrity rule",
+      "change": "disable the level-drop rule",
+      "result": "188/187/1"
+    },
+    {
+      "gate": "CI test-command coverage",
+      "change": "drop full-codeql.test.mjs from npm test",
+      "result": "188/187/1",
+      "message": "tests/full-codeql.test.mjs is not invoked by npm test or any workflow"
+    },
+    {
+      "gate": "lint engine parity",
+      "change": "restore the eslint evidence ignore",
+      "result": "9/8/1"
+    },
+    {
+      "gate": "spoiler byte contract (end-to-end over HTTP)",
+      "change": "inject a real withheld sentence into a flight-shaped script at restricted levels",
+      "result": "exit 1, leaks 0/1/1 at NONE, rendered view correctly blind"
+    }
+  ],
+  "capability": {
+    "mediaToolchain": {
+      "state": "INSTALLED_SMOKE_TEST_PASS",
+      "ffmpeg": "imageio-ffmpeg wheel 9.0.2 at /tmp/r41-pyffmpeg (isolated)",
+      "ffprobe": "@ffprobe-installer/ffprobe 6.x at /tmp/r41-ffmpeg (isolated)",
+      "smokeTest": "tests/bundle-tools.test.mjs 8/8",
+      "limit": "the older @ffmpeg-installer binary (4.x, 2018) produced frame_timestamp_status: incomplete; CI uses apt, unreachable here"
+    }
+  },
+  "instrumentDefectsFoundAndFixed": [
+    "tag-stripping vs innerText separators produced 229 false leaks on FULL against itself; fixed by whitespace-insensitive matching",
+    "a dangling else in the first reference walker reported refs=0 everywhere; a zero from a broken walker is not a clean result",
+    "spawnSync blocked the harness event loop so its own server never answered (300s undici headers timeout, exit 1 for the wrong reason)",
+    "an invented marker sentence was correctly not flagged: the instrument searches for withheld prose, not arbitrary new text"
+  ]
+}

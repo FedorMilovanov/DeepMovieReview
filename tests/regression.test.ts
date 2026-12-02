@@ -24,7 +24,12 @@ import { spawnSync } from "node:child_process";
 import { existsSync, globSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { projectFilmComparison, projectFilmModule } from "../src/lib/film-module-projection";
+import { projectFilmComparison, projectFilmModule, projectFilmModules } from "../src/lib/film-module-projection";
+import {
+  CharactersModuleView,
+  CraftModuleView,
+  RelationshipModuleView,
+} from "../src/components/film-modules/module-components";
 import { filmStillsServable, publishedFilmStillsEnabled } from "../src/data/site-config";
 import { trumanArticleStills } from "../src/data/films/the-truman-show-stills";
 import { getFilmHomeAsset } from "../src/data/film-home-assets";
@@ -58,6 +63,7 @@ import {
   identificationLabels,
 } from "../src/lib/presentation-labels";
 import { validateFilmArticle } from "../src/lib/film-article-integrity";
+import { formatTimecode } from "../src/lib/timecode";
 import { reviewBasis, tallyReviewBasis } from "../src/lib/evidence-review";
 import { evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels } from "../src/lib/presentation-labels";
 import {
@@ -68,7 +74,7 @@ import {
 import { validateVisualAssetManifest } from "../src/lib/visual-assets";
 import { downgradeTier, lowerOfTier, selectInitialTier } from "../src/lib/experience-quality";
 import { continueIntervalBenchmark, intervalP95, validInterval } from "../src/lib/interval-benchmark";
-import { canRevealSpoiler, filterBySpoilerLevel, parseSpoilerLevel, withSpoilerQuery } from "../src/lib/spoilers";
+import { SPOILER_LEVELS, canRevealSpoiler, filterBySpoilerLevel, parseSpoilerLevel, withSpoilerQuery } from "../src/lib/spoilers";
 import { filterFilmIndex, filmIndexStatusLabel } from "../src/lib/film-index";
 import { pluralRu } from "../src/lib/plural-ru";
 import { COMPARISON_DIMENSIONS, type ArticleBlock, type EvidenceRecord, type FilmPackage, type CharactersModule } from "../src/lib/film-package";
@@ -8212,6 +8218,97 @@ test("entry path keeps its geometry: critical font subsets are self-hosted and p
   }
 });
 
+test("a module render context without a spoiler level reveals nothing above NONE", () => {
+  // R41 / D43. The spoiler boundary in `resolveSupport` was fail-OPEN:
+  //   !context.spoilerLevel || canRevealSpoiler(context.spoilerLevel, ...)
+  // so a caller that forgot one prop published every anchor above the reader's
+  // boundary, and TypeScript did not require the prop.
+  //
+  // Measured on the fixture package before the fix, rendering the three views
+  // that take a context: with a level 0 leaks over 9 package×level pairs; with
+  // the level omitted, «Material concealment» (MINOR) at NONE and «Repair
+  // requires truth» (MAJOR) at MINOR reached the markup. The hub passes the
+  // level today, so this was latent, not live — one prop away from a leak.
+  //
+  // This asserts both directions for every package and level, so the guard
+  // cannot go back to treating "unknown" as "unlimited".
+  const views: Record<string, unknown> = {
+    characters: CharactersModuleView,
+    relationship: RelationshipModuleView,
+    craft: CraftModuleView,
+  };
+  let pairs = 0;
+  let rendered = 0;
+  let hiddenSeen = 0;
+  for (const pkg of filmPackages) {
+    const evidenceById = new Map((pkg.evidence ?? []).map((record) => [record.id, record]));
+    for (const level of SPOILER_LEVELS) {
+      const hidden = (pkg.evidence ?? []).filter((record) => !canRevealSpoiler(level, record.spoilerLevel));
+      const visible = projectFilmModules(pkg.modules, level).filter((module) => views[module.kind]);
+      if (visible.length === 0) continue;
+      pairs += 1;
+      rendered += visible.length;
+      hiddenSeen += hidden.length;
+      for (const context of [
+        { evidenceById, spoilerLevel: level, formatTimecode },
+        { evidenceById, formatTimecode },
+      ]) {
+        const html = renderToStaticMarkup(createElement("div", null,
+          visible.map((module) => createElement(views[module.kind] as never, { key: module.id, module, context }))));
+        for (const record of hidden) {
+          assert.equal(html.includes(record.label), false,
+            `${pkg.film.slug} ${level} (level ${"spoilerLevel" in context ? "present" : "omitted"}): label of ${record.id} (${record.spoilerLevel}) rendered`);
+          assert.equal(html.includes(record.observation), false,
+            `${pkg.film.slug} ${level} (level ${"spoilerLevel" in context ? "present" : "omitted"}): observation of ${record.id} (${record.spoilerLevel}) rendered`);
+          assert.equal(html.includes(`#evidence-${record.id}`), false,
+            `${pkg.film.slug} ${level}: anchor href of hidden ${record.id} rendered`);
+        }
+      }
+    }
+  }
+  // Coverage self-proof: a loop that never renders anything would pass vacuously.
+  assert.ok(pairs >= 9, `expected at least 9 package×level pairs with a context view, saw ${pairs}`);
+  assert.ok(rendered >= 20, `expected at least 20 rendered modules, saw ${rendered}`);
+  assert.ok(hiddenSeen > 0, "the fixtures must actually carry records above the boundary");
+});
+
+test("article gating hides a suffix because the integrity rule forbids a level drop", () => {
+  // R41 / D44. `projectArticleSections` computes the withheld part positionally:
+  //   article.sections.slice(visibleSections.length)
+  // That is only correct while sections are monotone by level. The rule that
+  // makes it correct lives in film-article-integrity.ts and runs at build time —
+  // but nothing asserted it, so the projection's correctness rested on an
+  // untested guard. This pins the guard itself, per rule, with both fixtures.
+  const base = structuredClone(theTrumanShowArticle);
+  assert.deepEqual(validateFilmArticle(base, trumanArticleContext()), []);
+
+  const ranks = SPOILER_LEVELS as readonly string[];
+  const monotone = base.sections.every((section, index) =>
+    index === 0 || ranks.indexOf(section.spoilerLevel) >= ranks.indexOf(base.sections[index - 1].spoilerLevel));
+  assert.ok(monotone, "the shipped article is monotone by spoiler level");
+
+  // Negative fixture: swap two adjacent sections' levels so the level drops.
+  const dropping = structuredClone(base);
+  const first = dropping.sections.findIndex((section) => section.spoilerLevel !== "NONE");
+  assert.ok(first > 0, "the fixture has a boundary to break");
+  dropping.sections[first - 1].spoilerLevel = dropping.sections[first].spoilerLevel;
+  dropping.sections[first].spoilerLevel = "NONE";
+  const errors = validateFilmArticle(dropping, trumanArticleContext()).join("\n");
+  assert.match(errors, /may not drop below the previous section's/);
+  assert.match(errors, /gating hides a suffix/);
+
+  // The projection's own contract, on the real data: the withheld count is the
+  // complement of the visible one and the offered level is the lowest hidden.
+  for (const level of SPOILER_LEVELS) {
+    const projection = projectArticleSections(base, level);
+    const hidden = base.sections.filter((section) => !canRevealSpoiler(level, section.spoilerLevel));
+    assert.equal(projection.hiddenSections, hidden.length, `${level}: withheld count`);
+    assert.equal(projection.visibleSections.length + projection.hiddenSections, base.sections.length,
+      `${level}: visible + withheld covers the article`);
+    assert.equal(projection.nextHiddenLevel, hidden[0]?.spoilerLevel, `${level}: offered level`);
+  }
+});
+
 test("print drops every outline surface, and the two stylesheets agree about it", () => {
   // R39. Two files write the print contract and one of them described it wrongly.
   // outline.css claimed "print keeps the no-JS contents" while reading.css hid
@@ -8294,11 +8391,43 @@ test("CI keeps every required job and gates the reader's landing and stability",
 
   // The three reader-stability instruments must gate, and their evidence must be
   // uploaded, or a failure cannot be diagnosed from the run.
-  for (const script of ["deep-link-landing-audit.mjs", "route-stability-audit.mjs", "reader-handover-audit.mjs"]) {
+  // R41 added the spoiler byte contract to the same list: a boundary that holds
+  // only in the DOM is not a boundary, and nothing was checking the response.
+  for (const script of [
+    "deep-link-landing-audit.mjs", "route-stability-audit.mjs", "reader-handover-audit.mjs",
+    "spoiler-byte-contract-audit.mjs",
+  ]) {
     assert.ok(ci.includes(`node scripts/${script}`), `${script} must gate CI`);
   }
-  for (const report of ["deep-link-report/", "route-stability-report/", "reader-handover-report/"]) {
+  for (const report of [
+    "deep-link-report/", "route-stability-report/", "reader-handover-report/",
+    "spoiler-contract-report/",
+  ]) {
     assert.ok(ci.includes(report), `${report} must be uploaded as evidence`);
+  }
+
+  // R41 / D45. The CI gate is `npm test`, not the regression sub-suite. Running
+  // only scripts/run-regression-tests.mjs reported 186/186 green while `npm test`
+  // was red on three lint-toolchain assertions and a 32-file engine divergence.
+  // Pin the command, and pin that every test file is actually invoked somewhere:
+  // seven .test.mjs files run inside `npm test` and the eighth belongs to the
+  // secret-scanning workflow, so a new file must not be silently unrun.
+  assert.match(ci, /^\s+run: npm test$/m);
+  const manifest = JSON.parse(readFileSync("package.json", "utf8")) as { scripts: Record<string, string> };
+  const testScript = manifest.scripts.test;
+  assert.ok(testScript.includes("run-regression-tests.mjs"), "npm test must run the domain regression suite");
+  assert.ok(testScript.includes("node --test tests/"), "npm test must run the toolchain suites");
+  const workflows = readdirSync(".github/workflows")
+    .filter((name) => name.endsWith(".yml") || name.endsWith(".yaml"))
+    .map((name) => readFileSync(`.github/workflows/${name}`, "utf8"))
+    .join("\n");
+  const invoked = (name: string): boolean => testScript.includes(name) || workflows.includes(name);
+  // Self-proof: the matcher must reject a file nobody runs.
+  assert.equal(invoked("tests/definitely-not-invoked.test.mjs"), false);
+  const testFiles = readdirSync("tests").filter((name) => name.endsWith(".test.mjs"));
+  assert.ok(testFiles.length >= 8, `expected at least 8 toolchain test files, saw ${testFiles.length}`);
+  for (const name of testFiles) {
+    assert.ok(invoked(`tests/${name}`), `tests/${name} is not invoked by npm test or any workflow`);
   }
 
   // Thresholds may be tightened, never relaxed. Parse every override so a new

@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { mkdtempSync } from "node:fs";
 import chromium from '@sparticuz/chromium';
 import { chromium as pw } from 'playwright';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
 
 const FIX = `<script>(()=>{const h=location.hash;if(!h)return;let id;try{id=decodeURIComponent(h.slice(1))}catch{return}
