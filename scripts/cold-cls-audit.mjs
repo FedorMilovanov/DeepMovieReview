@@ -26,7 +26,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { chromium } from "playwright-core";
 import { workflowError } from "./lib/audit-report.mjs";
-import { fontEnvironmentHint, probeFontEnvironment } from "./lib/font-environment.mjs";
+import { fontEnvironmentHint, probeFontEnvironment, probeProductFonts, productFontsHint } from "./lib/font-environment.mjs";
 
 const require = createRequire(import.meta.url);
 const base = (process.env.BASE_URL ?? "http://127.0.0.1:3210").replace(/\/$/, "");
@@ -106,6 +106,22 @@ if (fontEnvironment.degenerate && process.env.ALLOW_DEGENERATE_FONTS !== "1") {
   checkpoint();
   await browser.close();
   console.error("\nRefusing to measure cold font-swap stability in a degenerate font environment.");
+  process.exit(1);
+}
+
+// Вторая, отдельная проверка (GAUGE §AP.1): применены ли веб-шрифты, которые
+// продукт реально объявляет. Спрашивать надо имена из font-family, а не родовые.
+const declaredFamilies = (process.env.DECLARED_FONTS ?? "Inter Variable,Oswald Variable,JetBrains Mono Variable")
+  .split(",").map(name => name.trim()).filter(Boolean);
+const productFonts = await probeProductFonts(browser, `${base}${entries[0].path}`, declaredFamilies);
+report.productFonts = productFonts;
+checkpoint();
+console.log(`product fonts: ${productFonts.declared.map(entry => `${entry.name}=${entry.width}`).join(", ")}; unregistered=${productFonts.absent}; woff2=${productFonts.woff2.length} all200=${productFonts.woff2Ok}`);
+if (!productFonts.ok && process.env.ALLOW_DEGENERATE_FONTS !== "1") {
+  failure(productFontsHint(productFonts));
+  checkpoint();
+  await browser.close();
+  console.error("\nRefusing to measure cold font-swap stability without the product's web fonts applied.");
   process.exit(1);
 }
 
