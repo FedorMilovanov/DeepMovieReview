@@ -9,6 +9,7 @@ import { gzipSync } from "node:zlib";
 import { decodeEvidence, evidenceManifest } from "../scripts/lib/evidence-transfer.mjs";
 import { planEvidence, publishEvidence } from "../scripts/lib/evidence-publisher.mjs";
 import { appShellFailureExcerpt, iosTransportErrorExcerpt } from "../scripts/lib/ios-transport-history.mjs";
+import { ANNOTATION_BUDGET, diagnosticFailed, diagnosticInventory, orderDiagnostics } from "../scripts/lib/interrupted-diagnostics.mjs";
 
 const revision = "a".repeat(40), head = "b".repeat(40);
 
@@ -385,7 +386,11 @@ test("interrupted reading diagnostics expose the engine, revision and original f
     assert.match(output, /end-of-trace/);
     // The Checks API truncates long annotation messages; the runner decodes
     // workflow-command escapes before publishing. Both ends must fit.
-    const annotation = output.split("\n").find(line => line.includes("reading-firefox/results.json"));
+    // R46: the inventory annotation also names this path, so select the
+    // diagnostic itself — the budget assertion must keep measuring the body.
+    const annotation = output.split("\n").find(line =>
+      line.includes("Interrupted audit diagnostic:") && line.includes("reading-firefox/results.json"));
+    assert.ok(annotation, "the diagnostic annotation itself must be published");
     const decoded = annotation.replaceAll("%0A", "\n").replaceAll("%0D", "\r").replaceAll("%25", "%");
     assert.ok(decoded.length < 4096, `diagnostic exceeds one annotation: ${decoded.length}`);
   } finally { rmSync(dir, { recursive: true, force: true }); }
@@ -400,4 +405,99 @@ test("publisher errors before check creation are visible in workflow annotations
   } catch (caught) { error = caught; }
   assert.ok(error);
   assert.match(error.stderr, /::error title=Browser audit::Evidence transport \(ios-safari\).*ENOENT/);
+});
+
+test("the failing surface is published before healthy engines spend the annotation budget (D54)", () => {
+  // R46 / D54, replayed from run 46816040951: app-shell failed in
+  // mobile-path-audit on webkit, but all ten published diagnostics were
+  // chromium/firefox — the failing engine's own log never reached the check.
+  const dir = mkdtempSync(join(tmpdir(), "dmr-diagnostic-order-"));
+  try {
+    const surfaces = ["reading", "reader", "mobile"];
+    for (const engine of ["chromium", "firefox", "webkit"]) {
+      for (const surface of surfaces) {
+        const failing = engine === "webkit" && surface === "mobile";
+        const rel = surface === "mobile"
+          ? join("browser-audit", `mobile-${engine}`, "summary.json")
+          : join("browser-audit", `${surface}-${engine}`, "results.json");
+        mkdirSync(join(dir, "browser-audit", `${surface}-${engine}`), { recursive: true });
+        writeFileSync(join(dir, rel), JSON.stringify({
+          revision, browser: engine, completed: !failing, inProgress: null,
+          results: [{ name: "homepage", pass: true }],
+          failures: failing ? [{ name: "all spoiler levels", error: "page.goto: Timeout 30000ms exceeded" }] : [],
+        }));
+      }
+    }
+    const script = join(process.cwd(), "scripts", "report-interrupted-reader.mjs");
+    const output = execFileSync(process.execPath, [script], { cwd: dir, encoding: "utf8" });
+    const lines = output.split("\n").filter(Boolean);
+    const diagnostics = lines.filter(line => line.includes("Interrupted audit diagnostic:"));
+    assert.equal(diagnostics.length, 9, "every available diagnostic must still be collected");
+    assert.match(diagnostics[0], /mobile-webkit\/summary\.json/, "the failing surface must be published first");
+    assert.match(diagnostics[0], /FAILING surface/);
+    assert.match(diagnostics[0], /Timeout 30000ms exceeded/);
+    // The inventory is published first and names the failing surface, so the
+    // annotation budget can no longer hide which engine failed.
+    assert.match(lines[0], /Interrupted audit inventory: 9 diagnostic\(s\) available, 1 failing/);
+    assert.match(lines[0], /FAILING browser-audit\/mobile-webkit\/summary\.json/);
+    // Healthy engines are demoted, never dropped.
+    assert.ok(diagnostics.some(line => line.includes("reading-chromium/results.json")));
+    assert.ok(diagnostics.slice(1).every(line => !line.includes("FAILING surface")),
+      "a healthy engine must not be labelled failing");
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("diagnostic ordering replays the real R45 inventory within the annotation budget", () => {
+  // The exact file set the runner had on run 46816040951 (page 2 of the
+  // annotations was empty: 23 annotations, ten diagnostics, cut mid-list).
+  const healthy = (path, priority) => ({ path, priority, failed: false, mtimeMs: 1000 + priority });
+  const entries = [
+    healthy("browser-audit/reading-chromium/results.json", 0),
+    healthy("/tmp/dmr-reading-chromium.log", 1),
+    healthy("browser-audit/reading-firefox/results.json", 2),
+    healthy("/tmp/dmr-reading-firefox.log", 3),
+    healthy("/tmp/dmr-pdf-inspection.log", 4),
+    healthy("/tmp/dmr-reader-chromium.log", 5),
+    healthy("browser-audit/reader-chromium/results.json", 6),
+    healthy("/tmp/dmr-mobile-chromium.log", 7),
+    healthy("browser-audit/mobile-chromium/summary.json", 8),
+    healthy("/tmp/dmr-reader-firefox.log", 9),
+    healthy("browser-audit/reader-firefox/results.json", 10),
+    healthy("/tmp/dmr-mobile-firefox.log", 11),
+    healthy("browser-audit/mobile-firefox/summary.json", 12),
+    healthy("/tmp/dmr-reader-webkit.log", 13),
+    healthy("browser-audit/reader-webkit/results.json", 14),
+    { path: "/tmp/dmr-mobile-webkit.log", priority: 15, failed: true, mtimeMs: 9000 },
+    { path: "browser-audit/mobile-webkit/summary.json", priority: 16, failed: true, mtimeMs: 9001 },
+    healthy("/tmp/deep-movie-review-browser-next.log", 17),
+  ];
+  // Before the fix the failing log sat at position 15 — outside the budget.
+  assert.ok(entries.findIndex(e => e.path === "/tmp/dmr-mobile-webkit.log") >= ANNOTATION_BUDGET);
+  const ordered = orderDiagnostics(entries);
+  assert.equal(ordered.length, entries.length, "ordering must not discard a diagnostic");
+  const published = ordered.slice(0, ANNOTATION_BUDGET - 1); // the inventory takes one slot
+  assert.ok(published.some(e => e.path === "/tmp/dmr-mobile-webkit.log"),
+    "the failing engine's log must survive the annotation budget");
+  assert.ok(published.some(e => e.path === "browser-audit/mobile-webkit/summary.json"));
+  assert.equal(ordered[0].path, "browser-audit/mobile-webkit/summary.json", "newest failing surface first");
+  assert.match(diagnosticInventory(ordered), /18 diagnostic\(s\) available, 2 failing/);
+});
+
+test("diagnostic failure classification reads the bytes, not the file name", () => {
+  assert.equal(diagnosticFailed("/tmp/dmr-mobile-webkit.log", "PASS homepage\nFAIL all spoiler levels\n"), true);
+  assert.equal(diagnosticFailed("/tmp/dmr-mobile-webkit.log",
+    "::error title=Browser audit::FAIL all spoiler levels%0Apage.goto: Timeout"), true);
+  assert.equal(diagnosticFailed("browser-audit/mobile-webkit/summary.json",
+    JSON.stringify({ completed: true, failures: [{ name: "x" }] })), true);
+  assert.equal(diagnosticFailed("browser-audit/mobile-chromium/summary.json",
+    JSON.stringify({ completed: false, failures: [] })), true, "an interrupted run is a failing surface");
+  // Controls: a healthy engine must not be promoted into the failing slot.
+  assert.equal(diagnosticFailed("/tmp/dmr-mobile-chromium.log", "PASS homepage\nPASS article\n"), false);
+  assert.equal(diagnosticFailed("browser-audit/mobile-chromium/summary.json",
+    JSON.stringify({ completed: true, failures: [] })), false);
+  assert.equal(diagnosticFailed("/tmp/dmr-reading-chromium.log",
+    "Failed to load resource: net::ERR_FAILED\nPASS closed print context\n"), false,
+    "an expected console message is not an audit failure");
+  assert.equal(diagnosticFailed("browser-audit/reader-webkit/results.json", "{\"completed\": tr"), true,
+    "incomplete JSON is evidence of an interrupted audit");
 });
