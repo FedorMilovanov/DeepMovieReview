@@ -53,3 +53,29 @@
      - Не создаёт дополнительных GPU mask-текстур, не меняет изображение выше `95%` (где `.coverReelScrim` уже полностью непрозрачен `#03080e` и на desktop, и на mobile `@media (max-width:760px)`), сохраняет внешний `:focus-visible` контур и `forced-colors`.
   2. **`v2-mask-scrim`**: `mask-image: linear-gradient(to bottom, #000 90%, transparent 95%)`. Даёт те же числа (`y = 24..29` `range = 0`, `y = 30` `range = 1`), но требует отдельных альфа-масок в композиторе на постер и оба `<video>`.
   3. **`v3-clip-after-ring`** (наш прежний кандидат с `.coverReelLink::after`): даёт `range = 0`, но рисует вдоль всего нижнего края яркую золотую линию `[149, 132, 108]`, что противоречит требованию владельца убрать светлую линию снизу при hover — **отклонено по итогам 1:1 осмотра**.
+
+---
+
+## 4. `W21` Регрессионные тесты и аудит на `#160` HEAD `dcaa72744e8df234667014adb8025b7f94da9d1e` (`#152#issuecomment-7360406452` & `#152#issuecomment-7360636521`)
+
+Проверено на точном HEAD `#160` `dcaa72744e8df234667014adb8025b7f94da9d1e` (`dcaa7274` менял только `scripts/reading-quality-audit.mjs`, поэтому `9bd677f-cover-reel-w18.patch` применяется на `dcaa7274` без изменений с нулевым смещением строк):
+
+1. **Экспортированные патчи в `docs/supermax/ACCEPTANCE/VERNIER/w18-9bd677f-verification/`**:
+   - `9bd677f-cover-reel-w18.patch` — только `src/styles/home/cover-reel.css` (`60` строк diff).
+   - `9bd677f-cover-reel-w21-tests.patch` — тесты и браузерные инварианты (`scripts/lib/journal-audit.mjs` + `tests/regression.test.ts`, `188` строк diff).
+   - `dcaa7274-cover-reel-w21-complete.patch` — объединённый патч (`src/styles/home/cover-reel.css` + `scripts/lib/journal-audit.mjs` + `tests/regression.test.ts`, `248` строк diff).
+2. **Red → Green доказательство на `dcaa7274`**:
+   - **Без `9bd677f-cover-reel-w18.patch`**: `node scripts/run-regression-tests.mjs` падает ровно на двух новых тестах (`not ok 242 - cover reel column obeys its box instead of the heading's min-content`, `not ok 243 - cover reel media clips inside the scrim's opaque band and resets in forced-colors`).
+   - **С `9bd677f-cover-reel-w18.patch`**:
+     - `node scripts/style-contract.mjs`: **`Style contract passed: 74 CSS files; composition, size, identity, data boundary and imports checked.`**
+     - `node scripts/run-regression-tests.mjs`: **`267/267 passed, 0 failed`**
+     - `npm run lint`: **`Found 0 warnings and 0 errors (266 files)`**
+     - `node scripts/mobile-path-audit.mjs`: **`chromium: 16/16 passed`** (включая `320px` и `390px` `no JS` и `JS`, проверку `.coverReel` `scrollWidth === clientWidth`, `lastRightInset >= 14px` после клика `Next`, `:focus-visible` `2px solid` + `3px offset` с `>= 5px` запасом трека слева/справа и `forced-colors: active` сброс `clip-path: none`, `scrim background: none`, `wrap::after content: none`).
+     - `node scripts/reader-regression.mjs`: **`Reader checks: 93/93 passed; 0 failed. Engines: chromium.`**
+3. **Новые 1:1 скриншоты (`DPR=1`, осмотрены через `read_file` и внесены в `visual-review.csv`)**:
+   - `after-320-focus-visible.png` (`320×640`)
+   - `after-390-focus-visible.png` (`390×640`)
+   - `after-320-forced-colors.png` (`320×720`)
+   - `after-820-forced-colors.png` (`820×720`)
+   - `after-1440-forced-colors.png` (`1440×720`)
+
