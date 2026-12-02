@@ -30,3 +30,5 @@ C26b-cover-reel-tests.patch
 C27-cover-reel-drop-layer-promotion.patch
 C28-focus-ring-gutter-scoped.patch
 C28b-focus-ring-test.patch
+C29-reel-narrow-column-width.patch
+C29b-reel-width-invariant-test.patch

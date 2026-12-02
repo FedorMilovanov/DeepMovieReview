@@ -1,0 +1,18 @@
+--- a/src/styles/home/cover-reel.css
++++ b/src/styles/home/cover-reel.css
+@@ -54,7 +54,14 @@
+ .coverReelStatus { flex:none; padding:.42em .8em; border:1px solid rgba(232,203,161,.55); border-radius:999px; font:500 .6rem var(--font-meta); letter-spacing:.18em; text-transform:uppercase; color:#f2eee6; background:rgba(6,16,24,.85); }
+ @media (max-width:760px) {
+   .coverReelTrack { grid-auto-columns:min(420px, 90%); }
+-  .coverReelLink { aspect-ratio:16/11; min-height:220px; }
++  /* РЕД.86 (GM-02, W13 batch) — no fixed min-height here: with aspect-ratio
++     16/11 a 220px floor forces a 320px width, wider than the grid column below
++     ~390px. Measured on 4497db4 at 320: the card overlapped the next by 31.53px,
++     ran 17.92px past the viewport and left «next» stuck at 288 of 305. Letting
++     the column drive the width gives 272.47x187.31, a 16px gap, the card fully
++     on screen, «next» reaching its end and disabling, and the right focus
++     contour back inside the track. Widths >=430 and desktop are unchanged. */
++  .coverReelLink { aspect-ratio:16/11; }
+   .coverReelCaption { flex-wrap:wrap; gap:.6rem; }
+   .coverReelScrim { background:linear-gradient(180deg,transparent 10%,rgba(3,8,14,.75) 38%,rgba(3,8,14,.96) 66%,#03080e 95%); }
+ }

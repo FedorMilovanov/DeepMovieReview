@@ -7695,6 +7695,22 @@ test("cover reel states the draft status once, in the right slot", () => {
   // data-upcoming on the group); it is verified in the browser probe, not here.
 });
 
+test("cover reel never pairs an aspect ratio with a px height floor", () => {
+  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
+  // A px min-height combined with aspect-ratio sets a minimum WIDTH: 220px at
+  // 16/11 demands 320px. On the integrated head that overflowed the grid column
+  // at 320/360 (card overlapped the next by 31.53px, ran 17.92px past the
+  // viewport, «next» stuck at 288 of 305). The column must drive the width, so
+  // no card rule may carry both declarations. Checked as a class invariant:
+  // this line of the product has no narrow card rule at all, the candidate does.
+  const rules = css.split("\n").filter(line => /^\s*\.coverReelLink\s*\{/.test(line));
+  assert.ok(rules.length > 0, "the card rule exists");
+  for (const rule of rules) {
+    if (!/aspect-ratio:/.test(rule)) continue;
+    assert.ok(!/min-height:\s*\d/.test(rule), `aspect-ratio plus a px height floor forces a width: ${rule.slice(0, 80)}`);
+  }
+});
+
 test("cover reel gives the focus ring room without exposing neighbours at rest", () => {
   const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
   const scoped = css.split("\n").find(line => line.startsWith(".coverReelTrack:has(.coverReelLink:focus-visible)"));

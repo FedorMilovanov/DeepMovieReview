@@ -1,0 +1,80 @@
+[
+ {
+  "vw": 320,
+  "dpr": 1,
+  "left": 358,
+  "right": 362,
+  "top": 528,
+  "bottom": 537,
+  "ringL": 12.92,
+  "ringR": 295.39,
+  "trackLeft": 12.92,
+  "vwPx": 320,
+  "bothContoursInsideViewport": true
+ },
+ {
+  "vw": 320,
+  "dpr": 1.25,
+  "left": 462,
+  "right": 467,
+  "top": 675,
+  "bottom": 680,
+  "ringL": 12.92,
+  "ringR": 295.39,
+  "trackLeft": 12.92,
+  "vwPx": 320,
+  "bothContoursInsideViewport": true
+ },
+ {
+  "vw": 360,
+  "dpr": 1,
+  "left": 382,
+  "right": 386,
+  "top": 560,
+  "bottom": 565,
+  "ringL": 15.16,
+  "ringR": 312.86,
+  "trackLeft": 15.16,
+  "vwPx": 360,
+  "bothContoursInsideViewport": true
+ },
+ {
+  "vw": 360,
+  "dpr": 1.25,
+  "left": 476,
+  "right": 274,
+  "top": 717,
+  "bottom": 385,
+  "ringL": 15.16,
+  "ringR": 312.86,
+  "trackLeft": 15.16,
+  "vwPx": 360,
+  "bothContoursInsideViewport": true
+ },
+ {
+  "vw": 390,
+  "dpr": 1,
+  "left": 412,
+  "right": 419,
+  "top": 608,
+  "bottom": 616,
+  "ringL": 16.84,
+  "ringR": 338.52,
+  "trackLeft": 16.84,
+  "vwPx": 390,
+  "bothContoursInsideViewport": true
+ },
+ {
+  "vw": 390,
+  "dpr": 1.25,
+  "left": 528,
+  "right": 538,
+  "top": 780,
+  "bottom": 777,
+  "ringL": 16.84,
+  "ringR": 338.52,
+  "trackLeft": 16.84,
+  "vwPx": 390,
+  "bothContoursInsideViewport": true
+ }
+]

@@ -1,0 +1,375 @@
+{
+  "tag": "geo-before",
+  "base": "http://127.0.0.1:3214",
+  "rows": [
+    {
+      "width": 320,
+      "geom": {
+        "viewport": 320,
+        "trackLeft": 17.92,
+        "trackRight": 320.67,
+        "trackW": 302.75,
+        "columns": "min(420px, 90%)",
+        "gap": "16px",
+        "cards": [
+          {
+            "left": 17.92,
+            "right": 337.92,
+            "w": 320,
+            "h": 220,
+            "minH": "220px",
+            "ar": "16 / 11",
+            "tag": "A"
+          },
+          {
+            "left": 306.39,
+            "right": 626.39,
+            "w": 320,
+            "h": 220,
+            "minH": "220px",
+            "ar": "16 / 11",
+            "tag": "DIV"
+          }
+        ],
+        "overlap": 31.53,
+        "offscreenRight": 17.92,
+        "scrollWidth": 608,
+        "clientWidth": 303,
+        "maxScroll": 305
+      },
+      "steps": [
+        {
+          "i": 0,
+          "scrollLeft": 288,
+          "lastRight": 338.39,
+          "vw": 320
+        },
+        {
+          "i": 1,
+          "scrollLeft": 288,
+          "lastRight": 338.39,
+          "vw": 320
+        },
+        {
+          "i": 2,
+          "scrollLeft": 288,
+          "lastRight": 338.39,
+          "vw": 320
+        },
+        {
+          "i": 3,
+          "scrollLeft": 288,
+          "lastRight": 338.39,
+          "vw": 320
+        },
+        {
+          "i": 4,
+          "scrollLeft": 288,
+          "lastRight": 338.39,
+          "vw": 320
+        },
+        {
+          "i": 5,
+          "scrollLeft": 288,
+          "lastRight": 338.39,
+          "vw": 320
+        }
+      ],
+      "stuck": true
+    },
+    {
+      "width": 360,
+      "geom": {
+        "viewport": 360,
+        "trackLeft": 20.16,
+        "trackRight": 339.83,
+        "trackW": 319.67,
+        "columns": "min(420px, 90%)",
+        "gap": "16px",
+        "cards": [
+          {
+            "left": 20.16,
+            "right": 340.16,
+            "w": 320,
+            "h": 220,
+            "minH": "220px",
+            "ar": "16 / 11",
+            "tag": "A"
+          },
+          {
+            "left": 323.86,
+            "right": 643.86,
+            "w": 320,
+            "h": 220,
+            "minH": "220px",
+            "ar": "16 / 11",
+            "tag": "DIV"
+          }
+        ],
+        "overlap": 16.3,
+        "offscreenRight": -19.84,
+        "scrollWidth": 624,
+        "clientWidth": 320,
+        "maxScroll": 304
+      },
+      "steps": [
+        {
+          "i": 0,
+          "scrollLeft": 304,
+          "lastRight": 339.86,
+          "vw": 360
+        },
+        {
+          "i": 1,
+          "disabled": true
+        }
+      ],
+      "stuck": true
+    },
+    {
+      "width": 390,
+      "geom": {
+        "viewport": 390,
+        "trackLeft": 21.84,
+        "trackRight": 368.16,
+        "trackW": 346.31,
+        "columns": "min(420px, 90%)",
+        "gap": "16px",
+        "cards": [
+          {
+            "left": 21.84,
+            "right": 341.84,
+            "w": 320,
+            "h": 220,
+            "minH": "220px",
+            "ar": "16 / 11",
+            "tag": "A"
+          },
+          {
+            "left": 349.52,
+            "right": 669.52,
+            "w": 320,
+            "h": 220,
+            "minH": "220px",
+            "ar": "16 / 11",
+            "tag": "DIV"
+          }
+        ],
+        "overlap": -7.68,
+        "offscreenRight": -48.16,
+        "scrollWidth": 648,
+        "clientWidth": 346,
+        "maxScroll": 302
+      },
+      "steps": [
+        {
+          "i": 0,
+          "scrollLeft": 302,
+          "lastRight": 367.52,
+          "vw": 390
+        },
+        {
+          "i": 1,
+          "disabled": true
+        }
+      ],
+      "stuck": true
+    },
+    {
+      "width": 430,
+      "geom": {
+        "viewport": 430,
+        "trackLeft": 24.08,
+        "trackRight": 405.91,
+        "trackW": 381.83,
+        "columns": "min(420px, 90%)",
+        "gap": "16px",
+        "cards": [
+          {
+            "left": 24.08,
+            "right": 367.72,
+            "w": 343.64,
+            "h": 236.25,
+            "minH": "220px",
+            "ar": "16 / 11",
+            "tag": "A"
+          },
+          {
+            "left": 383.72,
+            "right": 727.36,
+            "w": 343.64,
+            "h": 236.25,
+            "minH": "220px",
+            "ar": "16 / 11",
+            "tag": "DIV"
+          }
+        ],
+        "overlap": -16,
+        "offscreenRight": -62.28,
+        "scrollWidth": 703,
+        "clientWidth": 382,
+        "maxScroll": 321
+      },
+      "steps": [
+        {
+          "i": 0,
+          "scrollLeft": 321,
+          "lastRight": 406.36,
+          "vw": 430
+        },
+        {
+          "i": 1,
+          "disabled": true
+        }
+      ],
+      "stuck": true
+    },
+    {
+      "width": 760,
+      "geom": {
+        "viewport": 760,
+        "trackLeft": 42.56,
+        "trackRight": 717.44,
+        "trackW": 674.88,
+        "columns": "min(420px, 90%)",
+        "gap": "16px",
+        "cards": [
+          {
+            "left": 42.56,
+            "right": 462.56,
+            "w": 420,
+            "h": 288.75,
+            "minH": "220px",
+            "ar": "16 / 11",
+            "tag": "A"
+          },
+          {
+            "left": 478.56,
+            "right": 898.56,
+            "w": 420,
+            "h": 288.75,
+            "minH": "220px",
+            "ar": "16 / 11",
+            "tag": "DIV"
+          }
+        ],
+        "overlap": -16,
+        "offscreenRight": -297.44,
+        "scrollWidth": 856,
+        "clientWidth": 675,
+        "maxScroll": 181
+      },
+      "steps": [
+        {
+          "i": 0,
+          "scrollLeft": 181,
+          "lastRight": 717.56,
+          "vw": 760
+        },
+        {
+          "i": 1,
+          "disabled": true
+        }
+      ],
+      "stuck": true
+    },
+    {
+      "width": 768,
+      "geom": {
+        "viewport": 768,
+        "trackLeft": 43.02,
+        "trackRight": 724.98,
+        "trackW": 681.97,
+        "columns": "min(680px, 86%)",
+        "gap": "16px",
+        "cards": [
+          {
+            "left": 43.02,
+            "right": 629.5,
+            "w": 586.48,
+            "h": 245.39,
+            "minH": "0px",
+            "ar": "2.39 / 1",
+            "tag": "A"
+          },
+          {
+            "left": 645.5,
+            "right": 1231.98,
+            "w": 586.48,
+            "h": 245.39,
+            "minH": "0px",
+            "ar": "2.39 / 1",
+            "tag": "DIV"
+          }
+        ],
+        "overlap": -16,
+        "offscreenRight": -138.5,
+        "scrollWidth": 1189,
+        "clientWidth": 682,
+        "maxScroll": 507
+      },
+      "steps": [
+        {
+          "i": 0,
+          "scrollLeft": 507,
+          "lastRight": 724.98,
+          "vw": 768
+        },
+        {
+          "i": 1,
+          "disabled": true
+        }
+      ],
+      "stuck": true
+    },
+    {
+      "width": 1440,
+      "geom": {
+        "viewport": 1440,
+        "trackLeft": 80.64,
+        "trackRight": 1359.36,
+        "trackW": 1278.72,
+        "columns": "min(680px, 86%)",
+        "gap": "16px",
+        "cards": [
+          {
+            "left": 80.64,
+            "right": 760.64,
+            "w": 680,
+            "h": 284.52,
+            "minH": "0px",
+            "ar": "2.39 / 1",
+            "tag": "A"
+          },
+          {
+            "left": 776.64,
+            "right": 1456.64,
+            "w": 680,
+            "h": 284.52,
+            "minH": "0px",
+            "ar": "2.39 / 1",
+            "tag": "DIV"
+          }
+        ],
+        "overlap": -16,
+        "offscreenRight": -679.36,
+        "scrollWidth": 1376,
+        "clientWidth": 1279,
+        "maxScroll": 97
+      },
+      "steps": [
+        {
+          "i": 0,
+          "scrollLeft": 97,
+          "lastRight": 1359.64,
+          "vw": 1440
+        },
+        {
+          "i": 1,
+          "disabled": true
+        }
+      ],
+      "stuck": true
+    }
+  ]
+}
