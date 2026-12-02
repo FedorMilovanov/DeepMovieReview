@@ -34,7 +34,7 @@
    lifts on hover, leaking a bright slice of the loop below the bottom edge.
    Paint containment clips descendants only — the card's own hover shadow and
    focus outline are unaffected. */
-.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; contain:paint; border:none; background:#0a141c; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:transform,box-shadow; }
+.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; contain:paint; border:none; background:#0a141c; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
 .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.85),0 20px 44px -8px rgba(0,0,0,.75); }
 .coverReelIndex { position:absolute; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:#e8cba1; padding:.3em .55em; border:1px solid rgba(232,203,161,.3); border-radius:5px; background:rgba(4,9,15,.84); pointer-events:none; }
 .coverReelLink:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:3px; }

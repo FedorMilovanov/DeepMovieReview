@@ -41,18 +41,26 @@ function ReelCard({ film, motion, index }: { film: CoverReelEntry; motion: boole
     <span className="coverReelCaption">
       <span className="coverReelTitle">
         <strong>{film.title}</strong>
+        {/* РЕД.83 (MAX SOLO W9) — the draft's status returns to the right slot
+            it occupied in 4239d8c / d2f2707d, where `.coverReelStatus` was styled
+            for exactly this. РЕД.56 had moved it under the title for both cards,
+            which left the right branch null and the pill CSS unused. Published
+            keeps its left availability beside the action; the draft states it
+            once, on the right, and the group's accessible label is unchanged. */}
         {/* РЕД.56 — honest availability at a glance (SUPER MAX candidates VERNIER H1 /
             OCTANT V1): the published flagship states «Опубликовано» beside its action,
             the pair of the draft's «В разработке». Public card status only — the reel
             stays minimal (homepage-audit D03 allows status, never teaser/analysis). */}
         <span className="coverReelMeta">
           <small>{film.year}</small>
-          <small className="coverReelAvailability" data-state={film.href ? "published" : "draft"}>{film.statusLabel}</small>
+          {film.href
+            ? <small className="coverReelAvailability" data-state="published">{film.statusLabel}</small>
+            : null}
         </span>
       </span>
       {film.href
         ? <span className="coverReelCta">Открыть разбор<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg></span>
-        : null}
+        : <span className="coverReelStatus">{film.statusLabel}</span>}
     </span>
   </>;
   return <li ref={cardRef} className="coverReelCard">
