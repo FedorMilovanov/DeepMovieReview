@@ -1,0 +1,10 @@
+{
+  "candidate": "ee5a2fd2230b51fa177b6f005091bfb57e35d542",
+  "source": "git archive; npm ci engine-strict; no product mutation",
+  "build": "Node 24.22.3, Next 16.4.3, DMR_PREVIEW_CONTENT_ENABLED=true, DMR_SITE_INDEXING_ENABLED=false",
+  "buildId": "svRnqUKMbDUz9sryB-dRn",
+  "browser": "Chromium 153.0.8010.0",
+  "automation": "Playwright 1.64.1",
+  "axe": "4.14.0; only aria-dialog-name, inapplicable",
+  "base": "http://127.0.0.1:4156"
+}
