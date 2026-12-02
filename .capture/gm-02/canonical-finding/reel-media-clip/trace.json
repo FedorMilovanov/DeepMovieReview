@@ -1,0 +1,350 @@
+[
+ {
+  "variant": "base",
+  "run": 1,
+  "raster": {
+   "ms": 33.32,
+   "count": 256
+  },
+  "paint": {
+   "ms": 6.3,
+   "count": 100
+  },
+  "composite": {
+   "ms": 0,
+   "count": 0
+  },
+  "commit": {
+   "ms": 0,
+   "count": 0
+  },
+  "layerTree": {
+   "ms": 0,
+   "count": 0
+  },
+  "decode": {
+   "ms": 0,
+   "count": 0
+  },
+  "events": 21333
+ },
+ {
+  "variant": "base",
+  "run": 2,
+  "raster": {
+   "ms": 31.32,
+   "count": 256
+  },
+  "paint": {
+   "ms": 5.97,
+   "count": 103
+  },
+  "composite": {
+   "ms": 0,
+   "count": 0
+  },
+  "commit": {
+   "ms": 0,
+   "count": 0
+  },
+  "layerTree": {
+   "ms": 0,
+   "count": 0
+  },
+  "decode": {
+   "ms": 0,
+   "count": 0
+  },
+  "events": 21026
+ },
+ {
+  "variant": "base",
+  "run": 3,
+  "raster": {
+   "ms": 33.51,
+   "count": 270
+  },
+  "paint": {
+   "ms": 6.47,
+   "count": 111
+  },
+  "composite": {
+   "ms": 0,
+   "count": 0
+  },
+  "commit": {
+   "ms": 0,
+   "count": 0
+  },
+  "layerTree": {
+   "ms": 0,
+   "count": 0
+  },
+  "decode": {
+   "ms": 0,
+   "count": 0
+  },
+  "events": 22340
+ },
+ {
+  "variant": "mask",
+  "run": 1,
+  "raster": {
+   "ms": 81.39,
+   "count": 498
+  },
+  "paint": {
+   "ms": 6.49,
+   "count": 102
+  },
+  "composite": {
+   "ms": 0,
+   "count": 0
+  },
+  "commit": {
+   "ms": 0,
+   "count": 0
+  },
+  "layerTree": {
+   "ms": 0,
+   "count": 0
+  },
+  "decode": {
+   "ms": 0,
+   "count": 0
+  },
+  "events": 24293
+ },
+ {
+  "variant": "mask",
+  "run": 2,
+  "raster": {
+   "ms": 69.65,
+   "count": 414
+  },
+  "paint": {
+   "ms": 5.61,
+   "count": 87
+  },
+  "composite": {
+   "ms": 0,
+   "count": 0
+  },
+  "commit": {
+   "ms": 0,
+   "count": 0
+  },
+  "layerTree": {
+   "ms": 0,
+   "count": 0
+  },
+  "decode": {
+   "ms": 0,
+   "count": 0
+  },
+  "events": 22841
+ },
+ {
+  "variant": "mask",
+  "run": 3,
+  "raster": {
+   "ms": 77.72,
+   "count": 564
+  },
+  "paint": {
+   "ms": 6.22,
+   "count": 113
+  },
+  "composite": {
+   "ms": 0,
+   "count": 0
+  },
+  "commit": {
+   "ms": 0,
+   "count": 0
+  },
+  "layerTree": {
+   "ms": 0,
+   "count": 0
+  },
+  "decode": {
+   "ms": 0,
+   "count": 0
+  },
+  "events": 25640
+ },
+ {
+  "variant": "clipv1",
+  "run": 1,
+  "raster": {
+   "ms": 30.86,
+   "count": 264
+  },
+  "paint": {
+   "ms": 5.65,
+   "count": 109
+  },
+  "composite": {
+   "ms": 0,
+   "count": 0
+  },
+  "commit": {
+   "ms": 0,
+   "count": 0
+  },
+  "layerTree": {
+   "ms": 0,
+   "count": 0
+  },
+  "decode": {
+   "ms": 0,
+   "count": 0
+  },
+  "events": 21574
+ },
+ {
+  "variant": "clipv1",
+  "run": 2,
+  "raster": {
+   "ms": 33.03,
+   "count": 264
+  },
+  "paint": {
+   "ms": 5.5,
+   "count": 109
+  },
+  "composite": {
+   "ms": 0,
+   "count": 0
+  },
+  "commit": {
+   "ms": 0,
+   "count": 0
+  },
+  "layerTree": {
+   "ms": 0,
+   "count": 0
+  },
+  "decode": {
+   "ms": 0,
+   "count": 0
+  },
+  "events": 22073
+ },
+ {
+  "variant": "clipv1",
+  "run": 3,
+  "raster": {
+   "ms": 32.04,
+   "count": 264
+  },
+  "paint": {
+   "ms": 5.67,
+   "count": 105
+  },
+  "composite": {
+   "ms": 0,
+   "count": 0
+  },
+  "commit": {
+   "ms": 0,
+   "count": 0
+  },
+  "layerTree": {
+   "ms": 0,
+   "count": 0
+  },
+  "decode": {
+   "ms": 0,
+   "count": 0
+  },
+  "events": 21813
+ },
+ {
+  "variant": "clipmin",
+  "run": 1,
+  "raster": {
+   "ms": 32.93,
+   "count": 264
+  },
+  "paint": {
+   "ms": 8.26,
+   "count": 103
+  },
+  "composite": {
+   "ms": 0,
+   "count": 0
+  },
+  "commit": {
+   "ms": 0,
+   "count": 0
+  },
+  "layerTree": {
+   "ms": 0,
+   "count": 0
+  },
+  "decode": {
+   "ms": 0,
+   "count": 0
+  },
+  "events": 22059
+ },
+ {
+  "variant": "clipmin",
+  "run": 2,
+  "raster": {
+   "ms": 31.13,
+   "count": 264
+  },
+  "paint": {
+   "ms": 5.7,
+   "count": 109
+  },
+  "composite": {
+   "ms": 0,
+   "count": 0
+  },
+  "commit": {
+   "ms": 0,
+   "count": 0
+  },
+  "layerTree": {
+   "ms": 0,
+   "count": 0
+  },
+  "decode": {
+   "ms": 0,
+   "count": 0
+  },
+  "events": 21462
+ },
+ {
+  "variant": "clipmin",
+  "run": 3,
+  "raster": {
+   "ms": 32.4,
+   "count": 246
+  },
+  "paint": {
+   "ms": 6.29,
+   "count": 102
+  },
+  "composite": {
+   "ms": 0,
+   "count": 0
+  },
+  "commit": {
+   "ms": 0,
+   "count": 0
+  },
+  "layerTree": {
+   "ms": 0,
+   "count": 0
+  },
+  "decode": {
+   "ms": 0,
+   "count": 0
+  },
+  "events": 21267
+ }
+]

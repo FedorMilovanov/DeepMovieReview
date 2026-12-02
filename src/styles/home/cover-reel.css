@@ -51,7 +51,7 @@
    ended. Measured on 9bd677f at 820/DPR1.25 with real hover and video playing:
    that row varied 111-122 across the card and changed by 96-115 when only the
    media hue was rotated, i.e. real media, not antialiasing of a fixed colour.
-   The fix is the media mask below, not a stronger shadow. translate3d +
+   The fix is the media clip below, not a stronger shadow. translate3d +
    backface-visibility still keep the rounded clip from re-rasterising. */
 .coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; contain:paint; border:none; background:#0a141c; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
 .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.85),0 20px 44px -8px rgba(0,0,0,.75); }
@@ -80,15 +80,19 @@
    over bright poster art (IRIS rendered-contrast: the mobile title fell to
    1.24:1 over a light sky). The fix is the scrim, never a brighter gold, so the
    palette holds; the art stays clean in its upper half. */
-/* РЕД.88 — fade the media out inside the band the scrim already darkens to
-   opaque, so the media cannot paint into the fractional boundary row. Above
-   90% of the card nothing changes; the 90-95% band is already covered by the
-   scrim (measured 0 changed pixels there on a frozen video frame). Boundary
-   row: media dependence 96-115 -> 0 in 8/8 raster phases, horizontal range
-   111-122 -> 1. forced-colors strips the scrim gradient, so the mask would
-   fade the visible image into the page instead — it is dropped there. */
-.coverReelPoster, .coverReelVideo { -webkit-mask-image:linear-gradient(to bottom,#000 90%,transparent 95%); mask-image:linear-gradient(to bottom,#000 90%,transparent 95%); }
-@media (forced-colors:active) { .coverReelPoster, .coverReelVideo { -webkit-mask-image:none; mask-image:none; } }
+/* РЕД.89 — the hover scale (1.02) makes the media 2.62px taller than the card
+   at 820 and 2.85px at 1440, and the composited media clip rounds the fractional
+   bottom differently from the parent's scrim, leaving one raster row of poster
+   below the card. Clip the media's bottom 4%: that band is already covered by
+   the scrim's opaque #03080e floor at 95%, so no visible picture is lost.
+   Chosen over a gradient mask after a measured head-to-head on 9bd677f: both
+   drive the leaking row to 0 saturated pixels at 820 and at a forced mid-row
+   phase at 1440, but the mask cost 69.7-81.4ms of RasterTask per hover cycle
+   against 31.3-33.5ms for the base and 30.9-33.0ms for this clip (3 runs each,
+   1440/DPR1.25, software rasterisation). forced-colors strips the scrim, so the
+   clip is dropped there or it would cut visible picture. */
+.coverReelPoster, .coverReelVideo { clip-path:inset(0 0 4% 0); }
+@media (forced-colors:active) { .coverReelPoster, .coverReelVideo { clip-path:none; } }
 .coverReelScrim { position:absolute; inset:0; background:linear-gradient(180deg,transparent 28%,rgba(4,10,16,.66) 48%,rgba(3,8,14,.95) 68%,rgba(2,6,11,.99) 84%); pointer-events:none; }
 .coverReelCaption { position:absolute; inset:auto 0 0; display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding:clamp(.7rem,2vw,1.1rem) clamp(.8rem,2.2vw,1.25rem); }
 .coverReelTitle { display:grid; gap:.3rem; min-width:0; }

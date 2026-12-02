@@ -1,0 +1,92 @@
+[
+ {
+  "vw": 820,
+  "run": 1,
+  "paused": false,
+  "off": -3,
+  "sat": 0,
+  "distinct": 1,
+  "redRange": 0
+ },
+ {
+  "vw": 820,
+  "run": 2,
+  "paused": false,
+  "off": -3,
+  "sat": 0,
+  "distinct": 1,
+  "redRange": 0
+ },
+ {
+  "vw": 820,
+  "run": 3,
+  "paused": false,
+  "off": -3,
+  "sat": 0,
+  "distinct": 1,
+  "redRange": 0
+ },
+ {
+  "vw": 820,
+  "run": 4,
+  "paused": true,
+  "off": -3,
+  "sat": 0,
+  "distinct": 1,
+  "redRange": 0
+ },
+ {
+  "vw": 1440,
+  "run": 1,
+  "paused": false,
+  "off": -3,
+  "sat": 0,
+  "distinct": 1,
+  "redRange": 0
+ },
+ {
+  "vw": 1440,
+  "run": 2,
+  "paused": false,
+  "off": -3,
+  "sat": 0,
+  "distinct": 1,
+  "redRange": 0
+ },
+ {
+  "vw": 1440,
+  "run": 3,
+  "paused": false,
+  "off": -3,
+  "sat": 0,
+  "distinct": 1,
+  "redRange": 0
+ },
+ {
+  "vw": 1440,
+  "run": 4,
+  "paused": true,
+  "off": -3,
+  "sat": 0,
+  "distinct": 1,
+  "redRange": 0
+ },
+ {
+  "vw": 1440,
+  "pad": 0.2,
+  "frac": 0.395,
+  "off": -3,
+  "sat": 0,
+  "distinct": 1,
+  "redRange": 0
+ },
+ {
+  "vw": 1440,
+  "pad": 0.4,
+  "frac": 0.648,
+  "off": -3,
+  "sat": 0,
+  "distinct": 1,
+  "redRange": 0
+ }
+]

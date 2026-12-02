@@ -36,3 +36,5 @@ C30-optical-seal-thresholds.patch
 C30b-optical-seal-test.patch
 C31-reel-edge-leak-and-320-inset.patch
 C31b-reel-edge-inset-tests.patch
+C32-reel-media-clip-and-320-inset.patch
+C32b-reel-media-clip-tests.patch

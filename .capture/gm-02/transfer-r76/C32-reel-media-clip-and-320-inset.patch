@@ -1,0 +1,62 @@
+diff --git a/src/styles/home/cover-reel.css b/src/styles/home/cover-reel.css
+index 0cf4848..a8cd900 100644
+--- a/src/styles/home/cover-reel.css
++++ b/src/styles/home/cover-reel.css
+@@ -9,7 +9,14 @@
+ /* The reel is the #films fragment target; programmatic focus from the CTA is a
+    landmark move, not a framed control, so it carries no outline. */
+ .coverReelSection:focus, .journalFilms:focus, .journalFilms:focus-visible { outline:none; }
+-.coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; gap:.85rem; }
++/* РЕД.88 — the implicit column was sized by its widest item's min-content, so
++   at 320 it grew to 302.75px inside a 284.16px box: the heading and track ran to
++   320.67 and the last card ended at 320.86, past the viewport, with no right
++   inset. minmax(0,1fr) lets the column obey the box. Measured on 9bd677f:
++   column 302.75 -> 284.156, last card right 320.86 -> 302.39 (inset 17.61px),
++   next still reaches its end and disables; 360/390/820/1440 byte-identical.
++   The heading fits without touching its type, so no font or gap change. */
++.coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; grid-template-columns:minmax(0,1fr); gap:.85rem; }
+ .coverReelHead { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+ .coverReelKicker { position:relative; margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
+ .coverReelKicker > span { width:2.1rem; height:1px; flex:none; background:#e3c18f; }
+@@ -35,10 +42,17 @@
+ .coverReelTrack:has(.coverReelLink:focus-visible) { margin-inline:-5px; padding-inline:5px; scroll-padding-inline:5px; }
+ .coverReelTrack:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:4px; border-radius:16px; }
+ .coverReelCard { scroll-snap-align:start; }
+-/* The card outline is an inset box-shadow, not a physical border: it is
+-   composited with the card on the GPU and cannot flicker or round away at
+-   sub-pixel positions. translate3d + backface-visibility promote the card to
+-   its own layer so the rounded clip never re-rasterises mid-animation. */
++/* The card outline is an inset box-shadow on the parent, so it paints BELOW the
++   positioned poster/video/scrim layers. An earlier comment here claimed it
++   "cannot flicker or round away at sub-pixel positions" — that was wrong, and
++   the owner's coloured lower-edge line is exactly that failure: the composited
++   media layers and the parent's scrim round the fractional bottom boundary
++   differently, so one physical row shows media where the scrim has already
++   ended. Measured on 9bd677f at 820/DPR1.25 with real hover and video playing:
++   that row varied 111-122 across the card and changed by 96-115 when only the
++   media hue was rotated, i.e. real media, not antialiasing of a fixed colour.
++   The fix is the media clip below, not a stronger shadow. translate3d +
++   backface-visibility still keep the rounded clip from re-rasterising. */
+ .coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:none; background:#0d0d0d; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
+ .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.85),0 20px 44px -8px rgba(0,0,0,.75); }
+ .coverReelIndex { position:absolute; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:#f2eee6; padding:.3em .55em; border:1px solid rgba(232,203,161,.5); border-radius:5px; background:#03080e; pointer-events:none; }
+@@ -48,6 +62,19 @@
+ .coverReelLink:hover .coverReelPoster { transform:scale3d(1.02,1.02,1); }
+ .coverReelVideo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:opacity .8s ease; pointer-events:none; }
+ .coverReelVideo[data-playing] { opacity:1; }
++/* РЕД.89 — the hover scale (1.02) makes the media 2.62px taller than the card
++   at 820 and 2.85px at 1440, and the composited media clip rounds the fractional
++   bottom differently from the parent's scrim, leaving one raster row of poster
++   below the card. Clip the media's bottom 4%: that band is already covered by
++   the scrim's opaque #03080e floor at 95%, so no visible picture is lost.
++   Chosen over a gradient mask after a measured head-to-head on 9bd677f: both
++   drive the leaking row to 0 saturated pixels at 820 and at a forced mid-row
++   phase at 1440, but the mask cost 69.7-81.4ms of RasterTask per hover cycle
++   against 31.3-33.5ms for the base and 30.9-33.0ms for this clip (3 runs each,
++   1440/DPR1.25, software rasterisation). forced-colors strips the scrim, so the
++   clip is dropped there or it would cut visible picture. */
++.coverReelPoster, .coverReelVideo { clip-path:inset(0 0 4% 0); }
++@media (forced-colors:active) { .coverReelPoster, .coverReelVideo { clip-path:none; } }
+ .coverReelScrim { position:absolute; inset:0; background:linear-gradient(180deg,transparent 20%,rgba(3,8,14,.72) 48%,rgba(3,8,14,.96) 75%,#03080e 95%); pointer-events:none; }
+ .coverReelCaption { position:absolute; inset:auto 0 0; display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding:clamp(.7rem,2vw,1.1rem) clamp(.8rem,2.2vw,1.25rem); }
+ .coverReelTitle { display:grid; gap:.3rem; min-width:0; }

@@ -1,0 +1,66 @@
+[
+ {
+  "vw": 320,
+  "dpr": 1,
+  "padL": "5px",
+  "left": 334,
+  "right": 342,
+  "docOverflow": 0
+ },
+ {
+  "vw": 320,
+  "dpr": 1.25,
+  "padL": "5px",
+  "left": 228,
+  "right": 236,
+  "docOverflow": 0
+ },
+ {
+  "vw": 390,
+  "dpr": 1,
+  "padL": "5px",
+  "left": 412,
+  "right": 419,
+  "docOverflow": 0
+ },
+ {
+  "vw": 390,
+  "dpr": 1.25,
+  "padL": "5px",
+  "left": 278,
+  "right": 286,
+  "docOverflow": 0
+ },
+ {
+  "vw": 820,
+  "dpr": 1,
+  "padL": "5px",
+  "left": 506,
+  "right": 522,
+  "docOverflow": 0
+ },
+ {
+  "vw": 820,
+  "dpr": 1.25,
+  "padL": "5px",
+  "left": 338,
+  "right": 377,
+  "docOverflow": 0
+ },
+ {
+  "vw": 1440,
+  "dpr": 1,
+  "padL": "5px",
+  "left": 552,
+  "right": 587,
+  "docOverflow": 0
+ },
+ {
+  "vw": 1440,
+  "dpr": 1.25,
+  "padL": "5px",
+  "left": 367,
+  "right": 442,
+  "docOverflow": 0
+ }
+]

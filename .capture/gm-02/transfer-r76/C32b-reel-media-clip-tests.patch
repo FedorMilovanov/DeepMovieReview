@@ -1,0 +1,64 @@
+diff --git a/tests/regression.test.ts b/tests/regression.test.ts
+index 7f8829d..3dabcfc 100644
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -7984,20 +7984,52 @@ test("cover reel does not promote the card layer permanently", () => {
+ 
+ test("cover reel never pairs an aspect ratio with a px height floor", () => {
+   const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
+-  // A px min-height combined with aspect-ratio sets a minimum WIDTH: 220px at
+-  // 16/11 demands 320px. On the integrated head that overflowed the grid column
+-  // at 320/360 (card overlapped the next by 31.53px, ran 17.92px past the
+-  // viewport, «next» stuck at 288 of 305). The column must drive the width, so
+-  // no card rule may carry both declarations. Checked as a class invariant:
+-  // this line of the product has no narrow card rule at all, the candidate does.
++  // ANY px height combined with aspect-ratio sets a WIDTH: 220px at 16/11
++  // demands 320px. On the integrated head that overflowed the grid column at
++  // 320/360 (card overlapped the next by 31.53px, ran 17.92px past the viewport,
++  // «next» stuck at 288 of 305). The column must drive the width.
++  // OCTANT §17-XL found the first version of this guard watched only
++  // `min-height`, so `height:220px` — same defect, same arithmetic — passed
++  // silently. The invariant is the mechanism, not one property name.
+   const rules = css.split("\n").filter(line => /^\s*\.coverReelLink\s*\{/.test(line));
+   assert.ok(rules.length > 0, "the card rule exists");
++  const heightProps = /(?:^|[;{\s])(?:min-|max-)?(?:height|block-size)\s*:\s*\d/;
+   for (const rule of rules) {
+     if (!/aspect-ratio:/.test(rule)) continue;
+-    assert.ok(!/min-height:\s*\d/.test(rule), `aspect-ratio plus a px height floor forces a width: ${rule.slice(0, 80)}`);
++    assert.ok(!heightProps.test(rule), `aspect-ratio plus a px height forces a width: ${rule.slice(0, 80)}`);
+   }
+ });
+ 
++test("cover reel column obeys its box instead of the heading's min-content", () => {
++  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
++  const rule = css.split("\n").find(line => /^\.coverReel\s*\{/.test(line));
++  assert.ok(rule, "the reel container rule exists");
++  // An implicit grid column sizes to its widest item's min-content. At 320 the
++  // heading pushed it to 302.75px inside a 284.16px box, so the track ran to
++  // 320.67 and the last card ended at 320.86 — past the viewport, with no right
++  // inset. minmax(0,1fr) lets the column shrink to the box (last card 302.39,
++  // inset 17.61px). Guard the mechanism, not the measured number.
++  assert.ok(/grid-template-columns:\s*minmax\(\s*0\s*,/.test(rule!), "the reel column must be allowed to shrink below min-content");
++});
++
++test("cover reel media is clipped inside the scrim's opaque band, never in forced-colors", () => {
++  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
++  const rule = css.split("\n").find(line => line.includes(".coverReelPoster") && line.includes("clip-path"));
++  assert.ok(rule, "the media layers carry a clip");
++  // The hover scale makes the media taller than the card, and the composited
++  // media clip rounds the fractional bottom differently from the parent scrim,
++  // leaving one raster row of poster below the card. The clip must stay inside
++  // the band the scrim already makes opaque (95%), so it cannot cut picture.
++  assert.ok(/clip-path:\s*inset\(0 0 4% 0\)/.test(rule!), "the clip removes only the bottom 4%, inside the opaque scrim floor");
++  assert.ok(/\.coverReelVideo/.test(rule!), "the video is constrained too, not only the poster");
++  // A gradient mask fixes the same row but cost ~2.3x the raster time per hover
++  // cycle in a measured head-to-head; keep the cheaper mechanism.
++  assert.ok(!/mask-image:\s*linear-gradient/.test(css), "no alpha-mask texture where a clip suffices");
++  const guard = css.split("\n").find(line => /forced-colors:active/.test(line) && /clip-path:\s*none/.test(line));
++  assert.ok(guard, "forced-colors drops the media clip");
++  assert.ok(/\.coverReelPoster/.test(guard!) && /\.coverReelVideo/.test(guard!), "the guard covers both media layers");
++});
++
+ test("scene study gates below its ceiling and never sends protected beats", () => {
+   for (const level of ["NONE", "MINOR"] as const) {
+     const projection = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, level, studyContext());

@@ -7725,20 +7725,21 @@ test("cover reel column obeys its box instead of the heading's min-content", () 
   assert.ok(/grid-template-columns:\s*minmax\(\s*0\s*,/.test(rule!), "the reel column must be allowed to shrink below min-content");
 });
 
-test("cover reel media fades only inside the scrim's opaque band, never in forced-colors", () => {
+test("cover reel media is clipped inside the scrim's opaque band, never in forced-colors", () => {
   const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
-  const rule = css.split("\n").find(line => line.includes(".coverReelPoster") && line.includes("mask-image"));
-  assert.ok(rule, "the media layers carry a mask");
-  // The composited media and the parent's scrim round the fractional bottom
-  // boundary differently, leaving one physical row of media below the scrim.
-  // The fade must therefore end inside the band the scrim already makes opaque
-  // (95%), and start no lower than 90% so it cannot eat visible picture.
-  assert.ok(/#000 90%/.test(rule!) && /transparent 95%/.test(rule!), "the fade stays inside the darkened band");
+  const rule = css.split("\n").find(line => line.includes(".coverReelPoster") && line.includes("clip-path"));
+  assert.ok(rule, "the media layers carry a clip");
+  // The hover scale makes the media taller than the card, and the composited
+  // media clip rounds the fractional bottom differently from the parent scrim,
+  // leaving one raster row of poster below the card. The clip must stay inside
+  // the band the scrim already makes opaque (95%), so it cannot cut picture.
+  assert.ok(/clip-path:\s*inset\(0 0 4% 0\)/.test(rule!), "the clip removes only the bottom 4%, inside the opaque scrim floor");
   assert.ok(/\.coverReelVideo/.test(rule!), "the video is constrained too, not only the poster");
-  // forced-colors strips the scrim gradient, so the same mask would dissolve the
-  // visible image into the page instead of hiding a leak.
-  const guard = css.split("\n").find(line => /forced-colors:active/.test(line) && /mask-image:\s*none/.test(line));
-  assert.ok(guard, "forced-colors drops the media mask");
+  // A gradient mask fixes the same row but cost ~2.3x the raster time per hover
+  // cycle in a measured head-to-head; keep the cheaper mechanism.
+  assert.ok(!/mask-image:\s*linear-gradient/.test(css), "no alpha-mask texture where a clip suffices");
+  const guard = css.split("\n").find(line => /forced-colors:active/.test(line) && /clip-path:\s*none/.test(line));
+  assert.ok(guard, "forced-colors drops the media clip");
   assert.ok(/\.coverReelPoster/.test(guard!) && /\.coverReelVideo/.test(guard!), "the guard covers both media layers");
 });
 
