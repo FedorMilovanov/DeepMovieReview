@@ -1,0 +1,502 @@
+{
+  "browser": "chromium",
+  "base": "http://127.0.0.1:4158",
+  "revision": "83e345afe4301ff6a84a191390c4ff172df53317",
+  "worktreeDirty": true,
+  "results": [
+    {
+      "label": "menu / keyboard: hash, focus, next Tab, history",
+      "status": "pass",
+      "detail": {
+        "landing": {
+          "hash": "#lenses",
+          "active": "lenses",
+          "y": 1427,
+          "top": 161.75,
+          "headerBottom": 64,
+          "height": 844,
+          "expanded": "false"
+        },
+        "next": {
+          "id": "lens-radio-story",
+          "inside": true,
+          "y": 1427
+        },
+        "back": "/",
+        "forward": "#lenses"
+      }
+    },
+    {
+      "label": "menu / mouse: hash, focus, next Tab, history",
+      "status": "pass",
+      "detail": {
+        "landing": {
+          "hash": "#lenses",
+          "active": "lenses",
+          "y": 1427,
+          "top": 161.75,
+          "headerBottom": 64,
+          "height": 844,
+          "expanded": "false"
+        },
+        "next": {
+          "id": "lens-radio-story",
+          "inside": true,
+          "y": 1427
+        },
+        "back": "/",
+        "forward": "#lenses"
+      }
+    },
+    {
+      "label": "menu /films keyboard: hash, focus, next Tab, history",
+      "status": "pass",
+      "detail": {
+        "landing": {
+          "hash": "#lenses",
+          "active": "lenses",
+          "y": 1427,
+          "top": 161.75,
+          "headerBottom": 64,
+          "height": 844,
+          "expanded": "false"
+        },
+        "next": {
+          "id": "lens-radio-story",
+          "inside": true,
+          "y": 1427
+        },
+        "back": "/films",
+        "forward": "#lenses"
+      }
+    },
+    {
+      "label": "menu /films mouse: hash, focus, next Tab, history",
+      "status": "pass",
+      "detail": {
+        "landing": {
+          "hash": "#lenses",
+          "active": "lenses",
+          "y": 1427,
+          "top": 161.75,
+          "headerBottom": 64,
+          "height": 844,
+          "expanded": "false"
+        },
+        "next": {
+          "id": "lens-radio-story",
+          "inside": true,
+          "y": 1427
+        },
+        "back": "/films",
+        "forward": "#lenses"
+      }
+    },
+    {
+      "label": "homepage: single character card fills its desktop grid",
+      "status": "pass",
+      "detail": {
+        "grid": 1353.59375,
+        "card": 1351.59375,
+        "imageWidth": 518
+      }
+    },
+    {
+      "label": "footer: settings panel is opaque over underlying text",
+      "status": "pass",
+      "detail": {
+        "background": "rgb(5, 5, 5)"
+      }
+    },
+    {
+      "label": "menu: Escape returns focus; a repeated same-hash link scrolls back to the section",
+      "status": "pass",
+      "detail": {
+        "top": 161.75,
+        "header": 64
+      }
+    }
+  ],
+  "failures": [
+    {
+      "label": "outline phone: real wheel, panel, Escape, every link",
+      "error": "AssertionError [ERR_ASSERTION]: outline-phone: completed images failed to decode\n+ actual - expected\n\n+ [\n+   'http://127.0.0.1:4158/film-stills/truman-light-210.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-rain-750.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-ghost-913.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-newspaper-1842.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-elevator-2110.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-sylvia-1605.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-meryl-tools-3265.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-kitchen-screen-3275.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-reunion-3591.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-mococoa-3230.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-kitchen-3240.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-wall-stairs-5510.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-santa-maria-4981.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-sail-139-5235.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-exit-5700.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-christof-monitor-4052.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-school-3848.avif'\n+ ]\n- []\n\n    at withPage (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:147:12)\n    at async check (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:162:20)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:433:5"
+    },
+    {
+      "label": "outline small-phone: real wheel, panel, Escape, every link",
+      "error": "AssertionError [ERR_ASSERTION]: outline-small-phone: completed images failed to decode\n+ actual - expected\n\n+ [\n+   'http://127.0.0.1:4158/film-stills/truman-light-210.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-rain-750.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-ghost-913.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-newspaper-1842.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-elevator-2110.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-sylvia-1605.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-meryl-tools-3265.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-kitchen-screen-3275.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-reunion-3591.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-mococoa-3230.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-kitchen-3240.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-wall-stairs-5510.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-santa-maria-4981.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-sail-139-5235.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-exit-5700.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-christof-monitor-4052.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-school-3848.avif'\n+ ]\n- []\n\n    at withPage (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:147:12)\n    at async check (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:162:20)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:433:5"
+    },
+    {
+      "label": "outline landscape: real wheel, panel, Escape, every link",
+      "error": "AssertionError [ERR_ASSERTION]: outline-landscape: completed images failed to decode\n+ actual - expected\n\n+ [\n+   'http://127.0.0.1:4158/film-stills/truman-light-210.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-rain-750.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-ghost-913.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-newspaper-1842.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-elevator-2110.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-sylvia-1605.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-meryl-tools-3265.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-kitchen-screen-3275.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-reunion-3591.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-mococoa-3230.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-kitchen-3240.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-wall-stairs-5510.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-santa-maria-4981.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-sail-139-5235.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-exit-5700.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-christof-monitor-4052.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-school-3848.avif'\n+ ]\n- []\n\n    at withPage (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:147:12)\n    at async check (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:162:20)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:433:5"
+    },
+    {
+      "label": "outline desktop: real wheel, panel, Escape, every link",
+      "error": "AssertionError [ERR_ASSERTION]: outline-desktop: completed images failed to decode\n+ actual - expected\n\n+ [\n+   'http://127.0.0.1:4158/film-stills/truman-light-210.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-rain-750.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-ghost-913.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-newspaper-1842.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-elevator-2110.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-sylvia-1605.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-meryl-tools-3265.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-kitchen-screen-3275.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-reunion-3591.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-mococoa-3230.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-kitchen-3240.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-wall-stairs-5510.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-santa-maria-4981.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-sail-139-5235.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-exit-5700.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-christof-monitor-4052.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-school-3848.avif'\n+ ]\n- []\n\n    at withPage (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:147:12)\n    at async check (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:162:20)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:433:5"
+    },
+    {
+      "label": "headlines: article and making retain readable line spacing",
+      "error": "AssertionError [ERR_ASSERTION]: headline-article: completed images failed to decode\n+ actual - expected\n\n+ [\n+   'http://127.0.0.1:4158/film-stills/truman-light-210.avif'\n+ ]\n- []\n\n    at withPage (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:147:12)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:451:21\n    at async check (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:162:20)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:443:3"
+    },
+    {
+      "label": "outline mouse: repeated hash and back/forward history",
+      "error": "AssertionError [ERR_ASSERTION]: outline-mouse-history: completed images failed to decode\n+ actual - expected\n\n+ [\n+   'http://127.0.0.1:4158/film-stills/truman-light-210.avif'\n+ ]\n- []\n\n    at withPage (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:147:12)\n    at async check (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:162:20)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:522:3"
+    },
+    {
+      "label": "outline keyboard: first and last projected links at every spoiler level",
+      "error": "AssertionError [ERR_ASSERTION]: outline-level-NONE: completed images failed to decode\n+ actual - expected\n\n+ [\n+   'http://127.0.0.1:4158/film-stills/truman-light-210.avif'\n+ ]\n- []\n\n    at withPage (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:147:12)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:561:24\n    at async check (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:162:20)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:558:3"
+    },
+    {
+      "label": "outline: modified click opens the projected fragment in a new tab",
+      "error": "AssertionError [ERR_ASSERTION]: outline-modified-click: completed images failed to decode\n+ actual - expected\n\n+ [\n+   'http://127.0.0.1:4158/film-stills/truman-light-210.avif'\n+ ]\n- []\n\n    at withPage (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:147:12)\n    at async check (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:162:20)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:585:5"
+    },
+    {
+      "label": "outline: delayed fragment completion retains heading focus",
+      "error": "AssertionError [ERR_ASSERTION]: outline-delayed-hash: completed images failed to decode\n+ actual - expected\n\n+ [\n+   'http://127.0.0.1:4158/film-stills/truman-light-210.avif'\n+ ]\n- []\n\n    at withPage (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:147:12)\n    at async check (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:162:20)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:606:3"
+    },
+    {
+      "label": "outline: long-distance and repeated same-hash jumps with motion enabled",
+      "error": "AssertionError [ERR_ASSERTION]: outline-motion: completed images failed to decode\n+ actual - expected\n\n+ [\n+   'http://127.0.0.1:4158/film-stills/truman-light-210.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-rain-750.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-ghost-913.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-newspaper-1842.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-elevator-2110.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-sylvia-1605.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-meryl-tools-3265.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-kitchen-screen-3275.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-reunion-3591.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-mococoa-3230.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-kitchen-3240.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-wall-stairs-5510.avif'\n+ ]\n- []\n\n    at withPage (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:147:12)\n    at async check (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:162:20)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:639:3"
+    },
+    {
+      "label": "print media exposes closed support and context without changing screen state",
+      "error": "AssertionError [ERR_ASSERTION]: print-media: completed images failed to decode\n+ actual - expected\n\n+ [\n+   'http://127.0.0.1:4158/film-stills/truman-light-210.avif'\n+ ]\n- []\n\n    at withPage (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:147:12)\n    at async check (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:162:20)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:663:3"
+    },
+    {
+      "label": "safe-area insets: landscape and portrait controls, text, and panel",
+      "error": "AssertionError [ERR_ASSERTION]: safe-landscape: completed images failed to decode\n+ actual - expected\n\n+ [\n+   'http://127.0.0.1:4158/film-stills/truman-light-210.avif'\n+ ]\n- []\n\n    at withPage (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:147:12)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:695:22\n    at async check (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:162:20)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:688:5"
+    },
+    {
+      "label": "zoom reflow equivalents at 200% and 400%",
+      "error": "AssertionError [ERR_ASSERTION]: zoom-reflow-0: completed images failed to decode\n+ actual - expected\n\n+ [\n+   'http://127.0.0.1:4158/film-stills/truman-light-210.avif'\n+ ]\n- []\n\n    at withPage (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:147:12)\n    at async Promise.all (index 0)\n    at async check (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:162:20)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:716:5"
+    },
+    {
+      "label": "Chromium A4 PDFs: light/dark × backgrounds × open/closed",
+      "error": "AssertionError [ERR_ASSERTION]: pdf-dark-no-backgrounds-closed.pdf: completed images failed to decode\n+ actual - expected\n\n+ [\n+   'http://127.0.0.1:4158/film-stills/truman-light-210.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-rain-750.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-ghost-913.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-newspaper-1842.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-elevator-2110.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-sylvia-1605.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-meryl-tools-3265.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-kitchen-screen-3275.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-reunion-3591.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-mococoa-3230.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-kitchen-3240.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-wall-stairs-5510.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-santa-maria-4981.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-sail-139-5235.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-exit-5700.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-christof-monitor-4052.avif',\n+   'http://127.0.0.1:4158/film-stills/truman-school-3848.avif'\n+ ]\n- []\n\n    at withPage (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:147:12)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:744:13\n    at async check (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:162:20)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:739:5"
+    },
+    {
+      "label": "Chromium A4 PDFs: all spoiler levels, with and without JavaScript",
+      "error": "AssertionError [ERR_ASSERTION]: pdf-NONE-true: completed images failed to decode\n+ actual - expected\n\n+ [\n+   'http://127.0.0.1:4158/film-stills/truman-light-210.avif'\n+ ]\n- []\n\n    at withPage (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:147:12)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:760:11\n    at async check (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:162:20)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:756:5"
+    },
+    {
+      "label": "fallback contents works when scripts are blocked",
+      "error": "AssertionError [ERR_ASSERTION]: blocked: completed images failed to decode\n+ actual - expected\n\n+ [\n+   'http://127.0.0.1:4158/film-stills/truman-light-210.avif'\n+ ]\n- []\n\n    at withPage (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:147:12)\n    at async check (file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:162:20)\n    at async file:///tmp/sextant46/site/scripts/reading-quality-audit.mjs:780:3"
+    }
+  ],
+  "console": [],
+  "expectedConsole": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "pageErrors": [],
+  "pageErrorContexts": [],
+  "requests": [
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show/evidence?_rsc=3u5vdflLlQnDjfGW",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show/evidence?spoilers=full&_rsc=3u5vdflLlQnDjfGW",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?spoilers=full&_rsc=3u5vdflLlQnDjfGW",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show/evidence?spoilers=full&_rsc=3u5vdflLlQnDjfGW",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show/evidence?spoilers=full&_rsc=3u5vdflLlQnDjfGW",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show/article?_rsc=5CB68i4pnAekjehf",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?_rsc=7iIEV7QADAM42dxK",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/pilot-film?_rsc=7iIEV7QADAM42dxK",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?_rsc=tXyZJ52UQVBCVsD3",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show/article?_rsc=tXyZJ52UQVBCVsD3",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?_rsc=5CB68i4pnAekjehf",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show/article?_rsc=5CB68i4pnAekjehf",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show/evidence?_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show/evidence?_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show/evidence?_rsc=3u5vdflLlQnDjfGW",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show?_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "cancelled-rsc-prefetch",
+      "url": "http://127.0.0.1:4158/films/the-truman-show/evidence?_rsc=Nzoq8HXh3x27UjGl",
+      "error": "net::ERR_ABORTED",
+      "prefetch": true
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:4158/_next/static/chunks/0_k12l784z8ie.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:4158/_next/static/chunks/3913ljp0w3pqy.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:4158/_next/static/chunks/3laf0p3zs8nt2.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:4158/_next/static/chunks/turbopack-3-ry682tkyiqk.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:4158/_next/static/chunks/2rt1x4gt8v89m.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:4158/_next/static/chunks/39lib3je7qvno.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:4158/_next/static/chunks/3318ucnvk76xj.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:4158/_next/static/chunks/3c-0iq73od0az.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:4158/_next/static/chunks/1w98qch5jrsq9.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:4158/_next/static/chunks/1nsowucs_x_bv.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    },
+    {
+      "kind": "deliberately-blocked-script",
+      "url": "http://127.0.0.1:4158/_next/static/chunks/3utj8fvatfi2u.js",
+      "error": "net::ERR_FAILED",
+      "prefetch": false
+    }
+  ],
+  "httpErrors": [],
+  "inProgress": null,
+  "completed": true,
+  "version": "153.0.8010.0"
+}

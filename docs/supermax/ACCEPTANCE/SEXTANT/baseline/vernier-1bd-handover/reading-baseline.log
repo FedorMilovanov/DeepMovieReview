@@ -1,0 +1,698 @@
+PASS outline phone: real wheel, panel, Escape, every link
+PASS outline small-phone: real wheel, panel, Escape, every link
+PASS outline landscape: real wheel, panel, Escape, every link
+PASS outline desktop: real wheel, panel, Escape, every link
+PASS menu / keyboard: hash, focus, next Tab, history
+PASS menu / mouse: hash, focus, next Tab, history
+PASS menu /films keyboard: hash, focus, next Tab, history
+PASS menu /films mouse: hash, focus, next Tab, history
+PASS headlines: article and making retain readable line spacing
+PASS homepage: single character card fills its desktop grid
+PASS footer: settings panel is opaque over underlying text
+PASS menu: Escape returns focus; a repeated same-hash link scrolls back to the section
+PASS outline mouse: repeated hash and back/forward history
+PASS outline keyboard: first and last projected links at every spoiler level
+PASS outline: modified click opens the projected fragment in a new tab
+PASS outline: delayed fragment completion retains heading focus
+PASS outline: long-distance and repeated same-hash jumps with motion enabled
+PASS print media exposes closed support and context without changing screen state
+PASS safe-area insets: landscape and portrait controls, text, and panel
+PASS zoom reflow equivalents at 200% and 400%
+PASS Chromium A4 PDFs: light/dark × backgrounds × open/closed
+PASS Chromium A4 PDFs: all spoiler levels, with and without JavaScript
+PASS fallback contents works when scripts are blocked
+{
+  "browser": "chromium",
+  "version": "153.0.8010.0",
+  "passed": 23,
+  "failures": 0,
+  "network": {
+    "cancelled-rsc-prefetch": [
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-fast-and-the-furious?_rsc=rpeD4UeSBQiEEI8X",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-fast-and-the-furious?_rsc=7iIEV7QADAM42dxK",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=7iIEV7QADAM42dxK",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/pilot-film?_rsc=rpeD4UeSBQiEEI8X",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/second-fixture?_rsc=rpeD4UeSBQiEEI8X",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-fast-and-the-furious?_rsc=rpeD4UeSBQiEEI8X",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/pilot-film?_rsc=7iIEV7QADAM42dxK",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=7iIEV7QADAM42dxK",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-fast-and-the-furious?_rsc=7iIEV7QADAM42dxK",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/article?_rsc=U3buQYqNgxhou3zu",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/article?_rsc=5CB68i4pnAekjehf",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=tXyZJ52UQVBCVsD3",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/article?_rsc=tXyZJ52UQVBCVsD3",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=tXyZJ52UQVBCVsD3",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=5CB68i4pnAekjehf",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/article?_rsc=tXyZJ52UQVBCVsD3",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=major&_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=major&_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=major&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=ending&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=full&_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=full&_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=full&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=minor&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=major&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=major&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?spoilers=ending&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?spoilers=ending&_rsc=Nzoq8HXh3x27UjGl",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      },
+      {
+        "kind": "cancelled-rsc-prefetch",
+        "url": "http://127.0.0.1:4157/films/the-truman-show/evidence?_rsc=3u5vdflLlQnDjfGW",
+        "error": "net::ERR_ABORTED",
+        "prefetch": true
+      }
+    ],
+    "javascript-disabled-by-test": [
+      {
+        "kind": "javascript-disabled-by-test",
+        "url": "http://127.0.0.1:4157/_next/static/chunks/0_k12l784z8ie.js",
+        "error": "csp",
+        "prefetch": false
+      },
+      {
+        "kind": "javascript-disabled-by-test",
+        "url": "http://127.0.0.1:4157/_next/static/chunks/0_k12l784z8ie.js",
+        "error": "csp",
+        "prefetch": false
+      },
+      {
+        "kind": "javascript-disabled-by-test",
+        "url": "http://127.0.0.1:4157/_next/static/chunks/0_k12l784z8ie.js",
+        "error": "csp",
+        "prefetch": false
+      },
+      {
+        "kind": "javascript-disabled-by-test",
+        "url": "http://127.0.0.1:4157/_next/static/chunks/0_k12l784z8ie.js",
+        "error": "csp",
+        "prefetch": false
+      },
+      {
+        "kind": "javascript-disabled-by-test",
+        "url": "http://127.0.0.1:4157/_next/static/chunks/0_k12l784z8ie.js",
+        "error": "csp",
+        "prefetch": false
+      }
+    ],
+    "deliberately-blocked-script": [
+      {
+        "kind": "deliberately-blocked-script",
+        "url": "http://127.0.0.1:4157/_next/static/chunks/0_k12l784z8ie.js",
+        "error": "net::ERR_FAILED",
+        "prefetch": false
+      },
+      {
+        "kind": "deliberately-blocked-script",
+        "url": "http://127.0.0.1:4157/_next/static/chunks/3913ljp0w3pqy.js",
+        "error": "net::ERR_FAILED",
+        "prefetch": false
+      },
+      {
+        "kind": "deliberately-blocked-script",
+        "url": "http://127.0.0.1:4157/_next/static/chunks/3laf0p3zs8nt2.js",
+        "error": "net::ERR_FAILED",
+        "prefetch": false
+      },
+      {
+        "kind": "deliberately-blocked-script",
+        "url": "http://127.0.0.1:4157/_next/static/chunks/turbopack-3-ry682tkyiqk.js",
+        "error": "net::ERR_FAILED",
+        "prefetch": false
+      },
+      {
+        "kind": "deliberately-blocked-script",
+        "url": "http://127.0.0.1:4157/_next/static/chunks/2rt1x4gt8v89m.js",
+        "error": "net::ERR_FAILED",
+        "prefetch": false
+      },
+      {
+        "kind": "deliberately-blocked-script",
+        "url": "http://127.0.0.1:4157/_next/static/chunks/39lib3je7qvno.js",
+        "error": "net::ERR_FAILED",
+        "prefetch": false
+      },
+      {
+        "kind": "deliberately-blocked-script",
+        "url": "http://127.0.0.1:4157/_next/static/chunks/3318ucnvk76xj.js",
+        "error": "net::ERR_FAILED",
+        "prefetch": false
+      },
+      {
+        "kind": "deliberately-blocked-script",
+        "url": "http://127.0.0.1:4157/_next/static/chunks/3c-0iq73od0az.js",
+        "error": "net::ERR_FAILED",
+        "prefetch": false
+      },
+      {
+        "kind": "deliberately-blocked-script",
+        "url": "http://127.0.0.1:4157/_next/static/chunks/1w98qch5jrsq9.js",
+        "error": "net::ERR_FAILED",
+        "prefetch": false
+      },
+      {
+        "kind": "deliberately-blocked-script",
+        "url": "http://127.0.0.1:4157/_next/static/chunks/1nsowucs_x_bv.js",
+        "error": "net::ERR_FAILED",
+        "prefetch": false
+      },
+      {
+        "kind": "deliberately-blocked-script",
+        "url": "http://127.0.0.1:4157/_next/static/chunks/3utj8fvatfi2u.js",
+        "error": "net::ERR_FAILED",
+        "prefetch": false
+      }
+    ]
+  },
+  "output": "/tmp/sextant46/baseline-reading"
+}
