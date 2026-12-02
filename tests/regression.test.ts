@@ -74,7 +74,7 @@ import { continueIntervalBenchmark, intervalP95, validInterval } from "../src/li
 import { canRevealSpoiler, filterBySpoilerLevel, parseSpoilerLevel, withSpoilerQuery } from "../src/lib/spoilers";
 import { filterFilmIndex, filmIndexStatusLabel, projectFilmIndex } from "../src/lib/film-index";
 import { pluralRu } from "../src/lib/plural-ru";
-import { COMPARISON_DIMENSIONS, type ArticleBlock, type EvidenceRecord, type FilmPackage, type CharactersModule } from "../src/lib/film-package";
+import { COMPARISON_DIMENSIONS, type ArticleBlock, type EvidenceRecord, type FilmPackage, type CharactersModule, type SourcesMethodModule } from "../src/lib/film-package";
 import { theTrumanShowDraftPackage } from "../src/data/films/the-truman-show";
 import {
   TRUMAN_MASTER_RUNTIME_SECONDS,
@@ -8049,3 +8049,39 @@ test("cover reel never pairs an aspect ratio with a px height floor", () => {
     assert.ok(!/min-height:\s*\d/.test(rule), `aspect-ratio plus a px height floor forces a width: ${rule.slice(0, 80)}`);
   }
 });
+
+test("cover reel media layers use linear-gradient masks to eliminate lower edge raster leakage at DPR 1.25", () => {
+  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
+  const poster = css.split("\n").find(line => line.startsWith(".coverReelPoster {"));
+  const video = css.split("\n").find(line => line.startsWith(".coverReelVideo {"));
+  assert.ok(poster, "the poster rule exists");
+  assert.ok(video, "the video rule exists");
+  assert.ok(/-webkit-mask-image:linear-gradient/.test(poster!) && /mask-image:linear-gradient/.test(poster!), "poster has paired webkit and standard masks");
+  assert.ok(/-webkit-mask-image:linear-gradient/.test(video!) && /mask-image:linear-gradient/.test(video!), "video has paired webkit and standard masks");
+  assert.ok(/transparent 95%/.test(poster!), "poster mask fades to transparent within the dark scrim area");
+  assert.ok(/transparent 95%/.test(video!), "video mask fades to transparent within the dark scrim area");
+
+  // Forced colors must disable the mask
+  const forced = css.slice(css.indexOf("@media (forced-colors:active)"));
+  assert.ok(/mask-image:\s*none/.test(forced), "forced-colors resets the media mask");
+});
+
+test("cover reel grid defines explicit minmax(0, 1fr) column to constrain intrinsic heading expansion", () => {
+  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
+  const reel = css.split("\n").find(line => line.startsWith(".coverReel {"));
+  assert.ok(reel, "the reel rule exists");
+  assert.ok(/grid-template-columns:minmax\(0,1fr\)/.test(reel!), "coverReel constrains implicit column track to avoid min-content blowout");
+});
+
+test("fast and furious draft references peer-reviewed FARS racing crash evidence", () => {
+  const sources = theFastAndTheFuriousDraftPackage.modules.find(
+    (m): m is SourcesMethodModule => m.kind === "sources-method",
+  );
+  assert.ok(sources && "sources" in sources, "sources module exists");
+  const fars = sources.sources.find(s => s.id === "ff-src-fars-racing");
+  assert.ok(fars, "peer-reviewed FARS source is registered");
+  assert.ok(/Knight,\s*Cook,\s*Olson/i.test(fars.label), "authors cited in source label");
+  assert.ok(/315.*399/i.test(fars.locator ?? ""), "FARS figures (315 crashes, 399 fatalities) accurately stated");
+  assert.ok(/без.*каузальност/i.test(fars.locator ?? ""), "no unfounded film-causation claim");
+});
+
