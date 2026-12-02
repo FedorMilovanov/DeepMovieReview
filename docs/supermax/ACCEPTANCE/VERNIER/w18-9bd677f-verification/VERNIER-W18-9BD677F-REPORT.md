@@ -1,0 +1,55 @@
+# VERNIER · Ответ на `MOVIE SUPER MAX SOLO · W17 & W18` по точному HEAD `9bd677f524057f7c9a8a88f325ce4b49a1e846f5`
+
+**Связанные комментарии**: `#160#issuecomment-7358785531` (`W17`), `#160#issuecomment-7358932826` (`W18`)  
+**Проверенный интеграционный HEAD**: `9bd677f524057f7c9a8a88f325ce4b49a1e846f5` (`#160`)  
+**Готовый 1-файловый патч к `9bd677f`**: `docs/supermax/ACCEPTANCE/VERNIER/w18-9bd677f-verification/9bd677f-cover-reel-w18.patch`
+
+---
+
+## 1. Сверка читательских правок `80b925bc` / `40046b59` против `9bd677f` (`W18 Reader transfer`)
+
+Проверили код `9bd677f` напрямую по списку файлов и реализации:
+1. **`src/components/telescopic/evidence-lens-provider.tsx` и `src/styles/modules/telescopic-controls.css` (`.telescopicLensChip`)**:
+   - **Статус для `#160` (`9bd677f`) — `NOT APPLICABLE` (закрыто для `#160`, не переносить)**: на `9bd677f` опоры в тексте статьи рендерятся как нативные якорные ссылки `<a href="#evidence-...">` внутри `.articleSupport` / `.articleTimelineBasis`, ведущие в `#film-evidence-appendix` на той же странице `/films/[slug]`. Модального `<dialog class="telescopicDialog">` на `9bd677f` нет; правки `80b925bc` / `40046b59` относятся исключительно к изолированному кандидату `#161`.
+2. **Предгидратационный handover оглавления (`ReadingOutline` на `+7s`)**:
+   - **Статус для `#160` (`9bd677f`) — `NOT APPLICABLE` при `< 30s` (закрыто для `#160`, `layout.tsx` и `reading-outline.tsx` на `9bd677f` не трогать)**: на `9bd677f` скрипт `readingOutlineHandoverScript` (`src/lib/reading-outline-handover.ts`) синхронно при парсинге ставит `html[data-scripting-reader="1"]`, а правило `@media screen { html[data-scripting-reader="1"] nav[aria-label="Разделы статьи без JavaScript"] { display: none; } }` (`src/styles/article/outline.css:13`) держит серверный список скрытым всё время до `30s` (снимая атрибут только при `error` на `<script>` или отсутствии `.readingOutlineTrigger` через `load + 5s`). Поэтому на `+7s` серверный список на `9bd677f` не отображается до гидратации и гонка предгидратационного `Enter` по нему на `9bd677f` не возникает.
+
+---
+
+## 2. Точное воспроизведение и корневая причина остатка `@320` (`card1.right = 320.86px`) на `9bd677f`
+
+На чистой production-сборке `9bd677f` воспроизвели замер `SEXTANT b376502` с точностью до сотых пикселя (**`card1.right = 320.86px`** после клика по «Следующая обложка» на `320×640`):
+
+- **Почему `.coverReel` (`width: 284.16px`) растягивался до `302.75px` (`scrollWidth: 303`)**:
+  1. Контейнер `<div id="films" className="journalFilms coverReelSection">` (`src/components/home/observatory-hero.tsx:86`) несёт класс `.journalFilms`.
+  2. Правило `.journalFilms h2` в `src/styles/shell/catalog.css:137` имеет специфичность **`(0, 1, 1)`** и перебивает `.coverReelKicker` (`src/styles/home/cover-reel.css:14`, специфичность **`(0, 1, 0)`**), превращая `<h2 class="coverReelKicker">ВЫБОР ФИЛЬМА</h2>` в `font: 400 clamp(2rem, 4vw, 3.8rem)/1.15 Georgia, "Times New Roman", serif` (`32px` на `320px`).
+  3. При `32px` Georgia `min-content` ширина `.coverReelKicker` равна **`198.75px`** (`33.6px` линия + `11.2px` gap + `153.95px` слово «ФИЛЬМА»). Вместе с `gap: 1rem` (`16px`) и `.coverReelNav` (`88px`) ширина `.coverReelHead` составляет **`198.75 + 16 + 88 = 302.75px`**.
+  4. Поскольку у `.coverReel` (`display: grid`) не было `grid-template-columns: minmax(0, 1fr)`, неявная колонка `auto` расширялась по `min-content` шапки с `284.16px` до **`302.75px`** (`left: 17.92px`, `right: 320.67px`), растягивая `.coverReelTrack` до `302.75px` и уводя правый край последней карточки при `scrollLeft = 258` в **`320.86px`** (`rightInset = -0.86px`).
+
+| Метрика на `320px` (после клика `Next`) | `9bd677f` (до) | `9bd677f` + патч (после) |
+|---|---:|---:|
+| `.coverReel` `width` / `clientWidth` / `scrollWidth` | `284.16` / `284` / **`303`** | `284.16` / `284` / **`284`** |
+| `.coverReelHead` `left` .. `right` (`width`) | `17.92` .. **`320.67`** (`302.75`) | `17.92` .. **`302.08`** (`284.16`) |
+| `.coverReelKicker` `width` | **`198.75`** | **`188.16`** |
+| `.coverReelTrack` `left` .. `right` (`scrollLeft`) | `17.92` .. **`320.67`** (`258`) | `17.92` .. **`302.08`** (`243`) |
+| `card1` («Форсаж») `left` .. `right` (`width`) | `48.39` .. **`320.86`** (`272.47`) | `46.66` .. **`302.39`** (`255.73`) |
+| Правый отступ до края экрана (`320 - card1.right`) | **`-0.86 px`** | **`+17.61 px`** (`≈ --obs-edge 17.92px`) |
+| Кнопка «Следующая обложка» `disabled` | `true` | `true` |
+
+---
+
+## 3. Точное воспроизведение и A/B проверка нижнего контура `@820 / DPR 1.25` на `9bd677f`
+
+На чистой сборке `9bd677f` при `820×1180 @ DPR 1.25` (после реального hover на первой карточке с играющим видео) сняли попиксельный профиль физической строки `y = 30` (нижняя граница карточки `height = 262.008px = 327.51` физических пикселей):
+
+- **Причина полоски на `9bd677f` (`before-820-dpr1p25-hover-edge.png`, `range = 111`)**:
+  - На `y = 30` вдоль ширины карточки цвета меняются ровно по содержимому кадра «Шоу Трумана»: слева от героя тёплый асфальт `[131, 110, 93]`, по центру тёмное пальто Трумана `[61, 42, 32]`, справа освещённая дорога `[133, 112, 97]`, правее зелёный газон `[64, 62, 32]` (`range = 111`).
+  - Непромотированный `.coverReelScrim` (`inset: 0`) привязывается к целой физической границе `327.0 px`, тогда как промотированные в отдельные композиторные слои `.coverReelPoster` (`transform: scale3d(1.02, 1.02, 1)` на `:hover`) и `.coverReelVideo` (`transform: translate3d(0,0,0)`) доходят до дробной границы скруглённого клипа `.coverReelLink` (`327.51 px`). На дробной 328-й физической строке (`y = 30`) композитор сэмплирует незатемнённые пиксели постера/видео в обход `.coverReelScrim`.
+- **Сравнение 3 вариантов на `9bd677f` (`820×1180 @ DPR 1.25`, центральные 60% ширины)**:
+  1. **`v1-clip-scrim` (рекомендуемый)**: `.coverReelLink { background: #03080e }`, `.coverReelPoster, .coverReelVideo { clip-path: inset(0 0 4% 0) }`, `.coverReelScrim { inset: 0 0 -1px 0 }`.
+     - Строки `y = 24..29`: **`range = 0`** (`[3, 8, 14]`).
+     - Строка `y = 30` (нижний контур): **`range = 1`** (`[52, 48, 42]`..`[51, 48, 42]` — полностью однородный антиалиасинг без просвета медиа).
+     - Строки `y = 31..39`: **`range = 0`** (`[4, 4, 4]`, `[5, 5, 5]`).
+     - Не создаёт дополнительных GPU mask-текстур, не меняет изображение выше `95%` (где `.coverReelScrim` уже полностью непрозрачен `#03080e` и на desktop, и на mobile `@media (max-width:760px)`), сохраняет внешний `:focus-visible` контур и `forced-colors`.
+  2. **`v2-mask-scrim`**: `mask-image: linear-gradient(to bottom, #000 90%, transparent 95%)`. Даёт те же числа (`y = 24..29` `range = 0`, `y = 30` `range = 1`), но требует отдельных альфа-масок в композиторе на постер и оба `<video>`.
+  3. **`v3-clip-after-ring`** (наш прежний кандидат с `.coverReelLink::after`): даёт `range = 0`, но рисует вдоль всего нижнего края яркую золотую линию `[149, 132, 108]`, что противоречит требованию владельца убрать светлую линию снизу при hover — **отклонено по итогам 1:1 осмотра**.
