@@ -179,8 +179,13 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
 }
 
 async function withPage(options, label, run) {
-  const { blockedScripts = false, ...contextOptions } = options;
-  const context = await browser.newContext({ colorScheme: "dark", reducedMotion: "reduce", ...contextOptions });
+  const { blockedScripts = false, extraHTTPHeaders = {}, ...contextOptions } = options;
+  const context = await browser.newContext({
+    colorScheme: "dark",
+    reducedMotion: "reduce",
+    ...contextOptions,
+    extraHTTPHeaders: { "x-reading-audit": "1", ...extraHTTPHeaders },
+  });
   const page = await context.newPage();
   const lifecycle = { phase: "active" };
   const waitForQuiet = observe(page, label, lifecycle, blockedScripts, contextOptions.javaScriptEnabled === false);
@@ -685,7 +690,7 @@ try {
         } else {
           assert.equal(await page.locator("h1").count(), 1);
           assert.equal(await page.locator("#article-verdict").count(), 0);
-          await assertNeutralSurface(page.locator("#investigation-title"), "investigation title");
+          await assertNeutralSurface(page.locator("article[class*='engine']"), "investigation engine");
           await page.screenshot({path:`${dir}/dive-${viewport.label}-standalone.png`});
           await page.getByRole("link", { name: "← Вернуться к чтению" }).click();
         }
