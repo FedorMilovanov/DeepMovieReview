@@ -25,7 +25,7 @@ import { chromium, firefox, webkit } from "playwright-core";
 import { PNG } from "pngjs";
 import {
   EDGE_INK, edgeVerdict, captionVerdict, coverageVerdict, REQUIRED_CELLS, FRAME_PLAN, cellVerdict,
-  REEL_STATUS_SELECTOR,
+  REEL_STATUS_SELECTOR, firstRasterRowOutside,
 } from "./lib/visual-acceptance.mjs";
 
 const require = createRequire(import.meta.url);
@@ -167,16 +167,26 @@ try {
         const draftCard = page.locator(".coverReelCard").filter({ hasNot: page.locator("a.coverReelLink") }).first();
 
         const contourShot = async (name) => {
-          const box = await card.boundingBox();
+          // R61 / D86b: the LINK, not the list item. On hover the link lifts 4px by
+          // transform while the li keeps its layout box, so pinning the row to the
+          // li measured 4px below the real edge and missed the leak on every hover
+          // frame. Measured: the li-based crop reported 0 saturated hover pixels
+          // while the link-based crop reported 487 on the same head and state.
+          const box = await card.locator(".coverReelLink").boundingBox();
+          // R61 / D86: the crop top is an integer CSS row so the first raster row
+          // OUTSIDE the card can be pinned exactly; the artifact is one raster row
+          // thick and a warmest-row search inside the card cannot see it.
+          const clipTop = Math.max(0, Math.floor(box.y + box.height) - 10);
           const clip = {
             x: Math.max(0, box.x - 4),
-            y: Math.max(0, box.y + box.height - 10),
+            y: clipTop,
             width: Math.min(width - Math.max(0, box.x - 4), box.width + 8),
             height: 14,
           };
+          const firstOutsideRow = firstRasterRowOutside(box.y + box.height, clipTop, deviceScaleFactor);
           const file = `${out}/${id}-${name}.png`;
           const bytes = await page.screenshot({ path: file, clip });
-          return { file, image: PNG.sync.read(bytes), box, video: await page.evaluate(videoState) };
+          return { file, image: PNG.sync.read(bytes), box, firstOutsideRow, video: await page.evaluate(videoState) };
         };
 
         // Scroll the reel into view: this is what starts the poster→video crossfade.

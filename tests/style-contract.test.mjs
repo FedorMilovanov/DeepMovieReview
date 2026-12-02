@@ -2975,3 +2975,95 @@ test("D83: a padded pill on the CTA row passes, a lifted or mislaid one still fa
   const sideways = { ...pill, status: { ...pill.status, left: 400, right: 500 } };
   assert.ok(captionVerdict({ cards: [published, sideways] }).failures.some((line) => /CTA axis/.test(line)));
 });
+
+// ── D86 (R61): критерий утечки на первой растровой строке ЗА пределами карты ─────
+
+/** Синтетический RGBA-срез: строки внутри карты тёмные, снаружи — заданные. */
+function leakCrop(width, height, rows) {
+  const data = Buffer.alloc(width * height * 4);
+  for (let y = 0; y < height; y += 1) {
+    const colour = rows[y] ?? [3, 8, 14];
+    for (let x = 0; x < width; x += 1) {
+      const index = (width * y + x) << 2;
+      data[index] = colour[0]; data[index + 1] = colour[1]; data[index + 2] = colour[2]; data[index + 3] = 255;
+    }
+  }
+  return { width, height, data };
+}
+
+test("D86: the first raster row outside is pinned by geometry, not searched for", async () => {
+  const { firstRasterRowOutside } = await import(visualLib);
+  assert.equal(firstRasterRowOutside(600, 590, 1), 10);
+  assert.equal(firstRasterRowOutside(600, 590, 1.25), 13);
+  assert.equal(firstRasterRowOutside(600, 590, 2), 20);
+  // A fractional edge rounds up: the row that still contains the edge is inside.
+  assert.equal(firstRasterRowOutside(595.09, 591, 1.25), 6);
+  assert.equal(firstRasterRowOutside(591, 591, 1.25), 0);
+  assert.throws(() => firstRasterRowOutside(580, 590, 1.25), /edge is not captured/);
+  assert.throws(() => firstRasterRowOutside(600, 590, 0), /positive device scale factor/);
+  assert.throws(() => firstRasterRowOutside(Number.NaN, 590, 1), /Finite CSS coordinates/);
+});
+
+test("D86: a one-raster-row leak outside the card fails while the rows inside stay clean", async () => {
+  const { leakVerdict, leakRowStats, cellVerdict } = await import(visualLib);
+  const width = 100;
+  const firstOutside = 13;
+  // Замерено на продукте: три строки внутри — 0 насыщенных, первая снаружи — сотни.
+  const clean = leakCrop(width, 18, {});
+  const cleanVerdict = leakVerdict(clean, firstOutside);
+  assert.equal(cleanVerdict.measured, true);
+  assert.equal(cleanVerdict.pass, true);
+  assert.equal(cleanVerdict.leak.saturated, 0);
+  assert.equal(cleanVerdict.positionControl.saturated, 0);
+
+  // Калибровка: (90,77,69) — разброс 21, ниже порога 24, поэтому НЕ считается
+  // насыщенным; берём пиксель постера с разбросом 60, как в измеренной строке.
+  const dimWarm = leakCrop(width, 18, { [firstOutside]: [90, 77, 69] });
+  assert.equal(leakVerdict(dimWarm, firstOutside).pass, true, "a dim warm row below the threshold is not the artifact");
+  const leaky = leakCrop(width, 18, { [firstOutside]: [120, 90, 60] });
+  const leakyVerdict = leakVerdict(leaky, firstOutside);
+  assert.equal(leakyVerdict.pass, false);
+  assert.equal(leakyVerdict.leak.saturated, width);
+  assert.equal(leakyVerdict.positionControl.saturated, 0, "the artifact is one raster row thick");
+  assert.match(leakyVerdict.reasons[0], /100 saturated pixels on the first row outside/);
+  // Строки внутри чистые — прежний критерий по тёплой строке этого не видит.
+  for (const y of [firstOutside - 3, firstOutside - 2, firstOutside - 1]) {
+    assert.equal(leakRowStats(leaky, y).saturated, 0);
+  }
+  // Ячейка обязана упасть, даже если кольцевой критерий считает кадр чистым.
+  const cell = cellVerdict([{ at: 0, file: "x.png", image: leaky, firstOutsideRow: firstOutside }]);
+  assert.equal(cell.verdict, "FAIL");
+  assert.equal(cell.frames[0].leak.saturated, width);
+  const cleanCell = cellVerdict([{ at: 0, file: "x.png", image: clean, firstOutsideRow: firstOutside }]);
+  assert.equal(cleanCell.frames[0].leak.saturated, 0);
+
+  // Двухстрочная утечка: контроль положения тоже обязан ругаться.
+  const thick = leakCrop(width, 18, { [firstOutside]: [120, 90, 60], [firstOutside + 1]: [120, 90, 60] });
+  const thickVerdict = leakVerdict(thick, firstOutside);
+  assert.equal(thickVerdict.pass, false);
+  assert.ok(thickVerdict.reasons.some((line) => /thicker than one row/.test(line)));
+
+  // Срез, не содержащий строку снаружи, — НЕ ИЗМЕРЕНО, а не «чисто».
+  const short = leakCrop(width, firstOutside + 1, {});
+  const unmeasured = leakVerdict(short, firstOutside + 5);
+  assert.equal(unmeasured.measured, false);
+  assert.equal(unmeasured.pass, false);
+  assert.match(unmeasured.reasons[0], /unmeasured, never a pass/);
+  assert.throws(() => leakVerdict(clean, -1), /non-negative integer row/);
+  assert.throws(() => leakRowStats(clean, 99), /outside the image/);
+});
+
+test("D86: the audit pins the leak row and the criterion cannot be satisfied by a warm row inside", async () => {
+  const { EDGE_LEAK } = await import(visualLib);
+  assert.equal(EDGE_LEAK.maxSaturated, 0, "the target is zero saturated pixels, not a raised allowance");
+  assert.equal(EDGE_LEAK.saturationDelta, 24);
+  const audit = readFileSync("scripts/visual-acceptance-audit.mjs", "utf8");
+  assert.match(audit, /firstRasterRowOutside\(box\.y \+ box\.height, clipTop, deviceScaleFactor\)/);
+  assert.match(audit, /const clipTop = Math\.max\(0, Math\.floor\(box\.y \+ box\.height\) - 10\)/);
+  // D86b: the geometry must come from the link, which lifts on hover, not from the
+  // list item, whose layout box does not move.
+  assert.match(audit, /const box = await card\.locator\("\.coverReelLink"\)\.boundingBox\(\)/);
+  const lib = readFileSync("scripts/lib/visual-acceptance.mjs", "utf8");
+  assert.match(lib, /Number\.isInteger\(frame\.firstOutsideRow\) \? leakVerdict/);
+  assert.match(lib, /const pass = edge\.pass && \(!leak \|\| leak\.pass\)/);
+});

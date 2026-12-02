@@ -75,6 +75,79 @@ const runsOf = (data, width, y, model, floor) => {
   };
 };
 
+/**
+ * R61 / D86 — the artifact lives on the FIRST RASTER ROW OUTSIDE the card and is
+ * exactly one raster row thick. `contourRow` below searches for the warmest row in
+ * the crop, which is a row INSIDE the card, so it cannot see this artifact by
+ * construction. Measured independently at 9bd677f, chromium 153, DPR 1.25, both
+ * cards, rest and hover: the three rows inside the card carry 0 saturated pixels
+ * in 8 of 8 measurements, while the first row outside carries 237–487 at 820.
+ * GAUGE §BF reached the same conclusion on another browser build and withdrew its
+ * own earlier non-reproduction for exactly this reason.
+ *
+ * Saturation, not warmth: the leaked pixels are poster pixels, so the discriminator
+ * is the channel spread (> 24), not a red floor. The row index is pinned by geometry
+ * and never searched for, and the row below it is a position control.
+ */
+export const EDGE_LEAK = Object.freeze({ saturationDelta: 24, maxSaturated: 0 });
+
+/**
+ * The first device row strictly below a CSS edge inside a crop. Pure, so the
+ * rounding rule itself is testable: at DPR 1.25 an edge 10 CSS px into the crop
+ * lands on device row 13, and row 12 is still inside.
+ */
+export function firstRasterRowOutside(edgeBottomCss, clipTopCss, deviceScaleFactor) {
+  if (!Number.isFinite(edgeBottomCss) || !Number.isFinite(clipTopCss)) throw new TypeError("Finite CSS coordinates are required");
+  if (!Number.isFinite(deviceScaleFactor) || deviceScaleFactor <= 0) throw new TypeError("A positive device scale factor is required");
+  if (edgeBottomCss < clipTopCss) throw new RangeError("The crop starts below the edge: the edge is not captured");
+  return Math.ceil((edgeBottomCss - clipTopCss) * deviceScaleFactor);
+}
+
+/** Channel-spread profile of one row. Pure. */
+export function leakRowStats(image, y, model = EDGE_LEAK) {
+  if (!image || !image.data || !Number.isInteger(image.width) || !Number.isInteger(image.height)) {
+    throw new TypeError("A decoded RGBA image is required");
+  }
+  if (!Number.isInteger(y) || y < 0 || y >= image.height) throw new RangeError(`Row ${y} is outside the image`);
+  const colours = new Set();
+  let saturated = 0;
+  let minRed = 255;
+  let maxRed = 0;
+  for (let x = 0; x < image.width; x += 1) {
+    const index = (image.width * y + x) << 2;
+    const r = image.data[index];
+    const g = image.data[index + 1];
+    const b = image.data[index + 2];
+    colours.add((r << 16) | (g << 8) | b);
+    if (Math.max(r, g, b) - Math.min(r, g, b) > model.saturationDelta) saturated += 1;
+    if (r < minRed) minRed = r;
+    if (r > maxRed) maxRed = r;
+  }
+  return { y, saturated, share: saturated / image.width, distinctRgb: colours.size, redRange: maxRed - minRed };
+}
+
+/**
+ * The leak criterion. A crop that does not contain the first row outside the card
+ * is UNMEASURED, never a pass — that is the mistake this replaces. The row below
+ * must be clean too: it proves the crop is positioned where the artifact lives.
+ */
+export function leakVerdict(image, firstOutsideRow, model = EDGE_LEAK) {
+  if (!Number.isInteger(firstOutsideRow) || firstOutsideRow < 0) throw new TypeError("A non-negative integer row index is required");
+  if (!image || !Number.isInteger(image.height) || firstOutsideRow >= image.height) {
+    return { measured: false, pass: false, reasons: ["the crop does not contain the first raster row outside the card: unmeasured, never a pass"], leak: null, positionControl: null };
+  }
+  const leak = leakRowStats(image, firstOutsideRow, model);
+  const positionControl = firstOutsideRow + 1 < image.height ? leakRowStats(image, firstOutsideRow + 1, model) : null;
+  const reasons = [];
+  if (leak.saturated > model.maxSaturated) {
+    reasons.push(`${leak.saturated} saturated pixels on the first row outside the card (share ${leak.share.toFixed(4)}, ${leak.distinctRgb} distinct RGB, red range ${leak.redRange})`);
+  }
+  if (positionControl && positionControl.saturated > model.maxSaturated) {
+    reasons.push(`${positionControl.saturated} saturated pixels on the row below it: the leak is thicker than one row or the crop is misplaced`);
+  }
+  return { measured: true, pass: reasons.length === 0, reasons, leak, positionControl };
+}
+
 /** Warm-ink profile of one crop row at a given red floor. Pure. */
 export function rowInk(data, width, y, model = EDGE_INK, floor = model.minRed) {
   if (!Number.isInteger(width) || width <= 0) throw new TypeError("A positive integer width is required");
@@ -151,7 +224,15 @@ export function cellVerdict(frames, model = EDGE_INK) {
   if (!Array.isArray(frames) || frames.length === 0) {
     return { verdict: "NOT REVIEWED", reasons: ["no frame was sampled"], worst: null, frames: [], failedFrames: 0, persistent: false };
   }
-  const judged = frames.map((frame) => ({ ...frame, ...edgeVerdict(frame.image, model) }));
+  const judged = frames.map((frame) => {
+    const edge = edgeVerdict(frame.image, model);
+    // R61 / D86: when the frame knows where the card edge is, the leak row is
+    // judged too, and it can fail a cell the ring criterion passes.
+    const leak = Number.isInteger(frame.firstOutsideRow) ? leakVerdict(frame.image, frame.firstOutsideRow) : null;
+    const reasons = [...edge.reasons, ...(leak && !leak.pass ? leak.reasons : [])];
+    const pass = edge.pass && (!leak || leak.pass);
+    return { ...frame, ...edge, reasons, pass, leak, measured: edge.measured || Boolean(leak?.measured) };
+  });
   const measured = judged.filter((frame) => frame.measured);
   if (measured.length === 0) {
     return { verdict: "NOT REVIEWED", reasons: ["no sampled frame contained the contour"], worst: null, frames: judged.map((frame) => ({ at: frame.at, file: frame.file, pass: false, measured: false })), failedFrames: 0, unmeasuredFrames: judged.length, persistent: false };
@@ -166,7 +247,7 @@ export function cellVerdict(frames, model = EDGE_INK) {
     failedFrames: failed.length,
     unmeasuredFrames: judged.length - measured.length,
     persistent: !last.pass,
-    frames: judged.map((frame) => ({ at: frame.at, file: frame.file, pass: frame.pass, measured: frame.measured, row: frame.row })),
+    frames: judged.map((frame) => ({ at: frame.at, file: frame.file, pass: frame.pass, measured: frame.measured, row: frame.row, leak: frame.leak ? { saturated: frame.leak.leak?.saturated ?? null, share: frame.leak.leak?.share ?? null, positionControl: frame.leak.positionControl?.saturated ?? null, measured: frame.leak.measured } : null })),
   };
 }
 

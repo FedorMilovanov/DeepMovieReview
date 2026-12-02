@@ -1,0 +1,1615 @@
+{
+  "head": "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
+  "baseUrl": "http://127.0.0.1:3919",
+  "saturationThreshold": 24,
+  "contexts": [
+    {
+      "width": 820,
+      "dpr": 1.25,
+      "variant": "integrated",
+      "rest": {
+        "state": "rest",
+        "geo": {
+          "cardBottom": 621.59,
+          "scrimBottom": 621.59,
+          "videoBottom": 621.59,
+          "posterBottom": 621.59,
+          "posterOverhang": 0,
+          "maskImage": "none",
+          "willChange": "box-shadow",
+          "cardLeft": 45.92,
+          "cardWidth": 626.2,
+          "cardTop": 359.59
+        },
+        "clip": {
+          "x": 45,
+          "y": 617,
+          "width": 627,
+          "height": 12
+        },
+        "imageHeight": 15,
+        "firstOutsideRow": 6,
+        "leak": {
+          "y": 6,
+          "distinctRgb": 490,
+          "redRange": 107,
+          "saturated": 402,
+          "share": 0.5128,
+          "position": "FIRST_OUTSIDE"
+        },
+        "positionControl": {
+          "y": 7,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        "profile": [
+          {
+            "y": 3,
+            "distinctRgb": 9,
+            "redRange": 52,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 4,
+            "distinctRgb": 9,
+            "redRange": 60,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 5,
+            "distinctRgb": 12,
+            "redRange": 59,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 6,
+            "distinctRgb": 490,
+            "redRange": 107,
+            "saturated": 402,
+            "share": 0.5128,
+            "position": "FIRST_OUTSIDE"
+          },
+          {
+            "y": 7,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 8,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 9,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          }
+        ],
+        "file": "/tmp/r61-leak/820-dpr1.25-integrated-rest.png"
+      },
+      "hover": {
+        "state": "hover",
+        "geo": {
+          "cardBottom": 617.59,
+          "scrimBottom": 617.59,
+          "videoBottom": 617.59,
+          "posterBottom": 620.21,
+          "posterOverhang": 2.62,
+          "maskImage": "none",
+          "willChange": "box-shadow",
+          "cardLeft": 45.92,
+          "cardWidth": 626.2,
+          "cardTop": 355.59
+        },
+        "clip": {
+          "x": 45,
+          "y": 613,
+          "width": 627,
+          "height": 12
+        },
+        "imageHeight": 15,
+        "firstOutsideRow": 6,
+        "leak": {
+          "y": 6,
+          "distinctRgb": 574,
+          "redRange": 128,
+          "saturated": 493,
+          "share": 0.6288,
+          "position": "FIRST_OUTSIDE"
+        },
+        "positionControl": {
+          "y": 7,
+          "distinctRgb": 8,
+          "redRange": 4,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        "profile": [
+          {
+            "y": 3,
+            "distinctRgb": 12,
+            "redRange": 70,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 4,
+            "distinctRgb": 12,
+            "redRange": 69,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 5,
+            "distinctRgb": 14,
+            "redRange": 66,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 6,
+            "distinctRgb": 574,
+            "redRange": 128,
+            "saturated": 493,
+            "share": 0.6288,
+            "position": "FIRST_OUTSIDE"
+          },
+          {
+            "y": 7,
+            "distinctRgb": 8,
+            "redRange": 4,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 8,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 9,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          }
+        ],
+        "file": "/tmp/r61-leak/820-dpr1.25-integrated-hover.png"
+      }
+    },
+    {
+      "width": 820,
+      "dpr": 1.25,
+      "variant": "oldWillChange",
+      "rest": {
+        "state": "rest",
+        "geo": {
+          "cardBottom": 621.59,
+          "scrimBottom": 621.59,
+          "videoBottom": 621.59,
+          "posterBottom": 621.59,
+          "posterOverhang": 0,
+          "maskImage": "none",
+          "willChange": "transform, box-shadow",
+          "cardLeft": 45.92,
+          "cardWidth": 626.2,
+          "cardTop": 359.59
+        },
+        "clip": {
+          "x": 45,
+          "y": 617,
+          "width": 627,
+          "height": 12
+        },
+        "imageHeight": 15,
+        "firstOutsideRow": 6,
+        "leak": {
+          "y": 6,
+          "distinctRgb": 378,
+          "redRange": 70,
+          "saturated": 0,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        "positionControl": {
+          "y": 7,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        "profile": [
+          {
+            "y": 3,
+            "distinctRgb": 8,
+            "redRange": 47,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 4,
+            "distinctRgb": 9,
+            "redRange": 62,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 5,
+            "distinctRgb": 10,
+            "redRange": 58,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 6,
+            "distinctRgb": 378,
+            "redRange": 70,
+            "saturated": 0,
+            "share": 0,
+            "position": "FIRST_OUTSIDE"
+          },
+          {
+            "y": 7,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 8,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 9,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          }
+        ],
+        "file": "/tmp/r61-leak/820-dpr1.25-oldWillChange-rest.png"
+      },
+      "hover": {
+        "state": "hover",
+        "geo": {
+          "cardBottom": 617.59,
+          "scrimBottom": 617.59,
+          "videoBottom": 617.59,
+          "posterBottom": 620.21,
+          "posterOverhang": 2.62,
+          "maskImage": "none",
+          "willChange": "transform, box-shadow",
+          "cardLeft": 45.92,
+          "cardWidth": 626.2,
+          "cardTop": 355.59
+        },
+        "clip": {
+          "x": 45,
+          "y": 613,
+          "width": 627,
+          "height": 12
+        },
+        "imageHeight": 15,
+        "firstOutsideRow": 6,
+        "leak": {
+          "y": 6,
+          "distinctRgb": 472,
+          "redRange": 96,
+          "saturated": 69,
+          "share": 0.088,
+          "position": "FIRST_OUTSIDE"
+        },
+        "positionControl": {
+          "y": 7,
+          "distinctRgb": 6,
+          "redRange": 6,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        "profile": [
+          {
+            "y": 3,
+            "distinctRgb": 10,
+            "redRange": 75,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 4,
+            "distinctRgb": 11,
+            "redRange": 71,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 5,
+            "distinctRgb": 13,
+            "redRange": 69,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 6,
+            "distinctRgb": 472,
+            "redRange": 96,
+            "saturated": 69,
+            "share": 0.088,
+            "position": "FIRST_OUTSIDE"
+          },
+          {
+            "y": 7,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 8,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 9,
+            "distinctRgb": 5,
+            "redRange": 5,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          }
+        ],
+        "file": "/tmp/r61-leak/820-dpr1.25-oldWillChange-hover.png"
+      }
+    },
+    {
+      "width": 1440,
+      "dpr": 1.25,
+      "variant": "integrated",
+      "rest": {
+        "state": "rest",
+        "geo": {
+          "cardBottom": 633.33,
+          "scrimBottom": 633.33,
+          "videoBottom": 633.33,
+          "posterBottom": 633.33,
+          "posterOverhang": 0,
+          "maskImage": "none",
+          "willChange": "box-shadow",
+          "cardLeft": 80.64,
+          "cardWidth": 680,
+          "cardTop": 348.81
+        },
+        "clip": {
+          "x": 80,
+          "y": 629,
+          "width": 680,
+          "height": 12
+        },
+        "imageHeight": 15,
+        "firstOutsideRow": 6,
+        "leak": {
+          "y": 6,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        "positionControl": {
+          "y": 7,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        "profile": [
+          {
+            "y": 3,
+            "distinctRgb": 10,
+            "redRange": 51,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 4,
+            "distinctRgb": 17,
+            "redRange": 59,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 5,
+            "distinctRgb": 7,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 6,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "FIRST_OUTSIDE"
+          },
+          {
+            "y": 7,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 8,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 9,
+            "distinctRgb": 3,
+            "redRange": 2,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          }
+        ],
+        "file": "/tmp/r61-leak/1440-dpr1.25-integrated-rest.png"
+      },
+      "hover": {
+        "state": "hover",
+        "geo": {
+          "cardBottom": 629.33,
+          "scrimBottom": 629.33,
+          "videoBottom": 629.33,
+          "posterBottom": 632.17,
+          "posterOverhang": 2.84,
+          "maskImage": "none",
+          "willChange": "box-shadow",
+          "cardLeft": 80.64,
+          "cardWidth": 680,
+          "cardTop": 344.81
+        },
+        "clip": {
+          "x": 80,
+          "y": 625,
+          "width": 680,
+          "height": 12
+        },
+        "imageHeight": 15,
+        "firstOutsideRow": 6,
+        "leak": {
+          "y": 6,
+          "distinctRgb": 6,
+          "redRange": 6,
+          "saturated": 0,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        "positionControl": {
+          "y": 7,
+          "distinctRgb": 6,
+          "redRange": 6,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        "profile": [
+          {
+            "y": 3,
+            "distinctRgb": 13,
+            "redRange": 56,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 4,
+            "distinctRgb": 18,
+            "redRange": 69,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 5,
+            "distinctRgb": 16,
+            "redRange": 27,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 6,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "FIRST_OUTSIDE"
+          },
+          {
+            "y": 7,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 8,
+            "distinctRgb": 5,
+            "redRange": 5,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 9,
+            "distinctRgb": 5,
+            "redRange": 5,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          }
+        ],
+        "file": "/tmp/r61-leak/1440-dpr1.25-integrated-hover.png"
+      }
+    },
+    {
+      "width": 1440,
+      "dpr": 1.25,
+      "variant": "oldWillChange",
+      "rest": {
+        "state": "rest",
+        "geo": {
+          "cardBottom": 633.33,
+          "scrimBottom": 633.33,
+          "videoBottom": 633.33,
+          "posterBottom": 633.33,
+          "posterOverhang": 0,
+          "maskImage": "none",
+          "willChange": "transform, box-shadow",
+          "cardLeft": 80.64,
+          "cardWidth": 680,
+          "cardTop": 348.81
+        },
+        "clip": {
+          "x": 80,
+          "y": 629,
+          "width": 680,
+          "height": 12
+        },
+        "imageHeight": 15,
+        "firstOutsideRow": 6,
+        "leak": {
+          "y": 6,
+          "distinctRgb": 318,
+          "redRange": 48,
+          "saturated": 0,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        "positionControl": {
+          "y": 7,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        "profile": [
+          {
+            "y": 3,
+            "distinctRgb": 8,
+            "redRange": 54,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 4,
+            "distinctRgb": 7,
+            "redRange": 48,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 5,
+            "distinctRgb": 11,
+            "redRange": 57,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 6,
+            "distinctRgb": 318,
+            "redRange": 48,
+            "saturated": 0,
+            "share": 0,
+            "position": "FIRST_OUTSIDE"
+          },
+          {
+            "y": 7,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 8,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 9,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          }
+        ],
+        "file": "/tmp/r61-leak/1440-dpr1.25-oldWillChange-rest.png"
+      },
+      "hover": {
+        "state": "hover",
+        "geo": {
+          "cardBottom": 629.33,
+          "scrimBottom": 629.33,
+          "videoBottom": 629.33,
+          "posterBottom": 632.17,
+          "posterOverhang": 2.84,
+          "maskImage": "none",
+          "willChange": "transform, box-shadow",
+          "cardLeft": 80.64,
+          "cardWidth": 680,
+          "cardTop": 344.81
+        },
+        "clip": {
+          "x": 80,
+          "y": 625,
+          "width": 680,
+          "height": 12
+        },
+        "imageHeight": 15,
+        "firstOutsideRow": 6,
+        "leak": {
+          "y": 6,
+          "distinctRgb": 581,
+          "redRange": 138,
+          "saturated": 611,
+          "share": 0.7188,
+          "position": "FIRST_OUTSIDE"
+        },
+        "positionControl": {
+          "y": 7,
+          "distinctRgb": 6,
+          "redRange": 6,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        "profile": [
+          {
+            "y": 3,
+            "distinctRgb": 9,
+            "redRange": 56,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 4,
+            "distinctRgb": 10,
+            "redRange": 78,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 5,
+            "distinctRgb": 12,
+            "redRange": 76,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 6,
+            "distinctRgb": 581,
+            "redRange": 138,
+            "saturated": 611,
+            "share": 0.7188,
+            "position": "FIRST_OUTSIDE"
+          },
+          {
+            "y": 7,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 8,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 9,
+            "distinctRgb": 5,
+            "redRange": 5,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          }
+        ],
+        "file": "/tmp/r61-leak/1440-dpr1.25-oldWillChange-hover.png"
+      }
+    },
+    {
+      "width": 820,
+      "dpr": 1,
+      "variant": "integrated",
+      "rest": {
+        "state": "rest",
+        "geo": {
+          "cardBottom": 621.59,
+          "scrimBottom": 621.59,
+          "videoBottom": 621.59,
+          "posterBottom": 621.59,
+          "posterOverhang": 0,
+          "maskImage": "none",
+          "willChange": "box-shadow",
+          "cardLeft": 45.92,
+          "cardWidth": 626.2,
+          "cardTop": 359.59
+        },
+        "clip": {
+          "x": 45,
+          "y": 617,
+          "width": 627,
+          "height": 12
+        },
+        "imageHeight": 12,
+        "firstOutsideRow": 5,
+        "leak": {
+          "y": 5,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        "positionControl": {
+          "y": 6,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        "profile": [
+          {
+            "y": 2,
+            "distinctRgb": 7,
+            "redRange": 48,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 3,
+            "distinctRgb": 9,
+            "redRange": 60,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 4,
+            "distinctRgb": 14,
+            "redRange": 52,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 5,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "FIRST_OUTSIDE"
+          },
+          {
+            "y": 6,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 7,
+            "distinctRgb": 3,
+            "redRange": 2,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 8,
+            "distinctRgb": 3,
+            "redRange": 2,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          }
+        ],
+        "file": "/tmp/r61-leak/820-dpr1-integrated-rest.png"
+      },
+      "hover": {
+        "state": "hover",
+        "geo": {
+          "cardBottom": 617.59,
+          "scrimBottom": 617.59,
+          "videoBottom": 617.59,
+          "posterBottom": 620.21,
+          "posterOverhang": 2.62,
+          "maskImage": "none",
+          "willChange": "box-shadow",
+          "cardLeft": 45.92,
+          "cardWidth": 626.2,
+          "cardTop": 355.59
+        },
+        "clip": {
+          "x": 45,
+          "y": 613,
+          "width": 627,
+          "height": 12
+        },
+        "imageHeight": 12,
+        "firstOutsideRow": 5,
+        "leak": {
+          "y": 5,
+          "distinctRgb": 6,
+          "redRange": 6,
+          "saturated": 0,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        "positionControl": {
+          "y": 6,
+          "distinctRgb": 6,
+          "redRange": 6,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        "profile": [
+          {
+            "y": 2,
+            "distinctRgb": 8,
+            "redRange": 61,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 3,
+            "distinctRgb": 10,
+            "redRange": 69,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 4,
+            "distinctRgb": 14,
+            "redRange": 68,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 5,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "FIRST_OUTSIDE"
+          },
+          {
+            "y": 6,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 7,
+            "distinctRgb": 5,
+            "redRange": 5,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 8,
+            "distinctRgb": 5,
+            "redRange": 5,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          }
+        ],
+        "file": "/tmp/r61-leak/820-dpr1-integrated-hover.png"
+      }
+    },
+    {
+      "width": 820,
+      "dpr": 1,
+      "variant": "oldWillChange",
+      "rest": {
+        "state": "rest",
+        "geo": {
+          "cardBottom": 621.59,
+          "scrimBottom": 621.59,
+          "videoBottom": 621.59,
+          "posterBottom": 621.59,
+          "posterOverhang": 0,
+          "maskImage": "none",
+          "willChange": "transform, box-shadow",
+          "cardLeft": 45.92,
+          "cardWidth": 626.2,
+          "cardTop": 359.59
+        },
+        "clip": {
+          "x": 45,
+          "y": 617,
+          "width": 627,
+          "height": 12
+        },
+        "imageHeight": 12,
+        "firstOutsideRow": 5,
+        "leak": {
+          "y": 5,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        "positionControl": {
+          "y": 6,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        "profile": [
+          {
+            "y": 2,
+            "distinctRgb": 7,
+            "redRange": 49,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 3,
+            "distinctRgb": 9,
+            "redRange": 61,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 4,
+            "distinctRgb": 14,
+            "redRange": 52,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 5,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "FIRST_OUTSIDE"
+          },
+          {
+            "y": 6,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 7,
+            "distinctRgb": 3,
+            "redRange": 2,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 8,
+            "distinctRgb": 3,
+            "redRange": 2,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          }
+        ],
+        "file": "/tmp/r61-leak/820-dpr1-oldWillChange-rest.png"
+      },
+      "hover": {
+        "state": "hover",
+        "geo": {
+          "cardBottom": 617.59,
+          "scrimBottom": 617.59,
+          "videoBottom": 617.59,
+          "posterBottom": 620.21,
+          "posterOverhang": 2.62,
+          "maskImage": "none",
+          "willChange": "transform, box-shadow",
+          "cardLeft": 45.92,
+          "cardWidth": 626.2,
+          "cardTop": 355.59
+        },
+        "clip": {
+          "x": 45,
+          "y": 613,
+          "width": 627,
+          "height": 12
+        },
+        "imageHeight": 12,
+        "firstOutsideRow": 5,
+        "leak": {
+          "y": 5,
+          "distinctRgb": 6,
+          "redRange": 6,
+          "saturated": 0,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        "positionControl": {
+          "y": 6,
+          "distinctRgb": 6,
+          "redRange": 6,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        "profile": [
+          {
+            "y": 2,
+            "distinctRgb": 8,
+            "redRange": 61,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 3,
+            "distinctRgb": 10,
+            "redRange": 69,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 4,
+            "distinctRgb": 14,
+            "redRange": 69,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 5,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "FIRST_OUTSIDE"
+          },
+          {
+            "y": 6,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 7,
+            "distinctRgb": 5,
+            "redRange": 5,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 8,
+            "distinctRgb": 5,
+            "redRange": 5,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          }
+        ],
+        "file": "/tmp/r61-leak/820-dpr1-oldWillChange-hover.png"
+      }
+    },
+    {
+      "width": 1440,
+      "dpr": 2,
+      "variant": "integrated",
+      "rest": {
+        "state": "rest",
+        "geo": {
+          "cardBottom": 633.33,
+          "scrimBottom": 633.33,
+          "videoBottom": 633.33,
+          "posterBottom": 633.33,
+          "posterOverhang": 0,
+          "maskImage": "none",
+          "willChange": "box-shadow",
+          "cardLeft": 80.64,
+          "cardWidth": 680,
+          "cardTop": 348.81
+        },
+        "clip": {
+          "x": 80,
+          "y": 629,
+          "width": 680,
+          "height": 12
+        },
+        "imageHeight": 24,
+        "firstOutsideRow": 9,
+        "leak": {
+          "y": 9,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        "positionControl": {
+          "y": 10,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        "profile": [
+          {
+            "y": 6,
+            "distinctRgb": 12,
+            "redRange": 60,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 7,
+            "distinctRgb": 16,
+            "redRange": 60,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 8,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 9,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "FIRST_OUTSIDE"
+          },
+          {
+            "y": 10,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 11,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 12,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          }
+        ],
+        "file": "/tmp/r61-leak/1440-dpr2-integrated-rest.png"
+      },
+      "hover": {
+        "state": "hover",
+        "geo": {
+          "cardBottom": 629.33,
+          "scrimBottom": 629.33,
+          "videoBottom": 629.33,
+          "posterBottom": 632.17,
+          "posterOverhang": 2.84,
+          "maskImage": "none",
+          "willChange": "box-shadow",
+          "cardLeft": 80.64,
+          "cardWidth": 680,
+          "cardTop": 344.81
+        },
+        "clip": {
+          "x": 80,
+          "y": 625,
+          "width": 680,
+          "height": 12
+        },
+        "imageHeight": 24,
+        "firstOutsideRow": 9,
+        "leak": {
+          "y": 9,
+          "distinctRgb": 6,
+          "redRange": 6,
+          "saturated": 0,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        "positionControl": {
+          "y": 10,
+          "distinctRgb": 6,
+          "redRange": 6,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        "profile": [
+          {
+            "y": 6,
+            "distinctRgb": 12,
+            "redRange": 69,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 7,
+            "distinctRgb": 16,
+            "redRange": 72,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 8,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 9,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "FIRST_OUTSIDE"
+          },
+          {
+            "y": 10,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 11,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 12,
+            "distinctRgb": 5,
+            "redRange": 5,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          }
+        ],
+        "file": "/tmp/r61-leak/1440-dpr2-integrated-hover.png"
+      }
+    },
+    {
+      "width": 1440,
+      "dpr": 2,
+      "variant": "oldWillChange",
+      "rest": {
+        "state": "rest",
+        "geo": {
+          "cardBottom": 633.33,
+          "scrimBottom": 633.33,
+          "videoBottom": 633.33,
+          "posterBottom": 633.33,
+          "posterOverhang": 0,
+          "maskImage": "none",
+          "willChange": "transform, box-shadow",
+          "cardLeft": 80.64,
+          "cardWidth": 680,
+          "cardTop": 348.81
+        },
+        "clip": {
+          "x": 80,
+          "y": 629,
+          "width": 680,
+          "height": 12
+        },
+        "imageHeight": 24,
+        "firstOutsideRow": 9,
+        "leak": {
+          "y": 9,
+          "distinctRgb": 16,
+          "redRange": 59,
+          "saturated": 0,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        "positionControl": {
+          "y": 10,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        "profile": [
+          {
+            "y": 6,
+            "distinctRgb": 7,
+            "redRange": 56,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 7,
+            "distinctRgb": 7,
+            "redRange": 60,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 8,
+            "distinctRgb": 12,
+            "redRange": 60,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 9,
+            "distinctRgb": 16,
+            "redRange": 59,
+            "saturated": 0,
+            "share": 0,
+            "position": "FIRST_OUTSIDE"
+          },
+          {
+            "y": 10,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 11,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 12,
+            "distinctRgb": 4,
+            "redRange": 3,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          }
+        ],
+        "file": "/tmp/r61-leak/1440-dpr2-oldWillChange-rest.png"
+      },
+      "hover": {
+        "state": "hover",
+        "geo": {
+          "cardBottom": 629.33,
+          "scrimBottom": 629.33,
+          "videoBottom": 629.33,
+          "posterBottom": 632.17,
+          "posterOverhang": 2.84,
+          "maskImage": "none",
+          "willChange": "transform, box-shadow",
+          "cardLeft": 80.64,
+          "cardWidth": 680,
+          "cardTop": 344.81
+        },
+        "clip": {
+          "x": 80,
+          "y": 625,
+          "width": 680,
+          "height": 12
+        },
+        "imageHeight": 24,
+        "firstOutsideRow": 9,
+        "leak": {
+          "y": 9,
+          "distinctRgb": 16,
+          "redRange": 72,
+          "saturated": 0,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        "positionControl": {
+          "y": 10,
+          "distinctRgb": 6,
+          "redRange": 6,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        "profile": [
+          {
+            "y": 6,
+            "distinctRgb": 8,
+            "redRange": 67,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 7,
+            "distinctRgb": 8,
+            "redRange": 72,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 8,
+            "distinctRgb": 12,
+            "redRange": 73,
+            "saturated": 0,
+            "share": 0,
+            "position": "inside"
+          },
+          {
+            "y": 9,
+            "distinctRgb": 16,
+            "redRange": 72,
+            "saturated": 0,
+            "share": 0,
+            "position": "FIRST_OUTSIDE"
+          },
+          {
+            "y": 10,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 11,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          },
+          {
+            "y": 12,
+            "distinctRgb": 6,
+            "redRange": 6,
+            "saturated": 0,
+            "share": 0,
+            "position": "below"
+          }
+        ],
+        "file": "/tmp/r61-leak/1440-dpr2-oldWillChange-hover.png"
+      }
+    }
+  ]
+}
