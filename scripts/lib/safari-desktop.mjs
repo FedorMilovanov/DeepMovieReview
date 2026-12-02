@@ -7,6 +7,9 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
+// R53 / D64: the same browser-side probe the Playwright path reads, so the two
+// transports cannot drift. The comment above documents what each field answers.
+import { LOAD_PROBE_JSON } from "./load-diagnostics.mjs";
 
 const executeFile = promisify(execFile);
 const nativeRun = async (file, args) => (await executeFile(file, args, { timeout: 20000, maxBuffer: 8 * 1024 * 1024 })).stdout.trim();
@@ -25,7 +28,7 @@ const probes = Object.freeze({
   // is whether the load event fired: navigation.loadEventStart separates "load
   // fired but readyState is stale in the probe" from "load never fired", and
   // navigation.type exposes a back_forward (bfcache) restore.
-  pending: "JSON.stringify((() => { const short = n => String(n).split('/').pop().slice(0, 60); const resources = performance.getEntriesByType('resource').filter(e => e.responseEnd === 0).slice(0, 5).map(e => ({ name: short(e.name), type: e.initiatorType })); const images = [...document.images].filter(i => !i.complete).slice(0, 5).map(i => ({ src: short(i.currentSrc || i.src), loading: i.loading })); const nav = performance.getEntriesByType('navigation')[0] || null; const round = v => (typeof v === 'number' ? Math.round(v) : null); return { resources, images, resourceCount: performance.getEntriesByType('resource').length, imageCount: document.images.length, loadFired: nav ? nav.loadEventStart > 0 : null, navigation: nav ? { type: nav.type, responseEnd: round(nav.responseEnd), domContentLoaded: round(nav.domContentLoadedEventEnd), loadEventStart: round(nav.loadEventStart), loadEventEnd: round(nav.loadEventEnd) } : null }; })())",
+  pending: LOAD_PROBE_JSON,
 });
 export function safariProbe(name) {
   assert.ok(Object.hasOwn(probes, name), "Unknown native Safari read-only probe");

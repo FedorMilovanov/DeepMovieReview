@@ -443,7 +443,7 @@ async function fakeSafari(state, overrides = {}, extraGlobals = {}) {
       if (script.includes("do JavaScript")) {
         return runInNewContext(args[3], {
           location: { href: url }, innerWidth: 320, outerWidth: 960, devicePixelRatio: 3, ...extraGlobals,
-          document: { readyState: "complete", fonts: { status: "loaded" }, documentElement: { scrollWidth: 320 }, ...state },
+          document: { readyState: "complete", fonts: { status: "loaded" }, documentElement: { scrollWidth: 320 }, querySelectorAll: () => [], ...state },
         });
       }
       return "";
@@ -1445,8 +1445,12 @@ test("CI can be dispatched without a push, and no job or coverage was traded for
 test("the readiness payload says whether load fired at all, not only what is pending (D60)", async () => {
   // R51 / D60. The first live holder payload (dispatch run 46905120054, job
   // 143545104637, /making) came back with resources:[] and images:[] and
-  // resourceCount 28 — nothing was pending, yet readyState stayed interactive.
-  // That refutes "a subresource holds load". The next discriminator is whether
+  // resourceCount 28 — no unfinished entry was listed, yet readyState stayed
+  // interactive. R53 / D65 corrected the reading of that payload: Resource Timing
+  // does not enumerate in-flight requests, so an empty list never proved "nothing
+  // is pending" — a stalled script or stylesheet looks exactly like this. The
+  // `declared`/`recorded`/`suspected` counters below cover that blind spot.
+  // The next discriminator is whether
   // the load event fired: navigation.loadEventStart > 0 means it fired and the
   // probe's readyState is stale; 0 means it never fired. navigation.type also
   // exposes a back_forward (bfcache) restore, which does not re-fire load.
@@ -1763,4 +1767,137 @@ test("D63: a queued job has no run duration — the API's started_at placeholder
   assert.throws(() => jobTiming(null), TypeError);
   assert.throws(() => jobTiming({ name: "x" }), /created_at/);
   assert.throws(() => jobTiming({ ...queued, created_at: "not a date" }), /Unparseable/);
+});
+
+/* ── R53 / D64–D65: one load diagnostic for both transports, and its blind spot ── */
+
+test("D64: both transports read the same probe and the goto wrapper keeps the original failure", async () => {
+  const { LOAD_PROBE_EXPRESSION, LOAD_PROBE_JSON, LOAD_DIAGNOSTIC_LIMIT, formatLoadDiagnostics, gotoWithLoadDiagnostics } =
+    await import("../scripts/lib/load-diagnostics.mjs");
+  const { safariProbe } = await import("../scripts/lib/safari-desktop.mjs");
+  // One source of truth: the Apple Events payload is the same expression.
+  assert.equal(safariProbe("pending"), LOAD_PROBE_JSON);
+  assert.equal(LOAD_PROBE_JSON, `JSON.stringify(${LOAD_PROBE_EXPRESSION})`);
+  assert.equal(LOAD_DIAGNOSTIC_LIMIT, 1200);
+  assert.equal(formatLoadDiagnostics(null), "null");
+  const long = formatLoadDiagnostics({ blob: "x".repeat(5000) });
+  assert.ok(long.length <= LOAD_DIAGNOSTIC_LIMIT, `bounded payload: ${long.length}`);
+
+  // Success path: options pass through untouched, no probe is read, response returned.
+  const calls = [];
+  const response = { status: () => 200 };
+  const healthy = {
+    goto: async (url, options) => { calls.push(["goto", url, options]); return response; },
+    evaluate: async () => { calls.push(["evaluate"]); return {}; },
+  };
+  const options = { waitUntil: "load", timeout: 30000 };
+  assert.equal(await gotoWithLoadDiagnostics(healthy, "http://x/a", options), response);
+  assert.deepEqual(calls, [["goto", "http://x/a", options]]);
+  assert.deepEqual(options, { waitUntil: "load", timeout: 30000 }, "the caller's options must not be mutated");
+
+  // Failure path: the original error object, message and frames survive.
+  const original = new Error("page.goto: Timeout 30000ms exceeded.");
+  const originalFrames = original.stack.split("\n").slice(1).join("\n");
+  let thrown;
+  const failing = {
+    goto: async () => { throw original; },
+    evaluate: async (expression) => {
+      assert.equal(expression, LOAD_PROBE_EXPRESSION, "the wrapper must read the shared probe");
+      return { loadFired: false, suspected: ["scripts"] };
+    },
+  };
+  try { await gotoWithLoadDiagnostics(failing, "http://x/a", { waitUntil: "load" }); }
+  catch (error) { thrown = error; }
+  assert.equal(thrown, original, "the original error must be rethrown, not replaced");
+  assert.match(thrown.message, /Timeout 30000ms exceeded/);
+  assert.match(thrown.message, /Navigation diagnostics \(awaited load\)/);
+  assert.match(thrown.message, /"loadFired":false/);
+  assert.match(thrown.message, /"suspected":\["scripts"\]/);
+  assert.ok(thrown.stack.endsWith(originalFrames), "the original frames must survive");
+
+  // A page that cannot be probed reports probeError, never a healthy payload.
+  const dead = { goto: async () => { throw new Error("Target closed"); }, evaluate: async () => { throw new Error("Target closed"); } };
+  await assert.rejects(gotoWithLoadDiagnostics(dead, "http://x/a", {}), error => {
+    assert.match(error.message, /"probeError":"Target closed"/);
+    assert.match(error.message, /awaited load/);
+    return true;
+  });
+
+  // Every navigation in the mobile audit goes through the wrapper.
+  const mobile = readFileSync("scripts/mobile-path-audit.mjs", "utf8");
+  assert.equal(/\bpage\.goto\(/.test(mobile), false, "a bare page.goto would lose the diagnostic");
+  assert.equal(/\bcraftPage\.goto\(/.test(mobile), false);
+  assert.equal((mobile.match(/gotoWithLoadDiagnostics\(/g) ?? []).length, 7);
+  assert.match(mobile, /import \{ gotoWithLoadDiagnostics \} from "\.\/lib\/load-diagnostics\.mjs"/);
+});
+
+test("D65: an empty resource list is not proof — the probe names the suspected holder kind", async () => {
+  const { LOAD_PROBE_EXPRESSION } = await import("../scripts/lib/load-diagnostics.mjs");
+  const { runInNewContext } = await import("node:vm");
+  // Modelled on the four planted Chromium 153 controls (R53): a stalled script
+  // and a stalled stylesheet both yield resources:[] and images:[], which is the
+  // exact shape of the live macOS Safari payload. Resource Timing does not
+  // enumerate in-flight requests, so declared-vs-recorded is the discriminator.
+  // Both transports serialise the result (Apple Events returns JSON, Playwright
+  // structured-clones it), so the fixture round-trips it the same way.
+  const probe = ({ entries = [], images = [], scripts = 0, styles = 0, nav = null }) => JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
+    performance: { getEntriesByType: kind => (kind === "resource" ? entries : kind === "navigation" && nav ? [nav] : []) },
+    document: {
+      images,
+      querySelectorAll: selector => new Array(selector === "script[src]" ? scripts : selector.includes("stylesheet") ? styles : 0),
+    },
+  })));
+  const navNever = { type: "navigate", responseEnd: 7, domContentLoadedEventEnd: 0, loadEventStart: 0, loadEventEnd: 0 };
+
+  const stalledScript = probe({ scripts: 1, nav: navNever });
+  assert.deepEqual(stalledScript.resources, [], "Resource Timing shows nothing for an in-flight script");
+  assert.deepEqual(stalledScript.images, []);
+  assert.deepEqual(stalledScript.suspected, ["scripts"], "the holder kind must still be named");
+  assert.equal(stalledScript.loadFired, false);
+  assert.deepEqual(stalledScript.declared, { scripts: 1, styles: 0, images: 0 });
+  assert.deepEqual(stalledScript.recorded, { scripts: 0, styles: 0, images: 0 });
+
+  const stalledStyle = probe({ styles: 1, nav: navNever });
+  assert.deepEqual(stalledStyle.suspected, ["styles"]);
+  assert.deepEqual(stalledStyle.resources, []);
+
+  const stalledImage = probe({ images: [{ complete: false, currentSrc: "http://x/stall.avif", loading: "auto" }], nav: navNever });
+  assert.deepEqual(stalledImage.suspected, ["images"]);
+  assert.deepEqual(stalledImage.images, [{ src: "stall.avif", loading: "auto" }]);
+  assert.equal(stalledImage.lazyIncomplete, 0);
+
+  // A lazy image does not block load: it must not be blamed for the timeout.
+  const lazy = probe({
+    images: [{ complete: false, currentSrc: "http://x/lazy.avif", loading: "lazy" }],
+    nav: { ...navNever, loadEventStart: 18, loadEventEnd: 18 },
+  });
+  assert.deepEqual(lazy.images, []);
+  assert.equal(lazy.lazyIncomplete, 1);
+  assert.deepEqual(lazy.suspected, []);
+  assert.equal(lazy.loadFired, true);
+
+  // Balanced: every declared subresource is recorded, so nothing is suspected.
+  const healthy = probe({
+    scripts: 1, styles: 1,
+    images: [{ complete: true, currentSrc: "http://x/a.avif", loading: "eager" }],
+    entries: [
+      { name: "http://x/a.js", responseEnd: 5, initiatorType: "script" },
+      { name: "http://x/a.css", responseEnd: 6, initiatorType: "link" },
+      { name: "http://x/a.avif", responseEnd: 7, initiatorType: "img" },
+    ],
+    nav: { ...navNever, loadEventStart: 20, loadEventEnd: 21 },
+  });
+  assert.deepEqual(healthy.suspected, []);
+  assert.deepEqual(healthy.recorded, { scripts: 1, styles: 1, images: 1 });
+  assert.equal(healthy.loadFired, true);
+
+  // A stylesheet imported from CSS is recorded as "css" and still counts.
+  const imported = probe({ styles: 1, entries: [{ name: "http://x/b.css", responseEnd: 4, initiatorType: "css" }] });
+  assert.deepEqual(imported.suspected, []);
+
+  // Unknown stays unknown, and the payload still fits one annotation.
+  const noNav = probe({ scripts: 1 });
+  assert.equal(noNav.loadFired, null);
+  assert.equal(noNav.navigation, null);
+  assert.ok(JSON.stringify(stalledScript).length < 700, `payload must stay bounded: ${JSON.stringify(stalledScript).length}`);
 });

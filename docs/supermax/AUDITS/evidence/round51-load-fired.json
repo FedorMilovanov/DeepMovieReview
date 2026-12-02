@@ -30,8 +30,14 @@
     },
     "route": "/films/the-truman-show/making",
     "signature": "readyState interactive, fonts loaded, href matched",
-    "interpretation": "resources:[] and images:[] with resourceCount 28 => NOTHING was pending. The 'a subresource holds load' hypothesis is refuted by direct measurement on the runner.",
-    "consequence": "the readiness contract requires readyState complete; the page had everything finished. The next discriminator is whether the load event fired at all."
+    "interpretation": "CORRECTED in R53 / D65 by planted Chromium 153 controls: Resource Timing does not enumerate in-flight requests. A stalled <script src> and a stalled stylesheet both produce resources:[] and images:[] with loadFired:false — exactly this payload. An empty list therefore never proved that nothing was pending; it only proves no image was incomplete and no recorded entry had responseEnd 0. The subresource hypothesis is NOT refuted. The probe now reports declared/recorded/suspected per kind to cover the blind spot.",
+    "consequence": "the readiness contract requires readyState complete; the page had everything finished. The next discriminator is whether the load event fired at all.",
+    "firstInterpretationWasTooStrong": "resources:[] and images:[] with resourceCount 28 => NOTHING was pending. The 'a subresource holds load' hypothesis is refuted by direct measurement on the runner.",
+    "correctedBy": {
+      "round": 53,
+      "defect": "D65",
+      "evidence": "round53-load-diagnostics.json"
+    }
   },
   "d60": {
     "what": "the holder probe now also reports loadFired (navigation.loadEventStart > 0) and navigation {type, responseEnd, domContentLoaded, loadEventStart, loadEventEnd}",

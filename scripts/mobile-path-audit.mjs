@@ -8,6 +8,9 @@ import { chromium, firefox, webkit } from "playwright-core";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { workflowError } from "./lib/audit-report.mjs";
+// R53 / D64: a bare `page.goto` timeout named the wall but not the reason. The
+// wrapper reads the same load diagnostic native Safari reads, only on failure.
+import { gotoWithLoadDiagnostics } from "./lib/load-diagnostics.mjs";
 
 const base = (process.env.BASE_URL ?? "http://127.0.0.1:3212").replace(/\/$/, "");
 const engineName = process.env.MOBILE_BROWSER ?? "chromium";
@@ -128,7 +131,7 @@ try {
     const context = await browser.newContext({ viewport: { width, height: 844 }, javaScriptEnabled: js, reducedMotion: "reduce" });
     page = await context.newPage();
     await check(`${width}px ${js ? "JS" : "no JS"} homepage → scene → evidence by keyboard`, async () => {
-      await page.goto(`${base}/`, { waitUntil: "load" });
+      await gotoWithLoadDiagnostics(page, `${base}/`, { waitUntil: "load" });
       const entry = page.locator('a[href$="#scene-truman-sc-day-10909"]');
       assert.equal(await entry.count(), 1);
       await entry.focus();
@@ -186,7 +189,7 @@ try {
       }
     });
     await check(`${width}px ${js ? "JS" : "no JS"} article columns by keyboard`, async () => {
-      await page.goto(`${base}/films/the-truman-show/article?spoilers=full`, { waitUntil: "load" });
+      await gotoWithLoadDiagnostics(page, `${base}/films/the-truman-show/article?spoilers=full`, { waitUntil: "load" });
       for (const figure of await page.locator(".articleTableFigure").all()) {
         assert.equal(await figure.locator(".articleTableScrollHint").isVisible(), true);
         const viewport = figure.locator(".articleTableViewport");
@@ -218,14 +221,14 @@ try {
   page = await context.newPage();
   await check("all spoiler levels: projected scenes, lens readings and article server data", async () => {
     for (const level of ["none", "minor", "major", "ending", "full"]) {
-      const film = await page.goto(`${base}/films/the-truman-show?spoilers=${level}`, { waitUntil: "load" });
+      const film = await gotoWithLoadDiagnostics(page, `${base}/films/the-truman-show?spoilers=${level}`, { waitUntil: "load" });
       assert.equal(film.status(), 200);
       const raw = await film.text();
       const endAllowed = level === "ending" || level === "full";
       assert.equal(raw.includes("Он отвечает привычным приветствием"), endAllowed, `${level} film HTML/RSC`);
       assert.equal(await page.locator("#evidence-truman-ev-wall").count(), endAllowed ? 1 : 0);
       assert.equal(await page.locator("#scene-lenses-truman-sc-day-10909 li strong").count(), 6);
-      const article = await page.goto(`${base}/films/the-truman-show/article?spoilers=${level}`, { waitUntil: "load" });
+      const article = await gotoWithLoadDiagnostics(page, `${base}/films/the-truman-show/article?spoilers=${level}`, { waitUntil: "load" });
       const html = await article.text();
       assert.equal(html.includes("Весь рекламный текст относится к ножу"), level === "full", `${level} correction HTML/RSC`);
       assert.equal(await page.locator(".articleCorrections").count(), level === "full" ? 1 : 0);
@@ -235,9 +238,9 @@ try {
     const craftContext = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: js, reducedMotion: "reduce" });
     const craftPage = await craftContext.newPage(); page = craftPage;
     await check(`radio craft disclosure at MINOR, keyboard and ${js ? "JS" : "no JS"}`, async () => {
-      await craftPage.goto(`${base}/films/the-truman-show?spoilers=none`, { waitUntil: "load" });
+      await gotoWithLoadDiagnostics(craftPage, `${base}/films/the-truman-show?spoilers=none`, { waitUntil: "load" });
       assert.equal(await craftPage.locator(".filmCraftDetail").count(), 0, "MINOR craft detail must not enter NONE DOM");
-      await craftPage.goto(`${base}/films/the-truman-show?spoilers=minor`, { waitUntil: "load" });
+      await gotoWithLoadDiagnostics(craftPage, `${base}/films/the-truman-show?spoilers=minor`, { waitUntil: "load" });
       const detail = craftPage.locator(".filmCraftDetail");
       assert.equal(await detail.count(), 1);
       await detail.locator("summary").focus(); await craftPage.keyboard.press("Enter");
@@ -253,7 +256,7 @@ try {
   }
   page = await context.newPage();
   await check("CSS zoom 200% layout stress: measurement columns still reachable", async () => {
-    await page.goto(`${base}/films/the-truman-show/article?spoilers=full`, { waitUntil: "load" });
+    await gotoWithLoadDiagnostics(page, `${base}/films/the-truman-show/article?spoilers=full`, { waitUntil: "load" });
     await page.addStyleTag({ content: "html { zoom: 2 }" });
     const viewport = page.locator(".articleTableViewport").first();
     await viewport.scrollIntoViewIfNeeded();
