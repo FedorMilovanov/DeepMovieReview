@@ -2123,3 +2123,181 @@ test("D70: a labs marker that prints a label inside a bordered circle centres th
   assert.equal(declaration(base, "width"), "38px");
   assert.equal(declaration(active, "width"), "48px");
 });
+
+// R56 / D71 — the reduced-motion audit measured five routes, only ambient motion,
+// and one animation at a time. Three planted controls proved the gaps: an idle
+// transition is invisible to ambient sampling; a slow rAF loop travelled 40px
+// under `reduce` while 42 registry entries produced ZERO perceptible verdicts.
+test("D71: reduced motion is measured across the labs, during interactions, and by cumulative geometry", async () => {
+  const { geometryMotion, GEOMETRY_MOTION, verifyGeometryControls, interactionsFor, LAB_INTERACTIONS,
+    recordMotionGeometry, plantMotionControls, removeMotionControls } = await import("../scripts/lib/motion-interactions.mjs");
+  const { perceptibleMotion } = await import("../scripts/lib/motion-contract.mjs");
+  const { discoverLabs } = await import("../scripts/lib/lab-routes.mjs");
+
+  // The measured blind spot, stated deterministically: 20px/s at 60fps is a
+  // 0.33px step. Every per-animation verdict says stillness...
+  const step = 40 / 120;
+  for (let i = 1; i < 120; i++) {
+    assert.equal(perceptibleMotion({ keyframes: [{ transform: `translateX(${(i - 1) * step}px)` }, { transform: `translateX(${i * step}px)` }],
+      iterations: 1, duration: 0.01 }).perceptible, false, `frame ${i} is below the per-animation threshold`);
+  }
+  // ...while the same movement, measured as a path, is 40px of travel.
+  const path = Array.from({ length: 121 }, (_, i) => [i * step, 0]);
+  const slow = geometryMotion(path);
+  assert.equal(slow.moves, true);
+  assert.ok(Math.abs(slow.travel - 40) < 1e-9, `cumulative travel must be 40px, measured ${slow.travel}`);
+  // Positions are quantised to half a pixel, so a 0.33px step does not always
+  // produce a new bucket; the path is still far above the three-position floor.
+  assert.ok(slow.distinct >= 60, `a 40px path must be a path, measured ${slow.distinct} distinct positions`);
+  assert.equal(geometryMotion(Array.from({ length: 41 }, (_, i) => [i, 0])).distinct, 41);
+
+  // An instant reflow is not motion: two positions, no path. This is what a
+  // 0.01ms transition looks like under the product's blanket reduce rule.
+  assert.equal(geometryMotion([[0, 0], [40, 0]]).moves, false);
+  assert.equal(geometryMotion([[0, 0], [40, 0], [40, 0], [40, 0]]).moves, false, "repeated samples of one jump are still one jump");
+  assert.equal(geometryMotion([[0, 0], [20, 0], [40, 0]]).moves, true);
+  // Bounds are exact, not approximate.
+  assert.equal(geometryMotion([[0, 0], [GEOMETRY_MOTION.travelPx / 2, 0], [GEOMETRY_MOTION.travelPx, 0]]).moves, false);
+  assert.equal(geometryMotion([[0, 0], [GEOMETRY_MOTION.travelPx / 2, 0], [GEOMETRY_MOTION.travelPx + 0.001, 0]]).moves, true);
+  assert.equal(GEOMETRY_MOTION.minDistinctPositions, 3);
+  // Diagonal travel is Euclidean, not per-axis.
+  assert.equal(geometryMotion([[0, 0], [0.6, 0.6], [0.8, 0.8]]).moves, true);
+  // Degenerate input never invents motion, and a wrong type is an error.
+  assert.equal(geometryMotion([]).moves, false);
+  assert.equal(geometryMotion([[0, 0]]).moves, false);
+  assert.equal(geometryMotion([[0, 0], [Number.NaN, 0], [40, 0]]).moves, false);
+  assert.throws(() => geometryMotion(null), TypeError);
+
+  // A run whose planted motion went unseen is not evidence of stillness.
+  assert.throws(() => verifyGeometryControls([], []), /planted no geometry control/);
+  assert.throws(() => verifyGeometryControls(["trigger", "slow"], [{ moves: true }]), /failed to detect planted motion/);
+  assert.throws(() => verifyGeometryControls(["trigger", "slow"], [{ moves: true }, { moves: false }]), /failed to detect planted motion/);
+  assert.throws(() => verifyGeometryControls(["trigger", "slow"], [undefined, { moves: true }]), /failed to detect planted motion/);
+  assert.equal(verifyGeometryControls(["trigger", "slow"], [{ moves: true }, { moves: true }]), true);
+
+  // Coverage: every discovered lab has an interaction plan, and an unknown lab
+  // is an error rather than an unmeasured pass.
+  const labs = discoverLabs();
+  assert.ok(labs.length >= 6, `the lab family is discovered, found ${labs.length}`);
+  for (const route of labs) {
+    const plan = interactionsFor(route);
+    assert.ok(plan.length >= 1, `${route} needs at least one driven control`);
+    for (const step of plan) {
+      assert.ok(["click", "hover"].includes(step.kind), `${route}: unknown interaction kind ${step.kind}`);
+      assert.ok(typeof step.selector === "string" && step.selector.length > 0);
+      assert.ok(typeof step.label === "string" && step.label.length > 0);
+    }
+  }
+  assert.throws(() => interactionsFor("/labs/not-a-lab"), /No reduced-motion interaction plan/);
+  assert.equal(Object.isFrozen(LAB_INTERACTIONS), true);
+
+  const audit = readFileSync("scripts/reduced-motion-audit.mjs", "utf8");
+  // The route family is discovered, not remembered.
+  assert.match(audit, /import \{ discoverLabs \} from "\.\/lib\/lab-routes\.mjs";/);
+  assert.match(audit, /process\.env\.MOTION_ROUTES \?\? \[MAIN_ROUTES, discoverLabs\(\)\.join\(","\)\]\.join\(","\)/);
+  // The interaction phase drives the plan and judges geometry unconditionally.
+  assert.match(audit, /route\.startsWith\("\/labs\/"\) \? interactionsFor\(route\)/);
+  assert.match(audit, /^\s*verifyGeometryControls\(\["trigger", "slow"\], \[c1\.find\(m => m\.controlKind === "trigger"\), c2\.find\(m => m\.controlKind === "slow"\)\]\);$/m,
+    "the geometry control must be verified unconditionally, not behind a guard");
+  assert.match(audit, /page\.evaluate\(recordMotionGeometry,/);
+  assert.match(audit, /page\.evaluate\(plantMotionControls, \{ travelPx: 40, slowDurationMs: 2000 \}\)/);
+  assert.match(audit, /page\.evaluate\(removeMotionControls\)/);
+  // Every element the audit plants is excluded from product movers — including
+  // the registry control, whose infinite loop otherwise reads as a violation.
+  for (const selector of ["[data-motion-control]", "[data-motion-trigger-control]", "[data-motion-slow-control]"]) {
+    assert.ok(audit.includes(`"${selector}"`), `${selector} must be recognised as a planted control`);
+  }
+  // A scroll during the window is re-measured and then fails; it is never
+  // compensated, because no single compensation is right for fixed and in-flow boxes.
+  const recorder = recordMotionGeometry.toString();
+  assert.match(recorder, /tracks\[i\]\.push\(\[box\.left, box\.top\]\)/);
+  assert.equal(/scroll0\.x|scrollX - scroll0/.test(recorder.replace(/resolve\(\{ samples: taken, scrolled: \[scrollX - scroll0\.x, scrollY - scroll0\.y\], tracks: out \}\);/, "")), false,
+    "positions must not be shifted by the page scroll delta");
+  assert.match(audit, /report\.unstable\.push\(\{ route, step: step\.label, scrolled: observed\.scrolled \}\)/);
+  assert.match(audit, /report\.violations\.length > 0 \|\| report\.geometryViolations\.length > 0 \|\| report\.unstable\.length > 0/);
+  // Execute the recorder in a page-like context. A source regex cannot see a
+  // track that lost its control kind: that mutation survived the first version
+  // of this gate, and it would break control identification at runtime.
+  const { runInNewContext } = await import("node:vm");
+  const runRecorder = async (controlSelectors) => {
+    // The shim advances the clock when a frame is requested, so the first
+    // observed sample must be index 0, not index 1.
+    let tick = -1;
+    const element = (tag, attrs, path, className = "") => ({
+      tagName: tag.toUpperCase(), id: "", className, isConnected: true, parentElement: null,
+      getBoundingClientRect: () => {
+        const at = path[Math.max(0, Math.min(tick, path.length - 1))];
+        return { left: at[0], top: at[1], width: 9, height: 9 };
+      },
+      matches: (selector) => Object.keys(attrs).some(name => selector === `[${name}]`),
+      closest: () => null,
+    });
+    const elements = [
+      element("div", {}, [[0, 0], [20, 0], [40, 0]], "product"),
+      element("div", { "data-motion-trigger-control": "true" }, [[0, 200], [20, 200], [40, 200]]),
+      element("div", { "data-motion-slow-control": "true" }, [[0, 220], [0.33, 220], [0.66, 220]]),
+      element("div", { "data-motion-control": "true" }, [[0, 0], [0, 22], [0, 40]]),
+    ];
+    const sandbox = {
+      document: { querySelectorAll: () => elements },
+      getComputedStyle: () => ({ position: "static", display: "block", overflowX: "visible", overflowY: "visible" }),
+      scrollX: 0, scrollY: 0, performance: { now: () => tick * 70 },
+      requestAnimationFrame: (callback) => { tick += 1; callback(tick * 70); return tick; },
+      setTimeout: (callback) => { callback(); return tick; },
+    };
+    // Cross-realm values are JSON round-tripped: deepEqual on another realm's
+    // arrays fails on reference identity, not on structure (the R53 lesson).
+    const observation = await runInNewContext(`(${recordMotionGeometry.toString()})(s)`,
+      { ...sandbox, s: { samples: 3, intervalMs: 70, controlSelectors } });
+    return JSON.parse(JSON.stringify(observation));
+  };
+  const recorded = await runRecorder(["[data-motion-control]", "[data-motion-trigger-control]", "[data-motion-slow-control]"]);
+  assert.equal(recorded.tracks.length, 4);
+  const byClass = recorded.tracks.find(track => track.target.endsWith(".product"));
+  assert.equal(byClass.control, false);
+  assert.equal(byClass.controlKind, null);
+  assert.equal(geometryMotion(byClass.positions).moves, true, "a 40px path in three samples is motion");
+  assert.deepEqual(recorded.tracks.map(track => track.controlKind), [null, "trigger", "slow", null]);
+  assert.deepEqual(recorded.tracks.map(track => track.control), [false, true, true, true]);
+  assert.deepEqual(recorded.scrolled, [0, 0]);
+  // The registry control loops forever by design; without its selector it reads
+  // as a product mover, which is exactly the phantom violation measured in R56.
+  const withoutRegistry = await runRecorder(["[data-motion-trigger-control]", "[data-motion-slow-control]"]);
+  assert.equal(withoutRegistry.tracks[3].control, false);
+  assert.equal(geometryMotion(withoutRegistry.tracks[3].positions).moves, true);
+
+  // The controls themselves must be able to move under the blanket reduce rule.
+  const planter = plantMotionControls.toString();
+  assert.match(planter, /trigger\.animate\(/, "the trigger control uses WAAPI so CSS !important cannot flatten it");
+  assert.match(planter, /requestAnimationFrame\(step\)/, "the slow control is rAF-driven");
+  assert.match(removeMotionControls.toString(), /data-motion-trigger-control\],\[data-motion-slow-control\]/);
+});
+
+// R56 / D72 — the motion contract claimed the product had no blanket reduce kill.
+// Measured on a real control under reduce: transition-duration 1e-05s,
+// animation-duration 1e-05s, animation-iteration-count 1, html[data-reduced-motion=true].
+test("D72: the product's blanket reduce floor is a measured fact, and the contract states it", () => {
+  const css = readFileSync("src/styles/experience.css", "utf8");
+  const rules = [];
+  postcss.parse(css).walkRules((rule) => rules.push(rule));
+  const blanket = rules.filter((rule) => {
+    let media = null;
+    for (let parent = rule.parent; parent; parent = parent.parent) if (parent.type === "atrule" && /prefers-reduced-motion: reduce/.test(parent.params)) media = parent;
+    return media && rule.selectors.includes("*");
+  });
+  assert.equal(blanket.length, 1, "the blanket reduce rule is declared once");
+  const declaration = (name) => blanket[0].nodes.find((node) => node.type === "decl" && node.prop === name);
+  assert.equal(declaration("transition-duration").value, "0.01ms");
+  assert.equal(declaration("transition-duration").important, true);
+  assert.equal(declaration("animation-duration").value, "0.01ms");
+  assert.equal(declaration("animation-iteration-count").value, "1");
+  // The same floor is applied for the provider's explicit attribute.
+  const attributeBlanket = rules.find((rule) => rule.selectors.includes('html[data-reduced-motion="true"] *'));
+  assert.ok(attributeBlanket, "the explicit reduced-motion attribute carries the same floor");
+  assert.equal(attributeBlanket.nodes.find((node) => node.prop === "transition-duration").value, "0.01ms");
+  // The contract must not keep asserting the opposite of what the CSS does.
+  const contract = readFileSync("scripts/lib/motion-contract.mjs", "utf8");
+  assert.equal(/not a blanket kill/.test(contract), false, "the measured blanket rule contradicts that claim");
+  assert.match(contract, /blanket/i);
+  assert.match(contract, /0\.01ms/);
+});

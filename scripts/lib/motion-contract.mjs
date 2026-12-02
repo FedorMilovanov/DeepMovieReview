@@ -1,8 +1,16 @@
 /** Perceptible-motion contract for prefers-reduced-motion (R49 / D58).
  *
- * The product honours reduced motion through an explicit selector allowlist
- * (src/styles/optics/accessibility.css and per-module blocks), not a blanket
- * kill, so a newly animated element can escape it. A gate that merely counts
+ * The product honours reduced motion in two layers, and R56 measured both:
+ * a blanket floor in src/styles/experience.css (`*` under the media query and
+ * under html[data-reduced-motion="true"]: transition-duration 0.01ms !important,
+ * animation-duration 0.01ms !important, animation-iteration-count 1) plus an
+ * explicit selector allowlist (src/styles/optics/accessibility.css and
+ * per-module blocks). The earlier claim here that there was "no blanket kill"
+ * was wrong: measured on a live control under reduce, transitionDuration is
+ * 1e-05s. The floor flattens CSS transitions and animations, but it does NOT
+ * reach WAAPI timings set in JavaScript or rAF-driven style writes — which is
+ * why the keyframe rule below still matters, and why R56 added a cumulative
+ * geometry sampler next to it. A gate that merely counts
  * running animations would be wrong in the other direction: on
  * /films/the-truman-show/article?spoilers=full the verdict-core optics element
  * keeps two 12 s WAAPI animations under `reduce`, but their keyframes measure

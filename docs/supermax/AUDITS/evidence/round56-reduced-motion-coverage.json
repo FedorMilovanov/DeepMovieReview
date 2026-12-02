@@ -1,0 +1,261 @@
+{
+  "round": 56,
+  "date": "2026-12-02",
+  "branch": "arena/070bf537-deepmoviereview",
+  "headBeforeRound": "253e46f2bb005ef379b55f7d1805e3c17992f51c",
+  "measuredWorkingTree": {
+    "note": "measurements taken on HEAD 253e46f plus the uncommitted R56 files; the instrument files are byte-identical to the versions the final audit ran against",
+    "files": [
+      "scripts/lib/motion-interactions.mjs",
+      "scripts/reduced-motion-audit.mjs",
+      "scripts/lib/motion-contract.mjs",
+      "tests/style-contract.test.mjs"
+    ],
+    "gitDiffSha256": "2777aed85d767ed88260995cd89bf6c95677374e67551ea1302e9d795a5870f0",
+    "newFileSha256": "4b16080202f9c167d9a0e51f62d6d925682a59fc8afb9c76f8092313dd7a6f32"
+  },
+  "standard": {
+    "sha": "f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8",
+    "bytes": 28651,
+    "identicalToRound55": true,
+    "copiedIntoProduct": false
+  },
+  "toolchain": {
+    "node": "v22.22.3",
+    "chromium": "153.0.8010.0",
+    "playwright-core": "1.64.1",
+    "next": "16.4.6",
+    "baseUrl": "http://127.0.0.1:3717 (production build of this working tree)"
+  },
+  "D71": {
+    "claim": "the reduced-motion gate could not see the labs, interaction-triggered motion, or sustained sub-threshold motion",
+    "blindSpot1Coverage": {
+      "before": "MOTION_ROUTES defaulted to the same five addresses as the accessibility audit; the six /labs/* pages were measured by nobody",
+      "after": "routes = MAIN_ROUTES + discoverLabs(); 11 routes measured"
+    },
+    "blindSpot2Trigger": {
+      "method": "a CSS transition planted on each lab but not yet triggered, then triggered",
+      "ambientAnimationsBeforePlanting": {
+        "/labs/living-frame": 0,
+        "/labs/moral-lens": 0,
+        "/labs/narrative-permission": 0,
+        "/labs/relationship-observatory": 0,
+        "/labs/scene-autopsy": 0,
+        "/labs/six-lenses": 0
+      },
+      "ambientAnimationsWithIdleTransition": {
+        "/labs/living-frame": 0,
+        "/labs/moral-lens": 0,
+        "/labs/narrative-permission": 0,
+        "/labs/relationship-observatory": 0,
+        "/labs/scene-autopsy": 0,
+        "/labs/six-lenses": 0
+      },
+      "afterTrigger": "the interaction recorder saw transitionrun + transitionstart and one running animation on every lab",
+      "conclusion": "ambient sampling is structurally blind to interaction-triggered motion; every lab animates only on interaction"
+    },
+    "blindSpot3Aggregation": {
+      "method": "a rAF-driven element under reduce; registry entries judged one at a time by perceptibleMotion, geometry judged as a path",
+      "slowControl": {
+        "speedPxPerSecond": 20,
+        "geometryTravelPx": 40,
+        "registrySamples": 42,
+        "uniqueAnimations": 42,
+        "perceptibleByRegistryRule": 0,
+        "perFrameStepPx": 0.3333
+      },
+      "fastControl": {
+        "speedPxPerSecond": 80,
+        "geometryTravelPx": 40,
+        "uniqueAnimations": 11,
+        "perceptibleByRegistryRule": 10,
+        "note": "the first control moved 1.34px per frame and WAS caught; it did not prove the blind spot. The control was slowed until it isolated the property in question."
+      },
+      "conclusion": "40px of real travel under reduce produced 42 registry entries and zero perceptible verdicts"
+    },
+    "remedy": "scripts/lib/motion-interactions.mjs: discovered interaction plans per lab, a self-contained page-side geometry recorder, a pure Node-side cumulative-travel rule, and fail-closed control verification; wired into scripts/reduced-motion-audit.mjs",
+    "instantReflowIsNotMotion": "a track counts as motion only above 1px of travel AND through at least three distinct half-pixel positions; a 0.01ms transition or a reflow has two positions, not a path"
+  },
+  "D72": {
+    "claim": "the motion contract asserted the product had no blanket reduce kill; measurement contradicts it",
+    "measuredOnLiveControl": {
+      "transitionProperty": "all",
+      "transitionDuration": "1e-05s",
+      "animationDuration": "1e-05s",
+      "animationIterationCount": "1",
+      "htmlDataReducedMotion": "true",
+      "mediaMatches": true
+    },
+    "source": "src/styles/experience.css — the `*` rule under @media (prefers-reduced-motion: reduce) and under html[data-reduced-motion=\"true\"]",
+    "whatTheFloorDoesNotReach": "WAAPI timings set in JavaScript and rAF-driven style writes; that is why the keyframe rule is kept and the geometry sampler added beside it",
+    "remedy": "the contract's docstring states the measured two-layer reality; a gate ties the claim to the CSS declarations. perceptibleMotion behaviour is unchanged — no threshold was relaxed."
+  },
+  "instrumentDefectsFoundAndFixedThisRound": [
+    {
+      "defect": "scroll compensation invented motion for position:fixed elements",
+      "measured": "a click that scrolled 1613px produced a phantom 1613.856px mover on an unclassed fixed div on /labs/scene-autopsy",
+      "fix": "the recorder reports the scroll delta instead of compensating; the caller re-measures once and then fails the run (report.unstable)"
+    },
+    {
+      "defect": "the audit's own registry control was not recognised as planted",
+      "measured": "two phantom geometry violations on the first run of the new phase (22.222px and 18.520px on the looping data-motion-control element)",
+      "fix": "controlSelectors includes [data-motion-control] as well as the two new controls"
+    },
+    {
+      "defect": "the first D71 gate did not execute the recorder",
+      "measured": "mutation P9 (controlKind erased) survived 109/109/0",
+      "fix": "the gate now runs recordMotionGeometry in a page-like context and asserts control kinds, control flags and raw positions; all 16 mutations are detected"
+    },
+    {
+      "defect": "dead baseline variable in the new recorder",
+      "measured": "eslint no-unused-vars",
+      "fix": "removed; the audit was re-run so the published numbers belong to the shipped code"
+    }
+  ],
+  "productVerdict": {
+    "routes": 11,
+    "registryViolations": 0,
+    "geometryViolations": 0,
+    "unstableWindows": 0,
+    "registryControls": 11,
+    "geometryControls": 11,
+    "exit": 0,
+    "interactionStepsDriven": {
+      "/": [],
+      "/films": [],
+      "/films/the-truman-show": [],
+      "/films/the-truman-show/article?spoilers=full": [
+        "button[false]"
+      ],
+      "/films/the-truman-show/making": [],
+      "/labs/living-frame": [
+        "rendering variant B",
+        "frame benchmark"
+      ],
+      "/labs/moral-lens": [
+        "lens target",
+        "lens stage"
+      ],
+      "/labs/narrative-permission": [
+        "permission subject"
+      ],
+      "/labs/relationship-observatory": [
+        "timeline event"
+      ],
+      "/labs/scene-autopsy": [
+        "evidence anchor",
+        "scene marker"
+      ],
+      "/labs/six-lenses": [
+        "lens tab"
+      ]
+    },
+    "trackedElementsPerRoute": {
+      "/": 0,
+      "/films": 0,
+      "/films/the-truman-show": 0,
+      "/films/the-truman-show/article?spoilers=full": 1440,
+      "/films/the-truman-show/making": 0,
+      "/labs/living-frame": 205,
+      "/labs/moral-lens": 119,
+      "/labs/narrative-permission": 147,
+      "/labs/relationship-observatory": 177,
+      "/labs/scene-autopsy": 175,
+      "/labs/six-lenses": 132
+    },
+    "mainRouteToggleCensus": {
+      "method": "count of [aria-pressed],[aria-expanded],[role=tab] and of all buttons at 1440px under reduce",
+      "measured": {
+        "/": {
+          "toggles": 1,
+          "visible": 0,
+          "buttons": 1
+        },
+        "/films": {
+          "toggles": 1,
+          "visible": 0,
+          "buttons": 1
+        },
+        "/films/the-truman-show": {
+          "toggles": 1,
+          "visible": 0,
+          "buttons": 1
+        },
+        "/films/the-truman-show/making": {
+          "toggles": 1,
+          "visible": 0,
+          "buttons": 1
+        }
+      },
+      "explanation": "the served home page is the published variant (src/app/page.tsx returns early when isPublished); the preview variant with AutopsyExamine/SpoilerLadder is not served. The single toggle is the mobile menu button, display:none at 1440px.",
+      "consequence": "on four of five main routes there was no visible toggle to drive; that is a measured property of the served variant, not a skipped step"
+    },
+    "tiltSurfacesUnderReduce": "the product marks every tilt surface data-tilt-surface=\"off\" when reducedMotion is true (tilt-surface.tsx: interactive = !reducedMotion && tier !== LITE), so the generic hover plan finds none; the step exists as a guard"
+  },
+  "gates": {
+    "styleContract": {
+      "before": 107,
+      "after": 109,
+      "pass": 109,
+      "fail": 0
+    },
+    "npmTest": {
+      "first": 173,
+      "second": 191,
+      "total": 364,
+      "exit": 0,
+      "before": 362
+    },
+    "lint": {
+      "warnings": 0,
+      "errors": 0,
+      "files": 233,
+      "exit": 0
+    },
+    "typecheck": {
+      "exit": 0
+    }
+  },
+  "mutations": {
+    "total": 16,
+    "detected": 16,
+    "survived": [],
+    "note": "P9 survived the first version of the gate; the gate was strengthened by executing the recorder, after which all sixteen were detected",
+    "restored": {
+      "tests": 109,
+      "pass": 109,
+      "fail": 0
+    }
+  },
+  "ciCensus": {
+    "observedAt": "2026-12-02T18:17:00Z",
+    "headOfRound55": "253e46f2bb005ef379b55f7d1805e3c17992f51c",
+    "workflowRunsForThatSha": 0,
+    "checkRunsForThatSha": {
+      "Analyze (actions)": "success",
+      "Analyze (javascript-typescript)": "success",
+      "Analyze (python)": "success",
+      "CodeQL": "queued"
+    },
+    "previousCiRun": {
+      "id": 46928283263,
+      "sha": "8d09333",
+      "status": "queued",
+      "created": "2026-12-02T16:44:33Z"
+    },
+    "state": "BLOCKED_WITH_EVIDENCE — no CI workflow run was created for the R55 push, and the R54 run is still queued 1.5h later; the cause is not established and belongs to #146"
+  },
+  "capabilityStates": {
+    "reduced-motion audit in chromium locally": "READY_VERIFIED (11 routes, 9 lab interaction steps + 1 article toggle, 22 planted controls detected, exit 0)",
+    "reduced-motion audit in firefox/webkit": "AVAILABLE_NOT_TESTED — no binaries in this sandbox; the script launches chromium only",
+    "hover-driven motion on the four toggle-free main routes": "UNKNOWN — no visible toggle or active tilt surface to drive under reduce",
+    "CI wiring of audit:motion": "BLOCKED_WITH_EVIDENCE — owner decision (#146/A80); still not wired by the auditor",
+    "native devices / screen readers": "UNKNOWN"
+  },
+  "notConfirmed": [
+    "firefox and webkit behaviour under reduce (no local binaries)",
+    "physical devices and native Safari",
+    "hosted execution of the extended audit",
+    "why no CI run was created for the R55 push"
+  ]
+}
