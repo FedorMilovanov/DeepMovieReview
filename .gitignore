@@ -65,5 +65,8 @@ spoiler-contract-report/
 # Local payload-budget runtime report (scripts/payload-budget-audit.mjs output)
 payload-audit/
 
+# Local labs accessibility runtime report (scripts/labs-accessibility-audit.mjs output)
+labs-a11y-report/
+
 # Actual desktop screen-reader transcripts and screenshots
 at-report/

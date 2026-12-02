@@ -213,6 +213,13 @@
   justify-content: space-between;
   gap: 1rem;
   padding-top: 0.8rem;
+  /* R54 / D67: this row sits over the scene media, not over the page canvas.
+     Measured with the product's own pixel sampler on the production build at
+     1440px: --ink-3 on the worst background pixel rgb(73, 71, 69) is 4.049:1,
+     below the 4.5:1 this micro-text needs. One step up the existing ink scale
+     measures 5.389:1 on the same pixel and keeps the metadata dimmer than the
+     primary ink. No new colour, no scrim, no type change. */
+  color: var(--ink-2);
 }
 
 .evidenceInspector {

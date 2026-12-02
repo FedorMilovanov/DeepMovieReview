@@ -1901,3 +1901,74 @@ test("D65: an empty resource list is not proof — the probe names the suspected
   assert.equal(noNav.navigation, null);
   assert.ok(JSON.stringify(stalledScript).length < 700, `payload must stay bounded: ${JSON.stringify(stalledScript).length}`);
 });
+
+/* ── R54 / D66–D67: the labs were scanned by nothing, and one row failed AA ── */
+
+test("D66: every lab is discovered and both accessibility scans share one axe contract", async () => {
+  const { discoverLabs } = await import("../scripts/lib/lab-routes.mjs");
+  const { AXE_TAGS, AXE_RULES, axeScanOptions, CONTRAST_RULE } = await import("../scripts/lib/axe-contract.mjs");
+  const routes = discoverLabs();
+  // Discovery is from the source tree, so a new lab cannot be silently unscanned.
+  const onDisk = readdirSync("src/app/labs", { withFileTypes: true }).filter((entry) => entry.isDirectory())
+    .filter((entry) => readdirSync(join("src/app/labs", entry.name)).includes("page.tsx"))
+    .map((entry) => `/labs/${entry.name}`).sort();
+  assert.deepEqual(routes, onDisk);
+  assert.ok(routes.length >= 6, `labs discovered: ${routes.length}`);
+  assert.ok(routes.includes("/labs/scene-autopsy"));
+  // An empty family is an error, never an empty pass.
+  const empty = mkdtempSync(join(tmpdir(), "labs-empty-"));
+  try { assert.throws(() => discoverLabs(empty), /refuses to report an empty pass/); }
+  finally { rmSync(empty, { recursive: true, force: true }); }
+  assert.throws(() => discoverLabs(join(empty, "absent")), /ENODIR|ENOENT/);
+
+  // One contract, read by both audits; the experimental WCAG 2.5.3 rule stays on.
+  assert.deepEqual([...AXE_TAGS], ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]);
+  assert.equal(AXE_RULES["label-content-name-mismatch"].enabled, true);
+  assert.equal(CONTRAST_RULE, "color-contrast");
+  const options = axeScanOptions();
+  assert.deepEqual(options.runOnly, { type: "tag", values: [...AXE_TAGS] });
+  assert.deepEqual(options.rules, { "label-content-name-mismatch": { enabled: true } });
+  options.runOnly.values.push("mutated");
+  assert.equal(axeScanOptions().runOnly.values.includes("mutated"), false, "the contract must not be mutable through a returned copy");
+
+  const main = readFileSync("scripts/accessibility-audit.mjs", "utf8");
+  const labs = readFileSync("scripts/labs-accessibility-audit.mjs", "utf8");
+  for (const source of [main, labs]) {
+    assert.match(source, /import \{ axeScanOptions/);
+    assert.match(source, /axeScanOptions\(\)/);
+    assert.equal(/runOnly: \{ type: "tag", values: \["wcag2a"/.test(source), false, "a scan must not restate the rule selection");
+  }
+  assert.match(labs, /discoverLabs\(\)/);
+  assert.match(labs, /renderedContrast\(page, nodes/);
+  assert.match(labs, /process\.exit\(report\.failures\.length === 0 \? 0 : 1\)/);
+  // The main audit still scans its own five routes; the labs audit adds coverage
+  // rather than replacing it.
+  assert.match(main, /const routes = \["\/", "\/films"/);
+});
+
+test("D67: the scene-autopsy frame metadata clears AA on the measured media background", async () => {
+  const { contrast } = await import("../scripts/lib/contrast-pixels.mjs");
+  const css = readFileSync("src/components/labs/scene-autopsy-lab.module.css", "utf8");
+  const tokens = readFileSync("src/styles/tokens.css", "utf8");
+  const tokenValue = (name) => {
+    const match = new RegExp(`^\\s*--${name}:\\s*(#[0-9a-fA-F]{6})\\s*;`, "m").exec(tokens);
+    assert.ok(match, `token --${name} must be a literal hex colour`);
+    return [1, 3, 5].map((index) => Number.parseInt(match[1].slice(index, index + 2), 16));
+  };
+  // The worst background pixel measured under this row by the product's own
+  // rendered pixel assessment, production build, 1440px (R54, before the fix).
+  const measuredBackground = [73, 71, 69];
+  const block = /\.frameMeta \{([\s\S]*?)\n\}/.exec(css);
+  assert.ok(block, "the .frameMeta rule must exist");
+  const declared = /color:\s*var\(--([a-z0-9-]+)\)/.exec(block[1]);
+  assert.ok(declared, "the row must declare its own colour: it sits over media, not over the canvas");
+  const ratio = contrast(tokenValue(declared[1]), measuredBackground);
+  assert.ok(ratio >= 4.5, `--${declared[1]} on the measured media pixel is ${ratio.toFixed(3)}:1, below 4.5:1`);
+  // The regression itself: the muted ink the row used to inherit is 4.049:1.
+  assert.ok(contrast(tokenValue("ink-3"), measuredBackground) < 4.5);
+  assert.equal(Number(contrast(tokenValue("ink-3"), measuredBackground).toFixed(3)), 4.049);
+  // The fix stays inside the product's ink scale and below the primary ink.
+  assert.ok(["ink-1", "ink-2"].includes(declared[1]), `unexpected token --${declared[1]}`);
+  const primary = contrast(tokenValue("ink-1"), measuredBackground);
+  assert.ok(ratio <= primary, "metadata must not outrank the primary ink");
+});
