@@ -3,6 +3,9 @@
 .telescopicLensChip {
   display: inline-flex;
   align-items: center;
+  justify-self: start;
+  align-self: flex-start;
+  width: fit-content;
   gap: 0.35rem;
   min-height: 2.75rem;
   min-width: 2.75rem;
@@ -22,6 +25,10 @@
   transition: border-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard),
     background-color var(--duration-fast) var(--ease-standard);
+}
+
+.articleTimelineBasis .telescopicLensChip {
+  margin-left: 0;
 }
 
 .articleDuelEvidence .telescopicLensChip {
