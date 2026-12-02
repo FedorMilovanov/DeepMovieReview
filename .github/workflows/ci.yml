@@ -86,7 +86,28 @@ jobs:
           ffprobe -version
 
       - name: Domain regression tests
-        run: npm test
+        shell: bash
+        # Keep the log and turn it into annotations: the job log itself is not
+        # always retrievable from outside, and "exit code 1" in a 20-line step
+        # does not say which of the nine suites inside `npm test` failed.
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee "$RUNNER_TEMP/npm-test.log"
+
+      - name: Name the failing gate
+        if: failure()
+        shell: bash
+        run: |
+          log="$RUNNER_TEMP/npm-test.log"
+          if [[ ! -s "$log" ]]; then
+            echo "::error title=npm test::the step failed before the log was written"
+            exit 0
+          fi
+          grep -nE '^(✖|not ok |not ok$|ℹ fail|FAIL| ×)' "$log" | head -40 | while IFS= read -r line; do
+            echo "::error title=npm test::${line//$'\n'/ }"
+          done
+          echo "--- tail ---"
+          tail -30 "$log"
 
       - name: Lint
         run: npm run lint
