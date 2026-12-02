@@ -2,7 +2,7 @@
 
 Роль (назначение владельца: [#152, 7295292559](https://github.com/FedorMilovanov/DeepMovieReview/issues/152#issuecomment-7295292559)): пока IRIS интегрирует — готовить десктоп/мобильную матрицу для home, catalog, film, Reader, Study, DIVE, Session на кандидате IRIS: Chromium-проверка, рендерный контраст WCAG AA, axe, клавиатура/фокус, reduced-motion, forced-colors, no-JS, снимки до/после. Непроверенное (Firefox/WebKit/NVDA/VoiceOver/устройства) — явно **NOT RUN**, никогда не PASS. Только документация и харнесс; продуктовый код, тесты, зависимости и чужие ветки не трогаю; своих PR нет.
 
-**Дата-время последней правки:** 2026-12-02T12:46Z. Все замеры — **только Chromium 153.0.8010.0** (Playwright 1.64.1, `@sparticuz/chromium@153.0.0`), локальные production-сборки (`next build`, Turbopack), D = 1440×900, M = 390×844, если не указано иное.
+**Дата-время последней правки:** 2026-12-02T12:55Z. Все замеры — **только Chromium 153.0.8010.0** (Playwright 1.64.1, `@sparticuz/chromium@153.0.0`), локальные production-сборки (`next build`, Turbopack), D = 1440×900, M = 390×844, если не указано иное.
 
 **Цикл 29 · VERNIER `25f3ced`:** независимые Node-24/Chromium 153 пробы подтвердили работающий fallback в no-JS/abort/pending/empty и исчезновение прежнего двойного сдвига при успешных scripts +7 с, но при +11 с после искусственного скролла видны два отдельных сдвига 0,43909/0,43970 @390 и 0,23303/0,23303 @1440. Холодный woff2 +300/+700 мс @768: локальная сумма 0,00022–0,00054; на `f880ffb` 0,0468–0,0477. Подробности/ограничения — `candidate/VERNIER-25F-VERIFY.md`; не знак полного CI или IRIS.
 
@@ -15,6 +15,8 @@
 **Цикл 33 · VERNIER `9cf4b4f`:** на Node-24/Chromium двойной handover при успешных scripts +11 с не воспроизводится (×2 @390/1440), но synthetic pending с wheel на 1 с или исходным hash оставляет `data-js=on`, список и trigger скрыты до 20 с; в независимом повторе hash и wheel→возврат наверх остаются без оглавления до 40 с. Top pending, empty/abort с hash возвращают рабочий fallback. Это не IRIS и не новая интеграционная голова; подробности `candidate/VERNIER-9CF-PENDING.md`.
 
 **Цикл 34 · IRIS `8c1f896`:** Node-24/Chromium проверка optics: после установления состояния system/manual reduce и forced-colors — 0 длительных running; normal viewport — 2, вне viewport — 0, возвращаются при входе. Настоящие радио и медиа-переключения проверены ×2 @390/1440. Synthetic visibility успешно, реальный background NOT RUN. Кадровая выборка на старте поймала краткие 12s running до синхронизации preference в 12/12, но все вне viewport; визуальный эффект не доказан. `candidate/IRIS-8C1-OPTICS.md`.
+
+**Цикл 35 · IRIS `2a54964`, safe-area #22:** Node-24/Chromium CDP: исходные границы панели 464…844 → 444…824 @844 landscape и 0…390 → 20…390 @390 portrait; исходный геометрический дефект закрыт на этом SHA, не на физических устройствах. 14 кейсов LTR/инъецированный RTL в физических границах; 6×11 клавиатурных ссылок, Escape и фокус работают в этих пробах. `candidate/IRIS-2A-SAFE-AREA.md`; реальная RTL-локаль, AT, WebKit, mobile CI NOT RUN.
 
 ## Текущие SHA (на дату правки)
 
