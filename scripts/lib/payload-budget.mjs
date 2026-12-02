@@ -86,7 +86,14 @@ export function evaluatePayload(size, budget) {
 export function splitDocument(html) {
   if (typeof html !== "string") throw new TypeError("HTML must be a string");
   const markup = stripScripts(html);
-  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map((match) => match[0]);
+  // R59 / D81. `stripScripts` lowercases before it scans, so the markup side of
+  // this split has always been case-insensitive; the flight side was not. Measured
+  // on a planted document: `<SCRIPT>self.__next_f.push…</SCRIPT>` gave markupUtf16
+  // 14 and flightUtf16 0 — the flight share silently read as zero while the markup
+  // side correctly excluded the same bytes. Next.js emits lower case, so no
+  // measured product number changes; the instrument was simply wrong in principle.
+  // The closing tag also tolerates `</script >`, which `stripScripts` accepts.
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map((match) => match[0]);
   const flight = scripts.filter((script) => script.includes("self.__next_f.push")).join("");
   const total = html.length;
   return {

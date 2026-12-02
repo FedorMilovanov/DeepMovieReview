@@ -2531,6 +2531,32 @@ test("D73: text spacing is judged at every clipping ancestor, and the instrument
 // this trap and its remedy; the gate is class-level over the lab family, parsed
 // with postcss and merged per selector so a media-query override is judged with
 // the base rule it inherits from.
+// R59 / D82 — the owner's W13 direction: tests guard functionality, accessibility,
+// security, evidence truth, performance and approved decisions; they are not a
+// permanent freeze of typography, spacing or composition. D74 used to demand the
+// literal spellings `width: 100%` and `min-width: 0`, which locked the remedy rather
+// than the property. The property is: the used inline size is pinned to the track
+// and no automatic minimum re-introduces a min-content floor. Any spelling that
+// achieves it is accepted; the runtime proof stays `audit:text-spacing`.
+const TRACK_FILLING = new Set(["100%", "stretch", "-webkit-fill-available", "-moz-available"]);
+const ZERO_LENGTHS = new Set(["0", "0px", "0rem", "0em", "0%", "0ch", "0vw"]);
+
+/** The legibility invariant, shared by the gate and its negative control (D82). */
+function assertClearsAA(colorDeclaration, tokenValue, contrast, background, where) {
+  const declared = /^var\(--([a-z0-9-]+)\)$/.exec(colorDeclaration ?? "");
+  assert.ok(declared, `${where} and must own a literal token colour (got ${colorDeclaration})`);
+  const ratio = contrast(tokenValue(declared[1]), background);
+  assert.ok(ratio >= 4.5, `${where}: --${declared[1]} is ${ratio.toFixed(3)}:1, below AA`);
+  return { token: declared[1], ratio };
+}
+
+function assertTrackPinned(declarations, where) {
+  const inline = declarations["inline-size"] ?? declarations.width;
+  assert.ok(TRACK_FILLING.has(inline), `${where}: aspect-ratio + min-height transfers into the used width; pin the inline size to the track (got ${inline})`);
+  const minimum = declarations["min-inline-size"] ?? declarations["min-width"];
+  assert.ok(ZERO_LENGTHS.has(minimum), `${where}: an automatic minimum re-introduces the min-content floor (got ${minimum})`);
+}
+
 test("D74: a lab frame with an aspect ratio and a minimum height pins its width to the track", () => {
   const labs = readdirSync("src/components/labs").filter((name) => name.endsWith(".module.css"));
   assert.ok(labs.length >= 6, `the lab family is discovered, found ${labs.length}`);
@@ -2548,8 +2574,7 @@ test("D74: a lab frame with an aspect ratio and a minimum height pins its width 
     for (const [selector, declarations] of merged) {
       if (!declarations["aspect-ratio"] || !declarations["min-height"] || declarations["min-height"] === "0") continue;
       pinned += 1;
-      assert.equal(declarations.width, "100%", `${path} ${selector}: aspect-ratio + min-height transfers into the used width; pin it to the track`);
-      assert.equal(declarations["min-width"], "0", `${path} ${selector}: an automatic minimum re-introduces the min-content floor`);
+      assertTrackPinned(declarations, `${path} ${selector}`);
     }
   }
   assert.ok(pinned >= 1, "the measured frame must still be governed by this rule");
@@ -2560,8 +2585,7 @@ test("D74: a lab frame with an aspect ratio and a minimum height pins its width 
     const declarations = Object.fromEntries(rule.nodes.filter((node) => node.type === "decl").map((node) => [node.prop, node.value]));
     if (!declarations["aspect-ratio"] || !declarations["min-height"]) return;
     precedent += 1;
-    assert.equal(declarations.width, "100%");
-    assert.equal(declarations["min-width"], "0");
+    assertTrackPinned(declarations, `hero.css ${rule.selectors.join(", ")}`);
   });
   assert.ok(precedent >= 1, "the hero frame is the documented precedent");
 });
@@ -2647,18 +2671,19 @@ test("D76: the living-frame overlays clear AA on the media pixel the width fix e
   });
   const measuredBackground = [100, 101, 99];
   for (const selector of [".frameMeta", ".frameCaption span"]) {
-    const declared = /^var\(--([a-z0-9-]+)\)$/.exec(effective.get(selector)?.color ?? "");
-    assert.ok(declared, `${selector} prints over media and must own its colour`);
-    const ratio = contrast(tokenValue(declared[1]), measuredBackground);
-    assert.ok(ratio >= 4.5, `${selector}: --${declared[1]} is ${ratio.toFixed(3)}:1 on the measured media pixel`);
-    assert.equal(declared[1], "ink-1");
+    // R59 / D82: the token name was a design lock, not the invariant. Any colour
+    // that clears AA on the measured pixel is accepted; the measurements below are
+    // what make the requirement non-trivial.
+    assertClearsAA(effective.get(selector)?.color, tokenValue, contrast, measuredBackground, `${selector} prints over media`);
   }
   // The two measured facts that make the choice necessary rather than cosmetic.
   assert.equal(Number(contrast(tokenValue("ink-3"), measuredBackground).toFixed(3)), 2.565);
   assert.equal(Number(contrast(tokenValue("ink-2"), measuredBackground).toFixed(3)), 3.414);
   assert.ok(contrast(tokenValue("ink-2"), measuredBackground) < 4.5, "the D67 remedy is not enough on this pixel");
-  // Text on the canvas is untouched: the shared rule still owns it.
-  assert.equal(effective.get(".ruleGrid article > span").color, "var(--ink-3)");
+  // R59 / D82: the canvas text used to be pinned to `var(--ink-3)` — a design lock.
+  // The invariant is that it clears AA on the canvas it actually prints on, so a
+  // deliberate recolouring is allowed as long as it stays legible.
+  assertClearsAA(effective.get(".ruleGrid article > span")?.color, tokenValue, contrast, tokenValue("surface-canvas"), ".ruleGrid article > span prints on the canvas");
 });
 
 // ── D77 (R58): visual acceptance criteria for the two OPEN owner defects ──────────
@@ -2826,4 +2851,74 @@ test("D77: the visual audit is an instrument, not a product edit, and is not wir
   assert.ok(!/writeFileSync\([^)]*src\//.test(source), "the audit must not write product sources");
   assert.ok(source.includes("NOT REVIEWED"), "an absent surface must be reported, not passed");
   assert.ok(source.includes("VISUAL_MEASURED_REVISION"), "the measured head must be recorded separately from the instrument head");
+});
+
+// ── D81/D82 (R59): the instrument fix and the unlocked gates, with controls ───────
+
+test("D81: the flight split reads the same script tags the markup split removes", async () => {
+  const { splitDocument } = await import("../scripts/lib/payload-budget.mjs");
+  const { stripScripts } = await import("../scripts/lib/html-scan.mjs");
+  const flight = 'self.__next_f.push([1,"prose"])';
+  // Measured before the fix: upper and mixed case gave flightUtf16 0 while the
+  // markup side correctly excluded the same bytes — the share read as zero.
+  for (const [open, close] of [["<script>", "</script>"], ["<SCRIPT>", "</SCRIPT>"], ["<Script>", "</Script >"], ["<script >", "</script\n>"]]) {
+    const html = `<p>видимый</p>${open}${flight}${close}`;
+    const split = splitDocument(html);
+    assert.equal(split.markupUtf16, stripScripts(html).length, `${open}: the two sides must agree on what is markup`);
+    assert.ok(split.flightUtf16 > 0, `${open}: the flight payload was not counted`);
+    assert.ok(split.flightShare > 0, `${open}: a document that is mostly flight must not read as zero`);
+  }
+  // A script that is not flight stays out of the flight count.
+  const other = splitDocument('<p>x</p><SCRIPT>var a = 1;</SCRIPT>');
+  assert.equal(other.flightUtf16, 0);
+  assert.throws(() => splitDocument(null), TypeError);
+});
+
+test("D82: the track invariant accepts another spelling and still refuses the defect", () => {
+  // Legitimate alternatives a designer may choose — the property holds.
+  assertTrackPinned({ width: "100%", "min-width": "0" }, "current remedy");
+  assertTrackPinned({ "inline-size": "100%", "min-inline-size": "0px" }, "logical properties");
+  assertTrackPinned({ width: "stretch", "min-width": "0rem" }, "stretch keyword");
+  assertTrackPinned({ width: "-webkit-fill-available", "min-width": "0%" }, "fill-available");
+  // The measured defect must still be refused.
+  assert.throws(() => assertTrackPinned({ width: "auto", "min-width": "0" }, "auto width"), /pin the inline size/);
+  assert.throws(() => assertTrackPinned({ "min-width": "0" }, "no width at all"), /pin the inline size/);
+  assert.throws(() => assertTrackPinned({ width: "100%", "min-width": "auto" }, "automatic minimum"), /min-content floor/);
+  assert.throws(() => assertTrackPinned({ width: "100%" }, "no minimum at all"), /min-content floor/);
+  assert.throws(() => assertTrackPinned({ width: "50%", "min-width": "0" }, "half track"), /pin the inline size/);
+});
+
+test("D82: the legibility invariant accepts another token and still refuses a low-contrast one", async () => {
+  const { contrast } = await import("../scripts/lib/contrast-pixels.mjs");
+  const tokens = readFileSync("src/styles/tokens.css", "utf8");
+  const tokenValue = (name) => {
+    const match = new RegExp(`^\\s*--${name}:\\s*(#[0-9a-fA-F]{6})\\s*;`, "m").exec(tokens);
+    assert.ok(match, `token --${name} must be a literal hex colour`);
+    return [1, 3, 5].map((index) => Number.parseInt(match[1].slice(index, index + 2), 16));
+  };
+  const media = [100, 101, 99];
+  // The current choice and a different token with the same measured legibility.
+  assert.equal(assertClearsAA("var(--ink-1)", tokenValue, contrast, media, "overlay").token, "ink-1");
+  assert.equal(assertClearsAA("var(--focus-color)", tokenValue, contrast, media, "overlay").token, "focus-color");
+  // The two measured refusals: this is what makes the invariant non-trivial.
+  assert.throws(() => assertClearsAA("var(--ink-2)", tokenValue, contrast, media, "overlay"), /below AA/);
+  assert.throws(() => assertClearsAA("var(--ink-3)", tokenValue, contrast, media, "overlay"), /below AA/);
+  assert.throws(() => assertClearsAA("#f2eee6", tokenValue, contrast, media, "overlay"), /literal token colour/);
+  // The canvas is a different surface: the same token that fails on media passes here.
+  const canvas = tokenValue("surface-canvas");
+  assert.ok(assertClearsAA("var(--ink-3)", tokenValue, contrast, canvas, "canvas text").ratio >= 4.5);
+});
+
+test("D82: no visual-baseline audit is wired into CI, so design is not frozen by a gate", async () => {
+  const { wiringInventory } = await import("../scripts/lib/audit-wiring.mjs");
+  const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+  const workflows = readdirSync(".github/workflows").filter((name) => /\.ya?ml$/.test(name))
+    .map((name) => ({ name, text: readFileSync(join(".github/workflows", name), "utf8") }));
+  const inventory = wiringInventory({ scripts: pkg.scripts, workflows });
+  const parity = inventory.find((item) => item.alias === "audit:style-parity");
+  assert.ok(parity, "the visual fingerprint audit must exist");
+  assert.equal(parity.wired, false, "a visual baseline is the owner's sign, not a CI freeze (W13)");
+  const source = readFileSync("scripts/style-fingerprint.mjs", "utf8");
+  assert.match(source, /--write/, "an intentional redesign must be able to record a new baseline");
+  assert.match(source, /revision/, "a baseline must carry provenance so a mismatch is attributable");
 });
