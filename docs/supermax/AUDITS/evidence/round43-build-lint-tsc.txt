@@ -1,0 +1,6 @@
+LINT:
+Found 0 warnings and 0 errors.
+Finished in 253ms on 221 files with 16 rules using 2 threads.
+TSC: exit 0 (no output)
+BUILD:
+BUILD_EXIT=0

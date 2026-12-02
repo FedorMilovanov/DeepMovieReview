@@ -1,0 +1,39 @@
+{
+  "defect": "D50",
+  "hostedRun": 46798430179,
+  "revision": "cd3debf79fd34d8eea6deebed5e25c4a4b89df16",
+  "ciStep": "app-shell step 17 -> PDF inspection",
+  "annotationsJob": 143178304960,
+  "removedFromProductBy": "77713e5 (R31b / D26)",
+  "refutedClaim": "Исходный файл в этой проверке недоступен, а выборочные кадры и субтитры не заменяют просмотр со звуком",
+  "before": {
+    "exit": 1,
+    "failCount": 9,
+    "passCount": 8
+  },
+  "after": {
+    "exit": 0,
+    "failCount": 0,
+    "passCount": 18
+  },
+  "measured": {
+    "samplingCaveatPresentInFullPDFs": "9/9",
+    "datedRecountPresentInFullPDFs": "9/9",
+    "refutedClaimInFullPDFs": "0/9",
+    "eitherRequirementLeakedIntoLowerLevelPDFs": "0/8"
+  },
+  "requiredListNow": [
+    "Фильм насыщен сценами страха и психологического давления",
+    "Античность, гностицизм и платоновская пещера",
+    "Выборочные кадры и субтитры не заменяют просмотр со звуком",
+    "размер и контрольная сумма независимо пересчитаны 4 ноября 2026 года и совпали с реестром"
+  ],
+  "gate": {
+    "file": "tests/regression.test.ts",
+    "name": "the PDF inspector's required qualifications exist in the shipped verdict",
+    "regressionCount": 190,
+    "mutation": "190/189/1 (not ok 180), restored",
+    "commentAware": true
+  },
+  "classLesson": "R42 prose sweep covered scripts/*.mjs only; the Python inspector was invisible to it. A prose edit must sweep every instrument language."
+}

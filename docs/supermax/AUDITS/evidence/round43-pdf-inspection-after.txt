@@ -1,0 +1,20 @@
+/tmp/r43-pymupdf/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+PASS dark-no-backgrounds-closed.pdf: 49 pages, 11 sections, 61 support items
+PASS dark-no-backgrounds-open.pdf: 49 pages, 11 sections, 61 support items
+PASS dark-backgrounds-closed.pdf: 49 pages, 11 sections, 61 support items
+PASS dark-backgrounds-open.pdf: 49 pages, 11 sections, 61 support items
+PASS light-no-backgrounds-closed.pdf: 49 pages, 11 sections, 61 support items
+PASS light-no-backgrounds-open.pdf: 49 pages, 11 sections, 61 support items
+PASS light-backgrounds-closed.pdf: 49 pages, 11 sections, 61 support items
+PASS light-backgrounds-open.pdf: 49 pages, 11 sections, 61 support items
+PASS level-none-js.pdf: 2 pages, 1 sections, 0 support items
+PASS level-none-nojs.pdf: 2 pages, 1 sections, 0 support items
+PASS level-minor-js.pdf: 8 pages, 2 sections, 4 support items
+PASS level-minor-nojs.pdf: 8 pages, 2 sections, 4 support items
+PASS level-major-js.pdf: 19 pages, 4 sections, 26 support items
+PASS level-major-nojs.pdf: 19 pages, 4 sections, 26 support items
+PASS level-ending-js.pdf: 46 pages, 9 sections, 61 support items
+PASS level-ending-nojs.pdf: 46 pages, 9 sections, 61 support items
+PASS level-full-nojs.pdf: 49 pages, 11 sections, 61 support items
+PASS text matrix; 2 distinct verdict-page PNG hashes (view the rendered pages)

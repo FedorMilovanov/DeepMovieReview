@@ -86,10 +86,22 @@ def main():
     manifest = json.loads((directory / "pdf-manifest.json").read_text(encoding="utf-8"))
     if manifest.get("browser") != "chromium" or len(manifest.get("files", [])) != 17:
         raise RuntimeError("Expected the completed Chromium 8-variant matrix plus 9 spoiler/no-JS PDFs")
+    # OCTANT R43 / D50. The third entry used to demand «Исходный файл в этой
+    # проверке недоступен…» — a sentence that R31b (77713e5, D26) removed from
+    # the product because it was FALSE: the registry records that on 2026-11-04 the
+    # source became available and its size and checksum were independently
+    # recomputed and matched. The inspector kept requiring the refuted wording,
+    # so the gate enshrined the defect it should have caught. Measured on the 17
+    # local PDFs: the old sentence appears in 0 of 9 FULL files.
+    #
+    # It is replaced by TWO requirements, both measured present in 9/9 FULL PDFs
+    # and absent from 8/8 lower-level PDFs: the surviving sampling caveat, and
+    # the true dated recount. The gate is stricter than before, not weaker.
     required = [
         "Фильм насыщен сценами страха и психологического давления",
         "Античность, гностицизм и платоновская пещера",
-        "Исходный файл в этой проверке недоступен, а выборочные кадры и субтитры не заменяют просмотр со звуком",
+        "Выборочные кадры и субтитры не заменяют просмотр со звуком",
+        "размер и контрольная сумма независимо пересчитаны 4 ноября 2026 года и совпали с реестром",
     ]
     full_titles = manifest["fullSections"]
     assert len(full_titles) >= 10, "The full article's section manifest is incomplete"

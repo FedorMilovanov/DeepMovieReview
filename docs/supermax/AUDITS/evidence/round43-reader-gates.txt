@@ -1,0 +1,15 @@
+== deep-link (RUNS=6) ==
+
+72 runs, 0 failures
+
+== route-stability ==
+
+28 route/width pairs measured, 8 absent in this tree, 0 failures
+
+== handover (RATES=1,4,8,12 RUNS=3) ==
+
+12 runs, 0 over budget (max CLS 0.02). Raw rows in reader-handover-report/summary.json
+
+== spoilers ==
+
+10 route×level rows, 1937 withheld sentences searched, 0 failures.

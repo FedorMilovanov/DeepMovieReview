@@ -426,6 +426,91 @@ test("native Safari Apple Events adapter waits for real DOM/fonts and reads geom
   await browser.close();
 });
 
+// D51: build a native Safari fake whose readiness probe returns a fixed state, so
+// the timeout path can be exercised in milliseconds without a real 90 s wait.
+async function fakeSafari(state, overrides = {}) {
+  const { safariDesktop } = await import("../scripts/lib/safari-desktop.mjs");
+  const { runInNewContext } = await import("node:vm");
+  let url = "about:blank";
+  const browser = await safariDesktop({
+    ci: false, readinessTimeoutMs: 60, readinessPollMs: 5, ...overrides,
+    run: async (file, args) => {
+      if (file === "defaults") return "1";
+      const script = args[1];
+      if (script.includes("make new document")) return "321";
+      if (script.includes("get version")) return "26.6.1";
+      if (script.includes("set URL")) { url = args.at(-1); return ""; }
+      if (script.includes("do JavaScript")) {
+        return runInNewContext(args[3], {
+          location: { href: url }, innerWidth: 320, outerWidth: 960, devicePixelRatio: 3,
+          document: { readyState: "complete", fonts: { status: "loaded" }, documentElement: { scrollWidth: 320 }, ...state },
+        });
+      }
+      return "";
+    },
+  });
+  return browser;
+}
+
+test("native Safari readiness timeout names the stuck leg instead of only the URL (D51)", async () => {
+  const target = "http://127.0.0.1:3213/films/the-truman-show/making";
+  // fonts is the leg that never settles; href and readyState already agree.
+  const browser = await fakeSafari({ fonts: { status: "loading" } });
+  await assert.rejects(browser.goto(target), error => {
+    assert.match(error.message, /readiness timed out/);
+    assert.ok(error.message.includes(target), "Timeout must still name the URL");
+    assert.match(error.message, /last observed/);
+    assert.match(error.message, /"fonts":"loading"/, "Timeout must name the stuck fonts leg");
+    assert.match(error.message, /"readyState":"complete"/);
+    return true;
+  });
+  await browser.close();
+});
+
+test("native Safari readiness still requires href AND readyState AND fonts (D51 conjunction not weakened)", async () => {
+  const target = "http://127.0.0.1:3213/films";
+  // Each single stuck leg must still time out — the conjunction was not relaxed.
+  for (const state of [
+    { readyState: "interactive" },
+    { fonts: { status: "loading" } },
+  ]) {
+    const browser = await fakeSafari(state);
+    await assert.rejects(browser.goto(target), /readiness timed out/);
+    await browser.close();
+  }
+  // href mismatch: the probe reports a different location than the requested URL.
+  const { safariDesktop } = await import("../scripts/lib/safari-desktop.mjs");
+  const mismatched = await safariDesktop({
+    ci: false, readinessTimeoutMs: 60, readinessPollMs: 5,
+    run: async (file, args) => {
+      if (file === "defaults") return "1";
+      const script = args[1];
+      if (script.includes("make new document")) return "321";
+      if (script.includes("get version")) return "26.6.1";
+      if (script.includes("set URL")) return "";
+      if (script.includes("do JavaScript")) return JSON.stringify({ href: "http://127.0.0.1:3213/other", readyState: "complete", fonts: "loaded" });
+      return "";
+    },
+  });
+  await assert.rejects(mismatched.goto(target), /readiness timed out/);
+  await mismatched.close();
+  // All three legs agree → resolves without throwing.
+  const ok = await fakeSafari({});
+  await ok.goto(target);
+  await ok.close();
+});
+
+test("native Safari readiness deadline stays pinned at 90s and is not overridden in production (D51)", async () => {
+  const { SAFARI_READINESS_TIMEOUT_MS, SAFARI_READINESS_POLL_MS } = await import("../scripts/lib/safari-desktop.mjs");
+  assert.equal(SAFARI_READINESS_TIMEOUT_MS, 90000, "The 90 s readiness deadline must never be lowered to pass a slow runner");
+  assert.equal(SAFARI_READINESS_POLL_MS, 100);
+  // The production audit must call safariDesktop() with no deadline override, so
+  // the millisecond test seam can never leak into the hosted run.
+  const source = readFileSync(resolve("scripts/assistive-audit.mjs"), "utf8");
+  assert.match(source, /safariDesktop\(\)/, "Production must use the pinned default deadline");
+  assert.ok(!/safariDesktop\(\{[^}]*readiness/.test(source), "Production must not override the readiness deadline");
+});
+
 test("native row capture observes the real phrase during one command without accepting stale speech", async () => {
   const { libraryDetectionRowSpeech, observeNativeSpeechDuring } = await import("../scripts/lib/assistive-commands.mjs");
   const observation = { speech: [], readErrors: [] };

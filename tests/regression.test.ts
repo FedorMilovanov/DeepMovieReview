@@ -8218,6 +8218,50 @@ test("entry path keeps its geometry: critical font subsets are self-hosted and p
   }
 });
 
+test("the PDF inspector's required qualifications exist in the shipped verdict", () => {
+  // R43 / D50. The R42 sweep for stale prose expectations covered scripts/*.mjs
+  // only. The PDF inspector is Python, so it was invisible to that sweep — and
+  // it still demanded «Исходный файл в этой проверке недоступен…», a sentence
+  // R31b removed from the product because the registry contradicts it. A gate
+  // that requires a refuted statement enshrines the defect it should catch.
+  //
+  // This closes the class across languages: every literal the Python inspector
+  // requires in a FULL print must exist in the verdict the data ships. No
+  // browser, no PDF toolchain, no rasterizer.
+  const inspector = readFileSync("scripts/inspect-reading-pdf.py", "utf8");
+  const block = /required = \[([\s\S]*?)\]/.exec(inspector);
+  assert.ok(block, "the inspector declares a required-qualifications list");
+  const required = [...block[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+
+  // Self-proof: the extractor reads the list, not the surrounding file.
+  const fixture = /required = \[([\s\S]*?)\]/.exec('required = [\n "a",\n "b",\n]\nx = "not required"');
+  assert.deepEqual([...(fixture?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]), ["a", "b"]);
+
+  assert.ok(required.length >= 4, `expected at least 4 required qualifications, found ${required.length}`);
+  const synthesis = theTrumanShowCanonicalPackage.modules.find((m) => m.kind === "final-synthesis");
+  assert.ok(synthesis && synthesis.kind === "final-synthesis");
+  const verdictText = [synthesis.verdict, ...synthesis.qualifications].join(" ");
+  for (const item of required) {
+    assert.ok(verdictText.includes(item),
+      `inspect-reading-pdf.py requires "${item.slice(0, 80)}" in a FULL print, which the shipped verdict does not contain`);
+  }
+
+  // The refuted wording must not come back into either surface. A negative
+  // match cannot tell an assertion from a quotation (the R39 lesson), and this
+  // file's own comment quotes the claim in order to refute it — so the scan
+  // reads executable lines only.
+  const refuted = "Исходный файл в этой проверке недоступен";
+  const code = (source: string): string => source
+    .split(/\r?\n/)
+    .filter((line) => !line.trimStart().startsWith("#"))
+    .join("\n");
+  // Self-proof in both directions.
+  assert.equal(code(`# ${refuted}\nx = 1`).includes(refuted), false, "a comment quoting the claim is allowed");
+  assert.equal(code(`required = ["${refuted}"]`).includes(refuted), true, "an executable requirement is still seen");
+  assert.equal(verdictText.includes(refuted), false, "the refuted availability claim is back in the verdict");
+  assert.equal(code(inspector).includes(refuted), false, "the refuted availability claim is back in the inspector");
+});
+
 test("the reader instrument's prose expectations match the shipped article and method text", () => {
   // R42 / D47. In R31 the method moved out of reader prose into the registry, and
   // three assertions were updated. A fourth, in scripts/reader-regression.mjs,
