@@ -1,0 +1,597 @@
+{
+  "head": "ef7ed599a0f21151723fba1766902ed2c8ad10c5",
+  "baseUrl": "http://127.0.0.1:3919",
+  "article": "/films/the-truman-show",
+  "engine": "Chromium only — Firefox UA palette NOT RUN (no binary in sandbox)",
+  "patchBases": {
+    "primitives.css": "b8da5ad2",
+    "investigation.module.css": "81ac6e68"
+  },
+  "thresholdUntouched": "max<=40 && max-min<=2 (reading-quality-audit.mjs:610)",
+  "before": {
+    "controlCount": 46,
+    "uaPaintedCount": 0,
+    "uaPainted": []
+  },
+  "after": {
+    "controlCount": 46,
+    "uaPaintedCount": 0,
+    "uaPainted": []
+  },
+  "allControls": [
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "input[type=radio]",
+      "computedBackground": "rgba(0, 0, 0, 0)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [],
+      "uaPainted": false
+    },
+    {
+      "kind": "input[type=radio]",
+      "computedBackground": "rgba(0, 0, 0, 0)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [],
+      "uaPainted": false
+    },
+    {
+      "kind": "input[type=radio]",
+      "computedBackground": "rgba(0, 0, 0, 0)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "input[type=radio]",
+      "computedBackground": "rgba(0, 0, 0, 0)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [],
+      "uaPainted": false
+    },
+    {
+      "kind": "input[type=radio]",
+      "computedBackground": "rgba(0, 0, 0, 0)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [],
+      "uaPainted": false
+    },
+    {
+      "kind": "input[type=radio]",
+      "computedBackground": "rgba(0, 0, 0, 0)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "input[type=radio]",
+      "computedBackground": "rgba(0, 0, 0, 0)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [],
+      "uaPainted": false
+    },
+    {
+      "kind": "input[type=radio]",
+      "computedBackground": "rgba(0, 0, 0, 0)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [],
+      "uaPainted": false
+    },
+    {
+      "kind": "input[type=radio]",
+      "computedBackground": "rgba(0, 0, 0, 0)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "input[type=radio]",
+      "computedBackground": "rgba(0, 0, 0, 0)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [],
+      "uaPainted": false
+    },
+    {
+      "kind": "input[type=radio]",
+      "computedBackground": "rgba(0, 0, 0, 0)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [],
+      "uaPainted": false
+    },
+    {
+      "kind": "input[type=radio]",
+      "computedBackground": "rgba(0, 0, 0, 0)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "input[type=radio]",
+      "computedBackground": "rgba(0, 0, 0, 0)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [],
+      "uaPainted": false
+    },
+    {
+      "kind": "input[type=radio]",
+      "computedBackground": "rgba(0, 0, 0, 0)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [],
+      "uaPainted": false
+    },
+    {
+      "kind": "input[type=radio]",
+      "computedBackground": "rgba(0, 0, 0, 0)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "input[type=radio]",
+      "computedBackground": "rgba(0, 0, 0, 0)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [],
+      "uaPainted": false
+    },
+    {
+      "kind": "input[type=radio]",
+      "computedBackground": "rgba(0, 0, 0, 0)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [],
+      "uaPainted": false
+    },
+    {
+      "kind": "input[type=radio]",
+      "computedBackground": "rgba(0, 0, 0, 0)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [],
+      "uaPainted": false
+    },
+    {
+      "kind": "textarea",
+      "computedBackground": "rgb(11, 11, 11)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_note textarea",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    },
+    {
+      "kind": "button[type=button]",
+      "computedBackground": "rgb(17, 17, 15)",
+      "colorScheme": "dark",
+      "authorBackgroundRules": [
+        {
+          "selector": ".B6x6uG_engine button",
+          "href": "0z7tnr165y9jf.css"
+        },
+        {
+          "selector": ".B6x6uG_panel, .B6x6uG_limit, .B6x6uG_dialog, .B6x6uG_dialogBar, .B6x6",
+          "href": "0z7tnr165y9jf.css"
+        }
+      ],
+      "uaPainted": false
+    }
+  ]
+}
