@@ -78,4 +78,9 @@
    - `after-320-forced-colors.png` (`320×720`)
    - `after-820-forced-colors.png` (`820×720`)
    - `after-1440-forced-colors.png` (`1440×720`)
+   - `c32-320-kicker-nav-overlap.png` (`320×640`) — демонстрирует, что `C32` без `@media (max-width: 420px)` сжимает бокс `.coverReelKicker` (`min-width: 0`) до `180.16px`, но оставляет `span` (`33.6px`) + `gap` (`11.2px`) + `32px` слово «ФИЛЬМА» (`153.95px` = `198.75px`), из-за чего буква «А» (`textRight = 218.61px`) наезжает на левую кнопку `←` (`navLeft = 214.08px`, перекрытие **`-4.53px`**).
+   - `after-320-minimal-no-type.png` (`320×640`) — патч `dcaa7274-cover-reel-minimal-no-type.patch`, который **не меняет кегль `32px` Georgia** (нулевая дельта типографики по `§26.2`), а на `@media (max-width: 420px)` сжимает только декоративную линию (`span { width: 1.1rem }`) и flex-отступы (`gap: .5rem` / `.45rem`), давая **`+15.47px`** зазора между «ФИЛЬМА» (`198.61px`) и кнопкой `←` (`214.08px`) при `card1.right = 302.39px` (`rightInset = +17.61px`).
+4. **Дополнительный патч против плавающего Firefox `SIRIUS act: black palette drift: rgb(34, 33, 40)` (`#160#issuecomment-7361108471` и `#160#issuecomment-7361642706`)**:
+   - `dcaa7274-sirius-firefox-palette-race.patch` (`src/styles/primitives.css` + `src/components/investigation/investigation.module.css`): задаёт `background-color: transparent; color: inherit;` в `:where(button, input, textarea, select)` (специфичность `0,0,0`) и `background-color: transparent;` в `.engine input`, исключая возврат системного тёмного цвета Gecko `Field`/`ButtonFace` `rgb(34, 33, 40)` (`#222128` в `widget/ThemeColors.cpp` / `forms.css` при `html { color-scheme: dark }`) при клиентском переходе в `/films/the-truman-show/dive` без ослабления порога `<= 2`.
+
 

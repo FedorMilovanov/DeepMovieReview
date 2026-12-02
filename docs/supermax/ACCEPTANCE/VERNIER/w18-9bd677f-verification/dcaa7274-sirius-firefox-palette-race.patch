@@ -1,0 +1,25 @@
+diff --git a/src/components/investigation/investigation.module.css b/src/components/investigation/investigation.module.css
+index 81ac6e68..cb738842 100644
+--- a/src/components/investigation/investigation.module.css
++++ b/src/components/investigation/investigation.module.css
+@@ -144,6 +144,7 @@
+ }
+ .engine input {
+   accent-color: var(--instrument-gold);
++  background-color: transparent;
+   flex-shrink: 0;
+ }
+ .engine button {
+diff --git a/src/styles/primitives.css b/src/styles/primitives.css
+index b8da5ad2..47ec7dc9 100644
+--- a/src/styles/primitives.css
++++ b/src/styles/primitives.css
+@@ -41,6 +41,8 @@ body {
+ 
+ :where(button, input, textarea, select) {
+   font: inherit;
++  background-color: transparent;
++  color: inherit;
+ }
+ 
+ /* Repeated disclosure taps must toggle, not select the changing button label.
