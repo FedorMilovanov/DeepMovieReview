@@ -112,6 +112,7 @@ export function VerdictCore() {
     tier,
     dpr,
     reducedMotion,
+    motionPreference,
     forcedColors,
     documentVisible,
     reportFrameSample,
@@ -119,7 +120,8 @@ export function VerdictCore() {
     reportRendererFailure,
   } = useExperienceQuality();
   const shellRef = useRef<HTMLDivElement>(null);
-  const [inViewport, setInViewport] = useState(true);
+  // Do not start decorative motion before the observer has measured visibility.
+  const [inViewport, setInViewport] = useState(false);
 
   useEffect(() => {
     const element = shellRef.current;
@@ -171,9 +173,12 @@ export function VerdictCore() {
     }
   }, [backend, reportRendererBackend, reportRendererFailure, tier]);
 
+  // Keep the Framer Motion node unmounted until every runtime/accessibility
+  // signal is known. A duration:0 transition still creates WAAPI objects.
   const shouldAnimateOptics =
     backend !== "unknown" &&
     tier !== "LITE" &&
+    motionPreference !== "reduced" &&
     !reducedMotion &&
     !forcedColors &&
     inViewport &&

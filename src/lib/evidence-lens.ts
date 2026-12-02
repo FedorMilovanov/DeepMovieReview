@@ -1,3 +1,4 @@
+import type { LensKey } from "@/lib/content";
 import type {
   ArticleSection,
   ClaimSupport,
@@ -23,12 +24,30 @@ export type LensSourceItem = {
   href?: string;
 };
 
+export type LensSceneReadingItem = {
+  lens: LensKey;
+  text: string;
+  spoilerLevel?: SpoilerLevel;
+  support?: ClaimSupport;
+};
+
 export type LensSceneItem = {
   id: string;
   shortLabel: string;
   sequenceIndex: number;
   startTimestampSeconds: number;
   verificationState: FilmSceneRecord["verificationState"];
+  spoilerLevel?: SpoilerLevel;
+  lensReadings?: LensSceneReadingItem[];
+};
+
+export type LensStillItem = {
+  src: string;
+  avifSrc: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
 };
 
 export type EvidenceLensPayload = {
@@ -40,6 +59,7 @@ export type EvidenceLensPayload = {
   scenes: LensSceneItem[];
   sources: LensSourceItem[];
   claimsByEvidenceId: Record<string, LensClaimRef[]>;
+  stillsByEvidenceId?: Record<string, LensStillItem>;
 };
 
 type SupportEntry = {
@@ -249,13 +269,45 @@ export function buildEvidenceLensPayload({
         (!allowedEvidenceIds || referencedSceneIds.has(scene.id)),
     )
     .sort((a, b) => a.startTimestampSeconds - b.startTimestampSeconds)
-    .map((scene) => ({
-      id: scene.id,
-      shortLabel: scene.shortLabel,
-      sequenceIndex: scene.sequenceIndex,
-      startTimestampSeconds: scene.startTimestampSeconds,
-      verificationState: scene.verificationState,
-    }));
+    .map((scene) => {
+      const visibleReadings = (scene.lensReadings ?? [])
+        .filter((reading) => canRevealSpoiler(spoilerLevel, reading.spoilerLevel))
+        .map((reading) => ({
+          lens: reading.lens,
+          text: reading.text,
+          spoilerLevel: reading.spoilerLevel,
+          support: reading.support,
+        }));
+      return {
+        id: scene.id,
+        shortLabel: scene.shortLabel,
+        sequenceIndex: scene.sequenceIndex,
+        startTimestampSeconds: scene.startTimestampSeconds,
+        verificationState: scene.verificationState,
+        spoilerLevel: scene.spoilerLevel,
+        lensReadings: visibleReadings.length > 0 ? visibleReadings : undefined,
+      };
+    });
+
+  const stillsByEvidenceId: Record<string, LensStillItem> = {};
+  for (const section of filmPackage.article?.sections ?? []) {
+    if (!canRevealSpoiler(spoilerLevel, section.spoilerLevel)) continue;
+    for (const block of section.blocks) {
+      if (block.kind !== "timeline") continue;
+      for (const item of block.items) {
+        if (!item.still || !visibleRecordIds.has(item.evidenceId)) continue;
+        if (stillsByEvidenceId[item.evidenceId]) continue;
+        stillsByEvidenceId[item.evidenceId] = {
+          src: item.still.src,
+          avifSrc: item.still.avifSrc,
+          width: item.still.width,
+          height: item.still.height,
+          alt: item.still.alt,
+          caption: item.still.caption,
+        };
+      }
+    }
+  }
 
   const referencedSourceIds = new Set(records.flatMap((record) => record.sourceIds ?? []));
   const sources: LensSourceItem[] = visibleModules
@@ -306,5 +358,6 @@ export function buildEvidenceLensPayload({
     scenes,
     sources,
     claimsByEvidenceId,
+    stillsByEvidenceId: Object.keys(stillsByEvidenceId).length > 0 ? stillsByEvidenceId : undefined,
   };
 }

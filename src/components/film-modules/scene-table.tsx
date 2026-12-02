@@ -1,11 +1,18 @@
+"use client";
+
 import type { EvidenceRecord, FilmSceneRecord } from "@/lib/film-package";
+import type { LensSceneItem } from "@/lib/evidence-lens";
+import { useEvidenceLensPayload } from "@/components/telescopic/evidence-lens-provider";
 import { LENS_LABELS } from "@/lib/content";
 import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
 import { formatTimecode } from "@/lib/timecode";
 
+type SceneRow = FilmSceneRecord | LensSceneItem;
+
 type FilmSceneTableProps = {
-  scenes: FilmSceneRecord[];
-  evidence: EvidenceRecord[];
+  scenes?: SceneRow[];
+  totalSceneCount?: number;
+  evidence?: EvidenceRecord[];
   researchDraft: boolean;
   /** The reader's level: scenes above it are not rendered at all. */
   spoilerLevel: SpoilerLevel;
@@ -17,17 +24,21 @@ type FilmSceneTableProps = {
  * record; evidence counts are computed after the reader's spoiler projection.
  */
 export function FilmSceneTable({
-  scenes,
-  evidence,
+  scenes: providedScenes,
+  totalSceneCount,
+  evidence: providedEvidence,
   researchDraft,
   spoilerLevel,
 }: FilmSceneTableProps) {
+  const lensPayload = useEvidenceLensPayload();
+  const scenes: SceneRow[] = providedScenes ?? lensPayload?.scenes ?? [];
+  const evidence = providedEvidence ?? lensPayload?.records ?? [];
   // A scene's short label is a synopsis in three words — «Край неба и дверь» at
   // level NONE ends the film for a reader who asked for no ending. Project first,
   // then say how much was held back, so the table is neither a leak nor a lie.
-  const visibleScenes = scenes.filter((scene) => canRevealSpoiler(spoilerLevel, scene.spoilerLevel));
+  const visibleScenes = scenes.filter((scene) => !scene.spoilerLevel || canRevealSpoiler(spoilerLevel, scene.spoilerLevel));
   if (visibleScenes.length === 0) return null;
-  const hiddenScenes = scenes.length - visibleScenes.length;
+  const hiddenScenes = (totalSceneCount ?? scenes.length) - visibleScenes.length;
 
   const evidencePerScene = new Map<string, EvidenceRecord[]>();
   for (const item of evidence) {
@@ -42,7 +53,7 @@ export function FilmSceneTable({
     (a, b) => a.startTimestampSeconds - b.startTimestampSeconds,
   );
   const sceneReadings = ordered.flatMap((scene) => {
-    const readings = (scene.lensReadings ?? []).filter((reading) => canRevealSpoiler(spoilerLevel, reading.spoilerLevel));
+    const readings = (scene.lensReadings ?? []).filter((reading) => !reading.spoilerLevel || canRevealSpoiler(spoilerLevel, reading.spoilerLevel));
     return readings.length ? [{ scene, readings }] : [];
   });
 
@@ -130,11 +141,11 @@ export function FilmSceneTable({
               <li key={reading.lens}>
                 <strong>{LENS_LABELS[reading.lens]}</strong>
                 <p>{reading.text}</p>
-                {reading.support.evidenceIds.map((id) => {
+                {(reading.support?.evidenceIds ?? []).map((id: string) => {
                   const record = (evidencePerScene.get(scene.id) ?? []).find((item) => item.id === id);
                   return record ? <a key={id} href={`#evidence-${id}`}>{record.label} →</a> : null;
                 })}
-                {(reading.support.counterevidenceIds ?? []).map((id) => {
+                {(reading.support?.counterevidenceIds ?? []).map((id: string) => {
                   const record = (evidencePerScene.get(scene.id) ?? []).find((item) => item.id === id);
                   return record ? <a key={id} href={`#evidence-${id}`}>Контропора: {record.label} →</a> : null;
                 })}

@@ -48,8 +48,11 @@ export function generateStaticParams() {
     .map((filmPackage) => ({ slug: filmPackage.film.slug }));
 }
 
-export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
+  const spoilerLevel = parseSpoilerLevel(resolvedSearchParams?.spoilers);
+  const isDefaultProjection = spoilerLevel === "NONE";
   const filmPackage = getFilmPackageBySlug(slug);
   if (!filmPackage?.article) return {};
   if (filmPackage.film.status !== "published" && !isPreviewContentEnabled()) return {};
@@ -66,11 +69,12 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     openGraph: page.openGraph,
     twitter: page.twitter,
     alternates: film.status === "published" ? { canonical: `/films/${film.slug}/article` } : undefined,
-    // A published page is indexable only when the build itself is: on a preview
-    // deployment the layout's noindex must not be dropped by this route.
+    // A published page is indexable only when the build itself is and the
+    // spoiler level is NONE: on a preview deployment or non-NONE spoiler view
+    // the route stays noindex while canonical points to the spoiler-free URL.
     robots:
       film.status === "published" && siteIndexingEnabled()
-        ? undefined
+        ? (isDefaultProjection ? undefined : { index: false, follow: siteIndexingEnabled() })
         : { index: false, follow: false },
   };
 }

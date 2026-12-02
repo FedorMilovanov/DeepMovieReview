@@ -8791,8 +8791,9 @@ test("ArticleView behavioral evidenceById contract: real spoiler-filtered map re
 
 test("VerdictCore gates ambient optics WAAPI animation on ExperienceQualityProvider reducedMotion and LITE tier (SEXTANT)", () => {
   const source = readFileSync("src/components/experience/verdict-core.tsx", "utf8");
+  assert.match(source, /const \[inViewport,\s*setInViewport\]\s*=\s*useState\(false\)/);
   assert.match(source, /const shouldAnimateOptics\s*=/);
-  assert.match(source, /backend !== "unknown"\s*&&\s*tier !== "LITE"\s*&&\s*!reducedMotion\s*&&\s*!forcedColors/);
+  assert.match(source, /backend !== "unknown"\s*&&\s*tier !== "LITE"\s*&&\s*motionPreference !== "reduced"\s*&&\s*!reducedMotion\s*&&\s*!forcedColors/);
   assert.match(source, /shouldAnimateOptics\s*\?\s*\(\s*<motion\.div/);
   assert.doesNotMatch(
     source,
@@ -8801,17 +8802,59 @@ test("VerdictCore gates ambient optics WAAPI animation on ExperienceQualityProvi
   );
 });
 
-test("dedicated L3 /films/[slug]/evidence route ships spoiler-projected register and fail-closed metadata (#161 PR B)", () => {
+test("dedicated L3 /films/[slug]/evidence route ships compact spoiler-projected register, fail-closed non-NONE metadata, filmstrip and complete lens payload (#161 PR A/B/D)", () => {
   const source = readFileSync("src/app/films/[slug]/evidence/page.tsx", "utf8");
   assert.match(source, /export const dynamicParams = false/);
   assert.match(source, /export function generateStaticParams/);
   assert.match(source, /siteIndexingEnabled\(\)/);
+  assert.match(source, /const isDefaultProjection = spoilerLevel === "NONE"/);
   assert.match(source, /getVisibleFilmModules\(modules,\s*spoilerLevel\)/);
   assert.match(source, /buildEvidenceLensPayload/);
   assert.match(source, /<EvidenceLensProvider/);
   assert.match(source, /<FilmEvidenceMap/);
   assert.match(source, /<FilmSceneTable/);
-  assert.match(source, /<FilmModuleList/);
+  assert.doesNotMatch(
+    source,
+    /<FilmModuleList/,
+    "/films/[slug]/evidence must be a compact scene-grouped register without duplicating the 16 FilmModuleList sections",
+  );
+
+  for (const routeFile of [
+    "src/app/films/[slug]/page.tsx",
+    "src/app/films/[slug]/article/page.tsx",
+    "src/app/films/[slug]/evidence/page.tsx",
+  ]) {
+    const routeSource = readFileSync(routeFile, "utf8");
+    assert.match(routeSource, /const isDefaultProjection = spoilerLevel === "NONE"/, `${routeFile} must gate indexable metadata on NONE spoiler projection`);
+    assert.match(routeSource, /\(isDefaultProjection \? undefined : \{ index: false, follow: siteIndexingEnabled\(\) \}\)/, `${routeFile} must noindex non-NONE spoiler projections`);
+  }
+
+  const providerSource = readFileSync("src/components/telescopic/evidence-lens-provider.tsx", "utf8");
+  assert.doesNotMatch(
+    providerSource,
+    /document\.createElement\("button"\)/,
+    "EvidenceLensProvider must use explicit React data-evidence-lens triggers instead of DOM-injecting buttons",
+  );
+
+  const filmstripSource = readFileSync("src/components/film-article/article-filmstrip.tsx", "utf8");
+  assert.match(filmstripSource, /export function ArticleFilmstrip/);
+  assert.match(filmstripSource, /className="articleFilmstrip"/);
+
+  const payloadFull = buildEvidenceLensPayload({
+    filmPackage: theTrumanShowCanonicalPackage,
+    visibleModules: theTrumanShowCanonicalPackage.modules,
+    spoilerLevel: "FULL",
+    samePageRegister: false,
+    registerRoutePath: "/films/the-truman-show/evidence",
+  });
+  assert.ok(
+    payloadFull.scenes.some((scene) => (scene.lensReadings?.length ?? 0) === 6),
+    "buildEvidenceLensPayload must project six-lens scene readings into LensSceneItem",
+  );
+  assert.ok(
+    Object.keys(payloadFull.stillsByEvidenceId ?? {}).length >= 10,
+    "buildEvidenceLensPayload must project frame stills by evidenceId",
+  );
 });
 
 

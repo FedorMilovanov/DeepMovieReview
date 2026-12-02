@@ -1,3 +1,5 @@
+"use client";
+
 import type {
   EvidenceRecord,
   FilmModule,
@@ -5,8 +7,9 @@ import type {
   SourcesMethodModule,
 } from "@/lib/film-package";
 import { EvidenceBasisLine } from "@/components/evidence-basis";
+import { useEvidenceLensPayload } from "@/components/telescopic/evidence-lens-provider";
 import { EvidenceRegisterControls } from "@/components/telescopic/evidence-register-controls";
-import { collectModuleSupports } from "@/lib/evidence-lens";
+import { collectModuleSupports, type LensSceneItem } from "@/lib/evidence-lens";
 import { tallyReviewBasis } from "@/lib/evidence-review";
 import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
 import { pluralRu } from "@/lib/plural-ru";
@@ -18,11 +21,16 @@ import {
 } from "@/lib/presentation-labels";
 import { formatTimecode } from "@/lib/timecode";
 
+type SceneEntry = FilmSceneRecord | LensSceneItem;
+
 type FilmEvidenceMapProps = {
-  modules: FilmModule[];
-  evidence: EvidenceRecord[];
-  scenes: FilmSceneRecord[];
-  sources: SourcesMethodModule["sources"];
+  modules?: FilmModule[];
+  entries?: ReturnType<typeof collectModuleSupports>;
+  totalEvidenceCount?: number;
+  compactCards?: boolean;
+  evidence?: EvidenceRecord[];
+  scenes?: SceneEntry[];
+  sources?: SourcesMethodModule["sources"];
   researchDraft: boolean;
   /** The reader's level. The register lists only records this level may see. */
   spoilerLevel: SpoilerLevel;
@@ -44,22 +52,26 @@ function EvidenceCard({
   sourcesById,
   counter,
   researchDraft,
+  compact,
 }: {
   evidenceId: string;
   evidenceById: Map<string, EvidenceRecord>;
-  scenesById: Map<string, FilmSceneRecord>;
+  scenesById: Map<string, SceneEntry>;
   sourcesById: Map<string, SourcesMethodModule["sources"][number]>;
   counter: boolean;
   researchDraft: boolean;
+  compact?: boolean;
 }) {
   const record = evidenceById.get(evidenceId);
   if (!record) return null;
 
   const scene = record.sceneId ? scenesById.get(record.sceneId) : undefined;
-  const sourceRecords = (record.sourceIds ?? []).flatMap((sourceId) => {
-    const source = sourcesById.get(sourceId);
-    return source ? [source] : [];
-  });
+  const sourceRecords = compact
+    ? []
+    : (record.sourceIds ?? []).flatMap((sourceId) => {
+        const source = sourcesById.get(sourceId);
+        return source ? [source] : [];
+      });
 
   return (
     <article className="evidenceMapCard" data-counter={counter || undefined}>
@@ -72,7 +84,7 @@ function EvidenceCard({
         ) : null}
       </div>
       <h3>
-        {record.label}
+        <a href={`#evidence-${record.id}`}>{record.label}</a>
         <button
           type="button"
           className="telescopicLensChip"
@@ -81,8 +93,12 @@ function EvidenceCard({
           Карточка
         </button>
       </h3>
-      <p>{record.observation}</p>
-      <EvidenceBasisLine basis={record.basis} />
+      {compact ? null : (
+        <>
+          <p>{record.observation}</p>
+          <EvidenceBasisLine basis={record.basis} />
+        </>
+      )}
       <dl className="evidenceMapMeta">
         {scene ? <div><dt>Сцена</dt><dd>{scene.shortLabel}</dd></div> : null}
         <div>
@@ -106,13 +122,20 @@ function EvidenceCard({
 
 export function FilmEvidenceMap({
   modules,
-  evidence,
-  scenes,
-  sources,
+  entries: providedEntries,
+  totalEvidenceCount,
+  compactCards,
+  evidence: providedEvidence,
+  scenes: providedScenes,
+  sources: providedSources,
   researchDraft,
   spoilerLevel,
 }: FilmEvidenceMapProps) {
-  const entries = modules.flatMap(collectModuleSupports);
+  const lensPayload = useEvidenceLensPayload();
+  const evidence = providedEvidence ?? lensPayload?.records ?? [];
+  const scenes: SceneEntry[] = providedScenes ?? lensPayload?.scenes ?? [];
+  const sources = providedSources ?? lensPayload?.sources ?? [];
+  const entries = providedEntries ?? (modules ?? []).flatMap(collectModuleSupports);
   const registerRecords = evidence.filter((record) =>
     canRevealSpoiler(spoilerLevel, record.spoilerLevel),
   );
@@ -120,7 +143,7 @@ export function FilmEvidenceMap({
 
   const evidenceById = new Map(registerRecords.map((record) => [record.id, record]));
   const scenesById = new Map(scenes
-    .filter((scene) => canRevealSpoiler(spoilerLevel, scene.spoilerLevel))
+    .filter((scene) => !scene.spoilerLevel || canRevealSpoiler(spoilerLevel, scene.spoilerLevel))
     .map((scene) => [scene.id, scene]));
   const sourcesById = new Map(sources.map((source) => [source.id, source]));
 
@@ -136,7 +159,7 @@ export function FilmEvidenceMap({
   }
   // The register and its tally describe only records visible at this level.
   // Counts of hidden entries are reported separately, without their labels or basis.
-  const hiddenRecordCount = evidence.length - registerRecords.length;
+  const hiddenRecordCount = (totalEvidenceCount ?? evidence.length) - registerRecords.length;
   const tally = tallyReviewBasis(registerRecords);
   const tallyParts = [
     tally.seen > 0 ? `${tally.seen} ${pluralRu(tally.seen, "проверена", "проверены", "проверено")} по кадрам` : undefined,
@@ -190,6 +213,7 @@ export function FilmEvidenceMap({
                 <div className="evidenceMapCards">
                   {entry.support.evidenceIds.map((evidenceId) => (
                     <EvidenceCard
+                      compact={compactCards}
                       counter={false}
                       evidenceById={evidenceById}
                       evidenceId={evidenceId}
@@ -201,6 +225,7 @@ export function FilmEvidenceMap({
                   ))}
                   {(entry.support.counterevidenceIds ?? []).map((evidenceId) => (
                     <EvidenceCard
+                      compact={compactCards}
                       counter
                       evidenceById={evidenceById}
                       evidenceId={evidenceId}
@@ -238,7 +263,7 @@ function EvidenceRegister({
   scenesById,
 }: {
   evidence: EvidenceRecord[];
-  scenesById: Map<string, FilmSceneRecord>;
+  scenesById: Map<string, SceneEntry>;
   researchDraft: boolean;
 }) {
   if (evidence.length === 0) return null;

@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { EvidenceBasisLine } from "@/components/evidence-basis";
+import { LENS_LABELS } from "@/lib/content";
 import type { EvidenceLensPayload } from "@/lib/evidence-lens";
 import { tallyReviewBasis } from "@/lib/evidence-review";
 import { pluralRu } from "@/lib/plural-ru";
@@ -12,6 +13,12 @@ import {
   sourceKindLabels,
 } from "@/lib/presentation-labels";
 import { formatTimecode } from "@/lib/timecode";
+
+const EvidenceLensPayloadContext = createContext<EvidenceLensPayload | null>(null);
+
+export function useEvidenceLensPayload(): EvidenceLensPayload | null {
+  return useContext(EvidenceLensPayloadContext);
+}
 
 type OutcomeFilter = "all" | "seen" | "subtitle" | "rewritten" | "pending";
 
@@ -151,26 +158,6 @@ export function EvidenceLensProvider({
       }
     };
 
-    const selector =
-      '.articleDuelEvidence a[href*="#evidence-"], .articleSupport a[href*="#evidence-"], .articleTimelineBasis a[href*="#evidence-"], .articleCorrectionEvidence a[href*="#evidence-"]';
-    for (const anchor of document.querySelectorAll<HTMLAnchorElement>(selector)) {
-      const href = anchor.getAttribute("href") ?? "";
-      const markerIndex = href.indexOf("#evidence-");
-      if (markerIndex < 0) continue;
-      const recordId = href.slice(markerIndex + "#evidence-".length);
-      const record = recordsById.get(recordId);
-      if (!record) continue;
-      const parent = anchor.parentElement;
-      if (!parent || parent.querySelector(`[data-evidence-lens="${recordId}"]`)) continue;
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "telescopicLensChip";
-      chip.setAttribute("data-evidence-lens", recordId);
-      chip.setAttribute("aria-label", `Карточка опоры: ${record.label}`);
-      chip.textContent = "Карточка";
-      anchor.insertAdjacentElement("afterend", chip);
-    }
-
     for (const chip of document.querySelectorAll<HTMLElement>(".telescopicLensChip[data-evidence-lens]")) {
       if (chip.getAttribute("aria-label")) continue;
       const recordId = chip.getAttribute("data-evidence-lens");
@@ -190,6 +177,7 @@ export function EvidenceLensProvider({
 
   const activeRecord = activeId ? recordsById.get(activeId) ?? null : null;
   const activeScene = activeRecord?.sceneId ? scenesById.get(activeRecord.sceneId) : undefined;
+  const activeStill = activeRecord ? payload.stillsByEvidenceId?.[activeRecord.id] : undefined;
   const siblingRecords = useMemo(() => {
     if (!activeRecord?.sceneId) return [];
     return payload.records.filter(
@@ -220,7 +208,7 @@ export function EvidenceLensProvider({
   const previousRecord = history.length > 0 ? recordsById.get(history[history.length - 1]!) : undefined;
 
   return (
-    <>
+    <EvidenceLensPayloadContext.Provider value={payload}>
       {children}
       <dialog
         ref={dialogRef}
@@ -302,6 +290,23 @@ export function EvidenceLensProvider({
           <div className="telescopicBody">
             {activeRecord ? (
               <>
+                {activeStill ? (
+                  <figure className="telescopicObservation">
+                    <picture>
+                      <source type="image/avif" srcSet={activeStill.avifSrc} />
+                      <img
+                        src={activeStill.src}
+                        width={activeStill.width}
+                        height={activeStill.height}
+                        alt={activeStill.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <figcaption>{activeStill.caption}</figcaption>
+                  </figure>
+                ) : null}
+
                 <div className="telescopicObservation">
                   <p>{activeRecord.observation}</p>
                 </div>
@@ -326,6 +331,27 @@ export function EvidenceLensProvider({
                       ) : null}
                     </div>
                   </details>
+
+                  {activeScene?.lensReadings?.length ? (
+                    <details className="telescopicLayer">
+                      <summary>
+                        <span>Шесть взглядов на эту сцену</span>
+                        <small>{activeScene.lensReadings.length}</small>
+                      </summary>
+                      <div className="telescopicLayerBody">
+                        <ul className="telescopicClaimList">
+                          {activeScene.lensReadings.map((reading) => (
+                            <li key={reading.lens} data-role="support">
+                              <span className="telescopicClaimRole">
+                                {LENS_LABELS[reading.lens]}
+                              </span>
+                              <span>{reading.text}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </details>
+                  ) : null}
 
                   {siblingRecords.length > 0 ? (
                     <details className="telescopicLayer">
@@ -496,6 +522,6 @@ export function EvidenceLensProvider({
         </div>
         ) : null}
       </dialog>
-    </>
+    </EvidenceLensPayloadContext.Provider>
   );
 }

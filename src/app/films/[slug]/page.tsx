@@ -7,7 +7,7 @@ import { FilmModuleList, getVisibleFilmModules } from "@/components/film-modules
 import { FilmSceneTable } from "@/components/film-modules/scene-table";
 import { FilmComparisonView } from "@/components/film-comparison";
 import { EvidenceLensProvider } from "@/components/telescopic/evidence-lens-provider";
-import { buildEvidenceLensPayload } from "@/lib/evidence-lens";
+import { buildEvidenceLensPayload, collectModuleSupports } from "@/lib/evidence-lens";
 import { projectFilmComparison } from "@/lib/film-module-projection";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { SpoilerDeepLinkGuard } from "@/components/spoiler-deep-link-guard";
@@ -42,8 +42,11 @@ export function generateStaticParams() {
     .map((filmPackage) => ({ slug: filmPackage.film.slug }));
 }
 
-export async function generateMetadata({ params }: FilmPageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: FilmPageProps): Promise<Metadata> {
   const { slug } = await params;
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
+  const spoilerLevel = parseSpoilerLevel(resolvedSearchParams?.spoilers);
+  const isDefaultProjection = spoilerLevel === "NONE";
   const filmPackage = getFilmPackageBySlug(slug);
   if (!filmPackage || (filmPackage.film.status !== "published" && !isPreviewContentEnabled())) return {};
   const { film } = filmPackage;
@@ -58,11 +61,12 @@ export async function generateMetadata({ params }: FilmPageProps): Promise<Metad
     openGraph: page.openGraph,
     twitter: page.twitter,
     alternates: film.status === "published" ? { canonical: `/films/${film.slug}` } : undefined,
-    // A published page is indexable only when the build itself is: on a preview
-    // deployment the layout's noindex must not be dropped by this route.
+    // A published page is indexable only when the build itself is and the
+    // spoiler level is NONE: on a preview deployment or non-NONE spoiler view
+    // the route stays noindex while canonical points to the spoiler-free URL.
     robots:
       film.status === "published" && siteIndexingEnabled()
-        ? undefined
+        ? (isDefaultProjection ? undefined : { index: false, follow: siteIndexingEnabled() })
         : { index: false, follow: false },
   };
 }
@@ -89,10 +93,19 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
   const outlineBase = withSpoilerQuery(pathname, spoilerLevel);
   const characters = visibleModules.find((module) => module.kind === "characters");
   const decision = visibleModules.find((module) => module.kind === "decision");
-  const hasVisibleScenes = (filmPackage.scenes ?? []).some((scene) => canRevealSpoiler(spoilerLevel, scene.spoilerLevel));
-  const hasVisibleEvidence = (filmPackage.evidence ?? []).some((record) => canRevealSpoiler(spoilerLevel, record.spoilerLevel));
+  const allEvidenceCount = (filmPackage.evidence ?? []).length;
+  const visibleEvidence = (filmPackage.evidence ?? []).filter((record) =>
+    canRevealSpoiler(spoilerLevel, record.spoilerLevel),
+  );
+  const allSceneCount = (filmPackage.scenes ?? []).length;
+  const visibleScenes = (filmPackage.scenes ?? []).filter((scene) =>
+    canRevealSpoiler(spoilerLevel, scene.spoilerLevel),
+  );
+  const claimEntries = visibleModules.flatMap(collectModuleSupports);
+  const hasVisibleScenes = visibleScenes.length > 0;
+  const hasVisibleEvidence = visibleEvidence.length > 0;
   const moduleContext = {
-    evidenceById: new Map((filmPackage.evidence ?? []).map((record) => [record.id, record])),
+    evidenceById: new Map(visibleEvidence.map((record) => [record.id, record])),
     formatTimecode,
     spoilerLevel,
     sourcesById: new Map(sourceRecords.map((source) => [source.id, source])),
@@ -217,18 +230,16 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
       ) : null}
 
       <FilmSceneTable
-        evidence={filmPackage.evidence ?? []}
         researchDraft={researchDraft}
-        scenes={filmPackage.scenes ?? []}
+        totalSceneCount={allSceneCount}
         spoilerLevel={spoilerLevel}
       />
 
       <FilmEvidenceMap
-        evidence={filmPackage.evidence ?? []}
-        modules={visibleModules}
+        compactCards
+        entries={claimEntries}
+        totalEvidenceCount={allEvidenceCount}
         researchDraft={researchDraft}
-        scenes={filmPackage.scenes ?? []}
-        sources={sourceRecords}
         spoilerLevel={spoilerLevel}
       />
 

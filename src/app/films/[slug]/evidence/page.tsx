@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FilmComparisonView } from "@/components/film-comparison";
 import { FilmEvidenceMap } from "@/components/film-modules/evidence-map";
-import { FilmModuleList, getVisibleFilmModules } from "@/components/film-modules/film-module-renderer";
+import { getVisibleFilmModules } from "@/components/film-modules/film-module-renderer";
 import { FilmSceneTable } from "@/components/film-modules/scene-table";
 import { ReaderInitialAnchor } from "@/components/reader-initial-anchor";
 import { SpoilerDeepLinkGuard } from "@/components/spoiler-deep-link-guard";
@@ -14,13 +14,12 @@ import { filmPackages, getFilmPackageBySlug } from "@/data/film-registry";
 import { getFilmShareAsset } from "@/data/film-share-assets";
 import { getProductionDossier } from "@/data/films/production-dossiers";
 import { isPreviewContentEnabled } from "@/data/site-config";
-import { buildEvidenceLensPayload } from "@/lib/evidence-lens";
+import { buildEvidenceLensPayload, collectModuleSupports } from "@/lib/evidence-lens";
 import { projectFilmComparison } from "@/lib/film-module-projection";
 import { filmPageMetadata, shareImageFromAsset } from "@/lib/page-metadata";
 import { pluralRu } from "@/lib/plural-ru";
 import { siteIndexingEnabled } from "@/lib/site-indexing";
 import { canRevealSpoiler, parseSpoilerLevel, withSpoilerQuery } from "@/lib/spoilers";
-import { formatTimecode } from "@/lib/timecode";
 
 type EvidencePageProps = {
   params: Promise<{ slug: string }>;
@@ -36,8 +35,11 @@ export function generateStaticParams() {
     .map((filmPackage) => ({ slug: filmPackage.film.slug }));
 }
 
-export async function generateMetadata({ params }: EvidencePageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: EvidencePageProps): Promise<Metadata> {
   const { slug } = await params;
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
+  const spoilerLevel = parseSpoilerLevel(resolvedSearchParams?.spoilers);
+  const isDefaultProjection = spoilerLevel === "NONE";
   const filmPackage = getFilmPackageBySlug(slug);
   if (!filmPackage || (filmPackage.film.status !== "published" && !isPreviewContentEnabled())) return {};
   const { film } = filmPackage;
@@ -47,14 +49,14 @@ export async function generateMetadata({ params }: EvidencePageProps): Promise<M
     shareAsset ? shareImageFromAsset(shareAsset) : undefined,
   );
   return {
-    title: `${film.title} — Реестр опор, сцен и модулей`,
+    title: `${film.title} — Реестр опор и сцен`,
     description: page.description,
     openGraph: page.openGraph,
     twitter: page.twitter,
     alternates: film.status === "published" ? { canonical: `/films/${film.slug}/evidence` } : undefined,
     robots:
       film.status === "published" && siteIndexingEnabled()
-        ? undefined
+        ? (isDefaultProjection ? undefined : { index: false, follow: siteIndexingEnabled() })
         : { index: false, follow: false },
   };
 }
@@ -69,7 +71,6 @@ export default async function FilmEvidencePage({ params, searchParams }: Evidenc
   const spoilerLevel = parseSpoilerLevel(query.spoilers);
   const pathname = `/films/${film.slug}/evidence`;
   const visibleModules = getVisibleFilmModules(modules, spoilerLevel);
-  const sourceRecords = visibleModules.flatMap((module) => module.kind === "sources-method" ? module.sources : []);
   const comparison = projectFilmComparison(filmPackage.comparison, spoilerLevel);
   const comparisonEvidenceIds = new Set(comparison?.sides.flatMap((side) =>
     Object.values(side.cells).flatMap((cell) => cell.evidenceIds ?? []),
@@ -77,18 +78,20 @@ export default async function FilmEvidencePage({ params, searchParams }: Evidenc
   const comparisonEvidence = (filmPackage.evidence ?? []).filter((record) =>
     comparisonEvidenceIds.has(record.id) && canRevealSpoiler(spoilerLevel, record.spoilerLevel),
   );
-  const hiddenModuleCount = modules.length - visibleModules.length;
+  const allEvidenceCount = (filmPackage.evidence ?? []).length;
+  const visibleEvidence = (filmPackage.evidence ?? []).filter((record) =>
+    canRevealSpoiler(spoilerLevel, record.spoilerLevel),
+  );
+  const visibleEvidenceCount = visibleEvidence.length;
+  const hiddenEvidenceCount = allEvidenceCount - visibleEvidenceCount;
+  const allSceneCount = (filmPackage.scenes ?? []).length;
+  const visibleScenes = (filmPackage.scenes ?? []).filter((scene) =>
+    canRevealSpoiler(spoilerLevel, scene.spoilerLevel),
+  );
+  const claimEntries = visibleModules.flatMap(collectModuleSupports);
   const outlineBase = withSpoilerQuery(pathname, spoilerLevel);
-  const characters = visibleModules.find((module) => module.kind === "characters");
-  const decision = visibleModules.find((module) => module.kind === "decision");
-  const hasVisibleScenes = (filmPackage.scenes ?? []).some((scene) => canRevealSpoiler(spoilerLevel, scene.spoilerLevel));
-  const hasVisibleEvidence = (filmPackage.evidence ?? []).some((record) => canRevealSpoiler(spoilerLevel, record.spoilerLevel));
-  const moduleContext = {
-    evidenceById: new Map((filmPackage.evidence ?? []).map((record) => [record.id, record])),
-    formatTimecode,
-    spoilerLevel,
-    sourcesById: new Map(sourceRecords.map((source) => [source.id, source])),
-  };
+  const hasVisibleScenes = visibleScenes.length > 0;
+  const hasVisibleEvidence = visibleEvidenceCount > 0;
   const lensPayload = buildEvidenceLensPayload({
     filmPackage,
     visibleModules,
@@ -110,7 +113,7 @@ export default async function FilmEvidencePage({ params, searchParams }: Evidenc
             { label: "Реестр опор" },
           ]}
         />
-        <div className="sectionIndex">Слой L3 / Сцены, опоры и аналитическое досье</div>
+        <div className="sectionIndex">Слой L3 / Компактный справочник по сценам и опорам</div>
         <h1 id="film-evidence-page-title">{film.title}: реестр опор и сцен</h1>
         <p className="sectionIntro">{film.premise}</p>
         <div className="articleHeaderLinks">
@@ -144,38 +147,29 @@ export default async function FilmEvidencePage({ params, searchParams }: Evidenc
 
       <section className="sectionShell sectionRule filmOutlineSection" aria-labelledby="film-outline-title">
         <div>
-          <div className="sectionIndex">Реестр / План</div>
-          <h2 id="film-outline-title">Разделы доказательного досье</h2>
-          {filmPackage.article || characters || decision || hasVisibleScenes || hasVisibleEvidence ? (
-            <nav className="filmReadingPaths" aria-label="Быстрые маршруты реестра">
-              <p>Перейти к слою</p>
-              {filmPackage.article ? <Link href={withSpoilerQuery(`/films/${film.slug}/article`, spoilerLevel)}>Текст разбора</Link> : null}
-              {characters ? <Link href={`${outlineBase}#${characters.id}`}>По героям</Link> : null}
-              {decision ? <Link href={`${outlineBase}#${decision.id}`}>По решениям</Link> : null}
-              {hasVisibleScenes ? <Link href={`${outlineBase}#film-scene-table-title`}>По сценам</Link> : null}
-              {hasVisibleEvidence ? <Link href={`${outlineBase}#evidence-register-title`}>По опорам</Link> : null}
-              {hasVisibleEvidence ? (
-                <a
-                  className="telescopicExplorerTrigger"
-                  href={`${outlineBase}#evidence-register-title`}
-                  data-evidence-explorer="true"
-                >
-                  Опоры по слоям · {lensPayload.records.length}
-                </a>
-              ) : null}
-            </nav>
-          ) : null}
+          <div className="sectionIndex">Реестр / Четыре ракурса</div>
+          <h2 id="film-outline-title">Навигация по доказательной базе</h2>
+          <nav className="filmReadingPaths" aria-label="Быстрые маршруты реестра">
+            <p>Перейти к виду</p>
+            {hasVisibleScenes ? <Link href={`${outlineBase}#film-scene-table-title`}>По сценам</Link> : null}
+            {hasVisibleEvidence ? <Link href={`${outlineBase}#evidence-map-title`}>По тезисам</Link> : null}
+            {hasVisibleEvidence ? <Link href={`${outlineBase}#evidence-register-title`}>Полный реестр</Link> : null}
+            {comparison ? (
+              <Link href={`${outlineBase}#${comparison.id}`}>Сравнение выборов</Link>
+            ) : filmPackage.comparison ? (
+              <Link href={`${outlineBase}#comparison-locked-title`}>Сравнение выборов</Link>
+            ) : null}
+            {hasVisibleEvidence ? (
+              <a
+                className="telescopicExplorerTrigger"
+                href={`${outlineBase}#evidence-register-title`}
+                data-evidence-explorer="true"
+              >
+                Опоры по слоям · {lensPayload.records.length}
+              </a>
+            ) : null}
+          </nav>
         </div>
-        <nav className="filmOutline" aria-label={`${film.title}: модули досье`}>
-          {comparison ? <Link href={`${outlineBase}#${comparison.id}`}><span>↗</span><strong>Battle / Сравнение</strong><small>{comparison.heading}</small></Link> : null}
-          {visibleModules.map((filmModule, index) => (
-            <Link key={filmModule.id} href={`${outlineBase}#${filmModule.id}`} scroll>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <strong>{filmModule.eyebrow ?? filmModule.kind}</strong>
-              <small>{filmModule.heading}</small>
-            </Link>
-          ))}
-        </nav>
       </section>
 
       <section className="sectionShell sectionRule" aria-labelledby="spoiler-title">
@@ -183,16 +177,32 @@ export default async function FilmEvidencePage({ params, searchParams }: Evidenc
         <div className="spoilerHeading">
           <div>
             <h2 id="spoiler-title">Показывать только то, что разрешил читатель.</h2>
-            <p className="sectionIntro">Видимость модулей и их пунктов вычисляется из того же уровня спойлеров — до рендера аналитического содержимого.</p>
+            <p className="sectionIntro">Сцены, опоры и матрица выборов фильтруются на сервере по выбранному уровню спойлеров.</p>
           </div>
           <SpoilerLevelControl pathname={pathname} current={spoilerLevel} />
         </div>
-        {hiddenModuleCount > 0 ? (
-          <p className="spoilerOmissionNotice" aria-live="polite">По текущему уровню спойлеров скрыт{pluralRu(hiddenModuleCount, "", "ы", "о")} {hiddenModuleCount} {pluralRu(hiddenModuleCount, "аналитический", "аналитических", "аналитических")} {pluralRu(hiddenModuleCount, "модуль", "модуля", "модулей")}.</p>
+        {hiddenEvidenceCount > 0 ? (
+          <p className="spoilerOmissionNotice" aria-live="polite">
+            По текущему уровню спойлеров скрыт{pluralRu(hiddenEvidenceCount, "а", "ы", "о")} {hiddenEvidenceCount} {pluralRu(hiddenEvidenceCount, "опора", "опоры", "опор")} из {allEvidenceCount}.
+          </p>
         ) : (
-          <p className="spoilerOmissionNotice" aria-live="polite">Сейчас видны все модули разбора.</p>
+          <p className="spoilerOmissionNotice" aria-live="polite">Сейчас видны все {allEvidenceCount} проверенных опор.</p>
         )}
       </section>
+
+      <FilmSceneTable
+        researchDraft={researchDraft}
+        totalSceneCount={allSceneCount}
+        spoilerLevel={spoilerLevel}
+      />
+
+      <FilmEvidenceMap
+        compactCards
+        entries={claimEntries}
+        totalEvidenceCount={allEvidenceCount}
+        researchDraft={researchDraft}
+        spoilerLevel={spoilerLevel}
+      />
 
       {comparison ? (
         <FilmComparisonView comparison={comparison} evidence={comparisonEvidence} />
@@ -204,24 +214,6 @@ export default async function FilmEvidencePage({ params, searchParams }: Evidenc
           <Link href={withSpoilerQuery(pathname, filmPackage.comparison.spoilerLevel)}>Открыть сравнение со спойлерами к финалу →</Link>
         </section>
       ) : null}
-
-      <FilmSceneTable
-        evidence={filmPackage.evidence ?? []}
-        researchDraft={researchDraft}
-        scenes={filmPackage.scenes ?? []}
-        spoilerLevel={spoilerLevel}
-      />
-
-      <FilmEvidenceMap
-        evidence={filmPackage.evidence ?? []}
-        modules={visibleModules}
-        researchDraft={researchDraft}
-        scenes={filmPackage.scenes ?? []}
-        sources={sourceRecords}
-        spoilerLevel={spoilerLevel}
-      />
-
-      <FilmModuleList context={moduleContext} modules={visibleModules} />
     </EvidenceLensProvider>
   );
 }

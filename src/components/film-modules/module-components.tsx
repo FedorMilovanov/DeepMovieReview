@@ -104,6 +104,14 @@ function CharacterAnchors({
             ) : null}
             <span className="characterAnchorLabel">{counter ? "Контропора: " : ""}{record.label}</span>
           </a>
+          <button
+            type="button"
+            className="telescopicLensChip"
+            data-evidence-lens={record.id}
+            aria-label={`Карточка опоры: ${record.label}`}
+          >
+            Карточка
+          </button>
         </li>
       ))}
     </ul>

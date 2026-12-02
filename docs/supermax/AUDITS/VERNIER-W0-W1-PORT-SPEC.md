@@ -1,80 +1,57 @@
-# VERNIER · SUPER MAX W0 & W1 Integration Port-Spec (`#160` × `#161`)
+# VERNIER · SUPER MAX W0–W7 Integration Port-Spec (`#160` × `#161`)
 
 **Кандидат**: `VERNIER` (`arena/e085eaa3-deepmoviereview`)  
-**Задания**: `SUPER MAX · W0` (`#160#issuecomment-7335521374`) и `SUPER MAX · W1` (`#160#issuecomment-7335519727`)  
+**Задания**: `SUPER MAX · W0–W7` (`#160`) и `#161` (`P0–P3`, `PR A / B / C / D` + `N15`)  
 **Базовый контракт**: канонический Reader route tree (`#160`, `IRIS`) + аддитивные слои `VERNIER` (`#161` `PR A / B / C / D` + `N15`)
 
 ---
 
-## 1. Сводная матрица исполнения W0 / W1
+## 1. Сводная матрица исполнения W0–W7 & Peer Audits (`SEXTANT`, `GAUGE §AP–§AS`, `GM-02 РЕД.79–81`, `OCTANT R42–R43`)
 
-| Пункт W0 / W1 | Требование | Файлы в `arena/e085eaa3-deepmoviereview` | Верификация |
+| Пункт W0–W7 / Peer Audit | Требование | Файлы в `arena/e085eaa3-deepmoviereview` | Верификация |
 |---|---|---|---|
-| **W0 Пр. 1 / W1 п. 1, 4** | Оформить `PR B` (`#161`): выделенный L3-маршрут `/films/[slug]/evidence` и сквозную навигацию L1 → L2 → L3 без замены канонического Reader route tree | `src/app/films/[slug]/evidence/page.tsx`, `src/lib/evidence-lens.ts`, `src/components/film-article/article-view.tsx`, `src/components/film-article/article-body-view.tsx`, `src/components/film-article/article-correction-table.tsx`, `src/app/films/[slug]/page.tsx` | `npm run build` (`/films/[slug]/evidence` = `ƒ`), `spoiler-byte-contract-audit.mjs` `15/15` (`2,715` фраз, `0` утечек), `tests/regression.test.ts` `ok 197` |
-| **W0 Пр. 4 / W1 п. 3** | Закрыть `VerdictCore` reduced-motion WAAPI animation bug (`SEXTANT #160#issuecomment-7335255241`) и выровнять CSS `@media (prefers-reduced-motion: reduce)` ↔ `html[data-reduced-motion="true"]` | `src/components/experience/verdict-core.tsx`, `src/styles/modules/telescopic-controls.css`, `src/styles/article/outline.css`, `src/styles/article/reading.css`, `src/styles/modules/surfaces.css`, `src/styles/route-states.css`, `src/styles/tilt.css`, `src/styles/verdict/accessibility.css` | SEXTANT reduced-motion WAAPI probe: `24/24` прогонов (`3` маршрута × `2` ширины × `4` контекста), `runningAtLoad = 0`, `runningAfter1500ms = 0`; `style-contract.mjs` PASS (`importantBudget <= 3`) |
-| **W0 Пр. 2 / W1 п. 2** | Снять 7-ширинную матрицу `scripts/cold-cls-audit.mjs` с интегрированными `probeFontEnvironment` + `probeProductFonts` (`GM-02 РЕД.79/80`, `GAUGE §AP.1`) и `scroll-mid-props / scroll-late-h2` | `scripts/lib/font-environment.mjs`, `scripts/cold-cls-audit.mjs`, `src/styles/primitives.css`, `src/styles/modules/surfaces.css`, `src/styles/modules/telescopic-controls.css`, `src/styles/article/duel.css`, `src/styles/fonts.css`, `src/app/layout.tsx`, `tests/style-contract.test.mjs` | `cold-cls-audit.mjs` (`RUNS=2`): `84/84` delayed-font прогонов PASS (`worst = 0.0154 <= 0.02`) + `28/28` `abort`-контролей PASS = `112/112` |
-| **W0 Пр. 3 / GAUGE §AP.2, 4 / OCTANT R42–R43** | Поведенческий регрессионный тест `ArticleView` `evidenceById` + негативный контроль мутации `new Map()` (`GAUGE §AP.2`), плюс порт `D47 / D48 / D50 / D51` (`OCTANT R42/R43`) | `tests/regression.test.ts` (`ok 195`), `tests/style-contract.test.mjs`, `scripts/reader-regression.mjs`, `scripts/spoiler-byte-contract-audit.mjs`, `scripts/inspect-reading-pdf.py`, `scripts/lib/safari-desktop.mjs` | `node --test` `100/100` PASS; `run-regression-tests.mjs` `197/197` PASS; `reader-regression.mjs` `93/93` PASS |
-| **W1 п. 5** | Проверить бюджеты `#161` (`HTML <= 450 KiB`, `UTF-16 <= 300 Ki`, `gzip <= 100 KiB`, `DOM <= 2600`) на согласованных уровнях и отдельно измерить RSC Flight payload без переноса портянки в клиентскую сериализацию | `src/components/film-article/article-body-view.tsx`, `src/components/film-article/article-view.tsx`, `src/components/telescopic/evidence-lens-provider.tsx`, `src/components/telescopic/article-still-lightbox.tsx`, `src/lib/evidence-lens.ts`, `src/components/film-article/production-sources-cabinet.tsx` | `premium-audit.mjs --base http://127.0.0.1:3337` **`103/103` PASS (`100/100`)**: `PE01 = 290.3 Ki <= 300 Ki`, `PE06 = 394.8 KiB <= 450 KiB`, `PE07 = 84.6 KiB <= 100 KiB`, `DOM = 1,691 <= 2,600` |
+| **W0 Пр. 1 / W1 п. 1, 4 / `#161 P1` (`PR B`)** | Выделенный компактный L3-маршрут `/films/[slug]/evidence` без дублирования 16 модулей `<FilmModuleList>`, с дедупликацией RSC Flight через `EvidenceLensPayloadContext` и сквозной навигацией L1 → L2 → L3 | `src/app/films/[slug]/evidence/page.tsx`, `src/lib/evidence-lens.ts`, `src/components/film-modules/evidence-map.tsx`, `src/components/film-modules/scene-table.tsx`, `src/components/telescopic/evidence-lens-provider.tsx`, `src/components/film-article/article-view.tsx`, `src/app/films/[slug]/page.tsx` | `npm run build` (`/films/[slug]/evidence` = `ƒ`), `spoiler-byte-contract-audit.mjs` `15/15` (`2,084` фраз, `0` утечек), `/evidence?spoilers=full`: `493.8 KiB` UTF-8 (`-71.4%` от `1,726.7 KiB`), `62.0 KiB` gzip (`<= 100 KiB`), `151.8 KiB` Flight (`-85.7%` от `1,061.0 KiB`) |
+| **W0 Пр. 4 / W1 п. 3 / W7 (`a6fe0b88`)** | Закрыть `VerdictCore` reduced-motion WAAPI animation bug (`SEXTANT #160#issuecomment-7335255241` + `#160#issuecomment-7348660095`): `useState(false)` для `inViewport`, проверка `motionPreference !== "reduced"` + `!reducedMotion` + `tier !== "LITE"` и паритет `html[data-reduced-motion="true"]` | `src/components/experience/verdict-core.tsx`, `src/styles/modules/telescopic-controls.css`, `src/styles/article/outline.css`, `src/styles/article/reading.css`, `src/styles/modules/surfaces.css`, `src/styles/route-states.css`, `src/styles/tilt.css`, `src/styles/verdict/accessibility.css` | SEXTANT reduced-motion WAAPI probe: `24/24` прогонов, `runningAtLoad = 0`, `runningAfter1500ms = 0`; `style-contract.mjs` PASS (`importantBudget <= 3`) |
+| **W2 / W4 / SEXTANT Outline Handover & Pending Recovery (`#160#issuecomment-7347664245`)** | Одновременное закрытие `slow-outline-recovery.mjs` (`0.0000` CLS при `1440px` и `390px`) и `outline-pending-navigation.mjs` (`7/7` сценариев возвращают оглавление при зависших/пустых/блокированных скриптах) | `src/app/layout.tsx`, `src/styles/shell/header.css`, `src/styles/article/outline.css`, `src/components/film-article/reading-outline.tsx` | `slow-outline-recovery.mjs`: `shiftSum = 0.0000` (`2000ms` и `7000ms` на `1440x900` и `390x844`); `outline-pending-navigation.mjs`: `7/7` (`fallbackVisible: true, fallbackLinks: 11`); `reader-handover-audit.mjs`: `12/12` PASS |
+| **W5 Safe-Area Outline Keyboard (`2a549646`, `SEXTANT #160#issuecomment-7348486258`)** | Физические safe-area отступы (`env(safe-area-inset-left/right/bottom)`) и `scroll-padding-bottom` в `.readingOutlinePanel` для LTR и RTL | `src/styles/article/outline.css` | `safearea-outline-keyboard.mjs`: `66/66` (`6` конфигураций `portrait`/`landscape`/`narrow-both` × `ltr`/`rtl` × `11` шагов `Tab`: `within: true, fullyWithin: true, coveredByStickyHeading: false`) |
+| **W6 Metadata Fail-Closed (`dc2589c3`)** | На `/films/[slug]`, `/films/[slug]/article` и `/films/[slug]/evidence` неканонические спойлер-проекции (`spoilerLevel !== "NONE"`) отдают `noindex` (`{ index: false, follow: siteIndexingEnabled() }`), сохраняя канонический URL `NONE` в `alternates.canonical` | `src/app/films/[slug]/page.tsx`, `src/app/films/[slug]/article/page.tsx`, `src/app/films/[slug]/evidence/page.tsx`, `scripts/premium-audit.mjs`, `tests/regression.test.ts` | `premium-audit.mjs` `ME07` / `ME08` / `ME11` / `ME12` PASS; `tests/regression.test.ts` PASS |
+| **W7 Mobile Sticky Table Header Threshold (`a6fe0b88`, `SEXTANT #160#issuecomment-7348905526`)** | Порог снятия `position: sticky` у первого столбца `.articleTable` снижен с `20rem` (`320px`) до `@container (max-width: 14rem)`, сохраняя контекст строки на `320px` и `390px` и отпуская его при `200%` CSS zoom (`180px < 224px`) | `src/styles/article/tables.css`, `scripts/mobile-path-audit.mjs` | `mobile-path-audit.mjs`: `16/16` PASS (`320px` и `390px` `Math.abs(geometry.firstLeft - geometry.viewLeft) < 2`, плюс `200%` CSS zoom stress check) |
+| **`#161 P0 & P3` (`PR A / D`)** | Полная карточка опоры в `<dialog class="telescopicDialog">` (кадр `stillsByEvidenceId` + 6 линз `lensReadings` сцены), explícитные React-кнопки `.telescopicLensChip` (`0` вызовов `document.createElement("button")`) и компактная кинолента `ArticleFilmstrip` над таймлайнами с `>= 3` кадрами | `src/lib/evidence-lens.ts`, `src/components/telescopic/evidence-lens-provider.tsx`, `src/components/film-article/article-filmstrip.tsx`, `src/components/film-article/article-body-view.tsx`, `src/components/film-modules/module-components.tsx`, `src/styles/modules/telescopic-lightbox.css` | `premium-audit.mjs --base http://127.0.0.1:3337` **`103/103` PASS (`100/100`)**; `accessibility-audit.mjs` (`chromium`) **`33/33` PASS (`0` нарушений axe)**; `cold-cls-audit.mjs` (`RUNS=2`) **`84/84` PASS (`worst = 0.015 <= 0.02`)** |
 
 ---
 
-## 2. Точный Port-Spec на канонический HEAD `#160` (`IRIS`)
+## 2. Ключевые архитектурные решения W2–W7
 
-### Модуль A — `VerdictCore` Reduced-Motion WAAPI Gate (`SEXTANT 7335255241`)
-- **Причина бага**: `ExperienceQualityProvider` инициализируется в SSR/первом кадре со стейтом `backend: "unknown", reducedMotion: false` и выставляет `reducedMotion: true` только в `requestAnimationFrame` после чтения `matchMedia("(prefers-reduced-motion: reduce)")` / `html[data-reduced-motion="true"]`. В `src/components/experience/verdict-core.tsx` `<motion.div className={styles.optics} />` монтировался на первом кадре с `transition={{ duration: 12 }}` и при переключении `reducedMotion -> true` запускал две 12-секундные WAAPI-анимации (`rotate` и `opacity`) возврата к `{ rotate: 0, opacity: 0.68 }`.
-- **Патч (`src/components/experience/verdict-core.tsx`)**:
-  ```tsx
-  const shouldAnimateOptics =
-    backend !== "unknown" &&
-    tier !== "LITE" &&
-    !reducedMotion &&
-    !forcedColors &&
-    inViewport &&
-    documentVisible;
-  ```
-  При `!shouldAnimateOptics` рендерится статический `<div className={styles.optics} aria-hidden="true" />` без WAAPI-инстанса Framer Motion.
-- **CSS-паритет `html[data-reduced-motion="true"]`**:
-  В `src/styles/modules/telescopic-controls.css`, `src/styles/article/outline.css`, `src/styles/article/reading.css`, `src/styles/modules/surfaces.css`, `src/styles/route-states.css`, `src/styles/tilt.css` и `src/styles/verdict/accessibility.css` каждое правило `@media (prefers-reduced-motion: reduce)` продублировано селектором `html[data-reduced-motion="true"]` без превышения `importantBudget = 3` (`scripts/style-contract.mjs`).
+### Модуль D — Устранение `0.0008` сдвига `NAV#.siteNav` при `3200ms` отказе загрузки скриптов (`W2 / W4 / SEXTANT`)
+- **Причина расхождения между `slow-outline-recovery.mjs` и `outline-pending-navigation.mjs`**:
+  Поэлементная атрибуция `PerformanceObserver` (`entry.sources`) показала, что раскрытие `<nav class="articleOutline">` над `#truman-article-bonds` при истечении таймера `3200ms` даёт **`0.0000`** сдвига (браузерный scroll anchoring удерживает `#truman-article-bonds` на `top = 194px`, увеличивая `scrollY` с `10969` до `11756`). Единственным источником сдвига `0.0008027` (`3px` по горизонтали в липкой шапке) был `NAV#.siteNav`: селектор `html[data-js="on"] body:has(.articleShell > .readingOutline) .readingOutlineSlot:empty` резервировал `103px` под кнопку «Разделы 01» только пока установлен `html[data-js="on"]`. При снятии `data-js` в `3200ms` слот схлопывался с `103px` до `0px`, сдвигая ссылки в шапке на `3px`, а при повторном монтаже `ReadingOutline` в `7000ms` — раздвигая их обратно.
+- **Патч (`src/styles/shell/header.css` + `src/app/layout.tsx`)**:
+  В `src/styles/shell/header.css` правило `.readingOutlineSlot:empty` удерживает геометрический резерв `103px × 38px` (`visibility: hidden; pointer-events: none`) независимо от атрибута `data-js`, а в `src/app/layout.tsx` таймер `3200ms` безусловно снимает `document.documentElement.dataset.js`, если `#reading-outline-slot` пуст. В результате `slow-outline-recovery.mjs` даёт `shiftSum = 0.0000` на `1440x900` и `390x844`, а `outline-pending-navigation.mjs` проходит `7/7` сценариев (`pending-top`, `pending-wheel-1s`, `pending-wheel-5s`, `pending-wheel-return`, `pending-hash`, `empty-hash`, `abort-hash`).
 
-### Модуль B — Выделенный L3-маршрут `/films/[slug]/evidence` (`#161 PR B`)
-- **Новые файлы**:
-  - `src/app/films/[slug]/evidence/page.tsx`:
-    - `export const dynamicParams = false` и `generateStaticParams()` по опубликованным пакетам (`isPreviewContentEnabled()`-совместимо).
-    - Fail-closed `generateMetadata()`: при `spoilerLevel !== "NONE"` выставляет `robots: { index: false, follow: false }` и `alternates: undefined`; при `spoilerLevel === "NONE"` — канонический `/films/${slug}/evidence` и `robots` по `siteIndexingEnabled()`.
-    - Серверная проекция `projectFilmPackage(filmPackage, spoilerLevel)` и `getVisibleFilmModules(modules, spoilerLevel)` — ни один байт скрытых спойлеров не сериализуется в HTML или RSC Flight.
-    - Рендерит `EvidenceLensProvider` (`samePageRegister: true, registerRoutePath: pathname`), `SpoilerDeepLinkGuard`, `ReaderInitialAnchor`, `Breadcrumbs`, `SpoilerLevelControl`, `FilmComparisonView`, `FilmSceneTable`, `FilmEvidenceMap` (с `EvidenceRegisterControls`) и `FilmModuleList`.
-- **Точки стыковки с каноническим Reader (`#160`)**:
-  - В `src/lib/evidence-lens.ts`: опциональный `registerRoutePath` в `buildEvidenceLensPayload` (`registerBaseHref = samePageRegister ? "" : withSpoilerQuery(registerRoutePath ?? \`/films/\${filmPackage.film.slug}\`, spoilerLevel)`) и `compactClaimLabel(label, 96)` для компактной обратной индексации `claimsByEvidenceId`.
-  - В `src/components/film-article/article-view.tsx` и `src/app/films/[slug]/page.tsx`: прямые ссылки `Реестр опор →` / `Отдельный реестр опор (L3) →` на `withSpoilerQuery(\`/films/\${filmSlug}/evidence\`, spoilerLevel)` с сохранением текущего `spoilerLevel`.
-
-### Модуль C — Архитектура бюджета HTML + RSC Flight на `/films/[slug]/article` (`W1 п. 5`)
-- **Проблема**: при наивной передаче `lensPayload` (`claimsByEvidenceId` + 45 `EvidenceRecord`), `articleStills`, полного массива `contextSources` (`60.3 KB` архивных выдержек из `the-truman-show-production-sources.ts`), закрытого `<dialog class="telescopicDialog">` (`32 KB` SSR HTML + `28 KB` RSC) и 148 развёрнутых VDOM-узлов `.telescopicLensChip` страница `/films/the-truman-show/article?spoilers=full` достигала `486.5 Ki` UTF-16 (`647.1 KiB` UTF-8), нарушая `PE01` (`<= 300 Ki`), `PE06` (`<= 450 KiB`) и `PE07` (`<= 100 KiB`).
-- **Решение**:
-  1. `src/components/film-article/article-body-view.tsx` (`ArticleSectionsClient`): принимает компактные сериализуемые данные (`visibleSections`, `evidenceRecords`, проекцию `{ id, url, label, publisher }` только используемых `contextSources`, `measurementsByKey`, `lensScenes`, `lensSources`) и переиспользует один и тот же массив `evidenceRecords` как для карточек статьи, так и для `EvidenceLensProvider` (ноль дублирования в `self.__next_f.push`).
-  2. `src/components/telescopic/evidence-lens-provider.tsx`: содержимое `<dialog class="telescopicDialog">` рендерится лениво при `open === true` (`{open ? (<div className="telescopicSurface">...</div>) : null}`), а `aria-label="Карточка опоры: ..."` обогащается на клиенте из `recordsById`.
-  3. `src/components/telescopic/article-still-lightbox.tsx`: при отсутствии пропа `stills` собирает метаданные 17 кадров напрямую из уже отрендеренных `<figure class="articleSceneStill">` в DOM.
-  4. `src/components/film-article/production-sources-cabinet.tsx`: размещён в `src/components/film-article/` (с реэкспортом в `src/components/telescopic/production-sources-cabinet.tsx`), удовлетворяя статическому правилу `CR11` (`scripts/premium-audit.mjs`).
+### Модуль E — Компактный L3-реестр `/films/[slug]/evidence` и дедупликация RSC Flight (`#161 P1`)
+- На `/films/[slug]/evidence` удалён дублирующий рендер 16 модулей `<FilmModuleList>` (которые живут на `/films/[slug]`), оставлены 4 канонических аналитических разреза (`По сценам`, `По тезисам`, `Полный реестр`, `Сравнение выборов`).
+- `EvidenceLensProvider` предоставляет `EvidenceLensPayloadContext`, из которого `FilmSceneTable` и `FilmEvidenceMap` читают уже спроецированные по уровню спойлеров `records`, `scenes` и `sources` без повторной сериализации массивов через границу Server → Client.
 
 ---
 
 ## 3. Таблица замеров HTML / DOM / RSC Flight (`NONE` .. `FULL`)
 
-Замеры сняты с production-сборки (`next build && next start`) на трёх маршрутах Фильма 001:
+Замеры сняты с production-сборки (`next build && next start` на `:3337`) на трёх маршрутах Фильма 001:
 
 | Маршрут | Уровень | UTF-16 (`PE01 <= 300 Ki`) | UTF-8 всего (`PE06 <= 450 KiB`) | SSR HTML (без `<script>`) | RSC Flight + `<script>` | Gzip (`PE07 <= 100 KiB`) | DOM-тегов (`<= 2600` на `/article`) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `/films/the-truman-show/article` | `NONE` | `41.9 Ki` | `49.5 KiB` | `17.3 KiB` | `32.1 KiB` | `11.5 KiB` | `202` |
-| `/films/the-truman-show/article` | `MINOR` | `68.7 Ki` | `85.1 KiB` | `33.8 KiB` | `51.2 KiB` | `20.5 KiB` | `347` |
-| `/films/the-truman-show/article` | `MAJOR` | `133.8 Ki` | `175.2 KiB` | `81.0 KiB` | `94.2 KiB` | `37.5 KiB` | `727` |
-| `/films/the-truman-show/article` | `ENDING` | `263.5 Ki` | `356.4 KiB` | `183.4 KiB` | `173.1 KiB` | `76.0 KiB` | `1,513` |
-| `/films/the-truman-show/article` | `FULL` | **`290.3 Ki`** | **`394.8 KiB`** | `203.1 KiB` | `191.7 KiB` | **`84.6 KiB`** | **`1,691`** |
-| `/films/the-truman-show` | `NONE` | `169.3 Ki` | `208.3 KiB` | `79.2 KiB` | `129.1 KiB` | `33.9 KiB` | `940` |
-| `/films/the-truman-show` | `MINOR` | `362.5 Ki` | `450.5 KiB` | `171.9 KiB` | `278.6 KiB` | `60.9 KiB` | `2,063` |
-| `/films/the-truman-show` | `MAJOR` | `767.4 Ki` | `963.5 KiB` | `369.1 KiB` | `594.4 KiB` | `110.6 KiB` | `4,459` |
-| `/films/the-truman-show` | `ENDING` | `1281.4 Ki` | `1624.8 KiB` | `629.5 KiB` | `995.3 KiB` | `180.4 KiB` | `7,873` |
-| `/films/the-truman-show` | `FULL` | `1364.8 Ki` | `1731.3 KiB` | `668.6 KiB` | `1062.7 KiB` | `194.1 KiB` | `8,378` |
-| `/films/the-truman-show/evidence` | `NONE` | `165.9 Ki` | `203.5 KiB` | `76.2 KiB` | `127.3 KiB` | `32.5 KiB` | `913` |
-| `/films/the-truman-show/evidence` | `MINOR` | `359.2 Ki` | `445.8 KiB` | `168.9 KiB` | `276.9 KiB` | `59.4 KiB` | `2,036` |
-| `/films/the-truman-show/evidence` | `MAJOR` | `764.2 Ki` | `958.9 KiB` | `366.1 KiB` | `592.7 KiB` | `109.1 KiB` | `4,432` |
-| `/films/the-truman-show/evidence` | `ENDING` | `1278.4 Ki` | `1620.3 KiB` | `626.6 KiB` | `993.7 KiB` | `178.9 KiB` | `7,846` |
-| `/films/the-truman-show/evidence` | `FULL` | `1361.7 Ki` | `1726.7 KiB` | `665.7 KiB` | `1061.0 KiB` | `192.6 KiB` | `8,351` |
+| `/films/the-truman-show/article` | `NONE` | `43.5 Ki` | `51.8 KiB` | `17.3 KiB` | `31.8 KiB` | `12.1 KiB` | `202` |
+| `/films/the-truman-show/article` | `MINOR` | `71.7 Ki` | `89.2 KiB` | `35.4 KiB` | `51.1 KiB` | `21.2 KiB` | `356` |
+| `/films/the-truman-show/article` | `MAJOR` | `138.0 Ki` | `180.8 KiB` | `83.7 KiB` | `94.4 KiB` | `38.5 KiB` | `744` |
+| `/films/the-truman-show/article` | `ENDING` | `269.3 Ki` | `364.0 KiB` | `188.4 KiB` | `173.0 KiB` | `77.3 KiB` | `1,546` |
+| `/films/the-truman-show/article` | `FULL` | **`296.3 Ki`** | **`402.6 KiB`** | `208.1 KiB` | `191.8 KiB` | **`85.9 KiB`** | **`1,724`** |
+| `/films/the-truman-show/evidence` | `NONE` | `74.3 Ki` | `88.7 KiB` | `49.6 KiB` | `36.8 KiB` | `17.1 KiB` | `657` |
+| `/films/the-truman-show/evidence` | `MINOR` | `134.2 Ki` | `163.2 KiB` | `105.4 KiB` | `55.5 KiB` | `25.9 KiB` | `1,455` |
+| `/films/the-truman-show/evidence` | `MAJOR` | `243.9 Ki` | `300.0 KiB` | `208.9 KiB` | `88.9 KiB` | `38.3 KiB` | `3,029` |
+| `/films/the-truman-show/evidence` | `ENDING` | `379.3 Ki` | `472.5 KiB` | `328.7 KiB` | `141.5 KiB` | `59.3 KiB` | `5,148` |
+| `/films/the-truman-show/evidence` | `FULL` | `397.2 Ki` | `493.8 KiB` | `339.7 KiB` | `151.8 KiB` | **`62.0 KiB`** | `5,385` |
+| `/films/the-truman-show` | `NONE` | `109.4 Ki` | `135.0 KiB` | `69.6 KiB` | `63.0 KiB` | `28.3 KiB` | `877` |
+| `/films/the-truman-show` | `MINOR` | `198.6 Ki` | `248.8 KiB` | `141.6 KiB` | `105.0 KiB` | `44.8 KiB` | `1,867` |
+| `/films/the-truman-show` | `MAJOR` | `384.7 Ki` | `485.0 KiB` | `285.1 KiB` | `197.6 KiB` | `72.8 KiB` | `3,942` |
+| `/films/the-truman-show` | `ENDING` | `618.4 Ki` | `791.3 KiB` | `459.1 KiB` | `329.9 KiB` | `120.4 KiB` | `6,798` |
+| `/films/the-truman-show` | `FULL` | `666.9 Ki` | `854.3 KiB` | `487.3 KiB` | `364.7 KiB` | `131.9 KiB` | `7,225` |

@@ -83,7 +83,9 @@
 .readingOutlineSlot:not(:empty) { margin-inline-start: 1.25rem; }
 
 /* Reserve the exact header footprint of .readingOutlineTrigger before hydration
-   so .siteNav never shifts left by 103px when the portal mounts. */
+   so .siteNav never shifts left by 103px when the portal mounts or when the
+   pre-hydration fail-open timer reveals the in-flow fallback outline. */
+body:has(.articleShell > .readingOutline) .readingOutlineSlot:empty,
 html[data-js="on"] body:has(.articleShell > .readingOutline) .readingOutlineSlot:empty {
   display: flex;
   align-items: center;
@@ -94,7 +96,7 @@ html[data-js="on"] body:has(.articleShell > .readingOutline) .readingOutlineSlot
   visibility: hidden;
 }
 
-html[data-js="on"] body:has(.articleShell > .readingOutline) .readingOutlineSlot:empty::before {
+body:has(.articleShell > .readingOutline) .readingOutlineSlot:empty::before {
   content: "Разделы";
   padding-inline-start: calc(0.8rem + 1px);
   font-family: var(--font-meta);
@@ -103,7 +105,7 @@ html[data-js="on"] body:has(.articleShell > .readingOutline) .readingOutlineSlot
   text-transform: uppercase;
 }
 
-html[data-js="on"] body:has(.articleShell > .readingOutline) .readingOutlineSlot:empty::after {
+body:has(.articleShell > .readingOutline) .readingOutlineSlot:empty::after {
   content: "01";
   padding-inline-end: calc(0.8rem + 1px);
   font-family: var(--font-meta);
@@ -113,7 +115,7 @@ html[data-js="on"] body:has(.articleShell > .readingOutline) .readingOutlineSlot
 
 @media (max-width: 720px) {
   .readingOutlineSlot:not(:empty),
-  html[data-js="on"] body:has(.articleShell > .readingOutline) .readingOutlineSlot:empty {
+  body:has(.articleShell > .readingOutline) .readingOutlineSlot:empty {
     margin-inline-start: auto;
     margin-inline-end: var(--space-2);
   }

@@ -6,6 +6,7 @@ import { DecisionModuleView } from "@/components/film-modules/module-components"
 import { EvidenceBasisLine } from "@/components/evidence-basis";
 import { ArticleTable } from "./article-table";
 import { ArticleCorrectionTable } from "./article-correction-table";
+import { ArticleFilmstrip } from "./article-filmstrip";
 import { illustrationView } from "@/data/film-illustrations";
 import type {
   ArticleBlock,
@@ -264,9 +265,24 @@ function ArticleBlockView({
           {block.attribution ? <cite>{block.attribution}</cite> : null}
         </blockquote>
       );
-    case "timeline":
+    case "timeline": {
+      const filmstripItems = block.items.flatMap((item, index) => {
+        if (!item.still) return [];
+        const stillIndex = stillIndexByKey.get(`${sectionId}:${blockIndex}:${index}`);
+        if (stillIndex === undefined) return [];
+        return [
+          {
+            id: `${block.id}-${index}`,
+            timecode: formatTimecode(item.timestampSeconds),
+            title: item.label,
+            stillIndex,
+          },
+        ];
+      });
       return (
-        <ol className="articleTimeline" aria-label="Опорные точки разбора">
+        <>
+          <ArticleFilmstrip items={filmstripItems} />
+          <ol className="articleTimeline" aria-label="Опорные точки разбора">
           {block.items.map((item, index) => (
             <li key={index}>
               <span className="articleTimecode">{formatTimecode(item.timestampSeconds)}</span>
@@ -350,8 +366,10 @@ function ArticleBlockView({
               })() : null}
             </li>
           ))}
-        </ol>
+          </ol>
+        </>
       );
+    }
     case "measurement": {
       const view = describeMeasurement(block.measurement);
       return view ? <MeasurementFigure view={view} text={block.text} /> : null;
@@ -457,6 +475,23 @@ export function ArticleSectionsClient({
 
   const lensPayload = useMemo<EvidenceLensPayload | null>(() => {
     if (!lensScenes) return null;
+    const stillsByEvidenceId: NonNullable<EvidenceLensPayload["stillsByEvidenceId"]> = {};
+    for (const section of visibleSections) {
+      for (const block of section.blocks) {
+        if (block.kind !== "timeline") continue;
+        for (const item of block.items) {
+          if (!item.still || stillsByEvidenceId[item.evidenceId]) continue;
+          stillsByEvidenceId[item.evidenceId] = {
+            src: item.still.src,
+            avifSrc: item.still.avifSrc,
+            width: item.still.width,
+            height: item.still.height,
+            alt: item.still.alt,
+            caption: item.still.caption,
+          };
+        }
+      }
+    }
     return {
       filmSlug,
       filmTitle,
@@ -466,6 +501,7 @@ export function ArticleSectionsClient({
       scenes: lensScenes,
       sources: lensSources ?? [],
       claimsByEvidenceId: {},
+      stillsByEvidenceId: Object.keys(stillsByEvidenceId).length > 0 ? stillsByEvidenceId : undefined,
     };
   }, [
     evidenceBasePath,
@@ -476,6 +512,7 @@ export function ArticleSectionsClient({
     lensSources,
     researchDraft,
     spoilerLevel,
+    visibleSections,
   ]);
 
   return (
