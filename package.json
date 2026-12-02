@@ -61,6 +61,6 @@
     "node": "24.x"
   },
   "overrides": {
-    "minimatch": "11.0.3"
+    "minimatch": "11.0.10"
   }
 }
