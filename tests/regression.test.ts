@@ -8218,6 +8218,82 @@ test("entry path keeps its geometry: critical font subsets are self-hosted and p
   }
 });
 
+test("the reader instrument's prose expectations match the shipped article and method text", () => {
+  // R42 / D47. In R31 the method moved out of reader prose into the registry, and
+  // three assertions were updated. A fourth, in scripts/reader-regression.mjs,
+  // still demanded «исходный MKV … по SHA-256 и размеру» in the closing. That
+  // instrument needs a browser and a production server, so nothing local checked
+  // it: the stale expectation survived eleven rounds and only surfaced when CI
+  // finally reached the browser step (run 46790271927, 92/93).
+  //
+  // This gate closes the class without a browser: every regex the reader
+  // instrument asserts against the closing must match the closing the data
+  // actually ships. The prose and the instrument can no longer drift apart
+  // silently.
+  const reader = readFileSync("scripts/reader-regression.mjs", "utf8");
+  const closingText = theTrumanShowArticle.closing?.text ?? "";
+  assert.ok(closingText.length > 0, "the shipped article has a closing");
+
+  // The method locator renders four fields of the sources-method module, not the
+  // article prose. Reconstructing it statically lets the same gate protect the
+  // surface where the container name and hash algorithm are still required.
+  const sourcesMethod = theTrumanShowCanonicalPackage.modules.find((m) => m.kind === "sources-method");
+  assert.ok(sourcesMethod && sourcesMethod.kind === "sources-method");
+  const methodText = [
+    `Методология ${sourcesMethod.methodologyVersion}`,
+    `Редакционная ревизия ${sourcesMethod.editorialRevision}`,
+    `Издание / статус ${sourcesMethod.analyzedEdition}`,
+    `Дата редакционной ревизии ${sourcesMethod.lastReviewedAt ?? "Не опубликовано"}`,
+  ].join(" ");
+
+  // Extract `assert.match(<locator>, /…/flags)` respecting escaped slashes, so a
+  // pattern containing `\/` is not cut short.
+  const patterns = (source: string, locator = "closing"): { source: string; flags: string }[] => {
+    const found: { source: string; flags: string }[] = [];
+    const marker = `assert.match(${locator},`;
+    let at = source.indexOf(marker);
+    while (at !== -1) {
+      let index = at + marker.length;
+      while (index < source.length && /\s/.test(source[index])) index += 1;
+      if (source[index] === "/") {
+        index += 1;
+        const start = index;
+        while (index < source.length) {
+          if (source[index] === "\\") index += 2;
+          else if (source[index] === "/") break;
+          else index += 1;
+        }
+        const body = source.slice(start, index);
+        const flags = /^[a-z]*/.exec(source.slice(index + 1))?.[0] ?? "";
+        found.push({ source: body, flags });
+      }
+      at = source.indexOf(marker, at + marker.length);
+    }
+    return found;
+  };
+
+  // Self-proof, including an escaped slash the naive splitter would truncate.
+  const fixture = patterns('assert.match(closing, /a\\/b/i); assert.match(closing, /c/);');
+  assert.equal(fixture.length, 2, "both patterns are found");
+  assert.equal(fixture[0].source, "a\\/b", "an escaped slash does not end the pattern");
+  assert.equal(fixture[0].flags, "i");
+  assert.equal(patterns("assert.match(other, /x/);").length, 0, "only the closing locator is read");
+
+  const surfaces: { locator: string; text: string; minimum: number }[] = [
+    { locator: "closing", text: closingText, minimum: 3 },
+    { locator: "method", text: methodText, minimum: 3 },
+  ];
+  for (const surface of surfaces) {
+    const checks = patterns(reader, surface.locator);
+    assert.ok(checks.length >= surface.minimum,
+      `expected at least ${surface.minimum} ${surface.locator} expectations, found ${checks.length}`);
+    for (const check of checks) {
+      assert.match(surface.text, new RegExp(check.source, check.flags),
+        `reader-regression.mjs expects /${check.source}/${check.flags} in .${surface.locator}, which the data does not satisfy`);
+    }
+  }
+});
+
 test("a module render context without a spoiler level reveals nothing above NONE", () => {
   // R41 / D43. The spoiler boundary in `resolveSupport` was fail-OPEN:
   //   !context.spoilerLevel || canRevealSpoiler(context.spoilerLevel, ...)

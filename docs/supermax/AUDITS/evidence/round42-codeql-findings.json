@@ -1,0 +1,95 @@
+{
+ "source": "check-run 143153091553 Security evidence (javascript-codeql), 67 gzip+base64 chunks",
+ "publishedSha256": "d0c9455a3fdad67364dcca943f662990af6ee80ec471d84d10c924dfd6d21a1b",
+ "digestVerified": true,
+ "digestIsOf": "the gzip wrapper bytes, not the decompressed SARIF",
+ "revision": "496923b927d513ba6738fb03470eba13c2723c4e",
+ "findings": [
+  {
+   "ruleId": "js/bad-tag-filter",
+   "rule": {
+    "id": "js/bad-tag-filter",
+    "index": 53,
+    "toolComponent": {
+     "index": 0
+    }
+   },
+   "message": {
+    "text": "This regular expression does not match script end tags like </script >."
+   },
+   "locations": [
+    {
+     "physicalLocation": {
+      "artifactLocation": {
+       "uri": "scripts/spoiler-byte-contract-audit.mjs",
+       "uriBaseId": "%SRCROOT%",
+       "index": 0
+      },
+      "region": {
+       "startLine": 70,
+       "startColumn": 15,
+       "endColumn": 40
+      }
+     }
+    }
+   ],
+   "partialFingerprints": {
+    "primaryLocationLineHash": "280fd49dbdfadfc2:1",
+    "primaryLocationStartColumnFingerprint": "10"
+   }
+  },
+  {
+   "ruleId": "js/incomplete-multi-character-sanitization",
+   "rule": {
+    "id": "js/incomplete-multi-character-sanitization",
+    "index": 54,
+    "toolComponent": {
+     "index": 0
+    }
+   },
+   "message": {
+    "text": "This string may still contain [<!--](1), which may cause an HTML element injection vulnerability."
+   },
+   "locations": [
+    {
+     "physicalLocation": {
+      "artifactLocation": {
+       "uri": "scripts/spoiler-byte-contract-audit.mjs",
+       "uriBaseId": "%SRCROOT%",
+       "index": 0
+      },
+      "region": {
+       "startLine": 68,
+       "startColumn": 22,
+       "endColumn": 58
+      }
+     }
+    }
+   ],
+   "partialFingerprints": {
+    "primaryLocationLineHash": "5cade6ef6c182dd0:1",
+    "primaryLocationStartColumnFingerprint": "19"
+   },
+   "relatedLocations": [
+    {
+     "id": 1,
+     "physicalLocation": {
+      "artifactLocation": {
+       "uri": "scripts/spoiler-byte-contract-audit.mjs",
+       "uriBaseId": "%SRCROOT%",
+       "index": 0
+      },
+      "region": {
+       "startLine": 68,
+       "startColumn": 36,
+       "endColumn": 40
+      }
+     },
+     "message": {
+      "text": "<!--"
+     }
+    }
+   ]
+  }
+ ]
+}
