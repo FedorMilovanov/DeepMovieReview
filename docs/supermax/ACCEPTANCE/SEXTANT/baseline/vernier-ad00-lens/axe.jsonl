@@ -1,0 +1,5 @@
+{"kind":"metadata","label":"ad00","browser":"153.0.8010.0","note":"Only aria-dialog-name axe rule, not full axe audit or actual AT. Initial Enter focuses a chosen real button programmatically."}
+{"kind":"article","mode":"normal","status":200,"result":{"version":"4.14.0","violations":[],"passes":["aria-dialog-name"],"incomplete":[],"inapplicable":[]},"errors":[]}
+{"kind":"article","mode":"pending","status":200,"result":{"version":"4.14.0","violations":[],"passes":["aria-dialog-name"],"incomplete":[],"inapplicable":[]},"errors":[]}
+{"kind":"evidence","mode":"normal","status":200,"result":{"version":"4.14.0","violations":[],"passes":["aria-dialog-name"],"incomplete":[],"inapplicable":[]},"errors":[]}
+{"kind":"evidence","mode":"pending","status":200,"result":{"version":"4.14.0","violations":[],"passes":["aria-dialog-name"],"incomplete":[],"inapplicable":[]},"errors":[]}
