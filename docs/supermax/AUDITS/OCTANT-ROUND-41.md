@@ -17,7 +17,7 @@
 | Rendered contrast chromium / firefox / webkit | success |
 | Full CodeQL python / actions, Swift CodeQL | success |
 | `app-shell` → **`Domain regression tests`** (шаг 11) | **failure — новое, и снова моё** |
-| `Native iOS Safari` | на момент чтения ещё исполнялся; D42 остаётся `BLOCKED_WITH_EVIDENCE` |
+| `Native iOS Safari` | **failure** на том же шаге `Native iOS Safari on installed iPhone Simulator` — D42 воспроизводится, `BLOCKED_WITH_EVIDENCE` |
 
 Прогон `46777035992` на `58a5e41` — **cancelled**: `concurrency: cancel-in-progress` снял его, когда я запушил таблицу доставки. Это ожидаемо и не является отказом.
 
@@ -192,7 +192,7 @@ Firefox/WebKit локально — `BLOCKED_WITH_EVIDENCE` (бинарнико�
 ## 10. Чего я не подтверждаю
 
 - Три браузерных гейта R38 **снова не исполнились в CI**: `app-shell` умер на шаге 11, до шага 17. Их hosted-статус остаётся **`UNKNOWN`**. Локальный зелёный прогон — не hosted.
-- `Native iOS Safari` на `676049d` на момент чтения не завершился. Атрибуция D42 (общая инфраструктура) опирается на прогон `46759860482` независимой ветки, а не на этот.
+- `Native iOS Safari` на `676049d` завершился **failure** на том же шаге, что и на независимой ветке `b73c8f60` (прогон `46759860482`). Это подтверждает воспроизводимость, но атрибуция «общая инфраструктура» опирается именно на независимое дерево, а не на повтор здесь.
 - Физические устройства и реальные AT локально — `UNKNOWN`; успехи NVDA/VoiceOver принадлежат hosted-раннерам.
 - Печать без оглавления — вопрос владельца, открытый с R39.
 
@@ -203,3 +203,20 @@ Firefox/WebKit локально — `BLOCKED_WITH_EVIDENCE` (бинарнико�
 **«Зелёный» относится к команде, которую ты запустил, а не к гейту, который стоит в CI.** Я тридцать раундов докладывал число подсью́ты как число тестов. CI читает `npm test`; я читал его последнюю строку. Разница стоила трёх красных утверждений и одного расхождения на 32 файла, которое жило в дереве незамеченным, потому что каждый движок был доволен собой.
 
 И второе: **ноль от инструмента, который не умеет находить, — не ноль.** Четыре дефекта собственного инструмента нашлись раньше, чем я поверил его нулю; сквозная подсадка настоящей утечки — единственная причина, по которой «0 утечек» в этом раунде что-то значит.
+---
+
+## 12. Доставка
+
+| Поверхность | Идентификатор |
+|---|---|
+| Коммит раунда | **`2a0ecc0`** (`676049d..2a0ecc0`), 23 файла, +4746 / −25 |
+| Продукт | `src/components/film-modules/module-components.tsx` (fail-closed контекст) |
+| Инструмент | `scripts/spoiler-byte-contract-audit.mjs`, `npm run audit:spoilers` |
+| CI | четвёртый браузерный гейт в `app-shell` + `spoiler-contract-report/` в артефакты; 6 jobs, 24 шага, YAML разобран, `bash -n` на 47 блоках — 0 отказов |
+| Конфигурация | `eslint.config.mjs` (паритет), `.gitignore`, `package.json` (`audit:spoilers`) |
+| Тесты | `tests/regression.test.ts` (+3 гейта, 188), `tests/lint-toolchain.test.mjs` (пин и поведение патча) |
+| Реестры | DISPOSITION **§15 / D43–D46**, DELEGATION **§20 / A60–A64** |
+| Доказательства | `round41-{evidence.json,spoiler-contract.json,zero-loss.json,minimatch-behaviour.json,lint-parity.txt,leak-injection.txt,npmtest-before.txt,npmtest-after.txt}` |
+| Новый прогон | **46790193981** на `2a0ecc0` — в очереди |
+
+Прочитанный прогон: **46777070323** на `676049d` (failure). Дерево чистое.
