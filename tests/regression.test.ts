@@ -8004,6 +8004,22 @@ test("cover reel states the draft status once, in the right slot", () => {
   assert.ok(html.includes("Форсаж (2001) — в разработке"), "the group label still carries the status");
 });
 
+test("cover reel gives the focus ring room without exposing neighbours at rest", () => {
+  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
+  const scoped = css.split("\n").find(line => line.startsWith(".coverReelTrack:has(.coverReelLink:focus-visible)"));
+  assert.ok(scoped, "the gutter is scoped to keyboard focus inside the reel");
+  // 5px = 2px outline + 3px offset; the negative margin cancels the padding so
+  // the card coordinate does not move when focus enters.
+  assert.ok(/margin-inline:-5px/.test(scoped!), "the inline margin compensates the gutter");
+  assert.ok(/padding-inline:5px/.test(scoped!), "the gutter matches outline + offset");
+  assert.ok(/scroll-padding-inline:5px/.test(scoped!), "snap alignment accounts for the gutter");
+  const track = css.split("\n").find(line => line.startsWith(".coverReelTrack {"));
+  assert.ok(track && !/padding-inline:5px/.test(track), "no permanent gutter: neighbours stay unexposed at rest");
+  const card = css.split("\n").find(line => line.startsWith(".coverReelLink:focus-visible"));
+  assert.ok(card && /outline-offset:3px/.test(card), "the ring keeps its 3px offset (the -3px shortcut is rejected)");
+  assert.ok(card && /outline:2px solid/.test(card), "the ring keeps its 2px width");
+});
+
 test("cover reel does not promote the card layer permanently", () => {
   const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
   const card = css.split("\n").find(line => line.startsWith(".coverReelLink {"));
