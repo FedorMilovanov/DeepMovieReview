@@ -123,7 +123,12 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
       return headers["next-router-prefetch"] === "1" || headers.purpose === "prefetch";
     } catch { return false; }
   };
-  const stillLoading = () => [...pending].filter(request => !isPrefetch(request));
+  // Lazy stills and artwork can stay queued by the browser for the whole life
+  // of the page; their arrival is asserted explicitly where they matter (every
+  // still decodes, responsive artwork is chosen). A broken image still fails
+  // through the 4xx/5xx response gate above.
+  const stillLoading = () => [...pending].filter(request =>
+    !isPrefetch(request) && request.resourceType() !== "image");
   return () => new Promise((resolveQuiet, rejectQuiet) => {
     let quietTimer;
     const deadline = setTimeout(() => finish(new Error(`${label}: requests did not settle: ${stillLoading().map(request => request.url()).join(", ")}`)), 10000);
