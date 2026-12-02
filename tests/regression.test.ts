@@ -108,6 +108,7 @@ import { theTrumanShowCanonicalPackage } from "../src/data/films/the-truman-show
 import { theTrumanShowArticle } from "../src/data/films/the-truman-show-article";
 import { projectSceneStudy, isStudySynthesisUnlocked, EPISTEMIC_LABELS, type SceneStudyConfig } from "../src/lib/scene-study";
 import { trumanKitchenStudy } from "../src/data/films/the-truman-show-scene-studies";
+import { CoverReel } from "../src/components/home/cover-reel";
 import { formatTimecode } from "../src/lib/timecode";
 import {
   filmShareAssets,
@@ -7928,6 +7929,73 @@ test("scene study resolves every beat from canonical evidence at its ceiling", (
   assert.ok(study.beats.find(b => b.id === "kitchen-tools")?.still);
   assert.ok(study.beats.find(b => b.id === "kitchen-held")?.still);
   assert.ok(study.illustration, "the authorial anchor illustration resolves");
+});
+
+test("cover reel states the draft status once, in the right slot", () => {
+  const films = [
+    { slug: "the-truman-show", title: "Шоу Трумана", year: 1998, href: "/films/the-truman-show", statusLabel: "Опубликовано", poster: "/covers/a.webp", video: "/covers/a.mp4", width: 1568, height: 672 },
+    { slug: "the-fast-and-the-furious", title: "Форсаж", year: 2001, statusLabel: "В разработке", poster: "/covers/b.webp", video: "/covers/b.mp4", width: 1470, height: 630 },
+  ];
+  const html = renderToStaticMarkup(createElement(CoverReel, { films, motion: false }));
+  // MAX SOLO W9: the draft's status belongs to the right slot, once.
+  assert.equal((html.match(/coverReelStatus/g) ?? []).length, 1, "exactly one right-slot status");
+  assert.equal((html.match(/В разработке/g) ?? []).length, 1, "the draft status must not be duplicated under the title");
+  assert.equal((html.match(/coverReelAvailability/g) ?? []).length, 1, "only the published card keeps the left availability");
+  assert.ok(html.includes('data-state="published"'), "the left availability is the published one");
+  assert.ok(!html.includes('data-state="draft"'), "the draft no longer states availability on the left");
+  assert.ok(html.includes('class="coverReelCta"'), "the published card keeps its action");
+  // The accessible group label and the upcoming marker survive the move.
+  assert.ok(html.includes('role="group"'), "the draft stays a labelled group");
+  assert.ok(html.includes("Форсаж (2001) — в разработке"), "the group label still carries the status");
+  // The upcoming marker differs between lines (the candidate carries
+  // data-upcoming on the group); it is verified in the browser probe, not here.
+});
+
+test("cover reel gives the focus ring room without exposing neighbours at rest", () => {
+  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
+  const scoped = css.split("\n").find(line => line.startsWith(".coverReelTrack:has(.coverReelLink:focus-visible)"));
+  assert.ok(scoped, "the gutter is scoped to keyboard focus inside the reel");
+  // 5px = 2px outline + 3px offset; the negative margin cancels the padding so
+  // the card coordinate does not move when focus enters.
+  assert.ok(/margin-inline:-5px/.test(scoped!), "the inline margin compensates the gutter");
+  assert.ok(/padding-inline:5px/.test(scoped!), "the gutter matches outline + offset");
+  assert.ok(/scroll-padding-inline:5px/.test(scoped!), "snap alignment accounts for the gutter");
+  const track = css.split("\n").find(line => line.startsWith(".coverReelTrack {"));
+  assert.ok(track && !/padding-inline:5px/.test(track), "no permanent gutter: neighbours stay unexposed at rest");
+  const card = css.split("\n").find(line => line.startsWith(".coverReelLink:focus-visible"));
+  assert.ok(card && /outline-offset:3px/.test(card), "the ring keeps its 3px offset (the -3px shortcut is rejected)");
+  assert.ok(card && /outline:2px solid/.test(card), "the ring keeps its 2px width");
+});
+
+test("cover reel does not promote the card layer permanently", () => {
+  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
+  const card = css.split("\n").find(line => line.startsWith(".coverReelLink {"));
+  assert.ok(card, "the card rule exists");
+  // MAX SOLO W10: persistent will-change:transform on the card leaked a coloured
+  // bottom row at DPR 1.25. The hover transition and the inset shadow stay.
+  assert.ok(!/will-change:[^;]*transform/.test(card!), "the card must not keep a permanent transform promotion");
+  assert.ok(/will-change:box-shadow/.test(card!), "the shadow hint remains");
+  assert.ok(/transition:transform/.test(card!), "the hover animation is preserved");
+  assert.ok(/box-shadow:inset/.test(card!), "the inset shadow is preserved");
+  assert.ok(/border-radius:14px/.test(card!), "the corner geometry is unchanged");
+  const focus = css.split("\n").find(line => line.startsWith(".coverReelLink:focus-visible"));
+  assert.ok(focus && /outline:2px solid/.test(focus), "the visible focus ring is preserved");
+});
+
+test("cover reel never pairs an aspect ratio with a px height floor", () => {
+  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
+  // A px min-height combined with aspect-ratio sets a minimum WIDTH: 220px at
+  // 16/11 demands 320px. On the integrated head that overflowed the grid column
+  // at 320/360 (card overlapped the next by 31.53px, ran 17.92px past the
+  // viewport, «next» stuck at 288 of 305). The column must drive the width, so
+  // no card rule may carry both declarations. Checked as a class invariant:
+  // this line of the product has no narrow card rule at all, the candidate does.
+  const rules = css.split("\n").filter(line => /^\s*\.coverReelLink\s*\{/.test(line));
+  assert.ok(rules.length > 0, "the card rule exists");
+  for (const rule of rules) {
+    if (!/aspect-ratio:/.test(rule)) continue;
+    assert.ok(!/min-height:\s*\d/.test(rule), `aspect-ratio plus a px height floor forces a width: ${rule.slice(0, 80)}`);
+  }
 });
 
 test("scene study gates below its ceiling and never sends protected beats", () => {
