@@ -1106,6 +1106,10 @@ test("page-serialised probes never reference module-scope helpers", async () => 
     for (const helper of declared) {
       // Its own name is the declaration, and a named self-call survives serialisation.
       if (helper === name) continue;
+      // R55 / D69: a composed probe may BIND a helper inside its own body; that
+      // binding travels with fn.toString(), so the helper is in reach. Only a
+      // reference without a local binding is out of reach in the page.
+      if (new RegExp(`(?:const|let|var|function)\\s+${helper}\\b`).test(body)) continue;
       assert.ok(!new RegExp(`(?<![\\w$.])${helper}\\s*\\(`).test(body), `${name} must not call module-scope ${helper}`);
     }
   }
@@ -1971,4 +1975,151 @@ test("D67: the scene-autopsy frame metadata clears AA on the measured media back
   assert.ok(["ink-1", "ink-2"].includes(declared[1]), `unexpected token --${declared[1]}`);
   const primary = contrast(tokenValue("ink-1"), measuredBackground);
   assert.ok(ratio <= primary, "metadata must not outrank the primary ink");
+});
+
+/* ── R55 / D69: a border in the glyph colour is background paint, not a lost mask ── */
+
+test("D69: background paint explains a text-coloured band, and the rule lives on the Node side", async () => {
+  const { foregroundPaintExplained, collectPaintFacts, PAINT_ANCESTOR_LIMIT, samePaintedColor } = await import("../scripts/lib/rendered-contrast.mjs");
+  const { runInNewContext } = await import("node:vm");
+  const ink = [242, 238, 230, 1];
+  const rgba = (value) => { const parts = String(value).match(/[\d.]+/g).map(Number); return [parts[0], parts[1], parts[2], parts[3] ?? 1]; };
+  const styleOf = (over = {}) => ({
+    backgroundColor: "rgb(3, 3, 3)",
+    borderTopColor: "rgb(242, 238, 230)", borderTopWidth: "1px", borderTopStyle: "solid",
+    borderRightColor: "rgb(242, 238, 230)", borderRightWidth: "1px", borderRightStyle: "solid",
+    borderBottomColor: "rgb(242, 238, 230)", borderBottomWidth: "1px", borderBottomStyle: "solid",
+    borderLeftColor: "rgb(242, 238, 230)", borderLeftWidth: "1px", borderLeftStyle: "solid",
+    ...over,
+  });
+  // The collector runs in a page-like context: it must report the border paint,
+  // not merely mention it. A source-string assertion would survive `if (false)`.
+  // Evaluate the collector's own source in a page-like context: passing the
+  // function object would keep its module closure and prove nothing.
+  const collect = (chain) => runInNewContext(`(${collectPaintFacts.toString()})(element, rgba, limit)`, {
+    rgba, limit: PAINT_ANCESTOR_LIMIT, element: chain[0],
+    getComputedStyle: (node) => node.style,
+  });
+  const link = (styles) => styles.map((style) => ({ style, parentElement: null }))
+    .map((node, index, all) => { node.parentElement = all[index + 1] ?? null; return node; });
+
+  const markerChain = link([styleOf(), styleOf({ backgroundColor: "rgba(127, 23, 29, 0.72)" })]);
+  const facts = JSON.parse(JSON.stringify(collect(markerChain)));
+  assert.equal(facts.length, 2, "every ancestor up to the limit is reported");
+  assert.deepEqual(facts[0].background, [3, 3, 3, 1]);
+  assert.equal(facts[0].borders.length, 4);
+  assert.deepEqual(facts[0].borders[0], { color: ink, width: 1, style: "solid" });
+  // The measured case: the marker's own border explains the text-coloured band.
+  assert.equal(foregroundPaintExplained(facts, ink), true);
+
+  // A border that is not drawn explains nothing, however equal its colour.
+  for (const over of [{ borderTopWidth: "0px" }, { borderTopStyle: "none" }, { borderTopStyle: "hidden" }]) {
+    const undrawn = JSON.parse(JSON.stringify(collect(link([styleOf({
+      ...over, borderRightWidth: "0px", borderBottomWidth: "0px", borderLeftWidth: "0px",
+    })]))));
+    assert.equal(foregroundPaintExplained(undrawn, ink), false, JSON.stringify(over));
+  }
+  // Semi-transparent paint composites with what is behind it: not an explanation.
+  const translucent = JSON.parse(JSON.stringify(collect(link([styleOf({
+    borderTopColor: "rgba(242, 238, 230, 0.5)", borderRightWidth: "0px", borderBottomWidth: "0px", borderLeftWidth: "0px",
+  })]))));
+  assert.equal(foregroundPaintExplained(translucent, ink), false);
+  // An opaque background equal to the glyphs still explains the band.
+  const sameBackground = JSON.parse(JSON.stringify(collect(link([styleOf({
+    backgroundColor: "rgb(242, 238, 230)", borderTopWidth: "0px", borderRightWidth: "0px", borderBottomWidth: "0px", borderLeftWidth: "0px",
+  })]))));
+  assert.equal(foregroundPaintExplained(sameBackground, ink), true);
+  // Unrelated paint explains nothing, and an empty fact list is not an explanation.
+  const unrelated = JSON.parse(JSON.stringify(collect(link([styleOf({
+    borderTopColor: "rgb(99, 23, 27)", borderRightColor: "rgb(99, 23, 27)", borderBottomColor: "rgb(99, 23, 27)", borderLeftColor: "rgb(99, 23, 27)",
+  })]))));
+  assert.equal(foregroundPaintExplained(unrelated, ink), false);
+  assert.equal(foregroundPaintExplained([], ink), false);
+  // The ancestor walk is bounded by the exported constant, not by a loose literal.
+  assert.equal(PAINT_ANCESTOR_LIMIT, 8);
+  assert.equal(collect(link(new Array(20).fill(styleOf()))).length, PAINT_ANCESTOR_LIMIT);
+  // The colour tolerance is the existing one and it is a boundary.
+  assert.equal(foregroundPaintExplained([{ background: [230, 226, 218, 1], borders: [] }], ink), true);
+  assert.equal(foregroundPaintExplained([{ background: [229, 226, 218, 1], borders: [] }], ink), false);
+  assert.equal(foregroundPaintExplained([{ background: [230, 226, 218, 1], borders: [] }], ink, 0), false);
+  assert.equal(samePaintedColor(ink, ink), true);
+  assert.throws(() => foregroundPaintExplained(null, ink), TypeError);
+  assert.throws(() => foregroundPaintExplained([], null), TypeError);
+
+  const source = readFileSync("scripts/lib/rendered-contrast.mjs", "utf8");
+  const snapshot = source.slice(source.indexOf("export function snapshotTextPaint"), source.indexOf("export function changedTextGeometry"));
+  // The page collects facts through the named collector; it decides nothing.
+  assert.match(snapshot, /collectPaintFacts\(record\.element, rgba, PAINT_ANCESTOR_LIMIT\)/);
+  assert.equal(/backgroundExplainable\s*=/.test(snapshot), false, "the page reports facts; Node decides");
+  assert.equal(/samePainted\(/.test(snapshot), false, "the inline colour comparison must not come back");
+  // The composed page function must actually bind the collector it calls.
+  assert.match(source, /export const pageSnapshot = new Function\("s",/);
+  const composed = (await import("../scripts/lib/rendered-contrast.mjs")).pageSnapshot.toString();
+  assert.ok(composed.includes(collectPaintFacts.toString()), "the composed probe must bind the real collector, not a stub");
+  assert.match(source, /collectPaintFacts = \$\{collectPaintFacts\.toString\(\)\}/);
+  assert.match(source, /page\.evaluate\(pageSnapshot, state\)/);
+  // Explainability only suppresses the mask-failure flag; it never grants a pass.
+  assert.match(source, /box\.backgroundExplainable = foregroundPaintExplained\(box\.paintFacts, box\.foreground\)/);
+  assert.equal([...source.matchAll(/backgroundExplainable/g)].length, 2);
+  assert.match(source, /!box\.backgroundExplainable &&\s*\n?\s*rectangleContrast/);
+});
+
+// R55 / D70 — the scene-autopsy markers print an index label inside a 1px circle.
+// Without centring, the label renders in the top-left corner of the content box
+// and the ring crosses the glyphs: measured glyph pixels at 1.101:1 and 1.296:1
+// against the required 4.5:1 on the production build at 1440px. The gate is
+// class-level (every text-bearing circular marker in every lab module), parsed
+// with postcss so a commented-out declaration cannot satisfy it.
+test("D70: a labs marker that prints a label inside a bordered circle centres that label", () => {
+  const directory = "src/components/labs";
+  const declaration = (rule, name) => {
+    const node = rule.nodes.find((child) => child.type === "decl" && child.prop === name);
+    return node ? node.value.trim() : null;
+  };
+  const centred = (rule) => {
+    const display = declaration(rule, "display");
+    if (display === "grid" || display === "inline-grid") return declaration(rule, "place-items") === "center";
+    if (display === "flex" || display === "inline-flex") {
+      return declaration(rule, "align-items") === "center" && declaration(rule, "justify-content") === "center";
+    }
+    return false;
+  };
+  const markers = [];
+  for (const file of readdirSync(directory).filter((name) => name.endsWith(".module.css"))) {
+    const rules = [];
+    postcss.parse(readFileSync(join(directory, file), "utf8")).walkRules((rule) => rules.push(rule));
+    const labelled = new Set();
+    for (const rule of rules) {
+      if (!declaration(rule, "font-size")) continue;
+      for (const selector of rule.selectors) {
+        const match = selector.match(/^\.([\w-]+)\s+(?:>\s*)?span$/);
+        if (match) labelled.add(match[1]);
+      }
+    }
+    for (const rule of rules) {
+      if (declaration(rule, "border-radius") !== "50%") continue;
+      for (const selector of rule.selectors) {
+        const match = selector.match(/^\.([\w-]+)$/);
+        if (match && labelled.has(match[1])) markers.push({ file, selector, rule });
+      }
+    }
+  }
+  // A scan that finds nothing would pass vacuously; name the measured marker.
+  assert.ok(markers.some((marker) => marker.file === "scene-autopsy-lab.module.css" && marker.selector === ".anchor"),
+    `the scan must find the measured scene-autopsy marker; found ${JSON.stringify(markers.map((m) => `${m.file}:${m.selector}`))}`);
+  for (const marker of markers) {
+    assert.ok(centred(marker.rule), `${marker.file} ${marker.selector} must centre its text label on both axes`);
+  }
+  // The remedy is placement, not a weaker ring: the active marker keeps the
+  // measured --ink-1 border and its own fill. Nobody may "fix" D70 by erasing paint.
+  const autopsy = [];
+  postcss.parse(readFileSync(join(directory, "scene-autopsy-lab.module.css"), "utf8")).walkRules((rule) => autopsy.push(rule));
+  const active = autopsy.find((rule) => rule.selectors.includes('.anchor[data-active="true"]'));
+  assert.ok(active, "the active marker state is still declared");
+  assert.equal(declaration(active, "border-color"), "var(--ink-1)");
+  assert.equal(declaration(active, "background"), "rgba(127, 23, 29, 0.72)");
+  const base = autopsy.find((rule) => rule.selectors.includes(".anchor"));
+  assert.equal(declaration(base, "border"), "1px solid rgba(242, 238, 230, 0.48)");
+  assert.equal(declaration(base, "width"), "38px");
+  assert.equal(declaration(active, "width"), "48px");
 });

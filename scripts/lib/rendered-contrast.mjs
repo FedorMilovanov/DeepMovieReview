@@ -39,6 +39,25 @@ export function restoreTextPaint(s) {
 
 // A text-coloured background is a real contrast failure, not a failed mask.
 // Only call the mask lost when no opaque ancestor paints that same colour.
+/**
+ * R55 / D69 — does real background paint explain a band that matches the glyphs?
+ *
+ * The page collects opaque paint candidates (ancestor backgrounds and drawn
+ * borders); this is the rule, kept on the Node side so it can be tested. A
+ * text-coloured background is a real contrast failure to be MEASURED, not a
+ * failed mask to be reported as unknown. Nothing here relaxes a threshold: an
+ * explained band is still measured against the same 4.5/3:1 requirement, and
+ * paint equal to the foreground makes that measurement fail.
+ */
+export function foregroundPaintExplained(facts, foreground, tolerance = 12) {
+  if (!Array.isArray(facts)) throw new TypeError("Paint facts must be an array");
+  if (!Array.isArray(foreground)) throw new TypeError("A foreground colour is required");
+  const drawn = (border) => border && Number.isFinite(border.width) && border.width > 0 &&
+    border.style !== "none" && border.style !== "hidden";
+  return facts.some(fact => samePaintedColor(fact?.background, foreground, tolerance) ||
+    (Array.isArray(fact?.borders) && fact.borders.some(border => drawn(border) && samePaintedColor(border.color, foreground, tolerance))));
+}
+
 export function samePaintedColor(a, b, tolerance = 12) {
   if (!a || !b || a.length < 3 || b.length < 3) return false;
   if ((a[3] ?? 1) < 1 || (b[3] ?? 1) < 1) return false;
@@ -123,6 +142,35 @@ export function exposedRows(height, isOverlay) {
   return best && best[1] > best[0] ? best : null;
 }
 
+/**
+ * R55 / D69 — the page reports paint FACTS; Node applies the rule.
+ *
+ * Self-contained and serialised into the page alongside snapshotTextPaint, so it
+ * can also be exercised directly in a test with a modelled element chain. It
+ * reports every ancestor's background and all four border colours with their
+ * width and style, converted through the page's own colour normaliser. It does
+ * not decide anything: whether a border is drawn, opaque, or equal to the glyphs
+ * is judged on the Node side by foregroundPaintExplained.
+ */
+export const PAINT_ANCESTOR_LIMIT = 8;
+
+export function collectPaintFacts(element, rgba, limit) {
+  const facts = [];
+  let ancestors = 0;
+  for (let node = element; node && ancestors < limit; node = node.parentElement, ancestors++) {
+    const style = getComputedStyle(node);
+    facts.push({
+      background: rgba(style.backgroundColor),
+      borders: ["Top", "Right", "Bottom", "Left"].map(side => ({
+        color: rgba(style[`border${side}Color`]),
+        width: parseFloat(style[`border${side}Width`] || "0"),
+        style: style[`border${side}Style`],
+      })),
+    });
+  }
+  return facts;
+}
+
 export function snapshotTextPaint(s) {
   // A fully visible line can be sampled on an overlapping scroll tile. Do not use
   // a fixed header's paint as if it were the background behind an occluded line.
@@ -188,16 +236,15 @@ export function snapshotTextPaint(s) {
       }
     }
     if (unpainted) continue;
-    // Walk real ancestors for an opaque background colour equal to the glyphs.
-    // Inline comparison: this function is serialised into the page, so it may
-    // not reference module-scope helpers.
-    const samePainted = (a, b, tolerance = 12) => (a[3] ?? 1) >= 1 && (b[3] ?? 1) >= 1 &&
-      [0, 1, 2].every(index => Math.abs(a[index] - b[index]) <= tolerance);
-    let backgroundExplainable = false;
-    for (let element = record.element; element; element = element.parentElement) {
-      const painted = rgba(getComputedStyle(element).backgroundColor);
-      if (samePainted(painted, foreground)) { backgroundExplainable = true; break; }
-    }
+    // R55 / D69: collect the FACTS here and let Node apply the rule. The old
+    // inline decision only looked at ancestor backgroundColor, so a border
+    // painted in the glyph colour was misread as "the mask failed". Measured on
+    // /labs/scene-autopsy: with the text hidden by visibility, making only the
+    // active marker's border transparent moved the band minimum 1.035 -> 2.147,
+    // proving the near-foreground pixels were border paint, not surviving glyphs.
+    // Only opaque paint is collected; a border counts only when it is actually
+    // drawn (width > 0 and a visible style). Bounded to eight ancestors.
+    const paintFacts = collectPaintFacts(record.element, rgba, PAINT_ANCESTOR_LIMIT);
     const threshold = parseFloat(style.fontSize) >= 24 || (parseFloat(style.fontWeight) >= 700 && parseFloat(style.fontSize) >= 14 * 4 / 3) ? 3 : 4.5;
     [...record.range.getClientRects()].forEach((rect, line) => {
       if (!(rect.width > 0 && rect.height > 0 && exposed(record.element, rect, innerWidth, innerHeight, (x, y) => document.elementFromPoint(x, y)))) return;
@@ -217,7 +264,7 @@ export function snapshotTextPaint(s) {
       const rowOrigin = Math.floor(rect.top), rowEnd = Math.ceil(rect.bottom);
       const occluded = Array.from({ length: Math.max(0, rowEnd - rowOrigin) }, (_, row) =>
         overlayAt(rect.left + inset, rowOrigin + row + 0.5) || overlayAt(rect.right - inset, rowOrigin + row + 0.5));
-      boxes.push({ id: record.id, version: record.version, line, rect: rect.toJSON(), rowOrigin, occluded, foreground, color, threshold, issue, settling, backgroundExplainable });
+      boxes.push({ id: record.id, version: record.version, line, rect: rect.toJSON(), rowOrigin, occluded, foreground, color, threshold, issue, settling, paintFacts });
     });
   }
   s.visibleIds = new Set(boxes.map(box => box.id));
@@ -359,6 +406,15 @@ export function revealVerticalScroll({ s, id, line }) {
   return moves;
 }
 
+/**
+ * Compose the serialised page function from named, separately testable parts.
+ * `page.evaluate` sends only the function it is given, so the collector is bound
+ * inside the returned function rather than referenced from module scope.
+ */
+export const pageSnapshot = new Function("s", `const collectPaintFacts = ${collectPaintFacts.toString()};
+const PAINT_ANCESTOR_LIMIT = ${PAINT_ANCESTOR_LIMIT};
+return (${snapshotTextPaint.toString()})(s);`);
+
 export async function renderedContrast(page, nodes, directory, id, options = {}) {
   mkdirSync(directory, { recursive: true });
   const state = await page.evaluateHandle(targets => {
@@ -426,7 +482,9 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
         let snapshot, previousGeometry, stable = 0, attempts = 0;
         for (; attempts < 30; attempts++) {
           await page.evaluate(refreshTextRanges, state);
-          snapshot = await page.evaluate(snapshotTextPaint, state);
+          snapshot = await page.evaluate(pageSnapshot, state);
+          // The page reports paint facts; the verdict rule lives here (D69).
+          for (const box of snapshot.boxes) box.backgroundExplainable = foregroundPaintExplained(box.paintFacts, box.foreground);
           const geometry = JSON.stringify({ scroll: snapshot.scroll, boxes: snapshot.boxes.map(box =>
             [box.id, box.version, box.line, box.rect.x, box.rect.y, box.rect.width, box.rect.height]) });
           stable = !snapshot.boxes.some(box => box.settling) && geometry === previousGeometry ? stable + 1 : 0;
