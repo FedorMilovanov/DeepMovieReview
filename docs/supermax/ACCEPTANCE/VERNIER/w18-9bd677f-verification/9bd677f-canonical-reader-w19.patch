@@ -1,0 +1,217 @@
+diff --git a/src/components/film-modules/evidence-map.tsx b/src/components/film-modules/evidence-map.tsx
+index 1b63a3e9..6a688b01 100644
+--- a/src/components/film-modules/evidence-map.tsx
++++ b/src/components/film-modules/evidence-map.tsx
+@@ -13,8 +13,6 @@ import {
+   evidenceBasisCaveatLabels,
+   evidenceBasisMaterialLabels,
+   evidenceBasisOutcomeLabels,
+-  researchSourceRoleLabels,
+-  sourceKindLabels,
+ } from "@/lib/presentation-labels";
+ import { formatTimecode } from "@/lib/timecode";
+ 
+@@ -122,7 +120,6 @@ function EvidenceCard({
+   evidenceId,
+   evidenceById,
+   scenesById,
+-  sourcesById,
+   counter,
+   researchDraft,
+ }: {
+@@ -137,42 +134,15 @@ function EvidenceCard({
+   if (!record) return null;
+ 
+   const scene = record.sceneId ? scenesById.get(record.sceneId) : undefined;
+-  const sourceRecords = (record.sourceIds ?? []).flatMap((sourceId) => {
+-    const source = sourcesById.get(sourceId);
+-    return source ? [source] : [];
+-  });
+ 
+   return (
+-    <article className="evidenceMapCard" data-counter={counter || undefined}>
+-      <div className="evidenceMapTopline">
++    <a className="evidenceMapCard" data-counter={counter || undefined} href={`#evidence-${record.id}`}>
++      <span className="evidenceMapTopline">
+         <span>{counter ? "Контрдоказательство" : researchDraft ? "Исследовательская опора" : "Доказательство"}</span>
+-        {scene ? (
+-          <span data-state={scene.verificationState.toLowerCase()}>
+-            Сцена {scene.verificationState === "VERIFIED" ? "проверена" : "черновая"}
+-          </span>
+-        ) : null}
+-      </div>
+-      <h3>{record.label}</h3>
+-      <p>{record.observation}</p>
+-      <EvidenceBasisLine basis={record.basis} />
+-      <dl className="evidenceMapMeta">
+-        {scene ? <div><dt>Сцена</dt><dd>{scene.shortLabel}</dd></div> : null}
+-        <div>
+-          <dt>{researchDraft ? "Предварительный таймкод" : "Таймкод"}</dt>
+-          <dd>{formatTime(record.timestampSeconds)}</dd>
+-        </div>
+-      </dl>
+-      {sourceRecords.length > 0 ? (
+-        <ul className="evidenceMapSources" aria-label="Источники этой опоры">
+-          {sourceRecords.map((source) => (
+-            <li key={source.id}>
+-              <span>{sourceKindLabels[source.kind]}{source.researchRole ? ` · ${researchSourceRoleLabels[source.researchRole]}` : ""}</span>
+-              {source.href ? <a href={source.href}>{source.label}</a> : <strong>{source.label}</strong>}
+-            </li>
+-          ))}
+-        </ul>
+-      ) : null}
+-    </article>
++        <span>{scene ? `${scene.shortLabel} · ` : ""}{formatTime(record.timestampSeconds)}</span>
++      </span>
++      <strong>{record.label}</strong>
++    </a>
+   );
+ }
+ 
+diff --git a/src/components/spoiler-deep-link-guard.tsx b/src/components/spoiler-deep-link-guard.tsx
+index 1283bece..6bbbe83c 100644
+--- a/src/components/spoiler-deep-link-guard.tsx
++++ b/src/components/spoiler-deep-link-guard.tsx
+@@ -13,21 +13,102 @@ function currentHashId(): string | null {
+   }
+ }
+ 
++type AppendixReturnOrigin = {
++  scrollY: number;
++  trigger: HTMLElement | null;
++  appendixWasOpen: boolean;
++  originHash: string;
++};
++
+ /**
+  * A hash can survive a spoiler-level navigation even when its target is projected
+  * out of the DOM. Remove that stale fragment so the URL never advertises a hidden
+- * section that the current spoiler contract forbids rendering.
++ * section that the current spoiler contract forbids rendering. When a reader jumps
++ * from the primary article into #film-evidence-appendix, attach a contextual return
++ * link on the target row so they can return to the exact citing place in the text.
+  */
+ export function SpoilerDeepLinkGuard({ spoilerLevel }: { spoilerLevel: SpoilerLevel }) {
+   useEffect(() => {
++    let returnOrigin: AppendixReturnOrigin | null = null;
++
++    function clearReturnLinks() {
++      for (const node of document.querySelectorAll("[data-appendix-return]")) {
++        node.remove();
++      }
++    }
++
++    function attachReturnLink(target: HTMLElement) {
++      clearReturnLinks();
++      if (!returnOrigin) return;
++      const appendix = document.getElementById("film-evidence-appendix");
++      if (!appendix || !appendix.contains(target)) return;
++      const host = target.querySelector<HTMLElement>("th[scope='row'], td, h2, h3") ?? target;
++      const link = document.createElement("a");
++      link.href = returnOrigin.originHash || "#article-top";
++      link.className = "appendixReturnLink";
++      link.setAttribute("data-appendix-return", "true");
++      link.textContent = "← Вернуться к месту чтения";
++      link.addEventListener("click", (event) => {
++        event.preventDefault();
++        const origin = returnOrigin;
++        returnOrigin = null;
++        clearReturnLinks();
++        if (appendix instanceof HTMLDetailsElement && origin && !origin.appendixWasOpen) {
++          appendix.open = false;
++        }
++        const nextUrl = `${window.location.pathname}${window.location.search}${origin?.originHash ?? ""}`;
++        window.history.replaceState(window.history.state, "", nextUrl);
++        if (origin) {
++          window.scrollTo({ top: origin.scrollY, behavior: "instant" });
++          if (origin.trigger && document.contains(origin.trigger)) {
++            origin.trigger.focus({ preventScroll: true });
++          }
++        }
++      });
++      host.appendChild(link);
++    }
++
++    function onDocumentClick(event: MouseEvent) {
++      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
++      const targetNode = event.target instanceof Element ? event.target : null;
++      const anchor = targetNode?.closest<HTMLAnchorElement>("a[href*='#']");
++      if (!anchor || anchor.hasAttribute("data-appendix-return")) return;
++      const articleShell = anchor.closest(".articleShell");
++      const appendix = document.getElementById("film-evidence-appendix");
++      if (!articleShell || !(appendix instanceof HTMLDetailsElement)) return;
++      let url: URL;
++      try {
++        url = new URL(anchor.href, window.location.href);
++      } catch {
++        return;
++      }
++      if (url.pathname !== window.location.pathname || !url.hash) return;
++      const id = decodeURIComponent(url.hash.slice(1));
++      const dest = document.getElementById(id);
++      if (!dest || !appendix.contains(dest)) return;
++      const section = anchor.closest<HTMLElement>(".articleSection[id]");
++      returnOrigin = {
++        scrollY: window.scrollY,
++        trigger: anchor,
++        appendixWasOpen: appendix.open,
++        originHash: section ? `#${section.id}` : "",
++      };
++      for (let node: HTMLElement | null = dest; node; node = node.parentElement) {
++        if (node instanceof HTMLDetailsElement && !node.open) {
++          node.open = true;
++        }
++      }
++      attachReturnLink(dest);
++    }
++
+     function syncHashTarget() {
+       const targetId = currentHashId();
+-      if (!targetId) return;
++      if (!targetId) {
++        clearReturnLinks();
++        return;
++      }
+       const target = document.getElementById(targetId);
+       if (!target) {
+-        // A hash can survive a spoiler-level navigation even when its target is
+-        // projected out of the DOM. Drop the fragment rather than advertise a
+-        // hidden section the current spoiler contract forbids rendering.
+         window.history.replaceState(
+           window.history.state,
+           "",
+@@ -42,15 +123,19 @@ export function SpoilerDeepLinkGuard({ spoilerLevel }: { spoilerLevel: SpoilerLe
+           revealed = true;
+         }
+       }
+-      if (revealed) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
++      if (returnOrigin) attachReturnLink(target);
++      requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "instant" }));
+     }
+ 
++    document.addEventListener("click", onDocumentClick, true);
+     syncHashTarget();
+     window.addEventListener("hashchange", syncHashTarget);
+     window.addEventListener("popstate", syncHashTarget);
+     return () => {
++      document.removeEventListener("click", onDocumentClick, true);
+       window.removeEventListener("hashchange", syncHashTarget);
+       window.removeEventListener("popstate", syncHashTarget);
++      clearReturnLinks();
+     };
+   }, [spoilerLevel]);
+ 
+diff --git a/src/styles/modules/evidence.css b/src/styles/modules/evidence.css
+index 81944e7d..9282a145 100644
+--- a/src/styles/modules/evidence.css
++++ b/src/styles/modules/evidence.css
+@@ -389,3 +389,9 @@
+ }
+ @media screen and (hover:hover) { .evidenceMapClaim > summary:hover,.evidenceRegisterWrap tbody tr:hover { background:var(--instrument-raised); } }
+ @media screen and (max-width:720px) { .evidenceRegisterWrap th,.evidenceRegisterWrap td { padding:.65rem .55rem; overflow-wrap:anywhere; } }
++
++.evidenceMapCard { display: grid; gap: 0.45rem; text-decoration: none; color: inherit; }
++.evidenceMapCard strong { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.05rem, 1.8vw, 1.35rem); font-weight: 400; line-height: 1.25; color: var(--instrument-text, var(--ink-1)); }
++.appendixReturnLink, .evidenceRegisterWrap a.appendixReturnLink, .filmSceneTable a.appendixReturnLink { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.65rem; padding: 0.32rem 0.72rem; border: 1px solid rgba(232, 203, 161, 0.55); border-radius: 999px; background: rgba(6, 16, 24, 0.88); color: #e8cba1; font-family: var(--font-meta); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.06em; text-decoration: none; width: fit-content; }
++.appendixReturnLink:hover, .evidenceRegisterWrap a.appendixReturnLink:hover, .filmSceneTable a.appendixReturnLink:hover { border-color: rgba(232, 203, 161, 0.9); color: #f4f0e9; }
++.appendixReturnLink:focus-visible, .evidenceRegisterWrap a.appendixReturnLink:focus-visible, .filmSceneTable a.appendixReturnLink:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }

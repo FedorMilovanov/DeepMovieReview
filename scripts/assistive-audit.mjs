@@ -194,6 +194,27 @@ async function screenshot(label) {
 async function geometry() {
   return mac ? safari.geometry() : execute("({width:innerWidth,outer:outerWidth,dpr:devicePixelRatio,scroll:document.documentElement.scrollWidth})");
 }
+async function openVoiceOverItemChooser(label, expected = voiceOverChooserSpeech) {
+  const automatic = await action(
+    label,
+    () => reader.perform(reader.commanderCommands.ITEM_CHOOSER, navigationOptions),
+    expected,
+    { required: false, observeDuring: true },
+  );
+  if (expected.test(automatic.join(" "))) return automatic;
+  // Safari 27.2 on an English macOS runner can announce its address-bar
+  // "Page Menu, Translation Available" badge while the Item Chooser is opening,
+  // overwriting the chooser's initial phrase in VoiceOver's single-slot last
+  // phrase buffer even though Item Chooser is open on screen (observed on 9bd677f).
+  // Request a read-only Describe Item once without re-issuing ITEM_CHOOSER (which
+  // is a toggle and would close the open chooser) and still require expected speech.
+  return action(
+    `${label}: VoiceOver Describe Item`,
+    () => perform(reader.keyboardCommands.describeItem, navigationOptions),
+    expected,
+    { observeDuring: true },
+  );
+}
 try {
   let ready = false;
   for (let i = 0; i < 60; i++) {
@@ -235,7 +256,7 @@ try {
     await macOSActivate(MacOSApplications.Safari);
     // Initial-only capture can return while Item Chooser is still dismissing;
     // the following interact then lands outside, not inside, the web area.
-    await action("VoiceOver Item Chooser", () => reader.perform(reader.commanderCommands.ITEM_CHOOSER, navigationOptions), voiceOverChooserSpeech);
+    await openVoiceOverItemChooser("VoiceOver Item Chooser", voiceOverChooserSpeech);
     await action("VoiceOver web content selection", () => reader.type("web content", navigationOptions), /web content/i);
     await action("VoiceOver web content chosen", () => reader.press("Enter", navigationOptions), /web content/i);
     // With the real page (no injected marker), interact reaches its skip link.
@@ -375,7 +396,7 @@ try {
   // at the measured ~320 CSS-pixel browser UI zoom, not a simulated AT tree.
   if (mac) {
     await macOSActivate(MacOSApplications.Safari);
-    await action("mobile VoiceOver Item Chooser", () => reader.perform(reader.commanderCommands.ITEM_CHOOSER, navigationOptions), voiceOverChooserSpeech);
+    await openVoiceOverItemChooser("mobile VoiceOver Item Chooser", voiceOverChooserSpeech);
     await action("mobile VoiceOver web content selection", () => reader.type("web content", navigationOptions), /web content/i);
     await action("mobile VoiceOver web content chosen", () => reader.press("Enter", navigationOptions), /web content/i);
     await enterVoiceOverWebArea("mobile VoiceOver", "mobileFocusProbe");
