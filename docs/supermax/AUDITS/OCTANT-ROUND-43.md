@@ -126,12 +126,13 @@ Firefox/WebKit локально — `BLOCKED_WITH_EVIDENCE`; на hosted-ран�
 
 | Поверхность | Идентификатор |
 |---|---|
-| Коммит раунда | _(будет заполнено после коммита)_ |
+| Коммит раунда | **`2381be6`** (`cd3debf..2381be6`), 14 файлов, +2726 / −13 |
 | Инструменты | `scripts/inspect-reading-pdf.py` (D50), `scripts/lib/safari-desktop.mjs` (D51) |
 | Тесты | `tests/regression.test.ts` — гейт D50, **190**; `tests/style-contract.test.mjs` — три гейта D51, **88** |
-| Реестры | DISPOSITION **§17 / D50–D51**, DELEGATION **§22 / A69–A71** |
+| Реестры | DISPOSITION **§17 / D50–D51** (§18–20 перенумерованы), DELEGATION **§22 / A69–A71** |
 | Доказательства | `round43-{evidence,pdf-inspection,at-macos-readiness}.json`, `round43-{npmtest,pdf-inspection-after,reader-gates,build-lint-tsc}.txt` |
-| Комментарий PR #162 | _(будет заполнено после публикации)_ |
+| Комментарий PR #162 | `issuecomment-7334804332` |
+| Новый прогон | **46809054478** (CI) на `2381be6` — в очереди |
 
 Прочитанный прогон: **46798430179** на `cd3debf` (failure, 52 мин). Дерево чистое.
 Собственные процессы остановлены и проверены; превью-сервер :3717 оставлен живым.
