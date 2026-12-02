@@ -1,0 +1,74 @@
+filename,route,state,width_css,height_css,device_scale_factor,engine,source_sha,verdict,scope_and_observation,raw_metadata
+1440-dpr1-draft-edge.png,/,draft,1440,900,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+1440-dpr1-draft.png,/,draft,1440,900,1,Chromium 153.0.8010.0,b5b9dae,FAIL,"Draft status appears in left metadata row, contrary to requested bottom-right placement; full draft view for owner-draft files.",manifest.jsonl
+1440-dpr1-hover-edge.png,/,hover,1440,900,1,Chromium 153.0.8010.0,b5b9dae,PASS,Narrow visual check only: comparable conspicuous bright center stripe not apparent in this still; no broader acceptance implied.,manifest.jsonl
+1440-dpr1-hover.png,/,hover,1440,900,1,Chromium 153.0.8010.0,b5b9dae,FAIL,"Draft status appears in left metadata row, contrary to requested bottom-right placement; full draft view for owner-draft files.",manifest.jsonl
+1440-dpr1-keyboard-focus.png,/,keyboard-focus,1440,900,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Inspected but card is partly outside viewport after prior scripted focus sequence; use fresh keyboard trace instead.,manifest.jsonl
+1440-dpr1-leave-edge.png,/,leave,1440,900,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+1440-dpr1-leave.png,/,leave,1440,900,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+1440-dpr1-normal-edge.png,/,normal,1440,900,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+1440-dpr1-normal.png,/,normal,1440,900,1,Chromium 153.0.8010.0,b5b9dae,FAIL,"Draft status appears in left metadata row, contrary to requested bottom-right placement; full draft view for owner-draft files.",manifest.jsonl
+1440-dpr1p25-draft-edge.png,/,draft,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+1440-dpr1p25-draft.png,/,draft,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+1440-dpr1p25-hover-edge.png,/,hover,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,FAIL,Broken thin bright segments visible on the lower central card edge; edge crop at device scale.,manifest.jsonl
+1440-dpr1p25-hover.png,/,hover,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,FAIL,"Draft status appears in left metadata row, contrary to requested bottom-right placement; full draft view for owner-draft files.",manifest.jsonl
+1440-dpr1p25-keyboard-focus.png,/,keyboard-focus,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+1440-dpr1p25-leave-edge.png,/,leave,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,PASS,Narrow visual check only: comparable conspicuous bright center stripe not apparent in this still; no broader acceptance implied.,manifest.jsonl
+1440-dpr1p25-leave.png,/,leave,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+1440-dpr1p25-normal-edge.png,/,normal,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,PASS,Narrow visual check only: comparable conspicuous bright center stripe not apparent in this still; no broader acceptance implied.,manifest.jsonl
+1440-dpr1p25-normal.png,/,normal,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+1440-dpr2-draft-edge.png,/,draft,1440,900,2,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+1440-dpr2-draft.png,/,draft,1440,900,2,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+1440-dpr2-hover-edge.png,/,hover,1440,900,2,Chromium 153.0.8010.0,b5b9dae,PASS,Narrow visual check only: comparable conspicuous bright center stripe not apparent in this still; no broader acceptance implied.,manifest.jsonl
+1440-dpr2-hover.png,/,hover,1440,900,2,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+1440-dpr2-keyboard-focus.png,/,keyboard-focus,1440,900,2,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+1440-dpr2-leave-edge.png,/,leave,1440,900,2,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+1440-dpr2-leave.png,/,leave,1440,900,2,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+1440-dpr2-normal-edge.png,/,normal,1440,900,2,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+1440-dpr2-normal.png,/,normal,1440,900,2,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+390-dpr1-draft-edge.png,/,draft,390,844,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+390-dpr1-draft.png,/,draft,390,844,1,Chromium 153.0.8010.0,b5b9dae,FAIL,"Draft status appears in left metadata row, contrary to requested bottom-right placement; full draft view for owner-draft files.",manifest.jsonl
+390-dpr1-hover-edge.png,/,hover,390,844,1,Chromium 153.0.8010.0,b5b9dae,PASS,Narrow visual check only: comparable conspicuous bright center stripe not apparent in this still; no broader acceptance implied.,manifest.jsonl
+390-dpr1-hover.png,/,hover,390,844,1,Chromium 153.0.8010.0,b5b9dae,PASS,Narrow visual check only: comparable conspicuous bright center stripe not apparent in this still; no broader acceptance implied.,manifest.jsonl
+390-dpr1-keyboard-focus.png,/,keyboard-focus,390,844,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+390-dpr1-leave-edge.png,/,leave,390,844,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+390-dpr1-leave.png,/,leave,390,844,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+390-dpr1-normal-edge.png,/,normal,390,844,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+390-dpr1-normal.png,/,normal,390,844,1,Chromium 153.0.8010.0,b5b9dae,PASS,Narrow visual check only: comparable conspicuous bright center stripe not apparent in this still; no broader acceptance implied.,manifest.jsonl
+820-dpr1-draft-edge.png,/,draft,820,900,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+820-dpr1-draft.png,/,draft,820,900,1,Chromium 153.0.8010.0,b5b9dae,FAIL,"Draft status appears in left metadata row, contrary to requested bottom-right placement; full draft view for owner-draft files.",manifest.jsonl
+820-dpr1-hover-edge.png,/,hover,820,900,1,Chromium 153.0.8010.0,b5b9dae,PASS,Narrow visual check only: comparable conspicuous bright center stripe not apparent in this still; no broader acceptance implied.,manifest.jsonl
+820-dpr1-hover.png,/,hover,820,900,1,Chromium 153.0.8010.0,b5b9dae,PASS,Narrow visual check only: comparable conspicuous bright center stripe not apparent in this still; no broader acceptance implied.,manifest.jsonl
+820-dpr1-keyboard-focus.png,/,keyboard-focus,820,900,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+820-dpr1-leave-edge.png,/,leave,820,900,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+820-dpr1-leave.png,/,leave,820,900,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+820-dpr1-normal-edge.png,/,normal,820,900,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,manifest.jsonl
+820-dpr1-normal.png,/,normal,820,900,1,Chromium 153.0.8010.0,b5b9dae,PASS,Narrow visual check only: comparable conspicuous bright center stripe not apparent in this still; no broader acceptance implied.,manifest.jsonl
+keyboard-trace-1440-1.png,/,keyboard-focus,1440,900,1,Chromium 153.0.8010.0,b5b9dae,FAIL,"Keyboard focus ring visible, but left portion clipped at track edge; not a claim that focus is invisible.",keyboard-trace.jsonl
+keyboard-trace-1440-2.png,/,keyboard-focus,1440,900,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,keyboard-trace.jsonl
+keyboard-trace-390-1.png,/,keyboard-focus,390,844,1,Chromium 153.0.8010.0,b5b9dae,FAIL,"Keyboard focus ring visible, but left portion clipped at track edge; not a claim that focus is invisible.",keyboard-trace.jsonl
+keyboard-trace-390-2.png,/,keyboard-focus,390,844,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,keyboard-trace.jsonl
+keyboard-trace-820-1.png,/,keyboard-focus,820,900,1,Chromium 153.0.8010.0,b5b9dae,FAIL,"Keyboard focus ring visible, but left portion clipped at track edge; not a claim that focus is invisible.",keyboard-trace.jsonl
+keyboard-trace-820-2.png,/,keyboard-focus,820,900,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,keyboard-trace.jsonl
+motion-motion-after-edge.png,/,after,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,FAIL,Broken thin bright segments visible on the lower central card edge; edge crop at device scale.,motion.jsonl
+motion-motion-after.png,/,after,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,FAIL,Thin broken bright stripe visible at lower first-card edge; draft status also left.,motion.jsonl
+motion-motion-before-edge.png,/,before,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,FAIL,Broken thin bright segments visible on the lower central card edge; edge crop at device scale.,motion-before-pilot.jsonl
+motion-motion-before.png,/,before,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,motion-before-pilot.jsonl
+motion-motion-during-edge.png,/,during,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,FAIL,Broken thin bright segments visible on the lower central card edge; edge crop at device scale.,motion.jsonl
+motion-motion-during.png,/,during,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,FAIL,Thin broken bright stripe visible at lower first-card edge; draft status also left.,motion.jsonl
+motion-reduced-hover-edge.png,/,hover,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,PASS,Narrow visual check only: comparable conspicuous bright center stripe not apparent in this still; no broader acceptance implied.,motion.jsonl
+motion-reduced-hover.png,/,hover,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,FAIL,"Draft status in left row; reduced motion gives poster-only control, no broad design pass.",motion.jsonl
+motion-video-abort-hover-edge.png,/,hover,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,FAIL,Broken thin bright segments visible on the lower central card edge; edge crop at device scale.,motion.jsonl
+motion-video-abort-hover.png,/,hover,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,FAIL,Thin broken bright stripe visible at lower first-card edge; draft status also left.,motion.jsonl
+owner-draft-1440-1-1-edge.png,/,draft,1440,900,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,owner-repeat.jsonl
+owner-draft-1440-1-1.png,/,draft,1440,900,1,Chromium 153.0.8010.0,b5b9dae,FAIL,"Draft status appears in left metadata row, contrary to requested bottom-right placement; full draft view for owner-draft files.",owner-repeat.jsonl
+owner-draft-390-1-1-edge.png,/,draft,390,844,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,owner-repeat.jsonl
+owner-draft-390-1-1.png,/,draft,390,844,1,Chromium 153.0.8010.0,b5b9dae,FAIL,"Draft status appears in left metadata row, contrary to requested bottom-right placement; full draft view for owner-draft files.",owner-repeat.jsonl
+owner-draft-820-1-1-edge.png,/,draft,820,900,1,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,owner-repeat.jsonl
+owner-draft-820-1-1.png,/,draft,820,900,1,Chromium 153.0.8010.0,b5b9dae,FAIL,"Draft status appears in left metadata row, contrary to requested bottom-right placement; full draft view for owner-draft files.",owner-repeat.jsonl
+owner-repeat-1440-1p25-1-edge.png,/,hover,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,FAIL,Broken thin bright segments visible on the lower central card edge; edge crop at device scale.,owner-repeat.jsonl
+owner-repeat-1440-1p25-1.png,/,hover,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,owner-repeat.jsonl
+owner-repeat-1440-1p25-2-edge.png,/,hover,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,FAIL,Broken thin bright segments visible on the lower central card edge; edge crop at device scale.,owner-repeat.jsonl
+owner-repeat-1440-1p25-2.png,/,hover,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,owner-repeat.jsonl
+owner-repeat-1440-1p25-3-edge.png,/,hover,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,FAIL,Broken thin bright segments visible on the lower central card edge; edge crop at device scale.,owner-repeat.jsonl
+owner-repeat-1440-1p25-3.png,/,hover,1440,900,1.25,Chromium 153.0.8010.0,b5b9dae,NOT REVIEWED,Captured; not visually reviewed in this cycle.,owner-repeat.jsonl
