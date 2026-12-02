@@ -142,12 +142,30 @@ async function withPage(options, label, run) {
     // A quiet-period timeout is itself a failed test; no error is filtered.
     lifecycle.phase = "draining";
     await waitForQuiet();
-    // Any image that finished loading must have decoded to non-zero natural
-    // dimensions so corrupt 200 OK image payloads cannot pass silently.
+    // Any image that finished loading (or is currently visible in the viewport)
+    // must have decoded to non-zero natural dimensions so corrupt 200 OK image
+    // payloads cannot pass silently.
     const brokenImages = await page.evaluate(() =>
-      [...document.images]
-        .filter(img => img.complete && Boolean(img.currentSrc || img.getAttribute("src")) && (img.naturalWidth === 0 || img.naturalHeight === 0))
-        .map(img => img.currentSrc || img.getAttribute("src")),
+      (async () => {
+        await Promise.all(
+          [...document.images].map(img => {
+            if (img.complete) return Promise.resolve();
+            const r = img.getBoundingClientRect();
+            if (r.bottom <= 0 || r.top >= window.innerHeight || r.width <= 0 || r.height <= 0) {
+              return Promise.resolve();
+            }
+            return new Promise(resolve => {
+              const done = () => resolve();
+              img.addEventListener("load", done, { once: true });
+              img.addEventListener("error", done, { once: true });
+              setTimeout(done, 3500);
+            });
+          }),
+        );
+        return [...document.images]
+          .filter(img => img.complete && Boolean(img.currentSrc || img.getAttribute("src")) && (img.naturalWidth === 0 || img.naturalHeight === 0))
+          .map(img => img.currentSrc || img.getAttribute("src"));
+      })(),
     );
     assert.deepEqual(brokenImages, [], `${label}: completed images failed to decode`);
     return result;
@@ -592,6 +610,10 @@ try {
         await openArticle(page, "NONE");
         await page.locator(".readingOutlineTrigger").click();
         const hash = await page.locator(".readingOutlinePanel a").first().getAttribute("href");
+        await context.route(`${base}${article}**`, async route => {
+          await new Promise(resolveDelay => setTimeout(resolveDelay, 40));
+          await route.continue();
+        });
         const [newPage] = await Promise.all([
           context.waitForEvent("page"),
           page.locator(".readingOutlinePanel a").first().click({ modifiers: ["Control"] }),

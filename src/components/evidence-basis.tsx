@@ -19,7 +19,7 @@ export function EvidenceBasisLine({ basis }: { basis?: EvidenceReviewBasis }) {
   if (!basis) {
     return (
       <p className="evidenceBasis" data-outcome="missing">
-        <span>Основа проверки</span>в журнале не записана
+        Основа проверки: в журнале не записана
       </p>
     );
   }
@@ -34,30 +34,33 @@ export function EvidenceBasisLine({ basis }: { basis?: EvidenceReviewBasis }) {
     ? basis.observationTimes?.map((time) => formatTimecode(time)).join(", ")
     : undefined;
 
+  const text = [
+    `Основа проверки: ${evidenceBasisMaterialLabels[basis.material]} · ${evidenceBasisOutcomeLabels[basis.outcome]}`,
+    basis.material === "subtitle-track" ? "эта основа не проверяет звук и интонацию" : "не непрерывный просмотр",
+    nearbyTimes
+      ? `отдельные отметки журнала ≈ ${nearbyTimes}`
+      : window
+        ? `пределы отметок ${basis.windowApproximate ? "≈ " : ""}${window}`
+        : undefined,
+    basis.anchorRelation === "between" ? "указанный момент между отметками, а не отдельный проверенный кадр" : undefined,
+    basis.inheritedFrom ? "общая основа родительской записи, не отдельная проверка" : undefined,
+    `${basis.observations} ${pluralRu(basis.observations, "наблюдение", "наблюдения", "наблюдений")}`,
+    basis.unrecorded?.length
+      ? `не записано: ${basis.unrecorded.map((field) => (field === "reviewer" ? "кто проверял" : "когда")).join(", ")}`
+      : undefined,
+    basis.note || undefined,
+    basis.refusedAncestor ? "исходная формулировка отклонена проверкой и переписана" : undefined,
+  ]
+    .filter((part): part is string => Boolean(part))
+    .join(" · ");
+
   return (
     <p
       className="evidenceBasis"
       data-outcome={basis.outcome}
       data-refused-ancestor={basis.refusedAncestor}
     >
-      <span>Основа проверки</span>
-      {evidenceBasisMaterialLabels[basis.material]} · {evidenceBasisOutcomeLabels[basis.outcome]}
-      {basis.material === "subtitle-track" ? " · эта основа не проверяет звук и интонацию" : " · не непрерывный просмотр"}
-      {nearbyTimes ? ` · отдельные отметки журнала ≈ ${nearbyTimes}` : window ? ` · пределы отметок ${basis.windowApproximate ? "≈ " : ""}${window}` : ""}
-      {basis.anchorRelation === "between" ? " · указанный момент между отметками, а не отдельный проверенный кадр" : ""}
-      {basis.inheritedFrom ? " · общая основа родительской записи, не отдельная проверка" : ""} · {basis.observations}{" "}
-      {pluralRu(basis.observations, "наблюдение", "наблюдения", "наблюдений")}
-      {basis.unrecorded?.length
-        ? ` · не записано: ${basis.unrecorded
-            .map((field) => (field === "reviewer" ? "кто проверял" : "когда"))
-            .join(", ")}`
-        : ""}
-      {basis.note ? ` · ${basis.note}` : ""}
-      {basis.refusedAncestor ? (
-        <span className="evidenceBasisRefusal">
-          исходная формулировка отклонена проверкой и переписана
-        </span>
-      ) : null}
+      {text}
     </p>
   );
 }

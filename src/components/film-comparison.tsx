@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useEvidenceLensPayload } from "@/components/telescopic/evidence-lens-provider";
 import { COMPARISON_DIMENSIONS, type ComparisonDimension, type EvidenceRecord, type FilmComparison } from "@/lib/film-package";
 import { useHydrated } from "@/lib/use-hydrated";
 import { formatTimecode } from "@/lib/timecode";
@@ -31,45 +32,36 @@ function Cell({
     <td role="cell">
       <strong className="comparisonCellName">{side.name}</strong>
       <p>{cell.text}</p>
-      <ul className="comparisonCitations" aria-label={`Основания: ${side.name}, ${dimensionLabels[dimension]}`}>
+      <div className="comparisonCitations" role="group" aria-label={`Основания: ${side.name}, ${dimensionLabels[dimension]}`}>
         {(cell.evidenceIds ?? []).map((id) => {
           const record = evidence.get(id);
           return record ? (
-            <li key={id}>
-              <a href={`#evidence-${id}`}>
-                К фильму: {record.label}{record.timestampSeconds === undefined ? "" : ` · ${formatTimecode(record.timestampSeconds)}`}
-              </a>
-              <button
-                type="button"
-                className="telescopicLensChip"
-                data-evidence-lens={id}
-                aria-label={`Карточка опоры: ${record.label}`}
-              >
-                Карточка
-              </button>
-              {record.basis?.outcome === "pending" ? <span> · проверка ожидается</span> : null}
-            </li>
+            <a key={id} href={`#evidence-${id}`}>
+              К фильму: {record.label}{record.timestampSeconds === undefined ? "" : ` · ${formatTimecode(record.timestampSeconds)}`}
+              {record.basis?.outcome === "pending" ? " · проверка ожидается" : ""}
+            </a>
           ) : null;
         })}
         {(cell.sourceIds ?? []).map((id) => {
           const source = sources.get(id);
-          return source ? <li key={id}><a href={source.url}>{source.label} ↗</a></li> : null;
+          return source ? <a key={id} href={source.url}>{source.label} ↗</a> : null;
         })}
-      </ul>
+      </div>
     </td>
   );
 }
 
 export function FilmComparisonView({ comparison, evidence: evidenceRecords }: {
   comparison: FilmComparison;
-  evidence: EvidenceRecord[];
+  evidence?: EvidenceRecord[];
 }) {
   const hydrated = useHydrated();
+  const payload = useEvidenceLensPayload();
   const [leftId, setLeftId] = useState(comparison.sides[0].id);
   const [rightId, setRightId] = useState(comparison.sides[1].id);
   const left = comparison.sides.find((side) => side.id === leftId) ?? comparison.sides[0];
   const right = comparison.sides.find((side) => side.id === rightId) ?? comparison.sides[1];
-  const evidence = new Map(evidenceRecords.map((record) => [record.id, record]));
+  const evidence = new Map((evidenceRecords ?? payload?.records ?? []).map((record) => [record.id, record]));
   const sources = new Map(comparison.sources.map((source) => [source.id, source]));
 
   return (

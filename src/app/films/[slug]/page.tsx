@@ -7,7 +7,7 @@ import { FilmModuleList, getVisibleFilmModules } from "@/components/film-modules
 import { FilmSceneTable } from "@/components/film-modules/scene-table";
 import { FilmComparisonView } from "@/components/film-comparison";
 import { EvidenceLensProvider } from "@/components/telescopic/evidence-lens-provider";
-import { buildEvidenceLensPayload, collectModuleSupports } from "@/lib/evidence-lens";
+import { buildEvidenceLensPayload } from "@/lib/evidence-lens";
 import { projectFilmComparison } from "@/lib/film-module-projection";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { SpoilerDeepLinkGuard } from "@/components/spoiler-deep-link-guard";
@@ -17,7 +17,6 @@ import { isPreviewContentEnabled } from "@/data/site-config";
 import { getFilmShareAsset } from "@/data/film-share-assets";
 import { getProductionDossier } from "@/data/films/production-dossiers";
 import { pluralRu } from "@/lib/plural-ru";
-import { formatTimecode } from "@/lib/timecode";
 import { filmPageMetadata, shareImageFromAsset } from "@/lib/page-metadata";
 import { siteIndexingEnabled } from "@/lib/site-indexing";
 import { canRevealSpoiler, parseSpoilerLevel, withSpoilerQuery } from "@/lib/spoilers";
@@ -81,14 +80,7 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
   const spoilerLevel = parseSpoilerLevel(query.spoilers);
   const pathname = `/films/${film.slug}`;
   const visibleModules = getVisibleFilmModules(modules, spoilerLevel);
-  const sourceRecords = visibleModules.flatMap((module) => module.kind === "sources-method" ? module.sources : []);
   const comparison = projectFilmComparison(filmPackage.comparison, spoilerLevel);
-  const comparisonEvidenceIds = new Set(comparison?.sides.flatMap((side) =>
-    Object.values(side.cells).flatMap((cell) => cell.evidenceIds ?? []),
-  ) ?? []);
-  const comparisonEvidence = (filmPackage.evidence ?? []).filter((record) =>
-    comparisonEvidenceIds.has(record.id) && canRevealSpoiler(spoilerLevel, record.spoilerLevel),
-  );
   const hiddenModuleCount = modules.length - visibleModules.length;
   const outlineBase = withSpoilerQuery(pathname, spoilerLevel);
   const characters = visibleModules.find((module) => module.kind === "characters");
@@ -101,21 +93,87 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
   const visibleScenes = (filmPackage.scenes ?? []).filter((scene) =>
     canRevealSpoiler(spoilerLevel, scene.spoilerLevel),
   );
-  const claimEntries = visibleModules.flatMap(collectModuleSupports);
   const hasVisibleScenes = visibleScenes.length > 0;
   const hasVisibleEvidence = visibleEvidence.length > 0;
-  const moduleContext = {
-    evidenceById: new Map(visibleEvidence.map((record) => [record.id, record])),
-    formatTimecode,
-    spoilerLevel,
-    sourcesById: new Map(sourceRecords.map((source) => [source.id, source])),
-  };
   const lensPayload = buildEvidenceLensPayload({
     filmPackage,
     visibleModules,
     spoilerLevel,
     samePageRegister: true,
   });
+  const compactModules = visibleModules.map((mod) => {
+    switch (mod.kind) {
+      case "story":
+        return { ...mod, summarySupport: undefined, beats: mod.beats.map((b) => ({ ...b, support: undefined })) };
+      case "characters":
+        return {
+          ...mod,
+          characters: mod.characters.map((c) => ({
+            ...c,
+            profileSupport: c.profileSupport ? { evidenceIds: c.profileSupport.evidenceIds, counterevidenceIds: c.profileSupport.counterevidenceIds } : undefined,
+            interpretiveSupport: c.interpretiveSupport ? { evidenceIds: c.interpretiveSupport.evidenceIds, counterevidenceIds: c.interpretiveSupport.counterevidenceIds } : undefined,
+          })),
+        };
+      case "relationship":
+        return {
+          ...mod,
+          summarySupport: undefined,
+          events: mod.events.map((e) => ({
+            ...e,
+            support: e.support ? { evidenceIds: e.support.evidenceIds, counterevidenceIds: e.support.counterevidenceIds } : undefined,
+          })),
+        };
+      case "family-youth":
+        return { ...mod, summarySupport: undefined, observations: mod.observations.map((o) => ({ ...o, support: undefined })) };
+      case "meaning":
+        return {
+          ...mod,
+          support: undefined,
+          additionalReading: mod.additionalReading
+            ? { ...mod.additionalReading, support: { evidenceIds: [] } }
+            : undefined,
+        };
+      case "teaching-signals":
+        return { ...mod, signals: mod.signals.map((s) => ({ ...s, support: undefined })) };
+      case "permission":
+        return { ...mod, assessments: mod.assessments.map((a) => ({ ...a, support: undefined })) };
+      case "craft":
+        return {
+          ...mod,
+          observations: mod.observations.map((o) => ({
+            ...o,
+            support: o.support ? { evidenceIds: o.support.evidenceIds, counterevidenceIds: o.support.counterevidenceIds } : undefined,
+          })),
+          pressureAssessments: mod.pressureAssessments?.map((p) => ({ ...p, support: undefined })),
+        };
+      case "autopsy":
+        return { ...mod, support: undefined, anchors: [] };
+      case "decision":
+        return {
+          ...mod,
+          options: mod.options.map((o) => ({ ...o, support: undefined })),
+          facts: mod.facts.map((f) => ({ ...f, support: undefined })),
+          pressures: mod.pressures.map((p) => ({ ...p, support: undefined })),
+          dutiesOrGoods: mod.dutiesOrGoods.map((d) => ({ ...d, support: undefined })),
+          editorialJudgment: mod.editorialJudgment ? { ...mod.editorialJudgment, support: undefined } : undefined,
+        };
+      case "moral-analysis":
+        return { ...mod, summarySupport: undefined, events: mod.events.map((e) => ({ ...e, support: undefined })) };
+      case "biblical-synthesis":
+      case "final-synthesis":
+        return { ...mod, support: undefined };
+      case "sources-method":
+        return {
+          ...mod,
+          sources: mod.sources.map((s) => ({ id: s.id, kind: s.kind, label: "", locator: s.locator })),
+        };
+      default:
+        return mod;
+    }
+  });
+  const strippedModules = JSON.parse(
+    JSON.stringify(compactModules, (key, value) => (key === "spoilerLevel" ? undefined : value)),
+  ) as typeof visibleModules;
 
   return (
     <EvidenceLensProvider payload={lensPayload}>
@@ -219,7 +277,7 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
       </section>
 
       {comparison ? (
-        <FilmComparisonView comparison={comparison} evidence={comparisonEvidence} />
+        <FilmComparisonView comparison={comparison} />
       ) : filmPackage.comparison ? (
         <section className="sectionShell sectionRule" aria-labelledby="comparison-locked-title">
           <div className="sectionIndex">Battle / Сравнение решений</div>
@@ -237,13 +295,12 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
 
       <FilmEvidenceMap
         compactCards
-        entries={claimEntries}
         totalEvidenceCount={allEvidenceCount}
         researchDraft={researchDraft}
         spoilerLevel={spoilerLevel}
       />
 
-      <FilmModuleList context={moduleContext} modules={visibleModules} />
+      <FilmModuleList modules={strippedModules} spoilerLevel={spoilerLevel} />
     </EvidenceLensProvider>
   );
 }

@@ -59,6 +59,7 @@ export type EvidenceLensPayload = {
   scenes: LensSceneItem[];
   sources: LensSourceItem[];
   claimsByEvidenceId: Record<string, LensClaimRef[]>;
+  claimTally?: { claims: number; links: number; linkedRecords: number };
   stillsByEvidenceId?: Record<string, LensStillItem>;
 };
 
@@ -68,7 +69,7 @@ type SupportEntry = {
   support: ClaimSupport;
 };
 
-function compactClaimLabel(label: string, maxChars = 96): string {
+function compactClaimLabel(label: string, maxChars = 48): string {
   const normalized = label.replace(/\s+/g, " ").trim();
   if (normalized.length <= maxChars) return normalized;
   return `${normalized.slice(0, maxChars - 1).trimEnd()}…`;
@@ -269,18 +270,13 @@ export function buildEvidenceLensPayload({
         (!allowedEvidenceIds || referencedSceneIds.has(scene.id)),
     )
     .sort((a, b) => a.startTimestampSeconds - b.startTimestampSeconds)
-    .map((scene) => {
+    .map((scene, sceneIdx) => {
       const visibleReadings = (scene.lensReadings ?? [])
         .filter((reading) => canRevealSpoiler(spoilerLevel, reading.spoilerLevel))
         .map((reading) => ({
           lens: reading.lens,
           text: reading.text,
-          ...(allowedEvidenceIds
-            ? {}
-            : {
-                spoilerLevel: reading.spoilerLevel,
-                support: reading.support,
-              }),
+          ...(allowedEvidenceIds || sceneIdx > 1 || !reading.support ? {} : { support: reading.support }),
         }));
       return {
         id: scene.id,
@@ -288,7 +284,6 @@ export function buildEvidenceLensPayload({
         sequenceIndex: scene.sequenceIndex,
         startTimestampSeconds: scene.startTimestampSeconds,
         verificationState: scene.verificationState,
-        spoilerLevel: scene.spoilerLevel,
         lensReadings: visibleReadings.length > 0 ? visibleReadings : undefined,
       };
     });
@@ -307,7 +302,7 @@ export function buildEvidenceLensPayload({
           width: item.still.width,
           height: item.still.height,
           alt: item.still.alt,
-          caption: item.still.caption,
+          caption: "",
         };
       }
     }
@@ -327,9 +322,20 @@ export function buildEvidenceLensPayload({
 
   const claimsByEvidenceId: Record<string, LensClaimRef[]> = {};
   const seenPerRecord = new Map<string, Set<string>>();
+  const emittedClaimLabelIds = new Set<string>();
+  const allClaimEntries = visibleModules.flatMap(collectModuleSupports);
+  const allLinkedIds = new Set<string>();
+  let totalClaimLinks = 0;
+  for (const entry of allClaimEntries) {
+    for (const id of [...entry.support.evidenceIds, ...(entry.support.counterevidenceIds ?? [])]) {
+      allLinkedIds.add(id);
+      totalClaimLinks += 1;
+    }
+  }
 
   const attachClaim = (evidenceId: string, ref: LensClaimRef) => {
     if (!visibleRecordIds.has(evidenceId)) return;
+    if ((claimsByEvidenceId[evidenceId]?.length ?? 0) >= 1) return;
     let seen = seenPerRecord.get(evidenceId);
     if (!seen) {
       seen = new Set<string>();
@@ -339,10 +345,16 @@ export function buildEvidenceLensPayload({
     if (seen.has(key)) return;
     seen.add(key);
     if (!claimsByEvidenceId[evidenceId]) claimsByEvidenceId[evidenceId] = [];
-    claimsByEvidenceId[evidenceId].push(ref);
+    const firstEmit = !emittedClaimLabelIds.has(ref.id);
+    if (firstEmit) emittedClaimLabelIds.add(ref.id);
+    claimsByEvidenceId[evidenceId].push({
+      id: ref.id,
+      label: firstEmit ? ref.label : "",
+      role: ref.role,
+    });
   };
 
-  for (const entry of visibleModules.flatMap(collectModuleSupports)) {
+  for (const entry of allClaimEntries) {
     for (const id of entry.support.evidenceIds) {
       attachClaim(id, { id: entry.id, label: entry.label, role: "support" });
     }
@@ -362,6 +374,11 @@ export function buildEvidenceLensPayload({
     scenes,
     sources,
     claimsByEvidenceId,
+    claimTally: {
+      claims: allClaimEntries.length,
+      links: totalClaimLinks,
+      linkedRecords: allLinkedIds.size,
+    },
     stillsByEvidenceId: Object.keys(stillsByEvidenceId).length > 0 ? stillsByEvidenceId : undefined,
   };
 }

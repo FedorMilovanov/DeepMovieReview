@@ -14,7 +14,7 @@ import { filmPackages, getFilmPackageBySlug } from "@/data/film-registry";
 import { getFilmShareAsset } from "@/data/film-share-assets";
 import { getProductionDossier } from "@/data/films/production-dossiers";
 import { isPreviewContentEnabled } from "@/data/site-config";
-import { buildEvidenceLensPayload, collectModuleSupports } from "@/lib/evidence-lens";
+import { buildEvidenceLensPayload } from "@/lib/evidence-lens";
 import { projectFilmComparison } from "@/lib/film-module-projection";
 import { filmPageMetadata, shareImageFromAsset } from "@/lib/page-metadata";
 import { pluralRu } from "@/lib/plural-ru";
@@ -72,12 +72,6 @@ export default async function FilmEvidencePage({ params, searchParams }: Evidenc
   const pathname = `/films/${film.slug}/evidence`;
   const visibleModules = getVisibleFilmModules(modules, spoilerLevel);
   const comparison = projectFilmComparison(filmPackage.comparison, spoilerLevel);
-  const comparisonEvidenceIds = new Set(comparison?.sides.flatMap((side) =>
-    Object.values(side.cells).flatMap((cell) => cell.evidenceIds ?? []),
-  ) ?? []);
-  const comparisonEvidence = (filmPackage.evidence ?? []).filter((record) =>
-    comparisonEvidenceIds.has(record.id) && canRevealSpoiler(spoilerLevel, record.spoilerLevel),
-  );
   const allEvidenceCount = (filmPackage.evidence ?? []).length;
   const visibleEvidence = (filmPackage.evidence ?? []).filter((record) =>
     canRevealSpoiler(spoilerLevel, record.spoilerLevel),
@@ -88,7 +82,6 @@ export default async function FilmEvidencePage({ params, searchParams }: Evidenc
   const visibleScenes = (filmPackage.scenes ?? []).filter((scene) =>
     canRevealSpoiler(spoilerLevel, scene.spoilerLevel),
   );
-  const claimEntries = visibleModules.flatMap(collectModuleSupports);
   const outlineBase = withSpoilerQuery(pathname, spoilerLevel);
   const hasVisibleScenes = visibleScenes.length > 0;
   const hasVisibleEvidence = visibleEvidenceCount > 0;
@@ -198,14 +191,13 @@ export default async function FilmEvidencePage({ params, searchParams }: Evidenc
 
       <FilmEvidenceMap
         compactCards
-        entries={claimEntries}
         totalEvidenceCount={allEvidenceCount}
         researchDraft={researchDraft}
         spoilerLevel={spoilerLevel}
       />
 
       {comparison ? (
-        <FilmComparisonView comparison={comparison} evidence={comparisonEvidence} />
+        <FilmComparisonView comparison={comparison} />
       ) : filmPackage.comparison ? (
         <section className="sectionShell sectionRule" aria-labelledby="comparison-locked-title">
           <div className="sectionIndex">Battle / Сравнение решений</div>

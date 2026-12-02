@@ -1,4 +1,5 @@
 import { FinalSynthesisModuleView } from "@/components/film-modules/final-synthesis-view";
+import { FilmModuleList } from "@/components/film-modules/film-module-list-client";
 import {
   AutopsyModuleView,
   BiblicalSynthesisModuleView,
@@ -44,23 +45,9 @@ export function FilmModuleRenderer({ module, context }: FilmModuleRendererProps)
     case "moral-analysis": return <MoralAnalysisModuleView module={module} />;
     case "biblical-synthesis": return <BiblicalSynthesisModuleView module={module} />;
     case "final-synthesis": return <FinalSynthesisModuleView module={module} />;
-    case "sources-method": return <SourcesMethodModuleView module={module} />;
+    case "sources-method": return <SourcesMethodModuleView module={module} context={context} />;
     default: return assertNever(module);
   }
 }
 
-export function FilmModuleList({
-  modules,
-  context,
-}: {
-  modules: FilmModule[];
-  context?: FilmModuleRenderContext;
-}) {
-  return (
-    <>
-      {modules.map((module) => (
-        <FilmModuleRenderer context={context} key={module.id} module={module} />
-      ))}
-    </>
-  );
-}
+export { FilmModuleList };

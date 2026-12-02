@@ -149,18 +149,22 @@
   margin-right: 0.6rem;
 }
 
-.characterCard dl > div {
+.characterCard dl > div,
+.characterDetails > div {
   display: grid;
   grid-template-columns: minmax(90px, 0.35fr) 1fr;
   gap: 1rem;
   border-top: 1px solid var(--stroke-default);
   padding: 0.9rem 0;
+  color: var(--ink-2);
 }
 
-.characterCard dt {
+.characterCard dt,
+.characterDetails > div > b {
   color: var(--ink-3);
   font-family: var(--font-meta);
   font-size: 0.62rem;
+  font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding-top: 0.2rem;

@@ -74,6 +74,15 @@ export function EvidenceLensProvider({
     () => new Map(payload.sources.map((source) => [source.id, source])),
     [payload.sources],
   );
+  const claimLabelsById = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const refs of Object.values(payload.claimsByEvidenceId)) {
+      for (const ref of refs) {
+        if (ref.label && !map.has(ref.id)) map.set(ref.id, ref.label);
+      }
+    }
+    return map;
+  }, [payload.claimsByEvidenceId]);
   const tally = useMemo(() => tallyReviewBasis(payload.records), [payload.records]);
 
   const closeDialog = useCallback((restoreFocus = true) => {
@@ -227,7 +236,12 @@ export function EvidenceLensProvider({
       (item) => item.sceneId === activeRecord.sceneId && item.id !== activeRecord.id,
     );
   }, [activeRecord, payload.records]);
-  const linkedClaims = activeRecord ? (payload.claimsByEvidenceId[activeRecord.id] ?? []) : [];
+  const linkedClaims = activeRecord
+    ? (payload.claimsByEvidenceId[activeRecord.id] ?? []).map((claim) => ({
+        ...claim,
+        label: claim.label || claimLabelsById.get(claim.id) || claim.id,
+      }))
+    : [];
   const linkedSources = useMemo(() => {
     if (!activeRecord?.sourceIds?.length) return [];
     return activeRecord.sourceIds.flatMap((sourceId) => {
@@ -348,7 +362,7 @@ export function EvidenceLensProvider({
                         decoding="async"
                       />
                     </picture>
-                    <figcaption>{activeStill.caption}</figcaption>
+                    <figcaption>{activeStill.caption || activeStill.alt}</figcaption>
                   </figure>
                 ) : null}
 

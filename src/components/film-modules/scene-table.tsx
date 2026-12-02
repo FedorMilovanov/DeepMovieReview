@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import type { EvidenceRecord, FilmSceneRecord } from "@/lib/film-package";
 import type { LensSceneItem } from "@/lib/evidence-lens";
 import { useEvidenceLensPayload } from "@/components/telescopic/evidence-lens-provider";
@@ -78,28 +79,28 @@ export function FilmSceneTable({
           <thead>
             <tr>
               <th scope="col">Сцена и опоры</th>
-              <th className="filmSceneExtra" scope="col">#</th>
-              <th className="filmSceneExtra" scope="col">Начало</th>
-              <th className="filmSceneExtra" scope="col">Состояние</th>
             </tr>
           </thead>
           <tbody>
-            {ordered.map((scene) => {
+            {ordered.map((scene, sceneIndex) => {
               const supports = evidencePerScene.get(scene.id) ?? [];
               return (
                 <tr key={scene.id} id={`scene-${scene.id}`} tabIndex={-1}>
                   <th scope="row">
                     <span className="filmSceneName">{scene.shortLabel}</span>
                     <span className="filmSceneMobileMeta">
-                      Сцена {String(scene.sequenceIndex).padStart(2, "0")} · {formatTimecode(scene.startTimestampSeconds)} · {scene.verificationState === "VERIFIED" ? "проверена" : "черновая"}
+                      {`Сцена ${String(scene.sequenceIndex).padStart(2, "0")} · ${formatTimecode(scene.startTimestampSeconds)} · ${scene.verificationState === "VERIFIED" ? "проверена" : "черновая"}`}
                     </span>
                     {supports.length ? (
                       <details className="filmSceneSupports">
-                        <summary aria-label={`Опоры · ${supports.length} — сцена «${scene.shortLabel}»`}>Опоры · {supports.length}</summary>
-                        <ul>
-                          {supports.map((record) => (
-                            <li key={record.id}>
-                              <a href={`#evidence-${record.id}`} aria-label={`${record.label} — опора сцены «${scene.shortLabel}»`}>{record.label} →</a>
+                        <summary aria-label={`Опоры · ${supports.length} — сцена «${scene.shortLabel}»`}>{`Опоры · ${supports.length}`}</summary>
+                        {supports.map((record) => (
+                          <Fragment key={record.id}>
+                            <a
+                              href={`#evidence-${record.id}`}
+                              aria-label={sceneIndex <= 1 ? `${record.label} — опора сцены «${scene.shortLabel}»` : undefined}
+                            >{`${record.label} →`}</a>
+                            {sceneIndex <= 1 ? (
                               <button
                                 type="button"
                                 className="telescopicLensChip"
@@ -107,48 +108,47 @@ export function FilmSceneTable({
                               >
                                 Карточка
                               </button>
-                            </li>
-                          ))}
-                        </ul>
+                            ) : null}
+                          </Fragment>
+                        ))}
                       </details>
                     ) : <span className="filmSceneNoSupports">Нет видимых опор</span>}
                     {(() => {
                       const available = sceneReadings.find((item) => item.scene.id === scene.id)?.readings.length ?? 0;
                       return available ? <a className="filmSceneReadingsLink" href={`#scene-lenses-${scene.id}`}>
-                        {available === 6 ? "Шесть прочтений одной сцены" : `Прочтения одной сцены · ${available}`} →
+                        {`${available === 6 ? "Шесть прочтений одной сцены" : `Прочтения одной сцены · ${available}`} →`}
                       </a> : null;
                     })()}
                   </th>
-                  <td className="filmSceneIndex filmSceneExtra">{String(scene.sequenceIndex).padStart(2, "0")}</td>
-                  <td className="filmSceneTime filmSceneExtra">{formatTimecode(scene.startTimestampSeconds)}</td>
-                  <td className="filmSceneExtra">
-                    <span className="filmSceneState" data-state={scene.verificationState.toLowerCase()}>
-                      {scene.verificationState === "VERIFIED" ? "проверена" : "черновая"}
-                    </span>
-                  </td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
-      {sceneReadings.map(({ scene, readings }) => (
-        <details className="sceneLensDetails" id={`scene-lenses-${scene.id}`} key={scene.id} tabIndex={-1} open>
-          <summary>{readings.length === 6 ? "Шесть прочтений одной сцены" : `${readings.length} прочтений одной сцены`}: {scene.shortLabel}</summary>
-          <p>Это разные взгляды на один эпизод, а не отдельные полные разборы фильма. Наблюдения и интерпретации ссылаются на записи этой сцены; пределы проверки указаны у каждой опоры.</p>
+      {sceneReadings.map(({ scene, readings }, index) => (
+        <details className="sceneLensDetails" id={`scene-lenses-${scene.id}`} key={scene.id} tabIndex={-1} open={index === 0 ? true : undefined}>
+          <summary>{`${readings.length === 6 ? "Шесть прочтений одной сцены" : `${readings.length} прочтений одной сцены`}: ${scene.shortLabel}`}</summary>
+          {index === 0 ? (
+            <p>Это разные взгляды на один эпизод, а не отдельные полные разборы фильма. Наблюдения и интерпретации ссылаются на записи этой сцены; пределы проверки указаны у каждой опоры.</p>
+          ) : null}
           <ul>
             {readings.map((reading) => (
               <li key={reading.lens}>
                 <strong>{LENS_LABELS[reading.lens]}</strong>
-                <p>{reading.text}</p>
-                {(reading.support?.evidenceIds ?? []).map((id: string) => {
-                  const record = (evidencePerScene.get(scene.id) ?? []).find((item) => item.id === id);
-                  return record ? <a key={id} href={`#evidence-${id}`}>{record.label} →</a> : null;
-                })}
-                {(reading.support?.counterevidenceIds ?? []).map((id: string) => {
-                  const record = (evidencePerScene.get(scene.id) ?? []).find((item) => item.id === id);
-                  return record ? <a key={id} href={`#evidence-${id}`}>Контропора: {record.label} →</a> : null;
-                })}
+                {` — ${reading.text} `}
+                {index === 0
+                  ? (reading.support?.evidenceIds ?? []).map((id: string) => {
+                      const record = (evidencePerScene.get(scene.id) ?? []).find((item) => item.id === id);
+                      return record ? <a key={id} href={`#evidence-${id}`}>{`${record.label} →`}</a> : null;
+                    })
+                  : null}
+                {index === 0
+                  ? (reading.support?.counterevidenceIds ?? []).map((id: string) => {
+                      const record = (evidencePerScene.get(scene.id) ?? []).find((item) => item.id === id);
+                      return record ? <a key={id} href={`#evidence-${id}`}>{`Контропора: ${record.label} →`}</a> : null;
+                    })
+                  : null}
               </li>
             ))}
           </ul>

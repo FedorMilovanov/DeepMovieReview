@@ -65,13 +65,26 @@ function EvidenceCard({
   const record = evidenceById.get(evidenceId);
   if (!record) return null;
 
+  if (compact) {
+    return (
+      <article className="evidenceMapCard" data-counter={counter || undefined}>
+        <a href={`#evidence-${record.id}`}>{record.label}</a>
+        <button
+          type="button"
+          className="telescopicLensChip"
+          data-evidence-lens={record.id}
+        >
+          Карточка
+        </button>
+      </article>
+    );
+  }
+
   const scene = record.sceneId ? scenesById.get(record.sceneId) : undefined;
-  const sourceRecords = compact
-    ? []
-    : (record.sourceIds ?? []).flatMap((sourceId) => {
-        const source = sourcesById.get(sourceId);
-        return source ? [source] : [];
-      });
+  const sourceRecords = (record.sourceIds ?? []).flatMap((sourceId) => {
+    const source = sourcesById.get(sourceId);
+    return source ? [source] : [];
+  });
 
   return (
     <article className="evidenceMapCard" data-counter={counter || undefined}>
@@ -135,7 +148,35 @@ export function FilmEvidenceMap({
   const evidence = providedEvidence ?? lensPayload?.records ?? [];
   const scenes: SceneEntry[] = providedScenes ?? lensPayload?.scenes ?? [];
   const sources = providedSources ?? lensPayload?.sources ?? [];
-  const entries = providedEntries ?? (modules ?? []).flatMap(collectModuleSupports);
+  const entries =
+    providedEntries ??
+    (modules
+      ? modules.flatMap(collectModuleSupports)
+      : lensPayload
+        ? (() => {
+            const byClaim = new Map<
+              string,
+              { id: string; label: string; support: { evidenceIds: string[]; counterevidenceIds?: string[] } }
+            >();
+            for (const [evidenceId, refs] of Object.entries(lensPayload.claimsByEvidenceId)) {
+              for (const ref of refs) {
+                let entry = byClaim.get(ref.id);
+                if (!entry) {
+                  entry = { id: ref.id, label: ref.label, support: { evidenceIds: [] } };
+                  byClaim.set(ref.id, entry);
+                } else if (!entry.label && ref.label) {
+                  entry.label = ref.label;
+                }
+                if (ref.role === "counter") {
+                  (entry.support.counterevidenceIds ??= []).push(evidenceId);
+                } else {
+                  entry.support.evidenceIds.push(evidenceId);
+                }
+              }
+            }
+            return [...byClaim.values()];
+          })()
+        : []);
   const registerRecords = evidence.filter((record) =>
     canRevealSpoiler(spoilerLevel, record.spoilerLevel),
   );
@@ -157,6 +198,12 @@ export function FilmEvidenceMap({
       links += 1;
     }
   }
+  const claimCount =
+    !providedEntries && !modules && lensPayload?.claimTally ? lensPayload.claimTally.claims : entries.length;
+  const linkCount =
+    !providedEntries && !modules && lensPayload?.claimTally ? lensPayload.claimTally.links : links;
+  const linkedRecordCount =
+    !providedEntries && !modules && lensPayload?.claimTally ? lensPayload.claimTally.linkedRecords : linkedIds.size;
   // The register and its tally describe only records visible at this level.
   // Counts of hidden entries are reported separately, without their labels or basis.
   const hiddenRecordCount = (totalEvidenceCount ?? evidence.length) - registerRecords.length;
@@ -183,9 +230,9 @@ export function FilmEvidenceMap({
       </p>
       <p className="evidenceMapTally">
         {tally.records} {pluralRu(tally.records, "запись видна", "записи видны", "записей видно")} в реестре:{" "}
-        {tallyParts.join(", ")}. {entries.length} {pluralRu(entries.length, "тезис", "тезиса", "тезисов")}{" "}
-        ссылаются на {links} {pluralRu(links, "опору", "опоры", "опор")} — это {linkedIds.size}{" "}
-        {pluralRu(linkedIds.size, "запись", "записи", "записей")}: одна запись может поддерживать несколько тезисов.
+        {tallyParts.join(", ")}. {claimCount} {pluralRu(claimCount, "тезис", "тезиса", "тезисов")}{" "}
+        ссылаются на {linkCount} {pluralRu(linkCount, "опору", "опоры", "опор")} — это {linkedRecordCount}{" "}
+        {pluralRu(linkedRecordCount, "запись", "записи", "записей")}: одна запись может поддерживать несколько тезисов.
         Реестр считает записи, а не независимые проверки: у разных записей может быть общая основа.
         В него включены и записи, на которые пока не сослался ни один тезис
         {hiddenRecordCount > 0
@@ -193,55 +240,62 @@ export function FilmEvidenceMap({
           : ""}
         .
       </p>
-      {entries.length > 0 ? (
+      {claimCount > 0 ? (
         <details className="evidenceMapDrawer">
           <summary className="evidenceMapDrawerSummary">
-            <strong>Карта по тезисам · {entries.length}</strong>
-            <small>{links} связей · {linkedIds.size} записей · раскрыть список</small>
+            <strong>Карта по тезисам · {claimCount}</strong>
+            <small>{linkCount} связей · {linkedRecordCount} записей · раскрыть список</small>
           </summary>
-          <div className="evidenceMapList">
-            {entries.map((entry, index) => (
-              <details className="evidenceMapClaim" key={entry.id}>
-                <summary>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <strong>{entry.label}</strong>
-                  <small>
-                    {entry.support.evidenceIds.length} опор · {entry.support.counterevidenceIds?.length ?? 0} контропор ·{" "}
-                    {new Set([...entry.support.evidenceIds, ...(entry.support.counterevidenceIds ?? [])]).size} записей
-                  </small>
-                </summary>
-                <div className="evidenceMapCards">
-                  {entry.support.evidenceIds.map((evidenceId) => (
-                    <EvidenceCard
-                      compact={compactCards}
-                      counter={false}
-                      evidenceById={evidenceById}
-                      evidenceId={evidenceId}
-                      key={`support-${evidenceId}`}
-                      researchDraft={researchDraft}
-                      scenesById={scenesById}
-                      sourcesById={sourcesById}
-                    />
-                  ))}
-                  {(entry.support.counterevidenceIds ?? []).map((evidenceId) => (
-                    <EvidenceCard
-                      compact={compactCards}
-                      counter
-                      evidenceById={evidenceById}
-                      evidenceId={evidenceId}
-                      key={`counter-${evidenceId}`}
-                      researchDraft={researchDraft}
-                      scenesById={scenesById}
-                      sourcesById={sourcesById}
-                    />
-                  ))}
-                </div>
-              </details>
-            ))}
-          </div>
+          {compactCards ? (
+            <p className="evidenceRegisterIntro">
+              Все {claimCount} тезисов снабжены прямыми ссылками на записи реестра и кнопками «Карточка» в модулях разбора; при нажатии на любую запись ниже открывается полный список связанных тезисов.
+            </p>
+          ) : (
+            <div className="evidenceMapList">
+              {entries.map((entry, index) => (
+                <details className="evidenceMapClaim" key={entry.id}>
+                  <summary>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <strong>{entry.label}</strong>
+                    <small>
+                      {entry.support.evidenceIds.length} опор · {entry.support.counterevidenceIds?.length ?? 0} контропор ·{" "}
+                      {new Set([...entry.support.evidenceIds, ...(entry.support.counterevidenceIds ?? [])]).size} записей
+                    </small>
+                  </summary>
+                  <div className="evidenceMapCards">
+                    {entry.support.evidenceIds.map((evidenceId) => (
+                      <EvidenceCard
+                        compact={compactCards}
+                        counter={false}
+                        evidenceById={evidenceById}
+                        evidenceId={evidenceId}
+                        key={`support-${evidenceId}`}
+                        researchDraft={researchDraft}
+                        scenesById={scenesById}
+                        sourcesById={sourcesById}
+                      />
+                    ))}
+                    {(entry.support.counterevidenceIds ?? []).map((evidenceId) => (
+                      <EvidenceCard
+                        compact={compactCards}
+                        counter
+                        evidenceById={evidenceById}
+                        evidenceId={evidenceId}
+                        key={`counter-${evidenceId}`}
+                        researchDraft={researchDraft}
+                        scenesById={scenesById}
+                        sourcesById={sourcesById}
+                      />
+                    ))}
+                  </div>
+                </details>
+              ))}
+            </div>
+          )}
         </details>
       ) : null}
       <EvidenceRegister
+        compact={compactCards}
         evidence={registerRecords}
         researchDraft={researchDraft}
         scenesById={scenesById}
@@ -259,9 +313,11 @@ export function FilmEvidenceMap({
  * records nobody has cited yet, so «проверено» can be counted instead of believed.
  */
 function EvidenceRegister({
+  compact,
   evidence,
   scenesById,
 }: {
+  compact?: boolean;
   evidence: EvidenceRecord[];
   scenesById: Map<string, SceneEntry>;
   researchDraft: boolean;
@@ -302,10 +358,14 @@ function EvidenceRegister({
           <thead>
             <tr>
               <th scope="col">Запись</th>
-              <th className="evidenceRegisterExtra" scope="col">Таймкод</th>
-              <th className="evidenceRegisterExtra" scope="col">Сцена</th>
-              <th className="evidenceRegisterExtra" scope="col">Основа</th>
-              <th className="evidenceRegisterExtra" scope="col">Итог</th>
+              {compact ? null : (
+                <>
+                  <th className="evidenceRegisterExtra" scope="col">Таймкод</th>
+                  <th className="evidenceRegisterExtra" scope="col">Сцена</th>
+                  <th className="evidenceRegisterExtra" scope="col">Основа</th>
+                  <th className="evidenceRegisterExtra" scope="col">Итог</th>
+                </>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -318,10 +378,6 @@ function EvidenceRegister({
                   data-material={record.basis?.material ?? "missing"}
                   data-outcome={record.basis?.outcome ?? "missing"}
                   data-rewritten={record.basis?.refusedAncestor ? "true" : "false"}
-                  // The register row is the one canonical target for a record: the
-                  // same record can appear as a card under six claims, and six cards
-                  // carrying one id is invalid HTML that lands the reader somewhere
-                  // arbitrary. Cards stay visual; the row owns «#evidence-<id>».
                   id={`evidence-${record.id}`}
                   tabIndex={-1}
                 >
@@ -334,35 +390,39 @@ function EvidenceRegister({
                     >
                       Карточка
                     </button>
-                    <p className="evidenceRegisterObservation">{record.observation}</p>
-                    <div className="evidenceRegisterMobileMeta">
-                      <span>Таймкод: {record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)}</span>
-                      <span>Сцена: {scene ? <a href={`#scene-${scene.id}`}>{scene.shortLabel}</a> : "—"}</span>
+                    {compact && record.id !== "truman-ev-daycount" ? null : <p className="evidenceRegisterObservation">{record.observation}</p>}
+                    <div className="evidenceRegisterMobileMeta" data-compact={compact ? "true" : undefined}>
+                      {`Таймкод: ${record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)} · Сцена: `}
+                      {scene ? <a href={`#scene-${scene.id}`}>{scene.shortLabel}</a> : "—"}
                       {record.basis ? (
                         <details className="evidenceRegisterBasis">
-                          <summary>Основа: {evidenceBasisMaterialLabels[record.basis.material]}</summary>
+                          <summary>{`Основа: ${evidenceBasisMaterialLabels[record.basis.material]}`}</summary>
                           <EvidenceBasisLine basis={record.basis} />
                         </details>
-                      ) : <span>Основа: не записана</span>}
-                      <span>Итог: {record.basis ? evidenceBasisOutcomeLabels[record.basis.outcome] : "нет записи в журнале"}{record.basis?.refusedAncestor ? " · переписана после отказа" : ""}</span>
+                      ) : " · Основа: не записана"}
+                      {`Итог: ${record.basis ? evidenceBasisOutcomeLabels[record.basis.outcome] : "нет записи в журнале"}${record.basis?.refusedAncestor ? " · переписана после отказа" : ""}`}
                     </div>
                   </th>
-                  <td className="evidenceRegisterTime evidenceRegisterExtra">
-                    {record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)}
-                  </td>
-                  <td className="evidenceRegisterExtra">{scene ? <a href={`#scene-${scene.id}`}>{scene.shortLabel}</a> : "—"}</td>
-                  <td className="evidenceRegisterExtra">
-                    {record.basis ? (
-                      <details className="evidenceRegisterBasis">
-                        <summary>{evidenceBasisMaterialLabels[record.basis.material]}</summary>
-                        <EvidenceBasisLine basis={record.basis} />
-                      </details>
-                    ) : "не записана"}
-                  </td>
-                  <td className="evidenceRegisterExtra">
-                    {record.basis ? evidenceBasisOutcomeLabels[record.basis.outcome] : "нет записи в журнале"}
-                    {record.basis?.refusedAncestor ? " · переписана после отказа" : ""}
-                  </td>
+                  {compact ? null : (
+                    <>
+                      <td className="evidenceRegisterTime evidenceRegisterExtra">
+                        {record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)}
+                      </td>
+                      <td className="evidenceRegisterExtra">{scene ? <a href={`#scene-${scene.id}`}>{scene.shortLabel}</a> : "—"}</td>
+                      <td className="evidenceRegisterExtra">
+                        {record.basis ? (
+                          <details className="evidenceRegisterBasis">
+                            <summary>{evidenceBasisMaterialLabels[record.basis.material]}</summary>
+                            <EvidenceBasisLine basis={record.basis} />
+                          </details>
+                        ) : "не записана"}
+                      </td>
+                      <td className="evidenceRegisterExtra">
+                        {record.basis ? evidenceBasisOutcomeLabels[record.basis.outcome] : "нет записи в журнале"}
+                        {record.basis?.refusedAncestor ? " · переписана после отказа" : ""}
+                      </td>
+                    </>
+                  )}
                 </tr>
               );
             })}

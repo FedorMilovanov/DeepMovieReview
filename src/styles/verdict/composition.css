@@ -164,6 +164,10 @@
   margin: 0;
   padding: 1rem clamp(0.8rem, 1.7cqi, 1.4rem) 1.3rem 0;
   border-bottom: 1px solid var(--stroke-default);
+  color: #d3cec4;
+  font-size: clamp(0.86rem, 1.2cqi, 1rem);
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .filmMoralEventGrid > div:not(:nth-child(4n + 1)) {
@@ -171,8 +175,16 @@
   border-inline-start: 1px solid var(--stroke-default);
 }
 
-.filmMoralEventGrid dt {
+.filmMoralEventGrid dt,
+.filmMoralEventGrid b {
+  display: block;
+  margin-bottom: 1rem;
   color: #77736c;
+  font-family: var(--font-meta);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .filmMoralEventGrid dd {

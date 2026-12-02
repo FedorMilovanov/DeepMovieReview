@@ -353,6 +353,8 @@
   line-height: 1.5;
 }
 .evidenceRegisterMobileMeta { display: none; }
+.evidenceRegisterMobileMeta[data-compact="true"] { display: grid; gap: 0.45rem; margin-top: 0.55rem; color: var(--ink-2); font-weight: 400; }
+.evidenceRegisterMobileMeta[data-compact="true"] .evidenceBasis { min-width: 0; }
 .evidenceRegisterWrap tr[id] { scroll-margin-top: 6rem; }
 .evidenceRegisterWrap tr:target { background: var(--surface-2); }
 .evidenceRegisterWrap tr:focus-visible { outline: 2px solid var(--focus-color); outline-offset: -2px; }

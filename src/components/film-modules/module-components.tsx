@@ -95,26 +95,17 @@ function CharacterAnchors({
   const anchors = resolveSupport(support, context);
   if (anchors.length === 0) return null;
   return (
-    <ul className="characterAnchors" aria-label="Опора этого тезиса">
+    <div className="characterAnchors" role="group" aria-label="Опора этого тезиса">
       {anchors.map(({ record, counter }) => (
-        <li key={record.id} data-counter={counter || undefined}>
-          <a href={`#evidence-${record.id}`}>
-            {context?.formatTimecode && record.timestampSeconds !== undefined ? (
-              <span className="characterAnchorTime">{context.formatTimecode(record.timestampSeconds)}</span>
-            ) : null}
-            <span className="characterAnchorLabel">{counter ? "Контропора: " : ""}{record.label}</span>
-          </a>
-          <button
-            type="button"
-            className="telescopicLensChip"
-            data-evidence-lens={record.id}
-            aria-label={`Карточка опоры: ${record.label}`}
-          >
-            Карточка
-          </button>
-        </li>
+        <a key={record.id} href={`#evidence-${record.id}`} data-counter={counter || undefined}>
+          {context?.formatTimecode && record.timestampSeconds !== undefined
+            ? `${context.formatTimecode(record.timestampSeconds)} · `
+            : ""}
+          {counter ? "Контропора: " : ""}
+          {record.label}
+        </a>
       ))}
-    </ul>
+    </div>
   );
 }
 
@@ -192,27 +183,22 @@ export function CharactersModuleView({
             <CharacterAnchors context={context} support={character.interpretiveSupport} />
             <details className="characterDetails" open>
               <summary>Разбор по полям</summary>
-              <dl>
-                <div><dt>Хочет</dt><dd>{character.wants}</dd></div>
-                <div><dt>Боится</dt><dd>{character.fears}</dd></div>
-                {character.loyalties ? <div><dt>Верен</dt><dd>{character.loyalties}</dd></div> : null}
-                {character.believes ? <div><dt>Верит</dt><dd>{character.believes}</dd></div> : null}
-                {character.selfDeception ? <div><dt>Самообман</dt><dd>{character.selfDeception}</dd></div> : null}
-                {character.arcSummary ? <div><dt>Арка</dt><dd>{character.arcSummary}</dd></div> : null}
-                {character.unchanged ? <div><dt>Не меняется</dt><dd>{character.unchanged}</dd></div> : null}
-                {character.arcCredibility ? (
-                  <div>
-                    <dt>Дуга</dt>
-                    <dd>
-                      <span className="microLabel inlineLabel">{arcCredibilityLabels[character.arcCredibility.level]}</span>
-                      {character.arcCredibility.note}
-                    </dd>
-                  </div>
-                ) : null}
-                {character.roleInArgument ? <div><dt>Роль</dt><dd>{character.roleInArgument}</dd></div> : null}
-                {character.counterpoint ? <div><dt>Другая перспектива</dt><dd>{character.counterpoint}</dd></div> : null}
-                <div><dt>Противоречие</dt><dd>{character.contradiction}</dd></div>
-              </dl>
+              <div><b>Хочет</b>{character.wants}</div>
+              <div><b>Боится</b>{character.fears}</div>
+              {character.loyalties ? <div><b>Верен</b>{character.loyalties}</div> : null}
+              {character.believes ? <div><b>Верит</b>{character.believes}</div> : null}
+              {character.selfDeception ? <div><b>Самообман</b>{character.selfDeception}</div> : null}
+              {character.arcSummary ? <div><b>Арка</b>{character.arcSummary}</div> : null}
+              {character.unchanged ? <div><b>Не меняется</b>{character.unchanged}</div> : null}
+              {character.arcCredibility ? (
+                <div>
+                  <b>Дуга</b>
+                  {`${arcCredibilityLabels[character.arcCredibility.level]} · ${character.arcCredibility.note}`}
+                </div>
+              ) : null}
+              {character.roleInArgument ? <div><b>Роль</b>{character.roleInArgument}</div> : null}
+              {character.counterpoint ? <div><b>Другая перспектива</b>{character.counterpoint}</div> : null}
+              <div><b>Противоречие</b>{character.contradiction}</div>
             </details>
           </article>
           );
@@ -496,21 +482,21 @@ export function MoralAnalysisModuleView({ module }: { module: MoralAnalysisModul
               <span>Достоверность / {confidenceLabels[event.confidence]}</span>
             </div>
             <h3>{event.act}</h3>
-            <dl className="filmMoralEventGrid">
-              {event.target ? <div><dt>Объект</dt><dd>{event.target}</dd></div> : null}
-              {event.motive ? <div><dt>Мотив</dt><dd>{event.motive}</dd></div> : null}
-              {event.intention ? <div><dt>Намерение</dt><dd>{event.intention}</dd></div> : null}
-              {event.knowledge ? <div><dt>Знание</dt><dd>{event.knowledge}</dd></div> : null}
-              {event.freedom ? <div><dt>Свобода</dt><dd>{event.freedom}</dd></div> : null}
-              {event.pressure ? <div><dt>Давление</dt><dd>{event.pressure}</dd></div> : null}
-              {event.foreseeability ? <div><dt>Предвидимость</dt><dd>{event.foreseeability}</dd></div> : null}
-              {event.consequence ? <div><dt>Последствие</dt><dd>{event.consequence}</dd></div> : null}
-              {event.responsibility ? <div><dt>Ответственность</dt><dd>{event.responsibility}</dd></div> : null}
-              {event.severity ? <div><dt>Тяжесть проступка</dt><dd>{moralSeverityLabels[event.severity]}</dd></div> : null}
-              {event.culpability ? <div><dt>Виновность</dt><dd>{moralCulpabilityLabels[event.culpability]}</dd></div> : null}
-              {event.repentance ? <div><dt>Раскаяние / искупление</dt><dd>{repentanceLabels[event.repentance]}</dd></div> : null}
-              <div><dt>Позиция повествования</dt><dd>{moralNarrativeStanceLabels[event.narrativeStance]}</dd></div>
-            </dl>
+            <div className="filmMoralEventGrid">
+              {event.target ? <div><b>Объект</b>{event.target}</div> : null}
+              {event.motive ? <div><b>Мотив</b>{event.motive}</div> : null}
+              {event.intention ? <div><b>Намерение</b>{event.intention}</div> : null}
+              {event.knowledge ? <div><b>Знание</b>{event.knowledge}</div> : null}
+              {event.freedom ? <div><b>Свобода</b>{event.freedom}</div> : null}
+              {event.pressure ? <div><b>Давление</b>{event.pressure}</div> : null}
+              {event.foreseeability ? <div><b>Предвидимость</b>{event.foreseeability}</div> : null}
+              {event.consequence ? <div><b>Последствие</b>{event.consequence}</div> : null}
+              {event.responsibility ? <div><b>Ответственность</b>{event.responsibility}</div> : null}
+              {event.severity ? <div><b>Тяжесть проступка</b>{moralSeverityLabels[event.severity]}</div> : null}
+              {event.culpability ? <div><b>Виновность</b>{moralCulpabilityLabels[event.culpability]}</div> : null}
+              {event.repentance ? <div><b>Раскаяние / искупление</b>{repentanceLabels[event.repentance]}</div> : null}
+              <div><b>Позиция повествования</b>{moralNarrativeStanceLabels[event.narrativeStance]}</div>
+            </div>
           </li>
         ))}
       </ol>
@@ -533,7 +519,13 @@ export function BiblicalSynthesisModuleView({ module }: { module: BiblicalSynthe
   );
 }
 
-export function SourcesMethodModuleView({ module }: { module: SourcesMethodModule }) {
+export function SourcesMethodModuleView({
+  module,
+  context,
+}: {
+  module: SourcesMethodModule;
+  context?: FilmModuleRenderContext;
+}) {
   return (
     <section id={module.id} className="sectionShell sectionRule filmModule filmSourcesMethod">
       <ModuleHeader eyebrow={module.eyebrow} heading={module.heading} />
@@ -548,15 +540,21 @@ export function SourcesMethodModuleView({ module }: { module: SourcesMethodModul
       ) : null}
       <p className="sectionIntro">Внешние страницы могут содержать спойлеры, даже если название ссылки их не раскрывает.</p>
       <ol className="filmSourceList">
-        {module.sources.map((source) => (
-          <li key={source.id}>
-            <span className="microLabel">{sourceKindLabels[source.kind]}{source.researchRole ? ` · ${researchSourceRoleLabels[source.researchRole]}` : ""}</span>
-            <div>
-              {source.href ? <a href={source.href}>{source.label}</a> : <strong>{source.label}</strong>}
-              {source.locator ? <p>{source.locator}</p> : null}
-            </div>
-          </li>
-        ))}
+        {module.sources.map((source) => {
+          const resolved = context?.sourcesById?.get(source.id) ?? source;
+          const label = source.label || resolved.label;
+          const href = source.href ?? resolved.href;
+          const role = source.researchRole ?? resolved.researchRole;
+          return (
+            <li key={source.id}>
+              <span className="microLabel">{sourceKindLabels[source.kind]}{role ? ` · ${researchSourceRoleLabels[role]}` : ""}</span>
+              <div>
+                {href ? <a href={href}>{label}</a> : <strong>{label}</strong>}
+                {source.locator ? ` — ${source.locator}` : ""}
+              </div>
+            </li>
+          );
+        })}
       </ol>
     </section>
   );
