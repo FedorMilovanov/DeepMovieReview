@@ -173,12 +173,34 @@ export function ArticleView({
     ...section,
     blocks: section.blocks.map((block) => {
       if (block.kind === "paragraph" && block.support) {
+        const evidenceIds = block.support.evidenceIds.filter((id) => allowedEvidenceIdSet.has(id));
         return {
           ...block,
-          support: {
-            ...block.support,
-            evidenceIds: block.support.evidenceIds.filter((id) => allowedEvidenceIdSet.has(id)),
-          },
+          support: evidenceIds.length ? { evidenceIds } : undefined,
+        };
+      }
+      if (block.kind === "illustration") {
+        return {
+          ...block,
+          caption: "",
+        };
+      }
+      if (block.kind === "timeline") {
+        return {
+          ...block,
+          items: block.items.map((item) =>
+            item.still
+              ? {
+                  ...item,
+                  still: {
+                    ...item.still,
+                    masterDigest: "",
+                    imageSha256: "",
+                    avifSha256: "",
+                  },
+                }
+              : item,
+          ),
         };
       }
       if (block.kind === "duel") {

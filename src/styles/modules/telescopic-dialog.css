@@ -21,16 +21,6 @@
   background: var(--surface-media-caption);
 }
 
-.telescopicDialog[open]:empty::before {
-  content: attr(data-fallback-text);
-  display: block;
-  padding: var(--space-5);
-  color: var(--ink-1);
-  font-size: var(--type-body);
-  line-height: var(--leading-body);
-  white-space: pre-wrap;
-}
-
 .telescopicSurface {
   display: grid;
   grid-template-rows: auto auto 1fr auto;

@@ -275,8 +275,12 @@ export function buildEvidenceLensPayload({
         .map((reading) => ({
           lens: reading.lens,
           text: reading.text,
-          spoilerLevel: reading.spoilerLevel,
-          support: reading.support,
+          ...(allowedEvidenceIds
+            ? {}
+            : {
+                spoilerLevel: reading.spoilerLevel,
+                support: reading.support,
+              }),
         }));
       return {
         id: scene.id,

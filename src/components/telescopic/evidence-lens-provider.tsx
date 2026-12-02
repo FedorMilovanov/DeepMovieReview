@@ -124,15 +124,21 @@ export function EvidenceLensProvider({
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (open && !dialog.open) {
-      if (openedFromPendingRef.current) {
-        openedFromPendingRef.current = false;
-        dialog.show();
-      } else {
+    if (open) {
+      openedFromPendingRef.current = false;
+      if (!dialog.open) {
+        dialog.showModal();
+      } else if (!dialog.matches(":modal")) {
+        skipFocusRestoreRef.current = true;
+        dialog.close();
+        skipFocusRestoreRef.current = false;
         dialog.showModal();
       }
+      if (!dialog.contains(document.activeElement)) {
+        dialog.querySelector<HTMLElement>(".telescopicCloseButton")?.focus({ preventScroll: true });
+      }
     }
-  }, [open]);
+  }, [open, activeId]);
 
   useEffect(() => {
     document.documentElement.dataset.lensReady = "true";
@@ -249,6 +255,7 @@ export function EvidenceLensProvider({
       {children}
       <dialog
         ref={dialogRef}
+        role="dialog"
         className="telescopicDialog"
         aria-labelledby={titleId}
         suppressHydrationWarning
@@ -558,7 +565,40 @@ export function EvidenceLensProvider({
             </footer>
           ) : null}
         </div>
-        ) : null}
+        ) : (
+          <div className="telescopicSurface" data-telescopic-fallback="true">
+            <header className="telescopicHeader">
+              <div className="telescopicNavRow">
+                <button
+                  type="button"
+                  className="telescopicCloseButton"
+                  data-telescopic-fallback-close="true"
+                  aria-label="Закрыть карточку опоры"
+                >
+                  Закрыть ✕
+                </button>
+              </div>
+              <h2 id={titleId} className="telescopicTitle" data-telescopic-fallback-title="true" suppressHydrationWarning>
+                {payload.filmTitle}
+              </h2>
+            </header>
+            <div className="telescopicBody">
+              <p className="telescopicObservation" data-telescopic-fallback-body="true" suppressHydrationWarning>
+                {" "}
+              </p>
+            </div>
+            <footer className="telescopicFooter">
+              <a
+                className="telescopicRegisterLink"
+                data-telescopic-fallback-link="true"
+                href={payload.registerBaseHref || "#evidence-register"}
+                suppressHydrationWarning
+              >
+                Открыть запись в полном реестре →
+              </a>
+            </footer>
+          </div>
+        )}
       </dialog>
     </EvidenceLensPayloadContext.Provider>
   );

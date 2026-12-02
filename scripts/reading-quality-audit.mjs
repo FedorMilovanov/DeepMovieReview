@@ -100,8 +100,13 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
       return headers["next-router-prefetch"] === "1" || headers.purpose === "prefetch";
     } catch { return false; }
   };
+  const isDocumentIcon = request => {
+    try {
+      return /^\/(?:favicon\.ico|icon\.svg|icon\.png|apple-icon\.png|icon)$/.test(new URL(request.url()).pathname);
+    } catch { return false; }
+  };
   const stillLoading = () => [...pending].filter(request =>
-    !isPrefetch(request) && request.resourceType() !== "image");
+    !isPrefetch(request) && !isDocumentIcon(request) && request.resourceType() !== "image");
   return () => new Promise((resolveQuiet, rejectQuiet) => {
     let quietTimer;
     const deadline = setTimeout(() => finish(new Error(`${label}: requests did not settle: ${stillLoading().map(request => request.url()).join(", ")}`)), 10000);
@@ -591,7 +596,7 @@ try {
           context.waitForEvent("page"),
           page.locator(".readingOutlinePanel a").first().click({ modifiers: ["Control"] }),
         ]);
-        await newPage.waitForURL(url => url.origin === new URL(base).origin && url.pathname === article && url.hash === hash && url.searchParams.get("spoilers") === "NONE", { timeout: 10000 });
+        await newPage.waitForURL(url => url.origin === new URL(base).origin && url.pathname === article && url.hash === hash && url.searchParams.get("spoilers") === "NONE", { waitUntil: "domcontentloaded", timeout: 10000 });
         await newPage.waitForLoadState("domcontentloaded");
         const original = new URL(page.url());
         const opened = new URL(newPage.url());
