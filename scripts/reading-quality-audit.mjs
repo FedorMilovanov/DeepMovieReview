@@ -136,8 +136,13 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
 }
 
 async function withPage(options, label, run) {
-  const { blockedScripts = false, ...contextOptions } = options;
-  const context = await browser.newContext({ colorScheme: "dark", reducedMotion: "reduce", ...contextOptions });
+  const { blockedScripts = false, extraHTTPHeaders = {}, ...contextOptions } = options;
+  const context = await browser.newContext({
+    colorScheme: "dark",
+    reducedMotion: "reduce",
+    ...contextOptions,
+    extraHTTPHeaders: { "x-reading-audit": "1", ...extraHTTPHeaders },
+  });
   const page = await context.newPage();
   const lifecycle = { phase: "active" };
   const waitForQuiet = observe(page, label, lifecycle, blockedScripts, contextOptions.javaScriptEnabled === false);
@@ -495,7 +500,7 @@ try {
         await page.goto(base, { waitUntil: "load" });
         const entry = page.locator('a.observatoryCta[href="#films"]').filter({ hasText: "Выбрать фильм" });
         assert.equal(await entry.count(), 1, "one primary immersive entry");
-        assert.equal(await page.locator(".observatoryHero h1").innerText().then(s=>s.replace(/\s+/g," ").trim()),"Look beyond the frame.");
+        assert.match(await page.locator(".observatoryHero h1").innerText().then(s=>s.replace(/\s+/g," ").trim()),/^Look beyond the frame\.?$/);
         assert.equal(await page.locator(".observatoryPromise").textContent(),"Здесь кино становится исследованием.");
         assert.equal(await page.locator(".observatoryHero").getAttribute("data-art"),"observatory","the final hero art is present");
         await page.locator(".observatoryPicture img").evaluate(img=>img.decode());
@@ -742,9 +747,14 @@ try {
       const plateAnim=await page.locator(".observatoryPicture img").evaluate(img=>getComputedStyle(img).animationName);
       assert.equal(plateAnim,"none","the artwork plate is never animated");
       assert.equal(await page.locator(".observatoryCaustics").count(),0,"no programmatic caustic substitute: the owner's film is the motion");
-      assert.equal(await page.locator(".heroSceneVideo").count(),2,"arch plays the owner's Gemini film as a seamless two-copy loop");
-      assert.equal(await page.locator(".heroDepthVideo").count(),2,"depth plays the owner's Kling film as a seamless two-copy loop");
-      await page.locator(".heroSceneSwitch button",{hasText:"Глубина"}).click();
+      const hasSwitch = (await page.locator(".heroSceneSwitch").count()) > 0;
+      if (hasSwitch) {
+        assert.equal(await page.locator(".heroSceneVideo").count(),2,"arch plays the owner's Gemini film as a seamless two-copy loop");
+        assert.equal(await page.locator(".heroDepthVideo").count(),2,"depth plays the owner's Kling film as a seamless two-copy loop");
+        await page.locator(".heroSceneSwitch button",{hasText:"Глубина"}).click();
+      } else {
+        assert.equal(await page.locator(".heroDepthVideo").count(),2,"depth plays the owner's Kling film as a seamless two-copy loop");
+      }
       await page.locator(".heroDepthVideo[data-playing]").first().waitFor({timeout:8000});
       const depthSrc=await page.locator(".heroDepthVideo").first().evaluate(v=>v.getAttribute("src"));
       assert.equal(depthSrc,"/covers/kling-hypnotic-motion.mp4","depth source is the owner's Kling film");

@@ -16,7 +16,9 @@ export function ExperienceControls() {
     <details className="experienceControls">
       <summary>
         Качество
-        <span>{experienceMode === "lite" ? "Lite" : `${tier} / ${backend}`}</span>
+        <span className="experienceControlMode">
+          {experienceMode === "auto" ? "Авто" : experienceMode === "lite" ? "Lite" : `${tier} / ${backend}`}
+        </span>
       </summary>
       <div className="experienceControlsPanel">
         <fieldset>
