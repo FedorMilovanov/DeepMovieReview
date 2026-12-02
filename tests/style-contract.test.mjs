@@ -1357,3 +1357,57 @@ test("an audit round is published as one commit while CI cancels in-progress run
     assert.ok(shas.length <= 1, `${name}: a round must be one commit, found ${shas.join(", ")}`);
   }
 });
+
+test("reduced motion is judged by perceptible change, not by animation count (D58)", async () => {
+  // R49 / D58. The product honours reduced motion through a selector allowlist,
+  // so a new animated element can escape it — but a gate that counts running
+  // animations would be wrong in the other direction. Measured on
+  // /films/the-truman-show/article?spoilers=full under reduce: two 12 s WAAPI
+  // animations on the verdict-core optics, keyframes opacity 0.680034 -> 0.68 and
+  // rotate 0.000387deg -> 0deg. Nothing moves. The detector must call that
+  // stillness and still catch real motion.
+  const { perceptibleMotion, MOTION_THRESHOLDS } = await import("../scripts/lib/motion-contract.mjs");
+  const kf = (...frames) => ({ keyframes: frames, iterations: 1, duration: 12000 });
+
+  // The measured settles are stillness.
+  assert.equal(perceptibleMotion(kf({ opacity: "0.680034" }, { opacity: "0.68" })).perceptible, false);
+  assert.equal(perceptibleMotion(kf({ transform: "rotate(0.000387deg)" }, { transform: "rotate(0deg)" })).perceptible, false);
+  // This exact string is the false positive my own first parser produced: it
+  // stripped the function name and read the leftover "deg" as unknown syntax.
+  const regression = perceptibleMotion(kf({ transform: "rotate(0.0005333deg)" }, { transform: "rotate(0deg)" }));
+  assert.equal(regression.perceptible, false, `unit suffix must not read as unknown syntax: ${regression.reasons}`);
+
+  // Real motion must be caught.
+  assert.equal(perceptibleMotion(kf({ transform: "translateY(34px)" }, { transform: "translateY(0px)" })).perceptible, true);
+  assert.equal(perceptibleMotion(kf({ transform: "rotate(0deg)" }, { transform: "rotate(2.5deg)" })).perceptible, true);
+  assert.equal(perceptibleMotion(kf({ opacity: "0.68" }, { opacity: "0.9" })).perceptible, true);
+  assert.equal(perceptibleMotion(kf({ transform: "scale(1)" }, { transform: "scale(1.08)" })).perceptible, true);
+  assert.equal(perceptibleMotion({ keyframes: [{ opacity: "1" }], iterations: Infinity, duration: 900 }).perceptible, true,
+    "an infinite loop violates reduced motion even without a measurable delta");
+  // matrix(a b c d e f): translation lives in e/f, rotation/scale in a..d.
+  assert.equal(perceptibleMotion(kf({ transform: "matrix(1, 0, 0, 1, 0, 40)" }, { transform: "matrix(1, 0, 0, 1, 0, 0)" })).perceptible, true);
+  assert.equal(perceptibleMotion(kf({ transform: "matrix(1, 0.0001, 0, 1, 0, 0)" }, { transform: "matrix(1, 0, 0, 1, 0, 0)" })).perceptible, false);
+  // Unknown syntax fails closed instead of being read as stillness.
+  assert.equal(perceptibleMotion(kf({ transform: "skewX(12deg)" }, { transform: "skewX(0deg)" })).perceptible, true);
+  // Thresholds are strict bounds, not suggestions.
+  assert.equal(perceptibleMotion(kf({ transform: `translateY(${MOTION_THRESHOLDS.translatePx}px)` }, { transform: "translateY(0px)" })).perceptible, false);
+  assert.equal(perceptibleMotion(kf({ opacity: String(0.68 + MOTION_THRESHOLDS.opacity) }, { opacity: "0.68" })).perceptible, false);
+
+  // The browser audit must keep its positive control: an audit that cannot find
+  // planted motion is not evidence of stillness.
+  const { verifyMotionControl } = await import("../scripts/lib/motion-contract.mjs");
+  // The control logic itself is gated: a source-string check was defeated by
+  // `if (false) assert.ok(...)`, which kept the message and dropped the check.
+  assert.throws(() => verifyMotionControl([], []), /planted no control animation/);
+  assert.throws(() => verifyMotionControl([{}], [{ perceptible: false }]), /failed to detect planted motion/);
+  assert.throws(() => verifyMotionControl([{}, {}], [{ perceptible: true }]), /failed to detect planted motion/);
+  assert.equal(verifyMotionControl([{}], [{ perceptible: true }]), true);
+  const audit = readFileSync("scripts/reduced-motion-audit.mjs", "utf8");
+  assert.match(audit, /reducedMotion: "reduce"/);
+  assert.match(audit, /data-motion-control/);
+  assert.match(audit, /iterations: Infinity/);
+  assert.match(audit, /^\s*verifyMotionControl\(control, detected\);$/m,
+    "the control must be called unconditionally, not behind a guard");
+  assert.match(audit, /process\.exit\(1\)/);
+  assert.equal(JSON.parse(readFileSync("package.json", "utf8")).scripts["audit:motion"], "node scripts/reduced-motion-audit.mjs");
+});
