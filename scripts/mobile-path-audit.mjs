@@ -8,6 +8,8 @@ import { chromium, firefox, webkit } from "playwright-core";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { workflowError } from "./lib/audit-report.mjs";
+import { verifyJournalSelection } from "./lib/journal-audit.mjs";
+import { openReaderAppendix, openReaderCraftWindows } from "./lib/reader-disclosures.mjs";
 
 const base = (process.env.BASE_URL ?? "http://127.0.0.1:3212").replace(/\/$/, "");
 const engineName = process.env.MOBILE_BROWSER ?? "chromium";
@@ -128,8 +130,11 @@ try {
     const context = await browser.newContext({ viewport: { width, height: 844 }, javaScriptEnabled: js, reducedMotion: "reduce" });
     page = await context.newPage();
     await check(`${width}px ${js ? "JS" : "no JS"} homepage → scene → evidence by keyboard`, async () => {
-      await page.goto(`${base}/`, { waitUntil: "load" });
-      const entry = page.locator('a[href$="#scene-truman-sc-day-10909"]');
+      await verifyJournalSelection(page, base, { hydrated: js });
+      await openReaderAppendix(page);
+      // The journal admits the reader without spoilers. The scene link now
+      // lives in the evidence register, not in the old homepage dossier.
+      const entry = page.locator('#evidence-truman-ev-daycount a[href="#scene-truman-sc-day-10909"]:visible');
       assert.equal(await entry.count(), 1);
       await entry.focus();
       await page.keyboard.press("Enter");
@@ -168,6 +173,10 @@ try {
       assert.equal(await page.locator("#evidence-truman-ev-wall").count(), 0, "NONE must not reveal ending evidence");
     });
     await check(`${width}px ${js ? "JS" : "no JS"} six readings and native tables`, async () => {
+      // Independent journey: a failure in the previous case must not strand
+      // this assertion on the homepage or in a closed appendix.
+      await page.goto(`${base}/films/the-truman-show`, { waitUntil: "load" });
+      await openReaderAppendix(page);
       const details = page.locator("#scene-lenses-truman-sc-day-10909");
       assert.equal(await details.getAttribute("open"), "");
       assert.deepEqual(await details.locator("li strong").allTextContents(), ["История", "Люди", "Отношения", "Идеи", "Моральный мир", "Мастерство"]);
@@ -187,7 +196,15 @@ try {
     });
     await check(`${width}px ${js ? "JS" : "no JS"} article columns by keyboard`, async () => {
       await page.goto(`${base}/films/the-truman-show/article?spoilers=full`, { waitUntil: "load" });
-      for (const figure of await page.locator(".articleTableFigure").all()) {
+      await openReaderCraftWindows(page);
+      const corrections = page.locator("#truman-article-corrections");
+      assert.equal(await corrections.count(), 1);
+      await corrections.locator(":scope > summary").focus();
+      await page.keyboard.press("Enter");
+      assert.equal(await corrections.getAttribute("open"), "", "correction table must open by keyboard");
+      const figures = await page.locator(".articleTableFigure").all();
+      assert.ok(figures.length >= 2, "measurement and correction tables must both exist");
+      for (const figure of figures) {
         assert.equal(await figure.locator(".articleTableScrollHint").isVisible(), true);
         const viewport = figure.locator(".articleTableViewport");
         assert.ok(await viewport.getAttribute("aria-describedby"));
@@ -238,6 +255,7 @@ try {
       await craftPage.goto(`${base}/films/the-truman-show?spoilers=none`, { waitUntil: "load" });
       assert.equal(await craftPage.locator(".filmCraftDetail").count(), 0, "MINOR craft detail must not enter NONE DOM");
       await craftPage.goto(`${base}/films/the-truman-show?spoilers=minor`, { waitUntil: "load" });
+      await openReaderAppendix(craftPage);
       const detail = craftPage.locator(".filmCraftDetail");
       assert.equal(await detail.count(), 1);
       await detail.locator("summary").focus(); await craftPage.keyboard.press("Enter");
@@ -255,7 +273,8 @@ try {
   await check("CSS zoom 200% layout stress: measurement columns still reachable", async () => {
     await page.goto(`${base}/films/the-truman-show/article?spoilers=full`, { waitUntil: "load" });
     await page.addStyleTag({ content: "html { zoom: 2 }" });
-    const viewport = page.locator(".articleTableViewport").first();
+    await openReaderCraftWindows(page);
+    const viewport = page.locator("#truman-article-craft-windows .articleTableViewport");
     await viewport.scrollIntoViewIfNeeded();
     const positions = await checkAllCellsByKeyboard(page, viewport);
     assert.ok(positions.max > positions.min, `keyboard scrolling must work under CSS zoom: ${JSON.stringify(positions)}`);
