@@ -127,8 +127,20 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
   // of the page; their arrival is asserted explicitly where they matter (every
   // still decodes, responsive artwork is chosen). A broken image still fails
   // through the 4xx/5xx response gate above.
+  // The document icon is fetched by the browser chrome, not by the reader. Next
+  // serves it from a hashed route (/icon.svg?icon.<hash>.svg) that Playwright
+  // reports as resourceType "other", and on a cold runner the renderer can leave
+  // it pending for the whole drain window without ever emitting finished or
+  // failed — observed as "reader journey phone: requests did not settle:
+  // /icon.svg?icon…" while the same route answers 200 in 37 ms. A missing or
+  // broken icon still fails through the 4xx/5xx response gate.
+  const isDocumentIcon = request => {
+    try {
+      return /^\/(?:favicon\.ico|icon\.svg|icon\.png|apple-icon\.png|icon)$/.test(new URL(request.url()).pathname);
+    } catch { return false; }
+  };
   const stillLoading = () => [...pending].filter(request =>
-    !isPrefetch(request) && request.resourceType() !== "image");
+    !isPrefetch(request) && !isDocumentIcon(request) && request.resourceType() !== "image");
   return () => new Promise((resolveQuiet, rejectQuiet) => {
     let quietTimer;
     const deadline = setTimeout(() => finish(new Error(`${label}: requests did not settle: ${stillLoading().map(request => request.url()).join(", ")}`)), 10000);
