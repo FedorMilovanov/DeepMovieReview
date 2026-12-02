@@ -1,7 +1,7 @@
 // SEXTANT probe: which WAAPI animations are still "running" at load+fonts+300ms under prefers-reduced-motion? Chromium only.
 // usage: LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node loadanim.mjs label:port [label:port …]
 import path from 'node:path'; import { pathToFileURL } from 'node:url';
-const pwDir = '/tmp/arena-browser/node_modules'; const imp = async (r) => import(pathToFileURL(path.join(pwDir, r)).href);
+const pwDir = process.env.PW_DIR || '/tmp/arena-browser/node_modules'; const imp = async (r) => import(pathToFileURL(path.join(pwDir, r)).href);
 const { chromium } = await imp('playwright/index.mjs'); const pkg = await imp('@sparticuz/chromium/build/index.js'); const C = pkg.default.executablePath ? pkg.default : pkg;
 const browser = await chromium.launch({ executablePath: await C.executablePath(), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 const describe = () => document.getAnimations().filter((a) => a.playState === 'running').map((a) => { const e = a.effect; const t = e && e.target; const timing = e && e.getTiming ? e.getTiming() : {}; const prop = a.transitionProperty || a.animationName || ''; return { ctor: a.constructor.name, target: t ? (t.tagName.toLowerCase() + '.' + String(t.className && t.className.baseVal !== undefined ? t.className.baseVal : t.className).slice(0, 50)) : '?', prop: String(prop).slice(0, 60), duration: timing.duration, iterations: timing.iterations, currentTime: Math.round(a.currentTime || 0) }; });
