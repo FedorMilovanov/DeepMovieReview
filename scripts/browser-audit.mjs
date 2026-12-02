@@ -870,7 +870,9 @@ try {
       const failures = rows.flatMap(row => {
         const media = row.querySelector('.filmMediaFrameIndex');
         const texts = [row.querySelector('.filmRowTitle'), row.querySelector('.filmRowMeta')];
-        if (!media || texts.some(node => !node)) return ['missing media/title/status'];
+        // A film without cover art renders no media frame; nothing to separate.
+        if (!media) return texts.some(node => !node) ? ['missing title/status'] : [];
+        if (texts.some(node => !node)) return ['missing title/status'];
         const box = media.getBoundingClientRect();
         return texts.filter(node => overlaps(box, node.getBoundingClientRect()))
           .map(node => ({title: row.querySelector('.filmRowTitle').textContent, part: node.className,
@@ -915,7 +917,7 @@ try {
       "value: document.querySelector('#film-filter')?.value," +
       "focused: document.activeElement?.id === 'film-filter'," +
       "rows: document.querySelectorAll('.filmRow').length," +
-      "title: document.querySelector('.filmRowTitle')?.textContent?.trim()," +
+      "title: document.querySelector('.filmRowTitle strong')?.textContent?.trim()," +
       "href: document.querySelector('.filmRow')?.getAttribute('href')," +
       "count: document.querySelector('.filmFilterCount')?.textContent?.trim()" +
     "})"
@@ -981,24 +983,28 @@ try {
   await inspectIndexMediaSeparation("film index zoom 200");
   await capture("film-index-zoom-200", true);
 
+  // docs/90: FilmIndexFilter navigates with a plain Next Link, so the shared
+  // media key lives on the film hero only and no route transition lifecycle
+  // runs from the index. The audit asserts what the product does, not the
+  // removed wiring: the row is a real link and the hero carries the key.
   await navigate("/films", 1280, 900);
-  const transitionSource = await evaluate("Boolean(document.querySelector('[data-film-transition-media=\"pilot-film\"]'))");
-  const nativeViewTransitionSupported = await evaluate("typeof document.startViewTransition === 'function'");
-  assertCheck("film navigation: shared media source exists", transitionSource);
-  assertCheck("film navigation: native View Transition API is available in audit Chrome", nativeViewTransitionSupported);
+  const indexRow = JSON.parse(await evaluate(
+    "JSON.stringify((() => { const row=document.querySelector('.filmRow');" +
+    "return {href:row?.getAttribute('href') ?? null,tag:row?.tagName ?? null," +
+    "transitionKey:Boolean(row?.querySelector('[data-film-transition-media]'))};})())"
+  ));
+  assertCheck(
+    "film navigation: the index row is a plain link to its film page",
+    /^\/films\/[a-z0-9-]+$/.test(indexRow.href ?? "") && indexRow.transitionKey === false,
+    indexRow,
+  );
   await evaluate("document.querySelector('.filmRow')?.click()");
-  await sleep(80);
-  const routeTransitionActive = await evaluate("document.documentElement.dataset.routeTransition === 'active'");
-  assertCheck("film navigation: transition lifecycle activates", routeTransitionActive);
   await waitForPath("/films/pilot-film");
   await waitForSelector('[data-film-transition-media="pilot-film"].filmMediaFrameHero');
   const transitionTarget = await evaluate("Boolean(document.querySelector('[data-film-transition-media=\"pilot-film\"].filmMediaFrameHero'))");
-  assertCheck("film navigation: shared media target exists after route commit", transitionTarget);
-  await inspectBasic("film shared transition target");
+  assertCheck("film navigation: the film hero carries the shared media key", transitionTarget);
+  await inspectBasic("film shared media target");
   await capture("film-shared-transition-target", false);
-  await sleep(600);
-  const routeTransitionSettled = await evaluate("document.documentElement.dataset.routeTransition !== 'active'");
-  assertCheck("film navigation: transition lifecycle settles", routeTransitionSettled);
 
   await navigate("/films", 1280, 900, true);
   await sleep(300);
@@ -1453,6 +1459,16 @@ try {
     await send("Input.dispatchMouseEvent", { type, x: 1, y: 100, button: "left", clickCount: 1 });
   }
 
+  // The measurement tables sit inside a native disclosure (#152); open the
+  // containing <details> through its summary before stressing the columns.
+  await evaluate(`(() => {
+    for (const figure of document.querySelectorAll('.articleTableFigure')) {
+      const details = figure.closest('details');
+      if (details && !details.open) details.querySelector(':scope > summary')?.click();
+    }
+  })()`);
+  await sleep(150);
+
   // Input stress, not CSS manipulation: a future caption with an unbroken token
   // and a long numeric cell must stay inside the article's reading column.
   await evaluate(`(() => {
@@ -1503,7 +1519,9 @@ try {
   await evaluate("document.documentElement.offsetHeight");
   await sleep(300);
   const printState = JSON.parse(await evaluate(
-    "JSON.stringify([...document.querySelectorAll('main .sectionRule')].slice(0, 12).map((el) => ({ cls: el.className, opacity: getComputedStyle(el).opacity, animation: getComputedStyle(el).animationName })))"
+    "JSON.stringify([...new Set([...document.querySelectorAll('main .sectionRule, main > section, main > div[id]')])]" +
+      ".filter((el) => el.getBoundingClientRect().height > 0).slice(0, 12)" +
+      ".map((el) => ({ cls: el.className, opacity: getComputedStyle(el).opacity, animation: getComputedStyle(el).animationName })))"
   ));
   assertCheck(
     "print: every section renders at full opacity",
@@ -1538,7 +1556,18 @@ try {
         "    if (el.tagName === 'LEGEND') return false;" +
         "    if (cs.clipPath && cs.clipPath.includes('inset(50%')) return false;" +
         "    if (el.getBoundingClientRect().width <= 1) return false;" +
-        "    return el.scrollWidth - el.clientWidth > 2;" +
+        "    if (el.scrollWidth - el.clientWidth <= 2) return false;" +
+        // Reachable-by-keyboard is not clipped: focus the last focusable child and
+        // require the container to scroll it into view (native, no JS scrolling).
+        "    const focusables = [...el.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex=\"-1\"])')]" +
+        "      .filter((node) => node.getBoundingClientRect().width > 0);" +
+        "    if (focusables.length) {" +
+        "      const last = focusables[focusables.length - 1];" +
+        "      last.focus();" +
+        "      const item = last.getBoundingClientRect(), box = el.getBoundingClientRect();" +
+        "      if (item.left >= box.left - 2 && item.right <= box.right + 2 && item.top >= box.top - 2) return false;" +
+        "    }" +
+        "    return true;" +
         "  })" +
         "  .slice(0, 5)" +
         "  .map((el) => ({ tag: el.tagName, cls: String(el.className), over: el.scrollWidth - el.clientWidth, text: (el.textContent || '').slice(0, 40) }));" +
@@ -1572,19 +1601,19 @@ try {
 
   // A jump link must not park its target under the sticky header.
   await navigate("/", 1440, 1000);
-  await send("Page.navigate", { url: baseUrl + "/#lenses" });
+  await send("Page.navigate", { url: baseUrl + "/#films" });
   await waitForDocumentReady();
   await sleep(1200);
   const anchorState = JSON.parse(await evaluate(
     "JSON.stringify((() => {" +
-      "const target = document.querySelector('#lenses');" +
+      "const target = document.querySelector('#films');" +
       "const header = document.querySelector('.siteHeader');" +
       "if (!target || !header) return { missing: true };" +
       "return { top: Math.round(target.getBoundingClientRect().top), headerHeight: Math.round(header.getBoundingClientRect().height) };" +
     "})())"
   ));
   assertCheck(
-    "anchor: #lenses lands below the sticky header",
+    "anchor: #films lands below the sticky header",
     !anchorState.missing && anchorState.top >= anchorState.headerHeight,
     anchorState,
   );
