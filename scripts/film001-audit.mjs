@@ -356,13 +356,13 @@ check("I18", "в public/art нет файлов, на которые никто 
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const path = `${dir}/${entry.name}`;
       if (entry.isDirectory()) walk(path);
-      else if (entry.name.endsWith(".ts")) {
+      else if (entry.name.endsWith(".ts") || entry.name.endsWith(".tsx")) {
         const text = readFileSync(path, "utf8");
         for (const match of text.matchAll(/\/art\/([\w.-]+)/g)) referenced.add(match[1]);
       }
     }
   };
-  walk("src/data");
+  walk("src");
   const files = readdirSync("public/art");
   const orphans = files.filter((f) => !referenced.has(f));
   return orphans.length === 0 || orphans.join(",");

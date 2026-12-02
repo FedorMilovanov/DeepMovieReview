@@ -185,7 +185,7 @@ try {
   report.toolchain = { developerDirectory, simulatorApp, simulatorSdk };
   report.host = { platform: process.platform, release: release(), arch: arch(),
     xcode: execFileSync("xcodebuild", ["-version"], { encoding: "utf8", timeout: 30000 }).trim() };
-  const devices = JSON.parse(execFileSync("xcrun", ["simctl", "list", "devices", "available", "-j"], { encoding: "utf8" }));
+  const devices = JSON.parse(execFileSync("xcrun", ["simctl", "list", "devices", "available", "-j"], { encoding: "utf8", timeout: 30000 }));
   report.availableRuntimes = Object.keys(devices.devices);
   // The list is oldest-first on hosted images; prefer the newest installed iOS
   // runtime rather than silently pairing Safari26 with the first iOS18 device.
