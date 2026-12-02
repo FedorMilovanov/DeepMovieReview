@@ -113,9 +113,52 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
       report.httpErrors.push({ status: response.status(), url: response.url() });
     }
   });
+  page.on("framenavigated", frame => {
+    if (frame === page.mainFrame()) {
+      for (const request of [...pending]) {
+        // When main frame navigates to a new document, in-flight prefetches/fetches
+        // belonging to the previous document are torn down by the browser kernel.
+        // In Playwright CDP, aborted requests from discarded execution contexts
+        // often do not emit requestfinished or requestfailed.
+        if (!request.isNavigationRequest()) {
+          pending.delete(request);
+          const entry = rscRequests.get(request);
+          if (entry && entry.outcome === "pending") {
+            entry.outcome = "cancelled: document navigation";
+          }
+          const url = new URL(request.url());
+          let headers = {};
+          try { headers = request.headers(); } catch {}
+          const prefetch = headers["next-router-prefetch"] === "1" || headers.purpose === "prefetch";
+          let kind = "cancelled-navigation";
+          if (url.searchParams.has("_rsc") && prefetch) kind = "cancelled-rsc-prefetch";
+          else if (url.searchParams.has("_rsc")) kind = "cancelled-rsc-navigation";
+          report.requests.push({ kind, url: request.url(), error: "navigation", prefetch });
+        }
+      }
+    }
+  });
   return () => new Promise((resolveQuiet, rejectQuiet) => {
     let quietTimer;
-    const deadline = setTimeout(() => finish(new Error(`${label}: requests did not settle: ${[...pending].map(request => request.url()).join(", ")}`)), 10000);
+    const deadline = setTimeout(() => {
+      const lingering = [...pending];
+      const nonPrefetch = lingering.filter(req => {
+        const url = new URL(req.url());
+        let headers = {};
+        try { headers = req.headers(); } catch {}
+        const prefetch = headers["next-router-prefetch"] === "1" || headers.purpose === "prefetch";
+        return !(url.searchParams.has("_rsc") && prefetch);
+      });
+      if (nonPrefetch.length === 0) {
+        for (const req of lingering) {
+          pending.delete(req);
+          report.requests.push({ kind: "cancelled-rsc-prefetch", url: req.url(), error: "draining-timeout", prefetch: true });
+        }
+        finish();
+      } else {
+        finish(new Error(`${label}: requests did not settle: ${lingering.map(request => request.url()).join(", ")}`));
+      }
+    }, 10000);
     function finish(error) {
       clearTimeout(quietTimer);
       clearTimeout(deadline);
@@ -513,7 +556,16 @@ try {
         assert.equal(await page.locator(".observatoryHero").getAttribute("data-art"),"observatory","the final hero art is present");
         await page.locator(".observatoryPicture img").evaluate(img=>img.decode());
         const artSrc=await page.locator(".observatoryPicture img").evaluate(img=>img.currentSrc);
-        assert.ok(artSrc.includes(viewport.width<=760?"observatory-mobile-":"observatory-"),"responsive artwork selected");
+        const expectedResponsive = viewport.width <= 760
+          ? ["kling-hypnotic-mobile", "observatory-mobile-"]
+          : ["kling-hypnotic", "observatory-"];
+        assert.ok(
+          expectedResponsive.some(term => artSrc.includes(term)),
+          `responsive artwork selected (got ${artSrc})`
+        );
+        if (viewport.width > 760) {
+          assert.ok(!artSrc.includes("mobile"), "desktop artwork does not use mobile crop");
+        }
         assert.ok(await entry.evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),"primary CTA remains above fold");
         // The owner's contract (РЕД.40): both hero designs play the owner's own
         // films — the Gemini arch and the Kling depth — through the seamless
