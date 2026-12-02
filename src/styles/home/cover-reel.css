@@ -76,7 +76,10 @@
 }
 @media (max-width:760px) {
   .coverReelTrack { grid-auto-columns:min(420px, 90%); }
-  .coverReelLink { aspect-ratio:16/11; min-height:220px; }
+  /* No fixed min-height here: with aspect-ratio 16/11 a 220px floor forces a 320px width,
+     wider than the grid column below ~390px. Letting the column drive the width avoids
+     overflow at narrow viewports (320px). */
+  .coverReelLink { aspect-ratio:16/11; }
   .coverReelCaption { flex-wrap:wrap; gap:.6rem; }
   .coverReelScrim { background:linear-gradient(180deg,transparent 10%,rgba(3,8,14,.75) 38%,rgba(3,8,14,.96) 66%,#03080e 95%); }
 }

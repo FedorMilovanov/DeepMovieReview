@@ -8034,3 +8034,18 @@ test("cover reel does not promote the card layer permanently", () => {
   const focus = css.split("\n").find(line => line.startsWith(".coverReelLink:focus-visible"));
   assert.ok(focus && /outline:2px solid/.test(focus), "the visible focus ring is preserved");
 });
+
+test("cover reel never pairs an aspect ratio with a px height floor", () => {
+  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
+  // A px min-height combined with aspect-ratio sets a minimum WIDTH: 220px at
+  // 16/11 demands 320px. On the integrated head that overflowed the grid column
+  // at 320/360 (card overlapped the next by 31.53px, ran 17.92px past the
+  // viewport, «next» stuck at 288 of 305). The column must drive the width, so
+  // no card rule may carry both declarations.
+  const rules = css.split("\n").filter(line => /^\s*\.coverReelLink\s*\{/.test(line));
+  assert.ok(rules.length > 0, "the card rule exists");
+  for (const rule of rules) {
+    if (!/aspect-ratio:/.test(rule)) continue;
+    assert.ok(!/min-height:\s*\d/.test(rule), `aspect-ratio plus a px height floor forces a width: ${rule.slice(0, 80)}`);
+  }
+});
