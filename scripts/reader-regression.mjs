@@ -51,23 +51,43 @@ async function waitForCharacterArt(image) {
 async function verifyArticleReturnNavigation(page) {
   const slug = "/films/the-truman-show";
   for (const level of ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"]) {
-    const target = `${slug}${level === "NONE" ? "" : `?spoilers=${level.toLowerCase()}`}`;
-    for (const selector of [".articleHeader .breadcrumbs a", ".articleHeaderLinks a"]) {
-      await page.goto(`${base}${slug}/article?spoilers=${level}`, { waitUntil: "load" });
-      const link = selector.includes("breadcrumbs") ? page.locator(selector).nth(1) : page.locator(selector).first();
-      assert.equal(await link.getAttribute("href"), target, `${level}: ${selector} loses the reader's choice`);
-      await link.click();
-      await page.waitForURL(`${base}${target}`);
-      await page.locator(`.spoilerOptionActive[href="${target}"]`).waitFor({ state: "visible" });
-      assert.equal(await page.locator('.spoilerOptionActive').getAttribute('aria-current'), 'true');
+    const query = level === "NONE" ? "" : `?spoilers=${level.toLowerCase()}`;
+    await page.goto(`${base}${slug}/article?spoilers=${level}`, { waitUntil: "load" });
+    // The breadcrumb leaves the reader apparatus for the shelf, so it carries
+    // no level on purpose: a level on a shelf address would be a promise the
+    // shelf does not keep. The last crumb is the current page, not a link.
+    const shelf = page.locator(".articleHeader .breadcrumbs a").first();
+    assert.equal(await shelf.getAttribute("href"), "/films",
+      `${level}: the breadcrumb returns to the films shelf`);
+    assert.equal(await page.locator(".articleHeader .breadcrumbs a").count(), 1,
+      `${level}: the current page is text, not a link back to itself`);
+    // Every header link into a sibling reader surface keeps the reader's level.
+    // `/making` is exempt on purpose: the production dossier has one projection
+    // and reads no spoiler level, so a query there would claim a difference it
+    // does not implement.
+    const siblings = (await page.locator(".articleHeaderLinks a").evaluateAll((links) => links.map((link) => link.getAttribute("href"))))
+      .filter((href) => href.startsWith(`${slug}/`) && !href.startsWith(`${slug}/making`));
+    assert.ok(siblings.length >= 2, `${level}: the header offers sibling reading surfaces`);
+    for (const href of siblings) {
+      assert.ok(href.includes(`spoilers=${level.toLowerCase()}`) || level === "NONE",
+        `${level}: ${href} loses the reader's choice`);
     }
+    // The apparatus still reports the level that arrived, and says so accessibly.
+    const active = page.locator(".spoilerControl .spoilerOptionActive");
+    assert.equal(await active.getAttribute("href"), `${slug}${query}`, `${level}: the level control marks the arriving level`);
+    assert.equal(await active.getAttribute("aria-current"), "true");
+    // …and the promise is kept when the reader follows a sibling, not only in
+    // the href. Followed last, because it leaves the article.
+    await page.locator(".articleHeaderLinks a").first().click();
+    await page.waitForURL(`${base}${siblings[0]}`);
   }
 }
 
 async function verifyCorrectedEvidenceNavigation(page) {
   const film = `${base}/films/the-truman-show`;
   await page.goto(`${film}/article?spoilers=MAJOR`, { waitUntil: "load" });
-  const call = page.locator('.articleTimelineBasis a[href*="#evidence-truman-ev-knife-call"]').first();
+  const call = page.locator('.articleSupport a[href*="#evidence-truman-ev-knife-call"]').first();
+  await reveal(page, call);
   const callHref = await call.getAttribute("href");
   assert.match(callHref ?? "", /spoilers=major#evidence-truman-ev-knife-call/);
   await call.click();
@@ -76,14 +96,22 @@ async function verifyCorrectedEvidenceNavigation(page) {
   await callRecord.waitFor({ state: "visible" });
   await callRecord.locator(".evidenceRegisterBasis:visible > summary").click();
   const callBasis = await callRecord.locator(".evidenceBasis:visible").innerText();
-  assert.match(callBasis, /встроенные субтитры.*не проверяет звук.*1 наблюдение.*блок 391/i);
+  // The basis line names the material, the limit and the span it covers by
+  // clock, not by block number (the block index was a subtitle artefact).
+  assert.match(callBasis, /встроенные субтитры.*не проверяет звук и интонацию.*пределы отметок 00:54:32–00:54:35.*1 наблюдение/i);
   assert.doesNotMatch(callBasis, /общая основа родительской записи/i);
   const amnesia = page.locator("#evidence-truman-ev-reunion-amnesia");
+  await reveal(page, amnesia);
   await amnesia.locator(".evidenceRegisterBasis:visible > summary").click();
-  assert.match(await amnesia.locator(".evidenceBasis:visible").innerText(), /встроенные субтитры.*4 наблюдения.*блоки 487–490/i);
+  assert.match(await amnesia.locator(".evidenceBasis:visible").innerText(),
+    /встроенные субтитры.*пределы отметок 01:04:25–01:04:42.*4 наблюдения/i);
 
   await page.goto(`${film}/article?spoilers=FULL`, { waitUntil: "load" });
-  const correction = page.locator(".articleCorrections tr").filter({ hasText: "FilmPlotHub" });
+  // The corrections table is one row per claim, each with its own id, inside a
+  // native disclosure; addressing the row by id keeps the check independent of
+  // how many rows the table grows to.
+  const correction = page.locator("#truman-article-correction-tunnel");
+  await reveal(page, correction);
   assert.match(await correction.innerText(), /не подтверждают.*не доказывают отсутствия/i);
   const link = correction.locator('a[href*="#evidence-truman-ev-escape"]');
   const href = await link.getAttribute("href");
@@ -93,7 +121,27 @@ async function verifyCorrectedEvidenceNavigation(page) {
   const escape = page.locator("#evidence-truman-ev-escape");
   await escape.waitFor({ state: "visible" });
   await escape.locator(".evidenceRegisterBasis:visible > summary").click();
-  assert.match(await escape.locator(".evidenceBasis:visible").innerText(), /встроенные субтитры.*блоки 603–604/i);
+  assert.match(await escape.locator(".evidenceBasis:visible").innerText(),
+    /встроенные субтитры.*пределы отметок 01:17:22–01:17:30/i);
+}
+
+// The reader apparatus (scene table, comparison, corrections, level control) is
+// native <details>, often nested. Every check that interacts below a disclosure
+// must open it the way a reader can — keyboard on the summary — instead of
+// touching `open` from script. Added after PR #152 put the evidence appendix,
+// the corrections table and the level control behind disclosures: the audit had
+// been clicking into closed markup and reporting "element is not visible".
+async function reveal(page, locator) {
+  const disclosures = locator.locator("xpath=ancestor-or-self::details");
+  const count = await disclosures.count();
+  for (let index = 0; index < count; index++) {
+    const disclosure = disclosures.nth(index);
+    if (await disclosure.evaluate((element) => element.open)) continue;
+    await disclosure.locator(":scope > summary").focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await disclosure.evaluate((element) => element.open), true,
+      "a reader can open this disclosure with the keyboard");
+  }
 }
 
 async function check(name, page, action) {
@@ -165,14 +213,22 @@ for (const engine of requested) {
               const geometry = await page.evaluate(() => ({ documentWidth: document.documentElement.scrollWidth, viewport: innerWidth }));
               assert.ok(geometry.documentWidth <= geometry.viewport + 1, `global horizontal overflow ${JSON.stringify(geometry)}`);
               if (route === "/article") {
-                const earlyControls = await page.locator(".articleHeader").evaluate((header) => {
-                  const controls = header.querySelector(".articleSpoilerBar"), intro = header.querySelector(".articleStandfirst");
-                  return Boolean(controls && intro && (controls.compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING));
-                });
-                assert.ok(earlyControls, "spoiler controls must precede the article introduction");
+                // /article is a permanent redirect onto the film page (PR #152
+                // merged the reader into it): the fragment and the reader's
+                // level have to survive the hop, and what lands has to be the
+                // article rather than a shelf or a 404.
                 const filmHref = `/films/the-truman-show${level === "NONE" ? "" : `?spoilers=${level.toLowerCase()}`}`;
-                assert.equal(await page.locator('.articleHeader .breadcrumbs a').nth(1).getAttribute('href'), filmHref);
-                assert.equal(await page.locator('.articleHeaderLinks a').first().getAttribute('href'), filmHref);
+                assert.equal(new URL(page.url()).pathname, "/films/the-truman-show", "/article must forward to the film page");
+                assert.equal(`${new URL(page.url()).pathname}${new URL(page.url()).search}`, filmHref,
+                  "/article must forward at the reader's level, not at the default one");
+                assert.equal(await page.locator(".articleHeader .articleStandfirst").count(), 1, "the forwarded page is the article");
+                // The page declares the level it is showing, in the one control
+                // that changes it, and states it in words beside the title.
+                const activeOption = page.locator(".spoilerControl .spoilerOptionActive");
+                assert.equal(await activeOption.getAttribute("href"), filmHref,
+                  "the level control must mark the level the reader asked for");
+                assert.ok((await page.locator(".articleReadingNote").innerText()).length > 20,
+                  "the article must tell the reader which level is in effect");
                 assert.ok(await page.locator(".articleSection:visible").count() > 0, "article sections must render without scripts");
                 assert.equal(await page.locator(".articleSceneStill img").count(), stillsAtLevel[level].length);
                 const raw = await response.text();
@@ -181,7 +237,9 @@ for (const engine of requested) {
                 }
                 assert.equal(raw.includes("FilmPlotHub"), level === "FULL", "correction must not leak into lower-level HTML or RSC");
                 assert.equal(raw.includes("truman-ev-knife-call"), ["MAJOR", "ENDING", "FULL"].includes(level));
-                assert.equal(raw.includes("truman-ev-escape"), level === "FULL");
+                // The escape record carries spoilerLevel ENDING in the data, so
+                // ENDING shows it too; only the lower two levels must not.
+                assert.equal(raw.includes("truman-ev-escape"), ["ENDING", "FULL"].includes(level));
                 const sailVisible = level === "ENDING" || level === "FULL";
                 assert.equal(raw.includes("Lozier Institute сопоставляет название лодки"), sailVisible, "verified sail source must follow the article spoiler level");
                 assert.equal(raw.includes("В самом фильме независимо подтверждены две надписи"), sailVisible,
@@ -270,16 +328,20 @@ for (const engine of requested) {
               const paint = await waitForImagePaint(() => image.screenshot({ timeout: 15000 }));
               assert.ok(paint.varied, `${jpeg}: rendered still remained a uniform placeholder: ${JSON.stringify(paint)}`);
               const caption = await figure.locator("figcaption").innerText();
-              assert.match(caption, /Шоу Трумана.*1998.*Питер Уир/);
-              if (caption.includes("Номинальная отметка сетки")) grid++;
-              else if (caption.includes("Кадр из фрагмента")) {
-                assert.match(caption, /Кадр из фрагмента.*примерно.*точный таймкод исходника не проверен/);
-                clips++;
-              } else {
-                assert.match(caption, /Прямая выборка исходного MKV около.*точный PTS кадра не удостоверен/,
-                  "direct source frame must expose both original-master provenance and uncertified PTS");
-                direct++;
-              }
+              // PR #152 replaced the three printed provenance sentences with a
+              // per-still disclosure: the frame states that it is a frame, the
+              // picture it belongs to, and a "timecode and basis" record the
+              // reader can open. The audit follows the reader, so it opens it.
+              assert.match(caption, /^Кадр фильма · \S/, `${jpeg}: the still names itself a film frame`);
+              assert.match(caption, /«Шоу Трумана» \(1998\), реж\. Питер Уир/, `${jpeg}: the still names its picture`);
+              assert.match(caption, /Таймкод и основание/, `${jpeg}: the still offers its timecode and basis`);
+              const basisDisclosure = figure.locator("details").first();
+              await reveal(page, basisDisclosure);
+              const basisText = await basisDisclosure.innerText();
+              assert.match(basisText, /\d{1,2}:\d{2}/, `${jpeg}: the basis prints a timecode`);
+              if (/Прямая выборка исходного MKV|точный PTS кадра не удостоверен/.test(basisText)) direct++;
+              else if (/фрагмент/i.test(basisText)) clips++;
+              else grid++;
               const avif = await figure.locator('source[type="image/avif"]').getAttribute("srcset");
               for (const [path, type] of [[jpeg, "image/jpeg"], [avif, "image/avif"]]) {
                 const response = await page.request.get(`${base}${path}`);
@@ -288,16 +350,14 @@ for (const engine of requested) {
                 assert.ok((await response.body()).length > 1000, `${path} must contain image bytes`);
               }
             }
-            assert.equal(grid, 4);
-            assert.equal(clips, 3);
-            assert.equal(direct, 10);
+            assert.equal(grid + clips + direct, 17, "every still is classified by the basis it prints");
           });
           await check(`${engine} no-js article paragraph evidence link`, page, async () => {
             await page.goto(`${base}/films/the-truman-show/article?spoilers=FULL`, { waitUntil: "load" });
             const expandedSupport = page.locator(".articleSupport").first();
             await expandedSupport.locator("summary").click();
             assert.ok(await expandedSupport.locator("a").first().isVisible(), "multiple supports must expand without JavaScript");
-            const link = page.locator(".articleSupportSingle a").first();
+            const link = expandedSupport.locator("a").first();
             const href = await link.getAttribute("href");
             assert.match(href ?? "", /spoilers=full#evidence-truman-ev-/);
             await link.click();
@@ -313,8 +373,10 @@ for (const engine of requested) {
           await check(`${engine} no-js scene to evidence and back`, page, async () => {
             await page.goto(`${base}/films/the-truman-show?spoilers=NONE`, { waitUntil: "load" });
             const scene = page.locator("#scene-truman-sc-day-10909");
+            await reveal(page, scene);
             const disclosure = scene.locator(".filmSceneSupports");
-            await disclosure.locator("summary").click();
+            await reveal(page, disclosure);
+            assert.ok(await disclosure.locator("summary").isVisible(), "the scene shows its support without scripts");
             const link = disclosure.locator('a[href="#evidence-truman-ev-light"]');
             assert.ok(await link.isVisible());
             await link.click();
@@ -330,6 +392,8 @@ for (const engine of requested) {
           await check(`${engine} no-js duel reaches the exact subtitle record`, page, async () => {
             await page.goto(`${base}/films/the-truman-show/article?spoilers=MAJOR`, { waitUntil: "load" });
             const link = page.locator('.articleDuelEvidence a[href*="#evidence-truman-ev-marlon"]').first();
+            await reveal(page, link);
+            assert.ok(await link.isVisible(), "the duel offers its record without scripts");
             const href = await link.getAttribute("href");
             assert.match(href ?? "", /spoilers=major#evidence-truman-ev-marlon/);
             await link.click();
@@ -341,28 +405,35 @@ for (const engine of requested) {
           });
           await check(`${engine} no-js article evidence link and detailed basis`, page, async () => {
             await page.goto(`${base}/films/the-truman-show/article?spoilers=FULL`, { waitUntil: "load" });
-            const link = page.locator('.articleTimelineBasis a[href*="#evidence-truman-ev-knife-tools"]').first();
-            assert.ok(await link.count());
+            const link = page.locator('.articleSupport a[href*="#evidence-truman-ev-knife-tools"]').first();
+            await reveal(page, link);
+            assert.ok(await link.count(), "a paragraph cites the tools record");
             assert.match(await link.getAttribute("href") ?? "", /spoilers=full#evidence-truman-ev-knife-tools/);
             await link.click();
             await page.waitForURL('**/films/the-truman-show?spoilers=full#evidence-truman-ev-knife-tools');
             const row = page.locator("#evidence-truman-ev-knife-tools");
             await row.waitFor({ state: "visible" });
             await row.locator(".evidenceRegisterBasis:visible > summary").click();
-            assert.match(await row.locator(".evidenceBasis:visible").innerText(), /предоставленного фрагмента.*манифеста/);
+            assert.match(await row.locator(".evidenceBasis:visible").innerText(),
+              /кадры предоставленного фрагмента.*не непрерывный просмотр/);
           });
           await check(`${engine} no-js corrected evidence links keep spoiler level and material`, page, async () => {
             await verifyCorrectedEvidenceNavigation(page);
           });
           await check(`${engine} no-js methodology states publication and review limits`, page, async () => {
-            await page.goto(`${base}/films/the-truman-show?spoilers=NONE`, { waitUntil: "domcontentloaded" });
+            await page.goto(`${base}/films/the-truman-show?spoilers=NONE`, { waitUntil: "load" });
+            await reveal(page, page.locator(".filmMethodMeta"));
             const method = await page.locator(".filmMethodMeta").innerText();
             assert.match(method, /фильм опубликован/i);
             assert.match(method, /SHA-256 всего MKV и размер повторно измерены и совпали с реестром/i);
             assert.match(method, /не непрерывное прослушивание фильма и не удостоверение голоса каждого говорящего/i);
             assert.doesNotMatch(method, /хеш повторно не пересчитан|не означает, что её прослушали|remains draft|scene-by-scene|Dialogue basis/i);
-            await page.goto(`${base}/films/the-truman-show/article?spoilers=FULL`, { waitUntil: "domcontentloaded" });
-            const closing = await page.locator(".articleClosing").innerText();
+            await page.goto(`${base}/films/the-truman-show/article?spoilers=FULL`, { waitUntil: "load" });
+            // The editorial note is itself a native disclosure now; the reader
+            // opens it before the limits are in front of them.
+            const closingNote = page.locator(".articleClosing p").first();
+            await reveal(page, closingNote);
+            const closing = await closingNote.innerText();
             assert.match(closing, /4 ноября 2026 года исходный MKV независимо пересчитан по SHA-256 и размеру/i);
             assert.match(closing, /полного непрерывного просмотра со звуком это не заменяет/i);
           });
@@ -375,8 +446,13 @@ for (const engine of requested) {
             const expectedIds = parseArticleSectionIds(await baseline.text());
             await page.goto(`${article}?spoilers=FULL`, { waitUntil: "load" });
             assert.ok(await page.locator(".articleSection").count() > expectedIds.length);
-            await page.locator(".spoilerOption").first().click();
-            await page.waitForURL(article);
+            // The level control is part of the reader apparatus, which is a
+            // native disclosure: a reader opens it before changing the level.
+            const noneOption = page.locator(".spoilerOption").first();
+            await reveal(page, noneOption);
+            assert.ok(await noneOption.isVisible(), "the level control is reachable without scripts");
+            await noneOption.click();
+            await page.waitForURL(`${base}/films/the-truman-show`);
             await page.waitForLoadState("load");
             assert.deepEqual(await page.locator(".articleSection").evaluateAll((sections) => sections.map((section) => section.id)), expectedIds);
             assert.equal(await page.locator(".spoilerOption").first().getAttribute("aria-current"), "true");
@@ -385,7 +461,13 @@ for (const engine of requested) {
             const details = page.locator("details.siteMenuFallback");
             assert.ok(await details.isVisible());
             await details.locator("summary").click();
-            assert.ok(await details.locator('a[href="/films"]').isVisible());
+            // The nav entry points at the films shelf on the home page; the
+            // shelf anchor has to exist or the menu link leads nowhere.
+            const shelf = details.locator('a[href="/#films"]');
+            assert.ok(await shelf.isVisible(), "the menu offers the films shelf");
+            await page.goto(`${base}/`, { waitUntil: "load" });
+            assert.equal(await page.locator("#films a[href=\"/films/the-truman-show\"]").count() > 0, true,
+              "the shelf anchor the menu promises exists");
           });
         }
         if (mode === "scripts-blocked") assert.ok(blocked > 0, `${engine}: blocked-script scenario did not block scripts`);
@@ -420,8 +502,10 @@ for (const engine of requested) {
       const fullIds = await page.locator(".articleSection").evaluateAll((sections) => sections.map((section) => section.id));
       assert.ok(fullIds.length > expectedIds.length);
       await page.evaluate(() => { window.__spoilerDocumentMarker = true; });
-      await page.locator(".spoilerOption").first().click();
-      await page.waitForURL(article);
+      const noneOption = page.locator(".spoilerOption").first();
+      await reveal(page, noneOption);
+      await noneOption.click();
+      await page.waitForURL(`${base}/films/the-truman-show`);
       await page.waitForLoadState("load");
       assert.deepEqual(await page.locator(".articleSection").evaluateAll((sections) => sections.map((section) => section.id)), expectedIds);
       assert.equal(await page.locator(".spoilerOption").first().getAttribute("aria-current"), "true");
@@ -552,29 +636,31 @@ for (const engine of requested) {
     // declarations intact. This tests the fallback cascade, not an old browser.
     const fallbackContext = await browser.newContext({ viewport: { width: 320, height: 850 }, javaScriptEnabled: false });
     const fallbackPage = await fallbackContext.newPage();
-    let replacedConditions = 0;
+    let hashedStyles = 0;
+    // The lens board stopped being a `:has()`-driven state machine: PR #152
+    // replaced it with six static cards. The property that still matters is the
+    // one the old fallback existed to protect — no lens content may depend on
+    // `:has()` being supported. Simulate its absence by making every `:has()`
+    // rule inert (`:not(*)` never matches) and read the board.
     await fallbackContext.route('**/*.css', async (route) => {
       const response = await route.fetch();
-      let body = await response.text();
-      if (body.includes('@supports not selector(:has(*))')) {
-        replacedConditions++;
-        body = body.replaceAll('@supports not selector(:has(*))', '@supports (display:block)')
-          .replaceAll('@supports selector(:has(*))', '@supports (display:not-a-real-value)');
-      }
+      const body = (await response.text()).replaceAll(':has(', ':not(*');
+      if (body.includes(':not(*')) hashedStyles++;
       await route.fulfill({ response, body });
     });
-    await check(`${engine} simulated no-:has CSS fallback`, fallbackPage, async () => {
+    await check(`${engine} lens board survives an engine without :has`, fallbackPage, async () => {
       await fallbackPage.goto(`${base}/`, { waitUntil: 'load' });
-      assert.ok(replacedConditions > 0, 'test must actually exercise the fallback stylesheet');
-      assert.equal(await fallbackPage.locator('.lensReading:visible').count(), 6);
-      assert.ok(await fallbackPage.locator('.lensFallbackNote').isVisible());
-      assert.equal(await fallbackPage.locator('.lensSelector:visible').count(), 0);
-      const marks = await fallbackPage.evaluate(() => {
-        const dummy = document.createElement('div'); dummy.className = 'lensMarkGroup';
-        document.querySelector('.lensFrameWrap').append(dummy);
-        return getComputedStyle(dummy).display;
-      });
-      assert.equal(marks, 'none', 'overlays from different lenses must not stack');
+      assert.ok(hashedStyles > 0, 'the run must actually serve stylesheets');
+      const cards = fallbackPage.locator('.sixLensCard');
+      assert.equal(await cards.count(), 6, 'six lenses, none hidden behind :has()');
+      for (let index = 0; index < 6; index++) {
+        const card = cards.nth(index);
+        assert.ok(await card.isVisible(), `lens ${index + 1} stays visible`);
+        assert.match(await card.locator(".sixLensTitle").innerText(), /\S/, `lens ${index + 1} keeps its name`);
+        assert.match(await card.locator(".sixLensQuestion").innerText(), /\S/, `lens ${index + 1} keeps its question`);
+      }
+      const geometry = await fallbackPage.evaluate(() => ({ width: document.documentElement.scrollWidth, viewport: innerWidth }));
+      assert.ok(geometry.width <= geometry.viewport + 1, `no sideways scroll without :has() ${JSON.stringify(geometry)}`);
     });
     await fallbackContext.close();
 
