@@ -1,6 +1,6 @@
-# Промт агенту: повторная проверка и доработка DeepMovieReview
+# Assignment brief: повторная проверка и доработка DeepMovieReview
 
-> Этот текст можно передать агенту целиком. Замечания зафиксированы на конкретном срезе 30.10.2026; перед работой агент должен перепроверить актуальный HEAD и не считать старый результат текущим автоматически.
+> **Historical assignment brief — not a standalone prompt.** This is a task-specific snapshot dated 30.10.2026. For a fresh Arena session, use the single [ARENA_CORE_PROMPT.md](https://github.com/FedorMilovanov/AuditRepo/blob/main/references/ARENA_CORE_PROMPT.md) unchanged and fill MISSION ASSIGNMENT; attach only this brief as task context. This reference becomes active after AuditRepo #630 is merged. Refresh current project AGENTS, owners, exact HEAD and acceptance before reuse. PR #128 and the SHAs below are historical anchors, not a launch assignment or permission grant.
 
 ---
 
@@ -10,8 +10,8 @@
 
 ## Рабочие правила
 
-1. **Не пушь, не мержи и не закрывай PR.** Не переключайся на другую ветку, не перезаписывай чужие изменения и не делай коммит без отдельной просьбы. Работай на разрешённой текущей ветке; если она не содержит нужный код, сначала сообщи об этом, а не делай принудительный reset.
-2. Начни с `git status --short`, `git branch --show-current`, `git rev-parse HEAD` и `gh pr view 128 --json headRefName,headRefOid,baseRefName,mergeStateStatus,updatedAt`, затем посмотри `gh pr checks 128`. Сравни свою базу с актуальным HEAD PR и отличия после `2724195`. Если PR уже изменился, перепроверь замечания на новом коде и пометь то, что исправлено. Не ориентируйся только на описание PR или исторический CI.
+1. Ограничения на push/merge/close в этом задании отражают исторический review scope. Для нового запуска действуют только актуальные owner/project rules и WRITE AUTHORITY в MISSION ASSIGNMENT; этот brief сам по себе не даёт разрешения на запись. Не переключайся на чужую ветку и не перезаписывай чужие изменения.
+2. Сначала установи ref/HEAD и открытый PR, прямо указанные в текущем MISSION ASSIGNMENT. PR #128 и SHA ниже — только исторический срез; не запускай их проверки как текущие без подтверждения, что этот PR/ref всё ещё относится к назначенной миссии. Перепроверь замечания на актуальном HEAD и пометь уже исправленное.
 3. Срез этого ревью: **main `0187a678f3b8f6354441a45d8cd1e920eda0d767`**, PR [#128](https://github.com/FedorMilovanov/DeepMovieReview/pull/128) **`2724195761fe1417e16c571880e939c7d8be77a9`**. PR — ещё не main; проверка локальной production-сборки не доказывает, что live-сайт обновлён.
 4. Не меняй самостоятельно решение о выпуске, публикационный статус, доступность кадров или политику индексации как якобы уже согласованные. Отдельно подними вопросы владельцу, если для релиза нужны его решение, права или просмотр мастера. `noindex`, preview-флаг и 404 приложения **не являются авторизацией и не делают файлы публичного Git приватными**.
 5. Не придумывай просмотр фильма, проверку источника, имя рецензента, дату, согласие правообладателя или редакционное одобрение. Недоступное помечай как недоступное. Тесты проверяют продуктовые контракты, а не историческую истину и не юридические права.
