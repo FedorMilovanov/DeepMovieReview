@@ -24,35 +24,59 @@
 .coverReelTrack { list-style:none; margin:-12px 0 0; padding:12px 0 1rem; display:grid; grid-auto-flow:column; grid-auto-columns:min(680px,86%); gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:rgba(232,203,161,.4) transparent; }
 .coverReelTrack:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:4px; border-radius:16px; }
 .coverReelCard { scroll-snap-align:start; }
-/* The card outline is an inset box-shadow, not a physical border: it is
-   composited with the card on the GPU and cannot flicker or round away at
-   sub-pixel positions. translate3d + backface-visibility promote the card to
-   its own layer so the rounded clip never re-rasterises mid-animation. */
-.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:none; background:#0d0d0d; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:transform,box-shadow; }
+/* The card outline is an inset box-shadow, not a physical border.
+   Explicit border:0 overrides any inherited borders from catalog .filmRow.
+   contain:paint clips descendant overflows cleanly without promoting the card
+   to a permanent GPU raster layer (will-change:box-shadow), avoiding sub-pixel
+   flickering and rasterization leakage at DPR 1.25. */
+.coverReelTrack .coverReelLink,
+.coverReelTrack .coverReelLink.filmRow,
+.coverReelTrack .coverReelLink:is(:hover,:focus-visible) {
+  border: 0;
+  border-bottom: 0;
+}
+.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; contain:paint; border:none; background:#0d0d0d; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
 .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.85),0 20px 44px -8px rgba(0,0,0,.75); }
-.coverReelIndex { position:absolute; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:#f2eee6; padding:.3em .55em; border:1px solid rgba(232,203,161,.5); border-radius:5px; background:#03080e; pointer-events:none; }
+.coverReelIndex { position:absolute; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:#f2eee6; padding:.3em .55em; border:1px solid rgba(232,203,161,.5); border-radius:5px; background:#03080e; pointer-events:none; z-index:3; }
 .coverReelLink:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:3px; }
 .coverReelPoster { position:absolute; inset:0; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:transform .6s cubic-bezier(.16,1,.3,1); will-change:transform; }
 .coverReelPoster img { display:block; width:100%; height:100%; object-fit:cover; }
 .coverReelLink:hover .coverReelPoster { transform:scale3d(1.02,1.02,1); }
 .coverReelVideo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:opacity .8s ease; pointer-events:none; }
 .coverReelVideo[data-playing] { opacity:1; }
-.coverReelScrim { position:absolute; inset:0; background:linear-gradient(180deg,transparent 20%,rgba(3,8,14,.72) 48%,rgba(3,8,14,.96) 75%,#03080e 95%); pointer-events:none; }
-.coverReelCaption { position:absolute; inset:auto 0 0; display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding:clamp(.7rem,2vw,1.1rem) clamp(.8rem,2.2vw,1.25rem); }
+.coverReelScrim { position:absolute; inset:0; background:linear-gradient(180deg,transparent 20%,rgba(3,8,14,.72) 48%,rgba(3,8,14,.96) 75%,#03080e 100%); pointer-events:none; }
+.coverReelCaption { position:absolute; inset:auto 0 0; display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding:clamp(.7rem,2vw,1.1rem) clamp(.8rem,2.2vw,1.25rem); z-index:3; }
 .coverReelTitle { display:grid; gap:.3rem; min-width:0; }
 .coverReelTitle strong { font:500 clamp(.95rem,1.6vw,1.2rem)/1.1 var(--font-display); letter-spacing:.12em; text-transform:uppercase; color:#f2eee6; }
 .coverReelTitle small { font:400 .62rem var(--font-meta); letter-spacing:.16em; color:#e8cba1; }
 .coverReelTitle .filmRowTeaser { font-size:clamp(.72rem,1.1vw,.82rem); line-height:1.35; color:#f2eee6; max-width:48ch; }
 .coverReelCta { display:inline-flex; align-items:center; gap:.45rem; flex:none; font:500 .66rem var(--font-meta); letter-spacing:.14em; text-transform:uppercase; color:#f2eee6; }
 .coverReelCta svg { width:16px; height:16px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-.coverReelStatus { flex:none; padding:.42em .8em; border:1px solid rgba(232,203,161,.55); border-radius:999px; font:500 .6rem var(--font-meta); letter-spacing:.18em; text-transform:uppercase; color:#f2eee6; background:rgba(6,16,24,.85); }
+.coverReelStatus { display:inline-flex; align-items:center; gap:.45rem; flex:none; padding:.42em .8em; border:1px solid rgba(232,203,161,.65); border-radius:999px; font:500 .6rem var(--font-meta); letter-spacing:.18em; text-transform:uppercase; color:#f2eee6; background:rgba(6,16,24,.85); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+.coverReelStatus::before { content:""; width:6px; height:6px; border-radius:50%; background:#e8cba1; box-shadow:0 0 8px #e8cba1; flex:none; }
+.coverReelLink[data-upcoming="true"] { cursor:default; }
+.coverReelLink[data-upcoming="true"]:is(:hover,:focus-visible) { transform:none; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); }
+.coverReelLink[data-upcoming="true"]:hover .coverReelPoster { transform:none; }
+.coverReelLink[data-upcoming="true"] .coverReelPoster img,
+.coverReelLink[data-upcoming="true"] .coverReelVideo {
+  filter: blur(3px) brightness(0.7) contrast(1.05);
+  transform: scale(1.04);
+}
+.coverReelLink[data-upcoming="true"] .coverReelScrim {
+  background: radial-gradient(circle at 50% 50%, rgba(3,8,14,.35) 0%, rgba(3,8,14,.85) 100%), linear-gradient(180deg, transparent 20%, rgba(3,8,14,.94) 100%);
+}
+.coverReelLink[data-upcoming="true"] .coverReelStatus {
+  background: rgba(14,20,28,.85);
+  border-color: rgba(232,203,161,.75);
+  box-shadow: 0 4px 14px rgba(0,0,0,.6);
+}
 @media (max-width:760px) {
   .coverReelTrack { grid-auto-columns:min(420px, 90%); }
   .coverReelLink { aspect-ratio:16/11; min-height:220px; }
   .coverReelCaption { flex-wrap:wrap; gap:.6rem; }
   .coverReelScrim { background:linear-gradient(180deg,transparent 10%,rgba(3,8,14,.75) 38%,rgba(3,8,14,.96) 66%,#03080e 95%); }
 }
-@media (prefers-reduced-motion:reduce) { .coverReelPoster,.coverReelVideo,.coverReelLink,.coverReelNav button { transition:none; } .coverReelLink:hover .coverReelPoster { transform:none; } .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,0,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); } }
+@media (prefers-reduced-motion:reduce) { .coverReelPoster,.coverReelVideo,.coverReelLink,.coverReelNav button { transition:none; } .coverReelLink:hover .coverReelPoster { transform:none; } .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,0,0); box-shadow:0 4px 16px rgba(0,0,0,.35); } }
 /* Without box-shadow support (forced colors) the card still needs a visible
    edge, so a plain system border returns — no animation runs there anyway. */
 @media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } }

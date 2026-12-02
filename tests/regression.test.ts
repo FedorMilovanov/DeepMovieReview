@@ -4,6 +4,7 @@ import { ArticleContextSources } from "../src/components/film-article/article-co
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ArticleTable } from "../src/components/film-article/article-table";
+import { CoverReel } from "../src/components/home/cover-reel";
 import { ArticleCorrectionTable } from "../src/components/film-article/article-correction-table";
 import { ReadingOutline } from "../src/components/film-article/reading-outline";
 import { ProductionDossierView } from "../src/components/film-article/production-view";
@@ -7986,4 +7987,34 @@ test("a claim may not assert what its own cited evidence says it cannot establis
     offenders.push(...scan(evidence, claims));
   }
   assert.deepEqual(offenders, []);
+});
+
+test("cover reel states the draft status once, in the right slot", () => {
+  const films = [
+    { slug: "the-truman-show", title: "Шоу Трумана", year: 1998, href: "/films/the-truman-show", statusLabel: "Опубликовано", poster: "/covers/a.webp", video: "/covers/a.mp4", width: 1568, height: 672 },
+    { slug: "the-fast-and-the-furious", title: "Форсаж", year: 2001, statusLabel: "В разработке", poster: "/covers/b.webp", video: "/covers/b.mp4", width: 1470, height: 630 },
+  ];
+  const html = renderToStaticMarkup(createElement(CoverReel, { films, motion: false }));
+  // MAX SOLO W9: the draft's status belongs to the right slot, once.
+  assert.equal((html.match(/coverReelStatus/g) ?? []).length, 1, "exactly one right-slot status");
+  assert.equal((html.match(/В разработке/g) ?? []).length, 1, "the draft status must not be duplicated under the title");
+  assert.ok(html.includes('class="coverReelCta"'), "the published card keeps its action");
+  // The accessible group label and the upcoming marker survive the move.
+  assert.ok(html.includes('role="group"'), "the draft stays a labelled group");
+  assert.ok(html.includes("Форсаж (2001) — в разработке"), "the group label still carries the status");
+});
+
+test("cover reel does not promote the card layer permanently", () => {
+  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
+  const card = css.split("\n").find(line => line.startsWith(".coverReelLink {"));
+  assert.ok(card, "the card rule exists");
+  // MAX SOLO W10: persistent will-change:transform on the card leaked a coloured
+  // bottom row at DPR 1.25. The hover transition and the inset shadow stay.
+  assert.ok(!/will-change:[^;]*transform/.test(card!), "the card must not keep a permanent transform promotion");
+  assert.ok(/will-change:box-shadow/.test(card!), "the shadow hint remains");
+  assert.ok(/transition:transform/.test(card!), "the hover animation is preserved");
+  assert.ok(/box-shadow:inset/.test(card!), "the inset shadow is preserved");
+  assert.ok(/border-radius:14px/.test(card!), "the corner geometry is unchanged");
+  const focus = css.split("\n").find(line => line.startsWith(".coverReelLink:focus-visible"));
+  assert.ok(focus && /outline:2px solid/.test(focus), "the visible focus ring is preserved");
 });
