@@ -11,11 +11,17 @@ const out =
 mkdirSync(out, { recursive: true });
 const results = [];
 const errors = [];
+// GAUGE §AR.1: the audit used to be fall-through — the first failing assert
+// aborted the whole run, so a flaky cold-anchor landing hid every later arm
+// (the evidence block never executed). Failures are now collected per journey
+// and reported together. Pass criteria are unchanged: any failure still exits
+// non-zero, and `completed` still requires a clean run.
+const failures = [];
 let completed = false;
 function checkpoint() {
   writeFileSync(
     `${out}/report.json`,
-    JSON.stringify({ base, completed, results, errors }, null, 2),
+    JSON.stringify({ base, completed, results, failures, errors }, null, 2),
   );
 }
 checkpoint();
@@ -85,6 +91,9 @@ try {
         keyboardFocus: "passed",
         backForwardAndReentry: "passed",
       });
+      checkpoint();
+    } catch (error) {
+      failures.push({ mode: "hydrated-history", width, error: String(error?.message ?? error) });
       checkpoint();
     } finally {
       await context.close();
@@ -185,6 +194,9 @@ try {
         `cold paragraph target was itself shifted ${width}px @${fontDelayMs}ms: ${JSON.stringify(landingWindow)}`,
       );
       results.push({ mode: "cold-anchor", width, height, targetId, fontDelayMs, delayedFonts, geometry, landingWindow });
+      checkpoint();
+    } catch (error) {
+      failures.push({ mode: "cold-anchor", width, fontDelayMs, error: String(error?.message ?? error) });
       checkpoint();
     } finally { await context.close(); }
   }
@@ -329,12 +341,22 @@ try {
         validateProjectedReadingTimes(readingTimes);
         if (mode === "scripts-blocked")
           assert.ok(blocked > 0, "script blocking was not exercised");
+      } catch (error) {
+        failures.push({ mode, width, error: String(error?.message ?? error) });
+        checkpoint();
       } finally {
         await context.close();
       }
     }
   }
   assert.deepEqual(errors, []);
+  if (failures.length > 0) {
+    throw new Error(
+      `${failures.length} journey(s) failed:\n${failures
+        .map(f => `  - ${f.mode} ${f.width}px${f.fontDelayMs ? ` @${f.fontDelayMs}ms` : ""}: ${f.error}`)
+        .join("\n")}`,
+    );
+  }
   completed = true;
 } catch (error) {
   errors.push({ error: String(error?.stack ?? error) });
