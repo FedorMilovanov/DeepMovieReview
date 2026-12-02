@@ -1181,4 +1181,188 @@ test("metric-compatible fallback faces and outline slot geometry keep cold-font 
   assert.match(layout, /window\.__dmrAnchorMounted/);
 });
 
+async function fakeSafari(state, overrides = {}) {
+  const { safariDesktop } = await import("../scripts/lib/safari-desktop.mjs");
+  const { runInNewContext } = await import("node:vm");
+  let url = "about:blank";
+  const browser = await safariDesktop({
+    ci: false,
+    readinessTimeoutMs: 60,
+    readinessPollMs: 5,
+    ...overrides,
+    run: async (file, args) => {
+      if (file === "defaults") return "1";
+      const script = args[1];
+      if (script.includes("make new document")) return "321";
+      if (script.includes("get version")) return "26.6.1";
+      if (script.includes("set URL")) {
+        url = args.at(-1);
+        return "";
+      }
+      if (script.includes("do JavaScript")) {
+        return runInNewContext(args[3], {
+          location: { href: url },
+          innerWidth: 320,
+          outerWidth: 960,
+          devicePixelRatio: 3,
+          document: {
+            readyState: "complete",
+            fonts: { status: "loaded" },
+            documentElement: { scrollWidth: 320 },
+            ...state,
+          },
+        });
+      }
+      return "";
+    },
+  });
+  return browser;
+}
+
+test("native Safari readiness timeout names the stuck leg instead of only the URL (D51)", async () => {
+  const target = "http://127.0.0.1:3213/films/the-truman-show/making";
+  const browser = await fakeSafari({ fonts: { status: "loading" } });
+  await assert.rejects(browser.goto(target), (error) => {
+    assert.match(error.message, /readiness timed out/);
+    assert.ok(error.message.includes(target), "Timeout must still name the URL");
+    assert.match(error.message, /last observed/);
+    assert.match(error.message, /"fonts":"loading"/, "Timeout must name the stuck fonts leg");
+    assert.match(error.message, /"readyState":"complete"/);
+    return true;
+  });
+  await browser.close();
+});
+
+test("native Safari readiness still requires href AND readyState AND fonts (D51 conjunction not weakened)", async () => {
+  const target = "http://127.0.0.1:3213/films";
+  for (const state of [{ readyState: "interactive" }, { fonts: { status: "loading" } }]) {
+    const browser = await fakeSafari(state);
+    await assert.rejects(browser.goto(target), /readiness timed out/);
+    await browser.close();
+  }
+  const { safariDesktop } = await import("../scripts/lib/safari-desktop.mjs");
+  const mismatched = await safariDesktop({
+    ci: false,
+    readinessTimeoutMs: 60,
+    readinessPollMs: 5,
+    run: async (file, args) => {
+      if (file === "defaults") return "1";
+      const script = args[1];
+      if (script.includes("make new document")) return "321";
+      if (script.includes("get version")) return "26.6.1";
+      if (script.includes("set URL")) return "";
+      if (script.includes("do JavaScript")) {
+        return JSON.stringify({
+          href: "http://127.0.0.1:3213/other",
+          readyState: "complete",
+          fonts: "loaded",
+        });
+      }
+      return "";
+    },
+  });
+  await assert.rejects(mismatched.goto(target), /readiness timed out/);
+  await mismatched.close();
+  const ok = await fakeSafari({});
+  await ok.goto(target);
+  await ok.close();
+});
+
+test("native Safari readiness deadline stays pinned at 90s and is not overridden in production (D51)", async () => {
+  const { SAFARI_READINESS_TIMEOUT_MS, SAFARI_READINESS_POLL_MS } = await import("../scripts/lib/safari-desktop.mjs");
+  assert.equal(SAFARI_READINESS_TIMEOUT_MS, 90000, "The 90 s readiness deadline must never be lowered to pass a slow runner");
+  assert.equal(SAFARI_READINESS_POLL_MS, 100);
+  const source = readFileSync(resolve("scripts/assistive-audit.mjs"), "utf8");
+  assert.match(source, /safariDesktop\(\)/, "Production must use the pinned default deadline");
+  assert.ok(!/safariDesktop\(\{[^}]*readiness/.test(source), "Production must not override the readiness deadline");
+});
+
+test("font-environment probes record system fallback and product web-font metrics in cold-cls-audit (GM-02 РЕД.79/80)", async () => {
+  const { probeFontEnvironment, probeProductFonts, fontEnvironmentHint, productFontsHint } = await import("../scripts/lib/font-environment.mjs");
+
+  const makeEnvBrowser = (widths) => ({
+    newPage: async () => ({
+      setContent: async () => {},
+      evaluate: async () => widths,
+      close: async () => {},
+    }),
+  });
+
+  const healthyEnv = await probeFontEnvironment(
+    makeEnvBrowser({ serif: 1210, monospace: 1480, absent: 1290, sans: 1290 }),
+  );
+  assert.equal(healthyEnv.degenerate, false);
+  assert.match(healthyEnv.verdict, /^ok:/);
+
+  const degenerateEnv = await probeFontEnvironment(
+    makeEnvBrowser({ serif: 1290, monospace: 1290, absent: 1290, sans: 1290 }),
+  );
+  assert.equal(degenerateEnv.degenerate, true);
+  assert.match(fontEnvironmentHint(degenerateEnv), /degenerate/);
+
+  const makeProductBrowser = ({ declared, woff2Statuses = [200, 200] }) => ({
+    newContext: async () => {
+      let onResponse = null;
+      return {
+        on: (event, handler) => {
+          if (event === "response") onResponse = handler;
+        },
+        newPage: async () => ({
+          goto: async () => {
+            for (let i = 0; i < woff2Statuses.length; i++) {
+              onResponse?.({
+                url: () => `http://127.0.0.1:3337/fonts/test-${i}.woff2`,
+                status: () => woff2Statuses[i],
+              });
+            }
+          },
+          evaluate: async (fn, arg) => {
+            if (!arg) return;
+            return {
+              absent: 1290,
+              generic: { serif: 1210, sans: 1290, monospace: 1480 },
+              declared,
+              faces: declared.map((d) => ({ family: d.name, status: "loaded" })),
+            };
+          },
+        }),
+        close: async () => {},
+      };
+    },
+  });
+
+  const okProduct = await probeProductFonts(
+    makeProductBrowser({
+      declared: [
+        { name: "Instrument Serif", width: 1150 },
+        { name: "Plus Jakarta Sans Variable", width: 1320 },
+      ],
+    }),
+    "http://127.0.0.1:3337/films/the-truman-show/article",
+    ["Instrument Serif", "Plus Jakarta Sans Variable"],
+  );
+  assert.equal(okProduct.ok, true);
+  assert.deepEqual(okProduct.unapplied, []);
+
+  const brokenProduct = await probeProductFonts(
+    makeProductBrowser({
+      declared: [
+        { name: "Instrument Serif", width: 1290 },
+        { name: "Plus Jakarta Sans Variable", width: 1320 },
+      ],
+    }),
+    "http://127.0.0.1:3337/films/the-truman-show/article",
+    ["Instrument Serif", "Plus Jakarta Sans Variable"],
+  );
+  assert.equal(brokenProduct.ok, false);
+  assert.deepEqual(brokenProduct.unapplied, ["Instrument Serif"]);
+  assert.match(productFontsHint(brokenProduct), /Instrument Serif/);
+
+  const coldClsSource = readFileSync(resolve("scripts/cold-cls-audit.mjs"), "utf8");
+  assert.match(coldClsSource, /probeFontEnvironment\(/);
+  assert.match(coldClsSource, /probeProductFonts\(/);
+});
+
+
+
 

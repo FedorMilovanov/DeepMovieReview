@@ -37,7 +37,7 @@ const require = createRequire(import.meta.url);
 const base = process.env.BASE_URL ?? "http://127.0.0.1:3212";
 const out = "spoiler-contract-report";
 const levels = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"];
-const routes = (process.env.ROUTES ?? "/films/the-truman-show/article,/films/the-truman-show").split(",");
+const routes = (process.env.ROUTES ?? "/films/the-truman-show/article,/films/the-truman-show,/films/the-truman-show/evidence").split(",");
 const minSentence = Number(process.env.MIN_SENTENCE ?? 45);
 const maxSentence = Number(process.env.MAX_SENTENCE ?? 300);
 
@@ -63,16 +63,35 @@ function jsonUnescape(text) {
     .replace(/\\"/g, "\"").replace(/\\n/g, "\n").replace(/\\t/g, "\t").replace(/\\\\/g, "\\");
 }
 
+/**
+ * Comment removal to a fixed point. One pass can leave a fresh `<!--` behind
+ * when the removal joins the surrounding characters, which is what CodeQL's
+ * js/incomplete-multi-character-sanitization flags. An unterminated comment
+ * runs to the end of the response, as it does in a browser.
+ */
+function stripComments(html) {
+  let outText = html;
+  let previous;
+  do {
+    previous = outText;
+    outText = outText.replace(/<!--[\s\S]*?-->/g, "");
+  } while (outText !== previous);
+  return outText.replace(/<!--[\s\S]*$/, "");
+}
+
+const SCRIPT_BLOCK = /<script\b[\s\S]*?(?:<\/script\s*>|$)/gi;
+const STYLE_BLOCK = /<style\b[\s\S]*?(?:<\/style\s*>|$)/gi;
+
 /** Three views of one response, from narrowest to widest. */
 function views(html) {
-  const noComments = html.replace(/<!--[\s\S]*?-->/g, "");
+  const noComments = stripComments(html);
   const withoutTags = noComments
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(SCRIPT_BLOCK, " ")
+    .replace(STYLE_BLOCK, " ")
     .replace(/<[^>]+>/g, " ");
   const rendered = squash(decodeEntities(withoutTags));
   const withScripts = squash(decodeEntities(
-    noComments.replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " "),
+    noComments.replace(STYLE_BLOCK, " ").replace(/<[^>]+>/g, " "),
   ));
   return { rendered, withScripts, flight: squash(jsonUnescape(withScripts)) };
 }
@@ -96,12 +115,19 @@ function control(html, sentence) {
     rendered: html.replace("</body>", `<p>${sentence}</p></body>`),
     withScripts: html.replace("</body>", `<script>var planted = "${sentence}";</script></body>`),
     flight: html.replace("</body>", `<script>self.__next_f.push([1,"{\\"planted\\":\\"${sentence}\\"}"])</script></body>`),
+    spacedEndTag: html.replace("</body>", `<script>var planted = "${sentence}";</script ></body>`),
+    unterminated: html.replace("</body>", `<script>var planted = "${sentence}";`),
   };
+  const needle = squash(sentence);
   return {
-    rendered: views(planted.rendered).rendered.includes(squash(sentence)),
-    withScripts: views(planted.withScripts).withScripts.includes(squash(sentence)),
-    flight: views(planted.flight).flight.includes(squash(sentence)),
-    renderedBlindToScript: !views(planted.withScripts).rendered.includes(squash(sentence)),
+    rendered: views(planted.rendered).rendered.includes(needle),
+    withScripts: views(planted.withScripts).withScripts.includes(needle),
+    flight: views(planted.flight).flight.includes(needle),
+    renderedBlindToScript: !views(planted.withScripts).rendered.includes(needle),
+    spacedEndTagStillRead: views(planted.spacedEndTag).withScripts.includes(needle),
+    renderedBlindToSpacedEndTag: !views(planted.spacedEndTag).rendered.includes(needle),
+    unterminatedStillRead: views(planted.unterminated).withScripts.includes(needle),
+    renderedBlindToUnterminated: !views(planted.unterminated).rendered.includes(needle),
   };
 }
 

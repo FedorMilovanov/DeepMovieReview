@@ -166,6 +166,15 @@
   color: var(--accent-fracture-bright);
 }
 
+html[data-reduced-motion="true"] .characterAnchors a {
+  transition: none;
+}
+
+html[data-reduced-motion="true"] .characterAnchors a:hover,
+html[data-reduced-motion="true"] .characterAnchors a:focus-visible {
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .characterAnchors a {
     transition: none;

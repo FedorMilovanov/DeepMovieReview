@@ -41,7 +41,7 @@ export function EvidenceLensProvider({
   children,
 }: {
   payload: EvidenceLensPayload;
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
@@ -151,13 +151,42 @@ export function EvidenceLensProvider({
       }
     };
 
+    const selector =
+      '.articleDuelEvidence a[href*="#evidence-"], .articleSupport a[href*="#evidence-"], .articleTimelineBasis a[href*="#evidence-"], .articleCorrectionEvidence a[href*="#evidence-"]';
+    for (const anchor of document.querySelectorAll<HTMLAnchorElement>(selector)) {
+      const href = anchor.getAttribute("href") ?? "";
+      const markerIndex = href.indexOf("#evidence-");
+      if (markerIndex < 0) continue;
+      const recordId = href.slice(markerIndex + "#evidence-".length);
+      const record = recordsById.get(recordId);
+      if (!record) continue;
+      const parent = anchor.parentElement;
+      if (!parent || parent.querySelector(`[data-evidence-lens="${recordId}"]`)) continue;
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "telescopicLensChip";
+      chip.setAttribute("data-evidence-lens", recordId);
+      chip.setAttribute("aria-label", `Карточка опоры: ${record.label}`);
+      chip.textContent = "Карточка";
+      anchor.insertAdjacentElement("afterend", chip);
+    }
+
+    for (const chip of document.querySelectorAll<HTMLElement>(".telescopicLensChip[data-evidence-lens]")) {
+      if (chip.getAttribute("aria-label")) continue;
+      const recordId = chip.getAttribute("data-evidence-lens");
+      const record = recordId ? recordsById.get(recordId) : undefined;
+      if (record) {
+        chip.setAttribute("aria-label", `Карточка опоры: ${record.label}`);
+      }
+    }
+
     document.addEventListener("click", handleClick);
     window.addEventListener("dmr:open-evidence-lens", handleCustomOpen);
     return () => {
       document.removeEventListener("click", handleClick);
       window.removeEventListener("dmr:open-evidence-lens", handleCustomOpen);
     };
-  }, [openExplorer, openRecord]);
+  }, [openExplorer, openRecord, recordsById]);
 
   const activeRecord = activeId ? recordsById.get(activeId) ?? null : null;
   const activeScene = activeRecord?.sceneId ? scenesById.get(activeRecord.sceneId) : undefined;
@@ -210,6 +239,7 @@ export function EvidenceLensProvider({
           }
         }}
       >
+        {open ? (
         <div className="telescopicSurface">
           <div className="telescopicGrabBar" aria-hidden="true" />
           <header className="telescopicHeader">
@@ -464,6 +494,7 @@ export function EvidenceLensProvider({
             </footer>
           ) : null}
         </div>
+        ) : null}
       </dialog>
     </>
   );

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { VerdictCore } from "@/components/experience/verdict-core";
 import { ArticleView } from "@/components/film-article/article-view";
 import { getVisibleFilmModules } from "@/components/film-modules/film-module-renderer";
-import { ArticleStillLightbox } from "@/components/telescopic/article-still-lightbox";
-import { EvidenceLensProvider } from "@/components/telescopic/evidence-lens-provider";
 import { SpoilerDeepLinkGuard } from "@/components/spoiler-deep-link-guard";
 import { SpoilerLevelControl } from "@/components/spoiler-level-control";
 import { filmPackages, getFilmPackageBySlug } from "@/data/film-registry";
@@ -137,7 +136,7 @@ export default async function FilmArticlePage({ params, searchParams }: ArticleP
   });
 
   return (
-    <EvidenceLensProvider payload={lensPayload}>
+    <>
       <script
         type="application/ld+json"
         // The object is built from the film package, never from user input.
@@ -152,6 +151,7 @@ export default async function FilmArticlePage({ params, searchParams }: ArticleP
         projection={projection}
         decisions={decisions}
         synthesis={finalProjection?.kind === "final-synthesis" ? finalProjection : undefined}
+        verdictCore={<VerdictCore />}
         spoilerLevel={spoilerLevel}
         describeMeasurement={measurements.describe}
         stillsCount={articleStills.length}
@@ -167,8 +167,10 @@ export default async function FilmArticlePage({ params, searchParams }: ArticleP
         moduleHeadings={Object.fromEntries(
           filmPackage.modules.map((filmModule) => [filmModule.id, filmModule.heading]),
         )}
+        lensSceneSummaries={lensPayload.scenes}
+        lensSources={lensPayload.sources}
+        researchDraft={lensPayload.researchDraft}
       />
-      <ArticleStillLightbox stills={articleStills} />
-    </EvidenceLensProvider>
+    </>
   );
 }

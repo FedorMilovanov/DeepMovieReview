@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright-core";
+import { fontEnvironmentHint, probeFontEnvironment, probeProductFonts, productFontsHint } from "./lib/font-environment.mjs";
 
 const BASE_URL = process.env.BASE_URL ?? process.env.AUDIT_BASE_URL ?? "http://127.0.0.1:3000";
 const OUT_DIR = process.env.COLD_CLS_AUDIT_DIR ?? "cold-cls-audit";
@@ -195,56 +196,74 @@ const browser = await chromium.launch({
 });
 const rows = [];
 const failures = [];
+let fontEnvironment = null;
+let productFonts = null;
 
 try {
-  for (const entry of ENTRIES) {
-    for (const viewport of VIEWPORTS) {
-      for (let run = 1; run <= RUNS; run += 1) {
-        let abortRow = null;
-        if (CONTROL) {
-          abortRow = await measureOne(browser, { entry, viewport, mode: "abort", delayMs: 0, run });
-          rows.push(abortRow);
-        }
-        for (const delayMs of FONT_DELAYS) {
-          const row = await measureOne(browser, { entry, viewport, mode: "delay", delayMs, run });
-          if (abortRow) {
-            row.abortCls = abortRow.cls;
-            row.fontDeltaCls = Math.round(Math.max(0, row.cls - abortRow.cls) * 10000) / 10000;
-            row.fontShare = row.cls > 0 ? Math.round((row.fontDeltaCls / row.cls) * 1000) / 1000 : 0;
+  fontEnvironment = await probeFontEnvironment(browser);
+  console.log(`font environment: ${fontEnvironment.verdict} (serif=${fontEnvironment.serif}, monospace=${fontEnvironment.monospace}, absent=${fontEnvironment.absent})`);
+  if (fontEnvironment.degenerate && process.env.ALLOW_DEGENERATE_FONTS !== "1") {
+    failures.push(fontEnvironmentHint(fontEnvironment));
+  } else {
+    const declaredFamilies = (process.env.DECLARED_FONTS ?? "Inter Variable,Oswald Variable,JetBrains Mono Variable")
+      .split(",").map((name) => name.trim()).filter(Boolean);
+    productFonts = await probeProductFonts(browser, `${BASE_URL}${ENTRIES[0].path}`, declaredFamilies);
+    console.log(`product fonts: ${productFonts.declared.map((entry) => `${entry.name}=${entry.width}`).join(", ")}; unregistered=${productFonts.absent}; woff2=${productFonts.woff2.length} all200=${productFonts.woff2Ok}`);
+    if (!productFonts.ok && process.env.ALLOW_DEGENERATE_FONTS !== "1") {
+      failures.push(productFontsHint(productFonts));
+    }
+  }
+
+  if (failures.length === 0) {
+    for (const entry of ENTRIES) {
+      for (const viewport of VIEWPORTS) {
+        for (let run = 1; run <= RUNS; run += 1) {
+          let abortRow = null;
+          if (CONTROL) {
+            abortRow = await measureOne(browser, { entry, viewport, mode: "abort", delayMs: 0, run });
+            rows.push(abortRow);
           }
-          rows.push(row);
-          if (row.interceptedFonts === 0) {
-            failures.push(`${entry.name} ${viewport.width}x${viewport.height} ${delayMs}ms#${run}: 0 woff2 requests intercepted`);
-          }
-          if (row.cls > MAX_CLS) {
-            const attribution = abortRow
-              ? ` (abort=${abortRow.cls}, fontDelta=${row.fontDeltaCls}, fontShare=${row.fontShare})`
-              : "";
-            const topSource = row.shifts[0]?.sources?.join(",") || "no-source";
-            failures.push(
-              `${entry.name} ${viewport.width}x${viewport.height} ${delayMs}ms#${run}: CLS ${row.cls} > ${MAX_CLS}${attribution} [${topSource}]`,
-            );
+          for (const delayMs of FONT_DELAYS) {
+            const row = await measureOne(browser, { entry, viewport, mode: "delay", delayMs, run });
+            if (abortRow) {
+              row.abortCls = abortRow.cls;
+              row.fontDeltaCls = Math.round(Math.max(0, row.cls - abortRow.cls) * 10000) / 10000;
+              row.fontShare = row.cls > 0 ? Math.round((row.fontDeltaCls / row.cls) * 1000) / 1000 : 0;
+            }
+            rows.push(row);
+            if (row.interceptedFonts === 0) {
+              failures.push(`${entry.name} ${viewport.width}x${viewport.height} ${delayMs}ms#${run}: 0 woff2 requests intercepted`);
+            }
+            if (row.cls > MAX_CLS) {
+              const attribution = abortRow
+                ? ` (abort=${abortRow.cls}, fontDelta=${row.fontDeltaCls}, fontShare=${row.fontShare})`
+                : "";
+              const topSource = row.shifts[0]?.sources?.join(",") || "no-source";
+              failures.push(
+                `${entry.name} ${viewport.width}x${viewport.height} ${delayMs}ms#${run}: CLS ${row.cls} > ${MAX_CLS}${attribution} [${topSource}]`,
+              );
+            }
           }
         }
       }
     }
-  }
-  for (const target of SCROLL_TARGETS) {
-    for (const viewport of VIEWPORTS) {
-      for (let run = 1; run <= RUNS; run += 1) {
-        const row = await measureScrolling(browser, { target, viewport, run });
-        rows.push(row);
-        if (row.interceptedFonts === 0) {
-          failures.push(`${target.name} ${viewport.width}x${viewport.height}#${run}: 0 woff2 requests intercepted`);
-        }
-        if (!(row.beforeScrollY > 0)) {
-          failures.push(`${target.name} ${viewport.width}x${viewport.height}#${run}: scrollIntoView did not move scrollY (${row.beforeScrollY})`);
-        }
-        if (row.cls > MAX_CLS) {
-          const topSource = row.shifts[0]?.sources?.join(",") || "no-source";
-          failures.push(
-            `${target.name} ${viewport.width}x${viewport.height}#${run}: CLS ${row.cls} > ${MAX_CLS} (scrollDrift=${row.scrollDrift}, targetDep=${row.targetDeparture}) [${topSource}]`,
-          );
+    for (const target of SCROLL_TARGETS) {
+      for (const viewport of VIEWPORTS) {
+        for (let run = 1; run <= RUNS; run += 1) {
+          const row = await measureScrolling(browser, { target, viewport, run });
+          rows.push(row);
+          if (row.interceptedFonts === 0) {
+            failures.push(`${target.name} ${viewport.width}x${viewport.height}#${run}: 0 woff2 requests intercepted`);
+          }
+          if (!(row.beforeScrollY > 0)) {
+            failures.push(`${target.name} ${viewport.width}x${viewport.height}#${run}: scrollIntoView did not move scrollY (${row.beforeScrollY})`);
+          }
+          if (row.cls > MAX_CLS) {
+            const topSource = row.shifts[0]?.sources?.join(",") || "no-source";
+            failures.push(
+              `${target.name} ${viewport.width}x${viewport.height}#${run}: CLS ${row.cls} > ${MAX_CLS} (scrollDrift=${row.scrollDrift}, targetDep=${row.targetDeparture}) [${topSource}]`,
+            );
+          }
         }
       }
     }
@@ -261,6 +280,8 @@ const summary = {
   runs: RUNS,
   fontDelaysMs: FONT_DELAYS,
   controlAbortEnabled: CONTROL,
+  fontEnvironment,
+  productFonts,
   totalDelayedChecks: delayRows.length,
   failedChecks: failures.length,
   worstDelayed: worst

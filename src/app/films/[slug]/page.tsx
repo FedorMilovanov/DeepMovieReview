@@ -164,6 +164,7 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
               {decision ? <Link href={`${outlineBase}#${decision.id}`}>По решениям</Link> : null}
               {hasVisibleScenes ? <Link href={`${outlineBase}#film-scene-table-title`}>По сценам</Link> : null}
               {hasVisibleEvidence ? <Link href={`${outlineBase}#evidence-register-title`}>По опорам</Link> : null}
+              {hasVisibleEvidence ? <Link href={withSpoilerQuery(`/films/${film.slug}/evidence`, spoilerLevel)}>Реестр опор (L3)</Link> : null}
               {hasVisibleEvidence ? (
                 <a
                   className="telescopicExplorerTrigger"

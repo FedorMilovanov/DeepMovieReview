@@ -228,6 +228,10 @@ html[data-route-transition="active"]::after {
   to { transform: translateX(290%); }
 }
 
+html[data-reduced-motion="true"][data-route-transition="active"]::after {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html[data-route-transition="active"]::after {
     display: none;

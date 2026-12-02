@@ -77,6 +77,16 @@
   }
 }
 
+html[data-reduced-motion="true"] .tiltSurface,
+html[data-reduced-motion="true"] .tiltSurface[data-tilt-surface="on"] {
+  transform: none;
+  transition: none;
+}
+
+html[data-reduced-motion="true"] .tiltSurfaceGlare::after {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tiltSurface,
   .tiltSurface[data-tilt-surface="on"] {

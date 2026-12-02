@@ -29,6 +29,11 @@
   flex-shrink: 0;
 }
 
+.articleSupportSingle .telescopicLensChip {
+  padding-inline: 0.45rem;
+  margin-left: 0.25rem;
+}
+
 .telescopicLensChip:hover,
 .telescopicLensChip:focus-visible {
   border-color: var(--accent-restoration);
@@ -171,6 +176,13 @@
   font-family: var(--font-meta);
   font-size: var(--type-meta);
   font-variant-numeric: tabular-nums;
+}
+
+html[data-reduced-motion="true"] .telescopicLensChip,
+html[data-reduced-motion="true"] .telescopicExplorerTrigger,
+html[data-experience-mode="lite"] .telescopicLensChip,
+html[data-experience-mode="lite"] .telescopicExplorerTrigger {
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

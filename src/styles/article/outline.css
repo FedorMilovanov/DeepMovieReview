@@ -115,7 +115,7 @@ html[data-js="on"] .articleShell > .articleOutline:has(+ .readingOutline) { disp
 .readingOutlinePanel a:focus-visible { outline: 2px solid var(--ink-1); outline-offset: calc(-1 * var(--focus-offset)); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .readingOutlinePanel a { transition: background 140ms, color 140ms; }
+  html:not([data-reduced-motion="true"]) .readingOutlinePanel a { transition: background 140ms, color 140ms; }
 }
 
 /* Paper drops the whole navigation chrome, not just this control: reading.css

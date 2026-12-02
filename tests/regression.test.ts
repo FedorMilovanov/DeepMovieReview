@@ -2,7 +2,9 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ArticleTable } from "../src/components/film-article/article-table";
 import { ArticleCorrectionTable } from "../src/components/film-article/article-correction-table";
+import { ArticleView } from "../src/components/film-article/article-view";
 import { ReadingOutline } from "../src/components/film-article/reading-outline";
+import { getArticleMeasurementBundle } from "../src/data/article-measurements";
 import { ProductionDossierView } from "../src/components/film-article/production-view";
 import { GET as getFilmStill } from "../src/app/film-stills/[file]/route";
 import { EvidenceBasisLine } from "../src/components/evidence-basis";
@@ -75,7 +77,7 @@ import {
 import { validateVisualAssetManifest } from "../src/lib/visual-assets";
 import { downgradeTier, lowerOfTier, selectInitialTier } from "../src/lib/experience-quality";
 import { continueIntervalBenchmark, intervalP95, validInterval } from "../src/lib/interval-benchmark";
-import { SPOILER_LEVELS, canRevealSpoiler, filterBySpoilerLevel, parseSpoilerLevel, withSpoilerQuery } from "../src/lib/spoilers";
+import { SPOILER_LEVELS, canRevealSpoiler, filterBySpoilerLevel, parseSpoilerLevel, withSpoilerQuery, type SpoilerLevel } from "../src/lib/spoilers";
 import { filterFilmIndex, filmIndexStatusLabel } from "../src/lib/film-index";
 import { pluralRu } from "../src/lib/plural-ru";
 import { COMPARISON_DIMENSIONS, type ArticleBlock, type EvidenceRecord, type FilmPackage, type CharactersModule } from "../src/lib/film-package";
@@ -8588,6 +8590,230 @@ test("print drops every outline surface, and the two stylesheets agree about it"
   assert.match(printBlock(outline), /\.readingOutline \{ display: none; \}/);
   assert.match(outline, /zero visible outline links on paper/i);
 });
+
+test("the PDF inspector's required qualifications exist in the shipped verdict", () => {
+  const inspector = readFileSync("scripts/inspect-reading-pdf.py", "utf8");
+  const block = /required = \[([\s\S]*?)\]/.exec(inspector);
+  assert.ok(block, "the inspector declares a required-qualifications list");
+  const required = [...block[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+
+  const fixture = /required = \[([\s\S]*?)\]/.exec('required = [\n "a",\n "b",\n]\nx = "not required"');
+  assert.deepEqual([...(fixture?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]), ["a", "b"]);
+
+  assert.ok(required.length >= 4, `expected at least 4 required qualifications, found ${required.length}`);
+  const synthesis = theTrumanShowCanonicalPackage.modules.find((m) => m.kind === "final-synthesis");
+  assert.ok(synthesis && synthesis.kind === "final-synthesis");
+  const verdictText = [synthesis.verdict, ...synthesis.qualifications].join(" ");
+  for (const item of required) {
+    assert.ok(
+      verdictText.includes(item),
+      `inspect-reading-pdf.py requires "${item.slice(0, 80)}" in a FULL print, which the shipped verdict does not contain`,
+    );
+  }
+
+  const refuted = "Исходный файл в этой проверке недоступен";
+  const code = (source: string): string =>
+    source
+      .split(/\r?\n/)
+      .filter((line) => !line.trimStart().startsWith("#"))
+      .join("\n");
+  assert.equal(code(`# ${refuted}\nx = 1`).includes(refuted), false, "a comment quoting the claim is allowed");
+  assert.equal(code(`required = ["${refuted}"]`).includes(refuted), true, "an executable requirement is still seen");
+  assert.equal(verdictText.includes(refuted), false, "the refuted availability claim is back in the verdict");
+  assert.equal(code(inspector).includes(refuted), false, "the refuted availability claim is back in the inspector");
+});
+
+test("the reader instrument's prose expectations match the shipped article and method text", () => {
+  const reader = readFileSync("scripts/reader-regression.mjs", "utf8");
+  const closingText = theTrumanShowArticle.closing?.text ?? "";
+  assert.ok(closingText.length > 0, "the shipped article has a closing");
+
+  const sourcesMethod = theTrumanShowCanonicalPackage.modules.find((m) => m.kind === "sources-method");
+  assert.ok(sourcesMethod && sourcesMethod.kind === "sources-method");
+  const methodText = [
+    `Методология ${sourcesMethod.methodologyVersion}`,
+    `Редакционная ревизия ${sourcesMethod.editorialRevision}`,
+    `Издание / статус ${sourcesMethod.analyzedEdition}`,
+    `Дата редакционной ревизии ${sourcesMethod.lastReviewedAt ?? "Не опубликовано"}`,
+  ].join(" ");
+
+  const patterns = (
+    source: string,
+    locator = "closing",
+    assertion: "match" | "doesNotMatch" = "match",
+  ): { source: string; flags: string }[] => {
+    const found: { source: string; flags: string }[] = [];
+    const marker = `assert.${assertion}(${locator},`;
+    let at = source.indexOf(marker);
+    while (at !== -1) {
+      let index = at + marker.length;
+      while (index < source.length && /\s/.test(source[index])) index += 1;
+      if (source[index] === "/") {
+        index += 1;
+        const start = index;
+        while (index < source.length) {
+          if (source[index] === "\\") index += 2;
+          else if (source[index] === "/") break;
+          else index += 1;
+        }
+        const body = source.slice(start, index);
+        const flags = /^[a-z]*/.exec(source.slice(index + 1))?.[0] ?? "";
+        found.push({ source: body, flags });
+      }
+      at = source.indexOf(marker, at + marker.length);
+    }
+    return found;
+  };
+
+  const fixture = patterns('assert.match(closing, /a\\/b/i); assert.match(closing, /c/);');
+  assert.equal(fixture.length, 2, "both patterns are found");
+  assert.equal(fixture[0].source, "a\\/b", "an escaped slash does not end the pattern");
+  assert.equal(fixture[0].flags, "i");
+  assert.equal(patterns("assert.match(other, /x/);").length, 0, "only the closing locator is read");
+
+  const surfaces: { locator: string; text: string; minPositive: number; minNegative: number }[] = [
+    { locator: "closing", text: closingText, minPositive: 3, minNegative: 0 },
+    { locator: "method", text: methodText, minPositive: 3, minNegative: 1 },
+  ];
+  for (const surface of surfaces) {
+    const positive = patterns(reader, surface.locator, "match");
+    assert.ok(
+      positive.length >= surface.minPositive,
+      `expected at least ${surface.minPositive} positive ${surface.locator} expectations, found ${positive.length}`,
+    );
+    for (const check of positive) {
+      assert.match(
+        surface.text,
+        new RegExp(check.source, check.flags),
+        `reader-regression.mjs expects /${check.source}/${check.flags} in .${surface.locator}, which the data does not satisfy`,
+      );
+    }
+    const negative = patterns(reader, surface.locator, "doesNotMatch");
+    assert.ok(
+      negative.length >= surface.minNegative,
+      `expected at least ${surface.minNegative} negative ${surface.locator} expectations, found ${negative.length}`,
+    );
+    for (const check of negative) {
+      assert.doesNotMatch(
+        surface.text,
+        new RegExp(check.source, check.flags),
+        `reader-regression.mjs forbids /${check.source}/${check.flags} in .${surface.locator}, which the data contains`,
+      );
+    }
+  }
+});
+
+test("ArticleView behavioral evidenceById contract: real spoiler-filtered map renders expected evidence links whereas an empty Map() fails closed (GAUGE §AP.2)", () => {
+  const article = theTrumanShowCanonicalPackage.article!;
+  const bundle = getArticleMeasurementBundle(theTrumanShowCanonicalPackage.film.slug)!;
+  const allEvidence = theTrumanShowCanonicalPackage.evidence ?? [];
+
+  const renderAtLevel = (
+    spoilerLevel: SpoilerLevel,
+    overrideEvidenceMap?: ReadonlyMap<string, (typeof allEvidence)[number]>,
+    evidenceBasePath?: string,
+  ) => {
+    const projection = projectArticleSections(article, spoilerLevel);
+    const evidenceById =
+      overrideEvidenceMap ??
+      new Map(
+        allEvidence
+          .filter((record) => canRevealSpoiler(spoilerLevel, record.spoilerLevel))
+          .map((record) => [record.id, record] as const),
+      );
+    return renderToStaticMarkup(
+      createElement(ArticleView, {
+        article,
+        filmSlug: theTrumanShowCanonicalPackage.film.slug,
+        filmTitle: theTrumanShowCanonicalPackage.film.title,
+        projection,
+        spoilerLevel,
+        describeMeasurement: bundle.describe,
+        evidenceById,
+        formatTimecode: bundle.formatTimecode,
+        evidenceBasePath,
+      }),
+    );
+  };
+
+  // 1. Positive contract across NONE, MAJOR, FULL:
+  const fullHtml = renderAtLevel("FULL");
+  const fullEvidenceLinks = fullHtml.match(/#evidence-truman-ev-[a-z0-9-]+/g) ?? [];
+  const fullLensChips = fullHtml.match(/data-evidence-lens="truman-ev-[a-z0-9-]+"/g) ?? [];
+  assert.ok(
+    fullEvidenceLinks.length >= 120,
+    `FULL ArticleView must render >= 120 #evidence-truman-ev-* links, got ${fullEvidenceLinks.length}`,
+  );
+  assert.equal(
+    fullLensChips.length,
+    fullEvidenceLinks.length,
+    "every rendered article evidence citation must have a paired L1/L2 telescopic lens trigger",
+  );
+
+  // 2. Negative mutation control (GAUGE §AP.2 Мутация Б — passing an empty Map()):
+  const emptyMapHtml = renderAtLevel("FULL", new Map());
+  const emptyMapLinks = emptyMapHtml.match(/#evidence-truman-ev-[a-z0-9-]+/g) ?? [];
+  const emptyMapSupports = emptyMapHtml.match(/class="articleSupport(?:Single)?"/g) ?? [];
+  assert.equal(
+    emptyMapLinks.length,
+    0,
+    "Mutation B control: an empty evidenceById Map() drops all rendered #evidence-truman-ev-* links to 0",
+  );
+  assert.equal(
+    emptyMapSupports.length,
+    0,
+    "Mutation B control: an empty evidenceById Map() drops all rendered articleSupport panels to 0",
+  );
+
+  // 3. Spoiler boundary control at NONE and MAJOR:
+  for (const level of ["NONE", "MAJOR"] as const) {
+    const html = renderAtLevel(level);
+    const links = html.match(/#evidence-truman-ev-[a-z0-9-]+/g) ?? [];
+    assert.ok(links.length > 0, `${level} ArticleView must render allowed evidence links`);
+    for (const record of allEvidence) {
+      if (!canRevealSpoiler(level, record.spoilerLevel)) {
+        assert.equal(
+          html.includes(`#evidence-${record.id}`),
+          false,
+          `${level} ArticleView must not render withheld evidence ${record.id} (${record.spoilerLevel})`,
+        );
+      }
+    }
+  }
+
+  // 4. Dedicated L3 /evidence base path support (#161 PR B):
+  const dedicatedL3Html = renderAtLevel("FULL", undefined, "/films/the-truman-show/evidence");
+  assert.ok(
+    dedicatedL3Html.includes('/films/the-truman-show/evidence?spoilers=full#evidence-truman-ev-light'),
+    "ArticleView with evidenceBasePath='/films/the-truman-show/evidence' must point L3 links to /evidence",
+  );
+});
+
+test("VerdictCore gates ambient optics WAAPI animation on ExperienceQualityProvider reducedMotion and LITE tier (SEXTANT)", () => {
+  const source = readFileSync("src/components/experience/verdict-core.tsx", "utf8");
+  assert.match(source, /const shouldAnimateOptics\s*=/);
+  assert.match(source, /backend !== "unknown"\s*&&\s*tier !== "LITE"\s*&&\s*!reducedMotion\s*&&\s*!forcedColors/);
+  assert.match(source, /shouldAnimateOptics\s*\?\s*\(\s*<motion\.div/);
+  assert.doesNotMatch(
+    source,
+    /repeat:\s*reducedMotion\s*\?\s*0\s*:\s*Infinity/,
+    "VerdictCore must not run a 12s repeat:0 WAAPI transition when reducedMotion is true",
+  );
+});
+
+test("dedicated L3 /films/[slug]/evidence route ships spoiler-projected register and fail-closed metadata (#161 PR B)", () => {
+  const source = readFileSync("src/app/films/[slug]/evidence/page.tsx", "utf8");
+  assert.match(source, /export const dynamicParams = false/);
+  assert.match(source, /export function generateStaticParams/);
+  assert.match(source, /siteIndexingEnabled\(\)/);
+  assert.match(source, /getVisibleFilmModules\(modules,\s*spoilerLevel\)/);
+  assert.match(source, /buildEvidenceLensPayload/);
+  assert.match(source, /<EvidenceLensProvider/);
+  assert.match(source, /<FilmEvidenceMap/);
+  assert.match(source, /<FilmSceneTable/);
+  assert.match(source, /<FilmModuleList/);
+});
+
 
 
 

@@ -5,13 +5,15 @@ import { canRevealSpoiler, withSpoilerQuery, type SpoilerLevel } from "@/lib/spo
 import { ArticleTable } from "./article-table";
 
 /** Server-rendered citations keep their level and never invent a source label. */
-export function ArticleCorrectionTable({ block, filmSlug, spoilerLevel, evidenceById, describeMeasurement }: {
+export function ArticleCorrectionTable({ block, filmSlug, spoilerLevel, evidenceById, describeMeasurement, evidenceBasePath }: {
   block: Extract<ArticleBlock, { kind: "corrections" }>;
   filmSlug: string;
   spoilerLevel: SpoilerLevel;
   evidenceById?: ReadonlyMap<string, EvidenceRecord>;
   describeMeasurement: (ref: ArticleMeasurementRef) => ArticleMeasurementView | undefined;
+  evidenceBasePath?: string;
 }) {
+  const basePath = evidenceBasePath ?? `/films/${filmSlug}`;
   return (
     <ArticleTable blockId={block.id} caption={block.caption} corrections>
       <thead>
@@ -36,7 +38,7 @@ export function ArticleCorrectionTable({ block, filmSlug, spoilerLevel, evidence
                 {records.length ? (
                   <ul className="articleCorrectionEvidence" aria-label="Опоры этой поправки">
                     {records.map((record) => {
-                      const evidenceHref = `${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`;
+                      const evidenceHref = `${withSpoilerQuery(basePath, spoilerLevel)}#evidence-${record.id}`;
                       return (
                         <li key={record.id}>
                           <a href={evidenceHref}>
@@ -46,7 +48,6 @@ export function ArticleCorrectionTable({ block, filmSlug, spoilerLevel, evidence
                             type="button"
                             className="telescopicLensChip"
                             data-evidence-lens={record.id}
-                            aria-label={`Карточка опоры: ${record.label}`}
                           >
                             Карточка
                           </button>

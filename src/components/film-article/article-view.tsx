@@ -1,11 +1,7 @@
 import type { ReactNode } from "react";
 import type { ProductionSource } from "@/lib/production-dossier";
-import { DecisionModuleView } from "@/components/film-modules/module-components";
-import { VerdictCore } from "@/components/experience/verdict-core";
-import { EvidenceBasisLine } from "@/components/evidence-basis";
 import { ReadingOutline } from "./reading-outline";
-import { ArticleTable } from "./article-table";
-import { ArticleCorrectionTable } from "./article-correction-table";
+import { ArticleSectionsClient, type ArticleContextSourceSummary } from "./article-body-view";
 import Link from "next/link";
 import type {
   ArticleBlock,
@@ -20,7 +16,7 @@ import { illustrationView } from "@/data/film-illustrations";
 import type { ArticleMeasurementView, ArticleProjection } from "@/lib/film-article";
 import { articleReadingMinutes } from "@/lib/film-article";
 import { withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
-import { evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels } from "@/lib/presentation-labels";
+import type { LensSceneItem, LensSourceItem } from "@/lib/evidence-lens";
 
 type ArticleViewProps = {
   article: FilmArticle;
@@ -56,6 +52,16 @@ type ArticleViewProps = {
   contextSourcesById?: ReadonlyMap<string, ProductionSource>;
   /** Total visible stills in the projected article, for the cinema filmstrip trigger. */
   stillsCount?: number;
+  /** Optional base path for L3 evidence and module deep-links (defaults to `/films/${filmSlug}`). */
+  evidenceBasePath?: string;
+  /** Optional adaptive verdict visualization slot rendered inside `.articleVerdictCore`. */
+  verdictCore?: ReactNode;
+  /** Optional scene summaries for the telescopic L2 lens dialog. */
+  lensSceneSummaries?: LensSceneItem[];
+  /** Optional source summaries for the telescopic L2 lens dialog. */
+  lensSources?: LensSourceItem[];
+  /** Whether the film edition is a research draft. */
+  researchDraft?: boolean;
 };
 
 const levelLabels: Record<SpoilerLevel, string> = {
@@ -72,8 +78,12 @@ function formatSignatureDate(iso: string): string {
   return `${day}.${month}.${year}`;
 }
 
+function measurementRefKey(ref: ArticleMeasurementRef): string {
+  return `${ref.table}:${ref.id}`;
+}
+
 /** Original drawing. Provenance stays in the model and accessible alternative, not a prose caption. */
-function ArticleIllustration({
+export function ArticleIllustration({
   block,
 }: {
   block: Extract<ArticleBlock, { kind: "illustration" }>;
@@ -101,323 +111,6 @@ function ArticleIllustration({
   );
 }
 
-function MeasurementFigure({ view, text }: { view: ArticleMeasurementView; text: string }) {
-  return (
-    <figure className="articleMeasurement" aria-label={view.title}>
-      <div className="articleMeasurementHead">
-        <span className="microLabel">{view.title}</span>
-        <strong>{view.primary}</strong>
-      </div>
-      <div className="articleMeasurementBody">
-        <span>{view.secondary}</span>
-        <span>{view.detail}</span>
-      </div>
-      <figcaption>{text}</figcaption>
-    </figure>
-  );
-}
-
-/**
- * Two readings of the same second, side by side, with the open question below.
- *
- * The panel deliberately has no winner row, no meter and no percentage: what a
- * comparison of this kind can honestly deliver is the shape of the disagreement
- * plus the proof each side stands on.
- */
-function ArticleDuel({
-  block,
-  evidenceById,
-  filmSlug,
-  spoilerLevel,
-  formatTimecode,
-}: {
-  block: Extract<ArticleBlock, { kind: "duel" }>;
-  evidenceById?: ReadonlyMap<string, EvidenceRecord>;
-  filmSlug: string;
-  spoilerLevel: SpoilerLevel;
-  formatTimecode: (seconds: number) => string;
-}) {
-  return (
-    <section className="articleDuel" aria-label={block.label}>
-      <p className="articleDuelLabel">{block.label}</p>
-      <h3 className="articleDuelQuestion">{block.question}</h3>
-      <div className="articleDuelSides">
-        {block.sides.map((side) => (
-          <article className="articleDuelSide" key={side.id}>
-            <h4>{side.label}</h4>
-            <p>{side.reading}</p>
-            <ul className="articleDuelEvidence" aria-label="Опора этой стороны">
-              {side.evidenceIds.map((id) => {
-                const record = evidenceById?.get(id);
-                if (!record) return null;
-                const evidenceHref = `${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`;
-                return (
-                  <li key={id}>
-                    <a href={evidenceHref}>
-                      {record.timestampSeconds !== undefined ? (
-                        <span className="articleDuelTime">{formatTimecode(record.timestampSeconds)} · </span>
-                      ) : null}
-                      {record.label}
-                    </a>
-                    <button
-                      type="button"
-                      className="telescopicLensChip"
-                      data-evidence-lens={record.id}
-                      aria-label={`Карточка опоры: ${record.label}`}
-                    >
-                      Карточка
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </article>
-        ))}
-      </div>
-      <p className="articleDuelOpen">
-        <span className="microLabel">Остаётся открытым</span>
-        {block.open}
-      </p>
-    </section>
-  );
-}
-
-function ArticleBlockView({
-  block,
-  sectionId,
-  blockIndex,
-  stillIndexByKey,
-  filmSlug,
-  spoilerLevel,
-  describeMeasurement,
-  evidenceById,
-  contextSourcesById,
-  formatTimecode,
-}: {
-  block: ArticleBlock;
-  sectionId: string;
-  blockIndex: number;
-  stillIndexByKey: ReadonlyMap<string, number>;
-  filmSlug: string;
-  spoilerLevel: SpoilerLevel;
-  describeMeasurement: ArticleViewProps["describeMeasurement"];
-  evidenceById?: ReadonlyMap<string, EvidenceRecord>;
-  contextSourcesById?: ReadonlyMap<string, ProductionSource>;
-  formatTimecode: (seconds: number) => string;
-}) {
-  switch (block.kind) {
-    case "duel":
-      return <ArticleDuel block={block} evidenceById={evidenceById} filmSlug={filmSlug} spoilerLevel={spoilerLevel} formatTimecode={formatTimecode} />;
-    case "paragraph": {
-      const supports = (block.support?.evidenceIds ?? []).flatMap((id) => {
-        const record = evidenceById?.get(id);
-        return record ? [record] : [];
-      });
-      return (
-        <>
-          <p className="articleParagraph">{block.text}</p>
-          {block.contextSourceIds?.length ? (
-            <div className="articleContextSources">
-              <strong>Контекстный источник, не экранная опора:</strong>{" "}
-              {block.contextSourceIds.flatMap((id) => {
-                const source = contextSourcesById?.get(id);
-                return source ? [<a key={id} href={source.url}>{source.label} · {source.publisher}</a>] : [];
-              })}
-              <p>Источник указан отдельно от проверенных сцен; сопоставление — редакционное чтение.</p>
-            </div>
-          ) : null}
-          {supports.length === 1 ? (() => {
-            const record = supports[0];
-            const evidenceHref = `${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`;
-            return <p className="articleSupportSingle"><a href={evidenceHref}>
-              Опора · {record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)} · {record.label}
-              {record.basis?.material === "clip-frames" ? " · отдельные кадры фрагмента" : ""}
-              {!record.basis ? " · основа не записана" : record.basis.outcome !== "seen" ? ` · ${evidenceBasisOutcomeLabels[record.basis.outcome]}` : ""}
-            </a>{" "}
-            <button
-              type="button"
-              className="telescopicLensChip"
-              data-evidence-lens={record.id}
-              aria-label={`Карточка опоры: ${record.label}`}
-            >
-              Карточка
-            </button></p>;
-          })() : supports.length > 1 ? (
-            <details className="articleSupport">
-              <summary>
-                {supports.length === 1 ? "Опора этого абзаца" : `Опоры этого абзаца · ${supports.length}`}
-              </summary>
-              <ul>
-                {supports.map((record, index) => {
-                  const evidenceHref = `${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`;
-                  return (
-                    <li key={index}>
-                      <span>{record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)}</span>
-                      <a href={evidenceHref}>
-                        {record.label}
-                        {record.basis?.material === "clip-frames" ? " · отдельные кадры фрагмента" : ""}
-                        {!record.basis ? " · основа не записана" : record.basis.outcome !== "seen" ? ` · ${evidenceBasisOutcomeLabels[record.basis.outcome]}` : ""}
-                      </a>
-                      <button
-                        type="button"
-                        className="telescopicLensChip"
-                        data-evidence-lens={record.id}
-                        aria-label={`Карточка опоры: ${record.label}`}
-                      >
-                        Карточка
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </details>
-          ) : null}
-        </>
-      );
-    }
-    case "aside":
-      return (
-        <aside className="articleAside" role="note" aria-label={block.label}>
-          <p className="microLabel">{block.label}</p>
-          <p>{block.text}</p>
-        </aside>
-      );
-    case "illustration":
-      return <ArticleIllustration block={block} />;
-    case "subhead":
-      return <h3 className="articleSubhead">{block.text}</h3>;
-    case "pullquote":
-      return (
-        <blockquote className="articlePullquote">
-          <p>{block.text}</p>
-          {block.attribution ? <cite>{block.attribution}</cite> : null}
-        </blockquote>
-      );
-    case "timeline":
-      return (
-        <ol className="articleTimeline" aria-label="Опорные точки разбора">
-          {block.items.map((item, index) => (
-            <li key={index}>
-              <span className="articleTimecode">{formatTimecode(item.timestampSeconds)}</span>
-              <p>{item.label}</p>
-              {(() => {
-                const record = evidenceById?.get(item.evidenceId);
-                if (!record) return null;
-                const evidenceHref = `${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`;
-                if (record.basis?.material === "clip-frames") {
-                  return (
-                    <div className="articleTimelineBasis">
-                      <a className="articleTimelineBasisLabel" href={evidenceHref}>{record.label}</a>
-                      <button
-                        type="button"
-                        className="telescopicLensChip"
-                        data-evidence-lens={record.id}
-                        aria-label={`Карточка опоры: ${record.label}`}
-                      >
-                        Карточка
-                      </button>
-                      <EvidenceBasisLine basis={record.basis} />
-                    </div>
-                  );
-                }
-                return (
-                  <p className="articleTimelineBasis">
-                    <a className="articleTimelineBasisLabel" href={evidenceHref}>
-                      {record.basis
-                        ? `${evidenceBasisMaterialLabels[record.basis.material]} · ${evidenceBasisOutcomeLabels[record.basis.outcome]}`
-                        : "основа проверки не записана"}
-                      {record.basis?.refusedAncestor ? " · исходная запись отклонена и переписана" : ""}
-                    </a>
-                    <button
-                      type="button"
-                      className="telescopicLensChip"
-                      data-evidence-lens={record.id}
-                      aria-label={`Карточка опоры: ${record.label}`}
-                    >
-                      Карточка
-                    </button>
-                  </p>
-                );
-              })()}
-              {item.still ? (() => {
-                const stillIndex = stillIndexByKey.get(`${sectionId}:${blockIndex}:${index}`);
-                return (
-                  <figure className="articleSceneStill">
-                    <div className="articleStillFrame">
-                      <picture>
-                        <source type="image/avif" srcSet={item.still.avifSrc} />
-                        <img src={item.still.src} width={item.still.width} height={item.still.height}
-                          alt={item.still.alt} loading="lazy" decoding="async" />
-                      </picture>
-                      {stillIndex !== undefined ? (
-                        <button
-                          type="button"
-                          className="articleStillZoomBtn"
-                          data-still-open={stillIndex}
-                          aria-label={`Увеличить кадр: ${item.label}`}
-                        >
-                          Увеличить кадр <span aria-hidden="true">⤢</span>
-                        </button>
-                      ) : null}
-                    </div>
-                    <figcaption>
-                      <span>{item.still.caption}</span>
-                      {item.still.samplingKind === "grid" ? (
-                        <small>Номинальная отметка сетки {formatTimecode(item.still.sampleTimeSeconds)} · шаг {item.still.samplingIntervalSeconds} с; время исходного кадра может отличаться</small>
-                      ) : item.still.samplingKind === "clip" ? (
-                        <small>Кадр из фрагмента {item.still.clip.file} · примерно {formatTimecode(item.still.sampleTimeSeconds)} по смещению в манифесте; точный таймкод исходника не проверен</small>
-                      ) : (
-                        <small>Прямая выборка исходного MKV около {formatTimecode(item.still.sampleTimeSeconds)}; точный PTS кадра не удостоверен</small>
-                      )}
-                      <small>{item.still.credit}</small>
-                    </figcaption>
-                  </figure>
-                );
-              })() : null}
-            </li>
-          ))}
-        </ol>
-      );
-    case "measurement": {
-      const view = describeMeasurement(block.measurement);
-      if (!view) return null;
-      return <MeasurementFigure view={view} text={block.text} />;
-    }
-    case "measurement-table":
-      return (
-        <ArticleTable blockId={block.id} caption={block.caption}>
-          <thead>
-            <tr>
-              {block.columns.map((column) => <th key={column} scope="col">{column}</th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {block.rows.map((row) => {
-              const view = describeMeasurement(row.measurement);
-              if (!view) return null;
-              return (
-                <tr key={row.id}>
-                  <th scope="row">
-                    {row.label}
-                    {/* The span and the rate belong to the row, not to a hover
-                        title: a reader comparing a 65-second window with a
-                        four-minute one should not have to divide. */}
-                    <small className="articleTableNote">{view.detail}</small>
-                  </th>
-                  <td>{view.primary}</td>
-                  <td>{view.secondary}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </ArticleTable>
-      );
-    case "corrections":
-      return <ArticleCorrectionTable block={block} filmSlug={filmSlug} spoilerLevel={spoilerLevel}
-        evidenceById={evidenceById} describeMeasurement={describeMeasurement} />;
-  }
-}
-
 export function ArticleView({
   article,
   filmSlug,
@@ -430,24 +123,111 @@ export function ArticleView({
   describeMeasurement,
   evidenceById,
   contextSourcesById,
-  formatTimecode,
   moduleHeadings,
   stillsCount = 0,
+  evidenceBasePath,
+  verdictCore,
+  lensSceneSummaries,
+  lensSources,
+  researchDraft,
 }: ArticleViewProps) {
+  const resolvedEvidenceBasePath = evidenceBasePath ?? `/films/${filmSlug}`;
   const { visibleSections, hiddenSections, nextHiddenLevel } = projection;
-  const stillIndexByKey = new Map<string, number>();
-  let nextStillIndex = 0;
+
+  const measurementsByKey: Record<string, ArticleMeasurementView> = {};
+  const referencedContextSourceIds = new Set<string>();
   for (const section of visibleSections) {
-    section.blocks.forEach((block, blockIndex) => {
-      if (block.kind !== "timeline") return;
-      block.items.forEach((item, itemIndex) => {
-        if (item.still) {
-          stillIndexByKey.set(`${section.id}:${blockIndex}:${itemIndex}`, nextStillIndex);
-          nextStillIndex += 1;
+    for (const block of section.blocks) {
+      if (block.kind === "paragraph" && block.contextSourceIds) {
+        for (const id of block.contextSourceIds) {
+          referencedContextSourceIds.add(id);
         }
-      });
-    });
+      } else if (block.kind === "measurement") {
+        const view = describeMeasurement(block.measurement);
+        if (view) {
+          measurementsByKey[measurementRefKey(block.measurement)] = view;
+        }
+      } else if (block.kind === "measurement-table") {
+        for (const row of block.rows) {
+          const view = describeMeasurement(row.measurement);
+          if (view) {
+            measurementsByKey[measurementRefKey(row.measurement)] = view;
+          }
+        }
+      } else if (block.kind === "corrections") {
+        for (const row of block.rows) {
+          if (row.measurement) {
+            const view = describeMeasurement(row.measurement);
+            if (view) {
+              measurementsByKey[measurementRefKey(row.measurement)] = view;
+            }
+          }
+        }
+      }
+    }
   }
+
+  const evidenceRecords = evidenceById ? Array.from(evidenceById.values()) : [];
+  const allowedEvidenceIdSet = new Set(evidenceRecords.map((record) => record.id));
+  const sanitizedSections = visibleSections.map((section) => ({
+    ...section,
+    blocks: section.blocks.map((block) => {
+      if (block.kind === "paragraph" && block.support) {
+        return {
+          ...block,
+          support: {
+            ...block.support,
+            evidenceIds: block.support.evidenceIds.filter((id) => allowedEvidenceIdSet.has(id)),
+          },
+        };
+      }
+      if (block.kind === "duel") {
+        return {
+          ...block,
+          sides: block.sides.map((side) => ({
+            ...side,
+            evidenceIds: side.evidenceIds.filter((id) => allowedEvidenceIdSet.has(id)),
+          })),
+        };
+      }
+      if (block.kind === "corrections") {
+        return {
+          ...block,
+          rows: block.rows.map((row) => ({
+            ...row,
+            evidenceId: row.evidenceId && allowedEvidenceIdSet.has(row.evidenceId) ? row.evidenceId : undefined,
+            evidenceIds: row.evidenceIds?.filter((id) => allowedEvidenceIdSet.has(id)),
+          })),
+        };
+      }
+      return block;
+    }),
+  }));
+  const sanitizedDecisions: DecisionModule[] = decisions.map((module) => ({
+    ...module,
+    options: module.options.map((option) => ({ ...option, support: undefined })),
+    facts: module.facts.map((fact) => ({ ...fact, support: undefined })),
+    pressures: module.pressures.map((pressure) => ({ ...pressure, support: undefined })),
+    dutiesOrGoods: module.dutiesOrGoods.map((duty) => ({ ...duty, support: undefined })),
+    editorialJudgment: module.editorialJudgment
+      ? { ...module.editorialJudgment, support: undefined }
+      : undefined,
+  }));
+  const contextSources: ArticleContextSourceSummary[] = [];
+  if (contextSourcesById) {
+    for (const id of referencedContextSourceIds) {
+      const source = contextSourcesById.get(id);
+      if (source) {
+        contextSources.push({
+          id: source.id,
+          url: source.url,
+          label: source.label,
+          publisher: source.publisher,
+        });
+      }
+    }
+  }
+
   const readingMinutes = articleReadingMinutes(article, projection);
   const complete = hiddenSections === 0;
   const readingSections = [
@@ -482,11 +262,12 @@ export function ArticleView({
         </div>
         <div className="articleHeaderLinks">
           <Link className="microLabel" href={withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}>← Разбор фильма</Link>
+          <Link className="microLabel" href={withSpoilerQuery(`/films/${filmSlug}/evidence`, spoilerLevel)}>Реестр опор →</Link>
           <Link className="microLabel" href={`/films/${filmSlug}/making`}>Как это снимали →</Link>
           {evidenceById && evidenceById.size > 0 ? (
             <a
               className="telescopicExplorerTrigger"
-              href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-register-title`}
+              href={`${withSpoilerQuery(resolvedEvidenceBasePath, spoilerLevel)}#evidence-register-title`}
               data-evidence-explorer="true"
             >
               Опоры разбора · {evidenceById.size}
@@ -515,67 +296,21 @@ export function ArticleView({
         </p>
       ) : null}
 
-      {visibleSections.map((section) => (
-        <section
-          key={section.id}
-          id={section.id}
-          className="sectionShell sectionRule articleSection"
-          aria-labelledby={`${section.id}-title`}
-        >
-          <div className="articleSectionHead">
-            <div className="sectionIndex">{section.eyebrow}</div>
-            <h2 id={`${section.id}-title`} tabIndex={-1}>{section.heading}</h2>
-            {section.standfirst ? <p className="sectionIntro">{section.standfirst}</p> : null}
-            {section.moduleIds?.length ? (
-              <div className="articleModuleLinks">
-                <span className="microLabel">
-                  {section.moduleIds.length > 1
-                    ? "Аналитические модули этого раздела"
-                    : "Аналитический модуль этого раздела"}
-                </span>
-                <ul>
-                  {section.moduleIds.map((moduleId) => (
-                    <li key={moduleId}>
-                      <Link
-                        className="articleModuleLink"
-                        href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#${moduleId}`}
-                      >
-                        {moduleHeadings?.[moduleId] ?? moduleId}
-                        <span aria-hidden="true">→</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </div>
-          {decisions.filter(module => section.moduleIds?.includes(module.id)).map(module => (
-            <details className="articleAnalysis articleVerdictContext" key={module.id}>
-              <summary>Карта решения: варианты, знание, давление</summary>
-              <DecisionModuleView module={module} />
-            </details>
-          ))}
-          <div className="articleBody">
-            {/* Projection keeps every block in its original section order; the
-                compact position key avoids serializing long editorial IDs twice. */}
-            {section.blocks.map((block, index) => (
-              <ArticleBlockView
-                key={index}
-                block={block}
-                sectionId={section.id}
-                blockIndex={index}
-                stillIndexByKey={stillIndexByKey}
-                filmSlug={filmSlug}
-                spoilerLevel={spoilerLevel}
-                describeMeasurement={describeMeasurement}
-                evidenceById={evidenceById}
-                contextSourcesById={contextSourcesById}
-                formatTimecode={formatTimecode}
-              />
-            ))}
-          </div>
-        </section>
-      ))}
+      <ArticleSectionsClient
+        visibleSections={sanitizedSections}
+        decisions={sanitizedDecisions}
+        filmSlug={filmSlug}
+        filmTitle={filmTitle}
+        spoilerLevel={spoilerLevel}
+        evidenceBasePath={resolvedEvidenceBasePath}
+        moduleHeadings={moduleHeadings}
+        evidenceRecords={evidenceRecords}
+        contextSources={contextSources}
+        measurementsByKey={measurementsByKey}
+        lensScenes={lensSceneSummaries}
+        lensSources={lensSources}
+        researchDraft={researchDraft}
+      />
 
       {complete && synthesis ? (
         <section id="article-verdict" className="sectionShell sectionRule articleSection articleVerdict" aria-labelledby="article-verdict-title">
@@ -585,9 +320,11 @@ export function ArticleView({
             <p className="sectionIntro">Качество кино и тяжесть показанного зла — разные оси, не один усреднённый балл.</p>
           </div>
           <div className="articleVerdictBody">
-            <div className="articleVerdictCore">
-              <VerdictCore />
-            </div>
+            {verdictCore ? (
+              <div className="articleVerdictCore">
+                {verdictCore}
+              </div>
+            ) : null}
             <dl className="articleVerdictGrid">
               {synthesis.facets.map(facet => (
                 <div key={facet.key}><dt>{facet.label}</dt><dd>{facet.value}</dd></div>

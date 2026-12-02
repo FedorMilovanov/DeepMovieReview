@@ -48,6 +48,12 @@ type SupportEntry = {
   support: ClaimSupport;
 };
 
+function compactClaimLabel(label: string, maxChars = 96): string {
+  const normalized = label.replace(/\s+/g, " ").trim();
+  if (normalized.length <= maxChars) return normalized;
+  return `${normalized.slice(0, maxChars - 1).trimEnd()}…`;
+}
+
 function addSupport(
   entries: SupportEntry[],
   id: string,
@@ -56,7 +62,7 @@ function addSupport(
 ) {
   if (!support) return;
   if (support.evidenceIds.length === 0 && (support.counterevidenceIds?.length ?? 0) === 0) return;
-  entries.push({ id, label, support });
+  entries.push({ id, label: compactClaimLabel(label), support });
 }
 
 export function collectModuleSupports(module: FilmModule): SupportEntry[] {
@@ -214,12 +220,14 @@ export function buildEvidenceLensPayload({
   visibleModules,
   spoilerLevel,
   samePageRegister,
+  registerRoutePath,
   allowedEvidenceIds,
 }: {
   filmPackage: FilmPackage;
   visibleModules: FilmModule[];
   spoilerLevel: SpoilerLevel;
   samePageRegister: boolean;
+  registerRoutePath?: string;
   allowedEvidenceIds?: ReadonlySet<string>;
 }): EvidenceLensPayload {
   const records = (filmPackage.evidence ?? [])
@@ -292,7 +300,7 @@ export function buildEvidenceLensPayload({
     filmTitle: filmPackage.film.title,
     registerBaseHref: samePageRegister
       ? ""
-      : withSpoilerQuery(`/films/${filmPackage.film.slug}`, spoilerLevel),
+      : withSpoilerQuery(registerRoutePath ?? `/films/${filmPackage.film.slug}`, spoilerLevel),
     researchDraft: filmPackage.research?.state === "SECONDARY_SOURCES",
     records,
     scenes,

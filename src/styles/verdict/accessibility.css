@@ -1,3 +1,15 @@
+html[data-reduced-motion="true"] .filmMoralLedger > li,
+html[data-reduced-motion="true"] .filmSynthesisFacets > article,
+html[data-reduced-motion="true"] .filmFinalVerdict {
+  animation: none;
+  translate: none;
+  filter: none;
+}
+
+html[data-reduced-motion="true"] .filmMoralLedger > li::before {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .filmMoralLedger > li,
   .filmSynthesisFacets > article,

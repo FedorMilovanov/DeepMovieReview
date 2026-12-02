@@ -23,7 +23,15 @@ export function safariProbe(name) {
   return probes[name];
 }
 
-export async function safariDesktop({ run = nativeRun, ci = process.env.GITHUB_ACTIONS === "true" } = {}) {
+export const SAFARI_READINESS_TIMEOUT_MS = 90000;
+export const SAFARI_READINESS_POLL_MS = 100;
+
+export async function safariDesktop({
+  run = nativeRun,
+  ci = process.env.GITHUB_ACTIONS === "true",
+  readinessTimeoutMs = SAFARI_READINESS_TIMEOUT_MS,
+  readinessPollMs = SAFARI_READINESS_POLL_MS,
+} = {}) {
   const osa = (script, ...args) => run("/usr/bin/osascript", ["-e", script, ...args.map(String)]);
   let previous, changed = false, windowId;
   async function restorePreference() {
@@ -62,13 +70,14 @@ export async function safariDesktop({ run = nativeRun, ci = process.env.GITHUB_A
       sceneSupport: () => read("sceneSupport"),
       async goto(url) {
         await osa('on run argv\ntell application "Safari" to set URL of current tab of window id (item 1 of argv as integer) to item 2 of argv\nend run', windowId, url);
-        const deadline = Date.now() + 90000;
+        const deadline = Date.now() + readinessTimeoutMs;
+        let last;
         while (Date.now() < deadline) {
-          const state = await read("ready");
-          if (state.href === url && state.readyState === "complete" && state.fonts === "loaded") return;
-          await delay(100);
+          last = await read("ready");
+          if (last.href === url && last.readyState === "complete" && last.fonts === "loaded") return;
+          await delay(readinessPollMs);
         }
-        throw new Error(`Native Safari page/fonts readiness timed out: ${url}`);
+        throw new Error(`Native Safari page/fonts readiness timed out: ${url}; last observed ${JSON.stringify(last ?? null)}`);
       },
       async resize(width, height) {
         assert.ok(Number.isInteger(width) && Number.isInteger(height) && width > 0 && height > 0);

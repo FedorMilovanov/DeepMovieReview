@@ -93,7 +93,6 @@ export function FilmSceneTable({
                                 type="button"
                                 className="telescopicLensChip"
                                 data-evidence-lens={record.id}
-                                aria-label={`Карточка опоры: ${record.label}`}
                               >
                                 Карточка
                               </button>

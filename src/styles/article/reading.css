@@ -57,12 +57,16 @@
    not asked for stillness. No JavaScript, no observation loop. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .articleIllustration {
+    html:not([data-reduced-motion="true"]) .articleIllustration {
       animation: article-figure-in linear both;
       animation-timeline: view();
       animation-range: entry 4% cover 24%;
     }
   }
+}
+
+html[data-reduced-motion="true"] .articleIllustration {
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

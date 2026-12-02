@@ -77,7 +77,6 @@ function EvidenceCard({
           type="button"
           className="telescopicLensChip"
           data-evidence-lens={record.id}
-          aria-label={`Карточка опоры: ${record.label}`}
         >
           Карточка
         </button>
@@ -307,7 +306,6 @@ function EvidenceRegister({
                       type="button"
                       className="telescopicLensChip"
                       data-evidence-lens={record.id}
-                      aria-label={`Карточка опоры: ${record.label}`}
                     >
                       Карточка
                     </button>

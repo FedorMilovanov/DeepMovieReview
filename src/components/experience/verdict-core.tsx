@@ -171,9 +171,13 @@ export function VerdictCore() {
     }
   }, [backend, reportRendererBackend, reportRendererFailure, tier]);
 
-  const opticsAnimate = !reducedMotion && inViewport && documentVisible
-    ? { rotate: [0, 2.5, 0], opacity: [0.68, 0.9, 0.68] }
-    : { rotate: 0, opacity: 0.68 };
+  const shouldAnimateOptics =
+    backend !== "unknown" &&
+    tier !== "LITE" &&
+    !reducedMotion &&
+    !forcedColors &&
+    inViewport &&
+    documentVisible;
 
   return (
     <div
@@ -214,12 +218,16 @@ export function VerdictCore() {
         fallback
       )}
 
-      <motion.div
-        className={styles.optics}
-        aria-hidden="true"
-        animate={opticsAnimate}
-        transition={{ duration: 12, repeat: reducedMotion ? 0 : Infinity, ease: "easeInOut" }}
-      />
+      {shouldAnimateOptics ? (
+        <motion.div
+          className={styles.optics}
+          aria-hidden="true"
+          animate={{ rotate: [0, 2.5, 0], opacity: [0.68, 0.9, 0.68] }}
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+        />
+      ) : (
+        <div className={styles.optics} aria-hidden="true" />
+      )}
       <div className={styles.meta} aria-hidden="true">
         <span>Ядро вердикта / адаптивно</span>
         <span>{backend.toUpperCase()} · {tier}</span>
