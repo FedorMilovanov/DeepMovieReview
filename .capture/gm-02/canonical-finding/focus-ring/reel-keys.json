@@ -1,0 +1,68 @@
+[
+  {
+    "mode": "card-focused",
+    "start": {
+      "scrollLeft": 0,
+      "max": 302,
+      "active": "coverReelLink filmRow",
+      "fv": true
+    },
+    "afterRight": {
+      "scrollLeft": 297,
+      "max": 297,
+      "active": "coverReelLink filmRow",
+      "fv": true
+    },
+    "afterRight2": {
+      "scrollLeft": 297,
+      "max": 297,
+      "active": "coverReelLink filmRow",
+      "fv": true
+    },
+    "afterEnd": {
+      "scrollLeft": 297,
+      "max": 297,
+      "active": "coverReelLink filmRow",
+      "fv": true
+    },
+    "afterLeft": {
+      "scrollLeft": 0,
+      "max": 297,
+      "active": "coverReelLink filmRow",
+      "fv": true
+    }
+  },
+  {
+    "mode": "track-focused",
+    "start": {
+      "scrollLeft": 0,
+      "max": 302,
+      "active": "coverReelTrack",
+      "fv": true
+    },
+    "afterRight": {
+      "scrollLeft": 302,
+      "max": 302,
+      "active": "coverReelTrack",
+      "fv": true
+    },
+    "afterRight2": {
+      "scrollLeft": 302,
+      "max": 302,
+      "active": "coverReelTrack",
+      "fv": true
+    },
+    "afterEnd": {
+      "scrollLeft": 302,
+      "max": 302,
+      "active": "coverReelTrack",
+      "fv": true
+    },
+    "afterLeft": {
+      "scrollLeft": 0,
+      "max": 302,
+      "active": "coverReelTrack",
+      "fv": true
+    }
+  }
+]

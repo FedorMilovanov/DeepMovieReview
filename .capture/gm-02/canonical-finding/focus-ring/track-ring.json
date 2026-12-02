@@ -1,0 +1,58 @@
+[
+  {
+    "width": 390,
+    "g": {
+      "active": "journalFilms coverReelSection",
+      "tag": "DIV",
+      "fv": true,
+      "outline": "3px none rgb(242, 238, 230)",
+      "offset": "0px",
+      "rect": {
+        "x": 0,
+        "y": 162,
+        "w": 390,
+        "h": 422.1875
+      },
+      "ringOuter": {
+        "x": -3,
+        "y": 159,
+        "w": 396,
+        "h": 428.1875
+      },
+      "parentOverflow": "visible",
+      "parentClass": "",
+      "padL": "0px",
+      "marL": "0px",
+      "viewportH": 900,
+      "overflow": 0
+    }
+  },
+  {
+    "width": 1440,
+    "g": {
+      "active": "journalFilms coverReelSection",
+      "tag": "DIV",
+      "fv": true,
+      "outline": "3px none rgb(242, 238, 230)",
+      "offset": "0px",
+      "rect": {
+        "x": 0,
+        "y": 176,
+        "w": 1440,
+        "h": 479.328125
+      },
+      "ringOuter": {
+        "x": -3,
+        "y": 173,
+        "w": 1446,
+        "h": 485.328125
+      },
+      "parentOverflow": "visible",
+      "parentClass": "",
+      "padL": "0px",
+      "marL": "0px",
+      "viewportH": 900,
+      "overflow": 0
+    }
+  }
+]

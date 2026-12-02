@@ -24,9 +24,13 @@
 .coverReelTrack { list-style:none; margin:-12px 0 0; padding:12px 0 1rem; display:grid; grid-auto-flow:column; grid-auto-columns:min(680px,86%); gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:rgba(232,203,161,.4) transparent; }
 /* РЕД.84 (MAX SOLO W11) — room for the card's focus ring, but only while a
    keyboard focus is inside the reel: 5px = 2px outline + 3px offset. The negative
-   inline margin cancels the padding, so the card's own coordinate does not move
-   and no adjacent card is exposed during ordinary scrolling. Measured on the
-   exact candidate: 0 gold pixels on the left contour in 9/9 contexts before,
+   inline margin cancels the padding, so the card's own coordinate does not move.
+   Scope of the guarantee, measured: with no keyboard focus inside the reel the
+   gutter is absent (padding 0) and neighbour slivers are 0.00 px, including
+   after pointer scrolling and after blur. While focus IS inside and the track
+   is scrolled, up to 5 px of the neighbouring card can show — the same peek the
+   permanent gutter has, and the price of giving the ring room inside a clipping
+   container. Ring: 0 gold pixels on the left contour in 9/9 contexts before,
    416–2204 after; card left, scroll offset and document height unchanged. */
 .coverReelTrack:has(.coverReelLink:focus-visible) { margin-inline:-5px; padding-inline:5px; scroll-padding-inline:5px; }
 .coverReelTrack:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:4px; border-radius:16px; }
