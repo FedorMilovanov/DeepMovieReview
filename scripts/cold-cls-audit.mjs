@@ -42,6 +42,22 @@ const out = process.env.COLD_CLS_AUDIT_DIR ?? "cold-cls-report";
 // Same seven widths as canonical-reader-audit. A narrower set is not a cheaper
 // version of this gate, it is a different gate: prototype G measured 0.0145 at
 // 390/768/1440 and 0.3343 at 320px on the same build.
+// Третья цель — «скроллящий читатель» (GAUGE §AL.3). Приехавший по якорю и
+// оставшийся на месте читатель и читатель, который скроллит ДО приезда шрифтов,
+// получают на одной странице разные числа: API сдвигов считает только то, что
+// во вьюпорте, поэтому якорный прогон не видит сдвиг далёких секций.
+// Ловушка протокола: waitUntil "load" дожидается веб-шрифтов, скролл случается
+// уже после свопа и замер даёт ноль. Здесь обязан быть "commit", а задержка
+// шрифтов — больше момента первого скролла.
+const scrolling = (process.env.SCROLLING ?? "1") !== "0";
+const scrollFontDelayMs = Number(process.env.SCROLL_FONT_DELAY_MS ?? 3000);
+const scrollAtMs = Number(process.env.SCROLL_AT_MS ?? 1200);
+const scrollWindowMs = Number(process.env.SCROLL_WINDOW_MS ?? 3500);
+const scrollTargets = [
+  { name: "scroll-mid-h3", id: "truman-article-props-grater-head" },
+  { name: "scroll-late-h2", id: "truman-article-verdict-title" },
+];
+
 const widths = (process.env.WIDTHS
   ? process.env.WIDTHS.split(",").map(pair => pair.split("x").map(Number))
   : [[320, 568], [390, 844], [430, 932], [768, 1024], [1280, 800], [1440, 900], [1920, 1080]]);
@@ -142,6 +158,85 @@ async function measure(entry, width, height, fontDelayMs, run, mode) {
   }
 }
 
+async function measureScrolling(target, width, height, run, mode) {
+  const context = await browser.newContext({
+    viewport: { width, height },
+    reducedMotion: "reduce",
+  });
+  let fontRequests = 0;
+  const pageErrors = [];
+  try {
+    await context.route("**/*.woff2", async route => {
+      fontRequests++;
+      if (mode === "abort") return route.abort();
+      await new Promise(resolve => setTimeout(resolve, scrollFontDelayMs));
+      return route.continue();
+    });
+    const page = await context.newPage();
+    page.on("pageerror", error => pageErrors.push(error.message));
+    await page.addInitScript(() => {
+      window.__cls = 0;
+      window.__shifts = [];
+      new PerformanceObserver(list => {
+        for (const entry of list.getEntries()) {
+          if (!entry.hadRecentInput) {
+            window.__cls += entry.value;
+            window.__shifts.push({ value: +entry.value.toFixed(4), at: Math.round(entry.startTime) });
+          }
+        }
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    // "commit", не "load": иначе скролл произойдёт после свопа и класс не проявится.
+    const response = await page.goto(`${base}/films/the-truman-show?spoilers=full`, { waitUntil: "commit" });
+    const status = response?.status() ?? 0;
+    const started = Date.now();
+    const wait = scrollAtMs - (Date.now() - started);
+    if (wait > 0) await page.waitForTimeout(wait);
+    const before = await page.evaluate(id => {
+      const element = document.getElementById(id);
+      if (!element) return null;
+      element.scrollIntoView({ block: "start", behavior: "instant" });
+      return { scrollY: Math.round(scrollY), top: +element.getBoundingClientRect().top.toFixed(2), height: +element.getBoundingClientRect().height.toFixed(2) };
+    }, target.id);
+    const remaining = scrollWindowMs - (Date.now() - started);
+    if (remaining > 0) await page.waitForTimeout(remaining);
+    const after = await page.evaluate(id => {
+      const element = document.getElementById(id);
+      return {
+        cls: +window.__cls.toFixed(4),
+        shifts: window.__shifts.slice(-6),
+        scrollY: Math.round(scrollY),
+        top: element ? +element.getBoundingClientRect().top.toFixed(2) : null,
+        height: element ? +element.getBoundingClientRect().height.toFixed(2) : null,
+        fontsStatus: document.fonts.status,
+      };
+    }, target.id);
+    const row = {
+      entry: target.name, width, height, run, mode: mode === "abort" ? "scroll-abort" : "scroll-delay",
+      fontDelayMs: scrollFontDelayMs, scrollAtMs, windowMs: scrollWindowMs,
+      status, fontRequests, found: before !== null,
+      cls: after.cls, shifts: after.shifts,
+      scrollDrift: before ? after.scrollY - before.scrollY : null,
+      targetDeparture: before && after.top !== null ? +(after.top - before.top).toFixed(2) : null,
+      heightChange: before && after.height !== null ? +(after.height - before.height).toFixed(2) : null,
+      fontsStatus: after.fontsStatus, pageErrors,
+    };
+    report.results.push(row);
+    const label = `${target.name} ${width}px ${mode === "abort" ? "abort" : `+${scrollFontDelayMs}ms`} run ${run}`;
+    if (status !== 200) failure(`${label}: HTTP ${status}`);
+    if (!row.found) failure(`${label}: scroll target #${target.id} absent`);
+    if (fontRequests === 0) failure(`${label}: no woff2 requests intercepted, the cold path was not exercised`);
+    if (pageErrors.length) failure(`${label}: pageerror ${pageErrors.join("; ")}`);
+    if (mode !== "abort" && row.cls > maxCls) {
+      failure(`${label}: scrolling-reader CLS ${row.cls} > ${maxCls} (scrollDrift ${row.scrollDrift}px, heightChange ${row.heightChange}px)`);
+    }
+    checkpoint();
+    return row;
+  } finally {
+    await context.close();
+  }
+}
+
 try {
   for (const entry of entries) {
     for (const [width, height] of widths) {
@@ -162,13 +257,39 @@ try {
       }
     }
   }
+  if (scrolling) {
+    for (const target of scrollTargets) {
+      for (const [width, height] of widths) {
+        for (let run = 1; run <= runs; run++) {
+          const delayed = await measureScrolling(target, width, height, run, "delay");
+          if (!control) continue;
+          const aborted = await measureScrolling(target, width, height, run, "abort");
+          report.results.push({
+            entry: target.name, width, run, mode: "scroll-attribution",
+            fontAttributableCls: +(delayed.cls - aborted.cls).toFixed(4),
+            nonFontRemainderCls: aborted.cls,
+          });
+          checkpoint();
+        }
+      }
+    }
+  }
 } finally {
   await browser.close();
 }
 
 const measured = report.results.filter(row => row.mode === "delay");
 const worst = measured.reduce((max, row) => Math.max(max, row.cls), 0);
-console.log(`\n${measured.length} cold runs, ${report.failures.length} failures, worst cold CLS ${worst} (budget ${maxCls})`);
+const scrolled = report.results.filter(row => row.mode === "scroll-delay");
+const worstScroll = scrolled.reduce((max, row) => Math.max(max, row.cls), 0);
+console.log(`\n${measured.length} anchored cold runs, worst ${worst}; ${scrolled.length} scrolling-reader runs, worst ${worstScroll} (budget ${maxCls})`);
+console.log(`${report.failures.length} failures`);
+if (scrolled.length) {
+  console.log("  scrolling reader (arrived-by-anchor numbers do not cover this reader):");
+  for (const row of scrolled) {
+    console.log(`    ${row.entry} ${row.width}px run ${row.run}: CLS ${row.cls}, scrollDrift ${row.scrollDrift}px, targetDeparture ${row.targetDeparture}px, heightChange ${row.heightChange}px`);
+  }
+}
 for (const row of report.results.filter(entry => entry.mode === "attribution")) {
   console.log(`  ${row.entry} ${row.width}px +${row.fontDelayMs}ms run ${row.run}: font ${row.fontAttributableCls} / non-font ${row.nonFontRemainderCls} (${row.fontSharePercent}% font)`);
 }
