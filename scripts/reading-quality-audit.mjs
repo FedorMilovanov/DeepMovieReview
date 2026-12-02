@@ -704,7 +704,7 @@ try {
         await page.screenshot({ path: `${dir}/reader-${viewport.label}-entry.png` });
 
         const paragraph = page.locator("#truman-article-method-2");
-        const support = paragraph.locator("xpath=following-sibling::details[contains(@class, 'articleSupport')][1]").or(page.locator("details.articleSupport").first());
+        const support = paragraph.locator("xpath=following-sibling::details[contains(@class, 'articleSupport')][1]");
         await support.locator("summary").click();
         assert.equal(await support.evaluate(el => el.open), true);
         assert.ok(await support.locator("a[href*='#evidence-']").first().isVisible());
