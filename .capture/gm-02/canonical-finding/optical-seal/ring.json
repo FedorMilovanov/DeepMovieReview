@@ -1,0 +1,26 @@
+[
+ {
+  "vw": 320,
+  "focused": true,
+  "left": 358,
+  "right": 362,
+  "top": 360,
+  "bottom": 547
+ },
+ {
+  "vw": 360,
+  "focused": true,
+  "left": 382,
+  "right": 386,
+  "top": 355,
+  "bottom": 553
+ },
+ {
+  "vw": 390,
+  "focused": true,
+  "left": 412,
+  "right": 419,
+  "top": 346,
+  "bottom": 560
+ }
+]

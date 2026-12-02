@@ -7695,6 +7695,24 @@ test("cover reel states the draft status once, in the right slot", () => {
   // data-upcoming on the group); it is verified in the browser probe, not here.
 });
 
+test("optical seal stays a decoration: gated by room, forced-colors and pointer", () => {
+  const svg = readFileSync("public/art/optical-seal.svg", "utf8");
+  assert.ok(svg.startsWith("<svg"), "the seal is a standalone SVG");
+  assert.ok(!/<script|<image|href=/.test(svg), "no scripts, no embedded rasters, no external references");
+  assert.ok(svg.length < 12000, "the authored seal stays small enough to inline in a background");
+  for (const file of ["src/styles/article/body.css", "src/styles/study/base.css"]) {
+    const css = readFileSync(file, "utf8");
+    const rule = css.split("\n").find(line => line.includes("optical-seal.svg"));
+    assert.ok(rule, `${file} places the seal`);
+    assert.ok(/pointer-events:none/.test(rule!), "the seal never takes pointer events");
+    assert.ok(/content:""/.test(rule!), "the seal is a pseudo-element, not DOM content");
+    // An oversized mark needs negative space; below 900px it is dropped, not shrunk.
+    const gate = css.slice(0, css.indexOf(rule!));
+    assert.ok(/@media \(min-width:900px\)/.test(gate.slice(gate.lastIndexOf("@media"))), "the seal is gated by available room");
+    assert.ok(/@media \(forced-colors:active\)[^\n]*::after\s*\{\s*display:none/.test(css), "forced-colors drops the decoration");
+  }
+});
+
 test("cover reel never pairs an aspect ratio with a px height floor", () => {
   const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
   // A px min-height combined with aspect-ratio sets a minimum WIDTH: 220px at

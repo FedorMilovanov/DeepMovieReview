@@ -410,3 +410,17 @@
  .articleMeasurement figcaption { color:var(--instrument-muted); }
 }
 @media screen and (max-width:45em) { .articleTimeline li { grid-template-columns:minmax(0,1fr); gap:.4rem; } }
+
+/* РЕД.87 — optical seal at the article threshold, where the reader enters the
+   scene study. Independently authored geometry, not art-pool bytes (rights
+   unverified, PR #158); generator: .capture/gm-02/art-slice/make-optical-seal.py.
+   The arc is cut by its own top/right edges so it reads as running past the
+   corner without adding layout overflow. Below 900px the column has no negative
+   space to host an oversized mark — a shrunken arc reads as a smudge, so the
+   seal is dropped there rather than scaled into noise. */
+@media (min-width:900px) {
+  .articleHeader { position:relative; }
+  .articleHeader::after { content:""; position:absolute; inset-block-start:0; inset-inline-end:0; width:min(420px,32vw); aspect-ratio:1; background:url("/art/optical-seal.svg") no-repeat top right/contain; opacity:.55; pointer-events:none; z-index:0; }
+  .articleHeader > * { position:relative; z-index:1; }
+}
+@media (forced-colors:active) { .articleHeader::after { display:none; } }

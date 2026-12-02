@@ -347,3 +347,12 @@
   .studyEntry { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding: var(--space-4); }
   .studyEntryOrb { width: 3.5rem; height: 3.5rem; }
 }
+
+/* РЕД.87 — optical seal at the study threshold, tightest of the two. Same
+   authored geometry and the same room requirement as the article header. */
+@media (min-width:900px) {
+  .studyHeader { position:relative; }
+  .studyHeader::after { content:""; position:absolute; inset-block-start:-1.5rem; inset-inline-end:-1rem; width:min(340px,28vw); aspect-ratio:1; background:url("/art/optical-seal.svg") no-repeat top right/contain; opacity:.5; pointer-events:none; z-index:0; }
+  .studyHeader > * { position:relative; z-index:1; }
+}
+@media (forced-colors:active) { .studyHeader::after { display:none; } }
