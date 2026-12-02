@@ -71,13 +71,12 @@ async function verifyCorrectedEvidenceNavigation(page) {
   await page.waitForURL(`${base}${callHref}`);
   const callRecord = page.locator("#evidence-truman-ev-knife-call");
   await callRecord.waitFor({ state: "visible" });
-  await callRecord.locator(".evidenceRegisterBasis:visible > summary").click();
-  const callBasis = await callRecord.locator(".evidenceBasis:visible").innerText();
+  const callBasis = await readEvidenceBasis(page, callRecord);
   assert.match(callBasis, /встроенные субтитры.*не проверяет звук.*1 наблюдение.*блок 391/i);
   assert.doesNotMatch(callBasis, /общая основа родительской записи/i);
   const amnesia = page.locator("#evidence-truman-ev-reunion-amnesia");
-  await amnesia.locator(".evidenceRegisterBasis:visible > summary").click();
-  assert.match(await amnesia.locator(".evidenceBasis:visible").innerText(), /встроенные субтитры.*4 наблюдения.*блоки 487–490/i);
+  await reveal(page, amnesia);
+  assert.match(await readEvidenceBasis(page, amnesia), /встроенные субтитры.*4 наблюдения.*блоки 487–490/i);
 
   await page.goto(`${film}/article?spoilers=FULL`, { waitUntil: "load" });
   const correction = page.locator(".articleCorrections tr").filter({ hasText: "FilmPlotHub" });
@@ -89,8 +88,26 @@ async function verifyCorrectedEvidenceNavigation(page) {
   await page.waitForURL(`${base}${href}`);
   const escape = page.locator("#evidence-truman-ev-escape");
   await escape.waitFor({ state: "visible" });
-  await escape.locator(".evidenceRegisterBasis:visible > summary").click();
-  assert.match(await escape.locator(".evidenceBasis:visible").innerText(), /встроенные субтитры.*блоки 603–604/i);
+  assert.match(await readEvidenceBasis(page, escape), /встроенные субтитры.*блоки 603–604/i);
+}
+
+async function reveal(page, locator) {
+  const disclosures = locator.locator("xpath=ancestor-or-self::details");
+  const count = await disclosures.count();
+  for (let index = 0; index < count; index++) {
+    const disclosure = disclosures.nth(index);
+    if (await disclosure.evaluate((element) => element.open)) continue;
+    await disclosure.locator(":scope > summary").focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await disclosure.evaluate((element) => element.open), true,
+      "a reader can open this disclosure with the keyboard");
+  }
+}
+
+async function readEvidenceBasis(page, record) {
+  const disclosure = record.locator(".evidenceRegisterBasis:visible").first();
+  await reveal(page, disclosure);
+  return record.locator(".evidenceBasis:visible").first().innerText();
 }
 
 async function check(name, page, action) {

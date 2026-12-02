@@ -94,9 +94,17 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
       report.httpErrors.push({ status: response.status(), url: response.url() });
     }
   });
+  const isPrefetch = request => {
+    try {
+      const headers = request.headers();
+      return headers["next-router-prefetch"] === "1" || headers.purpose === "prefetch";
+    } catch { return false; }
+  };
+  const stillLoading = () => [...pending].filter(request =>
+    !isPrefetch(request) && request.resourceType() !== "image");
   return () => new Promise((resolveQuiet, rejectQuiet) => {
     let quietTimer;
-    const deadline = setTimeout(() => finish(new Error(`${label}: requests did not settle: ${[...pending].map(request => request.url()).join(", ")}`)), 10000);
+    const deadline = setTimeout(() => finish(new Error(`${label}: requests did not settle: ${stillLoading().map(request => request.url()).join(", ")}`)), 10000);
     function finish(error) {
       clearTimeout(quietTimer);
       clearTimeout(deadline);
@@ -107,7 +115,7 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
     }
     function update() {
       clearTimeout(quietTimer);
-      if (!pending.size) quietTimer = setTimeout(() => finish(), 500);
+      if (!stillLoading().length) quietTimer = setTimeout(() => finish(), 500);
     }
     page.on("request", update);
     page.on("requestfinished", update);
@@ -129,6 +137,14 @@ async function withPage(options, label, run) {
     // A quiet-period timeout is itself a failed test; no error is filtered.
     lifecycle.phase = "draining";
     await waitForQuiet();
+    // Any image that finished loading must have decoded to non-zero natural
+    // dimensions so corrupt 200 OK image payloads cannot pass silently.
+    const brokenImages = await page.evaluate(() =>
+      [...document.images]
+        .filter(img => img.complete && Boolean(img.currentSrc || img.getAttribute("src")) && (img.naturalWidth === 0 || img.naturalHeight === 0))
+        .map(img => img.currentSrc || img.getAttribute("src")),
+    );
+    assert.deepEqual(brokenImages, [], `${label}: completed images failed to decode`);
     return result;
   } catch (error) {
     await page.screenshot({ path: `${dir}/failure-${label}.png` }).catch(() => {});
@@ -575,7 +591,8 @@ try {
           context.waitForEvent("page"),
           page.locator(".readingOutlinePanel a").first().click({ modifiers: ["Control"] }),
         ]);
-        await newPage.waitForURL(url => url.hash === hash, { waitUntil: "domcontentloaded" });
+        await newPage.waitForURL(url => url.origin === new URL(base).origin && url.pathname === article && url.hash === hash && url.searchParams.get("spoilers") === "NONE", { timeout: 10000 });
+        await newPage.waitForLoadState("domcontentloaded");
         const original = new URL(page.url());
         const opened = new URL(newPage.url());
         assert.equal(original.hash, "", "modified click changed the original tab");

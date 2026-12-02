@@ -1,7 +1,7 @@
 "use client";
 
 import { createPortal } from "react-dom";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useHydrated } from "@/lib/use-hydrated";
 
 type ReadingSection = { id: string; number: number; heading: string };
@@ -15,9 +15,55 @@ export function ReadingOutline({ sections }: { sections: ReadingSection[] }) {
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const pendingLanding = useRef<(() => void) | null>(null);
+  const fallbackHrefRef = useRef<string | null>(null);
+  const pendingFocusHrefRef = useRef<string | null>(null);
+
+  useLayoutEffect(() => {
+    if (!hydrated) {
+      const activeEl = document.activeElement;
+      if (
+        activeEl instanceof HTMLAnchorElement &&
+        activeEl.closest('nav.articleOutline[aria-label="Разделы статьи без JavaScript"]')
+      ) {
+        fallbackHrefRef.current = activeEl.getAttribute("href");
+      }
+      return;
+    }
+    document.documentElement.dataset.js = "on";
+    const win = window as unknown as { __dmrFallbackOutlineHref?: string | null };
+    const handoffHref = fallbackHrefRef.current ?? win.__dmrFallbackOutlineHref ?? null;
+    if (!handoffHref) return;
+    fallbackHrefRef.current = null;
+    win.__dmrFallbackOutlineHref = null;
+    pendingFocusHrefRef.current = handoffHref;
+    const panel = root.current?.querySelector<HTMLElement>(".readingOutlinePanel");
+    if (panel) panel.hidden = false;
+    trigger.current?.setAttribute("aria-expanded", "true");
+    const targetLink =
+      root.current?.querySelector<HTMLAnchorElement>(`.readingOutlinePanel a[href="${handoffHref}"]`) ??
+      trigger.current;
+    targetLink?.focus({ preventScroll: true });
+    queueMicrotask(() => {
+      setOpen(true);
+      setPinned(true);
+    });
+  }, [hydrated]);
+
+  useLayoutEffect(() => {
+    if (!open || !pendingFocusHrefRef.current) return;
+    const handoffHref = pendingFocusHrefRef.current;
+    pendingFocusHrefRef.current = null;
+    const focusTarget = () => {
+      const targetLink =
+        root.current?.querySelector<HTMLAnchorElement>(`.readingOutlinePanel a[href="${handoffHref}"]`) ??
+        trigger.current;
+      targetLink?.focus({ preventScroll: true });
+    };
+    focusTarget();
+    requestAnimationFrame(focusTarget);
+  }, [open]);
 
   useEffect(() => {
-    document.documentElement.dataset.js = "on";
     // Read the section boundaries, not just the most recent observer batch.
     // A section can span several screens; reverse scroll and hash jumps must
     // still identify the last section that crossed the reading line.

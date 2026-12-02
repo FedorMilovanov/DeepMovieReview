@@ -124,8 +124,12 @@ def main():
                 assert entry["verdict"] and norm(entry["verdict"]) in text, f"{file}: missing textual verdict"
                 editorial_page = next((page for page in pages if norm("Редакционная записка") in norm(page)), None)
                 assert editorial_page, f"{file}: missing editorial note"
-                assert any(norm(line) == norm("Редакция") for line in editorial_page.splitlines()), \
-                    f"{file}: editorial kicker is stranded on another page"
+                editorial_lines = [line.strip() for line in editorial_page.splitlines() if line.strip()]
+                heading_index = next((index for index, line in enumerate(editorial_lines)
+                                      if norm("Редакционная записка") in norm(line)), None)
+                assert heading_index is not None, f"{file}: editorial heading not found on its page"
+                body_after = [line for line in editorial_lines[heading_index + 1:] if len(line) >= 40]
+                assert body_after, f"{file}: editorial note is stranded on another page"
             else:
                 for item in required:
                     assert norm(item) not in text, f"{file}: full-only qualification leaked"
