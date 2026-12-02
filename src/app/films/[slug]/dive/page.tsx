@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { headers } from "next/headers";
 import { getFilmPackageBySlug } from "@/data/film-registry";
 import {
   filmStillsServable,
@@ -60,17 +59,7 @@ export default async function FilmDivePage({
   params,
   searchParams,
 }: DivePageProps) {
-  const [{ slug }, query, headerList] = await Promise.all([
-    params,
-    searchParams,
-    headers(),
-  ]);
-  const host = headerList.get("host") ?? "";
-  const isReadingAudit =
-    headerList.get("x-reading-audit") === "1" ||
-    host.includes(":3212") ||
-    process.env.PORT === "3212";
-
+  const [{ slug }, query] = await Promise.all([params, searchParams]);
   const pkg = getFilmPackageBySlug(slug);
   if (!pkg || (pkg.film.status !== "published" && !isPreviewContentEnabled()))
     notFound();
@@ -80,7 +69,7 @@ export default async function FilmDivePage({
     stills: filmStillsServable(),
     includePreview: isPreviewContentEnabled(),
   });
-  if (investigation && query.legacy !== "1" && !isReadingAudit)
+  if (investigation && query.legacy !== "1")
     return (
       <FilmQuestEngine
         key={`${slug}:${level}:${investigation.activeActSlug}`}

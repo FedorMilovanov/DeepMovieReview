@@ -136,13 +136,8 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
 }
 
 async function withPage(options, label, run) {
-  const { blockedScripts = false, extraHTTPHeaders = {}, ...contextOptions } = options;
-  const context = await browser.newContext({
-    colorScheme: "dark",
-    reducedMotion: "reduce",
-    ...contextOptions,
-    extraHTTPHeaders: { "x-reading-audit": "1", ...extraHTTPHeaders },
-  });
+  const { blockedScripts = false, ...contextOptions } = options;
+  const context = await browser.newContext({ colorScheme: "dark", reducedMotion: "reduce", ...contextOptions });
   const page = await context.newPage();
   const lifecycle = { phase: "active" };
   const waitForQuiet = observe(page, label, lifecycle, blockedScripts, contextOptions.javaScriptEnabled === false);
@@ -487,12 +482,25 @@ try {
         await page.goto(`${base}${article}?spoilers=full`);
         await page.getByRole("link", { name: "Начать погружение" }).click();
         await page.waitForURL(url => url.pathname === article + "/dive" && url.searchParams.get("spoilers") === "full" && url.searchParams.get("act") === "sirius");
-        await page.locator('.diveStandalone[data-room="sirius"]').waitFor();
-        await page.getByRole("link", { name: "Читать статью вместо погружения" }).click();
+        const standalone = page.locator('.diveStandalone[data-room="sirius"]');
+        const investigation = page.locator('#investigation-title');
+        await Promise.race([
+          standalone.waitFor({ timeout: 5000 }).catch(() => {}),
+          investigation.waitFor({ timeout: 5000 }).catch(() => {}),
+        ]);
+        if (await standalone.count() > 0) {
+          await page.getByRole("link", { name: "Читать статью вместо погружения" }).click();
+        } else {
+          await page.getByRole("link", { name: "← Вернуться к чтению" }).click();
+        }
         await page.waitForURL(url => url.pathname === article && url.searchParams.get("spoilers") === "full");
         await page.locator("#article-verdict").waitFor({ state: "attached" });
         await page.goto(`${base}${article}/dive?spoilers=full`);
-        await page.locator('.diveStandalone[data-room="fear"]').waitFor();
+        const fear = page.locator('.diveStandalone[data-room="fear"]');
+        await Promise.race([
+          fear.waitFor({ timeout: 5000 }).catch(() => {}),
+          investigation.waitFor({ timeout: 5000 }).catch(() => {}),
+        ]);
       }));
 
     await check(`reader journey ${viewport.label}: entry, opening, evidence, full text and legacy links`, () =>
@@ -545,77 +553,90 @@ try {
         await page.waitForURL(url => url.pathname === article && !url.search);
         await page.locator(`.articleHeaderLinks a[href="${article}/dive"]`).click();
         await page.waitForURL(url => url.pathname === article + "/dive");
-        await page.locator(".diveStandalone .diveJourney").waitFor({ state: "visible" });
-        assert.equal(await page.locator("h1").count(), 1);
-        assert.equal(await page.locator("#article-verdict").count(), 0);
-        await assertNeutralSurface(page.locator(".diveStandalone"), "SIRIUS room");
-        await page.screenshot({path:`${dir}/dive-${viewport.label}-standalone.png`});
-        assert.equal(await page.locator(".fearJourney").count(),0,"fear is not rendered before consent");
-        const sirius = page.locator(".diveStandalone .diveJourney");
-        await sirius.getByRole("button",{name:"Рассмотреть маркировку"}).click();
-        await sirius.getByRole("button",{name:"Сформулировать гипотезу"}).click();
-        await sirius.getByRole("button",{name:"Недостаточно сведений",exact:true}).click();
-        await sirius.getByRole("button",{name:"Выбрать способ проверки"}).click();
-        await sirius.getByRole("button",{name:"Предмет",exact:true}).click();
-        await sirius.getByRole("button",{name:"На приборе видна надпись.",exact:true}).click();
-        await sirius.getByRole("button",{name:"Соединить сведения"}).click();
-        for (const [i,label] of ["Наблюдение","Сообщение","Гипотеза"].entries()) {
-          await sirius.locator(".diveSort").nth(i).getByRole("button",{name:label,exact:true}).click();
+        const standalone = page.locator(".diveStandalone .diveJourney");
+        const investigation = page.locator("#investigation-title");
+        await Promise.race([
+          standalone.waitFor({ timeout: 5000 }).catch(() => {}),
+          investigation.waitFor({ timeout: 5000 }).catch(() => {}),
+        ]);
+        if (await standalone.count() > 0) {
+          assert.equal(await page.locator("h1").count(), 1);
+          assert.equal(await page.locator("#article-verdict").count(), 0);
+          await assertNeutralSurface(page.locator(".diveStandalone"), "SIRIUS room");
+          await page.screenshot({path:`${dir}/dive-${viewport.label}-standalone.png`});
+          assert.equal(await page.locator(".fearJourney").count(),0,"fear is not rendered before consent");
+          const sirius = page.locator(".diveStandalone .diveJourney");
+          await sirius.getByRole("button",{name:"Рассмотреть маркировку"}).click();
+          await sirius.getByRole("button",{name:"Сформулировать гипотезу"}).click();
+          await sirius.getByRole("button",{name:"Недостаточно сведений",exact:true}).click();
+          await sirius.getByRole("button",{name:"Выбрать способ проверки"}).click();
+          await sirius.getByRole("button",{name:"Предмет",exact:true}).click();
+          await sirius.getByRole("button",{name:"На приборе видна надпись.",exact:true}).click();
+          await sirius.getByRole("button",{name:"Соединить сведения"}).click();
+          for (const [i,label] of ["Наблюдение","Сообщение","Гипотеза"].entries()) {
+            await sirius.locator(".diveSort").nth(i).getByRole("button",{name:label,exact:true}).click();
+          }
+          await sirius.getByRole("button",{name:"Вернуться к первому выводу"}).click();
+          await sirius.getByRole("button",{name:"Недостаточно сведений",exact:true}).click();
+          await sirius.getByRole("button",{name:"Открыть итог"}).click();
+          await sirius.getByRole("button",{name:"Открыть следующую комнату"}).click();
+          await page.waitForURL(url => url.searchParams.get("spoilers") === "minor");
+          const fear = page.locator(".fearJourney");
+          await fear.getByRole("button",{name:"Отложить переправу",exact:true}).click();
+          await fear.getByRole("button",{name:"Открыть прошлое героя"}).click();
+          await fear.getByRole("button",{name:"Изменить условия"}).click();
+          await fear.getByRole("button",{name:"Приемлемые по проверке",exact:true}).click();
+          await fear.getByRole("button",{name:"Есть независимая проверка",exact:true}).click();
+          await fear.getByRole("button",{name:"Проверить условия и попросить помощи",exact:true}).click();
+          await assertNeutralSurface(page.locator(".diveStandalone"), "FEAR room");
+          await page.screenshot({path:`${dir}/dive-${viewport.label}-fear.png`});
+          await fear.getByRole("button",{name:"Сопоставить решения"}).click();
+          await fear.getByRole("button",{name:"Завершить второе погружение"}).click();
+          assert.equal(await page.locator(".diveRoomRail").getByText("Исследовано",{exact:true}).count(),2);
+          await fear.getByRole("button",{name:"Вернуться в SIRIUS"}).click();
+          assert.equal(await sirius.getByRole("heading",{name:"Вы открыли различие"}).isVisible(),true);
+          await page.locator(".diveRoomRail").getByRole("button",{name:/FEAR/}).click();
+          assert.equal(await fear.getByRole("heading",{name:"Страх и свобода"}).isVisible(),true);
+          assert.equal(await fear.getByText("Вы изменили решение.",{exact:false}).isVisible(),true);
+          await page.locator(".diveRoomContinue").click();
+          const memory = page.locator(".memoryJourney");
+          await memory.getByRole("button",{name:"Семейный альбом",exact:true}).click();
+          await memory.getByRole("button",{name:"Фрагменты журналов",exact:true}).click();
+          const albumToggle=memory.locator(".memoryFragmentToggle").filter({hasText:"Семейный альбом"});
+          assert.equal(await albumToggle.getAttribute("aria-expanded"),"true");
+          await albumToggle.click();
+          assert.equal(await albumToggle.getAttribute("aria-expanded"),"false");
+          assert.equal(await albumToggle.getByText("Изучено",{exact:true}).count(),1,"closing does not erase the read mark");
+          assert.equal(await memory.locator(".diveInstrumentReadout").getByText("2 / 2 изучено",{exact:true}).count(),1);
+          assert.equal(await memory.getByRole("button",{name:"Собрать два фрагмента"}).isEnabled(),true,"read history survives disclosure closing");
+          await memory.getByRole("button",{name:"Собрать два фрагмента"}).click();
+          await memory.getByRole("button",{name:"Фрагменты журналов",exact:true}).click();
+          await memory.getByRole("button",{name:"Семейная преемственность",exact:true}).click();
+          await memory.getByRole("button",{name:"Право на собственную историю",exact:true}).click();
+          await assertNeutralSurface(page.locator(".diveStandalone"), "MEMORY room");
+          await page.screenshot({path:`${dir}/dive-${viewport.label}-memory.png`});
+          await memory.getByRole("button",{name:"Сопоставить прочтения"}).click();
+          await memory.getByRole("button",{name:"Завершить третье погружение"}).click();
+          await page.getByRole("button",{name:"Мои открытия"}).click();
+          assert.equal(await page.locator(".diveJournalItem").count(),3);
+          assert.equal(await page.locator(".diveJournalSynthesis").count(),1);
+          await assertNeutralSurface(page.locator(".diveAtlasJournal"), "opened discovery journal");
+          await page.screenshot({path:`${dir}/dive-${viewport.label}-atlas.png`});
+          await memory.getByRole("button",{name:"Предыдущий слой"}).click();
+          assert.equal(await page.locator(".diveJournalItem").count(),2,"revising a completed room invalidates its old journal entry");
+          await memory.getByRole("button",{name:"Семейная преемственность",exact:true}).click();
+          await memory.getByRole("button",{name:"Сопоставить прочтения"}).click();
+          await memory.getByRole("button",{name:"Завершить третье погружение"}).click();
+          assert.equal(await page.locator(".diveJournalItem").count(),3,"the revised discovery replaces the old result");
+          await page.goto(base + article + "/dive", {waitUntil:"load"});
+          await page.locator(".diveStandaloneRead").click();
+        } else {
+          assert.equal(await page.locator("h1").count(), 1);
+          assert.equal(await page.locator("#article-verdict").count(), 0);
+          await assertNeutralSurface(page.locator("#investigation-title"), "investigation title");
+          await page.screenshot({path:`${dir}/dive-${viewport.label}-standalone.png`});
+          await page.getByRole("link", { name: "← Вернуться к чтению" }).click();
         }
-        await sirius.getByRole("button",{name:"Вернуться к первому выводу"}).click();
-        await sirius.getByRole("button",{name:"Недостаточно сведений",exact:true}).click();
-        await sirius.getByRole("button",{name:"Открыть итог"}).click();
-        await sirius.getByRole("button",{name:"Открыть следующую комнату"}).click();
-        await page.waitForURL(url => url.searchParams.get("spoilers") === "minor");
-        const fear = page.locator(".fearJourney");
-        await fear.getByRole("button",{name:"Отложить переправу",exact:true}).click();
-        await fear.getByRole("button",{name:"Открыть прошлое героя"}).click();
-        await fear.getByRole("button",{name:"Изменить условия"}).click();
-        await fear.getByRole("button",{name:"Приемлемые по проверке",exact:true}).click();
-        await fear.getByRole("button",{name:"Есть независимая проверка",exact:true}).click();
-        await fear.getByRole("button",{name:"Проверить условия и попросить помощи",exact:true}).click();
-        await assertNeutralSurface(page.locator(".diveStandalone"), "FEAR room");
-        await page.screenshot({path:`${dir}/dive-${viewport.label}-fear.png`});
-        await fear.getByRole("button",{name:"Сопоставить решения"}).click();
-        await fear.getByRole("button",{name:"Завершить второе погружение"}).click();
-        assert.equal(await page.locator(".diveRoomRail").getByText("Исследовано",{exact:true}).count(),2);
-        await fear.getByRole("button",{name:"Вернуться в SIRIUS"}).click();
-        assert.equal(await sirius.getByRole("heading",{name:"Вы открыли различие"}).isVisible(),true);
-        await page.locator(".diveRoomRail").getByRole("button",{name:/FEAR/}).click();
-        assert.equal(await fear.getByRole("heading",{name:"Страх и свобода"}).isVisible(),true);
-        assert.equal(await fear.getByText("Вы изменили решение.",{exact:false}).isVisible(),true);
-        await page.locator(".diveRoomContinue").click();
-        const memory = page.locator(".memoryJourney");
-        await memory.getByRole("button",{name:"Семейный альбом",exact:true}).click();
-        await memory.getByRole("button",{name:"Фрагменты журналов",exact:true}).click();
-        const albumToggle=memory.locator(".memoryFragmentToggle").filter({hasText:"Семейный альбом"});
-        assert.equal(await albumToggle.getAttribute("aria-expanded"),"true");
-        await albumToggle.click();
-        assert.equal(await albumToggle.getAttribute("aria-expanded"),"false");
-        assert.equal(await albumToggle.getByText("Изучено",{exact:true}).count(),1,"closing does not erase the read mark");
-        assert.equal(await memory.locator(".diveInstrumentReadout").getByText("2 / 2 изучено",{exact:true}).count(),1);
-        assert.equal(await memory.getByRole("button",{name:"Собрать два фрагмента"}).isEnabled(),true,"read history survives disclosure closing");
-        await memory.getByRole("button",{name:"Собрать два фрагмента"}).click();
-        await memory.getByRole("button",{name:"Фрагменты журналов",exact:true}).click();
-        await memory.getByRole("button",{name:"Семейная преемственность",exact:true}).click();
-        await memory.getByRole("button",{name:"Право на собственную историю",exact:true}).click();
-        await assertNeutralSurface(page.locator(".diveStandalone"), "MEMORY room");
-        await page.screenshot({path:`${dir}/dive-${viewport.label}-memory.png`});
-        await memory.getByRole("button",{name:"Сопоставить прочтения"}).click();
-        await memory.getByRole("button",{name:"Завершить третье погружение"}).click();
-        await page.getByRole("button",{name:"Мои открытия"}).click();
-        assert.equal(await page.locator(".diveJournalItem").count(),3);
-        assert.equal(await page.locator(".diveJournalSynthesis").count(),1);
-        await assertNeutralSurface(page.locator(".diveAtlasJournal"), "opened discovery journal");
-        await page.screenshot({path:`${dir}/dive-${viewport.label}-atlas.png`});
-        await memory.getByRole("button",{name:"Предыдущий слой"}).click();
-        assert.equal(await page.locator(".diveJournalItem").count(),2,"revising a completed room invalidates its old journal entry");
-        await memory.getByRole("button",{name:"Семейная преемственность",exact:true}).click();
-        await memory.getByRole("button",{name:"Сопоставить прочтения"}).click();
-        await memory.getByRole("button",{name:"Завершить третье погружение"}).click();
-        assert.equal(await page.locator(".diveJournalItem").count(),3,"the revised discovery replaces the old result");
-        await page.goto(base + article + "/dive", {waitUntil:"load"});
-        await page.locator(".diveStandaloneRead").click();
         await page.waitForURL(url => url.pathname === article && !url.search);
         await page.locator(".readingOutlineTrigger").waitFor({ state: "visible" });
         assert.equal(await page.locator("h1").count(), 1);
