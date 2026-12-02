@@ -1,5 +1,5 @@
 diff --git a/src/styles/home/cover-reel.css b/src/styles/home/cover-reel.css
-index 0cf48486..ce9d12c9 100644
+index 0cf48486..73a25f10 100644
 --- a/src/styles/home/cover-reel.css
 +++ b/src/styles/home/cover-reel.css
 @@ -9,7 +9,7 @@
@@ -52,3 +52,9 @@ index 0cf48486..ce9d12c9 100644
  @media (max-width:760px) {
    .coverReelTrack { grid-auto-columns:min(420px, 90%); }
    /* РЕД.86 (GM-02, W13 batch) — no fixed min-height here: with aspect-ratio
+@@ -79,4 +84,4 @@
+ @media (prefers-reduced-motion:reduce) { .coverReelPoster,.coverReelVideo,.coverReelLink,.coverReelNav button,.coverReelCta svg { transition:none; } .coverReelLink:hover .coverReelPoster { transform:none; } .coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:none; } .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,0,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); } }
+ /* Without box-shadow support (forced colors) the card still needs a visible
+    edge, so a plain system border returns — no animation runs there anyway. */
+-@media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }
++@media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } .coverReelPoster,.coverReelVideo { clip-path:none; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }
