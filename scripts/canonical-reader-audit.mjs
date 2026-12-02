@@ -200,6 +200,36 @@ try {
             assert.equal(await source.evaluate(element => Boolean(element.closest("details"))), false,
               "context is separate from collapsed scene evidence");
           }
+          // Exercise the real route -> FilmArticleReading -> ArticleView boundary.
+          // Stable reviewed claims, not a count that can stay green with an empty
+          // evidence map. The original NONE paragraph must resolve at every level;
+          // the MAJOR paragraph must appear only after the reader grants consent.
+          const evidenceCases = [
+            { paragraph: "truman-article-method-1", ids: ["truman-ev-light"], allowed: true },
+            { paragraph: "truman-article-cast-meryl", ids: ["truman-ev-cocoa-subtitles", "truman-ev-knife-call"],
+              allowed: ["MAJOR", "ENDING", "FULL"].includes(level) },
+          ];
+          for (const { paragraph, ids, allowed } of evidenceCases) {
+            assert.equal(await page.locator(`#${paragraph}`).count(), allowed ? 1 : 0,
+              `${level}: projected paragraph ${paragraph}`);
+            if (!allowed) continue;
+            const support = page.locator(`#${paragraph} + .claimLedger + details.articleSupport`);
+            assert.equal(await support.count(), 1,
+              `${level}: ${paragraph} must retain its adjacent evidence disclosure`);
+            const hrefs = await support.locator("a[href]").evaluateAll(links =>
+              links.map(link => link.getAttribute("href")).filter(href => href && href.includes("#evidence-")));
+            const targets = hrefs.map(href => new URL(href, base));
+            assert.deepEqual(targets.map(url => url.hash.slice("#evidence-".length)).sort(), [...ids].sort(),
+              `${level}: ${paragraph} must expose its exact reviewed support IDs`);
+            for (const url of targets) {
+              assert.equal(url.origin, new URL(base).origin);
+              assert.equal(url.pathname, "/films/the-truman-show");
+              assert.deepEqual(url.searchParams.getAll("spoilers"), level === "NONE" ? [] : [level.toLowerCase()],
+                `${level}: evidence link must preserve consent`);
+              assert.equal(await page.locator(`[id="${url.hash.slice(1)}"]`).count(), 1,
+                `${level}: evidence target must exist exactly once`);
+            }
+          }
           const raw = await response.text();
           const hasKitchen = ["MAJOR", "ENDING", "FULL"].includes(level);
           const hasEnding = ["ENDING", "FULL"].includes(level);
