@@ -90,7 +90,7 @@ export const theTrumanShowArticle: FilmArticle = {
           id: "truman-article-method-2",
           text:
             "Вскоре английские субтитры передают объяснение: с самолёта упали детали. Предмет тот же, а его смысл уже другой. Вместо загадки нам предлагают знакомую бытовую историю. Для Трумана это возможное объяснение странности; для зрителя, которому начальные интервью дали другую рамку, — повод не принимать его на веру. Нам ещё предстоит понять, как устроена эта разница.",
-          support: { evidenceIds: ["truman-ev-light-explanation"] },
+          support: { evidenceIds: ["truman-ev-light", "truman-ev-light-explanation"] },
         },
         {
           kind: "paragraph",
