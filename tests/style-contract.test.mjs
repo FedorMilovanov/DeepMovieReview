@@ -454,17 +454,27 @@ async function fakeSafari(state, overrides = {}) {
 
 test("native Safari readiness timeout names the stuck leg instead of only the URL (D51)", async () => {
   const target = "http://127.0.0.1:3213/films/the-truman-show/making";
-  // fonts is the leg that never settles; href and readyState already agree.
-  const browser = await fakeSafari({ fonts: { status: "loading" } });
-  await assert.rejects(browser.goto(target), error => {
-    assert.match(error.message, /readiness timed out/);
-    assert.ok(error.message.includes(target), "Timeout must still name the URL");
-    assert.match(error.message, /last observed/);
-    assert.match(error.message, /"fonts":"loading"/, "Timeout must name the stuck fonts leg");
-    assert.match(error.message, /"readyState":"complete"/);
-    return true;
-  });
-  await browser.close();
+  // Both stuck legs must be named. The readyState:interactive case is the exact
+  // failure the hosted macos-15 runner produced on 65e2871 (run 46809196226):
+  // href matched and fonts were loaded, but the load event never fired. The
+  // fonts:loading case guards the other leg. Whichever leg sticks, the timeout
+  // must carry the whole last-observed probe so the failure is attributable.
+  const cases = [
+    { state: { fonts: { status: "loading" } }, stuck: /"fonts":"loading"/, settled: /"readyState":"complete"/ },
+    { state: { readyState: "interactive" }, stuck: /"readyState":"interactive"/, settled: /"fonts":"loaded"/ },
+  ];
+  for (const { state, stuck, settled } of cases) {
+    const browser = await fakeSafari(state);
+    await assert.rejects(browser.goto(target), error => {
+      assert.match(error.message, /readiness timed out/);
+      assert.ok(error.message.includes(target), "Timeout must still name the URL");
+      assert.match(error.message, /last observed/);
+      assert.match(error.message, stuck, "Timeout must name the stuck leg");
+      assert.match(error.message, settled, "Timeout must also show the legs that did settle");
+      return true;
+    });
+    await browser.close();
+  }
 });
 
 test("native Safari readiness still requires href AND readyState AND fonts (D51 conjunction not weakened)", async () => {

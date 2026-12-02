@@ -1,0 +1,75 @@
+{
+  "round": 44,
+  "date": "2026-12-02",
+  "branch": "arena/070bf537-deepmoviereview",
+  "base": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+  "headBeforeRound": "65e2871",
+  "standard": {
+    "file": "ARENA_AGENT_MASTER_PROMPT.md",
+    "repo": "FedorMilovanov/AuditRepo",
+    "ref": "f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8",
+    "bytes": 28651,
+    "rereadThisRound": true,
+    "byteIdenticalToPriorRead": true,
+    "copiedIntoDeepMovieReview": false
+  },
+  "hostedRunRead": {
+    "id": 46809196226,
+    "revision": "65e2871",
+    "status": "in_progress (app-shell queued, runner capacity)",
+    "nativeIOSafari": "SUCCESS (D42 closed)",
+    "fullCodeQLJavascript": "SUCCESS (D48 stays closed)",
+    "actualATWindows": "SUCCESS",
+    "swiftCodeQL": "SUCCESS",
+    "actualATMacos": "failure (D51, stuck leg named)",
+    "appShell": "queued — D50 hosted confirmation pending"
+  },
+  "defects": {
+    "D51": {
+      "status": "OBSERVABILITY VALIDATED ON RUNNER; hosted failure BLOCKED_WITH_EVIDENCE",
+      "stuckLeg": "readyState=interactive (href matched, fonts loaded)",
+      "chromiumCounterEvidence": "/making complete in 387/331/291 ms at 320/dpr3,480/dpr2,1440/dpr1; 0 pending/failed",
+      "gate": "enhanced to cover both stuck legs (fonts:loading AND readyState:interactive); mutation caught"
+    },
+    "D42": {
+      "status": "CLOSED ON RUNNER",
+      "summary": "Native iOS Safari SUCCESS on 65e2871; was infrastructure (code 65); not reproduced locally"
+    },
+    "D52": {
+      "status": "MEASURED BENIGN, NOT A DEFECT",
+      "summary": "12 font preload links on prerender routes (framework set A + manual set B R26); browser dedupes to 6 requests, 0 warnings; manual set load-bearing for dynamic routes; existing gate regression.test.ts:8190 protects it; product unchanged"
+    },
+    "D50": {
+      "status": "FIXED LOCALLY (R43); HOSTED CONFIRMATION PENDING",
+      "summary": "PDF inspector 17/17 exit 0 locally; app-shell queued so not yet confirmed on runner"
+    }
+  },
+  "localGates": {
+    "npmTest": {
+      "total": 339,
+      "fail": 0,
+      "exit": 0
+    },
+    "lint": {
+      "warnings": 0,
+      "errors": 0,
+      "files": 221,
+      "exit": 0
+    },
+    "typecheck": {
+      "exit": 0
+    },
+    "build": {
+      "exit": 0
+    }
+  },
+  "filesChangedThisRound": [
+    "tests/style-contract.test.mjs"
+  ],
+  "notConfirmed": [
+    "D50 hosted confirmation pending app-shell execution",
+    "Native iOS Safari SUCCESS on runner but not reproduced locally (no macOS/Simulator)",
+    "native Safari readyState hang not reproduced locally; attribution rests on chromium counter-evidence",
+    "browser-audit/test:a11y/four reader gates never executed in CI — UNKNOWN fifth round"
+  ]
+}
