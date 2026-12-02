@@ -1,0 +1,62 @@
+[
+ {
+  "tag": "A_chosen-820-nomedia-rest",
+  "imgOk": false,
+  "videoReady": 0,
+  "innerTop": "#c0c0c0",
+  "innerLeft": "#424549",
+  "body": "#090909",
+  "outside": "#0a0a0a",
+  "below": "#1b1a17"
+ },
+ {
+  "tag": "A_chosen-820-nomedia-hover",
+  "imgOk": false,
+  "videoReady": 0,
+  "innerTop": "#99866b",
+  "innerLeft": "#35312c",
+  "body": "#080808",
+  "outside": "#0a0a0a",
+  "below": "#2f2a24"
+ },
+ {
+  "tag": "C_frame-820-nomedia-rest",
+  "imgOk": false,
+  "videoReady": 0,
+  "innerTop": "#cbc3b7",
+  "innerLeft": "#706b61",
+  "body": "#090909",
+  "outside": "#0a0a0a",
+  "below": "#0e0e0d"
+ },
+ {
+  "tag": "C_frame-820-nomedia-hover",
+  "imgOk": false,
+  "videoReady": 0,
+  "innerTop": "#c6ae8a",
+  "innerLeft": "#c5ad89",
+  "body": "#080808",
+  "outside": "#0a0a0a",
+  "below": "#1d1b17"
+ },
+ {
+  "tag": "B_noring-820-nomedia-rest",
+  "imgOk": false,
+  "videoReady": 0,
+  "innerTop": "#c0c0c0",
+  "innerLeft": "#424549",
+  "body": "#090909",
+  "outside": "#0a0a0a",
+  "below": "#070809"
+ },
+ {
+  "tag": "B_noring-820-nomedia-hover",
+  "imgOk": false,
+  "videoReady": 0,
+  "innerTop": "#090909",
+  "innerLeft": "#04070b",
+  "body": "#080808",
+  "outside": "#0a0a0a",
+  "below": "#050607"
+ }
+]

@@ -1,0 +1,2312 @@
+[
+ {
+  "tag": "chosen-820-1-rest",
+  "frac": 0.5938,
+  "below": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 439,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#080808",
+   "maxLum": 8,
+   "bright60": 0,
+   "n": 439,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 439,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 439,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#7790ad",
+   "maxLum": 205,
+   "bright60": 430,
+   "n": 439,
+   "warm": 4
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 439,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1d1f21",
+   "maxLum": 72,
+   "bright60": 16,
+   "n": 104,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-820-1-rest",
+  "frac": 0.5938,
+  "below": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 439,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#080808",
+   "maxLum": 8,
+   "bright60": 0,
+   "n": 439,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 439,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#433e37",
+   "maxLum": 67,
+   "bright60": 439,
+   "n": 439,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#7790ad",
+   "maxLum": 205,
+   "bright60": 430,
+   "n": 439,
+   "warm": 4
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 439,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1d1f21",
+   "maxLum": 72,
+   "bright60": 16,
+   "n": 104,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-820-1-hover",
+  "frac": 0.5938,
+  "below": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 439,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#050505",
+   "maxLum": 5,
+   "bright60": 0,
+   "n": 439,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 439,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 439,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#7790ad",
+   "maxLum": 205,
+   "bright60": 429,
+   "n": 439,
+   "warm": 4
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 439,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1e2022",
+   "maxLum": 73,
+   "bright60": 16,
+   "n": 104,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-820-1-hover",
+  "frac": 0.5938,
+  "below": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 439,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#050505",
+   "maxLum": 5,
+   "bright60": 0,
+   "n": 439,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 439,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#c5ae8b",
+   "maxLum": 197,
+   "bright60": 439,
+   "n": 439,
+   "warm": 439
+  },
+  "innerTop": {
+   "hex": "#7790ad",
+   "maxLum": 205,
+   "bright60": 429,
+   "n": 439,
+   "warm": 4
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 439,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1e2022",
+   "maxLum": 73,
+   "bright60": 16,
+   "n": 104,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-820-1.25-rest",
+  "frac": 0.4922,
+  "below": {
+   "hex": "#1b1a17",
+   "maxLum": 28,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#7790ad",
+   "maxLum": 205,
+   "bright60": 537,
+   "n": 548,
+   "warm": 6
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1d1e21",
+   "maxLum": 72,
+   "bright60": 20,
+   "n": 131,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-820-1.25-rest",
+  "frac": 0.4922,
+  "below": {
+   "hex": "#0e0e0d",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#96a0a9",
+   "maxLum": 197,
+   "bright60": 548,
+   "n": 548,
+   "warm": 17
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#554e44",
+   "maxLum": 118,
+   "bright60": 131,
+   "n": 131,
+   "warm": 131
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-820-1.25-hover",
+  "frac": 0.4922,
+  "below": {
+   "hex": "#2f2a24",
+   "maxLum": 47,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#070706",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#768fac",
+   "maxLum": 207,
+   "bright60": 533,
+   "n": 548,
+   "warm": 6
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1e2022",
+   "maxLum": 75,
+   "bright60": 21,
+   "n": 131,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-820-1.25-hover",
+  "frac": 0.4922,
+  "below": {
+   "hex": "#1d1b17",
+   "maxLum": 29,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#95846c",
+   "maxLum": 149,
+   "bright60": 548,
+   "n": 548,
+   "warm": 548
+  },
+  "innerTop": {
+   "hex": "#d6c2a2",
+   "maxLum": 223,
+   "bright60": 548,
+   "n": 548,
+   "warm": 548
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#c9b18d",
+   "maxLum": 208,
+   "bright60": 131,
+   "n": 131,
+   "warm": 131
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-820-1.5-rest",
+  "frac": 0.3906,
+  "below": {
+   "hex": "#0f0e0d",
+   "maxLum": 15,
+   "bright60": 0,
+   "n": 658,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 658,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 658,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 658,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#7690ac",
+   "maxLum": 205,
+   "bright60": 644,
+   "n": 658,
+   "warm": 6
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 658,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1d1e21",
+   "maxLum": 74,
+   "bright60": 24,
+   "n": 157,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-820-1.5-rest",
+  "frac": 0.3906,
+  "below": {
+   "hex": "#080808",
+   "maxLum": 8,
+   "bright60": 0,
+   "n": 658,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 658,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 658,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#433e37",
+   "maxLum": 67,
+   "bright60": 658,
+   "n": 658,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#96a0a9",
+   "maxLum": 201,
+   "bright60": 658,
+   "n": 658,
+   "warm": 22
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 658,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#383632",
+   "maxLum": 95,
+   "bright60": 61,
+   "n": 157,
+   "warm": 7
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-820-1.5-hover",
+  "frac": 0.3906,
+  "below": {
+   "hex": "#1d1a15",
+   "maxLum": 29,
+   "bright60": 0,
+   "n": 658,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 658,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 658,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 658,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#758fac",
+   "maxLum": 207,
+   "bright60": 640,
+   "n": 658,
+   "warm": 7
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 658,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1e2023",
+   "maxLum": 75,
+   "bright60": 25,
+   "n": 157,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-820-1.5-hover",
+  "frac": 0.3906,
+  "below": {
+   "hex": "#050505",
+   "maxLum": 5,
+   "bright60": 0,
+   "n": 658,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 658,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 658,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#645b4d",
+   "maxLum": 100,
+   "bright60": 658,
+   "n": 658,
+   "warm": 658
+  },
+  "innerTop": {
+   "hex": "#d6c2a2",
+   "maxLum": 223,
+   "bright60": 658,
+   "n": 658,
+   "warm": 658
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 658,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#736857",
+   "maxLum": 140,
+   "bright60": 157,
+   "n": 157,
+   "warm": 157
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-820-2-rest",
+  "frac": 0.1875,
+  "below": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 877,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 877,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 877,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 877,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#7790ad",
+   "maxLum": 210,
+   "bright60": 858,
+   "n": 877,
+   "warm": 8
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 877,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1d1e21",
+   "maxLum": 73,
+   "bright60": 32,
+   "n": 209,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-820-2-rest",
+  "frac": 0.1875,
+  "below": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 877,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 877,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 877,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#433e37",
+   "maxLum": 67,
+   "bright60": 877,
+   "n": 877,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#96a0a9",
+   "maxLum": 216,
+   "bright60": 877,
+   "n": 877,
+   "warm": 29
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 877,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#554f44",
+   "maxLum": 117,
+   "bright60": 209,
+   "n": 209,
+   "warm": 207
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-820-2-hover",
+  "frac": 0.1875,
+  "below": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 877,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 877,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 877,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 877,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#758eab",
+   "maxLum": 207,
+   "bright60": 854,
+   "n": 877,
+   "warm": 10
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 877,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1e2023",
+   "maxLum": 74,
+   "bright60": 33,
+   "n": 209,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-820-2-hover",
+  "frac": 0.1875,
+  "below": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 877,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 877,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 877,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#c5ae8b",
+   "maxLum": 197,
+   "bright60": 877,
+   "n": 877,
+   "warm": 877
+  },
+  "innerTop": {
+   "hex": "#d6c2a2",
+   "maxLum": 223,
+   "bright60": 877,
+   "n": 877,
+   "warm": 877
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 877,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#c9b18d",
+   "maxLum": 208,
+   "bright60": 209,
+   "n": 209,
+   "warm": 209
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-1440-1-rest",
+  "frac": 0.3281,
+  "below": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 476,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#080808",
+   "maxLum": 8,
+   "bright60": 0,
+   "n": 476,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 476,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 476,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#7790ad",
+   "maxLum": 206,
+   "bright60": 466,
+   "n": 476,
+   "warm": 4
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 476,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1d1e21",
+   "maxLum": 72,
+   "bright60": 17,
+   "n": 113,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-1440-1-rest",
+  "frac": 0.3281,
+  "below": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 476,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#080808",
+   "maxLum": 8,
+   "bright60": 0,
+   "n": 476,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 476,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#433e37",
+   "maxLum": 67,
+   "bright60": 476,
+   "n": 476,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#7790ad",
+   "maxLum": 206,
+   "bright60": 466,
+   "n": 476,
+   "warm": 4
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 476,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1d1e21",
+   "maxLum": 72,
+   "bright60": 17,
+   "n": 113,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-1440-1-hover",
+  "frac": 0.3281,
+  "below": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 476,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#050505",
+   "maxLum": 5,
+   "bright60": 0,
+   "n": 476,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 476,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 476,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#7790ad",
+   "maxLum": 206,
+   "bright60": 467,
+   "n": 476,
+   "warm": 5
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 476,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1e1f22",
+   "maxLum": 72,
+   "bright60": 17,
+   "n": 113,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-1440-1-hover",
+  "frac": 0.3281,
+  "below": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 476,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#050505",
+   "maxLum": 5,
+   "bright60": 0,
+   "n": 476,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 476,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#c5ae8b",
+   "maxLum": 197,
+   "bright60": 476,
+   "n": 476,
+   "warm": 476
+  },
+  "innerTop": {
+   "hex": "#7790ad",
+   "maxLum": 206,
+   "bright60": 466,
+   "n": 476,
+   "warm": 4
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 476,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1e1f22",
+   "maxLum": 75,
+   "bright60": 18,
+   "n": 113,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-1440-1.25-rest",
+  "frac": 0.1602,
+  "below": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#11100f",
+   "maxLum": 18,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#7790ad",
+   "maxLum": 205,
+   "bright60": 582,
+   "n": 595,
+   "warm": 6
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1c1e21",
+   "maxLum": 73,
+   "bright60": 22,
+   "n": 142,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-1440-1.25-rest",
+  "frac": 0.1602,
+  "below": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#433e37",
+   "maxLum": 67,
+   "bright60": 595,
+   "n": 595,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#7790ad",
+   "maxLum": 205,
+   "bright60": 582,
+   "n": 595,
+   "warm": 6
+  },
+  "innerBottom": {
+   "hex": "#433e37",
+   "maxLum": 67,
+   "bright60": 595,
+   "n": 595,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#2a2929",
+   "maxLum": 84,
+   "bright60": 30,
+   "n": 142,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-1440-1.25-hover",
+  "frac": 0.1602,
+  "below": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#050505",
+   "maxLum": 5,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#11100e",
+   "maxLum": 17,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#768fac",
+   "maxLum": 207,
+   "bright60": 581,
+   "n": 595,
+   "warm": 6
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1e2022",
+   "maxLum": 73,
+   "bright60": 23,
+   "n": 142,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-1440-1.25-hover",
+  "frac": 0.1602,
+  "below": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#050505",
+   "maxLum": 5,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#080808",
+   "maxLum": 8,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#c5ae8b",
+   "maxLum": 197,
+   "bright60": 595,
+   "n": 595,
+   "warm": 595
+  },
+  "innerTop": {
+   "hex": "#768fac",
+   "maxLum": 207,
+   "bright60": 581,
+   "n": 595,
+   "warm": 6
+  },
+  "innerBottom": {
+   "hex": "#c5ae8b",
+   "maxLum": 197,
+   "bright60": 595,
+   "n": 595,
+   "warm": 595
+  },
+  "innerLeft": {
+   "hex": "#48433c",
+   "maxLum": 106,
+   "bright60": 76,
+   "n": 142,
+   "warm": 42
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-1440-1.5-rest",
+  "frac": 0.9922,
+  "below": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 714,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 714,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 714,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 714,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#7790ad",
+   "maxLum": 205,
+   "bright60": 698,
+   "n": 714,
+   "warm": 6
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 714,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1d1e21",
+   "maxLum": 74,
+   "bright60": 27,
+   "n": 170,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-1440-1.5-rest",
+  "frac": 0.9922,
+  "below": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 714,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 714,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 714,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#433e37",
+   "maxLum": 67,
+   "bright60": 714,
+   "n": 714,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#96a0a9",
+   "maxLum": 201,
+   "bright60": 714,
+   "n": 714,
+   "warm": 26
+  },
+  "innerBottom": {
+   "hex": "#222222",
+   "maxLum": 34,
+   "bright60": 0,
+   "n": 714,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#554e44",
+   "maxLum": 118,
+   "bright60": 170,
+   "n": 170,
+   "warm": 170
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-1440-1.5-hover",
+  "frac": 0.9922,
+  "below": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 714,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 714,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 714,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 714,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#758fac",
+   "maxLum": 207,
+   "bright60": 695,
+   "n": 714,
+   "warm": 8
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 714,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1e2022",
+   "maxLum": 74,
+   "bright60": 27,
+   "n": 170,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-1440-1.5-hover",
+  "frac": 0.9922,
+  "below": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 714,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 714,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 714,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#645b4d",
+   "maxLum": 100,
+   "bright60": 714,
+   "n": 714,
+   "warm": 714
+  },
+  "innerTop": {
+   "hex": "#d6c2a2",
+   "maxLum": 223,
+   "bright60": 714,
+   "n": 714,
+   "warm": 714
+  },
+  "innerBottom": {
+   "hex": "#645b4d",
+   "maxLum": 100,
+   "bright60": 714,
+   "n": 714,
+   "warm": 714
+  },
+  "innerLeft": {
+   "hex": "#c9b18d",
+   "maxLum": 208,
+   "bright60": 170,
+   "n": 170,
+   "warm": 170
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-1440-2-rest",
+  "frac": 0.6562,
+  "below": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 952,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 952,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 952,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 952,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#7690ad",
+   "maxLum": 207,
+   "bright60": 931,
+   "n": 952,
+   "warm": 9
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 952,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1d1e21",
+   "maxLum": 75,
+   "bright60": 35,
+   "n": 227,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-1440-2-rest",
+  "frac": 0.6562,
+  "below": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 952,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 952,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 952,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#433e37",
+   "maxLum": 67,
+   "bright60": 952,
+   "n": 952,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#96a0a9",
+   "maxLum": 202,
+   "bright60": 952,
+   "n": 952,
+   "warm": 34
+  },
+  "innerBottom": {
+   "hex": "#433e37",
+   "maxLum": 67,
+   "bright60": 952,
+   "n": 952,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#554e44",
+   "maxLum": 118,
+   "bright60": 227,
+   "n": 227,
+   "warm": 227
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-1440-2-hover",
+  "frac": 0.6562,
+  "below": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 952,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 952,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 952,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 952,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#758eab",
+   "maxLum": 207,
+   "bright60": 926,
+   "n": 952,
+   "warm": 9
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 952,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1e2022",
+   "maxLum": 74,
+   "bright60": 35,
+   "n": 227,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-1440-2-hover",
+  "frac": 0.6562,
+  "below": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 952,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 952,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 952,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#c5ae8b",
+   "maxLum": 197,
+   "bright60": 952,
+   "n": 952,
+   "warm": 952
+  },
+  "innerTop": {
+   "hex": "#d6c2a2",
+   "maxLum": 223,
+   "bright60": 952,
+   "n": 952,
+   "warm": 952
+  },
+  "innerBottom": {
+   "hex": "#c5ae8b",
+   "maxLum": 197,
+   "bright60": 952,
+   "n": 952,
+   "warm": 952
+  },
+  "innerLeft": {
+   "hex": "#c9b18d",
+   "maxLum": 208,
+   "bright60": 227,
+   "n": 227,
+   "warm": 227
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-1440-1.25-focus",
+  "frac": 0.1602,
+  "below": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#544b3e",
+   "maxLum": 84,
+   "bright60": 595,
+   "n": 595,
+   "warm": 595
+  },
+  "above": {
+   "hex": "#11100e",
+   "maxLum": 17,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#544b3e",
+   "maxLum": 84,
+   "bright60": 595,
+   "n": 595,
+   "warm": 595
+  },
+  "innerTop": {
+   "hex": "#7690ad",
+   "maxLum": 207,
+   "bright60": 582,
+   "n": 595,
+   "warm": 6
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1e2022",
+   "maxLum": 72,
+   "bright60": 22,
+   "n": 142,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-820-1.25-hover-fc",
+  "frac": 0.4922,
+  "below": {
+   "hex": "#3f3f3f",
+   "maxLum": 63,
+   "bright60": 548,
+   "n": 548,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#ffffff",
+   "maxLum": 255,
+   "bright60": 548,
+   "n": 548,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#ffffff",
+   "maxLum": 255,
+   "bright60": 548,
+   "n": 548,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#3f3f3f",
+   "maxLum": 63,
+   "bright60": 548,
+   "n": 548,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#4f4f4f",
+   "maxLum": 79,
+   "bright60": 548,
+   "n": 548,
+   "warm": 0
+  },
+  "innerBottom": {
+   "hex": "#726045",
+   "maxLum": 193,
+   "bright60": 517,
+   "n": 548,
+   "warm": 517
+  },
+  "innerLeft": {
+   "hex": "#4f4f4f",
+   "maxLum": 79,
+   "bright60": 131,
+   "n": 131,
+   "warm": 0
+  },
+  "videoPlaying": false,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-820-1.25-hover-rm",
+  "frac": 0.4922,
+  "below": {
+   "hex": "#1a1916",
+   "maxLum": 27,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#778eab",
+   "maxLum": 205,
+   "bright60": 526,
+   "n": 548,
+   "warm": 0
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1c1e1f",
+   "maxLum": 72,
+   "bright60": 24,
+   "n": 131,
+   "warm": 0
+  },
+  "videoPlaying": false,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-320-1.25-hover",
+  "frac": 0.5,
+  "below": {
+   "hex": "#040404",
+   "maxLum": 5,
+   "bright60": 0,
+   "n": 224,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#040404",
+   "maxLum": 5,
+   "bright60": 0,
+   "n": 224,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#201d18",
+   "maxLum": 32,
+   "bright60": 0,
+   "n": 224,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 224,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#718aa7",
+   "maxLum": 202,
+   "bright60": 216,
+   "n": 224,
+   "warm": 4
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 224,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1c2127",
+   "maxLum": 102,
+   "bright60": 21,
+   "n": 88,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "chosen-390-1.25-rest",
+  "frac": 0.8164,
+  "below": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 273,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 273,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 273,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 273,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#718aa6",
+   "maxLum": 201,
+   "bright60": 263,
+   "n": 273,
+   "warm": 4
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 273,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#1c2026",
+   "maxLum": 104,
+   "bright60": 26,
+   "n": 107,
+   "warm": 0
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-1440-1.25-focus",
+  "frac": 0.1602,
+  "below": {
+   "hex": "#040404",
+   "maxLum": 4,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#544b3e",
+   "maxLum": 84,
+   "bright60": 595,
+   "n": 595,
+   "warm": 595
+  },
+  "above": {
+   "hex": "#080808",
+   "maxLum": 8,
+   "bright60": 0,
+   "n": 595,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#c5ae8b",
+   "maxLum": 197,
+   "bright60": 595,
+   "n": 595,
+   "warm": 595
+  },
+  "innerTop": {
+   "hex": "#7790ad",
+   "maxLum": 205,
+   "bright60": 583,
+   "n": 595,
+   "warm": 5
+  },
+  "innerBottom": {
+   "hex": "#c5ae8b",
+   "maxLum": 197,
+   "bright60": 595,
+   "n": 595,
+   "warm": 595
+  },
+  "innerLeft": {
+   "hex": "#726757",
+   "maxLum": 139,
+   "bright60": 142,
+   "n": 142,
+   "warm": 142
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-820-1.25-hover-fc",
+  "frac": 0.4922,
+  "below": {
+   "hex": "#3f3f3f",
+   "maxLum": 63,
+   "bright60": 548,
+   "n": 548,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#ffffff",
+   "maxLum": 255,
+   "bright60": 548,
+   "n": 548,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#ffffff",
+   "maxLum": 255,
+   "bright60": 548,
+   "n": 548,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#3f3f3f",
+   "maxLum": 63,
+   "bright60": 548,
+   "n": 548,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#4f4f4f",
+   "maxLum": 79,
+   "bright60": 548,
+   "n": 548,
+   "warm": 0
+  },
+  "innerBottom": {
+   "hex": "#726045",
+   "maxLum": 193,
+   "bright60": 517,
+   "n": 548,
+   "warm": 517
+  },
+  "innerLeft": {
+   "hex": "#4f4f4f",
+   "maxLum": 79,
+   "bright60": 131,
+   "n": 131,
+   "warm": 0
+  },
+  "videoPlaying": false,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-820-1.25-hover-rm",
+  "frac": 0.4922,
+  "below": {
+   "hex": "#0e0e0d",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#969fa8",
+   "maxLum": 195,
+   "bright60": 548,
+   "n": 548,
+   "warm": 21
+  },
+  "innerBottom": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 548,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#554e43",
+   "maxLum": 117,
+   "bright60": 131,
+   "n": 131,
+   "warm": 131
+  },
+  "videoPlaying": false,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-320-1.25-hover",
+  "frac": 0.5,
+  "below": {
+   "hex": "#040404",
+   "maxLum": 5,
+   "bright60": 0,
+   "n": 224,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#040404",
+   "maxLum": 5,
+   "bright60": 0,
+   "n": 224,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#080808",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 224,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#c5ae8b",
+   "maxLum": 197,
+   "bright60": 224,
+   "n": 224,
+   "warm": 224
+  },
+  "innerTop": {
+   "hex": "#718aa7",
+   "maxLum": 201,
+   "bright60": 216,
+   "n": 224,
+   "warm": 4
+  },
+  "innerBottom": {
+   "hex": "#34312c",
+   "maxLum": 52,
+   "bright60": 0,
+   "n": 224,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#c8b18e",
+   "maxLum": 209,
+   "bright60": 88,
+   "n": 88,
+   "warm": 88
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ },
+ {
+  "tag": "frame-390-1.25-rest",
+  "frac": 0.8164,
+  "below": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 273,
+   "warm": 0
+  },
+  "below2": {
+   "hex": "#070707",
+   "maxLum": 7,
+   "bright60": 0,
+   "n": 273,
+   "warm": 0
+  },
+  "above": {
+   "hex": "#090909",
+   "maxLum": 9,
+   "bright60": 0,
+   "n": 273,
+   "warm": 0
+  },
+  "worstWindow": {
+   "hex": "#03080e",
+   "maxLum": 14,
+   "bright60": 0,
+   "n": 273,
+   "warm": 0
+  },
+  "innerTop": {
+   "hex": "#788ea5",
+   "maxLum": 197,
+   "bright60": 263,
+   "n": 273,
+   "warm": 4
+  },
+  "innerBottom": {
+   "hex": "#33302c",
+   "maxLum": 51,
+   "bright60": 0,
+   "n": 273,
+   "warm": 0
+  },
+  "innerLeft": {
+   "hex": "#545048",
+   "maxLum": 126,
+   "bright60": 107,
+   "n": 107,
+   "warm": 64
+  },
+  "videoPlaying": true,
+  "docOverflow": 0
+ }
+]

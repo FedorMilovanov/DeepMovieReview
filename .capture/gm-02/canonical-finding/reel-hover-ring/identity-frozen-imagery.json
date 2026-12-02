@@ -1,0 +1,66 @@
+[
+ {
+  "width": 320,
+  "state": "rest",
+  "interiorChanged": 0,
+  "rowBelowA": "#070707",
+  "rowBelowD": "#070707",
+  "geometrySame": true
+ },
+ {
+  "width": 320,
+  "state": "hover",
+  "interiorChanged": 0,
+  "rowBelowA": "#070707",
+  "rowBelowD": "#070707",
+  "geometrySame": true
+ },
+ {
+  "width": 390,
+  "state": "rest",
+  "interiorChanged": 0,
+  "rowBelowA": "#070707",
+  "rowBelowD": "#070707",
+  "geometrySame": true
+ },
+ {
+  "width": 390,
+  "state": "hover",
+  "interiorChanged": 0,
+  "rowBelowA": "#070707",
+  "rowBelowD": "#070707",
+  "geometrySame": true
+ },
+ {
+  "width": 820,
+  "state": "rest",
+  "interiorChanged": 0,
+  "rowBelowA": "#070707",
+  "rowBelowD": "#070707",
+  "geometrySame": true
+ },
+ {
+  "width": 820,
+  "state": "hover",
+  "interiorChanged": 0,
+  "rowBelowA": "#070707",
+  "rowBelowD": "#070707",
+  "geometrySame": true
+ },
+ {
+  "width": 1440,
+  "state": "rest",
+  "interiorChanged": 0,
+  "rowBelowA": "#070707",
+  "rowBelowD": "#070707",
+  "geometrySame": true
+ },
+ {
+  "width": 1440,
+  "state": "hover",
+  "interiorChanged": 0,
+  "rowBelowA": "#070707",
+  "rowBelowD": "#070707",
+  "geometrySame": true
+ }
+]

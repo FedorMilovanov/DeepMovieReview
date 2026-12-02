@@ -53,8 +53,30 @@
    media hue was rotated, i.e. real media, not antialiasing of a fixed colour.
    The fix is the media clip below, not a stronger shadow. translate3d +
    backface-visibility still keep the rounded clip from re-rasterising. */
-.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; contain:paint; border:none; background:#0a141c; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
-.coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.85),0 20px 44px -8px rgba(0,0,0,.75); }
+.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; contain:paint; border:none; background:#0a141c; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
+.coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:0 20px 44px -8px rgba(0,0,0,.75); }
+/* РЕД.90 — the hover ring was declared on the link itself, i.e. BELOW the
+   media wrapper, so it never drew a frame: the poster/video/scrim covered all
+   four sides. What survived was its antialiasing in the fractional row the
+   rounded clip leaves outside the media — a warm line under the card
+   (820/DPR1.25 hover #2f2a24, max luminance 47) and a matching one inside the
+   top edge. Measured on 9bd677f + the media clip: hiding the media does not
+   remove it, dropping the inset shadow does.
+   Painting the ring above the media on hover/focus only turns that spill into
+   the antialiasing of a line the reader can actually see: the same row falls
+   to #1d1b17 (max 29), and at a forced mid-row phase on 1440 from 56 to 17.
+   Resting cards keep no edge decoration at all — with frozen imagery the
+   interior is pixel-identical (0 changed px at 320/390/820/1440) and the rest
+   rows match the ring-free build. Same colour, width and radius as declared.
+   In reduced motion the lift is suppressed, so this ring is the hover cue.
+   The fade animates OPACITY, not box-shadow: a box-shadow transition on this
+   pseudo-element repainted the card every frame (820/DPR1.25, three paired
+   3s hover traces: 247-259 RasterTask / 37.9-38.8ms against 140-146 / 19.8-23.6ms
+   for the same build without it). Opacity composites: on the built pair, three
+   interleaved runs give 20.1ms median with this ring against 20.5ms without it,
+   i.e. inside the noise. */
+.coverReelLink::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:2; box-shadow:inset 0 0 0 1px rgba(232,203,161,.85); opacity:0; transition:opacity .35s cubic-bezier(.16,1,.3,1); }
+.coverReelLink:is(:hover,:focus-visible)::after { opacity:1; }
 .coverReelIndex { position:absolute; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:#e8cba1; padding:.3em .55em; border:1px solid rgba(232,203,161,.3); border-radius:5px; background:rgba(4,9,15,.84); pointer-events:none; }
 .coverReelLink:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:3px; }
 /* РЕД.64 — hard media clip. The card's overflow:hidden + border-radius (and
@@ -94,7 +116,7 @@
 .coverReelPoster, .coverReelVideo { clip-path:inset(0 0 4% 0); }
 @media (forced-colors:active) { .coverReelPoster, .coverReelVideo { clip-path:none; } }
 .coverReelScrim { position:absolute; inset:0; background:linear-gradient(180deg,transparent 28%,rgba(4,10,16,.66) 48%,rgba(3,8,14,.95) 68%,rgba(2,6,11,.99) 84%); pointer-events:none; }
-.coverReelCaption { position:absolute; inset:auto 0 0; display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding:clamp(.7rem,2vw,1.1rem) clamp(.8rem,2.2vw,1.25rem); }
+.coverReelCaption { position:absolute; z-index:3; inset:auto 0 0; display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding:clamp(.7rem,2vw,1.1rem) clamp(.8rem,2.2vw,1.25rem); }
 .coverReelTitle { display:grid; gap:.3rem; min-width:0; }
 .coverReelTitle strong { font:500 clamp(.95rem,1.6vw,1.2rem)/1.1 var(--font-display); letter-spacing:.12em; text-transform:uppercase; }
 .coverReelTitle small { font:400 .62rem var(--font-meta); letter-spacing:.16em; color:#c9cdd2; }
@@ -116,7 +138,7 @@
    the scrim darkens earlier here than on desktop (IRIS: 390 is its own
    hierarchy). Desktop keeps the cleaner upper half; both pass rendered AA. */
 @media (max-width:760px) { .coverReelTrack { grid-auto-columns:88%; } .coverReelCaption { flex-wrap:wrap; } .coverReelScrim { background:linear-gradient(180deg,transparent 16%,rgba(4,10,16,.74) 36%,rgba(3,8,14,.96) 60%,rgba(2,6,11,.99) 78%); } }
-@media (prefers-reduced-motion:reduce) { .coverReelPoster,.coverReelVideo,.coverReelLink,.coverReelNav button,.coverReelCta svg { transition:none; } .coverReelLink:hover .coverReelPoster { transform:none; } .coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:none; } .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,0,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); } }
+@media (prefers-reduced-motion:reduce) { .coverReelPoster,.coverReelVideo,.coverReelLink,.coverReelNav button,.coverReelCta svg { transition:none; } .coverReelLink:hover .coverReelPoster { transform:none; } .coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:none; } .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,0,0); box-shadow:0 4px 16px rgba(0,0,0,.35); } .coverReelLink::after { transition:none; } }
 /* Without box-shadow support (forced colors) the card still needs a visible
    edge, so a plain system border returns — no animation runs there anyway. */
 /* РЕД.58 — forced-colors strips the scrim gradient but keeps the poster, so the
@@ -126,6 +148,7 @@
    the index keeps its own plate. Title/year read as content (CanvasText), the
    call-to-action as a link (LinkText) — both are system-guaranteed on Canvas. */
 @media (forced-colors:active) {
+  .coverReelLink::after { display:none; }
   .coverReelLink { border:1px solid CanvasText; }
   .coverReelCaption { background:Canvas; }
   .coverReelIndex { background:Canvas; color:CanvasText; border-color:CanvasText; }

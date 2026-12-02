@@ -1,0 +1,86 @@
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -7976,7 +7976,14 @@
+   assert.ok(!/will-change:[^;]*transform/.test(card!), "the card must not keep a permanent transform promotion");
+   assert.ok(/will-change:box-shadow/.test(card!), "the shadow hint remains");
+   assert.ok(/transition:transform/.test(card!), "the hover animation is preserved");
+-  assert.ok(/box-shadow:inset/.test(card!), "the inset shadow is preserved");
++  // РЕД.90: the inset ring moved to `.coverReelLink::after`, above the media.
++  // On the card it painted under the poster and only its antialiasing escaped
++  // below the box. The invariant this line protected — an active card carries a
++  // gold ring — is now asserted on that layer by the hover-ring test below; the
++  // card keeps its depth shadow, which is what this rule still owns.
++  assert.ok(/box-shadow:0 4px 16px rgba\(0,0,0,\.35\)/.test(card!), "the resting depth shadow is preserved");
++  const activeCard = css.split("\n").find(line => line.startsWith(".coverReelLink:is(:hover,:focus-visible) {"));
++  assert.ok(activeCard && /box-shadow:0 20px 44px -8px rgba\(0,0,0,\.75\)/.test(activeCard), "the lifted depth shadow is preserved");
+   assert.ok(/border-radius:14px/.test(card!), "the corner geometry is unchanged");
+   const focus = css.split("\n").find(line => line.startsWith(".coverReelLink:focus-visible"));
+   assert.ok(focus && /outline:2px solid/.test(focus), "the visible focus ring is preserved");
+@@ -8030,6 +8037,67 @@
+   assert.ok(/\.coverReelPoster/.test(guard!) && /\.coverReelVideo/.test(guard!), "the guard covers both media layers");
+ });
+ 
++test("cover reel hover ring paints above the media, never as a leak under the card", () => {
++  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
++  const lines = css.split("\n");
++  // Read whole @media blocks, not one line: the forced-colors guards are one
++  // line on the integrated head and split across two blocks on this one.
++  const mediaBlock = (name: string) => {
++    const marker = `@media (${name})`;
++    const blocks: string[] = [];
++    for (let start = css.indexOf(marker); start >= 0; start = css.indexOf(marker, start + 1)) {
++      let depth = 0;
++      for (let i = css.indexOf("{", start); i < css.length; i += 1) {
++        if (css[i] === "{") depth += 1;
++        else if (css[i] === "}" && (depth -= 1) === 0) { blocks.push(css.slice(start, i + 1)); break; }
++      }
++    }
++    return blocks.join("\n");
++  };
++  // An inset ring on the link sits BELOW the positioned poster/video/scrim, so
++  // it draws no frame on any side; only its antialiasing survives in the
++  // fractional row the rounded clip leaves outside the media. Measured on
++  // 9bd67f + the media clip at 820/DPR1.25: that row read #2f2a24 (max 47) and
++  // fell to #050607 when the inset shadow was removed, while hiding the media
++  // left it in place. The ring must therefore not live on the link.
++  const linkRules = lines.filter(line => /^\.coverReelLink(?::is\(:hover,:focus-visible\))?\s*\{/.test(line));
++  assert.ok(linkRules.length >= 2, "both the resting and the active card rule exist");
++  for (const rule of linkRules) {
++    assert.ok(!/box-shadow:[^;]*inset/.test(rule), `an inset ring on the card itself paints under the media and leaks: ${rule.slice(0, 70)}`);
++  }
++  const ring = lines.find(line => /^\.coverReelLink::after\s*\{/.test(line));
++  assert.ok(ring, "the ring is its own layer above the media");
++  // Above the media (z-index auto), below the caption, inside the same radius,
++  // and never a hit target: the whole card stays one link.
++  assert.ok(/position:\s*absolute/.test(ring!) && /inset:\s*0/.test(ring!), "the ring follows the card box");
++  assert.ok(/border-radius:\s*inherit/.test(ring!), "the ring keeps the card's rounded corners");
++  assert.ok(/pointer-events:\s*none/.test(ring!), "the ring must not intercept the hover it reports");
++  const z = Number(/z-index:\s*(\d+)/.exec(ring!)?.[1] ?? 0);
++  assert.ok(z >= 1, "the ring paints above the poster/video/scrim, not under them");
++  const caption = lines.find(line => /^\.coverReelCaption\s*\{[^}]*z-index/.test(line));
++  assert.ok(caption && Number(/z-index:\s*(\d+)/.exec(caption)?.[1] ?? 0) > z, "the caption stays above the ring");
++  // Resting cinematic cards carry no edge decoration: the ring is hover/focus
++  // feedback only, so the resting frame is pixel-identical to a ring-free build.
++  assert.ok(/box-shadow:\s*inset 0 0 0 1px rgba\(232,203,161,\.85\)/.test(ring!), "the ring keeps the declared gold");
++  assert.ok(/opacity:\s*0/.test(ring!), "no ring at rest — resting cinematic cards carry no edge decoration");
++  // The fade must animate opacity. A box-shadow transition on this pseudo
++  // repainted the card every frame: 247-259 RasterTask / 37.9-38.8ms per 3s
++  // hover against 140-146 / 19.8-23.6ms without it (820/DPR1.25, paired runs).
++  assert.ok(/transition:\s*opacity/.test(ring!) && !/transition:[^;]*box-shadow/.test(ring!), "the ring fades on the compositor, not by repainting a shadow");
++  const active = lines.find(line => /^\.coverReelLink:is\(:hover,:focus-visible\)::after\s*\{/.test(line));
++  assert.ok(active && /opacity:\s*1/.test(active), "hover and keyboard focus reveal the ring");
++  // Forced colors replaces the ring with a real system border; a painted
++  // pseudo-element would keep the author's colour over the user's palette.
++  const fc = mediaBlock("forced-colors:active");
++  assert.ok(/\.coverReelLink::after\s*\{\s*display:\s*none/.test(fc), "forced-colors drops the painted ring");
++  assert.ok(/border:\s*1px solid CanvasText/.test(fc), "forced-colors keeps a system-coloured card border");
++  // Reduced motion suppresses the lift, so the ring is the only hover cue there:
++  // it must still appear, just without a transition.
++  const rm = mediaBlock("prefers-reduced-motion:reduce");
++  assert.ok(/\.coverReelLink::after\s*\{\s*transition:\s*none/.test(rm), "reduced motion keeps the ring but stops animating it");
++  assert.ok(!/:is\(:hover,:focus-visible\)::after\s*\{[^}]*opacity:\s*0/.test(rm), "reduced motion must not remove the hover cue along with the motion");
++});
++
+ test("scene study gates below its ceiling and never sends protected beats", () => {
+   for (const level of ["NONE", "MINOR"] as const) {
+     const projection = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, level, studyContext());

@@ -38,3 +38,5 @@ C31-reel-edge-leak-and-320-inset.patch
 C31b-reel-edge-inset-tests.patch
 C32-reel-media-clip-and-320-inset.patch
 C32b-reel-media-clip-tests.patch
+C33-reel-hover-ring-above-media.patch
+C33b-reel-hover-ring-tests.patch

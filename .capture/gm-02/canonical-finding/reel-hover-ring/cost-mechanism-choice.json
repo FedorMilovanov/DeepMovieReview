@@ -1,0 +1,74 @@
+[
+ {
+  "run": 1,
+  "variant": "A_none",
+  "rasterMs": 21.05,
+  "tasks": 140
+ },
+ {
+  "run": 1,
+  "variant": "instant",
+  "rasterMs": 19.14,
+  "tasks": 151
+ },
+ {
+  "run": 1,
+  "variant": "opacity",
+  "rasterMs": 20.59,
+  "tasks": 152
+ },
+ {
+  "run": 1,
+  "variant": "shadowfade",
+  "rasterMs": 27.95,
+  "tasks": 259
+ },
+ {
+  "run": 2,
+  "variant": "A_none",
+  "rasterMs": 21.72,
+  "tasks": 146
+ },
+ {
+  "run": 2,
+  "variant": "instant",
+  "rasterMs": 22.13,
+  "tasks": 151
+ },
+ {
+  "run": 2,
+  "variant": "opacity",
+  "rasterMs": 22.31,
+  "tasks": 146
+ },
+ {
+  "run": 2,
+  "variant": "shadowfade",
+  "rasterMs": 25.35,
+  "tasks": 247
+ },
+ {
+  "run": 3,
+  "variant": "A_none",
+  "rasterMs": 21.08,
+  "tasks": 146
+ },
+ {
+  "run": 3,
+  "variant": "instant",
+  "rasterMs": 23.46,
+  "tasks": 151
+ },
+ {
+  "run": 3,
+  "variant": "opacity",
+  "rasterMs": 21.92,
+  "tasks": 146
+ },
+ {
+  "run": 3,
+  "variant": "shadowfade",
+  "rasterMs": 34.58,
+  "tasks": 259
+ }
+]

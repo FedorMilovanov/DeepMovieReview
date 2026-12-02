@@ -1,0 +1,98 @@
+[
+ {
+  "run": 1,
+  "build": "A_chosen",
+  "playing": true,
+  "rasterMs": 20.68,
+  "tasks": 134,
+  "paintMs": 2.26
+ },
+ {
+  "run": 1,
+  "build": "D_hoverframe",
+  "playing": true,
+  "rasterMs": 20.08,
+  "tasks": 154,
+  "paintMs": 3.82
+ },
+ {
+  "run": 1,
+  "build": "B_noring",
+  "playing": true,
+  "rasterMs": 18.31,
+  "tasks": 146,
+  "paintMs": 2.77
+ },
+ {
+  "run": 1,
+  "build": "C_frame",
+  "playing": true,
+  "rasterMs": 20.46,
+  "tasks": 140,
+  "paintMs": 4.95
+ },
+ {
+  "run": 2,
+  "build": "A_chosen",
+  "playing": true,
+  "rasterMs": 20.48,
+  "tasks": 140,
+  "paintMs": 2.72
+ },
+ {
+  "run": 2,
+  "build": "D_hoverframe",
+  "playing": true,
+  "rasterMs": 19.63,
+  "tasks": 148,
+  "paintMs": 3.63
+ },
+ {
+  "run": 2,
+  "build": "B_noring",
+  "playing": true,
+  "rasterMs": 21.07,
+  "tasks": 146,
+  "paintMs": 3.2
+ },
+ {
+  "run": 2,
+  "build": "C_frame",
+  "playing": true,
+  "rasterMs": 20.17,
+  "tasks": 140,
+  "paintMs": 4.85
+ },
+ {
+  "run": 3,
+  "build": "A_chosen",
+  "playing": true,
+  "rasterMs": 18.15,
+  "tasks": 140,
+  "paintMs": 2.54
+ },
+ {
+  "run": 3,
+  "build": "D_hoverframe",
+  "playing": true,
+  "rasterMs": 21.27,
+  "tasks": 154,
+  "paintMs": 6.78
+ },
+ {
+  "run": 3,
+  "build": "B_noring",
+  "playing": true,
+  "rasterMs": 19.41,
+  "tasks": 140,
+  "paintMs": 2.87
+ },
+ {
+  "run": 3,
+  "build": "C_frame",
+  "playing": true,
+  "rasterMs": 20.17,
+  "tasks": 140,
+  "paintMs": 4.36
+ }
+]
