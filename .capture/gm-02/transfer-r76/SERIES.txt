@@ -34,3 +34,5 @@ C29-reel-narrow-column-width.patch
 C29b-reel-width-invariant-test.patch
 C30-optical-seal-thresholds.patch
 C30b-optical-seal-test.patch
+C31-reel-edge-leak-and-320-inset.patch
+C31b-reel-edge-inset-tests.patch

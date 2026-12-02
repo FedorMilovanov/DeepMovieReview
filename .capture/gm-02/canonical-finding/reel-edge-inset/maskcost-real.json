@@ -1,0 +1,164 @@
+[
+ {
+  "vw": 820,
+  "mode": "hover",
+  "above90": [
+   49,
+   25
+  ],
+  "band90_95": [
+   0,
+   1
+  ],
+  "below95": [
+   25,
+   23
+  ],
+  "outlineSame": true,
+  "geomSame": true
+ },
+ {
+  "vw": 820,
+  "mode": "focus",
+  "above90": [
+   267,
+   43
+  ],
+  "band90_95": [
+   17,
+   18
+  ],
+  "below95": [
+   29,
+   27
+  ],
+  "outlineSame": true,
+  "geomSame": true
+ },
+ {
+  "vw": 820,
+  "mode": "forced",
+  "above90": [
+   0,
+   0
+  ],
+  "band90_95": [
+   0,
+   0
+  ],
+  "below95": [
+   0,
+   0
+  ],
+  "outlineSame": true,
+  "geomSame": true
+ },
+ {
+  "vw": 1440,
+  "mode": "hover",
+  "above90": [
+   49,
+   21
+  ],
+  "band90_95": [
+   0,
+   1
+  ],
+  "below95": [
+   30,
+   28
+  ],
+  "outlineSame": true,
+  "geomSame": true
+ },
+ {
+  "vw": 1440,
+  "mode": "focus",
+  "above90": [
+   161,
+   25
+  ],
+  "band90_95": [
+   11,
+   19
+  ],
+  "below95": [
+   36,
+   27
+  ],
+  "outlineSame": true,
+  "geomSame": true
+ },
+ {
+  "vw": 1440,
+  "mode": "forced",
+  "above90": [
+   0,
+   0
+  ],
+  "band90_95": [
+   0,
+   0
+  ],
+  "below95": [
+   0,
+   0
+  ],
+  "outlineSame": true,
+  "geomSame": true
+ },
+ {
+  "vw": 390,
+  "mode": "hover",
+  "above90": [
+   34,
+   35
+  ],
+  "band90_95": [
+   0,
+   5
+  ],
+  "below95": [
+   21,
+   17
+  ],
+  "outlineSame": true,
+  "geomSame": true
+ },
+ {
+  "vw": 390,
+  "mode": "focus",
+  "above90": [
+   115,
+   26
+  ],
+  "band90_95": [
+   4,
+   13
+  ],
+  "below95": [
+   22,
+   20
+  ],
+  "outlineSame": true,
+  "geomSame": true
+ },
+ {
+  "vw": 390,
+  "mode": "forced",
+  "above90": [
+   0,
+   0
+  ],
+  "band90_95": [
+   0,
+   0
+  ],
+  "below95": [
+   0,
+   0
+  ],
+  "outlineSame": true,
+  "geomSame": true
+ }
+]

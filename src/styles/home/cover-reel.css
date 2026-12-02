@@ -9,7 +9,14 @@
 /* The reel is the #films fragment target; programmatic focus from the CTA is a
    landmark move, not a framed control, so it carries no outline. */
 .coverReelSection:focus { outline:none; }
-.coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; gap:.85rem; }
+/* РЕД.88 — the implicit column was sized by its widest item's min-content, so
+   at 320 it grew to 302.75px inside a 284.16px box: the heading and track ran to
+   320.67 and the last card ended at 320.86, past the viewport, with no right
+   inset. minmax(0,1fr) lets the column obey the box. Measured on 9bd677f:
+   column 302.75 -> 284.156, last card right 320.86 -> 302.39 (inset 17.61px),
+   next still reaches its end and disables; 360/390/820/1440 byte-identical.
+   The heading fits without touching its type, so no font or gap change. */
+.coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; grid-template-columns:minmax(0,1fr); gap:.85rem; }
 .coverReelHead { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
 .coverReelKicker { margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
 .coverReelKicker > span { width:2.1rem; height:1px; flex:none; background:#e3c18f; }
@@ -35,16 +42,17 @@
 .coverReelTrack:has(.coverReelLink:focus-visible) { margin-inline:-5px; padding-inline:5px; scroll-padding-inline:5px; }
 .coverReelTrack:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:4px; border-radius:16px; }
 .coverReelCard { scroll-snap-align:start; }
-/* The card outline is an inset box-shadow, not a physical border: it is
-   composited with the card on the GPU and cannot flicker or round away at
-   sub-pixel positions. translate3d + backface-visibility promote the card to
-   its own layer so the rounded clip never re-rasterises mid-animation.
-   РЕД.62 — contain:paint pins the rounded clip in the card's own coordinate
-   space on the compositor. Without it, a composited descendant (the playing
-   video texture) can escape overflow:hidden + border-radius while the card
-   lifts on hover, leaking a bright slice of the loop below the bottom edge.
-   Paint containment clips descendants only — the card's own hover shadow and
-   focus outline are unaffected. */
+/* The card outline is an inset box-shadow on the parent, so it paints BELOW the
+   positioned poster/video/scrim layers. An earlier comment here claimed it
+   "cannot flicker or round away at sub-pixel positions" — that was wrong, and
+   the owner's coloured lower-edge line is exactly that failure: the composited
+   media layers and the parent's scrim round the fractional bottom boundary
+   differently, so one physical row shows media where the scrim has already
+   ended. Measured on 9bd677f at 820/DPR1.25 with real hover and video playing:
+   that row varied 111-122 across the card and changed by 96-115 when only the
+   media hue was rotated, i.e. real media, not antialiasing of a fixed colour.
+   The fix is the media mask below, not a stronger shadow. translate3d +
+   backface-visibility still keep the rounded clip from re-rasterising. */
 .coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; contain:paint; border:none; background:#0a141c; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
 .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.85),0 20px 44px -8px rgba(0,0,0,.75); }
 .coverReelIndex { position:absolute; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:#e8cba1; padding:.3em .55em; border:1px solid rgba(232,203,161,.3); border-radius:5px; background:rgba(4,9,15,.84); pointer-events:none; }
@@ -72,6 +80,15 @@
    over bright poster art (IRIS rendered-contrast: the mobile title fell to
    1.24:1 over a light sky). The fix is the scrim, never a brighter gold, so the
    palette holds; the art stays clean in its upper half. */
+/* РЕД.88 — fade the media out inside the band the scrim already darkens to
+   opaque, so the media cannot paint into the fractional boundary row. Above
+   90% of the card nothing changes; the 90-95% band is already covered by the
+   scrim (measured 0 changed pixels there on a frozen video frame). Boundary
+   row: media dependence 96-115 -> 0 in 8/8 raster phases, horizontal range
+   111-122 -> 1. forced-colors strips the scrim gradient, so the mask would
+   fade the visible image into the page instead — it is dropped there. */
+.coverReelPoster, .coverReelVideo { -webkit-mask-image:linear-gradient(to bottom,#000 90%,transparent 95%); mask-image:linear-gradient(to bottom,#000 90%,transparent 95%); }
+@media (forced-colors:active) { .coverReelPoster, .coverReelVideo { -webkit-mask-image:none; mask-image:none; } }
 .coverReelScrim { position:absolute; inset:0; background:linear-gradient(180deg,transparent 28%,rgba(4,10,16,.66) 48%,rgba(3,8,14,.95) 68%,rgba(2,6,11,.99) 84%); pointer-events:none; }
 .coverReelCaption { position:absolute; inset:auto 0 0; display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding:clamp(.7rem,2vw,1.1rem) clamp(.8rem,2.2vw,1.25rem); }
 .coverReelTitle { display:grid; gap:.3rem; min-width:0; }

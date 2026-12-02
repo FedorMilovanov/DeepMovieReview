@@ -1,0 +1,114 @@
+[
+ {
+  "variant": "base",
+  "boundaryRow_mediaDep": [
+   111,
+   106,
+   104,
+   98,
+   115,
+   97,
+   96,
+   115
+  ],
+  "boundaryRow_range": [
+   120,
+   118,
+   112,
+   119,
+   122,
+   111,
+   111,
+   114
+  ],
+  "meanFirst": [
+   95,
+   79,
+   63
+  ]
+ },
+ {
+  "variant": "M",
+  "boundaryRow_mediaDep": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "boundaryRow_range": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "meanFirst": [
+   47,
+   42,
+   36
+  ]
+ },
+ {
+  "variant": "V",
+  "boundaryRow_mediaDep": [
+   67,
+   63,
+   74,
+   59,
+   67,
+   55,
+   58,
+   61
+  ],
+  "boundaryRow_range": [
+   70,
+   77,
+   68,
+   66,
+   68,
+   66,
+   71,
+   70
+  ],
+  "meanFirst": [
+   81,
+   70,
+   58
+  ]
+ },
+ {
+  "variant": "MV",
+  "boundaryRow_mediaDep": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "boundaryRow_range": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "meanFirst": [
+   52,
+   49,
+   42
+  ]
+ }
+]

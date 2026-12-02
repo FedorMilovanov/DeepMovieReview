@@ -1,0 +1,227 @@
+[
+ {
+  "width": 320,
+  "rest": {
+   "vw": 320,
+   "docW": 320,
+   "section": {
+    "l": 0,
+    "r": 320,
+    "w": 320
+   },
+   "reel": {
+    "l": 17.92,
+    "r": 302.08,
+    "w": 284.16
+   },
+   "track": {
+    "l": 17.92,
+    "r": 302.08,
+    "w": 284.16
+   },
+   "head": {
+    "l": 17.92,
+    "r": 302.08,
+    "w": 284.16
+   },
+   "headClass": "coverReelHead",
+   "reelCols": "284.156px",
+   "reelDisplay": "grid",
+   "reelClientW": 284,
+   "reelScrollW": 303,
+   "trackClientW": 284,
+   "trackScrollW": 527,
+   "sectionPad": "0px"
+  },
+  "end": {
+   "scrollLeft": 243,
+   "maxScroll": 243,
+   "lastClass": "coverReelCard",
+   "lastL": 46.66,
+   "lastR": 302.39,
+   "trackR": 302.08,
+   "overflowPastViewport": -17.61,
+   "docOverflow": 0
+  }
+ },
+ {
+  "width": 360,
+  "rest": {
+   "vw": 360,
+   "docW": 360,
+   "section": {
+    "l": 0,
+    "r": 360,
+    "w": 360
+   },
+   "reel": {
+    "l": 20.16,
+    "r": 339.83,
+    "w": 319.67
+   },
+   "track": {
+    "l": 20.16,
+    "r": 339.83,
+    "w": 319.67
+   },
+   "head": {
+    "l": 20.16,
+    "r": 339.83,
+    "w": 319.67
+   },
+   "headClass": "coverReelHead",
+   "reelCols": "319.672px",
+   "reelDisplay": "grid",
+   "reelClientW": 320,
+   "reelScrollW": 320,
+   "trackClientW": 320,
+   "trackScrollW": 591,
+   "sectionPad": "0px"
+  },
+  "end": {
+   "scrollLeft": 271,
+   "maxScroll": 271,
+   "lastClass": "coverReelCard",
+   "lastL": 52.86,
+   "lastR": 340.56,
+   "trackR": 339.83,
+   "overflowPastViewport": -19.44,
+   "docOverflow": 0
+  }
+ },
+ {
+  "width": 390,
+  "rest": {
+   "vw": 390,
+   "docW": 390,
+   "section": {
+    "l": 0,
+    "r": 390,
+    "w": 390
+   },
+   "reel": {
+    "l": 21.84,
+    "r": 368.16,
+    "w": 346.31
+   },
+   "track": {
+    "l": 21.84,
+    "r": 368.16,
+    "w": 346.31
+   },
+   "head": {
+    "l": 21.84,
+    "r": 368.16,
+    "w": 346.31
+   },
+   "headClass": "coverReelHead",
+   "reelCols": "346.312px",
+   "reelDisplay": "grid",
+   "reelClientW": 346,
+   "reelScrollW": 346,
+   "trackClientW": 346,
+   "trackScrollW": 639,
+   "sectionPad": "0px"
+  },
+  "end": {
+   "scrollLeft": 293,
+   "maxScroll": 293,
+   "lastClass": "coverReelCard",
+   "lastL": 56.52,
+   "lastR": 368.19,
+   "trackR": 368.16,
+   "overflowPastViewport": -21.81,
+   "docOverflow": 0
+  }
+ },
+ {
+  "width": 820,
+  "rest": {
+   "vw": 820,
+   "docW": 820,
+   "section": {
+    "l": 0,
+    "r": 820,
+    "w": 820
+   },
+   "reel": {
+    "l": 45.92,
+    "r": 774.08,
+    "w": 728.16
+   },
+   "track": {
+    "l": 45.92,
+    "r": 774.08,
+    "w": 728.16
+   },
+   "head": {
+    "l": 45.92,
+    "r": 774.08,
+    "w": 728.16
+   },
+   "headClass": "coverReelHead",
+   "reelCols": "728.156px",
+   "reelDisplay": "grid",
+   "reelClientW": 728,
+   "reelScrollW": 728,
+   "trackClientW": 728,
+   "trackScrollW": 1268,
+   "sectionPad": "0px"
+  },
+  "end": {
+   "scrollLeft": 540,
+   "maxScroll": 540,
+   "lastClass": "coverReelCard",
+   "lastL": 148.13,
+   "lastR": 774.33,
+   "trackR": 774.08,
+   "overflowPastViewport": -45.67,
+   "docOverflow": 0
+  }
+ },
+ {
+  "width": 1440,
+  "rest": {
+   "vw": 1440,
+   "docW": 1440,
+   "section": {
+    "l": 0,
+    "r": 1440,
+    "w": 1440
+   },
+   "reel": {
+    "l": 80.64,
+    "r": 1359.36,
+    "w": 1278.72
+   },
+   "track": {
+    "l": 80.64,
+    "r": 1359.36,
+    "w": 1278.72
+   },
+   "head": {
+    "l": 80.64,
+    "r": 1359.36,
+    "w": 1278.72
+   },
+   "headClass": "coverReelHead",
+   "reelCols": "1278.72px",
+   "reelDisplay": "grid",
+   "reelClientW": 1279,
+   "reelScrollW": 1279,
+   "trackClientW": 1279,
+   "trackScrollW": 1376,
+   "sectionPad": "0px"
+  },
+  "end": {
+   "scrollLeft": 97,
+   "maxScroll": 97,
+   "lastClass": "coverReelCard",
+   "lastL": 679.64,
+   "lastR": 1359.64,
+   "trackR": 1359.36,
+   "overflowPastViewport": -80.36,
+   "docOverflow": 0
+  }
+ }
+]
