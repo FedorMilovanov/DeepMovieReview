@@ -566,29 +566,44 @@ try {
     assertCheck("home workbench: Knowledge Fog reveal exposes later facts", revealAfter.expanded === "true" && revealAfter.later, revealAfter);
     await capture("home-workbench", true);
   } else {
+    // #152 replaced the intermediate film-hero home with the observatory: the
+    // hero states the journal's thesis, sends the reader to the journal, and the
+    // analysed material (six lenses) follows it.
     const publishedHome = JSON.parse(await evaluate(
       "JSON.stringify((() => {" +
-        "const hero=document.querySelector('.heroSection');" +
+        "const hero=document.querySelector('.observatoryHero');" +
         "const title=document.querySelector('#hero-title')?.textContent?.trim() ?? '';" +
-        "const links=[...document.querySelectorAll('.heroActions a')].map(a=>a.getAttribute('href'));" +
-        "const stand=document.querySelector('#structural-stand');" +
-        "return {hero:Boolean(hero),title,links,stand:Boolean(stand)};" +
+        "const cta=document.querySelector('.observatoryCta');" +
+        "const journal=document.querySelector('#films');" +
+        "const card=document.querySelector('#films a.filmRow[href^=\"/films/\"]');" +
+        "const lenses=document.querySelector('.sixLenses');" +
+        "return {hero:Boolean(hero),title,cta:cta?.getAttribute('href') ?? null,journal:Boolean(journal)," +
+        "cardHref:card?.getAttribute('href') ?? null,cardCopy:card?.innerText?.trim() ?? '',lenses:Boolean(lenses)," +
+        "lensesAfterHero:Boolean(hero&&lenses&&(hero.compareDocumentPosition(lenses)&Node.DOCUMENT_POSITION_FOLLOWING))};" +
       "})())"
     ));
-    assertCheck("published home: the film hero replaces the prelaunch workbench", publishedHome.hero && !workbenchState.exists, publishedHome);
-    assertCheck("published home: the hero names the featured film", publishedHome.title.length > 0, publishedHome);
+    assertCheck("published home: the observatory hero replaces the prelaunch workbench", publishedHome.hero && !workbenchState.exists, publishedHome);
+    assertCheck("published home: the hero states the journal thesis", publishedHome.title.length > 0, publishedHome);
+    assertCheck("published home: the hero sends the reader to the journal", publishedHome.cta === "#films" && publishedHome.journal, publishedHome);
     assertCheck(
-      "published home: the hero opens the film page",
-      publishedHome.links.some((href) => typeof href === "string" && /^\/films\/[a-z0-9-]+$/.test(href)),
+      "published home: the journal opens the film page",
+      /^\/films\/[a-z0-9-]+$/.test(publishedHome.cardHref ?? "") && /опубликовано/i.test(publishedHome.cardCopy),
       publishedHome,
     );
-    assertCheck("published home: the analysed material follows the hero", publishedHome.stand, publishedHome);
+    assertCheck("published home: the analysed material follows the hero", publishedHome.lensesAfterHero, publishedHome);
   }
 
-  const lensTransition = JSON.parse(await evaluate(
-    "JSON.stringify((() => { const n=document.querySelector('.lensReading[data-lens=story]'); const s=n?getComputedStyle(n):null; return s ? {display:s.display,opacity:s.opacity,transition:s.transitionProperty} : null; })())"
+  // The lens stage that snapped with display:none is gone: the home renders the
+  // six lenses as static cards, so every one must be laid out and readable.
+  const lensBoard = JSON.parse(await evaluate(
+    "JSON.stringify((() => {" +
+      "const cards=[...document.querySelectorAll('.sixLenses .sixLensCard')];" +
+      "return {count:cards.length," +
+      "titled:cards.filter(card=>card.querySelector('.sixLensTitle')?.textContent?.trim() && card.querySelector('.sixLensQuestion')?.textContent?.trim()).length," +
+      "laidOut:cards.filter(card=>{const rect=card.getBoundingClientRect();return rect.width>0&&rect.height>0;}).length};" +
+    "})())"
   ));
-  assertCheck("home lenses: active reading uses opacity transition instead of display snapping", lensTransition?.display === "block" && lensTransition?.opacity === "1" && lensTransition?.transition.includes("opacity"), lensTransition);
+  assertCheck("home lenses: six static lens cards, each with a title and a question", lensBoard.count === 6 && lensBoard.titled === 6 && lensBoard.laidOut === 6, lensBoard);
   if (workbenchState.exists) await capture("home-workbench", true);
   await capture("home-desktop", true);
 
@@ -606,16 +621,18 @@ try {
     mobileMenuOpened.expanded === "true" && mobileMenuOpened.inert === false && mobileMenuOpened.open === "true",
     mobileMenuOpened,
   );
-  await evaluate("document.querySelector('#site-menu a[href=\"/#lenses\"]')?.click()");
-  await waitForExpression("window.location.hash === '#lenses'");
+  // The menu's in-page destination is the journal anchor (/#films); the old
+  // #lenses shortcut disappeared with the lens-stage home.
+  await evaluate("document.querySelector('#site-menu a[href=\"/#films\"]')?.click()");
+  await waitForExpression("window.location.hash === '#films'");
   await waitForExpression("document.querySelector('.menuButton')?.getAttribute('aria-expanded') === 'false'");
-  await waitForExpression("document.activeElement === document.getElementById('lenses')");
+  await waitForExpression("document.activeElement === document.getElementById('films')");
   const mobileMenuAfterHashNavigation = JSON.parse(await evaluate(
-    "JSON.stringify((() => { const button=document.querySelector('.menuButton'); const menu=document.querySelector('#site-menu'); return {hash:location.hash,expanded:button?.getAttribute('aria-expanded'),inert:menu?.inert??null,open:menu?.dataset.open??null,focusAtTarget:document.activeElement===document.getElementById('lenses')}; })())"
+    "JSON.stringify((() => { const button=document.querySelector('.menuButton'); const menu=document.querySelector('#site-menu'); return {hash:location.hash,expanded:button?.getAttribute('aria-expanded'),inert:menu?.inert??null,open:menu?.dataset.open??null,focusAtTarget:document.activeElement===document.getElementById('films')}; })())"
   ));
   assertCheck(
     "home mobile menu: same-route hash navigation closes the disclosure and focuses the target",
-    mobileMenuAfterHashNavigation.hash === "#lenses" &&
+    mobileMenuAfterHashNavigation.hash === "#films" &&
       mobileMenuAfterHashNavigation.expanded === "false" &&
       mobileMenuAfterHashNavigation.inert === true &&
       mobileMenuAfterHashNavigation.open === null &&
@@ -659,7 +676,7 @@ try {
   await inspectBasic("home reduced motion");
   const homeReducedState = JSON.parse(await evaluate(
     "JSON.stringify((() => {" +
-      "const lens=document.querySelector('.lensReading[data-lens=story]');" +
+      "const lens=document.querySelector('.sixLenses .sixLensCard');" +
       "const media=matchMedia('(prefers-reduced-motion: reduce)').matches;" +
       "const durations=lens?getComputedStyle(lens).transitionDuration.split(',').map((value)=>parseFloat(value)||0):[];" +
       "return {media,dataset:document.documentElement.dataset.reducedMotion,lensDurations:durations};" +
@@ -670,12 +687,14 @@ try {
   await waitForExpression("document.documentElement.dataset.reducedMotion === 'true'");
   const homeReducedSettled = JSON.parse(await evaluate(
     "JSON.stringify((() => { const media=matchMedia('(prefers-reduced-motion: reduce)').matches;" +
-      "const lens=document.querySelector('.lensReading') || document.querySelector('[data-lens-reading]');" +
+      "const lens=document.querySelector('.sixLenses .sixLensCard');" +
       "const durations=lens?getComputedStyle(lens).transitionDuration.split(',').map((value)=>parseFloat(value)||0):[];" +
       "return {media,dataset:document.documentElement.dataset.reducedMotion,lensDurations:durations};})())"
   ));
   assertCheck("home reduced motion: media preference is active", homeReducedSettled.media && homeReducedSettled.dataset === "true", homeReducedSettled);
-  assertCheck("home reduced motion: lens reading transition is disabled", homeReducedState.lensDurations.length > 0 && homeReducedState.lensDurations.every((value) => value <= 0.00001), homeReducedState);
+  // The lens stage became six static cards; their hover transitions must still
+  // collapse to nothing when the OS asks for reduced motion.
+  assertCheck("home reduced motion: lens card transitions are disabled", homeReducedSettled.lensDurations.length > 0 && homeReducedSettled.lensDurations.every((value) => value <= 0.00001), homeReducedSettled);
   if (workbenchState.exists) {
     await evaluate("document.querySelectorAll('[data-analysis-workbench] [role=tab]')[2]?.click()");
     await waitForExpression("Boolean(document.querySelector('[data-analysis-workbench] [data-knowledge-veil]'))");

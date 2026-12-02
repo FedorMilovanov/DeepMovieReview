@@ -113,9 +113,20 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
       report.httpErrors.push({ status: response.status(), url: response.url() });
     }
   });
+  // Speculative router prefetches are not part of what the reader loaded: when
+  // a navigation cancels them they can stay pending for the whole drain window.
+  // They are still recorded in the report (and still fail on 4xx/5xx); only the
+  // quiet-period gate ignores them.
+  const isPrefetch = request => {
+    try {
+      const headers = request.headers();
+      return headers["next-router-prefetch"] === "1" || headers.purpose === "prefetch";
+    } catch { return false; }
+  };
+  const stillLoading = () => [...pending].filter(request => !isPrefetch(request));
   return () => new Promise((resolveQuiet, rejectQuiet) => {
     let quietTimer;
-    const deadline = setTimeout(() => finish(new Error(`${label}: requests did not settle: ${[...pending].map(request => request.url()).join(", ")}`)), 10000);
+    const deadline = setTimeout(() => finish(new Error(`${label}: requests did not settle: ${stillLoading().map(request => request.url()).join(", ")}`)), 10000);
     function finish(error) {
       clearTimeout(quietTimer);
       clearTimeout(deadline);
@@ -126,7 +137,7 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
     }
     function update() {
       clearTimeout(quietTimer);
-      if (!pending.size) quietTimer = setTimeout(() => finish(), 500);
+      if (!stillLoading().length) quietTimer = setTimeout(() => finish(), 500);
     }
     page.on("request", update);
     page.on("requestfinished", update);
@@ -482,12 +493,20 @@ try {
         await page.goto(`${base}${article}?spoilers=full`);
         await page.getByRole("link", { name: "Начать погружение" }).click();
         await page.waitForURL(url => url.pathname === article + "/dive" && url.searchParams.get("spoilers") === "full" && url.searchParams.get("act") === "sirius");
-        await page.locator('.diveStandalone[data-room="sirius"]').waitFor();
-        await page.getByRole("link", { name: "Читать статью вместо погружения" }).click();
+        // #152: the default dive is the investigation engine. The SIRIUS act
+        // announces itself and the return link carries the level back.
+        // The act rail collapses below its own disclosure, so the current act is
+        // asserted as attached; what the reader sees is the investigation body.
+        const currentAct = page.locator('[aria-current="step"]', { hasText: "01 / SIRIUS" });
+        await currentAct.waitFor({ state: "attached" });
+        assert.equal(await currentAct.textContent(), "01 / SIRIUS");
+        await page.locator("#investigation-title").waitFor({ state: "visible" });
+        await page.getByRole("link", { name: /Вернуться к чтению/ }).click();
         await page.waitForURL(url => url.pathname === article && url.searchParams.get("spoilers") === "full");
         await page.locator("#article-verdict").waitFor({ state: "attached" });
-        await page.goto(`${base}${article}/dive?spoilers=full`);
-        await page.locator('.diveStandalone[data-room="fear"]').waitFor();
+        // The standalone room experience is still shipped behind ?legacy=1.
+        await page.goto(`${base}${article}/dive?legacy=1&act=sirius&spoilers=full`);
+        await page.locator('.diveStandalone[data-room="sirius"]').waitFor();
       }));
 
     await check(`reader journey ${viewport.label}: entry, opening, evidence, full text and legacy links`, () =>
@@ -495,12 +514,14 @@ try {
         await page.goto(base, { waitUntil: "load" });
         const entry = page.locator('a.observatoryCta[href="#films"]').filter({ hasText: "Выбрать фильм" });
         assert.equal(await entry.count(), 1, "one primary immersive entry");
-        assert.equal(await page.locator(".observatoryHero h1").innerText().then(s=>s.replace(/\s+/g," ").trim()),"Look beyond the frame.");
+        // РЕД.49: the owner asked for no trailing period on the headline.
+        assert.equal(await page.locator(".observatoryHero h1").innerText().then(s=>s.replace(/\s+/g," ").trim()),"Look beyond the frame");
         assert.equal(await page.locator(".observatoryPromise").textContent(),"Здесь кино становится исследованием.");
         assert.equal(await page.locator(".observatoryHero").getAttribute("data-art"),"observatory","the final hero art is present");
         await page.locator(".observatoryPicture img").evaluate(img=>img.decode());
         const artSrc=await page.locator(".observatoryPicture img").evaluate(img=>img.currentSrc);
-        assert.ok(artSrc.includes(viewport.width<=760?"observatory-mobile-":"observatory-"),"responsive artwork selected");
+        assert.ok(viewport.width<=760 ? /-mobile\.webp/.test(artSrc) : /kling-hypnotic\.webp/.test(artSrc),
+          `responsive artwork selected: ${artSrc}`);
         assert.ok(await entry.evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),"primary CTA remains above fold");
         // The owner's contract (РЕД.40): both hero designs play the owner's own
         // films — the Gemini arch and the Kling depth — through the seamless
@@ -538,14 +559,47 @@ try {
         assert.ok(await selectedFilm.evaluate(el=>{const box=el.getBoundingClientRect();return box.bottom>0&&box.top<innerHeight;}),"Back returns to the selected card");
         await selectedFilm.click();
         await page.waitForURL(url => url.pathname === article && !url.search);
-        await page.locator(`.articleHeaderLinks a[href="${article}/dive"]`).click();
+        await page.locator(`.articleHeaderLinks a[href^="${article}/dive"]`).click();
         await page.waitForURL(url => url.pathname === article + "/dive");
-        await page.locator(".diveStandalone .diveJourney").waitFor({ state: "visible" });
+        await page.locator('[aria-current="step"]', { hasText: "01 / SIRIUS" }).waitFor({ state: "attached" });
+        await page.locator("#investigation-title").waitFor({ state: "visible" });
         assert.equal(await page.locator("h1").count(), 1);
         assert.equal(await page.locator("#article-verdict").count(), 0);
-        await assertNeutralSurface(page.locator(".diveStandalone"), "SIRIUS room");
+        // The engine paints nothing itself: the act sits on the page surface, so
+        // every painted surface inside <main> must stay neutral and imageless.
+        const painted = await page.evaluate(() => {
+          const main = document.querySelector("main");
+          const seen = [];
+          for (const element of [main, ...main.querySelectorAll("*")]) {
+            const css = getComputedStyle(element);
+            if (css.backgroundColor === "rgba(0, 0, 0, 0)") continue;
+            if (css.backgroundColor === "transparent") continue;
+            if (seen.some(item => item.background === css.backgroundColor && item.image === css.image)) continue;
+            seen.push({ background: css.backgroundColor, image: css.backgroundImage });
+          }
+          return seen;
+        });
+        assert.ok(painted.length > 0, "SIRIUS act: expected the investigation to paint a surface");
+        for (const surface of painted) {
+          const match = /^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/.exec(surface.background);
+          assert.ok(match, `SIRIUS act: expected an opaque interface surface, got ${surface.background}`);
+          const channels = match.slice(1).map(Number);
+          assert.ok(Math.max(...channels) <= 40 && Math.max(...channels) - Math.min(...channels) <= 2,
+            `SIRIUS act: black palette drift: ${surface.background}`);
+          assert.equal(surface.image, "none", "SIRIUS act: unexpected interface background image");
+        }
         await page.screenshot({path:`${dir}/dive-${viewport.label}-standalone.png`});
-        assert.equal(await page.locator(".fearJourney").count(),0,"fear is not rendered before consent");
+        // The three-room SIRIUS → FEAR → MEMORY walk below is the standalone
+        // experience, shipped behind ?legacy=1 since #152; enter it explicitly
+        // and at the level the reader actually carries from the journal.
+        // The walk needs two rooms in one session, and at NONE the standalone
+        // experience has no FEAR room — so it starts with early spoilers, which
+        // is exactly what «Продолжить в FEAR» announces to the reader.
+        await page.goto(`${base}${article}/dive?legacy=1&act=sirius&spoilers=minor`);
+        await page.locator(".diveStandalone .diveJourney").waitFor({ state: "visible" });
+        // The next room stays mounted but hidden until SIRIUS is finished: the
+        // invariant is what the reader can see, not what exists in the DOM.
+        assert.equal(await page.locator(".fearJourney").isVisible(),false,"fear is not shown before consent");
         const sirius = page.locator(".diveStandalone .diveJourney");
         await sirius.getByRole("button",{name:"Рассмотреть маркировку"}).click();
         await sirius.getByRole("button",{name:"Сформулировать гипотезу"}).click();
@@ -560,9 +614,9 @@ try {
         await sirius.getByRole("button",{name:"Вернуться к первому выводу"}).click();
         await sirius.getByRole("button",{name:"Недостаточно сведений",exact:true}).click();
         await sirius.getByRole("button",{name:"Открыть итог"}).click();
-        await sirius.getByRole("button",{name:"Открыть следующую комнату"}).click();
-        await page.waitForURL(url => url.searchParams.get("spoilers") === "minor");
+        await sirius.getByRole("button",{name:"Продолжить в FEAR"}).click();
         const fear = page.locator(".fearJourney");
+        await fear.waitFor({ state: "visible" });
         await fear.getByRole("button",{name:"Отложить переправу",exact:true}).click();
         await fear.getByRole("button",{name:"Открыть прошлое героя"}).click();
         await fear.getByRole("button",{name:"Изменить условия"}).click();
@@ -610,7 +664,9 @@ try {
         await memory.getByRole("button",{name:"Завершить третье погружение"}).click();
         assert.equal(await page.locator(".diveJournalItem").count(),3,"the revised discovery replaces the old result");
         await page.goto(base + article + "/dive", {waitUntil:"load"});
-        await page.locator(".diveStandaloneRead").click();
+        // The modern dive returns through its own link; the legacy room's
+        // ".diveStandaloneRead" is covered by the round-trip check.
+        await page.getByRole("link", { name: /Вернуться к чтению/ }).click();
         await page.waitForURL(url => url.pathname === article && !url.search);
         await page.locator(".readingOutlineTrigger").waitFor({ state: "visible" });
         assert.equal(await page.locator("h1").count(), 1);
@@ -666,7 +722,21 @@ try {
         });
         assert.deepEqual(duplicateIds, []);
         const rain = page.locator("#truman-article-anchor-rain");
-        assert.ok(await rain.locator("xpath=ancestor::div[contains(@class,'articleSceneSequence')]/preceding-sibling::p[1][@id='truman-article-machine-rain']").count(), "rain follows its own argument");
+        // #152 inserted the claim ledger between the argument and its frames, so
+        // the invariant is the section and the document order, not adjacency.
+        const argumentOrder = await page.evaluate(() => {
+          const argument = document.getElementById("truman-article-machine-rain");
+          const still = document.getElementById("truman-article-anchor-rain");
+          if (!argument || !still) return null;
+          return {
+            argumentSection: argument.closest("section")?.id ?? null,
+            stillSection: still.closest("section")?.id ?? null,
+            stillFollows: Boolean(argument.compareDocumentPosition(still) & Node.DOCUMENT_POSITION_FOLLOWING),
+          };
+        });
+        assert.equal(argumentOrder?.stillSection, "truman-article-machine", "rain sits in the machine section");
+        assert.equal(argumentOrder?.argumentSection, argumentOrder?.stillSection, "rain and its argument share a section");
+        assert.ok(argumentOrder?.stillFollows, "rain follows its own argument");
 
         for (const id of ["truman-article-craft-windows","truman-article-corrections"]) {
           await page.goto(`${base}${article}?spoilers=full#${id}`, {waitUntil:"load"});
@@ -715,18 +785,20 @@ try {
     }
     return measured;
   });
-  await check("journal and catalogue show the same published jacket", () =>
+  await check("journal card stays spoiler-free while the catalogue carries the jacket", () =>
     withPage({ viewport: { width: 1440, height: 900 } }, "journal-card-parity", async page => {
       await page.goto(`${base}/#films`, { waitUntil: "load" });
       const card = page.locator(`#films a.filmRow[href="${article}"]`);
       await card.waitFor({state:"visible"});
-      const jacket = await card.locator(".filmRowTeaser").innerText();
+      // D03: the home reel states status only — never teaser or analysis.
+      assert.equal(await card.locator(".filmRowTeaser").count(),0,"journal card must not carry jacket copy");
       assert.equal(await page.locator("#films .filmFilter").count(),0,"one published film needs no search");
-      assert.ok(await card.locator(".filmRowTeaser").isVisible(),"spoiler-free jacket copy");
+      assert.match(await card.innerText(), /опубликовано/i);
       await page.goto(`${base}/films`, { waitUntil: "load" });
       const catalogueCard = page.locator(`a.filmRow[href="${article}"]`);
-      // Position may differ in preview, but the same projected copy is used.
-      assert.equal(await catalogueCard.locator(".filmRowTeaser").innerText(), jacket);
+      const jacket = await catalogueCard.locator(".filmRowTeaser").innerText();
+      assert.ok(jacket.trim().length > 0, "the catalogue carries the published jacket");
+      assert.ok(await catalogueCard.locator(".filmRowTeaser").isVisible(), "jacket copy is visible in the catalogue");
       return {jacket};
     }));
   // The hero motion contract is proven with motion ON (the reader journey above
@@ -742,12 +814,14 @@ try {
       const plateAnim=await page.locator(".observatoryPicture img").evaluate(img=>getComputedStyle(img).animationName);
       assert.equal(plateAnim,"none","the artwork plate is never animated");
       assert.equal(await page.locator(".observatoryCaustics").count(),0,"no programmatic caustic substitute: the owner's film is the motion");
-      assert.equal(await page.locator(".heroSceneVideo").count(),2,"arch plays the owner's Gemini film as a seamless two-copy loop");
+      // РЕД.49: Depth is the sole start cover — the arch film and its switcher
+      // were removed at the owner's request, so exactly one film ships twice.
+      assert.equal(await page.locator(".heroSceneVideo").count(),0,"no arch film remains");
+      assert.equal(await page.locator(".heroSceneSwitch").count(),0,"no cover switcher remains");
       assert.equal(await page.locator(".heroDepthVideo").count(),2,"depth plays the owner's Kling film as a seamless two-copy loop");
-      await page.locator(".heroSceneSwitch button",{hasText:"Глубина"}).click();
       await page.locator(".heroDepthVideo[data-playing]").first().waitFor({timeout:8000});
       const depthSrc=await page.locator(".heroDepthVideo").first().evaluate(v=>v.getAttribute("src"));
-      assert.equal(depthSrc,"/covers/kling-hypnotic-motion.mp4","depth source is the owner's Kling film");
+      assert.match(depthSrc,/^\/covers\/kling-hypnotic-motion\.mp4(\?|$)/,"depth source is the owner's Kling film");
       return {plateAnim,depthSrc};
     }));
   await check("journal emblem is a single frozen video surface with natural playback", () =>
