@@ -68,5 +68,8 @@ payload-audit/
 # Local labs accessibility runtime report (scripts/labs-accessibility-audit.mjs output)
 labs-a11y-report/
 
+# Local text-spacing runtime report (scripts/text-spacing-audit.mjs output)
+text-spacing-report/
+
 # Actual desktop screen-reader transcripts and screenshots
 at-report/

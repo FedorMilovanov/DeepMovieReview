@@ -7,6 +7,12 @@
 
 .methodologyHero h1 {
   max-width: 12ch;
+  /* R57 / D75: `ch` grows with a reader's letter-spacing, and the longest word
+     of this heading grows faster. Measured on the production build under the
+     WCAG 1.4.12 override, the heading ran 45.13px past a 390px viewport and
+     37.52px past a 320px one, where .appShell's `overflow: clip` cut the glyphs.
+     The 12ch measure is the design; breaking a word is what keeps it readable. */
+  overflow-wrap: break-word;
 }
 
 .methodologyAxioms {

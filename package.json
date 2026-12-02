@@ -21,7 +21,8 @@
     "audit:spoilers": "node scripts/spoiler-byte-contract-audit.mjs",
     "audit:motion": "node scripts/reduced-motion-audit.mjs",
     "audit:payload": "node scripts/payload-budget-audit.mjs",
-    "audit:labs-a11y": "node scripts/labs-accessibility-audit.mjs"
+    "audit:labs-a11y": "node scripts/labs-accessibility-audit.mjs",
+    "audit:text-spacing": "node scripts/text-spacing-audit.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.0",

@@ -2301,3 +2301,362 @@ test("D72: the product's blanket reduce floor is a measured fact, and the contra
   assert.match(contract, /blanket/i);
   assert.match(contract, /0\.01ms/);
 });
+
+// R57 / D73 — both reflow gates asked the document whether it scrolls sideways.
+// `.appShell` has `overflow: clip`, so the answer was "no" on all 33 measured
+// route x width combinations while the WCAG 1.4.12 override was cutting glyphs
+// off the screen. The unit of measurement is a text run and every ancestor that
+// clips it — not the document, and not only the innermost clipper.
+test("D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see", async () => {
+  const { TEXT_SPACING, textSpacingOverride, collectSpacingClips, spacingViolations, verifySpacingControls,
+    plantSpacingControls, removeSpacingControls, stylesheetIntegrity } = await import("../scripts/lib/text-spacing.mjs");
+  const { runInNewContext } = await import("node:vm");
+
+  // The override is the SC 1.4.12 technique, and it must outrank the product's
+  // own type scale: a reader's stylesheet wins with !important or not at all.
+  assert.deepEqual([...TEXT_SPACING.widths], [1440, 390, 320]);
+  assert.equal(TEXT_SPACING.lineHeight, 1.5);
+  assert.equal(TEXT_SPACING.letterSpacingEm, 0.12);
+  assert.equal(TEXT_SPACING.wordSpacingEm, 0.16);
+  assert.equal(TEXT_SPACING.paragraphSpacingEm, 2);
+  assert.equal(TEXT_SPACING.tolerancePx, 1);
+  assert.equal(Object.isFrozen(TEXT_SPACING), true);
+  const override = textSpacingOverride();
+  for (const declaration of ["line-height: 1.5 !important", "letter-spacing: 0.12em !important", "word-spacing: 0.16em !important"]) {
+    assert.ok(override.includes(declaration), `the override must declare ${declaration}`);
+  }
+  assert.match(override, /p \{ margin-bottom: 2em !important; \}/);
+
+  // Only unreachable text is a defect, and the tolerance is exact.
+  const census = (rows, measured = 10) => ({ measured, rows, documentOverflow: 0, innerWidth: 390 });
+  const row = (kind, dx, dy = 0) => ({ kind, dx, dy, target: "p", clipper: "div.appShell", text: "x" });
+  assert.equal(spacingViolations(census([row("content", 1)])).length, 0);
+  assert.equal(spacingViolations(census([row("content", 1.01)])).length, 1);
+  assert.equal(spacingViolations(census([row("content", 0, 1.01)])).length, 1);
+  // The 1px screen-reader technique and aria-hidden decoration overflow by
+  // design; both were measured on every page before any override was applied.
+  assert.equal(spacingViolations(census([row("screenReaderOnly", 649, 23), row("decoration", 48)])).length, 0);
+  assert.throws(() => spacingViolations(census([], 0)), /unmeasured page is not a pass/);
+  assert.throws(() => spacingViolations(null), TypeError);
+  assert.throws(() => spacingViolations({ measured: 3, rows: null }), TypeError);
+
+  // A run that cannot see its own positive control is not evidence of a pass.
+  const controls = [
+    { control: "clipped", kind: "content", clipperControl: true },
+    { control: "sr", kind: "screenReaderOnly" },
+    { control: "decoration", kind: "decoration" },
+  ];
+  assert.equal(verifySpacingControls(controls), true);
+  assert.throws(() => verifySpacingControls(controls.slice(1)), /instrument is blind/);
+  assert.throws(() => verifySpacingControls([{ ...controls[0], clipperControl: false }, ...controls.slice(1)]), /instrument is blind/);
+  assert.throws(() => verifySpacingControls([{ ...controls[0], kind: "decoration" }, ...controls.slice(1)]), /instrument is blind/);
+  assert.throws(() => verifySpacingControls(controls.slice(0, 2)), /never measured the planted decoration control/);
+  assert.throws(() => verifySpacingControls([controls[0], { control: "sr", kind: "content" }, controls[2]]), /must be classified screenReaderOnly/);
+  assert.throws(() => verifySpacingControls([controls[0], controls[1], { control: "decoration", kind: "content" }]), /must be classified decoration/);
+  assert.throws(() => verifySpacingControls(null), TypeError);
+
+  // Execute the census against the measured geometry. A source regex cannot see
+  // any of the three blind spots this instrument had to close.
+  const runCensus = (fixture, viewport = 390) => {
+    const style = (over) => ({
+      overflowX: "visible", overflowY: "visible", position: "static", display: "block", visibility: "visible",
+      clipPath: "none", clip: "auto", transform: "none", filter: "none", perspective: "none",
+      backdropFilter: "none", contain: "none", willChange: "auto", ...over,
+    });
+    const build = (spec, parent, out) => {
+      const box = spec.box ?? [0, 0, 0, 0];
+      const client = spec.client ?? [0, 0, box[2] - box[0], box[3] - box[1]];
+      const attrs = spec.attrs ?? {};
+      const node = {
+        nodeType: 1, tagName: (spec.tag ?? "div").toUpperCase(), id: spec.id ?? "", className: spec.cls ?? "",
+        parentElement: parent, childNodes: [], style: style(spec.style ?? {}),
+        getAttribute: (name) => (name in attrs ? attrs[name] : null),
+        hasAttribute: (name) => name in attrs,
+        getBoundingClientRect: () => ({ left: box[0], top: box[1], right: box[2], bottom: box[3], width: box[2] - box[0], height: box[3] - box[1] }),
+        clientLeft: client[0], clientTop: client[1], clientWidth: client[2], clientHeight: client[3],
+        scrollWidth: spec.scrollWidth ?? client[2],
+        get textContent() { return this.childNodes.map((child) => child.textContent).join(""); },
+      };
+      if (spec.text) {
+        node.childNodes.push({
+          nodeType: 3, textContent: spec.text,
+          rects: (spec.runs ?? [box]).map((r) => ({ left: r[0], top: r[1], right: r[2], bottom: r[3], width: r[2] - r[0], height: r[3] - r[1] })),
+        });
+      }
+      out.push(node);
+      for (const child of spec.children ?? []) node.childNodes.push(build(child, node, out));
+      return node;
+    };
+    const elements = [];
+    const root = build(fixture, null, elements);
+    const sandbox = {
+      innerWidth: viewport,
+      getComputedStyle: (node) => node.style,
+      document: {
+        documentElement: root,
+        querySelectorAll: () => elements.filter((node) => node !== root && node.tagName !== "BODY"),
+        createRange: () => ({
+          node: null,
+          selectNodeContents(node) { this.node = node; },
+          getClientRects() { return this.node.rects; },
+          detach() { this.node = null; },
+        }),
+      },
+    };
+    return JSON.parse(JSON.stringify(runInNewContext(`(${collectSpacingClips.toString()})(options)`,
+      { ...sandbox, options: { tolerancePx: TEXT_SPACING.tolerancePx } })));
+  };
+
+  const shell = (children) => ({
+    tag: "html", box: [0, 0, 390, 844], client: [0, 0, 390, 844], scrollWidth: 390,
+    children: [{ tag: "body", box: [0, 0, 390, 3000], client: [0, 0, 390, 3000], children: [{
+      tag: "div", cls: "appShell", box: [0, 0, 390, 3000], client: [0, 0, 390, 3000],
+      style: { overflowX: "clip", overflowY: "clip" }, children,
+    }] }],
+  });
+  // The measured living-frame geometry: a 520px frame inside a 390px viewport.
+  const wideFrame = {
+    tag: "figure", cls: "frame", box: [19.5, 100, 539.5, 490], client: [0, 0, 520, 390],
+    style: { overflowX: "hidden", overflowY: "hidden" },
+    children: [{ tag: "span", cls: "frameNote", box: [33, 455, 372, 478], text: "Fixture statement", runs: [[33, 455, 438.92, 478]] }],
+  };
+  const srOnly = { tag: "span", cls: "visuallyHidden", box: [0, 500, 1, 501], client: [0, 0, 1, 1],
+    style: { position: "absolute", overflowX: "clip", overflowY: "clip", clipPath: "inset(50%)" },
+    text: "Скрытая подсказка", runs: [[0, 500, 300, 518]] };
+  const grain = { tag: "span", cls: "lfGrain", attrs: { "aria-hidden": "true" }, box: [370, 600, 600, 618], text: "grain", runs: [[370, 600, 600, 618]] };
+  // The article's table viewport and the six-lenses snap rail scroll: their
+  // content is reachable, and reporting it as lost would be a false defect.
+  const rail = { tag: "div", cls: "articleTableViewport", box: [16, 700, 374, 780], client: [0, 0, 358, 80],
+    style: { overflowX: "auto" }, children: [{ tag: "td", box: [600, 720, 700, 740], text: "59 записей", runs: [[600, 720, 700, 740]] }] };
+  const toast = { tag: "div", cls: "toast", box: [300, 800, 500, 830], style: { position: "fixed" }, text: "Toast", runs: [[310, 805, 490, 825]] };
+  // Both techniques are usually declared on a WRAPPER, not on the text owner:
+  // the product hides a legend inside a fieldset and the lens ring inside an
+  // aria-hidden cursor. Checking only the element itself would miss both.
+  const srWrapper = { tag: "span", cls: "visuallyHidden", box: [0, 520, 1, 521], client: [0, 0, 1, 1],
+    style: { position: "absolute", overflowX: "clip", overflowY: "clip", clipPath: "inset(50%)" },
+    children: [{ tag: "span", cls: "srText", box: [0, 520, 420, 538], text: "Линза", runs: [[0, 520, 420, 538]] }] };
+  const hiddenCursor = { tag: "div", cls: "lensCursor", attrs: { "aria-hidden": "true" }, box: [300, 540, 700, 560],
+    children: [{ tag: "span", cls: "lensLabel", box: [300, 540, 700, 560], text: "MORAL", runs: [[300, 540, 700, 560]] }] };
+  const planted = { tag: "div", attrs: { "data-spacing-controls": "true" }, box: [0, 2000, 390, 2000], client: [0, 0, 390, 0],
+    style: { position: "relative" }, children: [
+      { tag: "div", attrs: { "data-spacing-clip-control": "true" }, box: [350, 1960, 390, 2000], client: [0, 0, 40, 40],
+        style: { position: "absolute", overflowX: "hidden", overflowY: "hidden" },
+        children: [{ tag: "span", attrs: { "data-spacing-control": "clipped" }, box: [350, 1960, 664, 1980], text: "Planted clipped text", runs: [[350, 1960, 664, 1980]] }] },
+      { tag: "span", attrs: { "data-spacing-control": "sr" }, box: [0, 1999, 1, 2000], client: [0, 0, 1, 1],
+        style: { position: "absolute", overflowX: "clip", overflowY: "clip", clipPath: "inset(50%)" }, text: "Planted sr", runs: [[0, 1999, 240, 2017]] },
+      { tag: "span", attrs: { "data-spacing-control": "decoration", "aria-hidden": "true" }, box: [380, 1980, 600, 2000],
+        style: { position: "absolute" }, text: "Planted decoration", runs: [[380, 1980, 600, 2000]] },
+    ] };
+
+  const measured = runCensus(shell([wideFrame, srOnly, grain, rail, toast, srWrapper, hiddenCursor, planted]));
+  // The document-level number the old gate trusted stays green throughout.
+  assert.equal(measured.documentOverflow, 0);
+  assert.ok(measured.measured >= 8, `the census must measure the fixture's text owners, measured ${measured.measured}`);
+  const note = measured.rows.find((entry) => entry.target === "span.frameNote");
+  assert.ok(note, "the caption inside the over-wide frame must be reported");
+  assert.equal(note.kind, "content");
+  assert.equal(note.clipper, "div.appShell", "the OUTER clip is what cuts it, not the frame's own overflow");
+  assert.equal(note.dx, 48.92);
+  assert.equal(measured.rows.find((entry) => entry.target === "span.visuallyHidden").kind, "screenReaderOnly");
+  assert.equal(measured.rows.find((entry) => entry.target === "span.lfGrain").kind, "decoration");
+  assert.equal(measured.rows.find((entry) => entry.target === "span.srText").kind, "screenReaderOnly", "the technique is declared on the wrapper");
+  assert.equal(measured.rows.find((entry) => entry.target === "span.lensLabel").kind, "decoration", "aria-hidden is inherited from the cursor");
+  assert.equal(measured.rows.some((entry) => entry.target === "td"), false, "a scrollable viewport is reachable, not lost");
+  assert.equal(measured.rows.some((entry) => entry.target === "div.toast"), false, "a fixed box escapes an ancestor clip");
+  assert.equal(verifySpacingControls(measured.rows), true);
+  assert.equal(spacingViolations(measured).length, 2, "the caption and the planted control, nothing else");
+
+  // The same page with the frame pinned to its track: no product violation.
+  const pinned = runCensus(shell([{ ...wideFrame, box: [16, 100, 374, 490], client: [0, 0, 358, 390],
+    children: [{ tag: "span", cls: "frameNote", box: [33, 455, 300, 478], text: "Fixture statement", runs: [[33, 455, 300, 478]] }] },
+  srOnly, grain, rail, toast, srWrapper, hiddenCursor]));
+  assert.equal(spacingViolations(pinned).length, 0);
+
+  // A refused stylesheet is a missing layout. Measured: a stale production
+  // manifest served a CSS chunk as HTTP 500 text/plain and the lab's layout
+  // simply was not there, which read as "no defect".
+  const sheet = (href, rules) => ({ href, get cssRules() { if (rules === null) throw new Error("SecurityError"); return { length: rules }; } });
+  const integrity = runInNewContext(`(${stylesheetIntegrity.toString()})()`, {
+    document: {
+      querySelectorAll: () => [{ href: "a.css" }, { href: "b.css" }, { href: "c.css" }, { href: "d.css" }],
+      styleSheets: [sheet("a.css", 12), sheet("b.css", 0), sheet("c.css", null)],
+    },
+  });
+  assert.equal(integrity.links, 4);
+  assert.equal(integrity.rules, 12);
+  assert.deepEqual(JSON.parse(JSON.stringify(integrity.broken)).map((entry) => entry.href), ["b.css", "c.css", "d.css"]);
+
+  // Serialisation: the probes travel to the page as fn.toString(), where module
+  // scope does not exist. Both lists are derived from the file, never hand-kept.
+  const source = readFileSync("scripts/lib/text-spacing.mjs", "utf8");
+  const declared = [...source.matchAll(/^(?:export )?function ([A-Za-z_$][\w$]*)/gm)].map((match) => match[1]);
+  const probes = [collectSpacingClips, plantSpacingControls, removeSpacingControls, stylesheetIntegrity];
+  for (const probe of probes) {
+    const body = probe.toString();
+    for (const helper of declared) {
+      if (helper === probe.name) continue;
+      if (new RegExp(`(?:const|let|var|function)\\s+${helper}\\b`).test(body)) continue;
+      assert.ok(!new RegExp(`(?<![\\w$.])${helper}\\s*\\(`).test(body), `${probe.name} must not call module-scope ${helper}`);
+    }
+  }
+  assert.match(removeSpacingControls.toString(), /\[data-spacing-controls\]/);
+  assert.match(plantSpacingControls.toString(), /querySelector\("\.appShell"\)/, "the controls must live inside the product's own clip wrapper");
+
+  // The audit drives the whole contract, and an incomplete run is a failure.
+  const audit = readFileSync("scripts/text-spacing-audit.mjs", "utf8");
+  assert.match(audit, /import \{ discoverRoutes \} from "\.\/lib\/payload-budget\.mjs";/);
+  assert.match(audit, /process\.env\.SPACING_WIDTHS \?\? TEXT_SPACING\.widths\.join\(","\)/);
+  assert.match(audit, /page\.evaluate\(collectSpacingClips, \{ tolerancePx: TEXT_SPACING\.tolerancePx \}\)/);
+  assert.match(audit, /page\.evaluate\(stylesheetIntegrity\)/);
+  assert.match(audit, /assert\.equal\(styles\.broken\.length, 0/);
+  assert.match(audit, /page\.evaluate\(plantSpacingControls\)/);
+  assert.match(audit, /verifySpacingControls\(controlCensus\.rows\)/);
+  assert.match(audit, /page\.evaluate\(removeSpacingControls\)/);
+  assert.match(audit, /await measure\("baseline"\)/);
+  assert.match(audit, /await measure\("textSpacing"\)/);
+  assert.match(audit, /styleTag\.evaluate\(\(node\) => node\.remove\(\)\)/, "the override is a measurement, never a shipped style");
+  assert.match(audit, /process\.exit\(report\.completed && report\.failures\.length === 0 \? 0 : 1\)/);
+  // The product's own reflow assertions are document-level; this audit is the
+  // one that names the clipper, and the contract must say so.
+  const lib = readFileSync("scripts/lib/text-spacing.mjs", "utf8");
+  assert.match(lib, /overflow: clip/);
+  assert.match(lib, /documentElement\.scrollWidth <= innerWidth \+ 1/);
+});
+
+// R57 / D74 — `aspect-ratio` with a definite `min-height` transfers into the used
+// WIDTH. Measured on the production build: the living-frame lab's frame was
+// 520px wide at a 390px viewport and at 320px, so `.appShell`'s `overflow: clip`
+// cut 149.5px and 216px off its right edge, taking 48.92px of the fixture
+// statement's glyphs with it at 320px. styles/home/hero.css already documents
+// this trap and its remedy; the gate is class-level over the lab family, parsed
+// with postcss and merged per selector so a media-query override is judged with
+// the base rule it inherits from.
+test("D74: a lab frame with an aspect ratio and a minimum height pins its width to the track", () => {
+  const labs = readdirSync("src/components/labs").filter((name) => name.endsWith(".module.css"));
+  assert.ok(labs.length >= 6, `the lab family is discovered, found ${labs.length}`);
+  let pinned = 0;
+  for (const name of labs) {
+    const path = `src/components/labs/${name}`;
+    const merged = new Map();
+    postcss.parse(readFileSync(path, "utf8")).walkRules((rule) => {
+      for (const selector of rule.selectors) {
+        const declarations = merged.get(selector) ?? {};
+        for (const node of rule.nodes) if (node.type === "decl") declarations[node.prop] = node.value;
+        merged.set(selector, declarations);
+      }
+    });
+    for (const [selector, declarations] of merged) {
+      if (!declarations["aspect-ratio"] || !declarations["min-height"] || declarations["min-height"] === "0") continue;
+      pinned += 1;
+      assert.equal(declarations.width, "100%", `${path} ${selector}: aspect-ratio + min-height transfers into the used width; pin it to the track`);
+      assert.equal(declarations["min-width"], "0", `${path} ${selector}: an automatic minimum re-introduces the min-content floor`);
+    }
+  }
+  assert.ok(pinned >= 1, "the measured frame must still be governed by this rule");
+  // The precedent the remedy came from must keep it too.
+  const hero = postcss.parse(readFileSync("src/styles/home/hero.css", "utf8"));
+  let precedent = 0;
+  hero.walkRules((rule) => {
+    const declarations = Object.fromEntries(rule.nodes.filter((node) => node.type === "decl").map((node) => [node.prop, node.value]));
+    if (!declarations["aspect-ratio"] || !declarations["min-height"]) return;
+    precedent += 1;
+    assert.equal(declarations.width, "100%");
+    assert.equal(declarations["min-width"], "0");
+  });
+  assert.ok(precedent >= 1, "the hero frame is the documented precedent");
+});
+
+// R57 / D75 — a reader's WCAG 1.4.12 spacing raises the min-content width of a
+// narrow track. Measured on the production build under the override: the
+// methodology heading lost 45.13px at 390px and 37.52px at 320px, the moral-lens
+// h1 lost 7.38px at 320px, and the film card's edition line lost 48px at 1440px —
+// all cut by `.appShell`. The remedy is a shrinkable track plus breakable words,
+// and it is not a narrow-breakpoint concern: the 1440px failure is the proof.
+test("D75: every lab intro and the two measured text owners stay breakable under a reader's spacing", async () => {
+  const breakable = ["break-word", "anywhere"];
+  // The family is the discovered lab routes, not every module in the folder:
+  // a sub-component has no intro, and a new lab must be governed the day it lands.
+  const { discoverLabs } = await import("../scripts/lib/lab-routes.mjs");
+  const labs = discoverLabs().map((route) => `${route.split("/").pop()}-lab.module.css`);
+  let intros = 0;
+  for (const name of labs) {
+    const path = `src/components/labs/${name}`;
+    const rules = [];
+    postcss.parse(readFileSync(path, "utf8")).walkRules((rule) => rules.push(rule));
+    const declarationsOf = (selector) => Object.fromEntries(rules.filter((rule) => rule.selectors.includes(selector))
+      .flatMap((rule) => rule.nodes.filter((node) => node.type === "decl").map((node) => [node.prop, node.value])));
+    const intro = declarationsOf(".intro");
+    if (intro.display !== "grid") continue;
+    intros += 1;
+    assert.match(intro["grid-template-columns"] ?? "", /minmax\(\s*0/, `${path}: an auto track is sized to min-content, which the override grows`);
+    assert.ok(breakable.includes(intro["overflow-wrap"]), `${path}: a shrinkable track still needs breakable words`);
+    assert.equal(declarationsOf(".intro > *")["min-width"], "0", `${path}: grid items must be allowed to shrink`);
+  }
+  assert.equal(intros, labs.length, "every lab intro is governed, not a remembered subset");
+
+  const methodology = postcss.parse(readFileSync("src/styles/methodology.css", "utf8"));
+  let heading = 0;
+  methodology.walkRules((rule) => {
+    if (!rule.selectors.includes(".methodologyHero h1")) return;
+    heading += 1;
+    const declarations = Object.fromEntries(rule.nodes.filter((node) => node.type === "decl").map((node) => [node.prop, node.value]));
+    assert.ok(breakable.includes(declarations["overflow-wrap"]), "the 12ch measure is the design; a long word must break inside it");
+    assert.equal(declarations["max-width"], "12ch", "the measure itself is not the defect and must not be widened");
+  });
+  assert.equal(heading, 1);
+
+  const analysis = postcss.parse(readFileSync("src/styles/modules/analysis.css", "utf8"));
+  let edition = 0;
+  analysis.walkRules((rule) => {
+    if (!rule.selectors.includes(".filmMethodMeta strong")) return;
+    edition += 1;
+    // The measured failure was at 1440px: a rule inside a narrow media query
+    // cannot govern it, which is exactly how this defect survived.
+    for (let parent = rule.parent; parent; parent = parent.parent) {
+      assert.notEqual(parent.type, "atrule", "the edition line must break at every width, not only below a breakpoint");
+    }
+    const declarations = Object.fromEntries(rule.nodes.filter((node) => node.type === "decl").map((node) => [node.prop, node.value]));
+    assert.equal(declarations["overflow-wrap"], "anywhere");
+  });
+  assert.equal(edition, 1);
+});
+
+// R57 / D76 — pinning the living-frame width (D74) rescaled the composition under
+// the two overlays that print on it. Measured by the product's own rendered pixel
+// assessment on the production build at 390px: the caption's worst background
+// became rgb(100, 101, 99) and --ink-3 printed at 2.565:1 against the required
+// 4.5:1. --ink-2 reaches only 3.414:1 on that pixel, so the remedy is --ink-1.
+test("D76: the living-frame overlays clear AA on the media pixel the width fix exposed", async () => {
+  const { contrast } = await import("../scripts/lib/contrast-pixels.mjs");
+  const css = readFileSync("src/components/labs/living-frame-lab.module.css", "utf8");
+  const tokens = readFileSync("src/styles/tokens.css", "utf8");
+  const tokenValue = (name) => {
+    const match = new RegExp(`^\\s*--${name}:\\s*(#[0-9a-fA-F]{6})\\s*;`, "m").exec(tokens);
+    assert.ok(match, `token --${name} must be a literal hex colour`);
+    return [1, 3, 5].map((index) => Number.parseInt(match[1].slice(index, index + 2), 16));
+  };
+  // Cascade-merged per selector: the overlays are declared twice, and the last
+  // declaration is the one that paints.
+  const effective = new Map();
+  postcss.parse(css).walkRules((rule) => {
+    for (const selector of rule.selectors) {
+      const declarations = effective.get(selector) ?? {};
+      for (const node of rule.nodes) if (node.type === "decl") declarations[node.prop] = node.value;
+      effective.set(selector, declarations);
+    }
+  });
+  const measuredBackground = [100, 101, 99];
+  for (const selector of [".frameMeta", ".frameCaption span"]) {
+    const declared = /^var\(--([a-z0-9-]+)\)$/.exec(effective.get(selector)?.color ?? "");
+    assert.ok(declared, `${selector} prints over media and must own its colour`);
+    const ratio = contrast(tokenValue(declared[1]), measuredBackground);
+    assert.ok(ratio >= 4.5, `${selector}: --${declared[1]} is ${ratio.toFixed(3)}:1 on the measured media pixel`);
+    assert.equal(declared[1], "ink-1");
+  }
+  // The two measured facts that make the choice necessary rather than cosmetic.
+  assert.equal(Number(contrast(tokenValue("ink-3"), measuredBackground).toFixed(3)), 2.565);
+  assert.equal(Number(contrast(tokenValue("ink-2"), measuredBackground).toFixed(3)), 3.414);
+  assert.ok(contrast(tokenValue("ink-2"), measuredBackground) < 4.5, "the D67 remedy is not enough on this pixel");
+  // Text on the canvas is untouched: the shared rule still owns it.
+  assert.equal(effective.get(".ruleGrid article > span").color, "var(--ink-3)");
+});
