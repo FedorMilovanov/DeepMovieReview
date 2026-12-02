@@ -111,12 +111,12 @@ Firefox/WebKit локально — `BLOCKED_WITH_EVIDENCE`. Правка R46 �
 
 | Поверхность | Идентификатор |
 |---|---|
-| Коммит раунда | _(будет заполнено после коммита)_ |
+| Коммит раунда | **`3478e4f`** (`3478e4fdd30633cb10688f13715f2c6c9c7d93af`), push `fe6e90d..3478e4f` |
 | Инструмент | `scripts/lib/interrupted-diagnostics.mjs` (новый), `scripts/report-interrupted-reader.mjs` |
 | Тесты | `tests/evidence-transfer.test.mjs` — **19** (+3 гейта D54), мутации 19/17/2 ×2 |
 | Реестры | DISPOSITION **§20 / D54**, DELEGATION **§25 / A76** |
 | Доказательства | `round46-diagnostic-budget.json` |
-| Комментарий PR #162 | _(будет заполнено после публикации)_ |
+| Комментарий PR #162 | **[issuecomment-7346113919](https://github.com/FedorMilovanov/DeepMovieReview/pull/162#issuecomment-7346113919)** |
 
 Прочитанный прогон: **46816040951** на `c4a3ccc`; прогон HEAD `fe6e90d` — queued, `UNKNOWN`.
 Дерево чистое. Собственные процессы остановлены и проверены; превью-сервер :3717 оставлен живым.
