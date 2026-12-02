@@ -1120,6 +1120,24 @@ two invitations must read the clock of its own session definition`. Домен �
 
 Три «дефекта», которые при разборе ими не оказались: точка в заголовке (убрана по просьбе владельца), teaser в журнале (D03: только статус), лента обложек (вкладка идёт по карточкам-ссылкам, браузер прокручивает их в поле зрения — клиппинга нет).
 
+**Ручное воспроизведение шагов `app-shell` (там, где это возможно локально).**
+
+| шаг | результат |
+|---|---|
+| `npm audit --audit-level=info` (весь и `--omit=dev`) | 0 уязвимостей |
+| typecheck, lint, доменные тесты | 0, 0/0, 261/261 |
+| production route smoke (`next start -p 3210`, без preview) | заголовки CSP/`frame-ancestors 'none'`/nosniff/DENY/referrer/permissions на месте, состояние `published-preview`, `robots: noindex, nofollow`; `/labs/six-lenses` тоже noindex |
+| investigation / acts / canonical-reader / gate-mutation на `:3219` | первые два и mutation — exit 0; canonical-reader один раз упал на «cold paragraph landing 1280px» и прошёл на повторе (гонка с искусственной задержкой шрифтов) |
+| PDF-инспекция (`inspect-reading-pdf.py`, 18 файлов) | **18 PASS, exit 0** после правки инварианта кикера |
+| публичная сборка без preview + smoke на `:3211` | `robots.txt` = `Allow: /`, `Disallow: /labs/`, Host/Sitemap на `deepwaters.example.test`; sitemap содержит `films/the-truman-show` и `.../making`, не содержит labs/fixtures/article/dive; canonical верный на `/`, `/films`, карточке фильма; публичная главная без маркеров preview; маршрут фильма 200, индексируемый |
+| `browser-audit.mjs` (два прогона) | 562 pass / 2 fail, оба — GPU-замеры, стабильно |
+| `reading-quality` (два прогона после правки дренажа) | 33/33, 0 fail |
+| `reader-regression`, `mobile-path` | 93/93, 16/16 |
+
+Не воспроизводится в песочнице и остаётся за CI: движки Firefox и WebKit (CDN Playwright закрыт), WebGL (сборка Chromium без SwiftShader — отсюда два GPU-отказа), современный FFmpeg (взят статический 2018 года, `bundle-tools` из-за него не доходит до `frame_timestamp_status: complete`), Node 24 (нет в образе, сборка на 22 с выключенной проверкой движка).
+
+**Про очередь CI.** Workflow `CI` запускается на `pull_request` (наш случай, PR #160) и на push только в `main` и `arena/b698036e-deepmoviereview`; push в нашу ветку прогон не создаёт. По репозиторию на момент проверки: **12 прогонов в `queued`, 0 в `in_progress`** — раннеры недоступны, а не «наш коммит плохой». Вердикт `app-shell` появится только когда очередь пойдёт.
+
 **Формулировка для матрицы, которую считаю главной.** Три месяца гейт читателя числился «иногда красным» и не исполнялся ни разу; 46 отказов, которые он бы показал, были списаны на «нестабильный инструмент». Это тот же класс, что §AN4 (цепочка `npm test`), только дороже: мёртвый гейт выглядит как зелёный или как «известная нестабильность», и отличить одно от другого можно только запуском.
 
 ## 4. P0/P1/P2
