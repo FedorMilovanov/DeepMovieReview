@@ -9,13 +9,22 @@
  *
  * `noscript` cannot express the protected class: it fires when scripts are
  * switched off, not when they are on but blocked. Hence a marker set by a script
- * that ran, and withdrawn when the page's own script fails:
+ * that ran, and withdrawn only when hydration demonstrably is not coming:
  *  - a `SCRIPT` element that fails to load fires `error` on the element, which is
  *    caught in the capture phase (it does not bubble);
  *  - a bundle that loaded and then threw fires nothing on its element, so the
- *    control itself is checked for — at `load + 5s`, and at `parse + 15s` in case
- *    `load` never arrives. If the header control is missing, the marker is
- *    withdrawn and the plain list stays visible.
+ *    control itself is checked for at `load + 5s`. If the header control is
+ *    missing, the marker is withdrawn and the plain list stays visible.
+ * The last resort is counted from parsing and is deliberately late — 30 s. An
+ * earlier 15 s fired while scripts were still in flight: measured on this head
+ * with every external script delayed 17 s, it painted the list at 15.2 s and the
+ * hydration it was waiting for removed it at 17.3 s, giving two shifts — 0.49875
+ * twice at 390 and 0.26141 / 0.26239 at 1440 (SEXTANT measured the same commit
+ * independently and got the same numbers; reproduced here). At 30 s the same run
+ * has no late shift at all. The timer is kept, rather than dropped, so that a
+ * document whose `load` never fires — a script request that hangs instead of
+ * failing — still gets its contents list back; the residual is that scripts
+ * resolving after 30 s show the double shift, which is the documented bound.
  * Every step is idempotent: withdrawing an absent attribute changes nothing.
  */
 export const readingOutlineHandoverScript = String.raw`(() => {
@@ -28,10 +37,10 @@ export const readingOutlineHandoverScript = String.raw`(() => {
     if (!slot || !slot.querySelector('.readingOutlineTrigger')) withdraw();
   }
   root.setAttribute(marker, '1');
+  setTimeout(verify, 30000);
   addEventListener('error', event => {
     if (event.target instanceof HTMLScriptElement) withdraw();
   }, true);
-  setTimeout(verify, 15000);
   const onLoad = () => setTimeout(verify, 5000);
   if (document.readyState === 'complete') onLoad();
   else addEventListener('load', onLoad, { once: true });

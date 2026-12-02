@@ -1431,8 +1431,14 @@ test("the contents list leaves the flow before paint, and only for a scripting r
   assert.match(body, /addEventListener\('error', event => \{\s*if \(event\.target instanceof HTMLScriptElement\) withdraw\(\);\s*\}, true\)/);
   assert.match(body, /getElementById\(slotId\)/);
   assert.match(body, /slot\.querySelector\('\.readingOutlineTrigger'\)/, "the backstop asks for the replacement, not for a timer of hope");
-  assert.match(body, /setTimeout\(verify, 15000\)/);
-  assert.match(body, /setTimeout\(verify, 5000\)/);
+  assert.match(body, /const onLoad = \(\) => setTimeout\(verify, 5000\)/);
+  // Two timers at most: the load handler's 5 s, and one last resort counted from
+  // parsing that must stay late. At 15 s it fired while scripts were still in
+  // flight and produced a measured double shift (0.49875 twice at 390); at 30 s
+  // the 17 s delayed-script run has no late shift, and a `load` that never
+  // arrives still returns the list.
+  assert.equal((body.match(/setTimeout\(/g) ?? []).length, 2);
+  assert.match(body, /setTimeout\(verify, 30000\)/);
 
   // The bootstrap must be emitted before the subtree that renders the list.
   const reading = readFileSync("src/components/film-article/film-article-reading.tsx", "utf8");
