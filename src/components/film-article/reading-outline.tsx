@@ -19,7 +19,15 @@ export function ReadingOutline({ sections }: { sections: ReadingSection[] }) {
   const pendingFocusHrefRef = useRef<string | null>(null);
 
   useLayoutEffect(() => {
+    const win = window as unknown as {
+      __dmrFallbackOutlineHref?: string | null;
+      __dmrFallbackOutlineActivated?: string | null;
+    };
     if (!hydrated) {
+      if (win.__dmrFallbackOutlineActivated) {
+        fallbackHrefRef.current = null;
+        return;
+      }
       const activeEl = document.activeElement;
       if (
         activeEl instanceof HTMLAnchorElement &&
@@ -30,7 +38,16 @@ export function ReadingOutline({ sections }: { sections: ReadingSection[] }) {
       return;
     }
     document.documentElement.dataset.js = "on";
-    const win = window as unknown as { __dmrFallbackOutlineHref?: string | null };
+    if (win.__dmrFallbackOutlineActivated) {
+      const activatedHref = win.__dmrFallbackOutlineActivated;
+      win.__dmrFallbackOutlineActivated = null;
+      win.__dmrFallbackOutlineHref = null;
+      fallbackHrefRef.current = null;
+      const section = document.getElementById(activatedHref.slice(1));
+      const heading = section?.querySelector<HTMLElement>("h2[tabindex]");
+      heading?.focus({ preventScroll: true });
+      return;
+    }
     const handoffHref = fallbackHrefRef.current ?? win.__dmrFallbackOutlineHref ?? null;
     if (!handoffHref) return;
     fallbackHrefRef.current = null;

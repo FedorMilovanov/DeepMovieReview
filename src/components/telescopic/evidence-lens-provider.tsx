@@ -581,6 +581,7 @@ export function EvidenceLensProvider({
         </div>
         ) : (
           <div className="telescopicSurface" data-telescopic-fallback="true">
+            <div className="telescopicGrabBar" aria-hidden="true" />
             <header className="telescopicHeader">
               <div className="telescopicNavRow">
                 <button
@@ -605,7 +606,7 @@ export function EvidenceLensProvider({
               <a
                 className="telescopicRegisterLink"
                 data-telescopic-fallback-link="true"
-                href={payload.registerBaseHref || "#evidence-register"}
+                href={payload.registerBaseHref || `#evidence-${payload.records[0]?.id ?? "register"}`}
                 suppressHydrationWarning
               >
                 Открыть запись в полном реестре →
