@@ -107,12 +107,12 @@ macOS VoiceOver локально недоступен: дайджест дока
 
 | Поверхность | Идентификатор |
 |---|---|
-| Коммит раунда | _(будет заполнено после коммита)_ |
+| Коммит раунда | **`474861f`** (`474861fdfbc3fcebec8656d395db46f4e76fceb9`), push `37e3de5..474861f` |
 | Инструмент | `scripts/lib/scenario-budget.mjs` (новый), `scripts/assistive-audit.mjs` |
 | Тесты | `tests/style-contract.test.mjs` — **89** (+1 гейт D55), мутации 89/88/1 ×3 |
 | Реестры | DISPOSITION **§21 / D55**, DELEGATION **§26 / A77** |
 | Доказательства | `round47-at-scenario-budget.json` |
-| Комментарий PR #162 | _(будет заполнено после публикации)_ |
+| Комментарий PR #162 | **[issuecomment-7347134885](https://github.com/FedorMilovanov/DeepMovieReview/pull/162#issuecomment-7347134885)** |
 
 Прочитанный прогон: **46886256559** на `37e3de5` (job-level: macOS AT FAILURE, windows AT SUCCESS, остальные queued).
 Дерево чистое. Собственные процессы остановлены и проверены; превью-сервер :3717 оставлен живым.
