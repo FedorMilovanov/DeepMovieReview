@@ -1,0 +1,6 @@
+# ImageMagick pixel samples from full viewport screenshots, physical coordinates
+# x=450; y=775 is bottom-edge sample; y=774 inside; y=776 outside; y=500 interior control
+red 1 line=srgb(192,2,4) inside=srgb(3,8,14) outside=srgb(7,7,6) interior=srgb(255,0,0)
+red 2 line=srgb(192,2,4) inside=srgb(3,8,14) outside=srgb(7,7,6) interior=srgb(255,0,0)
+cyan 1 line=srgb(1,193,195) inside=srgb(3,8,14) outside=srgb(7,7,6) interior=srgb(0,255,255)
+cyan 2 line=srgb(1,193,195) inside=srgb(3,8,14) outside=srgb(7,7,6) interior=srgb(0,255,255)
