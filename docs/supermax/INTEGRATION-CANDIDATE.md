@@ -825,7 +825,7 @@ chromium-390-0/journal-selection: 0 ranges, 4 missing owners, tileLimit=false
 | Actual AT (windows-2022) | success |
 | CodeQL ×4, Analyze ×3, Gitleaks, Security evidence ×3 | success |
 | `app-shell` | failure — **тест 34** |
-| `Native iOS Safari` | failure — унаследован (`main` тоже) |
+| `Native iOS Safari` | failure на `c182ef1`/`b73c8f6` — обрыв драйвера XCUITest (`SIGTERM`, `timedOut`), не утверждение о продукте; на `main` workflow не запускается, поэтому «унаследован» — осторожность, а не доказательство |
 | `Actual AT (macos-15)` | failure — см. ниже |
 
 **Про macOS VoiceOver.** Этот job красный **и на `main`**, но каждый раз по-разному: на `4fc661b` —
@@ -890,6 +890,21 @@ R37 (OCTANT, `034d351`) закрывал у себя D33 и предложил �
 запускались (движков в песочнице нет), CI этот гейт не выполняет — как и `evidence:session`, он ручной.
 Backstop `load + 5 с` означает: у читателя, чей бандл упал молча, список возвращается с задержкой ~5 с;
 это цена защиты, а не её отсутствие. Печать список сохраняет (`@media screen`).
+
+**CI на финальной голове `b73c8f6`** (продукт `c182ef1` + docs + `package-lock`): 26 success, 1 neutral,
+`Rendered contrast (webkit)` — `cancelled` (вердикта нет), красных два: `app-shell` (упавший шаг назван —
+`Domain regression tests`, то есть тест 34) и `Native iOS Safari` (аннотация: `Independent iOS XCUITest
+after driver failure: XCUITest failed or timed out: {"code":null,"signal":"SIGTERM","timedOut":true}` —
+обрыв драйвера, а не утверждение о продукте). `Actual AT (macos-15)` на этой голове — **success**,
+хотя на `3d259e3` он падал с `Item Chooser` при почти том же коде. Зелёные: axe (три движка), rendered
+contrast chromium и firefox, все `Accessibility evidence`, `Actual AT (windows-2022)`, CodeQL ×4, Gitleaks.
+
+**Поправка к прошлой редакции.** Я писал «`Native iOS Safari` красный и на `main`» и «macos-15 красный и
+на `main`». Проверил: на голове `main` `4fc661b` доступность и AT **не запускаются вовсе** — 30 check-runs
+это CodeQL, Gitleaks и Dependabot, потому что эти workflow идут на `pull_request`. Значит унаследованность
+этими данными не подтверждается. Что подтверждается: macOS-джоб нестабилен (пять исходов, два из них на
+почти неизменном коде), а iOS-джоб падает обрывом драйвера. Ни то, ни другое не является дефектом
+кандидата — но и «красный на `main`» утверждать нельзя.
 
 **CI на `c182ef1` (head `3d259e3`), после переноса R37.** Зелёные: axe (три движка), rendered
 contrast chromium и firefox, все шесть `Accessibility evidence`, `Actual AT (windows-2022)`, CodeQL ×4,

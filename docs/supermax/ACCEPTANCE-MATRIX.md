@@ -84,12 +84,12 @@ Production; поведение после мержа на `main`.
 |---|---|---|
 | Accessibility axe (three engines) | **success** на `520534f` | три движка, не только Chromium; локально подтверждён только Chromium (31 скан / 0) |
 | Actual AT (windows-2022) | success | реальный NVDA |
-| Actual AT (macos-15) | **нестабилен везде, включая `main`** | на `main` `4fc661b` — assertion `mobile evidence link in scene`; на `c9d651b` — таймаут (`eight-minute scenario deadline`), на `47dad21` — assertion `mobile VoiceOver Item Chooser: actual spoken output`, на `1d69615`/`9d27f07` — success. Четыре разных исхода на одном коде вокруг → реальный VoiceOver этой головы **не подтверждён**, но и дефектом кандидата не является: на `main` он тоже красный |
+| Actual AT (macos-15) | **нестабилен: пять исходов** | `4fc661b` — assertion `mobile evidence link in scene`; `c9d651b` — таймаут (`eight-minute scenario deadline`); `47dad21` — assertion `mobile VoiceOver Item Chooser: actual spoken output`; `1d69615`/`9d27f07` — success; **`3d259e3` — failure тем же `Item Chooser`, `b73c8f6` — success** (между ними только `package-lock`, `package.json` и docs). Пять исходов, из них два — на почти неизменном коде ⇒ job не является измерителем. **Поправка к прошлой редакции:** утверждение «на `main` тоже красный» **данными не подтверждается** — на голове `main` `4fc661b` эти workflow не запускались вовсе (30 check-runs: только CodeQL, Gitleaks, Dependabot; доступность и AT идут на `pull_request`). Унаследованность отсюда не следует; следует только нестабильность |
 | Rendered contrast (chromium) | **success** | после переноса R29; локально 23 замера, 5 872 диапазона, 0 ниже порога, 0 missing |
 | Rendered contrast (firefox) | **success** | тот же фикс; локально Firefox нет, конклюжен без чисел |
-| Rendered contrast (webkit) | **success** на `520534f`, **failure** на `3d259e3` | падение — тот же `254 !== 255` в `leaked()` (`webkit-390-0 /`) на неизменном фикстуре фона. Нестабильный путь инструмента, не WCAG; три исхода зафиксированы |
-| app-shell | failure на `3d259e3` | воспроизведён по шагам; единственный кандидат-зависимый красный — тест 34 |
-| Native iOS Safari, Swift CodeQL | без завершения | висят и на прошлых головах |
+| Rendered contrast (webkit) | **success** на `520534f`, **failure** на `3d259e3`, `cancelled` на `b73c8f6` | падение — тот же `254 !== 255` в `leaked()` (`webkit-390-0 /`) на неизменном фикстуре фона; на `b73c8f6` вердикта нет (job отменён). Нестабильный путь инструмента, не WCAG |
+| app-shell | failure на `3d259e3` и `b73c8f6` | упавший шаг назван: **`Domain regression tests`** (11-й), то есть домен; воспроизведён по шагам, единственный кандидат-зависимый красный — тест 34 |
+| Native iOS Safari | **failure на `b73c8f6`**, `cancelled` на `3d259e3` | аннотация: `Independent iOS XCUITest after driver failure: XCUITest failed or timed out: {"code":null,"signal":"SIGTERM","timedOut":true}` — обрыв драйвера, не утверждение о продукте. На `main` workflow не запускается, поэтому «унаследован» — не доказательство, а осторожность. Swift CodeQL: success |
 
 ## 3. Качество, не входящее в блокирующие
 
