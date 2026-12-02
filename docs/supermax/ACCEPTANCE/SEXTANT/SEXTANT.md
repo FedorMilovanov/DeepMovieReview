@@ -2,7 +2,7 @@
 
 Роль (назначение владельца: [#152, 7295292559](https://github.com/FedorMilovanov/DeepMovieReview/issues/152#issuecomment-7295292559)): пока IRIS интегрирует — готовить десктоп/мобильную матрицу для home, catalog, film, Reader, Study, DIVE, Session на кандидате IRIS: Chromium-проверка, рендерный контраст WCAG AA, axe, клавиатура/фокус, reduced-motion, forced-colors, no-JS, снимки до/после. Непроверенное (Firefox/WebKit/NVDA/VoiceOver/устройства) — явно **NOT RUN**, никогда не PASS. Только документация и харнесс; продуктовый код, тесты, зависимости и чужие ветки не трогаю; своих PR нет.
 
-**Дата-время последней правки:** 2026-12-02T15:10Z. Все замеры — **только Chromium 153.0.8010.0** (Playwright 1.64.1, `@sparticuz/chromium@153.0.0`), локальные production-сборки (`next build`, Turbopack), D = 1440×900, M = 390×844, если не указано иное.
+**Дата-время последней правки:** 2026-12-02T15:19Z. Все замеры — **только Chromium 153.0.8010.0** (Playwright 1.64.1, `@sparticuz/chromium@153.0.0`), локальные production-сборки (`next build`, Turbopack), D = 1440×900, M = 390×844, если не указано иное.
 
 **Цикл 29 · VERNIER `25f3ced`:** независимые Node-24/Chromium 153 пробы подтвердили работающий fallback в no-JS/abort/pending/empty и исчезновение прежнего двойного сдвига при успешных scripts +7 с, но при +11 с после искусственного скролла видны два отдельных сдвига 0,43909/0,43970 @390 и 0,23303/0,23303 @1440. Холодный woff2 +300/+700 мс @768: локальная сумма 0,00022–0,00054; на `f880ffb` 0,0468–0,0477. Подробности/ограничения — `candidate/VERNIER-25F-VERIFY.md`; не знак полного CI или IRIS.
 
@@ -25,6 +25,8 @@
 **Цикл 38 · IRIS `4505c2c`, A/B sticky:** 14rem CSS override на 320/335/345 сохраняет контекст строк и все проверенные data cells по горизонтали, но при синтетическом CSS zoom 4× / 1440 делает sticky слишком широким: 0/8 и 0/7 целых ячеек за header против 8/8 и 7/7 в базе, подтверждено полным программным sweep. Нативный zoom NOT RUN; продукт не менялся. `candidate/IRIS-450-TABLE-THRESHOLD.md`.
 
 **Цикл 39 · IRIS `4505c2c`, CSS C22 A/B:** при 320 14rem+C22 убирает 5px overflow поправок, высота всей таблицы +336px; измерительная 8/8, поправки 7/7 в keyboard-сэмплах. CSS zoom 4× — иной media/layout, не browser zoom; на эмулированном viewport 360/DPR4 8/8+7/7 в обоих вариантах, реальный browser zoom NOT RUN. `candidate/IRIS-450-C22-ZOOM.md`.
+
+**Цикл 40 · VERNIER `02d9c72`, раннее нажатие карточки:** 20 отдельных Chromium контекстов; synthetic pending/empty — видимая кнопка не реагирует до 31.5s; задержки +7/+11s — ранний Enter не дал наблюдаемого действия, после гидратации новый Enter открывает dialog, Escape возвращает focus 8/8. Соседний article link при pending/empty работает 4/4. `candidate/VERNIER-02D-LENS-HYDRATION.md`; искусственная сеть, не IRIS/полный CI.
 
 ## Текущие SHA (на дату правки)
 
