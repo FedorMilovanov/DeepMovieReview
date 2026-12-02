@@ -171,7 +171,8 @@ export function VerdictCore() {
     }
   }, [backend, reportRendererBackend, reportRendererFailure, tier]);
 
-  const opticsAnimate = !reducedMotion && inViewport && documentVisible
+  const opticsActive = !reducedMotion && !forcedColors && inViewport && documentVisible;
+  const opticsAnimate = opticsActive
     ? { rotate: [0, 2.5, 0], opacity: [0.68, 0.9, 0.68] }
     : { rotate: 0, opacity: 0.68 };
 
@@ -218,7 +219,8 @@ export function VerdictCore() {
         className={styles.optics}
         aria-hidden="true"
         animate={opticsAnimate}
-        transition={{ duration: 12, repeat: reducedMotion ? 0 : Infinity, ease: "easeInOut" }}
+        // An inactive surface must snap to its rest pose, not run a 12s tween.
+        transition={opticsActive ? { duration: 12, repeat: Infinity, ease: "easeInOut" } : { duration: 0 }}
       />
       <div className={styles.meta} aria-hidden="true">
         <span>Ядро вердикта / адаптивно</span>
