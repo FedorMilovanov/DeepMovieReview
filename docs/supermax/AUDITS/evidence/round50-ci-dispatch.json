@@ -74,7 +74,17 @@
     "gateSelfCorrection": "the first version asserted npm aliases (audit:deep-links) that the chain does not use; corrected to the real invocation paths and npm run test:a11y"
   },
   "limits": [
-    "the dispatched run has not completed, so the four reader gates, browser-audit and axe are still UNKNOWN in CI",
-    "the property 'a PR push does not cancel a dispatch run' is checked by this round's correction commit"
-  ]
+    "the dispatched run has not completed, so the four reader gates, browser-audit and axe are still UNKNOWN in CI"
+  ],
+  "concurrencyProof": {
+    "push": "76e802d (correction commit) pushed to the PR branch",
+    "prGroupRunsOnB581ef0": {
+      "46905066742": "cancelled",
+      "46905066784": "cancelled"
+    },
+    "dispatchRunOnB581ef0": {
+      "46905120054": "queued — survived"
+    },
+    "conclusion": "a PR push cancels the PR concurrency group and does not touch the dispatch run: measured contrast, not inference"
+  }
 }
