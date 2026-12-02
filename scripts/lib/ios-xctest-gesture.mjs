@@ -192,7 +192,7 @@ async function runXcodebuild(args, logFile, deadlineMs = 660000, testEnvironment
 // normal MobileSafari window with native simulator gestures. A passive script,
 // inserted by a loopback-only test proxy, observes the page; the app's code and
 // styles are not modified. Both independent results must pass.
-export async function runNativeGestureXCTest({ device, directory, report, evidence }) {
+export async function runNativeGestureXCTest({ device, directory, report, evidence, onStage }) {
   assert.match(device.udid, /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i);
   mkdirSync(directory, { recursive: true });
   const root = resolve(directory), bundle = join(root, "native-gesture.xcresult"), attachments = join(root, "attachments");
@@ -206,6 +206,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
     // counts. The native FULL document and the reached NONE document must each
     // match their respective baseline exactly.
     report.phase = "fetching independent FULL and NONE HTML baselines";
+    onStage?.("xctest: fetching baseline HTML and route markers");
     const base = `http://127.0.0.1:3213${nativeArticlePath}`;
     const [fullSectionIds, expectedSectionIds] = await Promise.all([
       articleSectionBaseline(`${base}?spoilers=full`), articleSectionBaseline(base),
@@ -218,6 +219,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
     await Promise.all(Object.entries(nativeRouteMarkers).map(([route, marker]) =>
       routeMarkerBaseline("http://127.0.0.1:3213", route, marker)));
     report.routeMarkerBaselines = nativeRouteMarkers;
+    onStage?.("xctest: starting native observation proxy");
     proxy = await startNativeObservationProxy({ spoilerLastSectionId: fullSectionIds.at(-1),
       onBarrier: stage => nativeMenuStages.includes(stage)
         ? nativeMenuBarrierReady({ stage, events: proxy.events, baseUrl: proxy.baseUrl, completedMenus })
@@ -275,6 +277,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
     note: "The observer does not perform input, scrolling or state changes." };
   let run, primaryError;
   try {
+    onStage?.("xctest: opening home page in MobileSafari via simctl");
     report.initialNavigation = await openInitialNativePage({ events: proxy.events, baseUrl: proxy.baseUrl,
       open: () => exec("xcrun", ["simctl", "openurl", device.udid, url], { timeout: 60000 }) });
     report.phase = "XCUITest four native menus, swipe, scene and spoiler input";
@@ -289,9 +292,11 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
     report.xcodebuild = { args, timeoutMs };
     // Xcode strips TEST_RUNNER_ before exposing this loopback-only URL to the
     // XCTest process; it is not passed to the site or printed into the receipt.
+    onStage?.("xctest: starting xcodebuild test execution (11m timeout)");
     run = await runXcodebuild(args, join(root, "xcodebuild.log"), timeoutMs,
       { TEST_RUNNER_DMR_BARRIER_URL: proxy.barrierUrl });
     report.xcodebuild = { ...report.xcodebuild, ...run };
+    onStage?.(`xctest: xcodebuild finished (exit code ${run.code})`);
     // Allow in-flight same-origin beacon requests to reach the loopback proxy.
     await delay(1000);
     assert.equal(run.code, 0, `XCUITest failed or timed out: ${JSON.stringify({ code: run.code, signal: run.signal, timedOut: run.timedOut })}`);
@@ -299,6 +304,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
     assert.ok(sceneNavigation && sceneTriggerPageId, "The observed rail opening must trigger the separate scene navigation");
     assert.ok(spoilerNavigation, "The observed scene evidence must trigger the separate FULL article navigation");
     await Promise.all(menuPromises); await sceneNavigation; await spoilerNavigation;
+    onStage?.("xctest: querying test summary via xcresulttool");
     const summaryText = await exec("xcrun", ["xcresulttool", "get", "test-results", "summary", "--path", bundle], { timeout: 60000, maxBuffer: 4 * 1024 * 1024 });
     report.xctestSummary = JSON.parse(summaryText.stdout);
     validateXCTestSummary(report.xctestSummary, device.udid);
@@ -332,11 +338,12 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
     evidence.actions.push({ route: `${nativeArticlePath}?spoilers=full`,
       label: "XCUITest FULL → NONE: trusted touch and exact independent SSR projection", ...report.observedSpoiler });
     report.phase = "exporting the native test screenshots";
+    onStage?.("xctest: exporting attachments via xcresulttool");
     await exec("xcrun", ["xcresulttool", "export", "attachments", "--path", bundle, "--output-path", attachments], { timeout: 60000 });
     const manifest = JSON.parse(readFileSync(join(attachments, "manifest.json"), "utf8"));
     report.screenshots = selectNativeGestureAttachments(manifest).map(({ name, file }) => {
       const bytes = readFileSync(join(attachments, file));
-      assert.ok(bytes.subarray(0, 8).equals(screenshotSignature), `${name} is not a PNG`);
+      assert.ok(bytes.length > 0 && bytes.subarray(0, 8).equals(screenshotSignature), `${name} is not a PNG`);
       const sha256 = createHash("sha256").update(bytes).digest("hex");
       const menuScreens = { "DMR-menu-home-open": nativeMenuRoutes[0], "DMR-menu-films-open": nativeMenuRoutes[1],
         "DMR-menu-article-open": nativeMenuRoutes[2], "DMR-menu-making-open": nativeMenuRoutes[3] };
@@ -346,6 +353,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
       return { name, file, sha256, bytes: bytes.length };
     });
     report.phase = "native XCUITest and observer verified";
+    onStage?.("xctest: native XCUITest and observer verified");
   } catch (error) {
     primaryError = error;
     report.failures.push(inspect(error, { depth: 8, maxStringLength: 16000 }));

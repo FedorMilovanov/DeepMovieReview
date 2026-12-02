@@ -51,7 +51,7 @@ async function runAndRecordNativeGesture(device = report.device, directory = ges
   const driverVersion = report.safariVersion ?? report.capabilities?.browserVersion ?? "not-started";
   gestureReport.results[0].version = device.udid === report.device.udid ? driverVersion : `same installed iOS runtime as SafariDriver (${driverVersion}); retry version not independently queried`;
   try {
-    await runNativeGestureXCTest({ device, directory, report: gestureReport, evidence: gestureEvidence });
+    await runNativeGestureXCTest({ device, directory, report: gestureReport, evidence: gestureEvidence, onStage: stage });
   } catch (error) {
     if (!gestureReport.failures.length) gestureReport.failures.push(inspect(error, { depth: 8, maxStringLength: 16000 }));
     throw error;
@@ -144,9 +144,11 @@ async function runNativeGestureOnIndependentSimulator() {
     original: report.device, simulatorApp: report.toolchain.simulatorApp, ci: true,
     diagnostic: item => {
       report.nativeGestureIsolation.lifecycle.push(structuredClone(item));
+      stage(`gesture simulator isolation: ${item.phase ?? "unknown"}`);
       if (item.phase === "original-shutdown") report.device.state = "Shutdown";
     },
   }, async device => {
+    stage(`provisioned fresh gesture simulator ${device.udid}`);
     await runNativeGestureWithOneIsolatedRetry(device, `${gestureDirectory}/independent-device`);
   });
   report.nativeGestureIsolation.status = "passed all strict native tests";
@@ -386,10 +388,12 @@ try {
   // normal MobileSafari. Both the earlier projection checks and this separate
   // native touch + scroll + post-scroll input remain required for the job.
   report.phase = "closing SafariDriver before independent native gesture test";
+  stage("closing SafariDriver before independent native gesture test");
   report.safariVersion = safari.version;
   await safari.close();
   safari = undefined;
   report.phase = "XCUITest native menus, scroll, scene and spoiler input on independent iPhone";
+  stage("running independent native gesture on fresh simulator (normal path)");
   await runNativeGestureOnIndependentSimulator();
 } catch (error) {
   // These are bounded, boolean/timing-only samples from the failed passive
