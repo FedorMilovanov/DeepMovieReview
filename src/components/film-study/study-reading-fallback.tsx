@@ -26,13 +26,14 @@ export function StudyReadingFallback({ study, articleHref }: { study: ProjectedS
     <details className="sectionShell studyNoScript">
       <summary>{study.title} — текстовая версия</summary>
       <p>
-        То же содержание в обычном режиме чтения: все опоры сцены и обе позиции
+        То же содержание в обычном режиме чтения: все опоры сцены и все позиции
         знания, без интерактивного затвора.
       </p>
       {study.beats.map((beat) => (
         <article key={beat.id}>
           <h3>{beat.timecode} · {beat.label}</h3>
           <p>{beat.observation}</p>
+          <p className="studyNoScriptDelta">{beat.delta}</p>
           <dl>
             {study.positions.filter((position) => beat.readings[position.id]).map((position) => (
               <div key={position.id}>
@@ -41,8 +42,36 @@ export function StudyReadingFallback({ study, articleHref }: { study: ProjectedS
               </div>
             ))}
           </dl>
+          {/* РЕД.82: the prose path used to carry the dominant readings only.
+              A reader in prose, print or a screen reader then met the claim
+              without its strongest objection — a more credulous text than the
+              interactive one. The counter and the source limit are part of the
+              argument, not a decoration of the stage, so they are served here
+              too. Nothing is added to the layout: the disclosure stays closed
+              until the reader opens it. */}
+          {beat.counter ? (
+            <div className="studyNoScriptCounter" data-status={beat.counter.status}>
+              <p className="studyNoScriptLabel">Сильнейшее возражение · {EPISTEMIC_LABELS[beat.counter.status]}</p>
+              <p>{beat.counter.text}</p>
+              {beat.sourceLimit ? (
+                <p className="studyNoScriptLimit">
+                  <span className="studyNoScriptLabel">Чего источник не устанавливает</span>
+                  {beat.sourceLimit}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
         </article>
       ))}
+      {/* The interactive stage unlocks the synthesis after two positions are
+          compared. In prose every position is already laid out for every beat,
+          so the comparison has happened by construction and the conclusion is
+          served with it — together with what stays open. */}
+      <section className="studyNoScriptSynthesis">
+        <h3>{study.synthesis.heading}</h3>
+        <p>{study.synthesis.text}</p>
+        <p><span className="studyNoScriptLabel">Остаётся открытым</span>{study.synthesis.open}</p>
+      </section>
       <p><Link href={articleHref}>Читать полную статью →</Link></p>
     </details>
   );
