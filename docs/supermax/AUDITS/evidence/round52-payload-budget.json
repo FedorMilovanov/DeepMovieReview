@@ -1,0 +1,710 @@
+{
+  "round": 52,
+  "date": "2026-12-02",
+  "branch": "arena/070bf537-deepmoviereview",
+  "headBeforeRound": "893028347377895ab92109aa25b1335f6a7ef689",
+  "standard": {
+    "repo": "FedorMilovanov/AuditRepo",
+    "path": "references/ARENA_AGENT_MASTER_PROMPT.md",
+    "sha": "f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8",
+    "bytes": 28651,
+    "identicalToRound51": true,
+    "copiedIntoProduct": false
+  },
+  "measurementSurface": {
+    "server": "http://127.0.0.1:3717",
+    "build": "npm run build EXIT 0 at HEAD 8930283 + R52 tooling",
+    "srcLastChanged": "2a0ecc078d43bd2c3cbfad0bcafac454ea317ee0",
+    "note": "R52 changes no product source: scripts, tests, package.json alias and .gitignore only"
+  },
+  "D61": {
+    "claim": "audit:premium is red and nothing invokes it",
+    "premiumExitCode": 1,
+    "premiumSummary": "102/103",
+    "failingCheck": [
+      "FAIL PE01  HTML статьи ≤ 300 Ки кодовых единиц UTF-16  ← 317 Ки единиц"
+    ],
+    "declaredBudget": {
+      "utf16CodeUnits": 307200,
+      "utf8Bytes": 460800,
+      "gzipBytes": 102400
+    },
+    "articleMeasured": {
+      "utf16CodeUnits": 324584,
+      "utf8Bytes": 436355,
+      "gzipBytes": 84337
+    },
+    "overrun": {
+      "metric": "utf16CodeUnits",
+      "excess": 17384,
+      "kiUnitsOver": 17.0
+    },
+    "siblingAuditsRun": {
+      "film001": {
+        "exit": 0,
+        "summary": "73/73"
+      },
+      "homepage": {
+        "exit": 0,
+        "summary": "81/81"
+      }
+    },
+    "wiring": [
+      {
+        "alias": "audit:film001",
+        "entrypoints": [
+          "scripts/film001-audit.mjs"
+        ],
+        "via": [],
+        "wired": false
+      },
+      {
+        "alias": "audit:handover",
+        "entrypoints": [
+          "scripts/reader-handover-audit.mjs"
+        ],
+        "via": [
+          "ci.yml"
+        ],
+        "wired": true
+      },
+      {
+        "alias": "audit:homepage",
+        "entrypoints": [
+          "scripts/homepage-audit.mjs"
+        ],
+        "via": [],
+        "wired": false
+      },
+      {
+        "alias": "audit:motion",
+        "entrypoints": [
+          "scripts/reduced-motion-audit.mjs"
+        ],
+        "via": [],
+        "wired": false
+      },
+      {
+        "alias": "audit:payload",
+        "entrypoints": [
+          "scripts/payload-budget-audit.mjs"
+        ],
+        "via": [],
+        "wired": false
+      },
+      {
+        "alias": "audit:premium",
+        "entrypoints": [
+          "scripts/premium-audit.mjs"
+        ],
+        "via": [],
+        "wired": false
+      },
+      {
+        "alias": "audit:reading",
+        "entrypoints": [
+          "scripts/reading-quality-audit.mjs"
+        ],
+        "via": [
+          "ci.yml"
+        ],
+        "wired": true
+      },
+      {
+        "alias": "audit:spoilers",
+        "entrypoints": [
+          "scripts/spoiler-byte-contract-audit.mjs"
+        ],
+        "via": [
+          "ci.yml"
+        ],
+        "wired": true
+      },
+      {
+        "alias": "audit:style-parity",
+        "entrypoints": [
+          "scripts/style-fingerprint.mjs"
+        ],
+        "via": [],
+        "wired": false
+      },
+      {
+        "alias": "audit:styles",
+        "entrypoints": [
+          "scripts/style-contract.mjs"
+        ],
+        "via": [
+          "npm test"
+        ],
+        "wired": true
+      },
+      {
+        "alias": "audit:truman-source",
+        "entrypoints": [
+          "scripts/verify-truman-paramount.mjs"
+        ],
+        "via": [],
+        "wired": false
+      },
+      {
+        "alias": "test:a11y",
+        "entrypoints": [
+          "scripts/accessibility-audit.mjs"
+        ],
+        "via": [
+          "ci.yml"
+        ],
+        "wired": true
+      }
+    ],
+    "wiringMethod": "textual reachability from npm test or a workflow run block; runtime spawn graph not followed",
+    "regressionCommitNotBisected": "UNKNOWN — each candidate needs a full build; article data source changed only 111629 -> 111685 bytes between 4fc661b and HEAD"
+  },
+  "D62": {
+    "claim": "the payload budget covers one URL; the largest document is ungated",
+    "gatedUrlBeforeRound": "/films/the-truman-show/article?spoilers=full",
+    "largestDocument": "/films/the-truman-show/making",
+    "makingMeasured": {
+      "utf16CodeUnits": 613788,
+      "utf8Bytes": 801681,
+      "gzipBytes": 150581,
+      "brotliBytes": 64430
+    },
+    "makingOverruns": [
+      {
+        "metric": "utf16CodeUnits",
+        "limit": 307200,
+        "actual": 613788,
+        "excess": 306588
+      },
+      {
+        "metric": "utf8Bytes",
+        "limit": 460800,
+        "actual": 801681,
+        "excess": 340881
+      },
+      {
+        "metric": "gzipBytes",
+        "limit": 102400,
+        "actual": 150581,
+        "excess": 48181
+      }
+    ],
+    "ratioMakingToArticle": {
+      "utf16": 1.89,
+      "utf8": 1.84,
+      "gzip": 1.79
+    },
+    "flightShare": {
+      "article": 0.589,
+      "making": 0.584,
+      "filmCard": 0.616
+    },
+    "proseDuplicatedInFlight": {
+      "article": "91/93 rendered prose blocks",
+      "making": "278/280"
+    },
+    "crossContamination": {
+      "articleProseInMaking": "1/93",
+      "makingProseInArticle": "1/280",
+      "conclusion": "no cross-page payload leak; each document ships its own prose twice"
+    },
+    "documents": [
+      {
+        "route": "/films/the-truman-show/making",
+        "pattern": "/films/[slug]/making",
+        "kind": "long-read",
+        "budget": {
+          "utf16CodeUnits": 307200,
+          "utf8Bytes": 460800,
+          "gzipBytes": 102400
+        },
+        "status": 200,
+        "utf16CodeUnits": 613788,
+        "utf8Bytes": 801681,
+        "gzipBytes": 150581,
+        "markupUtf16": 254315,
+        "flightUtf16": 358262,
+        "flightShare": 0.5837,
+        "cacheControl": "s-maxage=31536000",
+        "verdict": "fail",
+        "overruns": [
+          {
+            "metric": "utf16CodeUnits",
+            "limit": 307200,
+            "actual": 613788,
+            "excess": 306588
+          },
+          {
+            "metric": "utf8Bytes",
+            "limit": 460800,
+            "actual": 801681,
+            "excess": 340881
+          },
+          {
+            "metric": "gzipBytes",
+            "limit": 102400,
+            "actual": 150581,
+            "excess": 48181
+          }
+        ]
+      },
+      {
+        "route": "/films/the-truman-show/article?spoilers=full",
+        "pattern": "/films/[slug]/article",
+        "kind": "long-read",
+        "budget": {
+          "utf16CodeUnits": 307200,
+          "utf8Bytes": 460800,
+          "gzipBytes": 102400
+        },
+        "status": 200,
+        "utf16CodeUnits": 324584,
+        "utf8Bytes": 436355,
+        "gzipBytes": 84337,
+        "markupUtf16": 131514,
+        "flightUtf16": 191284,
+        "flightShare": 0.5893,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "verdict": "fail",
+        "overruns": [
+          {
+            "metric": "utf16CodeUnits",
+            "limit": 307200,
+            "actual": 324584,
+            "excess": 17384
+          }
+        ]
+      },
+      {
+        "route": "/films/the-truman-show",
+        "pattern": "/films/[slug]",
+        "kind": "page",
+        "budget": null,
+        "status": 200,
+        "utf16CodeUnits": 150165,
+        "utf8Bytes": 187051,
+        "gzipBytes": 30606,
+        "markupUtf16": 56220,
+        "flightUtf16": 92454,
+        "flightShare": 0.6157,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "verdict": "measured",
+        "overruns": []
+      },
+      {
+        "route": "/",
+        "pattern": "/",
+        "kind": "page",
+        "budget": null,
+        "status": 200,
+        "utf16CodeUnits": 58797,
+        "utf8Bytes": 69885,
+        "gzipBytes": 15021,
+        "markupUtf16": 24792,
+        "flightUtf16": 32724,
+        "flightShare": 0.5566,
+        "cacheControl": "s-maxage=31536000",
+        "verdict": "measured",
+        "overruns": []
+      },
+      {
+        "route": "/films/the-truman-show/article",
+        "pattern": "/films/[slug]/article",
+        "kind": "long-read",
+        "budget": null,
+        "status": 200,
+        "utf16CodeUnits": 37795,
+        "utf8Bytes": 44840,
+        "gzipBytes": 9570,
+        "markupUtf16": 12866,
+        "flightUtf16": 23143,
+        "flightShare": 0.6123,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "verdict": "measured",
+        "overruns": []
+      },
+      {
+        "route": "/methodology",
+        "pattern": "/methodology",
+        "kind": "page",
+        "budget": null,
+        "status": 200,
+        "utf16CodeUnits": 35099,
+        "utf8Bytes": 43566,
+        "gzipBytes": 8609,
+        "markupUtf16": 12422,
+        "flightUtf16": 21466,
+        "flightShare": 0.6116,
+        "cacheControl": "s-maxage=31536000",
+        "verdict": "measured",
+        "overruns": []
+      },
+      {
+        "route": "/labs/living-frame",
+        "pattern": "/labs/living-frame",
+        "kind": "page",
+        "budget": null,
+        "status": 200,
+        "utf16CodeUnits": 26567,
+        "utf8Bytes": 28244,
+        "gzipBytes": 7001,
+        "markupUtf16": 12975,
+        "flightUtf16": 12241,
+        "flightShare": 0.4608,
+        "cacheControl": "s-maxage=31536000",
+        "verdict": "measured",
+        "overruns": []
+      },
+      {
+        "route": "/labs/relationship-observatory",
+        "pattern": "/labs/relationship-observatory",
+        "kind": "page",
+        "budget": null,
+        "status": 200,
+        "utf16CodeUnits": 25067,
+        "utf8Bytes": 26745,
+        "gzipBytes": 6501,
+        "markupUtf16": 11683,
+        "flightUtf16": 12103,
+        "flightShare": 0.4828,
+        "cacheControl": "s-maxage=31536000",
+        "verdict": "measured",
+        "overruns": []
+      },
+      {
+        "route": "/labs/scene-autopsy",
+        "pattern": "/labs/scene-autopsy",
+        "kind": "page",
+        "budget": null,
+        "status": 200,
+        "utf16CodeUnits": 24669,
+        "utf8Bytes": 26337,
+        "gzipBytes": 6590,
+        "markupUtf16": 11346,
+        "flightUtf16": 12042,
+        "flightShare": 0.4881,
+        "cacheControl": "s-maxage=31536000",
+        "verdict": "measured",
+        "overruns": []
+      },
+      {
+        "route": "/labs/narrative-permission",
+        "pattern": "/labs/narrative-permission",
+        "kind": "page",
+        "budget": null,
+        "status": 200,
+        "utf16CodeUnits": 23805,
+        "utf8Bytes": 25477,
+        "gzipBytes": 6382,
+        "markupUtf16": 10426,
+        "flightUtf16": 12098,
+        "flightShare": 0.5082,
+        "cacheControl": "s-maxage=31536000",
+        "verdict": "measured",
+        "overruns": []
+      },
+      {
+        "route": "/labs/six-lenses",
+        "pattern": "/labs/six-lenses",
+        "kind": "page",
+        "budget": null,
+        "status": 200,
+        "utf16CodeUnits": 23772,
+        "utf8Bytes": 25438,
+        "gzipBytes": 6103,
+        "markupUtf16": 10461,
+        "flightUtf16": 12030,
+        "flightShare": 0.5061,
+        "cacheControl": "s-maxage=31536000",
+        "verdict": "measured",
+        "overruns": []
+      },
+      {
+        "route": "/labs/moral-lens",
+        "pattern": "/labs/moral-lens",
+        "kind": "page",
+        "budget": null,
+        "status": 200,
+        "utf16CodeUnits": 22732,
+        "utf8Bytes": 24398,
+        "gzipBytes": 5960,
+        "markupUtf16": 9412,
+        "flightUtf16": 12039,
+        "flightShare": 0.5296,
+        "cacheControl": "s-maxage=31536000",
+        "verdict": "measured",
+        "overruns": []
+      },
+      {
+        "route": "/films",
+        "pattern": "/films",
+        "kind": "page",
+        "budget": null,
+        "status": 200,
+        "utf16CodeUnits": 22218,
+        "utf8Bytes": 24314,
+        "gzipBytes": 5756,
+        "markupUtf16": 8852,
+        "flightUtf16": 12015,
+        "flightShare": 0.5408,
+        "cacheControl": "s-maxage=31536000",
+        "verdict": "measured",
+        "overruns": []
+      }
+    ],
+    "totals": {
+      "documents": 13,
+      "failures": 2,
+      "measuredOnly": 11
+    },
+    "auditExitCode": 1,
+    "budgetRelaxed": false
+  },
+  "D63": {
+    "claim": "the four reader gates are UNKNOWN because jobs wait for a runner, not because they fail",
+    "run": 46905120054,
+    "event": "workflow_dispatch",
+    "sha": "b581ef0",
+    "observedAt": "2026-12-02T15:28:15Z",
+    "jobs": [
+      {
+        "name": "app-shell",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-02T14:39:25Z",
+        "started_at": "2026-12-02T14:39:25Z",
+        "completed_at": null,
+        "steps": 0
+      },
+      {
+        "name": "Rendered contrast (firefox)",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-02T14:39:25Z",
+        "started_at": "2026-12-02T14:39:25Z",
+        "completed_at": null,
+        "steps": 0
+      },
+      {
+        "name": "Full CodeQL (javascript)",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-02T14:39:25Z",
+        "started_at": "2026-12-02T15:14:34Z",
+        "completed_at": "2026-12-02T15:16:40Z",
+        "steps": 15
+      },
+      {
+        "name": "Full CodeQL (actions)",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-02T14:39:25Z",
+        "started_at": "2026-12-02T15:02:31Z",
+        "completed_at": "2026-12-02T15:03:12Z",
+        "steps": 15
+      },
+      {
+        "name": "Actual AT (windows-2022)",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-02T14:39:25Z",
+        "started_at": "2026-12-02T14:53:55Z",
+        "completed_at": "2026-12-02T14:55:51Z",
+        "steps": 12
+      },
+      {
+        "name": "Swift CodeQL (native test harness)",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-02T14:39:25Z",
+        "started_at": "2026-12-02T14:39:25Z",
+        "completed_at": null,
+        "steps": 0
+      },
+      {
+        "name": "Rendered contrast (webkit)",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-02T14:39:25Z",
+        "started_at": "2026-12-02T14:39:25Z",
+        "completed_at": null,
+        "steps": 0
+      },
+      {
+        "name": "Native iOS Safari",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-02T14:39:25Z",
+        "started_at": "2026-12-02T14:39:25Z",
+        "completed_at": null,
+        "steps": 0
+      },
+      {
+        "name": "Rendered contrast (chromium)",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-02T14:39:25Z",
+        "started_at": "2026-12-02T14:39:25Z",
+        "completed_at": null,
+        "steps": 0
+      },
+      {
+        "name": "Actual AT (macos-15)",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-12-02T14:39:25Z",
+        "started_at": "2026-12-02T14:55:20Z",
+        "completed_at": "2026-12-02T15:02:43Z",
+        "steps": 12
+      },
+      {
+        "name": "Full CodeQL (python)",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-02T14:39:25Z",
+        "started_at": "2026-12-02T14:39:25Z",
+        "completed_at": null,
+        "steps": 0
+      }
+    ],
+    "pickupWaitsMinutes": {
+      "Actual AT (windows-2022)": 14.5,
+      "Actual AT (macos-15)": 15.9,
+      "Full CodeQL (actions)": 23.1,
+      "Full CodeQL (javascript)": 35.1
+    },
+    "unpickedAfterMinutes": 48.8,
+    "unpickedJobCount": 7,
+    "apiTrap": "started_at equals created_at for a job never picked up; naive duration math reports a 48.8-minute run for a job with zero steps",
+    "instrument": "scripts/lib/scenario-budget.mjs jobTiming()",
+    "readerGatesStillUnknown": [
+      "browser-audit.mjs",
+      "npm run test:a11y",
+      "deep-link-landing-audit.mjs",
+      "route-stability-audit.mjs",
+      "reader-handover-audit.mjs",
+      "spoiler-byte-contract-audit.mjs"
+    ],
+    "unknownRounds": 9,
+    "dispatchNotRepeated": "a second dispatch cancels this run's seven queued jobs; app-shell has never executed in CI"
+  },
+  "localGates": {
+    "styleContractGate": {
+      "tests": 101,
+      "pass": 101,
+      "fail": 0,
+      "before": 94
+    },
+    "npmTest": {
+      "first": 165,
+      "second": 191,
+      "total": 356,
+      "exit": 0
+    },
+    "lint": {
+      "warnings": 0,
+      "errors": 0,
+      "files": 228,
+      "exit": 0
+    },
+    "typecheck": {
+      "exit": 0
+    },
+    "build": {
+      "exit": 0
+    },
+    "payloadAudit": {
+      "exit": 1,
+      "failures": 2,
+      "measuredOnly": 11,
+      "documents": 13,
+      "note": "red by measurement, not by tool defect"
+    }
+  },
+  "mutations": [
+    {
+      "id": "M1",
+      "change": "LONG_READ_BUDGET utf16 raised 300->600 Ki",
+      "tests": 101,
+      "pass": 98,
+      "fail": 2
+    },
+    {
+      "id": "M2",
+      "change": "unknown route silently measured instead of throwing",
+      "tests": 101,
+      "pass": 98,
+      "fail": 2
+    },
+    {
+      "id": "M3",
+      "change": "no budget reported as pass",
+      "tests": 101,
+      "pass": 98,
+      "fail": 2
+    },
+    {
+      "id": "M4",
+      "change": "equality fails (>= instead of >)",
+      "tests": 101,
+      "pass": 99,
+      "fail": 1
+    },
+    {
+      "id": "M5",
+      "change": "making-of dropped from route discovery",
+      "tests": 101,
+      "pass": 98,
+      "fail": 2
+    },
+    {
+      "id": "M6",
+      "change": "alias match without a word boundary",
+      "tests": 101,
+      "pass": 99,
+      "fail": 1
+    },
+    {
+      "id": "M7",
+      "change": "audit always exits green",
+      "tests": 101,
+      "pass": 99,
+      "fail": 1
+    },
+    {
+      "id": "M8",
+      "change": "started_at placeholder treated as pickup",
+      "tests": 101,
+      "pass": 100,
+      "fail": 1
+    },
+    {
+      "id": "M9",
+      "change": "run duration invented for a queued job",
+      "tests": 101,
+      "pass": 100,
+      "fail": 1
+    }
+  ],
+  "mutationsRestored": {
+    "tests": 101,
+    "pass": 101,
+    "fail": 0
+  },
+  "capabilityStates": {
+    "audit:payload local": "READY_VERIFIED (13 documents measured, exit 1 on two real overruns, fixture-backed end-to-end gate)",
+    "audit:premium local": "READY_VERIFIED as an instrument; its verdict is FAIL (PE01)",
+    "audit:film001 local": "READY_VERIFIED (73/73)",
+    "audit:homepage local": "READY_VERIFIED (81/81)",
+    "CI wiring of audit:payload / audit:premium": "BLOCKED_WITH_EVIDENCE — owner decision (#146); wiring today turns CI red on a real overrun",
+    "four reader gates in CI": "UNKNOWN (ninth round; app-shell never picked up)",
+    "D60 loadFired on a runner": "UNKNOWN — the surviving dispatch run is built from b581ef0, which predates the probe"
+  },
+  "notConfirmed": [
+    "which commit first crossed PE01 (no bisect: each candidate needs a full build)",
+    "whether the RSC flight duplication can be reduced without an architecture change",
+    "whether /making's size causes the native Safari readiness timeout (chromium loads it in 312 ms with zero pending resources)",
+    "hosted behaviour of audit:payload (never executed in CI)"
+  ]
+}

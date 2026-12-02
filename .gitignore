@@ -62,5 +62,8 @@ route-stability-report/
 reader-handover-report/
 spoiler-contract-report/
 
+# Local payload-budget runtime report (scripts/payload-budget-audit.mjs output)
+payload-audit/
+
 # Actual desktop screen-reader transcripts and screenshots
 at-report/

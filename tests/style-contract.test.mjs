@@ -1501,3 +1501,266 @@ test("the readiness payload says whether load fired at all, not only what is pen
   assert.equal(SAFARI_READINESS_TIMEOUT_MS, 90000);
   assert.equal(SAFARI_READINESS_POLL_MS, 100);
 });
+
+/* ── R52 / D61–D62: a budget must cover the family, and a gate must be run ── */
+
+test("D62: the long-read budget is the declared one and every page family is classified", async () => {
+  const { LONG_READ_BUDGET, ROUTE_CLASSES, classifyRoute } = await import("../scripts/lib/payload-budget.mjs");
+  // The three numbers premium-audit.mjs declares, by value. An auditor does not
+  // raise a budget to make an overrun disappear.
+  assert.deepEqual({ ...LONG_READ_BUDGET }, { utf16CodeUnits: 307200, utf8Bytes: 460800, gzipBytes: 102400 });
+  const premium = readFileSync("scripts/premium-audit.mjs", "utf8");
+  assert.match(premium, /PE01[\s\S]{0,220}300 \* 1024/);
+  assert.match(premium, /PE06[\s\S]{0,220}450 \* 1024/);
+  assert.match(premium, /PE07[\s\S]{0,220}100 \* 1024/);
+
+  // Both long-reads carry the budget, not just the article.
+  for (const pattern of ["/films/[slug]/article", "/films/[slug]/making"]) {
+    assert.equal(classifyRoute(pattern).kind, "long-read");
+    assert.deepEqual(classifyRoute(pattern).budget, LONG_READ_BUDGET);
+  }
+  // A page without a declared limit is measured, and says so.
+  assert.equal(classifyRoute("/films").kind, "page");
+  assert.equal(classifyRoute("/films").budget, null);
+
+  // Coverage is checked against the source tree, so it holds before a build.
+  const families = [];
+  const walk = (dir, prefix) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) {
+        if (entry.name === "page.tsx") families.push(prefix === "" ? "/" : prefix);
+        continue;
+      }
+      walk(join(dir, entry.name), `${prefix}/${entry.name}`);
+    }
+  };
+  walk("src/app", "");
+  assert.ok(families.length >= 12, `page families found: ${families.length}`);
+  for (const family of families) {
+    assert.ok(ROUTE_CLASSES[family], `page family "${family}" has no payload class`);
+  }
+  // An unknown family is an error, never a silent skip.
+  assert.throws(() => classifyRoute("/labs/brand-new-thing"), /Unclassified route family/);
+  assert.throws(() => classifyRoute(""), TypeError);
+  assert.throws(() => classifyRoute(null), TypeError);
+});
+
+test("D62: a payload verdict fails closed — equality passes, one unit over fails, unmeasured never passes", async () => {
+  const { evaluatePayload, LONG_READ_BUDGET, PAYLOAD_METRICS } = await import("../scripts/lib/payload-budget.mjs");
+  const atLimit = { ...LONG_READ_BUDGET };
+  assert.equal(evaluatePayload(atLimit, LONG_READ_BUDGET).verdict, "pass");
+  for (const metric of PAYLOAD_METRICS) {
+    const over = { ...atLimit, [metric]: atLimit[metric] + 1 };
+    const verdict = evaluatePayload(over, LONG_READ_BUDGET);
+    assert.equal(verdict.verdict, "fail", `${metric} +1 must fail`);
+    assert.deepEqual(verdict.overruns.map((o) => o.metric), [metric]);
+    assert.equal(verdict.overruns[0].excess, 1);
+  }
+  // No declared budget is reported as measured, never as a pass.
+  assert.equal(evaluatePayload(atLimit, null).verdict, "measured");
+  assert.deepEqual(evaluatePayload(atLimit, null).overruns, []);
+  // An unmeasured or partial measurement cannot be judged at all.
+  assert.throws(() => evaluatePayload({ utf8Bytes: 1, gzipBytes: 1 }, LONG_READ_BUDGET), /utf16CodeUnits/);
+  assert.throws(() => evaluatePayload({ ...atLimit, gzipBytes: Number.NaN }, LONG_READ_BUDGET), /gzipBytes/);
+  assert.throws(() => evaluatePayload(null, LONG_READ_BUDGET), TypeError);
+  assert.throws(() => evaluatePayload(atLimit, { utf16CodeUnits: 1, utf8Bytes: 1 }), /gzipBytes/);
+});
+
+test("D62: route discovery comes from the build and refuses to skip an unknown family", async () => {
+  const { discoverRoutes } = await import("../scripts/lib/payload-budget.mjs");
+  const appPathRoutes = {
+    "/page": "/",
+    "/films/[slug]/page": "/films/[slug]",
+    "/films/[slug]/article/page": "/films/[slug]/article",
+    "/films/[slug]/making/page": "/films/[slug]/making",
+    "/_not-found/page": "/_not-found",
+    "/robots.txt/route": "/robots.txt",
+  };
+  const prerenderRoutes = ["/", "/films/published-film/making", "/robots.txt"];
+  const plan = discoverRoutes({ appPathRoutes, prerenderRoutes });
+  const routes = plan.map((entry) => entry.route);
+  // Every published long-read is planned, and the gated tier carries the budget.
+  assert.ok(routes.includes("/films/published-film/making"));
+  assert.ok(routes.includes("/films/published-film/article?spoilers=full"));
+  assert.ok(routes.includes("/films/published-film/article"));
+  const gated = plan.find((entry) => entry.route.endsWith("/article?spoilers=full"));
+  const ungated = plan.find((entry) => entry.route.endsWith("/article"));
+  assert.ok(gated.budget, "the declared tier must carry the budget");
+  assert.equal(ungated.budget, null, "an undeclared tier is measured only");
+  assert.ok(plan.find((entry) => entry.route === "/films/published-film/making").budget);
+  // Internals and non-HTML routes are not documents.
+  assert.equal(routes.some((route) => route.startsWith("/_")), false);
+  assert.equal(routes.includes("/robots.txt"), false);
+  // A draft package has no prerendered making-of page and is excluded by policy.
+  assert.equal(routes.some((route) => route.includes("draft")), false);
+  // Fail closed: no published slug, missing manifests, or a new page family.
+  assert.throws(() => discoverRoutes({ appPathRoutes, prerenderRoutes: ["/"] }), /No published film slug/);
+  assert.throws(() => discoverRoutes({ appPathRoutes: null, prerenderRoutes }), TypeError);
+  assert.throws(() => discoverRoutes({ appPathRoutes, prerenderRoutes: null }), TypeError);
+  assert.throws(() => discoverRoutes({
+    appPathRoutes: { ...appPathRoutes, "/labs/new/page": "/labs/new" },
+    prerenderRoutes,
+  }), /Unclassified route family/);
+});
+
+test("D62: document decomposition separates visible markup from the RSC flight payload", async () => {
+  const { splitDocument } = await import("../scripts/lib/payload-budget.mjs");
+  const markup = "<main><p>видимый текст</p></main>";
+  const flight = '<script>self.__next_f.push([1,"тот же текст"])</script>';
+  const other = '<script src="/_next/static/chunks/app.js"></script>';
+  const split = splitDocument(markup + flight + other);
+  assert.equal(split.markupUtf16, markup.length);
+  assert.equal(split.flightUtf16, flight.length);
+  assert.equal(split.flightShare, Number((flight.length / (markup + flight + other).length).toFixed(4)));
+  assert.ok(split.flightShare > 0 && split.flightShare < 1);
+  assert.deepEqual(splitDocument(""), { markupUtf16: 0, flightUtf16: 0, flightShare: 0 });
+  assert.equal(splitDocument(markup).flightUtf16, 0);
+  assert.throws(() => splitDocument(null), TypeError);
+});
+
+test("D61: the wiring inventory recognises every declared invocation form", async () => {
+  const { wiringInventory, resolveEntrypoints, nodeEntrypoints } = await import("../scripts/lib/audit-wiring.mjs");
+  const scripts = {
+    test: "node scripts/first.mjs && npm run inner",
+    inner: "node scripts/second.mjs",
+    "audit:path-form": "node scripts/third.mjs",
+    "audit:alias-form": "node scripts/fourth.mjs",
+    "audit:via-test": "node scripts/first.mjs",
+    "audit:nothing": "echo no entrypoint",
+    "audit:cycle": "npm run audit:cycle",
+  };
+  const workflows = [
+    { name: "path.yml", text: "run: node scripts/third.mjs\n" },
+    { name: "alias.yml", text: "run: npm run audit:alias-form\n" },
+  ];
+  const inventory = wiringInventory({ scripts, workflows });
+  const by = Object.fromEntries(inventory.map((item) => [item.alias, item]));
+  assert.deepEqual(by["audit:path-form"].via, ["path.yml"]);
+  assert.deepEqual(by["audit:alias-form"].via, ["alias.yml"]);
+  assert.deepEqual(by["audit:via-test"].via, ["npm test"]);
+  assert.equal(by["audit:nothing"].wired, false, "an alias with no entrypoint is never wired");
+  assert.equal(by["audit:cycle"].wired, false);
+  // An alias that only looks referenced is not wired: substring must not match.
+  const strict = wiringInventory({ scripts, workflows: [{ name: "w.yml", text: "npm run audit:alias-form-extra\n" }] });
+  assert.equal(strict.find((item) => item.alias === "audit:alias-form").wired, false);
+  assert.deepEqual(resolveEntrypoints(scripts, "test"), ["scripts/first.mjs", "scripts/second.mjs"]);
+  assert.deepEqual(nodeEntrypoints("node scripts/a.mjs && node scripts/a.mjs"), ["scripts/a.mjs"]);
+  assert.deepEqual(nodeEntrypoints(null), []);
+  assert.throws(() => wiringInventory({ scripts: null, workflows }), TypeError);
+  assert.throws(() => wiringInventory({ scripts, workflows: null }), TypeError);
+
+  // The real inventory must describe the real repository, including the audit
+  // whose red verdict nothing consumes. The wiring state itself is evidence, not
+  // a frozen assertion: the owner may wire it tomorrow.
+  const real = wiringInventory({
+    scripts: JSON.parse(readFileSync("package.json", "utf8")).scripts,
+    workflows: readdirSync(".github/workflows").filter((name) => name.endsWith(".yml"))
+      .map((name) => ({ name, text: readFileSync(join(".github/workflows", name), "utf8") })),
+  });
+  const premium = real.find((item) => item.alias === "audit:premium");
+  assert.deepEqual(premium.entrypoints, ["scripts/premium-audit.mjs"]);
+  assert.equal(real.find((item) => item.alias === "test:a11y").wired, true);
+  assert.equal(real.find((item) => item.alias === "audit:styles").wired, true);
+  assert.equal(real.find((item) => item.alias === "audit:payload").wired, false);
+});
+
+test("D62: the payload audit exits non-zero on an overrun and never invents a budget", async () => {
+  const { createServer } = await import("node:http");
+  const { spawn } = await import("node:child_process");
+  const source = readFileSync("scripts/payload-budget-audit.mjs", "utf8");
+  // Thresholds live in the library; the runner may not restate or relax them.
+  assert.equal(/\d+\s*\*\s*1024/.test(source), false, "the audit must not define its own thresholds");
+  assert.match(source, /process\.exit\(failures\.length === 0 \? 0 : 1\)/);
+
+  const dir = mkdtempSync(join(tmpdir(), "payload-budget-"));
+  const appManifest = join(dir, "app.json");
+  const prerenderManifest = join(dir, "prerender.json");
+  writeFileSync(appManifest, JSON.stringify({
+    "/page": "/",
+    "/films/[slug]/article/page": "/films/[slug]/article",
+    "/films/[slug]/making/page": "/films/[slug]/making",
+  }));
+  writeFileSync(prerenderManifest, JSON.stringify({ routes: { "/": {}, "/films/fixture-film/making": {} } }));
+  const small = "<main><p>короткий документ</p></main>";
+  let making = small;
+  const server = createServer((request, response) => {
+    response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    response.end(request.url.startsWith("/films/fixture-film/making") ? making : small);
+  });
+  await new Promise((resolveListen) => server.listen(0, "127.0.0.1", resolveListen));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const run = (out) => new Promise((resolveRun) => {
+    const child = spawn(process.execPath, ["scripts/payload-budget-audit.mjs"], {
+      env: { ...process.env, BASE_URL: base, PAYLOAD_APP_MANIFEST: appManifest, PAYLOAD_PRERENDER_MANIFEST: prerenderManifest, PAYLOAD_AUDIT_DIR: out },
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    let log = "";
+    child.stdout.on("data", (chunk) => { log += chunk; });
+    child.stderr.on("data", (chunk) => { log += chunk; });
+    child.on("close", (code) => resolveRun({ code, log }));
+  });
+
+  // A failed assertion must not leave a listening server behind: the runner
+  // would never exit. Cleanup is unconditional.
+  try {
+    // Over the declared budget: the audit must fail and name every metric over.
+    // Cyrillic prose crosses the UTF-16 and UTF-8 limits together; gzip stays
+    // under because repetition compresses. The expectation is the measurement.
+    making = `<main><p>${"длинный текст ".repeat(26000)}</p></main>`;
+    const over = await run(join(dir, "over"));
+    assert.equal(over.code, 1, over.log);
+    const overReport = JSON.parse(readFileSync(join(dir, "over", "results.json"), "utf8"));
+    assert.equal(overReport.totals.failures, 1);
+    const failed = overReport.routes.find((row) => row.verdict === "fail");
+    assert.ok(failed.route.endsWith("/making"));
+    assert.deepEqual(failed.overruns.map((o) => o.metric), ["utf16CodeUnits", "utf8Bytes"]);
+    for (const overrun of failed.overruns) assert.equal(overrun.excess, overrun.actual - overrun.limit);
+    assert.equal(overReport.routes.find((row) => row.route === "/").verdict, "measured");
+
+    // Within budget: green, and an ungated page is still only measured.
+    making = small;
+    const under = await run(join(dir, "under"));
+    assert.equal(under.code, 0, under.log);
+    const underReport = JSON.parse(readFileSync(join(dir, "under", "results.json"), "utf8"));
+    assert.equal(underReport.totals.failures, 0);
+    assert.equal(underReport.routes.find((row) => row.route.endsWith("/making")).verdict, "pass");
+    assert.equal(underReport.routes.find((row) => row.route === "/").verdict, "measured");
+    assert.ok(underReport.totals.measuredOnly >= 2);
+  } finally {
+    await new Promise((resolveClose) => server.close(resolveClose));
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("D63: a queued job has no run duration — the API's started_at placeholder is not a pickup", async () => {
+  const { jobTiming } = await import("../scripts/lib/scenario-budget.mjs");
+  // Verbatim shape from dispatch run 46905120054: app-shell waited 48.8 minutes
+  // with zero steps, and the API still filled started_at with created_at.
+  const queued = { name: "app-shell", status: "queued", conclusion: null,
+    created_at: "2026-12-02T14:39:25Z", started_at: "2026-12-02T14:39:25Z", completed_at: null, steps: [] };
+  const now = Date.parse("2026-12-02T15:28:15Z");
+  const waited = jobTiming(queued, now);
+  assert.equal(waited.pickedUp, false);
+  assert.equal(waited.runMs, null, "a job that never ran must not report a run duration");
+  assert.equal(waited.steps, 0);
+  assert.equal(Math.round(waited.waitMs / 1000), 48 * 60 + 50);
+  // The wait keeps growing while the job is still queued.
+  assert.ok(jobTiming(queued, now + 60000).waitMs > waited.waitMs);
+
+  const finished = { name: "Full CodeQL (javascript)", status: "completed", conclusion: "success",
+    created_at: "2026-12-02T14:39:25Z", started_at: "2026-12-02T15:14:31Z", completed_at: "2026-12-02T15:16:37Z",
+    steps: new Array(15).fill({}) };
+  const ran = jobTiming(finished, now);
+  assert.equal(ran.pickedUp, true);
+  assert.equal(ran.waitMs, 35 * 60000 + 6000);
+  assert.equal(ran.runMs, 2 * 60000 + 6000);
+  assert.equal(ran.conclusion, "success");
+
+  const running = jobTiming({ ...finished, status: "in_progress", conclusion: null, completed_at: null }, now);
+  assert.equal(running.pickedUp, true);
+  assert.equal(running.runMs, now - Date.parse(finished.started_at));
+
+  assert.throws(() => jobTiming(null), TypeError);
+  assert.throws(() => jobTiming({ name: "x" }), /created_at/);
+  assert.throws(() => jobTiming({ ...queued, created_at: "not a date" }), /Unparseable/);
+});

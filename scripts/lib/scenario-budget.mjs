@@ -41,3 +41,44 @@ export function deadlineDigest({ deadlineMs, elapsedMs, phases, limit = 5 }) {
   // One annotation must still carry the original failure message around it.
   return digest.length <= 1200 ? digest : `${digest.slice(0, 1197)}…`;
 }
+
+/**
+ * R52 / D63 — a queued job is not a running job.
+ *
+ * The Actions API fills `started_at` for a job that has never been picked up by
+ * a runner, setting it equal to `created_at`. Reading `completed_at - started_at`
+ * (or `now - started_at`) therefore reports a 49-minute "run" for a job with zero
+ * steps that never executed. On dispatch run 46905120054 seven jobs sat unpicked
+ * for 48.8 minutes while four others waited 14.5–35.1 minutes before pickup.
+ *
+ * This helper separates the two clocks and refuses to invent a run duration.
+ * `pickedUp` is the discriminator; `runMs` is null until a runner actually took
+ * the job, and `waitMs` keeps growing while it is queued.
+ */
+export function jobTiming(job, nowMs = Date.now()) {
+  if (!job || typeof job !== "object") throw new TypeError("A job payload is required");
+  const parse = (value) => {
+    if (value === null || value === undefined) return null;
+    const ms = Date.parse(value);
+    if (!Number.isFinite(ms)) throw new TypeError(`Unparseable job timestamp: ${value}`);
+    return ms;
+  };
+  const created = parse(job.created_at);
+  if (created === null) throw new TypeError("job.created_at is required");
+  const started = parse(job.started_at);
+  const completed = parse(job.completed_at);
+  const steps = Array.isArray(job.steps) ? job.steps.length : 0;
+  // Equality with created_at is the API's placeholder, not a pickup.
+  const pickedUp = started !== null && started !== created;
+  const waitMs = Math.max(0, (pickedUp ? started : nowMs) - created);
+  const runMs = pickedUp ? Math.max(0, (completed ?? nowMs) - started) : null;
+  return {
+    name: job.name ?? "",
+    status: job.status ?? "",
+    conclusion: job.conclusion ?? null,
+    pickedUp,
+    steps,
+    waitMs,
+    runMs,
+  };
+}
