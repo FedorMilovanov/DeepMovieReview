@@ -2,6 +2,7 @@ html {
   background: var(--surface-canvas);
   color-scheme: dark;
   scroll-padding-top: 86px;
+  overflow-x: clip;
 }
 
 body {

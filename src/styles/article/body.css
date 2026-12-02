@@ -332,6 +332,7 @@
 .articleClosing h2 {
   font-family: var(--font-display);
   font-size: var(--type-display-3);
+  max-width: 26ch;
 }
 
 .articleClosing p {

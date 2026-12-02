@@ -24,6 +24,11 @@
     background-color var(--duration-fast) var(--ease-standard);
 }
 
+.articleDuelEvidence .telescopicLensChip {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .telescopicLensChip:hover,
 .telescopicLensChip:focus-visible {
   border-color: var(--accent-restoration);

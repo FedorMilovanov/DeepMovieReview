@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright-core";
 
-const BASE_URL = process.env.BASE_URL ?? "http://127.0.0.1:3000";
+const BASE_URL = process.env.BASE_URL ?? process.env.AUDIT_BASE_URL ?? "http://127.0.0.1:3000";
 const OUT_DIR = process.env.COLD_CLS_AUDIT_DIR ?? "cold-cls-audit";
 const RUNS = Math.max(1, Number.parseInt(process.env.RUNS ?? "1", 10) || 1);
 const FONT_DELAYS = (process.env.FONT_DELAYS ?? "300,700")
@@ -31,6 +31,17 @@ const ENTRIES = [
   { name: "canonical-paragraph", path: "/films/the-truman-show?spoilers=full#truman-article-camera-film", target: "truman-article-camera-film" },
   { name: "article-anchor", path: "/films/the-truman-show/article?spoilers=full#truman-article-bonds", target: "truman-article-bonds" },
 ];
+
+// Scrolling-reader arm (GM-02 RED.78 / GAUGE §AM10): reader opens the article
+// without a hash, scrolls to a mid- or late-article target while self-hosted
+// .woff2 subsets are still in flight, and continues reading across the swap.
+const SCROLL_TARGETS = [
+  { name: "scroll-mid-props", path: "/films/the-truman-show/article?spoilers=full", target: "truman-article-props" },
+  { name: "scroll-late-h2", path: "/films/the-truman-show/article?spoilers=full", target: "truman-article-verdict-title" },
+];
+const SCROLL_AT_MS = Number.parseInt(process.env.SCROLL_AT ?? "1200", 10);
+const SCROLL_FONT_DELAY_MS = Number.parseInt(process.env.SCROLL_FONT_DELAY ?? "3000", 10);
+const SCROLL_WINDOW_MS = Number.parseInt(process.env.SCROLL_WINDOW ?? "3500", 10);
 
 const OBSERVER_INIT = () => {
   window.__coldCls = { total: 0, entries: [] };
@@ -112,6 +123,71 @@ async function measureOne(browser, { entry, viewport, mode, delayMs, run }) {
   };
 }
 
+async function measureScrolling(browser, { target, viewport, run }) {
+  const context = await browser.newContext({ viewport, reducedMotion: "reduce" });
+  let interceptedFonts = 0;
+
+  await context.route("**/*.woff2", async (route) => {
+    interceptedFonts += 1;
+    await new Promise((resolve) => setTimeout(resolve, SCROLL_FONT_DELAY_MS));
+    await route.continue();
+  });
+
+  const page = await context.newPage();
+  await page.addInitScript(OBSERVER_INIT);
+  const started = Date.now();
+  await page.goto(`${BASE_URL}${target.path}`, { waitUntil: "commit", timeout: 45000 });
+  const waitBeforeScroll = SCROLL_AT_MS - (Date.now() - started);
+  if (waitBeforeScroll > 0) await page.waitForTimeout(waitBeforeScroll);
+
+  const before = await page.evaluate((id) => {
+    const el = document.getElementById(id);
+    if (!el) return null;
+    el.scrollIntoView({ block: "start", inline: "nearest", behavior: "instant" });
+    const rect = el.getBoundingClientRect();
+    return {
+      scrollY: Math.round(window.scrollY),
+      top: Math.round(rect.top * 100) / 100,
+      height: Math.round(rect.height * 100) / 100,
+    };
+  }, target.target);
+
+  const remaining = SCROLL_WINDOW_MS - (Date.now() - started);
+  if (remaining > 0) await page.waitForTimeout(remaining);
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+
+  const after = await page.evaluate((id) => {
+    const el = document.getElementById(id);
+    const rect = el ? el.getBoundingClientRect() : null;
+    return {
+      cls: Math.round((window.__coldCls?.total ?? 0) * 10000) / 10000,
+      shifts: window.__coldCls?.entries ?? [],
+      scrollY: Math.round(window.scrollY),
+      top: rect ? Math.round(rect.top * 100) / 100 : null,
+      height: rect ? Math.round(rect.height * 100) / 100 : null,
+    };
+  }, target.target);
+
+  await context.unrouteAll({ behavior: "ignoreErrors" });
+  await context.close();
+  return {
+    entry: target.name,
+    width: viewport.width,
+    height: viewport.height,
+    mode: "scrolling-delay",
+    delayMs: SCROLL_FONT_DELAY_MS,
+    run,
+    interceptedFonts,
+    cls: after.cls,
+    shifts: after.shifts,
+    beforeScrollY: before?.scrollY ?? 0,
+    afterScrollY: after.scrollY,
+    scrollDrift: before ? after.scrollY - before.scrollY : null,
+    targetDeparture: before && after.top !== null ? Math.round((after.top - before.top) * 100) / 100 : null,
+    heightDelta: before && after.height !== null ? Math.round((after.height - before.height) * 100) / 100 : null,
+  };
+}
+
 await mkdir(OUT_DIR, { recursive: true });
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_BIN || undefined,
@@ -153,11 +229,31 @@ try {
       }
     }
   }
+  for (const target of SCROLL_TARGETS) {
+    for (const viewport of VIEWPORTS) {
+      for (let run = 1; run <= RUNS; run += 1) {
+        const row = await measureScrolling(browser, { target, viewport, run });
+        rows.push(row);
+        if (row.interceptedFonts === 0) {
+          failures.push(`${target.name} ${viewport.width}x${viewport.height}#${run}: 0 woff2 requests intercepted`);
+        }
+        if (!(row.beforeScrollY > 0)) {
+          failures.push(`${target.name} ${viewport.width}x${viewport.height}#${run}: scrollIntoView did not move scrollY (${row.beforeScrollY})`);
+        }
+        if (row.cls > MAX_CLS) {
+          const topSource = row.shifts[0]?.sources?.join(",") || "no-source";
+          failures.push(
+            `${target.name} ${viewport.width}x${viewport.height}#${run}: CLS ${row.cls} > ${MAX_CLS} (scrollDrift=${row.scrollDrift}, targetDep=${row.targetDeparture}) [${topSource}]`,
+          );
+        }
+      }
+    }
+  }
 } finally {
   await browser.close();
 }
 
-const delayRows = rows.filter((row) => row.mode === "delay");
+const delayRows = rows.filter((row) => row.mode === "delay" || row.mode === "scrolling-delay");
 const worst = delayRows.reduce((acc, row) => (!acc || row.cls > acc.cls ? row : acc), null);
 const summary = {
   baseUrl: BASE_URL,

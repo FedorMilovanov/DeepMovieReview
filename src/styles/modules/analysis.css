@@ -1,5 +1,6 @@
 .filmModule {
   scroll-margin-top: 92px;
+  overflow-x: clip;
 }
 
 .filmModuleQuestion {

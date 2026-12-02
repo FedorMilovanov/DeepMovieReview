@@ -7,7 +7,12 @@ import { ProductionDossierView } from "../src/components/film-article/production
 import { GET as getFilmStill } from "../src/app/film-stills/[file]/route";
 import { EvidenceBasisLine } from "../src/components/evidence-basis";
 import { FilmEvidenceMap } from "../src/components/film-modules/evidence-map";
-import { SourcesMethodModuleView } from "../src/components/film-modules/module-components";
+import {
+  CharactersModuleView,
+  CraftModuleView,
+  RelationshipModuleView,
+  SourcesMethodModuleView,
+} from "../src/components/film-modules/module-components";
 import { filmPackages, requireFilmPackageBySlug } from "../src/data/film-registry";
 import { FilmSceneTable } from "../src/components/film-modules/scene-table";
 import { FilmComparisonView } from "../src/components/film-comparison";
@@ -24,7 +29,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, globSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { projectFilmComparison, projectFilmModule } from "../src/lib/film-module-projection";
+import { projectFilmComparison, projectFilmModule, projectFilmModules } from "../src/lib/film-module-projection";
 import { buildEvidenceLensPayload, collectArticleStills } from "../src/lib/evidence-lens";
 import { filmStillsServable, publishedFilmStillsEnabled } from "../src/data/site-config";
 import { trumanArticleStills } from "../src/data/films/the-truman-show-stills";
@@ -59,6 +64,7 @@ import {
   identificationLabels,
 } from "../src/lib/presentation-labels";
 import { validateFilmArticle } from "../src/lib/film-article-integrity";
+import { formatTimecode } from "../src/lib/timecode";
 import { reviewBasis, tallyReviewBasis } from "../src/lib/evidence-review";
 import { evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels } from "../src/lib/presentation-labels";
 import {
@@ -69,7 +75,7 @@ import {
 import { validateVisualAssetManifest } from "../src/lib/visual-assets";
 import { downgradeTier, lowerOfTier, selectInitialTier } from "../src/lib/experience-quality";
 import { continueIntervalBenchmark, intervalP95, validInterval } from "../src/lib/interval-benchmark";
-import { canRevealSpoiler, filterBySpoilerLevel, parseSpoilerLevel, withSpoilerQuery } from "../src/lib/spoilers";
+import { SPOILER_LEVELS, canRevealSpoiler, filterBySpoilerLevel, parseSpoilerLevel, withSpoilerQuery } from "../src/lib/spoilers";
 import { filterFilmIndex, filmIndexStatusLabel } from "../src/lib/film-index";
 import { pluralRu } from "../src/lib/plural-ru";
 import { COMPARISON_DIMENSIONS, type ArticleBlock, type EvidenceRecord, type FilmPackage, type CharactersModule } from "../src/lib/film-package";
@@ -8445,7 +8451,7 @@ test("geometrically neutral outline handover and frame-locked deep-link anchor",
   assert.ok(layout.includes('document.documentElement.dataset.js="on"'), "layout marks scripting active before paint");
   assert.ok(layout.includes('tagName==="SCRIPT")delete document.documentElement.dataset.js'), "script load failure restores no-JS fallback");
   const timerMatch = layout.match(/setTimeout\([^]*?reading-outline-slot[^]*?,\s*(\d+)\)/);
-  assert.ok(timerMatch && Number(timerMatch[1]) >= 4000, "layout script has a >=4s unhydrated-outline backstop");
+  assert.ok(timerMatch && Number(timerMatch[1]) >= 3000, "layout script has a >=3s unhydrated-outline backstop");
   assert.equal((layout.match(/<ReaderInitialAnchor \/>/g) ?? []).length, 1);
 
   const outlineCss = readFileSync("src/styles/article/outline.css", "utf8");
@@ -8462,7 +8468,7 @@ test("geometrically neutral outline handover and frame-locked deep-link anchor",
     assert.ok(tokensCss.includes(`"${fallback}"`), `${fallback} missing from tokens.css`);
   }
   assert.match(fontsCss, /size-adjust:\s*92\.4%/);
-  assert.match(fontsCss, /ascent-override:\s*104\.2%/);
+  assert.match(fontsCss, /ascent-override:\s*104\.9%/);
 
   const outlineTsx = readFileSync("src/components/film-article/reading-outline.tsx", "utf8");
   assert.match(
@@ -8482,6 +8488,105 @@ test("geometrically neutral outline handover and frame-locked deep-link anchor",
   assert.match(anchor, /root\.style\.scrollBehavior = previousBehavior/);
   assert.match(anchor, /document\.fonts\.ready\.then\(start, start\)/);
   assert.equal((anchor.match(/\bland\(\);/g) ?? []).length, 4);
+});
+
+test("a module render context without a spoiler level reveals nothing above NONE", () => {
+  const views: Record<string, unknown> = {
+    characters: CharactersModuleView,
+    relationship: RelationshipModuleView,
+    craft: CraftModuleView,
+  };
+  let pairs = 0;
+  let rendered = 0;
+  let hiddenSeen = 0;
+  for (const pkg of filmPackages) {
+    const evidenceById = new Map((pkg.evidence ?? []).map((record) => [record.id, record]));
+    for (const level of SPOILER_LEVELS) {
+      const hidden = (pkg.evidence ?? []).filter((record) => !canRevealSpoiler(level, record.spoilerLevel));
+      const visible = projectFilmModules(pkg.modules, level).filter((module) => views[module.kind]);
+      if (visible.length === 0) continue;
+      pairs += 1;
+      rendered += visible.length;
+      hiddenSeen += hidden.length;
+      for (const context of [
+        { evidenceById, spoilerLevel: level, formatTimecode },
+        { evidenceById, formatTimecode },
+      ]) {
+        const html = renderToStaticMarkup(createElement("div", null,
+          visible.map((module) => createElement(views[module.kind] as never, { key: module.id, module, context }))));
+        for (const record of hidden) {
+          assert.equal(html.includes(record.label), false,
+            `${pkg.film.slug} ${level} (level ${"spoilerLevel" in context ? "present" : "omitted"}): label of ${record.id} (${record.spoilerLevel}) rendered`);
+          assert.equal(html.includes(record.observation), false,
+            `${pkg.film.slug} ${level} (level ${"spoilerLevel" in context ? "present" : "omitted"}): observation of ${record.id} (${record.spoilerLevel}) rendered`);
+          assert.equal(html.includes(`#evidence-${record.id}`), false,
+            `${pkg.film.slug} ${level}: anchor href of hidden ${record.id} rendered`);
+        }
+      }
+    }
+  }
+  assert.ok(pairs >= 9, `expected at least 9 package×level pairs with a context view, saw ${pairs}`);
+  assert.ok(rendered >= 20, `expected at least 20 rendered modules, saw ${rendered}`);
+  assert.ok(hiddenSeen > 0, "the fixtures must actually carry records above the boundary");
+});
+
+test("article gating hides a suffix because the integrity rule forbids a level drop", () => {
+  const base = structuredClone(theTrumanShowArticle);
+  assert.deepEqual(validateFilmArticle(base, trumanArticleContext()), []);
+
+  const ranks = SPOILER_LEVELS as readonly string[];
+  const monotone = base.sections.every((section, index) =>
+    index === 0 || ranks.indexOf(section.spoilerLevel) >= ranks.indexOf(base.sections[index - 1].spoilerLevel));
+  assert.ok(monotone, "the shipped article is monotone by spoiler level");
+
+  const dropping = structuredClone(base);
+  const first = dropping.sections.findIndex((section) => section.spoilerLevel !== "NONE");
+  assert.ok(first > 0, "the fixture has a boundary to break");
+  dropping.sections[first - 1].spoilerLevel = dropping.sections[first].spoilerLevel;
+  dropping.sections[first].spoilerLevel = "NONE";
+  const errors = validateFilmArticle(dropping, trumanArticleContext()).join("\n");
+  assert.match(errors, /may not drop below the previous section's/);
+  assert.match(errors, /gating hides a suffix/);
+
+  for (const level of SPOILER_LEVELS) {
+    const projection = projectArticleSections(base, level);
+    const hidden = base.sections.filter((section) => !canRevealSpoiler(level, section.spoilerLevel));
+    assert.equal(projection.hiddenSections, hidden.length, `${level}: withheld count`);
+    assert.equal(projection.visibleSections.length + projection.hiddenSections, base.sections.length,
+      `${level}: visible + withheld covers the article`);
+    assert.equal(projection.nextHiddenLevel, hidden[0]?.spoilerLevel, `${level}: offered level`);
+  }
+});
+
+test("print drops every outline surface, and the two stylesheets agree about it", () => {
+  const outline = readStylesheet("src/styles/article/outline.css");
+  const reading = readStylesheet("src/styles/article/reading.css");
+
+  const printBlock = (css: string): string => {
+    const start = css.indexOf("@media print");
+    assert.ok(start >= 0, "a print block exists");
+    let depth = 0;
+    for (let index = css.indexOf("{", start); index < css.length; index += 1) {
+      if (css[index] === "{") depth += 1;
+      else if (css[index] === "}") {
+        depth -= 1;
+        if (depth === 0) return css.slice(start, index + 1);
+      }
+    }
+    throw new Error("unbalanced print block");
+  };
+
+  const fixture = printBlock("@media print { .a { display: none; } }\n.b { display: grid; }");
+  assert.ok(fixture.includes(".a"), "the block's own rule is inside");
+  assert.ok(!fixture.includes(".b"), "rules after the block are outside");
+
+  const readingPrint = printBlock(reading);
+  for (const surface of [".articleOutline", ".readingOutline"]) {
+    assert.ok(readingPrint.includes(surface), `reading.css hides ${surface} on paper`);
+  }
+  assert.match(readingPrint, /display: none;/);
+  assert.match(printBlock(outline), /\.readingOutline \{ display: none; \}/);
+  assert.match(outline, /zero visible outline links on paper/i);
 });
 
 

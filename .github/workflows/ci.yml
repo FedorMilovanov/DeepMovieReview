@@ -363,9 +363,11 @@ jobs:
           echo '::notice title=CI progress::Browser audit finished; starting route stability and deep-link landing audits'
           timeout 4m env BASE_URL=http://127.0.0.1:3212 node scripts/route-stability-audit.mjs 2>&1 | tee /tmp/dmr-route-stability.log
           timeout 4m env BASE_URL=http://127.0.0.1:3212 node scripts/deep-link-landing-audit.mjs 2>&1 | tee /tmp/dmr-deep-link.log
+          timeout 4m env BASE_URL=http://127.0.0.1:3212 RATES=1,4,8,12 RUNS=3 node scripts/reader-handover-audit.mjs 2>&1 | tee /tmp/dmr-reader-handover-audit.log
+          timeout 4m env BASE_URL=http://127.0.0.1:3212 node scripts/spoiler-byte-contract-audit.mjs 2>&1 | tee /tmp/dmr-spoiler-contract-audit.log
           echo '::notice title=CI progress::Starting axe scans'
           BASE_URL=http://127.0.0.1:3212 npm run test:a11y 2>&1 | tee /tmp/dmr-axe-audit.log
-          echo '::notice title=CI progress::Browser and accessibility audits finished'
+          echo '::notice title=CI progress::Browser, accessibility, reader-stability and spoiler-contract audits finished'
 
       - name: Preserve interrupted reader diagnostics
         if: always() && steps.browser_audit.outcome == 'failure'
@@ -411,6 +413,10 @@ jobs:
           path: |
             browser-audit/
             a11y-report/
+            deep-link-report/
+            route-stability-report/
+            reader-handover-report/
+            spoiler-contract-report/
           if-no-files-found: warn
           retention-days: 7
 

@@ -118,4 +118,11 @@ html[data-js="on"] .articleShell > .articleOutline:has(+ .readingOutline) { disp
   .readingOutlinePanel a { transition: background 140ms, color 140ms; }
 }
 
+/* Paper drops the whole navigation chrome, not just this control: reading.css
+   hides `.articleOutline` alongside the breadcrumbs, header links and spoiler
+   bar. Measured (OCTANT R39): zero visible outline links on paper, with scripting
+   on and with it off. This file used to claim "print keeps the no-JS contents";
+   that was false — the other stylesheet hides the list too. Whether a printed
+   table of contents should survive is an open design question for the owner, not
+   something to change silently from a comment fix. */
 @media print { .readingOutline { display: none; } }
