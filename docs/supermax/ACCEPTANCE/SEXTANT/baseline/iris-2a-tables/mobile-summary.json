@@ -1,0 +1,81 @@
+{
+  "browser": "chromium",
+  "results": [
+    {
+      "name": "320px no JS homepage → scene → evidence by keyboard",
+      "pass": true
+    },
+    {
+      "name": "320px no JS six readings and native tables",
+      "pass": true
+    },
+    {
+      "name": "320px no JS article columns by keyboard",
+      "pass": false
+    },
+    {
+      "name": "320px JS homepage → scene → evidence by keyboard",
+      "pass": true
+    },
+    {
+      "name": "320px JS six readings and native tables",
+      "pass": true
+    },
+    {
+      "name": "320px JS article columns by keyboard",
+      "pass": false
+    },
+    {
+      "name": "390px no JS homepage → scene → evidence by keyboard",
+      "pass": true
+    },
+    {
+      "name": "390px no JS six readings and native tables",
+      "pass": true
+    },
+    {
+      "name": "390px no JS article columns by keyboard",
+      "pass": true
+    },
+    {
+      "name": "390px JS homepage → scene → evidence by keyboard",
+      "pass": true
+    },
+    {
+      "name": "390px JS six readings and native tables",
+      "pass": true
+    },
+    {
+      "name": "390px JS article columns by keyboard",
+      "pass": true
+    },
+    {
+      "name": "all spoiler levels: projected scenes, lens readings and article server data",
+      "pass": true
+    },
+    {
+      "name": "radio craft disclosure at MINOR, keyboard and no JS",
+      "pass": true
+    },
+    {
+      "name": "radio craft disclosure at MINOR, keyboard and JS",
+      "pass": true
+    },
+    {
+      "name": "CSS zoom 200% layout stress: measurement columns still reachable",
+      "pass": true
+    }
+  ],
+  "failures": [
+    {
+      "name": "320px no JS article columns by keyboard",
+      "error": "AssertionError [ERR_ASSERTION]: row header must remain visible: {\"viewLeft\":27.390625,\"viewRight\":292.609375,\"firstLeft\":-75.609375,\"firstRight\":58.078125,\"lastLeft\":198.078125,\"lastRight\":292.453125}\n    at file:///tmp/sextant-tables/site/scripts/mobile-path-audit.mjs:223:18\n    at async check (file:///tmp/sextant-tables/site/scripts/mobile-path-audit.mjs:29:9)\n    at async file:///tmp/sextant-tables/site/scripts/mobile-path-audit.mjs:197:5"
+    },
+    {
+      "name": "320px JS article columns by keyboard",
+      "error": "AssertionError [ERR_ASSERTION]: row header must remain visible: {\"viewLeft\":27.390625,\"viewRight\":292.609375,\"firstLeft\":-75.609375,\"firstRight\":58.078125,\"lastLeft\":198.078125,\"lastRight\":292.453125}\n    at file:///tmp/sextant-tables/site/scripts/mobile-path-audit.mjs:223:18\n    at async check (file:///tmp/sextant-tables/site/scripts/mobile-path-audit.mjs:29:9)\n    at async file:///tmp/sextant-tables/site/scripts/mobile-path-audit.mjs:197:5"
+    }
+  ],
+  "inProgress": null,
+  "completed": true
+}
