@@ -95,11 +95,11 @@ Firefox/WebKit локально — `BLOCKED_WITH_EVIDENCE`; на hosted-ран�
 
 | Поверхность | Идентификатор |
 |---|---|
-| Коммит раунда | _(будет заполнено после коммита)_ |
+| Коммит раунда | **`460d0bc`** (`460d0bcef88cc73c21b1e1c1287af896e59dfc41`), push `c4a3ccc..460d0bc` |
 | Тесты | `tests/regression.test.ts` — защитный гейт D53 (стиллы lazy), **191** |
 | Реестры | DISPOSITION **§19 / D50-закрыт, D53, D42-флакает** (§20–22 перенумерованы), DELEGATION **§24 / A74–A75** |
 | Доказательства | `round45-{evidence,webkit-mobile-timeout}.json`, `round45-article-load-chromium.txt` |
-| Комментарий PR #162 | _(будет заполнено после публикации)_ |
+| Комментарий PR #162 | **[issuecomment-7345789498](https://github.com/FedorMilovanov/DeepMovieReview/pull/162#issuecomment-7345789498)** |
 
 Прочитанный прогон: **46816040951** на `c4a3ccc` (failure). Дерево чистое.
 Собственные процессы остановлены и проверены; превью-сервер :3717 оставлен живым.
