@@ -1,0 +1,23 @@
+[
+ {
+  "name": "a",
+  "cx": 1008.828125,
+  "cy": 450.2421875,
+  "transform": "matrix(0.814039, 0.583315, -0.583315, 0.814039, 0, 0)",
+  "anim": "QOROZW_verdictCoreDrift"
+ },
+ {
+  "name": "b",
+  "cx": 1008.828125,
+  "cy": 450.2421875,
+  "transform": "matrix(0.784197, 0.635525, -0.635525, 0.784197, 0, 0)",
+  "anim": "QOROZW_verdictCoreDrift"
+ },
+ {
+  "name": "c",
+  "cx": 1008.828125,
+  "cy": 450.2421875,
+  "transform": "matrix(0.765339, 0.665148, -0.665148, 0.765339, 0, 0)",
+  "anim": "QOROZW_verdictCoreDrift"
+ }
+]

@@ -1,0 +1,78 @@
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -7998,6 +7998,75 @@
+   }
+ });
+ 
++test("verdict core keeps its rest pose without scripting and its motion without a GPU", () => {
++  // Comments are stripped first: the rejected `container-type: size` is named
++  // in the comment that explains why it was rejected, and a guard that reads
++  // comments would report the explanation as the rule.
++  const css = readFileSync("src/components/experience/verdict-core.module.css", "utf8")
++    .replace(/\/\*[\s\S]*?\*\//g, "");
++  // Anchor at the start of a line: `.optics` also appears as the last member
++  // of the shared positioning group, which is not the rule that owns opacity.
++  const rule = (selector: string) => {
++    const source = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
++    const matches = [...css.matchAll(new RegExp(`^${source} \\{[^}]*\\}`, "gm"))];
++    return matches.map((m) => m[0]).join("\n");
++  };
++  // РЕД.91: the rest opacity used to exist only inside the Framer animate
++  // object, so the server render, the no-script reader and the first paint
++  // before hydration painted this screen-blend overlay at opacity 1. Measured
++  // on the film appendix at 390 with the same static core in both states
++  // (noise floor 0): the no-script panel averaged 8.196 against 8.106 with
++  // scripting, 1.66% of pixels differing. Declaring the rest value in CSS
++  // brought that to 0.00% (max delta 2).
++  const optics = rule(".optics");
++  assert.ok(optics, "the optics overlay rule exists");
++  assert.ok(/opacity:\s*0?\.68/.test(optics), "the overlay declares the rest opacity, so no-script and SSR match the animated rest pose");
++  assert.ok(/mix-blend-mode:\s*screen/.test(optics), "the overlay keeps its screen blend");
++  // РЕД.92: LITE is what phones on WebGL2, a missing backend and forced colors
++  // get, and it switches the GPU core off. Those readers had a frozen diagram:
++  // two frames 4.5s apart differed by 0 pixels. The static core keeps a slow
++  // drift instead — transform and opacity only, so it costs no raster work.
++  const drift = rule('.shell[data-render-visible="true"] .fallback::after');
++  const breathe = rule('.shell[data-render-visible="true"] .fallback::before');
++  assert.ok(/animation:\s*verdictCoreDrift/.test(drift), "the static core drifts for readers without the GPU loop");
++  assert.ok(/animation:\s*verdictRingBreathe/.test(breathe), "the ring breathes with it");
++  assert.ok(/data-render-visible="true"/.test(drift) && /data-render-visible="true"/.test(breathe), "the drift pauses when the panel leaves the viewport");
++  for (const name of ["verdictCoreDrift", "verdictRingBreathe"]) {
++    const start = css.indexOf(`@keyframes ${name} {`);
++    assert.ok(start >= 0, `${name} is defined`);
++    let depth = 0, body = "";
++    for (let i = css.indexOf("{", start); i < css.length; i += 1) {
++      if (css[i] === "{") depth += 1;
++      else if (css[i] === "}" && (depth -= 1) === 0) { body = css.slice(start, i + 1); break; }
++    }
++    // A keyframe that animates layout or paint properties would undo the whole
++    // point of doing this on the compositor instead of the GPU.
++    assert.ok(!/(?:^|[\s{;])(?:width|height|top|left|margin|padding|border-width|background|box-shadow|filter)\s*:/.test(body), `${name} must only animate transform and opacity`);
++  }
++  // РЕД.93: the static diagram was capped in rem, so a 1446px plate showed a
++  // 112px core (7.7%) where the GPU core fills ~80% of the same plate. Both
++  // shapes are sized against the plate's own inline size now. The container
++  // must stay inline-size: `container-type: size` made every container unit
++  // resolve to 0 on the single-column layout at 390 and collapsed the core to
++  // its 2px border.
++  const shell = rule(".shell");
++  assert.ok(/container-type:\s*inline-size/.test(shell), "the plate is an inline-size query container");
++  assert.ok(!/container-type:\s*size/.test(shell), "size containment collapses the container units on a single column");
++  assert.ok(/width:\s*min\(72cqi,\s*40rem\)/.test(rule(".fallback::before")), "the ring is sized against the plate");
++  assert.ok(/width:\s*min\(32cqi,\s*18rem\)/.test(rule(".fallback::after")), "the core is sized against the plate");
++  for (const query of ["prefers-reduced-motion: reduce", "forced-colors: active"]) {
++    const start = css.indexOf(`@media (${query})`);
++    assert.ok(start >= 0, `${query} block exists`);
++    let depth = 0, body = "";
++    for (let i = css.indexOf("{", start); i < css.length; i += 1) {
++      if (css[i] === "{") depth += 1;
++      else if (css[i] === "}" && (depth -= 1) === 0) { body = css.slice(start, i + 1); break; }
++    }
++    assert.ok(/\.fallback::after[\s\S]*?animation:\s*none/.test(body) || /animation:\s*none/.test(body), `${query} stops the static drift`);
++    assert.ok(body.includes(".fallback::after") && body.includes(".fallback::before"), `${query} covers both drifting layers`);
++  }
++});
++
+ test("scene study gates below its ceiling and never sends protected beats", () => {
+   for (const level of ["NONE", "MINOR"] as const) {
+     const projection = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, level, studyContext());

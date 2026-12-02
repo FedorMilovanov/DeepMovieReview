@@ -1,0 +1,330 @@
+[
+ {
+  "name": "nojs-1440",
+  "opts": {
+   "nojs": true
+  },
+  "file": "nojs-1440.png",
+  "top": 118.21875,
+  "left": 641.859375,
+  "width": 733.9375,
+  "height": 1446.421875,
+  "opacity": "1",
+  "canvas": false,
+  "meta": "Ядро вердикта / адаптивноUNKNOWN · MEDIUM",
+  "coreTransform": "matrix(0.819152, 0.573576, -0.573576, 0.819152, 0, 0)",
+  "coreAnimation": "none",
+  "headerBottom": 78
+ },
+ {
+  "name": "nojs-1440-repeat",
+  "opts": {
+   "nojs": true
+  },
+  "file": "nojs-1440-repeat.png",
+  "top": 118.21875,
+  "left": 641.859375,
+  "width": 733.9375,
+  "height": 1446.421875,
+  "opacity": "1",
+  "canvas": false,
+  "meta": "Ядро вердикта / адаптивноUNKNOWN · MEDIUM",
+  "coreTransform": "matrix(0.819152, 0.573576, -0.573576, 0.819152, 0, 0)",
+  "coreAnimation": "none",
+  "headerBottom": 78
+ },
+ {
+  "name": "js-reduced-1440",
+  "opts": {
+   "rm": true
+  },
+  "file": "js-reduced-1440.png",
+  "top": 118.03125,
+  "left": 641.859375,
+  "width": 733.9375,
+  "height": 1446.421875,
+  "opacity": "0.68",
+  "canvas": true,
+  "meta": "Ядро вердикта / адаптивноWEBGL2 · MEDIUM",
+  "coreTransform": "none",
+  "coreAnimation": "none",
+  "headerBottom": 78
+ },
+ {
+  "name": "js-reduced-1440-repeat",
+  "opts": {
+   "rm": true
+  },
+  "file": "js-reduced-1440-repeat.png",
+  "top": 118.03125,
+  "left": 641.859375,
+  "width": 733.9375,
+  "height": 1446.421875,
+  "opacity": "0.68",
+  "canvas": true,
+  "meta": "Ядро вердикта / адаптивноWEBGL2 · MEDIUM",
+  "coreTransform": "none",
+  "coreAnimation": "none",
+  "headerBottom": 78
+ },
+ {
+  "name": "nojs-390",
+  "opts": {
+   "nojs": true,
+   "width": 390
+  },
+  "file": "nojs-390.png",
+  "top": 103.859375,
+  "left": 30.890625,
+  "width": 328.21875,
+  "height": 320,
+  "opacity": "1",
+  "canvas": false,
+  "meta": "Ядро вердикта / адаптивноUNKNOWN · MEDIUM",
+  "coreTransform": "matrix(0.819152, 0.573576, -0.573576, 0.819152, 0, 0)",
+  "coreAnimation": "none",
+  "headerBottom": 64
+ },
+ {
+  "name": "js-reduced-390",
+  "opts": {
+   "rm": true,
+   "width": 390
+  },
+  "file": "js-reduced-390.png",
+  "top": 103.859375,
+  "left": 30.890625,
+  "width": 328.21875,
+  "height": 320,
+  "opacity": "0.68",
+  "canvas": false,
+  "meta": "Ядро вердикта / адаптивноWEBGL2 · LITE",
+  "coreTransform": "matrix(0.819152, 0.573576, -0.573576, 0.819152, 0, 0)",
+  "coreAnimation": "none",
+  "headerBottom": 64
+ },
+ {
+  "name": "lite-1440-a",
+  "opts": {
+   "mode": "lite",
+   "rm": false
+  },
+  "file": "lite-1440-a.png",
+  "top": 118.03125,
+  "left": 641.859375,
+  "width": 733.9375,
+  "height": 1446.421875,
+  "opacity": "0.755344",
+  "canvas": false,
+  "meta": "Ядро вердикта / адаптивноWEBGPU · LITE",
+  "coreTransform": "matrix(0.819152, 0.573576, -0.573576, 0.819152, 0, 0)",
+  "coreAnimation": "none",
+  "headerBottom": 78
+ },
+ {
+  "name": "lite-1440-b",
+  "opts": {
+   "mode": "lite",
+   "rm": false,
+   "settle": 4200
+  },
+  "file": "lite-1440-b.png",
+  "top": 118.03125,
+  "left": 641.859375,
+  "width": 733.9375,
+  "height": 1446.421875,
+  "opacity": "0.890967",
+  "canvas": false,
+  "meta": "Ядро вердикта / адаптивноWEBGPU · LITE",
+  "coreTransform": "matrix(0.819152, 0.573576, -0.573576, 0.819152, 0, 0)",
+  "coreAnimation": "none",
+  "headerBottom": 78
+ },
+ {
+  "name": "lite-390-a",
+  "opts": {
+   "mode": "lite",
+   "width": 390
+  },
+  "file": "lite-390-a.png",
+  "top": 103.859375,
+  "left": 30.890625,
+  "width": 328.21875,
+  "height": 320,
+  "opacity": "0.750823",
+  "canvas": false,
+  "meta": "Ядро вердикта / адаптивноWEBGPU · LITE",
+  "coreTransform": "matrix(0.819152, 0.573576, -0.573576, 0.819152, 0, 0)",
+  "coreAnimation": "none",
+  "headerBottom": 64
+ },
+ {
+  "name": "lite-390-b",
+  "opts": {
+   "mode": "lite",
+   "width": 390,
+   "settle": 4200
+  },
+  "file": "lite-390-b.png",
+  "top": 103.859375,
+  "left": 30.890625,
+  "width": 328.21875,
+  "height": 320,
+  "opacity": "0.897441",
+  "canvas": false,
+  "meta": "Ядро вердикта / адаптивноWEBGPU · LITE",
+  "coreTransform": "matrix(0.819152, 0.573576, -0.573576, 0.819152, 0, 0)",
+  "coreAnimation": "none",
+  "headerBottom": 64
+ },
+ {
+  "name": "lite-reduced-1440",
+  "opts": {
+   "mode": "lite",
+   "rm": true
+  },
+  "file": "lite-reduced-1440.png",
+  "top": 118.03125,
+  "left": 641.859375,
+  "width": 733.9375,
+  "height": 1446.421875,
+  "opacity": "0.68",
+  "canvas": false,
+  "meta": "Ядро вердикта / адаптивноWEBGPU · LITE",
+  "coreTransform": "matrix(0.819152, 0.573576, -0.573576, 0.819152, 0, 0)",
+  "coreAnimation": "none",
+  "headerBottom": 78
+ },
+ {
+  "name": "nojs-reduced-1440",
+  "opts": {
+   "nojs": true,
+   "rm": true
+  },
+  "file": "nojs-reduced-1440.png",
+  "top": 118.21875,
+  "left": 641.859375,
+  "width": 733.9375,
+  "height": 1446.421875,
+  "opacity": "1",
+  "canvas": false,
+  "meta": "Ядро вердикта / адаптивноUNKNOWN · MEDIUM",
+  "coreTransform": "matrix(0.819152, 0.573576, -0.573576, 0.819152, 0, 0)",
+  "coreAnimation": "none",
+  "headerBottom": 78
+ },
+ {
+  "name": "nojs-reduced-390",
+  "opts": {
+   "nojs": true,
+   "rm": true,
+   "width": 390
+  },
+  "file": "nojs-reduced-390.png",
+  "top": 103.859375,
+  "left": 30.890625,
+  "width": 328.21875,
+  "height": 320,
+  "opacity": "1",
+  "canvas": false,
+  "meta": "Ядро вердикта / адаптивноUNKNOWN · MEDIUM",
+  "coreTransform": "matrix(0.819152, 0.573576, -0.573576, 0.819152, 0, 0)",
+  "coreAnimation": "none",
+  "headerBottom": 64
+ },
+ {
+  "name": "lite-core-only-a",
+  "opts": {
+   "mode": "lite",
+   "hideOptics": true
+  },
+  "file": "lite-core-only-a.png",
+  "top": 118.03125,
+  "left": 641.859375,
+  "width": 733.9375,
+  "height": 1446.421875,
+  "opacity": "0.755341",
+  "canvas": false,
+  "meta": "Ядро вердикта / адаптивноWEBGPU · LITE",
+  "coreTransform": "matrix(0.819152, 0.573576, -0.573576, 0.819152, 0, 0)",
+  "coreAnimation": "none",
+  "headerBottom": 78
+ },
+ {
+  "name": "lite-core-only-b",
+  "opts": {
+   "mode": "lite",
+   "hideOptics": true,
+   "settle": 6000
+  },
+  "file": "lite-core-only-b.png",
+  "top": 118.03125,
+  "left": 641.859375,
+  "width": 733.9375,
+  "height": 1446.421875,
+  "opacity": "0.784861",
+  "canvas": false,
+  "meta": "Ядро вердикта / адаптивноWEBGPU · LITE",
+  "coreTransform": "matrix(0.819152, 0.573576, -0.573576, 0.819152, 0, 0)",
+  "coreAnimation": "none",
+  "headerBottom": 78
+ },
+ {
+  "name": "lite-core-only-390a",
+  "opts": {
+   "mode": "lite",
+   "hideOptics": true,
+   "width": 390
+  },
+  "file": "lite-core-only-390a.png",
+  "top": 103.859375,
+  "left": 30.890625,
+  "width": 328.21875,
+  "height": 320,
+  "opacity": "0.750949",
+  "canvas": false,
+  "meta": "Ядро вердикта / адаптивноWEBGPU · LITE",
+  "coreTransform": "matrix(0.819152, 0.573576, -0.573576, 0.819152, 0, 0)",
+  "coreAnimation": "none",
+  "headerBottom": 64
+ },
+ {
+  "name": "lite-core-only-390b",
+  "opts": {
+   "mode": "lite",
+   "hideOptics": true,
+   "width": 390,
+   "settle": 6000
+  },
+  "file": "lite-core-only-390b.png",
+  "top": 103.859375,
+  "left": 30.890625,
+  "width": 328.21875,
+  "height": 320,
+  "opacity": "0.790388",
+  "canvas": false,
+  "meta": "Ядро вердикта / адаптивноWEBGPU · LITE",
+  "coreTransform": "matrix(0.819152, 0.573576, -0.573576, 0.819152, 0, 0)",
+  "coreAnimation": "none",
+  "headerBottom": 64
+ },
+ {
+  "name": "lite-core-reduced",
+  "opts": {
+   "mode": "lite",
+   "hideOptics": true,
+   "rm": true
+  },
+  "file": "lite-core-reduced.png",
+  "top": 118.03125,
+  "left": 641.859375,
+  "width": 733.9375,
+  "height": 1446.421875,
+  "opacity": "0.68",
+  "canvas": false,
+  "meta": "Ядро вердикта / адаптивноWEBGPU · LITE",
+  "coreTransform": "matrix(0.819152, 0.573576, -0.573576, 0.819152, 0, 0)",
+  "coreAnimation": "none",
+  "headerBottom": 78
+ }
+]

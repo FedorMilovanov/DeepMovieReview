@@ -1,0 +1,106 @@
+--- a/src/components/experience/verdict-core.module.css
++++ b/src/components/experience/verdict-core.module.css
+@@ -10,6 +10,13 @@
+     #050505;
+   box-shadow: var(--shadow-dmr-depth, 0 34px 110px rgb(0 0 0 / 0.58));
+   contain: layout paint style;
++  /* РЕД.93 — the plate is an inline-size query container so the static core
++     is sized against the plate, not the viewport or an outer section.
++     `container-type: size` was tried first and REJECTED: on the single-column
++     layout at 390 every container unit inside the plate resolved to 0 and the
++     core collapsed to its 2px border. Inline-size containment leaves the
++     block size alone — the plate stays 734x1446 at 1440 and 328x320 at 390. */
++  container-type: inline-size;
+ }
+ 
+ .canvas,
+@@ -46,7 +53,13 @@
+ }
+ 
+ .fallback::before {
+-  width: min(42cqi, 16rem);
++  /* РЕД.93 — the GPU core fills ~80% of the plate height (fov 38, camera 4.5,
++     radius 1.239 -> 1157px of a 1446px plate at 1440). The static diagram was
++     capped in rem, so the same plate showed a 112px core: 7.7% instead of 80%,
++     a 10.3x gap, and the reader without a GPU saw an almost empty plate.
++     Sizing both shapes against the plate's own width keeps one composition
++     at every shape of the plate: the ring takes ~72% of it, the core ~32%. */
++  width: min(72cqi, 40rem);
+   aspect-ratio: 1;
+   border: 1px solid rgb(255 255 255 / 0.11);
+   box-shadow:
+@@ -55,7 +68,7 @@
+ }
+ 
+ .fallback::after {
+-  width: min(18cqi, 7rem);
++  width: min(32cqi, 18rem);
+   aspect-ratio: 1;
+   background: #0d0d0d;
+   border: 1px solid rgb(255 255 255 / 0.16);
+@@ -64,9 +77,43 @@
+   border-radius: 22% 34% 28% 38%;
+ }
+ 
++/* РЕД.92 — LITE is chosen for phones on WebGL2, for a missing backend and for
++   forced colors, and it switches the GPU core off entirely. Those readers were
++   left with a frozen diagram while desktop got a living core: two frames 2.7s
++   apart differed by 0 pixels in the core region. The tier is meant to avoid
++   GPU cost, not to remove the instrument's motion, so the static core keeps a
++   slow drift of its own — transform and opacity only, no repaint, no canvas.
++   It runs only while the panel is in view (the component already reports that
++   on the shell), and reduced motion or forced colors stop it. */
++@keyframes verdictCoreDrift {
++  0%, 100% { transform: rotate(35deg) scale(1); }
++  50% { transform: rotate(41deg) scale(1.014); }
++}
++
++@keyframes verdictRingBreathe {
++  0%, 100% { opacity: 0.82; }
++  50% { opacity: 1; }
++}
++
++.shell[data-render-visible="true"] .fallback::after {
++  animation: verdictCoreDrift 24s ease-in-out infinite;
++}
++
++.shell[data-render-visible="true"] .fallback::before {
++  animation: verdictRingBreathe 24s ease-in-out infinite;
++}
++
+ .optics {
+   z-index: 2;
+   pointer-events: none;
++  /* РЕД.91 — the rest pose lived only in the Framer animate object, so the
++     server render, the no-script reader and the first paint before hydration
++     all painted this screen-blend overlay at opacity 1. Measured on the film
++     appendix at 390 (same static core in both states, noise floor 0): the
++     no-script panel averaged 9.873 against 9.427 with scripting, +4.73%.
++     Declaring the rest value here makes the static state the same picture;
++     the animation still overrides it inline while it runs. */
++  opacity: 0.68;
+   background:
+     linear-gradient(to bottom, rgb(255 255 255 / 0.028), transparent 18% 78%, rgb(0 0 0 / 0.26)),
+     radial-gradient(circle at 50% 48%, transparent 0 28%, rgb(0 0 0 / 0.2) 68%, rgb(0 0 0 / 0.55) 100%);
+@@ -110,6 +157,11 @@
+   .optics::before {
+     transform: none !important;
+   }
++
++  .shell[data-render-visible="true"] .fallback::after,
++  .shell[data-render-visible="true"] .fallback::before {
++    animation: none;
++  }
+ }
+ 
+ @media (forced-colors: active) {
+@@ -122,4 +174,9 @@
+   .optics {
+     display: none;
+   }
++
++  .shell[data-render-visible="true"] .fallback::after,
++  .shell[data-render-visible="true"] .fallback::before {
++    animation: none;
++  }
+ }

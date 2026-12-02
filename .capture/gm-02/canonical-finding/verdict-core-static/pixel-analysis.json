@@ -1,0 +1,79 @@
+[
+ {
+  "label": "noise floor",
+  "changedPct": 0.0,
+  "max": 0,
+  "meanA": 6.496,
+  "meanB": 6.496
+ },
+ {
+  "label": "FIX 1 alone \u00b7 no-script 390",
+  "changedPct": 1.56,
+  "max": 4,
+  "meanA": 8.196,
+  "meanB": 8.1
+ },
+ {
+  "label": "FIX 1 alone \u00b7 no-script 1440",
+  "changedPct": 14.15,
+  "max": 5,
+  "meanA": 13.156,
+  "meanB": 12.434
+ },
+ {
+  "label": "parity BEFORE \u00b7 scripted vs no-script 390",
+  "changedPct": 1.66,
+  "max": 5,
+  "meanA": 8.106,
+  "meanB": 8.196
+ },
+ {
+  "label": "parity AFTER \u00b7 scripted vs no-script 390",
+  "changedPct": 0.0,
+  "max": 2,
+  "meanA": 8.401,
+  "meanB": 8.399
+ },
+ {
+  "label": "FIX 2 \u00b7 LITE core 390, 4.5s BEFORE",
+  "changedPct": 0.0,
+  "max": 0,
+  "meanA": 11.93,
+  "meanB": 11.93
+ },
+ {
+  "label": "FIX 2 \u00b7 LITE core 390, 4.5s FINAL",
+  "changedPct": 2.93,
+  "max": 43,
+  "meanA": 10.565,
+  "meanB": 10.705
+ },
+ {
+  "label": "FIX 2 \u00b7 LITE core 1440 a->b BEFORE",
+  "changedPct": 0.0,
+  "max": 0,
+  "angleA": 35.0,
+  "angleB": 35.0
+ },
+ {
+  "label": "FIX 2 \u00b7 LITE core 1440 a->c BEFORE",
+  "changedPct": 0.0,
+  "max": 0,
+  "angleA": 35.0,
+  "angleB": 35.0
+ },
+ {
+  "label": "FIX 2 \u00b7 LITE core 1440 a->b FINAL",
+  "changedPct": 3.8,
+  "max": 39,
+  "angleA": 35.62,
+  "angleB": 39.02
+ },
+ {
+  "label": "FIX 2 \u00b7 LITE core 1440 a->c FINAL",
+  "changedPct": 4.53,
+  "max": 40,
+  "angleA": 35.62,
+  "angleB": 40.99
+ }
+]

@@ -1,0 +1,72 @@
+[
+ {
+  "run": 1,
+  "label": "before",
+  "totalEvents": 3038,
+  "top": [
+   [
+    "RunTask",
+    2999
+   ],
+   [
+    "thread_name",
+    13
+   ],
+   [
+    "AnimationFrame",
+    4
+   ],
+   [
+    "process_name",
+    3
+   ],
+   [
+    "process_uptime_seconds",
+    3
+   ],
+   [
+    "IntersectionObserverController::computeIntersections",
+    2
+   ]
+  ],
+  "rasterMs": 0,
+  "rasterTasks": 0,
+  "paintMs": 0,
+  "paints": 0
+ },
+ {
+  "run": 1,
+  "label": "after",
+  "totalEvents": 3043,
+  "top": [
+   [
+    "RunTask",
+    3017
+   ],
+   [
+    "thread_name",
+    14
+   ],
+   [
+    "GPUTask",
+    5
+   ],
+   [
+    "process_name",
+    3
+   ],
+   [
+    "process_uptime_seconds",
+    3
+   ],
+   [
+    "TracingStartedInBrowser",
+    1
+   ]
+  ],
+  "rasterMs": 0,
+  "rasterTasks": 0,
+  "paintMs": 0,
+  "paints": 0
+ }
+]
