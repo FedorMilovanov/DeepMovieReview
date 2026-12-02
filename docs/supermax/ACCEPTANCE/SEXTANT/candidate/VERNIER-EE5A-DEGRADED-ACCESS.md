@@ -8,7 +8,7 @@
 
 Предыдущее наблюдение на `2dfa8da` — видимая кнопка ничего не делала при pending — больше не воспроизводится в исходном виде: старая проба `vernier02-lens-hydration.mjs` на 390 (article/evidence × pending/+7 s) теперь видит открытый dialog после Enter и восстановление фокуса после Escape; pending повторно до ~31.9 s (2 контекста). Это улучшение открытия и закрытия, не полная проверка доступности панели.
 
-Новая `vernier-degraded-lens-access.mjs`: pending, empty HTTP200, abort или успешная +7 s задержка внешних Next JS; статья и `/evidence` ×390/1440 ×2 = **32 контекста**. Сначала программный focus на реальную кнопку, затем настоящий Enter; измерен DOM, Chromium CDP accessibility tree, Tab и Escape. Два дополнительных pending-пилота на каждом размере/пути сохранены отдельно и не входят в числа. Все 32: HTTP200, pageerror 0, ранний dialog открыт; Escape закрывает и возвращает focus на кнопку.
+Новая `vernier-degraded-lens-access.mjs`: pending, empty HTTP200, abort или успешная +7 s задержка внешних Next JS; статья и `/evidence` ×390/1440 ×2 = **32 контекста**. Сначала программный focus на реальную кнопку, затем настоящий Enter; измерен DOM, Chromium CDP accessibility tree, Tab и Escape. Четыре дополнительных pending-пилота (по одному на каждый размер/путь) сохранены отдельно и не входят в числа. Все 32: HTTP200, pageerror 0, ранний dialog открыт; Escape закрывает и возвращает focus на кнопку.
 
 **Но fallback-панель в 24/24 случаях pending/empty/abort и в раннем срезе 8/8 +7s:**
 
