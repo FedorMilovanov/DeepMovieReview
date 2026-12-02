@@ -194,12 +194,12 @@ function ArticleBlockView({
           {supports.length === 1 && !counter.length ? (() => {
             const record = supports[0];
             return (
-              <p className="articleSupportSingle">
+              <div className="articleSupportSingle">
                 <a href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>
                   Опора · {record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)} · {record.label}
                   {record.basis?.material === "clip-frames" ? " · отдельные кадры фрагмента" : ""}
                 </a>
-              </p>
+              </div>
             );
           })() : supports.length || counter.length ? (
             <details className="articleSupport">

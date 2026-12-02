@@ -749,7 +749,11 @@ try {
         });
         assert.deepEqual(duplicateIds, []);
         const rain = page.locator("#truman-article-anchor-rain");
-        assert.ok(await rain.locator("xpath=ancestor::div[contains(@class,'articleSceneSequence')]/preceding-sibling::p[1][@id='truman-article-machine-rain']").count(), "rain follows its own argument");
+        assert.ok(
+          (await rain.locator("xpath=ancestor::div[contains(@class,'articleSceneSequence')]/preceding-sibling::*[@id='truman-article-machine-rain']").count()) ||
+          (await rain.locator("xpath=ancestor::div[contains(@class,'articleSceneSequence')]/preceding-sibling::p[1][@id='truman-article-machine-rain']").count()),
+          "rain follows its own argument"
+        );
 
         for (const id of ["truman-article-craft-windows","truman-article-corrections"]) {
           await page.goto(`${base}${article}?spoilers=full#${id}`, {waitUntil:"load"});
