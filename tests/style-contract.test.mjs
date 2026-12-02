@@ -1441,3 +1441,63 @@ test("CI can be dispatched without a push, and no job or coverage was traded for
     assert.ok(workflow.includes(step), `${step} must still be wired`);
   }
 });
+
+test("the readiness payload says whether load fired at all, not only what is pending (D60)", async () => {
+  // R51 / D60. The first live holder payload (dispatch run 46905120054, job
+  // 143545104637, /making) came back with resources:[] and images:[] and
+  // resourceCount 28 — nothing was pending, yet readyState stayed interactive.
+  // That refutes "a subresource holds load". The next discriminator is whether
+  // the load event fired: navigation.loadEventStart > 0 means it fired and the
+  // probe's readyState is stale; 0 means it never fired. navigation.type also
+  // exposes a back_forward (bfcache) restore, which does not re-fire load.
+  const url = "http://127.0.0.1:3213/films/the-truman-show/making";
+  const navEntry = over => ({
+    type: "navigate", responseEnd: 120.4, domContentLoadedEventEnd: 340.6,
+    loadEventStart: 0, loadEventEnd: 0, ...over,
+  });
+  const perfWith = nav => ({
+    getEntriesByType: kind => (kind === "navigation" ? [nav] : kind === "resource"
+      ? [{ name: "http://x/a.js", responseEnd: 9, initiatorType: "script" }] : []),
+  });
+  const state = { readyState: "interactive", images: [{ complete: true, currentSrc: "http://x/a.avif", loading: "eager" }] };
+
+  // load fired, but the probe still reads interactive.
+  const fired = await fakeSafari(state, {}, { performance: perfWith(navEntry({ loadEventStart: 512.7, loadEventEnd: 515.2 })) });
+  await assert.rejects(fired.goto(url), error => {
+    assert.match(error.message, /"loadFired":true/);
+    assert.match(error.message, /"loadEventStart":513/);
+    assert.match(error.message, /"loadEventEnd":515/);
+    assert.match(error.message, /"type":"navigate"/);
+    assert.match(error.message, /"resources":\[\]/, "nothing pending must still be reported as such");
+    assert.ok(error.message.length < 1200, `payload must fit one annotation: ${error.message.length}`);
+    return true;
+  });
+  await fired.close();
+
+  // load never fired, and the navigation was a bfcache restore.
+  const never = await fakeSafari(state, {}, { performance: perfWith(navEntry({ type: "back_forward" })) });
+  await assert.rejects(never.goto(url), error => {
+    assert.match(error.message, /"loadFired":false/);
+    assert.match(error.message, /"type":"back_forward"/);
+    assert.match(error.message, /"loadEventStart":0/);
+    return true;
+  });
+  await never.close();
+
+  // No navigation entry at all must be reported as unknown, never as false.
+  const noNav = await fakeSafari(state, {}, { performance: { getEntriesByType: () => [] } });
+  await assert.rejects(noNav.goto(url), error => {
+    assert.match(error.message, /"loadFired":null/);
+    assert.match(error.message, /"navigation":null/);
+    return true;
+  });
+  await noNav.close();
+
+  // The wall, the poll and the failure-path-only rule are unchanged.
+  const source = readFileSync("scripts/lib/safari-desktop.mjs", "utf8");
+  const loop = source.slice(source.indexOf("while (Date.now() < deadline)"), source.indexOf("let unfinished;"));
+  assert.equal(/read\("pending"\)/.test(loop), false);
+  const { SAFARI_READINESS_TIMEOUT_MS, SAFARI_READINESS_POLL_MS } = await import("../scripts/lib/safari-desktop.mjs");
+  assert.equal(SAFARI_READINESS_TIMEOUT_MS, 90000);
+  assert.equal(SAFARI_READINESS_POLL_MS, 100);
+});

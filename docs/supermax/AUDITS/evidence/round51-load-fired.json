@@ -1,0 +1,77 @@
+{
+  "round": 51,
+  "date": "2026-12-02",
+  "branchHead": "ff822d16d5a66eef6b492bc127d6358095a8e90e",
+  "hosted": {
+    "dispatchRun": 46905120054,
+    "event": "workflow_dispatch",
+    "sha": "b581ef0",
+    "runLevelStatus": "queued while three jobs had already completed — job-level inspection required (third occurrence)",
+    "jobs": {
+      "Full CodeQL (actions)": "success (14 steps)",
+      "Actual AT (windows-2022)": "success (11 steps)",
+      "Actual AT (macos-15)": "failure (job 143545104637)",
+      "app-shell": "queued",
+      "others": "queued"
+    },
+    "survivedPushes": [
+      "76e802d",
+      "ff822d1"
+    ],
+    "capabilityState": "dispatch mechanism READY_VERIFIED — it produced real job results on a fixed SHA despite two PR pushes"
+  },
+  "d57ConfirmedLive": {
+    "failureMessage": "safari-voiceover: Error: Native Safari page/fonts readiness timed out: http://127.0.0.1:3213/films/the-truman-show/making; last observed {\"href\":\"http://127.0.0.1:3213/films/the-truman-show/making\",\"readyState\":\"interactive\",\"fonts\":\"loaded\"}; unfinished {\"resources\":[],\"images\":[],\"resourceCount\":28,\"imageCount\":1}\n    at Object.goto (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/safari-desktop.mjs:99:15)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/assistive-audit.mjs:368:5",
+    "holderPayload": {
+      "resources": [],
+      "images": [],
+      "resourceCount": 28,
+      "imageCount": 1
+    },
+    "route": "/films/the-truman-show/making",
+    "signature": "readyState interactive, fonts loaded, href matched",
+    "interpretation": "resources:[] and images:[] with resourceCount 28 => NOTHING was pending. The 'a subresource holds load' hypothesis is refuted by direct measurement on the runner.",
+    "consequence": "the readiness contract requires readyState complete; the page had everything finished. The next discriminator is whether the load event fired at all."
+  },
+  "d60": {
+    "what": "the holder probe now also reports loadFired (navigation.loadEventStart > 0) and navigation {type, responseEnd, domContentLoaded, loadEventStart, loadEventEnd}",
+    "why": "separates 'load fired but the probe's readyState is stale' from 'load never fired', and exposes a back_forward (bfcache) restore which does not re-fire load",
+    "unknownHandling": "no navigation entry => loadFired null and navigation null, never false",
+    "notWeakened": {
+      "readinessTimeoutMs": 90000,
+      "pollMs": 100,
+      "probeReadOnFailurePathOnly": true,
+      "readinessContract": "unchanged — readyState complete still required"
+    },
+    "gates": {
+      "file": "tests/style-contract.test.mjs",
+      "tests": 94,
+      "mutations": {
+        "loadFired hardcoded false": "94/93/1",
+        "navigation type dropped": "94/93/1",
+        "missing entry reported false instead of null": "94/93/1",
+        "restored": "94/94/0"
+      }
+    }
+  },
+  "stillUnknown": [
+    "app-shell has never started in this run, so browser-audit, axe and the four reader gates remain UNKNOWN in CI (ninth round)",
+    "D54 diagnostic ordering and D55 deadline digest have still not been exercised on a runner",
+    "whether load fires in native Safari — the D60 payload will answer it on the next macOS AT failure"
+  ],
+  "localGates": {
+    "npmTest": {
+      "batch1": 158,
+      "batch2": 191,
+      "total": 349,
+      "fail": 0
+    },
+    "lint": {
+      "warnings": 0,
+      "errors": 0,
+      "files": 225
+    },
+    "typecheck": 0,
+    "build": 0
+  }
+}

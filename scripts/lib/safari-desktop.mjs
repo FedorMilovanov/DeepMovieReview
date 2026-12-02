@@ -20,7 +20,12 @@ const probes = Object.freeze({
   // R48 / D57: read ONLY on the timeout path, never per poll. The leg was already
   // named (D51); this names the holder — which load-blocking resource never
   // finished. Bounded so the whole payload still fits one annotation.
-  pending: "JSON.stringify((() => { const short = n => String(n).split('/').pop().slice(0, 60); const resources = performance.getEntriesByType('resource').filter(e => e.responseEnd === 0).slice(0, 5).map(e => ({ name: short(e.name), type: e.initiatorType })); const images = [...document.images].filter(i => !i.complete).slice(0, 5).map(i => ({ src: short(i.currentSrc || i.src), loading: i.loading })); return { resources, images, resourceCount: performance.getEntriesByType('resource').length, imageCount: document.images.length }; })())",
+  // R51 / D60: the first live payload (run 46905120054, /making) came back with
+  // resources:[] and images:[] — nothing was pending at all. So the next question
+  // is whether the load event fired: navigation.loadEventStart separates "load
+  // fired but readyState is stale in the probe" from "load never fired", and
+  // navigation.type exposes a back_forward (bfcache) restore.
+  pending: "JSON.stringify((() => { const short = n => String(n).split('/').pop().slice(0, 60); const resources = performance.getEntriesByType('resource').filter(e => e.responseEnd === 0).slice(0, 5).map(e => ({ name: short(e.name), type: e.initiatorType })); const images = [...document.images].filter(i => !i.complete).slice(0, 5).map(i => ({ src: short(i.currentSrc || i.src), loading: i.loading })); const nav = performance.getEntriesByType('navigation')[0] || null; const round = v => (typeof v === 'number' ? Math.round(v) : null); return { resources, images, resourceCount: performance.getEntriesByType('resource').length, imageCount: document.images.length, loadFired: nav ? nav.loadEventStart > 0 : null, navigation: nav ? { type: nav.type, responseEnd: round(nav.responseEnd), domContentLoaded: round(nav.domContentLoadedEventEnd), loadEventStart: round(nav.loadEventStart), loadEventEnd: round(nav.loadEventEnd) } : null }; })())",
 });
 export function safariProbe(name) {
   assert.ok(Object.hasOwn(probes, name), "Unknown native Safari read-only probe");
