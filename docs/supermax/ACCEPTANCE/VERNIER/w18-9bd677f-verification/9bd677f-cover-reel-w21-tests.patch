@@ -1,8 +1,8 @@
 diff --git a/scripts/lib/journal-audit.mjs b/scripts/lib/journal-audit.mjs
-index 37e8d290..cf9eb096 100644
+index 37e8d290..e6c06c63 100644
 --- a/scripts/lib/journal-audit.mjs
 +++ b/scripts/lib/journal-audit.mjs
-@@ -30,9 +30,137 @@ export async function verifyJournalSelection(page, base, { hydrated = false } =
+@@ -30,9 +30,153 @@ export async function verifyJournalSelection(page, base, { hydrated = false } =
    await page.keyboard.press("Enter");
    await page.waitForURL(`${base}/#films`);
    if (hydrated) await page.waitForFunction(() => document.activeElement?.id === "films");
@@ -12,13 +12,18 @@ index 37e8d290..cf9eb096 100644
 +  const initialReelBox = await page.evaluate(() => {
 +    const reel = document.querySelector(".coverReel");
 +    const head = document.querySelector(".coverReelHead");
++    const kicker = document.querySelector(".coverReelKicker");
 +    const nav = document.querySelector(".coverReelNav");
 +    const track = document.querySelector(".coverReelTrack");
 +    const poster = document.querySelector(".coverReelPoster");
 +    const video = document.querySelector(".coverReelVideo");
-+    if (!reel || !head || !nav || !track || !poster || !video) return null;
++    if (!reel || !head || !kicker || !nav || !track || !poster || !video) return null;
 +    const reelRect = reel.getBoundingClientRect();
 +    const headRect = head.getBoundingClientRect();
++    const kickerRect = kicker.getBoundingClientRect();
++    const kickerRange = document.createRange();
++    kickerRange.selectNodeContents(kicker);
++    const kickerTextRect = kickerRange.getBoundingClientRect();
 +    const navRect = nav.getBoundingClientRect();
 +    const trackRect = track.getBoundingClientRect();
 +    return {
@@ -28,6 +33,9 @@ index 37e8d290..cf9eb096 100644
 +      headRight: headRect.right,
 +      headClientWidth: head.clientWidth,
 +      headScrollWidth: head.scrollWidth,
++      kickerRight: kickerRect.right,
++      kickerTextRight: kickerTextRect.right,
++      navLeft: navRect.left,
 +      navRight: navRect.right,
 +      trackLeft: trackRect.left,
 +      trackRight: trackRect.right,
@@ -41,6 +49,11 @@ index 37e8d290..cf9eb096 100644
 +      initialReelBox.navRight <= initialReelBox.vw - 12 &&
 +      initialReelBox.trackRight <= initialReelBox.vw - 12,
 +    `cover reel header and track must fit inside the viewport with right inset: ${JSON.stringify(initialReelBox)}`,
++  );
++  assert.ok(
++    initialReelBox.kickerRight <= initialReelBox.navLeft + 0.5 &&
++      initialReelBox.kickerTextRight <= initialReelBox.navLeft - 4,
++    `cover reel kicker box and rendered text range must not collide with nav buttons: ${JSON.stringify(initialReelBox)}`,
 +  );
 +  assert.equal(initialReelBox.posterClip, "inset(0px 0px 4%)", "poster media layer must clip bottom 4% inside opaque scrim");
 +  assert.equal(initialReelBox.videoClip, "inset(0px 0px 4%)", "video media layer must clip bottom 4% inside opaque scrim");
@@ -89,15 +102,18 @@ index 37e8d290..cf9eb096 100644
 +        const link = document.querySelector(".coverReelLink");
 +        const poster = document.querySelector(".coverReelPoster");
 +        const video = document.querySelector(".coverReelVideo");
++        const scrim = document.querySelector(".coverReelScrim");
 +        return {
 +          posterClip: poster ? getComputedStyle(poster).clipPath : null,
 +          videoClip: video ? getComputedStyle(video).clipPath : null,
++          scrimBackgroundImage: scrim ? getComputedStyle(scrim).backgroundImage : null,
 +          borderStyle: link ? getComputedStyle(link).borderTopStyle : null,
 +        };
 +      });
-+      assert.equal(forcedState.posterClip, "none", "forced-colors must reset poster clip-path");
-+      assert.equal(forcedState.videoClip, "none", "forced-colors must reset video clip-path");
-+      assert.equal(forcedState.borderStyle, "solid", "forced-colors must restore a solid system border on the card");
++      assert.equal(forcedState.posterClip, "none", "forced-colors emulation must reset poster clip-path");
++      assert.equal(forcedState.videoClip, "none", "forced-colors emulation must reset video clip-path");
++      assert.equal(forcedState.scrimBackgroundImage, "none", "forced-colors emulation must clear decorative scrim gradient");
++      assert.equal(forcedState.borderStyle, "solid", "forced-colors emulation must restore a solid system border on the card");
 +    } finally {
 +      await page.emulateMedia({ forcedColors: "none" });
 +    }

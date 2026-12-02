@@ -1,16 +1,19 @@
 diff --git a/src/styles/home/cover-reel.css b/src/styles/home/cover-reel.css
-index 0cf48486..73a25f10 100644
+index 0cf48486..90dc984e 100644
 --- a/src/styles/home/cover-reel.css
 +++ b/src/styles/home/cover-reel.css
-@@ -9,7 +9,7 @@
+@@ -9,9 +9,9 @@
  /* The reel is the #films fragment target; programmatic focus from the CTA is a
     landmark move, not a framed control, so it carries no outline. */
  .coverReelSection:focus, .journalFilms:focus, .journalFilms:focus-visible { outline:none; }
 -.coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; gap:.85rem; }
-+.coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; grid-template-columns:minmax(0,1fr); gap:.85rem; }
++.coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); min-width:0; margin-inline:auto; display:grid; grid-template-columns:minmax(0,1fr); gap:.85rem; }
  .coverReelHead { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
- .coverReelKicker { position:relative; margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
+-.coverReelKicker { position:relative; margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
++.coverReelKicker { position:relative; margin:0; min-width:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
  .coverReelKicker > span { width:2.1rem; height:1px; flex:none; background:#e3c18f; }
+ .coverReelNav { display:flex; gap:.5rem; }
+ .coverReelNav button { width:40px; height:40px; display:grid; place-items:center; border:1px solid rgba(232,203,161,.35); border-radius:50%; background:rgba(6,16,24,.55); color:#e8cba1; cursor:pointer; transition:border-color .25s ease,background .25s ease,opacity .25s ease; }
 @@ -35,20 +35,19 @@
  .coverReelTrack:has(.coverReelLink:focus-visible) { margin-inline:-5px; padding-inline:5px; scroll-padding-inline:5px; }
  .coverReelTrack:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:4px; border-radius:16px; }
@@ -57,4 +60,4 @@ index 0cf48486..73a25f10 100644
  /* Without box-shadow support (forced colors) the card still needs a visible
     edge, so a plain system border returns — no animation runs there anyway. */
 -@media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }
-+@media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } .coverReelPoster,.coverReelVideo { clip-path:none; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }
++@media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } .coverReelPoster,.coverReelVideo { clip-path:none; } .coverReelScrim { background:none; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }

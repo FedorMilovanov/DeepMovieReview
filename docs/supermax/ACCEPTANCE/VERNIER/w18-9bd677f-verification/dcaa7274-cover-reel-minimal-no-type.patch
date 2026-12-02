@@ -1,5 +1,5 @@
 diff --git a/src/styles/home/cover-reel.css b/src/styles/home/cover-reel.css
-index 0cf48486..7a373e00 100644
+index 0cf48486..9c3be024 100644
 --- a/src/styles/home/cover-reel.css
 +++ b/src/styles/home/cover-reel.css
 @@ -9,9 +9,9 @@
@@ -59,4 +59,4 @@ index 0cf48486..7a373e00 100644
  /* Without box-shadow support (forced colors) the card still needs a visible
     edge, so a plain system border returns — no animation runs there anyway. */
 -@media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }
-+@media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } .coverReelPoster,.coverReelVideo { clip-path:none; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }
++@media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } .coverReelPoster,.coverReelVideo { clip-path:none; } .coverReelScrim { background:none; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }

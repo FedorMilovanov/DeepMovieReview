@@ -1,8 +1,8 @@
 diff --git a/scripts/lib/journal-audit.mjs b/scripts/lib/journal-audit.mjs
-index 37e8d290..cf9eb096 100644
+index 37e8d290..e6c06c63 100644
 --- a/scripts/lib/journal-audit.mjs
 +++ b/scripts/lib/journal-audit.mjs
-@@ -30,9 +30,137 @@ export async function verifyJournalSelection(page, base, { hydrated = false } =
+@@ -30,9 +30,153 @@ export async function verifyJournalSelection(page, base, { hydrated = false } =
    await page.keyboard.press("Enter");
    await page.waitForURL(`${base}/#films`);
    if (hydrated) await page.waitForFunction(() => document.activeElement?.id === "films");
@@ -12,13 +12,18 @@ index 37e8d290..cf9eb096 100644
 +  const initialReelBox = await page.evaluate(() => {
 +    const reel = document.querySelector(".coverReel");
 +    const head = document.querySelector(".coverReelHead");
++    const kicker = document.querySelector(".coverReelKicker");
 +    const nav = document.querySelector(".coverReelNav");
 +    const track = document.querySelector(".coverReelTrack");
 +    const poster = document.querySelector(".coverReelPoster");
 +    const video = document.querySelector(".coverReelVideo");
-+    if (!reel || !head || !nav || !track || !poster || !video) return null;
++    if (!reel || !head || !kicker || !nav || !track || !poster || !video) return null;
 +    const reelRect = reel.getBoundingClientRect();
 +    const headRect = head.getBoundingClientRect();
++    const kickerRect = kicker.getBoundingClientRect();
++    const kickerRange = document.createRange();
++    kickerRange.selectNodeContents(kicker);
++    const kickerTextRect = kickerRange.getBoundingClientRect();
 +    const navRect = nav.getBoundingClientRect();
 +    const trackRect = track.getBoundingClientRect();
 +    return {
@@ -28,6 +33,9 @@ index 37e8d290..cf9eb096 100644
 +      headRight: headRect.right,
 +      headClientWidth: head.clientWidth,
 +      headScrollWidth: head.scrollWidth,
++      kickerRight: kickerRect.right,
++      kickerTextRight: kickerTextRect.right,
++      navLeft: navRect.left,
 +      navRight: navRect.right,
 +      trackLeft: trackRect.left,
 +      trackRight: trackRect.right,
@@ -41,6 +49,11 @@ index 37e8d290..cf9eb096 100644
 +      initialReelBox.navRight <= initialReelBox.vw - 12 &&
 +      initialReelBox.trackRight <= initialReelBox.vw - 12,
 +    `cover reel header and track must fit inside the viewport with right inset: ${JSON.stringify(initialReelBox)}`,
++  );
++  assert.ok(
++    initialReelBox.kickerRight <= initialReelBox.navLeft + 0.5 &&
++      initialReelBox.kickerTextRight <= initialReelBox.navLeft - 4,
++    `cover reel kicker box and rendered text range must not collide with nav buttons: ${JSON.stringify(initialReelBox)}`,
 +  );
 +  assert.equal(initialReelBox.posterClip, "inset(0px 0px 4%)", "poster media layer must clip bottom 4% inside opaque scrim");
 +  assert.equal(initialReelBox.videoClip, "inset(0px 0px 4%)", "video media layer must clip bottom 4% inside opaque scrim");
@@ -89,15 +102,18 @@ index 37e8d290..cf9eb096 100644
 +        const link = document.querySelector(".coverReelLink");
 +        const poster = document.querySelector(".coverReelPoster");
 +        const video = document.querySelector(".coverReelVideo");
++        const scrim = document.querySelector(".coverReelScrim");
 +        return {
 +          posterClip: poster ? getComputedStyle(poster).clipPath : null,
 +          videoClip: video ? getComputedStyle(video).clipPath : null,
++          scrimBackgroundImage: scrim ? getComputedStyle(scrim).backgroundImage : null,
 +          borderStyle: link ? getComputedStyle(link).borderTopStyle : null,
 +        };
 +      });
-+      assert.equal(forcedState.posterClip, "none", "forced-colors must reset poster clip-path");
-+      assert.equal(forcedState.videoClip, "none", "forced-colors must reset video clip-path");
-+      assert.equal(forcedState.borderStyle, "solid", "forced-colors must restore a solid system border on the card");
++      assert.equal(forcedState.posterClip, "none", "forced-colors emulation must reset poster clip-path");
++      assert.equal(forcedState.videoClip, "none", "forced-colors emulation must reset video clip-path");
++      assert.equal(forcedState.scrimBackgroundImage, "none", "forced-colors emulation must clear decorative scrim gradient");
++      assert.equal(forcedState.borderStyle, "solid", "forced-colors emulation must restore a solid system border on the card");
 +    } finally {
 +      await page.emulateMedia({ forcedColors: "none" });
 +    }
@@ -142,7 +158,7 @@ index 37e8d290..cf9eb096 100644
    await page.waitForURL(`${base}/films/the-truman-show`);
    await page.locator(".articleShell").waitFor();
 diff --git a/src/styles/home/cover-reel.css b/src/styles/home/cover-reel.css
-index 0cf48486..7a373e00 100644
+index 0cf48486..9c3be024 100644
 --- a/src/styles/home/cover-reel.css
 +++ b/src/styles/home/cover-reel.css
 @@ -9,9 +9,9 @@
@@ -202,7 +218,7 @@ index 0cf48486..7a373e00 100644
  /* Without box-shadow support (forced colors) the card still needs a visible
     edge, so a plain system border returns — no animation runs there anyway. */
 -@media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }
-+@media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } .coverReelPoster,.coverReelVideo { clip-path:none; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }
++@media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } .coverReelPoster,.coverReelVideo { clip-path:none; } .coverReelScrim { background:none; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }
 diff --git a/tests/regression.test.ts b/tests/regression.test.ts
 index 7f8829d7..83e8bc89 100644
 --- a/tests/regression.test.ts
