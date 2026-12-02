@@ -1,0 +1,47 @@
+{
+  "defect": "D56",
+  "round": 48,
+  "date": "2026-12-02",
+  "owner": "OCTANT (own process)",
+  "mechanism": ".github/workflows/ci.yml concurrency group ci-<PR>, cancel-in-progress: true — every push to the PR branch cancels the in-flight run",
+  "measured": [
+    {
+      "roundCommit": "460d0bc",
+      "run": 46884027312,
+      "runCreated": "2026-12-02T12:43:47Z",
+      "cancelledBy": "fe6e90d",
+      "nextRun": 46884128442,
+      "nextCreated": "2026-12-02T12:44:23Z",
+      "deltaSeconds": 36
+    },
+    {
+      "roundCommit": "3478e4f",
+      "run": 46886177717,
+      "runCreated": "2026-12-02T12:56:20Z",
+      "cancelledBy": "37e3de5",
+      "nextRun": 46886256559,
+      "nextCreated": "2026-12-02T12:56:47Z",
+      "deltaSeconds": 27
+    },
+    {
+      "roundCommit": "474861f",
+      "run": 46893169008,
+      "runCreated": "2026-12-02T13:35:44Z",
+      "cancelledBy": "4c41bcd",
+      "nextRun": 46893260531,
+      "nextCreated": "2026-12-02T13:36:15Z",
+      "deltaSeconds": 31
+    }
+  ],
+  "appShellTimeoutMinutes": 40,
+  "onlyCompletedRun": {
+    "sha": "c4a3ccc",
+    "run": 46816040951,
+    "conclusion": "failure",
+    "why": "the next push came hours later, not seconds"
+  },
+  "consequence": "browser-audit, test:a11y and the four reader gates never executed in CI for seven rounds; the cause was partly this publication cadence, not only flaky stands or runner queueing",
+  "fix": "one commit per round: post the PR comment first, reference it from the report, commit once, push, then record the round SHA by editing the comment (comment edits do not trigger CI). Rule added to AGENTS.md next to the explicit-path rule.",
+  "gate": "tests/style-contract.test.mjs — while cancel-in-progress is true the rule must exist; round reports >= 48 must name at most one commit SHA. Mutation (second SHA in the row): 91/90/1.",
+  "thisRound": "published as a single commit under the new rule"
+}

@@ -102,3 +102,8 @@ the current instance.
 - Attribute every environment measurement to the exact SHA and the surface it ran on (sandbox shell,
   host tool, browser, remote desktop are different surfaces with different files, network and
   persistence). Report what was not proven alongside what was.
+- Publish an audit round as **one commit, not two**. CI cancels in-progress runs on every push to the
+  PR branch (`concurrency.cancel-in-progress`), so a follow-up "fill the delivery table" commit kills
+  the round's own run seconds after it starts — the browser audit and the reader gates then never
+  execute. Post the PR comment first, reference it from the report, commit once, push, and record the
+  round's SHA by editing that comment: comment edits do not trigger CI.

@@ -4,7 +4,7 @@ import tailwind from "@tailwindcss/postcss";
 import { hasUnprefixedDeclaration } from "../scripts/lib/style-compat.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -428,7 +428,7 @@ test("native Safari Apple Events adapter waits for real DOM/fonts and reads geom
 
 // D51: build a native Safari fake whose readiness probe returns a fixed state, so
 // the timeout path can be exercised in milliseconds without a real 90 s wait.
-async function fakeSafari(state, overrides = {}) {
+async function fakeSafari(state, overrides = {}, extraGlobals = {}) {
   const { safariDesktop } = await import("../scripts/lib/safari-desktop.mjs");
   const { runInNewContext } = await import("node:vm");
   let url = "about:blank";
@@ -442,7 +442,7 @@ async function fakeSafari(state, overrides = {}) {
       if (script.includes("set URL")) { url = args.at(-1); return ""; }
       if (script.includes("do JavaScript")) {
         return runInNewContext(args[3], {
-          location: { href: url }, innerWidth: 320, outerWidth: 960, devicePixelRatio: 3,
+          location: { href: url }, innerWidth: 320, outerWidth: 960, devicePixelRatio: 3, ...extraGlobals,
           document: { readyState: "complete", fonts: { status: "loaded" }, documentElement: { scrollWidth: 320 }, ...state },
         });
       }
@@ -1266,4 +1266,94 @@ test("the AT scenario deadline names what consumed it, and the wall is never rai
   assert.match(source, /deadlineDigest\(\{ deadlineMs: SCENARIO_DEADLINE_MS, elapsedMs, phases: phaseTimings \}\)/);
   assert.match(source, /eight-minute scenario deadline at \$\{phase\}\\n\$\{budget\}/);
   assert.match(source, /recordPhase\(phaseTimings, phase, now - phaseStarted\)/);
+});
+
+test("native Safari readiness timeout names the holder, not only the stuck leg (D57)", async () => {
+  // R48 / D57. Two hosted failures shared one signature — readyState:interactive
+  // with fonts loaded — on two different routes: /making (65e2871, run
+  // 46809196226) and /films (4c41bcd, run 46893260531). Chromium loaded both in
+  // 226-312 ms with zero pending requests, so the product was exonerated twice,
+  // but the timeout still could not say WHAT Safari was waiting for. The
+  // unfinished-resource payload must name the holder without touching the wall.
+  const url = "http://127.0.0.1:3213/films";
+  const inFlight = [
+    { name: "http://127.0.0.1:3213/_next/static/media/charter-cyrillic.woff2", responseEnd: 0, initiatorType: "css" },
+    { name: "http://127.0.0.1:3213/stills/truman-making-wide.avif", responseEnd: 0, initiatorType: "img" },
+    { name: "http://127.0.0.1:3213/_next/static/chunks/main.js", responseEnd: 12, initiatorType: "script" },
+  ];
+  const globalsFor = (entries, images) => ({
+    performance: { getEntriesByType: kind => (kind === "resource" ? entries : []) },
+    documentImages: images,
+  });
+  const stuck = {
+    readyState: "interactive",
+    images: [
+      { complete: false, currentSrc: "http://127.0.0.1:3213/stills/truman-making-wide.avif", loading: "eager" },
+      { complete: true, currentSrc: "http://127.0.0.1:3213/stills/other.avif", loading: "lazy" },
+    ],
+  };
+  const g = globalsFor(inFlight, stuck.images);
+  const browser = await fakeSafari(stuck, {}, { performance: g.performance });
+  await assert.rejects(browser.goto(url), error => {
+    assert.match(error.message, /readiness timed out/);
+    assert.match(error.message, /"readyState":"interactive"/, "the stuck leg must still be named");
+    assert.match(error.message, /unfinished \{/, "the holder payload must be present");
+    assert.match(error.message, /charter-cyrillic\.woff2/, "the in-flight font must be named");
+    assert.match(error.message, /truman-making-wide\.avif/, "the in-flight image must be named");
+    assert.match(error.message, /"resourceCount":3/, "finished resources are counted, not listed");
+    assert.equal(/main\.js/.test(error.message), false, "a finished resource must not be reported as a holder");
+    assert.ok(error.message.length < 1200, `payload must fit one annotation: ${error.message.length}`);
+    return true;
+  });
+  await browser.close();
+
+  // Control: nothing unfinished => the payload must invent no holder.
+  const settled = { readyState: "interactive", images: [{ complete: true, currentSrc: "http://x/a.avif", loading: "lazy" }] };
+  const clean = await fakeSafari(settled, {}, { performance: { getEntriesByType: () => [{ name: "http://x/a.js", responseEnd: 5, initiatorType: "script" }] } });
+  await assert.rejects(clean.goto(url), error => {
+    assert.match(error.message, /"resources":\[\]/);
+    assert.match(error.message, /"images":\[\]/);
+    assert.match(error.message, /"resourceCount":1/);
+    return true;
+  });
+  await clean.close();
+
+  // The wall and the poll interval are a fixed contract and must not move.
+  const { SAFARI_READINESS_TIMEOUT_MS, SAFARI_READINESS_POLL_MS } = await import("../scripts/lib/safari-desktop.mjs");
+  assert.equal(SAFARI_READINESS_TIMEOUT_MS, 90000);
+  assert.equal(SAFARI_READINESS_POLL_MS, 100);
+  // The holder probe is read on the failure path only, never inside the poll.
+  const source = readFileSync("scripts/lib/safari-desktop.mjs", "utf8");
+  const loop = source.slice(source.indexOf("while (Date.now() < deadline)"), source.indexOf("let unfinished;"));
+  assert.equal(/read\("pending"\)/.test(loop), false, "the holder probe must not run per poll");
+});
+
+test("an audit round is published as one commit while CI cancels in-progress runs (D56)", () => {
+  // R48 / D56. Measured on the branch's own runs: the round commit's run was
+  // cancelled 27-36 s later by the follow-up delivery-table commit, every round
+  // (460d0bc -> fe6e90d 36 s, 3478e4f -> 37e3de5 27 s, 474861f -> 4c41bcd 31 s),
+  // while app-shell alone is allowed 40 minutes. The only run that ever completed
+  // (c4a3ccc) did so because the next push came hours later. That is why the
+  // browser audit, axe and the four reader gates stayed UNKNOWN for seven rounds.
+  const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
+  const cancels = /cancel-in-progress:\s*true/.test(workflow);
+  const agents = readFileSync("AGENTS.md", "utf8");
+  if (cancels) {
+    assert.match(agents, /Publish an audit round as \*\*one commit, not two\*\*/,
+      "while CI cancels in-progress runs, the single-commit publication rule must exist");
+    assert.match(agents, /comment edits do not trigger CI/i);
+  }
+  // Forward-looking: from R48 on, a round report must name exactly one round
+  // commit. Two SHAs in that row mean the run was cancelled by a second push.
+  const reports = readdirSync("docs/supermax/AUDITS")
+    .filter(name => /^OCTANT-ROUND-\d+\.md$/.test(name))
+    .filter(name => Number(name.match(/\d+/)[0]) >= 48);
+  assert.ok(reports.length > 0, "expected at least the current round report");
+  for (const name of reports) {
+    const report = readFileSync(`docs/supermax/AUDITS/${name}`, "utf8");
+    const row = report.split("\n").find(line => line.startsWith("| Коммит раунда |"));
+    assert.ok(row, `${name}: the delivery table must name the round commit`);
+    const shas = [...new Set(row.match(/\b[0-9a-f]{7,40}\b/g) ?? [])];
+    assert.ok(shas.length <= 1, `${name}: a round must be one commit, found ${shas.join(", ")}`);
+  }
 });

@@ -17,6 +17,10 @@ const probes = Object.freeze({
   geometry: "JSON.stringify({width:innerWidth,outer:outerWidth,dpr:devicePixelRatio,scroll:document.documentElement.scrollWidth})",
   focus: "JSON.stringify((() => { const el = document.activeElement; return el ? {tag: el.tagName, text: (el.textContent || '').trim().slice(0, 80), href: el.getAttribute('href'), className: el.className} : null; })())",
   sceneSupport: "JSON.stringify(document.querySelector('#scene-truman-sc-day-10909 .filmSceneSupports')?.open ?? null)",
+  // R48 / D57: read ONLY on the timeout path, never per poll. The leg was already
+  // named (D51); this names the holder — which load-blocking resource never
+  // finished. Bounded so the whole payload still fits one annotation.
+  pending: "JSON.stringify((() => { const short = n => String(n).split('/').pop().slice(0, 60); const resources = performance.getEntriesByType('resource').filter(e => e.responseEnd === 0).slice(0, 5).map(e => ({ name: short(e.name), type: e.initiatorType })); const images = [...document.images].filter(i => !i.complete).slice(0, 5).map(i => ({ src: short(i.currentSrc || i.src), loading: i.loading })); return { resources, images, resourceCount: performance.getEntriesByType('resource').length, imageCount: document.images.length }; })())",
 });
 export function safariProbe(name) {
   assert.ok(Object.hasOwn(probes, name), "Unknown native Safari read-only probe");
@@ -84,7 +88,15 @@ export async function safariDesktop({
           if (last.href === url && last.readyState === "complete" && last.fonts === "loaded") return;
           await delay(readinessPollMs);
         }
-        throw new Error(`Native Safari page/fonts readiness timed out: ${url}; last observed ${JSON.stringify(last ?? null)}`);
+        // D57: the stuck leg alone still left the holder unknown. Two hosted
+        // failures (/making on 65e2871, /films on 4c41bcd) both reported
+        // readyState:interactive with fonts loaded, while chromium loaded both
+        // routes in 226-312 ms with nothing pending. Name the unfinished
+        // resources so the stand owner can see what Safari was waiting for.
+        let unfinished;
+        try { unfinished = await read("pending"); }
+        catch (error) { unfinished = { probeError: String(error?.message ?? error) }; }
+        throw new Error(`Native Safari page/fonts readiness timed out: ${url}; last observed ${JSON.stringify(last ?? null)}; unfinished ${JSON.stringify(unfinished)}`);
       },
       async resize(width, height) {
         assert.ok(Number.isInteger(width) && Number.isInteger(height) && width > 0 && height > 0);
