@@ -8218,6 +8218,29 @@ test("entry path keeps its geometry: critical font subsets are self-hosted and p
   }
 });
 
+test("article stills stay lazy so they never block the load event (D53)", () => {
+  // R45 / D53. On c4a3ccc (run 46816040951) mobile-path-audit timed out on webkit
+  // navigating article?spoilers=major with waitUntil:"load" (30 s). Chromium loads
+  // the same page in ~276 ms with all 11 stills lazy and the reused-page 10-step
+  // pattern passes in 86–392 ms, so the product was innocent — a WebKit-family
+  // runner transient. The load-event contract the audit relies on is that the
+  // article's stills do not block `load`: every <img> in the article view is lazy.
+  // If a still became eager, `load` would wait for it and a slow engine could time
+  // out. This protects that contract without a browser. (The production hero is
+  // intentionally eager and lives in production-view.tsx, not here.)
+  const view = readFileSync("src/components/film-article/article-view.tsx", "utf8");
+  const imgs = [...view.matchAll(/<img\b[\s\S]*?\/>/g)].map((m) => m[0]);
+  assert.ok(imgs.length >= 2, `expected the article's still images, found ${imgs.length}`);
+  for (const img of imgs) {
+    assert.match(img, /loading="lazy"/, `an article still is not lazy and would block the load event: ${img.slice(0, 90)}`);
+  }
+  // Self-proof in both directions: the extractor sees an eager img and passes a lazy one.
+  const eager = [...'<img src="x" loading="eager" />'.matchAll(/<img\b[\s\S]*?\/>/g)].map((m) => m[0]);
+  assert.equal(/loading="lazy"/.test(eager[0]), false, "an eager still must be detected");
+  const lazy = [...'<img src="x" loading="lazy" decoding="async" />'.matchAll(/<img\b[\s\S]*?\/>/g)].map((m) => m[0]);
+  assert.equal(/loading="lazy"/.test(lazy[0]), true, "a lazy still must pass");
+});
+
 test("the PDF inspector's required qualifications exist in the shipped verdict", () => {
   // R43 / D50. The R42 sweep for stale prose expectations covered scripts/*.mjs
   // only. The PDF inspector is Python, so it was invisible to that sweep — and

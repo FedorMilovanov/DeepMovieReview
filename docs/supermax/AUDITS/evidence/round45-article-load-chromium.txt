@@ -1,0 +1,65 @@
+{
+ "test": "fresh article MAJOR",
+ "loadMs": 263,
+ "imageRequests": 1,
+ "totalImages": 11,
+ "eager": 0,
+ "lazy": 11,
+ "readyState": "complete",
+ "fonts": "loaded"
+}
+{
+ "test": "reused-page 10 navigations",
+ "timings": [
+  {
+   "path": "?spoilers=none",
+   "ms": 312,
+   "ok": true
+  },
+  {
+   "path": "/article?spoilers=none",
+   "ms": 98,
+   "ok": true
+  },
+  {
+   "path": "?spoilers=minor",
+   "ms": 127,
+   "ok": true
+  },
+  {
+   "path": "/article?spoilers=minor",
+   "ms": 106,
+   "ok": true
+  },
+  {
+   "path": "?spoilers=major",
+   "ms": 279,
+   "ok": true
+  },
+  {
+   "path": "/article?spoilers=major",
+   "ms": 124,
+   "ok": true
+  },
+  {
+   "path": "?spoilers=ending",
+   "ms": 311,
+   "ok": true
+  },
+  {
+   "path": "/article?spoilers=ending",
+   "ms": 168,
+   "ok": true
+  },
+  {
+   "path": "?spoilers=full",
+   "ms": 440,
+   "ok": true
+  },
+  {
+   "path": "/article?spoilers=full",
+   "ms": 184,
+   "ok": true
+  }
+ ]
+}

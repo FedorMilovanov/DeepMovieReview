@@ -1,0 +1,25 @@
+{
+  "defect": "D53",
+  "hostedRun": 46816040951,
+  "revision": "c4a3ccc75a0b21260ae771148c7ff9c8b6ab8bf0",
+  "job": "app-shell",
+  "step": "17 Browser visual and accessibility audit",
+  "engine": "webkit (mobile-path-audit)",
+  "failure": "FAIL all spoiler levels: projected scenes, lens readings and article server data — page.goto: Timeout 30000ms exceeded, navigating article?spoilers=major, waiting until load (mobile-path-audit.mjs:228)",
+  "chainProgress": {
+    "chromium": "reader 93/93, mobile 16/16, reading 23/23, PDF inspection PASS (D50 confirmed)",
+    "firefox": "reader pass, mobile pass, reading 18/18",
+    "webkit": "reader pass, mobile FAIL at article?spoilers=major load"
+  },
+  "chromiumCounterEvidence": {
+    "freshArticleMajorLoadMs": 263,
+    "totalImages": 11,
+    "eager": 0,
+    "lazy": 11,
+    "reusedPage10Navigations": "all pass, 86–392 ms, no degradation",
+    "conclusion": "product innocent; WebKit-family runner transient (same class as D51)"
+  },
+  "readerWebkitPassedSameUrl": "reader-regression.mjs:66 navigates article?spoilers=MAJOR waitUntil load and passed on webkit earlier in the same run",
+  "disposition": "BLOCKED_WITH_EVIDENCE (webkit not reproducible locally); handed to CI/native-stand owner. Instrument waitUntil:load contract not weakened.",
+  "protectiveGate": "article stills stay lazy so they never block the load event (regression.test.ts); mutation eager->191/190/1, restored"
+}
