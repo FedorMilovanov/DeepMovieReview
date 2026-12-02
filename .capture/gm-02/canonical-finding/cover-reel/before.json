@@ -1,0 +1,120 @@
+{
+  "tag": "before",
+  "base": "http://127.0.0.1:3213",
+  "rows": [
+    {
+      "dpr": 1,
+      "box": {
+        "x": 679.640625,
+        "y": 350.8125,
+        "w": 680,
+        "h": 284.515625
+      },
+      "state": {
+        "willChange": "transform, box-shadow",
+        "radius": "14px",
+        "shadow": "rgba(232, 203, 161, 0.28) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.35) 0px 4px 16px 0px",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "role": "group",
+        "label": "Форсаж (2001) — в разработке",
+        "rightSlotStatus": null,
+        "leftAvailability": [
+          "В разработке"
+        ],
+        "statusOccurrencesInText": 1,
+        "captionHTML": "<span class=\"coverReelTitle\"><strong>Форсаж</strong><span class=\"coverReelMeta\"><small>2001</small><small class=\"coverReelAvailability\" data-state=\"draft\">В разработке</small></span></span>",
+        "cardOverflow": "visible"
+      },
+      "hovered": {
+        "transform": "matrix(1, 0, 0, 1, 0, -4)",
+        "shadow": "rgba(232, 203, 161, 0.85) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.75) 0px 20px 44px -8px"
+      },
+      "focus": {
+        "outline": "2px solid rgb(216, 192, 157)",
+        "offset": "3px",
+        "left": -16,
+        "trackLeft": 81,
+        "trackOverflowX": "auto",
+        "focusVisible": true
+      },
+      "errors": [],
+      "shot": "/tmp/reel/before-dpr1.png"
+    },
+    {
+      "dpr": 1.25,
+      "box": {
+        "x": 679.640625,
+        "y": 350.8125,
+        "w": 680,
+        "h": 284.515625
+      },
+      "state": {
+        "willChange": "transform, box-shadow",
+        "radius": "14px",
+        "shadow": "rgba(232, 203, 161, 0.28) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.35) 0px 4px 16px 0px",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "role": "group",
+        "label": "Форсаж (2001) — в разработке",
+        "rightSlotStatus": null,
+        "leftAvailability": [
+          "В разработке"
+        ],
+        "statusOccurrencesInText": 1,
+        "captionHTML": "<span class=\"coverReelTitle\"><strong>Форсаж</strong><span class=\"coverReelMeta\"><small>2001</small><small class=\"coverReelAvailability\" data-state=\"draft\">В разработке</small></span></span>",
+        "cardOverflow": "visible"
+      },
+      "hovered": {
+        "transform": "matrix(1, 0, 0, 1, 0, -4)",
+        "shadow": "rgba(232, 203, 161, 0.85) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.75) 0px 20px 44px -8px"
+      },
+      "focus": {
+        "outline": "2px solid rgb(216, 192, 157)",
+        "offset": "3px",
+        "left": -16,
+        "trackLeft": 81,
+        "trackOverflowX": "auto",
+        "focusVisible": true
+      },
+      "errors": [],
+      "shot": "/tmp/reel/before-dpr1_25.png"
+    },
+    {
+      "dpr": 2,
+      "box": {
+        "x": 679.640625,
+        "y": 350.8125,
+        "w": 680,
+        "h": 284.515625
+      },
+      "state": {
+        "willChange": "transform, box-shadow",
+        "radius": "14px",
+        "shadow": "rgba(232, 203, 161, 0.28) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.35) 0px 4px 16px 0px",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "role": "group",
+        "label": "Форсаж (2001) — в разработке",
+        "rightSlotStatus": null,
+        "leftAvailability": [
+          "В разработке"
+        ],
+        "statusOccurrencesInText": 1,
+        "captionHTML": "<span class=\"coverReelTitle\"><strong>Форсаж</strong><span class=\"coverReelMeta\"><small>2001</small><small class=\"coverReelAvailability\" data-state=\"draft\">В разработке</small></span></span>",
+        "cardOverflow": "visible"
+      },
+      "hovered": {
+        "transform": "matrix(1, 0, 0, 1, 0, -4)",
+        "shadow": "rgba(232, 203, 161, 0.85) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.75) 0px 20px 44px -8px"
+      },
+      "focus": {
+        "outline": "2px solid rgb(216, 192, 157)",
+        "offset": "3px",
+        "left": -16,
+        "trackLeft": 81,
+        "trackOverflowX": "auto",
+        "focusVisible": true
+      },
+      "errors": [],
+      "shot": "/tmp/reel/before-dpr2.png"
+    }
+  ]
+}

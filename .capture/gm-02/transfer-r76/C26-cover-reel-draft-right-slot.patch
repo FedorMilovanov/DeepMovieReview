@@ -1,0 +1,21 @@
+diff --git a/src/components/home/cover-reel.tsx b/src/components/home/cover-reel.tsx
+index 10a59b0..323aab0 100644
+--- a/src/components/home/cover-reel.tsx
++++ b/src/components/home/cover-reel.tsx
+@@ -38,12 +38,14 @@ function ReelCard({ film, motion, index }: { film: CoverReelEntry; motion: boole
+             stays minimal (homepage-audit D03 allows status, never teaser/analysis). */}
+         <span className="coverReelMeta">
+           <small>{film.year}</small>
+-          <small className="coverReelAvailability" data-state={film.href ? "published" : "draft"}>{film.statusLabel}</small>
++          {film.href
++            ? <small className="coverReelAvailability" data-state="published">{film.statusLabel}</small>
++            : null}
+         </span>
+       </span>
+       {film.href
+         ? <span className="coverReelCta">Открыть разбор<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg></span>
+-        : null}
++        : <span className="coverReelStatus">{film.statusLabel}</span>}
+     </span>
+   </>;
+   return <li ref={cardRef} className="coverReelCard">

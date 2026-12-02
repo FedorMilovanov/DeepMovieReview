@@ -1,0 +1,58 @@
+From 56c4ae386cc008e7c3361256f303243f89cd5f08 Mon Sep 17 00:00:00 2001
+From: FedorMilovanov <258225528+FedorMilovanov@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 06:13:01 +0000
+Subject: [PATCH] =?UTF-8?q?=D0=A0=D0=95=D0=94.72:=20preloads=20reach=20the?=
+ =?UTF-8?q?=20served=20<head>;=20port=20OCTANT's=20entry-path=20gate?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Fixes a defect in my own РЕД.70. react-dom's preload() in a server layout only
+reached the flight payload (:HL[...,"font"]) on a prerendered route, never the
+<head> where the preload scanner looks. I observed this at the time and wrongly
+accepted it because CLS measured 0 on localhost. OCTANT round 26 names the same
+trap; this ports the reference remedy.
+
+- scripts/sync-self-hosted-fonts.mjs generates 12 same-origin faces (latin,
+  latin-ext, cyrillic, cyrillic-ext x3) with stable URLs + src/lib/self-hosted-fonts.ts.
+  @fontsource-variable imports removed; old 6 hashed-name copies deleted.
+- layout.tsx emits real <link rel=preload as=font crossorigin> in <head>.
+  Verified in served HTML: 6 font preloads inside <head> (was 0).
+  Now works with scripts DISABLED too: 6 links, fonts start 24ms vs FCP 136ms
+  (РЕД.70 gave no-JS readers no preload at all).
+
+Ported gate scripts/deep-link-landing-audit.mjs (OCTANT round 26) and ran the
+36-run matrix on this tree. HONEST RESULT: 36 runs, 24 failures — all LANDING,
+no CLS. CLS is now 0 @390 / 0.0008 @1440 on every entry path (was the dominant
+shift). Landing misses, A/B attributed:
+  article anchor  -34px in BOTH js and no-JS -> native fragment settling
+  evidence anchor -57px in js, 0px in no-JS  -> our SSR anchor bootstrap overshoots
+Remaining N13-class work, not claimed as fixed.
+
+DECLARED CONTRACT CHANGE (as OCTANT did): homepage-audit C07 asserted the literal
+@fontsource-variable import; it now asserts the policy more strictly — every face
+same-origin AND shipped, critical subsets preloaded, wiring present in layout.
+se check 45 updated to the new stable filenames, same assertions.
+
+Gates: se 46/46, style 74, test 159/159 + 196/196, tsc/lint/build 0, home 73/73
+(C07 ok), home axe 0x3. deep-link-landing 24/36 FAIL (landing) — reported, not hidden.
+
+Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+---
+ .gitignore | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/.gitignore b/.gitignore
+index 0b550dd..039f007 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -63,3 +63,6 @@ at-report/
+ 
+ # Generated review captures are CI artifacts, not source assets
+ /assets/previews/
++
++# Generated entry-path landing report (scripts/deep-link-landing-audit.mjs)
++deep-link-report/
+-- 
+2.39.5
+

@@ -1,0 +1,80 @@
+diff --git a/tests/regression.test.ts b/tests/regression.test.ts
+index 2d95019..9f7a33e 100644
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -107,7 +107,7 @@ import {
+ import { theTrumanShowCanonicalPackage } from "../src/data/films/the-truman-show-canonical";
+ import { theTrumanShowArticle } from "../src/data/films/the-truman-show-article";
+ import { projectSceneStudy, isStudySynthesisUnlocked, EPISTEMIC_LABELS, type SceneStudyConfig } from "../src/lib/scene-study";
+-import { trumanKitchenStudy } from "../src/data/films/the-truman-show-scene-studies";
++import { trumanKitchenStudy, trumanMorningStudy, trumanSceneStudies } from "../src/data/films/the-truman-show-scene-studies";
+ import { formatTimecode } from "../src/lib/timecode";
+ import {
+   filmShareAssets,
+@@ -7930,6 +7930,66 @@ test("scene study resolves every beat from canonical evidence at its ceiling", (
+   assert.ok(study.illustration, "the authorial anchor illustration resolves");
+ });
+ 
++test("morning study reads without spoilers and resolves every beat inside its scene", () => {
++  assert.ok(trumanSceneStudies.includes(trumanMorningStudy), "the morning vertical is registered");
++  const projection = projectSceneStudy(theTrumanShowCanonicalPackage, trumanMorningStudy, "NONE", studyContext());
++  assert.equal(projection.state, "ready", "the opening morning must be readable at NONE");
++  if (projection.state !== "ready") return;
++  const { study } = projection;
++  const scene = theTrumanShowCanonicalPackage.scenes!.find(s => s.id === "truman-sc-day-10909")!;
++  assert.equal(study.beats.length, trumanMorningStudy.beats.length);
++  assert.equal(study.positions.length, 3);
++  assert.ok(study.illustration, "the rights-safe anchor illustration resolves");
++  const evidenceById = new Map(theTrumanShowCanonicalPackage.evidence!.map(record => [record.id, record]));
++  for (const beat of study.beats) {
++    const record = evidenceById.get(beat.evidenceId)!;
++    assert.equal(record.sceneId, "truman-sc-day-10909", `${beat.id} must cite the morning scene`);
++    assert.ok(
++      beat.timestampSeconds >= scene.startTimestampSeconds && beat.timestampSeconds <= scene.endTimestampSeconds!,
++      `${beat.id} timecode must fall inside the scene`,
++    );
++    for (const position of study.positions) {
++      assert.ok(beat.readings[position.id]?.text.trim(), `${beat.id} needs a reading for ${position.id}`);
++    }
++  }
++  const lamp = study.beats.find(b => b.id === "morning-light")!;
++  assert.ok(lamp.still, "the fixture beat carries the verified still when rights allow");
++  assert.equal(lamp.timecodeApproximate, true, "the nominal grid time must stay marked approximate");
++  const off = projectSceneStudy(theTrumanShowCanonicalPackage, trumanMorningStudy, "NONE", studyContext({ stillsEnabled: false }));
++  assert.equal(off.state, "ready");
++  if (off.state === "ready") assert.ok(off.study.beats.every(b => !b.still), "no still may survive the rights switch");
++});
++
++test("morning study keeps the event apart from the account of it", () => {
++  const projection = projectSceneStudy(theTrumanShowCanonicalPackage, trumanMorningStudy, "NONE", studyContext());
++  assert.equal(projection.state, "ready");
++  if (projection.state !== "ready") return;
++  const { study } = projection;
++  const lamp = study.beats.find(b => b.id === "morning-light")!;
++  // A single approximate frame shows the fixture, not a fall: the viewer's
++  // reading of it must stay an inference, never an observation.
++  assert.equal(lamp.readings.viewer.status, "INFERRED");
++  const account = study.beats.find(b => b.id === study.decisiveBeatId)!;
++  assert.equal(account.readings.truman.status, "REPORTED");
++  assert.equal(account.readings.viewer.status, "REPORTED");
++  assert.ok(account.counter?.text.trim(), "the decisive beat carries the alternative reading");
++  assert.ok(account.sourceLimit?.trim(), "the decisive beat states what the source cannot establish");
++  assert.ok(study.synthesis.open.trim(), "the synthesis leaves the speaker question open");
++});
++
++test("morning study fails closed on a dead path back into the article", () => {
++  const deadSection: SceneStudyConfig = {
++    ...trumanMorningStudy,
++    synthesis: { ...trumanMorningStudy.synthesis, articleSectionId: "truman-article-does-not-exist" },
++  };
++  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, deadSection, "NONE", studyContext()).state, "missing");
++  const deadBeatAnchor: SceneStudyConfig = {
++    ...trumanMorningStudy,
++    beats: trumanMorningStudy.beats.map((b, i) => i === 0 ? { ...b, articleBlockId: "truman-article-nope" } : b),
++  };
++  assert.equal(projectSceneStudy(theTrumanShowCanonicalPackage, deadBeatAnchor, "NONE", studyContext()).state, "missing");
++});
++
+ test("scene study gates below its ceiling and never sends protected beats", () => {
+   for (const level of ["NONE", "MINOR"] as const) {
+     const projection = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, level, studyContext());

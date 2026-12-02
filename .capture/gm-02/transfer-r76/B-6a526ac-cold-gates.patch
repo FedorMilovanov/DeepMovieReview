@@ -1,0 +1,315 @@
+From 6a526ac21766a3a69a0df6ec828e2a51e8df0f17 Mon Sep 17 00:00:00 2001
+From: FedorMilovanov <258225528+FedorMilovanov@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 20:23:19 +0000
+Subject: [PATCH] =?UTF-8?q?=D0=A0=D0=95=D0=94.76:=20gate=20the=20landing?=
+ =?UTF-8?q?=20window=20and=20cold=20font-swap=20shift?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Two gates GAUGE §AI asked for and nobody had.
+
+canonical-reader-audit: the cold-anchor slice at fonts.ready+2rAF cannot see
+the target leave its line AFTER arrival. Sample every frame from the arrival
+frame to the end of the window and assert the same 3px tolerance. The slice
+assert is kept: the two are orthogonal, not one stronger than the other -- a
+late arrival fails the slice and passes the window. Measured on clean #160
+c9d651b, which passes 91/91 today: the slice fails 0 of 7 while the window
+catches -307.33px at 1440px, reproduced in both runs.
+
+cold-cls-audit: no gate measured layout shift under delayed fonts. deep-link
+runs without reducedMotion and waits 2800ms, so a smooth arrival hides it.
+Every configuration is also run with woff2 aborted, so a red gate can say
+which cause it caught. On РЕД.75 the font share is 99.4-99.6%, independently
+reproducing GAUGE's decomposition. Seven widths, not three: prototype G
+measured 0.0145 at 390/768/1440 and 0.3343 at 320px on the same build.
+
+Gates: lint 0, tsc 0, npm test 158/159 (bundle-tools ffmpeg ENOENT pre-existing).
+Not run: Firefox/WebKit, devices, AT, field CLS.
+
+Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+---
+ .gitignore                         |   3 +
+ package.json                       |   3 +-
+ scripts/canonical-reader-audit.mjs |  50 ++++++++-
+ scripts/cold-cls-audit.mjs         | 175 +++++++++++++++++++++++++++++
+ 4 files changed, 229 insertions(+), 2 deletions(-)
+ create mode 100644 scripts/cold-cls-audit.mjs
+
+diff --git a/.gitignore b/.gitignore
+index 831869e..6de1ab2 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -72,3 +72,6 @@ route-stability-report/
+ 
+ # Generated reader-input report (scripts/reader-input-wins-audit.mjs)
+ reader-input-report/
++
++# Generated cold font-swap report (scripts/cold-cls-audit.mjs)
++cold-cls-report/
+diff --git a/package.json b/package.json
+index 5174aef..390c35e 100644
+--- a/package.json
++++ b/package.json
+@@ -16,7 +16,8 @@
+     "audit:homepage": "node scripts/homepage-audit.mjs",
+     "audit:premium": "node scripts/premium-audit.mjs",
+     "audit:reading": "node scripts/reading-quality-audit.mjs",
+-    "test:a11y": "node scripts/accessibility-audit.mjs"
++    "test:a11y": "node scripts/accessibility-audit.mjs",
++    "audit:cold-cls": "node scripts/cold-cls-audit.mjs"
+   },
+   "dependencies": {
+     "@fontsource-variable/inter": "5.3.0",
+diff --git a/scripts/canonical-reader-audit.mjs b/scripts/canonical-reader-audit.mjs
+index 2624825..a284cde 100644
+--- a/scripts/canonical-reader-audit.mjs
++++ b/scripts/canonical-reader-audit.mjs
+@@ -102,6 +102,35 @@ try {
+       const page = await context.newPage();
+       page.on("pageerror", error => errors.push({ mode: "cold-anchor", width, error: error.message }));
+       const targetId = "truman-article-camera-film";
++      // Оконный assert (запрошен GAUGE §AI): одного среза на fonts.ready+2rAF
++      // недостаточно — он не видит уход цели ПОСЛЕ приземления (рефлов свопа,
++      // снятие оглавления над целью). Мерим каждый кадр от первого кадра
++      // приземления до конца окна. Допуск тот же — 3px, ничего не ослаблено.
++      await page.addInitScript(id => {
++        const state = { everArrived: false, arrivedAtMs: null, maxAfterArrival: 0, worstDelta: 0, worstAtMs: null, frames: 0, cls: 0 };
++        window.__canonicalWindow = state;
++        new PerformanceObserver(list => {
++          for (const entry of list.getEntries()) if (!entry.hadRecentInput) state.cls += entry.value;
++        }).observe({ type: "layout-shift", buffered: true });
++        const tick = () => {
++          const element = document.getElementById(id);
++          if (element) {
++            const expected = parseFloat(getComputedStyle(element).scrollMarginBlockStart)
++              + parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
++            const delta = element.getBoundingClientRect().top - expected;
++            state.frames++;
++            if (!state.everArrived) {
++              if (Math.abs(delta) <= 3) { state.everArrived = true; state.arrivedAtMs = performance.now(); }
++            } else if (Math.abs(delta) > state.maxAfterArrival) {
++              state.maxAfterArrival = Math.abs(delta);
++              state.worstDelta = delta;
++              state.worstAtMs = performance.now();
++            }
++          }
++          requestAnimationFrame(tick);
++        };
++        requestAnimationFrame(tick);
++      }, targetId);
+       await page.goto(`${base}/films/the-truman-show?spoilers=full#${targetId}`, { waitUntil: "load" });
+       await page.evaluate(() => document.fonts.ready);
+       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+@@ -111,7 +140,26 @@ try {
+       }));
+       assert.ok(delayedFonts > 0, "cold anchor must exercise actual delayed font requests");
+       assert.ok(Math.abs(geometry.top - geometry.expected) <= 3, `cold paragraph landing ${width}px: ${JSON.stringify(geometry)}`);
+-      results.push({ mode: "cold-anchor", width, height, targetId, fontDelayMs, delayedFonts, geometry });
++      await page.waitForTimeout(Number(process.env.CANONICAL_WINDOW_TAIL_MS ?? 2500));
++      const landingWindow = await page.evaluate(() => {
++        const state = window.__canonicalWindow;
++        return {
++          everArrived: state.everArrived,
++          arrivedAtMs: state.arrivedAtMs === null ? null : +state.arrivedAtMs.toFixed(1),
++          frames: state.frames,
++          maxAfterArrival: +state.maxAfterArrival.toFixed(4),
++          worstDelta: +state.worstDelta.toFixed(4),
++          worstAtMs: state.worstAtMs === null ? null : +state.worstAtMs.toFixed(1),
++          coldCls: +state.cls.toFixed(4),
++        };
++      });
++      assert.ok(landingWindow.frames > 0, `cold paragraph window sampled no frames ${width}px`);
++      assert.ok(landingWindow.everArrived, `cold paragraph never arrived ${width}px @${fontDelayMs}ms: ${JSON.stringify(landingWindow)}`);
++      assert.ok(
++        landingWindow.maxAfterArrival <= 3,
++        `cold paragraph left the landing window ${width}px @${fontDelayMs}ms: ${JSON.stringify(landingWindow)}`,
++      );
++      results.push({ mode: "cold-anchor", width, height, targetId, fontDelayMs, delayedFonts, geometry, landingWindow });
+       checkpoint();
+     } finally { await context.close(); }
+   }
+diff --git a/scripts/cold-cls-audit.mjs b/scripts/cold-cls-audit.mjs
+new file mode 100644
+index 0000000..059aa5e
+--- /dev/null
++++ b/scripts/cold-cls-audit.mjs
+@@ -0,0 +1,175 @@
++/**
++ * Cold font-swap stability contract: the article must not move under the reader
++ * while the web fonts arrive.
++ *
++ * Why a separate gate. deep-link-landing-audit opens pages without reducedMotion
++ * and waits 2800ms, so a smooth arrival hides the shift; canonical-reader-audit
++ * checks where the target ended up, not how much the page moved getting there.
++ * Neither one gates layout shift under delayed fonts. Measured on РЕД.75:
++ * deep-link 36/0 green while the same article under +300ms woff2 summed
++ * layout-shift 0.2373-0.3406 — 9 of 9 runs over a 0.02 budget.
++ *
++ * Attribution. Every configuration is also run with woff2 aborted. The aborted
++ * run is the non-font remainder (native details expansion, hydration handover);
++ * the difference is the font-attributable share. Without that control a red gate
++ * cannot say which of the two causes it caught.
++ *
++ *   BASE_URL=http://127.0.0.1:3210 node scripts/cold-cls-audit.mjs
++ *   RUNS=3 FONT_DELAYS=300,700 MAX_CLS=0.02 CONTROL=1
++ *
++ * Not covered here: Firefox/WebKit, real devices, field CLS, throttled CPU.
++ * The delay is applied per woff2 request, so it models a slow font path, not a
++ * slow network as a whole.
++ */
++import { execFileSync } from "node:child_process";
++import { mkdirSync, writeFileSync } from "node:fs";
++import { createRequire } from "node:module";
++import { chromium } from "playwright-core";
++import { workflowError } from "./lib/audit-report.mjs";
++
++const require = createRequire(import.meta.url);
++const base = (process.env.BASE_URL ?? "http://127.0.0.1:3210").replace(/\/$/, "");
++const runs = Number(process.env.RUNS ?? 3);
++const maxCls = Number(process.env.MAX_CLS ?? 0.02);
++const tailMs = Number(process.env.TAIL_MS ?? 2500);
++const control = (process.env.CONTROL ?? "1") !== "0";
++const delays = (process.env.FONT_DELAYS ?? "300,700")
++  .split(",")
++  .map(value => Number(value.trim()))
++  .filter(value => Number.isFinite(value) && value > 0);
++const out = process.env.COLD_CLS_AUDIT_DIR ?? "cold-cls-report";
++
++// Same seven widths as canonical-reader-audit. A narrower set is not a cheaper
++// version of this gate, it is a different gate: prototype G measured 0.0145 at
++// 390/768/1440 and 0.3343 at 320px on the same build.
++const widths = (process.env.WIDTHS
++  ? process.env.WIDTHS.split(",").map(pair => pair.split("x").map(Number))
++  : [[320, 568], [390, 844], [430, 932], [768, 1024], [1280, 800], [1440, 900], [1920, 1080]]);
++const entries = [
++  { name: "canonical-paragraph", path: "/films/the-truman-show?spoilers=full#truman-article-camera-film", target: "truman-article-camera-film" },
++  { name: "article-anchor", path: "/films/the-truman-show?spoilers=major#truman-article-bonds", target: "truman-article-bonds" },
++];
++
++const report = {
++  // When one harness audits several trees, `revision` of the harness repo is not
++  // the revision under test. Label the audited tree explicitly instead of
++  // letting the report imply it (GAUGE §AI.2, harness comparability).
++  revision: process.env.AUDITED_REVISION ?? execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
++  harnessRevision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
++  playwright: require("playwright-core/package.json").version,
++  base, runs, tailMs, delays, widths,
++  thresholds: { maxCls },
++  results: [], failures: [],
++};
++mkdirSync(out, { recursive: true });
++
++function failure(message) {
++  report.failures.push(message);
++  console.error(process.env.GITHUB_ACTIONS === "true" ? workflowError(message) : message);
++}
++
++function checkpoint() {
++  writeFileSync(`${out}/report.json`, `${JSON.stringify(report, null, 2)}\n`);
++}
++checkpoint();
++
++const browser = await chromium.launch({
++  executablePath: process.env.CHROME_BIN,
++  args: ["--no-sandbox", "--disable-dev-shm-usage"],
++});
++
++async function measure(entry, width, height, fontDelayMs, run, mode) {
++  const context = await browser.newContext({
++    viewport: { width, height },
++    reducedMotion: "reduce",
++  });
++  let fontRequests = 0;
++  const pageErrors = [];
++  try {
++    await context.route("**/*.woff2", async route => {
++      fontRequests++;
++      if (mode === "abort") return route.abort();
++      await new Promise(resolve => setTimeout(resolve, fontDelayMs));
++      return route.continue();
++    });
++    const page = await context.newPage();
++    page.on("pageerror", error => pageErrors.push(error.message));
++    await page.addInitScript(() => {
++      window.__cls = 0;
++      window.__clsAtGate = null;
++      new PerformanceObserver(list => {
++        for (const entry of list.getEntries()) {
++          if (!entry.hadRecentInput) window.__cls += entry.value;
++        }
++      }).observe({ type: "layout-shift", buffered: true });
++    });
++    const response = await page.goto(`${base}${entry.path}`, { waitUntil: "load" });
++    const status = response?.status() ?? 0;
++    await page.evaluate(() => document.fonts.ready);
++    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
++    const atGate = await page.evaluate(id => {
++      const element = document.getElementById(id);
++      const expected = element
++        ? parseFloat(getComputedStyle(element).scrollMarginBlockStart)
++          + parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
++        : null;
++      return {
++        cls: window.__cls,
++        delta: element ? element.getBoundingClientRect().top - expected : null,
++      };
++    }, entry.target);
++    await page.waitForTimeout(tailMs);
++    const finalCls = await page.evaluate(() => window.__cls);
++    const row = {
++      entry: entry.name, width, height, fontDelayMs, run, mode, status, fontRequests,
++      clsAtGate: +atGate.cls.toFixed(4),
++      cls: +finalCls.toFixed(4),
++      landingDelta: atGate.delta === null ? null : +atGate.delta.toFixed(4),
++      pageErrors,
++    };
++    report.results.push(row);
++    const label = `${entry.name} ${width}px ${mode === "abort" ? "abort" : `+${fontDelayMs}ms`} run ${run}`;
++    if (status !== 200) failure(`${label}: HTTP ${status}`);
++    if (fontRequests === 0) failure(`${label}: no woff2 requests intercepted, the cold path was not exercised`);
++    if (pageErrors.length) failure(`${label}: pageerror ${pageErrors.join("; ")}`);
++    if (mode !== "abort" && row.cls > maxCls) {
++      failure(`${label}: cold CLS ${row.cls} > ${maxCls}`);
++    }
++    checkpoint();
++    return row;
++  } finally {
++    await context.close();
++  }
++}
++
++try {
++  for (const entry of entries) {
++    for (const [width, height] of widths) {
++      for (const fontDelayMs of delays) {
++        for (let run = 1; run <= runs; run++) {
++          const delayed = await measure(entry, width, height, fontDelayMs, run, "delay");
++          if (!control) continue;
++          const aborted = await measure(entry, width, height, fontDelayMs, run, "abort");
++          const share = +(delayed.cls - aborted.cls).toFixed(4);
++          report.results.push({
++            entry: entry.name, width, fontDelayMs, run, mode: "attribution",
++            fontAttributableCls: share,
++            nonFontRemainderCls: aborted.cls,
++            fontSharePercent: delayed.cls > 0 ? +((share / delayed.cls) * 100).toFixed(1) : null,
++          });
++          checkpoint();
++        }
++      }
++    }
++  }
++} finally {
++  await browser.close();
++}
++
++const measured = report.results.filter(row => row.mode === "delay");
++const worst = measured.reduce((max, row) => Math.max(max, row.cls), 0);
++console.log(`\n${measured.length} cold runs, ${report.failures.length} failures, worst cold CLS ${worst} (budget ${maxCls})`);
++for (const row of report.results.filter(entry => entry.mode === "attribution")) {
++  console.log(`  ${row.entry} ${row.width}px +${row.fontDelayMs}ms run ${row.run}: font ${row.fontAttributableCls} / non-font ${row.nonFontRemainderCls} (${row.fontSharePercent}% font)`);
++}
++if (report.failures.length) process.exitCode = 1;
+-- 
+2.39.5
+

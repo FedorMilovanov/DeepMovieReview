@@ -1,0 +1,33 @@
+diff --git a/scripts/cold-cls-audit.mjs b/scripts/cold-cls-audit.mjs
+index 68895ac..fc75f0b 100644
+--- a/scripts/cold-cls-audit.mjs
++++ b/scripts/cold-cls-audit.mjs
+@@ -26,6 +26,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
+ import { createRequire } from "node:module";
+ import { chromium } from "playwright-core";
+ import { workflowError } from "./lib/audit-report.mjs";
++import { fontEnvironmentHint, probeFontEnvironment } from "./lib/font-environment.mjs";
+ 
+ const require = createRequire(import.meta.url);
+ const base = (process.env.BASE_URL ?? "http://127.0.0.1:3210").replace(/\/$/, "");
+@@ -94,6 +95,20 @@ const browser = await chromium.launch({
+   args: ["--no-sandbox", "--disable-dev-shm-usage"],
+ });
+ 
++// Предусловие: в вырожденной среде шрифтов этот гейт измеряет не то, что видит
++// читатель. Отказываемся мерить, а не выдаём заниженное зелёное.
++const fontEnvironment = await probeFontEnvironment(browser);
++report.fontEnvironment = fontEnvironment;
++checkpoint();
++console.log(`font environment: ${fontEnvironment.verdict} (serif=${fontEnvironment.serif}, monospace=${fontEnvironment.monospace}, absent=${fontEnvironment.absent})`);
++if (fontEnvironment.degenerate && process.env.ALLOW_DEGENERATE_FONTS !== "1") {
++  failure(fontEnvironmentHint(fontEnvironment));
++  checkpoint();
++  await browser.close();
++  console.error("\nRefusing to measure cold font-swap stability in a degenerate font environment.");
++  process.exit(1);
++}
++
+ async function measure(entry, width, height, fontDelayMs, run, mode) {
+   const context = await browser.newContext({
+     viewport: { width, height },

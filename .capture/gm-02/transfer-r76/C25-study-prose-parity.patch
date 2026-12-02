@@ -1,0 +1,91 @@
+diff --git a/src/app/films/[slug]/study/[studyId]/page.tsx b/src/app/films/[slug]/study/[studyId]/page.tsx
+index b468e83..147a0be 100644
+--- a/src/app/films/[slug]/study/[studyId]/page.tsx
++++ b/src/app/films/[slug]/study/[studyId]/page.tsx
+@@ -101,6 +101,7 @@ export default async function FilmStudyPage({ params, searchParams }: StudyPageP
+             <article key={beat.id}>
+               <h3>{beat.timecode} · {beat.label}</h3>
+               <p>{beat.observation}</p>
++              <p className="studyNoScriptDelta">{beat.delta}</p>
+               <dl>
+                 {study.positions.map((position) => (
+                   <div key={position.id}>
+@@ -109,8 +110,32 @@ export default async function FilmStudyPage({ params, searchParams }: StudyPageP
+                   </div>
+                 ))}
+               </dl>
++              {/* РЕД.82 (GM-02): the prose path carried the dominant readings
++                  only, so a reader with scripts blocked met the claim without
++                  its strongest objection. The counter and the source limit are
++                  part of the argument, not a decoration of the stage. */}
++              {beat.counter ? (
++                <div className="studyNoScriptCounter" data-status={beat.counter.status}>
++                  <p className="studyNoScriptLabel">Сильнейшее возражение · {EPISTEMIC_LABELS[beat.counter.status]}</p>
++                  <p>{beat.counter.text}</p>
++                  {beat.sourceLimit ? (
++                    <p className="studyNoScriptLimit">
++                      <span className="studyNoScriptLabel">Чего источник не устанавливает</span>
++                      {beat.sourceLimit}
++                    </p>
++                  ) : null}
++                </div>
++              ) : null}
+             </article>
+           ))}
++          {/* In prose every position is already laid out for every beat, so the
++              comparison the interactive stage waits for has happened by
++              construction: the conclusion is served with what stays open. */}
++          <section className="studyNoScriptSynthesis">
++            <h3>{study.synthesis.heading}</h3>
++            <p>{study.synthesis.text}</p>
++            <p><span className="studyNoScriptLabel">Остаётся открытым</span>{study.synthesis.open}</p>
++          </section>
+           <p><Link href={withSpoilerQuery(`/films/${slug}`, level)}>Читать полную статью →</Link></p>
+         </section>
+       </noscript>
+diff --git a/src/styles/study/base.css b/src/styles/study/base.css
+index 86eec07..987eb94 100644
+--- a/src/styles/study/base.css
++++ b/src/styles/study/base.css
+@@ -253,6 +253,41 @@
+ 
+ .studyNoScript dd { margin: 0 0 var(--space-2); color: var(--ink-2); line-height: 1.6; }
+ 
++/* РЕД.82 — the objection, the source limit and the conclusion in prose. */
++.studyNoScriptDelta { margin: 0 0 var(--space-3); color: var(--ink-2); line-height: 1.6; }
++
++.studyNoScriptLabel {
++  display: block;
++  font-family: var(--font-meta);
++  font-size: var(--type-meta);
++  letter-spacing: var(--tracking-meta);
++  text-transform: uppercase;
++  color: var(--ink-3);
++}
++
++.studyNoScriptCounter {
++  border-left: 2px solid var(--stroke-subtle);
++  padding-left: var(--space-3);
++  margin-block: var(--space-3);
++  color: var(--ink-2);
++  line-height: 1.6;
++}
++
++.studyNoScriptCounter > p { margin: 0 0 var(--space-2); }
++.studyNoScriptLimit { color: var(--ink-3); }
++
++.studyNoScriptSynthesis {
++  border-top: 1px solid var(--stroke-subtle);
++  padding-top: var(--space-3);
++  margin-top: var(--space-4);
++  color: var(--ink-2);
++  line-height: 1.6;
++}
++
++.studyNoScriptSynthesis > h3 { font-family: var(--font-display); margin: 0 0 var(--space-2); }
++.studyNoScriptSynthesis > p { margin: 0 0 var(--space-2); }
++
++
+ /* Inline invitation from the reading layer into a scene study. */
+ .studyEntry {
+   display: grid;

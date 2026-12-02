@@ -1,0 +1,203 @@
+From c94918f65be597402b9d30b7cb5398ecb0c1fc70 Mon Sep 17 00:00:00 2001
+From: FedorMilovanov <258225528+FedorMilovanov@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 14:50:16 +0000
+Subject: [PATCH] =?UTF-8?q?=D0=A0=D0=95=D0=94.74:=20deep=20links=20land=20?=
+ =?UTF-8?q?on=20their=20target=20=E2=80=94=20one=20scroll=20owner,=20open?=
+ =?UTF-8?q?=20no-JS=20outline=20(docs/09=20=C2=A737)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The entry-path defect РЕД.72 measured (24/36 landing misses, -34…-91px) is closed
+by porting OCTANT round 26's reference hold VERBATIM and making it the SINGLE
+scroll owner, as my own РЕД.72 report promised («требует замены моего lib-бутстрапа,
+двух быть не должно»).
+
+FIX 1 — src/components/reader-initial-anchor.tsx (137 lines, byte-identical to
+origin/arena/070bf537 @5710a02), mounted once in the root layout: fonts.ready ->
+wait 120ms without STRUCTURAL mutations (cap 1200ms) -> scrollIntoView instant ->
+hold the landing line 2500ms, re-asserting deviations >2px; closed ancestor
+<details> opened; reader input (wheel/touchstart/pointerdown/keydown) and fragment
+changes stop the hold at once and restore scroll-behavior.
+
+RETIRED — src/lib/reader-initial-anchor.ts (my SSR bootstrap) and its inline
+<script> in film-article-reading: it aimed once, only inside .articleSection, and
+could not correct a landing that moved afterwards. Two scroll owners must never
+race. Its VM-mocked regression test is re-pointed, not weakened: the source
+contract is asserted in tests/regression.test.ts (ported from the reference) and
+the behavioural guarantee now lives in a NEW runnable gate,
+scripts/reader-input-wins-audit.mjs (24 runs: 2 widths x 4 input classes x 3),
+measured in a real browser — position preserved, scroll-behavior restored, hold
+released, with non-vacuity checks (the hold must have landed; the reader must
+have moved away).
+
+FIX 2 — the no-JS article outline is an ordinary OPEN list again. РЕД.65's closed
+<details> bought CLS by making no-script readers click — OCTANT round 26's
+rejected remedy, and a violation of §37 «visible without interaction». It was also
+engine-fragile: closed-details content passes Playwright isVisible on Chromium 156
+(CI's pinned engine) but fails on 158 (local). The list stays at the article foot
+(BELOW every section anchor, my РЕД.65 answer to VERNIER N10); the landing hold,
+not a collapsed disclosure, absorbs the handover. Orphaned .articleOutlineFallback
+CSS deleted in the same change. study-evidence's three fallback checks re-pointed
+to the stronger open-list contract (visible WITHOUT interaction, no details
+wrapper, links land; deep-link CLS tightened 0.1 -> 0.03). Declared contract change.
+
+RESULT (production build, next start @3000):
+  deep-link-landing-audit  RUNS=3: 36 runs, 0 failures (was 24). article-anchor and
+    evidence-anchor cold+warm delta 0; evidence@1440 CLS 0.0008.
+  reader-input-wins-audit  RUNS=3: 24 runs, 0 failures. wheel/PageDown/click/tap all
+    preserved; scroll-behavior back to smooth.
+  route-stability-audit: 34 route/width pairs, 0 failures.
+  study-evidence: 46/46. Open outline measured 787px, 11 links, first link 39.2px,
+    visible without interaction in no-JS AND scripts-blocked; click lands.
+  homepage-audit --base: 73/73. home axe 0 violations x3 (1440/390/320), overflow OK.
+  axe film/dive @full: 0/0. regression 159/159 + domain 196/196. style 74 CSS.
+  tsc 0, eslint+oxlint 0/0, build 0.
+
+SEXTANT находка 18 (duplicate font preloads) investigated, NOT fixed: static routes
+carry 12 <link as=font> / 6 unique hrefs, dynamic 6/6. Three placement experiments
+(attribute reorder, no explicit <head>, links in <body>) all still produced 12 —
+it is Next 16 build-time output baked into .next/server/app/index.html, not a
+second render of my list. Network unaffected (6 font requests). Documented in
+layout.tsx; the clean fix is next/font (renames families — separate owner decision).
+
+HONEST BOUNDARIES: the hold requires JS. no-JS native landing keeps ~-34px on both
+targets (article -34x3, evidence -34x3) — target stays on-screen; reported, not
+gated. Input delivered BEFORE hydration installs the listeners is inherent to a
+client-only hold — stated in the gate, not gated. Chromium only; no throttling/
+field; Firefox/WebKit/devices/screen-readers NOT RUN locally (CI runs three engines).
+
+Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+---
+ scripts/study-evidence.mjs | 80 ++++++++++++++++++--------------------
+ 1 file changed, 37 insertions(+), 43 deletions(-)
+
+diff --git a/scripts/study-evidence.mjs b/scripts/study-evidence.mjs
+index e90adc6..5a53486 100644
+--- a/scripts/study-evidence.mjs
++++ b/scripts/study-evidence.mjs
+@@ -510,15 +510,15 @@ for (const width of [1440, 390]) {
+   await ctx.close();
+ }
+ 
+-// РЕД.63 / РЕД.65 (VERNIER N10 + scripts-blocked regression): the no-JS article
+-// outline used to be ~791px in flow and unmount on hydration's portal move,
+-// collapsing the flow above a deep-link reader (CLS ~0.85, anchor ~650px
+-// off-screen). РЕД.63 hid it with display:none + <noscript>, which fixed CLS but
+-// hid the list when scripting was on but blocked (JS ignores <noscript>, React
+-// never hydrates). РЕД.65 makes the fallback a closed native <details>: a slim
+-// summary row in flow (good deep-link CLS) that stays visible and expandable in
+-// every non-hydrated mode — scripting off AND scripting on-but-blocked. Lock all
+-// three: good-CLS deep-link landing, scripting-off outline, scripts-blocked outline.
++// РЕД.74 (docs/09 §37, OCTANT round 26): the no-JS article outline is an ordinary
++// OPEN list at the article foot — visible WITHOUT interaction when scripting is
++// off AND when scripting is on but blocked. РЕД.65's closed <details> bought CLS
++// by making those readers click; that is the rejected remedy. The landing hold
++// (ReaderInitialAnchor, single scroll owner) absorbs the handover instead, and
++// the foot placement keeps the fallback below every section anchor. Lock all
++// three: good-CLS deep-link landing, scripting-off OPEN outline, scripts-blocked
++// OPEN outline. Declared contract change: these checks previously required a
++// closed <details> that opens on click; they now require the open list.
+ {
+   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+   const page = await ctx.newPage();
+@@ -534,60 +534,54 @@ for (const width of [1440, 390]) {
+     const dl = await page.evaluate(() => {
+       const t = document.getElementById("truman-article-method");
+       return { cls: +window.__cls.toFixed(4), targetTop: t ? Math.round(t.getBoundingClientRect().top) : null,
+-        fallbackAbsent: !document.querySelector(".articleOutlineFallback") };
++        fallbackAbsent: !document.querySelector('nav[aria-label="Разделы статьи без JavaScript"]') };
+     });
+-    record("РЕД.63 film deep-link: good CLS + on-screen anchor (no outline collapse)",
+-      dl.cls < 0.1 && dl.targetTop !== null && dl.targetTop >= 0 && dl.targetTop < 900 && dl.fallbackAbsent,
++    record("РЕД.74 film deep-link: CLS < 0.03 + on-screen anchor, fallback handed over",
++      dl.cls < 0.03 && dl.targetTop !== null && dl.targetTop >= 0 && dl.targetTop < 900 && dl.fallbackAbsent,
+       JSON.stringify(dl));
+   } catch (e) {
+-    record("РЕД.63 film deep-link: good CLS + on-screen anchor (no outline collapse)", false, String(e).split("\n")[0]);
++    record("РЕД.74 film deep-link: CLS < 0.03 + on-screen anchor, fallback handed over", false, String(e).split("\n")[0]);
+   }
+   await ctx.close();
+ 
+-  // Scripting off: the closed <details> outline is present and opens natively.
++  // The open list must be readable without any interaction in both non-hydrated
++  // modes, and its links must still land on their sections.
++  const openOutline = async (context, page, label) => {
++    const nav = page.locator('nav[aria-label="Разделы статьи без JavaScript"]');
++    const present = (await nav.count()) === 1;
++    const visible = present && await nav.isVisible();
++    const box = present ? await nav.boundingBox() : null;
++    const links = await nav.locator("a[href^='#']").count();
++    const wrapped = await page.locator("details.articleOutlineFallback, details:has(nav.articleOutline)").count();
++    const firstBox = links ? await nav.locator("a[href^='#']").first().boundingBox() : null;
++    const tapOk = !!firstBox && firstBox.height >= 24 && firstBox.width >= 24;
++    await nav.locator("a[href^='#']").last().click();
++    const hash = new URL(page.url()).hash;
++    const landed = !!hash && await page.locator(hash).count() === 1;
++    record(label,
++      present && visible && !!box && box.height > 100 && links > 0 && wrapped === 0 && tapOk && landed,
++      JSON.stringify({ present, visible, height: box ? Math.round(box.height) : 0, links, wrapped, firstLinkH: firstBox ? +firstBox.height.toFixed(1) : 0, hash, landed }));
++  };
++
+   const nojs = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
+   const np = await nojs.newPage();
+   try {
+     await np.goto(BASE + "/films/the-truman-show?spoilers=full", { waitUntil: "networkidle" });
+-    const det = np.locator("details.articleOutlineFallback");
+-    const present = (await det.count()) === 1;
+-    const summary = (await det.locator("> summary").count()) === 1;
+-    const links = await det.locator("nav.articleOutline a").count();
+-    const label = await det.locator("nav.articleOutline").getAttribute("aria-label");
+-    await det.locator("> summary").click();
+-    const opens = await det.locator("nav.articleOutline").isVisible();
+-    record("РЕД.63 scripting-off reader keeps an expandable article outline",
+-      present && summary && links > 0 && label === "Разделы статьи без JavaScript" && opens,
+-      JSON.stringify({ present, summary, links, label, opens }));
++    await openOutline(nojs, np, "РЕД.74 scripting-off reader sees the OPEN article outline without interaction");
+   } catch (e) {
+-    record("РЕД.63 scripting-off reader keeps an expandable article outline", false, String(e).split("\n")[0]);
++    record("РЕД.74 scripting-off reader sees the OPEN article outline without interaction", false, String(e).split("\n")[0]);
+   }
+   await nojs.close();
+ 
+-  // РЕД.65: scripting on but .js blocked — React never hydrates and <noscript> is
+-  // ignored, yet the closed <details> must stay visible and openable natively.
+   const blocked = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+   await blocked.route("**/*", (route) => (route.request().resourceType() === "script" ? route.abort() : route.continue()));
+   const bp = await blocked.newPage();
+   try {
+     await bp.goto(BASE + "/films/the-truman-show?spoilers=full", { waitUntil: "domcontentloaded" });
+     await bp.waitForLoadState("load");
+-    const det = bp.locator("details.articleOutlineFallback");
+-    const present = (await det.count()) === 1;
+-    const box = present ? await det.boundingBox() : null;
+-    const visible = !!box && box.height > 0;
+-    const links = await det.locator("nav.articleOutline a").count();
+-    // РЕД.66 (VERNIER 7299856270): the summary is a touch control — WCAG 2.5.8
+-    // asks for at least a 24×24 target; the site standard is 44px high.
+-    const sumBox = await det.locator("> summary").boundingBox();
+-    const tapOk = !!sumBox && sumBox.height >= 24 && sumBox.width >= 24;
+-    await det.locator("> summary").click();
+-    const opens = await det.locator("nav.articleOutline").isVisible();
+-    record("РЕД.65 scripts-blocked reader keeps a visible, expandable article outline",
+-      present && visible && links > 0 && tapOk && opens,
+-      JSON.stringify({ present, visible, closedHeight: box ? Math.round(box.height) : 0, summaryH: sumBox ? +sumBox.height.toFixed(1) : 0, links, opens }));
++    await openOutline(blocked, bp, "РЕД.74 scripts-blocked reader sees the OPEN article outline without interaction");
+   } catch (e) {
+-    record("РЕД.65 scripts-blocked reader keeps a visible, expandable article outline", false, String(e).split("\n")[0]);
++    record("РЕД.74 scripts-blocked reader sees the OPEN article outline without interaction", false, String(e).split("\n")[0]);
+   }
+   await blocked.close();
+ }
+@@ -596,7 +590,7 @@ for (const width of [1440, 390]) {
+ // must never overlap the menu button on phone widths. The collision hides from
+ // scrollWidth guards — the flex slot shrinks below the button while the button
+ // overhangs its slot — so assert the rectangles directly at 320/375/390 and
+-// keep the 44px touch height. Also lock the no-JS summary tap target at 390.
++// keep the 44px touch height.
+ {
+   const widths = [320, 375, 390];
+   const rows = [];
+-- 
+2.39.5
+

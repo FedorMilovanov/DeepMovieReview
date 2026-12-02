@@ -1,0 +1,16 @@
+--- a/src/styles/article/tables.css
++++ b/src/styles/article/tables.css
+@@ -133,6 +133,13 @@
+   .articleTable thead th:first-child,
+   .articleTable tbody th[scope="row"] { position: static; }
+ }
++/* A two-column corrections table has no middle value to protect. Its 8rem row
++   label plus the 8.75rem floor on the data column need 268px, so a 263px
++   viewport scrolls 5px and the pinned label covers the last cell's edge. Drop
++   the floor only where the table is that narrow; wider tables keep it. */
++@container (max-width: 17rem) {
++  .articleCorrections .articleTable td:nth-child(2):last-child { min-inline-size: 0; }
++}
+ .articleCorrectionEvidence { margin: 0.7rem 0 0; padding-inline-start: 1.1rem; }
+ .articleCorrectionEvidence li + li { margin-top: 0.55rem; }
+ .articleCorrectionEvidence a { color: var(--ink-1); text-underline-offset: 0.2em; }

@@ -1,0 +1,132 @@
+[
+  {
+    "case": "right",
+    "width": 320,
+    "g": {
+      "fv": true,
+      "cardRight": 337.921875,
+      "trackRight": 325.671875,
+      "ringOuterRight": 342.921875,
+      "cardTop": 376.1875,
+      "cardH": 220,
+      "scrollLeft": 0,
+      "maxScroll": 300,
+      "snap": "x mandatory",
+      "overflow": 0
+    }
+  },
+  {
+    "case": "right",
+    "width": 390,
+    "g": {
+      "fv": true,
+      "cardRight": 341.84375,
+      "trackRight": 373.15625,
+      "ringOuterRight": 346.84375,
+      "cardTop": 376.1875,
+      "cardH": 220,
+      "scrollLeft": 0,
+      "maxScroll": 297,
+      "snap": "x mandatory",
+      "overflow": 0
+    }
+  },
+  {
+    "case": "right",
+    "width": 1440,
+    "g": {
+      "fv": true,
+      "cardRight": 760.640625,
+      "trackRight": 1364.359375,
+      "ringOuterRight": 765.640625,
+      "cardTop": 350.8125,
+      "cardH": 284.515625,
+      "scrollLeft": 0,
+      "maxScroll": 97,
+      "snap": "x mandatory",
+      "overflow": 0
+    }
+  },
+  {
+    "case": "gutter",
+    "width": 390,
+    "pos": 0,
+    "g": {
+      "scrollLeft": 0,
+      "padL": 0,
+      "trackLeft": 21.84375,
+      "cardsInLeftGutter": 0,
+      "firstCardLeft": 21.84375,
+      "overflow": 0
+    }
+  },
+  {
+    "case": "gutter",
+    "width": 390,
+    "pos": 0.5,
+    "g": {
+      "scrollLeft": 0,
+      "padL": 0,
+      "trackLeft": 21.84375,
+      "cardsInLeftGutter": 0,
+      "firstCardLeft": 21.84375,
+      "overflow": 0
+    }
+  },
+  {
+    "case": "gutter",
+    "width": 1440,
+    "pos": 0,
+    "g": {
+      "scrollLeft": 0,
+      "padL": 0,
+      "trackLeft": 80.640625,
+      "cardsInLeftGutter": 0,
+      "firstCardLeft": 80.640625,
+      "overflow": 0
+    }
+  },
+  {
+    "case": "gutter",
+    "width": 1440,
+    "pos": 0.5,
+    "g": {
+      "scrollLeft": 0,
+      "padL": 0,
+      "trackLeft": 80.640625,
+      "cardsInLeftGutter": 0,
+      "firstCardLeft": 80.640625,
+      "overflow": 0
+    }
+  },
+  {
+    "case": "forced",
+    "g": {
+      "fv": true,
+      "outlineColor": "rgb(0, 0, 0)",
+      "outlineWidth": "2px",
+      "cardLeft": 80.640625,
+      "trackLeft": 75.640625,
+      "ringOuterLeft": 75.640625,
+      "cardTop": 350.8125,
+      "cardH": 284.515625,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "overflow": 0
+    }
+  },
+  {
+    "case": "transition",
+    "g": {
+      "fv": true,
+      "outlineColor": "rgb(216, 192, 157)",
+      "outlineWidth": "2px",
+      "cardLeft": 80.640625,
+      "trackLeft": 75.640625,
+      "ringOuterLeft": 75.640625,
+      "cardTop": 696.0077514648438,
+      "cardH": 284.515625,
+      "transform": "matrix(1, 0, 0, 1, 0, -3.80476)",
+      "overflow": 0
+    }
+  }
+]

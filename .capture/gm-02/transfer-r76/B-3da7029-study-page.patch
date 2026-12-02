@@ -1,0 +1,81 @@
+From 3da70293ee6ecbdd4e21de5eef07d6c0cdb9b1c4 Mon Sep 17 00:00:00 2001
+From: FedorMilovanov <258225528+FedorMilovanov@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 05:23:26 +0000
+Subject: [PATCH] =?UTF-8?q?=D0=A0=D0=95=D0=94.70:=20SceneStudy=20scripts-b?=
+ =?UTF-8?q?locked=20reading=20fallback=20+=20N12=20font=20preload?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+VERNIER 7301157253 flagged the last <noscript> hole: the Double Exposure
+study (experience-contract Step 1) hid its textual version from scripts-blocked
+browsers (356 words vs 1029, inert shutter). Replace <noscript> with a
+hydration-gated closed <details> (StudyReadingFallback, РЕД.65/68 pattern) that
+opens natively in no-JS AND scripts-blocked and unmounts after real hydration.
+Measured: nojs/blocked 1032 words / 5 articles, js unmounts, axe 0.
+
+N12 (docs/09 §31, OCTANT round 21): @fontsource ships font-display:swap with
+hashed URLs and no preload, reflowing the study title on first paint. Self-host
+the six core faces (latin+cyrillic) with stable URLs (src/styles/fonts.css,
+imported after @fontsource so they win; rare subsets still fall back) and preload
+all six via react-dom preload(). Study CLS 0.1777->0.0000 @390, 0.0092->0.0000
+@1440 (5/5); homepage/film/dive CLS unchanged at 0; only 6 fonts fetch (163KB).
+
+se checks 44 (three-mode fallback parity) + 45 (6 preloads, study CLS<=0.03).
+Gates: se 45/45, style 74, test 159/159 + 196/196, tsc/lint/build 0, home 73/73,
+axe 0 (home x3, study/film/dive js).
+
+Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+---
+ src/app/films/[slug]/study/[studyId]/page.tsx | 25 +++----------------
+ 1 file changed, 3 insertions(+), 22 deletions(-)
+
+diff --git a/src/app/films/[slug]/study/[studyId]/page.tsx b/src/app/films/[slug]/study/[studyId]/page.tsx
+index b468e83..e94f1f6 100644
+--- a/src/app/films/[slug]/study/[studyId]/page.tsx
++++ b/src/app/films/[slug]/study/[studyId]/page.tsx
+@@ -10,10 +10,11 @@ import {
+   listSceneStudies,
+   resolveStudyIllustration,
+ } from "@/data/scene-studies";
+-import { projectSceneStudy, EPISTEMIC_LABELS } from "@/lib/scene-study";
++import { projectSceneStudy } from "@/lib/scene-study";
+ import { parseSpoilerLevel, withSpoilerQuery } from "@/lib/spoilers";
+ import { siteIndexingEnabled } from "@/lib/site-indexing";
+ import { SceneStudy } from "@/components/film-study/scene-study";
++import { StudyReadingFallback } from "@/components/film-study/study-reading-fallback";
+ import { SpoilerLevelControl } from "@/components/spoiler-level-control";
+ import { Breadcrumbs } from "@/components/breadcrumbs";
+ 
+@@ -93,27 +94,7 @@ export default async function FilmStudyPage({ params, searchParams }: StudyPageP
+         <SpoilerLevelControl pathname={pathname} current={level} />
+       </div>
+       <SceneStudy study={study} />
+-      <noscript>
+-        <section className="sectionShell studyNoScript" aria-label="Исследование сцены в режиме чтения">
+-          <h2>{study.title} — текстовая версия</h2>
+-          <p>Интерактивная двойная экспозиция требует JavaScript. Ниже то же содержание в обычном режиме чтения.</p>
+-          {study.beats.map((beat) => (
+-            <article key={beat.id}>
+-              <h3>{beat.timecode} · {beat.label}</h3>
+-              <p>{beat.observation}</p>
+-              <dl>
+-                {study.positions.map((position) => (
+-                  <div key={position.id}>
+-                    <dt>{position.label} · {EPISTEMIC_LABELS[beat.readings[position.id].status]}</dt>
+-                    <dd>{beat.readings[position.id].text}</dd>
+-                  </div>
+-                ))}
+-              </dl>
+-            </article>
+-          ))}
+-          <p><Link href={withSpoilerQuery(`/films/${slug}`, level)}>Читать полную статью →</Link></p>
+-        </section>
+-      </noscript>
++      <StudyReadingFallback study={study} articleHref={withSpoilerQuery(`/films/${slug}`, level)} />
+     </>
+   );
+ }
+-- 
+2.39.5
+

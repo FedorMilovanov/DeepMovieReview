@@ -1,0 +1,13 @@
+--- a/scripts/reading-quality-audit.mjs
++++ b/scripts/reading-quality-audit.mjs
+@@ -1009,6 +1009,10 @@
+           context.waitForEvent("page"),
+           page.locator('.readingOutlinePanel a[href^="#"]').first().click({ modifiers: ["Control"] }),
+         ]);
++        // The new tab starts at about:blank, whose domcontentloaded has already
++        // fired, so waitForLoadState can return before the real navigation and
++        // read an empty hash. Wait until the URL actually leaves about:.
++        await newPage.waitForURL(url => url.protocol !== "about:", { timeout: 15000 });
+         await newPage.waitForLoadState("domcontentloaded");
+         const original = new URL(page.url());
+         const opened = new URL(newPage.url());

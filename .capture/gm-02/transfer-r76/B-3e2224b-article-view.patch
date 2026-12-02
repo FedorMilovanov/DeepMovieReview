@@ -1,0 +1,62 @@
+From 3e2224b8c6366766b5cf33c1e7229cecfd15a685 Mon Sep 17 00:00:00 2001
+From: FedorMilovanov <258225528+FedorMilovanov@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 03:26:49 +0000
+Subject: [PATCH] =?UTF-8?q?=D0=A0=D0=95=D0=94.65:=20outline=20survives=20s?=
+ =?UTF-8?q?cripts-blocked=20=E2=80=94=20native=20details=20fallback=20at?=
+ =?UTF-8?q?=20article=20foot?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+РЕД.63 hid the SSR outline with display:none and restored it via <noscript>;
+scripts-blocked browsers ignore <noscript> and never hydrate, so the outline
+vanished visually and from the AX tree (VERNIER 7298739219, SEXTANT 7298885953).
+
+Replace with a closed native <details> fallback (28px closed, 11 links,
+opens without JS) and move ReadingOutline to the end of <article> so the
+hydration-time removal sits below every section anchor: deep-link CLS stays
+at the РЕД.63 win (1440 0.0281/+160, 390 0.0023/+139; #evidence-* identical).
+The header portal path is unchanged. study-evidence grows a scripts-blocked
+outline check (39 checks).
+
+Gates: se 39/39, test 159/0, domain 196/196, tsc 0, lint 0, build 0,
+homepage-audit --base 73/73, axe 0x3. reader-regression chromium 45/93 with
+48 failures byte-identical to baseline 524cec5 (pre-existing /article
+contract drift from 155dc6e/47a638b; not touched, handed to IRIS/GAUGE).
+
+Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+---
+ src/components/film-article/article-view.tsx | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/src/components/film-article/article-view.tsx b/src/components/film-article/article-view.tsx
+index 0507c8e..9bf2753 100644
+--- a/src/components/film-article/article-view.tsx
++++ b/src/components/film-article/article-view.tsx
+@@ -479,8 +479,6 @@ export function ArticleView({
+         </div>
+       </header>
+ 
+-      <ReadingOutline sections={readingSections} fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")} />
+-
+       {visibleSections.map((section) => (
+         <section
+           key={section.id}
+@@ -562,6 +560,14 @@ export function ArticleView({
+           </details>
+         </footer>
+       ) : null}
++
++      {/* РЕД.65 — the outline lives at the foot of the article so its no-JS/blocked
++          fallback sits BELOW every section anchor. Hydration portals the interactive
++          control into the reserved header slot and unmounts the fallback; with the
++          fallback below the reader's anchor, that removal shifts nothing above the
++          viewport, keeping deep-link CLS good (VERNIER N10). The fallback is a closed
++          native <details>, available with scripting off AND on-but-blocked. */}
++      <ReadingOutline sections={readingSections} fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")} />
+     </article>
+   );
+ }
+-- 
+2.39.5
+

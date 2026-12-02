@@ -1,0 +1,92 @@
+[
+  {
+    "width": 320,
+    "g": {
+      "scrollLeft": 288,
+      "maxScroll": 305,
+      "trackLeft": 17.921875,
+      "trackRight": 320.671875,
+      "padL": 0,
+      "padR": 0,
+      "cards": [
+        {
+          "left": -270.078125,
+          "right": 49.921875,
+          "top": 536.1875,
+          "h": 220,
+          "tag": "A"
+        },
+        {
+          "left": 18.390625,
+          "right": 338.390625,
+          "top": 536.1875,
+          "h": 220,
+          "tag": "DIV"
+        }
+      ],
+      "inLeftGutter": 1,
+      "inRightGutter": 1,
+      "overflow": 0
+    }
+  },
+  {
+    "width": 390,
+    "g": {
+      "scrollLeft": 302,
+      "maxScroll": 302,
+      "trackLeft": 21.84375,
+      "trackRight": 368.15625,
+      "padL": 0,
+      "padR": 0,
+      "cards": [
+        {
+          "left": -280.15625,
+          "right": 39.84375,
+          "top": 536.1875,
+          "h": 220,
+          "tag": "A"
+        },
+        {
+          "left": 47.515625,
+          "right": 367.515625,
+          "top": 536.1875,
+          "h": 220,
+          "tag": "DIV"
+        }
+      ],
+      "inLeftGutter": 1,
+      "inRightGutter": 0,
+      "overflow": 0
+    }
+  },
+  {
+    "width": 1440,
+    "g": {
+      "scrollLeft": 97,
+      "maxScroll": 97,
+      "trackLeft": 80.640625,
+      "trackRight": 1359.359375,
+      "padL": 0,
+      "padR": 0,
+      "cards": [
+        {
+          "left": -16.359375,
+          "right": 663.640625,
+          "top": 539.8125,
+          "h": 284.515625,
+          "tag": "A"
+        },
+        {
+          "left": 679.640625,
+          "right": 1359.640625,
+          "top": 539.8125,
+          "h": 284.515625,
+          "tag": "DIV"
+        }
+      ],
+      "inLeftGutter": 1,
+      "inRightGutter": 1,
+      "overflow": 0
+    }
+  }
+]

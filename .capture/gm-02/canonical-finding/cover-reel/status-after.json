@@ -1,0 +1,98 @@
+[
+  {
+    "width": 320,
+    "draft": {
+      "rightSlot": "В разработке",
+      "leftAvailability": null,
+      "occurrences": 1,
+      "label": "Форсаж (2001) — в разработке",
+      "role": "group",
+      "statusInsideCard": true,
+      "statusClipped": false,
+      "statusH": 23,
+      "statusW": 110,
+      "captionOverflow": 0,
+      "radius": "999px",
+      "borderColor": "rgba(232, 203, 161, 0.55)",
+      "cardOverflowX": 0
+    },
+    "published": {
+      "availability": "Опубликовано",
+      "cta": true,
+      "status": null
+    },
+    "errors": 0
+  },
+  {
+    "width": 390,
+    "draft": {
+      "rightSlot": "В разработке",
+      "leftAvailability": null,
+      "occurrences": 1,
+      "label": "Форсаж (2001) — в разработке",
+      "role": "group",
+      "statusInsideCard": true,
+      "statusClipped": false,
+      "statusH": 23,
+      "statusW": 110,
+      "captionOverflow": 0,
+      "radius": "999px",
+      "borderColor": "rgba(232, 203, 161, 0.55)",
+      "cardOverflowX": 0
+    },
+    "published": {
+      "availability": "Опубликовано",
+      "cta": true,
+      "status": null
+    },
+    "errors": 0
+  },
+  {
+    "width": 768,
+    "draft": {
+      "rightSlot": "В разработке",
+      "leftAvailability": null,
+      "occurrences": 1,
+      "label": "Форсаж (2001) — в разработке",
+      "role": "group",
+      "statusInsideCard": true,
+      "statusClipped": false,
+      "statusH": 23,
+      "statusW": 110,
+      "captionOverflow": 0,
+      "radius": "999px",
+      "borderColor": "rgba(232, 203, 161, 0.55)",
+      "cardOverflowX": 0
+    },
+    "published": {
+      "availability": "Опубликовано",
+      "cta": true,
+      "status": null
+    },
+    "errors": 0
+  },
+  {
+    "width": 1440,
+    "draft": {
+      "rightSlot": "В разработке",
+      "leftAvailability": null,
+      "occurrences": 1,
+      "label": "Форсаж (2001) — в разработке",
+      "role": "group",
+      "statusInsideCard": true,
+      "statusClipped": false,
+      "statusH": 23,
+      "statusW": 110,
+      "captionOverflow": 0,
+      "radius": "999px",
+      "borderColor": "rgba(232, 203, 161, 0.55)",
+      "cardOverflowX": 0
+    },
+    "published": {
+      "availability": "Опубликовано",
+      "cta": true,
+      "status": null
+    },
+    "errors": 0
+  }
+]

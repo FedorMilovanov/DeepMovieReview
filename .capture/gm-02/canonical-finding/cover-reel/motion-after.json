@@ -1,0 +1,37 @@
+{
+  "samples": [
+    {
+      "t": "matrix(1, 0, 0, 1, 0, -2.94097)",
+      "video": "0.822402",
+      "poster": "matrix(1.01067, 0, 0, 1.01067, 0, 0)"
+    },
+    {
+      "t": "matrix(1, 0, 0, 1, 0, -3.90703)",
+      "video": "0.924866",
+      "poster": "matrix(1.01764, 0, 0, 1.01764, 0, 0)"
+    },
+    {
+      "t": "matrix(1, 0, 0, 1, 0, -3.99958)",
+      "video": "0.983483",
+      "poster": "matrix(1.01955, 0, 0, 1.01955, 0, 0)"
+    },
+    {
+      "t": "matrix(1, 0, 0, 1, 0, -4)",
+      "video": "1",
+      "poster": "matrix(1.02, 0, 0, 1.02, 0, 0)"
+    },
+    {
+      "t": "matrix(1, 0, 0, 1, 0, -4)",
+      "video": "1",
+      "poster": "matrix(1.02, 0, 0, 1.02, 0, 0)"
+    }
+  ],
+  "focus": {
+    "outline": "2px solid",
+    "offset": "3px",
+    "ringLeft": 75.640625,
+    "trackLeft": 80.640625,
+    "trackOverflowX": "auto",
+    "clippedLeft": true
+  }
+}

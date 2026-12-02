@@ -1,0 +1,213 @@
+{
+  "tag": "focus-before",
+  "base": "http://127.0.0.1:3213",
+  "rows": [
+    {
+      "width": 390,
+      "dpr": 1,
+      "tabs": 6,
+      "reached": true,
+      "geom": {
+        "focusVisible": true,
+        "outline": "2px solid rgb(216, 192, 157)",
+        "cardLeft": 21.84375,
+        "cardTop": 376.1875,
+        "cardH": 220,
+        "cardW": 320,
+        "trackLeft": 21.84375,
+        "ringOuterLeft": 16.84375,
+        "trackMarginInline": "0px/0px",
+        "trackPaddingInline": "0px/0px",
+        "scrollPadding": "auto",
+        "scrollSnap": "x mandatory",
+        "trackScrollLeft": 0,
+        "docOverflow": 0
+      },
+      "shot": "/tmp/focus/focus-before-390-dpr1.png"
+    },
+    {
+      "width": 390,
+      "dpr": 1.25,
+      "tabs": 6,
+      "reached": true,
+      "geom": {
+        "focusVisible": true,
+        "outline": "2px solid rgb(216, 192, 157)",
+        "cardLeft": 21.84375,
+        "cardTop": 376.1875,
+        "cardH": 220,
+        "cardW": 320,
+        "trackLeft": 21.84375,
+        "ringOuterLeft": 16.84375,
+        "trackMarginInline": "0px/0px",
+        "trackPaddingInline": "0px/0px",
+        "scrollPadding": "auto",
+        "scrollSnap": "x mandatory",
+        "trackScrollLeft": 0,
+        "docOverflow": 0
+      },
+      "shot": "/tmp/focus/focus-before-390-dpr1_25.png"
+    },
+    {
+      "width": 390,
+      "dpr": 2,
+      "tabs": 6,
+      "reached": true,
+      "geom": {
+        "focusVisible": true,
+        "outline": "2px solid rgb(216, 192, 157)",
+        "cardLeft": 21.84375,
+        "cardTop": 376.1875,
+        "cardH": 220,
+        "cardW": 320,
+        "trackLeft": 21.84375,
+        "ringOuterLeft": 16.84375,
+        "trackMarginInline": "0px/0px",
+        "trackPaddingInline": "0px/0px",
+        "scrollPadding": "auto",
+        "scrollSnap": "x mandatory",
+        "trackScrollLeft": 0,
+        "docOverflow": 0
+      },
+      "shot": "/tmp/focus/focus-before-390-dpr2.png"
+    },
+    {
+      "width": 820,
+      "dpr": 1,
+      "tabs": 7,
+      "reached": true,
+      "geom": {
+        "focusVisible": true,
+        "outline": "2px solid rgb(216, 192, 157)",
+        "cardLeft": 45.921875,
+        "cardTop": 361.59375,
+        "cardH": 262,
+        "cardW": 626.203125,
+        "trackLeft": 45.921875,
+        "ringOuterLeft": 40.921875,
+        "trackMarginInline": "0px/0px",
+        "trackPaddingInline": "0px/0px",
+        "scrollPadding": "auto",
+        "scrollSnap": "x mandatory",
+        "trackScrollLeft": 0,
+        "docOverflow": 0
+      },
+      "shot": "/tmp/focus/focus-before-820-dpr1.png"
+    },
+    {
+      "width": 820,
+      "dpr": 1.25,
+      "tabs": 7,
+      "reached": true,
+      "geom": {
+        "focusVisible": true,
+        "outline": "2px solid rgb(216, 192, 157)",
+        "cardLeft": 45.921875,
+        "cardTop": 361.59375,
+        "cardH": 262,
+        "cardW": 626.203125,
+        "trackLeft": 45.921875,
+        "ringOuterLeft": 40.921875,
+        "trackMarginInline": "0px/0px",
+        "trackPaddingInline": "0px/0px",
+        "scrollPadding": "auto",
+        "scrollSnap": "x mandatory",
+        "trackScrollLeft": 0,
+        "docOverflow": 0
+      },
+      "shot": "/tmp/focus/focus-before-820-dpr1_25.png"
+    },
+    {
+      "width": 820,
+      "dpr": 2,
+      "tabs": 7,
+      "reached": true,
+      "geom": {
+        "focusVisible": true,
+        "outline": "2px solid rgb(216, 192, 157)",
+        "cardLeft": 45.921875,
+        "cardTop": 361.59375,
+        "cardH": 262,
+        "cardW": 626.203125,
+        "trackLeft": 45.921875,
+        "ringOuterLeft": 40.921875,
+        "trackMarginInline": "0px/0px",
+        "trackPaddingInline": "0px/0px",
+        "scrollPadding": "auto",
+        "scrollSnap": "x mandatory",
+        "trackScrollLeft": 0,
+        "docOverflow": 0
+      },
+      "shot": "/tmp/focus/focus-before-820-dpr2.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "tabs": 7,
+      "reached": true,
+      "geom": {
+        "focusVisible": true,
+        "outline": "2px solid rgb(216, 192, 157)",
+        "cardLeft": 80.640625,
+        "cardTop": 350.8125,
+        "cardH": 284.515625,
+        "cardW": 680,
+        "trackLeft": 80.640625,
+        "ringOuterLeft": 75.640625,
+        "trackMarginInline": "0px/0px",
+        "trackPaddingInline": "0px/0px",
+        "scrollPadding": "auto",
+        "scrollSnap": "x mandatory",
+        "trackScrollLeft": 0,
+        "docOverflow": 0
+      },
+      "shot": "/tmp/focus/focus-before-1440-dpr1.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1.25,
+      "tabs": 7,
+      "reached": true,
+      "geom": {
+        "focusVisible": true,
+        "outline": "2px solid rgb(216, 192, 157)",
+        "cardLeft": 80.640625,
+        "cardTop": 350.8125,
+        "cardH": 284.515625,
+        "cardW": 680,
+        "trackLeft": 80.640625,
+        "ringOuterLeft": 75.640625,
+        "trackMarginInline": "0px/0px",
+        "trackPaddingInline": "0px/0px",
+        "scrollPadding": "auto",
+        "scrollSnap": "x mandatory",
+        "trackScrollLeft": 0,
+        "docOverflow": 0
+      },
+      "shot": "/tmp/focus/focus-before-1440-dpr1_25.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 2,
+      "tabs": 7,
+      "reached": true,
+      "geom": {
+        "focusVisible": true,
+        "outline": "2px solid rgb(216, 192, 157)",
+        "cardLeft": 80.640625,
+        "cardTop": 350.8125,
+        "cardH": 284.515625,
+        "cardW": 680,
+        "trackLeft": 80.640625,
+        "ringOuterLeft": 75.640625,
+        "trackMarginInline": "0px/0px",
+        "trackPaddingInline": "0px/0px",
+        "scrollPadding": "auto",
+        "scrollSnap": "x mandatory",
+        "trackScrollLeft": 0,
+        "docOverflow": 0
+      },
+      "shot": "/tmp/focus/focus-before-1440-dpr2.png"
+    }
+  ]
+}

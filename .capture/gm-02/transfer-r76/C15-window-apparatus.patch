@@ -1,0 +1,56 @@
+diff --git a/scripts/canonical-reader-audit.mjs b/scripts/canonical-reader-audit.mjs
+index a284cde..0bf0f51 100644
+--- a/scripts/canonical-reader-audit.mjs
++++ b/scripts/canonical-reader-audit.mjs
+@@ -107,10 +107,29 @@ try {
+       // снятие оглавления над целью). Мерим каждый кадр от первого кадра
+       // приземления до конца окна. Допуск тот же — 3px, ничего не ослаблено.
+       await page.addInitScript(id => {
+-        const state = { everArrived: false, arrivedAtMs: null, maxAfterArrival: 0, worstDelta: 0, worstAtMs: null, frames: 0, cls: 0 };
++        const state = { everArrived: false, arrivedAtMs: null, maxAfterArrival: 0, worstDelta: 0, worstAtMs: null, frames: 0, cls: 0, maxSourceShift: 0 };
+         window.__canonicalWindow = state;
++        // The apparatus is part of the measurement. GAUGE §AJ5 showed a per-frame
++        // sampler perturbs event order; measured here, the direction is not fixed:
++        // at 1440px the rAF sampler alone caught the 307px excursion 0/3, while
++        // rAF plus this sources observer caught it 3/3. The observer alone caught
++        // 0/3 — layout-shift sources do not carry this class at all. So both
++        // signals are kept and asserted, and the apparatus is recorded.
+         new PerformanceObserver(list => {
+-          for (const entry of list.getEntries()) if (!entry.hadRecentInput) state.cls += entry.value;
++          for (const entry of list.getEntries()) {
++            if (entry.hadRecentInput) continue;
++            state.cls += entry.value;
++            const element = document.getElementById(id);
++            if (!element) continue;
++            for (const source of entry.sources ?? []) {
++              const node = source.node;
++              if (!node) continue;
++              if (node === element || element.contains(node) || (node.contains && node.contains(element))) {
++                const moved = Math.abs((source.currentRect?.y ?? 0) - (source.previousRect?.y ?? 0));
++                if (moved > state.maxSourceShift) state.maxSourceShift = moved;
++              }
++            }
++          }
+         }).observe({ type: "layout-shift", buffered: true });
+         const tick = () => {
+           const element = document.getElementById(id);
+@@ -151,6 +170,8 @@ try {
+           worstDelta: +state.worstDelta.toFixed(4),
+           worstAtMs: state.worstAtMs === null ? null : +state.worstAtMs.toFixed(1),
+           coldCls: +state.cls.toFixed(4),
++          maxSourceShift: +state.maxSourceShift.toFixed(4),
++          apparatus: "raf+layout-shift-sources",
+         };
+       });
+       assert.ok(landingWindow.frames > 0, `cold paragraph window sampled no frames ${width}px`);
+@@ -159,6 +180,10 @@ try {
+         landingWindow.maxAfterArrival <= 3,
+         `cold paragraph left the landing window ${width}px @${fontDelayMs}ms: ${JSON.stringify(landingWindow)}`,
+       );
++      assert.ok(
++        landingWindow.maxSourceShift <= 3,
++        `cold paragraph target was itself shifted ${width}px @${fontDelayMs}ms: ${JSON.stringify(landingWindow)}`,
++      );
+       results.push({ mode: "cold-anchor", width, height, targetId, fontDelayMs, delayedFonts, geometry, landingWindow });
+       checkpoint();
+     } finally { await context.close(); }

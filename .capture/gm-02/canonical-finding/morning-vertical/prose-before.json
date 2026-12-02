@@ -1,0 +1,132 @@
+{
+  "tag": "before",
+  "url": "http://127.0.0.1:3000/films/the-truman-show/study/morning?spoilers=NONE",
+  "rows": [
+    {
+      "js": false,
+      "width": 320,
+      "closed": {
+        "exists": true,
+        "open": false,
+        "h": 153,
+        "doc": 4239
+      },
+      "opened": {
+        "open": true,
+        "words": 784,
+        "counters": 0,
+        "limits": 0,
+        "synthesis": 0,
+        "deltas": 0,
+        "counterInView": null,
+        "synthesisInView": null,
+        "overflow": 0
+      }
+    },
+    {
+      "js": false,
+      "width": 390,
+      "closed": {
+        "exists": true,
+        "open": false,
+        "h": 153,
+        "doc": 3997
+      },
+      "opened": {
+        "open": true,
+        "words": 784,
+        "counters": 0,
+        "limits": 0,
+        "synthesis": 0,
+        "deltas": 0,
+        "counterInView": null,
+        "synthesisInView": null,
+        "overflow": 0
+      }
+    },
+    {
+      "js": false,
+      "width": 1440,
+      "closed": {
+        "exists": true,
+        "open": false,
+        "h": 126,
+        "doc": 2696
+      },
+      "opened": {
+        "open": true,
+        "words": 784,
+        "counters": 0,
+        "limits": 0,
+        "synthesis": 0,
+        "deltas": 0,
+        "counterInView": null,
+        "synthesisInView": null,
+        "overflow": 0
+      }
+    },
+    {
+      "js": true,
+      "width": 320,
+      "closed": {
+        "exists": true,
+        "open": false,
+        "h": 153,
+        "doc": 4239
+      },
+      "opened": {
+        "open": true,
+        "words": 784,
+        "counters": 0,
+        "limits": 0,
+        "synthesis": 0,
+        "deltas": 0,
+        "counterInView": null,
+        "synthesisInView": null,
+        "overflow": 0
+      }
+    },
+    {
+      "js": true,
+      "width": 390,
+      "closed": {
+        "exists": true,
+        "open": false,
+        "h": 153,
+        "doc": 3997
+      },
+      "opened": {
+        "open": true,
+        "words": 784,
+        "counters": 0,
+        "limits": 0,
+        "synthesis": 0,
+        "deltas": 0,
+        "counterInView": null,
+        "synthesisInView": null,
+        "overflow": 0
+      }
+    },
+    {
+      "js": true,
+      "width": 1440,
+      "closed": {
+        "exists": true,
+        "open": false,
+        "h": 126,
+        "doc": 2696
+      },
+      "opened": {
+        "open": true,
+        "words": 784,
+        "counters": 0,
+        "limits": 0,
+        "synthesis": 0,
+        "deltas": 0,
+        "counterInView": null,
+        "synthesisInView": null,
+        "overflow": 0
+      }
+    }
+  ]
+}

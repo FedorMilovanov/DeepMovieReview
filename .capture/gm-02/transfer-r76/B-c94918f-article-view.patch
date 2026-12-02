@@ -1,0 +1,100 @@
+From c94918f65be597402b9d30b7cb5398ecb0c1fc70 Mon Sep 17 00:00:00 2001
+From: FedorMilovanov <258225528+FedorMilovanov@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 14:50:16 +0000
+Subject: [PATCH] =?UTF-8?q?=D0=A0=D0=95=D0=94.74:=20deep=20links=20land=20?=
+ =?UTF-8?q?on=20their=20target=20=E2=80=94=20one=20scroll=20owner,=20open?=
+ =?UTF-8?q?=20no-JS=20outline=20(docs/09=20=C2=A737)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The entry-path defect РЕД.72 measured (24/36 landing misses, -34…-91px) is closed
+by porting OCTANT round 26's reference hold VERBATIM and making it the SINGLE
+scroll owner, as my own РЕД.72 report promised («требует замены моего lib-бутстрапа,
+двух быть не должно»).
+
+FIX 1 — src/components/reader-initial-anchor.tsx (137 lines, byte-identical to
+origin/arena/070bf537 @5710a02), mounted once in the root layout: fonts.ready ->
+wait 120ms without STRUCTURAL mutations (cap 1200ms) -> scrollIntoView instant ->
+hold the landing line 2500ms, re-asserting deviations >2px; closed ancestor
+<details> opened; reader input (wheel/touchstart/pointerdown/keydown) and fragment
+changes stop the hold at once and restore scroll-behavior.
+
+RETIRED — src/lib/reader-initial-anchor.ts (my SSR bootstrap) and its inline
+<script> in film-article-reading: it aimed once, only inside .articleSection, and
+could not correct a landing that moved afterwards. Two scroll owners must never
+race. Its VM-mocked regression test is re-pointed, not weakened: the source
+contract is asserted in tests/regression.test.ts (ported from the reference) and
+the behavioural guarantee now lives in a NEW runnable gate,
+scripts/reader-input-wins-audit.mjs (24 runs: 2 widths x 4 input classes x 3),
+measured in a real browser — position preserved, scroll-behavior restored, hold
+released, with non-vacuity checks (the hold must have landed; the reader must
+have moved away).
+
+FIX 2 — the no-JS article outline is an ordinary OPEN list again. РЕД.65's closed
+<details> bought CLS by making no-script readers click — OCTANT round 26's
+rejected remedy, and a violation of §37 «visible without interaction». It was also
+engine-fragile: closed-details content passes Playwright isVisible on Chromium 156
+(CI's pinned engine) but fails on 158 (local). The list stays at the article foot
+(BELOW every section anchor, my РЕД.65 answer to VERNIER N10); the landing hold,
+not a collapsed disclosure, absorbs the handover. Orphaned .articleOutlineFallback
+CSS deleted in the same change. study-evidence's three fallback checks re-pointed
+to the stronger open-list contract (visible WITHOUT interaction, no details
+wrapper, links land; deep-link CLS tightened 0.1 -> 0.03). Declared contract change.
+
+RESULT (production build, next start @3000):
+  deep-link-landing-audit  RUNS=3: 36 runs, 0 failures (was 24). article-anchor and
+    evidence-anchor cold+warm delta 0; evidence@1440 CLS 0.0008.
+  reader-input-wins-audit  RUNS=3: 24 runs, 0 failures. wheel/PageDown/click/tap all
+    preserved; scroll-behavior back to smooth.
+  route-stability-audit: 34 route/width pairs, 0 failures.
+  study-evidence: 46/46. Open outline measured 787px, 11 links, first link 39.2px,
+    visible without interaction in no-JS AND scripts-blocked; click lands.
+  homepage-audit --base: 73/73. home axe 0 violations x3 (1440/390/320), overflow OK.
+  axe film/dive @full: 0/0. regression 159/159 + domain 196/196. style 74 CSS.
+  tsc 0, eslint+oxlint 0/0, build 0.
+
+SEXTANT находка 18 (duplicate font preloads) investigated, NOT fixed: static routes
+carry 12 <link as=font> / 6 unique hrefs, dynamic 6/6. Three placement experiments
+(attribute reorder, no explicit <head>, links in <body>) all still produced 12 —
+it is Next 16 build-time output baked into .next/server/app/index.html, not a
+second render of my list. Network unaffected (6 font requests). Documented in
+layout.tsx; the clean fix is next/font (renames families — separate owner decision).
+
+HONEST BOUNDARIES: the hold requires JS. no-JS native landing keeps ~-34px on both
+targets (article -34x3, evidence -34x3) — target stays on-screen; reported, not
+gated. Input delivered BEFORE hydration installs the listeners is inherent to a
+client-only hold — stated in the gate, not gated. Chromium only; no throttling/
+field; Firefox/WebKit/devices/screen-readers NOT RUN locally (CI runs three engines).
+
+Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+---
+ src/components/film-article/article-view.tsx | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/src/components/film-article/article-view.tsx b/src/components/film-article/article-view.tsx
+index 8f0192e..1520606 100644
+--- a/src/components/film-article/article-view.tsx
++++ b/src/components/film-article/article-view.tsx
+@@ -570,12 +570,12 @@ export function ArticleView({
+         </footer>
+       ) : null}
+ 
+-      {/* РЕД.65 — the outline lives at the foot of the article so its no-JS/blocked
+-          fallback sits BELOW every section anchor. Hydration portals the interactive
+-          control into the reserved header slot and unmounts the fallback; with the
+-          fallback below the reader's anchor, that removal shifts nothing above the
+-          viewport, keeping deep-link CLS good (VERNIER N10). The fallback is a closed
+-          native <details>, available with scripting off AND on-but-blocked. */}
++      {/* РЕД.65/РЕД.74 — the outline lives at the foot of the article so its no-JS/
++          blocked fallback sits BELOW every section anchor: hydration's handover
++          shifts nothing above the reader's landing (VERNIER N10). Since РЕД.74 the
++          fallback is an ordinary OPEN list, visible without interaction in every
++          non-hydrated mode (docs/09 §37); the landing hold, not a collapsed
++          disclosure, is what keeps the entry stable. */}
+       <ReadingOutline sections={readingSections} fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")} />
+     </article>
+   );
+-- 
+2.39.5
+

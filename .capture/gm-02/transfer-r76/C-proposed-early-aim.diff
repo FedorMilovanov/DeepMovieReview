@@ -1,0 +1,16 @@
+--- /home/user/DeepMovieReview/src/components/reader-initial-anchor.tsx	2026-12-01 14:14:19.708140562 +0000
++++ src/components/reader-initial-anchor.tsx	2026-12-01 16:59:38.757753954 +0000
+@@ -118,6 +118,13 @@
+ 
+     const start = () => {
+       if (stopped) return;
++      // Aim once immediately: the reader must not stare at a mislanded page
++      // while we wait for structural quiet. The hold below still corrects any
++      // later shift, so this only removes the window, it does not replace the
++      // hold. Without this first aim the landing is off for as long as the
++      // quiet wait lasts (up to MAX_WAIT_MS), which the canonical cold-anchor
++      // gate samples and reports as a miss at a varying viewport.
++      land();
+       frame = requestAnimationFrame(wait);
+     };
+ 
