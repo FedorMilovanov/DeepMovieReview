@@ -82,7 +82,7 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
     title: sessionDefinition.title,
     line: "Один кадр. Пять предметов. Три свидетеля одного события.",
     note: "Около десяти минут · материал ранних поворотов",
-    timecode: "00:35:10",
+    timecode: formatTimecode(sessionDefinition.opening.timecodeSeconds),
   } : undefined;
   const kitchenDefinition = getFilmSessionDefinition(film.slug, "truman-session-02");
   // The kitchen chapter carries the second instrument: the reader meets the
@@ -103,7 +103,7 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
     note: kitchenOpen
       ? "Около десяти минут · материал середины фильма"
       : `Откроется на уровне «${spoilerLevelName(kitchenDefinition.minSpoilerLevel)}» — это ваш выбор`,
-    timecode: "00:54:25",
+    timecode: formatTimecode(kitchenDefinition.opening.timecodeSeconds),
   } : undefined;
   const visibleModules = getVisibleFilmModules(modules, spoilerLevel);
   const sourceRecords = visibleModules.flatMap((module) => module.kind === "sources-method" ? module.sources : []);

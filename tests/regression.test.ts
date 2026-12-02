@@ -8334,3 +8334,22 @@ test("a session's printed timecode agrees with the seconds it stores", () => {
   }
   assert.ok(checked > 0, "no session prints a timecode, so this checks nothing");
 });
+
+test("a session invitation prints the clock of the session it opens, not one typed into the page", () => {
+  // The page used to carry `timecode: "00:35:10"` and `timecode: "00:54:25"` as
+  // literals beside the two session links. Both happened to be right, but
+  // nothing tied them to the sessions: moving a session to another frame would
+  // leave the invitation advertising the old one, and every other gate would
+  // stay green because no test read this file at all.
+  const source = readFileSync("src/app/films/[slug]/page.tsx", "utf8");
+  const typed = source.match(/timecode:\s*"\d{1,2}:\d{2}(?::\d{2})?"/g) ?? [];
+  assert.deepEqual(typed, [],
+    "the invitation prints a clock typed into the page, so it cannot follow the session");
+  const derived = [...source.matchAll(/timecode:\s*formatTimecode\((\w+)\.opening\.timecodeSeconds\)/g)]
+    .map((match) => match[1]);
+  assert.deepEqual([...derived].sort(), ["kitchenDefinition", "sessionDefinition"],
+    "each of the two invitations must read the clock of its own session definition");
+  // And the two definitions really are different sessions, so a single clock is
+  // not being printed twice by accident.
+  assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
+});

@@ -43,15 +43,30 @@ if (wired.length > 0) {
   // must be mounted with the block's own support, immediately after the text.
   const view = stripComments(readFileSync("src/components/film-article/article-view.tsx", "utf8"));
   assert.match(view, /<ClaimLedgerNote support=\{block\.support\} evidenceById=\{evidenceById\} \/>/);
-  const notes = (view.match(/<ClaimLedgerNote\b/g) ?? []).length;
-  assert.ok(notes >= 1, "article-view renders no ledger note");
-  // A note may not outnumber the regions that can carry one.
-  assert.ok(notes <= measured.citing + measured.uncited, `${notes} note mounts for ${measured.citing} citing regions`);
+  // Position, not count: the note is mounted in the component that prints the
+  // block, directly after it — not once in the page, not in a wrapper.
+  const blockView = view.slice(view.indexOf("function ArticleBlockView"),
+    view.indexOf("function ArticleReadingBlock"));
+  assert.match(blockView, /data-reading-block[^>]*>[\s\S]{0,200}<ClaimLedgerNote\b/,
+    "the ledger note is mounted beside the block whose support it reports");
 }
 ```
 
 Плюс: не требует рендера, ловит удаление ноты из блока, ловит монтаж ноты мимо блока.
 Минус: не считает фактически отрендеренные ноты.
+
+**Правка от 2026-12-02 (находка §17 BJ).** В первой редакции здесь стояла вторая проверка
+`assert.ok(notes <= measured.citing + measured.uncited)` — **она не может упасть и поэтому снята**.
+`notes` считает вхождения `<ClaimLedgerNote` в *исходнике*, а монтаж один (`:202`) и стоит внутри
+`ArticleBlockView`, который вызывается из `readingBlocks(section).map(...)`. Одна строка исходника
+печатает столько нот, сколько блоков в разделе, поэтому `notes = 1` при любом положительном `citing`,
+и верхняя граница выполняется всегда. Утверждение, которое не может быть ложным, вреднее
+отсутствующего: отсутствие видно, ложная защита — нет. Проверка заменена на позиционную
+(нота внутри `ArticleBlockView`, сразу после `data-reading-block`) — она падает и при переносе
+монтажа в обёртку, и при выносе его в `readingBlocks().map`, где число нот действительно меняется.
+
+В нижнем патче (`printed <= rows.length`) граница **остаётся**: там `printed` — счёт по рендеру
+`renderToStaticMarkup` на каждый блок, а не по исходнику, и утверждение может быть ложным.
 
 ## Вариант B: считать по данным, а не по компонентам
 
