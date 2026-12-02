@@ -1,12 +1,13 @@
-// Simulate successful slow external scripts, inspect the 5s recovery and later hydration.
+// Simulate successful slow external scripts, inspect recovery and later hydration.
 // Usage: BROWSER_DIR=<prefix> node slow-outline-recovery.mjs <base-url> <label>
 import path from 'node:path';import{pathToFileURL}from'node:url';
 const root=process.env.BROWSER_DIR;const [input,label]=process.argv.slice(2);if(!root||!input||!label)throw Error('BROWSER_DIR, URL and label required');const base=input.replace(/\/$/,'');const pkg=path.join(root,'node_modules');
 const {chromium}=await import(pathToFileURL(path.join(pkg,'playwright-core/index.mjs')).href);const {default:C}=await import(pathToFileURL(path.join(pkg,'@sparticuz/chromium/build/index.js')).href);
 const width=Number(process.env.VIEWPORT_WIDTH??1440),height=width===390?844:900;
+const delays=(process.env.SCRIPT_DELAYS??'2000,7000').split(',').map(Number);if(delays.some(x=>!Number.isFinite(x)||x<0||x>11000))throw Error('SCRIPT_DELAYS must be 0..11000ms');
 const browser=await chromium.launch({executablePath:await C.executablePath(),headless:true,args:['--no-sandbox']});
-console.log(JSON.stringify({kind:'metadata',browser:browser.version(),label,viewport:{width,height},path:'/films/the-truman-show/article?spoilers=major',target:'truman-article-bonds',delaysMs:[2000,7000],runs:2,note:'External scripts delayed then allowed to load normally; programmatic scroll at ~1s; laboratory non-input layout-shift sum.'}));
-try{for(const delay of [2000,7000])for(let run=1;run<=2;run++){
+console.log(JSON.stringify({kind:'metadata',browser:browser.version(),label,viewport:{width,height},path:'/films/the-truman-show/article?spoilers=major',target:'truman-article-bonds',delaysMs:delays,runs:2,note:'External scripts delayed then allowed to load normally; programmatic scroll at ~1s; laboratory non-input layout-shift sum.'}));
+try{for(const delay of delays)for(let run=1;run<=2;run++){
  const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});let scripts=0;const errors=[];
  try{
   await ctx.route('**/*',async r=>{if(r.request().resourceType()==='script'){scripts++;await new Promise(resolve=>setTimeout(resolve,delay));}await r.continue().catch(()=>{});});
