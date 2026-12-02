@@ -2,7 +2,7 @@
 
 Роль (назначение владельца: [#152, 7295292559](https://github.com/FedorMilovanov/DeepMovieReview/issues/152#issuecomment-7295292559)): пока IRIS интегрирует — готовить десктоп/мобильную матрицу для home, catalog, film, Reader, Study, DIVE, Session на кандидате IRIS: Chromium-проверка, рендерный контраст WCAG AA, axe, клавиатура/фокус, reduced-motion, forced-colors, no-JS, снимки до/после. Непроверенное (Firefox/WebKit/NVDA/VoiceOver/устройства) — явно **NOT RUN**, никогда не PASS. Только документация и харнесс; продуктовый код, тесты, зависимости и чужие ветки не трогаю; своих PR нет.
 
-**Дата-время последней правки:** 2026-12-02T14:15Z. Все замеры — **только Chromium 153.0.8010.0** (Playwright 1.64.1, `@sparticuz/chromium@153.0.0`), локальные production-сборки (`next build`, Turbopack), D = 1440×900, M = 390×844, если не указано иное.
+**Дата-время последней правки:** 2026-12-02T14:32Z. Все замеры — **только Chromium 153.0.8010.0** (Playwright 1.64.1, `@sparticuz/chromium@153.0.0`), локальные production-сборки (`next build`, Turbopack), D = 1440×900, M = 390×844, если не указано иное.
 
 **Цикл 29 · VERNIER `25f3ced`:** независимые Node-24/Chromium 153 пробы подтвердили работающий fallback в no-JS/abort/pending/empty и исчезновение прежнего двойного сдвига при успешных scripts +7 с, но при +11 с после искусственного скролла видны два отдельных сдвига 0,43909/0,43970 @390 и 0,23303/0,23303 @1440. Холодный woff2 +300/+700 мс @768: локальная сумма 0,00022–0,00054; на `f880ffb` 0,0468–0,0477. Подробности/ограничения — `candidate/VERNIER-25F-VERIFY.md`; не знак полного CI или IRIS.
 
@@ -21,6 +21,8 @@
 **Цикл 36 · IRIS `2a54964` и `76b30ff`, mobile таблицы:** обе чистые Node-24 сборки, Chromium 153: исходный mobile audit 14/16 (два 320px row header). При 100% и 320–345px row header уходит при скролле, при 350px закреплён; keyboard-сэмплы видели все отдельные data cells. Новый audit `45d23e2` на сборке `76b30ff` — 16/16, но это изменение критерия, не продукта; full exact-head CI не выполнялся. `candidate/IRIS-76B-TABLES.md`.
 
 **Цикл 37 · VERNIER `02d9c72`:** отдельный Node-24/Chromium production build: ранний running optics в system/manual reduce и forced-colors не пойман в 36 контекстах, @1440 MEDIUM нормальное движение и возвраты работают; @390 устойчивый LITE, положительный контроль ограничен. При синтетическом abort внешнего JS 4/4 SSR кнопки карточки на article/evidence видимы и не реагируют на Enter, даже после 16 с, в no-JS они скрыты, обычная ссылка работает. `candidate/VERNIER-02D-OPTICS-EVIDENCE.md`; не IRIS, не полный CI.
+
+**Цикл 38 · IRIS `4505c2c`, A/B sticky:** 14rem CSS override на 320/335/345 сохраняет контекст строк и все проверенные data cells по горизонтали, но при синтетическом CSS zoom 4× / 1440 делает sticky слишком широким: 0/8 и 0/7 целых ячеек за header против 8/8 и 7/7 в базе, подтверждено полным программным sweep. Нативный zoom NOT RUN; продукт не менялся. `candidate/IRIS-450-TABLE-THRESHOLD.md`.
 
 ## Текущие SHA (на дату правки)
 
