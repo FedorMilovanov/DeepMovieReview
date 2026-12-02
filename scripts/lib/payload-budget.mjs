@@ -14,7 +14,7 @@
  * is not "fine". An unknown route family throws instead of being skipped, so a
  * new page cannot slip past the inventory unnoticed.
  */
-import { stripScripts } from "./html-scan.mjs";
+import { extractScripts, stripScripts } from "./html-scan.mjs";
 
 /** PE01 / PE06 / PE07 of premium-audit.mjs, unchanged. */
 export const LONG_READ_BUDGET = Object.freeze({
@@ -93,7 +93,9 @@ export function splitDocument(html) {
   // side correctly excluded the same bytes. Next.js emits lower case, so no
   // measured product number changes; the instrument was simply wrong in principle.
   // The closing tag also tolerates `</script >`, which `stripScripts` accepts.
-  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map((match) => match[0]);
+  // Use the shared HTML raw-text scanner. It accepts whitespace and attributes
+  // on end tags without using a regular expression as a tag filter.
+  const scripts = extractScripts(html);
   const flight = scripts.filter((script) => script.includes("self.__next_f.push")).join("");
   const total = html.length;
   return {
