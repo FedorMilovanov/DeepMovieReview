@@ -66,7 +66,7 @@ export function FilmComparisonView({ comparison, evidence: evidenceRecords }: {
 
   return (
     <section id={comparison.id} className="sectionShell sectionRule filmComparison" aria-labelledby={`${comparison.id}-title`}>
-      <div className="sectionIndex">Battle / Сравнение решений · после просмотра</div>
+      <div className="sectionIndex">Сравнение решений · после просмотра</div>
       <h2 id={`${comparison.id}-title`}>{comparison.heading}</h2>
       <p className="sectionIntro">{comparison.introduction}</p>
       <p className="comparisonLimitation">{comparison.limitation}</p>

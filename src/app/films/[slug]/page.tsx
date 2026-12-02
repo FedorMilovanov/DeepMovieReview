@@ -160,7 +160,7 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
           ) : null}
         </div>
         <nav className="filmOutline" aria-label={`${film.title}: разделы разбора`}>
-          {comparison ? <Link href={`${outlineBase}#${comparison.id}`}><span>↗</span><strong>Battle / Сравнение</strong><small>{comparison.heading}</small></Link> : null}
+          {comparison ? <Link href={`${outlineBase}#${comparison.id}`}><span>↗</span><strong>Сравнение решений</strong><small>{comparison.heading}</small></Link> : null}
           {visibleModules.map((filmModule, index) => (
             <Link key={filmModule.id} href={`${outlineBase}#${filmModule.id}`} scroll>
               <span>{String(index + 1).padStart(2, "0")}</span>
@@ -191,7 +191,7 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
         <FilmComparisonView comparison={comparison} evidence={comparisonEvidence} />
       ) : filmPackage.comparison ? (
         <section className="sectionShell sectionRule" aria-labelledby="comparison-locked-title">
-          <div className="sectionIndex">Battle / Сравнение решений</div>
+          <div className="sectionIndex">Сравнение решений</div>
           <h2 id="comparison-locked-title">Сопоставить выборы после просмотра</h2>
           <p className="sectionIntro">Матрица раскрывает финал фильма. Она появится при выборе уровня «Финал» или «Всё».</p>
           <Link href={withSpoilerQuery(pathname, filmPackage.comparison.spoilerLevel)}>Открыть сравнение со спойлерами к финалу →</Link>
