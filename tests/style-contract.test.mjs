@@ -1226,3 +1226,44 @@ test("a region without snapping is scrolled directly and never restyled", async 
   }
 });
 
+
+test("the AT scenario deadline names what consumed it, and the wall is never raised (D55)", async () => {
+  // R47 / D55. Run 46886256559 (37e3de5) failed with "eight-minute scenario
+  // deadline at mobile scene supports row" — the third different phase in three
+  // rounds (warm-up R42, /making readiness R44). The scenario's own speech
+  // ceilings can exceed the wall by themselves: advanceUntil moves up to 24
+  // items at a 20 s speech timeout (480 s) and the rotor walk presses up to 30
+  // times (600 s). The phase where the wall lands is therefore not evidence of
+  // the consumer. The digest must name the consumer; the wall must stay 480 s.
+  const { deadlineDigest, recordPhase } = await import("../scripts/lib/scenario-budget.mjs");
+  const phases = [];
+  recordPhase(phases, "mobile scene table name: locate named table in VoiceOver rotor", 312004);
+  recordPhase(phases, "mobile first scene row", 21000);
+  recordPhase(phases, "mobile scene supports row", 147006);
+  const digest = deadlineDigest({ deadlineMs: 480000, elapsedMs: 480012, phases });
+  assert.match(digest, /480012ms of 480000ms \(100%\)/);
+  assert.match(digest, /3 phase\(s\) recorded/);
+  // The biggest consumer must be named first, with its share of the wall.
+  assert.match(digest, /slowest phases: mobile scene table name: locate named table in VoiceOver rotor 312004ms \(65%\)/);
+  assert.ok(digest.indexOf("312004ms") < digest.indexOf("147006ms"), "slowest first");
+  assert.ok(digest.length <= 1200, `digest must fit one annotation: ${digest.length}`);
+  // Controls: no phases, and invalid entries must not invent a consumer.
+  assert.match(deadlineDigest({ deadlineMs: 480000, elapsedMs: 480000, phases: [] }), /none recorded before the deadline/);
+  const junk = [];
+  recordPhase(junk, "", 10); recordPhase(junk, "x", -5); recordPhase(junk, "y", Number.NaN);
+  assert.equal(junk.length, 0, "invalid timings must not be recorded");
+  const bounded = deadlineDigest({ deadlineMs: 480000, elapsedMs: 480000,
+    phases: Array.from({ length: 40 }, (_, i) => ({ label: `phase-${i}-${"z".repeat(80)}`, ms: 1000 + i })) });
+  assert.ok(bounded.length <= 1200, `long phase labels must stay bounded: ${bounded.length}`);
+
+  // Structural: one constant for the timer, the digest and the report; the
+  // deadline message carries the digest; the wall is still exactly eight minutes.
+  const source = readFileSync("scripts/assistive-audit.mjs", "utf8");
+  assert.match(source, /const SCENARIO_DEADLINE_MS = 480000;/, "the eight-minute wall must not be raised");
+  assert.equal(/480000/.test(source.replace("const SCENARIO_DEADLINE_MS = 480000;", "")), false,
+    "the timer, digest and report must share the one constant");
+  assert.match(source, /\}, SCENARIO_DEADLINE_MS\);/);
+  assert.match(source, /deadlineDigest\(\{ deadlineMs: SCENARIO_DEADLINE_MS, elapsedMs, phases: phaseTimings \}\)/);
+  assert.match(source, /eight-minute scenario deadline at \$\{phase\}\\n\$\{budget\}/);
+  assert.match(source, /recordPhase\(phaseTimings, phase, now - phaseStarted\)/);
+});

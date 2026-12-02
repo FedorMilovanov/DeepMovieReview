@@ -1,0 +1,82 @@
+{
+  "defect": "D55",
+  "round": 47,
+  "date": "2026-12-02",
+  "hosted": {
+    "run": 46886256559,
+    "revision": "37e3de5702ee95e86ff39256dfff1e889abe3460",
+    "runStatus": "queued (jobs inspected individually)",
+    "actualATMacos": {
+      "job": 143478117349,
+      "conclusion": "failure",
+      "annotations": 10,
+      "failureMessages": [
+        "Process completed with exit code 1.",
+        "safari-voiceover: eight-minute scenario deadline at mobile scene supports row"
+      ]
+    },
+    "actualATWindows": {
+      "job": 143478117012,
+      "conclusion": "success"
+    },
+    "note": "the run-level status was queued while two AT jobs had already finished; job-level inspection was required"
+  },
+  "measured": {
+    "speechTimeoutMs": 20000,
+    "retriesSemantics": "retries:1 counts TOTAL attempts (per the script's own comment) => one attempt => <=20s per press",
+    "advanceUntilLimit": 24,
+    "advanceUntilCeilingMs": 480000,
+    "rotorSteps": 30,
+    "rotorCeilingMs": 600000,
+    "advanceUntilFirstHeaderLimit": 6,
+    "advanceUntilFirstHeaderCeilingMs": 120000,
+    "scenarioDeadlineMs": 480000,
+    "actionSites": 32,
+    "conclusion": "one advanceUntil action can consume the entire 480000ms wall (24x20000); the rotor walk alone can reach 600000ms. The phase named by the deadline is where the wall landed, not necessarily the consumer."
+  },
+  "threeFailuresThreePhases": [
+    {
+      "round": 42,
+      "phase": "VoiceOver bridge warm-up (osascript, lastPhrase missing value)"
+    },
+    {
+      "round": 44,
+      "phase": "/making readiness, readyState=interactive"
+    },
+    {
+      "round": 47,
+      "phase": "mobile scene supports row"
+    }
+  ],
+  "fix": "scripts/lib/scenario-budget.mjs (recordPhase, deadlineDigest) + per-phase clock in assistive-audit.mjs; the deadline message now carries a bounded digest naming the slowest phases and their share of the wall. One SCENARIO_DEADLINE_MS constant for timer/digest/report.",
+  "notWeakened": {
+    "deadlineMs": 480000,
+    "speechTimeoutMs": 20000,
+    "advanceUntilLimit": 24,
+    "rotorSteps": 30,
+    "assertions": "unchanged"
+  },
+  "gates": {
+    "file": "tests/style-contract.test.mjs",
+    "tests": 89,
+    "mutations": {
+      "deadline message drops digest": "89/88/1",
+      "wall raised to 600000": "89/88/1",
+      "digest sorts ascending": "89/88/1",
+      "restored": "89/89/0"
+    }
+  },
+  "secondaryObservation": {
+    "what": "HTTP response headers measured on the local production build (:3717)",
+    "securityHeaders": "CSP (default-src self, frame-ancestors none, object-src none), X-Content-Type-Options nosniff, X-Frame-Options DENY, Referrer-Policy strict-origin-when-cross-origin — all present on /, /films/the-truman-show and the article",
+    "cacheControl": {
+      "homepage": "s-maxage=31536000 (framework default for prerendered routes; next.config.ts sets only securityHeaders)",
+      "filmAndArticle": "private, no-cache, no-store, max-age=0, must-revalidate (dynamic: spoiler projection)"
+    },
+    "disposition": "measured, not changed — CDN invalidation across deploys is a deployment/owner question, not an auditor edit"
+  },
+  "limits": [
+    "macOS VoiceOver is not available locally: the digest is proven by pure-function tests and structural assertions, not by a live AT run",
+    "the hosted AT failure itself was not reproduced locally (BLOCKED_WITH_EVIDENCE)"
+  ]
+}
