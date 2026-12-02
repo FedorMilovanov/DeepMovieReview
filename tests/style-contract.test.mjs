@@ -1844,13 +1844,18 @@ test("D65: an empty resource list is not proof — the probe names the suspected
   // enumerate in-flight requests, so declared-vs-recorded is the discriminator.
   // Both transports serialise the result (Apple Events returns JSON, Playwright
   // structured-clones it), so the fixture round-trips it the same way.
-  const probe = ({ entries = [], images = [], scripts = 0, styles = 0, nav = null }) => JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
-    performance: { getEntriesByType: kind => (kind === "resource" ? entries : kind === "navigation" && nav ? [nav] : []) },
-    document: {
-      images,
-      querySelectorAll: selector => new Array(selector === "script[src]" ? scripts : selector.includes("stylesheet") ? styles : 0),
-    },
-  })));
+  const probe = ({ entries = [], images = [], scripts = 0, styles = 0, nav = null }) => {
+    const scriptNodes = Array.isArray(scripts) ? scripts : Array.from({ length: scripts }, (_, index) => ({
+      src: `http://x/script-${index}.js`, type: "classic", async: false, defer: false,
+    }));
+    return JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
+      performance: { getEntriesByType: kind => (kind === "resource" ? entries : kind === "navigation" && nav ? [nav] : []) },
+      document: {
+        images,
+        querySelectorAll: selector => selector === "script[src]" ? scriptNodes : new Array(selector.includes("stylesheet") ? styles : 0),
+      },
+    })));
+  };
   const navNever = { type: "navigate", responseEnd: 7, domContentLoadedEventEnd: 0, loadEventStart: 0, loadEventEnd: 0 };
 
   const stalledScript = probe({ scripts: 1, nav: navNever });
@@ -1860,6 +1865,7 @@ test("D65: an empty resource list is not proof — the probe names the suspected
   assert.equal(stalledScript.loadFired, false);
   assert.deepEqual(stalledScript.declared, { scripts: 1, styles: 0, images: 0 });
   assert.deepEqual(stalledScript.recorded, { scripts: 0, styles: 0, images: 0 });
+  assert.deepEqual(stalledScript.missingScripts, ["script-0.js"]);
 
   const stalledStyle = probe({ styles: 1, nav: navNever });
   assert.deepEqual(stalledStyle.suspected, ["styles"]);
@@ -1882,7 +1888,7 @@ test("D65: an empty resource list is not proof — the probe names the suspected
 
   // Balanced: every declared subresource is recorded, so nothing is suspected.
   const healthy = probe({
-    scripts: 1, styles: 1,
+    scripts: [{ src: "http://x/a.js", type: "classic", async: false, defer: false }], styles: 1,
     images: [{ complete: true, currentSrc: "http://x/a.avif", loading: "eager" }],
     entries: [
       { name: "http://x/a.js", responseEnd: 5, initiatorType: "script" },
@@ -1893,6 +1899,7 @@ test("D65: an empty resource list is not proof — the probe names the suspected
   });
   assert.deepEqual(healthy.suspected, []);
   assert.deepEqual(healthy.recorded, { scripts: 1, styles: 1, images: 1 });
+  assert.deepEqual(healthy.missingScripts, []);
   assert.equal(healthy.loadFired, true);
 
   // A stylesheet imported from CSS is recorded as "css" and still counts.
@@ -1903,7 +1910,57 @@ test("D65: an empty resource list is not proof — the probe names the suspected
   const noNav = probe({ scripts: 1 });
   assert.equal(noNav.loadFired, null);
   assert.equal(noNav.navigation, null);
-  assert.ok(JSON.stringify(stalledScript).length < 700, `payload must stay bounded: ${JSON.stringify(stalledScript).length}`);
+  assert.ok(JSON.stringify(stalledScript).length < 1000, `payload must stay bounded: ${JSON.stringify(stalledScript).length}`);
+});
+
+test("D66: a load timeout reports exact outstanding and failed blocking requests", async () => {
+  const { gotoWithLoadDiagnostics } = await import("../scripts/lib/load-diagnostics.mjs");
+  const handlers = new Map();
+  const request = (type, url, failure = null) => ({ resourceType: () => type, url: () => url, failure: () => failure });
+  const pendingScript = request("script", "http://x/stalled-chunk.js");
+  const failedStyle = request("stylesheet", "http://x/failed-theme.css", { errorText: "net::ERR_ABORTED" });
+  const missingScript = request("script", "http://x/not-found.js");
+  const page = {
+    on: (name, callback) => handlers.set(name, callback),
+    off: (name, callback) => { if (handlers.get(name) === callback) handlers.delete(name); },
+    goto: async () => {
+      handlers.get("request")(pendingScript);
+      handlers.get("request")(failedStyle);
+      handlers.get("requestfailed")(failedStyle);
+      handlers.get("request")(missingScript);
+      handlers.get("response")({ status: () => 404, request: () => missingScript });
+      handlers.get("requestfinished")(missingScript);
+      handlers.get("request")(request("fetch", "http://x/non-blocking.json"));
+      throw new Error("page.goto: Timeout 30000ms exceeded.");
+    },
+    evaluate: async () => ({ loadFired: false, missingScripts: ["stalled-chunk.js", "not-found.js"] }),
+  };
+  let thrown;
+  try { await gotoWithLoadDiagnostics(page, "http://x/a", { waitUntil: "load" }); } catch (error) { thrown = error; }
+  assert.match(thrown.message, /"pending":\[\{"type":"script","url":"stalled-chunk.js"\}\]/);
+  assert.match(thrown.message, /"failed":\[\{"type":"stylesheet","url":"failed-theme.css","error":"net::ERR_ABORTED"\}\]/);
+  assert.match(thrown.message, /"nonOk":\[\{"type":"script","url":"not-found.js","status":404\}\]/);
+  assert.equal(handlers.size, 0, "all Playwright listeners are removed after the failure");
+});
+
+test("D70: script extraction follows HTML raw-text end-tag boundaries", async () => {
+  const { extractScripts, stripScripts } = await import("../scripts/lib/html-scan.mjs");
+  const { splitDocument } = await import("../scripts/lib/payload-budget.mjs");
+  const html = [
+    "<main>visible</main>",
+    '<SCRIPT type="text/javascript">self.__next_f.push("flight")</SCRIPT\t\n data-probe="1">',
+    "<scripture>not a script</scripture>",
+    '<script src="app.js" data-note="greater > sign">console.log("ok")</script>',
+  ].join("");
+  const scripts = extractScripts(html);
+  assert.equal(scripts.length, 2);
+  assert.match(scripts[0], /^<SCRIPT/);
+  assert.match(scripts[0], /<\/SCRIPT\t\n data-probe="1">$/);
+  assert.match(scripts[1], /app\.js/);
+  assert.equal(stripScripts(html), "<main>visible</main><scripture>not a script</scripture>");
+  const split = splitDocument(html);
+  assert.equal(split.flightUtf16, scripts[0].length);
+  assert.equal(split.markupUtf16, stripScripts(html).length);
 });
 
 /* ── R54 / D66–D67: the labs were scanned by nothing, and one row failed AA ── */

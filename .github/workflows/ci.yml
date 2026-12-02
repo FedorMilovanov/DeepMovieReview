@@ -305,34 +305,39 @@ jobs:
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
 
+      - name: Start production server for browser audits
+        id: browser_server
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf browser-audit
+          server_log="${RUNNER_TEMP}/dmr-browser-audit-next.log"
+          server_pid_file="${RUNNER_TEMP}/dmr-browser-audit-server.pid"
+          PORT=3212 nohup node node_modules/next/dist/bin/next start -p 3212 > "$server_log" 2>&1 < /dev/null &
+          server_pid=$!
+          printf '%s\n' "$server_pid" > "$server_pid_file"
+          ready=false
+          for _ in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3212/ > /dev/null; then
+              ready=true
+              break
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if [[ "$ready" != "true" ]]; then
+            echo "Browser-audit production server did not become ready."
+            cat "$server_log"
+            kill "$server_pid" 2>/dev/null || true
+            rm -f "$server_pid_file"
+            exit 1
+          fi
+
       - name: Browser visual and accessibility audit
         id: browser_audit
         shell: bash
         run: |
           set -euo pipefail
-          rm -rf browser-audit
-          PORT=3212 npm run start -- -p 3212 > /tmp/deep-movie-review-browser-next.log 2>&1 &
-          server_pid=$!
-
-          cleanup() {
-            kill "$server_pid" 2>/dev/null || true
-          }
-          trap cleanup EXIT
-
-          ready=false
-          for _ in $(seq 1 30); do
-            if curl --fail --silent --show-error http://127.0.0.1:3212/ > /dev/null; then
-              ready=true
-              break
-            fi
-            sleep 1
-          done
-
-          if [[ "$ready" != "true" ]]; then
-            echo "Browser-audit production server did not become ready."
-            cat /tmp/deep-movie-review-browser-next.log
-            exit 1
-          fi
 
           echo '::notice title=CI progress::Calibrating the passive native-iOS observer in Chromium (not an iOS test)'
           BASE_URL=http://127.0.0.1:3212 node scripts/ios-observer-smoke.mjs
@@ -365,26 +370,61 @@ jobs:
           BASE_URL=http://127.0.0.1:3212 node scripts/browser-audit.mjs 2>&1 | tee /tmp/dmr-browser-audit.log
           echo '::notice title=CI progress::Browser audit finished; starting axe scans'
           BASE_URL=http://127.0.0.1:3212 npm run test:a11y 2>&1 | tee /tmp/dmr-axe-audit.log
-          echo '::notice title=CI progress::Accessibility scans finished; starting reader landing and stability gates'
-          # These three instruments caught a 446px contents handover (CLS 0.2365
-          # under CPU load) and a candidate's 502px variant, yet none of them was
-          # gating anything: the reader could lose their place or watch the page
-          # move and CI stayed green. Thresholds are the instruments' own defaults
-          # and are not relaxed here. Measured locally on a 2-vCPU sandbox:
-          # landing 72 runs ~4m, stability 28 pairs ~3m, handover 12 runs ~1m.
-          timeout 8m env BASE_URL=http://127.0.0.1:3212 RUNS=6 node scripts/deep-link-landing-audit.mjs 2>&1 | tee /tmp/dmr-deep-link-audit.log
-          timeout 6m env BASE_URL=http://127.0.0.1:3212 node scripts/route-stability-audit.mjs 2>&1 | tee /tmp/dmr-route-stability-audit.log
-          timeout 4m env BASE_URL=http://127.0.0.1:3212 RATES=1,4,8,12 RUNS=3 node scripts/reader-handover-audit.mjs 2>&1 | tee /tmp/dmr-reader-handover-audit.log
-          # A spoiler boundary that holds only in the DOM is not a boundary: the
-          # response can still carry the withheld prose in a script or the flight
-          # payload. Measured locally: 10 route x level rows, 1937 withheld
-          # sentences searched, 0 leaks, every detector's positive control green.
-          timeout 4m env BASE_URL=http://127.0.0.1:3212 node scripts/spoiler-byte-contract-audit.mjs 2>&1 | tee /tmp/dmr-spoiler-contract-audit.log
-          echo '::notice title=CI progress::Browser, accessibility, reader-stability and spoiler-contract audits finished'
+          echo '::notice title=CI progress::Accessibility scans finished'
 
       - name: Preserve interrupted reader diagnostics
         if: always() && steps.browser_audit.outcome == 'failure'
         run: node scripts/report-interrupted-reader.mjs
+
+      - name: Deep-link landing audit
+        if: ${{ always() && steps.browser_server.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 8m env BASE_URL=http://127.0.0.1:3212 RUNS=6 node scripts/deep-link-landing-audit.mjs 2>&1 | tee /tmp/dmr-deep-link-audit.log
+
+      - name: Route stability audit
+        if: ${{ always() && steps.browser_server.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 6m env BASE_URL=http://127.0.0.1:3212 node scripts/route-stability-audit.mjs 2>&1 | tee /tmp/dmr-route-stability-audit.log
+
+      - name: Reader handover audit
+        if: ${{ always() && steps.browser_server.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 4m env BASE_URL=http://127.0.0.1:3212 RATES=1,4,8,12 RUNS=3 node scripts/reader-handover-audit.mjs 2>&1 | tee /tmp/dmr-reader-handover-audit.log
+
+      - name: Spoiler byte contract audit
+        if: ${{ always() && steps.browser_server.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 4m env BASE_URL=http://127.0.0.1:3212 node scripts/spoiler-byte-contract-audit.mjs 2>&1 | tee /tmp/dmr-spoiler-contract-audit.log
+
+      - name: Stop production server for browser audits
+        if: ${{ always() && steps.browser_server.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          server_pid_file="${RUNNER_TEMP}/dmr-browser-audit-server.pid"
+          if [[ -f "$server_pid_file" ]]; then
+            server_pid="$(cat "$server_pid_file")"
+            if [[ "$server_pid" =~ ^[0-9]+$ ]] && kill -0 "$server_pid" 2>/dev/null; then
+              kill "$server_pid"
+              for _ in $(seq 1 10); do
+                kill -0 "$server_pid" 2>/dev/null || break
+                sleep 1
+              done
+              if kill -0 "$server_pid" 2>/dev/null; then
+                echo "Browser-audit server did not stop gracefully; terminating its owned PID."
+                kill -KILL "$server_pid" 2>/dev/null || true
+              fi
+            fi
+            rm -f "$server_pid_file"
+          fi
 
       - name: Test historical native evidence selection
         run: python3 -m unittest discover -s tests -p 'test_recover_native_evidence.py'

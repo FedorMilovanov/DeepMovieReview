@@ -42,19 +42,24 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
   const all = [...document.images];
   const eager = all.filter(i => i.loading !== 'lazy');
   const images = eager.filter(i => !i.complete).slice(0, 5).map(i => ({ src: short(i.currentSrc || i.src), loading: i.loading }));
-  const declared = { scripts: document.querySelectorAll('script[src]').length, styles: document.querySelectorAll('link[rel~="stylesheet"][href]').length, images: eager.length };
+  const scriptNodes = [...document.querySelectorAll('script[src]')];
+  const scriptElements = scriptNodes.slice(0, 4).map(s => ({ src: short(s.src), type: s.type || 'classic', async: !!s.async, defer: !!s.defer }));
+  const recordedNames = new Set(entries.map(e => e.name));
+  const missingScripts = scriptNodes.filter(s => s.src && !recordedNames.has(s.src)).slice(0, 4).map(s => short(s.src));
+  const scriptResources = entries.filter(e => e.initiatorType === 'script').slice(0, 4).map(e => short(e.name));
+  const styles = document.querySelectorAll('link[rel~="stylesheet"][href]').length;
+  const declared = { scripts: scriptNodes.length, styles, images: eager.length };
   const count = t => entries.filter(e => e.initiatorType === t).length;
   const recorded = { scripts: count('script'), styles: count('link') + count('css'), images: count('img') };
   const suspected = Object.keys(declared).filter(k => declared[k] > recorded[k]);
   const nav = performance.getEntriesByType('navigation')[0] || null;
   const round = v => (typeof v === 'number' ? Math.round(v) : null);
-  return { resources, images, resourceCount: entries.length, imageCount: all.length,
+  return { resources, images, scriptElements, scriptResources, missingScripts, resourceCount: entries.length, imageCount: all.length,
     lazyIncomplete: all.filter(i => !i.complete && i.loading === 'lazy').length,
     declared, recorded, suspected,
     loadFired: nav ? nav.loadEventStart > 0 : null,
     navigation: nav ? { type: nav.type, responseEnd: round(nav.responseEnd), domContentLoaded: round(nav.domContentLoadedEventEnd), loadEventStart: round(nav.loadEventStart), loadEventEnd: round(nav.loadEventEnd) } : null };
 })()`;
-
 /** The same expression as an Apple Events payload (Safari reads a JSON string). */
 export const LOAD_PROBE_JSON = `JSON.stringify(${LOAD_PROBE_EXPRESSION})`;
 
@@ -84,15 +89,58 @@ export async function readLoadDiagnostics(page) {
  * including `waitUntil` and `timeout` — are passed through unchanged.
  */
 export async function gotoWithLoadDiagnostics(page, url, options = {}) {
+  const pending = new Map();
+  const failed = [];
+  const nonOk = [];
+  const loadBlocking = new Set(["document", "script", "stylesheet", "image", "font"]);
+  const describeRequest = request => {
+    const type = typeof request?.resourceType === "function" ? request.resourceType() : "unknown";
+    const rawUrl = typeof request?.url === "function" ? request.url() : "";
+    return { type, url: String(rawUrl).split("/").pop().slice(0, 60) };
+  };
+  const onRequest = request => {
+    const detail = describeRequest(request);
+    if (loadBlocking.has(detail.type)) pending.set(request, detail);
+  };
+  const onRequestFinished = request => pending.delete(request);
+  const onRequestFailed = request => {
+    const detail = describeRequest(request);
+    pending.delete(request);
+    if (!loadBlocking.has(detail.type)) return;
+    const failure = typeof request.failure === "function" ? request.failure() : null;
+    failed.push({ ...detail, error: failure?.errorText ?? null });
+  };
+  const onResponse = response => {
+    const status = response.status();
+    if (status < 400) return;
+    const detail = describeRequest(response.request());
+    if (loadBlocking.has(detail.type)) nonOk.push({ ...detail, status });
+  };
+  const canObserve = typeof page.on === "function";
+  if (canObserve) {
+    page.on("request", onRequest);
+    page.on("requestfinished", onRequestFinished);
+    page.on("requestfailed", onRequestFailed);
+    page.on("response", onResponse);
+  }
   try {
     return await page.goto(url, options);
   } catch (error) {
     const original = error instanceof Error ? error : new Error(String(error));
     const diagnostics = await readLoadDiagnostics(page);
-    const message = `${original.message}\nNavigation diagnostics (awaited ${options.waitUntil ?? "load"}): ${formatLoadDiagnostics(diagnostics)}`;
+    const network = { pending: [...pending.values()].slice(0, 4), failed: failed.slice(0, 4), nonOk: nonOk.slice(0, 4) };
+    const payload = diagnostics && typeof diagnostics === "object" ? { network, ...diagnostics } : { network, diagnostics };
+    const message = `${original.message}\nNavigation diagnostics (awaited ${options.waitUntil ?? "load"}): ${formatLoadDiagnostics(payload)}`;
     const frames = original.stack ? original.stack.split("\n").slice(1).join("\n") : "";
     original.message = message;
     original.stack = frames ? `${message}\n${frames}` : message;
     throw original;
+  } finally {
+    if (canObserve && typeof page.off === "function") {
+      page.off("request", onRequest);
+      page.off("requestfinished", onRequestFinished);
+      page.off("requestfailed", onRequestFailed);
+      page.off("response", onResponse);
+    }
   }
 }
