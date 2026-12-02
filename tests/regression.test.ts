@@ -3067,6 +3067,8 @@ const documentedAbsentPaths = new Map<string, string>([
     "docs/119 records that this route is absent in e81; the plan asks for it, it does not claim it exists."],
   ["src/lib/evidence-reliability.ts",
     "docs/119 records the stale REGE copy in e81; the file is not part of this branch."],
+  ["scripts/lib/journal-audit.mjs",
+    "docs/119 D34 records the integration candidate's journal audit at #160; the file lives on the integration branch, not here."],
 ]);
 
 test("documentation concrete repository file references resolve", () => {

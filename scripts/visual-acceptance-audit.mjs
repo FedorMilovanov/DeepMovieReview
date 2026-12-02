@@ -25,6 +25,7 @@ import { chromium, firefox, webkit } from "playwright-core";
 import { PNG } from "pngjs";
 import {
   EDGE_INK, edgeVerdict, captionVerdict, coverageVerdict, REQUIRED_CELLS, FRAME_PLAN, cellVerdict,
+  REEL_STATUS_SELECTOR,
 } from "./lib/visual-acceptance.mjs";
 
 const require = createRequire(import.meta.url);
@@ -50,14 +51,14 @@ const report = {
 const fail = (message) => { report.failures.push(message); console.error(message); };
 
 /** Page-side facts for the caption contract; no product mutation. */
-const captionFacts = () => {
+const captionFacts = (statusSelector) => {
   const rect = (element) => {
     const box = element.getBoundingClientRect();
     return { left: box.left, right: box.right, top: box.top, bottom: box.bottom };
   };
   return {
     cards: [...document.querySelectorAll(".coverReelCard")].map((card) => {
-      const status = card.querySelector(".coverReelAvailability");
+      const status = card.querySelector(statusSelector);
       const cta = card.querySelector(".coverReelCta");
       const link = card.querySelector("a.coverReelLink");
       const box = card.getBoundingClientRect();
@@ -113,21 +114,25 @@ const plantEdgeControl = (kind) => {
  * `display:flex; justify-content:space-between; align-items:flex-end`, so appending
  * the status there puts it on the published CTA axis by construction.
  */
-const plantCaptionSlot = () => {
+const plantCaptionSlot = (statusSelector) => {
   const card = [...document.querySelectorAll(".coverReelCard")].find((entry) => !entry.querySelector("a.coverReelLink"));
-  const status = card?.querySelector(".coverReelAvailability");
+  const status = card?.querySelector(statusSelector);
   const caption = card?.querySelector(".coverReelCaption");
   if (!status || !caption) return false;
   status.setAttribute("data-visual-control", "caption");
+  status.setAttribute("data-control-home", status.parentElement === caption ? "caption" : "meta");
   caption.appendChild(status);
   return true;
 };
 
 const removeControls = () => {
   for (const node of document.querySelectorAll('[data-visual-control="caption"]')) {
-    const meta = node.closest(".coverReelCard")?.querySelector(".coverReelMeta");
-    if (meta) meta.appendChild(node);
+    const card = node.closest(".coverReelCard");
+    const home = node.getAttribute("data-control-home");
+    const parent = home === "caption" ? card?.querySelector(".coverReelCaption") : card?.querySelector(".coverReelMeta");
+    if (parent) parent.appendChild(node);
     node.removeAttribute("data-visual-control");
+    node.removeAttribute("data-control-home");
   }
   for (const node of document.querySelectorAll('[data-visual-control="broken"], [data-visual-control="continuous"]')) node.remove();
   return true;
@@ -157,7 +162,9 @@ try {
           continue;
         }
         const card = page.locator(".coverReelCard").first();
-        const draftCard = page.locator(".coverReelCard").filter({ has: page.locator('[data-state="draft"]') }).first();
+        // The draft is the card without a link, not the card with a data-state:
+        // the integrated DOM states the draft in the right slot without that attribute.
+        const draftCard = page.locator(".coverReelCard").filter({ hasNot: page.locator("a.coverReelLink") }).first();
 
         const contourShot = async (name) => {
           const box = await card.boundingBox();
@@ -250,7 +257,7 @@ try {
         report.reviews.push({ width, deviceScaleFactor, kind: "hover-card", file: hoverFile });
         await page.mouse.move(2, 2); await page.waitForTimeout(700);
 
-        const facts = await page.evaluate(captionFacts);
+        const facts = await page.evaluate(captionFacts, REEL_STATUS_SELECTOR);
         const caption = captionVerdict(facts);
         report.captions.push({ width, deviceScaleFactor, ...caption, facts });
         if (!caption.pass) fail(`${id}: caption placement — ${caption.failures.join("; ")}`);
@@ -271,10 +278,10 @@ try {
           await page.evaluate(removeControls);
         }
 
-        const moved = await page.evaluate(plantCaptionSlot);
+        const moved = await page.evaluate(plantCaptionSlot, REEL_STATUS_SELECTOR);
         if (moved) {
           await page.waitForTimeout(250);
-          const movedFacts = await page.evaluate(captionFacts);
+          const movedFacts = await page.evaluate(captionFacts, REEL_STATUS_SELECTOR);
           const movedVerdict = captionVerdict(movedFacts);
           const movedFile = `${out}/${id}-control-caption-card.png`;
           await draftCard.screenshot({ path: movedFile });

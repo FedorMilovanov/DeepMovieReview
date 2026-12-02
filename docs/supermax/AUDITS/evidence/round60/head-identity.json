@@ -1,0 +1,70 @@
+{
+  "round": "R60",
+  "previousMeasuredHead": "4497db4fc1737cb850fc110a130a5483e546479a",
+  "currentIntegrationHead": "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
+  "pullRequest": 160,
+  "commitsBetween": [
+    "9bd677f fix(home): integrate GM-02 cover reel owner regressions C26–C29",
+    "e983d17 docs: codify owner-directed continuous visual craft and delivery"
+  ],
+  "changedPaths": [
+    "AGENTS.md",
+    "docs/01-VISUAL-CONSTITUTION.md",
+    "docs/09-AGENT-BUILD-RULES.md",
+    "src/components/home/cover-reel.tsx",
+    "src/styles/home/cover-reel.css",
+    "tests/regression.test.ts"
+  ],
+  "numstat": [
+    "5\t0\tAGENTS.md",
+    "7\t1\tdocs/01-VISUAL-CONSTITUTION.md",
+    "49\t1\tdocs/09-AGENT-BUILD-RULES.md",
+    "4\t2\tsrc/components/home/cover-reel.tsx",
+    "20\t2\tsrc/styles/home/cover-reel.css",
+    "68\t0\ttests/regression.test.ts"
+  ],
+  "productTrees": [
+    {
+      "path": "src",
+      "oldTree": "387ac4b8187845bd5f18c43264e970cde61e0bf2",
+      "newTree": "00aee6c928895d475b20803108261226252741b6",
+      "identical": false
+    },
+    {
+      "path": "public",
+      "oldTree": "9dc0a2095efe374b1715e589c463880acb4b53da",
+      "newTree": "9dc0a2095efe374b1715e589c463880acb4b53da",
+      "identical": true
+    },
+    {
+      "path": "package.json",
+      "oldTree": "b722f1ccb19a4305d71d22a7de4e36630bf2b97e",
+      "newTree": "b722f1ccb19a4305d71d22a7de4e36630bf2b97e",
+      "identical": true
+    },
+    {
+      "path": "next.config.ts",
+      "oldTree": "fde7d80e2aae1bf2debe0474811134353407c1c3",
+      "newTree": "fde7d80e2aae1bf2debe0474811134353407c1c3",
+      "identical": true
+    },
+    {
+      "path": "tsconfig.json",
+      "oldTree": "b3b4611eec4809e247b8a63118e56072770ce82a",
+      "newTree": "b3b4611eec4809e247b8a63118e56072770ce82a",
+      "identical": true
+    },
+    {
+      "path": "postcss.config.mjs",
+      "oldTree": "61e36849cf7cfa9f1f71b4a3964a4953e3e243d3",
+      "newTree": "61e36849cf7cfa9f1f71b4a3964a4953e3e243d3",
+      "identical": true
+    }
+  ],
+  "productDeltaPaths": [
+    "src/components/home/cover-reel.tsx",
+    "src/styles/home/cover-reel.css"
+  ],
+  "buildMode": "production, DMR_PREVIEW_CONTENT_ENABLED=true (две карточки: опубликованная и черновик)",
+  "publicModeNote": "Без флага getCoverReel() отбрасывает черновую карточку; в этом режиме на голове одна карточка."
+}

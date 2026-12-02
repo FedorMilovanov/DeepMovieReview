@@ -1,0 +1,18 @@
+{
+  "round": "R60",
+  "head": "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
+  "width": 320,
+  "keyboardTabsToReachCard": "менее 80, фокус достигнут с клавиатуры",
+  "activeElement": "coverReelLink filmRow",
+  "focusVisible": true,
+  "trackPaddingInline": "5px",
+  "ringLeft": 12.92,
+  "ringRight": 295.39,
+  "trackLeft": 12.92,
+  "trackRight": 325.67,
+  "ringLeftInsideTrack": true,
+  "ringRightInsideTrack": true,
+  "documentScrollWidth": 320,
+  "innerWidth": 320,
+  "conclusion": "Жёлоб фокуса активен, кольцо целиком внутри трека, горизонтального переполнения документа нет."
+}

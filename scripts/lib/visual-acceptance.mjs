@@ -170,6 +170,17 @@ export function cellVerdict(frames, model = EDGE_INK) {
   };
 }
 
+/**
+ * R60 / D83. The status element has two spellings in this product's history: the
+ * left `small.coverReelAvailability[data-state]` and the right
+ * `span.coverReelStatus` the owner asked for. An instrument that names only one of
+ * them reports a verdict about a DOM that is not on screen: after the integration
+ * moved the draft status, the old selector found nothing on the draft card and the
+ * draft card itself was located by `[data-state="draft"]`, which no longer exists.
+ * Both spellings are resolved, and an absent status stays a failure — never a pass.
+ */
+export const REEL_STATUS_SELECTOR = ".coverReelStatus, .coverReelAvailability";
+
 /** Placement contract for the reel's caption zone, from the owner's requirement. */
 export const CAPTION_SLOT = Object.freeze({ alignTolerancePx: 2, ctaInsetPx: 20, captionBand: 0.25 });
 
@@ -203,9 +214,17 @@ export function captionVerdict(facts, model = CAPTION_SLOT) {
     const band = draft.cardBottom - (draft.cardBottom - draft.cardTop) * model.captionBand;
     if (centre < band) failures.push(`the draft status is above the bottom caption band (centre ${centre.toFixed(2)} < ${band.toFixed(2)})`);
     if (published?.cta) {
-      const publishedCentre = (published.cta.top + published.cta.bottom) / 2;
-      if (Math.abs(centre - publishedCentre) > model.alignTolerancePx) {
-        failures.push(`the draft status baseline ${centre.toFixed(2)} does not match the published CTA baseline ${publishedCentre.toFixed(2)}`);
+      // R60 / D83. The row is `align-items:flex-end`, so the shared baseline is the
+      // BOTTOM edge, not the centre. The integrated status is a padded pill and the
+      // CTA is plain text: their centres differ by half the height difference
+      // (measured 3.53px) while their bottoms are identical to the sub-pixel
+      // (582.265625 both at 390). Comparing centres rejected a correctly placed
+      // status — the positive control failed too, which is how the criterion's own
+      // defect was caught. The tolerance is unchanged; the measured property is
+      // corrected, and a status lifted off the row still fails.
+      const offsetBottom = Math.abs(status.bottom - published.cta.bottom);
+      if (offsetBottom > model.alignTolerancePx) {
+        failures.push(`the draft status bottom ${status.bottom.toFixed(2)} does not sit on the published CTA bottom ${published.cta.bottom.toFixed(2)} (off by ${offsetBottom.toFixed(2)}px)`);
       }
     }
   }

@@ -1,0 +1,2635 @@
+{
+  "head": "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
+  "baseUrl": "http://127.0.0.1:3919",
+  "contexts": [
+    {
+      "width": 820,
+      "dpr": 1.25,
+      "variant": "integrated",
+      "appliedWillChange": "box-shadow",
+      "rest": {
+        "failed": 5,
+        "persistent": true,
+        "worstBrightInk": 135,
+        "worstMaxGap": 59,
+        "lastBrightInk": 135
+      },
+      "hover": {
+        "failed": 5,
+        "persistent": true,
+        "worstBrightInk": 378,
+        "worstMaxGap": 142,
+        "lastBrightInk": 378
+      },
+      "leave": {
+        "failed": 3,
+        "persistent": true,
+        "worstBrightInk": 146,
+        "worstMaxGap": 240,
+        "lastBrightInk": 131
+      },
+      "frames": {
+        "rest": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-integrated-rest-f0.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.158 >= 0.05",
+              "4 separate runs >= 2",
+              "hole 40px >= 8"
+            ],
+            "row": {
+              "y": 13,
+              "brightInk": 125,
+              "runs": 4,
+              "maxGap": 40,
+              "maxRed": 112
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-integrated-rest-f200.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.161 >= 0.05",
+              "5 separate runs >= 2",
+              "hole 41px >= 8"
+            ],
+            "row": {
+              "y": 13,
+              "brightInk": 128,
+              "runs": 5,
+              "maxGap": 41,
+              "maxRed": 112
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-integrated-rest-f400.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.156 >= 0.05",
+              "5 separate runs >= 2",
+              "hole 46px >= 8"
+            ],
+            "row": {
+              "y": 13,
+              "brightInk": 124,
+              "runs": 5,
+              "maxGap": 46,
+              "maxRed": 111
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-integrated-rest-f800.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.156 >= 0.05",
+              "3 separate runs >= 2",
+              "hole 59px >= 8"
+            ],
+            "row": {
+              "y": 13,
+              "brightInk": 124,
+              "runs": 3,
+              "maxGap": 59,
+              "maxRed": 112
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-integrated-rest-f1500.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.170 >= 0.05",
+              "6 separate runs >= 2",
+              "hole 20px >= 8"
+            ],
+            "row": {
+              "y": 13,
+              "brightInk": 135,
+              "runs": 6,
+              "maxGap": 20,
+              "maxRed": 116
+            }
+          }
+        ],
+        "hover": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-integrated-hover-f0.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.414 >= 0.05",
+              "16 separate runs >= 2",
+              "hole 94px >= 8"
+            ],
+            "row": {
+              "y": 11,
+              "brightInk": 328,
+              "runs": 16,
+              "maxGap": 94,
+              "maxRed": 175
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-integrated-hover-f200.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.131 >= 0.05",
+              "13 separate runs >= 2",
+              "hole 142px >= 8"
+            ],
+            "row": {
+              "y": 12,
+              "brightInk": 104,
+              "runs": 13,
+              "maxGap": 142,
+              "maxRed": 100
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-integrated-hover-f400.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.382 >= 0.05",
+              "21 separate runs >= 2",
+              "hole 60px >= 8"
+            ],
+            "row": {
+              "y": 13,
+              "brightInk": 303,
+              "runs": 21,
+              "maxGap": 60,
+              "maxRed": 136
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-integrated-hover-f800.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.391 >= 0.05",
+              "22 separate runs >= 2",
+              "hole 63px >= 8"
+            ],
+            "row": {
+              "y": 13,
+              "brightInk": 310,
+              "runs": 22,
+              "maxGap": 63,
+              "maxRed": 139
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-integrated-hover-f1500.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.477 >= 0.05",
+              "24 separate runs >= 2",
+              "hole 57px >= 8"
+            ],
+            "row": {
+              "y": 13,
+              "brightInk": 378,
+              "runs": 24,
+              "maxGap": 57,
+              "maxRed": 137
+            }
+          }
+        ],
+        "leave": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-integrated-leave-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 14,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-integrated-leave-f200.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-integrated-leave-f400.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.184 >= 0.05",
+              "8 separate runs >= 2",
+              "hole 35px >= 8"
+            ],
+            "row": {
+              "y": 13,
+              "brightInk": 146,
+              "runs": 8,
+              "maxGap": 35,
+              "maxRed": 109
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-integrated-leave-f800.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.173 >= 0.05",
+              "6 separate runs >= 2",
+              "hole 93px >= 8"
+            ],
+            "row": {
+              "y": 13,
+              "brightInk": 137,
+              "runs": 6,
+              "maxGap": 93,
+              "maxRed": 111
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-integrated-leave-f1500.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.165 >= 0.05",
+              "8 separate runs >= 2",
+              "hole 240px >= 8"
+            ],
+            "row": {
+              "y": 13,
+              "brightInk": 131,
+              "runs": 8,
+              "maxGap": 240,
+              "maxRed": 112
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 820,
+      "dpr": 1.25,
+      "variant": "oldWillChange",
+      "appliedWillChange": "transform, box-shadow",
+      "rest": {
+        "failed": 0,
+        "persistent": false,
+        "worstBrightInk": 0,
+        "worstMaxGap": 0,
+        "lastBrightInk": 0
+      },
+      "hover": {
+        "failed": 5,
+        "persistent": true,
+        "worstBrightInk": 260,
+        "worstMaxGap": 161,
+        "lastBrightInk": 152
+      },
+      "leave": {
+        "failed": 0,
+        "persistent": false,
+        "worstBrightInk": 2,
+        "worstMaxGap": 0,
+        "lastBrightInk": 0
+      },
+      "frames": {
+        "rest": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-oldWillChange-rest-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-oldWillChange-rest-f200.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-oldWillChange-rest-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-oldWillChange-rest-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-oldWillChange-rest-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ],
+        "hover": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-oldWillChange-hover-f0.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.328 >= 0.05",
+              "10 separate runs >= 2",
+              "hole 47px >= 8"
+            ],
+            "row": {
+              "y": 10,
+              "brightInk": 260,
+              "runs": 10,
+              "maxGap": 47,
+              "maxRed": 131
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-oldWillChange-hover-f200.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.112 >= 0.05",
+              "15 separate runs >= 2",
+              "hole 68px >= 8"
+            ],
+            "row": {
+              "y": 12,
+              "brightInk": 89,
+              "runs": 15,
+              "maxGap": 68,
+              "maxRed": 100
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-oldWillChange-hover-f400.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.182 >= 0.05",
+              "10 separate runs >= 2",
+              "hole 88px >= 8"
+            ],
+            "row": {
+              "y": 13,
+              "brightInk": 144,
+              "runs": 10,
+              "maxGap": 88,
+              "maxRed": 101
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-oldWillChange-hover-f800.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.202 >= 0.05",
+              "14 separate runs >= 2",
+              "hole 109px >= 8"
+            ],
+            "row": {
+              "y": 13,
+              "brightInk": 160,
+              "runs": 14,
+              "maxGap": 109,
+              "maxRed": 100
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-oldWillChange-hover-f1500.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.192 >= 0.05",
+              "12 separate runs >= 2",
+              "hole 161px >= 8"
+            ],
+            "row": {
+              "y": 13,
+              "brightInk": 152,
+              "runs": 12,
+              "maxGap": 161,
+              "maxRed": 104
+            }
+          }
+        ],
+        "leave": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-oldWillChange-leave-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 14,
+              "brightInk": 2,
+              "runs": 1,
+              "maxGap": 0,
+              "maxRed": 92
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-oldWillChange-leave-f200.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-oldWillChange-leave-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-oldWillChange-leave-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/820-dpr1.25-oldWillChange-leave-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "dpr": 1.25,
+      "variant": "integrated",
+      "appliedWillChange": "box-shadow",
+      "rest": {
+        "failed": 0,
+        "persistent": false,
+        "worstBrightInk": 0,
+        "worstMaxGap": 0,
+        "lastBrightInk": 0
+      },
+      "hover": {
+        "failed": 1,
+        "persistent": false,
+        "worstBrightInk": 400,
+        "worstMaxGap": 29,
+        "lastBrightInk": 0
+      },
+      "leave": {
+        "failed": 1,
+        "persistent": false,
+        "worstBrightInk": 524,
+        "worstMaxGap": 44,
+        "lastBrightInk": 0
+      },
+      "frames": {
+        "rest": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-integrated-rest-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-integrated-rest-f200.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-integrated-rest-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-integrated-rest-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-integrated-rest-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ],
+        "hover": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-integrated-hover-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 8,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-integrated-hover-f200.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.465 >= 0.05",
+              "25 separate runs >= 2",
+              "hole 29px >= 8"
+            ],
+            "row": {
+              "y": 12,
+              "brightInk": 400,
+              "runs": 25,
+              "maxGap": 29,
+              "maxRed": 197
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-integrated-hover-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 12,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-integrated-hover-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 12,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-integrated-hover-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 12,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ],
+        "leave": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-integrated-leave-f0.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.609 >= 0.05",
+              "22 separate runs >= 2",
+              "hole 44px >= 8"
+            ],
+            "row": {
+              "y": 15,
+              "brightInk": 524,
+              "runs": 22,
+              "maxGap": 44,
+              "maxRed": 184
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-integrated-leave-f200.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 10,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-integrated-leave-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-integrated-leave-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-integrated-leave-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "dpr": 1.25,
+      "variant": "oldWillChange",
+      "appliedWillChange": "transform, box-shadow",
+      "rest": {
+        "failed": 0,
+        "persistent": false,
+        "worstBrightInk": 0,
+        "worstMaxGap": 0,
+        "lastBrightInk": 0
+      },
+      "hover": {
+        "failed": 4,
+        "persistent": true,
+        "worstBrightInk": 365,
+        "worstMaxGap": 88,
+        "lastBrightInk": 365
+      },
+      "leave": {
+        "failed": 0,
+        "persistent": false,
+        "worstBrightInk": 1,
+        "worstMaxGap": 0,
+        "lastBrightInk": 0
+      },
+      "frames": {
+        "rest": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-oldWillChange-rest-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-oldWillChange-rest-f200.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-oldWillChange-rest-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-oldWillChange-rest-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-oldWillChange-rest-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ],
+        "hover": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-oldWillChange-hover-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 10,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-oldWillChange-hover-f200.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.424 >= 0.05",
+              "19 separate runs >= 2",
+              "hole 70px >= 8"
+            ],
+            "row": {
+              "y": 13,
+              "brightInk": 365,
+              "runs": 19,
+              "maxGap": 70,
+              "maxRed": 142
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-oldWillChange-hover-f400.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.406 >= 0.05",
+              "22 separate runs >= 2",
+              "hole 70px >= 8"
+            ],
+            "row": {
+              "y": 13,
+              "brightInk": 349,
+              "runs": 22,
+              "maxGap": 70,
+              "maxRed": 140
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-oldWillChange-hover-f800.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.401 >= 0.05",
+              "19 separate runs >= 2",
+              "hole 88px >= 8"
+            ],
+            "row": {
+              "y": 13,
+              "brightInk": 345,
+              "runs": 19,
+              "maxGap": 88,
+              "maxRed": 141
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-oldWillChange-hover-f1500.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.424 >= 0.05",
+              "21 separate runs >= 2",
+              "hole 67px >= 8"
+            ],
+            "row": {
+              "y": 13,
+              "brightInk": 365,
+              "runs": 21,
+              "maxGap": 67,
+              "maxRed": 142
+            }
+          }
+        ],
+        "leave": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-oldWillChange-leave-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 15,
+              "brightInk": 1,
+              "runs": 1,
+              "maxGap": 0,
+              "maxRed": 90
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-oldWillChange-leave-f200.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-oldWillChange-leave-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-oldWillChange-leave-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/1440-dpr1.25-oldWillChange-leave-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "dpr": 1.25,
+      "variant": "integrated",
+      "appliedWillChange": "box-shadow",
+      "rest": {
+        "failed": 0,
+        "persistent": false,
+        "worstBrightInk": 1,
+        "worstMaxGap": 0,
+        "lastBrightInk": 0
+      },
+      "hover": {
+        "failed": 4,
+        "persistent": true,
+        "worstBrightInk": 213,
+        "worstMaxGap": 24,
+        "lastBrightInk": 213
+      },
+      "leave": {
+        "failed": 2,
+        "persistent": false,
+        "worstBrightInk": 121,
+        "worstMaxGap": 45,
+        "lastBrightInk": 0
+      },
+      "frames": {
+        "rest": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-integrated-rest-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-integrated-rest-f200.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 1,
+              "runs": 1,
+              "maxGap": 0,
+              "maxRed": 94
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-integrated-rest-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-integrated-rest-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-integrated-rest-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ],
+        "hover": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-integrated-hover-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 6,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-integrated-hover-f200.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.424 >= 0.05",
+              "9 separate runs >= 2",
+              "hole 13px >= 8"
+            ],
+            "row": {
+              "y": 11,
+              "brightInk": 169,
+              "runs": 9,
+              "maxGap": 13,
+              "maxRed": 129
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-integrated-hover-f400.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.396 >= 0.05",
+              "8 separate runs >= 2",
+              "hole 15px >= 8"
+            ],
+            "row": {
+              "y": 11,
+              "brightInk": 158,
+              "runs": 8,
+              "maxGap": 15,
+              "maxRed": 121
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-integrated-hover-f800.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.409 >= 0.05",
+              "6 separate runs >= 2",
+              "hole 24px >= 8"
+            ],
+            "row": {
+              "y": 11,
+              "brightInk": 163,
+              "runs": 6,
+              "maxGap": 24,
+              "maxRed": 120
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-integrated-hover-f1500.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.534 >= 0.05",
+              "7 separate runs >= 2",
+              "hole 11px >= 8"
+            ],
+            "row": {
+              "y": 11,
+              "brightInk": 213,
+              "runs": 7,
+              "maxGap": 11,
+              "maxRed": 120
+            }
+          }
+        ],
+        "leave": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-integrated-leave-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-integrated-leave-f200.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.278 >= 0.05",
+              "5 separate runs >= 2",
+              "hole 45px >= 8"
+            ],
+            "row": {
+              "y": 11,
+              "brightInk": 111,
+              "runs": 5,
+              "maxGap": 45,
+              "maxRed": 105
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-integrated-leave-f400.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.303 >= 0.05",
+              "6 separate runs >= 2",
+              "hole 27px >= 8"
+            ],
+            "row": {
+              "y": 11,
+              "brightInk": 121,
+              "runs": 6,
+              "maxGap": 27,
+              "maxRed": 106
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-integrated-leave-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 2,
+              "runs": 1,
+              "maxGap": 0,
+              "maxRed": 92
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-integrated-leave-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "dpr": 1.25,
+      "variant": "oldWillChange",
+      "appliedWillChange": "transform, box-shadow",
+      "rest": {
+        "failed": 0,
+        "persistent": false,
+        "worstBrightInk": 0,
+        "worstMaxGap": 0,
+        "lastBrightInk": 0
+      },
+      "hover": {
+        "failed": 4,
+        "persistent": true,
+        "worstBrightInk": 236,
+        "worstMaxGap": 56,
+        "lastBrightInk": 236
+      },
+      "leave": {
+        "failed": 2,
+        "persistent": false,
+        "worstBrightInk": 114,
+        "worstMaxGap": 73,
+        "lastBrightInk": 0
+      },
+      "frames": {
+        "rest": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-oldWillChange-rest-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-oldWillChange-rest-f200.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-oldWillChange-rest-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-oldWillChange-rest-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-oldWillChange-rest-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ],
+        "hover": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-oldWillChange-hover-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [
+              "3 separate runs >= 2",
+              "hole 56px >= 8"
+            ],
+            "row": {
+              "y": 8,
+              "brightInk": 4,
+              "runs": 3,
+              "maxGap": 56,
+              "maxRed": 92
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-oldWillChange-hover-f200.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.303 >= 0.05",
+              "4 separate runs >= 2",
+              "hole 30px >= 8"
+            ],
+            "row": {
+              "y": 11,
+              "brightInk": 121,
+              "runs": 4,
+              "maxGap": 30,
+              "maxRed": 114
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-oldWillChange-hover-f400.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.429 >= 0.05",
+              "5 separate runs >= 2",
+              "hole 25px >= 8"
+            ],
+            "row": {
+              "y": 11,
+              "brightInk": 171,
+              "runs": 5,
+              "maxGap": 25,
+              "maxRed": 120
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-oldWillChange-hover-f800.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.501 >= 0.05",
+              "5 separate runs >= 2",
+              "hole 12px >= 8"
+            ],
+            "row": {
+              "y": 11,
+              "brightInk": 200,
+              "runs": 5,
+              "maxGap": 12,
+              "maxRed": 124
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-oldWillChange-hover-f1500.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.591 >= 0.05",
+              "6 separate runs >= 2",
+              "hole 22px >= 8"
+            ],
+            "row": {
+              "y": 11,
+              "brightInk": 236,
+              "runs": 6,
+              "maxGap": 22,
+              "maxRed": 122
+            }
+          }
+        ],
+        "leave": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-oldWillChange-leave-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 13,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-oldWillChange-leave-f200.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.286 >= 0.05",
+              "7 separate runs >= 2",
+              "hole 73px >= 8"
+            ],
+            "row": {
+              "y": 11,
+              "brightInk": 114,
+              "runs": 7,
+              "maxGap": 73,
+              "maxRed": 108
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-oldWillChange-leave-f400.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.263 >= 0.05",
+              "6 separate runs >= 2",
+              "hole 30px >= 8"
+            ],
+            "row": {
+              "y": 11,
+              "brightInk": 105,
+              "runs": 6,
+              "maxGap": 30,
+              "maxRed": 115
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-oldWillChange-leave-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 1,
+              "runs": 1,
+              "maxGap": 0,
+              "maxRed": 94
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/390-dpr1.25-oldWillChange-leave-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 820,
+      "dpr": 1,
+      "variant": "integrated",
+      "appliedWillChange": "box-shadow",
+      "rest": {
+        "failed": 0,
+        "persistent": false,
+        "worstBrightInk": 0,
+        "worstMaxGap": 0,
+        "lastBrightInk": 0
+      },
+      "hover": {
+        "failed": 2,
+        "persistent": false,
+        "worstBrightInk": 416,
+        "worstMaxGap": 30,
+        "lastBrightInk": 0
+      },
+      "leave": {
+        "failed": 0,
+        "persistent": false,
+        "worstBrightInk": 0,
+        "worstMaxGap": 0,
+        "lastBrightInk": 0
+      },
+      "frames": {
+        "rest": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/820-dpr1-integrated-rest-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/820-dpr1-integrated-rest-f200.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/820-dpr1-integrated-rest-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/820-dpr1-integrated-rest-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/820-dpr1-integrated-rest-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ],
+        "hover": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/820-dpr1-integrated-hover-f0.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.656 >= 0.05",
+              "25 separate runs >= 2",
+              "hole 30px >= 8"
+            ],
+            "row": {
+              "y": 7,
+              "brightInk": 416,
+              "runs": 25,
+              "maxGap": 30,
+              "maxRed": 178
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/820-dpr1-integrated-hover-f200.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.257 >= 0.05",
+              "9 separate runs >= 2",
+              "hole 16px >= 8"
+            ],
+            "row": {
+              "y": 10,
+              "brightInk": 163,
+              "runs": 9,
+              "maxGap": 16,
+              "maxRed": 199
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/820-dpr1-integrated-hover-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/820-dpr1-integrated-hover-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/820-dpr1-integrated-hover-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ],
+        "leave": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/820-dpr1-integrated-leave-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/820-dpr1-integrated-leave-f200.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 0,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/820-dpr1-integrated-leave-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/820-dpr1-integrated-leave-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 0,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/820-dpr1-integrated-leave-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 820,
+      "dpr": 1,
+      "variant": "oldWillChange",
+      "appliedWillChange": "transform, box-shadow",
+      "rest": {
+        "failed": 0,
+        "persistent": false,
+        "worstBrightInk": 0,
+        "worstMaxGap": 0,
+        "lastBrightInk": 0
+      },
+      "hover": {
+        "failed": 2,
+        "persistent": false,
+        "worstBrightInk": 252,
+        "worstMaxGap": 19,
+        "lastBrightInk": 0
+      },
+      "leave": {
+        "failed": 0,
+        "persistent": false,
+        "worstBrightInk": 0,
+        "worstMaxGap": 0,
+        "lastBrightInk": 0
+      },
+      "frames": {
+        "rest": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/820-dpr1-oldWillChange-rest-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/820-dpr1-oldWillChange-rest-f200.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/820-dpr1-oldWillChange-rest-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/820-dpr1-oldWillChange-rest-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 0,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/820-dpr1-oldWillChange-rest-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ],
+        "hover": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/820-dpr1-oldWillChange-hover-f0.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.397 >= 0.05",
+              "37 separate runs >= 2",
+              "hole 19px >= 8"
+            ],
+            "row": {
+              "y": 7,
+              "brightInk": 252,
+              "runs": 37,
+              "maxGap": 19,
+              "maxRed": 184
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/820-dpr1-oldWillChange-hover-f200.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.257 >= 0.05",
+              "9 separate runs >= 2",
+              "hole 16px >= 8"
+            ],
+            "row": {
+              "y": 10,
+              "brightInk": 163,
+              "runs": 9,
+              "maxGap": 16,
+              "maxRed": 199
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/820-dpr1-oldWillChange-hover-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/820-dpr1-oldWillChange-hover-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/820-dpr1-oldWillChange-hover-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ],
+        "leave": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/820-dpr1-oldWillChange-leave-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/820-dpr1-oldWillChange-leave-f200.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/820-dpr1-oldWillChange-leave-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 0,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/820-dpr1-oldWillChange-leave-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/820-dpr1-oldWillChange-leave-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "variant": "integrated",
+      "appliedWillChange": "box-shadow",
+      "rest": {
+        "failed": 0,
+        "persistent": false,
+        "worstBrightInk": 0,
+        "worstMaxGap": 0,
+        "lastBrightInk": 0
+      },
+      "hover": {
+        "failed": 2,
+        "persistent": false,
+        "worstBrightInk": 263,
+        "worstMaxGap": 19,
+        "lastBrightInk": 0
+      },
+      "leave": {
+        "failed": 0,
+        "persistent": false,
+        "worstBrightInk": 0,
+        "worstMaxGap": 0,
+        "lastBrightInk": 0
+      },
+      "frames": {
+        "rest": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-integrated-rest-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-integrated-rest-f200.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-integrated-rest-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-integrated-rest-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 0,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-integrated-rest-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 0,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ],
+        "hover": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-integrated-hover-f0.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.382 >= 0.05",
+              "32 separate runs >= 2",
+              "hole 19px >= 8"
+            ],
+            "row": {
+              "y": 7,
+              "brightInk": 263,
+              "runs": 32,
+              "maxGap": 19,
+              "maxRed": 184
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-integrated-hover-f200.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.254 >= 0.05",
+              "9 separate runs >= 2",
+              "hole 18px >= 8"
+            ],
+            "row": {
+              "y": 10,
+              "brightInk": 175,
+              "runs": 9,
+              "maxGap": 18,
+              "maxRed": 189
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-integrated-hover-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-integrated-hover-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-integrated-hover-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ],
+        "leave": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-integrated-leave-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 11,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-integrated-leave-f200.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 0,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-integrated-leave-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-integrated-leave-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 0,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-integrated-leave-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 9,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "variant": "oldWillChange",
+      "appliedWillChange": "transform, box-shadow",
+      "rest": {
+        "failed": 0,
+        "persistent": false,
+        "worstBrightInk": 0,
+        "worstMaxGap": 0,
+        "lastBrightInk": 0
+      },
+      "hover": {
+        "failed": 2,
+        "persistent": false,
+        "worstBrightInk": 250,
+        "worstMaxGap": 35,
+        "lastBrightInk": 0
+      },
+      "leave": {
+        "failed": 0,
+        "persistent": false,
+        "worstBrightInk": 0,
+        "worstMaxGap": 0,
+        "lastBrightInk": 0
+      },
+      "frames": {
+        "rest": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-oldWillChange-rest-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 10,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-oldWillChange-rest-f200.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 1,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-oldWillChange-rest-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 10,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-oldWillChange-rest-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 1,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-oldWillChange-rest-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 1,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ],
+        "hover": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-oldWillChange-hover-f0.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.363 >= 0.05",
+              "31 separate runs >= 2",
+              "hole 35px >= 8"
+            ],
+            "row": {
+              "y": 9,
+              "brightInk": 250,
+              "runs": 31,
+              "maxGap": 35,
+              "maxRed": 203
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-oldWillChange-hover-f200.png",
+            "pass": false,
+            "measured": true,
+            "reasons": [
+              "light-gold coverage 0.259 >= 0.05",
+              "7 separate runs >= 2",
+              "hole 17px >= 8"
+            ],
+            "row": {
+              "y": 11,
+              "brightInk": 178,
+              "runs": 7,
+              "maxGap": 17,
+              "maxRed": 189
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-oldWillChange-hover-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 10,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-oldWillChange-hover-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 10,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-oldWillChange-hover-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 10,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ],
+        "leave": [
+          {
+            "at": 0,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-oldWillChange-leave-f0.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 12,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 200,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-oldWillChange-leave-f200.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 10,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 400,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-oldWillChange-leave-f400.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 0,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 800,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-oldWillChange-leave-f800.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 10,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          },
+          {
+            "at": 1500,
+            "file": "/tmp/r60-contour-ab/1440-dpr1-oldWillChange-leave-f1500.png",
+            "pass": true,
+            "measured": true,
+            "reasons": [],
+            "row": {
+              "y": 10,
+              "brightInk": 0,
+              "runs": 0,
+              "maxGap": 0,
+              "maxRed": 0
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

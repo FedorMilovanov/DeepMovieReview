@@ -2922,3 +2922,56 @@ test("D82: no visual-baseline audit is wired into CI, so design is not frozen by
   assert.match(source, /--write/, "an intentional redesign must be able to record a new baseline");
   assert.match(source, /revision/, "a baseline must carry provenance so a mismatch is attributable");
 });
+
+test("D83: the reel status resolver reads both DOM spellings and the audit uses it", async () => {
+  const { REEL_STATUS_SELECTOR } = await import(visualLib);
+  assert.match(REEL_STATUS_SELECTOR, /\.coverReelStatus\b/, "the integrated right-slot status must be resolved");
+  assert.match(REEL_STATUS_SELECTOR, /\.coverReelAvailability\b/, "the historical left-row status must still be resolved");
+  const audit = readFileSync("scripts/visual-acceptance-audit.mjs", "utf8");
+  // The collector and the positive control must both take the selector as an
+  // argument: a page-side function cannot close over Node scope.
+  assert.match(audit, /const captionFacts = \(statusSelector\) =>/, "the collector takes the selector");
+  assert.match(audit, /const plantCaptionSlot = \(statusSelector\) =>/, "the control takes the selector");
+  assert.equal((audit.match(/page\.evaluate\(captionFacts, REEL_STATUS_SELECTOR\)/g) ?? []).length, 2);
+  assert.match(audit, /page\.evaluate\(plantCaptionSlot, REEL_STATUS_SELECTOR\)/);
+  assert.ok(!/card\.querySelector\("\.coverReelAvailability"\)/.test(audit), "no single-spelling collector survives");
+  // The draft is found by the absence of a link, not by an attribute the
+  // integrated DOM no longer emits.
+  assert.match(audit, /hasNot: page\.locator\("a\.coverReelLink"\)/);
+  assert.ok(!/has: page\.locator\('\[data-state="draft"\]'\)/.test(audit), "the stale draft locator is gone");
+});
+
+test("D83: a status without data-state is still judged, and its absence still fails", async () => {
+  const { captionVerdict } = await import(visualLib);
+  const published = { state: "published", href: "/films/x", cardLeft: 80.64, cardRight: 760.64, cardTop: 1024.81, cardBottom: 1309.33, cta: { left: 620, right: 740.64, top: 1278.73, bottom: 1291.73 }, status: null };
+  // The integrated shape: span.coverReelStatus inside the caption, no data-state.
+  const draft = { state: "draft", href: null, cta: null, cardLeft: 776.64, cardRight: 1456.64, cardTop: 1024.81, cardBottom: 1309.33, status: { left: 1330, right: 1436.64, top: 1278.73, bottom: 1291.73, parent: "coverReelCaption", text: "В разработке" } };
+  assert.equal(captionVerdict({ cards: [published, draft] }).pass, true);
+  // A resolver that found nothing must not turn into a pass.
+  const blind = captionVerdict({ cards: [published, { ...draft, status: null }] });
+  assert.equal(blind.pass, false);
+  assert.ok(blind.failures.some((line) => /carries no status at all/.test(line)));
+  // The old left-row placement is still refused with the same measured offset.
+  const old = captionVerdict({ cards: [published, { ...draft, status: { left: 838.19, right: 937.84, top: 1278.73, bottom: 1291.73, parent: "coverReelMeta", text: "В разработке" } }] });
+  assert.equal(old.pass, false);
+  assert.ok(old.failures.some((line) => /left meta row/.test(line)));
+});
+
+test("D83: a padded pill on the CTA row passes, a lifted or mislaid one still fails", async () => {
+  const { captionVerdict } = await import(visualLib);
+  const published = { state: "published", href: "/films/x", cardLeft: 21.84, cardRight: 333.52, cardTop: 379.19, cardBottom: 593.45, cta: { left: 192.83, right: 320.72, top: 566.27, bottom: 582.27 }, status: null };
+  // Measured at 9bd677f, 390px: the pill is taller than the CTA text, bottoms equal.
+  const pill = { state: "draft", href: null, cta: null, cardLeft: 349.52, cardRight: 661.19, cardTop: 379.19, cardBottom: 593.45, status: { left: 538.30, right: 648.39, top: 559.20, bottom: 582.27, parent: "coverReelCaption", text: "В разработке" } };
+  assert.equal(captionVerdict({ cards: [published, pill] }).pass, true, "the integrated placement is accepted");
+  // Lifted off the row by 20px: still refused, with the measured offset.
+  const lifted = { ...pill, status: { ...pill.status, top: pill.status.top - 20, bottom: pill.status.bottom - 20 } };
+  const verdict = captionVerdict({ cards: [published, lifted] });
+  assert.equal(verdict.pass, false);
+  assert.ok(verdict.failures.some((line) => /off by 20\.00px/.test(line)), verdict.failures.join("; "));
+  // A one-pixel drift inside the tolerance is accepted; three pixels is not.
+  assert.equal(captionVerdict({ cards: [published, { ...pill, status: { ...pill.status, bottom: pill.status.bottom - 1 } }] }).pass, true);
+  assert.equal(captionVerdict({ cards: [published, { ...pill, status: { ...pill.status, bottom: pill.status.bottom - 3 } }] }).pass, false);
+  // The horizontal axis is untouched by this correction.
+  const sideways = { ...pill, status: { ...pill.status, left: 400, right: 500 } };
+  assert.ok(captionVerdict({ cards: [published, sideways] }).failures.some((line) => /CTA axis/.test(line)));
+});
