@@ -2,13 +2,14 @@
 // Меряем не «виден ли сосед вообще» (лента так и задумана), а ровно то, что
 // добавляет жёлоб: ширину видимой части соседа с жёлобом и без него при одном и
 // том же scrollLeft. Плюс счёт золотых пикселей левого контура при фокусе.
-import { writeFileSync, mkdirSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { PNG } from "/home/user/DeepMovieReview/node_modules/pngjs/lib/png.js";
 import { chromium } from "/tmp/wt-iris/node_modules/playwright-core/index.mjs";
 
 const base = process.env.BASE_URL ?? "http://127.0.0.1:3919";
-const out = "/tmp/r60-gutter";
-mkdirSync(out, { recursive: true });
+const out = mkdtempSync(join(tmpdir(), "dmr-r60-gutter-"));
 const browser = await chromium.launch({ executablePath: "/tmp/chromium", headless: true, args: ["--no-sandbox"] });
 const results = { head: "9bd677f524057f7c9a8a88f325ce4b49a1e846f5", contexts: [] };
 
@@ -63,7 +64,7 @@ for (const width of [390, 1440]) {
     if (w <= 0 || h <= 0) return { gold: 0, file: null, note: "strip outside the viewport" };
     const strip = new PNG({ width: w, height: h });
     PNG.bitblt(full, strip, x0, y0, w, h, 0, 0);
-    const file = `${out}/${name}.png`;
+    const file = join(out, `${name}.png`);
     writeFileSync(file, PNG.sync.write(strip));
     return { gold: goldCount(strip), file, box: { x: +box.x.toFixed(2), y: +box.y.toFixed(2) } };
   };
@@ -84,4 +85,4 @@ for (const width of [390, 1440]) {
   await ctx.close();
 }
 await browser.close();
-writeFileSync("/tmp/r60-gutter-probe.json", JSON.stringify(results, null, 2) + "\n");
+writeFileSync(join(out, "gutter-precision.json"), JSON.stringify(results, null, 2) + "\n");

@@ -16,9 +16,12 @@
 import { createServer } from "node:http";
 import { chromium } from "/home/user/DeepMovieReview/node_modules/playwright-core/index.mjs";
 import { verifyJournalSelection } from "/tmp/wt-iris/scripts/lib/journal-audit.mjs";
-import { writeFileSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 const LEAK = "Фиджи";
+const out = mkdtempSync(join(tmpdir(), "dmr-r59-journal-"));
 const doc = (payload) => `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Журнал</title></head>
 <body><div class="appShell"><main><h1>Журнал</h1>
 <p class="observatoryPromise">Обещание</p><p class="observatoryIntro">Введение</p>
@@ -107,5 +110,5 @@ report.totals = {
   partA: report.partA.length, partAFalsGreen: report.partA.filter((r) => r.verdict === "FALSE_GREEN").length,
   partB: report.partB.length, partBFalseGreen: report.partB.filter((r) => r.verdict === "FALSE_GREEN").length,
 };
-writeFileSync("/tmp/r59-journal-branch-probe.json", JSON.stringify(report, null, 2) + "\n");
+writeFileSync(join(out, "journal-304-branch-probe.json"), JSON.stringify(report, null, 2) + "\n");
 console.log(`\nA: ${report.totals.partA} cases, ${report.totals.partAFalsGreen} false green. B: ${report.totals.partB} cases, ${report.totals.partBFalseGreen} false green.`);

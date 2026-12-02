@@ -2,14 +2,15 @@
 // переключается ровно одно объявление (will-change), критерии те же (EDGE_INK).
 // Продуктовые файлы не меняются: старое объявление возвращается через addStyleTag
 // только внутри зонда. Это измерение причины, а не визуальная приёмка.
-import { writeFileSync, mkdirSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { PNG } from "/home/user/DeepMovieReview/node_modules/pngjs/lib/png.js";
 import { edgeVerdict } from "/home/user/DeepMovieReview/scripts/lib/visual-acceptance.mjs";
 import { chromium } from "/tmp/wt-iris/node_modules/playwright-core/index.mjs";
 
 const base = process.env.BASE_URL ?? "http://127.0.0.1:3919";
-const out = "/tmp/r60-contour-ab";
-mkdirSync(out, { recursive: true });
+const out = mkdtempSync(join(tmpdir(), "dmr-r60-contour-ab-"));
 const browser = await chromium.launch({ executablePath: "/tmp/chromium", headless: true, args: ["--no-sandbox"] });
 const FRAMES = [0, 200, 400, 800, 1500];
 const results = { head: "9bd677f524057f7c9a8a88f325ce4b49a1e846f5", baseUrl: base, contexts: [] };
@@ -17,7 +18,7 @@ const results = { head: "9bd677f524057f7c9a8a88f325ce4b49a1e846f5", baseUrl: bas
 const shoot = async (page, width, tag) => {
   const box = await page.locator(".coverReelCard").first().locator(".coverReelLink").boundingBox();
   const clip = { x: Math.max(0, box.x - 4), y: Math.max(0, box.y + box.height - 10), width: Math.min(width - Math.max(0, box.x - 4), box.width + 8), height: 14 };
-  const file = `${out}/${tag}.png`;
+  const file = join(out, `${tag}.png`);
   const bytes = await page.screenshot({ path: file, clip });
   const verdict = edgeVerdict(PNG.sync.read(bytes));
   return { file, pass: verdict.pass, measured: verdict.measured, reasons: verdict.reasons, row: verdict.row ? { y: verdict.row.y, brightInk: verdict.row.bright?.ink ?? 0, runs: verdict.row.bright?.runs ?? 0, maxGap: verdict.row.bright?.maxGap ?? 0, maxRed: verdict.row.bright?.maxRed ?? 0 } : null };
@@ -69,4 +70,4 @@ for (const [width, dpr] of [[820, 1.25], [1440, 1.25], [390, 1.25], [820, 1], [1
   }
 }
 await browser.close();
-writeFileSync("/tmp/r60-contour-ab.json", JSON.stringify(results, null, 2) + "\n");
+writeFileSync(join(out, "contour-ab.json"), JSON.stringify(results, null, 2) + "\n");

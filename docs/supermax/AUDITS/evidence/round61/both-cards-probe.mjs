@@ -1,12 +1,13 @@
 // R61 — расхождение с GAUGE §BF на 1440: меряю ОБЕ карточки, покой и наведение,
 // с профилем строк и состоянием видео, чтобы расхождение можно было свести.
-import { writeFileSync, mkdirSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { PNG } from "/home/user/DeepMovieReview/node_modules/pngjs/lib/png.js";
 import { chromium } from "/tmp/wt-iris/node_modules/playwright-core/index.mjs";
 
 const base = process.env.BASE_URL ?? "http://127.0.0.1:3919";
-const out = "/tmp/r61-bothcards";
-mkdirSync(out, { recursive: true });
+const out = mkdtempSync(join(tmpdir(), "dmr-r61-bothcards-"));
 const browser = await chromium.launch({ executablePath: "/tmp/chromium", headless: true, args: ["--no-sandbox"] });
 const SAT = 24;
 const rowStats = (png, y) => {
@@ -56,7 +57,7 @@ for (const width of [820, 1440]) {
       }, index);
       const clipY = Math.floor(facts.cardBottom) - 4;
       const clip = { x: Math.max(0, Math.floor(facts.cardLeft)), y: clipY, width: Math.min(Math.ceil(facts.cardWidth), width - Math.max(0, Math.floor(facts.cardLeft))), height: 12 };
-      const file = `${out}/${width}-card${index}-${state}.png`;
+      const file = join(out, `${width}-card${index}-${state}.png`);
       const png = PNG.sync.read(await page.screenshot({ path: file, clip }));
       const first = Math.ceil((facts.cardBottom - clipY) * 1.25);
       const profile = [];
@@ -72,4 +73,4 @@ for (const width of [820, 1440]) {
   await ctx.close();
 }
 await browser.close();
-writeFileSync("/tmp/r61-bothcards.json", JSON.stringify(results, null, 2) + "\n");
+writeFileSync(join(out, "both-cards.json"), JSON.stringify(results, null, 2) + "\n");

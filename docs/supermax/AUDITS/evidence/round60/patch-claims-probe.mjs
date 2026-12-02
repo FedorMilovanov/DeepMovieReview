@@ -1,10 +1,13 @@
 // R60 — проверяем измеряемые утверждения из комментариев патча C26–C29.
 // Это зонд, а не визуальная приёмка: продуктовые файлы не меняются.
 // Утверждения взяты дословно из src/styles/home/cover-reel.css головы 9bd677f.
-import { writeFileSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { chromium } from "/tmp/wt-iris/node_modules/playwright-core/index.mjs";
 
 const base = process.env.BASE_URL ?? "http://127.0.0.1:3919";
+const out = mkdtempSync(join(tmpdir(), "dmr-r60-claims-"));
 const browser = await chromium.launch({ executablePath: "/tmp/chromium", headless: true, args: ["--no-sandbox"] });
 
 const geometry = () => {
@@ -150,7 +153,7 @@ for (const width of [430, 760, 820, 1440]) {
 }
 
 await browser.close();
-writeFileSync("/tmp/r60-claims-probe.json", JSON.stringify(results, null, 2) + "\n");
+writeFileSync(join(out, "patch-claims.json"), JSON.stringify(results, null, 2) + "\n");
 for (const row of results.partA) {
   console.log(`A ${row.width}: card ${row.before.cards[0].width}x${row.before.cards[0].height} gap=${row.before.gap} overflow=${row.before.cardOverflowsViewport[0]} navDisabled=${JSON.stringify(row.before.navDisabled)} -> after ${JSON.stringify(row.after.navDisabled)} scrollLeft=${row.after.trackScrollLeft}/${row.after.trackScrollWidth - row.after.trackClientWidth}`);
 }

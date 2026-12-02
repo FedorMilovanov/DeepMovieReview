@@ -1,13 +1,14 @@
 // R61 / D86 — проверяю независимо поправку GAUGE §BF: утечка живёт на первой
 // растровой строке ЗА пределами карты, а не на тёплых строках внутри.
 // Продукт не меняется; старое объявление возвращается только внутри зонда.
-import { writeFileSync, mkdirSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { PNG } from "/home/user/DeepMovieReview/node_modules/pngjs/lib/png.js";
 import { chromium } from "/tmp/wt-iris/node_modules/playwright-core/index.mjs";
 
 const base = process.env.BASE_URL ?? "http://127.0.0.1:3919";
-const out = "/tmp/r61-leak";
-mkdirSync(out, { recursive: true });
+const out = mkdtempSync(join(tmpdir(), "dmr-r61-leak-"));
 const browser = await chromium.launch({ executablePath: "/tmp/chromium", headless: true, args: ["--no-sandbox"] });
 const SAT = 24; // порог насыщенности GAUGE: max(r,g,b) - min(r,g,b) > 24
 
@@ -67,7 +68,7 @@ for (const [width, dpr] of [[820, 1.25], [1440, 1.25], [820, 1], [1440, 2]]) {
       const clipY = Math.floor(geo.cardBottom) - 4;
       const clip = { x: Math.max(0, Math.floor(geo.cardLeft)), y: clipY, width: Math.min(Math.ceil(geo.cardWidth), width - Math.max(0, Math.floor(geo.cardLeft))), height: 12 };
       const tag = `${width}-dpr${dpr}-${variant}-${state}`;
-      const file = `${out}/${tag}.png`;
+      const file = join(out, `${tag}.png`);
       const png = PNG.sync.read(await page.screenshot({ path: file, clip }));
       const firstOutside = Math.ceil((geo.cardBottom - clipY) * dpr);
       const profile = [];
@@ -88,4 +89,4 @@ for (const [width, dpr] of [[820, 1.25], [1440, 1.25], [820, 1], [1440, 2]]) {
   }
 }
 await browser.close();
-writeFileSync("/tmp/r61-leak.json", JSON.stringify(results, null, 2) + "\n");
+writeFileSync(join(out, "leak-row-ab.json"), JSON.stringify(results, null, 2) + "\n");
