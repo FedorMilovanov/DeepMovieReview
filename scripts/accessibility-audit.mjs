@@ -240,7 +240,10 @@ for (const name of selected) {
               await page.keyboard.press('Enter');
               assert.equal(await context.evaluate(el => el.open), false);
             }
-            await page.locator('.articleSection').last().evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+            await page.locator('.articleSection').last().evaluate(el => {
+              el.scrollIntoView({ block: 'start', behavior: 'instant' });
+              window.dispatchEvent(new Event('scroll'));
+            });
             await page.waitForFunction(() => document.querySelector('.readingOutlinePanel a:last-child')?.getAttribute('aria-current') === 'location');
             const readingPosition = await page.evaluate(() => scrollY);
             // Playwright's programmatic focus() can itself scroll a sticky

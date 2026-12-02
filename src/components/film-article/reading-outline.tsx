@@ -45,6 +45,7 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    document.addEventListener("toggle", schedule, true);
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
     // The control is portalled into the sticky header after hydration; observe
     // the article itself rather than assuming the control is still its child.
@@ -55,6 +56,7 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
       observer?.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      document.removeEventListener("toggle", schedule, true);
     };
   }, [sections]);
 
