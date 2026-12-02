@@ -133,6 +133,23 @@
   .articleTable thead th:first-child,
   .articleTable tbody th[scope="row"] { position: static; }
 }
+@container (max-width: 17rem) {
+  .articleTable th,
+  .articleTable td {
+    padding: 0.55rem 0.5rem;
+    font-size: 0.875rem;
+  }
+  .articleTable tbody th[scope="row"] {
+    min-inline-size: 6.75rem;
+    max-inline-size: 7.5rem;
+  }
+  .articleTable td:nth-child(2) {
+    min-inline-size: 6.75rem;
+  }
+  .articleCorrections .articleTable td:nth-child(2):last-child {
+    min-inline-size: 0;
+  }
+}
 @media (max-width: 420px) {
   .articleTable th,
   .articleTable td {

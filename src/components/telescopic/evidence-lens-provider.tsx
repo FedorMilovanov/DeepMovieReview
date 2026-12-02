@@ -53,6 +53,7 @@ export function EvidenceLensProvider({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
   const skipFocusRestoreRef = useRef(false);
+  const openedFromPendingRef = useRef(false);
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [history, setHistory] = useState<string[]>([]);
@@ -124,11 +125,29 @@ export function EvidenceLensProvider({
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (open && !dialog.open) {
-      dialog.showModal();
+      if (openedFromPendingRef.current) {
+        openedFromPendingRef.current = false;
+        dialog.show();
+      } else {
+        dialog.showModal();
+      }
     }
   }, [open]);
 
   useEffect(() => {
+    document.documentElement.dataset.lensReady = "true";
+    const pendingId = document.documentElement.dataset.pendingEvidenceLens;
+    if (pendingId) {
+      delete document.documentElement.dataset.pendingEvidenceLens;
+      openedFromPendingRef.current = true;
+      const pendingTrigger =
+        (window as unknown as { __dmrPendingLensTrigger?: HTMLElement | null }).__dmrPendingLensTrigger ??
+        document.querySelector<HTMLElement>(`[data-evidence-lens="${pendingId}"]`);
+      queueMicrotask(() => {
+        openRecord(pendingId, pendingTrigger);
+      });
+    }
+
     const handleClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -138,8 +157,17 @@ export function EvidenceLensProvider({
       const lensTrigger = target.closest<HTMLElement>("[data-evidence-lens]");
       if (lensTrigger) {
         const recordId = lensTrigger.getAttribute("data-evidence-lens");
-        if (recordId && openRecord(recordId, lensTrigger)) {
-          event.preventDefault();
+        if (recordId) {
+          const dialog = dialogRef.current;
+          if (dialog?.open && !dialog.matches(":modal")) {
+            skipFocusRestoreRef.current = true;
+            dialog.close();
+            skipFocusRestoreRef.current = false;
+          }
+          if (openRecord(recordId, lensTrigger)) {
+            if (dialog && !dialog.open) dialog.showModal();
+            event.preventDefault();
+          }
         }
         return;
       }
@@ -148,6 +176,13 @@ export function EvidenceLensProvider({
       if (explorerTrigger) {
         event.preventDefault();
         openExplorer(explorerTrigger);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && dialogRef.current?.open && !dialogRef.current.matches(":modal")) {
+        event.preventDefault();
+        closeDialog(true);
       }
     };
 
@@ -168,12 +203,14 @@ export function EvidenceLensProvider({
     }
 
     document.addEventListener("click", handleClick);
+    document.addEventListener("keydown", handleKeyDown);
     window.addEventListener("dmr:open-evidence-lens", handleCustomOpen);
     return () => {
       document.removeEventListener("click", handleClick);
+      document.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("dmr:open-evidence-lens", handleCustomOpen);
     };
-  }, [openExplorer, openRecord, recordsById]);
+  }, [closeDialog, openExplorer, openRecord, recordsById]);
 
   const activeRecord = activeId ? recordsById.get(activeId) ?? null : null;
   const activeScene = activeRecord?.sceneId ? scenesById.get(activeRecord.sceneId) : undefined;
@@ -214,6 +251,7 @@ export function EvidenceLensProvider({
         ref={dialogRef}
         className="telescopicDialog"
         aria-labelledby={titleId}
+        suppressHydrationWarning
         onClose={() => {
           setOpen(false);
           if (!skipFocusRestoreRef.current) {

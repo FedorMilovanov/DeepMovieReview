@@ -10,6 +10,7 @@ import { nvda, voiceOver, macOSActivate, MacOSApplications } from "@guidepup/gui
 import { firstTableCellSpoken, firstTableHeaderSpoken, libraryDetectionRowSpeech, macKeyboardShortcut, nativeTableRoleSpeech, needsNamedTableRead, needsTableRowRead, observeNativeSpeechDuring, sceneSupportDisclosureCollapsed, sceneSupportDisclosureRole, sceneSupportDisclosureSpeech, settleNativeSpeech, validateVoiceOverSkipLink, voiceOverChooserSpeech, warmVoiceOver } from "./lib/assistive-commands.mjs";
 import { safariDesktop } from "./lib/safari-desktop.mjs";
 import { workflowError } from "./lib/audit-report.mjs";
+import { deadlineDigest, recordPhase } from "./lib/scenario-budget.mjs";
 
 assert.ok(["darwin", "win32"].includes(platform()), "Real AT requires macOS or Windows");
 const mac = platform() === "darwin";
@@ -22,15 +23,32 @@ const report = { revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding
 const evidence = { violations: [], incomplete: [], actions: [], screenshots: [] };
 let browser, safari, page;
 let phase = "initializing";
+// R47 / D55: the deadline must name what consumed it, not only where it landed.
+const scenarioStarted = performance.now();
+let phaseStarted = scenarioStarted;
+const phaseTimings = [];
 function checkpoint(next, announce = false) {
+  const now = performance.now();
+  recordPhase(phaseTimings, phase, now - phaseStarted);
+  // Bound the ledger so a long scenario cannot grow the summary without limit.
+  if (phaseTimings.length > 400) phaseTimings.splice(0, phaseTimings.length - 400);
+  phaseStarted = now;
   phase = next;
   report.phase = phase;
   writeFileSync(`${directory}/actual-at.json`, JSON.stringify(evidence, null, 2));
   writeFileSync(`${directory}/summary.json`, JSON.stringify(report, null, 2));
   if (announce) console.log(`::notice title=Actual AT phase::${name}: ${phase}`);
 }
+// One constant for the wall: the timer, the digest and the report must agree.
+const SCENARIO_DEADLINE_MS = 480000;
 const deadline = setTimeout(() => {
-  const message = `${name}: eight-minute scenario deadline at ${phase}`;
+  const elapsedMs = performance.now() - scenarioStarted;
+  recordPhase(phaseTimings, phase, performance.now() - phaseStarted);
+  const budget = deadlineDigest({ deadlineMs: SCENARIO_DEADLINE_MS, elapsedMs, phases: phaseTimings });
+  // The wall is never raised and no assertion is relaxed: the digest only says
+  // which phases spent it, so a slow stand is distinguishable from a slow step.
+  const message = `${name}: eight-minute scenario deadline at ${phase}\n${budget}`;
+  report.budget = { deadlineMs: SCENARIO_DEADLINE_MS, elapsedMs: Math.round(elapsedMs), phases: phaseTimings.slice(-40) };
   report.failures.push(message);
   report.results = [{ browser: name, version: report.browser?.version ?? "not-started", width: 0,
     route: "/films/the-truman-show/article?spoilers=full", state: "timeout", scope: "actual desktop OS", file: "actual-at.json" }];
@@ -38,7 +56,7 @@ const deadline = setTimeout(() => {
   console.error(workflowError(message));
   server.kill();
   process.exit(1);
-}, 480000);
+}, SCENARIO_DEADLINE_MS);
 // Guidepup counts total attempts here: 0 never invokes the macOS delegate.
 // One attempt avoids replaying mutating navigation while actually issuing it.
 const speechOptions = { capture: "initial", timeout: 20000, retries: 1 };

@@ -4,7 +4,7 @@ import tailwind from "@tailwindcss/postcss";
 import { hasUnprefixedDeclaration } from "../scripts/lib/style-compat.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -1181,7 +1181,7 @@ test("metric-compatible fallback faces and outline slot geometry keep cold-font 
   assert.match(layout, /window\.__dmrAnchorMounted/);
 });
 
-async function fakeSafari(state, overrides = {}) {
+async function fakeSafari(state, overrides = {}, extraGlobals = {}) {
   const { safariDesktop } = await import("../scripts/lib/safari-desktop.mjs");
   const { runInNewContext } = await import("node:vm");
   let url = "about:blank";
@@ -1205,6 +1205,7 @@ async function fakeSafari(state, overrides = {}) {
           innerWidth: 320,
           outerWidth: 960,
           devicePixelRatio: 3,
+          ...extraGlobals,
           document: {
             readyState: "complete",
             fonts: { status: "loaded" },
@@ -1361,6 +1362,166 @@ test("font-environment probes record system fallback and product web-font metric
   const coldClsSource = readFileSync(resolve("scripts/cold-cls-audit.mjs"), "utf8");
   assert.match(coldClsSource, /probeFontEnvironment\(/);
   assert.match(coldClsSource, /probeProductFonts\(/);
+});
+
+test("the AT scenario deadline names what consumed it, and the wall is never raised (D55)", async () => {
+  const { deadlineDigest, recordPhase } = await import("../scripts/lib/scenario-budget.mjs");
+  const phases = [];
+  recordPhase(phases, "mobile scene table name: locate named table in VoiceOver rotor", 312004);
+  recordPhase(phases, "mobile first scene row", 21000);
+  recordPhase(phases, "mobile scene supports row", 147006);
+  const digest = deadlineDigest({ deadlineMs: 480000, elapsedMs: 480012, phases });
+  assert.match(digest, /480012ms of 480000ms \(100%\)/);
+  assert.match(digest, /3 phase\(s\) recorded/);
+  assert.match(digest, /slowest phases: mobile scene table name: locate named table in VoiceOver rotor 312004ms \(65%\)/);
+  assert.ok(digest.indexOf("312004ms") < digest.indexOf("147006ms"), "slowest first");
+  assert.ok(digest.length <= 1200, `digest must fit one annotation: ${digest.length}`);
+  assert.match(deadlineDigest({ deadlineMs: 480000, elapsedMs: 480000, phases: [] }), /none recorded before the deadline/);
+  const junk = [];
+  recordPhase(junk, "", 10);
+  recordPhase(junk, "x", -5);
+  recordPhase(junk, "y", Number.NaN);
+  assert.equal(junk.length, 0, "invalid timings must not be recorded");
+  const bounded = deadlineDigest({
+    deadlineMs: 480000,
+    elapsedMs: 480000,
+    phases: Array.from({ length: 40 }, (_, i) => ({ label: `phase-${i}-${"z".repeat(80)}`, ms: 1000 + i })),
+  });
+  assert.ok(bounded.length <= 1200, `long phase labels must stay bounded: ${bounded.length}`);
+
+  const source = readFileSync("scripts/assistive-audit.mjs", "utf8");
+  assert.match(source, /const SCENARIO_DEADLINE_MS = 480000;/, "the eight-minute wall must not be raised");
+  assert.equal(/480000/.test(source.replace("const SCENARIO_DEADLINE_MS = 480000;", "")), false,
+    "the timer, digest and report must share the one constant");
+  assert.match(source, /\}, SCENARIO_DEADLINE_MS\);/);
+  assert.match(source, /deadlineDigest\(\{ deadlineMs: SCENARIO_DEADLINE_MS, elapsedMs, phases: phaseTimings \}\)/);
+  assert.match(source, /eight-minute scenario deadline at \$\{phase\}\\n\$\{budget\}/);
+  assert.match(source, /recordPhase\(phaseTimings, phase, now - phaseStarted\)/);
+});
+
+test("native Safari readiness timeout names the holder, not only the stuck leg (D57)", async () => {
+  const url = "http://127.0.0.1:3213/films";
+  const inFlight = [
+    { name: "http://127.0.0.1:3213/_next/static/media/charter-cyrillic.woff2", responseEnd: 0, initiatorType: "css" },
+    { name: "http://127.0.0.1:3213/stills/truman-making-wide.avif", responseEnd: 0, initiatorType: "img" },
+    { name: "http://127.0.0.1:3213/_next/static/chunks/main.js", responseEnd: 12, initiatorType: "script" },
+  ];
+  const globalsFor = (entries, images) => ({
+    performance: { getEntriesByType: (kind) => (kind === "resource" ? entries : []) },
+    documentImages: images,
+  });
+  const stuck = {
+    readyState: "interactive",
+    images: [
+      { complete: false, currentSrc: "http://127.0.0.1:3213/stills/truman-making-wide.avif", loading: "eager" },
+      { complete: true, currentSrc: "http://127.0.0.1:3213/stills/other.avif", loading: "lazy" },
+    ],
+  };
+  const g = globalsFor(inFlight, stuck.images);
+  const browser = await fakeSafari(stuck, {}, { performance: g.performance });
+  await assert.rejects(browser.goto(url), (error) => {
+    assert.match(error.message, /readiness timed out/);
+    assert.match(error.message, /"readyState":"interactive"/, "the stuck leg must still be named");
+    assert.match(error.message, /unfinished \{/, "the holder payload must be present");
+    assert.match(error.message, /charter-cyrillic\.woff2/, "the in-flight font must be named");
+    assert.match(error.message, /truman-making-wide\.avif/, "the in-flight image must be named");
+    assert.match(error.message, /"resourceCount":3/, "finished resources are counted, not listed");
+    assert.equal(/main\.js/.test(error.message), false, "a finished resource must not be reported as a holder");
+    assert.ok(error.message.length < 1200, `payload must fit one annotation: ${error.message.length}`);
+    return true;
+  });
+  await browser.close();
+
+  const settled = { readyState: "interactive", images: [{ complete: true, currentSrc: "http://x/a.avif", loading: "lazy" }] };
+  const clean = await fakeSafari(settled, {}, { performance: { getEntriesByType: () => [{ name: "http://x/a.js", responseEnd: 5, initiatorType: "script" }] } });
+  await assert.rejects(clean.goto(url), (error) => {
+    assert.match(error.message, /"resources":\[\]/);
+    assert.match(error.message, /"images":\[\]/);
+    assert.match(error.message, /"resourceCount":1/);
+    return true;
+  });
+  await clean.close();
+
+  const { SAFARI_READINESS_TIMEOUT_MS, SAFARI_READINESS_POLL_MS } = await import("../scripts/lib/safari-desktop.mjs");
+  assert.equal(SAFARI_READINESS_TIMEOUT_MS, 90000);
+  assert.equal(SAFARI_READINESS_POLL_MS, 100);
+  const source = readFileSync("scripts/lib/safari-desktop.mjs", "utf8");
+  const loop = source.slice(source.indexOf("while (Date.now() < deadline)"), source.indexOf("let unfinished;"));
+  assert.equal(/read\("pending"\)/.test(loop), false, "the holder probe must not run per poll");
+});
+
+test("an audit round is published as one commit while CI cancels in-progress runs (D56)", () => {
+  const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
+  const cancels = /cancel-in-progress:\s*true/.test(workflow);
+  const agents = readFileSync("AGENTS.md", "utf8");
+  if (cancels) {
+    assert.match(agents, /Publish an audit round as \*\*one commit, not two\*\*/,
+      "while CI cancels in-progress runs, the single-commit publication rule must exist");
+    assert.match(agents, /comment edits do not trigger CI/i);
+  }
+  const reports = readdirSync("docs/supermax/AUDITS")
+    .filter((name) => /^OCTANT-ROUND-\d+\.md$/.test(name))
+    .filter((name) => Number(name.match(/\d+/)[0]) >= 48);
+  assert.ok(reports.length > 0, "expected at least the current round report");
+  for (const name of reports) {
+    const report = readFileSync(`docs/supermax/AUDITS/${name}`, "utf8");
+    const row = report.split("\n").find((line) => line.startsWith("| Коммит раунда |"));
+    assert.ok(row, `${name}: the delivery table must name the round commit`);
+    const shas = [...new Set(row.match(/\b[0-9a-f]{7,40}\b/g) ?? [])];
+    assert.ok(shas.length <= 1, `${name}: a round must be one commit, found ${shas.join(", ")}`);
+  }
+});
+
+test("reduced motion is judged by perceptible change, not by animation count (D58)", async () => {
+  const { perceptibleMotion, MOTION_THRESHOLDS, verifyMotionControl } = await import("../scripts/lib/motion-contract.mjs");
+  const kf = (...frames) => ({ keyframes: frames, iterations: 1, duration: 12000 });
+
+  assert.equal(perceptibleMotion(kf({ opacity: "0.680034" }, { opacity: "0.68" })).perceptible, false);
+  assert.equal(perceptibleMotion(kf({ transform: "rotate(0.000387deg)" }, { transform: "rotate(0deg)" })).perceptible, false);
+  const regression = perceptibleMotion(kf({ transform: "rotate(0.0005333deg)" }, { transform: "rotate(0deg)" }));
+  assert.equal(regression.perceptible, false, `unit suffix must not read as unknown syntax: ${regression.reasons}`);
+
+  assert.equal(perceptibleMotion(kf({ transform: "translateY(34px)" }, { transform: "translateY(0px)" })).perceptible, true);
+  assert.equal(perceptibleMotion(kf({ transform: "rotate(0deg)" }, { transform: "rotate(2.5deg)" })).perceptible, true);
+  assert.equal(perceptibleMotion(kf({ opacity: "0.68" }, { opacity: "0.9" })).perceptible, true);
+  assert.equal(perceptibleMotion(kf({ transform: "scale(1)" }, { transform: "scale(1.08)" })).perceptible, true);
+  assert.equal(perceptibleMotion({ keyframes: [{ opacity: "1" }], iterations: Infinity, duration: 900 }).perceptible, true,
+    "an infinite loop violates reduced motion even without a measurable delta");
+  assert.equal(perceptibleMotion(kf({ transform: "matrix(1, 0, 0, 1, 0, 40)" }, { transform: "matrix(1, 0, 0, 1, 0, 0)" })).perceptible, true);
+  assert.equal(perceptibleMotion(kf({ transform: "matrix(1, 0.0001, 0, 1, 0, 0)" }, { transform: "matrix(1, 0, 0, 1, 0, 0)" })).perceptible, false);
+  assert.equal(perceptibleMotion(kf({ transform: "skewX(12deg)" }, { transform: "skewX(0deg)" })).perceptible, true);
+  assert.equal(perceptibleMotion(kf({ transform: `translateY(${MOTION_THRESHOLDS.translatePx}px)` }, { transform: "translateY(0px)" })).perceptible, false);
+  assert.equal(perceptibleMotion(kf({ opacity: String(0.68 + MOTION_THRESHOLDS.opacity) }, { opacity: "0.68" })).perceptible, false);
+
+  assert.throws(() => verifyMotionControl([], []), /planted no control animation/);
+  assert.throws(() => verifyMotionControl([{}], [{ perceptible: false }]), /failed to detect planted motion/);
+  assert.throws(() => verifyMotionControl([{}, {}], [{ perceptible: true }]), /failed to detect planted motion/);
+  assert.equal(verifyMotionControl([{}], [{ perceptible: true }]), true);
+  const audit = readFileSync("scripts/reduced-motion-audit.mjs", "utf8");
+  assert.match(audit, /reducedMotion: "reduce"/);
+  assert.match(audit, /data-motion-control/);
+  assert.match(audit, /iterations: Infinity/);
+  assert.match(audit, /^\s*verifyMotionControl\(control, detected\);$/m,
+    "the control must be called unconditionally, not behind a guard");
+  assert.match(audit, /process\.exit\(1\)/);
+  assert.equal(JSON.parse(readFileSync("package.json", "utf8")).scripts["audit:motion"], "node scripts/reduced-motion-audit.mjs");
+});
+
+test("CI can be dispatched without a push, and no job or coverage was traded for it (D59)", () => {
+  const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
+  assert.match(workflow, /^  workflow_dispatch:$/m, "CI must be dispatchable without a push");
+  assert.match(workflow, /^  pull_request:$/m);
+  assert.match(workflow, /^  push:$/m);
+  assert.match(workflow, /group: ci-\$\{\{ github\.event\.pull_request\.number \|\| github\.ref \}\}/);
+  assert.match(workflow, /cancel-in-progress: true/, "the owner's cancellation policy is not changed here");
+  for (const job of ["app-shell", "assistive-desktop", "swift-codeql", "full-codeql", "native-ios", "rendered-contrast"]) {
+    assert.match(workflow, new RegExp(`^  ${job}:$`, "m"), `${job} must still exist`);
+  }
+  for (const step of ["scripts/deep-link-landing-audit.mjs", "scripts/route-stability-audit.mjs",
+    "scripts/reader-handover-audit.mjs", "scripts/spoiler-byte-contract-audit.mjs",
+    "npm run test:a11y", "scripts/browser-audit.mjs"]) {
+    assert.ok(workflow.includes(step), `${step} must still be wired`);
+  }
 });
 
 
