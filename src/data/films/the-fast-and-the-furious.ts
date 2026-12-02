@@ -1904,11 +1904,11 @@ export const theFastAndTheFuriousDraftPackage: FilmPackage = {
           href: "https://pubmed.ncbi.nlm.nih.gov/14760028/",
         },
         {
-          id: "ff-src-askmen",
-          label: "LA Times / AskMen — «Форсаж» и нелегальные гонки: хроника последствий",
+          id: "ff-src-latimes-racing",
+          label: "Los Angeles Times (2003-05-21) — репортаж о статистике аварий уличных гонок",
           kind: "reference",
           researchRole: "professional-reference",
-          locator: "LA Times (2003-05-21) / NHTSA: 135 смертельных аварий в 2001 г. против 72 в 2000 г. (число ДТП, а не погибших людей; корреляция без доказанной каузальности)",
+          locator: "LA Times (2003-05-21) со ссылкой на NHTSA: предварительная оценка 135 смертельных ДТП (не погибших) в 2001 г. против 72 в 2000 г.; конфликт датировки с публикацией от 2003-06-06 (2002 против 2001). Без первичной таблицы NHTSA цифры носят статус журналистского сообщения, первичным научным источником остаётся FARS 1998–2001 (Knight et al., 2004)",
           href: "https://www.latimes.com/archives/la-xpm-2003-may-21-hy-wheels21-story.html",
         },
         {

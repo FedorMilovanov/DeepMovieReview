@@ -8085,3 +8085,16 @@ test("fast and furious draft references peer-reviewed FARS racing crash evidence
   assert.ok(/без.*каузальност/i.test(fars.locator ?? ""), "no unfounded film-causation claim");
 });
 
+test("fast and furious draft sources resolve LA Times reporting without AskMen impersonation", () => {
+  const sources = theFastAndTheFuriousDraftPackage.modules.find(
+    (m): m is SourcesMethodModule => m.kind === "sources-method",
+  );
+  assert.ok(sources && "sources" in sources, "sources module exists");
+  const askmen = sources.sources.find(s => s.id === "ff-src-askmen");
+  assert.equal(askmen, undefined, "stale ff-src-askmen id removed");
+  const latimesRacing = sources.sources.find(s => s.id === "ff-src-latimes-racing");
+  assert.ok(latimesRacing, "ff-src-latimes-racing registered");
+  assert.ok(/2003-05-21/.test(latimesRacing.locator ?? "") && /2003-06-06/.test(latimesRacing.locator ?? ""), "conflicting report dates disclosed");
+});
+
+
