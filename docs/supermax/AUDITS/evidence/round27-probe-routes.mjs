@@ -1,6 +1,11 @@
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { mkdtempSync } from "node:fs";
 import chromium from '@sparticuz/chromium';
 import { chromium as pw } from 'playwright';
 import { writeFileSync } from 'node:fs';
+const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
+
 
 const ORIGIN = process.env.ORIGIN || 'http://127.0.0.1:3717';
 const ROUTES = [
@@ -76,5 +81,5 @@ for (const width of [390, 1440]) {
     await ctx.close();
   }
 }
-writeFileSync('/tmp/r27-routes.json', JSON.stringify(rows, null, 2));
+writeFileSync(join(outDir, "r27-routes.json"), JSON.stringify(rows, null, 2));
 await browser.close();

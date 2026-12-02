@@ -1,3 +1,5 @@
+import { join } from "node:path";
+import { tmpdir } from "node:os";
 // R29 A/B: does suspending scroll-snap during measurement close the 4 missing
 // owners on the candidate homepage, without touching any WCAG threshold?
 // Same browser, same page, same axe-incomplete node set, two library copies.
@@ -5,7 +7,9 @@ import { chromium } from "/tmp/wt-r29/node_modules/playwright-core/index.mjs";
 import { createRequire } from "node:module";
 const require = createRequire("/tmp/wt-r29/package.json");
 const axe = require("axe-core");
-import { writeFileSync } from "node:fs";
+import { writeFileSync, mkdtempSync } from "node:fs";
+const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
+
 
 const BASE = process.env.BASE_URL ?? "http://127.0.0.1:3818";
 const OLD = process.env.OLD_LIB ?? "/tmp/wt-r29/scripts/lib/rendered-contrast.before.mjs";
@@ -65,7 +69,7 @@ for (const [label, lib] of [["before", oldLib], ["after", newLib]]) {
   await context.close();
 }
 await browser.close();
-writeFileSync("/tmp/r29-snap-ab.json", JSON.stringify({ base: BASE, oldLib: OLD, newLib: NEW, results }, null, 2));
+writeFileSync(join(outDir, "r29-snap-ab.json"), JSON.stringify({ base: BASE, oldLib: OLD, newLib: NEW, results }, null, 2));
 for (const r of results) {
   console.log(`${r.label}: axeIncomplete=${r.axeIncompleteColorContrast} ranges=${r.ranges} failing=${r.failingRanges} missing=${r.missing} pass=${r.pass}`);
   console.log(`  track=${JSON.stringify(r.track)} restored=${JSON.stringify(r.restored)}`);

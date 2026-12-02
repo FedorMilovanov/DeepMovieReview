@@ -1,6 +1,11 @@
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { mkdtempSync } from "node:fs";
 import chromium from '@sparticuz/chromium';
 import { chromium as pw } from 'playwright';
 import { writeFileSync } from 'node:fs';
+const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
+
 
 const SELS = ['.breadcrumbs', '.sectionIndex', '.articleTitle', '.articleSpoilerBar', '.spoilerControl',
   '.spoilerOptions', '.articleStandfirst', '.articleByline', '.articleHeader', '.siteHeader', '.articleOutlineFallback'];
@@ -38,5 +43,5 @@ for (const blockFonts of [false, true]) {
   console.log('shifts:', JSON.stringify(shifts));
   await ctx.close();
 }
-writeFileSync('/tmp/r26-early.json', JSON.stringify(out, null, 2));
+writeFileSync(join(outDir, "r26-early.json"), JSON.stringify(out, null, 2));
 await browser.close();

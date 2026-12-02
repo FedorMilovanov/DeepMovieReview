@@ -1,6 +1,11 @@
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { mkdtempSync } from "node:fs";
 import chromium from '@sparticuz/chromium';
 import { chromium as pw } from 'playwright';
 import { readFileSync, writeFileSync } from 'node:fs';
+const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
+
 const FIX = `<script>(()=>{const h=location.hash;if(!h)return;let id;try{id=decodeURIComponent(h.slice(1))}catch{return}
 let active=true,ro=null;const off=()=>{active=false;if(ro)ro.disconnect()};
 const settle=()=>{if(!active||location.hash!==h)return;const el=document.getElementById(id);if(!el)return;
@@ -37,5 +42,5 @@ for(const width of [390,1440]){
     }
   }
 }
-writeFileSync('/tmp/r23-combined.json',JSON.stringify(rows,null,2));
+writeFileSync(join(outDir, "r23-combined.json"),JSON.stringify(rows,null,2));
 await browser.close();

@@ -1,6 +1,11 @@
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { mkdtempSync } from "node:fs";
 import chromium from '@sparticuz/chromium';
 import { chromium as pw } from 'playwright';
 import { writeFileSync } from 'node:fs';
+const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
+
 const browser = await pw.launch({ executablePath: await chromium.executablePath(), headless: true, args: ['--no-sandbox','--disable-dev-shm-usage'] });
 const out={};
 // no-JS: placeholder must explain, description must exist, list must be full
@@ -51,5 +56,5 @@ const out={};
   console.log('COMPARISON:',JSON.stringify(out.comparison));
   await ctx.close();
 }
-writeFileSync('/tmp/r27-function.json',JSON.stringify(out,null,2));
+writeFileSync(join(outDir, "r27-function.json"),JSON.stringify(out,null,2));
 await browser.close();

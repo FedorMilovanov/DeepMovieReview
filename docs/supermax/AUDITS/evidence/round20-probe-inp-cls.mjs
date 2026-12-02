@@ -1,6 +1,11 @@
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { mkdtempSync } from "node:fs";
 import chromium from '@sparticuz/chromium';
 import { chromium as pw } from 'playwright';
 import { writeFileSync } from 'node:fs';
+const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
+
 
 const browser = await pw.launch({ executablePath: await chromium.executablePath(), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 const TARGETS = [
@@ -54,6 +59,6 @@ for (const t of TARGETS) {
     console.log(t.id, width, row.ok ? `interactions=${row.data.interactions} inpP95=${row.data.inpP95} inpMax=${row.data.inpMax} hoverMax=${row.data.hoverMax} cls=${row.data.cls}` : row.error);
   }
 }
-writeFileSync('/tmp/r20-inp-cls.json', JSON.stringify(out, null, 2));
+writeFileSync(join(outDir, "r20-inp-cls.json"), JSON.stringify(out, null, 2));
 await browser.close();
 console.log('DONE');

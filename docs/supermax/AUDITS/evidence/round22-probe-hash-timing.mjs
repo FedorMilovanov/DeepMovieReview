@@ -1,6 +1,11 @@
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { mkdtempSync } from "node:fs";
 import chromium from '@sparticuz/chromium';
 import { chromium as pw } from 'playwright';
 import { writeFileSync } from 'node:fs';
+const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
+
 const browser=await pw.launch({executablePath:await chromium.executablePath(),headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 const ctx=await browser.newContext({viewport:{width:1440,height:900}});
 const p=await ctx.newPage();
@@ -16,5 +21,5 @@ for(const t of [300,700,1200,2000,3000]){
       scrollMarginTop:cs.scrollMarginTop,htmlScrollPadding:html.scrollPaddingTop,htmlScrollBehavior:html.scrollBehavior};},id);
   samples.push({at:t,...s}); console.log(t+'ms',JSON.stringify(s));
 }
-writeFileSync('/tmp/r22-hash-timing.json',JSON.stringify(samples,null,2));
+writeFileSync(join(outDir, "r22-hash-timing.json"),JSON.stringify(samples,null,2));
 await browser.close();

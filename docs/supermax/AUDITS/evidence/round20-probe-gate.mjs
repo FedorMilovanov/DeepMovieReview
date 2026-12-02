@@ -1,6 +1,11 @@
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { mkdtempSync } from "node:fs";
 import chromium from '@sparticuz/chromium';
 import { chromium as pw } from 'playwright';
 import { readFileSync, writeFileSync } from 'node:fs';
+const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
+
 
 const axeSource = readFileSync('/home/user/DeepMovieReview/node_modules/axe-core/axe.min.js', 'utf8');
 const browser = await pw.launch({ executablePath: await chromium.executablePath(), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
@@ -117,6 +122,6 @@ for (const t of TARGETS) {
   const r = await measure(t, 1440, { reduced: true }); rows.push(r);
   console.log('RM  ', t.id, r.ok ? `words=${r.dom.words} canvas=${r.dom.canvas}` : r.error);
 }
-writeFileSync('/tmp/r20-gate.json', JSON.stringify(rows, null, 2));
+writeFileSync(join(outDir, "r20-gate.json"), JSON.stringify(rows, null, 2));
 await browser.close();
 console.log('DONE rows=' + rows.length);

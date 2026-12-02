@@ -1,6 +1,11 @@
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { mkdtempSync } from "node:fs";
 import chromium from '@sparticuz/chromium';
 import { chromium as pw } from 'playwright';
 import { writeFileSync } from 'node:fs';
+const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
+
 const browser = await pw.launch({ executablePath: await chromium.executablePath(), headless: true, args: ['--no-sandbox','--disable-dev-shm-usage'] });
 const BASE='http://127.0.0.1:3313';
 const ctx=await browser.newContext({viewport:{width:1440,height:900}});
@@ -30,5 +35,5 @@ for(const href of list){
   await p.close();
 }
 console.log('ANCHOR CHECKS:'); checks.forEach(c=>console.log('  '+JSON.stringify(c)));
-writeFileSync('/tmp/r22-links.json',JSON.stringify({links:list,checks},null,2));
+writeFileSync(join(outDir, "r22-links.json"),JSON.stringify({links:list,checks},null,2));
 await browser.close();

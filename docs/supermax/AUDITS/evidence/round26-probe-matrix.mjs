@@ -1,6 +1,10 @@
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { mkdtempSync } from "node:fs";
 import chromium from '@sparticuz/chromium';
 import { chromium as pw } from 'playwright';
 import { writeFileSync } from 'node:fs';
+const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
 
 const PORT = process.env.PORT || '3717';
 const LABEL = process.env.LABEL || 'base';
@@ -99,7 +103,7 @@ for (const width of [390, 1440]) {
   }
 }
 
-writeFileSync(`/tmp/r26-matrix-${LABEL}.json`, JSON.stringify(rows, null, 2));
+writeFileSync(join(outDir, `r26-matrix-${LABEL}.json`), JSON.stringify(rows, null, 2));
 const worst = {};
 for (const r of rows) {
   const k = `${r.width}/${r.entry}`;

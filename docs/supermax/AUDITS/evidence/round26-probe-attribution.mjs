@@ -1,6 +1,11 @@
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { mkdtempSync } from "node:fs";
 import chromium from '@sparticuz/chromium';
 import { chromium as pw } from 'playwright';
 import { writeFileSync } from 'node:fs';
+const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
+
 
 const PORT = process.env.PORT || '3717';
 const URL = `http://127.0.0.1:${PORT}/films/the-truman-show/article?spoilers=major#truman-article-bonds`;
@@ -60,5 +65,5 @@ for (const width of [390, 1440]) {
   console.log('fonts.ready:', JSON.stringify(fonts));
   await ctx.close();
 }
-writeFileSync('/tmp/r26-attribution.json', JSON.stringify(out, null, 2));
+writeFileSync(join(outDir, "r26-attribution.json"), JSON.stringify(out, null, 2));
 await browser.close();

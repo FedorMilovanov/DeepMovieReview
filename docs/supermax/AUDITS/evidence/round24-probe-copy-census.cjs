@@ -1,4 +1,9 @@
+const { join } = require("node:path");
+const { tmpdir } = require("node:os");
+const { mkdtempSync } = require("node:fs");
 const fs = require('fs'), path = require('path');
+const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
+
 const ROOT = '/home/user/DeepMovieReview';
 const CATS = {
   'provenance-in-prose': [/Рисунок, не кадр из фильма/gi, /Авторская иллюстрация/gi, /Иллюстрация ИИ/gi, /не кадр фильма/gi, /Оригинальная иллюстрация/gi],
@@ -38,4 +43,4 @@ for (const cat of Object.keys(CATS)) {
   console.log('\n=== ' + cat + ': ' + (hits[cat] || 0) + ' hits ===');
   (examples[cat] || []).slice(0, 8).forEach(e => console.log('  ' + e.file + ':' + e.line + ' [' + e.match + '] ' + e.text.slice(0, 130)));
 }
-fs.writeFileSync('/tmp/r24-copy-census.json', JSON.stringify({ scanned, hits, examples }, null, 2));
+fs.writeFileSync(join(outDir, "r24-copy-census.json"), JSON.stringify({ scanned, hits, examples }, null, 2));

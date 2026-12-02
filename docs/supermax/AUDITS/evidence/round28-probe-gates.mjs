@@ -1,7 +1,10 @@
+import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { collectArtReferences, orphanArtFiles } from "/home/user/DeepMovieReview/scripts/lib/art-references.mjs";
+const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
+
 
 const git = (a) => { try { return execFileSync("git", a, { encoding: "utf8", cwd: "/home/user/DeepMovieReview" }).trim(); } catch { return null; } };
 const B = "tests/visual-fingerprint.json.gz";
@@ -54,5 +57,5 @@ const out = {
     baselineHadRevisionField: false,
   },
 };
-writeFileSync("/tmp/r28-gates.json", JSON.stringify(out, null, 2));
+writeFileSync(join(outDir, "r28-gates.json"), JSON.stringify(out, null, 2));
 console.log(JSON.stringify(out, null, 2));

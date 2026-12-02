@@ -1,6 +1,11 @@
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { mkdtempSync } from "node:fs";
 import chromium from '@sparticuz/chromium';
 import { chromium as pw } from 'playwright';
 import { writeFileSync } from 'node:fs';
+const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
+
 const browser = await pw.launch({ executablePath: await chromium.executablePath(), headless: true, args: ['--no-sandbox','--disable-dev-shm-usage'] });
 const out=[];
 for (const width of [390,1440]) {
@@ -32,5 +37,5 @@ for (const width of [390,1440]) {
     console.log(`t=${String(s.t).padStart(4)} notice=${s.notice} filter=${s.filter} listAbs=${s.listAbs} disabled=${s.disabled} ${ch.join(' ')}`); prev=s; }
   await ctx.close();
 }
-writeFileSync('/tmp/r27-films.json',JSON.stringify(out,null,2));
+writeFileSync(join(outDir, "r27-films.json"),JSON.stringify(out,null,2));
 await browser.close();

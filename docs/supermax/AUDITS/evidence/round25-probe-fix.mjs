@@ -1,6 +1,11 @@
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { mkdtempSync } from "node:fs";
 import chromium from '@sparticuz/chromium';
 import { chromium as pw } from 'playwright';
 import { writeFileSync } from 'node:fs';
+const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
+
 const OPEN='<nav class="sectionShell articleOutline" aria-label="Разделы статьи без JavaScript">';
 const browser=await pw.launch({executablePath:await chromium.executablePath(),headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 const init=()=>{window.__cls=0;try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__cls+=e.value;}).observe({type:'layout-shift',buffered:true});}catch{}};
@@ -41,5 +46,5 @@ for(const [w,v] of [[390,'baseline'],[390,'noscript'],[390,'noscript'],[390,'str
 }
 const nojs=await run(390,'noscript',false); rows.push(nojs);
 console.log(`NO-JS noscript seen=${nojs.seen} matched=${nojs.matched} outlineInArticle=${nojs.outlineInArticle} words=${nojs.words}`);
-writeFileSync('/tmp/r25-fix3.json',JSON.stringify(rows,null,2));
+writeFileSync(join(outDir, "r25-fix3.json"),JSON.stringify(rows,null,2));
 await browser.close();

@@ -1,6 +1,11 @@
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { mkdtempSync } from "node:fs";
 import chromium from '@sparticuz/chromium';
 import { chromium as pw } from 'playwright';
 import { writeFileSync } from 'node:fs';
+const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
+
 const browser = await pw.launch({ executablePath: await chromium.executablePath(), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 const URL = 'http://127.0.0.1:3313/films/the-truman-show/study/kitchen?spoilers=MAJOR';
 
@@ -44,5 +49,5 @@ for (const width of [390, 1440]) {
     await ctx.close();
   }
 }
-writeFileSync('/tmp/r21-preload.json', JSON.stringify({ fontUrls, rows }, null, 2));
+writeFileSync(join(outDir, "r21-preload.json"), JSON.stringify({ fontUrls, rows }, null, 2));
 await browser.close();

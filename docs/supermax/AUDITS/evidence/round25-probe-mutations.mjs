@@ -1,6 +1,11 @@
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { mkdtempSync } from "node:fs";
 import chromium from '@sparticuz/chromium';
 import { chromium as pw } from 'playwright';
 import { writeFileSync } from 'node:fs';
+const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
+
 
 const browser = await pw.launch({ executablePath: await chromium.executablePath(), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 900 } });
@@ -53,5 +58,5 @@ attrs.filter(m => m.t > 250 && m.t < 950 && (m.kind === 'attr:class' || m.kind =
   .forEach(m => console.log('  ' + m.t + 'ms ' + m.kind + ' ' + m.node + ' [' + m.old + '] -> [' + m.now + ']'));
 console.log('\nBIG ADDED NODES (h>=100):');
 adds.filter(m => m.h >= 100).slice(0, 12).forEach(m => console.log('  ' + m.t + 'ms h=' + m.h + ' ' + m.node + ' in ' + m.parent));
-writeFileSync('/tmp/r25-mutations.json', JSON.stringify({ counts: { total: muts.length, adds: adds.length, removes: removes.length, attrs: attrs.length }, muts }, null, 2));
+writeFileSync(join(outDir, "r25-mutations.json"), JSON.stringify({ counts: { total: muts.length, adds: adds.length, removes: removes.length, attrs: attrs.length }, muts }, null, 2));
 await browser.close();

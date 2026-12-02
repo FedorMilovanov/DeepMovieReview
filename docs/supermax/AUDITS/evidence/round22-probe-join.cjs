@@ -1,4 +1,9 @@
+const { join } = require("node:path");
+const { tmpdir } = require("node:os");
+const { mkdtempSync } = require("node:fs");
 const fs = require('fs');
+const outDir = mkdtempSync(join(tmpdir(), "dmr-probe-"));
+
 const STUDY = '/tmp/wt-dcd/src/data/films/the-truman-show-scene-studies.ts';
 const TREES = { 'GM-02_42232aa': '/tmp/wt-dcd', 'main_based_arena': '/home/user/DeepMovieReview' };
 const src = fs.readFileSync(STUDY, 'utf8');
@@ -78,4 +83,4 @@ for (const [name, root] of Object.entries(TREES)) {
   console.log(`anchor block=${t.anchorBlockWords}w ; anchor section="${anchorSec?.title}" (${anchorSec?.words}w)`);
   console.log(`TOTALS: blocks=${t.sumBlockWords}w evidence=${t.sumEvidenceWords}w uniqueSections=${t.uniqueSectionWords}w across ${uniqSections.length} sections`);
 }
-fs.writeFileSync('/tmp/r22-join.json', JSON.stringify(out, null, 2));
+fs.writeFileSync(join(outDir, "r22-join.json"), JSON.stringify(out, null, 2));

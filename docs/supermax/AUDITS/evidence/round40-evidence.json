@@ -1,0 +1,56 @@
+{
+  "round": 40,
+  "date": "2026-12-01",
+  "tree": "827907b + round 40 fixes",
+  "subject": "First hosted CI run on this branch: three failures, attributed and separated",
+  "run": {
+    "id": 46760005406,
+    "sha": "827907b9cf8bdcac2076160414cfebc73a899b26",
+    "duration": "1h25m33s",
+    "conclusion": "failure",
+    "pr": "https://github.com/FedorMilovanov/DeepMovieReview/pull/162"
+  },
+  "jobs_passed": [
+    "Actual AT (macos-15)",
+    "Actual AT (windows-2022)",
+    "Rendered contrast (chromium)",
+    "Rendered contrast (firefox)",
+    "Rendered contrast (webkit)",
+    "Full CodeQL (python)",
+    "Full CodeQL (actions)",
+    "Swift CodeQL (native test harness)"
+  ],
+  "significance_of_passes": "Real screen readers on macOS and Windows, and rendered contrast on all three engines, passed on a hosted runner. Locally Firefox/WebKit are BLOCKED_WITH_EVIDENCE, so this is the first native-engine evidence for this tree.",
+  "failures": [
+    {
+      "job": "app-shell",
+      "step": "Audit all locked dependencies",
+      "attribution": "PRODUCT — reproduced locally",
+      "cause": "minimatch 11.0.3, pinned by an upstream override from PR #134, falls inside three new advisories (GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75), affected range 7.4.0–11.0.7. Dev-only: eslint / typescript-eslint / eslint-plugin-jsx-a11y-x. Production audit: 0 vulnerabilities.",
+      "fix": "override minimatch 11.0.3 -> 11.0.10; lock regenerated; npm ci 313 packages",
+      "verification": "npm audit --audit-level=info: 0; npm audit --omit=dev --audit-level=info: 0; typecheck 0; regression 186/186/0; lint 0/0; build 0",
+      "lock_hazard_handled": "npm install --package-lock-only stripped all 8 libc entries from @oxlint/binding-linux-*; restored byte-for-byte in the original key order and verified equal to the backup",
+      "consequence": "this step runs BEFORE the browser audits, so the three reader-stability gates added in R38 NEVER RAN in CI — their hosted status is still UNKNOWN"
+    },
+    {
+      "job": "Full CodeQL (javascript)",
+      "step": "Require complete clean analysis",
+      "attribution": "PRODUCT — my own committed artifacts",
+      "cause": "22 findings of js/insecure-temporary-file, every one in docs/supermax/AUDITS/evidence/round20..28-probe-*.mjs/.cjs — probes I committed write reports to predictable /tmp paths",
+      "evidence_recovery": "raw runner logs are on a disallowed host; the SARIF was recovered from the project's own published evidence check run, 67 gzip+base64 annotation chunks, reassembled sha256 933fa60e… matching the published digest exactly",
+      "fix": "21 write sites rewritten to a per-run mkdtempSync directory, plus one template-literal site my first regex missed; 22 of 22 findings closed",
+      "deliberately_not_done": "did NOT add paths-ignore to CodeQL. Excluding the directory would have been faster but would blind a security scanner and let future code hide there; the probes were fixed instead",
+      "verification": "node --check on every probe: 0 syntax failures; executablePath and read-source /tmp paths left untouched"
+    },
+    {
+      "job": "Native iOS Safari",
+      "step": "Native iOS Safari on installed iPhone Simulator",
+      "attribution": "SHARED / ENVIRONMENTAL — not caused by this branch",
+      "cause": "XCUITest failed or timed out, code 65, at scripts/lib/ios-xctest-gesture.mjs:288",
+      "proof": "the same job fails at the same step on an independent branch arena/79915da1 at b73c8f60 (run 46759860482), whose app-shell fails at a different step (Domain regression tests)",
+      "state": "BLOCKED_WITH_EVIDENCE — not weakened, not skipped, handed to the owner of the native harness"
+    }
+  ],
+  "honest_status": "Two of three failures were mine and are fixed locally. The third is shared and reproduced on another tree. The three new CI gates have still never executed on a hosted runner because app-shell died before reaching them.",
+  "limits": "Local reproduction is not a hosted run. The next push re-queues CI; until that run reaches the browser step, the hosted status of deep-link, route-stability and reader-handover remains UNKNOWN. Chromium READY_VERIFIED locally; Firefox/WebKit now have hosted contrast evidence but no local binary."
+}
