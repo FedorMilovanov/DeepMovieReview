@@ -1411,3 +1411,33 @@ test("reduced motion is judged by perceptible change, not by animation count (D5
   assert.match(audit, /process\.exit\(1\)/);
   assert.equal(JSON.parse(readFileSync("package.json", "utf8")).scripts["audit:motion"], "node scripts/reduced-motion-audit.mjs");
 });
+
+test("CI can be dispatched without a push, and no job or coverage was traded for it (D59)", () => {
+  // R50 / D59. D56 removed the intra-round cancellation, but the cadence between
+  // rounds (12-39 min measured on this branch) is still shorter than the longest
+  // job: macos-15 AT took 46.5 min in run 46816040951, app-shell 9.7 min before it
+  // died at step 17, iOS 21.5 min. So each round's push still cancels the previous
+  // run. A dispatch run lands in the ref-based concurrency group rather than the
+  // PR group, so it survives later pushes — but GitHub only accepts a dispatch
+  // when the trigger exists on the default branch (measured: HTTP 422 for CI,
+  // while secret-scan.yml, which has it on main, dispatched successfully).
+  const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
+  assert.match(workflow, /^  workflow_dispatch:$/m, "CI must be dispatchable without a push");
+  assert.match(workflow, /^  pull_request:$/m);
+  assert.match(workflow, /^  push:$/m);
+  // The group must keep the ref fallback: that is what separates a dispatch run
+  // from the PR group and lets it outlive subsequent pushes.
+  assert.match(workflow, /group: ci-\$\{\{ github\.event\.pull_request\.number \|\| github\.ref \}\}/);
+  assert.match(workflow, /cancel-in-progress: true/, "the owner's cancellation policy is not changed here");
+  // Every job survives the trigger addition — coverage is never traded for access.
+  for (const job of ["app-shell", "assistive-desktop", "swift-codeql", "full-codeql", "native-ios", "rendered-contrast"]) {
+    assert.match(workflow, new RegExp(`^  ${job}:$`, "m"), `${job} must still exist`);
+  }
+  // The reader gates and the browser audit stay in the app-shell chain.
+  // The chain invokes the scripts directly, not the npm aliases.
+  for (const step of ["scripts/deep-link-landing-audit.mjs", "scripts/route-stability-audit.mjs",
+    "scripts/reader-handover-audit.mjs", "scripts/spoiler-byte-contract-audit.mjs",
+    "npm run test:a11y", "scripts/browser-audit.mjs"]) {
+    assert.ok(workflow.includes(step), `${step} must still be wired`);
+  }
+});

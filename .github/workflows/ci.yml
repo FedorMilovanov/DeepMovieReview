@@ -5,6 +5,13 @@ on:
     branches: [main]
   push:
     branches: [main]
+  # R50 / D59: a full run needs ~46 minutes (measured on the macos-15 AT job),
+  # while audit rounds land every 12-39 minutes, so each push cancels the previous
+  # run before it finishes. A dispatch run uses the ref-based concurrency group
+  # instead of the PR group, so it survives later pushes to the PR branch.
+  # NOTE: GitHub only accepts a dispatch when this trigger exists on the DEFAULT
+  # branch; until it lands on main the API answers 422 (measured, see A81).
+  workflow_dispatch:
 
 permissions:
   contents: read
