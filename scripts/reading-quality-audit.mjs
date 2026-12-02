@@ -591,18 +591,24 @@ try {
             const css = getComputedStyle(element);
             if (css.backgroundColor === "rgba(0, 0, 0, 0)") continue;
             if (css.backgroundColor === "transparent") continue;
-            if (seen.some(item => item.background === css.backgroundColor && item.image === css.image)) continue;
-            seen.push({ background: css.backgroundColor, image: css.backgroundImage });
+            const kind = element.tagName.toLowerCase()
+              + (element.id ? "#" + element.id : "")
+              + (typeof element.className === "string" && element.className.trim()
+                ? "." + element.className.trim().split(/\s+/)[0] : "")
+              + (element.getAttribute("type") ? "[type=" + element.getAttribute("type") + "]" : "");
+            const same = seen.find(item => item.background === css.backgroundColor && item.image === css.image);
+            if (same) { same.owners.add(kind); continue; }
+            seen.push({ background: css.backgroundColor, image: css.backgroundImage, owners: new Set([kind]) });
           }
-          return seen;
+          return seen.map(item => ({ background: item.background, image: item.image, owners: [...item.owners] }));
         });
         assert.ok(painted.length > 0, "SIRIUS act: expected the investigation to paint a surface");
         for (const surface of painted) {
           const match = /^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/.exec(surface.background);
-          assert.ok(match, `SIRIUS act: expected an opaque interface surface, got ${surface.background}`);
+          assert.ok(match, `SIRIUS act: expected an opaque interface surface, got ${surface.background} on ${surface.owners.join(", ")}`);
           const channels = match.slice(1).map(Number);
           assert.ok(Math.max(...channels) <= 40 && Math.max(...channels) - Math.min(...channels) <= 2,
-            `SIRIUS act: black palette drift: ${surface.background}`);
+            `SIRIUS act: black palette drift: ${surface.background} on ${surface.owners.join(", ")}`);
           assert.equal(surface.image, "none", "SIRIUS act: unexpected interface background image");
         }
         await page.screenshot({path:`${dir}/dive-${viewport.label}-standalone.png`});
