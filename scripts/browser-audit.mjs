@@ -674,14 +674,6 @@ try {
 
   await navigate("/", 1280, 900, true);
   await inspectBasic("home reduced motion");
-  const homeReducedState = JSON.parse(await evaluate(
-    "JSON.stringify((() => {" +
-      "const lens=document.querySelector('.sixLenses .sixLensCard');" +
-      "const media=matchMedia('(prefers-reduced-motion: reduce)').matches;" +
-      "const durations=lens?getComputedStyle(lens).transitionDuration.split(',').map((value)=>parseFloat(value)||0):[];" +
-      "return {media,dataset:document.documentElement.dataset.reducedMotion,lensDurations:durations};" +
-    "})())"
-  ));
   // The runtime applies the OS preference after hydration; read the settled
   // attribute instead of the provider's initial false.
   await waitForExpression("document.documentElement.dataset.reducedMotion === 'true'");

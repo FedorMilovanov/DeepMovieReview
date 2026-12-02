@@ -726,7 +726,6 @@ try {
           const seen = new Set(); return elements.map(el => el.id).filter(id => seen.has(id) || !seen.add(id));
         });
         assert.deepEqual(duplicateIds, []);
-        const rain = page.locator("#truman-article-anchor-rain");
         // #152 inserted the claim ledger between the argument and its frames, so
         // the invariant is the section and the document order, not adjacency.
         const argumentOrder = await page.evaluate(() => {

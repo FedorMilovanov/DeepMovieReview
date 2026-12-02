@@ -94,16 +94,14 @@ async function verifyCorrectedEvidenceNavigation(page) {
   await page.waitForURL(`${base}${callHref}`);
   const callRecord = page.locator("#evidence-truman-ev-knife-call");
   await callRecord.waitFor({ state: "visible" });
-  await callRecord.locator(".evidenceRegisterBasis:visible > summary").click();
-  const callBasis = await callRecord.locator(".evidenceBasis:visible").innerText();
+  const callBasis = await readEvidenceBasis(page, callRecord);
   // The basis line names the material, the limit and the span it covers by
   // clock, not by block number (the block index was a subtitle artefact).
   assert.match(callBasis, /встроенные субтитры.*не проверяет звук и интонацию.*пределы отметок 00:54:32–00:54:35.*1 наблюдение/i);
   assert.doesNotMatch(callBasis, /общая основа родительской записи/i);
   const amnesia = page.locator("#evidence-truman-ev-reunion-amnesia");
   await reveal(page, amnesia);
-  await amnesia.locator(".evidenceRegisterBasis:visible > summary").click();
-  assert.match(await amnesia.locator(".evidenceBasis:visible").innerText(),
+  assert.match(await readEvidenceBasis(page, amnesia),
     /встроенные субтитры.*пределы отметок 01:04:25–01:04:42.*4 наблюдения/i);
 
   await page.goto(`${film}/article?spoilers=FULL`, { waitUntil: "load" });
@@ -120,8 +118,7 @@ async function verifyCorrectedEvidenceNavigation(page) {
   await page.waitForURL(`${base}${href}`);
   const escape = page.locator("#evidence-truman-ev-escape");
   await escape.waitFor({ state: "visible" });
-  await escape.locator(".evidenceRegisterBasis:visible > summary").click();
-  assert.match(await escape.locator(".evidenceBasis:visible").innerText(),
+  assert.match(await readEvidenceBasis(page, escape),
     /встроенные субтитры.*пределы отметок 01:17:22–01:17:30/i);
 }
 
@@ -142,6 +139,22 @@ async function reveal(page, locator) {
     assert.equal(await disclosure.evaluate((element) => element.open), true,
       "a reader can open this disclosure with the keyboard");
   }
+}
+
+// The register prints the review basis twice per record: once inside the phone
+// meta block and once in a desktop cell. Only one copy is laid out at a given
+// width, and each is its own <details>. Reading it used to mean a blind click on
+// «.evidenceRegisterBasis:visible > summary» followed by an unguarded wait for
+// «.evidenceBasis:visible»; when the click lands while the hash anchor is still
+// scrolling, the disclosure stays shut and the read blocks for thirty seconds with
+// nothing in the report to say why (observed as a webkit timeout on
+// #evidence-truman-ev-escape). This opens the visible disclosure the way reveal()
+// opens every other one — keyboard on its summary, then an assertion that it is
+// open — and only then reads the copy that is actually laid out.
+async function readEvidenceBasis(page, record) {
+  const disclosure = record.locator(".evidenceRegisterBasis:visible").first();
+  await reveal(page, disclosure);
+  return record.locator(".evidenceBasis:visible").first().innerText();
 }
 
 async function check(name, page, action) {
