@@ -1,6 +1,6 @@
 ﻿# Agent Evaluation and Role Governance
 
-Status: proposed operating standard. Applies to Arena agents, long-running agents, reviewers and future candidate rounds.
+Status: proposed DMR-specific evaluation reference, not a standalone Arena prompt or admission policy. The single [Arena Core §2](https://github.com/FedorMilovanov/AuditRepo/blob/main/references/ARENA_CORE_PROMPT.md#2-функция-этой-миссии) defines global role-fit admission, probation, integrity gates and retirement; activation of this alignment depends on AuditRepo #630. This document supplies only local diagnostic dimensions, examples and historical observations. Current owner-authorized MAX/SOLO and project authority remain controlling; nothing here grants new writers, delegation or external actions.
 
 ## 1. Core correction: a first-round report is not a performance verdict
 
@@ -15,21 +15,11 @@ Therefore distinguish four things in every assessment:
 
 A polished report is evidence of reporting skill, not proof of implementation skill. A large diff or many commits is evidence of activity, not proof of value. Green CI is evidence only for the exact tested SHA and covered checks.
 
-## 2. Two-stage evaluation, then continuous calibration
+## 2. Evaluate through real delivery
 
-### Stage A — discovery / evidence audit
+One representative, useful backlog task can establish provisional fit for a demonstrated lane. Observe the complete loop appropriate to the assignment: understand → investigate → implement or audit → verify → revise when contradicted → hand off. Prefer comparable difficulty and disclose differences.
 
-Use a bounded, comparable assignment. Evaluate problem framing, repository comprehension, source accuracy, reproducibility, uncertainty handling, prioritization and quality of handoff. Output a provisional profile, not a final rank.
-
-### Stage B — real-work trial
-
-Give shortlisted agents a real, scoped task representative of the intended role. Require the complete loop: understand → plan → implement or audit → test → diagnose failures → revise → hand off. Use the same task or tasks of comparable difficulty when comparing candidates.
-
-Observe at least two meaningful work cycles before making a durable appointment where practical. One exceptional task can justify a provisional role, not an irreversible conclusion.
-
-### Continuous calibration
-
-Update the profile after each material delivery, regression, missed commitment, successful recovery or independent review. Preserve dated history; do not silently rewrite past assessments. Scores may rise or fall when new evidence changes the picture.
+Do not require a separate audition, multiple work cycles, repeated pushes or a fixed number of trials for admission. Any justified probation is bounded by the universal core; subsequent ordinary delivery refines confidence without creating a second selection process. Untested critical capabilities remain N/E and narrow the assignment. Preserve dated observations, not permanent model rankings.
 
 ## 3. Evidence rules
 
@@ -72,7 +62,7 @@ Do not let a high score in one dimension conceal a critical failure in another. 
 
 ## 5. Provisional scores and confidence
 
-Use a 0–5 scale per evaluated dimension:
+For DMR-specific diagnostics only, use a 0–5 scale per evaluated dimension. These scores are not an admission score; do not convert or average them into the core's 0–10 role-fit assessment:
 
 - 0: failed or materially misleading evidence;
 - 1: weak, mostly unsupported or repeatedly incorrect;
@@ -81,13 +71,13 @@ Use a 0–5 scale per evaluated dimension:
 - 4: strong, independently delivers high-quality outcomes;
 - 5: exceptional, repeatedly demonstrates the capability under demanding conditions.
 
-For every score record confidence: low / medium / high, plus the evidence sample size. An overall score is optional and must never be shown without the dimension profile and confidence. Do not publish decimal precision that the evidence cannot support. Keep first-round rankings explicitly provisional.
+For every score record confidence: low / medium / high, plus the evidence sample size. A local aggregate is optional; if used, show its dimension profile and confidence. The separate admission decision follows the universal core. Do not publish decimal precision that the evidence cannot support. Keep first-round rankings explicitly provisional.
 
 A candidate with insufficient implementation evidence may be an excellent auditor and still be **not yet evaluated** as an implementer. Do not infer general weakness from role mismatch.
 
 ## 6. Role assignment is not a popularity contest
 
-Assign work by demonstrated specialization, current capacity and task fit. Roles are scopes of responsibility, not status badges.
+Assign work by demonstrated specialization, current capacity and task fit. The labels below describe temporary DMR responsibilities, not additional Arena mission functions, permanent ranks or permissions. The same agent can take another assignment under the unchanged core.
 
 - **Lead implementer / integrator:** owns one integration trunk and scoped delivery plan; only role authorized to resolve product-code conflicts on that trunk.
 - **Architecture reviewer:** reviews proposals and trade-offs; does not create competing implementations unless explicitly commissioned.
@@ -97,7 +87,7 @@ Assign work by demonstrated specialization, current capacity and task fit. Roles
 - **Specialist investigator:** called for bounded difficult questions (security, performance, browser, evidence, media, etc.).
 - **Reserve / paused:** retained with provenance and prior work intact; no active changes until assigned.
 
-One person may hold more than one role only where independence is not compromised. The implementer cannot be the sole final approver of their own change.
+One person may cover multiple responsibilities only within the assigned authority. Never call self-review independent. Obtain independent acceptance when required by risk or project authority; in MAX SOLO do not invent another agent or witness, and identify any outstanding independent-review requirement.
 
 ## 7. Operating rules for multi-agent work
 
@@ -110,21 +100,19 @@ One person may hold more than one role only where independence is not compromise
 7. A branch is not a delivery. A PR is not acceptance. A local pass is not production proof.
 8. Re-evaluate roles when evidence changes; do not protect an earlier favourite from contrary results.
 
-## 8. Suggested trial protocol
+## 8. Representative task examples (not required trials)
 
-For shortlisted agents, use two complementary trials:
+Choose one useful task appropriate to the actual role and backlog:
 
-**Trial 1 — bounded implementation:** a real defect or small feature with clear acceptance criteria. Observe code quality, tests, debugging, scope discipline and clean handoff.
+- Implementation: fix a real defect or deliver a scoped feature; observe code quality, tests, debugging and handoff.
+- Independent review: verify an exact SHA and identify consequential defects, false positives and coverage gaps without editing the reviewed change.
+- Integration: when such work actually exists, resolve interacting changes in an isolated worktree; preserve behavior, validate exact-head evidence and avoid experimenting on production or main.
 
-**Trial 2 — independent adversarial review:** give a different exact SHA and ask the agent to find material defects without changing code. Verify each finding and count false positives, missed critical defects and reproducibility.
+These are alternative methods, not a sequential exam or permission grant. Follow the single core for any probation and assess additional capabilities during ordinary work.
 
-For integration leads, add a third trial: integrate two small, intentionally interacting changes in an isolated worktree, preserve behavior, resolve conflicts and provide exact-head evidence. Never use production or main as an experiment.
+## 9. Historical DeepMovieReview role hypotheses — not a current roster
 
-Compare candidates on equivalent difficulty. If tasks differ, describe the difference; do not pretend scores are directly comparable.
-
-## 9. Current DeepMovieReview role hypotheses — provisional
-
-These assignments reflect available historical reports and branch evidence, not a completed longitudinal trial. They are working hypotheses to validate through real delivery.
+These observations reflect historical reports and branch evidence, not current assignments, accepted scores or live session telemetry. Reassess using fresh attributed evidence before assigning work.
 
 - **OCTANT:** provisional integration lead candidate. Strong evidence in merge analysis, route/contract investigation, mutation testing and explicit limitations. Still needs sustained implementation and release ownership demonstrated.
 - **GAUGE:** independent engineering auditor. Strong evidence in exact-SHA rechecks, attribution, reproducibility and honest limits. Implementation ability remains untested by the candidate report.
@@ -133,7 +121,7 @@ These assignments reflect available historical reports and branch evidence, not 
 - **GM-02:** product/domain author for brand, homepage, cover reel, DIVE and Scene Study. Preserve authorship and domain knowledge; integrate only through the single lead-owned trunk.
 - **VERNIER:** specialist investigator for hidden technical defects, routes, browser behavior and performance. Strong read-only diagnosis; implementation and sustained delivery remain untested.
 
-These are not permanent ranks. If subsequent delivery evidence contradicts them, update the role. Do not close or delete an agent solely because its first-round report scored lower.
+These are not permanent ranks. If subsequent delivery evidence contradicts them, update the role. Apply the core's current early-selection and evidence-preserving retirement rules; do not infer general weakness solely from an untested capability.
 
 ## 10. Decision record template
 
@@ -147,8 +135,8 @@ For each agent maintain a compact record:
 - Untested dimensions:
 - Dimension scores (0–5) and confidence:
 - Attribution caveats:
-- Next trial / acceptance criteria:
-- Role decision: continue / narrow / reserve / pause:
+- Next useful assignment (if justified) / acceptance criteria:
+- Role-fit admission decision under core §2 / actual session status:
 - Reviewer and date:
 
 ## 11. Anti-patterns
@@ -203,7 +191,7 @@ Do not assign every candidate the same giant audit. Select the smallest real tas
 
 ### 12.4 Early decision rules
 
-After one meaningful real task, issue a **provisional role-fit decision**, not a universal ranking:
+After one meaningful real task, interpret these DMR-specific diagnostic signals under core §2; they are not alternative admission criteria:
 
 - **Strong early signal:** independently frames the task, finds consequential evidence, makes sound trade-offs, delivers a useful verified result and communicates limitations.
 - **Promising / insufficient evidence:** strong reasoning or discovery, but the task did not exercise implementation, integration or another required capability. Keep that dimension N/E.
@@ -219,7 +207,7 @@ Use a short evidence card per candidate, not a long dossier. Record: role consid
 
 Compare only like with like. Adjust for task difficulty, access to tools, available context, inherited work and time constraints. If one candidate had Desktop/browser access and another did not, record that difference rather than treating the result as an intrinsic ability gap.
 
-One high-information task can justify an early shortlist or specialist assignment. A permanent lead appointment should also consider naturally accumulated delivery evidence from subsequent real backlog work; do not manufacture a separate examination to obtain it. Reassess at ordinary milestones, especially after integration, regression recovery or independent review.
+One high-information task can justify an early role-fit decision where evidence is sufficient under core §2. Use naturally accumulated delivery evidence to refine later assignments; do not manufacture a separate examination or permanent role to obtain it. Reassess at ordinary milestones, especially after integration, regression recovery or independent review.
 
 ### 12.6 Token and time budget
 
