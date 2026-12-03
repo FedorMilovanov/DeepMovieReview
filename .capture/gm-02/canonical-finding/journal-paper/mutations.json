@@ -1,0 +1,96 @@
+{
+ "mutations": [
+  {
+   "m": "M1 sheet leaks to screen",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "paper reaches the rest of the journal without touching the article"
+   ]
+  },
+  {
+   "m": "M2 one rule loses the article guard",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "paper reaches the rest of the journal without touching the article"
+   ]
+  },
+  {
+   "m": "M3 paper imported before the article",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "paper reaches the rest of the journal without touching the article"
+   ]
+  },
+  {
+   "m": "M3b paper import moved before film-article",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "paper reaches the rest of the journal without touching the article"
+   ]
+  },
+  {
+   "m": "M4 gold token not redefined",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "paper reaches the rest of the journal without touching the article"
+   ]
+  },
+  {
+   "m": "M5 header reaches paper",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "paper reaches the rest of the journal without touching the article"
+   ]
+  },
+  {
+   "m": "M6 force instead of specificity",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "paper reaches the rest of the journal without touching the article"
+   ]
+  },
+  {
+   "m": "M7 reset weakened to bare body",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "paper reaches the rest of the journal without touching the article"
+   ]
+  },
+  {
+   "m": "M8 disclosures stay shut",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "paper reaches the rest of the journal without touching the article"
+   ]
+  },
+  {
+   "m": "M9 dead search field prints",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "paper reaches the rest of the journal without touching the article"
+   ]
+  },
+  {
+   "m": "M10 ink token stays screen cream",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "paper reaches the rest of the journal without touching the article"
+   ]
+  }
+ ],
+ "restored": {
+  "pass": 214,
+  "fail": 0
+ }
+}

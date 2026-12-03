@@ -1,0 +1,51 @@
+{
+ "article": {
+  "beforePages": 5,
+  "afterPages": 5,
+  "identical": true,
+  "p1Changed": 0.0,
+  "maxChanged": 0.0
+ },
+ "making": {
+  "beforePages": 70,
+  "afterPages": 70,
+  "identical": true,
+  "p1Changed": 0.0,
+  "maxChanged": 0.0
+ },
+ "methodology": {
+  "beforePages": 8,
+  "afterPages": 7,
+  "identical": false,
+  "p1Changed": 21.303,
+  "maxChanged": 32.099
+ },
+ "catalog": {
+  "beforePages": 2,
+  "afterPages": 1,
+  "identical": false,
+  "p1Changed": 7.728,
+  "maxChanged": 7.728
+ },
+ "study": {
+  "beforePages": 1,
+  "afterPages": 1,
+  "identical": false,
+  "p1Changed": 7.349,
+  "maxChanged": 7.349
+ },
+ "six-lenses": {
+  "beforePages": 4,
+  "afterPages": 3,
+  "identical": false,
+  "p1Changed": 7.707,
+  "maxChanged": 14.96
+ },
+ "home": {
+  "beforePages": 4,
+  "afterPages": 4,
+  "identical": false,
+  "p1Changed": 31.275,
+  "maxChanged": 31.275
+ }
+}

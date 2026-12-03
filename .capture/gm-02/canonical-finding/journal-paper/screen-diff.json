@@ -1,0 +1,34 @@
+{
+ "home-390": {
+  "changedPct": 0.0014,
+  "max": 6
+ },
+ "home-1440": {
+  "changedPct": 0.0046,
+  "max": 31
+ },
+ "catalog-390": {
+  "changedPct": 0.0,
+  "max": 0
+ },
+ "catalog-1440": {
+  "changedPct": 0.0,
+  "max": 0
+ },
+ "methodology-390": {
+  "changedPct": 0.0,
+  "max": 0
+ },
+ "methodology-1440": {
+  "changedPct": 0.0,
+  "max": 0
+ },
+ "article-390": {
+  "changedPct": 0.0011,
+  "max": 7
+ },
+ "article-1440": {
+  "changedPct": 0.0,
+  "max": 0
+ }
+}

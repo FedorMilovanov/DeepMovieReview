@@ -10,3 +10,6 @@ C36b-deep-link-target-tests.patch
 
 C37-plate-declares-its-box.patch
 C37b-plate-box-test.patch
+
+C38-paper-for-the-journal.patch
+C38b-paper-test.patch

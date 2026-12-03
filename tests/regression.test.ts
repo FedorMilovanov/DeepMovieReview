@@ -5986,6 +5986,82 @@ test("the opening plate declares the box it actually paints", () => {
   }
 });
 
+test("paper reaches the rest of the journal without touching the article", () => {
+  // РЕД.98. Only the article route owned a paper surface. Printing anything else
+  // sent the screen theme to a printer that drops backgrounds: 115 of 116
+  // methodology text elements (99.1%) below 3:1 on white, 52 of 53 in the film
+  // index, 31 of 33 in a scene study, 68 of 69 in a lab, 92 of 93 on the
+  // Observatory. The index sheet also carried the sticky header, a dead search
+  // field and the skip link. After: 0 of N everywhere, and the article and
+  // production dossier PDFs are page-for-page identical (5 and 70 pages,
+  // 0.000% changed, max 0).
+  const css = readFileSync("src/styles/shell/paper.css", "utf8");
+  const code = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.ok(!/!important/.test(code), "paper never resolves the cascade by force");
+  // Everything lives inside print: a leaked rule would repaint the screen.
+  const trimmed = code.trim();
+  assert.ok(trimmed.startsWith("@media print {") && trimmed.endsWith("}"), "the whole sheet is print-only");
+  const inner = trimmed.slice("@media print {".length, -1);
+  // Walk top-level blocks and check each selector's scope.
+  const selectors: string[] = [];
+  let depth = 0, cursor = 0;
+  for (let i = 0; i < inner.length; i += 1) {
+    if (inner[i] === "{") {
+      if (depth === 0) selectors.push(inner.slice(cursor, i).trim().replace(/\s+/g, " "));
+      depth += 1;
+    } else if (inner[i] === "}") {
+      depth -= 1;
+      if (depth === 0) cursor = i + 1;
+    }
+  }
+  assert.ok(selectors.length > 10, "the paper grammar is present");
+  const shared = new Set(["@page", "html, body"]);
+  for (const selector of selectors) {
+    if (shared.has(selector)) continue;
+    assert.ok(selector.includes(":not(:has(.articleShell))"),
+      `every paper rule must exclude the article shell, got "${selector}"`);
+  }
+  // The reset has to outrank authored screen rules such as
+  // `.observatoryHero h1 em` and `.coverReelAvailability[data-state="published"]`,
+  // which otherwise keep their screen cream at 1.41:1 and 1.56:1 on paper.
+  const reset = /html body:not\(:has\(\.articleShell\)\) \.appShell :where\(\*\)\s*\{([^}]*)\}/.exec(code);
+  assert.ok(reset, "the ink reset carries two classes and two types, not a bare body *");
+  assert.ok(/color:\s*#161616/.test(reset![1]), "the reset writes dark ink");
+  assert.ok(/background:\s*transparent/.test(reset![1]), "the reset drops screen surfaces");
+  // Half the palette is var-driven; a colour reset alone leaves gold numbers
+  // at 1.76:1. The tokens the screen uses for text must be redefined for paper.
+  for (const token of ["--ink-1", "--instrument-gold", "--accent-restoration", "--surface-canvas"]) {
+    const declared = new RegExp(`${token}:\\s*(#[0-9a-f]{3,6}|rgb[^;]*)`).exec(code);
+    assert.ok(declared, `${token} is redefined for paper`);
+    const value = declared![1];
+    const hex = /^#([0-9a-f]{6})$/i.exec(value);
+    if (hex) {
+      const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex[1].slice(i, i + 2), 16));
+      assert.ok(0.2126 * r + 0.7152 * g + 0.0722 * b < 160, `${token} must be paper-dark, got ${value}`);
+    }
+  }
+  // Screen chrome and dead controls never reach the sheet.
+  const hidden = /:where\(([^)]*\.skipLink[^)]*)\)/.exec(code);
+  assert.ok(hidden, "the chrome list exists");
+  // Exact members, not substrings: `.filmFilterCount` would otherwise stand in
+  // for a deleted `.filmFilter` and let the dead search field reach paper.
+  const members = hidden![1].split(",").map((item) => item.trim());
+  for (const item of [".siteHeader", ".siteFooter", ".filmFilter", ".filmFilterCount", ".experienceDiagnostics"]) {
+    assert.ok(members.includes(item), `${item} is dropped on paper`);
+  }
+  // A closed disclosure hides content in the UA slot; display alone cannot
+  // undo it. Print only, so screen focus and the open attribute never change.
+  assert.ok(/details::details-content\s*\{[^}]*content-visibility:\s*visible/.test(code),
+    "closed disclosures reach paper");
+  // Order matters: a print rule must outlive every screen sheet, CSS Modules
+  // included. The paper import has to be the last style import in the layout.
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  const imports = [...layout.matchAll(/import\s+"([^"]+\.css)";/g)].map((m) => m[1]);
+  assert.equal(imports.filter((path) => path.endsWith("shell/paper.css")).length, 1,
+    "paper is imported exactly once");
+  assert.equal(imports.at(-1), "../styles/shell/paper.css", "paper is imported after every screen sheet");
+});
+
 test("the page survives paper, anchors and the sticky header", () => {
   // Three failures that only a browser shows, and that are cheap to keep out:
   // a print render with no scroll timeline, a jump link that lands under the

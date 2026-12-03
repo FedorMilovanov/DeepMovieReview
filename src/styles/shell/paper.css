@@ -1,0 +1,236 @@
+/* ── Paper for the rest of the journal ─────────────────────────────────────────
+   РЕД.98. The article route has owned a real paper surface since РЕД.60: white
+   stock, dark ink, chrome dropped, disclosures opened. Every other reading
+   surface still printed the screen theme, and a printer that drops backgrounds
+   turned it into a washed-out sheet. Measured on A4 with printBackground:false:
+   115 of 116 methodology text elements (99.1%) below 3:1 on white, 52 of 53 in
+   the film index, 31 of 33 in a scene study, 68 of 69 in a lab, 92 of 93 on the
+   Observatory. The index sheet also printed the sticky header, a dead search
+   field and the skip link lying across the bottom of the page.
+
+   Every rule is scoped to a page WITHOUT the article shell, so the article's
+   own paper grammar stays authoritative and its output is provably untouched.
+   The sheet is imported last in the root layout: a print rule has to outlive
+   the cascade of every screen sheet, including CSS Modules.
+
+   The `html body:not(...) .appShell :where(...)` prefix is deliberate. A bare
+   `body *` reset loses to authored rules like `.observatoryHero h1 em` or
+   `.coverReelAvailability[data-state="published"]`, which then keep their
+   screen cream on white paper (measured 1.41:1 and 1.56:1). The prefix carries
+   two classes and two types, so the reset wins without `!important`, while
+   `:where()` keeps the tail neutral and lets the rules below restore hierarchy
+   by order alone. */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 15mm;
+  }
+
+  html,
+  body {
+    color-scheme: light;
+    background: #fff;
+    color: #161616;
+  }
+
+  /* Tokens first: half the screen palette is var-driven, and a colour reset
+     alone would leave `var(--instrument-gold)` numbers at 1.76:1 on paper. */
+  body:not(:has(.articleShell)) {
+    --surface-canvas: #fff;
+    --surface-1: #fff;
+    --surface-2: #fff;
+    --surface-3: #fff;
+    --surface-warm: #fff;
+    --surface-media-caption: rgb(255 255 255 / 0.92);
+    --instrument-base: #fff;
+    --instrument-panel: #fff;
+    --instrument-raised: #f2f2f2;
+    --instrument-selected: #e8e8e8;
+    --instrument-line: #c6c6c6;
+    --instrument-line-strong: #767676;
+    --instrument-gold: #6b5433;
+    --instrument-warning: #8f2027;
+    --ink-1: #161616;
+    --ink-2: #292929;
+    --ink-3: #404040;
+    --ink-4: #404040;
+    --ink-inverse: #161616;
+    --accent-fracture: #8f2027;
+    --accent-fracture-bright: #8f2027;
+    --accent-restoration: #6b5433;
+    --accent-restoration-soft: #6b5433;
+    --stroke-subtle: #c6c6c6;
+    --stroke-default: #aaa;
+    --stroke-strong: #767676;
+    --stroke-warm: #aaa;
+    background: #fff;
+    color: #161616;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  /* The shell clips to a viewport on screen; paper has to fragment freely. */
+  html body:not(:has(.articleShell)) .appShell {
+    min-height: 0;
+    overflow: visible;
+  }
+
+  /* Authored dark-theme colour, glow and motion cannot survive paper. */
+  html body:not(:has(.articleShell)) .appShell :where(*) {
+    color: #161616;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
+    animation: none;
+    transition: none;
+  }
+
+  /* Screen chrome, controls that do nothing on a sheet of paper, and the
+     index cover: it is aria-hidden decoration whose absolutely positioned
+     frame collapses to a grey stub once the row becomes a print block. */
+  html body:not(:has(.articleShell)) .appShell :where(
+    .skipLink,
+    .siteHeader,
+    .siteFooter,
+    .experienceDiagnostics,
+    .filmFilter,
+    .filmFilterCount,
+    .moralLensCursor,
+    .filmMediaFrame,
+    button,
+    input,
+    select,
+    textarea,
+    video,
+    [role="button"]
+  ) {
+    display: none;
+  }
+
+  /* The header and footer live outside the shell wrapper. */
+  body:not(:has(.articleShell)) :where(.skipLink, .siteHeader, .siteFooter, .experienceDiagnostics) {
+    display: none;
+  }
+
+  html body:not(:has(.articleShell)) .appShell :where(a) {
+    color: #173f55;
+    text-decoration: underline;
+  }
+
+  /* Hierarchy survives the ink reset: a heading is heavier, a label quieter. */
+  html body:not(:has(.articleShell)) .appShell :where(h1) {
+    font-size: 22pt;
+    line-height: 1.16;
+  }
+
+  html body:not(:has(.articleShell)) .appShell :where(h2) {
+    font-size: 15pt;
+    line-height: 1.2;
+  }
+
+  html body:not(:has(.articleShell)) .appShell :where(h3, h4) {
+    font-size: 12pt;
+    line-height: 1.25;
+  }
+
+  html body:not(:has(.articleShell)) .appShell :where(.sectionIndex, .microLabel, .fixtureNotice, figcaption, small) {
+    color: #404040;
+    font-size: 9pt;
+    line-height: 1.4;
+  }
+
+  html body:not(:has(.articleShell)) .appShell :where(h1, h2, h3, h4, summary, figcaption, .sectionIndex) {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  html body:not(:has(.articleShell)) .appShell :where(p, li, dd, td, th) {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Screen heroes reserve most of a viewport; on paper that is blank stock. */
+  html body:not(:has(.articleShell)) .appShell :where(.sectionShell, .methodologyHero, .studyShell, .labShell) {
+    min-height: 0;
+    width: 100%;
+    max-width: none;
+    padding-block: 4mm;
+    margin: 0;
+  }
+
+  html body:not(:has(.articleShell)) .appShell :where(.sectionShell + .sectionShell) {
+    border-top: 1px solid #c6c6c6;
+  }
+
+  /* A closed disclosure hides its content in the UA slot, not through display:
+     `content-visibility` has to be undone for the evidence to reach paper.
+     Print only — the open attribute and screen focus never change. */
+  html body:not(:has(.articleShell)) .appShell details::details-content {
+    display: block;
+    content-visibility: visible;
+  }
+
+  html body:not(:has(.articleShell)) .appShell details > summary {
+    display: block;
+    list-style: none;
+    font-size: 10pt;
+  }
+
+  html body:not(:has(.articleShell)) .appShell details > summary::marker {
+    content: "";
+  }
+
+  html body:not(:has(.articleShell)) .appShell details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Editorial pictures are content and stay; they fragment as whole figures. */
+  html body:not(:has(.articleShell)) .appShell :where(figure) {
+    break-inside: avoid;
+    margin: 4mm 0;
+    width: min(100%, 125mm);
+  }
+
+  html body:not(:has(.articleShell)) .appShell :where(img) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Cards, rows and list items keep their measure instead of splitting. */
+  html body:not(:has(.articleShell)) .appShell :where(article, li, .filmRow, .sixLensCard) {
+    break-inside: avoid;
+    min-height: 0;
+  }
+
+  html body:not(:has(.articleShell)) .appShell :where(.filmRow) {
+    display: block;
+    padding: 3mm 0;
+    border-bottom: 1px solid #c6c6c6;
+  }
+
+  /* A screen grid of instruments becomes a column of readable blocks. */
+  html body:not(:has(.articleShell)) .appShell :where(.methodologyAxioms, .methodologyLensList, .sixLensesGrid, .filmList) {
+    display: block;
+  }
+
+  html body:not(:has(.articleShell)) .appShell :where(table) {
+    width: 100%;
+    table-layout: fixed;
+    font-size: 9pt;
+  }
+
+  html body:not(:has(.articleShell)) .appShell :where(thead) {
+    display: table-header-group;
+  }
+
+  html body:not(:has(.articleShell)) .appShell :where(tr) {
+    break-inside: avoid;
+  }
+
+  html body:not(:has(.articleShell)) .appShell :where(th, td) {
+    padding: 2mm;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

@@ -29,6 +29,9 @@ import "../styles/film-article.css";
 import "../styles/film-modules.css";
 import "../styles/film-verdict.css";
 import "../styles/experience.css";
+// Paper last: a print rule has to outlive the cascade of every screen sheet
+// above it. Scoped inside to pages without the article shell (РЕД.98).
+import "../styles/shell/paper.css";
 
 
 /* Canonical origin for metadata URLs (og:image etc.). Without an explicit

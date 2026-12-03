@@ -1,0 +1,280 @@
+[
+ {
+  "name": "methodology",
+  "route": "/methodology",
+  "total": 116,
+  "light": 115,
+  "hidden": 3,
+  "bodyBg": "rgb(3, 3, 3)",
+  "samples": [
+   {
+    "cls": "",
+    "tag": "strong",
+    "color": "rgb(242, 238, 230)",
+    "onWhite": 1.16,
+    "text": "CAUSTICS"
+   },
+   {
+    "cls": "",
+    "tag": "small",
+    "color": "rgb(176, 171, 162)",
+    "onWhite": 2.28,
+    "text": "Beyond the frame"
+   },
+   {
+    "cls": "",
+    "tag": "a",
+    "color": "rgb(176, 171, 162)",
+    "onWhite": 2.28,
+    "text": "Фильмы"
+   },
+   {
+    "cls": "",
+    "tag": "a",
+    "color": "rgb(242, 238, 230)",
+    "onWhite": 1.16,
+    "text": "О журнале"
+   },
+   {
+    "cls": "sectionIndex",
+    "tag": "div",
+    "color": "rgb(176, 171, 162)",
+    "onWhite": 2.28,
+    "text": "Методология / рабочая основа"
+   },
+   {
+    "cls": "",
+    "tag": "h1",
+    "color": "rgb(242, 238, 230)",
+    "onWhite": 1.16,
+    "text": "Сначала понять фильм. Потом судить по до"
+   }
+  ]
+ },
+ {
+  "name": "making",
+  "route": "/films/the-truman-show/making",
+  "total": 1573,
+  "light": 0,
+  "hidden": 10,
+  "bodyBg": "rgb(255, 255, 255)",
+  "samples": []
+ },
+ {
+  "name": "study",
+  "route": "/films/the-truman-show/study/kitchen",
+  "total": 33,
+  "light": 31,
+  "hidden": 3,
+  "bodyBg": "rgb(3, 3, 3)",
+  "samples": [
+   {
+    "cls": "",
+    "tag": "strong",
+    "color": "rgb(242, 238, 230)",
+    "onWhite": 1.16,
+    "text": "CAUSTICS"
+   },
+   {
+    "cls": "",
+    "tag": "small",
+    "color": "rgb(176, 171, 162)",
+    "onWhite": 2.28,
+    "text": "Beyond the frame"
+   },
+   {
+    "cls": "",
+    "tag": "a",
+    "color": "rgb(176, 171, 162)",
+    "onWhite": 2.28,
+    "text": "Фильмы"
+   },
+   {
+    "cls": "",
+    "tag": "a",
+    "color": "rgb(176, 171, 162)",
+    "onWhite": 2.28,
+    "text": "О журнале"
+   },
+   {
+    "cls": "",
+    "tag": "a",
+    "color": "rgb(176, 171, 162)",
+    "onWhite": 2.28,
+    "text": "Фильмы"
+   },
+   {
+    "cls": "",
+    "tag": "a",
+    "color": "rgb(176, 171, 162)",
+    "onWhite": 2.28,
+    "text": "Шоу Трумана"
+   }
+  ]
+ },
+ {
+  "name": "article",
+  "route": "/films/the-truman-show",
+  "total": 67,
+  "light": 0,
+  "hidden": 11,
+  "bodyBg": "rgb(255, 255, 255)",
+  "samples": []
+ },
+ {
+  "name": "catalog",
+  "route": "/films",
+  "total": 53,
+  "light": 52,
+  "hidden": 3,
+  "bodyBg": "rgb(3, 3, 3)",
+  "samples": [
+   {
+    "cls": "",
+    "tag": "strong",
+    "color": "rgb(242, 238, 230)",
+    "onWhite": 1.16,
+    "text": "CAUSTICS"
+   },
+   {
+    "cls": "",
+    "tag": "small",
+    "color": "rgb(176, 171, 162)",
+    "onWhite": 2.28,
+    "text": "Beyond the frame"
+   },
+   {
+    "cls": "",
+    "tag": "a",
+    "color": "rgb(176, 171, 162)",
+    "onWhite": 2.28,
+    "text": "Фильмы"
+   },
+   {
+    "cls": "",
+    "tag": "a",
+    "color": "rgb(176, 171, 162)",
+    "onWhite": 2.28,
+    "text": "О журнале"
+   },
+   {
+    "cls": "sectionIndex",
+    "tag": "div",
+    "color": "rgb(176, 171, 162)",
+    "onWhite": 2.28,
+    "text": "Фильмы / Индекс"
+   },
+   {
+    "cls": "",
+    "tag": "h1",
+    "color": "rgb(242, 238, 230)",
+    "onWhite": 1.16,
+    "text": "Фильмы"
+   }
+  ]
+ },
+ {
+  "name": "six-lenses",
+  "route": "/labs/six-lenses",
+  "total": 69,
+  "light": 68,
+  "hidden": 3,
+  "bodyBg": "rgb(3, 3, 3)",
+  "samples": [
+   {
+    "cls": "",
+    "tag": "strong",
+    "color": "rgb(242, 238, 230)",
+    "onWhite": 1.16,
+    "text": "CAUSTICS"
+   },
+   {
+    "cls": "",
+    "tag": "small",
+    "color": "rgb(176, 171, 162)",
+    "onWhite": 2.28,
+    "text": "Beyond the frame"
+   },
+   {
+    "cls": "",
+    "tag": "a",
+    "color": "rgb(176, 171, 162)",
+    "onWhite": 2.28,
+    "text": "Фильмы"
+   },
+   {
+    "cls": "",
+    "tag": "a",
+    "color": "rgb(176, 171, 162)",
+    "onWhite": 2.28,
+    "text": "О журнале"
+   },
+   {
+    "cls": "microLabel",
+    "tag": "a",
+    "color": "rgb(176, 171, 162)",
+    "onWhite": 2.28,
+    "text": "← Глубокие воды"
+   },
+   {
+    "cls": "MoBSZa_kicker",
+    "tag": "p",
+    "color": "rgb(176, 171, 162)",
+    "onWhite": 2.28,
+    "text": "R&D / SIX LENSES / V0"
+   }
+  ]
+ },
+ {
+  "name": "home",
+  "route": "/",
+  "total": 93,
+  "light": 92,
+  "hidden": 3,
+  "bodyBg": "rgb(3, 3, 3)",
+  "samples": [
+   {
+    "cls": "",
+    "tag": "strong",
+    "color": "rgb(242, 238, 230)",
+    "onWhite": 1.16,
+    "text": "CAUSTICS"
+   },
+   {
+    "cls": "",
+    "tag": "small",
+    "color": "rgb(213, 213, 213)",
+    "onWhite": 1.47,
+    "text": "Beyond the frame"
+   },
+   {
+    "cls": "",
+    "tag": "a",
+    "color": "rgb(216, 216, 216)",
+    "onWhite": 1.43,
+    "text": "Фильмы"
+   },
+   {
+    "cls": "",
+    "tag": "a",
+    "color": "rgb(216, 216, 216)",
+    "onWhite": 1.43,
+    "text": "О журнале"
+   },
+   {
+    "cls": "observatoryKicker",
+    "tag": "p",
+    "color": "rgb(233, 213, 185)",
+    "onWhite": 1.43,
+    "text": "CINEMA · HUMAN NATURE · WORLDVIEW"
+   },
+   {
+    "cls": "",
+    "tag": "span",
+    "color": "rgb(244, 240, 233)",
+    "onWhite": 1.14,
+    "text": "Look beyond"
+   }
+  ]
+ }
+]

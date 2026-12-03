@@ -1,0 +1,65 @@
+[
+ {
+  "name": "methodology",
+  "route": "/methodology",
+  "total": 91,
+  "light": 0,
+  "hidden": 4,
+  "bodyBg": "rgb(255, 255, 255)",
+  "samples": []
+ },
+ {
+  "name": "making",
+  "route": "/films/the-truman-show/making",
+  "total": 1573,
+  "light": 0,
+  "hidden": 10,
+  "bodyBg": "rgb(255, 255, 255)",
+  "samples": []
+ },
+ {
+  "name": "study",
+  "route": "/films/the-truman-show/study/kitchen",
+  "total": 8,
+  "light": 0,
+  "hidden": 4,
+  "bodyBg": "rgb(255, 255, 255)",
+  "samples": []
+ },
+ {
+  "name": "article",
+  "route": "/films/the-truman-show",
+  "total": 67,
+  "light": 0,
+  "hidden": 11,
+  "bodyBg": "rgb(255, 255, 255)",
+  "samples": []
+ },
+ {
+  "name": "catalog",
+  "route": "/films",
+  "total": 26,
+  "light": 0,
+  "hidden": 5,
+  "bodyBg": "rgb(255, 255, 255)",
+  "samples": []
+ },
+ {
+  "name": "six-lenses",
+  "route": "/labs/six-lenses",
+  "total": 32,
+  "light": 0,
+  "hidden": 4,
+  "bodyBg": "rgb(255, 255, 255)",
+  "samples": []
+ },
+ {
+  "name": "home",
+  "route": "/",
+  "total": 68,
+  "light": 0,
+  "hidden": 4,
+  "bodyBg": "rgb(255, 255, 255)",
+  "samples": []
+ }
+]
