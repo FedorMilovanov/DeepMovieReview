@@ -584,23 +584,39 @@ try {
         assert.equal(await page.locator("#article-verdict").count(), 0);
         // The engine paints nothing itself: the act sits on the page surface, so
         // every painted surface inside <main> must stay neutral and imageless.
-        const painted = await page.evaluate(() => {
-          const main = document.querySelector("main");
-          const seen = [];
-          for (const element of [main, ...main.querySelectorAll("*")]) {
-            const css = getComputedStyle(element);
-            if (css.backgroundColor === "rgba(0, 0, 0, 0)") continue;
-            if (css.backgroundColor === "transparent") continue;
-            const kind = element.tagName.toLowerCase()
-              + (element.id ? "#" + element.id : "")
-              + (typeof element.className === "string" && element.className.trim()
-                ? "." + element.className.trim().split(/\s+/)[0] : "")
-              + (element.getAttribute("type") ? "[type=" + element.getAttribute("type") + "]" : "");
-            const same = seen.find(item => item.background === css.backgroundColor && item.image === css.image);
-            if (same) { same.owners.add(kind); continue; }
-            seen.push({ background: css.backgroundColor, image: css.backgroundImage, owners: new Set([kind]) });
+        // A colour read while a transition is still interpolating is not the palette
+        // the reader ends up with: firefox once reported rgb(34, 33, 40) on a run
+        // whose successor, with the same invariant and the same product, was clean.
+        // Sample until two reads a beat apart agree, then judge that settled set.
+        const painted = await page.evaluate(async () => {
+          const snapshot = () => {
+            const main = document.querySelector("main");
+            if (!main) return [];
+            const seen = [];
+            for (const element of [main, ...main.querySelectorAll("*")]) {
+              const css = getComputedStyle(element);
+              if (css.backgroundColor === "rgba(0, 0, 0, 0)") continue;
+              if (css.backgroundColor === "transparent") continue;
+              const kind = element.tagName.toLowerCase()
+                + (element.id ? "#" + element.id : "")
+                + (typeof element.className === "string" && element.className.trim()
+                  ? "." + element.className.trim().split(/\s+/)[0] : "")
+                + (element.getAttribute("type") ? "[type=" + element.getAttribute("type") + "]" : "");
+              const same = seen.find(item => item.background === css.backgroundColor && item.image === css.image);
+              if (same) { same.owners.add(kind); continue; }
+              seen.push({ background: css.backgroundColor, image: css.backgroundImage, owners: new Set([kind]) });
+            }
+            return seen;
+          };
+          const signature = list => list.map(item => item.background + "|" + item.image).sort().join(";");
+          let settled = snapshot();
+          for (let attempt = 0; attempt < 20; attempt += 1) {
+            await new Promise(resolve => setTimeout(resolve, 150));
+            const current = snapshot();
+            if (signature(current) === signature(settled)) { settled = current; break; }
+            settled = current;
           }
-          return seen.map(item => ({ background: item.background, image: item.image, owners: [...item.owners] }));
+          return settled.map(item => ({ background: item.background, image: item.image, owners: [...item.owners] }));
         });
         assert.ok(painted.length > 0, "SIRIUS act: expected the investigation to paint a surface");
         for (const surface of painted) {
