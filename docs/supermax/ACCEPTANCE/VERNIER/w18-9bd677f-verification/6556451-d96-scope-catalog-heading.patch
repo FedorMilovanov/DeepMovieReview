@@ -1,0 +1,13 @@
+diff --git a/src/styles/shell/catalog.css b/src/styles/shell/catalog.css
+index c85d459d..ac804f38 100644
+--- a/src/styles/shell/catalog.css
++++ b/src/styles/shell/catalog.css
+@@ -134,7 +134,7 @@
+ .journalFilms h2 { position:relative; }
+ .journalFilms:focus-visible h2::before { content:""; position:absolute; inset-block:.13em; inset-inline-start:-.6rem; border-inline-start:3px solid var(--focus-color); pointer-events:none; }
+ @media (forced-colors:active) { .journalFilms:focus-visible h2::before { border-color:Highlight; } }
+-.journalFilms h2 { font:400 clamp(2rem,4vw,3.8rem)/1.15 Georgia,"Times New Roman",serif; text-transform:none; letter-spacing:-.03em; }
++.journalFilms:not(.coverReelSection) h2 { font:400 clamp(2rem,4vw,3.8rem)/1.15 Georgia,"Times New Roman",serif; text-transform:none; letter-spacing:-.03em; }
+ .journalFilms .sectionIntro { max-width:64ch; }
+ .filmRowTeaser { font-size:.94rem; line-height:1.55; color:var(--ink-2); max-width:54ch; }
+ .filmRowRead { color:var(--instrument-gold); font-family:var(--font-meta); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; }

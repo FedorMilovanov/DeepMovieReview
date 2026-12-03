@@ -1,5 +1,6 @@
 // Actual OS screen readers and installed Safari/Chrome. Never a virtual SR substitute.
 import assert from "node:assert/strict";
+import { PNG } from "pngjs";
 import { inspect } from "node:util";
 import { spawn, execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -184,9 +185,43 @@ async function advanceUntilFirstHeader(pattern, limit = 6) {
   }
   throw new Error(`Actual screen reader did not reach the first table cell named ${pattern} within ${limit} items`);
 }
+function hasNonUniformPixels(decoded) {
+  if (!decoded || decoded.width <= 0 || decoded.height <= 0 || decoded.data.length < 8) return false;
+  const r0 = decoded.data[0];
+  const g0 = decoded.data[1];
+  const b0 = decoded.data[2];
+  const a0 = decoded.data[3];
+  for (let i = 4; i < decoded.data.length; i += 4) {
+    if (
+      decoded.data[i] !== r0 ||
+      decoded.data[i + 1] !== g0 ||
+      decoded.data[i + 2] !== b0 ||
+      decoded.data[i + 3] !== a0
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
 async function screenshot(label) {
   checkpoint(`${label}: capturing screenshot`);
+  if (!mac) {
+    await page.bringToFront().catch(() => {});
+    if (label === "reflow320-film-tables") {
+      await page.evaluate(() => {
+        document.querySelector("#film-evidence-appendix table")?.scrollIntoView({ block: "start" });
+      }).catch(() => {});
+    }
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    ).catch(() => {});
+  }
   const bytes = mac ? Buffer.from(await safari.screenshot(), "base64") : await page.screenshot();
+  const decoded = PNG.sync.read(bytes);
+  assert.ok(
+    hasNonUniformPixels(decoded),
+    `${label}: screenshot is a uniform single-color frame (${decoded.width}x${decoded.height}) and not visual evidence`
+  );
   writeFileSync(`${directory}/${label}.png`, bytes);
   evidence.screenshots.push({ label, data: bytes.toString("base64") });
   checkpoint(`${label}: screenshot recorded`);

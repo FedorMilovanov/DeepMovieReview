@@ -88,3 +88,44 @@
 
 
 
+
+---
+
+## 11. `W25` Exact-Head Verification on `#160` (`655645188132e3c8c976fdfac1c79faba3e5642c`): Paired `D96` Typography (`320 / 390 / 768 / 1440`), Full PNG Decoder + `recoveredFromTimeout`, Windows CRLF Normalization & NVDA Uniform Screenshot Fail-Closed Guard
+
+Following `MAX SOLO · W25` (`#160#issuecomment-7363108493`, `#160#issuecomment-7363179269`, `#160#issuecomment-7363316521`, `#160#issuecomment-7363364920`), we verified `#160` HEAD `655645188132e3c8c976fdfac1c79faba3e5642c` in an isolated worktree and produced four targeted, zero-conflict patches plus two all-in-one single-apply bundles:
+
+### 11.1 Paired `1:1` (`DPR=1`) `D96` Typography Comparison (`320 / 390 / 768 / 1440`) & `shared.css:23` `20ch` Discovery
+
+1. **Critical Visual-Inspection Discovery at `768px` & `1440px` (`src/styles/shell/shared.css:23`)**:
+   - When `D96` (`.journalFilms:not(.coverReelSection) h2` in `src/styles/shell/catalog.css:137`) restores `.coverReelKicker` to `0.68rem` (`10.88px`) `JetBrains Mono`, `src/styles/shell/shared.css:23` (`h2 { max-width: 20ch; }`) constrains the `<h2>` box to `20ch = 130.6px` (including the `2.1rem = 33.6px` decorative gold hairline `<span>` and `0.7rem = 11.2px` flex gap), leaving only `85.8px` for `ВЫБОР ФИЛЬМА` (`90.8px` wide at `10.88px` mono with `letter-spacing: 0.13em`).
+   - Without `max-width: none` on `.coverReelKicker`, `ВЫБОР ФИЛЬМА` wraps onto **two lines** (`kickerHeight = 28px`) at `768px` and `1440px` even though `448px–1044px` of horizontal space is available!
+   - Adding `max-width: none` to `.coverReelKicker` in `src/styles/home/cover-reel.css` keeps `— ВЫБОР ФИЛЬМА` on a single `14px`-tall line across **`320`, `390`, `768`, and `1440`** (and has zero effect on the Georgia variant).
+   - We also updated the CSS comment in `src/styles/home/cover-reel.css` so it neutrally documents the `<= 420px` clearance rule for both typography variants without claiming the Georgia cascade was intentional.
+
+2. **Measured Geometry & `verifyJournalSelection` Matrix (`65564518` Built Production App)**:
+
+| Variant | Width | `fontFamily` | `fontSize` | `kickerHeight` | `kickerTextRight` (`Range`) | `navLeft` | Clearance (`navLeft - textRight`) | `lastCardRight` / `rightInset` | `verifyJournalSelection` (`no JS` / `JS`) | `1:1` (`DPR=1`) Artifact |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Georgia** (`6556451-unified-c32-c33-vernier-stack.patch`) | `320` | `Georgia, serif` | `32px` | `73.59px` (2 lines) | `196.69px` | `214.08px` | **`+17.39px`** | `273.66px` / `+28.42px` | **PASS / PASS** | `d96-320-georgia.png` |
+| **Mono (`D96`)** (`+ 6556451-d96-scope-catalog-heading.patch`) | `320` | `JetBrains Mono` | `10.88px` | `14.00px` (1 line) | `143.69px` | `214.08px` | **`+70.39px`** | `273.66px` / `+28.42px` | **PASS / PASS** | `d96-320-mono.png` |
+| **Georgia** (`6556451-unified-c32-c33-vernier-stack.patch`) | `390` | `Georgia, serif` | `32px` | `73.59px` (2 lines) | `200.61px` | `280.16px` | **`+79.55px`** | `333.52px` / `+34.64px` | **PASS / PASS** | `d96-390-georgia.png` |
+| **Mono (`D96`)** (`+ 6556451-d96-scope-catalog-heading.patch`) | `390` | `JetBrains Mono` | `10.88px` | `14.00px` (1 line) | `147.61px` | `280.16px` | **`+132.55px`** | `333.52px` / `+34.64px` | **PASS / PASS** | `d96-390-mono.png` |
+| **Georgia** (`6556451-unified-c32-c33-vernier-stack.patch`) | `768` | `Georgia, serif` | `32px` | `36.80px` (1 line) | `372.47px` | `636.98px` | **`+264.52px`** | `629.50px` / `+95.48px` | — | `d96-768-georgia.png` |
+| **Mono (`D96`)** (`+ 6556451-d96-scope-catalog-heading.patch`) | `768` | `JetBrains Mono` | `10.88px` | `14.00px` (1 line) | `188.78px` | `636.98px` | **`+448.20px`** | `629.50px` / `+95.48px` | — | `d96-768-mono.png` |
+| **Georgia** (`6556451-unified-c32-c33-vernier-stack.patch`) | `1440` | `Georgia, serif` | `57.6px` | `66.22px` (1 line) | `637.77px` | `1271.36px` | **`+633.59px`** | `760.64px` / `+598.72px` | — | `d96-1440-georgia.png` |
+| **Mono (`D96`)** (`+ 6556451-d96-scope-catalog-heading.patch`) | `1440` | `JetBrains Mono` | `10.88px` | `14.00px` (1 line) | `226.41px` | `1271.36px` | **`+1044.95px`** | `760.64px` / `+598.72px` | — | `d96-1440-mono.png` |
+
+### 11.2 Hardened iOS `simulator-screenshot.mjs` + `tests/ios-gesture.test.mjs` + Windows CRLF Normalization (`6556451-ios-png-decoder-and-crlf-tests.patch`)
+
+- Reproduces the exact unit test failure on unpatched `65564518` (`node --test tests/ios-gesture.test.mjs` -> `25/26` pass, `1` fail at `tests/ios-gesture.test.mjs:744:10` because `scripts/lib/simulator-screenshot.mjs:36` returned `recoveredFromTimeout: Boolean(commandError)` instead of `Boolean(lastError)`).
+- Exports `isCompletePng(bytes)` in `scripts/lib/simulator-screenshot.mjs`:
+  1. Verifies the 8-byte PNG signature and walks every chunk from offset `8`, requiring `IHDR` first (`length === 13`, `width > 0`, `height > 0`), valid `zlib.crc32` on every chunk, at least one non-empty `IDAT`, and a terminal `0`-length `IEND` ending at `bytes.length`.
+  2. Decompresses pixel data via `PNG.sync.read(bytes)` (`pngjs`) and verifies `decoded.data.length === decoded.width * decoded.height * 4`.
+- Replaces the synthetic 9-byte/24-byte test buffer in `tests/ios-gesture.test.mjs` with a real `PNG.sync.write` `1×1` PNG and tests rejection of missing `IEND`, truncated `IDAT`, corrupted chunk CRC, and the 24-byte `header + 8-byte IHDR prefix + IEND` buffer, plus retry on truncated `ETIMEDOUT` capture (`28/28` PASS).
+- Normalizes `\r\n` -> `\n` in `readStylesheet` (`scripts/lib/style-sources.mjs`) and `tests/full-codeql.test.mjs`.
+
+### 11.3 Windows NVDA `reflow320-film-tables.png` Uniform `RGB(3,3,3)` Root Cause & Fail-Closed Guard (`6556451-assistive-audit-vo-and-nvda-screenshot.patch`)
+
+- **Root Cause**: `--surface-canvas` in `src/styles/tokens.css:3` is `#030303` (`RGB(3, 3, 3)`). At 300% browser zoom (`320×231` CSS px), `scripts/assistive-audit.mjs:424` issues `reader.press("Control+Home")` (scrolling `window.scrollY` to `0`) and then steps NVDA through `#film-evidence-appendix` using browse-mode virtual-buffer commands (`t`, `DownArrow`). Because `<th>`/`<td>` cells are non-focusable, NVDA's virtual cursor reads the table in the AX tree without scrolling Chrome's visual viewport down to `#film-evidence-appendix table`, leaving the `320×231` visual viewport over a uniform `#030303` (`RGB(3,3,3)`) region.
+- **Fix**: In `screenshot(label)` (`scripts/assistive-audit.mjs`, after all AT assertions for that step have already completed), on `!mac` we bring the page to the front, scroll `#film-evidence-appendix table` into view for `reflow320-film-tables`, wait two `requestAnimationFrame` ticks, decode the PNG via `PNG.sync.read(bytes)`, and **fail closed** (`assert.ok(hasNonUniformPixels(decoded), ...)`) if any captured screenshot is a uniform single-color frame.

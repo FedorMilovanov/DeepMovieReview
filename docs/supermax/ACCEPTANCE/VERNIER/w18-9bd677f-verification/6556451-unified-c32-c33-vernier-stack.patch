@@ -1,0 +1,439 @@
+diff --git a/scripts/lib/journal-audit.mjs b/scripts/lib/journal-audit.mjs
+index 37e8d290..e6c06c63 100644
+--- a/scripts/lib/journal-audit.mjs
++++ b/scripts/lib/journal-audit.mjs
+@@ -30,9 +30,153 @@ export async function verifyJournalSelection(page, base, { hydrated = false } =
+   await page.keyboard.press("Enter");
+   await page.waitForURL(`${base}/#films`);
+   if (hydrated) await page.waitForFunction(() => document.activeElement?.id === "films");
++
++  // Browser-level 320/390 cover-reel box, last-card right inset, keyboard focus
++  // ring gutter, media clip-path, and forced-colors reset verification (W21).
++  const initialReelBox = await page.evaluate(() => {
++    const reel = document.querySelector(".coverReel");
++    const head = document.querySelector(".coverReelHead");
++    const kicker = document.querySelector(".coverReelKicker");
++    const nav = document.querySelector(".coverReelNav");
++    const track = document.querySelector(".coverReelTrack");
++    const poster = document.querySelector(".coverReelPoster");
++    const video = document.querySelector(".coverReelVideo");
++    if (!reel || !head || !kicker || !nav || !track || !poster || !video) return null;
++    const reelRect = reel.getBoundingClientRect();
++    const headRect = head.getBoundingClientRect();
++    const kickerRect = kicker.getBoundingClientRect();
++    const kickerRange = document.createRange();
++    kickerRange.selectNodeContents(kicker);
++    const kickerTextRect = kickerRange.getBoundingClientRect();
++    const navRect = nav.getBoundingClientRect();
++    const trackRect = track.getBoundingClientRect();
++    return {
++      vw: window.innerWidth,
++      reelLeft: reelRect.left,
++      reelRight: reelRect.right,
++      headRight: headRect.right,
++      headClientWidth: head.clientWidth,
++      headScrollWidth: head.scrollWidth,
++      kickerRight: kickerRect.right,
++      kickerTextRight: kickerTextRect.right,
++      navLeft: navRect.left,
++      navRight: navRect.right,
++      trackLeft: trackRect.left,
++      trackRight: trackRect.right,
++      posterClip: getComputedStyle(poster).clipPath,
++      videoClip: getComputedStyle(video).clipPath,
++    };
++  });
++  assert.ok(initialReelBox, "cover reel elements must exist on the homepage");
++  assert.ok(
++    initialReelBox.headScrollWidth <= initialReelBox.headClientWidth + 1 &&
++      initialReelBox.navRight <= initialReelBox.vw - 12 &&
++      initialReelBox.trackRight <= initialReelBox.vw - 12,
++    `cover reel header and track must fit inside the viewport with right inset: ${JSON.stringify(initialReelBox)}`,
++  );
++  assert.ok(
++    initialReelBox.kickerRight <= initialReelBox.navLeft + 0.5 &&
++      initialReelBox.kickerTextRight <= initialReelBox.navLeft - 4,
++    `cover reel kicker box and rendered text range must not collide with nav buttons: ${JSON.stringify(initialReelBox)}`,
++  );
++  assert.equal(initialReelBox.posterClip, "inset(0px 0px 4%)", "poster media layer must clip bottom 4% inside opaque scrim");
++  assert.equal(initialReelBox.videoClip, "inset(0px 0px 4%)", "video media layer must clip bottom 4% inside opaque scrim");
++
++  if (hydrated) {
++    const nextBtn = page.locator(".coverReelNav button").nth(1);
++    const prevBtn = page.locator(".coverReelNav button").nth(0);
++    for (let step = 0; step < 8; step++) {
++      if (await nextBtn.isDisabled()) break;
++      await nextBtn.click();
++      await page.waitForTimeout(180);
++    }
++    await page.waitForFunction(() => {
++      const buttons = document.querySelectorAll(".coverReelNav button");
++      const track = document.querySelector(".coverReelTrack");
++      return buttons[1]?.disabled === true && track && track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
++    });
++    const lastCardGeometry = await page.evaluate(() => {
++      const cards = document.querySelectorAll(".coverReelCard .coverReelLink");
++      const last = cards[cards.length - 1];
++      const rect = last.getBoundingClientRect();
++      return {
++        vw: window.innerWidth,
++        left: rect.left,
++        right: rect.right,
++        rightInset: window.innerWidth - rect.right,
++      };
++    });
++    assert.ok(
++      lastCardGeometry.right <= lastCardGeometry.vw - 12,
++      `last cover-reel card must keep >= 12px right viewport inset at ${lastCardGeometry.vw}px: ${JSON.stringify(lastCardGeometry)}`,
++    );
++    for (let step = 0; step < 8; step++) {
++      if (await prevBtn.isDisabled()) break;
++      await prevBtn.click();
++      await page.waitForTimeout(180);
++    }
++    await page.waitForFunction(() => {
++      const track = document.querySelector(".coverReelTrack");
++      return track && track.scrollLeft <= 1;
++    });
++
++    try {
++      await page.emulateMedia({ forcedColors: "active" });
++      const forcedState = await page.evaluate(() => {
++        const link = document.querySelector(".coverReelLink");
++        const poster = document.querySelector(".coverReelPoster");
++        const video = document.querySelector(".coverReelVideo");
++        const scrim = document.querySelector(".coverReelScrim");
++        return {
++          posterClip: poster ? getComputedStyle(poster).clipPath : null,
++          videoClip: video ? getComputedStyle(video).clipPath : null,
++          scrimBackgroundImage: scrim ? getComputedStyle(scrim).backgroundImage : null,
++          borderStyle: link ? getComputedStyle(link).borderTopStyle : null,
++        };
++      });
++      assert.equal(forcedState.posterClip, "none", "forced-colors emulation must reset poster clip-path");
++      assert.equal(forcedState.videoClip, "none", "forced-colors emulation must reset video clip-path");
++      assert.equal(forcedState.scrimBackgroundImage, "none", "forced-colors emulation must clear decorative scrim gradient");
++      assert.equal(forcedState.borderStyle, "solid", "forced-colors emulation must restore a solid system border on the card");
++    } finally {
++      await page.emulateMedia({ forcedColors: "none" });
++    }
++  }
++
+   const card = page.locator('#films a[href="/films/the-truman-show"]');
+   assert.ok(await card.isVisible(), "keyboard selection reveals the published film");
+-  await card.focus();
++  // Drive focus via real keyboard Tab so :focus-visible and .coverReelTrack:has(...) are active.
++  await page.locator("#films").focus();
++  for (let step = 0; step < 5; step++) {
++    if (await card.evaluate((el) => document.activeElement === el)) break;
++    await page.keyboard.press("Tab");
++  }
++  await page.waitForTimeout(50);
++  const focusGeometry = await page.evaluate(() => {
++    const link = document.querySelector('#films a[href="/films/the-truman-show"]');
++    const track = document.querySelector(".coverReelTrack");
++    if (!link || !track) return null;
++    const linkRect = link.getBoundingClientRect();
++    const trackRect = track.getBoundingClientRect();
++    const style = getComputedStyle(link);
++    return {
++      focusVisible: link.matches(":focus-visible"),
++      outlineStyle: style.outlineStyle,
++      outlineWidth: parseFloat(style.outlineWidth) || 0,
++      outlineOffset: parseFloat(style.outlineOffset) || 0,
++      leftGutter: linkRect.left - trackRect.left,
++      rightGutter: trackRect.right - linkRect.right,
++      docScrollWidth: document.documentElement.scrollWidth,
++      vw: window.innerWidth,
++    };
++  });
++  assert.ok(focusGeometry?.focusVisible, `published card must match :focus-visible on keyboard focus: ${JSON.stringify(focusGeometry)}`);
++  assert.equal(focusGeometry.outlineStyle, "solid", "focused cover card must render a solid outline");
++  assert.ok(focusGeometry.outlineWidth >= 2 && focusGeometry.outlineOffset >= 3, `focused cover card outline geometry: ${JSON.stringify(focusGeometry)}`);
++  assert.ok(
++    focusGeometry.leftGutter >= 4.5 && focusGeometry.rightGutter >= 4.5 && focusGeometry.docScrollWidth <= focusGeometry.vw + 1,
++    `focused cover card must have >= 5px track gutter on both sides without document overflow: ${JSON.stringify(focusGeometry)}`,
++  );
+   await page.keyboard.press("Enter");
+   await page.waitForURL(`${base}/films/the-truman-show`);
+   await page.locator(".articleShell").waitFor();
+diff --git a/src/components/investigation/investigation.module.css b/src/components/investigation/investigation.module.css
+index 81ac6e68..cb738842 100644
+--- a/src/components/investigation/investigation.module.css
++++ b/src/components/investigation/investigation.module.css
+@@ -144,6 +144,7 @@
+ }
+ .engine input {
+   accent-color: var(--instrument-gold);
++  background-color: transparent;
+   flex-shrink: 0;
+ }
+ .engine button {
+diff --git a/src/styles/home/cover-reel.css b/src/styles/home/cover-reel.css
+index 0cf48486..dbb35955 100644
+--- a/src/styles/home/cover-reel.css
++++ b/src/styles/home/cover-reel.css
+@@ -9,9 +9,16 @@
+ /* The reel is the #films fragment target; programmatic focus from the CTA is a
+    landmark move, not a framed control, so it carries no outline. */
+ .coverReelSection:focus, .journalFilms:focus, .journalFilms:focus-visible { outline:none; }
+-.coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; gap:.85rem; }
++/* РЕД.88 — the implicit column was sized by its widest item's min-content, so
++   at 320 it grew to 302.75px inside a 284.16px box: the heading and track ran to
++   320.67 and the last card ended at 320.86, past the viewport, with no right
++   inset. minmax(0,1fr) lets the column obey the box. Measured on 9bd677f:
++   column 302.75 -> 284.156, last card right 320.86 -> 302.39 (inset 17.61px),
++   next still reaches its end and disables; 360/390/820/1440 byte-identical.
++   The heading fits without touching its type, so no font or gap change. */
++.coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); min-width:0; margin-inline:auto; display:grid; grid-template-columns:minmax(0,1fr); gap:.85rem; }
+ .coverReelHead { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+-.coverReelKicker { position:relative; margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
++.coverReelKicker { position:relative; margin:0; min-width:0; max-width:none; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
+ .coverReelKicker > span { width:2.1rem; height:1px; flex:none; background:#e3c18f; }
+ .coverReelNav { display:flex; gap:.5rem; }
+ .coverReelNav button { width:40px; height:40px; display:grid; place-items:center; border:1px solid rgba(232,203,161,.35); border-radius:50%; background:rgba(6,16,24,.55); color:#e8cba1; cursor:pointer; transition:border-color .25s ease,background .25s ease,opacity .25s ease; }
+@@ -35,12 +42,42 @@
+ .coverReelTrack:has(.coverReelLink:focus-visible) { margin-inline:-5px; padding-inline:5px; scroll-padding-inline:5px; }
+ .coverReelTrack:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:4px; border-radius:16px; }
+ .coverReelCard { scroll-snap-align:start; }
+-/* The card outline is an inset box-shadow, not a physical border: it is
+-   composited with the card on the GPU and cannot flicker or round away at
+-   sub-pixel positions. translate3d + backface-visibility promote the card to
+-   its own layer so the rounded clip never re-rasterises mid-animation. */
+-.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:none; background:#0d0d0d; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
+-.coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.85),0 20px 44px -8px rgba(0,0,0,.75); }
++/* The card outline is an inset box-shadow on the parent, so it paints BELOW the
++   positioned poster/video/scrim layers. An earlier comment here claimed it
++   "cannot flicker or round away at sub-pixel positions" — that was wrong, and
++   the owner's coloured lower-edge line is exactly that failure: the composited
++   media layers and the parent's scrim round the fractional bottom boundary
++   differently, so one physical row shows media where the scrim has already
++   ended. Measured on 9bd677f at 820/DPR1.25 with real hover and video playing:
++   that row varied 111-122 across the card and changed by 96-115 when only the
++   media hue was rotated, i.e. real media, not antialiasing of a fixed colour.
++   The fix is the media clip below, not a stronger shadow. translate3d +
++   backface-visibility still keep the rounded clip from re-rasterising. */
++.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:none; background:#0d0d0d; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
++.coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:0 20px 44px -8px rgba(0,0,0,.75); }
++/* РЕД.90 — the hover ring was declared on the link itself, i.e. BELOW the
++   positioned poster/video/scrim, so it never drew a frame: the media covered
++   all four sides. What survived was its antialiasing in the fractional row
++   the parent's rounded clip leaves outside the media — a warm line under the
++   card (820/DPR1.25 hover #2f2a24, max luminance 47) and a matching one inside
++   the top edge. Measured on 9bd677f + the media clip: hiding the media does
++   not remove it, dropping the inset shadow does.
++   Painting the ring above the media on hover/focus only turns that spill into
++   the antialiasing of a line the reader can actually see: the same row falls
++   to #1d1b17 (max 29), and at a forced mid-row phase on 1440 from 56 to 17.
++   Resting cards keep no edge decoration at all — with frozen imagery the
++   interior is pixel-identical (0 changed px at 320/390/820/1440) and the rest
++   rows match the ring-free build. Same colour, width and radius as declared.
++   In reduced motion the lift is suppressed, so this ring is the hover cue.
++   The fade animates OPACITY, not box-shadow: a box-shadow transition on this
++   pseudo-element repainted the card every frame (820/DPR1.25, three paired
++   3s hover traces: 247-259 RasterTask / 37.9-38.8ms against 140-146 / 19.8-23.6ms
++   for the same build without it). Opacity composites: on the built pair, three
++   interleaved runs give 20.1ms median with this ring against 20.5ms without it,
++   i.e. inside the noise. */
++.coverReelLink::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:2; box-shadow:inset 0 0 0 1px rgba(232,203,161,.85); opacity:0; transition:opacity .35s cubic-bezier(.16,1,.3,1); }
++.coverReelLink:is(:hover,:focus-visible)::after { opacity:1; }
++.coverReelCaption { z-index:3; }
+ .coverReelIndex { position:absolute; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:#f2eee6; padding:.3em .55em; border:1px solid rgba(232,203,161,.5); border-radius:5px; background:#03080e; pointer-events:none; }
+ .coverReelLink:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:3px; }
+ .coverReelPoster { position:absolute; inset:0; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:transform .6s cubic-bezier(.16,1,.3,1); will-change:transform; }
+@@ -48,6 +85,19 @@
+ .coverReelLink:hover .coverReelPoster { transform:scale3d(1.02,1.02,1); }
+ .coverReelVideo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:opacity .8s ease; pointer-events:none; }
+ .coverReelVideo[data-playing] { opacity:1; }
++/* РЕД.89 — the hover scale (1.02) makes the media 2.62px taller than the card
++   at 820 and 2.85px at 1440, and the composited media clip rounds the fractional
++   bottom differently from the parent's scrim, leaving one raster row of poster
++   below the card. Clip the media's bottom 4%: that band is already covered by
++   the scrim's opaque #03080e floor at 95%, so no visible picture is lost.
++   Chosen over a gradient mask after a measured head-to-head on 9bd677f: both
++   drive the leaking row to 0 saturated pixels at 820 and at a forced mid-row
++   phase at 1440, but the mask cost 69.7-81.4ms of RasterTask per hover cycle
++   against 31.3-33.5ms for the base and 30.9-33.0ms for this clip (3 runs each,
++   1440/DPR1.25, software rasterisation). forced-colors strips the scrim, so the
++   clip is dropped there or it would cut visible picture. */
++.coverReelPoster, .coverReelVideo { clip-path:inset(0 0 4% 0); }
++@media (forced-colors:active) { .coverReelPoster, .coverReelVideo { clip-path:none; } }
+ .coverReelScrim { position:absolute; inset:0; background:linear-gradient(180deg,transparent 20%,rgba(3,8,14,.72) 48%,rgba(3,8,14,.96) 75%,#03080e 95%); pointer-events:none; }
+ .coverReelCaption { position:absolute; inset:auto 0 0; display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding:clamp(.7rem,2vw,1.1rem) clamp(.8rem,2.2vw,1.25rem); }
+ .coverReelTitle { display:grid; gap:.3rem; min-width:0; }
+@@ -63,6 +113,11 @@
+ .coverReelAvailability[data-state="published"] { color:#e8cba1; }
+ .coverReelAvailability[data-state="draft"] { color:#9aa1a9; }
+ .coverReelStatus { flex:none; padding:.42em .8em; border:1px solid rgba(232,203,161,.55); border-radius:999px; font:500 .6rem var(--font-meta); letter-spacing:.18em; text-transform:uppercase; color:#f2eee6; background:rgba(6,16,24,.85); }
++@media (max-width:420px) {
++  .coverReelHead { gap:.5rem; }
++  .coverReelKicker { gap:.45rem; }
++  .coverReelKicker > span { width:1.1rem; }
++}
+ @media (max-width:760px) {
+   .coverReelTrack { grid-auto-columns:min(420px, 90%); }
+   /* РЕД.86 (GM-02, W13 batch) — no fixed min-height here: with aspect-ratio
+@@ -76,7 +131,7 @@
+   .coverReelCaption { flex-wrap:wrap; gap:.6rem; }
+   .coverReelScrim { background:linear-gradient(180deg,transparent 10%,rgba(3,8,14,.75) 38%,rgba(3,8,14,.96) 66%,#03080e 95%); }
+ }
+-@media (prefers-reduced-motion:reduce) { .coverReelPoster,.coverReelVideo,.coverReelLink,.coverReelNav button,.coverReelCta svg { transition:none; } .coverReelLink:hover .coverReelPoster { transform:none; } .coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:none; } .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,0,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); } }
++@media (prefers-reduced-motion:reduce) { .coverReelPoster,.coverReelVideo,.coverReelLink,.coverReelNav button,.coverReelCta svg { transition:none; } .coverReelLink:hover .coverReelPoster { transform:none; } .coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:none; } .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,0,0); box-shadow:0 4px 16px rgba(0,0,0,.35); } .coverReelLink::after { transition:none; } }
+ /* Without box-shadow support (forced colors) the card still needs a visible
+    edge, so a plain system border returns — no animation runs there anyway. */
+-@media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }
++@media (forced-colors:active) { .coverReelLink::after { display:none; } .coverReelLink { border:1px solid CanvasText; } .coverReelScrim { background:none; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }
+diff --git a/src/styles/primitives.css b/src/styles/primitives.css
+index b8da5ad2..47ec7dc9 100644
+--- a/src/styles/primitives.css
++++ b/src/styles/primitives.css
+@@ -41,6 +41,8 @@ body {
+ 
+ :where(button, input, textarea, select) {
+   font: inherit;
++  background-color: transparent;
++  color: inherit;
+ }
+ 
+ /* Repeated disclosure taps must toggle, not select the changing button label.
+diff --git a/tests/regression.test.ts b/tests/regression.test.ts
+index 7f8829d7..38f74466 100644
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -7976,7 +7976,14 @@ test("cover reel does not promote the card layer permanently", () => {
+   assert.ok(!/will-change:[^;]*transform/.test(card!), "the card must not keep a permanent transform promotion");
+   assert.ok(/will-change:box-shadow/.test(card!), "the shadow hint remains");
+   assert.ok(/transition:transform/.test(card!), "the hover animation is preserved");
+-  assert.ok(/box-shadow:inset/.test(card!), "the inset shadow is preserved");
++  // РЕД.90: the inset ring moved to `.coverReelLink::after`, above the media.
++  // On the card it painted under the poster and only its antialiasing escaped
++  // below the box. The invariant this line protected — an active card carries a
++  // gold ring — is now asserted on that layer by the hover-ring test below; the
++  // card keeps its depth shadow, which is what this rule still owns.
++  assert.ok(/box-shadow:0 4px 16px rgba\(0,0,0,\.35\)/.test(card!), "the resting depth shadow is preserved");
++  const activeCard = css.split("\n").find(line => line.startsWith(".coverReelLink:is(:hover,:focus-visible) {"));
++  assert.ok(activeCard && /box-shadow:0 20px 44px -8px rgba\(0,0,0,\.75\)/.test(activeCard), "the lifted depth shadow is preserved");
+   assert.ok(/border-radius:14px/.test(card!), "the corner geometry is unchanged");
+   const focus = css.split("\n").find(line => line.startsWith(".coverReelLink:focus-visible"));
+   assert.ok(focus && /outline:2px solid/.test(focus), "the visible focus ring is preserved");
+@@ -7984,20 +7991,113 @@ test("cover reel does not promote the card layer permanently", () => {
+ 
+ test("cover reel never pairs an aspect ratio with a px height floor", () => {
+   const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
+-  // A px min-height combined with aspect-ratio sets a minimum WIDTH: 220px at
+-  // 16/11 demands 320px. On the integrated head that overflowed the grid column
+-  // at 320/360 (card overlapped the next by 31.53px, ran 17.92px past the
+-  // viewport, «next» stuck at 288 of 305). The column must drive the width, so
+-  // no card rule may carry both declarations. Checked as a class invariant:
+-  // this line of the product has no narrow card rule at all, the candidate does.
++  // ANY px height combined with aspect-ratio sets a WIDTH: 220px at 16/11
++  // demands 320px. On the integrated head that overflowed the grid column at
++  // 320/360 (card overlapped the next by 31.53px, ran 17.92px past the viewport,
++  // «next» stuck at 288 of 305). The column must drive the width.
++  // OCTANT §17-XL found the first version of this guard watched only
++  // `min-height`, so `height:220px` — same defect, same arithmetic — passed
++  // silently. The invariant is the mechanism, not one property name.
+   const rules = css.split("\n").filter(line => /^\s*\.coverReelLink\s*\{/.test(line));
+   assert.ok(rules.length > 0, "the card rule exists");
++  const heightProps = /(?:^|[;{\s])(?:min-|max-)?(?:height|block-size)\s*:\s*\d/;
+   for (const rule of rules) {
+     if (!/aspect-ratio:/.test(rule)) continue;
+-    assert.ok(!/min-height:\s*\d/.test(rule), `aspect-ratio plus a px height floor forces a width: ${rule.slice(0, 80)}`);
++    assert.ok(!heightProps.test(rule), `aspect-ratio plus a px height forces a width: ${rule.slice(0, 80)}`);
+   }
+ });
+ 
++test("cover reel column obeys its box instead of the heading's min-content", () => {
++  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
++  const rule = css.split("\n").find(line => /^\.coverReel\s*\{/.test(line));
++  assert.ok(rule, "the reel container rule exists");
++  // An implicit grid column sizes to its widest item's min-content. At 320 the
++  // heading pushed it to 302.75px inside a 284.16px box, so the track ran to
++  // 320.67 and the last card ended at 320.86 — past the viewport, with no right
++  // inset. minmax(0,1fr) lets the column shrink to the box (last card 302.39,
++  // inset 17.61px). Guard the mechanism, not the measured number.
++  assert.ok(/grid-template-columns:\s*minmax\(\s*0\s*,/.test(rule!), "the reel column must be allowed to shrink below min-content");
++});
++
++test("cover reel media is clipped inside the scrim's opaque band, never in forced-colors", () => {
++  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
++  const rule = css.split("\n").find(line => line.includes(".coverReelPoster") && line.includes("clip-path"));
++  assert.ok(rule, "the media layers carry a clip");
++  // The hover scale makes the media taller than the card, and the composited
++  // media clip rounds the fractional bottom differently from the parent scrim,
++  // leaving one raster row of poster below the card. The clip must stay inside
++  // the band the scrim already makes opaque (95%), so it cannot cut picture.
++  assert.ok(/clip-path:\s*inset\(0 0 4% 0\)/.test(rule!), "the clip removes only the bottom 4%, inside the opaque scrim floor");
++  assert.ok(/\.coverReelVideo/.test(rule!), "the video is constrained too, not only the poster");
++  // A gradient mask fixes the same row but cost ~2.3x the raster time per hover
++  // cycle in a measured head-to-head; keep the cheaper mechanism.
++  assert.ok(!/mask-image:\s*linear-gradient/.test(css), "no alpha-mask texture where a clip suffices");
++  const guard = css.split("\n").find(line => /forced-colors:active/.test(line) && /clip-path:\s*none/.test(line));
++  assert.ok(guard, "forced-colors drops the media clip");
++  assert.ok(/\.coverReelPoster/.test(guard!) && /\.coverReelVideo/.test(guard!), "the guard covers both media layers");
++});
++
++test("cover reel hover ring paints above the media, never as a leak under the card", () => {
++  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
++  const lines = css.split("\n");
++  // Read whole @media blocks, not one line: the forced-colors guards are one
++  // line on the integrated head and split across two blocks on this one.
++  const mediaBlock = (name: string) => {
++    const marker = `@media (${name})`;
++    const blocks: string[] = [];
++    for (let start = css.indexOf(marker); start >= 0; start = css.indexOf(marker, start + 1)) {
++      let depth = 0;
++      for (let i = css.indexOf("{", start); i < css.length; i += 1) {
++        if (css[i] === "{") depth += 1;
++        else if (css[i] === "}" && (depth -= 1) === 0) { blocks.push(css.slice(start, i + 1)); break; }
++      }
++    }
++    return blocks.join("\n");
++  };
++  // An inset ring on the link sits BELOW the positioned poster/video/scrim, so
++  // it draws no frame on any side; only its antialiasing survives in the
++  // fractional row the rounded clip leaves outside the media. Measured on
++  // 9bd67f + the media clip at 820/DPR1.25: that row read #2f2a24 (max 47) and
++  // fell to #050607 when the inset shadow was removed, while hiding the media
++  // left it in place. The ring must therefore not live on the link.
++  const linkRules = lines.filter(line => /^\.coverReelLink(?::is\(:hover,:focus-visible\))?\s*\{/.test(line));
++  assert.ok(linkRules.length >= 2, "both the resting and the active card rule exist");
++  for (const rule of linkRules) {
++    assert.ok(!/box-shadow:[^;]*inset/.test(rule), `an inset ring on the card itself paints under the media and leaks: ${rule.slice(0, 70)}`);
++  }
++  const ring = lines.find(line => /^\.coverReelLink::after\s*\{/.test(line));
++  assert.ok(ring, "the ring is its own layer above the media");
++  // Above the media (z-index auto), below the caption, inside the same radius,
++  // and never a hit target: the whole card stays one link.
++  assert.ok(/position:\s*absolute/.test(ring!) && /inset:\s*0/.test(ring!), "the ring follows the card box");
++  assert.ok(/border-radius:\s*inherit/.test(ring!), "the ring keeps the card's rounded corners");
++  assert.ok(/pointer-events:\s*none/.test(ring!), "the ring must not intercept the hover it reports");
++  const z = Number(/z-index:\s*(\d+)/.exec(ring!)?.[1] ?? 0);
++  assert.ok(z >= 1, "the ring paints above the poster/video/scrim, not under them");
++  const caption = lines.find(line => /^\.coverReelCaption\s*\{[^}]*z-index/.test(line));
++  assert.ok(caption && Number(/z-index:\s*(\d+)/.exec(caption)?.[1] ?? 0) > z, "the caption stays above the ring");
++  // Resting cinematic cards carry no edge decoration: the ring is hover/focus
++  // feedback only, so the resting frame is pixel-identical to a ring-free build.
++  assert.ok(/box-shadow:\s*inset 0 0 0 1px rgba\(232,203,161,\.85\)/.test(ring!), "the ring keeps the declared gold");
++  assert.ok(/opacity:\s*0/.test(ring!), "no ring at rest — resting cinematic cards carry no edge decoration");
++  // The fade must animate opacity. A box-shadow transition on this pseudo
++  // repainted the card every frame: 247-259 RasterTask / 37.9-38.8ms per 3s
++  // hover against 140-146 / 19.8-23.6ms without it (820/DPR1.25, paired runs).
++  assert.ok(/transition:\s*opacity/.test(ring!) && !/transition:[^;]*box-shadow/.test(ring!), "the ring fades on the compositor, not by repainting a shadow");
++  const active = lines.find(line => /^\.coverReelLink:is\(:hover,:focus-visible\)::after\s*\{/.test(line));
++  assert.ok(active && /opacity:\s*1/.test(active), "hover and keyboard focus reveal the ring");
++  // Forced colors replaces the ring with a real system border; a painted
++  // pseudo-element would keep the author's colour over the user's palette.
++  const fc = mediaBlock("forced-colors:active");
++  assert.ok(/\.coverReelLink::after\s*\{\s*display:\s*none/.test(fc), "forced-colors drops the painted ring");
++  assert.ok(/border:\s*1px solid CanvasText/.test(fc), "forced-colors keeps a system-coloured card border");
++  // Reduced motion suppresses the lift, so the ring is the only hover cue there:
++  // it must still appear, just without a transition.
++  const rm = mediaBlock("prefers-reduced-motion:reduce");
++  assert.ok(/\.coverReelLink::after\s*\{\s*transition:\s*none/.test(rm), "reduced motion keeps the ring but stops animating it");
++  assert.ok(!/:is\(:hover,:focus-visible\)::after\s*\{[^}]*opacity:\s*0/.test(rm), "reduced motion must not remove the hover cue along with the motion");
++});
++
+ test("scene study gates below its ceiling and never sends protected beats", () => {
+   for (const level of ["NONE", "MINOR"] as const) {
+     const projection = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, level, studyContext());

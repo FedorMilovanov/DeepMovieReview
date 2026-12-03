@@ -1,0 +1,204 @@
+diff --git a/scripts/lib/simulator-screenshot.mjs b/scripts/lib/simulator-screenshot.mjs
+index 028c0649..2af06ebd 100644
+--- a/scripts/lib/simulator-screenshot.mjs
++++ b/scripts/lib/simulator-screenshot.mjs
+@@ -1,8 +1,68 @@
+ import assert from "node:assert/strict";
++import { crc32 } from "node:zlib";
++import { PNG } from "pngjs";
+ 
+ const PNG_HEADER = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+ const DEVICE_ID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+ 
++/**
++ * Verify that a buffer is a structurally complete, CRC-valid, decodable PNG
++ * (IHDR first with positive dimensions, >= 1 non-empty IDAT, terminal IEND,
++ * and full pixel decompression via pngjs).
++ */
++export function isCompletePng(bytes) {
++  if (!Buffer.isBuffer(bytes) || bytes.length < 45) return false;
++  if (!bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER)) return false;
++
++  let offset = PNG_HEADER.length;
++  let sawIhdr = false;
++  let sawIdat = false;
++  let sawIend = false;
++
++  while (offset < bytes.length) {
++    if (offset + 12 > bytes.length) return false;
++    const length = bytes.readUInt32BE(offset);
++    const type = bytes.toString("ascii", offset + 4, offset + 8);
++    const dataStart = offset + 8;
++    const dataEnd = dataStart + length;
++    const crcEnd = dataEnd + 4;
++    if (crcEnd > bytes.length) return false;
++
++    const expectedCrc = bytes.readUInt32BE(dataEnd);
++    const actualCrc = crc32(bytes.subarray(offset + 4, dataEnd));
++    if (actualCrc !== expectedCrc) return false;
++
++    if (!sawIhdr) {
++      if (type !== "IHDR" || length !== 13) return false;
++      const width = bytes.readUInt32BE(dataStart);
++      const height = bytes.readUInt32BE(dataStart + 4);
++      if (width <= 0 || height <= 0) return false;
++      sawIhdr = true;
++    } else if (type === "IHDR") {
++      return false;
++    } else if (type === "IDAT") {
++      if (length > 0) sawIdat = true;
++    } else if (type === "IEND") {
++      if (length !== 0 || !sawIdat || crcEnd !== bytes.length) return false;
++      sawIend = true;
++    }
++    offset = crcEnd;
++  }
++
++  if (!sawIhdr || !sawIdat || !sawIend) return false;
++
++  try {
++    const decoded = PNG.sync.read(bytes);
++    return (
++      decoded.width > 0 &&
++      decoded.height > 0 &&
++      decoded.data.length === decoded.width * decoded.height * 4
++    );
++  } catch {
++    return false;
++  }
++}
++
+ /**
+  * Capture the real Simulator framebuffer. A single ETIMEDOUT may be a transient
+  * simctl transport stall; retry that command once, but never accept a missing or
+@@ -33,18 +93,14 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
+     }
+ 
+     if (commandError && commandError.code !== "ETIMEDOUT") throw commandError;
+-    if (bytes && Buffer.isBuffer(bytes) && bytes.length > PNG_HEADER.length &&
+-      bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER)) {
+-      return { bytes, attempts: attempt, recoveredFromTimeout: Boolean(commandError) };
++    if (isCompletePng(bytes)) {
++      return { bytes, attempts: attempt, recoveredFromTimeout: Boolean(lastError) };
+     }
+ 
+     if (!commandError) {
+-      assert.ok(bytes && Buffer.isBuffer(bytes) && bytes.length > PNG_HEADER.length,
+-        "Native simulator display capture must be a real PNG");
+-      assert.ok(bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER),
+-        "Native simulator display capture must be a real PNG");
++      assert.fail("Native simulator display capture must be a real PNG");
+     }
+-    if (attempt === 2) throw commandError ?? new Error("Native simulator display capture failed without a valid PNG");
++    if (attempt === 2) throw lastError ?? new Error("Native simulator display capture failed without a valid PNG");
+   }
+   throw lastError ?? new Error("Native simulator display capture failed without a valid PNG");
+ }
+diff --git a/scripts/lib/style-sources.mjs b/scripts/lib/style-sources.mjs
+index 2227b6c4..84708411 100644
+--- a/scripts/lib/style-sources.mjs
++++ b/scripts/lib/style-sources.mjs
+@@ -5,7 +5,7 @@ import { dirname, resolve, relative, join } from "node:path";
+ export function readStylesheet(path, ancestors = []) {
+   const absolute = resolve(path);
+   if (ancestors.includes(absolute)) throw new Error(`CSS import cycle: ${path}`);
+-  return readFileSync(absolute, "utf8").replace(
++  return readFileSync(absolute, "utf8").replaceAll("\r\n", "\n").replace(
+     /@import\s+["'](\.[^"']+)["']\s*;/g,
+     (_, target) => readStylesheet(resolve(dirname(absolute), target), [...ancestors, absolute]),
+   );
+diff --git a/tests/full-codeql.test.mjs b/tests/full-codeql.test.mjs
+index ae84013e..87bd0ed2 100644
+--- a/tests/full-codeql.test.mjs
++++ b/tests/full-codeql.test.mjs
+@@ -21,7 +21,7 @@ function report(language) {
+ }
+ 
+ test("full CodeQL keeps the database upload permission without enabling conflicting SARIF upload", () => {
+-  const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
++  const workflow = readFileSync(".github/workflows/ci.yml", "utf8").replaceAll("\r\n", "\n");
+   const job = workflow.match(/^  full-codeql:\n([\s\S]*?)(?=^  [a-z][a-z0-9-]*:\n|$(?![\s\S]))/m)?.[1];
+   assert.ok(job, "The full CodeQL job must exist");
+   const permissions = job.match(/^    permissions:\n([\s\S]*?)(?=^    \S)/m)?.[1];
+diff --git a/tests/ios-gesture.test.mjs b/tests/ios-gesture.test.mjs
+index 9993d83e..e6b229b0 100644
+--- a/tests/ios-gesture.test.mjs
++++ b/tests/ios-gesture.test.mjs
+@@ -14,7 +14,8 @@ import { retryableSimulatorCancellation } from "../scripts/lib/ios-cancellation-
+ import { withFreshGestureSimulator } from "../scripts/lib/ios-fresh-simulator.mjs";
+ import { validateSwiftCodeQL } from "../scripts/check-swift-codeql.mjs";
+ import { packageSwiftEvidence } from "../scripts/publish-swift-codeql-evidence.mjs";
+-import { captureSimulatorScreenshot } from "../scripts/lib/simulator-screenshot.mjs";
++import { PNG } from "pngjs";
++import { captureSimulatorScreenshot, isCompletePng } from "../scripts/lib/simulator-screenshot.mjs";
+ import { projectSafariCapabilities, safariSessionId } from "../scripts/lib/safari-capabilities.mjs";
+ 
+ const origin = "http://127.0.0.1:1234";
+@@ -727,9 +728,30 @@ test("loopback proxy distinguishes client-aborted navigations from upstream rese
+   }
+ });
+ 
+-test("native Simulator screenshot retries only ETIMEDOUT and still requires a valid PNG", () => {
++test("native Simulator screenshot retries only ETIMEDOUT and requires a structurally valid decodable PNG", () => {
+   const udid = "01234567-89ab-cdef-0123-456789abcdef";
+-  const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x01]);
++  const image = new PNG({ width: 1, height: 1 });
++  image.data[0] = 3;
++  image.data[1] = 8;
++  image.data[2] = 14;
++  image.data[3] = 255;
++  const png = PNG.sync.write(image);
++  assert.equal(isCompletePng(png), true);
++
++  // Truncated / malformed fixtures that must be rejected:
++  const missingIend = png.subarray(0, png.length - 12);
++  const truncatedIdat = Buffer.concat([png.subarray(0, png.length - 18), png.subarray(png.length - 12)]);
++  const badCrc = Buffer.from(png);
++  badCrc[png.length - 13] ^= 0xff;
++  const fake24ByteHeaderPlusIend = Buffer.from([
++    0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
++    0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
++    0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82,
++  ]);
++  for (const invalid of [missingIend, truncatedIdat, badCrc, fake24ByteHeaderPlusIend]) {
++    assert.equal(isCompletePng(invalid), false);
++  }
++
+   const timeout = () => Object.assign(new Error("simctl timed out"), { code: "ETIMEDOUT" });
+   const missing = () => Object.assign(new Error("capture not written"), { code: "ENOENT" });
+ 
+@@ -744,6 +766,19 @@ test("native Simulator screenshot retries only ETIMEDOUT and still requires a va
+   assert.equal(recovered.recoveredFromTimeout, true);
+   assert.deepEqual(recovered.bytes, png);
+ 
++  // Truncated capture written during ETIMEDOUT on attempt 1 must not be accepted;
++  // it must retry and report recoveredFromTimeout: true when attempt 2 succeeds.
++  calls = 0;
++  const recoveredFromTruncated = captureSimulatorScreenshot({
++    run: () => { calls += 1; if (calls === 1) throw timeout(); },
++    read: () => (calls === 1 ? missingIend : png),
++    udid, file: "capture.png",
++  });
++  assert.equal(calls, 2);
++  assert.equal(recoveredFromTruncated.attempts, 2);
++  assert.equal(recoveredFromTruncated.recoveredFromTimeout, true);
++  assert.deepEqual(recoveredFromTruncated.bytes, png);
++
+   calls = 0;
+   const writtenDespiteTimeout = captureSimulatorScreenshot({
+     run: () => { calls += 1; throw timeout(); },
+@@ -767,9 +802,11 @@ test("native Simulator screenshot retries only ETIMEDOUT and still requires a va
+   }), /simctl timed out/);
+   assert.equal(calls, 2);
+ 
+-  assert.throws(() => captureSimulatorScreenshot({
+-    run: () => {}, read: () => Buffer.from("not a PNG"), udid, file: "capture.png",
+-  }), /real PNG/);
++  for (const invalid of [Buffer.from("not a PNG"), missingIend, truncatedIdat, badCrc, fake24ByteHeaderPlusIend]) {
++    assert.throws(() => captureSimulatorScreenshot({
++      run: () => {}, read: () => invalid, udid, file: "capture.png",
++    }), /real PNG/);
++  }
+ });
+ 
+ test("native baseline failures retain the URL and nested transport cause without retry", async () => {
