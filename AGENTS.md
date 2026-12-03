@@ -56,3 +56,7 @@ Any new dependency with an install lifecycle script requires explicit review and
 ## Next.js specifics
 
 Route `params` and `searchParams` are asynchronous. Keep client boundaries narrow and serializable. Film slugs are generated from the validated registry; unknown slugs are not valid dynamic content. Remember that Next.js streamed `notFound()` responses can carry HTTP 200 while rendering the canonical not-found boundary, so tests must verify the semantic not-found result rather than assuming status alone.
+
+## Multi-agent work and evaluation
+
+For Arena assignments and admission, use the single [AuditRepo Arena Core](https://github.com/FedorMilovanov/AuditRepo/blob/main/references/ARENA_CORE_PROMPT.md) after AuditRepo #630 is integrated. [DMR evaluation reference](docs/AGENT-EVALUATION-AND-ROLE-GOVERNANCE.md) adds local diagnostic dimensions and historical evidence, not another prompt, screening gate or set of mandatory trials. Respect current owner-authorized MAX/SOLO and project restrictions.
