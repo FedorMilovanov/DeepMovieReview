@@ -1,0 +1,81 @@
+{
+  "sha256": {
+    "px": "aab1922abb9e9643f87ccb77e9861d9b1130a8360bef8ef23ac3f9a72e160f5a",
+    "rc": "1916e09630175be82dbccf59e21b487e20af6d4bd805b01661cb6042393cf3a3"
+  },
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M59 alpha defect silently ignored",
+      "file": "scripts/lib/contrast-pixels.mjs",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M60 defect data dropped",
+      "file": "scripts/lib/contrast-pixels.mjs",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M61 transparent pixel counted as background",
+      "file": "scripts/lib/contrast-pixels.mjs",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M62 share not computed",
+      "file": "scripts/lib/contrast-pixels.mjs",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M63 first defect location dropped",
+      "file": "scripts/lib/contrast-pixels.mjs",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M64 assert back inside the loop",
+      "file": "scripts/lib/contrast-pixels.mjs",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M65 gate suppressed by explainability",
+      "file": "scripts/lib/rendered-contrast.mjs",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M66 gate removed from the final capture",
+      "file": "scripts/lib/rendered-contrast.mjs",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M67 defect observation not published",
+      "file": "scripts/lib/rendered-contrast.mjs",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M68 null minimum read as a leak",
+      "file": "scripts/lib/contrast-pixels.mjs",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M69 explainability suppresses the leak check",
+      "file": "scripts/lib/contrast-pixels.mjs",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M70 alpha-defective box silently cleared",
+      "file": "scripts/lib/contrast-pixels.mjs",
+      "killed": true,
+      "failingTests": 1
+    }
+  ]
+}

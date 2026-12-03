@@ -1,0 +1,23 @@
+{
+  "command": "A11Y_BROWSERS=chromium node scripts/run-contrast-audit.mjs",
+  "engine": "chromium portable, real build on port 3214",
+  "exitCode": 0,
+  "result": "33 scans; 33 separate rendered assessments; 0 failures",
+  "routes": [
+    "/",
+    "/films",
+    "/films/the-truman-show?spoilers=ENDING",
+    "/films/the-truman-show/article?spoilers=full",
+    "/films/the-truman-show/making"
+  ],
+  "widths": [
+    1440,
+    390
+  ],
+  "captureTraceRows": 1102,
+  "backgroundPhaseRows": 541,
+  "backgroundRowsCarryingAlphaDefectiveBoxes": 541,
+  "rowsWithNonEmptyDefects": 0,
+  "verdict": "The shipped rendered-contrast path still passes end to end after the gate moved out of the predicate, and the new observation is present on every background capture row. Chromium produces no alpha defects, so this does NOT prove the WebKit case is fixed.",
+  "webkit": "NOT RUN locally"
+}
