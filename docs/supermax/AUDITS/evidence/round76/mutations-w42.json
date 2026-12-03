@@ -1,0 +1,68 @@
+{
+  "file": "scripts/lib/load-diagnostics.mjs",
+  "sha256": "e58a14772b41585f088b99922da91ebc1d0c3f6bd4598904dd42230bfd6f393d",
+  "restoredByteIdentical": true,
+  "testPattern": "W38|W41|W42",
+  "rows": [
+    {
+      "mutation": "M87 source-less frames filtered out again",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M88 media not enumerated",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M89 pending frame state not reported",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M90 cross-origin frame assumed pending instead of unmeasurable",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M91 null contentDocument silently skipped",
+      "killed": true,
+      "failingTests": 2
+    },
+    {
+      "mutation": "M92 idle media counted as loading",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M93 withdrawn frame-holder claim reintroduced",
+      "killed": true,
+      "failingTests": 2
+    },
+    {
+      "mutation": "M94 blocking observations dropped",
+      "killed": true,
+      "failingTests": 2
+    },
+    {
+      "mutation": "M95 withoutSource count hidden",
+      "killed": true,
+      "failingTests": 2
+    },
+    {
+      "mutation": "M96 unknown media state coerced to zero",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M97 errors swallowed silently again",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M98 unloaded fonts treated as holders again",
+      "killed": true,
+      "failingTests": 1
+    }
+  ]
+}

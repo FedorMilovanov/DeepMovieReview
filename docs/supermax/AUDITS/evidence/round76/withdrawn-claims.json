@@ -1,0 +1,53 @@
+{
+  "round": 76,
+  "head": "015aeae69aa4e0a1eff7a3e0a7427822e3b85ebe",
+  "engine": "chromium 153, live product on :3919, /films/the-truman-show/article?spoilers=major",
+  "why": "R76 first shipped two new holder claims (W42). Both were tested against live positive controls BEFORE commit and both were refuted, so neither shipped as a claim. This file records what was measured, not what was assumed.",
+  "withdrawnClaims": [
+    {
+      "id": "W43-a",
+      "claim": "an iframe whose contentDocument.readyState is not 'complete' names a load holder",
+      "control": "iframe with a stalled navigation injected before load",
+      "measured": {
+        "gotoThrew": true,
+        "loadFired": false,
+        "otherBlocking": {
+          "iframe": { "total": 1, "withSource": 1, "withoutSource": 0, "pending": 0, "unmeasurable": 0 }
+        },
+        "suspected": []
+      },
+      "verdict": "REFUTED",
+      "reason": "A stalled frame navigation leaves the initial about:blank document in place, and that document reports readyState 'complete'. The field cannot see a pending navigation, so it cannot support the claim. The observation is kept; the inference is dropped."
+    },
+    {
+      "id": "W43-b",
+      "claim": "video/audio with networkState 2 (NETWORK_LOADING) names a load holder",
+      "control": "video with preload=auto and a stalled source injected before load",
+      "measured": {
+        "gotoThrew": false,
+        "loadFired": true,
+        "otherBlocking": {
+          "video": { "total": 2, "byNetworkState": { "0": 1, "2": 1 }, "pending": 1 }
+        },
+        "suspected": []
+      },
+      "verdict": "REFUTED",
+      "reason": "Media loading does not block the window load event: load fired with a face in NETWORK_LOADING. A direct engine statement is only useful if it actually correlates with the event being explained."
+    }
+  ],
+  "keptAsObservations": {
+    "otherBlocking": "per-selector totals, withSource/withoutSource, frame pending/unmeasurable, media byNetworkState/pending",
+    "rule": "visible counts, never a holder claim; an inaccessible or failed read is unmeasurable/error, never a fabricated zero"
+  },
+  "additionalDefectFoundByMutation": {
+    "id": "W44",
+    "mutation": "M93 reintroduced the withdrawn frame-holder claim",
+    "firstResult": "SURVIVED",
+    "cause": "the per-selector catch was empty ('engine does not support this node'), so a genuine ReferenceError raised by the mutant was swallowed without a trace",
+    "fix": "the catch now publishes otherBlocking[selector] = { error: message }",
+    "afterFix": "M93 KILLED, plus M97 (silence the catch again) KILLED",
+    "lesson": "an empty catch does not only hide unsupported engines; it hides my own bugs and disarms the controls that should catch them"
+  },
+  "liveControls": "blocking-elements.json — 11/11 flags true, both scenarios proved to have run via an injected-request counter (R75/D79)",
+  "stillOpen": "the hosted load holder on 015aeae remains UNNAMED: scripts/styles/images accounted for, fonts refuted, source-bearing frames absent. W42 makes the previously filtered populations visible so the next hosted payload can rule them in or out."
+}

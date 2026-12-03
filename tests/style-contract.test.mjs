@@ -3853,7 +3853,10 @@ test("W38: the probe publishes what it never enumerated, without claiming a hold
   assert.deepEqual(shape.initiatorTypes, { script: 1, fetch: 2, xmlhttprequest: 1, unknown: 1 },
     "the nine entries that were invisible outside script/link/css are now counted");
   assert.deepEqual(shape.initiatorCounts, { script: 1, link: 0, css: 0 }, "the old three-key reading is unchanged");
-  assert.deepEqual(shape.otherBlocking, { iframe: 1, object: 1 }, "only elements that actually carry a source");
+  // R76 / W42: фильтр «только с источником» был МОИМ пробелом — iframe со
+  // srcdoc или без src тоже держит load. Теперь видно и то, и другое.
+  assert.deepEqual(shape.otherBlocking.iframe, { total: 2, withSource: 1, withoutSource: 1, pending: 0, unmeasurable: 2 });
+  assert.deepEqual(shape.otherBlocking.object, { total: 1, withSource: 1, withoutSource: 0, pending: 0, unmeasurable: 1 });
   assert.deepEqual(shape.suspected, [], "an observation never becomes a holder claim");
   assert.equal(shape.loadFired, false);
 
@@ -4105,4 +4108,92 @@ test("W41: fonts are counted, and a loading face is a holder the engine states d
   const keys = Object.keys(loading);
   assert.ok(keys.indexOf("fontFaces") < keys.indexOf("resources"));
   assert.ok(JSON.stringify(loading).slice(0, 800).includes("fontFaces"));
+});
+
+test("W42/W43: the font hypothesis is refuted; frames and media are observations, not claims", async () => {
+  const { LOAD_PROBE_EXPRESSION } = await import("../scripts/lib/load-diagnostics.mjs");
+  const { runInNewContext } = await import("node:vm");
+  const { readFileSync } = await import("node:fs");
+
+  // Оба хостовых транспорта на 015aeae опровергли шрифтовую гипотезу.
+  const ref = JSON.parse(readFileSync(
+    new URL("./../docs/supermax/AUDITS/evidence/round76/font-hypothesis-refuted.json", import.meta.url), "utf8"));
+  for (const side of [ref.playwrightWebkit, ref.appleEventsSafari]) {
+    assert.deepEqual(side.fontFaces.byStatus, { loaded: 6, unloaded: 6 });
+    assert.deepEqual(side.fontFaces.pending, []);
+    assert.deepEqual(side.fontHolders, []);
+    assert.deepEqual(side.suspected, []);
+    assert.deepEqual(side.otherBlocking, {});
+  }
+  assert.equal(ref.verdict.fontIsTheHolder, false);
+
+  const probe = ({ others = {}, loadEventStart = 0 }) => JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
+    location: { href: "http://x/page", origin: "http://x" }, URL,
+    HTMLScriptElement: { prototype: { noModule: false } },
+    performance: { getEntriesByType: kind => (kind === "resource" ? [] : [{ type: "navigate", responseEnd: 20, domContentLoadedEventEnd: 183, loadEventStart, loadEventEnd: loadEventStart ? loadEventStart + 1 : 0 }]) },
+    document: { readyState: "interactive", images: [], querySelectorAll: s => (others[s] ?? []) },
+  })));
+  const frame = readyState => ({ contentDocument: { readyState } });
+  const crossOrigin = { get contentDocument() { throw new Error("blocked"); } };
+  const media = networkState => ({ networkState });
+
+  // iframe без src, ещё не готовый — держатель назван, хотя источника нет.
+  const srcdoc = probe({ others: { iframe: [{ srcdoc: "<p>x</p>", ...frame("loading") }] } });
+  assert.deepEqual(srcdoc.otherBlocking.iframe, { total: 1, withSource: 0, withoutSource: 1, pending: 1, unmeasurable: 0 });
+  // W43: живой контроль опроверг этот вывод — у зависшего кадра readyState
+  // остался 'complete', хотя load не наступил. Наблюдение есть, вывода нет.
+  assert.deepEqual(srcdoc.suspected, []);
+
+  // Готовый iframe держателем не считается.
+  const settled = probe({ others: { iframe: [frame("complete")] } });
+  assert.deepEqual(settled.suspected, []);
+
+  // Чужой origin недоступен — UNMEASURED, а не «готов».
+  const foreign = probe({ others: { iframe: [crossOrigin] } });
+  assert.equal(foreign.otherBlocking.iframe.unmeasurable, 1);
+  assert.equal(foreign.otherBlocking.iframe.pending, 0);
+  assert.deepEqual(foreign.suspected, [], "an inaccessible frame is not a claimed holder");
+
+  // contentDocument null (ещё не создан) — тоже UNMEASURED.
+  const noDoc = probe({ others: { iframe: [{ contentDocument: null }] } });
+  assert.equal(noDoc.otherBlocking.iframe.unmeasurable, 1);
+  assert.deepEqual(noDoc.suspected, []);
+
+  // Медиа: NETWORK_LOADING держит load, EMPTY (preload=none) — нет.
+  const loading = probe({ others: { video: [media(2)], audio: [media(2)] } });
+  assert.deepEqual(loading.otherBlocking.video, { total: 1, byNetworkState: { 2: 1 }, pending: 1 });
+  // W43: замерено — video в NETWORK_LOADING load НЕ держит (loadFired true при
+  // pending 1). Значит состояние сети медиа — наблюдение, а не держатель.
+  assert.deepEqual(loading.suspected, []);
+  const idle = probe({ others: { video: [media(0), media(1)] } });
+  assert.deepEqual(idle.otherBlocking.video, { total: 2, byNetworkState: { 0: 1, 1: 1 }, pending: 0 });
+  assert.deepEqual(idle.suspected, []);
+  const unknownState = probe({ others: { video: [{}] } });
+  assert.deepEqual(unknownState.otherBlocking.video.byNetworkState, { unknown: 1 });
+  assert.deepEqual(unknownState.suspected, []);
+
+  // Наступивший load гасит вывод, наблюдения остаются.
+  const fired = probe({ others: { iframe: [frame("loading")], video: [media(2)] }, loadEventStart: 300 });
+  assert.equal(fired.loadFired, true);
+  assert.deepEqual(fired.otherBlocking.iframe.pending, 1);
+  assert.deepEqual(fired.suspected, []);
+
+  // Пусто — пустой объект, не выдуманные нули.
+  const empty = probe({});
+  assert.deepEqual(empty.otherBlocking, {});
+
+  // W44: пустой catch глотал и настоящую ошибку кода (мутация M93 выживала).
+  // Сбой обязан оставить след, а не исчезнуть.
+  const broken = JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
+    location: { href: "http://x/page", origin: "http://x" }, URL,
+    HTMLScriptElement: { prototype: { noModule: false } },
+    performance: { getEntriesByType: kind => (kind === "resource" ? [] : [{ type: "navigate", responseEnd: 20, domContentLoadedEventEnd: 183, loadEventStart: 0, loadEventEnd: 0 }]) },
+    document: { readyState: "interactive", images: [], querySelectorAll: s => { if (s === "iframe" || s === "video") throw new Error("engine refused " + s); return []; } },
+  })));
+  assert.match(broken.otherBlocking.iframe.error, /engine refused iframe/);
+  assert.match(broken.otherBlocking.video.error, /engine refused video/);
+  assert.deepEqual(broken.suspected, [], "a visible failure still does not fabricate a holder");
+
+  // W37: новое наблюдение идёт до массивов.
+  assert.ok(Object.keys(srcdoc).indexOf("otherBlocking") < Object.keys(srcdoc).indexOf("resources"));
 });

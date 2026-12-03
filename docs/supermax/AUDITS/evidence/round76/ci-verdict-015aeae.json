@@ -1,0 +1,172 @@
+{
+  "head": "015aeae69aa4e0a1eff7a3e0a7427822e3b85ebe",
+  "run": 47195841382,
+  "workflow": "CI",
+  "status": "completed",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "id": 144573571564,
+      "name": "Actual AT (macos-15)",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144573571496,
+      "name": "Actual AT (windows-2022)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144573571000,
+      "name": "app-shell",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144573571475,
+      "name": "Full CodeQL (actions)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144573571641,
+      "name": "Full CodeQL (javascript)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144573571248,
+      "name": "Full CodeQL (python)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144573571441,
+      "name": "Native iOS Safari",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 144573571722,
+      "name": "Rendered contrast (chromium)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144573571433,
+      "name": "Rendered contrast (firefox)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144573571462,
+      "name": "Rendered contrast (webkit)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144573571585,
+      "name": "Swift CodeQL (native test harness)",
+      "conclusion": "success"
+    }
+  ],
+  "jobCount": 11,
+  "red": [
+    "Actual AT (macos-15)",
+    "app-shell"
+  ],
+  "cancelled": [
+    "Native iOS Safari"
+  ],
+  "iosVerdict": "UNMEASURED on this head: Native iOS Safari was cancelled, so it is neither a pass nor a failure",
+  "iosHistory": [
+    {
+      "head": "312c023",
+      "conclusion": "success"
+    },
+    {
+      "head": "725691f",
+      "conclusion": "failure"
+    },
+    {
+      "head": "015aeae",
+      "conclusion": "cancelled"
+    }
+  ],
+  "publishers": [
+    {
+      "id": 144575307576,
+      "name": "Accessibility evidence (chrome-nvda)",
+      "conclusion": "success",
+      "durationSeconds": 6,
+      "checkSuite": 127640585384
+    },
+    {
+      "id": 144579077187,
+      "name": "Accessibility evidence (contrast-chromium)",
+      "conclusion": "success",
+      "durationSeconds": 7,
+      "checkSuite": 127640585384
+    },
+    {
+      "id": 144579820510,
+      "name": "Accessibility evidence (contrast-firefox)",
+      "conclusion": "success",
+      "durationSeconds": 5,
+      "checkSuite": 127640585384
+    },
+    {
+      "id": 144581797912,
+      "name": "Accessibility evidence (contrast-webkit)",
+      "conclusion": "success",
+      "durationSeconds": 7,
+      "checkSuite": 127640585384
+    },
+    {
+      "id": 144585083688,
+      "name": "Accessibility evidence (native-historical)",
+      "conclusion": "success",
+      "durationSeconds": 4,
+      "checkSuite": 127640585384
+    },
+    {
+      "id": 144578107442,
+      "name": "Accessibility evidence (safari-voiceover)",
+      "conclusion": "success",
+      "durationSeconds": 5,
+      "checkSuite": 127640585384
+    },
+    {
+      "id": 144574147168,
+      "name": "Security evidence (actions-codeql)",
+      "conclusion": "success",
+      "durationSeconds": 1,
+      "checkSuite": 127640585384
+    },
+    {
+      "id": 144574883893,
+      "name": "Security evidence (javascript-codeql)",
+      "conclusion": "success",
+      "durationSeconds": 3,
+      "checkSuite": 127640585384
+    },
+    {
+      "id": 144574144106,
+      "name": "Security evidence (python-codeql)",
+      "conclusion": "success",
+      "durationSeconds": 2,
+      "checkSuite": 127640585384
+    },
+    {
+      "id": 144588707332,
+      "name": "Security evidence (swift-codeql)",
+      "conclusion": "success",
+      "durationSeconds": 2,
+      "checkSuite": 127640585384
+    }
+  ],
+  "publisherFinding": {
+    "observation": "Every 'Accessibility evidence (...)' and 'Security evidence (...)' check is green and lasts 2-7 seconds.",
+    "why": "They are transport jobs in a separate check suite, not measurements. decodeEvidence requires conclusion 'success', so a green conclusion means 'the receipt transferred and hashed back', never 'the audit passed'.",
+    "counterexample": {
+      "check": "Accessibility evidence (safari-voiceover)",
+      "id": 144578107442,
+      "conclusion": "success",
+      "durationSeconds": 5,
+      "carriedPayload": "Native Safari page/fonts readiness timed out; summary.phase = 'failure: screenshot recorded'"
+    },
+    "risk": "A reader scanning the checks list sees 25 green and can read a green safari-voiceover as a native Safari pass. That is FALSE_GREEN.",
+    "fix": "W45 states the carried verdict in the check title and manifest from creation onward; conclusion stays 'success' because the transport really did succeed and the reader requires it."
+  }
+}

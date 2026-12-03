@@ -32,12 +32,12 @@ async function readAnnotations(api, id, maximum, wait) {
 // Never resend the batch blindly: compare two bounded reads against the exact
 // expected titles/messages and send only missing chunks. Final whole-receipt
 // read-back/hash remains mandatory and fails closed if a late duplicate appears.
-async function appendAnnotations(api, check, manifest, previous, batch, wait) {
+async function appendAnnotations(api, check, manifest, previous, batch, wait, verdictTitle) {
   const expected = [...previous, ...batch];
   let pending = batch;
   for (let attempt = 0; ; attempt++) {
     try {
-      await api(`/${check.id}`, "PATCH", { output: { title: check.name, summary: JSON.stringify(manifest), annotations: pending } });
+      await api(`/${check.id}`, "PATCH", { output: { title: verdictTitle, summary: JSON.stringify(manifest), annotations: pending } });
       return;
     } catch (error) {
       if (!transient(error)) throw error;
@@ -94,6 +94,25 @@ export async function publishEvidence({ bytes, revision, head, label, summary, a
   assert.ok(["accessibility", "security"].includes(kind), "Unknown evidence kind");
   const { manifest, chunks, groups } = planEvidence(bytes, revision);
   const title = `${kind === "security" ? "Security" : "Accessibility"} evidence (${label})`;
+  // R76 / W45. На 015aeae все семь проверок «evidence» зелёные и длятся 2–7 с:
+  // это переносчики, а не измерения. Внутри «safari-voiceover» лежит
+  // 'Native Safari page/fonts readiness timed out'. Зелёный перенос при
+  // провалившемся измерении — FALSE_GREEN для того, кто читает список проверок.
+  // Conclusion остаётся success (перенос действительно проверен, и decode
+  // требует success), но вердикт измерения теперь виден в заголовке и манифесте.
+  // Отсутствие данных — null, а не выдуманный ноль.
+  const measured = {
+    phase: typeof summary?.failedPhase === "string" ? summary.failedPhase
+      : typeof summary?.phase === "string" ? summary.phase : null,
+    failures: Array.isArray(summary?.failures) ? summary.failures.length : null,
+  };
+  manifest.measured = measured;
+  const failedMeasurement = measured.failures === null ? null : measured.failures > 0;
+  const verdictTitle = failedMeasurement === null
+    ? `${title} — перенос проверен; измерение: НЕИЗМЕРЯНО`
+    : failedMeasurement
+      ? `${title} — перенос проверен; измерение: ПРОВАЛ (${measured.failures})`
+      : `${title} — перенос проверен; измерение: без отказов`;
   const path = annotationPath ?? (kind === "security" ? "scripts/check-swift-codeql.mjs" : "docs/57-ACCESSIBILITY-CHECKS.md");
   assert.match(path, /^(?:scripts|docs)\/[a-zA-Z0-9_./-]+$/, "Invalid annotation path");
   assert.ok(!path.split("/").includes(".."), "Invalid annotation path");
@@ -101,7 +120,8 @@ export async function publishEvidence({ bytes, revision, head, label, summary, a
   try {
     for (const [index] of groups.entries()) {
       const name = index ? title.replace(/\)$/, `-part-${index + 1})`) : title;
-      const check = await api("", "POST", { name, head_sha: head, status: "in_progress" });
+      const check = await api("", "POST", { name, head_sha: head, status: "in_progress",
+        output: { title: verdictTitle, summary: JSON.stringify(manifest) } });
       assert.ok(Number.isSafeInteger(check.id) && check.id > 0, "Checks API returned an invalid check ID");
       created.push({ id: check.id, name });
     }
@@ -121,7 +141,7 @@ export async function publishEvidence({ bytes, revision, head, label, summary, a
         annotation_level: "notice", title: `chunk-${String(first + index).padStart(4, "0")}`, message,
       }));
       for (let start = 0; start < annotations.length; start += 50) {
-        await appendAnnotations(api, check, manifest, annotations.slice(0, start), annotations.slice(start, start + 50), wait);
+        await appendAnnotations(api, check, manifest, annotations.slice(0, start), annotations.slice(start, start + 50), wait, verdictTitle);
       }
       first += group.length;
     }

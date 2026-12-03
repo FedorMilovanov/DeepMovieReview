@@ -1,0 +1,127 @@
+{
+  "base": "http://127.0.0.1:3919",
+  "route": "/films/the-truman-show/article?spoilers=major",
+  "engine": "chromium",
+  "webkit": "NOT RUN locally",
+  "rows": [
+    {
+      "name": "healthy",
+      "gotoThrew": false,
+      "injected": 0,
+      "loadFired": true,
+      "readyState": "complete",
+      "suspected": [],
+      "countSuspected": [],
+      "fontHolders": [],
+      "otherBlocking": {
+        "video": {
+          "total": 1,
+          "byNetworkState": {
+            "0": 1
+          },
+          "pending": 0
+        }
+      },
+      "fontFaces": {
+        "unloaded": 12,
+        "loaded": 6
+      }
+    },
+    {
+      "name": "iframe-srcdoc-stalled",
+      "gotoThrew": true,
+      "injected": 2,
+      "loadFired": false,
+      "readyState": "interactive",
+      "suspected": [],
+      "countSuspected": [],
+      "fontHolders": [],
+      "otherBlocking": {
+        "iframe": {
+          "total": 1,
+          "withSource": 1,
+          "withoutSource": 0,
+          "pending": 0,
+          "unmeasurable": 0
+        },
+        "video": {
+          "total": 1,
+          "byNetworkState": {
+            "0": 1
+          },
+          "pending": 0
+        }
+      },
+      "fontFaces": {
+        "unloaded": 12,
+        "loaded": 6
+      }
+    },
+    {
+      "name": "video-stalled",
+      "gotoThrew": false,
+      "injected": 1,
+      "loadFired": true,
+      "readyState": "complete",
+      "suspected": [],
+      "countSuspected": [],
+      "fontHolders": [],
+      "otherBlocking": {
+        "video": {
+          "total": 2,
+          "byNetworkState": {
+            "0": 1,
+            "2": 1
+          },
+          "pending": 1
+        }
+      },
+      "fontFaces": {
+        "unloaded": 12,
+        "loaded": 6
+      }
+    },
+    {
+      "name": "iframe-aborted",
+      "gotoThrew": false,
+      "injected": 1,
+      "loadFired": true,
+      "readyState": "complete",
+      "suspected": [],
+      "countSuspected": [],
+      "fontHolders": [],
+      "otherBlocking": {
+        "iframe": {
+          "total": 1,
+          "withSource": 1,
+          "withoutSource": 0,
+          "pending": 0,
+          "unmeasurable": 1
+        },
+        "video": {
+          "total": 1,
+          "byNetworkState": {
+            "0": 1
+          },
+          "pending": 0
+        }
+      },
+      "fontFaces": {
+        "unloaded": 12,
+        "loaded": 6
+      }
+    }
+  ],
+  "healthyNamesNothing": true,
+  "frameScenarioRan": true,
+  "stalledFrameHoldsLoad": true,
+  "stalledFrameObservedNotClaimed": true,
+  "stalledFrameReadyStateIsUseless": true,
+  "stalledFrameInvisibleToCountHint": true,
+  "videoScenarioRan": true,
+  "stalledVideoNetworkLoading": true,
+  "stalledVideoDoesNotHoldLoad": true,
+  "stalledVideoObservedNotClaimed": true,
+  "abortedFrameNotClaimed": true,
+  "fontsNeverClaimedOnAnyScenario": true
+}

@@ -98,13 +98,60 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
     const type = entry.initiatorType || 'unknown';
     initiatorTypes[type] = (initiatorTypes[type] ?? 0) + 1;
   }
+  // R76 / W42. W38 counted only elements carrying src/data. That was MY gap:
+  // an iframe with srcdoc, or one created without src, has neither and still
+  // delays the load event, and video/audio were not enumerated at all. Both
+  // hosted transports refute the font hypothesis (fontFaces loaded 6 /
+  // unloaded 6, pending [], fontHolders []), so the remaining load-blocking
+  // populations must be visible rather than filtered out.
+  // R76 / W43. Two holder claims were tried here and BOTH failed their live
+  // controls, so neither is shipped as a claim:
+  //  - a stalled iframe navigation leaves the initial about:blank document,
+  //    whose readyState is 'complete'; measured pending 0 while loadFired was
+  //    false, i.e. contentDocument.readyState cannot see a pending navigation;
+  //  - a video with networkState 2 (NETWORK_LOADING) did NOT hold load at all:
+  //    measured loadFired true with pending 1.
+  // The populations stay as OBSERVATIONS. A count plus loadFired false is a
+  // useful address for a reader; a claim this probe cannot support is not.
   const otherBlocking = {};
-  for (const selector of ['iframe', 'object', 'embed', 'frame']) {
+  for (const selector of ['iframe', 'frame', 'object', 'embed']) {
     try {
       const nodes = [...document.querySelectorAll(selector)];
-      const withSource = nodes.filter(n => n.src || n.data);
-      if (withSource.length > 0) otherBlocking[selector] = withSource.length;
-    } catch (e) { /* узел не поддерживается движком — не выдумываем ноль */ }
+      if (nodes.length === 0) continue;
+      const withSource = nodes.filter(n => n.src || n.data).length;
+      let pending = 0, unmeasurable = 0;
+      for (const node of nodes) {
+        // Same-origin frame documents answer directly; a cross-origin one
+        // throws and is UNMEASURED, never assumed complete.
+        try {
+          const doc = node.contentDocument;
+          if (!doc) { unmeasurable += 1; continue; }
+          if (doc.readyState !== 'complete') pending += 1;
+        } catch (e) { unmeasurable += 1; }
+      }
+      otherBlocking[selector] = { total: nodes.length, withSource, withoutSource: nodes.length - withSource, pending, unmeasurable };
+    } catch (e) {
+      // R76 / W44. Раньше здесь был пустой catch «движок не поддерживает».
+      // Мутация M93 показала, что он глотает и НАСТОЯЩУЮ ошибку кода: она
+      // исчезала бесследно, и контроль выживал. Теперь сбой виден как error.
+      otherBlocking[selector] = { error: String((e && e.message) || e) };
+    }
+  }
+  // networkState 2 == NETWORK_LOADING: прямое утверждение движка, как и
+  // FontFace.status. preload=none даёт 0 (EMPTY) и держателем не считается.
+  for (const selector of ['video', 'audio']) {
+    try {
+      const nodes = [...document.querySelectorAll(selector)];
+      if (nodes.length === 0) continue;
+      const byNetworkState = {};
+      let pending = 0;
+      for (const node of nodes) {
+        const state = Number.isFinite(node.networkState) ? node.networkState : 'unknown';
+        byNetworkState[state] = (byNetworkState[state] ?? 0) + 1;
+        if (state === 2) pending += 1;
+      }
+      otherBlocking[selector] = { total: nodes.length, byNetworkState, pending };
+    } catch (e) { otherBlocking[selector] = { error: String((e && e.message) || e) }; }
   }
   const nav = performance.getEntriesByType('navigation')[0] || null;
   const loadFired = nav ? nav.loadEventStart > 0 : null;
