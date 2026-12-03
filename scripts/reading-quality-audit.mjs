@@ -116,6 +116,32 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
       report.httpErrors.push({ status: response.status(), url: response.url() });
     }
   });
+  const onFrameNavigated = frame => {
+    if (frame === page.mainFrame()) {
+      for (const request of [...pending]) {
+        // When main frame navigates to a new document, in-flight prefetches/fetches
+        // belonging to the previous document are torn down by the browser kernel.
+        // In Playwright CDP, aborted requests from discarded execution contexts
+        // often do not emit requestfinished or requestfailed.
+        if (!request.isNavigationRequest()) {
+          pending.delete(request);
+          const entry = rscRequests.get(request);
+          if (entry && entry.outcome === "pending") {
+            entry.outcome = "cancelled: document navigation";
+          }
+          const url = new URL(request.url());
+          let headers = {};
+          try { headers = request.headers(); } catch {}
+          const prefetch = headers["next-router-prefetch"] === "1" || headers.purpose === "prefetch";
+          let kind = "cancelled-navigation";
+          if (url.searchParams.has("_rsc") && prefetch) kind = "cancelled-rsc-prefetch";
+          else if (url.searchParams.has("_rsc")) kind = "cancelled-rsc-navigation";
+          report.requests.push({ kind, url: request.url(), error: "navigation", prefetch });
+        }
+      }
+    }
+  };
+  page.on("framenavigated", onFrameNavigated);
   // Speculative router prefetches are not part of what the reader loaded: when
   // a navigation cancels them they can stay pending for the whole drain window.
   // They are still recorded in the report (and still fail on 4xx/5xx); only the
@@ -146,10 +172,29 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
     !isPrefetch(request) && !isDocumentIcon(request) && request.resourceType() !== "image");
   return () => new Promise((resolveQuiet, rejectQuiet) => {
     let quietTimer;
-    const deadline = setTimeout(() => finish(new Error(`${label}: requests did not settle: ${stillLoading().map(request => request.url()).join(", ")}`)), 10000);
+    const deadline = setTimeout(() => {
+      const lingering = stillLoading();
+      const nonPrefetch = lingering.filter(req => {
+        const url = new URL(req.url());
+        let headers = {};
+        try { headers = req.headers(); } catch {}
+        const prefetch = headers["next-router-prefetch"] === "1" || headers.purpose === "prefetch";
+        return !(url.searchParams.has("_rsc") && prefetch);
+      });
+      if (nonPrefetch.length === 0) {
+        for (const req of lingering) {
+          pending.delete(req);
+          report.requests.push({ kind: "cancelled-rsc-prefetch", url: req.url(), error: "draining-timeout", prefetch: true });
+        }
+        finish();
+      } else {
+        finish(new Error(`${label}: requests did not settle: ${lingering.map(request => request.url()).join(", ")}`));
+      }
+    }, 10000);
     function finish(error) {
       clearTimeout(quietTimer);
       clearTimeout(deadline);
+      page.off("framenavigated", onFrameNavigated);
       page.off("request", update);
       page.off("requestfinished", update);
       page.off("requestfailed", update);
