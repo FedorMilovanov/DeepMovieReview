@@ -1263,5 +1263,9 @@ if (report.pageErrors.length || report.console.length || report.httpErrors.lengt
   save();
 }
 console.log(JSON.stringify({ browser: name, version: report.version, passed: report.results.length, failures: report.failures.length,
-  network: Object.groupBy(report.requests, request => request.kind), output: dir }, null, 2));
+  network: Object.groupBy(report.requests, request => request.kind),
+  // Excused noise is reported, not swallowed: a run that quietly accumulated
+  // skipped console lines or page errors would look cleaner than it was.
+  excused: { console: report.expectedConsole.length, pageErrors: report.expectedPageErrors.length },
+  output: dir }, null, 2));
 if (report.failures.length) process.exitCode = 1;
