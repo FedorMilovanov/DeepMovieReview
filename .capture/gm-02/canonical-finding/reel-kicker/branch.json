@@ -1,0 +1,82 @@
+[
+ {
+  "width": 320,
+  "fc": false,
+  "tag": "P",
+  "lines": 1,
+  "box": 145.77,
+  "maxW": "none",
+  "ws": "nowrap",
+  "bar": "none 0px",
+  "left": 17.921875,
+  "top": 452,
+  "h": 14,
+  "navRight": 302.08,
+  "after": {
+   "bar": "\"\" 3px rgb(242, 238, 230)",
+   "pos": "absolute",
+   "inset": "-9.6px",
+   "fv": true
+  }
+ },
+ {
+  "width": 320,
+  "fc": true,
+  "tag": "P",
+  "lines": 1,
+  "box": 145.77,
+  "maxW": "none",
+  "ws": "nowrap",
+  "bar": "none 0px",
+  "left": 17.921875,
+  "top": 452,
+  "h": 14,
+  "navRight": 302.08,
+  "after": {
+   "bar": "\"\" 3px rgba(5, 0, 73, 0.8)",
+   "pos": "absolute",
+   "inset": "-9.6px",
+   "fv": true
+  }
+ },
+ {
+  "width": 1440,
+  "fc": false,
+  "tag": "P",
+  "lines": 1,
+  "box": 145.77,
+  "maxW": "none",
+  "ws": "nowrap",
+  "bar": "none 0px",
+  "left": 80.640625,
+  "top": 369,
+  "h": 14,
+  "navRight": 1359.36,
+  "after": {
+   "bar": "\"\" 3px rgb(242, 238, 230)",
+   "pos": "absolute",
+   "inset": "-9.6px",
+   "fv": true
+  }
+ },
+ {
+  "width": 1440,
+  "fc": true,
+  "tag": "P",
+  "lines": 1,
+  "box": 145.77,
+  "maxW": "none",
+  "ws": "nowrap",
+  "bar": "none 0px",
+  "left": 80.640625,
+  "top": 369,
+  "h": 14,
+  "navRight": 1359.36,
+  "after": {
+   "bar": "\"\" 3px rgba(5, 0, 73, 0.8)",
+   "pos": "absolute",
+   "inset": "-9.6px",
+   "fv": true
+  }
+ }
+]

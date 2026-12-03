@@ -1,0 +1,90 @@
+[
+ {
+  "mutation": "M1 wrapper regains journalFilms",
+  "exit": 1,
+  "failed": [
+   "reel kicker keeps its declared mono face, with no legacy journal cascade above it"
+  ],
+  "reason": "the dead journal container must not come back: src/components/home/observatory-hero.tsx"
+ },
+ {
+  "mutation": "M2 legacy serif rule returns",
+  "exit": 1,
+  "failed": [
+   "reel kicker keeps its declared mono face, with no legacy journal cascade above it"
+  ],
+  "reason": "the dead journal container must not come back: src/styles/shell/catalog.css"
+ },
+ {
+  "mutation": "M3 kicker declared as serif",
+  "exit": 1,
+  "failed": [
+   "reel kicker keeps its declared mono face, with no legacy journal cascade above it"
+  ],
+  "reason": "the kicker is the instrument mono register, not a serif journal title"
+ },
+ {
+  "mutation": "M4 nowrap dropped",
+  "exit": 1,
+  "failed": [
+   "reel kicker stays one line inside its own box and keeps the heading focus bar"
+  ],
+  "reason": "a fixed label is not a paragraph and must not wrap"
+ },
+ {
+  "mutation": "M5 heading measure cap returns",
+  "exit": 1,
+  "failed": [
+   "reel kicker stays one line inside its own box and keeps the heading focus bar"
+  ],
+  "reason": "the display-heading measure must not cap the instrument label"
+ },
+ {
+  "mutation": "M6 focus bar selector lost",
+  "exit": 1,
+  "failed": [
+   "reel kicker stays one line inside its own box and keeps the heading focus bar"
+  ],
+  "reason": "keyboard focus on #films still marks the heading"
+ },
+ {
+  "mutation": "M7 bar put back into flow",
+  "exit": 1,
+  "failed": [
+   "reel kicker stays one line inside its own box and keeps the heading focus bar"
+  ],
+  "reason": "the bar is out of flow, so it cannot shift the kicker's flex row"
+ },
+ {
+  "mutation": "M8 forced-colors override lost",
+  "exit": 1,
+  "failed": [
+   "reel kicker stays one line inside its own box and keeps the heading focus bar"
+  ],
+  "reason": "forced-colors hands the bar to the user's palette"
+ },
+ {
+  "mutation": "M9 landmark framed again",
+  "exit": 1,
+  "failed": [
+   "reel kicker stays one line inside its own box and keeps the heading focus bar"
+  ],
+  "reason": "the landmark itself is not framed"
+ },
+ {
+  "mutation": "M10 bar colour hardcoded",
+  "exit": 1,
+  "failed": [
+   "reel kicker stays one line inside its own box and keeps the heading focus bar"
+  ],
+  "reason": "the bar keeps the declared focus colour"
+ },
+ {
+  "mutation": "M11 kicker loses its relative anchor",
+  "exit": 1,
+  "failed": [
+   "reel kicker stays one line inside its own box and keeps the heading focus bar"
+  ],
+  "reason": "the kicker anchors its own focus bar, not the whole section"
+ }
+]

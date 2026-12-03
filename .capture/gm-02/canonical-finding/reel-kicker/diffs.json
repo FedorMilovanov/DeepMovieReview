@@ -1,0 +1,222 @@
+[
+ {
+  "label": "NOISE stack 320",
+  "changedPct": 0.0,
+  "max": 0
+ },
+ {
+  "label": "NOISE fix 320",
+  "changedPct": 0.0,
+  "max": 0
+ },
+ {
+  "label": "A/B hero+header 320",
+  "changedPct": 0.0,
+  "max": 0
+ },
+ {
+  "label": "A/B reel viewport 320",
+  "changedPct": 28.63,
+  "max": 240
+ },
+ {
+  "label": "MATCHED interior rest 320",
+  "changedPct": 0.002,
+  "max": 17
+ },
+ {
+  "label": "MATCHED card+ring rest 320",
+  "changedPct": 0.189,
+  "max": 114
+ },
+ {
+  "label": "MATCHED interior hover 320",
+  "changedPct": 0.002,
+  "max": 17
+ },
+ {
+  "label": "MATCHED card+ring hover 320",
+  "changedPct": 0.189,
+  "max": 114
+ },
+ {
+  "label": "MATCHED interior leave 320",
+  "changedPct": 0.002,
+  "max": 17
+ },
+ {
+  "label": "MATCHED card+ring leave 320",
+  "changedPct": 0.189,
+  "max": 114
+ },
+ {
+  "label": "MATCHED interior kbd 320",
+  "changedPct": 0.004,
+  "max": 17
+ },
+ {
+  "label": "MATCHED card+ring kbd 320",
+  "changedPct": 0.187,
+  "max": 114
+ },
+ {
+  "label": "ring reveal stack 320",
+  "changedPct": 2.795,
+  "max": 195
+ },
+ {
+  "label": "leave==rest stack 320",
+  "changedPct": 0.0,
+  "max": 0
+ },
+ {
+  "label": "ring reveal fix 320",
+  "changedPct": 2.795,
+  "max": 195
+ },
+ {
+  "label": "leave==rest fix 320",
+  "changedPct": 0.0,
+  "max": 0
+ },
+ {
+  "label": "NOISE stack 1440",
+  "changedPct": 0.0,
+  "max": 0
+ },
+ {
+  "label": "NOISE fix 1440",
+  "changedPct": 0.0,
+  "max": 0
+ },
+ {
+  "label": "A/B hero+header 1440",
+  "changedPct": 0.0,
+  "max": 0
+ },
+ {
+  "label": "A/B reel viewport 1440",
+  "changedPct": 21.247,
+  "max": 249
+ },
+ {
+  "label": "MATCHED interior rest 1440",
+  "changedPct": 0.011,
+  "max": 222
+ },
+ {
+  "label": "MATCHED card+ring rest 1440",
+  "changedPct": 0.01,
+  "max": 222
+ },
+ {
+  "label": "MATCHED interior hover 1440",
+  "changedPct": 0.011,
+  "max": 222
+ },
+ {
+  "label": "MATCHED card+ring hover 1440",
+  "changedPct": 1.002,
+  "max": 222
+ },
+ {
+  "label": "MATCHED interior leave 1440",
+  "changedPct": 0.011,
+  "max": 222
+ },
+ {
+  "label": "MATCHED card+ring leave 1440",
+  "changedPct": 0.01,
+  "max": 222
+ },
+ {
+  "label": "MATCHED interior kbd 1440",
+  "changedPct": 0.011,
+  "max": 207
+ },
+ {
+  "label": "MATCHED card+ring kbd 1440",
+  "changedPct": 1.618,
+  "max": 207
+ },
+ {
+  "label": "ring reveal stack 1440",
+  "changedPct": 1.514,
+  "max": 195
+ },
+ {
+  "label": "leave==rest stack 1440",
+  "changedPct": 0.0,
+  "max": 0
+ },
+ {
+  "label": "ring reveal fix 1440",
+  "changedPct": 1.416,
+  "max": 195
+ },
+ {
+  "label": "leave==rest fix 1440",
+  "changedPct": 0.0,
+  "max": 0
+ },
+ {
+  "label": "bar focus-base-320",
+  "barPixels": 328,
+  "maxLum": 238
+ },
+ {
+  "label": "bar focus-base-320-fc",
+  "barPixels": 496,
+  "maxLum": 254
+ },
+ {
+  "label": "bar focus-stack-320",
+  "barPixels": 328,
+  "maxLum": 238
+ },
+ {
+  "label": "bar focus-stack-320-fc",
+  "barPixels": 496,
+  "maxLum": 254
+ },
+ {
+  "label": "bar focus-fix-320",
+  "barPixels": 60,
+  "maxLum": 238
+ },
+ {
+  "label": "bar focus-fix-320-fc",
+  "barPixels": 94,
+  "maxLum": 254
+ },
+ {
+  "label": "bar focus-base-1440",
+  "barPixels": 260,
+  "maxLum": 238
+ },
+ {
+  "label": "bar focus-base-1440-fc",
+  "barPixels": 386,
+  "maxLum": 254
+ },
+ {
+  "label": "bar focus-stack-1440",
+  "barPixels": 260,
+  "maxLum": 238
+ },
+ {
+  "label": "bar focus-stack-1440-fc",
+  "barPixels": 386,
+  "maxLum": 254
+ },
+ {
+  "label": "bar focus-fix-1440",
+  "barPixels": 60,
+  "maxLum": 238
+ },
+ {
+  "label": "bar focus-fix-1440-fc",
+  "barPixels": 77,
+  "maxLum": 254
+ }
+]

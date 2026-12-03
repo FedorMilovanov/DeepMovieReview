@@ -6,9 +6,25 @@
 /* A soft gold hairline seams the cover plane into the reel plane, fading at the
    edges instead of a hard rule — a quieter, more cinematic transition. */
 .coverReelSection::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,transparent,rgba(232,203,161,.32) 18%,rgba(232,203,161,.32) 82%,transparent); pointer-events:none; }
+/* РЕД.94 — on the integration head (1ee96f5) the reel wrapper still carries the
+   pre-РЕД.49 `journalFilms` class, and shell/catalog.css declares
+   `.journalFilms h2` (0,1,1), which outranks `.coverReelKicker` (0,1,0): the
+   label renders 32px Georgia/400 at 320 (57.6px at 1440), two lines, and its
+   min-content pushes the head's flex row so the navigation ends at 320.67 —
+   outside the 320 viewport. OCTANT D96 confirmed the cause independently. This
+   is a defect manifestation, not a deliberate heading appearance (§26.2).
+   Measured at DPR1.25 on 1ee96f5 + C32/C33: nav right 320.67 -> 302.08 (inside),
+   head 73.59 -> 40, section 378 -> 344.41, padding unchanged (45/54).
+   On this branch the wrapper never carried the class, so the dead block below
+   was only a trap for the next consumer — but the heading focus bar the class
+   provided was missing here too. It is restored on the reel's own heading. */
 /* The reel is the #films fragment target; programmatic focus from the CTA is a
    landmark move, not a framed control, so it carries no outline. */
 .coverReelSection:focus { outline:none; }
+/* Same bar the legacy `.journalFilms:focus-visible h2::before` drew: 3px at
+   -.6rem, inset .13em. Absolute, so it stays out of the kicker's flex row. */
+.coverReelSection:focus-visible .coverReelKicker::before { content:""; position:absolute; inset-block:.13em; inset-inline-start:-.6rem; border-inline-start:3px solid var(--focus-color); pointer-events:none; }
+@media (forced-colors:active) { .coverReelSection:focus-visible .coverReelKicker::before { border-color:Highlight; } }
 /* РЕД.88 — the implicit column was sized by its widest item's min-content, so
    at 320 it grew to 302.75px inside a 284.16px box: the heading and track ran to
    320.67 and the last card ended at 320.86, past the viewport, with no right
@@ -18,7 +34,18 @@
    The heading fits without touching its type, so no font or gap change. */
 .coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; grid-template-columns:minmax(0,1fr); gap:.85rem; }
 .coverReelHead { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
-.coverReelKicker { margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
+/* РЕД.95 — on the head lineage the label is an h2, and shell/shared.css caps
+   every h2 at 20ch, a reading measure for display headings. In this mono face
+   ch = 7px, so the cap is 140px against the 145.78px the label needs (33.6
+   hairline + 11.2 gap + 100.98 of text): two lines at every width, ink 5.77px
+   outside its own box. A fixed instrument label is not a prose heading, so the
+   measure does not apply to it. Measured 320/360/390/768/1440: lines 2 -> 1,
+   box 140 -> 145.77, ink right == box right, 50.39px of clearance to the
+   navigation at 320. `flex:none`, `min-width:0`, `flex-basis:max-content`,
+   `width:max-content` and `text-wrap-style:auto` all leave the cap and two
+   lines. This branch declares the label as a <p>, which the cap never reached;
+   the rule is kept identical so both lines carry the same guarantee. */
+.coverReelKicker { position:relative; margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; white-space:nowrap; max-width:none; }
 .coverReelKicker > span { width:2.1rem; height:1px; flex:none; background:#e3c18f; }
 .coverReelNav { display:flex; gap:.5rem; }
 .coverReelNav button { width:40px; height:40px; display:grid; place-items:center; border:1px solid rgba(232,203,161,.35); border-radius:50%; background:rgba(6,16,24,.55); color:#e8cba1; cursor:pointer; transition:border-color .25s ease,background .25s ease,opacity .25s ease; }

@@ -1,0 +1,71 @@
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -8098,6 +8098,68 @@
+   assert.ok(!/:is\(:hover,:focus-visible\)::after\s*\{[^}]*opacity:\s*0/.test(rm), "reduced motion must not remove the hover cue along with the motion");
+ });
+ 
++// РЕД.94/95 — read whole @media blocks; the forced-colors guards are one line on
++// the integrated head and split across blocks on the authoring branch.
++function reelMediaBlock(css: string, name: string) {
++  const marker = `@media (${name})`;
++  const blocks: string[] = [];
++  for (let start = css.indexOf(marker); start >= 0; start = css.indexOf(marker, start + 1)) {
++    let depth = 0;
++    for (let i = css.indexOf("{", start); i < css.length; i += 1) {
++      if (css[i] === "{") depth += 1;
++      else if (css[i] === "}" && (depth -= 1) === 0) { blocks.push(css.slice(start, i + 1)); break; }
++    }
++  }
++  return blocks.join("\n");
++}
++
++test("reel kicker keeps its declared mono face, with no legacy journal cascade above it", () => {
++  const strip = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
++  // The wrapper carried the pre-РЕД.49 `journalFilms` class, and `.journalFilms h2`
++  // (0,1,1) outranks `.coverReelKicker` (0,1,0): the label rendered 32px Georgia
++  // at 320 (57.6px at 1440) and its min-content pushed the nav to 320.67, outside
++  // the viewport. Guard the cascade, not the pixels: no stylesheet may resurrect
++  // a descendant rule that outranks the reel's own heading.
++  const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
++    const path = `${dir}/${entry.name}`;
++    return entry.isDirectory() ? walk(path) : /\.(css|tsx|ts)$/.test(entry.name) ? [path] : [];
++  });
++  for (const path of [...walk("src/styles"), ...walk("src/components")]) {
++    const body = strip(readFileSync(path, "utf8"));
++    assert.ok(!body.includes("journalFilms"), `the dead journal container must not come back: ${path}`);
++  }
++  const hero = strip(readFileSync("src/components/home/observatory-hero.tsx", "utf8"));
++  assert.ok(/id="films"[^>]*className="coverReelSection"/.test(hero), "the fragment target is the reel section alone");
++  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
++  const kicker = css.split("\n").find(line => /^\.coverReelKicker\s*\{/.test(line));
++  assert.ok(kicker, "the reel declares its own heading");
++  assert.ok(/font:\s*500 \.68rem var\(--font-meta\)/.test(kicker!), "the kicker is the instrument mono register, not a serif journal title");
++  assert.ok(!/Georgia|serif/.test(strip(css)), "no serif heading face is declared for the reel");
++});
++
++test("reel kicker stays one line inside its own box and keeps the heading focus bar", () => {
++  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
++  const kicker = css.split("\n").find(line => /^\.coverReelKicker\s*\{/.test(line));
++  assert.ok(kicker, "the kicker rule exists");
++  // shell/shared.css caps every h2 at 20ch — a reading measure for display
++  // headings. In the kicker's mono face ch is 7px, so the cap was 140px against
++  // the 145.78px the label needs: two lines at every width, ink 5.77px outside
++  // its own box. The measure must not apply to a fixed instrument label.
++  assert.ok(/white-space:\s*nowrap/.test(kicker!), "a fixed label is not a paragraph and must not wrap");
++  assert.ok(/max-width:\s*none/.test(kicker!), "the display-heading measure must not cap the instrument label");
++  assert.ok(/position:\s*relative/.test(kicker!), "the kicker anchors its own focus bar, not the whole section");
++  // Removing the legacy class must not remove the keyboard affordance it drew:
++  // the fragment destination keeps a 3px bar at the heading, never a viewport frame.
++  assert.ok(/^\.coverReelSection:focus\s*\{[^}]*outline:\s*none/m.test(css), "the landmark itself is not framed");
++  const bar = css.split("\n").find(line => /^\.coverReelSection:focus-visible \.coverReelKicker::before\s*\{/.test(line));
++  assert.ok(bar, "keyboard focus on #films still marks the heading");
++  assert.ok(/position:\s*absolute/.test(bar!), "the bar is out of flow, so it cannot shift the kicker's flex row");
++  assert.ok(/border-inline-start:\s*3px solid var\(--focus-color\)/.test(bar!), "the bar keeps the declared focus colour");
++  assert.ok(/pointer-events:\s*none/.test(bar!), "the bar is never a hit target");
++  const fc = reelMediaBlock(css, "forced-colors:active");
++  assert.ok(/\.coverReelSection:focus-visible \.coverReelKicker::before\s*\{[^}]*border-color:\s*Highlight/.test(fc), "forced-colors hands the bar to the user's palette");
++});
++
+ test("scene study gates below its ceiling and never sends protected beats", () => {
+   for (const level of ["NONE", "MINOR"] as const) {
+     const projection = projectSceneStudy(theTrumanShowCanonicalPackage, trumanKitchenStudy, level, studyContext());

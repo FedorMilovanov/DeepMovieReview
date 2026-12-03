@@ -126,16 +126,14 @@
 }
 @media (forced-colors:active) { .filmRow:focus-visible { outline:2px solid Highlight; } }
 
-/* Journal and catalogue use the same spoiler-safe jacket and ordinary link. */
-.journalFilms { padding-block:clamp(3rem,7vw,6rem); }
-/* A fragment destination is a section, not a giant interactive card.
-   Preserve keyboard focus at the heading without framing the entire viewport. */
-.journalFilms:focus { outline:none; }
-.journalFilms h2 { position:relative; }
-.journalFilms:focus-visible h2::before { content:""; position:absolute; inset-block:.13em; inset-inline-start:-.6rem; border-inline-start:3px solid var(--focus-color); pointer-events:none; }
-@media (forced-colors:active) { .journalFilms:focus-visible h2::before { border-color:Highlight; } }
-.journalFilms h2 { font:400 clamp(2rem,4vw,3.8rem)/1.15 Georgia,"Times New Roman",serif; text-transform:none; letter-spacing:-.03em; }
-.journalFilms .sectionIntro { max-width:64ch; }
+/* РЕД.94 — the pre-РЕД.49 `journalFilms` block stood here. On the integration
+   head its only remaining consumer is the cover-reel wrapper, where
+   `.journalFilms h2` (0,1,1) outranks `.coverReelKicker` (0,1,0) and silently
+   replaces the declared mono kicker with 32px Georgia, pushing the reel
+   navigation past a 320 viewport. The class is gone from the markup and the
+   block with it; the heading focus bar it carried now lives on
+   `.coverReelSection:focus-visible .coverReelKicker::before`.
+   Journal and catalogue keep the same spoiler-safe jacket and ordinary link. */
 .filmRowTeaser { font-size:.94rem; line-height:1.55; color:var(--ink-2); max-width:54ch; }
 .filmRowRead { color:var(--instrument-gold); font-family:var(--font-meta); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; }
 @media (max-width:640px) { .filmRowTeaser { font-size:.82rem; } .filmRowMeta { align-items:baseline; } }

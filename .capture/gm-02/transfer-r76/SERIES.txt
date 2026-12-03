@@ -1,3 +1,6 @@
 
 C34-verdict-core-static-parity.patch
 C34b-verdict-core-static-parity-tests.patch
+
+C35-reel-kicker-cascade-and-measure.patch
+C35b-reel-kicker-tests.patch
