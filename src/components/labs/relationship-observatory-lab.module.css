@@ -437,4 +437,10 @@
   .eventText { display: contents; }
   .eventText > small { display: inline-block; justify-self: start; }
   .eventText > strong { display: block; justify-self: start; }
+
+  /* РЕД.103: the rules kicker is a module class, so the journal's label rule
+     cannot reach it. It printed alone at the foot of a page while its heading
+     started the next one. Four classes keep the pair together without force. */
+  .labShell .rules .kicker { break-after: avoid; page-break-after: avoid; }
+  .labShell .rules .kicker + h2 { break-inside: avoid; page-break-inside: avoid; }
 }

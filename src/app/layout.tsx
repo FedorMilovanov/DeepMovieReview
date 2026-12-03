@@ -41,6 +41,8 @@ import "../styles/article/paper-plate.css";
 // The specification instrument prints as a definition list, not as a panel of
 // 150px cards (РЕД.102).
 import "../styles/shell/paper-instruments.css";
+// A heading keeps its own lines and its label on one page (РЕД.103).
+import "../styles/shell/paper-breaks.css";
 
 
 /* Canonical origin for metadata URLs (og:image etc.). Without an explicit
