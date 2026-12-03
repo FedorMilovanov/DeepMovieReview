@@ -102,6 +102,18 @@ try {
       const targetId = "truman-article-camera-film";
       await page.goto(`${base}/films/the-truman-show?spoilers=full#${targetId}`, { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
+      await page.waitForFunction(
+        (id) => {
+          const element = document.getElementById(id);
+          if (!element) return false;
+          const expected =
+            parseFloat(getComputedStyle(element).scrollMarginBlockStart) +
+            parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+          return Math.abs(element.getBoundingClientRect().top - expected) <= 3;
+        },
+        targetId,
+        { timeout: 10000 },
+      );
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       const geometry = await page.locator(`#${targetId}`).evaluate(element => ({
         top: element.getBoundingClientRect().top,

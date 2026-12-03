@@ -107,6 +107,7 @@ export function ReaderInitialAnchor() {
 
     const wait = () => {
       if (stopped) return;
+      land();
       const now = performance.now();
       if (now - lastStructuralChange >= QUIET_MS || now - requestedAt > MAX_WAIT_MS) {
         startedAt = now;
