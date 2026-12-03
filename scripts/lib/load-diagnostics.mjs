@@ -167,6 +167,17 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
     if (nonZero(entry)) row.nonZero += 1;
     else if (entry.responseEnd > 0) row.zero += 1;
   }
+  // R74 / W40. Measured on real Safari 27.2 (check 144330671738 at 312c023):
+  // styles {entries 2, nonZero 0}, scripts {entries 10, nonZero 0},
+  // unattributed {entries 9, nonZero 8}. EVERY declared stylesheet and script
+  // reports zero sizes; the only population that reports sizes at all is the
+  // one the probe never named. That settles the per-kind question R72 left
+  // open, and it points the next question at these nine entries: with
+  // declared == recorded, otherBlocking empty and loadEventStart 0, nothing
+  // the probe enumerates holds this load. Name them, bounded, as observations.
+  const unattributedEntries = sameOriginEntries.filter(e => kindOf(e.name) === null).slice(0, 5)
+    .map(e => ({ name: short(e.name), type: e.initiatorType, responseEnd: Math.round(e.responseEnd), sizesReported: nonZero(e) }));
+  const unattributedCount = sameOriginEntries.filter(e => kindOf(e.name) === null).length;
   const zeroResponseAll = sameOriginEntries.filter(e => e.responseEnd > 0 &&
     e.transferSize === 0 && e.encodedBodySize === 0 && e.decodedBodySize === 0);
   const zeroResponse = zeroResponseAll.slice(0, 5).map(e => ({ name: short(e.name), type: e.initiatorType, kind: kindOf(e.name), responseEnd: Math.round(e.responseEnd) }));
@@ -182,7 +193,7 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
   // conclusion now precedes the evidence it summarises.
   return { loadFired, suspected, countSuspected, countSuspectedRaw,
     sizeSignal: 'observation-only', sizeReporting, sizeReportingByKind, zeroResponseCount, sameOriginEntryCount,
-    readyState, initiatorTypes, otherBlocking,
+    readyState, initiatorTypes, otherBlocking, unattributedCount, unattributedEntries,
     declared, recorded,
     navigation: nav ? { type: nav.type, responseEnd: round(nav.responseEnd), domContentLoaded: round(nav.domContentLoadedEventEnd), loadEventStart: round(nav.loadEventStart), loadEventEnd: round(nav.loadEventEnd) } : null,
     zeroResponse,

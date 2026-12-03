@@ -1,0 +1,191 @@
+{
+  "provenance": {
+    "transport": "node scripts/read-a11y-evidence.mjs 144330671738 <out> 312c02359120feac47493060beb56a8a5d42225e",
+    "checkId": 144330671738,
+    "checkName": "Accessibility evidence (safari-voiceover)",
+    "checkHead": "312c02359120feac47493060beb56a8a5d42225e",
+    "run": 47126554759,
+    "job": 144324439875,
+    "engine": "real Safari 27.2, macOS 15, Apple Events",
+    "route": "http://127.0.0.1:3213/films",
+    "parsedFrom": "summary.failures[0] after the word unfinished, to the last closing brace; stack frames excluded; nothing reconstructed"
+  },
+  "questionSettled": "R72 marked perKindBreakdownProven false. W38 published sizeReportingByKind; this run answers it.",
+  "measured": {
+    "sizeReportingByKind": {
+      "styles": {
+        "entries": 2,
+        "nonZero": 0,
+        "zero": 2
+      },
+      "unattributed": {
+        "entries": 9,
+        "nonZero": 8,
+        "zero": 1
+      },
+      "scripts": {
+        "entries": 10,
+        "nonZero": 0,
+        "zero": 10
+      }
+    },
+    "initiatorTypes": {
+      "link": 10,
+      "script": 9,
+      "fetch": 2
+    },
+    "otherBlocking": {},
+    "readyState": "interactive",
+    "declared": {
+      "scripts": 10,
+      "styles": 2,
+      "images": 0
+    },
+    "recorded": {
+      "scripts": 10,
+      "styles": 2,
+      "images": 0
+    },
+    "zeroResponseCount": 13,
+    "sameOriginEntryCount": 21,
+    "navigation": {
+      "type": "navigate",
+      "responseEnd": 21,
+      "domContentLoaded": 21,
+      "loadEventStart": 0,
+      "loadEventEnd": 0
+    }
+  },
+  "verdict": {
+    "everyDeclaredStylesheetAndScriptReportsZero": true,
+    "unattributedIsTheOnlyPopulationWithSizes": true,
+    "perKindCalibrationWouldHaveWorked": true,
+    "perKindStillNotAdopted": "It would add nothing on Safari (styles and scripts permanently UNMEASURED) and on Chromium it duplicates the network log, while re-introducing risk on any engine where SOME scripts report sizes. The W36 retraction stands.",
+    "falsePositiveGone": true,
+    "frontLoadedFieldsSurvivedTheMessage": true,
+    "holderStillUnnamed": "declared equals recorded, otherBlocking empty, readyState interactive, domContentLoaded 21ms, loadEventStart 0. Nothing the probe enumerates holds this load."
+  },
+  "payload": {
+    "loadFired": false,
+    "suspected": [],
+    "countSuspected": [],
+    "countSuspectedRaw": [],
+    "sizeSignal": "observation-only",
+    "sizeReporting": "populated",
+    "sizeReportingByKind": {
+      "styles": {
+        "entries": 2,
+        "nonZero": 0,
+        "zero": 2
+      },
+      "unattributed": {
+        "entries": 9,
+        "nonZero": 8,
+        "zero": 1
+      },
+      "scripts": {
+        "entries": 10,
+        "nonZero": 0,
+        "zero": 10
+      }
+    },
+    "zeroResponseCount": 13,
+    "sameOriginEntryCount": 21,
+    "readyState": "interactive",
+    "initiatorTypes": {
+      "link": 10,
+      "script": 9,
+      "fetch": 2
+    },
+    "otherBlocking": {},
+    "declared": {
+      "scripts": 10,
+      "styles": 2,
+      "images": 0
+    },
+    "recorded": {
+      "scripts": 10,
+      "styles": 2,
+      "images": 0
+    },
+    "navigation": {
+      "type": "navigate",
+      "responseEnd": 21,
+      "domContentLoaded": 21,
+      "loadEventStart": 0,
+      "loadEventEnd": 0
+    },
+    "zeroResponse": [
+      {
+        "name": "0v9orlklx_g4q.css",
+        "type": "link",
+        "kind": "styles",
+        "responseEnd": 12
+      },
+      {
+        "name": "01ha1qax-9m63.css",
+        "type": "link",
+        "kind": "styles",
+        "responseEnd": 17
+      },
+      {
+        "name": "0g150t1zj6yxu.js",
+        "type": "link",
+        "kind": "scripts",
+        "responseEnd": 17
+      },
+      {
+        "name": "2cfils7t-_h-m.js",
+        "type": "script",
+        "kind": "scripts",
+        "responseEnd": 17
+      },
+      {
+        "name": "3fb-bejtm1a8q.js",
+        "type": "script",
+        "kind": "scripts",
+        "responseEnd": 17
+      }
+    ],
+    "resources": [],
+    "images": [],
+    "scriptElements": [
+      {
+        "src": "2cfils7t-_h-m.js",
+        "type": "classic",
+        "async": true,
+        "defer": false
+      },
+      {
+        "src": "3fb-bejtm1a8q.js",
+        "type": "classic",
+        "async": true,
+        "defer": false
+      },
+      {
+        "src": "turbopack-2u1d16houkiyo.js",
+        "type": "classic",
+        "async": true,
+        "defer": false
+      },
+      {
+        "src": "07t41c9ozkahz.js",
+        "type": "classic",
+        "async": true,
+        "defer": false
+      }
+    ],
+    "scriptResources": [],
+    "missingScripts": [],
+    "noModuleSkipped": 1,
+    "supportsModules": true,
+    "initiatorCounts": {
+      "script": 9,
+      "link": 10,
+      "css": 0
+    },
+    "resourceCount": 21,
+    "imageCount": 4,
+    "lazyIncomplete": 4
+  }
+}

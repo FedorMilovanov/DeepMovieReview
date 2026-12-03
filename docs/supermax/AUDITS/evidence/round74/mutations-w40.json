@@ -1,0 +1,42 @@
+{
+  "file": "scripts/lib/load-diagnostics.mjs",
+  "sha256": "0d9179c7e727601ad62c7913e4820cd9a0b25e7291710e2589dba6ee8916569a",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M71 unattributed list dropped",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M72 count claims all same-origin entries",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M73 list unbounded",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M74 sizesReported always true",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M75 attributed entries leak into the list",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M76 observation moved past the bulk",
+      "killed": true,
+      "failingTests": 2
+    },
+    {
+      "mutation": "M77 unattributed becomes a holder claim",
+      "killed": true,
+      "failingTests": 3
+    }
+  ]
+}

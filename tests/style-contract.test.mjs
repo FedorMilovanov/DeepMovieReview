@@ -3947,3 +3947,86 @@ test("W39: one non-opaque pixel no longer destroys the measurement, and the gate
   assert.deepEqual(textPaintLeaked(frame([]), [{ id: "d", sample: { x: 0, y: 0, width: 0, height: 0 }, foreground: fg }]), [],
     "an unsampled rectangle is not evidence of surviving text paint");
 });
+
+test("W40: the only population that reports sizes on Safari is finally named", async () => {
+  const { LOAD_PROBE_EXPRESSION } = await import("../scripts/lib/load-diagnostics.mjs");
+  const { runInNewContext } = await import("node:vm");
+  const { readFileSync } = await import("node:fs");
+  const probe = ({ entries, styles = [], scripts = [] }) => JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
+    location: { href: "http://x/page", origin: "http://x" },
+    URL,
+    HTMLScriptElement: { prototype: { noModule: false } },
+    performance: { getEntriesByType: kind => (kind === "resource" ? entries : [{ type: "navigate", responseEnd: 21, domContentLoadedEventEnd: 21, loadEventStart: 0, loadEventEnd: 0 }]) },
+    document: { readyState: "interactive", images: [], querySelectorAll: s => (s.includes("script") ? scripts : s.includes("stylesheet") ? styles : []) },
+  })));
+
+  // Замерено на настоящем Safari 27.2 (чек 144330671738 на 312c023):
+  // styles nonZero 0, scripts nonZero 0, unattributed nonZero 8 из 9.
+  const real = JSON.parse(readFileSync(
+    new URL("./../docs/supermax/AUDITS/evidence/round74/real-safari-per-kind-settled.json", import.meta.url), "utf8"));
+  assert.deepEqual(real.measured.sizeReportingByKind.styles, { entries: 2, nonZero: 0, zero: 2 });
+  assert.deepEqual(real.measured.sizeReportingByKind.scripts, { entries: 10, nonZero: 0, zero: 10 });
+  assert.deepEqual(real.measured.sizeReportingByKind.unattributed, { entries: 9, nonZero: 8, zero: 1 });
+  assert.equal(real.verdict.falsePositiveGone, true, "W36 confirmed on the real engine");
+  assert.equal(real.verdict.perKindCalibrationWouldHaveWorked, true, "the R72 open question is settled by data");
+
+  const zero = (name, type) => ({ name, initiatorType: type, responseEnd: 30, transferSize: 0, encodedBodySize: 0, decodedBodySize: 0 });
+  const sized = (name, type) => ({ name, initiatorType: type, responseEnd: 31, transferSize: 900, encodedBodySize: 800, decodedBodySize: 1600 });
+  const styles = [{ href: "http://x/s1.css" }, { href: "http://x/s2.css" }];
+  const scripts = [{ src: "http://x/j1.js", noModule: false }];
+  const entries = [zero("http://x/s1.css", "link"), zero("http://x/s2.css", "link"), zero("http://x/j1.js", "script"),
+    sized("http://x/rsc-a", "fetch"), sized("http://x/rsc-b", "fetch"), zero("http://x/orphan.css", "link"),
+    sized("http://x/p3", "link"), sized("http://x/p4", "link"), sized("http://x/p5", "link"), sized("http://x/p6", "link")];
+  const shape = probe({ entries, styles, scripts });
+
+  assert.equal(shape.unattributedCount, 7, "every entry not attributable to a declared node is counted");
+  assert.equal(shape.unattributedEntries.length, 5, "the list is bounded");
+  assert.deepEqual(shape.unattributedEntries[0], { name: "rsc-a", type: "fetch", responseEnd: 31, sizesReported: true });
+  assert.deepEqual(shape.unattributedEntries[2], { name: "orphan.css", type: "link", responseEnd: 30, sizesReported: false },
+    "an unattributed entry without sizes is not credited with sizes");
+  assert.deepEqual(shape.sizeReportingByKind.unattributed, { entries: 7, nonZero: 6, zero: 1 });
+  assert.deepEqual(shape.suspected, [], "naming them is an observation, never a holder claim");
+
+  // Ни одной неприписанной записи — пустой список, а не выдуманные нули.
+  const clean = probe({ entries: [zero("http://x/s1.css", "link")], styles: [{ href: "http://x/s1.css" }] });
+  assert.equal(clean.unattributedCount, 0);
+  assert.deepEqual(clean.unattributedEntries, []);
+
+  // W37: новое наблюдение тоже доезжает через обрез.
+  const keys = Object.keys(shape);
+  assert.ok(keys.indexOf("unattributedEntries") < keys.indexOf("resources"));
+  assert.ok(JSON.stringify(shape).slice(0, 700).includes("unattributedCount"));
+});
+
+test("W40b: a per-kind calibrator would still fabricate holders on Playwright WebKit", async () => {
+  const { LOAD_PROBE_EXPRESSION } = await import("../scripts/lib/load-diagnostics.mjs");
+  const { runInNewContext } = await import("node:vm");
+  const { readFileSync } = await import("node:fs");
+  const real = JSON.parse(readFileSync(
+    new URL("./../docs/supermax/AUDITS/evidence/round74/app-shell-webkit-per-kind-refutes-per-kind.json", import.meta.url), "utf8"));
+  // Замерено на чеке 144324439691 (Playwright WebKit, 312c023): три скрипта
+  // размеры сообщают, десять — нет. Пер-видовой калибратор доверился бы нулям.
+  assert.deepEqual(real.measured.sizeReportingByKind.scripts, { entries: 13, nonZero: 3, zero: 10 });
+  assert.deepEqual(real.measured.suspected, [], "W36 holds on the second transport too");
+  assert.equal(real.verdict.perKindCalibrationREFUTED.includes("SURVIVED"), true);
+
+  const zero = name => ({ name, initiatorType: "script", responseEnd: 30, transferSize: 0, encodedBodySize: 0, decodedBodySize: 0 });
+  const sized = name => ({ name, initiatorType: "script", responseEnd: 31, transferSize: 900, encodedBodySize: 800, decodedBodySize: 1600 });
+  const scripts = Array.from({ length: 13 }, (_, i) => ({ src: `http://x/j${i}.js`, noModule: false }));
+  const entries = scripts.map((n, i) => (i < 3 ? sized(n.src) : zero(n.src)));
+  const shape = JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
+    location: { href: "http://x/page", origin: "http://x" }, URL,
+    HTMLScriptElement: { prototype: { noModule: false } },
+    performance: { getEntriesByType: kind => (kind === "resource" ? entries : [{ type: "navigate", responseEnd: 20, domContentLoadedEventEnd: 267, loadEventStart: 0, loadEventEnd: 0 }]) },
+    document: { readyState: "interactive", images: [], querySelectorAll: s => (s.includes("script") ? scripts : []) },
+  })));
+  assert.deepEqual(shape.sizeReportingByKind.scripts, { entries: 13, nonZero: 3, zero: 10 });
+  assert.equal(shape.zeroResponseCount, 10);
+  assert.equal(shape.loadFired, false, "load really is pending — the tempting case for a calibrator");
+  assert.deepEqual(shape.countSuspected, [], "declared equals recorded");
+  assert.deepEqual(shape.suspected, [], "and still no holder may be named from sizes");
+  // Явная защита от возврата пер-видовой калибровки: ненулевой брат того же
+  // вида НЕ делает нули уликой.
+  const perKindWouldName = shape.sizeReportingByKind.scripts.nonZero > 0 && shape.zeroResponseCount > 0;
+  assert.equal(perKindWouldName, true, "this is exactly the shape a per-kind rule would misjudge");
+});
