@@ -16,6 +16,10 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
   assert.ok(Number.isInteger(timeout) && timeout > 0);
 
   let lastError;
+  // A stalled simctl may still have written the frame, and a retry that succeeds
+  // must still report that the first attempt timed out — the recovery is a fact
+  // about the capture, not about the attempt that happened to return bytes.
+  let timedOut = false;
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     let commandError;
     try {
@@ -33,9 +37,10 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
     }
 
     if (commandError && commandError.code !== "ETIMEDOUT") throw commandError;
+    if (commandError) timedOut = true;
     if (bytes && Buffer.isBuffer(bytes) && bytes.length > PNG_HEADER.length &&
       bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER)) {
-      return { bytes, attempts: attempt, recoveredFromTimeout: Boolean(commandError) };
+      return { bytes, attempts: attempt, recoveredFromTimeout: timedOut };
     }
 
     if (!commandError) {
