@@ -36,12 +36,24 @@ const pdfManifest = { browser: name, files: [], fullSections: [] };
 
 // Actual rendered interface surfaces, not cinematic media and not token text.
 // Check the resolved cascade after navigation on the same journey.
+// Sample until settled so an interpolating CSS transition does not report a false palette drift.
 async function assertNeutralSurface(locator, label) {
   await locator.waitFor({ state: "visible" });
-  const appearance = await locator.evaluate(element => {
-    const css = getComputedStyle(element);
-    return { background: css.backgroundColor, image: css.backgroundImage };
-  });
+  let appearance;
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    appearance = await locator.evaluate(element => {
+      const css = getComputedStyle(element);
+      return { background: css.backgroundColor, image: css.backgroundImage };
+    });
+    const match = /^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/.exec(appearance.background);
+    if (match) {
+      const channels = match.slice(1).map(Number);
+      if (Math.max(...channels) <= 40 && Math.max(...channels) - Math.min(...channels) <= 2 && appearance.image === "none") {
+        return appearance;
+      }
+    }
+    await new Promise(resolve => setTimeout(resolve, 150));
+  }
   const match = /^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/.exec(appearance.background);
   assert.ok(match, `${label}: expected an opaque interface surface, got ${appearance.background}`);
   const channels = match.slice(1).map(Number);

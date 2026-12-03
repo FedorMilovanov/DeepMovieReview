@@ -567,10 +567,9 @@ export function ArticleView({
 
       {article.closing && complete ? (
         <footer className="sectionShell sectionRule articleClosing">
-          <details className="articleVerdictContext">
-            <summary>{article.closing.heading} — как проверяли материал</summary>
-            <p>{article.closing.text}</p>
-          </details>
+          <div className="sectionIndex">Редакция</div>
+          <h2>{article.closing.heading}</h2>
+          <p>{article.closing.text}</p>
         </footer>
       ) : null}
 

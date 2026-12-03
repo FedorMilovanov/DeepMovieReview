@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { inspect } from "node:util";
 import { arch, release } from "node:os";
 import { spawn, execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
+import { existsSync, rmSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
 import { newestStableXcode, runtimeMatchesSdk, nativeSimulatorProcessLines, simulatorBootLog } from "./lib/apple-toolchain.mjs";
 import { simulatorAutomation } from "./lib/simulator-automation.mjs";
 import { nativeSafari, waitForStableNativeTarget } from "./lib/native-safari.mjs";
@@ -36,6 +36,7 @@ let capturedSimulatorScreenshots = 0;
 function captureNativeSimulatorScreenshot() {
   assert.match(report.device?.udid ?? "", /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i);
   const file = `${directory}/native-simulator-screen-${String(++capturedSimulatorScreenshots).padStart(2, "0")}.png`;
+  if (existsSync(file)) rmSync(file);
   execFileSync("xcrun", ["simctl", "io", report.device.udid, "screenshot", file], { timeout: 45000 });
   const bytes = readFileSync(file);
   assert.ok(bytes.length > pngHeader.length && bytes.subarray(0, pngHeader.length).equals(pngHeader),
@@ -164,6 +165,9 @@ const stageTimestamps = [];
 function stage(name) {
   const now = new Date().toISOString();
   console.log(`[iOS-Audit ${now}] Stage: ${name}`);
+  if (process.env.GITHUB_ACTIONS === "true") {
+    console.log(`::notice title=iOS Stage::${name}`);
+  }
   stageTimestamps.push({ name, time: now, elapsedMs: Math.round(performance.now()) });
   report.stageTimestamps = stageTimestamps;
 }
