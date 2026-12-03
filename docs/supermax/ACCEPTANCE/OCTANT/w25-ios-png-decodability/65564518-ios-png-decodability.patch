@@ -1,0 +1,120 @@
+diff --git a/scripts/lib/simulator-screenshot.mjs b/scripts/lib/simulator-screenshot.mjs
+index 028c0649..00000000 100644
+--- a/scripts/lib/simulator-screenshot.mjs
++++ b/scripts/lib/simulator-screenshot.mjs
+@@ -1,6 +1,18 @@
+ import assert from "node:assert/strict";
++import { PNG } from "pngjs";
+ 
+-const PNG_HEADER = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
++// A signature or an IEND suffix cannot prove a capture is whole: a file with a
++// malformed IEND length or a bad chunk CRC still ends with the right eight bytes.
++// Decode the buffer instead, the way the other image audits already do.
++function decodePng(bytes) {
++  if (!Buffer.isBuffer(bytes) || bytes.length === 0) return null;
++  try {
++    const image = PNG.sync.read(bytes);
++    return image.width > 0 && image.height > 0 ? image : null;
++  } catch {
++    return null;
++  }
++}
+ const DEVICE_ID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+ 
+ /**
+@@ -33,16 +45,16 @@
+     }
+ 
+     if (commandError && commandError.code !== "ETIMEDOUT") throw commandError;
+-    if (bytes && Buffer.isBuffer(bytes) && bytes.length > PNG_HEADER.length &&
+-      bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER)) {
+-      return { bytes, attempts: attempt, recoveredFromTimeout: Boolean(commandError) };
++    const image = decodePng(bytes);
++    if (image) {
++      // lastError, not commandError: on a successful retry commandError is unset,
++      // so the flag reported false exactly in the recovery it exists to record.
++      return { bytes, attempts: attempt, recoveredFromTimeout: Boolean(lastError),
++        width: image.width, height: image.height };
+     }
+ 
+     if (!commandError) {
+-      assert.ok(bytes && Buffer.isBuffer(bytes) && bytes.length > PNG_HEADER.length,
+-        "Native simulator display capture must be a real PNG");
+-      assert.ok(bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER),
+-        "Native simulator display capture must be a real PNG");
++      assert.ok(image, "Native simulator display capture must be a real PNG that decodes");
+     }
+     if (attempt === 2) throw commandError ?? new Error("Native simulator display capture failed without a valid PNG");
+   }
+diff --git a/tests/ios-gesture.test.mjs b/tests/ios-gesture.test.mjs
+index 9993d83e..00000000 100644
+--- a/tests/ios-gesture.test.mjs
++++ b/tests/ios-gesture.test.mjs
+@@ -729,7 +729,12 @@
+ 
+ test("native Simulator screenshot retries only ETIMEDOUT and still requires a valid PNG", () => {
+   const udid = "01234567-89ab-cdef-0123-456789abcdef";
+-  const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x01]);
++  // A genuine, decodable 2x2 PNG. The former 9-byte fixture was a signature
++  // plus one byte, so it could not exercise decodability at all.
++  const png = Buffer.from(
++    "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAE0lEQVR4AWMUFOT/zwAETAxQAAAROgE0ffCZZwAAAABJRU5ErkJggg==",
++    "base64",
++  );
+   const timeout = () => Object.assign(new Error("simctl timed out"), { code: "ETIMEDOUT" });
+   const missing = () => Object.assign(new Error("capture not written"), { code: "ENOENT" });
+ 
+@@ -743,6 +748,8 @@
+   assert.equal(recovered.attempts, 2);
+   assert.equal(recovered.recoveredFromTimeout, true);
+   assert.deepEqual(recovered.bytes, png);
++  assert.equal(recovered.width, 2);
++  assert.equal(recovered.height, 2);
+ 
+   calls = 0;
+   const writtenDespiteTimeout = captureSimulatorScreenshot({
+@@ -770,6 +777,44 @@
+   assert.throws(() => captureSimulatorScreenshot({
+     run: () => {}, read: () => Buffer.from("not a PNG"), udid, file: "capture.png",
+   }), /real PNG/);
++});
++
++
++test("native Simulator capture rejects corrupt PNGs that keep a valid signature or IEND suffix", () => {
++  const udid = "01234567-89ab-cdef-0123-456789abcdef";
++  const genuine = Buffer.from(
++    "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAE0lEQVR4AWMUFOT/zwAETAxQAAAROgE0ffCZZwAAAABJRU5ErkJggg==",
++    "base64",
++  );
++  const iend = genuine.lastIndexOf(Buffer.from("IEND"));
++  const mutate = fn => { const copy = Buffer.from(genuine); fn(copy); return copy; };
++  // Each of these still ends with the eight bytes a suffix predicate would match,
++  // or keeps the signature; none of them decodes.
++  const corrupt = {
++    missingIEND: genuine.subarray(0, iend - 4),
++    malformedIENDLength: mutate(b => b.writeUInt32BE(1, iend - 4)),
++    badIENDCrc: mutate(b => { b[b.length - 1] ^= 0xff; }),
++    badIHDRCrc: mutate(b => { b[28] ^= 0xff; }),
++    truncatedIDAT: genuine.subarray(0, iend - 8),
++    signatureOnly: Buffer.concat([genuine.subarray(0, 8), Buffer.alloc(64, 0x41)]),
++  };
++  for (const [name, bytes] of Object.entries(corrupt)) {
++    assert.throws(() => captureSimulatorScreenshot({
++      run: () => {}, read: () => bytes, udid, file: "capture.png",
++    }), /real PNG/, `${name} must not pass as native evidence`);
++  }
++  // A timed-out command whose partial file does not decode must retry, then fail.
++  let calls = 0;
++  assert.throws(() => captureSimulatorScreenshot({
++    run: () => { calls += 1; throw Object.assign(new Error("simctl timed out"), { code: "ETIMEDOUT" }); },
++    read: () => corrupt.malformedIENDLength, udid, file: "capture.png",
++  }), /simctl timed out/);
++  assert.equal(calls, 2);
++  // The genuine capture is still accepted, with its real dimensions.
++  const ok = captureSimulatorScreenshot({ run: () => {}, read: () => genuine, udid, file: "capture.png" });
++  assert.equal(ok.width, 2);
++  assert.equal(ok.height, 2);
++  assert.equal(ok.recoveredFromTimeout, false);
+ });
+ 
+ test("native baseline failures retain the URL and nested transport cause without retry", async () => {

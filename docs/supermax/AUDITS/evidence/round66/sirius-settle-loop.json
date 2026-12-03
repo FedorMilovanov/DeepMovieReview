@@ -1,0 +1,198 @@
+{
+  "candidateHead": "655645188132e3c8c976fdfac1c79faba3e5642c",
+  "commit": "ee6015f",
+  "threshold": "unchanged: max<=40 && max-min<=2",
+  "engine": "Chromium 153",
+  "baseUrl": "http://127.0.0.1:3919",
+  "rows": [
+    {
+      "moduleSheetHiddenMs": 0,
+      "immediateGate": "FAIL",
+      "immediateOffenders": [
+        {
+          "background": "rgb(107, 107, 107)",
+          "owners": [
+            "button"
+          ],
+          "max": 107,
+          "spread": 0
+        },
+        {
+          "background": "rgb(59, 59, 59)",
+          "owners": [
+            "textarea"
+          ],
+          "max": 59,
+          "spread": 0
+        }
+      ],
+      "settleGate": "FAIL",
+      "settleOffenders": [
+        {
+          "background": "rgb(107, 107, 107)",
+          "owners": [
+            "button"
+          ],
+          "max": 107,
+          "spread": 0
+        },
+        {
+          "background": "rgb(59, 59, 59)",
+          "owners": [
+            "textarea"
+          ],
+          "max": 59,
+          "spread": 0
+        }
+      ],
+      "settleIterations": 1,
+      "settleAgreed": true,
+      "settledWhileSheetStillHidden": false,
+      "finalGate": "FAIL"
+    },
+    {
+      "moduleSheetHiddenMs": 600,
+      "immediateGate": "FAIL",
+      "immediateOffenders": [
+        {
+          "background": "rgb(107, 107, 107)",
+          "owners": [
+            "button"
+          ],
+          "max": 107,
+          "spread": 0
+        },
+        {
+          "background": "rgb(59, 59, 59)",
+          "owners": [
+            "textarea"
+          ],
+          "max": 59,
+          "spread": 0
+        }
+      ],
+      "settleGate": "FAIL",
+      "settleOffenders": [
+        {
+          "background": "rgb(107, 107, 107)",
+          "owners": [
+            "button"
+          ],
+          "max": 107,
+          "spread": 0
+        },
+        {
+          "background": "rgb(59, 59, 59)",
+          "owners": [
+            "textarea"
+          ],
+          "max": 59,
+          "spread": 0
+        }
+      ],
+      "settleIterations": 1,
+      "settleAgreed": true,
+      "settledWhileSheetStillHidden": true,
+      "finalGate": "FAIL"
+    },
+    {
+      "moduleSheetHiddenMs": 1500,
+      "immediateGate": "FAIL",
+      "immediateOffenders": [
+        {
+          "background": "rgb(107, 107, 107)",
+          "owners": [
+            "button"
+          ],
+          "max": 107,
+          "spread": 0
+        },
+        {
+          "background": "rgb(59, 59, 59)",
+          "owners": [
+            "textarea"
+          ],
+          "max": 59,
+          "spread": 0
+        }
+      ],
+      "settleGate": "FAIL",
+      "settleOffenders": [
+        {
+          "background": "rgb(107, 107, 107)",
+          "owners": [
+            "button"
+          ],
+          "max": 107,
+          "spread": 0
+        },
+        {
+          "background": "rgb(59, 59, 59)",
+          "owners": [
+            "textarea"
+          ],
+          "max": 59,
+          "spread": 0
+        }
+      ],
+      "settleIterations": 1,
+      "settleAgreed": true,
+      "settledWhileSheetStillHidden": true,
+      "finalGate": "FAIL"
+    },
+    {
+      "moduleSheetHiddenMs": 4000,
+      "immediateGate": "FAIL",
+      "immediateOffenders": [
+        {
+          "background": "rgb(107, 107, 107)",
+          "owners": [
+            "button"
+          ],
+          "max": 107,
+          "spread": 0
+        },
+        {
+          "background": "rgb(59, 59, 59)",
+          "owners": [
+            "textarea"
+          ],
+          "max": 59,
+          "spread": 0
+        }
+      ],
+      "settleGate": "FAIL",
+      "settleOffenders": [
+        {
+          "background": "rgb(107, 107, 107)",
+          "owners": [
+            "button"
+          ],
+          "max": 107,
+          "spread": 0
+        },
+        {
+          "background": "rgb(59, 59, 59)",
+          "owners": [
+            "textarea"
+          ],
+          "max": 59,
+          "spread": 0
+        }
+      ],
+      "settleIterations": 1,
+      "settleAgreed": true,
+      "settledWhileSheetStillHidden": true,
+      "finalGate": "FAIL"
+    },
+    {
+      "scenario": "palette never settles (continuous 1.2 s background interpolation)",
+      "settleIterations": 20,
+      "settleAgreed": false,
+      "settleGate": "PASS",
+      "settleOffenders": [],
+      "auditReportsStability": false,
+      "note": "the audit returns only the surface list; iterations/agreed are discarded, so a gave-up sample is indistinguishable from a settled one"
+    }
+  ]
+}

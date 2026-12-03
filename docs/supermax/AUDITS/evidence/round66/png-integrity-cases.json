@@ -1,0 +1,55 @@
+{
+  "pngjs": "7.0.0",
+  "genuineFixtureBase64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAE0lEQVR4AWMUFOT/zwAETAxQAAAROgE0ffCZZwAAAABJRU5ErkJggg==",
+  "rows": [
+    {
+      "case": "genuine",
+      "bytes": 76,
+      "decodes": true,
+      "detail": "2x2",
+      "acceptedByR65Suffix": true
+    },
+    {
+      "case": "missingIEND",
+      "bytes": 64,
+      "decodes": false,
+      "detail": "There are some read requests waitng on finished stream",
+      "acceptedByR65Suffix": false
+    },
+    {
+      "case": "malformedIENDLength",
+      "bytes": 76,
+      "decodes": false,
+      "detail": "There are some read requests waitng on finished stream",
+      "acceptedByR65Suffix": true
+    },
+    {
+      "case": "badIENDCrc",
+      "bytes": 76,
+      "decodes": false,
+      "detail": "Crc error - -1371381635 - -1371381630",
+      "acceptedByR65Suffix": false
+    },
+    {
+      "case": "truncatedIDAT",
+      "bytes": 60,
+      "decodes": false,
+      "detail": "There are some read requests waitng on finished stream",
+      "acceptedByR65Suffix": false
+    },
+    {
+      "case": "badIHDRcCrc",
+      "bytes": 76,
+      "decodes": false,
+      "detail": "unrecognised content at end of stream",
+      "acceptedByR65Suffix": true
+    },
+    {
+      "case": "headerOnly",
+      "bytes": 72,
+      "decodes": false,
+      "detail": "unrecognised content at end of stream",
+      "acceptedByR65Suffix": false
+    }
+  ]
+}
