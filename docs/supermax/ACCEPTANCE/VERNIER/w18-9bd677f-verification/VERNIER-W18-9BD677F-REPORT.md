@@ -175,3 +175,37 @@ Following `MAX MOVIE SOLO`'s exact-head reviews on `adb9b1d0` (`#160#issuecommen
 3. **Selective iOS Screenshot Provenance (`e240f95-ios-simulator-screenshot-provenance.patch`) & Unified `GM-02` `C32..C38b` + `VERNIER` Stack (`adb9b1d-gm02-c32-to-c38-plus-vernier-audit.patch`)**:
    - `e240f95-ios-simulator-screenshot-provenance.patch` applies cleanly onto `adb9b1d0` per `MAX MOVIE SOLO` `#160#issuecomment-7366439091`.
    - `adb9b1d-gm02-c32-to-c38-plus-vernier-audit.patch` resolves the EOF hunk collision in `tests/regression.test.ts` between `C36b`, `C37b` (`plate-box`), and `C38b` (`paper.css`) so the entire `C32 + C32b + C33 + C33b + C35 + C35b + C36 + C36b + C37 + C37b + C38 + C38b` series + `VERNIER` `journal-audit.mjs` applies in a single step (`75/75` style-contract, `273/273` domain regression tests, `135/135` node test suites, `0` `eslint`/`tsc` errors).
+
+---
+
+## 14. `W28` Exact-Head Follow-Up on `#160` (`427298fc07a6facf4b212e278f7b1974507f5e99`): Repeated WebKit Alpha Failure, RSC Fail-Closed Correction, and `GM-02` `C32..C39` Integration
+
+We advanced the verification target to the current `#160` HEAD `427298fc07a6facf4b212e278f7b1974507f5e99` (PR run `47030782972`) and the latest `GM-02` `C39/C39b` transfer. No product-code delta separates `adb9b1d0` from `427298fc`: `git diff adb9b1d..427298fc -- scripts src` is empty. The exact-head CI nevertheless reports the same WebKit capture assertion again.
+
+1. **The WebKit `254 !== 255` observation repeats on `427298fc`**:
+   - `Rendered contrast (webkit)` (`47030782972`, job/check annotation `143994825364`) reports `Background PNG must be opaque 254 !== 255` at `scripts/lib/contrast-pixels.mjs:33`, called from `scripts/lib/rendered-contrast.mjs:496` inside `leaked()`.
+   - The failure occurs before contrast values are computed; this is a capture-opacity invariant failure, not a WCAG contrast result. Chromium and Firefox rendered-contrast checks pass on this run.
+   - `adb9b1d-webkit-contrast-failing-capture-retention.patch` was re-applied cleanly to `427298fc`: it still preserves `alpha === 255` as a strict requirement and writes the original/background/failing-phase PNGs before the assertion or recovery can discard the frame. It improves the next receipt; it does **not** claim to make WebKit green or stabilize the screenshot.
+   - For this `#160` run, the other unresolved checks are distinct: `Actual AT (macos-15)` and `Native iOS Safari` fail; `Accessibility axe (three engines)` is cancelled; `app-shell`, Chromium/Firefox rendered contrast, and CodeQL/security checks pass. The Native iOS annotations include `XCUITest ... SIGTERM/timedOut` and a separate `spawnSync xcrun ETIMEDOUT`. No causal link is inferred.
+
+2. **W27 RSC-predicate patch erratum and fail-closed replacement** (`427298fc-w28-reading-audit-rsc-prefetch-fail-closed.patch`):
+   - **Correction to §13 / commit `681266ea`:** the first W27 helper wrote `disposition: "UNVERIFIED_OWNER_DECISION"` for empty `relatedRsc`, but mistakenly returned `excused: true`. `reading-quality-audit.mjs` therefore placed an uncorroborated error in `expectedPageErrors` and returned early. This did not meet `MAX MOVIE SOLO`'s explicit requirement to keep uncorroborated/non-prefetch errors visible. The W27 RSC patch and W27 complete-stack patch are superseded for this predicate; use the W28 RSC patch or complete W28 stack below.
+   - W28 normalizes WebKit's exact `http: /host/...` form (alongside ordinary `http://` and host-prefixed forms), parses the target as a URL, requires exact origin, empty credentials and `_rsc` presence, then computes `relatedRsc` before classifying.
+   - Correlation follows Playwright `request.redirectedFrom()` across redirects and requires same origin plus matching `_rsc` token in the chain. Only `relatedRsc.some(entry => entry.prefetch === true)` yields `excused: true` and `"verified-cancelled-rsc-prefetch"`. Empty or non-prefetch-only evidence yields `excused: false`, `"UNVERIFIED_OWNER_DECISION"`, and falls through to `report.pageErrors` with request context. Foreign-origin, missing-`_rsc`, and wrong-message cases stay fatal/visible.
+   - The replacement test covers all **11 OCTANT R68 controls** (`#160#issuecomment-7365529327`, refinements `#160#issuecomment-7365701882` / `#160#issuecomment-7366239639`), including the exact observed string with `relatedRsc: []`, the three foreign-origin false positives, ordinary URL and case variants, non-prefetch, and an explicit `redirectedFrom()` chain whose token changes.
+
+3. **Latest `GM-02` `C39/C39b` (`РЕД.99`) integrated with `C32..C38b`** (`427298fc-gm02-c32-to-c39-plus-vernier-audit.patch`):
+   - `origin/arena/dcd061ab-deepmoviereview` supplies `C39-paper-for-the-apparatus.patch` + `C39b-apparatus-paper-test.patch` (`2b04d314`, surfaced by `1b6f576d`). Although those patches apply to clean `427298fc`, applying them after the W27 `C32..C38b` stack exposed two real integration seams: `layout.tsx` already ends with `shell/paper.css`, and the previous journal-paper regression expected that import to remain last; the C39 test hunk also targets the same EOF after the existing C37b/C38b tests.
+   - The unified GM patch resolves the seams: keeps `shell/paper.css` before the narrower `article/paper-apparatus.css`, updates the journal import-order guard, and appends the C39 citation-resolution test after the existing regression additions. It carries the complete `C32 + C32b + C33 + C33b + C35 + C35b + C36 + C36b + C37 + C37b + C38 + C38b + C39 + C39b` series plus the `VERNIER` journal audit.
+
+4. **W28 exact-head patch stack and local gates**:
+   - Modular patches apply cleanly in this order on `427298fc`: `e240f95-ios-simulator-screenshot-provenance.patch`, `adb9b1d-webkit-contrast-failing-capture-retention.patch`, `427298fc-w28-reading-audit-rsc-prefetch-fail-closed.patch`, `e240f95-windows-crlf-tests.patch`, `e240f95-ios-simctl-list-timeout.patch`, `427298fc-gm02-c32-to-c39-plus-vernier-audit.patch`.
+   - `427298fc-w28-complete-verified-stack.patch` applies independently and is byte-identical to the cumulative modular stack.
+   - On that exact stack: style-contract **76 CSS files PASS**; domain regression **274/274 PASS**; Node test suites **135/135 PASS**; changed-file `eslint` **0 errors / 0 warnings**; `tsc --noEmit` **PASS**; clean `rm -rf .next && npx next build` **PASS**.
+   - These are verification patch artifacts on the VERNIER branch. They have **not** been applied to `#160`; the WebKit alpha cause/stability, the uncorroborated RSC event, and the separate macOS/iOS failures remain explicit owner/vertical decisions.
+
+W28 patch artifacts:
+
+- `427298fc-w28-reading-audit-rsc-prefetch-fail-closed.patch`
+- `427298fc-gm02-c32-to-c39-plus-vernier-audit.patch`
+- `427298fc-w28-complete-verified-stack.patch`

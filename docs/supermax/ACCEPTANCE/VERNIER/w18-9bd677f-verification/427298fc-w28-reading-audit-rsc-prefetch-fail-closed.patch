@@ -1,0 +1,299 @@
+diff --git a/scripts/lib/webkit-rsc-prefetch-error.mjs b/scripts/lib/webkit-rsc-prefetch-error.mjs
+new file mode 100644
+index 00000000..9e9c242f
+--- /dev/null
++++ b/scripts/lib/webkit-rsc-prefetch-error.mjs
+@@ -0,0 +1,135 @@
++/**
++ * Parse and correlate a WebKit "Fetch API cannot load ... due to access control checks"
++ * page error against observed same-origin RSC requests.
++ *
++ * WebKit serializes URLs as `http: /host/path` (space + one slash), while other
++ * engines and Playwright use `http://host/path`. Parse both forms as URLs; never
++ * infer an origin from a substring of the message.
++ */
++function fatalPageError() {
++  return { matchedShape: false, excused: false, disposition: "fatal-page-error", relatedRsc: [] };
++}
++
++function requestChain(request) {
++  const chain = [];
++  const seen = new Set();
++  let current = request;
++  while (current && !seen.has(current)) {
++    seen.add(current);
++    chain.push(current);
++    if (typeof current.redirectedFrom !== "function") break;
++    try {
++      current = current.redirectedFrom();
++    } catch {
++      break;
++    }
++  }
++  return chain;
++}
++
++function requestUrl(request, fallback) {
++  try {
++    if (request && typeof request.url === "function") return new URL(request.url());
++    return new URL(fallback);
++  } catch {
++    return null;
++  }
++}
++
++function asObservedEntries(observedRscEntries) {
++  if (observedRscEntries instanceof Map) {
++    return [...observedRscEntries].map(([request, entry]) => ({ ...entry, request }));
++  }
++  return [...(observedRscEntries ?? [])].map(entry => ({ ...entry }));
++}
++
++/**
++ * Return an excuse only when the target is an exact same-origin RSC URL AND its
++ * observed request or redirect chain contains a request marked as a prefetch.
++ * A matching URL without that evidence remains a visible page error.
++ */
++export function classifyWebKitRscAccessControlError(message, base, observedRscEntries = []) {
++  const match = /^Fetch API cannot load\s+(.+?)\s+due to access control checks\.?$/i.exec(String(message ?? "").trim());
++  if (!match) return fatalPageError();
++
++  const baseUrl = new URL(base);
++  let rawTarget = match[1].trim();
++  const schemeSpaceSlash = /^(https?):\s*\/{1,2}([^/\s].*)$/i.exec(rawTarget);
++  if (schemeSpaceSlash) {
++    rawTarget = `${schemeSpaceSlash[1].toLowerCase()}://${schemeSpaceSlash[2]}`;
++  } else if (/^\/+[A-Za-z0-9.-]+(?::\d+)?\//.test(rawTarget)) {
++    rawTarget = `${baseUrl.protocol}//${rawTarget.replace(/^\/+/, "")}`;
++  }
++
++  let targetUrl;
++  try {
++    targetUrl = new URL(rawTarget);
++  } catch {
++    return fatalPageError();
++  }
++
++  if (
++    targetUrl.origin !== baseUrl.origin ||
++    targetUrl.username !== "" ||
++    targetUrl.password !== "" ||
++    !targetUrl.searchParams.has("_rsc")
++  ) {
++    return fatalPageError();
++  }
++
++  const rscToken = targetUrl.searchParams.get("_rsc");
++  const entries = asObservedEntries(observedRscEntries);
++  const entryByRequest = new Map(entries.filter(entry => entry.request).map(entry => [entry.request, entry]));
++  const relatedByRequest = new Map();
++  const relatedWithoutRequest = [];
++
++  const requestMatchesTarget = request => {
++    const url = requestUrl(request, "");
++    return Boolean(
++      url &&
++      url.origin === targetUrl.origin &&
++      url.searchParams.has("_rsc") &&
++      url.searchParams.get("_rsc") === rscToken
++    );
++  };
++
++  for (const entry of entries) {
++    if (!entry.request) {
++      const url = requestUrl(null, entry.url);
++      if (
++        url &&
++        url.origin === targetUrl.origin &&
++        url.searchParams.has("_rsc") &&
++        url.searchParams.get("_rsc") === rscToken
++      ) relatedWithoutRequest.push(entry);
++      continue;
++    }
++
++    const chain = requestChain(entry.request);
++    if (!chain.some(requestMatchesTarget)) continue;
++    for (const request of chain) {
++      const relatedEntry = entryByRequest.get(request);
++      if (relatedEntry) relatedByRequest.set(request, relatedEntry);
++    }
++  }
++
++  const withoutRequestObject = entry => {
++    const evidence = { ...entry };
++    delete evidence.request;
++    return evidence;
++  };
++  const relatedRsc = [
++    ...[...relatedByRequest.values()].map(withoutRequestObject),
++    ...relatedWithoutRequest.map(withoutRequestObject),
++  ].slice(-10);
++  const hasVerifiedPrefetch = relatedRsc.some(entry => entry.prefetch === true);
++
++  return {
++    matchedShape: true,
++    excused: hasVerifiedPrefetch,
++    disposition: hasVerifiedPrefetch ? "verified-cancelled-rsc-prefetch" : "UNVERIFIED_OWNER_DECISION",
++    targetUrl: targetUrl.href,
++    rscToken,
++    relatedRsc,
++  };
++}
+diff --git a/scripts/reading-quality-audit.mjs b/scripts/reading-quality-audit.mjs
+index 5cd6a19d..536773fc 100644
+--- a/scripts/reading-quality-audit.mjs
++++ b/scripts/reading-quality-audit.mjs
+@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
+ import { mkdirSync, writeFileSync } from "node:fs";
+ import { resolve } from "node:path";
+ import { chromium, firefox, webkit } from "playwright-core";
++import { classifyWebKitRscAccessControlError } from "./lib/webkit-rsc-prefetch-error.mjs";
+ 
+ const base = (process.env.BASE_URL ?? "http://127.0.0.1:3212").replace(/\/$/, "");
+ const name = process.env.READING_BROWSER ?? "chromium";
+@@ -80,21 +81,28 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
+   });
+   page.on("pageerror", error => {
+     const message = String(error);
+-    // Next answers an RSC prefetch carrying an unknown cache key with a 307 to the
+-    // canonical one; when the reader navigates before that redirect resolves, webkit
+-    // reports the discarded speculative fetch as "Fetch API cannot load … due to
+-    // access control checks" — same origin, no data the reader asked for, and the
+-    // link itself still works through a normal navigation. It is recorded, not
+-    // hidden, and only this shape is excused: anything else stays a page error.
+-    if (/due to access control checks/i.test(message) && message.includes("_rsc=") &&
+-      message.includes(new URL(base).host)) {
+-      report.expectedPageErrors.push({ label, phase: lifecycle.phase, page: page.url(), message });
++    const classified = classifyWebKitRscAccessControlError(message, base, rscRequests);
++    if (classified.excused) {
++      report.expectedPageErrors.push({
++        label,
++        phase: lifecycle.phase,
++        page: page.url(),
++        message,
++        targetUrl: classified.targetUrl,
++        disposition: classified.disposition,
++        relatedRsc: classified.relatedRsc,
++      });
+       return;
+     }
+-    const rsc = /[?&]_rsc=([^&\s]+)/.exec(message)?.[1];
+-    const relatedRsc = rsc ? [...rscRequests.values()].filter(entry => new URL(entry.url).searchParams.get("_rsc") === rsc).slice(-10) : [];
+     report.pageErrors.push(message);
+-    report.pageErrorContexts.push({ label, phase: lifecycle.phase, page: page.url(), message, relatedRsc });
++    report.pageErrorContexts.push({
++      label,
++      phase: lifecycle.phase,
++      page: page.url(),
++      message,
++      disposition: classified.disposition,
++      relatedRsc: classified.relatedRsc,
++    });
+   });
+   page.on("console", message => {
+     if (message.type() !== "error") return;
+diff --git a/tests/workflow-security-contract.test.mjs b/tests/workflow-security-contract.test.mjs
+index 21395ee7..15063059 100644
+--- a/tests/workflow-security-contract.test.mjs
++++ b/tests/workflow-security-contract.test.mjs
+@@ -36,3 +36,100 @@ test("full-history scan runs on main PRs, pushes, schedule and manual dispatch",
+   assert.match(workflow, /--redact/);
+   assert.match(workflow, /--network none/);
+ });
++
++test("WebKit RSC page errors require parsed same-origin URL and observed prefetch evidence (11 OCTANT R68 controls)", async () => {
++  const { classifyWebKitRscAccessControlError } = await import("../scripts/lib/webkit-rsc-prefetch-error.mjs");
++  const base = "http://127.0.0.1:3212";
++  const observed = "Fetch API cannot load http: /127.0.0.1:3212/methodology?_rsc=LVGQgsQG-zdr86pA due to access control checks.";
++  const entry = (url, prefetch, outcome = "failed: cancelled") => ({ url, prefetch, outcome });
++  const prefetched = entry("http://127.0.0.1:3212/methodology?_rsc=k", true);
++  const classify = (message, entries = []) => classifyWebKitRscAccessControlError(message, base, entries);
++
++  // 1. Exact observed WebKit form, but the archived event had relatedRsc: [].
++  const observedUncorroborated = classify(observed);
++  assert.equal(observedUncorroborated.excused, false);
++  assert.equal(observedUncorroborated.disposition, "UNVERIFIED_OWNER_DECISION");
++  assert.deepEqual(observedUncorroborated.relatedRsc, []);
++
++  // 2. Same origin, different path: a correlated RSC token is allowed.
++  const otherPath = classify(
++    "Fetch API cannot load http: /127.0.0.1:3212/films?_rsc=k due to access control checks.",
++    [prefetched],
++  );
++  assert.equal(otherPath.excused, true);
++  assert.equal(otherPath.disposition, "verified-cancelled-rsc-prefetch");
++
++  // 3–5. Foreign origin with our host in query, userinfo, or path stays visible.
++  const foreignMessages = [
++    "Fetch API cannot load https: /evil.test/steal?next=127.0.0.1:3212&_rsc=k due to access control checks.",
++    "Fetch API cannot load https: /127.0.0.1:3212@evil.test/x?_rsc=k due to access control checks.",
++    "Fetch API cannot load https: /evil.test/127.0.0.1:3212/x?_rsc=k due to access control checks.",
++  ];
++  for (const message of foreignMessages) {
++    const result = classify(message, [prefetched]);
++    assert.equal(result.excused, false);
++    assert.equal(result.disposition, "fatal-page-error");
++  }
++
++  // 6. Same-origin _rsc URL without a prefetch header remains an owner decision.
++  const nonPrefetch = classify(
++    "Fetch API cannot load http: /127.0.0.1:3212/api/private?_rsc=k due to access control checks.",
++    [entry("http://127.0.0.1:3212/api/private?_rsc=k", false)],
++  );
++  assert.equal(nonPrefetch.excused, false);
++  assert.equal(nonPrefetch.disposition, "UNVERIFIED_OWNER_DECISION");
++  assert.equal(nonPrefetch.relatedRsc[0].prefetch, false);
++
++  // 7. The predicate has no engine argument: an equivalent correlated event is handled the same way.
++  const otherEngineSameMessage = classify(observed.replace("LVGQgsQG-zdr86pA", "k"), [prefetched]);
++  assert.equal(otherEngineSameMessage.excused, true);
++
++  // 8. RSC-shaped message without an _rsc key is not excused.
++  const noRscKey = classify("Fetch API cannot load http: /127.0.0.1:3212/methodology due to access control checks.", [prefetched]);
++  assert.equal(noRscKey.excused, false);
++  assert.equal(noRscKey.disposition, "fatal-page-error");
++
++  // 9. A different error phrase does not enter this narrow exception.
++  const otherPhrase = classify("TypeError: Load failed http: /127.0.0.1:3212/methodology?_rsc=k", [prefetched]);
++  assert.equal(otherPhrase.excused, false);
++  assert.equal(otherPhrase.disposition, "fatal-page-error");
++
++  // 10. Standard `http://` form is parsed, but still needs evidence.
++  const standardUrl = classify("Fetch API cannot load http://127.0.0.1:3212/methodology?_rsc=k due to access control checks", [prefetched]);
++  assert.equal(standardUrl.excused, true);
++
++  // 11. Error-phrase matching is case-insensitive, with the same evidence requirement.
++  const upperCase = classify(observed.replace("due to access control checks", "DUE TO ACCESS CONTROL CHECKS"), [
++    entry("http://127.0.0.1:3212/methodology?_rsc=LVGQgsQG-zdr86pA", true),
++  ]);
++  assert.equal(upperCase.excused, true);
++
++  // Redirect correlation follows request.redirectedFrom(), even when the _rsc token changes.
++  const originalRequest = { url: () => "http://127.0.0.1:3212/methodology?_rsc=original", redirectedFrom: () => null };
++  const redirectedRequest = {
++    url: () => "http://127.0.0.1:3212/films?_rsc=redirected",
++    redirectedFrom: () => originalRequest,
++  };
++  const redirected = classify(
++    "Fetch API cannot load http: /127.0.0.1:3212/films?_rsc=redirected due to access control checks.",
++    new Map([
++      [originalRequest, entry(originalRequest.url(), true, "failed: cancelled")],
++      [redirectedRequest, entry(redirectedRequest.url(), false, "failed")],
++    ]),
++  );
++  assert.equal(redirected.excused, true);
++  assert.equal(redirected.disposition, "verified-cancelled-rsc-prefetch");
++  assert.deepEqual(redirected.relatedRsc.map(item => item.prefetch), [false, true]);
++
++  // No request correlation and a recorded non-prefetch both remain visible to pageErrors.
++  const audit = readFileSync(resolve(root, "scripts/reading-quality-audit.mjs"), "utf8");
++  const pageErrorHandler = /page\.on\("pageerror", error => \{([\s\S]*?)\n  \}\);/.exec(audit)?.[1];
++  assert.ok(pageErrorHandler, "the reading audit installs its page-error classifier");
++  const expected = pageErrorHandler.indexOf("report.expectedPageErrors.push");
++  const earlyReturn = pageErrorHandler.indexOf("return;");
++  const visibleFailure = pageErrorHandler.indexOf("report.pageErrors.push(message)");
++  assert.ok(expected >= 0 && earlyReturn > expected && visibleFailure > earlyReturn,
++    "only a correlated prefetch returns early; every unverified error reaches pageErrors");
++  assert.ok(pageErrorHandler.includes("report.pageErrorContexts.push("),
++    "visible unverified errors retain their request-correlation context");
++});
