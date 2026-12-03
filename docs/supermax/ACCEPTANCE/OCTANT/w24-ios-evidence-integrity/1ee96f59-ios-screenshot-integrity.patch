@@ -1,0 +1,58 @@
+diff --git a/scripts/lib/simulator-screenshot.mjs b/scripts/lib/simulator-screenshot.mjs
+index 028c0649..00000000 100644
+--- a/scripts/lib/simulator-screenshot.mjs
++++ b/scripts/lib/simulator-screenshot.mjs
+@@ -1,6 +1,11 @@
+ import assert from "node:assert/strict";
+ 
+ const PNG_HEADER = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
++// A truncated capture keeps a valid header but loses the closing IEND chunk,
++// so header-only validation accepted partial screenshots as native evidence.
++const PNG_IEND = Buffer.from([0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82]);
++const isCompletePng = bytes => Buffer.isBuffer(bytes) && bytes.length > PNG_HEADER.length + PNG_IEND.length &&
++  bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER) && bytes.subarray(-PNG_IEND.length).equals(PNG_IEND);
+ const DEVICE_ID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+ 
+ /**
+@@ -33,16 +38,15 @@
+     }
+ 
+     if (commandError && commandError.code !== "ETIMEDOUT") throw commandError;
+-    if (bytes && Buffer.isBuffer(bytes) && bytes.length > PNG_HEADER.length &&
+-      bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER)) {
+-      return { bytes, attempts: attempt, recoveredFromTimeout: Boolean(commandError) };
++    if (isCompletePng(bytes)) {
++      // lastError, not commandError: on a successful retry commandError is unset,
++      // so the flag reported false exactly in the recovery it exists to record.
++      return { bytes, attempts: attempt, recoveredFromTimeout: Boolean(lastError) };
+     }
+ 
+     if (!commandError) {
+-      assert.ok(bytes && Buffer.isBuffer(bytes) && bytes.length > PNG_HEADER.length,
+-        "Native simulator display capture must be a real PNG");
+-      assert.ok(bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER),
+-        "Native simulator display capture must be a real PNG");
++      assert.ok(isCompletePng(bytes),
++        "Native simulator display capture must be a real PNG with a complete IEND chunk");
+     }
+     if (attempt === 2) throw commandError ?? new Error("Native simulator display capture failed without a valid PNG");
+   }
+diff --git a/tests/ios-gesture.test.mjs b/tests/ios-gesture.test.mjs
+index 9993d83e..00000000 100644
+--- a/tests/ios-gesture.test.mjs
++++ b/tests/ios-gesture.test.mjs
+@@ -729,7 +729,13 @@
+ 
+ test("native Simulator screenshot retries only ETIMEDOUT and still requires a valid PNG", () => {
+   const udid = "01234567-89ab-cdef-0123-456789abcdef";
+-  const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x01]);
++  // A real capture is a complete PNG: header, body, closing IEND. The former
++  // 9-byte fixture had no IEND, so it could not exercise completeness.
++  const png = Buffer.concat([
++    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
++    Buffer.from([0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52]),
++    Buffer.from([0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82]),
++  ]);
+   const timeout = () => Object.assign(new Error("simctl timed out"), { code: "ETIMEDOUT" });
+   const missing = () => Object.assign(new Error("capture not written"), { code: "ENOENT" });
+ 
