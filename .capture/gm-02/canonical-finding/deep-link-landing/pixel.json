@@ -1,0 +1,48 @@
+[
+ {
+  "label": "NOISE before 768",
+  "pct": 0.0,
+  "max": 0
+ },
+ {
+  "label": "NOISE after 768",
+  "pct": 0.0,
+  "max": 0
+ },
+ {
+  "label": "A/B landing viewport 768",
+  "pct": 8.51,
+  "max": 239
+ },
+ {
+  "label": "alignment 768",
+  "best": [
+   0.0,
+   11,
+   42
+  ]
+ },
+ {
+  "label": "NOISE before 1440",
+  "pct": 0.0,
+  "max": 0
+ },
+ {
+  "label": "NOISE after 1440",
+  "pct": 0.0,
+  "max": 0
+ },
+ {
+  "label": "A/B landing viewport 1440",
+  "pct": 4.623,
+  "max": 239
+ },
+ {
+  "label": "alignment 1440",
+  "best": [
+   0.0,
+   1,
+   42
+  ]
+ }
+]

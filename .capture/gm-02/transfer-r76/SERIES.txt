@@ -4,3 +4,6 @@ C34b-verdict-core-static-parity-tests.patch
 
 C35-reel-kicker-cascade-and-measure.patch
 C35b-reel-kicker-tests.patch
+
+C36-deep-link-target-stands-still.patch
+C36b-deep-link-target-tests.patch

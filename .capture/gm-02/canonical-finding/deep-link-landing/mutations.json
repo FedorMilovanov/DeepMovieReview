@@ -1,0 +1,74 @@
+[
+ {
+  "mutation": "M1 exemption deleted",
+  "exit": 1,
+  "failed": [
+   "a deep link's own section stands still while the reader is aimed at it"
+  ],
+  "reason": "the section that holds the fragment target is exempt from the rise"
+ },
+ {
+  "mutation": "M2 exemption aimed at focus",
+  "exit": 1,
+  "failed": [
+   "a deep link's own section stands still while the reader is aimed at it"
+  ],
+  "reason": "the section that holds the fragment target is exempt from the rise"
+ },
+ {
+  "mutation": "M3 exemption keeps animating",
+  "exit": 1,
+  "failed": [
+   "a deep link's own section stands still while the reader is aimed at it"
+  ],
+  "reason": "the exemption must stop the animation, not slow it down"
+ },
+ {
+  "mutation": "M4 rise keyframe deleted",
+  "exit": 1,
+  "failed": [
+   "a deep link's own section stands still while the reader is aimed at it"
+  ],
+  "reason": "the rise itself is unchanged"
+ },
+ {
+  "mutation": "M5 rise killed everywhere",
+  "exit": 1,
+  "failed": [
+   "a deep link's own section stands still while the reader is aimed at it"
+  ],
+  "reason": "every other section keeps the rise"
+ },
+ {
+  "mutation": "M6 rise becomes time-based",
+  "exit": 1,
+  "failed": [
+   "a deep link's own section stands still while the reader is aimed at it"
+  ],
+  "reason": "the rise stays scroll-linked, not time-based"
+ },
+ {
+  "mutation": "M7 print guard removed",
+  "exit": 1,
+  "failed": [
+   "a deep link's own section stands still while the reader is aimed at it"
+  ],
+  "reason": "print stops the rise everywhere"
+ },
+ {
+  "mutation": "M8 reduced-motion guard removed",
+  "exit": 1,
+  "failed": [
+   "a deep link's own section stands still while the reader is aimed at it"
+  ],
+  "reason": "reduced motion stops the rise everywhere"
+ },
+ {
+  "mutation": "M9 rise amplitude changed",
+  "exit": 1,
+  "failed": [
+   "a deep link's own section stands still while the reader is aimed at it"
+  ],
+  "reason": "the rise itself is unchanged"
+ }
+]

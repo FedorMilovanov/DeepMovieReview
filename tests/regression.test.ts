@@ -5894,6 +5894,46 @@ test("tilt never keeps a position the pointer no longer holds", () => {
   }
 });
 
+test("a deep link's own section stands still while the reader is aimed at it", () => {
+  const css = readFileSync("src/styles/optics/entrance.css", "utf8");
+  // The entrance rise is scroll-linked: `animation-timeline: view()` resolves
+  // against scroll position, so the target is still displaced by up to 34px when
+  // the browser aims the fragment at it. The jump is computed against that
+  // displaced geometry, then the timeline re-resolves and the displacement
+  // collapses — the heading ends ABOVE the declared line. Measured without
+  // scripting on the article deep link: -34.20px at 768 (4/4 runs) and -34.33px
+  // at 1440 (2/4 runs, timing dependent), -33.59px at 390, and -34.06px on the
+  // evidence anchor at 1440. With the exception: |delta| <= 0.41px everywhere.
+  const supports = /@supports \(animation-timeline: view\(\)\) \{([\s\S]*?)\n\}/.exec(css)?.[1];
+  assert.ok(supports, "the scroll-reveal lives in a view-timeline support block");
+  const exception = /\.sectionRule:is\(:target,\s*:has\(:target\)\)\s*\{([^}]*)\}/.exec(supports!);
+  assert.ok(exception, "the section that holds the fragment target is exempt from the rise");
+  assert.ok(/animation:\s*none/.test(exception![1]), "the exemption must stop the animation, not slow it down");
+  // The exemption is scoped to the target. Killing the rise everywhere would
+  // also "fix" the landing, and would quietly delete the owner's choreography.
+  const base = /\.sectionRule\s*\{([^}]*)\}/.exec(supports!);
+  assert.ok(base && /animation:\s*dmrSectionReveal both/.test(base[1]), "every other section keeps the rise");
+  assert.ok(/animation-timeline:\s*view\(\)/.test(base![1]), "the rise stays scroll-linked, not time-based");
+  assert.ok(/@keyframes dmrSectionReveal \{[\s\S]*?translateY\(34px\)/.test(css), "the rise itself is unchanged");
+  // Paper and reduced motion must still stop it for every section. Read the
+  // whole block, not a lazy span: a regex that can run past the closing brace
+  // accepts a print block that no longer lists the sections at all.
+  const blockAfter = (marker: string) => {
+    const start = css.indexOf(marker);
+    if (start < 0) return "";
+    let depth = 0;
+    for (let i = css.indexOf("{", start); i < css.length; i += 1) {
+      if (css[i] === "{") depth += 1;
+      else if (css[i] === "}" && (depth -= 1) === 0) return css.slice(start, i + 1);
+    }
+    return "";
+  };
+  const print = blockAfter("@media print");
+  assert.ok(/\.sectionRule\b/.test(print) && /animation:\s*none/.test(print), "print stops the rise everywhere");
+  const reduced = blockAfter('html[data-reduced-motion="true"] .sectionRule');
+  assert.ok(/animation:\s*none/.test(reduced), "reduced motion stops the rise everywhere");
+});
+
 test("the page survives paper, anchors and the sticky header", () => {
   // Three failures that only a browser shows, and that are cheap to keep out:
   // a print render with no scroll timeline, a jump link that lands under the

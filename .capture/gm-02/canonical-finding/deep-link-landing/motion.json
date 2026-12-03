@@ -1,0 +1,334 @@
+[
+ {
+  "build": "before",
+  "hash": "",
+  "sections": [
+   {
+    "cls": "sectionRule articleSection",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": -2097.5
+   },
+   {
+    "cls": "sectionRule articleReveal",
+    "transform": "matrix(1, 0, 0, 1, 0, 34)",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 962.1
+   },
+   {
+    "cls": "sectionRule filmOutlineSection",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 3971.3
+   },
+   {
+    "cls": "sectionRule",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 4501.5
+   },
+   {
+    "cls": "sectionRule",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 5141.1
+   },
+   {
+    "cls": "sectionRule filmSceneTable",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 5705.3
+   },
+   {
+    "cls": "sectionRule filmEvidenceMap",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 8043.8
+   },
+   {
+    "cls": "sectionRule filmModule filmModuleS",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 10512.2
+   },
+   {
+    "cls": "sectionRule filmModule",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 11310.2
+   },
+   {
+    "cls": "sectionRule filmModule meaningSect",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 12608.4
+   },
+   {
+    "cls": "sectionRule filmModule filmSources",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 13934.3
+   }
+  ]
+ },
+ {
+  "build": "before",
+  "hash": "#article-reveal-title",
+  "sections": [
+   {
+    "cls": "sectionRule articleSection",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": -2245.5
+   },
+   {
+    "cls": "sectionRule articleReveal",
+    "transform": "matrix(1, 0, 0, 1, 0, 3.59121)",
+    "anim": "dmrSectionReveal",
+    "hasTarget": true,
+    "top": 783.7
+   },
+   {
+    "cls": "sectionRule filmOutlineSection",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 3823.3
+   },
+   {
+    "cls": "sectionRule",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 4353.5
+   },
+   {
+    "cls": "sectionRule",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 4993.1
+   },
+   {
+    "cls": "sectionRule filmSceneTable",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 5557.3
+   },
+   {
+    "cls": "sectionRule filmEvidenceMap",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 7895.8
+   },
+   {
+    "cls": "sectionRule filmModule filmModuleS",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 10364.2
+   },
+   {
+    "cls": "sectionRule filmModule",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 11162.2
+   },
+   {
+    "cls": "sectionRule filmModule meaningSect",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 12460.4
+   },
+   {
+    "cls": "sectionRule filmModule filmSources",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 13786.3
+   }
+  ]
+ },
+ {
+  "build": "after",
+  "hash": "",
+  "sections": [
+   {
+    "cls": "sectionRule articleSection",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": -2097.5
+   },
+   {
+    "cls": "sectionRule articleReveal",
+    "transform": "matrix(1, 0, 0, 1, 0, 34)",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 962.1
+   },
+   {
+    "cls": "sectionRule filmOutlineSection",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 3971.3
+   },
+   {
+    "cls": "sectionRule",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 4501.5
+   },
+   {
+    "cls": "sectionRule",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 5141.1
+   },
+   {
+    "cls": "sectionRule filmSceneTable",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 5705.3
+   },
+   {
+    "cls": "sectionRule filmEvidenceMap",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 8043.8
+   },
+   {
+    "cls": "sectionRule filmModule filmModuleS",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 10512.2
+   },
+   {
+    "cls": "sectionRule filmModule",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 11310.2
+   },
+   {
+    "cls": "sectionRule filmModule meaningSect",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 12608.4
+   },
+   {
+    "cls": "sectionRule filmModule filmSources",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 13934.3
+   }
+  ]
+ },
+ {
+  "build": "after",
+  "hash": "#article-reveal-title",
+  "sections": [
+   {
+    "cls": "sectionRule articleSection",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": -2245.5
+   },
+   {
+    "cls": "sectionRule articleReveal",
+    "transform": "none",
+    "anim": "none",
+    "hasTarget": true,
+    "top": 780.1
+   },
+   {
+    "cls": "sectionRule filmOutlineSection",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 3823.3
+   },
+   {
+    "cls": "sectionRule",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 4353.5
+   },
+   {
+    "cls": "sectionRule",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 4993.1
+   },
+   {
+    "cls": "sectionRule filmSceneTable",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 5557.3
+   },
+   {
+    "cls": "sectionRule filmEvidenceMap",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 7895.8
+   },
+   {
+    "cls": "sectionRule filmModule filmModuleS",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 10364.2
+   },
+   {
+    "cls": "sectionRule filmModule",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 11162.2
+   },
+   {
+    "cls": "sectionRule filmModule meaningSect",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 12460.4
+   },
+   {
+    "cls": "sectionRule filmModule filmSources",
+    "transform": "none",
+    "anim": "dmrSectionReveal",
+    "hasTarget": false,
+    "top": 13786.3
+   }
+  ]
+ }
+]

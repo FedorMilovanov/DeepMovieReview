@@ -23,6 +23,21 @@
     animation-timeline: view();
     animation-range: entry 0% entry 42%;
   }
+
+  /* РЕД.96 — a section the reader is being aimed at must be still.
+     A view timeline resolves against scroll position, so the entrance rise is
+     still displacing the target when the browser aims the fragment at it: the
+     jump is computed against the displaced geometry, then the timeline
+     re-resolves at the new position and the displacement collapses, leaving the
+     heading up to 34px ABOVE the declared landing line. Measured without
+     scripting on the article deep link: -33.59px at 390 and -34.33px at 1440
+     (320 and 768 happened to land already settled). With scripting the
+     reference hold re-aims and hides it; a reader without it keeps the miss.
+     Only the target's own section stands still — every other section keeps the
+     rise, and reduced motion and print already stop it everywhere. */
+  .sectionRule:is(:target, :has(:target)) {
+    animation: none;
+  }
 }
 
 /* A view timeline does not advance on paper or in a paginated renderer, so
