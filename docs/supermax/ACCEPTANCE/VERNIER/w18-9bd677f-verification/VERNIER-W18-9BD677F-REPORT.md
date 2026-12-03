@@ -209,3 +209,24 @@ W28 patch artifacts:
 - `427298fc-w28-reading-audit-rsc-prefetch-fail-closed.patch`
 - `427298fc-gm02-c32-to-c39-plus-vernier-audit.patch`
 - `427298fc-w28-complete-verified-stack.patch`
+
+---
+
+## 15. `W29` Exact-Head Replay on Current `#160` (`ef1a578a6cea8deddb6a283c276c9b43b416426a`): W28 Bundle Reapplies; Preview Content Requires the Runtime Flag
+
+The current `#160` head advanced from `427298fc` to `ef1a578a`. The intervening changes are documentation-only (`docs/supermax/ACCEPTANCE-MATRIX.md` and `docs/supermax/INTEGRATION-CANDIDATE.md`); `git diff 427298fc..ef1a578a -- scripts src` is empty. The latter records an important reproduction detail: `DMR_PREVIEW_CONTENT_ENABLED=true` is required **both when building and when running `next start`**.
+
+1. **W28 exact-head reapplication**:
+   - `427298fc-w28-complete-verified-stack.patch` applies cleanly to `ef1a578a`.
+   - After staging the applied files, its tracked diff is byte-identical to the W28 patch. No new W29 product patch is needed; W28 remains the applicable bundle on this docs-only head.
+2. **Production preview-flag smoke on the same build**:
+   - Built with `DMR_PREVIEW_CONTENT_ENABLED=true npx next build` — **PASS**, 27 static pages generated.
+   - Started the same build **without** the runtime flag: `GET /films/pilot-film` returned **404** (`robots: noindex`).
+   - Started it again **with** `DMR_PREVIEW_CONTENT_ENABLED=true`: the same route returned **200**, title `Pilot Film · CAUSTICS`, body contained `pilot-film`, and `robots` was `noindex, nofollow`.
+   - Both local servers were stopped after the requests. This is a focused route smoke, **not** the separately reported 562-case browser audit. Results are recorded in `ef1a578a-w29-preview-runtime-flag-smoke.json`.
+3. **Gates on `ef1a578a` + W28 stack**: style-contract **76 CSS PASS**; domain regressions **274/274 PASS**; Node tests **135/135 PASS**; changed-file ESLint **0 errors / 0 warnings**; `tsc --noEmit` **PASS**; production build with preview flag **PASS**.
+4. **`#160` CI is still in progress; no completion verdict is claimed**:
+   - Run `47119379986` is on exact head `ef1a578a` and was still `in_progress` at read-back. Completed checks include `Actual AT (macos-15)` (**pass**), `Actual AT (windows-2022)`, axe, Chromium/Firefox rendered contrast, and CodeQL/security.
+   - `app-shell`, `Rendered contrast (webkit)`, `Native iOS Safari`, and Swift CodeQL were still pending. The macOS Actual AT pass is on the same product code that failed on `427298fc`; this is not evidence that the documentation commit fixed it. The WebKit result for `ef1a578a` is not yet known.
+
+No product code or CI was changed on `#160`; W28 remains a verification-only patch stack on the VERNIER branch.

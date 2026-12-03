@@ -1,0 +1,24 @@
+{
+  "head": "ef1a578a6cea8deddb6a283c276c9b43b416426a",
+  "w28Bundle": "427298fc-w28-complete-verified-stack.patch",
+  "w28BundleApply": "clean; resulting tracked diff byte-identical to the W28 bundle",
+  "build": {
+    "command": "DMR_PREVIEW_CONTENT_ENABLED=true npx next build",
+    "result": "PASS",
+    "staticPagesGenerated": 27
+  },
+  "route": "/films/pilot-film",
+  "runtimeFlagOmitted": {
+    "serverCommand": "npx next start --hostname 127.0.0.1 --port 4217",
+    "httpStatus": 404,
+    "robotsMeta": "noindex"
+  },
+  "runtimeFlagEnabled": {
+    "serverCommand": "DMR_PREVIEW_CONTENT_ENABLED=true npx next start --hostname 127.0.0.1 --port 4218",
+    "httpStatus": 200,
+    "title": "Pilot Film · CAUSTICS",
+    "bodyContainsPilotFilm": true,
+    "robotsMeta": "noindex, nofollow"
+  },
+  "note": "Both requests used the same build, which had the preview flag enabled. The request-time flag is also required for preview content. Both local smoke servers were stopped after verification."
+}
