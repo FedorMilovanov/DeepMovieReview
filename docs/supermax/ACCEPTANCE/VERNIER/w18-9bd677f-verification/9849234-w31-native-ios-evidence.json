@@ -1,0 +1,442 @@
+{
+  "target": {
+    "pr": 160,
+    "head": "9849234ce5dbec9ea2ac6621ef15cb7008c23dd3",
+    "runId": 47130898785,
+    "runUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47130898785",
+    "state": "OPEN"
+  },
+  "relationToPreviousExactHead": {
+    "from": "ef1a578a6cea8deddb6a283c276c9b43b416426a",
+    "changedFiles": [
+      "scripts/reading-quality-audit.mjs"
+    ],
+    "nativeSafariHarnessChanged": false
+  },
+  "ci": {
+    "jobCount": 12,
+    "success": 11,
+    "failure": 1,
+    "soleFailedJob": "Native iOS Safari",
+    "nativeJob": {
+      "id": 144339979922,
+      "labels": [
+        "macos-26"
+      ],
+      "runnerName": "GitHub Actions 1000330236",
+      "startedAt": "2026-12-03T15:05:38Z",
+      "completedAt": "2026-12-03T15:37:54Z",
+      "failedStep": {
+        "name": "Native iOS Safari on installed iPhone Simulator",
+        "startedAt": "2026-12-03T15:06:53Z",
+        "completedAt": "2026-12-03T15:35:52Z"
+      }
+    },
+    "otherCoreCiChecksPassed": [
+      "app-shell",
+      "Rendered contrast (chromium)",
+      "Rendered contrast (firefox)",
+      "Rendered contrast (webkit)",
+      "Actual AT (macos-15)",
+      "Actual AT (windows-2022)",
+      "Accessibility axe (three engines)",
+      "Full CodeQL (actions)",
+      "Full CodeQL (javascript)",
+      "Full CodeQL (python)",
+      "Swift CodeQL (native test harness)"
+    ]
+  },
+  "exactEvidenceReadback": {
+    "method": "GitHub Checks API annotations, decoded with repository evidence-transfer.mjs; raw Actions ZIP not needed for this readback",
+    "actualIos": {
+      "rootCheckId": 144374236265,
+      "partCheckIds": [
+        144374245053,
+        144374251956
+      ],
+      "revision": "9849234ce5dbec9ea2ac6621ef15cb7008c23dd3",
+      "chunkCount": 2481,
+      "compressedBytes": 7442181,
+      "compressedSha256": "0c993d90bfcacd07d32c086e76bb4b4ee8018f77e9e199799a1ea5e441cbe5a2",
+      "readbackVerified": true
+    },
+    "gesture": {
+      "checkId": 144375260017,
+      "revision": "9849234ce5dbec9ea2ac6621ef15cb7008c23dd3",
+      "chunkCount": 2,
+      "compressedBytes": 3130,
+      "compressedSha256": "d3b68350f795e4f8f545ede3d2a11b380cedbdf024884d51a835321dd812ae24",
+      "readbackVerified": true
+    },
+    "artifact": {
+      "id": 15743336996,
+      "name": "actual-ios-9849234ce5dbec9ea2ac6621ef15cb7008c23dd3",
+      "sizeBytes": 14857195,
+      "expired": false,
+      "rawZipDownloaded": false
+    }
+  },
+  "safariDriverStage": {
+    "phaseAtFailure": "XCUITest native menus, scroll, scene and spoiler input on independent iPhone",
+    "failures": [
+      "AssertionError [ERR_ASSERTION]: XCUITest failed or timed out: {\"code\":null,\"signal\":\"SIGTERM\",\"timedOut\":true}\n\nnull !== 0\n\n    at runNativeGestureXCTest (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/ios-xctest-gesture.mjs:298:12)\n    at async runAndRecordNativeGesture (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:52:5)\n    at async runNativeGestureWithOneIsolatedRetry (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:84:9)\n    at async file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:148:5\n    at async withFreshGestureSimulator (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/ios-fresh-simulator.mjs:60:14)\n    at async runNativeGestureOnIndependentSimulator (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:141:3)\n    at async file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:366:3 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: null,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}"
+    ],
+    "violations": 0,
+    "incomplete": 0,
+    "actions": [
+      {
+        "route": "/",
+        "ready": true,
+        "width": 402,
+        "height": 714,
+        "documentScrollWidth": 402,
+        "lang": "ru",
+        "h1Count": 1,
+        "menu": {
+          "expanded": "false",
+          "inert": true,
+          "visible": false,
+          "rect": {
+            "left": 303.46875,
+            "right": 381.90625,
+            "top": 8.5,
+            "height": 44,
+            "width": 78.4375,
+            "bottom": 52.5
+          }
+        },
+        "conditions": {
+          "documentComplete": true,
+          "hitContained": true,
+          "elementPresent": true,
+          "fontsLoaded": true,
+          "visibleRect": true
+        }
+      },
+      {
+        "route": "/films",
+        "ready": true,
+        "width": 402,
+        "height": 714,
+        "documentScrollWidth": 402,
+        "lang": "ru",
+        "h1Count": 1,
+        "menu": {
+          "expanded": "false",
+          "inert": true,
+          "visible": false,
+          "rect": {
+            "left": 303.46875,
+            "right": 381.90625,
+            "top": 9.5,
+            "height": 44,
+            "width": 78.4375,
+            "bottom": 53.5
+          }
+        },
+        "conditions": {
+          "documentComplete": true,
+          "hitContained": true,
+          "elementPresent": true,
+          "fontsLoaded": true,
+          "visibleRect": true
+        }
+      },
+      {
+        "route": "/films/the-truman-show/article?spoilers=full",
+        "ready": true,
+        "width": 402,
+        "height": 714,
+        "documentScrollWidth": 402,
+        "lang": "ru",
+        "h1Count": 1,
+        "menu": {
+          "expanded": "false",
+          "inert": true,
+          "visible": false,
+          "rect": {
+            "left": 303.46875,
+            "right": 381.90625,
+            "top": 9.5,
+            "height": 44,
+            "width": 78.4375,
+            "bottom": 53.5
+          }
+        },
+        "conditions": {
+          "documentComplete": true,
+          "hitContained": true,
+          "elementPresent": true,
+          "fontsLoaded": true,
+          "visibleRect": true
+        }
+      },
+      {
+        "route": "/films/the-truman-show/making",
+        "ready": true,
+        "width": 402,
+        "height": 714,
+        "documentScrollWidth": 402,
+        "lang": "ru",
+        "h1Count": 1,
+        "menu": {
+          "expanded": "false",
+          "inert": true,
+          "visible": false,
+          "rect": {
+            "left": 303.46875,
+            "right": 381.90625,
+            "top": 9.5,
+            "height": 44,
+            "width": 78.4375,
+            "bottom": 53.5
+          }
+        },
+        "conditions": {
+          "documentComplete": true,
+          "hitContained": true,
+          "elementPresent": true,
+          "fontsLoaded": true,
+          "visibleRect": true
+        }
+      }
+    ],
+    "screenshotCount": 6,
+    "screenshotTransport": {
+      "command": "simctl io screenshot",
+      "count": 6,
+      "attempts": 1,
+      "recoveredFromTimeout": false
+    },
+    "screenshots": [
+      {
+        "route": "/",
+        "bytes": 2101109,
+        "width": 1206,
+        "height": 2622,
+        "rgbaBytes": 12648528,
+        "sha256": "058adcbc9d4acdbb549c59f4b150e46d960c205ad8fa9a5f40bbf3f8af098471"
+      },
+      {
+        "route": "/films",
+        "bytes": 397973,
+        "width": 1206,
+        "height": 2622,
+        "rgbaBytes": 12648528,
+        "sha256": "a6f74c289bce7f572196e7a7a1c43146db6ec1866b039bae1be886efd6979446"
+      },
+      {
+        "route": "/films/the-truman-show/article?spoilers=full",
+        "bytes": 1816202,
+        "width": 1206,
+        "height": 2622,
+        "rgbaBytes": 12648528,
+        "sha256": "e05961dc590170683bd1abfdb94ae9f5ead6e5f1a51c9142b073c3ae6c21ac81"
+      },
+      {
+        "route": "/films/the-truman-show/article?spoilers=full — FULL spoiler target before XCUITest",
+        "bytes": 1816584,
+        "width": 1206,
+        "height": 2622,
+        "rgbaBytes": 12648528,
+        "sha256": "9eea11d753bf82c2695dbfd6f564e299a557d6ee53b0a8b2f47e6694962e8ebc"
+      },
+      {
+        "route": "/films/the-truman-show/making",
+        "bytes": 905969,
+        "width": 1206,
+        "height": 2622,
+        "rgbaBytes": 12648528,
+        "sha256": "a97fea8cb1f0e57fc22daa1aeb4abac17180d242e3773ff51c4edb3caeba093f"
+      },
+      {
+        "route": "/films/the-truman-show?spoilers=none#scene-truman-sc-day-10909 — support before input",
+        "bytes": 503956,
+        "width": 1206,
+        "height": 2622,
+        "rgbaBytes": 12648528,
+        "sha256": "2b39cf640bf9b6986ff34d8f05fd78eaf42f24ff0524258d0dc89f2d434c0189"
+      }
+    ],
+    "spoilerTarget": {
+      "route": "/films/the-truman-show/article?spoilers=full",
+      "rect": {
+        "x": 31.484375,
+        "height": 44,
+        "bottom": 58603.21875,
+        "y": 58559.21875,
+        "width": 166.3125,
+        "left": 31.484375,
+        "top": 58559.21875,
+        "right": 197.796875
+      },
+      "innerWidth": 402,
+      "innerHeight": 714,
+      "hitContained": false
+    },
+    "sceneSupport": {
+      "hitContained": true,
+      "innerHeight": 714,
+      "conditions": {
+        "documentComplete": true,
+        "hitContained": true,
+        "elementPresent": true,
+        "fontsLoaded": true,
+        "visibleRect": true
+      },
+      "scrollLeft": 0,
+      "rect": {
+        "x": 41.28125,
+        "height": 44,
+        "bottom": 237.0625,
+        "y": 193.0625,
+        "width": 95.015625,
+        "left": 41.28125,
+        "top": 193.0625,
+        "right": 136.296875
+      },
+      "wrap": {
+        "x": 31.484375,
+        "height": 656,
+        "bottom": 637.234375,
+        "y": -18.765625,
+        "width": 339.015625,
+        "left": 31.484375,
+        "top": -18.765625,
+        "right": 370.5
+      },
+      "innerWidth": 402,
+      "ready": true
+    }
+  },
+  "independentNativeGestureStage": {
+    "phase": "XCUITest four native menus, swipe, scene and spoiler input",
+    "attempted": true,
+    "device": {
+      "name": "DMR isolated native retry",
+      "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+      "physicalDevice": false
+    },
+    "lifecycle": [
+      {
+        "phase": "original-shutdown",
+        "originalUdid": "7F81FA48-EEA2-44A5-AC62-55FB6DDF82EA"
+      },
+      {
+        "phase": "created",
+        "device": {
+          "name": "DMR isolated native retry",
+          "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+          "physicalDevice": false
+        }
+      },
+      {
+        "phase": "bootstatus",
+        "elapsedMs": 167812,
+        "timeoutMs": 480000
+      },
+      {
+        "phase": "native-safari-warmup",
+        "elapsedMs": 52407,
+        "timeoutMs": 120000,
+        "app": "com.apple.mobilesafari"
+      },
+      {
+        "phase": "running",
+        "deviceName": "DMR isolated native retry",
+        "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+        "safariLaunch": "com.apple.mobilesafari: 14084"
+      },
+      {
+        "phase": "deleted",
+        "udid": "C48D8B6B-14F9-400E-8C12-DAC13E14A9B3"
+      }
+    ],
+    "fullNoneBaseline": {
+      "fullSectionCount": 11,
+      "noneSectionIds": [
+        "truman-article-method"
+      ],
+      "lastFullId": "article-verdict"
+    },
+    "routeMarkerBaselines": {
+      "/films": "Индекс предпросмотра",
+      "/films/the-truman-show/making": "поиск режиссёра и город"
+    },
+    "initialNavigation": {
+      "attempts": [
+        {
+          "status": "completed"
+        }
+      ],
+      "status": "completed"
+    },
+    "proxy": {
+      "eventCount": 1,
+      "eventKinds": {
+        "menu-ready": 1
+      },
+      "observerErrors": 0,
+      "observerCancellations": 0,
+      "menuNavigations": 0
+    },
+    "xcodebuild": {
+      "command": "xcodebuild test",
+      "timeoutMs": 660000,
+      "exitCode": null,
+      "signal": "SIGTERM",
+      "timedOut": true,
+      "capturedTailLines": 55,
+      "lastLines": [
+        "warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Testing (in target 'NativeGestureUITests' from project 'NativeGesture')",
+        "RegisterExecutionPolicyException /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/dmr-ios-xctest-qXBMTO/Build/Products/Debug-iphonesimulator/NativeGestureUITests-Runner.app/PlugIns/NativeGestureUITests.xctest (in target 'NativeGestureUITests' from project 'NativeGesture')",
+        "    cd /Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-native-ui",
+        "    builtin-RegisterExecutionPolicyException /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/dmr-ios-xctest-qXBMTO/Build/Products/Debug-iphonesimulator/NativeGestureUITests-Runner.app/PlugIns/NativeGestureUITests.xctest",
+        "Touch /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/dmr-ios-xctest-qXBMTO/Build/Products/Debug-iphonesimulator/NativeGestureUITests-Runner.app/PlugIns/NativeGestureUITests.xctest (in target 'NativeGestureUITests' from project 'NativeGesture')",
+        "    cd /Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-native-ui",
+        "    /usr/bin/touch -c /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/dmr-ios-xctest-qXBMTO/Build/Products/Debug-iphonesimulator/NativeGestureUITests-Runner.app/PlugIns/NativeGestureUITests.xctest",
+        "** BUILD INTERRUPTED **"
+      ],
+      "testExecutionMarkersInCapturedTail": [],
+      "resultSummaryDiagnostic": "Command failed: xcrun xcresulttool get test-results summary --path /Users/runner/work/DeepMovieReview/DeepMovieReview/at-report/ios-gesture/independent-device/native-gesture.xcresult\n",
+      "attachmentsDiagnostic": "Command failed: xcrun xcresulttool export attachments --path /Users/runner/work/DeepMovieReview/DeepMovieReview/at-report/ios-gesture/independent-device/native-gesture.xcresult --output-path /Users/runner/work/DeepMovieReview/DeepMovieReview/at-report/ios-gesture/independent-device/attachments\n",
+      "systemTouchDiagnostics": {
+        "status": "no-observed-complete-cancellation-window"
+      }
+    },
+    "gestureEvidence": {
+      "actions": 0,
+      "screenshots": 0,
+      "failures": [
+        "AssertionError [ERR_ASSERTION]: XCUITest failed or timed out: {\"code\":null,\"signal\":\"SIGTERM\",\"timedOut\":true}\n\nnull !== 0\n\n    at runNativeGestureXCTest (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/ios-xctest-gesture.mjs:298:12)\n    at async runAndRecordNativeGesture (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:52:5)\n    at async runNativeGestureWithOneIsolatedRetry (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:84:9)\n    at async file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:148:5\n    at async withFreshGestureSimulator (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/ios-fresh-simulator.mjs:60:14)\n    at async runNativeGestureOnIndependentSimulator (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:141:3)\n    at async file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:366:3 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: null,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}"
+      ]
+    }
+  },
+  "laterPrState": {
+    "head": "92f971bc856e37aff2e4188b3f54cd1f9ff7a5f5",
+    "state": "OPEN",
+    "deltaFrom9849234": {
+      "changedFiles": ["docs/supermax/INTEGRATION-CANDIDATE.md"],
+      "productOrNativeHarnessChanged": false
+    },
+    "latestCiRunAtReadback": {
+      "id": 47201430544,
+      "head": "92f971bc856e37aff2e4188b3f54cd1f9ff7a5f5",
+      "status": "queued",
+      "conclusion": null
+    },
+    "note": "W31 is historical exact-head evidence for 9849234, not a verdict on 92f971bc or its pending CI."
+  },
+  "disposition": {
+    "observedFailure": "The bounded xcodebuild process was terminated by its configured 660000 ms deadline while the NativeGesture UI-test target was still in the Xcode build phase; the captured tail ends with ** BUILD INTERRUPTED **.",
+    "productAssertionFailureProven": false,
+    "actualXCTestExecutionProven": false,
+    "completeNativePass": false,
+    "requiredCheckRemainsFailed": true,
+    "reasonTheBuildExceededBudget": "UNPROVEN; the evidence establishes the harness deadline and build-phase termination, not why the build took over eleven minutes.",
+    "retry": "No additional isolated cancellation retry is evidenced; this was a timeout with code=null and no complete-cancellation diagnostics, not the narrow code-65 retry signature.",
+    "previousHeadDistinction": "The ef1a578a run failed earlier in xcrun screenshot/preference operations and had no route evidence. This 9849234 run successfully captured six decoded native PNGs and passed the Safari layout/hit-test routes, then timed out during the separate XCTest runner build."
+  }
+}

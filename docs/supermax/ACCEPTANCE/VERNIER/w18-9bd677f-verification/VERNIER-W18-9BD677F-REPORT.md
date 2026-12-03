@@ -276,3 +276,46 @@ These source findings are recorded as residual harness issues, not applied here.
 At a later API readback, `#160` remained open but had advanced one commit to `9849234ce5dbec9ea2ac6621ef15cb7008c23dd3`; the only changed file relative to `ef1a578a` is `scripts/reading-quality-audit.mjs`. CI run `47130898785` on `9849234` was queued / pending at that readback. Therefore §16 is a **historical exact-head finding for `ef1a578a`**, not a verdict on the newer head or its pending run. Do not merge the two results.
 
 No product source, CI workflow, PR branch, dispatch, merge, or deployment was changed by this W30 triage. The only verification deliverable is the report and its small JSON readback record on the VERNIER branch.
+
+---
+
+## 17. `W31` Exact-Head Native iOS Readback on `#160` (`9849234ce5dbec9ea2ac6621ef15cb7008c23dd3`): Safari Route Evidence Saved; the Fresh-Simulator XCTest Build Exceeded Its 11-Minute Bound
+
+After W30, `#160` advanced one commit from `ef1a578a` to `9849234`. The GitHub compare API lists only `scripts/reading-quality-audit.mjs` in that delta; the Native iOS harness is unchanged. Run [`47130898785`](https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47130898785), job `144339979922`, is now complete on **exact head `9849234`**.
+
+### 17.1 Exact run and complete Checks-API evidence readback
+
+- The CI run has **12 jobs: 11 success, 1 failure**. Native iOS Safari is the sole failed job; app-shell, both Actual AT jobs, axe, Chromium/Firefox/WebKit rendered contrast, all three full CodeQL jobs, and Swift CodeQL passed.
+- Native job `144339979922` ran on `macos-26` / runner `GitHub Actions 1000330236` from `15:05:38Z` to `15:37:54Z`. The native Safari step itself ran `15:06:53Z`–`15:35:52Z` and failed.
+- Rather than rely on the Actions ZIP redirect, I read the published accessibility evidence through GitHub's Checks API and decoded it with the repository's `scripts/lib/evidence-transfer.mjs`. The `ios-safari` evidence is pinned to `9849234`, comprises all **2,481** chunks across checks `144374236265`, `144374245053`, `144374251956`, and passes the encoded-byte count, canonical-base64, SHA-256 (`0c993d90…41cbe5a2`), gzip, and payload-revision checks. The separate `ios-gesture` receipt (`144375260017`) also decodes and verifies on `9849234` (2 chunks; SHA-256 `d3b68350…dd812ae24`). This is a lossless Checks-API readback; it does not turn a failed native job into a pass.
+- The original artifact `15743336996` (`actual-ios-9849234…`, 14,857,195 bytes) is still listed. I did not download its ZIP; the current report is based on the integrity-verified Checks payloads and the direct Actions/check annotations.
+
+### 17.2 What the regular native Safari portion did establish
+
+This run did **not** fail at the first screenshot, unlike `ef1a578a` / W30.
+
+- SafariDriver completed the four native iPhone Simulator routes `/`, `/films`, `/films/the-truman-show/article?spoilers=full`, and `/films/the-truman-show/making`. Each recorded `documentComplete`, `fontsLoaded`, visible menu-button rect, and hit-test containment as true; CSS viewport was `402×714`, document `scrollWidth` was `402`, `lang="ru"`, exactly one `main h1`, and navigation was `aria-expanded="false"`, inert, and not visible.
+- It also recorded the FULL spoiler target and the scene-support summary geometry before XCTest. The scene support was visible and hittable, inside its scroll region, with `scrollLeft === 0`.
+- **Six current-attempt Simulator screenshots were actually retained and transferred**: the four route captures, the FULL spoiler target, and the scene-support view. I independently decoded each embedded PNG with `pngjs`; all six are valid `1206×2622` images, and their byte lengths and SHA-256 hashes are in `9849234-w31-native-ios-evidence.json`. The transport receipt reports six captures, one attempt each, and no recovered timeout. These observations are real, useful partial evidence; they are Safari layout/hit-test evidence **without native touch input**.
+
+### 17.3 Exact failure: bounded `xcodebuild` stopped during the UI-test target build
+
+- SafariDriver was closed and its original iPhone 17 Pro / iOS 26.5 Simulator was shut down. The workflow then provisioned a distinct disposable iPhone 17 Pro / iOS 26.5 Simulator. The lifecycle receipt shows boot completed in `167,812 ms` (under the `480,000 ms` cap), genuine MobileSafari warm-up in `52,407 ms` (under `120,000 ms`), the new device reached `running`, and cleanup later deleted it. Baseline fetch, route-marker checks, and the initial native page navigation had completed.
+- The strict native test launched `xcodebuild test` with its existing `timeoutMs: 660000` (**11 minutes**). The child ended with `code: null`, `signal: "SIGTERM"`, `timedOut: true`; `runNativeGestureXCTest` then failed at its required `run.code === 0` assertion (`ios-xctest-gesture.mjs:298`).
+- The retained 55-line `xcodebuild` tail is still in build operations for `NativeGestureUITests.xctest` (copy/register/touch of XCTest frameworks and the test bundle) and ends in **`** BUILD INTERRUPTED **`**. There is no `Test Case`, `Test Suite`, `Testing started`, or `** TEST` marker in that captured tail. The follow-up `xcresulttool get test-results summary` and attachment export both failed; no test-result summary was produced.
+- The independent gesture payload has **zero actions and zero screenshots**. The passive proxy saw one `menu-ready` from initial page navigation, but no native menus or gestures; `menuNavigations` is empty. `systemTouchDiagnostics.status` is `no-observed-complete-cancellation-window`.
+- Do not mistake the device name `DMR isolated native retry` for a second attempt. It is the one normal fresh Simulator used to isolate XCTest from SafariDriver. The narrow cancellation retry policy requires a completed XCTest cancellation signature (`code === 65`, not timed out, with the matching result bundle and system-log window); this run instead has `code === null`, a harness timeout, no result summary, and no complete cancellation window. No additional cancellation retry was evidenced or eligible.
+
+### 17.4 Classification and relation to W30 / W39
+
+- The direct failure is a **bounded test-harness timeout during Xcode's build phase**, before a native test verdict was produced. It is not an observed XCTest assertion, failed gesture, or product accessibility failure. The evidence does not establish why that fresh-runner Xcode build took longer than 11 minutes; do not label the cause definitively as product code, CoreSimulator, Xcode, runner load, or CI infrastructure.
+- This is still **not an acceptable Native iOS PASS**. The four Safari route checks and six valid images are useful partial observations, but required XCUITest native menu, scroll, scene and spoiler interactions have no execution evidence. Keep the check red until a complete strict run publishes the native traces and current-attempt test screenshots.
+- This failure path is different from W30's `ef1a578a` run: W30 timed out in `xcrun` during the first screenshot and then the preference-read fallback, leaving no route evidence. W31 captured all six images and passed the Safari-only checks, then hit the explicit `xcodebuild` 11-minute limit on a separate Simulator. Two distinct observed failure stages do not identify one shared root cause.
+- `Rendered contrast (webkit)` passed here, but that does not exercise or resolve OCTANT R73/W39's separate `alpha === 255` issue. W39 is unrelated to this `xcodebuild` termination; the strict alpha invariant remains untouched on the verification branch.
+- The direct receipt, validated evidence manifests, six screenshot hashes/dimensions, lifecycle, xcodebuild tail, and distinction from W30 are preserved in `9849234-w31-native-ios-evidence.json`.
+
+No product source, native harness, CI workflow, PR branch, timeout, or retry policy was changed by W31. This is exact-head verification evidence only.
+
+### 17.5 Subsequent `#160` movement
+
+At a later API readback, `#160` remained open but advanced to `92f971bc856e37aff2e4188b3f54cd1f9ff7a5f5`. The only delta from `9849234` is `docs/supermax/INTEGRATION-CANDIDATE.md`; no product or native harness file changed. CI run `47201430544` on `92f971bc` was **queued** at that readback. Thus the failure and partial evidence in §17 are historical and exact for `9849234`; they are not a verdict on `92f971bc` or its pending run. The current-head native check is unresolved until that run completes.
