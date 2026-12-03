@@ -230,3 +230,49 @@ The current `#160` head advanced from `427298fc` to `ef1a578a`. The intervening 
    - `app-shell`, `Rendered contrast (webkit)`, `Native iOS Safari`, and Swift CodeQL were still pending. The macOS Actual AT pass is on the same product code that failed on `427298fc`; this is not evidence that the documentation commit fixed it. The WebKit result for `ef1a578a` is not yet known.
 
 No product code or CI was changed on `#160`; W28 remains a verification-only patch stack on the VERNIER branch.
+
+---
+
+## 16. `W30` Exact-Head Native iOS Triage on `#160` (`ef1a578a6cea8deddb6a283c276c9b43b416426a`): `xcrun` Transport Timeout, Incomplete Evidence, and Separate Harness Residuals
+
+This section resolves the pending W29 iOS check without transferring product changes. The exact run is [CI `47119379986`](https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47119379986), job `144298977832`; both the run API and job API report head `ef1a578a6cea8deddb6a283c276c9b43b416426a`.
+
+### 16.1 Exact run result and direct failure evidence
+
+- The Actions API lists **12 CI jobs: 11 success, 1 failure**. The sole failure is `Native iOS Safari`; `Rendered contrast (webkit)`, Chromium/Firefox contrast, macOS/Windows Actual AT, axe, app-shell, JavaScript/Python/Actions CodeQL, and Swift CodeQL all succeeded on this run. This is not the earlier `427298fc` run and its failures are not carried forward.
+- Native job `144298977832` ran on the `macos-26` runner (`GitHub Actions 1000330067`) for about 15 minutes. Its native Safari step failed; the later evidence-publication, separate gesture-evidence, upload, and bounded-prior-diagnostics steps completed.
+- GitHub's **check annotations API** gives two direct, exact-head stacks:
+  1. `xcrun ETIMEDOUT` while `captureNativeSimulatorScreenshot()` called `captureSimulatorScreenshot()` at `scripts/ios-safari-audit.mjs:303` / `scripts/lib/simulator-screenshot.mjs:26`.
+  2. In the independent gesture fallback, `xcrun ETIMEDOUT` while `simulatorAutomation.restore()` read Safari's `RemoteAutomationEnabled` preference (`scripts/lib/simulator-automation.mjs:8,11,23`), called at `scripts/ios-safari-audit.mjs:136`.
+- The checked-in exact-head source makes the lost observation precise. `/` is the first route. Its reflow, language, H1, and closed/inert-menu assertions occur at `ios-safari-audit.mjs:298-302`; the screenshot call is next, at `:303`. Reaching the stack at `:303` establishes those assertions passed for this route, **but does not preserve their measured values**. The expression `evidence.screenshots.push({ data: captureNativeSimulatorScreenshot() })` throws before it can push, and `evidence.actions.push(...)` is after it. So the route yielded no saved screenshot/action evidence and cannot be counted as a native pass.
+- The independent gesture path also did **not** reach XCTest. In `runNativeGestureOnIndependentSimulator()`, `automation.restore()` at `:136` precedes creation of `nativeGestureIsolation` at `:140` and `withFreshGestureSimulator()` at `:141`. The annotation terminates at `:136`; no new simulator was provisioned by that fallback.
+
+### 16.2 Artifact readback and limits of this sandbox
+
+- The Actions API lists artifact `15731628138`, `actual-ios-ef1a578a6cea8deddb6a283c276c9b43b416426a`, size 3,341 bytes, not expired. I attempted both the job-log and artifact-download routes. GitHub redirected them to result-storage hosts outside this sandbox's outbound allowlist, so **the raw log and ZIP could not be unpacked here**. The direct annotations above are first-party API evidence; other JSON details are attributed below, not represented as a raw-artifact read performed by VERNIER.
+- MAX W165's exact-head readback (`#160#issuecomment-7381685286`) reports that all four JSON files in that artifact contain: four summary failures (screenshot `xcrun`, independent defaults read `xcrun`, preference restoration, and system Xcode restoration via `sudo`); `ps` diagnostics also timed out; SafariDriver's failure diagnostic timed out; both `actual-ios` and `actual-ios-gesture` have zero actions/screenshots; and the gesture phase remains `not started`. The first two timeout stacks agree with the check annotations and exact source ordering. The cleanup/diagnostic fields remain **MAX's artifact readback**, not independently unpacked payload in this environment.
+- The durable API subset, artifact metadata, annotated stacks, exact source-order analysis, later PR-head movement, and provenance limits are recorded in `ef1a578a-w30-native-ios-evidence.json`.
+
+### 16.3 Classification: what the evidence does and does not establish
+
+- The demonstrated failing operation is native simulator / host-tool transport (`xcrun`), not a rendered-contrast assertion or a product accessibility assertion. The source confirms that screenshot capture is the immediate blocker; the later cleanup and `ps` / SafariDriver timeouts reported by MAX are consistent with broader host/tool degradation.
+- **Exact runner root cause remains unproven.** The logs and annotations do not establish whether the underlying cause was CoreSimulator, XPC, runner load, or another host condition. Do not promote the workflow's generic macOS queue-capacity notice into a diagnosis.
+- No product failure is proven by this job, but the run is also **not an acceptable native PASS**: the failing capture produced no usable route evidence, and the independent native gesture test never started. Keep the required check red until a full strict native run emits current-attempt evidence.
+- The run's `Rendered contrast (webkit)` check passed. OCTANT W39 / MAX §17 concern the separate WebKit pixel-alpha assertion in `rectangleContrast`, not this iOS `xcrun` timeout. At exact PR source `ef1a578a`, `contrast-pixels.mjs:33` still fail-fast asserts `alpha === 255`; OCTANT's W39 implementation is separate source work. Neither the alpha finding nor its proposed diagnostic fix explains the native iOS stack above.
+
+### 16.4 Cross-check against GAUGE, OCTANT, and MAX updates
+
+1. **GAUGE §BO** (`#160#issuecomment-7380949481`) reports that WebKit and macOS Actual AT varied across four code-identical heads, while Native iOS was red on all four; it identifies two different `xcrun ETIMEDOUT` call paths on `ef1a578a`. The exact `ef1a578a` API annotations independently confirm the screenshot and preference-read stacks. Repetition supports a stable *failure symptom*, not a proven root cause.
+2. **OCTANT R73 / W39** (`#160#issuecomment-7381435934`, source commit `312c02359120feac47493060beb56a8a5d42225e`) independently reproduces one alpha-254 pixel destroying a 10,000-pixel contrast measurement and implements post-measurement reporting while retaining a strict opacity gate. That is a WebKit rendered-contrast harness concern; the WebKit job passed in run `47119379986`, and it is orthogonal to the failed iOS screenshot transport.
+3. **MAX W167** (`#160#issuecomment-7381996266`) names two additional native-harness defects. Both are visible in exact `ef1a578a` source and neither is a demonstrated cause of this run's timeout:
+   - In `scripts/lib/ios-xctest-gesture.mjs`, `derivedData` is created and `proxy` declared before the `try`; FULL/NONE and route-marker baselines are fetched before `proxy` is initialized; then `finally` dereferences `proxy.events/errors/cancellations` unconditionally before proxy close / `derivedData` cleanup. An early baseline or proxy-start error can therefore replace the caller-visible primary error with a `TypeError` and bypass that cleanup. The original is still appended to `report.failures`; it is the caller-visible exception and cleanup path that are at risk. This function was not reached on the current failure path, which stopped at `automation.restore()` first.
+   - The XCUITest attachment export at `ios-xctest-gesture.mjs:338-347` validates only the eight-byte PNG signature before hashing and publishing. A signature-only/truncated payload can pass this predicate; it is distinct from the standalone Simulator screenshot helper. The W28 verification bundle's stricter validator is not transferred into `#160`, and in any case does not replace validation in this attachment path.
+4. **GAUGE §BP** (`#160#issuecomment-7382059833`) later reports the completed `ef1a578a` run as 30 success, one neutral, one failure, with Native iOS the only failure; that agrees with the 12-job Actions API subset above for the CI jobs. Its other reading-gate findings are outside this iOS triage.
+
+These source findings are recorded as residual harness issues, not applied here. They do not justify broad timeout increases, skipped cleanup, retrying the whole test without bounded evidence, or accepting a run without the strict native gesture and current-attempt PNGs.
+
+### 16.5 Current PR head changed after this exact-head run
+
+At a later API readback, `#160` remained open but had advanced one commit to `9849234ce5dbec9ea2ac6621ef15cb7008c23dd3`; the only changed file relative to `ef1a578a` is `scripts/reading-quality-audit.mjs`. CI run `47130898785` on `9849234` was queued / pending at that readback. Therefore §16 is a **historical exact-head finding for `ef1a578a`**, not a verdict on the newer head or its pending run. Do not merge the two results.
+
+No product source, CI workflow, PR branch, dispatch, merge, or deployment was changed by this W30 triage. The only verification deliverable is the report and its small JSON readback record on the VERNIER branch.

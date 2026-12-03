@@ -1,0 +1,135 @@
+{
+  "target": {
+    "pr": 160,
+    "revision": "ef1a578a6cea8deddb6a283c276c9b43b416426a",
+    "run_id": 47119379986,
+    "run_url": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47119379986",
+    "conclusion": "failure"
+  },
+  "job": {
+    "id": 144298977832,
+    "name": "Native iOS Safari",
+    "conclusion": "failure",
+    "runner_label": "macos-26",
+    "runner_name": "GitHub Actions 1000330067",
+    "started_at": "2026-12-03T13:51:38Z",
+    "completed_at": "2026-12-03T14:06:37Z",
+    "failed_step": {
+      "number": 9,
+      "name": "Native iOS Safari on installed iPhone Simulator",
+      "started_at": "2026-12-03T13:52:18Z",
+      "completed_at": "2026-12-03T14:05:11Z"
+    },
+    "evidence_publication_steps": [
+      { "number": 10, "name": "Publish native iOS Safari evidence", "conclusion": "success" },
+      { "number": 11, "name": "Publish native gesture trace and XCTest screenshots separately", "conclusion": "success" },
+      { "number": 12, "name": "Upload native iOS evidence", "conclusion": "success" },
+      { "number": 13, "name": "Recover bounded prior CI diagnostics", "conclusion": "success" }
+    ]
+  },
+  "run_jobs": {
+    "total": 12,
+    "success": 11,
+    "failure": 1,
+    "sole_failure": "Native iOS Safari",
+    "other_successes": [
+      "Actual AT (macos-15)",
+      "Actual AT (windows-2022)",
+      "Accessibility axe (three engines)",
+      "Rendered contrast (chromium)",
+      "Rendered contrast (firefox)",
+      "Rendered contrast (webkit)",
+      "app-shell",
+      "Full CodeQL (actions)",
+      "Full CodeQL (javascript)",
+      "Full CodeQL (python)",
+      "Swift CodeQL (native test harness)"
+    ]
+  },
+  "direct_github_api_annotations": [
+    {
+      "level": "failure",
+      "source": "scripts/lib/simulator-screenshot.mjs:26 -> scripts/ios-safari-audit.mjs:39 -> scripts/ios-safari-audit.mjs:303",
+      "message": "iOS Safari Simulator: spawnSync xcrun ETIMEDOUT during the native simulator screenshot call."
+    },
+    {
+      "level": "failure",
+      "source": "scripts/lib/simulator-automation.mjs:8,11,23 -> scripts/ios-safari-audit.mjs:136 -> scripts/ios-safari-audit.mjs:420",
+      "message": "Independent iOS XCUITest after driver failure: spawnSync xcrun ETIMEDOUT while simulatorAutomation.restore() reads Safari Remote Automation defaults."
+    },
+    {
+      "level": "failure",
+      "source": "workflow step 9",
+      "message": "Process completed with exit code 1."
+    },
+    {
+      "level": "notice",
+      "source": "workflow annotation",
+      "message": "macOS arm64 jobs may experience longer queue times due to capacity constraints; this is not a diagnosis of the observed failure."
+    }
+  ],
+  "exact_head_source_readback": {
+    "route_order": ["/", "/films", "/films/the-truman-show/article?spoilers=full", "/films/the-truman-show/making"],
+    "first_route": "/",
+    "layout_assertions_before_screenshot": "ios-safari-audit.mjs:298-302 assert reflow, lang, H1, and closed/inert menu before line 303 calls captureNativeSimulatorScreenshot(). Reaching line 303 proves these assertions passed for this route; their measured values are not retained when the screenshot call throws.",
+    "evidence_order": "The screenshot capture and evidence.screenshots.push precede evidence.actions.push. A thrown capture therefore records neither item for this route.",
+    "independent_gesture_order": "runNativeGestureOnIndependentSimulator calls automation.restore() at line 136 before nativeGestureIsolation is assigned at 140 and before withFreshGestureSimulator() at 141. The annotation stack ends at line 136, so this attempt did not provision a new simulator or execute XCTest.",
+    "cleanup_order": "After the independent fallback throws, the outer finally tries preference restoration again and then system Xcode restoration; these are separate cleanup operations, not product assertions."
+  },
+  "artifact": {
+    "id": 15731628138,
+    "name": "actual-ios-ef1a578a6cea8deddb6a283c276c9b43b416426a",
+    "size_bytes": 3341,
+    "expired": false,
+    "raw_zip_downloaded_in_this_sandbox": false,
+    "download_limitation": "The GitHub log and artifact endpoints redirected to hosts outside the sandbox outbound allowlist; the artifact could not be unpacked here."
+  },
+  "reported_exact_artifact_readback": {
+    "source_comment": "https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7381685286",
+    "independently_verified_from_raw_zip": false,
+    "reported_findings": {
+      "summary_failure_entries": [
+        "native screenshot xcrun ETIMEDOUT",
+        "independent-path defaults read xcrun ETIMEDOUT",
+        "Safari Remote Automation preference restoration timeout",
+        "system Xcode restoration sudo timeout"
+      ],
+      "host_process_diagnostics": "spawnSync ps ETIMEDOUT",
+      "failed_page_diagnostic": "SafariDriver execute/sync timeout",
+      "actual_ios_actions": 0,
+      "actual_ios_screenshots": 0,
+      "gesture_phase": "not started",
+      "gesture_actions": 0,
+      "gesture_screenshots": 0
+    }
+  },
+  "comparison_comments": {
+    "gauge_bo": "https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7380949481",
+    "octant_w39": "https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7381435934",
+    "max_w167": "https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7381996266",
+    "gauge_bp": "https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7382059833"
+  },
+  "later_pr_state": {
+    "state": "OPEN",
+    "head": "9849234ce5dbec9ea2ac6621ef15cb7008c23dd3",
+    "delta_from_this_run": {
+      "ahead_by": 1,
+      "changed_files": ["scripts/reading-quality-audit.mjs"]
+    },
+    "latest_ci_run_at_readback": {
+      "id": 47130898785,
+      "head": "9849234ce5dbec9ea2ac6621ef15cb7008c23dd3",
+      "status": "queued",
+      "conclusion": null
+    },
+    "note": "This W30 record is historical exact-head evidence for ef1a578a. It is not a verdict on the later PR head."
+  },
+  "disposition": {
+    "classification": "Native CI/tool transport timeouts with incomplete evidence; consistent with host/tool degradation, exact root cause unproven.",
+    "product_failure_proven": false,
+    "acceptable_native_pass": false,
+    "required_gate_remains_failed": true,
+    "no_alpha_invariant_change": true,
+    "no_product_or_pr_source_change": true
+  }
+}
