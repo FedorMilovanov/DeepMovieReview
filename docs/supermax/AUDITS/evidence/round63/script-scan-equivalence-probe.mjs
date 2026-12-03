@@ -7,10 +7,13 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { extractScripts, stripScripts } from "../../../../../scripts/lib/html-scan.mjs";
+import { retiredScriptScan } from "../../../../../scripts/lib/retired-script-scan.mjs";
 
 const base = (process.env.BASE_URL ?? "http://127.0.0.1:3919").replace(/\/$/, "");
 const out = process.env.R63_OUT_DIR ?? mkdtempSync(join(tmpdir(), "dmr-r63-scan-"));
-const retired = (html) => [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map((m) => m[0]);
+// R68 / W28: the retired expression itself was a CodeQL js/bad-tag-filter finding.
+// The reference walker reproduces it exactly (40021 differential cases, 0 mismatches).
+const retired = retiredScriptScan;
 const flightOf = (list) => list.filter((s) => s.includes("self.__next_f.push")).join("");
 
 const routes = ["/", "/films", "/films/the-truman-show", "/films/the-truman-show/article?spoilers=full", "/films/the-truman-show/making", "/methodology"];

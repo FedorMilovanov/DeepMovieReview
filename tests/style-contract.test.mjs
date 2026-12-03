@@ -3286,7 +3286,7 @@ test("W21: the payload split uses the shared scanner, and both divergences are p
   const { splitDocument } = await import("../scripts/lib/payload-budget.mjs");
   const source = readFileSync("scripts/lib/payload-budget.mjs", "utf8");
   assert.ok(!/<script\\b/.test(source), "no regular-expression tag filter in the payload split");
-  const retired = (html) => [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map((m) => m[0]);
+  const { retiredScriptScan: retired } = await import("../scripts/lib/retired-script-scan.mjs");
   const same = [
     '<p>a</p><script>self.__next_f.push(1,"x")</script><p>b</p>',
     '<SCRIPT>self.__next_f.push(1,"x")</SCRIPT>',
@@ -3329,4 +3329,150 @@ test("W21: evidence probes never create a predictable file in a shared temp dire
   };
   walk("docs/supermax/AUDITS/evidence");
   assert.deepEqual(offenders, [], "probes must use mkdtempSync (the repo convention since round 20)");
+});
+
+/* ── R68 / W27: a recorded-but-cancelled request is still a load holder ── */
+
+test("W27: a cancelled stylesheet is named even when declared equals recorded", async () => {
+  const { nameLoadHolders } = await import("../scripts/lib/load-diagnostics.mjs");
+  // The exact payload CI run 47011653915 reported for mobile-webkit at 5ddfbe2:
+  // every declared subresource was recorded, load never fired, and the hint said
+  // nothing was suspected while a stylesheet load had been cancelled.
+  const ci = {
+    network: { pending: [], failed: [{ type: "stylesheet", url: "3sc2qf8kb0emd.css", error: "Load request cancelled" }], nonOk: [] },
+    declared: { scripts: 13, styles: 3, images: 0 },
+    recorded: { scripts: 13, styles: 3, images: 0 },
+    suspected: [], loadFired: false,
+    navigation: { type: "navigate", responseEnd: 210, domContentLoaded: 251, loadEventStart: 0, loadEventEnd: 0 },
+  };
+  const named = nameLoadHolders(ci);
+  assert.deepEqual(named.countSuspected, [], "the count reading is preserved, not overwritten");
+  assert.deepEqual(named.suspected, ["styles"], "a cancelled stylesheet holds the load event");
+  assert.equal(named.holders.length, 1);
+  assert.equal(named.holders[0].url, "3sc2qf8kb0emd.css");
+  assert.equal(named.holders[0].error, "Load request cancelled");
+  assert.equal(named.holders[0].state, "failed");
+
+  // Healthy page: nothing failed, nothing pending, so the hint stays empty.
+  const healthy = nameLoadHolders({ network: { pending: [], failed: [], nonOk: [] }, suspected: [], loadFired: true });
+  assert.deepEqual(healthy.suspected, []);
+  assert.deepEqual(healthy.holders, []);
+
+  // Outstanding and non-OK blocking requests are holders too.
+  assert.deepEqual(nameLoadHolders({ network: { pending: [{ type: "script", url: "stuck.js" }] }, suspected: [] }).suspected, ["scripts"]);
+  assert.deepEqual(nameLoadHolders({ network: { nonOk: [{ type: "script", url: "gone.js", status: 404 }] }, suspected: [] }).suspected, ["scripts"]);
+
+  // The count hint and the network evidence are unioned, never replaced.
+  const both = nameLoadHolders({ network: { failed: [{ type: "stylesheet", url: "a.css", error: "x" }] }, suspected: ["images"] });
+  assert.deepEqual(both.suspected.sort(), ["images", "styles"]);
+
+  // A load-blocking font has no counter kind: it is reported as a holder without
+  // inventing a kind the counters do not have.
+  const font = nameLoadHolders({ network: { failed: [{ type: "font", url: "f.woff2", error: "x" }] }, suspected: [] });
+  assert.deepEqual(font.suspected, []);
+  assert.equal(font.holders.length, 1);
+  assert.equal(font.holders[0].kind, null);
+
+  // A non-blocking request is not a holder.
+  assert.deepEqual(nameLoadHolders({ network: { failed: [{ type: "fetch", url: "x.json", error: "x" }] }, suspected: [] }).holders, []);
+
+  // D57 survives: a finished resource is never named. Only failed/nonOk/pending
+  // feed the holder list, so a completed script cannot become a holder.
+  const finished = nameLoadHolders({ network: { pending: [], failed: [], nonOk: [] }, suspected: [], scriptResources: [] });
+  assert.deepEqual(finished.holders, []);
+  assert.deepEqual(finished.suspected, []);
+});
+
+test("W27: the timeout message names the cancelled stylesheet, not an empty hint", async () => {
+  const { gotoWithLoadDiagnostics } = await import("../scripts/lib/load-diagnostics.mjs");
+  const handlers = new Map();
+  const request = (type, url, failure = null) => ({ resourceType: () => type, url: () => url, failure: () => failure });
+  const cancelled = request("stylesheet", "http://x/3sc2qf8kb0emd.css", { errorText: "Load request cancelled" });
+  const page = {
+    on: (name, callback) => handlers.set(name, callback),
+    off: (name, callback) => { if (handlers.get(name) === callback) handlers.delete(name); },
+    goto: async () => {
+      handlers.get("request")(cancelled);
+      handlers.get("requestfailed")(cancelled);
+      throw new Error("page.goto: Timeout 30000ms exceeded.");
+    },
+    evaluate: async () => ({
+      declared: { scripts: 13, styles: 3, images: 0 }, recorded: { scripts: 13, styles: 3, images: 0 },
+      suspected: [], loadFired: false,
+    }),
+  };
+  let thrown;
+  try { await gotoWithLoadDiagnostics(page, "http://x/article?spoilers=major", { waitUntil: "load" }); } catch (error) { thrown = error; }
+  assert.match(thrown.message, /"suspected":\["styles"\]/, "the emitted hint must name the holder kind");
+  assert.match(thrown.message, /"countSuspected":\[\]/, "the old count reading stays visible");
+  assert.match(thrown.message, /3sc2qf8kb0emd\.css/);
+  assert.equal(handlers.size, 0, "listeners are still removed after the failure");
+});
+
+test("W28: the retired reference scanner is pinned without a tag-filter regex", async () => {
+  const { retiredScriptScan } = await import("../scripts/lib/retired-script-scan.mjs");
+  const { extractScripts } = await import("../scripts/lib/html-scan.mjs");
+  // Behaviours the retired expression had, pinned as literals so the reference
+  // survives without keeping a CodeQL js/bad-tag-filter finding in the tree.
+  const pinned = [
+    ['<p>a</p><script>x</script><p>b</p>', ["<script>x</script>"]],
+    ["<SCRIPT>x</SCRIPT>", ["<SCRIPT>x</SCRIPT>"]],
+    ['<script async="">x</script>', ['<script async="">x</script>']],
+    ["<script>x</script >", ["<script>x</script >"]],
+    ["<script>x</script\t\n >", ["<script>x</script\t\n >"]],
+    ['<script>a</script>b")</script>', ["<script>a</script>"]],
+    ["<script>a</script><script>b</script>", ["<script>a</script>", "<script>b</script>"]],
+    ["<p>plain</p>", []],
+    ["", []],
+    ["<script", []],
+    ["<script>", []],
+    // \b — a word character after the name means this is not a script tag.
+    ["<scriptx>x</scriptx>", []],
+    ["<script_9>x</script_9>", []],
+    // \b must reject the open tag even when a valid closing tag follows.
+    ["<scriptx>x</script>", []],
+    ["<script_9>x</script>", []],
+    // [^>]* cannot cross a '>', so an unquoted '>' ends the open tag early.
+    ['<script a=">">x</script>', ['<script a=">">x</script>']],
+    // The two intentional divergences from the product walker stay visible.
+    ["<p>a</p><script>x", []],
+    ["<script>x</script foo>", []],
+    // Non-unicode /i never folds a non-ASCII character onto an ASCII one.
+    ["<ſcript>x</ſcript>", []],
+    ["<scriptK>x</scriptK>", []],
+    // Characters whose lowercase IS ASCII must still not fold: the expression
+    // has no `u` flag, so Canonicalize refuses a non-ASCII -> ASCII mapping.
+    ["<scr\u0130pt>x</scr\u0130pt>", []],
+    ["<scri\u212apt>x</scri\u212apt>", []],
+    ["<script>x</scri\u212apt>", []],
+    ["<scr\u0130pt>x</script>", []],
+    ["<script>x</ſcript>", []],
+    ["<script>x</scriptK>", []],
+    // \s includes NBSP and the Unicode line separators.
+    ["<script>x</script\u00a0>", ["<script>x</script\u00a0>"]],
+    ["<script>x</script\u2028>", ["<script>x</script\u2028>"]],
+    ["<script>x</script\v\f>", ["<script>x</script\v\f>"]],
+  ];
+  for (const [html, expected] of pinned) {
+    assert.deepEqual(retiredScriptScan(html), expected, `retired reference changed: ${JSON.stringify(html)}`);
+  }
+  // The product walker keeps what the retired expression dropped.
+  assert.equal(extractScripts("<p>a</p><script>x").length, 1);
+  assert.equal(retiredScriptScan("<p>a</p><script>x").length, 0);
+  assert.equal(extractScripts("<script>x</script foo>").length, 1);
+  assert.equal(retiredScriptScan("<script>x</script foo>").length, 0);
+
+  // The exact expression CodeQL flagged must not return to a scanned source.
+  // Compared as a literal string, so this guard is not itself a tag filter.
+  // Split so this guard line is not itself a copy of the expression.
+  const flagged = String.raw`<script\b[^>]*>([\s\S]*?)<\/script` + String.raw`\s*>`;
+  const listing = spawnSync("git", ["ls-files", "-z"], { encoding: "utf8" });
+  assert.equal(listing.status, 0, "git ls-files must succeed");
+  const offenders = [];
+  for (const path of listing.stdout.split("\0")) {
+    if (!/\.(?:[cm]?js|jsx|ts|tsx)$/.test(path)) continue;
+    const code = readFileSync(path, "utf8").split("\n").filter(line => !/^\s*(?:\*|\/\/|\/\*)/.test(line)).join("\n");
+    if (code.includes(flagged)) offenders.push(path);
+  }
+  assert.deepEqual(offenders, [], "the retired tag-filter regex must not return to scanned sources");
 });

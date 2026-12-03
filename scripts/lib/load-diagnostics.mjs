@@ -94,6 +94,38 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
 /** The same expression as an Apple Events payload (Safari reads a JSON string). */
 export const LOAD_PROBE_JSON = `JSON.stringify(${LOAD_PROBE_EXPRESSION})`;
 
+/** Load-blocking request types mapped onto the declared/recorded counter kinds. */
+const HOLDER_KIND = { script: "scripts", stylesheet: "styles", image: "images" };
+const LOAD_BLOCKING = new Set(["document", "script", "stylesheet", "image", "font"]);
+
+/**
+ * R68 / W27. A cancelled request is still RECORDED by Resource Timing, so the
+ * count-based hint alone reports `suspected: []` on a page whose load event never
+ * fires. Measured on CI run 47011653915 at 5ddfbe2, mobile-webkit:
+ * declared styles 3 == recorded styles 3, `loadFired: false`, `loadEventStart: 0`,
+ * while `network.failed` named `3sc2qf8kb0emd.css` "Load request cancelled".
+ * The in-page probe cannot see the Playwright network log, so the union is taken
+ * here. The count hint is preserved as `countSuspected`; nothing is dropped.
+ */
+export function nameLoadHolders(payload) {
+  if (!payload || typeof payload !== "object") return payload;
+  const network = payload.network && typeof payload.network === "object" ? payload.network : {};
+  const collect = (list, state) => (Array.isArray(list) ? list : [])
+    .filter(entry => LOAD_BLOCKING.has(entry?.type))
+    .map(entry => ({
+      kind: HOLDER_KIND[entry?.type] ?? null, type: entry.type, url: entry?.url ?? null,
+      state, error: entry?.error ?? null, status: entry?.status ?? null,
+    }));
+  const holders = [
+    ...collect(network.failed, "failed"),
+    ...collect(network.nonOk, "nonOk"),
+    ...collect(network.pending, "pending"),
+  ];
+  const countSuspected = Array.isArray(payload.suspected) ? payload.suspected : [];
+  const suspected = [...new Set([...countSuspected, ...holders.map(h => h.kind).filter(Boolean)])];
+  return { ...payload, countSuspected, suspected, holders };
+}
+
 /** One annotation must still carry the original failure around the payload. */
 export const LOAD_DIAGNOSTIC_LIMIT = 1200;
 
@@ -160,7 +192,7 @@ export async function gotoWithLoadDiagnostics(page, url, options = {}) {
     const original = error instanceof Error ? error : new Error(String(error));
     const diagnostics = await readLoadDiagnostics(page);
     const network = { pending: [...pending.values()].slice(0, 4), failed: failed.slice(0, 4), nonOk: nonOk.slice(0, 4) };
-    const payload = diagnostics && typeof diagnostics === "object" ? { network, ...diagnostics } : { network, diagnostics };
+    const payload = nameLoadHolders(diagnostics && typeof diagnostics === "object" ? { network, ...diagnostics } : { network, diagnostics });
     const message = `${original.message}\nNavigation diagnostics (awaited ${options.waitUntil ?? "load"}): ${formatLoadDiagnostics(payload)}`;
     const frames = original.stack ? original.stack.split("\n").slice(1).join("\n") : "";
     original.message = message;

@@ -1,0 +1,89 @@
+{
+  "baseUrl": "http://127.0.0.1:3919",
+  "route": "/films/the-truman-show/article?spoilers=major",
+  "outDir": "docs/supermax/AUDITS/evidence/round68",
+  "browser": "153.0.8010.0",
+  "rows": [
+    {
+      "name": "healthy",
+      "stylesheet": "2rxy1ize8hakl.css",
+      "timedOut": false,
+      "diagnosticRead": false,
+      "loadFired": null,
+      "declared": null,
+      "recorded": null,
+      "countSuspected": null,
+      "suspected": null,
+      "holders": null,
+      "countersBalanced": null
+    },
+    {
+      "name": "stylesheet-cancelled",
+      "stylesheet": "2rxy1ize8hakl.css",
+      "timedOut": false,
+      "diagnosticRead": false,
+      "loadFired": null,
+      "declared": null,
+      "recorded": null,
+      "countSuspected": null,
+      "suspected": null,
+      "holders": null,
+      "countersBalanced": null
+    },
+    {
+      "name": "stylesheet-stalled",
+      "stylesheet": "2rxy1ize8hakl.css",
+      "timedOut": true,
+      "diagnosticRead": true,
+      "loadFired": false,
+      "declared": {
+        "scripts": 10,
+        "styles": 4,
+        "images": 0
+      },
+      "recorded": {
+        "scripts": 10,
+        "styles": 3,
+        "images": 0
+      },
+      "countSuspected": [
+        "styles"
+      ],
+      "suspected": [
+        "styles"
+      ],
+      "holders": [
+        {
+          "kind": "styles",
+          "type": "stylesheet",
+          "url": "2rxy1ize8hakl.css",
+          "state": "pending",
+          "error": null,
+          "status": null
+        }
+      ],
+      "countersBalanced": false
+    }
+  ],
+  "healthyReadsNoDiagnostic": true,
+  "stalledNamesStyles": true,
+  "chromiumFiresLoadOnCancelledStylesheet": true,
+  "ciPayloadReplay": {
+    "countSuspected": [],
+    "suspected": [
+      "styles"
+    ],
+    "holders": [
+      {
+        "kind": "styles",
+        "type": "stylesheet",
+        "url": "3sc2qf8kb0emd.css",
+        "state": "failed",
+        "error": "Load request cancelled",
+        "status": null
+      }
+    ]
+  },
+  "ciPayloadNamesStyles": true,
+  "webkitNotRunLocally": true
+}
