@@ -1,6 +1,6 @@
 ﻿# Agent Evaluation and Role Governance
 
-Status: proposed DMR-specific evaluation reference, not a standalone Arena prompt or admission policy. The single [Arena Core §2](https://github.com/FedorMilovanov/AuditRepo/blob/main/references/ARENA_CORE_PROMPT.md#2-функция-этой-миссии) defines global role-fit admission, probation, integrity gates and retirement; activation of this alignment depends on AuditRepo #630. This document supplies only local diagnostic dimensions, examples and historical observations. Current owner-authorized MAX/SOLO and project authority remain controlling; nothing here grants new writers, delegation or external actions.
+Status: proposed DMR-specific evaluation reference, not a standalone Arena prompt or admission policy. The single [Arena Core §2](https://github.com/FedorMilovanov/AuditRepo/blob/main/references/ARENA_CORE_PROMPT.md#2-функция-этой-миссии) defines global role-fit admission, probation, integrity gates and retirement; AuditRepo #630 is integrated; the core now governs Arena admission. This document supplies only local diagnostic dimensions, examples and historical observations. Current owner-authorized MAX/SOLO and project authority remain controlling; nothing here grants new writers, delegation or external actions.
 
 ## 1. Core correction: a first-round report is not a performance verdict
 
@@ -35,9 +35,9 @@ Every material assessment must identify:
 - limitations, unavailable environments and untested claims;
 - what was authored by the agent versus inherited, copied, merged or supplied by others.
 
-Attribute outcomes conservatively. Do not credit an agent with all work present on a branch merely because the agent reported from that branch. Use commit authorship, diffs, timestamps, review history and corroborating evidence. Where attribution is uncertain, mark it unknown.
+Attribute outcomes conservatively. Do not credit an agent with all work present on a branch merely because the agent reported from that branch. Shared Git author metadata is not agent identity. Use session/branch provenance, exact base/head and merge-base, first-parent/cherry-pick ancestry where applicable, diffs, PR links, timestamps and corroborating evidence. Where attribution is uncertain, mark it unknown.
 
-Distinguish severity: product defect, test gap, infrastructure failure, stale evidence, design disagreement and documentation inconsistency are not interchangeable.
+Distinguish product defects, test/assertion defects, infrastructure failures, stale evidence, design disagreement and unresolved claims. Receipt/artifact upload success is not a native browser or assistive-technology test PASS. Queued, cancelled, skipped and not reached are not PASS. Disclose changed thresholds, timeouts, retries, skips, selectors, regexes and expected counts when they affect acceptance. A narrowed check is not equivalent to the original contract; retain the actual denominator and applicable route × browser × viewport × state × entry-path coverage. Keep the outcomes of separately required gates visible, even when an early failure prevents execution.
 
 ## 4. Evaluation dimensions
 
@@ -112,7 +112,7 @@ These are alternative methods, not a sequential exam or permission grant. Follow
 
 ## 9. Historical DeepMovieReview role hypotheses — not a current roster
 
-These observations reflect historical reports and branch evidence, not current assignments, accepted scores or live session telemetry. Reassess using fresh attributed evidence before assigning work.
+These observations reflect historical reports and branch evidence, not current assignments, accepted scores or live session telemetry. The owner's latest explicit assignment and the current coordination record ([issue #152](https://github.com/FedorMilovanov/DeepMovieReview/issues/152), [integration PR #160](https://github.com/FedorMilovanov/DeepMovieReview/pull/160)) control operational authority. The historical OCTANT integration hypothesis does not grant writer authority; the later W13 assignment recorded in the review of #159 designated IRIS sole integrator and OCTANT adversarial auditor, subject to subsequent owner decisions. Do not treat either dated assignment as perpetual. Reassess using fresh attributed evidence before assigning work.
 
 - **OCTANT:** provisional integration lead candidate. Strong evidence in merge analysis, route/contract investigation, mutation testing and explicit limitations. Still needs sustained implementation and release ownership demonstrated.
 - **GAUGE:** independent engineering auditor. Strong evidence in exact-SHA rechecks, attribution, reproducibility and honest limits. Implementation ability remains untested by the candidate report.
