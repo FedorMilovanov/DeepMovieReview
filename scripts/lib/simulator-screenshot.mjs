@@ -8,7 +8,7 @@ const DEVICE_ID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
  * simctl transport stall; retry that command once, but never accept a missing or
  * corrupt PNG, and never retry a different command failure.
  */
-export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45000 }) {
+export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 90000 }) {
   assert.equal(typeof run, "function");
   assert.equal(typeof read, "function");
   assert.match(udid ?? "", DEVICE_ID);

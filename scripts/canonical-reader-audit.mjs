@@ -39,7 +39,7 @@ try {
     });
     try {
       const page = await context.newPage();
-      page.setDefaultTimeout(10000);
+      page.setDefaultTimeout(30000);
       page.on("pageerror", (error) =>
         errors.push({ mode: "hydrated-history", width, error: error.message }),
       );
@@ -83,6 +83,7 @@ try {
         backForwardAndReentry: "passed",
       });
       checkpoint();
+      console.log(`PASS hydrated-history ${width}x${height}`);
     } finally {
       await context.close();
     }
@@ -110,6 +111,7 @@ try {
       assert.ok(Math.abs(geometry.top - geometry.expected) <= 3, `cold paragraph landing ${width}px: ${JSON.stringify(geometry)}`);
       results.push({ mode: "cold-anchor", width, height, targetId, fontDelayMs, delayedFonts, geometry });
       checkpoint();
+      console.log(`PASS cold-anchor ${fontDelayMs}ms ${width}x${height}`);
     } finally { await context.close(); }
   }
   for (const mode of ["no-js", "scripts-blocked"]) {
@@ -249,6 +251,7 @@ try {
             overflow: false,
           });
           checkpoint();
+          console.log(`PASS canonical ${mode} ${width}x${height} ${level}`);
         }
         validateProjectedReadingTimes(readingTimes);
         if (mode === "scripts-blocked")

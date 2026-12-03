@@ -137,6 +137,7 @@ try {
     );
     assert.deepEqual(axe, [], "page axe violations");
     results.push({ width, height, journey: "passed", errors, axe, dialogAxe });
+    console.log(`PASS investigation journey ${width}x${height}`);
     await context.close();
   }
   const context = await browser.newContext({
@@ -213,6 +214,7 @@ try {
         .getByText("Такого акта нет. Показано доступное исследование.")
         .waitFor();
     results.push({ mode, result: "passed" });
+    console.log(`PASS investigation edge mode ${mode}`);
     await c.close();
   }
 } finally {

@@ -238,6 +238,7 @@ try {
             }
           : {}),
       });
+      console.log(`PASS investigation act ${act} ${width}x${height}`);
     }
     assert.deepEqual(errors, []);
     await context.close();
@@ -307,6 +308,7 @@ try {
         true,
       );
       results.push({ width, mode: "no-js", battlePairAndCellSource: "passed" });
+      console.log(`PASS investigation act no-js ${width}`);
     } finally {
       await noJs.close();
     }
@@ -425,6 +427,7 @@ try {
     sameTickUpdates: "channel and lens both retained",
     legacyMemoryAccess: "passed",
   });
+  console.log("PASS investigation consent and downgrade");
   await context.close();
 } finally {
   writeFileSync(`${out}/report.json`, JSON.stringify(results, null, 2));

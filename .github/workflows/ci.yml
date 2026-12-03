@@ -320,6 +320,7 @@ jobs:
           fi
 
       - name: Investigation and canonical-reader production evidence
+        id: investigation_evidence
         shell: bash
         run: |
           set -euo pipefail
@@ -335,10 +336,16 @@ jobs:
             sleep 1
           done
           test "$ready" = true
-          node scripts/investigation-audit.mjs http://127.0.0.1:3219
-          node scripts/investigation-acts-audit.mjs http://127.0.0.1:3219
-          node scripts/canonical-reader-audit.mjs http://127.0.0.1:3219
-          node scripts/reader-gate-mutation-audit.mjs http://127.0.0.1:3219
+          (
+            node scripts/investigation-audit.mjs http://127.0.0.1:3219
+            node scripts/investigation-acts-audit.mjs http://127.0.0.1:3219
+            node scripts/canonical-reader-audit.mjs http://127.0.0.1:3219
+            node scripts/reader-gate-mutation-audit.mjs http://127.0.0.1:3219
+          ) 2>&1 | tee /tmp/dmr-investigation.log
+
+      - name: Preserve interrupted investigation diagnostics
+        if: always() && steps.investigation_evidence.outcome == 'failure'
+        run: node scripts/report-interrupted-reader.mjs
 
       - name: Retain investigation evidence even on failure
         if: always()

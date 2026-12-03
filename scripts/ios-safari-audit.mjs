@@ -36,7 +36,7 @@ let capturedSimulatorScreenshots = 0;
 function captureNativeSimulatorScreenshot() {
   assert.match(report.device?.udid ?? "", /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i);
   const file = `${directory}/native-simulator-screen-${String(++capturedSimulatorScreenshots).padStart(2, "0")}.png`;
-  const capture = captureSimulatorScreenshot({ run: execFileSync, read: readFileSync, udid: report.device.udid, file, timeout: 45000 });
+  const capture = captureSimulatorScreenshot({ run: execFileSync, read: readFileSync, udid: report.device.udid, file, timeout: 90000 });
   report.nativeScreenshotTransport = { command: "simctl io screenshot", count: capturedSimulatorScreenshots,
     attempts: capture.attempts, recoveredFromTimeout: capture.recoveredFromTimeout };
   return capture.bytes.toString("base64");
