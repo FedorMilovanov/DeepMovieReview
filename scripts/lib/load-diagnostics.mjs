@@ -82,7 +82,18 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
   }).length;
   const recorded = { scripts: recordedByUrl(scriptNodes), styles: recordedByUrl(styleNodes), images: count('img') };
   const initiatorCounts = { script: count('script'), link: count('link'), css: count('css') };
-  const countSuspected = Object.keys(declared).filter(k => declared[k] > recorded[k]);
+  const nav = performance.getEntriesByType('navigation')[0] || null;
+  const loadFired = nav ? nav.loadEventStart > 0 : null;
+  // R70 / W34. The count hint answers 'what is holding the load event'. When load
+  // has ALREADY fired nothing is holding it, so the hint has no subject.
+  // Measured: 3 of 12 healthy loads reported countSuspected ['scripts'] with
+  // loadFired true — Next.js injects async chunk scripts after load, and such a
+  // node neither blocks load nor is ever recorded (no entry at all, 250 ms on).
+  // The arithmetic is preserved as countSuspectedRaw; only the hint is gated.
+  const countSuspectedRaw = Object.keys(declared).filter(k => declared[k] > recorded[k]);
+  // Подавляем ТОЛЬКО когда достоверно знаем, что load наступил. Неизвестное
+  // состояние не должно глушить подсказку — это скрыло бы держателя.
+  const countSuspected = loadFired === true ? [] : countSuspectedRaw;
   // R69 / W32. W27 named a cancelled holder from the Playwright network log, but
   // the Apple Events transport (safari-desktop.mjs, Actual AT) has no such log:
   // on 18053f6 it again reported suspected [] with loadFired false. Measured in
@@ -92,20 +103,37 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
   // it. Cross-origin entries without Timing-Allow-Origin also report zeros, so
   // they are excluded rather than guessed at (UNMEASURED, not cleared).
   const sameOrigin = u => { try { return new URL(u, location.href).origin === location.origin; } catch (e) { return false; } };
-  const zeroResponseEntries = entries.filter(e => e.responseEnd > 0 && e.transferSize === 0 &&
-    e.encodedBodySize === 0 && e.decodedBodySize === 0 && sameOrigin(e.name));
+  // R70 / W33. The zero-size signal above was measured on Chromium only, and on
+  // real WebKit it produced a FALSE POSITIVE: CI run 47025851304 at 23210bc
+  // reported network {pending: [], failed: [], nonOk: []} while zeroResponse
+  // named five resources (3 stylesheets, 2 scripts) and suspected became
+  // ['styles','scripts']. WebKit does not populate these sizes the way Chromium
+  // does, so 'all sizes zero' carries no information there.
+  // The signal is therefore CALIBRATED: it is trusted only when this engine
+  // demonstrably reports a non-zero size for some same-origin entry. Otherwise
+  // the reading is UNMEASURED and names nothing — an empty hint is honest, a
+  // fabricated holder is not.
+  const sameOriginEntries = entries.filter(e => sameOrigin(e.name));
+  const sizesPopulated = sameOriginEntries.some(e => e.transferSize > 0 || e.encodedBodySize > 0 || e.decodedBodySize > 0);
+  const sizeReporting = sameOriginEntries.length === 0 ? 'no-same-origin-entries' : sizesPopulated ? 'populated' : 'all-zero-unmeasured';
+  const zeroResponseAll = sizesPopulated ? sameOriginEntries.filter(e => e.responseEnd > 0 &&
+    e.transferSize === 0 && e.encodedBodySize === 0 && e.decodedBodySize === 0) : [];
+  const zeroResponseEntries = zeroResponseAll;
   const styleUrls = new Set(styleNodes.map(n => n.href));
   const scriptUrls = new Set(scriptNodes.map(n => n.src));
   const imageUrls = new Set(eager.map(i => i.currentSrc || i.src));
   const kindOf = u => (styleUrls.has(u) ? 'styles' : scriptUrls.has(u) ? 'scripts' : imageUrls.has(u) ? 'images' : null);
   const zeroResponse = zeroResponseEntries.slice(0, 5).map(e => ({ name: short(e.name), type: e.initiatorType, kind: kindOf(e.name), responseEnd: Math.round(e.responseEnd) }));
-  const suspected = [...new Set([...countSuspected, ...zeroResponse.map(z => z.kind).filter(Boolean)])];
-  const nav = performance.getEntriesByType('navigation')[0] || null;
+  const zeroResponseCount = zeroResponseAll.length;
+  const sameOriginEntryCount = sameOriginEntries.length;
+  // На наступившем load держателей нет по определению; наблюдения остаются.
+  const suspected = loadFired === true ? []
+    : [...new Set([...countSuspected, ...zeroResponse.map(z => z.kind).filter(Boolean)])];
   const round = v => (typeof v === 'number' ? Math.round(v) : null);
   return { resources, images, scriptElements, scriptResources, missingScripts, noModuleSkipped, supportsModules, initiatorCounts, resourceCount: entries.length, imageCount: all.length,
     lazyIncomplete: all.filter(i => !i.complete && i.loading === 'lazy').length,
-    declared, recorded, countSuspected, suspected, zeroResponse,
-    loadFired: nav ? nav.loadEventStart > 0 : null,
+    declared, recorded, countSuspectedRaw, countSuspected, suspected, zeroResponse, zeroResponseCount, sameOriginEntryCount, sizeReporting,
+    loadFired,
     navigation: nav ? { type: nav.type, responseEnd: round(nav.responseEnd), domContentLoaded: round(nav.domContentLoadedEventEnd), loadEventStart: round(nav.loadEventStart), loadEventEnd: round(nav.loadEventEnd) } : null };
 })()`;
 /** The same expression as an Apple Events payload (Safari reads a JSON string). */

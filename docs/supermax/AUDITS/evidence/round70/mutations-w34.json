@@ -1,0 +1,37 @@
+{
+  "file": "scripts/lib/load-diagnostics.mjs",
+  "sha256": "19b85365ac5dc8443488086952b74bf4010ce47c40fb805592afc4efb31a65a8",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M30 load-fired gate removed",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M31 gate inverted",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M32 unknown load state silences the hint",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M33 raw arithmetic dropped",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M34 suspected not gated on load",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M35 observation dropped when load fired",
+      "killed": true,
+      "failingTests": 1
+    }
+  ]
+}

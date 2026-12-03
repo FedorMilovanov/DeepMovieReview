@@ -1,0 +1,63 @@
+{
+  "run": "47025851304",
+  "revision": "23210bc99af92c5567c30eaa0281e56c58882dee",
+  "job": "app-shell",
+  "checkRun": "143978446419",
+  "engine": "webkit",
+  "surface": "mobile-webkit",
+  "route": "/films/the-truman-show/article?spoilers=major",
+  "payload": null,
+  "payloadTruncatedByAnnotationLimit": true,
+  "observed": {
+    "networkFailed": [],
+    "networkPending": [],
+    "networkNonOk": [],
+    "countSuspected": [],
+    "suspected": [
+      "styles",
+      "scripts"
+    ],
+    "zeroResponseNamed": [
+      "0v9orlklx_g4q.css",
+      "01ha1qax-9m63.css",
+      "2nqonp6tu-k5u.css",
+      "0g150t1zj6yxu.js",
+      "2cfils7t-_h-m.js"
+    ],
+    "zeroResponseKinds": [
+      "styles",
+      "styles",
+      "styles",
+      "scripts",
+      "scripts"
+    ],
+    "resourceCount": 32,
+    "declared": {
+      "scripts": 13,
+      "styles": 3,
+      "images": 0
+    },
+    "recorded": {
+      "scripts": 13,
+      "styles": 3,
+      "images": 0
+    },
+    "loadFired": false
+  },
+  "verdict": "FALSE POSITIVE introduced by W32: the network log names nothing, yet five resources were named as holders. WebKit does not populate transferSize/encodedBodySize/decodedBodySize the way Chromium does.",
+  "comparisonR68": {
+    "run": "47011653915",
+    "revision": "5ddfbe2",
+    "networkFailed": [
+      {
+        "type": "stylesheet",
+        "url": "3sc2qf8kb0emd.css",
+        "error": "Load request cancelled"
+      }
+    ],
+    "suspected": []
+  },
+  "fix": "the zero-size signal is calibrated: trusted only when some same-origin entry reports a non-zero size; otherwise sizeReporting=all-zero-unmeasured and no holder is named",
+  "verbatimExcerpt": "Navigation diagnostics (awaited load): {\\\"network\\\":{\\\"pending\\\":[],\\\"failed\\\":[],\\\"nonOk\\\":[]},\\\"resources\\\":[],\\\"images\\\":[],\\\"scriptElements\\\":[{\\\"src\\\":\\\"2cfils7t-_h-m.js\\\",\\\"type\\\":\\\"classic\\\",\\\"async\\\":true,\\\"defer\\\":false},{\\\"src\\\":\\\"3fb-bejtm1a8q.js\\\",\\\"type\\\":\\\"classic\\\",\\\"async\\\":true,\\\"defer\\\":false},{\\\"src\\\":\\\"turbopack-2u1d16houkiyo.js\\\",\\\"type\\\":\\\"classic\\\",\\\"async\\\":true,\\\"defer\\\":false},{\\\"src\\\":\\\"07t41c9ozkahz.js\\\",\\\"type\\\":\\\"classic\\\",\\\"async\\\":true,\\\"defer\\\":false}],\\\"scriptResources\\\":[],\\\"missingScripts\\\":[],\\\"noModuleSkipped\\\":1,\\\"supportsModules\\\":true,\\\"initiatorCounts\\\":{\\\"script\\\":12,\\\"link\\\":11,\\\"css\\\":0},\\\"resourceCount\\\":32,\\\"imageCount\\\":11,\\\"lazyIncomplete\\\":11,\\\"declared\\\":{\\\"scripts\\\":13,\\\"styles\\\":3,\\\"images\\\":0},\\\"recorded\\\":{\\\"scripts\\\":13,\\\"styles\\\":3,\\\"images\\\":0},\\\"countSuspected\\\":[],\\\"suspected\\\":[\\\"styles\\\",\\\"scripts\\\"],\\\"zeroResponse\\\":[{\\\"name\\\":\\\"0v9orlklx_g4q.css\\\",\\\"type\\\":\\\"link\\\",\\\"kind\\\":\\\"styles\\\",\\\"responseEnd\\\":32},{\\\"name\\\":\\\"01ha1qax-9m63.css\\\",\\\"type\\\":\\\"link\\\",\\\"kind\\\":\\\"styles\\\",\\\"responseEnd\\\":36},{\\\"name\\\":\\\"2nqonp6tu-k5u.css\\\",\\\"type\\\":\\\"link\\\",\\\"kind\\\":\\\"styles\\\",\\\"responseEnd\\\":36},{\\\"name\\\":\\\"0g150t1zj6yxu.js\\\",\\\"type\\\":\\\"link\\\",\\\"kind\\\":\\\"scripts\\\",\\\"responseEnd\\\":36},{\\\"name\\\":\\\"2cfils7t-_h-m.js\\\",\\\"type\\\":\\\"script\\\",\\\"kind\\\":\\\"scripts\\\",\\\"responseEnd\\\":37}],\\\"loadFired\\\":false,\\\"navigation\\\":{\\\"type\\\":\\\"navigate\\\",\\\"responseEnd\\\":14,\\\"domCo…\\nCall log:\\n  - navigating to \\\"http://127.0.0.1:3212/films/the-truman-show/article?spoilers=major\\\", waiting until \\\"load\\\"\\n\\n    at gotoWithLoadDiagnostics (/home/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/load-diagnostics.mjs:212:23)\\n    at /home/runner/work/DeepMovieReview/DeepMovieReview/scripts/mobile-path-audit.mjs:231:29\\n    at async check (/home/runner/work/DeepMovieReview/DeepMovieReview/scripts/mobile-path-audit.mjs:30:9)\\n    at async file:///home/runner/work/DeepMovieReview/DeepMovieReview/scripts/mobile-path-audit.mjs:222:3\"\n    }\n  ]\n}\nInterrupted audit diagnostic: /tmp/dmr-mobile-webkit.log (FAILING surface; bounded to 3400 chara",
+  "note": "The annotation is bounded to 3400 characters, so the payload is cut mid-navigation. The excerpt is kept verbatim; no field past the cut is reconstructed."
+}

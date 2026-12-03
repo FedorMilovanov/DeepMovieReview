@@ -3204,9 +3204,16 @@ test("W21: nomodule and preloaded scripts no longer fabricate a suspected holder
   const { LOAD_PROBE_EXPRESSION } = await import("../scripts/lib/load-diagnostics.mjs");
   const { runInNewContext } = await import("node:vm");
   const nav = { type: "navigate", responseEnd: 7, domContentLoadedEventEnd: 10, loadEventStart: 20, loadEventEnd: 21 };
-  const probe = ({ scripts, styles = [], entries }) => JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
+  // R70 / W34: держатель нагрузки существует только пока load не наступил.
+  // Положительные контроли ниже используют состояние «load ещё не наступил» —
+  // иначе утверждение «зависший скрипт назван» лишено предмета. Отрицательные
+  // контроли остаются на наступившем load, как и были.
+  const pendingNav = { type: "navigate", responseEnd: 7, domContentLoadedEventEnd: 10, loadEventStart: 0, loadEventEnd: 0 };
+  const probe = ({ scripts, styles = [], entries, navigation = nav }) => JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
     HTMLScriptElement: { prototype: { noModule: false } },
-    performance: { getEntriesByType: (kind) => (kind === "resource" ? entries : kind === "navigation" ? [nav] : []) },
+    location: { href: "http://x/page", origin: "http://x" },
+    URL,
+    performance: { getEntriesByType: (kind) => (kind === "resource" ? entries : kind === "navigation" ? [navigation] : []) },
     document: { images: [], querySelectorAll: (s) => (s === "script[src]" ? scripts : s.includes("stylesheet") ? styles : []) },
   })));
 
@@ -3239,6 +3246,7 @@ test("W21: nomodule and preloaded scripts no longer fabricate a suspected holder
   const stalled = probe({
     scripts: [{ src: "http://x/a.js", noModule: false }, { src: "http://x/stuck.js", noModule: false }],
     entries: [{ name: "http://x/a.js", responseEnd: 5, initiatorType: "script" }],
+    navigation: pendingNav,
   });
   assert.deepEqual(stalled.suspected, ["scripts"]);
   assert.deepEqual(stalled.missingScripts, ["stuck.js"]);
@@ -3252,13 +3260,16 @@ test("W21: nomodule and preloaded scripts no longer fabricate a suspected holder
       { name: "http://x/font.woff2", responseEnd: 3, initiatorType: "css" },
       { name: "http://x/icon.svg", responseEnd: 4, initiatorType: "link" },
     ],
+    navigation: pendingNav,
   });
   assert.deepEqual(stalledStyle.suspected, ["styles"], "unrelated link entries must not hide a stalled stylesheet");
 
   // Движок без поддержки модулей запрашивает nomodule — там он остаётся в счёте.
   const legacy = JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
     HTMLScriptElement: { prototype: {} },
-    performance: { getEntriesByType: (kind) => (kind === "navigation" ? [nav] : []) },
+    location: { href: "http://x/page", origin: "http://x" },
+    URL,
+    performance: { getEntriesByType: (kind) => (kind === "navigation" ? [pendingNav] : []) },
     document: { images: [], querySelectorAll: (s) => (s === "script[src]" ? [{ src: "http://x/legacy.js", noModule: true }] : []) },
   })));
   assert.equal(legacy.declared.scripts, 1, "an engine without modules does fetch nomodule");
@@ -3556,10 +3567,14 @@ test("W32: the in-page probe names a cancelled holder without any network log", 
     },
   })));
   const entry = (name, over = {}) => ({ name, initiatorType: "css", responseEnd: 235, transferSize: 0, encodedBodySize: 0, decodedBodySize: 0, ...over });
-  const styles = [{ href: "http://x/a.css" }];
+  // R70 / W33: признак доверяется только после калибровки — на странице должен
+  // быть хотя бы один запрос с ненулевым размером, иначе движок размеры не
+  // сообщает и чтение UNMEASURED. Живая страница всегда несёт такие запросы.
+  const healthySibling = { name: "http://x/ok.css", initiatorType: "css", responseEnd: 240, transferSize: 20266, encodedBodySize: 19966, decodedBodySize: 104880 };
+  const styles = [{ href: "http://x/a.css" }, { href: "http://x/ok.css" }];
 
   // Отменённый лист: счётчики равны, но держатель назван внутри страницы.
-  const cancelled = probe({ entries: [entry("http://x/a.css")], styles });
+  const cancelled = probe({ entries: [healthySibling, entry("http://x/a.css")], styles });
   assert.deepEqual(cancelled.countSuspected, [], "the count reading stays balanced");
   assert.deepEqual(cancelled.suspected, ["styles"], "the cancelled sheet is named without a network log");
   assert.equal(cancelled.zeroResponse.length, 1);
@@ -3567,38 +3582,38 @@ test("W32: the in-page probe names a cancelled holder without any network log", 
   assert.equal(cancelled.zeroResponse[0].name, "a.css");
 
   // Пустой, но успешный ответ — не отказ: transferSize ненулевой.
-  const empty200 = probe({ entries: [entry("http://x/a.css", { transferSize: 300 })], styles });
+  const empty200 = probe({ entries: [healthySibling, entry("http://x/a.css", { transferSize: 300 })], styles });
   assert.deepEqual(empty200.suspected, []);
   assert.deepEqual(empty200.zeroResponse, []);
 
   // Кэш — не отказ.
-  const cached = probe({ entries: [entry("http://x/a.css", { transferSize: 20266, encodedBodySize: 19966, decodedBodySize: 104880 })], styles });
+  const cached = probe({ entries: [healthySibling, entry("http://x/a.css", { transferSize: 20266, encodedBodySize: 19966, decodedBodySize: 104880 })], styles });
   assert.deepEqual(cached.suspected, []);
 
   // Зависший запрос Resource Timing не записывает вовсе (замерено: живой
   // сценарий stylesheet-stalled дал countSuspected ["styles"]). Поэтому его
   // по-прежнему ловит счётчик, а не новый признак.
-  const stalled = probe({ entries: [], styles });
+  const stalled = probe({ entries: [healthySibling], styles });
   assert.deepEqual(stalled.zeroResponse, []);
   assert.deepEqual(stalled.countSuspected, ["styles"], "the count hint still names a never-recorded sheet");
   assert.deepEqual(stalled.suspected, ["styles"]);
   // Запись с responseEnd 0 не считается zero-response: она не «отказ с нулём».
-  const unfinishedEntry = probe({ entries: [entry("http://x/a.css", { responseEnd: 0 })], styles });
+  const unfinishedEntry = probe({ entries: [healthySibling, entry("http://x/a.css", { responseEnd: 0 })], styles });
   assert.deepEqual(unfinishedEntry.zeroResponse, [], "an unfinished entry is not a zero-response entry");
   assert.equal(unfinishedEntry.resources.length, 1, "it stays in the pre-existing resources field");
 
   // Чужой origin без Timing-Allow-Origin тоже даёт нули — исключён, не угадан.
-  const crossOrigin = probe({ entries: [entry("https://cdn.test/a.css")], styles: [{ href: "https://cdn.test/a.css" }] });
+  const crossOrigin = probe({ entries: [healthySibling, entry("https://cdn.test/a.css")], styles: [{ href: "https://cdn.test/a.css" }, { href: "http://x/ok.css" }] });
   assert.deepEqual(crossOrigin.zeroResponse, [], "cross-origin zeros are UNMEASURED, not evidence");
 
   // Скрипт и картинка получают свой вид, а не выдуманный.
-  const script = probe({ entries: [entry("http://x/a.js", { initiatorType: "script" })], styles: [], scripts: [{ src: "http://x/a.js", noModule: false }] });
+  const script = probe({ entries: [healthySibling, entry("http://x/a.js", { initiatorType: "script" })], styles: [{ href: "http://x/ok.css" }], scripts: [{ src: "http://x/a.js", noModule: false }] });
   assert.deepEqual(script.suspected, ["scripts"]);
-  const image = probe({ entries: [entry("http://x/a.png", { initiatorType: "img" })], styles: [], images: [{ src: "http://x/a.png", complete: true, loading: "eager" }] });
+  const image = probe({ entries: [healthySibling, entry("http://x/a.png", { initiatorType: "img" })], styles: [{ href: "http://x/ok.css" }], images: [{ src: "http://x/a.png", complete: true, loading: "eager" }] });
   assert.deepEqual(image.suspected, ["images"]);
 
   // Неизвестный адрес держателем считается, но вид не выдумывается.
-  const unknown = probe({ entries: [entry("http://x/orphan.css")], styles: [] });
+  const unknown = probe({ entries: [healthySibling, entry("http://x/orphan.css")], styles: [{ href: "http://x/ok.css" }] });
   assert.equal(unknown.zeroResponse.length, 1);
   assert.equal(unknown.zeroResponse[0].kind, null);
   assert.deepEqual(unknown.suspected, []);
@@ -3611,4 +3626,103 @@ test("W32: the in-page probe names a cancelled holder without any network log", 
     countSuspected: [], suspected: ["styles"], zeroResponse: [{ kind: "styles" }] });
   assert.deepEqual(merged.countSuspected, []);
   assert.deepEqual(merged.suspected.sort(), ["scripts", "styles"]);
+});
+
+test("W33: the zero-size signal is calibrated, so WebKit's universal zeros name nothing", async () => {
+  const { LOAD_PROBE_EXPRESSION } = await import("../scripts/lib/load-diagnostics.mjs");
+  const { runInNewContext } = await import("node:vm");
+  const probe = ({ entries, styles = [], scripts = [] }) => JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
+    location: { href: "http://x/page", origin: "http://x" },
+    URL,
+    HTMLScriptElement: { prototype: { noModule: false } },
+    performance: { getEntriesByType: kind => (kind === "resource" ? entries : [{ loadEventStart: 0, loadEventEnd: 0, responseEnd: 14, domContentLoadedEventEnd: 251, type: "navigate" }]) },
+    document: { readyState: "interactive", images: [], querySelectorAll: s => (s.includes("script") ? scripts : s.includes("stylesheet") ? styles : []) },
+  })));
+  // ТОЧНАЯ форма CI 47025851304 на 23210bc: WebKit, network.failed пуст,
+  // zeroResponse назвал 3 листа и 2 скрипта, suspected стал ['styles','scripts'].
+  // Все размеры нулевые у ВСЕХ записей — движок их не сообщает.
+  const zero = (name, initiatorType) => ({ name, initiatorType, responseEnd: 36, transferSize: 0, encodedBodySize: 0, decodedBodySize: 0 });
+  const webkitStyles = [{ href: "http://x/s1.css" }, { href: "http://x/s2.css" }, { href: "http://x/s3.css" }];
+  const webkitScripts = [{ src: "http://x/j1.js", noModule: false }, { src: "http://x/j2.js", noModule: false }];
+  const webkit = probe({
+    entries: [zero("http://x/s1.css", "link"), zero("http://x/s2.css", "link"), zero("http://x/s3.css", "link"),
+      zero("http://x/j1.js", "link"), zero("http://x/j2.js", "script")],
+    styles: webkitStyles, scripts: webkitScripts,
+  });
+  assert.equal(webkit.sizeReporting, "all-zero-unmeasured", "the engine does not report sizes");
+  assert.deepEqual(webkit.zeroResponse, [], "no holder may be fabricated from universal zeros");
+  assert.equal(webkit.zeroResponseCount, 0);
+  assert.equal(webkit.sameOriginEntryCount, 5, "the observation is still reported");
+  assert.deepEqual(webkit.countSuspected, []);
+  assert.deepEqual(webkit.suspected, [], "an empty hint is honest; a fabricated holder is not");
+  assert.equal(webkit.loadFired, false, "the stuck load is still reported as a fact");
+
+  // Калиброванный движок: один ненулевой размер включает признак.
+  const chromium = probe({
+    entries: [{ name: "http://x/s2.css", initiatorType: "link", responseEnd: 240, transferSize: 20266, encodedBodySize: 19966, decodedBodySize: 104880 },
+      zero("http://x/s1.css", "link"), zero("http://x/s3.css", "link")],
+    styles: webkitStyles,
+  });
+  assert.equal(chromium.sizeReporting, "populated");
+  assert.equal(chromium.zeroResponseCount, 2);
+  assert.deepEqual(chromium.suspected, ["styles"]);
+
+  // Совсем нет своих записей — тоже не улика.
+  const none = probe({ entries: [], styles: [] });
+  assert.equal(none.sizeReporting, "no-same-origin-entries");
+  assert.deepEqual(none.suspected, []);
+
+  // Достаточно ОДНОГО ненулевого поля любого вида: encoded или decoded.
+  const encodedOnly = probe({ entries: [
+    { name: "http://x/s2.css", initiatorType: "link", responseEnd: 240, transferSize: 0, encodedBodySize: 19966, decodedBodySize: 0 },
+    zero("http://x/s1.css", "link")], styles: webkitStyles });
+  assert.equal(encodedOnly.sizeReporting, "populated");
+  assert.deepEqual(encodedOnly.suspected, ["styles"]);
+});
+
+test("W34: a load that already fired has no holder, so the hint stays empty", async () => {
+  const { LOAD_PROBE_EXPRESSION } = await import("../scripts/lib/load-diagnostics.mjs");
+  const { runInNewContext } = await import("node:vm");
+  const probe = ({ entries, scripts = [], styles = [], loadEventStart }) => JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
+    location: { href: "http://x/page", origin: "http://x" },
+    URL,
+    HTMLScriptElement: { prototype: { noModule: false } },
+    performance: { getEntriesByType: kind => (kind === "resource" ? entries : [{ type: "navigate", responseEnd: 14, domContentLoadedEventEnd: 251, loadEventStart, loadEventEnd: loadEventStart ? loadEventStart + 1 : 0 }]) },
+    document: { readyState: "complete", images: [], querySelectorAll: s => (s.includes("script") ? scripts : s.includes("stylesheet") ? styles : []) },
+  })));
+  const ok = { name: "http://x/ok.js", initiatorType: "script", responseEnd: 20, transferSize: 5000, encodedBodySize: 4800, decodedBodySize: 12000 };
+  // Замерено: 3 из 12 здоровых загрузок давали countSuspected ['scripts'] при
+  // loadFired true. Next.js добавляет async-чанки после load; такой узел не
+  // блокирует load и записи Resource Timing не получает вовсе.
+  const scripts = [{ src: "http://x/ok.js", noModule: false }, { src: "http://x/late-chunk.js", noModule: false, async: true }];
+  const healthy = probe({ entries: [ok], scripts, loadEventStart: 300 });
+  assert.equal(healthy.loadFired, true);
+  assert.deepEqual(healthy.countSuspectedRaw, ["scripts"], "the arithmetic is preserved, not hidden");
+  assert.deepEqual(healthy.countSuspected, [], "but there is no holder once load fired");
+  assert.deepEqual(healthy.suspected, []);
+  assert.deepEqual(healthy.missingScripts, ["late-chunk.js"], "the observation stays available");
+
+  // Тот же документ до load: держатель назван, как и раньше.
+  const pending = probe({ entries: [ok], scripts, loadEventStart: 0 });
+  assert.equal(pending.loadFired, false);
+  assert.deepEqual(pending.countSuspectedRaw, ["scripts"]);
+  assert.deepEqual(pending.countSuspected, ["scripts"]);
+  assert.deepEqual(pending.suspected, ["scripts"]);
+
+  // Отменённый лист на наступившем load — наблюдение, а не держатель.
+  const cancelledAfterLoad = probe({
+    entries: [ok, { name: "http://x/a.css", initiatorType: "link", responseEnd: 36, transferSize: 0, encodedBodySize: 0, decodedBodySize: 0 }],
+    styles: [{ href: "http://x/a.css" }], loadEventStart: 300 });
+  assert.equal(cancelledAfterLoad.zeroResponseCount, 1, "the failed request is still reported");
+  assert.deepEqual(cancelledAfterLoad.suspected, [], "it cannot hold an event that already fired");
+
+  // loadFired неизвестен (нет записи navigation) — подсчёт не подавляется.
+  const unknown = JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
+    location: { href: "http://x/page", origin: "http://x" }, URL,
+    HTMLScriptElement: { prototype: { noModule: false } },
+    performance: { getEntriesByType: () => [] },
+    document: { readyState: "interactive", images: [], querySelectorAll: s => (s.includes("script") ? [{ src: "http://x/a.js", noModule: false }] : []) },
+  })));
+  assert.equal(unknown.loadFired, null);
+  assert.deepEqual(unknown.countSuspected, ["scripts"], "an unknown load state must not silence the hint");
 });
