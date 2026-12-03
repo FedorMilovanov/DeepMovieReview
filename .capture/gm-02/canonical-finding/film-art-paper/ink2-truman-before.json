@@ -1,0 +1,673 @@
+{
+ "pages": 18,
+ "spans": 3292,
+ "overArt": 39,
+ "below3": 22,
+ "below45": 27,
+ "rows": [
+  {
+   "page": 1,
+   "text": "Р А З Б О Р",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    46,
+    37,
+    19
+   ],
+   "artShare": 1.0,
+   "contrast": 1.2,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 1,
+   "text": "· 1 9 9 8 ·",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    244,
+    212,
+    168
+   ],
+   "artShare": 1.0,
+   "contrast": 12.78,
+   "contrastWorst": 1.08
+  },
+  {
+   "page": 1,
+   "text": "П И Т Е Р",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    235,
+    201,
+    162
+   ],
+   "artShare": 1.0,
+   "contrast": 11.55,
+   "contrastWorst": 1.41
+  },
+  {
+   "page": 1,
+   "text": "У И Р",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    117,
+    97,
+    55
+   ],
+   "artShare": 1.0,
+   "contrast": 3.03,
+   "contrastWorst": 1.28
+  },
+  {
+   "page": 1,
+   "text": "Что",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    85,
+    93,
+    92
+   ],
+   "artShare": 1.0,
+   "contrast": 2.68,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 1,
+   "text": "дороже",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    123,
+    130,
+    124
+   ],
+   "artShare": 1.0,
+   "contrast": 4.59,
+   "contrastWorst": 1.39
+  },
+  {
+   "page": 1,
+   "text": ":",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    126,
+    126,
+    120
+   ],
+   "artShare": 1.0,
+   "contrast": 4.43,
+   "contrastWorst": 1.43
+  },
+  {
+   "page": 1,
+   "text": "безопасная",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    120,
+    101,
+    80
+   ],
+   "artShare": 1.0,
+   "contrast": 3.25,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 1,
+   "text": "клетка",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    57,
+    56,
+    35
+   ],
+   "artShare": 1.0,
+   "contrast": 1.52,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 1,
+   "text": ",",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    51,
+    54,
+    37
+   ],
+   "artShare": 1.0,
+   "contrast": 1.46,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 1,
+   "text": "где",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    134,
+    121,
+    98
+   ],
+   "artShare": 1.0,
+   "contrast": 4.24,
+   "contrastWorst": 1.05
+  },
+  {
+   "page": 1,
+   "text": "всё",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    238,
+    213,
+    180
+   ],
+   "artShare": 1.0,
+   "contrast": 12.76,
+   "contrastWorst": 2.21
+  },
+  {
+   "page": 1,
+   "text": "устроено",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    83,
+    89,
+    86
+   ],
+   "artShare": 1.0,
+   "contrast": 2.53,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 1,
+   "text": ", —",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    112,
+    120,
+    116
+   ],
+   "artShare": 1.0,
+   "contrast": 3.99,
+   "contrastWorst": 1.22
+  },
+  {
+   "page": 1,
+   "text": "или",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    101,
+    87,
+    47
+   ],
+   "artShare": 1.0,
+   "contrast": 2.55,
+   "contrastWorst": 1.19
+  },
+  {
+   "page": 1,
+   "text": "истина",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    84,
+    79,
+    64
+   ],
+   "artShare": 1.0,
+   "contrast": 2.21,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 1,
+   "text": ",",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    40,
+    38,
+    26
+   ],
+   "artShare": 1.0,
+   "contrast": 1.19,
+   "contrastWorst": 1.01
+  },
+  {
+   "page": 1,
+   "text": "за",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    38,
+    37,
+    25
+   ],
+   "artShare": 1.0,
+   "contrast": 1.17,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 1,
+   "text": "которую",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    54,
+    56,
+    42
+   ],
+   "artShare": 1.0,
+   "contrast": 1.51,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 1,
+   "text": "придётся",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    56,
+    61,
+    59
+   ],
+   "artShare": 1.0,
+   "contrast": 1.64,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 1,
+   "text": "заплатить",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    64,
+    62,
+    41
+   ],
+   "artShare": 1.0,
+   "contrast": 1.67,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 1,
+   "text": "всем",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    94,
+    86,
+    71
+   ],
+   "artShare": 1.0,
+   "contrast": 2.5,
+   "contrastWorst": 1.03
+  },
+  {
+   "page": 1,
+   "text": ",",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    161,
+    152,
+    132
+   ],
+   "artShare": 1.0,
+   "contrast": 6.32,
+   "contrastWorst": 1.05
+  },
+  {
+   "page": 1,
+   "text": "что",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    89,
+    81,
+    71
+   ],
+   "artShare": 1.0,
+   "contrast": 2.32,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 1,
+   "text": "имеешь",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    153,
+    143,
+    123
+   ],
+   "artShare": 1.0,
+   "contrast": 5.66,
+   "contrastWorst": 1.02
+  },
+  {
+   "page": 1,
+   "text": "?",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    189,
+    174,
+    153
+   ],
+   "artShare": 1.0,
+   "contrast": 8.34,
+   "contrastWorst": 5.37
+  },
+  {
+   "page": 1,
+   "text": "102",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    64,
+    67,
+    66
+   ],
+   "artShare": 1.0,
+   "contrast": 1.81,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 1,
+   "text": "мин",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    86,
+    91,
+    88
+   ],
+   "artShare": 1.0,
+   "contrast": 2.61,
+   "contrastWorst": 1.12
+  },
+  {
+   "page": 1,
+   "text": "58",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    95,
+    99,
+    101
+   ],
+   "artShare": 1.0,
+   "contrast": 2.98,
+   "contrastWorst": 1.05
+  },
+  {
+   "page": 1,
+   "text": "с",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    94,
+    99,
+    96
+   ],
+   "artShare": 1.0,
+   "contrast": 2.96,
+   "contrastWorst": 1.11
+  },
+  {
+   "page": 1,
+   "text": "издания",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    71,
+    73,
+    67
+   ],
+   "artShare": 1.0,
+   "contrast": 1.98,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 1,
+   "text": "Редакционная",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    71,
+    70,
+    67
+   ],
+   "artShare": 1.0,
+   "contrast": 1.92,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 1,
+   "text": "иллюстрация",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    161,
+    138,
+    115
+   ],
+   "artShare": 1.0,
+   "contrast": 5.51,
+   "contrastWorst": 3.1
+  },
+  {
+   "page": 1,
+   "text": "·",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    156,
+    144,
+    81
+   ],
+   "artShare": 1.0,
+   "contrast": 5.62,
+   "contrastWorst": 1.54
+  },
+  {
+   "page": 1,
+   "text": "не",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    175,
+    153,
+    118
+   ],
+   "artShare": 1.0,
+   "contrast": 6.58,
+   "contrastWorst": 1.53
+  },
+  {
+   "page": 1,
+   "text": "кадр",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    23,
+    14,
+    12
+   ],
+   "artShare": 1.0,
+   "contrast": 1.05,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 1,
+   "text": "фильма",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    140,
+    130,
+    65
+   ],
+   "artShare": 1.0,
+   "contrast": 4.64,
+   "contrastWorst": 1.21
+  },
+  {
+   "page": 5,
+   "text": "И Л Л Ю С Т Р А Ц И Я",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    41,
+    33,
+    16
+   ],
+   "artShare": 1.0,
+   "contrast": 1.14,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 5,
+   "text": "Р Е Д А К Ц И О Н Н А Я",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    147,
+    157,
+    164
+   ],
+   "artShare": 1.0,
+   "contrast": 6.55,
+   "contrastWorst": 1.44
+  }
+ ],
+ "rowsKept": "over-art or below 4.5:1 only; full span list omitted for size"
+}

@@ -19,3 +19,6 @@ C39b-apparatus-paper-test.patch
 
 C40-lab-entries-on-paper.patch
 C40b-lab-paper-test.patch
+
+C41-film-art-on-paper.patch
+C41b-film-art-paper-test.patch

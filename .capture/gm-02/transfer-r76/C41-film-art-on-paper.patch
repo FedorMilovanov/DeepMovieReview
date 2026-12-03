@@ -1,0 +1,223 @@
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index e330d71..4e0d987 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -35,6 +35,9 @@ import "../styles/film-article.css";
+ import "../styles/film-modules.css";
+ import "../styles/film-verdict.css";
+ import "../styles/experience.css";
++// The film's art prints as an editorial figure: its caption cannot sit on the
++// artwork once the scrim is gone (РЕД.101).
++import "../styles/article/paper-plate.css";
+ 
+ const homepageFilmPackage = requireFilmPackageBySlug(homepageFeaturedFilmSlug);
+ const previewContentEnabled = isPreviewContentEnabled();
+diff --git a/src/styles/article/paper-plate.css b/src/styles/article/paper-plate.css
+new file mode 100644
+index 0000000..48f76c6
+--- /dev/null
++++ b/src/styles/article/paper-plate.css
+@@ -0,0 +1,203 @@
++/* ── Paper for the film's art ──────────────────────────────────────────────────
++   РЕД.101. The plate is the film's opening image: a cinematic frame with the
++   thesis question set over it. On screen a dark scrim carries that text. On
++   paper the scrim is a background, and `printBackground:false` drops it — so the
++   question, the kicker and the credit printed straight onto the illustration in
++   the essay's dark ink.
++
++   Measured on A4 against the untouched sheet, by rasterising a second copy of
++   the same layout with the ink removed and sampling what is actually behind
++   each glyph box:
++
++     39 printed fragments sit on the artwork
++     22 of them below 3:1, 27 below 4.5:1, the worst 1.19:1
++
++   The journal's white-stock census (РЕД.98, РЕД.100) scored this page 0 low
++   contrast, because it measures every node against white. That is right for
++   prose and blind here: the backdrop is a picture, not stock. Measuring against
++   the PDF image rectangle is wrong in the other direction — that rectangle
++   ignores `overflow:hidden` and claims the credit line below the clipped figure
++   sits on the art.
++
++   The essay's paper grammar already knows how an editorial picture behaves:
++   `.articleIllustration` and `.articleSceneStill` become a bounded figure with
++   the image in flow. The plate was never in that list, so it kept its screen
++   hero geometry — absolute media, absolute copy, enforced 16/7, clipped edges —
++   and the bronze porthole hairline printed as an empty 602,538 px² box.
++
++   This sheet gives the plate the same editorial grammar: the art in flow at the
++   journal's figure measure, the caption below it as prose. Nothing is hidden
++   that carries meaning — the question, the year, the director, the runtime and
++   the «editorial illustration, not a film frame» credit all still print. Only
++   the scrim and the hairline go, and neither is content.
++
++   Every rule is scoped to `.filmEntryPlate` on a page that HAS the article
++   shell, at three classes and two types — enough to outrank the essay's
++   `body:has(.articleShell) .articleShell *` colour reset without `!important`.
++   No screen pixel, no other route and no other figure is touched.
++   ──────────────────────────────────────────────────────────────────────────── */
++
++@media print {
++  /* The figure stops being a viewport hero and becomes a bounded plate. The
++     measure matches the essay's own illustrations, so the opening art and the
++     pictures inside the essay read at one size on the sheet. */
++  html body:has(.articleShell) .appShell .filmEntryPlate {
++    display: block;
++    width: min(100%, 125mm);
++    aspect-ratio: auto;
++    min-height: 0;
++    overflow: visible;
++    margin: 0 0 6mm;
++    padding: 0;
++    border: 0;
++    border-radius: 0;
++    background: transparent;
++    box-shadow: none;
++    break-inside: avoid;
++    page-break-inside: avoid;
++  }
++
++  /* `next/image fill` carries inline `position:absolute; inset:0; width:100%;
++     height:100%`, which no stylesheet can outrank without force. So the media
++     wrapper stays positioned and is given a definite box of its own: the image
++     then fills that box exactly as it fills the screen frame, keeping the
++     editor's 16/7 crop and the same object-position. */
++  html body:has(.articleShell) .appShell .filmEntryPlate .filmEntryPlateMedia {
++    position: relative;
++    inset: auto;
++    display: block;
++    width: 100%;
++    aspect-ratio: 16 / 7;
++    overflow: hidden;
++    border: 1px solid #aaa;
++    border-radius: 0;
++    background: transparent;
++  }
++
++  /* The scrim exists to carry text over the picture. With the caption below the
++     art there is nothing to carry, and a gradient cannot print anyway. The
++     porthole hairline is decoration: on paper it was an empty outlined box. */
++  html body:has(.articleShell) .appShell .filmEntryPlate .filmEntryPlateShade,
++  html body:has(.articleShell) .appShell .filmEntryPlate .filmEntryPlateRing {
++    display: none;
++  }
++
++  /* The caption leaves the overlay and takes its place under the art, in
++     reading order: kicker, question, credit. */
++  html body:has(.articleShell) .appShell .filmEntryPlate .filmEntryPlateCopy {
++    position: static;
++    inset: auto;
++    display: block;
++    padding: 0;
++    margin: 3mm 0 0;
++    gap: 0;
++  }
++
++  html body:has(.articleShell) .appShell .filmEntryPlate .filmEntryPlateKicker {
++    display: block;
++    margin: 0 0 1.5mm;
++    padding: 0;
++    border-radius: 0;
++    background: transparent;
++    font-size: 9pt;
++    line-height: 1.4;
++    color: #404040;
++  }
++
++  /* The thesis question is the plate's whole point. It prints as the opening
++     question of the essay, at a size between the standfirst and a subhead. */
++  html body:has(.articleShell) .appShell .filmEntryPlate .filmEntryPlateQuestion {
++    display: block;
++    margin: 0;
++    max-width: none;
++    font-size: 14pt;
++    line-height: 1.24;
++    color: #161616;
++    text-wrap: pretty;
++  }
++
++  html body:has(.articleShell) .appShell .filmEntryPlate .filmEntryPlateMeta {
++    display: block;
++    margin: 2mm 0 0;
++    font-size: 9pt;
++    line-height: 1.4;
++    color: #404040;
++  }
++
++  /* Two credits, one line each: the runtime and the provenance of the picture.
++     The flex row with a wrap gap glued them together on a narrow measure. */
++  html body:has(.articleShell) .appShell .filmEntryPlate .filmEntryPlateMeta > span {
++    display: block;
++  }
++
++  /* ── The dossier's hero frame ──────────────────────────────────────────────
++     The film page carries a second picture below the essay: the dossier hero,
++     a `LivingFrame` whose service label sits over the art on a caption scrim.
++     It falls into the hole from BOTH sides. On the film that has an essay it
++     lives outside `.articleShell`: `shell/paper.css` opts out of any page that
++     HAS the shell, and `reading.css` only reaches the shell's descendants, so
++     nothing governs it. On the three films without an essay `shell/paper.css`
++     does govern the page, but it never learned about caption overlays either.
++     Measured on A4: 2 fragments on the artwork on the essay film (worst 1.14:1)
++     and 3 on each of the other three, at 1.02–1.16:1 — black ink on near-black
++     art, effectively invisible.
++
++     So these rules are scoped to the hero frame itself, not to the essay's
++     presence: `.filmMediaFrameHero` is only ever the film dossier's hero.
++
++     The label is `aria-hidden`, but it is not decoration to be dropped: it is
++     what tells a reader this is an editorial illustration and not a film frame.
++     It moves below the art instead, exactly like the plate's credit. */
++  html body .appShell .filmMediaFrameHero {
++    display: block;
++    width: min(100%, 125mm);
++    aspect-ratio: auto;
++    min-height: 0;
++    overflow: visible;
++    margin: 0 0 4mm;
++    border: 0;
++    border-radius: 0;
++    background: transparent;
++    box-shadow: none;
++    break-inside: avoid;
++    page-break-inside: avoid;
++  }
++
++  /* The media plane tracks the pointer and rests at scale(1.06). Paper has no
++     pointer: the plane sits flat and fills a box of its own, so `next/image
++     fill` keeps working without force against its inline styles. */
++  html body .appShell .filmMediaFrameHero .lfMedia {
++    position: relative;
++    inset: auto;
++    display: block;
++    width: 100%;
++    aspect-ratio: 2.39 / 1;
++    overflow: hidden;
++    transform: none;
++    transition: none;
++    border: 1px solid #aaa;
++    background: transparent;
++  }
++
++  html body .appShell .filmMediaFrameHero .lfGrade,
++  html body .appShell .filmMediaFrameHero .lfLight,
++  html body .appShell .filmMediaFrameHero .lfGrain,
++  html body .appShell .filmMediaFrameHero .lfVignette {
++    display: none;
++  }
++
++  html body .appShell .filmMediaFrameHero .frameMeta {
++    position: static;
++    inset: auto;
++    display: flex;
++    justify-content: flex-start;
++    gap: 3mm;
++    margin: 2mm 0 0;
++    padding: 0;
++    background: transparent;
++    font-size: 9pt;
++    line-height: 1.4;
++    letter-spacing: 0.08em;
++    color: #404040;
++  }
++}

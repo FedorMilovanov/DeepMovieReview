@@ -1,0 +1,135 @@
+[
+ {
+  "mutation": "M1 whole paper block removed",
+  "failCount": 1,
+  "failed": [
+   "the film's art prints with its caption below it, not on top of it"
+  ]
+ },
+ {
+  "mutation": "M2 cascade forced on the plate",
+  "failCount": 1,
+  "failed": [
+   "the film's art prints with its caption below it, not on top of it"
+  ]
+ },
+ {
+  "mutation": "M3 plate rule leaked to screen",
+  "failCount": 1,
+  "failed": [
+   "the film's art prints with its caption below it, not on top of it"
+  ]
+ },
+ {
+  "mutation": "M4 plate keeps its screen ratio",
+  "failCount": 1,
+  "failed": [
+   "the film's art prints with its caption below it, not on top of it"
+  ]
+ },
+ {
+  "mutation": "M5 plate keeps its viewport floor",
+  "failCount": 1,
+  "failed": [
+   "the film's art prints with its caption below it, not on top of it"
+  ]
+ },
+ {
+  "mutation": "M6 plate clips again",
+  "failCount": 1,
+  "failed": [
+   "the film's art prints with its caption below it, not on top of it"
+  ]
+ },
+ {
+  "mutation": "M7 media wrapper loses its position",
+  "failCount": 1,
+  "failed": [
+   "the film's art prints with its caption below it, not on top of it"
+  ]
+ },
+ {
+  "mutation": "M8 editor's crop discarded",
+  "failCount": 1,
+  "failed": [
+   "the film's art prints with its caption below it, not on top of it"
+  ]
+ },
+ {
+  "mutation": "M9 caption stays on the artwork",
+  "failCount": 1,
+  "failed": [
+   "the film's art prints with its caption below it, not on top of it"
+  ]
+ },
+ {
+  "mutation": "M10 porthole hairline returns",
+  "failCount": 1,
+  "failed": [
+   "the film's art prints with its caption below it, not on top of it"
+  ]
+ },
+ {
+  "mutation": "M11 scrim returns",
+  "failCount": 1,
+  "failed": [
+   "the film's art prints with its caption below it, not on top of it"
+  ]
+ },
+ {
+  "mutation": "M12 plate scope weakened",
+  "failCount": 1,
+  "failed": [
+   "the film's art prints with its caption below it, not on top of it"
+  ]
+ },
+ {
+  "mutation": "M13 hero scoped to the essay only",
+  "failCount": 1,
+  "failed": [
+   "the film's art prints with its caption below it, not on top of it"
+  ]
+ },
+ {
+  "mutation": "M14 provenance label hidden",
+  "failCount": 1,
+  "failed": [
+   "the film's art prints with its caption below it, not on top of it"
+  ]
+ },
+ {
+  "mutation": "M15 hero label stays on the art",
+  "failCount": 1,
+  "failed": [
+   "the film's art prints with its caption below it, not on top of it"
+  ]
+ },
+ {
+  "mutation": "M16 pointer plane keeps its zoom",
+  "failCount": 1,
+  "failed": [
+   "the film's art prints with its caption below it, not on top of it"
+  ]
+ },
+ {
+  "mutation": "M17 sheet imported before screen sheets",
+  "failCount": 2,
+  "failed": [
+   "paper reaches the rest of the journal without touching the article",
+   "the film's art prints with its caption below it, not on top of it"
+  ]
+ },
+ {
+  "mutation": "M18 essay grammar edited instead",
+  "failCount": 1,
+  "failed": [
+   "the film's art prints with its caption below it, not on top of it"
+  ]
+ },
+ {
+  "restored": {
+   "pass": 217,
+   "fail": 0
+  }
+ }
+]

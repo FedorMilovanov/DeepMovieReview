@@ -1,0 +1,144 @@
+{
+ "truman": {
+  "textNodes": 567,
+  "chars": 19379,
+  "tokens": 2879,
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "boxes": [],
+  "plate": {
+   "w": 472,
+   "h": 328,
+   "pos": "relative",
+   "ar": "auto",
+   "overflow": "visible"
+  },
+  "hero": {
+   "w": 472,
+   "h": 222,
+   "pos": "relative",
+   "ar": "auto",
+   "overflow": "visible"
+  },
+  "copyPos": "static",
+  "metaPos": "static",
+  "ring": false,
+  "shade": false
+ },
+ "fast": {
+  "textNodes": 553,
+  "chars": 17401,
+  "tokens": 2712,
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "boxes": [],
+  "plate": null,
+  "hero": {
+   "w": 472,
+   "h": 222,
+   "pos": "relative",
+   "ar": "auto",
+   "overflow": "visible"
+  },
+  "copyPos": null,
+  "metaPos": "static",
+  "ring": null,
+  "shade": null
+ },
+ "pilot": {
+  "textNodes": 378,
+  "chars": 8064,
+  "tokens": 1245,
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "boxes": [],
+  "plate": null,
+  "hero": {
+   "w": 472,
+   "h": 222,
+   "pos": "relative",
+   "ar": "auto",
+   "overflow": "visible"
+  },
+  "copyPos": null,
+  "metaPos": "static",
+  "ring": null,
+  "shade": null
+ },
+ "second": {
+  "textNodes": 73,
+  "chars": 1856,
+  "tokens": 271,
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "boxes": [],
+  "plate": null,
+  "hero": {
+   "w": 472,
+   "h": 222,
+   "pos": "relative",
+   "ar": "auto",
+   "overflow": "visible"
+  },
+  "copyPos": null,
+  "metaPos": "static",
+  "ring": null,
+  "shade": null
+ },
+ "home": {
+  "textNodes": 68,
+  "chars": 2035,
+  "tokens": 315,
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "boxes": [],
+  "plate": null,
+  "hero": null,
+  "copyPos": null,
+  "metaPos": null,
+  "ring": null,
+  "shade": null
+ },
+ "films": {
+  "textNodes": 26,
+  "chars": 570,
+  "tokens": 84,
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "boxes": [],
+  "plate": null,
+  "hero": null,
+  "copyPos": null,
+  "metaPos": null,
+  "ring": null,
+  "shade": null
+ },
+ "methodology": {
+  "textNodes": 91,
+  "chars": 4378,
+  "tokens": 603,
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "boxes": [],
+  "plate": null,
+  "hero": null,
+  "copyPos": null,
+  "metaPos": null,
+  "ring": null,
+  "shade": null
+ },
+ "living-frame": {
+  "textNodes": 79,
+  "chars": 2718,
+  "tokens": 429,
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "boxes": [],
+  "plate": null,
+  "hero": null,
+  "copyPos": null,
+  "metaPos": null,
+  "ring": null,
+  "shade": null
+ }
+}

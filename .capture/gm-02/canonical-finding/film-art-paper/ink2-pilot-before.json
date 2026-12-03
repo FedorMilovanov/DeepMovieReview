@@ -1,0 +1,61 @@
+{
+ "pages": 13,
+ "spans": 1179,
+ "overArt": 3,
+ "below3": 3,
+ "below45": 3,
+ "rows": [
+  {
+   "page": 1,
+   "text": "И Л Л Ю С Т Р А Ц И Я",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    0,
+    0,
+    0
+   ],
+   "artShare": 1.0,
+   "contrast": 1.16,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 1,
+   "text": "П Л А Т Ф О Р М Е Н Н Ы Й",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    21,
+    17,
+    7
+   ],
+   "artShare": 1.0,
+   "contrast": 1.04,
+   "contrastWorst": 1.0
+  },
+  {
+   "page": 1,
+   "text": "А Р Т",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "backdrop": [
+    0,
+    0,
+    0
+   ],
+   "artShare": 1.0,
+   "contrast": 1.16,
+   "contrastWorst": 1.03
+  }
+ ],
+ "rowsKept": "over-art or below 4.5:1 only; full span list omitted for size"
+}
