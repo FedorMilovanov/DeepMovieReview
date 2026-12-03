@@ -1,0 +1,31 @@
+diff --git a/src/styles/shell/catalog.css b/src/styles/shell/catalog.css
+index c85d459d..00000000 100644
+--- a/src/styles/shell/catalog.css
++++ b/src/styles/shell/catalog.css
+@@ -134,7 +134,7 @@
+ .journalFilms h2 { position:relative; }
+ .journalFilms:focus-visible h2::before { content:""; position:absolute; inset-block:.13em; inset-inline-start:-.6rem; border-inline-start:3px solid var(--focus-color); pointer-events:none; }
+ @media (forced-colors:active) { .journalFilms:focus-visible h2::before { border-color:Highlight; } }
+-.journalFilms h2 { font:400 clamp(2rem,4vw,3.8rem)/1.15 Georgia,"Times New Roman",serif; text-transform:none; letter-spacing:-.03em; }
++.journalFilms:not(.coverReelSection) h2 { font:400 clamp(2rem,4vw,3.8rem)/1.15 Georgia,"Times New Roman",serif; text-transform:none; letter-spacing:-.03em; }
+ .journalFilms .sectionIntro { max-width:64ch; }
+ .filmRowTeaser { font-size:.94rem; line-height:1.55; color:var(--ink-2); max-width:54ch; }
+ .filmRowRead { color:var(--instrument-gold); font-family:var(--font-meta); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; }
+diff --git a/src/styles/home/cover-reel.css b/src/styles/home/cover-reel.css
+index 0cf48486..00000000 100644
+--- a/src/styles/home/cover-reel.css
++++ b/src/styles/home/cover-reel.css
+@@ -11,7 +11,12 @@
+ .coverReelSection:focus, .journalFilms:focus, .journalFilms:focus-visible { outline:none; }
+ .coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; gap:.85rem; }
+ .coverReelHead { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+-.coverReelKicker { position:relative; margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
++/* The reader measure for large headings (`h2 { max-width:20ch }` in shell/shared.css)
++   must not cap an instrument label: in the mono face 20ch is 140px while the
++   label needs 145.77px, so it wrapped to two lines at every width. The cap also
++   moves with the font state (130.95px before the webfont loads), so the guard is
++   the line count, not a pixel value. */
++.coverReelKicker { position:relative; margin:0; max-width:none; white-space:nowrap; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
+ .coverReelKicker > span { width:2.1rem; height:1px; flex:none; background:#e3c18f; }
+ .coverReelNav { display:flex; gap:.5rem; }
+ .coverReelNav button { width:40px; height:40px; display:grid; place-items:center; border:1px solid rgba(232,203,161,.35); border-radius:50%; background:rgba(6,16,24,.55); color:#e8cba1; cursor:pointer; transition:border-color .25s ease,background .25s ease,opacity .25s ease; }

@@ -1,0 +1,104 @@
+{
+  "head": "655645188132e3c8c976fdfac1c79faba3e5642c",
+  "engine": "Chromium 153, DPR 1",
+  "note": "forced-colors is EMULATED, not a real OS setting; real proof stays with SEXTANT",
+  "finding": "scoping keeps the class and the stripe; removing the class silently drops the stripe unless it is transferred",
+  "rows": [
+    {
+      "forcedColors": false,
+      "variant": "head-as-is",
+      "stripePresent": true,
+      "hasJournalClass": true,
+      "activeId": "films",
+      "matchesFocusVisible": true,
+      "stripeContent": "\"\"",
+      "stripeBorder": "3px solid rgb(242, 238, 230)",
+      "stripePosition": "absolute",
+      "sectionOutline": "none"
+    },
+    {
+      "forcedColors": false,
+      "variant": "octant-scope",
+      "stripePresent": true,
+      "hasJournalClass": true,
+      "activeId": "films",
+      "matchesFocusVisible": true,
+      "stripeContent": "\"\"",
+      "stripeBorder": "3px solid rgb(242, 238, 230)",
+      "stripePosition": "absolute",
+      "sectionOutline": "none"
+    },
+    {
+      "forcedColors": false,
+      "variant": "gm02-class-removed",
+      "stripePresent": false,
+      "hasJournalClass": false,
+      "activeId": "films",
+      "matchesFocusVisible": true,
+      "stripeContent": "none",
+      "stripeBorder": "0px none rgb(233, 213, 185)",
+      "stripePosition": "static",
+      "sectionOutline": "none"
+    },
+    {
+      "forcedColors": false,
+      "variant": "gm02-class-removed+stripe",
+      "stripePresent": true,
+      "hasJournalClass": false,
+      "activeId": "films",
+      "matchesFocusVisible": true,
+      "stripeContent": "\"\"",
+      "stripeBorder": "3px solid rgb(242, 238, 230)",
+      "stripePosition": "absolute",
+      "sectionOutline": "none"
+    },
+    {
+      "forcedColors": true,
+      "variant": "head-as-is",
+      "stripePresent": true,
+      "hasJournalClass": true,
+      "activeId": "films",
+      "matchesFocusVisible": true,
+      "stripeContent": "\"\"",
+      "stripeBorder": "3px solid rgba(0, 230, 255, 0.8)",
+      "stripePosition": "absolute",
+      "sectionOutline": "none"
+    },
+    {
+      "forcedColors": true,
+      "variant": "octant-scope",
+      "stripePresent": true,
+      "hasJournalClass": true,
+      "activeId": "films",
+      "matchesFocusVisible": true,
+      "stripeContent": "\"\"",
+      "stripeBorder": "3px solid rgba(0, 230, 255, 0.8)",
+      "stripePosition": "absolute",
+      "sectionOutline": "none"
+    },
+    {
+      "forcedColors": true,
+      "variant": "gm02-class-removed",
+      "stripePresent": false,
+      "hasJournalClass": false,
+      "activeId": "films",
+      "matchesFocusVisible": true,
+      "stripeContent": "none",
+      "stripeBorder": "0px none rgb(255, 255, 255)",
+      "stripePosition": "static",
+      "sectionOutline": "none"
+    },
+    {
+      "forcedColors": true,
+      "variant": "gm02-class-removed+stripe",
+      "stripePresent": true,
+      "hasJournalClass": false,
+      "activeId": "films",
+      "matchesFocusVisible": true,
+      "stripeContent": "\"\"",
+      "stripeBorder": "3px solid rgba(0, 230, 255, 0.8)",
+      "stripePosition": "absolute",
+      "sectionOutline": "none"
+    }
+  ]
+}
