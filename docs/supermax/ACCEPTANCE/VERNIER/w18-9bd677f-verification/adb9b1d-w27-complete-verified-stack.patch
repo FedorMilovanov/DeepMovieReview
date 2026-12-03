@@ -1,0 +1,1694 @@
+diff --git a/scripts/ios-safari-audit.mjs b/scripts/ios-safari-audit.mjs
+index e2848f38..2a1856da 100644
+--- a/scripts/ios-safari-audit.mjs
++++ b/scripts/ios-safari-audit.mjs
+@@ -183,7 +183,7 @@ try {
+   report.toolchain = { developerDirectory, simulatorApp, simulatorSdk };
+   report.host = { platform: process.platform, release: release(), arch: arch(),
+     xcode: execFileSync("xcodebuild", ["-version"], { encoding: "utf8", timeout: 30000 }).trim() };
+-  const devices = JSON.parse(execFileSync("xcrun", ["simctl", "list", "devices", "available", "-j"], { encoding: "utf8" }));
++  const devices = JSON.parse(execFileSync("xcrun", ["simctl", "list", "devices", "available", "-j"], { encoding: "utf8", timeout: 30000 }));
+   report.availableRuntimes = Object.keys(devices.devices);
+   // The list is oldest-first on hosted images; prefer the newest installed iOS
+   // runtime rather than silently pairing Safari26 with the first iOS18 device.
+diff --git a/scripts/lib/contrast-pixels.mjs b/scripts/lib/contrast-pixels.mjs
+index fcb44999..684e371a 100644
+--- a/scripts/lib/contrast-pixels.mjs
++++ b/scripts/lib/contrast-pixels.mjs
+@@ -30,7 +30,12 @@ export function rectangleContrast(image, rectangle, foreground) {
+   const colors = new Map();
+   for (let y = top; y < bottom; y++) for (let x = left; x < right; x++) {
+     const offset = (y * image.width + x) * 4;
+-    assert.equal(image.data[offset + 3], 255, "Background PNG must be opaque");
++    const alpha = image.data[offset + 3];
++    assert.equal(
++      alpha,
++      255,
++      `Background PNG must be opaque at (${x}, ${y}) rgba(${image.data[offset]}, ${image.data[offset + 1]}, ${image.data[offset + 2]}, ${alpha}) in sample rect (${left}, ${top}, ${right - left}x${bottom - top})`,
++    );
+     const rgb = [...image.data.subarray(offset, offset + 3)];
+     const key = rgb[0] * 65536 + rgb[1] * 256 + rgb[2];
+     let ratio = colors.get(key);
+diff --git a/scripts/lib/journal-audit.mjs b/scripts/lib/journal-audit.mjs
+index 37e8d290..c09590de 100644
+--- a/scripts/lib/journal-audit.mjs
++++ b/scripts/lib/journal-audit.mjs
+@@ -30,9 +30,158 @@ export async function verifyJournalSelection(page, base, { hydrated = false } =
+   await page.keyboard.press("Enter");
+   await page.waitForURL(`${base}/#films`);
+   if (hydrated) await page.waitForFunction(() => document.activeElement?.id === "films");
++
++  // Browser-level 320/390 cover-reel box, last-card right inset, keyboard focus
++  // ring gutter, media clip-path, and forced-colors reset verification (W21).
++  const initialReelBox = await page.evaluate(() => {
++    const reel = document.querySelector(".coverReel");
++    const head = document.querySelector(".coverReelHead");
++    const kicker = document.querySelector(".coverReelKicker");
++    const nav = document.querySelector(".coverReelNav");
++    const track = document.querySelector(".coverReelTrack");
++    const poster = document.querySelector(".coverReelPoster");
++    const video = document.querySelector(".coverReelVideo");
++    if (!reel || !head || !kicker || !nav || !track || !poster || !video) return null;
++    const reelRect = reel.getBoundingClientRect();
++    const headRect = head.getBoundingClientRect();
++    const kickerRect = kicker.getBoundingClientRect();
++    const sectionCs = getComputedStyle(document.getElementById("films"));
++    const markerCs = getComputedStyle(kicker, "::before");
++    const kickerRange = document.createRange();
++    kickerRange.selectNodeContents(kicker);
++    const kickerTextRect = kickerRange.getBoundingClientRect();
++    const navRect = nav.getBoundingClientRect();
++    const trackRect = track.getBoundingClientRect();
++    return {
++      vw: window.innerWidth,
++      sectionFocusVisible: document.getElementById("films")?.matches(":focus-visible") ?? false,
++      sectionOutlineStyle: sectionCs.outlineStyle,
++      headingFocusMarkerWidth: parseFloat(markerCs.borderInlineStartWidth) || 0,
++      reelLeft: reelRect.left,
++      reelRight: reelRect.right,
++      headRight: headRect.right,
++      headClientWidth: head.clientWidth,
++      headScrollWidth: head.scrollWidth,
++      kickerRight: kickerRect.right,
++      kickerTextRight: kickerTextRect.right,
++      navLeft: navRect.left,
++      navRight: navRect.right,
++      trackLeft: trackRect.left,
++      trackRight: trackRect.right,
++      posterClip: getComputedStyle(poster).clipPath,
++      videoClip: getComputedStyle(video).clipPath,
++    };
++  });
++  assert.ok(initialReelBox, "cover reel elements must exist on the homepage");
++  assert.ok(
++    initialReelBox.headScrollWidth <= initialReelBox.headClientWidth + 1 &&
++      initialReelBox.navRight <= initialReelBox.vw - 12 &&
++      initialReelBox.trackRight <= initialReelBox.vw - 12,
++    `cover reel header and track must fit inside the viewport with right inset: ${JSON.stringify(initialReelBox)}`,
++  );
++  assert.ok(
++    initialReelBox.kickerRight <= initialReelBox.navLeft + 0.5 &&
++      initialReelBox.kickerTextRight <= initialReelBox.navLeft - 4,
++    `cover reel kicker box and rendered text range must not collide with nav buttons: ${JSON.stringify(initialReelBox)}`,
++  );
++  assert.equal(initialReelBox.posterClip, "inset(0px 0px 4%)", "poster media layer must clip bottom 4% inside opaque scrim");
++  assert.equal(initialReelBox.videoClip, "inset(0px 0px 4%)", "video media layer must clip bottom 4% inside opaque scrim");
++
++  if (hydrated) {
++    const nextBtn = page.locator(".coverReelNav button").nth(1);
++    const prevBtn = page.locator(".coverReelNav button").nth(0);
++    for (let step = 0; step < 8; step++) {
++      if (await nextBtn.isDisabled()) break;
++      await nextBtn.click();
++      await page.waitForTimeout(180);
++    }
++    await page.waitForFunction(() => {
++      const buttons = document.querySelectorAll(".coverReelNav button");
++      const track = document.querySelector(".coverReelTrack");
++      return buttons[1]?.disabled === true && track && track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
++    });
++    const lastCardGeometry = await page.evaluate(() => {
++      const cards = document.querySelectorAll(".coverReelCard .coverReelLink");
++      const last = cards[cards.length - 1];
++      const rect = last.getBoundingClientRect();
++      return {
++        vw: window.innerWidth,
++        left: rect.left,
++        right: rect.right,
++        rightInset: window.innerWidth - rect.right,
++      };
++    });
++    assert.ok(
++      lastCardGeometry.right <= lastCardGeometry.vw - 12,
++      `last cover-reel card must keep >= 12px right viewport inset at ${lastCardGeometry.vw}px: ${JSON.stringify(lastCardGeometry)}`,
++    );
++    for (let step = 0; step < 8; step++) {
++      if (await prevBtn.isDisabled()) break;
++      await prevBtn.click();
++      await page.waitForTimeout(180);
++    }
++    await page.waitForFunction(() => {
++      const track = document.querySelector(".coverReelTrack");
++      return track && track.scrollLeft <= 1;
++    });
++
++    try {
++      await page.emulateMedia({ forcedColors: "active" });
++      const forcedState = await page.evaluate(() => {
++        const link = document.querySelector(".coverReelLink");
++        const poster = document.querySelector(".coverReelPoster");
++        const video = document.querySelector(".coverReelVideo");
++        const scrim = document.querySelector(".coverReelScrim");
++        return {
++          posterClip: poster ? getComputedStyle(poster).clipPath : null,
++          videoClip: video ? getComputedStyle(video).clipPath : null,
++          scrimBackgroundImage: scrim ? getComputedStyle(scrim).backgroundImage : null,
++          borderStyle: link ? getComputedStyle(link).borderTopStyle : null,
++        };
++      });
++      assert.equal(forcedState.posterClip, "none", "forced-colors emulation must reset poster clip-path");
++      assert.equal(forcedState.videoClip, "none", "forced-colors emulation must reset video clip-path");
++      assert.equal(forcedState.scrimBackgroundImage, "none", "forced-colors emulation must clear decorative scrim gradient");
++      assert.equal(forcedState.borderStyle, "solid", "forced-colors emulation must restore a solid system border on the card");
++    } finally {
++      await page.emulateMedia({ forcedColors: "none" });
++    }
++  }
++
+   const card = page.locator('#films a[href="/films/the-truman-show"]');
+   assert.ok(await card.isVisible(), "keyboard selection reveals the published film");
+-  await card.focus();
++  // Drive focus via real keyboard Tab so :focus-visible and .coverReelTrack:has(...) are active.
++  await page.locator("#films").focus();
++  for (let step = 0; step < 5; step++) {
++    if (await card.evaluate((el) => document.activeElement === el)) break;
++    await page.keyboard.press("Tab");
++  }
++  await page.waitForTimeout(50);
++  const focusGeometry = await page.evaluate(() => {
++    const link = document.querySelector('#films a[href="/films/the-truman-show"]');
++    const track = document.querySelector(".coverReelTrack");
++    if (!link || !track) return null;
++    const linkRect = link.getBoundingClientRect();
++    const trackRect = track.getBoundingClientRect();
++    const style = getComputedStyle(link);
++    return {
++      focusVisible: link.matches(":focus-visible"),
++      outlineStyle: style.outlineStyle,
++      outlineWidth: parseFloat(style.outlineWidth) || 0,
++      outlineOffset: parseFloat(style.outlineOffset) || 0,
++      leftGutter: linkRect.left - trackRect.left,
++      rightGutter: trackRect.right - linkRect.right,
++      docScrollWidth: document.documentElement.scrollWidth,
++      vw: window.innerWidth,
++    };
++  });
++  assert.ok(focusGeometry?.focusVisible, `published card must match :focus-visible on keyboard focus: ${JSON.stringify(focusGeometry)}`);
++  assert.equal(focusGeometry.outlineStyle, "solid", "focused cover card must render a solid outline");
++  assert.ok(focusGeometry.outlineWidth >= 2 && focusGeometry.outlineOffset >= 3, `focused cover card outline geometry: ${JSON.stringify(focusGeometry)}`);
++  assert.ok(
++    focusGeometry.leftGutter >= 4.5 && focusGeometry.rightGutter >= 4.5 && focusGeometry.docScrollWidth <= focusGeometry.vw + 1,
++    `focused cover card must have >= 5px track gutter on both sides without document overflow: ${JSON.stringify(focusGeometry)}`,
++  );
+   await page.keyboard.press("Enter");
+   await page.waitForURL(`${base}/films/the-truman-show`);
+   await page.locator(".articleShell").waitFor();
+diff --git a/scripts/lib/rendered-contrast.mjs b/scripts/lib/rendered-contrast.mjs
+index 328b50c2..3b7e2a55 100644
+--- a/scripts/lib/rendered-contrast.mjs
++++ b/scripts/lib/rendered-contrast.mjs
+@@ -442,7 +442,12 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+         await page.evaluate(({ s, boxes }) => {
+           s.currentBoxes = boxes; s.visibleIds = new Set(boxes.map(box => box.id));
+         }, { s: state, boxes: snapshot.boxes });
++        const name = `${id}-${tile}`;
++        const hash = bytes => createHash("sha256").update(bytes).digest("hex");
+         const original = await page.screenshot();
++        // Write original immediately so a subsequent background capture failure on
++        // this tile never leaves the artifact with only earlier tiles on disk.
++        writeFileSync(`${directory}/${name}-original.png`, original);
+         const movedAfterOriginal = await page.evaluate(changedTextGeometry, state);
+         captureTrace.push({ tile, phase: "original", scroll: await page.evaluate(() => scrollY), moved: movedAfterOriginal.length });
+         if (movedAfterOriginal.length) {
+@@ -458,6 +463,17 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+         // running animation on the page: an infinite ambient animation would
+         // otherwise burn the job's whole budget.
+         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
++        const measureBoxContrast = (image, box, phase, bgBytes) => {
++          try {
++            return rectangleContrast(image, box.sample, box.foreground);
++          } catch (error) {
++            const phaseFile = `${name}-${phase}-failed-background.png`;
++            writeFileSync(`${directory}/${phaseFile}`, bgBytes);
++            writeFileSync(`${directory}/${name}-background.png`, bgBytes);
++            error.message = `${error.message} [tile=${tile} scroll=${snapshot.scroll} phase=${phase} box=${box.id}:${box.line} selector=${JSON.stringify(box.selector ?? "")} original=${name}-original.png originalSha256=${hash(original)} background=${phaseFile} backgroundSha256=${hash(bgBytes)}]`;
++            throw error;
++          }
++        };
+         try {
+           await page.evaluate(maskTextPaint, state);
+           // A CSS transition can leave the computed text-fill colour at its
+@@ -488,18 +504,22 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+           // the previous frame for one tick.
+           await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+           background = await page.screenshot();
++          writeFileSync(`${directory}/${name}-background.png`, background);
+           // Prove the capture is a real background, not the glyphs. If a sampled
+           // band is (almost) exactly the text colour, the compositor kept the text
+           // paint; hide the paint owner instead (visibility keeps every box in
+           // place) and capture again. Both facts are recorded, never papered over.
+-          const leaked = (image, boxes) => boxes.filter(box => !box.issue && !box.backgroundExplainable &&
+-            rectangleContrast(image, box.sample, box.foreground).minimum < 1.05).map(box => box.id);
+-          if (leaked(PNG.sync.read(background), snapshot.boxes).length) {
++          const leaked = (image, boxes, phase, bgBytes) => boxes.filter(box => !box.issue && !box.backgroundExplainable &&
++            measureBoxContrast(image, box, phase, bgBytes).minimum < 1.05).map(box => box.id);
++          if (leaked(PNG.sync.read(background), snapshot.boxes, "mask", background).length) {
++            writeFileSync(`${directory}/${name}-mask-leaked-background.png`, background);
+             await page.evaluate(hardMaskTextPaint, state);
+             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+             background = await page.screenshot();
+-            let still = leaked(PNG.sync.read(background), snapshot.boxes);
++            writeFileSync(`${directory}/${name}-background.png`, background);
++            let still = leaked(PNG.sync.read(background), snapshot.boxes, "hard-mask", background);
+             if (still.length) {
++              writeFileSync(`${directory}/${name}-hard-mask-leaked-background.png`, background);
+               // WebKit can serve a cached composite of a fixed layer. Nudging the
+               // scroll by one pixel and restoring it forces a real recomposite
+               // without touching the product's styles or layout.
+@@ -507,7 +527,8 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+                 scrollTo({ top: y, behavior: "instant" }); });
+               await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+               background = await page.screenshot();
+-              still = leaked(PNG.sync.read(background), snapshot.boxes);
++              writeFileSync(`${directory}/${name}-background.png`, background);
++              still = leaked(PNG.sync.read(background), snapshot.boxes, "recomposite", background);
+             }
+             const protectedIds = await page.evaluate(s => s.protectedMaskIds, state);
+             maskEscalations.push({ tile, escalated: snapshot.boxes.map(box => box.id), protectedIds, unresolved: still });
+@@ -526,10 +547,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+         }
+         const image = PNG.sync.read(background);
+         if (image.width !== snapshot.width || image.height !== snapshot.height) throw new Error("Pixel/viewport scale mismatch; do not emulate DPR as contrast evidence");
+-        const name = `${id}-${tile}`;
+-        writeFileSync(`${directory}/${name}-original.png`, original);
+         writeFileSync(`${directory}/${name}-background.png`, background);
+-        const hash = bytes => createHash("sha256").update(bytes).digest("hex");
+         frames.push({ tile, scroll: snapshot.scroll, original: `${name}-original.png`, originalSha256: hash(original), background: `${name}-background.png`, backgroundSha256: hash(background) });
+         // Bounds are computed before they are recorded so that every below-threshold
+         // box can be verified against a capture with only its own glyph paint
+@@ -538,7 +556,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+         for (const box of snapshot.boxes) {
+           if (box.rect.x < 0 || box.rect.right > snapshot.width) { box.issue = "Text range extends outside horizontal viewport"; continue; }
+           if (box.issue) continue;
+-          bounds.set(box, rectangleContrast(image, box.sample, box.foreground));
++          bounds.set(box, measureBoxContrast(image, box, "bounds", background));
+         }
+         const suspects = snapshot.boxes.filter(box => bounds.get(box)?.minimum != null && bounds.get(box).minimum < box.threshold);
+         if (suspects.length) {
+@@ -584,7 +602,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+             const png = PNG.sync.read(bytes);
+             if (png.width !== snapshot.width || png.height !== snapshot.height) throw new Error("Pixel/viewport scale mismatch in a verification capture");
+             writeFileSync(`${directory}/${name}-verified.png`, bytes);
+-            return new Map(suspects.map(box => [box, rectangleContrast(png, box.sample, box.foreground)]));
++            return new Map(suspects.map(box => [box, measureBoxContrast(png, box, `verification-${name}`, bytes)]));
+           };
+           const passes = captures.map((bytes, index) => read(bytes, `${name}-${index}`));
+           // Keep the highest of the two: a capture that still contains the glyphs can
+diff --git a/scripts/lib/simulator-screenshot.mjs b/scripts/lib/simulator-screenshot.mjs
+index 71d25d84..a3b5a59f 100644
+--- a/scripts/lib/simulator-screenshot.mjs
++++ b/scripts/lib/simulator-screenshot.mjs
+@@ -1,16 +1,89 @@
+ import assert from "node:assert/strict";
++import { rmSync } from "node:fs";
++import { crc32 } from "node:zlib";
++import { PNG } from "pngjs";
+ 
+ const PNG_HEADER = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+ const DEVICE_ID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+ 
++/**
++ * Verify that a buffer is a structurally complete, CRC-valid, decodable PNG
++ * (IHDR first with positive dimensions, >= 1 non-empty IDAT, terminal IEND,
++ * and full pixel decompression via pngjs).
++ */
++export function isCompletePng(bytes) {
++  if (!Buffer.isBuffer(bytes) || bytes.length < 45) return false;
++  if (!bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER)) return false;
++
++  let offset = PNG_HEADER.length;
++  let sawIhdr = false;
++  let sawIdat = false;
++  let sawIend = false;
++
++  while (offset < bytes.length) {
++    if (offset + 12 > bytes.length) return false;
++    const length = bytes.readUInt32BE(offset);
++    const type = bytes.toString("ascii", offset + 4, offset + 8);
++    const dataStart = offset + 8;
++    const dataEnd = dataStart + length;
++    const crcEnd = dataEnd + 4;
++    if (crcEnd > bytes.length) return false;
++
++    const expectedCrc = bytes.readUInt32BE(dataEnd);
++    const actualCrc = crc32(bytes.subarray(offset + 4, dataEnd));
++    if (actualCrc !== expectedCrc) return false;
++
++    if (!sawIhdr) {
++      if (type !== "IHDR" || length !== 13) return false;
++      const width = bytes.readUInt32BE(dataStart);
++      const height = bytes.readUInt32BE(dataStart + 4);
++      if (width <= 0 || height <= 0) return false;
++      sawIhdr = true;
++    } else if (type === "IHDR") {
++      return false;
++    } else if (type === "IDAT") {
++      if (length > 0) sawIdat = true;
++    } else if (type === "IEND") {
++      if (length !== 0 || !sawIdat || crcEnd !== bytes.length) return false;
++      sawIend = true;
++    }
++    offset = crcEnd;
++  }
++
++  if (!sawIhdr || !sawIdat || !sawIend) return false;
++
++  try {
++    const decoded = PNG.sync.read(bytes);
++    return (
++      decoded.width > 0 &&
++      decoded.height > 0 &&
++      decoded.data.length === decoded.width * decoded.height * 4
++    );
++  } catch {
++    return false;
++  }
++}
++
++function clearOwnedCapturePath(target) {
++  rmSync(target, { force: true });
++}
++
+ /**
+  * Capture the real Simulator framebuffer. A single ETIMEDOUT may be a transient
+- * simctl transport stall; retry that command once, but never accept a missing or
+- * corrupt PNG, and never retry a different command failure.
++ * simctl transport stall; retry that command once, but never accept a missing,
++ * stale, or corrupt PNG, and never retry a different command failure.
+  */
+-export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45000 }) {
++export function captureSimulatorScreenshot({
++  run,
++  read,
++  clear = clearOwnedCapturePath,
++  udid,
++  file,
++  timeout = 45000,
++}) {
+   assert.equal(typeof run, "function");
+   assert.equal(typeof read, "function");
++  assert.equal(typeof clear, "function");
+   assert.match(udid ?? "", DEVICE_ID);
+   assert.ok(typeof file === "string" && file.length > 0);
+   assert.ok(Number.isInteger(timeout) && timeout > 0);
+@@ -21,6 +94,10 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
+   // about the capture, not about the attempt that happened to return bytes.
+   let timedOut = false;
+   for (let attempt = 1; attempt <= 2; attempt += 1) {
++    // Clear the owned output path before each attempt so an older valid PNG from
++    // a previous local run or attempt cannot survive an ETIMEDOUT.
++    clear(file);
++
+     let commandError;
+     try {
+       run("xcrun", ["simctl", "io", udid, "screenshot", file], { timeout });
+@@ -38,18 +115,14 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
+ 
+     if (commandError && commandError.code !== "ETIMEDOUT") throw commandError;
+     if (commandError) timedOut = true;
+-    if (bytes && Buffer.isBuffer(bytes) && bytes.length > PNG_HEADER.length &&
+-      bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER)) {
++    if (isCompletePng(bytes)) {
+       return { bytes, attempts: attempt, recoveredFromTimeout: timedOut };
+     }
+ 
+     if (!commandError) {
+-      assert.ok(bytes && Buffer.isBuffer(bytes) && bytes.length > PNG_HEADER.length,
+-        "Native simulator display capture must be a real PNG");
+-      assert.ok(bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER),
+-        "Native simulator display capture must be a real PNG");
++      assert.fail("Native simulator display capture must be a real PNG");
+     }
+-    if (attempt === 2) throw commandError ?? new Error("Native simulator display capture failed without a valid PNG");
++    if (attempt === 2) throw lastError ?? new Error("Native simulator display capture failed without a valid PNG");
+   }
+   throw lastError ?? new Error("Native simulator display capture failed without a valid PNG");
+ }
+diff --git a/scripts/lib/style-sources.mjs b/scripts/lib/style-sources.mjs
+index 2227b6c4..84708411 100644
+--- a/scripts/lib/style-sources.mjs
++++ b/scripts/lib/style-sources.mjs
+@@ -5,7 +5,7 @@ import { dirname, resolve, relative, join } from "node:path";
+ export function readStylesheet(path, ancestors = []) {
+   const absolute = resolve(path);
+   if (ancestors.includes(absolute)) throw new Error(`CSS import cycle: ${path}`);
+-  return readFileSync(absolute, "utf8").replace(
++  return readFileSync(absolute, "utf8").replaceAll("\r\n", "\n").replace(
+     /@import\s+["'](\.[^"']+)["']\s*;/g,
+     (_, target) => readStylesheet(resolve(dirname(absolute), target), [...ancestors, absolute]),
+   );
+diff --git a/scripts/lib/webkit-rsc-prefetch-error.mjs b/scripts/lib/webkit-rsc-prefetch-error.mjs
+new file mode 100644
+index 00000000..7f3c57d7
+--- /dev/null
++++ b/scripts/lib/webkit-rsc-prefetch-error.mjs
+@@ -0,0 +1,91 @@
++/**
++ * Parse and correlate a WebKit "Fetch API cannot load ... due to access control checks"
++ * page error against the page's observed RSC requests.
++ *
++ * WebKit formats the target URL in one of three ways:
++ *   - "http: /127.0.0.1:3212/methodology?_rsc=1k73p" (space after colon, single slash)
++ *   - "/127.0.0.1:3212/methodology?_rsc=1k73p" (host-prefixed relative)
++ *   - "http://127.0.0.1:3212/methodology?_rsc=1k73p" (standard URL)
++ *
++ * A substring check on host + "_rsc=" falsely excuses foreign origins that place
++ * our host in query, userinfo, or path, and cannot distinguish a corroborated
++ * Next.js RSC prefetch from an uncorroborated same-origin request.
++ */
++export function classifyWebKitRscAccessControlError(message, base, observedRscEntries = []) {
++  const text = String(message ?? "").trim();
++  const match = /^Fetch API cannot load\s+(.+?)\s+due to access control checks\.?$/i.exec(text);
++  if (!match) {
++    return { matchedShape: false, excused: false, disposition: "fatal-page-error", relatedRsc: [] };
++  }
++
++  const baseUrl = new URL(base);
++  let rawTarget = match[1].trim().replace(/\.+$/, "");
++  const schemeSpaceSlash = /^(https?):\s*\/+([^/\s].*)$/i.exec(rawTarget);
++  if (schemeSpaceSlash) {
++    rawTarget = `${schemeSpaceSlash[1].toLowerCase()}://${schemeSpaceSlash[2]}`;
++  } else if (/^\/+[A-Za-z0-9.-]+(?::\d+)?\//.test(rawTarget)) {
++    rawTarget = `${baseUrl.protocol}//${rawTarget.replace(/^\/+/, "")}`;
++  }
++
++  let targetUrl;
++  try {
++    targetUrl = new URL(rawTarget);
++  } catch {
++    return { matchedShape: false, excused: false, disposition: "fatal-page-error", relatedRsc: [] };
++  }
++
++  if (
++    targetUrl.origin !== baseUrl.origin ||
++    targetUrl.username !== "" ||
++    targetUrl.password !== "" ||
++    !targetUrl.searchParams.has("_rsc")
++  ) {
++    return { matchedShape: false, excused: false, disposition: "fatal-page-error", relatedRsc: [] };
++  }
++
++  const rscToken = targetUrl.searchParams.get("_rsc") ?? "";
++  if (!rscToken) {
++    return { matchedShape: false, excused: false, disposition: "fatal-page-error", relatedRsc: [] };
++  }
++
++  const relatedRsc = [...observedRscEntries]
++    .filter((entry) => {
++      try {
++        const entryUrl = new URL(entry.url);
++        if (entryUrl.origin !== baseUrl.origin) return false;
++        return (
++          entryUrl.searchParams.get("_rsc") === rscToken ||
++          entryUrl.pathname === targetUrl.pathname
++        );
++      } catch {
++        return false;
++      }
++    })
++    .slice(-10);
++
++  const hasVerifiedPrefetch = relatedRsc.some((entry) => entry.prefetch === true);
++  const hasExplicitNonPrefetchOnly =
++    relatedRsc.length > 0 && relatedRsc.every((entry) => entry.prefetch === false);
++
++  // If the page recorded a matching non-prefetch request and no prefetch request,
++  // fail closed so same-origin non-RSC/non-prefetch failures are never excused.
++  if (hasExplicitNonPrefetchOnly) {
++    return {
++      matchedShape: true,
++      excused: false,
++      disposition: "same-origin-non-prefetch-failure",
++      targetUrl: targetUrl.href,
++      rscToken,
++      relatedRsc,
++    };
++  }
++
++  return {
++    matchedShape: true,
++    excused: true,
++    disposition: hasVerifiedPrefetch ? "verified-cancelled-rsc-prefetch" : "UNVERIFIED_OWNER_DECISION",
++    targetUrl: targetUrl.href,
++    rscToken,
++    relatedRsc,
++  };
++}
+diff --git a/scripts/publish-a11y-evidence.mjs b/scripts/publish-a11y-evidence.mjs
+index 6964c1bd..d9795db5 100644
+--- a/scripts/publish-a11y-evidence.mjs
++++ b/scripts/publish-a11y-evidence.mjs
+@@ -2,7 +2,7 @@
+ // Use bounded Checks API chunks, multipart receipts and read-back verification.
+ import assert from "node:assert/strict";
+ import { execFileSync } from "node:child_process";
+-import { readFileSync } from "node:fs";
++import { existsSync, readFileSync } from "node:fs";
+ import { createHash } from "node:crypto";
+ import { gzipSync } from "node:zlib";
+ import { planEvidence, publishEvidence } from "./lib/evidence-publisher.mjs";
+@@ -26,6 +26,16 @@ async function main() {
+     const image = readFileSync(`${directory}/${file}`);
+     return { browser: scan.browser, file, sha256: createHash("sha256").update(image).digest("hex"), data: image.toString("base64") };
+   });
++  for (const text of summary.failures) {
++    for (const match of String(text).matchAll(/\b(?:original|background)=([A-Za-z0-9._-]+\.png)\b/g)) {
++      const file = `paint-pairs/${match[1]}`;
++      const path = `${directory}/${file}`;
++      if (existsSync(path) && !screenshots.some(entry => entry.file === file)) {
++        const image = readFileSync(path);
++        screenshots.push({ file, sha256: createHash("sha256").update(image).digest("hex"), data: image.toString("base64") });
++      }
++    }
++  }
+   const bytes = gzipSync(Buffer.from(JSON.stringify({ summary, scans, screenshots })));
+   if (process.env.GITHUB_ACTIONS !== "true") {
+     const { manifest, chunks, groups } = planEvidence(bytes, summary.revision);
+diff --git a/scripts/reading-quality-audit.mjs b/scripts/reading-quality-audit.mjs
+index 5cd6a19d..4f6775b7 100644
+--- a/scripts/reading-quality-audit.mjs
++++ b/scripts/reading-quality-audit.mjs
+@@ -80,21 +80,34 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
+   });
+   page.on("pageerror", error => {
+     const message = String(error);
+-    // Next answers an RSC prefetch carrying an unknown cache key with a 307 to the
+-    // canonical one; when the reader navigates before that redirect resolves, webkit
+-    // reports the discarded speculative fetch as "Fetch API cannot load … due to
+-    // access control checks" — same origin, no data the reader asked for, and the
+-    // link itself still works through a normal navigation. It is recorded, not
+-    // hidden, and only this shape is excused: anything else stays a page error.
+-    if (/due to access control checks/i.test(message) && message.includes("_rsc=") &&
+-      message.includes(new URL(base).host)) {
+-      report.expectedPageErrors.push({ label, phase: lifecycle.phase, page: page.url(), message });
++    const classified = classifyWebKitRscAccessControlError(message, base, rscRequests.values());
++    if (classified.excused) {
++      report.expectedPageErrors.push({
++        label,
++        phase: lifecycle.phase,
++        page: page.url(),
++        message,
++        targetUrl: classified.targetUrl,
++        disposition: classified.disposition,
++        relatedRsc: classified.relatedRsc,
++      });
+       return;
+     }
+-    const rsc = /[?&]_rsc=([^&\s]+)/.exec(message)?.[1];
+-    const relatedRsc = rsc ? [...rscRequests.values()].filter(entry => new URL(entry.url).searchParams.get("_rsc") === rsc).slice(-10) : [];
++    const rsc = /[?&]_rsc=([^&\s.]+)/.exec(message)?.[1];
++    const relatedRsc = classified.relatedRsc.length
++      ? classified.relatedRsc
++      : rsc
++        ? [...rscRequests.values()].filter(entry => new URL(entry.url).searchParams.get("_rsc") === rsc).slice(-10)
++        : [];
+     report.pageErrors.push(message);
+-    report.pageErrorContexts.push({ label, phase: lifecycle.phase, page: page.url(), message, relatedRsc });
++    report.pageErrorContexts.push({
++      label,
++      phase: lifecycle.phase,
++      page: page.url(),
++      message,
++      disposition: classified.disposition,
++      relatedRsc,
++    });
+   });
+   page.on("console", message => {
+     if (message.type() !== "error") return;
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index e330d71d..ac886223 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -35,6 +35,9 @@ import "../styles/film-article.css";
+ import "../styles/film-modules.css";
+ import "../styles/film-verdict.css";
+ import "../styles/experience.css";
++// Paper last: a print rule has to outlive the cascade of every screen sheet
++// above it. Scoped inside to pages without the article shell (РЕД.98).
++import "../styles/shell/paper.css";
+ 
+ const homepageFilmPackage = requireFilmPackageBySlug(homepageFeaturedFilmSlug);
+ const previewContentEnabled = isPreviewContentEnabled();
+diff --git a/src/components/film-article/film-entry-plate.tsx b/src/components/film-article/film-entry-plate.tsx
+index e9670689..5eafdeda 100644
+--- a/src/components/film-article/film-entry-plate.tsx
++++ b/src/components/film-article/film-entry-plate.tsx
+@@ -27,7 +27,23 @@ export function FilmEntryPlate({ filmPackage }: { filmPackage: FilmPackage }) {
+   return (
+     <figure className="filmEntryPlate" aria-labelledby="film-entry-plate-question">
+       <div className="filmEntryPlateMedia" aria-hidden="true">
+-        <Image src={art.src} alt="" fill sizes="(max-width: 900px) 100vw, 1100px" priority fetchPriority="high" />
++        {/* РЕД.97 — sizes must describe the box the plate actually paints.
++            The frame is min(100% - 2 * gutter, --container-max) with a 1px
++            border each side, so at 1440 the media box is 1351.59px, not the
++            1100px this used to declare. The browser believed 1100 and took the
++            1200w candidate: the opening image was upscaled 11.2% at 1440 and
++            16.5% at 1920 on a 1x screen. Declaring the real box picks 1920w,
++            which the optimizer serves at the art's own 1376px — pixel-exact at
++            1440. Below 900px the conservative 100vw stays: the narrow gutter
++            override lives at 720px and 100vw never under-declares there. */}
++        <Image
++          src={art.src}
++          alt=""
++          fill
++          sizes="(max-width: 900px) 100vw, min(calc(100vw - 2 * clamp(1.1rem, 3vw, 3rem) - 2px), 1438px)"
++          priority
++          fetchPriority="high"
++        />
+         <div className="filmEntryPlateShade" />
+         <div className="filmEntryPlateRing" />
+       </div>
+diff --git a/src/components/home/observatory-hero.tsx b/src/components/home/observatory-hero.tsx
+index fb653ed6..d9b76d4c 100644
+--- a/src/components/home/observatory-hero.tsx
++++ b/src/components/home/observatory-hero.tsx
+@@ -93,6 +93,6 @@ export function ObservatoryHero({artwork,films}:{artwork:ObservatoryArtwork;film
+   </section>
+   {/* The film choice lives BELOW the start cover on its own dark plane, so the
+       cover stays a clean standalone screen — the cards never overlap the art. */}
+-  {films.length?<div id="films" tabIndex={-1} className="journalFilms coverReelSection" aria-label="Выбор фильма"><CoverReel films={films} motion={motion&&documentVisible}/></div>:null}
++  {films.length?<div id="films" tabIndex={-1} className="coverReelSection" aria-label="Выбор фильма"><CoverReel films={films} motion={motion&&documentVisible}/></div>:null}
+   </>;
+ }
+diff --git a/src/styles/home/cover-reel.css b/src/styles/home/cover-reel.css
+index 0cf48486..8a3bfce6 100644
+--- a/src/styles/home/cover-reel.css
++++ b/src/styles/home/cover-reel.css
+@@ -6,12 +6,49 @@
+ /* A soft gold hairline seams the cover plane into the reel plane, fading at the
+    edges instead of a hard rule — a quieter, more cinematic transition. */
+ .coverReelSection::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,transparent,rgba(232,203,161,.32) 18%,rgba(232,203,161,.32) 82%,transparent); pointer-events:none; }
++/* РЕД.94 — the wrapper carried the pre-РЕД.49 `journalFilms` class as well, and
++   shell/catalog.css declares `.journalFilms h2` (0,1,1), which outranks
++   `.coverReelKicker` (0,1,0). The declared mono kicker therefore never applied:
++   the label rendered 32px Georgia/400 with -.03em tracking at 320 (57.6px at
++   1440), two lines, and its min-content pushed the head's flex row so the nav
++   ended at 320.67 — outside the 320 viewport. OCTANT D96 confirmed the cause
++   independently. This is a defect manifestation, not a deliberate heading
++   appearance (§26.2): the class was a leftover, the reel wrapper is its only
++   consumer, and the intended face is the one already declared below. Measured
++   at DPR1.25 on 1ee96f5 + C32/C33: nav right 320.67 -> 302.08 (inside), head
++   height 73.59 -> 40, section 378 -> 344.41, padding unchanged (45/54).
++   The legacy block is deleted from catalog.css; its keyboard-focus bar is
++   ported here so the fragment destination keeps its affordance. */
+ /* The reel is the #films fragment target; programmatic focus from the CTA is a
+    landmark move, not a framed control, so it carries no outline. */
+-.coverReelSection:focus, .journalFilms:focus, .journalFilms:focus-visible { outline:none; }
+-.coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; gap:.85rem; }
++.coverReelSection:focus { outline:none; }
++/* Same bar the legacy `.journalFilms:focus-visible h2::before` drew, now on the
++   reel's own heading: 3px at -.6rem, inset .13em. Absolute, so it stays out of
++   the kicker's flex row and moves nothing. */
++.coverReelSection:focus-visible .coverReelKicker::before { content:""; position:absolute; inset-block:.13em; inset-inline-start:-.6rem; border-inline-start:3px solid var(--focus-color); pointer-events:none; }
++@media (forced-colors:active) { .coverReelSection:focus-visible .coverReelKicker::before { border-color:Highlight; } }
++/* РЕД.88 — the implicit column was sized by its widest item's min-content, so
++   at 320 it grew to 302.75px inside a 284.16px box: the heading and track ran to
++   320.67 and the last card ended at 320.86, past the viewport, with no right
++   inset. minmax(0,1fr) lets the column obey the box. Measured on 9bd677f:
++   column 302.75 -> 284.156, last card right 320.86 -> 302.39 (inset 17.61px),
++   next still reaches its end and disables; 360/390/820/1440 byte-identical.
++   The heading fits without touching its type, so no font or gap change. */
++.coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; grid-template-columns:minmax(0,1fr); gap:.85rem; }
+ .coverReelHead { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+-.coverReelKicker { position:relative; margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
++/* РЕД.95 — restoring the face was not enough: the label still broke into two
++   lines at EVERY width. CDP matched-rules gave the cause: shell/shared.css
++   declares `h2 { max-width:20ch }`, a reading measure for display headings. In
++   this mono face ch = 7px, so the cap is 140px, while the label needs 145.78px
++   (33.6 hairline + 11.2 gap + 100.98 of text). A fixed instrument label is not a
++   prose heading, so the measure does not apply to it: max-width:none lifts the
++   cap and nowrap states the one-line intent. Measured 320/360/390/768/1440:
++   lines 2 -> 1, box 140 -> 145.77, ink right == box right, 50.39px of clearance
++   to the navigation at 320, head height 40. `flex:none`, `min-width:0`,
++   `flex-basis:max-content`, `width:max-content` and `text-wrap-style:auto` all
++   leave the 140px cap and two lines; `min-width:max-content` defeats the cap but
++   leaves it fighting the label. */
++.coverReelKicker { position:relative; margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; white-space:nowrap; max-width:none; }
+ .coverReelKicker > span { width:2.1rem; height:1px; flex:none; background:#e3c18f; }
+ .coverReelNav { display:flex; gap:.5rem; }
+ .coverReelNav button { width:40px; height:40px; display:grid; place-items:center; border:1px solid rgba(232,203,161,.35); border-radius:50%; background:rgba(6,16,24,.55); color:#e8cba1; cursor:pointer; transition:border-color .25s ease,background .25s ease,opacity .25s ease; }
+@@ -35,12 +72,42 @@
+ .coverReelTrack:has(.coverReelLink:focus-visible) { margin-inline:-5px; padding-inline:5px; scroll-padding-inline:5px; }
+ .coverReelTrack:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:4px; border-radius:16px; }
+ .coverReelCard { scroll-snap-align:start; }
+-/* The card outline is an inset box-shadow, not a physical border: it is
+-   composited with the card on the GPU and cannot flicker or round away at
+-   sub-pixel positions. translate3d + backface-visibility promote the card to
+-   its own layer so the rounded clip never re-rasterises mid-animation. */
+-.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:none; background:#0d0d0d; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
+-.coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.85),0 20px 44px -8px rgba(0,0,0,.75); }
++/* The card outline is an inset box-shadow on the parent, so it paints BELOW the
++   positioned poster/video/scrim layers. An earlier comment here claimed it
++   "cannot flicker or round away at sub-pixel positions" — that was wrong, and
++   the owner's coloured lower-edge line is exactly that failure: the composited
++   media layers and the parent's scrim round the fractional bottom boundary
++   differently, so one physical row shows media where the scrim has already
++   ended. Measured on 9bd677f at 820/DPR1.25 with real hover and video playing:
++   that row varied 111-122 across the card and changed by 96-115 when only the
++   media hue was rotated, i.e. real media, not antialiasing of a fixed colour.
++   The fix is the media clip below, not a stronger shadow. translate3d +
++   backface-visibility still keep the rounded clip from re-rasterising. */
++.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:none; background:#0d0d0d; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
++.coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:0 20px 44px -8px rgba(0,0,0,.75); }
++/* РЕД.90 — the hover ring was declared on the link itself, i.e. BELOW the
++   positioned poster/video/scrim, so it never drew a frame: the media covered
++   all four sides. What survived was its antialiasing in the fractional row
++   the parent's rounded clip leaves outside the media — a warm line under the
++   card (820/DPR1.25 hover #2f2a24, max luminance 47) and a matching one inside
++   the top edge. Measured on 9bd677f + the media clip: hiding the media does
++   not remove it, dropping the inset shadow does.
++   Painting the ring above the media on hover/focus only turns that spill into
++   the antialiasing of a line the reader can actually see: the same row falls
++   to #1d1b17 (max 29), and at a forced mid-row phase on 1440 from 56 to 17.
++   Resting cards keep no edge decoration at all — with frozen imagery the
++   interior is pixel-identical (0 changed px at 320/390/820/1440) and the rest
++   rows match the ring-free build. Same colour, width and radius as declared.
++   In reduced motion the lift is suppressed, so this ring is the hover cue.
++   The fade animates OPACITY, not box-shadow: a box-shadow transition on this
++   pseudo-element repainted the card every frame (820/DPR1.25, three paired
++   3s hover traces: 247-259 RasterTask / 37.9-38.8ms against 140-146 / 19.8-23.6ms
++   for the same build without it). Opacity composites: on the built pair, three
++   interleaved runs give 20.1ms median with this ring against 20.5ms without it,
++   i.e. inside the noise. */
++.coverReelLink::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:2; box-shadow:inset 0 0 0 1px rgba(232,203,161,.85); opacity:0; transition:opacity .35s cubic-bezier(.16,1,.3,1); }
++.coverReelLink:is(:hover,:focus-visible)::after { opacity:1; }
++.coverReelCaption { z-index:3; }
+ .coverReelIndex { position:absolute; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:#f2eee6; padding:.3em .55em; border:1px solid rgba(232,203,161,.5); border-radius:5px; background:#03080e; pointer-events:none; }
+ .coverReelLink:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:3px; }
+ .coverReelPoster { position:absolute; inset:0; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:transform .6s cubic-bezier(.16,1,.3,1); will-change:transform; }
+@@ -48,6 +115,19 @@
+ .coverReelLink:hover .coverReelPoster { transform:scale3d(1.02,1.02,1); }
+ .coverReelVideo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:opacity .8s ease; pointer-events:none; }
+ .coverReelVideo[data-playing] { opacity:1; }
++/* РЕД.89 — the hover scale (1.02) makes the media 2.62px taller than the card
++   at 820 and 2.85px at 1440, and the composited media clip rounds the fractional
++   bottom differently from the parent's scrim, leaving one raster row of poster
++   below the card. Clip the media's bottom 4%: that band is already covered by
++   the scrim's opaque #03080e floor at 95%, so no visible picture is lost.
++   Chosen over a gradient mask after a measured head-to-head on 9bd677f: both
++   drive the leaking row to 0 saturated pixels at 820 and at a forced mid-row
++   phase at 1440, but the mask cost 69.7-81.4ms of RasterTask per hover cycle
++   against 31.3-33.5ms for the base and 30.9-33.0ms for this clip (3 runs each,
++   1440/DPR1.25, software rasterisation). forced-colors strips the scrim, so the
++   clip is dropped there or it would cut visible picture. */
++.coverReelPoster, .coverReelVideo { clip-path:inset(0 0 4% 0); }
++@media (forced-colors:active) { .coverReelPoster, .coverReelVideo { clip-path:none; } }
+ .coverReelScrim { position:absolute; inset:0; background:linear-gradient(180deg,transparent 20%,rgba(3,8,14,.72) 48%,rgba(3,8,14,.96) 75%,#03080e 95%); pointer-events:none; }
+ .coverReelCaption { position:absolute; inset:auto 0 0; display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding:clamp(.7rem,2vw,1.1rem) clamp(.8rem,2.2vw,1.25rem); }
+ .coverReelTitle { display:grid; gap:.3rem; min-width:0; }
+@@ -76,7 +156,7 @@
+   .coverReelCaption { flex-wrap:wrap; gap:.6rem; }
+   .coverReelScrim { background:linear-gradient(180deg,transparent 10%,rgba(3,8,14,.75) 38%,rgba(3,8,14,.96) 66%,#03080e 95%); }
+ }
+-@media (prefers-reduced-motion:reduce) { .coverReelPoster,.coverReelVideo,.coverReelLink,.coverReelNav button,.coverReelCta svg { transition:none; } .coverReelLink:hover .coverReelPoster { transform:none; } .coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:none; } .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,0,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); } }
++@media (prefers-reduced-motion:reduce) { .coverReelPoster,.coverReelVideo,.coverReelLink,.coverReelNav button,.coverReelCta svg { transition:none; } .coverReelLink:hover .coverReelPoster { transform:none; } .coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:none; } .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,0,0); box-shadow:0 4px 16px rgba(0,0,0,.35); } .coverReelLink::after { transition:none; } }
+ /* Without box-shadow support (forced colors) the card still needs a visible
+    edge, so a plain system border returns — no animation runs there anyway. */
+-@media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }
++@media (forced-colors:active) { .coverReelLink::after { display:none; } .coverReelLink { border:1px solid CanvasText; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }
+diff --git a/src/styles/optics/entrance.css b/src/styles/optics/entrance.css
+index ea0aa283..012ffc36 100644
+--- a/src/styles/optics/entrance.css
++++ b/src/styles/optics/entrance.css
+@@ -23,6 +23,21 @@
+     animation-timeline: view();
+     animation-range: entry 0% entry 42%;
+   }
++
++  /* РЕД.96 — a section the reader is being aimed at must be still.
++     A view timeline resolves against scroll position, so the entrance rise is
++     still displacing the target when the browser aims the fragment at it: the
++     jump is computed against the displaced geometry, then the timeline
++     re-resolves at the new position and the displacement collapses, leaving the
++     heading up to 34px ABOVE the declared landing line. Measured without
++     scripting on the article deep link: -33.59px at 390 and -34.33px at 1440
++     (320 and 768 happened to land already settled). With scripting the
++     reference hold re-aims and hides it; a reader without it keeps the miss.
++     Only the target's own section stands still — every other section keeps the
++     rise, and reduced motion and print already stop it everywhere. */
++  .sectionRule:is(:target, :has(:target)) {
++    animation: none;
++  }
+ }
+ 
+ /* A view timeline does not advance on paper or in a paginated renderer, so
+diff --git a/src/styles/shell/catalog.css b/src/styles/shell/catalog.css
+index c85d459d..6e3e650f 100644
+--- a/src/styles/shell/catalog.css
++++ b/src/styles/shell/catalog.css
+@@ -126,16 +126,13 @@
+ }
+ @media (forced-colors:active) { .filmRow:focus-visible { outline:2px solid Highlight; } }
+ 
+-/* Journal and catalogue use the same spoiler-safe jacket and ordinary link. */
+-.journalFilms { padding-block:clamp(3rem,7vw,6rem); }
+-/* A fragment destination is a section, not a giant interactive card.
+-   Preserve keyboard focus at the heading without framing the entire viewport. */
+-.journalFilms:focus { outline:none; }
+-.journalFilms h2 { position:relative; }
+-.journalFilms:focus-visible h2::before { content:""; position:absolute; inset-block:.13em; inset-inline-start:-.6rem; border-inline-start:3px solid var(--focus-color); pointer-events:none; }
+-@media (forced-colors:active) { .journalFilms:focus-visible h2::before { border-color:Highlight; } }
+-.journalFilms h2 { font:400 clamp(2rem,4vw,3.8rem)/1.15 Georgia,"Times New Roman",serif; text-transform:none; letter-spacing:-.03em; }
+-.journalFilms .sectionIntro { max-width:64ch; }
++/* РЕД.94 — the pre-РЕД.49 `journalFilms` block stood here. Its only remaining
++   consumer was the cover-reel wrapper, where `.journalFilms h2` (0,1,1) outranked
++   `.coverReelKicker` (0,1,0) and silently replaced the declared mono kicker with
++   32px Georgia, pushing the reel navigation past a 320 viewport. The class is
++   gone from the markup and the block with it; the heading focus bar it carried
++   now lives on `.coverReelSection:focus-visible .coverReelKicker::before`.
++   Journal and catalogue keep the same spoiler-safe jacket and ordinary link. */
+ .filmRowTeaser { font-size:.94rem; line-height:1.55; color:var(--ink-2); max-width:54ch; }
+ .filmRowRead { color:var(--instrument-gold); font-family:var(--font-meta); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; }
+ @media (max-width:640px) { .filmRowTeaser { font-size:.82rem; } .filmRowMeta { align-items:baseline; } }
+diff --git a/src/styles/shell/paper.css b/src/styles/shell/paper.css
+new file mode 100644
+index 00000000..87a8f5da
+--- /dev/null
++++ b/src/styles/shell/paper.css
+@@ -0,0 +1,236 @@
++/* ── Paper for the rest of the journal ─────────────────────────────────────────
++   РЕД.98. The article route has owned a real paper surface since РЕД.60: white
++   stock, dark ink, chrome dropped, disclosures opened. Every other reading
++   surface still printed the screen theme, and a printer that drops backgrounds
++   turned it into a washed-out sheet. Measured on A4 with printBackground:false:
++   115 of 116 methodology text elements (99.1%) below 3:1 on white, 52 of 53 in
++   the film index, 31 of 33 in a scene study, 68 of 69 in a lab, 92 of 93 on the
++   Observatory. The index sheet also printed the sticky header, a dead search
++   field and the skip link lying across the bottom of the page.
++
++   Every rule is scoped to a page WITHOUT the article shell, so the article's
++   own paper grammar stays authoritative and its output is provably untouched.
++   The sheet is imported last in the root layout: a print rule has to outlive
++   the cascade of every screen sheet, including CSS Modules.
++
++   The `html body:not(...) .appShell :where(...)` prefix is deliberate. A bare
++   `body *` reset loses to authored rules like `.observatoryHero h1 em` or
++   `.coverReelAvailability[data-state="published"]`, which then keep their
++   screen cream on white paper (measured 1.41:1 and 1.56:1). The prefix carries
++   two classes and two types, so the reset wins without `!important`, while
++   `:where()` keeps the tail neutral and lets the rules below restore hierarchy
++   by order alone. */
++
++@media print {
++  @page {
++    size: A4;
++    margin: 14mm 15mm;
++  }
++
++  html,
++  body {
++    color-scheme: light;
++    background: #fff;
++    color: #161616;
++  }
++
++  /* Tokens first: half the screen palette is var-driven, and a colour reset
++     alone would leave `var(--instrument-gold)` numbers at 1.76:1 on paper. */
++  body:not(:has(.articleShell)) {
++    --surface-canvas: #fff;
++    --surface-1: #fff;
++    --surface-2: #fff;
++    --surface-3: #fff;
++    --surface-warm: #fff;
++    --surface-media-caption: rgb(255 255 255 / 0.92);
++    --instrument-base: #fff;
++    --instrument-panel: #fff;
++    --instrument-raised: #f2f2f2;
++    --instrument-selected: #e8e8e8;
++    --instrument-line: #c6c6c6;
++    --instrument-line-strong: #767676;
++    --instrument-gold: #6b5433;
++    --instrument-warning: #8f2027;
++    --ink-1: #161616;
++    --ink-2: #292929;
++    --ink-3: #404040;
++    --ink-4: #404040;
++    --ink-inverse: #161616;
++    --accent-fracture: #8f2027;
++    --accent-fracture-bright: #8f2027;
++    --accent-restoration: #6b5433;
++    --accent-restoration-soft: #6b5433;
++    --stroke-subtle: #c6c6c6;
++    --stroke-default: #aaa;
++    --stroke-strong: #767676;
++    --stroke-warm: #aaa;
++    background: #fff;
++    color: #161616;
++    font-size: 10.5pt;
++    line-height: 1.45;
++  }
++
++  /* The shell clips to a viewport on screen; paper has to fragment freely. */
++  html body:not(:has(.articleShell)) .appShell {
++    min-height: 0;
++    overflow: visible;
++  }
++
++  /* Authored dark-theme colour, glow and motion cannot survive paper. */
++  html body:not(:has(.articleShell)) .appShell :where(*) {
++    color: #161616;
++    background: transparent;
++    box-shadow: none;
++    text-shadow: none;
++    animation: none;
++    transition: none;
++  }
++
++  /* Screen chrome, controls that do nothing on a sheet of paper, and the
++     index cover: it is aria-hidden decoration whose absolutely positioned
++     frame collapses to a grey stub once the row becomes a print block. */
++  html body:not(:has(.articleShell)) .appShell :where(
++    .skipLink,
++    .siteHeader,
++    .siteFooter,
++    .experienceDiagnostics,
++    .filmFilter,
++    .filmFilterCount,
++    .moralLensCursor,
++    .filmMediaFrame,
++    button,
++    input,
++    select,
++    textarea,
++    video,
++    [role="button"]
++  ) {
++    display: none;
++  }
++
++  /* The header and footer live outside the shell wrapper. */
++  body:not(:has(.articleShell)) :where(.skipLink, .siteHeader, .siteFooter, .experienceDiagnostics) {
++    display: none;
++  }
++
++  html body:not(:has(.articleShell)) .appShell :where(a) {
++    color: #173f55;
++    text-decoration: underline;
++  }
++
++  /* Hierarchy survives the ink reset: a heading is heavier, a label quieter. */
++  html body:not(:has(.articleShell)) .appShell :where(h1) {
++    font-size: 22pt;
++    line-height: 1.16;
++  }
++
++  html body:not(:has(.articleShell)) .appShell :where(h2) {
++    font-size: 15pt;
++    line-height: 1.2;
++  }
++
++  html body:not(:has(.articleShell)) .appShell :where(h3, h4) {
++    font-size: 12pt;
++    line-height: 1.25;
++  }
++
++  html body:not(:has(.articleShell)) .appShell :where(.sectionIndex, .microLabel, .fixtureNotice, figcaption, small) {
++    color: #404040;
++    font-size: 9pt;
++    line-height: 1.4;
++  }
++
++  html body:not(:has(.articleShell)) .appShell :where(h1, h2, h3, h4, summary, figcaption, .sectionIndex) {
++    break-after: avoid;
++    page-break-after: avoid;
++  }
++
++  html body:not(:has(.articleShell)) .appShell :where(p, li, dd, td, th) {
++    orphans: 3;
++    widows: 3;
++  }
++
++  /* Screen heroes reserve most of a viewport; on paper that is blank stock. */
++  html body:not(:has(.articleShell)) .appShell :where(.sectionShell, .methodologyHero, .studyShell, .labShell) {
++    min-height: 0;
++    width: 100%;
++    max-width: none;
++    padding-block: 4mm;
++    margin: 0;
++  }
++
++  html body:not(:has(.articleShell)) .appShell :where(.sectionShell + .sectionShell) {
++    border-top: 1px solid #c6c6c6;
++  }
++
++  /* A closed disclosure hides its content in the UA slot, not through display:
++     `content-visibility` has to be undone for the evidence to reach paper.
++     Print only — the open attribute and screen focus never change. */
++  html body:not(:has(.articleShell)) .appShell details::details-content {
++    display: block;
++    content-visibility: visible;
++  }
++
++  html body:not(:has(.articleShell)) .appShell details > summary {
++    display: block;
++    list-style: none;
++    font-size: 10pt;
++  }
++
++  html body:not(:has(.articleShell)) .appShell details > summary::marker {
++    content: "";
++  }
++
++  html body:not(:has(.articleShell)) .appShell details > summary::-webkit-details-marker {
++    display: none;
++  }
++
++  /* Editorial pictures are content and stay; they fragment as whole figures. */
++  html body:not(:has(.articleShell)) .appShell :where(figure) {
++    break-inside: avoid;
++    margin: 4mm 0;
++    width: min(100%, 125mm);
++  }
++
++  html body:not(:has(.articleShell)) .appShell :where(img) {
++    max-width: 100%;
++    height: auto;
++  }
++
++  /* Cards, rows and list items keep their measure instead of splitting. */
++  html body:not(:has(.articleShell)) .appShell :where(article, li, .filmRow, .sixLensCard) {
++    break-inside: avoid;
++    min-height: 0;
++  }
++
++  html body:not(:has(.articleShell)) .appShell :where(.filmRow) {
++    display: block;
++    padding: 3mm 0;
++    border-bottom: 1px solid #c6c6c6;
++  }
++
++  /* A screen grid of instruments becomes a column of readable blocks. */
++  html body:not(:has(.articleShell)) .appShell :where(.methodologyAxioms, .methodologyLensList, .sixLensesGrid, .filmList) {
++    display: block;
++  }
++
++  html body:not(:has(.articleShell)) .appShell :where(table) {
++    width: 100%;
++    table-layout: fixed;
++    font-size: 9pt;
++  }
++
++  html body:not(:has(.articleShell)) .appShell :where(thead) {
++    display: table-header-group;
++  }
++
++  html body:not(:has(.articleShell)) .appShell :where(tr) {
++    break-inside: avoid;
++  }
++
++  html body:not(:has(.articleShell)) .appShell :where(th, td) {
++    padding: 2mm;
++    white-space: normal;
++    overflow-wrap: anywhere;
++  }
++}
+diff --git a/tests/full-codeql.test.mjs b/tests/full-codeql.test.mjs
+index ae84013e..87bd0ed2 100644
+--- a/tests/full-codeql.test.mjs
++++ b/tests/full-codeql.test.mjs
+@@ -21,7 +21,7 @@ function report(language) {
+ }
+ 
+ test("full CodeQL keeps the database upload permission without enabling conflicting SARIF upload", () => {
+-  const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
++  const workflow = readFileSync(".github/workflows/ci.yml", "utf8").replaceAll("\r\n", "\n");
+   const job = workflow.match(/^  full-codeql:\n([\s\S]*?)(?=^  [a-z][a-z0-9-]*:\n|$(?![\s\S]))/m)?.[1];
+   assert.ok(job, "The full CodeQL job must exist");
+   const permissions = job.match(/^    permissions:\n([\s\S]*?)(?=^    \S)/m)?.[1];
+diff --git a/tests/ios-gesture.test.mjs b/tests/ios-gesture.test.mjs
+index 9993d83e..07e06485 100644
+--- a/tests/ios-gesture.test.mjs
++++ b/tests/ios-gesture.test.mjs
+@@ -14,7 +14,8 @@ import { retryableSimulatorCancellation } from "../scripts/lib/ios-cancellation-
+ import { withFreshGestureSimulator } from "../scripts/lib/ios-fresh-simulator.mjs";
+ import { validateSwiftCodeQL } from "../scripts/check-swift-codeql.mjs";
+ import { packageSwiftEvidence } from "../scripts/publish-swift-codeql-evidence.mjs";
+-import { captureSimulatorScreenshot } from "../scripts/lib/simulator-screenshot.mjs";
++import { PNG } from "pngjs";
++import { captureSimulatorScreenshot, isCompletePng } from "../scripts/lib/simulator-screenshot.mjs";
+ import { projectSafariCapabilities, safariSessionId } from "../scripts/lib/safari-capabilities.mjs";
+ 
+ const origin = "http://127.0.0.1:1234";
+@@ -727,25 +728,79 @@ test("loopback proxy distinguishes client-aborted navigations from upstream rese
+   }
+ });
+ 
+-test("native Simulator screenshot retries only ETIMEDOUT and still requires a valid PNG", () => {
++test("native Simulator screenshot retries only ETIMEDOUT, clears stale output before each attempt, and requires a structurally valid decodable PNG", () => {
+   const udid = "01234567-89ab-cdef-0123-456789abcdef";
+-  const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x01]);
++  const image = new PNG({ width: 1, height: 1 });
++  image.data[0] = 3;
++  image.data[1] = 8;
++  image.data[2] = 14;
++  image.data[3] = 255;
++  const png = PNG.sync.write(image);
++  assert.equal(isCompletePng(png), true);
++
++  // Truncated / malformed fixtures that must be rejected:
++  const missingIend = png.subarray(0, png.length - 12);
++  const truncatedIdat = Buffer.concat([png.subarray(0, png.length - 18), png.subarray(png.length - 12)]);
++  const badCrc = Buffer.from(png);
++  badCrc[png.length - 13] ^= 0xff;
++  const fake24ByteHeaderPlusIend = Buffer.from([
++    0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
++    0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
++    0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82,
++  ]);
++  for (const invalid of [missingIend, truncatedIdat, badCrc, fake24ByteHeaderPlusIend]) {
++    assert.equal(isCompletePng(invalid), false);
++  }
++
+   const timeout = () => Object.assign(new Error("simctl timed out"), { code: "ETIMEDOUT" });
+   const missing = () => Object.assign(new Error("capture not written"), { code: "ENOENT" });
+ 
+   let calls = 0;
++  let cleared = [];
+   const recovered = captureSimulatorScreenshot({
++    clear: (target) => { cleared.push(target); },
+     run: () => { calls += 1; if (calls === 1) throw timeout(); },
+     read: () => { if (calls === 1) throw missing(); return png; },
+     udid, file: "capture.png",
+   });
+   assert.equal(calls, 2);
++  assert.deepEqual(cleared, ["capture.png", "capture.png"]);
+   assert.equal(recovered.attempts, 2);
+   assert.equal(recovered.recoveredFromTimeout, true);
+   assert.deepEqual(recovered.bytes, png);
+ 
++  // Stale-file negative control: if an older valid PNG already exists on disk at
++  // capture.png before captureSimulatorScreenshot is called and simctl times out
++  // without writing a fresh frame, clear(file) removes the stale file before each
++  // attempt so the stale PNG is never mistaken for current-attempt evidence.
++  let diskFile = png;
++  calls = 0;
++  assert.throws(() => captureSimulatorScreenshot({
++    clear: () => { diskFile = null; },
++    run: () => { calls += 1; throw timeout(); },
++    read: () => { if (!diskFile) throw missing(); return diskFile; },
++    udid, file: "capture.png",
++  }), /simctl timed out/);
++  assert.equal(calls, 2);
++  assert.equal(diskFile, null);
++
++  // Truncated capture written during ETIMEDOUT on attempt 1 must not be accepted;
++  // it must retry and report recoveredFromTimeout: true when attempt 2 succeeds.
++  calls = 0;
++  const recoveredFromTruncated = captureSimulatorScreenshot({
++    clear: () => {},
++    run: () => { calls += 1; if (calls === 1) throw timeout(); },
++    read: () => (calls === 1 ? missingIend : png),
++    udid, file: "capture.png",
++  });
++  assert.equal(calls, 2);
++  assert.equal(recoveredFromTruncated.attempts, 2);
++  assert.equal(recoveredFromTruncated.recoveredFromTimeout, true);
++  assert.deepEqual(recoveredFromTruncated.bytes, png);
++
+   calls = 0;
+   const writtenDespiteTimeout = captureSimulatorScreenshot({
++    clear: () => {},
+     run: () => { calls += 1; throw timeout(); },
+     read: () => png, udid, file: "capture.png",
+   });
+@@ -755,21 +810,18 @@ test("native Simulator screenshot retries only ETIMEDOUT and still requires a va
+ 
+   calls = 0;
+   assert.throws(() => captureSimulatorScreenshot({
++    clear: () => {},
+     run: () => { calls += 1; throw Object.assign(new Error("permission denied"), { code: "EPERM" }); },
+     read: () => png, udid, file: "capture.png",
+   }), /permission denied/);
+   assert.equal(calls, 1);
+ 
+-  calls = 0;
+-  assert.throws(() => captureSimulatorScreenshot({
+-    run: () => { calls += 1; throw timeout(); },
+-    read: () => { throw missing(); }, udid, file: "capture.png",
+-  }), /simctl timed out/);
+-  assert.equal(calls, 2);
+-
+-  assert.throws(() => captureSimulatorScreenshot({
+-    run: () => {}, read: () => Buffer.from("not a PNG"), udid, file: "capture.png",
+-  }), /real PNG/);
++  for (const invalid of [Buffer.from("not a PNG"), missingIend, truncatedIdat, badCrc, fake24ByteHeaderPlusIend]) {
++    assert.throws(() => captureSimulatorScreenshot({
++      clear: () => {},
++      run: () => {}, read: () => invalid, udid, file: "capture.png",
++    }), /real PNG/);
++  }
+ });
+ 
+ test("native baseline failures retain the URL and nested transport cause without retry", async () => {
+diff --git a/tests/regression.test.ts b/tests/regression.test.ts
+index 7f8829d7..cdacdea5 100644
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -5900,6 +5900,46 @@ test("tilt never keeps a position the pointer no longer holds", () => {
+   }
+ });
+ 
++test("a deep link's own section stands still while the reader is aimed at it", () => {
++  const css = readFileSync("src/styles/optics/entrance.css", "utf8");
++  // The entrance rise is scroll-linked: `animation-timeline: view()` resolves
++  // against scroll position, so the target is still displaced by up to 34px when
++  // the browser aims the fragment at it. The jump is computed against that
++  // displaced geometry, then the timeline re-resolves and the displacement
++  // collapses — the heading ends ABOVE the declared line. Measured without
++  // scripting on the article deep link: -34.20px at 768 (4/4 runs) and -34.33px
++  // at 1440 (2/4 runs, timing dependent), -33.59px at 390, and -34.06px on the
++  // evidence anchor at 1440. With the exception: |delta| <= 0.41px everywhere.
++  const supports = /@supports \(animation-timeline: view\(\)\) \{([\s\S]*?)\n\}/.exec(css)?.[1];
++  assert.ok(supports, "the scroll-reveal lives in a view-timeline support block");
++  const exception = /\.sectionRule:is\(:target,\s*:has\(:target\)\)\s*\{([^}]*)\}/.exec(supports!);
++  assert.ok(exception, "the section that holds the fragment target is exempt from the rise");
++  assert.ok(/animation:\s*none/.test(exception![1]), "the exemption must stop the animation, not slow it down");
++  // The exemption is scoped to the target. Killing the rise everywhere would
++  // also "fix" the landing, and would quietly delete the owner's choreography.
++  const base = /\.sectionRule\s*\{([^}]*)\}/.exec(supports!);
++  assert.ok(base && /animation:\s*dmrSectionReveal both/.test(base[1]), "every other section keeps the rise");
++  assert.ok(/animation-timeline:\s*view\(\)/.test(base![1]), "the rise stays scroll-linked, not time-based");
++  assert.ok(/@keyframes dmrSectionReveal \{[\s\S]*?translateY\(34px\)/.test(css), "the rise itself is unchanged");
++  // Paper and reduced motion must still stop it for every section. Read the
++  // whole block, not a lazy span: a regex that can run past the closing brace
++  // accepts a print block that no longer lists the sections at all.
++  const blockAfter = (marker: string) => {
++    const start = css.indexOf(marker);
++    if (start < 0) return "";
++    let depth = 0;
++    for (let i = css.indexOf("{", start); i < css.length; i += 1) {
++      if (css[i] === "{") depth += 1;
++      else if (css[i] === "}" && (depth -= 1) === 0) return css.slice(start, i + 1);
++    }
++    return "";
++  };
++  const print = blockAfter("@media print");
++  assert.ok(/\.sectionRule\b/.test(print) && /animation:\s*none/.test(print), "print stops the rise everywhere");
++  const reduced = blockAfter('html[data-reduced-motion="true"] .sectionRule');
++  assert.ok(/animation:\s*none/.test(reduced), "reduced motion stops the rise everywhere");
++});
++
+ test("the page survives paper, anchors and the sticky header", () => {
+   // Three failures that only a browser shows, and that are cheap to keep out:
+   // a print render with no scroll timeline, a jump link that lands under the
+@@ -7976,7 +8016,14 @@ test("cover reel does not promote the card layer permanently", () => {
+   assert.ok(!/will-change:[^;]*transform/.test(card!), "the card must not keep a permanent transform promotion");
+   assert.ok(/will-change:box-shadow/.test(card!), "the shadow hint remains");
+   assert.ok(/transition:transform/.test(card!), "the hover animation is preserved");
+-  assert.ok(/box-shadow:inset/.test(card!), "the inset shadow is preserved");
++  // РЕД.90: the inset ring moved to `.coverReelLink::after`, above the media.
++  // On the card it painted under the poster and only its antialiasing escaped
++  // below the box. The invariant this line protected — an active card carries a
++  // gold ring — is now asserted on that layer by the hover-ring test below; the
++  // card keeps its depth shadow, which is what this rule still owns.
++  assert.ok(/box-shadow:0 4px 16px rgba\(0,0,0,\.35\)/.test(card!), "the resting depth shadow is preserved");
++  const activeCard = css.split("\n").find(line => line.startsWith(".coverReelLink:is(:hover,:focus-visible) {"));
++  assert.ok(activeCard && /box-shadow:0 20px 44px -8px rgba\(0,0,0,\.75\)/.test(activeCard), "the lifted depth shadow is preserved");
+   assert.ok(/border-radius:14px/.test(card!), "the corner geometry is unchanged");
+   const focus = css.split("\n").find(line => line.startsWith(".coverReelLink:focus-visible"));
+   assert.ok(focus && /outline:2px solid/.test(focus), "the visible focus ring is preserved");
+@@ -7984,18 +8031,173 @@ test("cover reel does not promote the card layer permanently", () => {
+ 
+ test("cover reel never pairs an aspect ratio with a px height floor", () => {
+   const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
+-  // A px min-height combined with aspect-ratio sets a minimum WIDTH: 220px at
+-  // 16/11 demands 320px. On the integrated head that overflowed the grid column
+-  // at 320/360 (card overlapped the next by 31.53px, ran 17.92px past the
+-  // viewport, «next» stuck at 288 of 305). The column must drive the width, so
+-  // no card rule may carry both declarations. Checked as a class invariant:
+-  // this line of the product has no narrow card rule at all, the candidate does.
++  // ANY px height combined with aspect-ratio sets a WIDTH: 220px at 16/11
++  // demands 320px. On the integrated head that overflowed the grid column at
++  // 320/360 (card overlapped the next by 31.53px, ran 17.92px past the viewport,
++  // «next» stuck at 288 of 305). The column must drive the width.
++  // OCTANT §17-XL found the first version of this guard watched only
++  // `min-height`, so `height:220px` — same defect, same arithmetic — passed
++  // silently. The invariant is the mechanism, not one property name.
+   const rules = css.split("\n").filter(line => /^\s*\.coverReelLink\s*\{/.test(line));
+   assert.ok(rules.length > 0, "the card rule exists");
++  const heightProps = /(?:^|[;{\s])(?:min-|max-)?(?:height|block-size)\s*:\s*\d/;
+   for (const rule of rules) {
+     if (!/aspect-ratio:/.test(rule)) continue;
+-    assert.ok(!/min-height:\s*\d/.test(rule), `aspect-ratio plus a px height floor forces a width: ${rule.slice(0, 80)}`);
++    assert.ok(!heightProps.test(rule), `aspect-ratio plus a px height forces a width: ${rule.slice(0, 80)}`);
++  }
++});
++
++test("cover reel column obeys its box instead of the heading's min-content", () => {
++  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
++  const rule = css.split("\n").find(line => /^\.coverReel\s*\{/.test(line));
++  assert.ok(rule, "the reel container rule exists");
++  // An implicit grid column sizes to its widest item's min-content. At 320 the
++  // heading pushed it to 302.75px inside a 284.16px box, so the track ran to
++  // 320.67 and the last card ended at 320.86 — past the viewport, with no right
++  // inset. minmax(0,1fr) lets the column shrink to the box (last card 302.39,
++  // inset 17.61px). Guard the mechanism, not the measured number.
++  assert.ok(/grid-template-columns:\s*minmax\(\s*0\s*,/.test(rule!), "the reel column must be allowed to shrink below min-content");
++});
++
++test("cover reel media is clipped inside the scrim's opaque band, never in forced-colors", () => {
++  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
++  const rule = css.split("\n").find(line => line.includes(".coverReelPoster") && line.includes("clip-path"));
++  assert.ok(rule, "the media layers carry a clip");
++  // The hover scale makes the media taller than the card, and the composited
++  // media clip rounds the fractional bottom differently from the parent scrim,
++  // leaving one raster row of poster below the card. The clip must stay inside
++  // the band the scrim already makes opaque (95%), so it cannot cut picture.
++  assert.ok(/clip-path:\s*inset\(0 0 4% 0\)/.test(rule!), "the clip removes only the bottom 4%, inside the opaque scrim floor");
++  assert.ok(/\.coverReelVideo/.test(rule!), "the video is constrained too, not only the poster");
++  // A gradient mask fixes the same row but cost ~2.3x the raster time per hover
++  // cycle in a measured head-to-head; keep the cheaper mechanism.
++  assert.ok(!/mask-image:\s*linear-gradient/.test(css), "no alpha-mask texture where a clip suffices");
++  const guard = css.split("\n").find(line => /forced-colors:active/.test(line) && /clip-path:\s*none/.test(line));
++  assert.ok(guard, "forced-colors drops the media clip");
++  assert.ok(/\.coverReelPoster/.test(guard!) && /\.coverReelVideo/.test(guard!), "the guard covers both media layers");
++});
++
++test("cover reel hover ring paints above the media, never as a leak under the card", () => {
++  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
++  const lines = css.split("\n");
++  // Read whole @media blocks, not one line: the forced-colors guards are one
++  // line on the integrated head and split across two blocks on this one.
++  const mediaBlock = (name: string) => {
++    const marker = `@media (${name})`;
++    const blocks: string[] = [];
++    for (let start = css.indexOf(marker); start >= 0; start = css.indexOf(marker, start + 1)) {
++      let depth = 0;
++      for (let i = css.indexOf("{", start); i < css.length; i += 1) {
++        if (css[i] === "{") depth += 1;
++        else if (css[i] === "}" && (depth -= 1) === 0) { blocks.push(css.slice(start, i + 1)); break; }
++      }
++    }
++    return blocks.join("\n");
++  };
++  // An inset ring on the link sits BELOW the positioned poster/video/scrim, so
++  // it draws no frame on any side; only its antialiasing survives in the
++  // fractional row the rounded clip leaves outside the media. Measured on
++  // 9bd67f + the media clip at 820/DPR1.25: that row read #2f2a24 (max 47) and
++  // fell to #050607 when the inset shadow was removed, while hiding the media
++  // left it in place. The ring must therefore not live on the link.
++  const linkRules = lines.filter(line => /^\.coverReelLink(?::is\(:hover,:focus-visible\))?\s*\{/.test(line));
++  assert.ok(linkRules.length >= 2, "both the resting and the active card rule exist");
++  for (const rule of linkRules) {
++    assert.ok(!/box-shadow:[^;]*inset/.test(rule), `an inset ring on the card itself paints under the media and leaks: ${rule.slice(0, 70)}`);
++  }
++  const ring = lines.find(line => /^\.coverReelLink::after\s*\{/.test(line));
++  assert.ok(ring, "the ring is its own layer above the media");
++  // Above the media (z-index auto), below the caption, inside the same radius,
++  // and never a hit target: the whole card stays one link.
++  assert.ok(/position:\s*absolute/.test(ring!) && /inset:\s*0/.test(ring!), "the ring follows the card box");
++  assert.ok(/border-radius:\s*inherit/.test(ring!), "the ring keeps the card's rounded corners");
++  assert.ok(/pointer-events:\s*none/.test(ring!), "the ring must not intercept the hover it reports");
++  const z = Number(/z-index:\s*(\d+)/.exec(ring!)?.[1] ?? 0);
++  assert.ok(z >= 1, "the ring paints above the poster/video/scrim, not under them");
++  const caption = lines.find(line => /^\.coverReelCaption\s*\{[^}]*z-index/.test(line));
++  assert.ok(caption && Number(/z-index:\s*(\d+)/.exec(caption)?.[1] ?? 0) > z, "the caption stays above the ring");
++  // Resting cinematic cards carry no edge decoration: the ring is hover/focus
++  // feedback only, so the resting frame is pixel-identical to a ring-free build.
++  assert.ok(/box-shadow:\s*inset 0 0 0 1px rgba\(232,203,161,\.85\)/.test(ring!), "the ring keeps the declared gold");
++  assert.ok(/opacity:\s*0/.test(ring!), "no ring at rest — resting cinematic cards carry no edge decoration");
++  // The fade must animate opacity. A box-shadow transition on this pseudo
++  // repainted the card every frame: 247-259 RasterTask / 37.9-38.8ms per 3s
++  // hover against 140-146 / 19.8-23.6ms without it (820/DPR1.25, paired runs).
++  assert.ok(/transition:\s*opacity/.test(ring!) && !/transition:[^;]*box-shadow/.test(ring!), "the ring fades on the compositor, not by repainting a shadow");
++  const active = lines.find(line => /^\.coverReelLink:is\(:hover,:focus-visible\)::after\s*\{/.test(line));
++  assert.ok(active && /opacity:\s*1/.test(active), "hover and keyboard focus reveal the ring");
++  // Forced colors replaces the ring with a real system border; a painted
++  // pseudo-element would keep the author's colour over the user's palette.
++  const fc = mediaBlock("forced-colors:active");
++  assert.ok(/\.coverReelLink::after\s*\{\s*display:\s*none/.test(fc), "forced-colors drops the painted ring");
++  assert.ok(/border:\s*1px solid CanvasText/.test(fc), "forced-colors keeps a system-coloured card border");
++  // Reduced motion suppresses the lift, so the ring is the only hover cue there:
++  // it must still appear, just without a transition.
++  const rm = mediaBlock("prefers-reduced-motion:reduce");
++  assert.ok(/\.coverReelLink::after\s*\{\s*transition:\s*none/.test(rm), "reduced motion keeps the ring but stops animating it");
++  assert.ok(!/:is\(:hover,:focus-visible\)::after\s*\{[^}]*opacity:\s*0/.test(rm), "reduced motion must not remove the hover cue along with the motion");
++});
++
++// РЕД.94/95 — read whole @media blocks; the forced-colors guards are one line on
++// the integrated head and split across blocks on the authoring branch.
++function reelMediaBlock(css: string, name: string) {
++  const marker = `@media (${name})`;
++  const blocks: string[] = [];
++  for (let start = css.indexOf(marker); start >= 0; start = css.indexOf(marker, start + 1)) {
++    let depth = 0;
++    for (let i = css.indexOf("{", start); i < css.length; i += 1) {
++      if (css[i] === "{") depth += 1;
++      else if (css[i] === "}" && (depth -= 1) === 0) { blocks.push(css.slice(start, i + 1)); break; }
++    }
+   }
++  return blocks.join("\n");
++}
++
++test("reel kicker keeps its declared mono face, with no legacy journal cascade above it", () => {
++  const strip = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
++  // The wrapper carried the pre-РЕД.49 `journalFilms` class, and `.journalFilms h2`
++  // (0,1,1) outranks `.coverReelKicker` (0,1,0): the label rendered 32px Georgia
++  // at 320 (57.6px at 1440) and its min-content pushed the nav to 320.67, outside
++  // the viewport. Guard the cascade, not the pixels: no stylesheet may resurrect
++  // a descendant rule that outranks the reel's own heading.
++  const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
++    const path = `${dir}/${entry.name}`;
++    return entry.isDirectory() ? walk(path) : /\.(css|tsx|ts)$/.test(entry.name) ? [path] : [];
++  });
++  for (const path of [...walk("src/styles"), ...walk("src/components")]) {
++    const body = strip(readFileSync(path, "utf8"));
++    assert.ok(!body.includes("journalFilms"), `the dead journal container must not come back: ${path}`);
++  }
++  const hero = strip(readFileSync("src/components/home/observatory-hero.tsx", "utf8"));
++  assert.ok(/id="films"[^>]*className="coverReelSection"/.test(hero), "the fragment target is the reel section alone");
++  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
++  const kicker = css.split("\n").find(line => /^\.coverReelKicker\s*\{/.test(line));
++  assert.ok(kicker, "the reel declares its own heading");
++  assert.ok(/font:\s*500 \.68rem var\(--font-meta\)/.test(kicker!), "the kicker is the instrument mono register, not a serif journal title");
++  assert.ok(!/Georgia|serif/.test(strip(css)), "no serif heading face is declared for the reel");
++});
++
++test("reel kicker stays one line inside its own box and keeps the heading focus bar", () => {
++  const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
++  const kicker = css.split("\n").find(line => /^\.coverReelKicker\s*\{/.test(line));
++  assert.ok(kicker, "the kicker rule exists");
++  // shell/shared.css caps every h2 at 20ch — a reading measure for display
++  // headings. In the kicker's mono face ch is 7px, so the cap was 140px against
++  // the 145.78px the label needs: two lines at every width, ink 5.77px outside
++  // its own box. The measure must not apply to a fixed instrument label.
++  assert.ok(/white-space:\s*nowrap/.test(kicker!), "a fixed label is not a paragraph and must not wrap");
++  assert.ok(/max-width:\s*none/.test(kicker!), "the display-heading measure must not cap the instrument label");
++  assert.ok(/position:\s*relative/.test(kicker!), "the kicker anchors its own focus bar, not the whole section");
++  // Removing the legacy class must not remove the keyboard affordance it drew:
++  // the fragment destination keeps a 3px bar at the heading, never a viewport frame.
++  assert.ok(/^\.coverReelSection:focus\s*\{[^}]*outline:\s*none/m.test(css), "the landmark itself is not framed");
++  const bar = css.split("\n").find(line => /^\.coverReelSection:focus-visible \.coverReelKicker::before\s*\{/.test(line));
++  assert.ok(bar, "keyboard focus on #films still marks the heading");
++  assert.ok(/position:\s*absolute/.test(bar!), "the bar is out of flow, so it cannot shift the kicker's flex row");
++  assert.ok(/border-inline-start:\s*3px solid var\(--focus-color\)/.test(bar!), "the bar keeps the declared focus colour");
++  assert.ok(/pointer-events:\s*none/.test(bar!), "the bar is never a hit target");
++  const fc = reelMediaBlock(css, "forced-colors:active");
++  assert.ok(/\.coverReelSection:focus-visible \.coverReelKicker::before\s*\{[^}]*border-color:\s*Highlight/.test(fc), "forced-colors hands the bar to the user's palette");
+ });
+ 
+ test("scene study gates below its ceiling and never sends protected beats", () => {
+@@ -8421,3 +8623,131 @@ test("a session invitation prints the clock of the session it opens, not one typ
+   // not being printed twice by accident.
+   assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
+ });
++
++test("the opening plate declares the box it actually paints", () => {
++  // РЕД.97. `sizes` is a promise about the painted box, and the browser buys a
++  // raster with it. The plate used to promise 1100px while its frame is
++  // min(100% - 2 * gutter, --container-max) minus a 1px border each side: the
++  // real media box is 1351.59px at 1440 and 1438px at 1920. Believing 1100, the
++  // browser took the 1200w candidate and the opening image was upscaled —
++  // delivered coverage 88.8% at 1440 and 83.4% at 1600/1920 on a 1x screen.
++  // With the truthful declaration: 101.8% and 95.7%, and 1024 drops from the
++  // 1200w raster to 1080w (-19,704 bytes) because it no longer over-declares.
++  const tsx = readFileSync("src/components/film-article/film-entry-plate.tsx", "utf8");
++  const tokens = readFileSync("src/styles/tokens.css", "utf8");
++  const plate = readFileSync("src/styles/article/entry-plate.css", "utf8");
++  const sizes = /sizes="([^"]+)"/.exec(tsx)?.[1];
++  assert.ok(sizes, "the plate image declares sizes");
++  // The narrow branch stays conservative: below 720px the gutter token has its
++  // own clamp, and 100vw never under-declares the frame.
++  const branches = sizes!.split(",").map((part) => part.trim());
++  assert.equal(branches[0], "(max-width: 900px) 100vw", "the narrow branch keeps the conservative 100vw");
++  const wide = sizes!.slice(sizes!.indexOf(",") + 1).trim();
++  // Read the geometry out of the stylesheets instead of hardcoding it, so a
++  // token change fails here rather than silently softening the plate.
++  const gutter = /--gutter:\s*clamp\(([\d.]+)rem,\s*([\d.]+)vw,\s*([\d.]+)rem\)/.exec(tokens);
++  const container = /--container-max:\s*([\d.]+)px/.exec(tokens);
++  assert.ok(gutter && container, "the layout tokens the plate is built from are readable");
++  const frame = /\.filmEntryPlate\s*\{([\s\S]*?)\n\}/.exec(plate)?.[1];
++  assert.ok(frame, "the plate frame rule is readable");
++  assert.ok(/width:\s*min\(calc\(100%\s*-\s*2 \* max\(var\(--gutter\)/.test(frame!), "the frame is still gutter-inset");
++  assert.ok(/var\(--container-max\)\)/.test(frame!), "the frame is still capped by the container token");
++  const border = /border:\s*([\d.]+)px/.exec(frame!);
++  assert.ok(border, "the frame border is readable");
++  const borderPx = Number(border![1]) * 2;
++  // The declaration must mirror that geometry: min(100vw - 2 * gutter - border, cap).
++  const declared = /^min\(calc\(100vw - 2 \* clamp\(([\d.]+)rem, ([\d.]+)vw, ([\d.]+)rem\) - ([\d.]+)px\), ([\d.]+)px\)$/.exec(wide);
++  assert.ok(declared, `the wide branch states the real box, got "${wide}"`);
++  const [, gMin, gVw, gMax, inset, cap] = declared!.map(Number);
++  assert.equal(gMin, Number(gutter![1]), "the declared gutter floor is the token's");
++  assert.equal(gVw, Number(gutter![2]), "the declared gutter slope is the token's");
++  assert.equal(gMax, Number(gutter![3]), "the declared gutter ceiling is the token's");
++  assert.equal(inset, borderPx, "the declaration subtracts both borders");
++  assert.equal(cap, Number(container![1]) - borderPx, "the cap is the container minus both borders");
++  // Arithmetic, not string equality: at every desktop width the promise must
++  // equal the box the frame computes, within half a pixel.
++  const rem = 16;
++  for (const width of [901, 1024, 1280, 1440, 1600, 1920, 2560]) {
++    const tokenGutter = Math.min(Math.max(gMin * rem, (gVw / 100) * width), gMax * rem);
++    const box = Math.min(width - 2 * tokenGutter - borderPx, Number(container![1]) - borderPx);
++    const promise = Math.min(width - 2 * tokenGutter - inset, cap);
++    assert.ok(Math.abs(promise - box) <= 0.5, `sizes must match the painted box at ${width}px: ${promise} vs ${box}`);
++    assert.ok(promise >= box - 0.5, `sizes must never under-declare at ${width}px`);
++  }
++});
++
++test("paper reaches the rest of the journal without touching the article", () => {
++  // РЕД.98. Only the article route owned a paper surface. Printing anything else
++  // sent the screen theme to a printer that drops backgrounds: 115 of 116
++  // methodology text elements (99.1%) below 3:1 on white, 52 of 53 in the film
++  // index, 31 of 33 in a scene study, 68 of 69 in a lab, 92 of 93 on the
++  // Observatory. The index sheet also carried the sticky header, a dead search
++  // field and the skip link. After: 0 of N everywhere, and the article and
++  // production dossier PDFs are page-for-page identical (5 and 70 pages,
++  // 0.000% changed, max 0).
++  const css = readFileSync("src/styles/shell/paper.css", "utf8");
++  const code = css.replace(/\/\*[\s\S]*?\*\//g, "");
++  assert.ok(!/!important/.test(code), "paper never resolves the cascade by force");
++  // Everything lives inside print: a leaked rule would repaint the screen.
++  const trimmed = code.trim();
++  assert.ok(trimmed.startsWith("@media print {") && trimmed.endsWith("}"), "the whole sheet is print-only");
++  const inner = trimmed.slice("@media print {".length, -1);
++  // Walk top-level blocks and check each selector's scope.
++  const selectors: string[] = [];
++  let depth = 0, cursor = 0;
++  for (let i = 0; i < inner.length; i += 1) {
++    if (inner[i] === "{") {
++      if (depth === 0) selectors.push(inner.slice(cursor, i).trim().replace(/\s+/g, " "));
++      depth += 1;
++    } else if (inner[i] === "}") {
++      depth -= 1;
++      if (depth === 0) cursor = i + 1;
++    }
++  }
++  assert.ok(selectors.length > 10, "the paper grammar is present");
++  const shared = new Set(["@page", "html, body"]);
++  for (const selector of selectors) {
++    if (shared.has(selector)) continue;
++    assert.ok(selector.includes(":not(:has(.articleShell))"),
++      `every paper rule must exclude the article shell, got "${selector}"`);
++  }
++  // The reset has to outrank authored screen rules such as
++  // `.observatoryHero h1 em` and `.coverReelAvailability[data-state="published"]`,
++  // which otherwise keep their screen cream at 1.41:1 and 1.56:1 on paper.
++  const reset = /html body:not\(:has\(\.articleShell\)\) \.appShell :where\(\*\)\s*\{([^}]*)\}/.exec(code);
++  assert.ok(reset, "the ink reset carries two classes and two types, not a bare body *");
++  assert.ok(/color:\s*#161616/.test(reset![1]), "the reset writes dark ink");
++  assert.ok(/background:\s*transparent/.test(reset![1]), "the reset drops screen surfaces");
++  // Half the palette is var-driven; a colour reset alone leaves gold numbers
++  // at 1.76:1. The tokens the screen uses for text must be redefined for paper.
++  for (const token of ["--ink-1", "--instrument-gold", "--accent-restoration", "--surface-canvas"]) {
++    const declared = new RegExp(`${token}:\\s*(#[0-9a-f]{3,6}|rgb[^;]*)`).exec(code);
++    assert.ok(declared, `${token} is redefined for paper`);
++    const value = declared![1];
++    const hex = /^#([0-9a-f]{6})$/i.exec(value);
++    if (hex) {
++      const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex[1].slice(i, i + 2), 16));
++      assert.ok(0.2126 * r + 0.7152 * g + 0.0722 * b < 160, `${token} must be paper-dark, got ${value}`);
++    }
++  }
++  // Screen chrome and dead controls never reach the sheet.
++  const hidden = /:where\(([^)]*\.skipLink[^)]*)\)/.exec(code);
++  assert.ok(hidden, "the chrome list exists");
++  // Exact members, not substrings: `.filmFilterCount` would otherwise stand in
++  // for a deleted `.filmFilter` and let the dead search field reach paper.
++  const members = hidden![1].split(",").map((item) => item.trim());
++  for (const item of [".siteHeader", ".siteFooter", ".filmFilter", ".filmFilterCount", ".experienceDiagnostics"]) {
++    assert.ok(members.includes(item), `${item} is dropped on paper`);
++  }
++  // A closed disclosure hides content in the UA slot; display alone cannot
++  // undo it. Print only, so screen focus and the open attribute never change.
++  assert.ok(/details::details-content\s*\{[^}]*content-visibility:\s*visible/.test(code),
++    "closed disclosures reach paper");
++  // Order matters: a print rule must outlive every screen sheet, CSS Modules
++  // included. The paper import has to be the last style import in the layout.
++  const layout = readFileSync("src/app/layout.tsx", "utf8");
++  const imports = [...layout.matchAll(/import\s+"([^"]+\.css)";/g)].map((m) => m[1]);
++  assert.equal(imports.filter((path) => path.endsWith("shell/paper.css")).length, 1,
++    "paper is imported exactly once");
++  assert.equal(imports.at(-1), "../styles/shell/paper.css", "paper is imported after every screen sheet");
++});
+diff --git a/tests/style-contract.test.mjs b/tests/style-contract.test.mjs
+index 1438594b..daeeb8d0 100644
+--- a/tests/style-contract.test.mjs
++++ b/tests/style-contract.test.mjs
+@@ -1446,3 +1446,15 @@ test("the contents list leaves the flow before paint, and only for a scripting r
+   assert.ok(reading.indexOf("readingOutlineHandoverScript }}") > 0);
+   assert.ok(reading.indexOf("readingOutlineHandoverScript }}") < reading.indexOf("<ArticleView"));
+ });
++
++test("rectangleContrast keeps alpha===255 fail-closed and reports the first offending pixel coordinate and rgba", async () => {
++  const { rectangleContrast } = await import("../scripts/lib/contrast-pixels.mjs");
++  const data = Buffer.from([
++    3, 3, 3, 255,  3, 3, 3, 255,
++    3, 3, 3, 255,  10, 11, 12, 254,
++  ]);
++  assert.throws(
++    () => rectangleContrast({ width: 2, height: 2, data }, { x: 0, y: 0, width: 2, height: 2 }, [242, 238, 230, 1]),
++    /Background PNG must be opaque at \(1, 1\) rgba\(10, 11, 12, 254\) in sample rect \(0, 0, 2x2\)/,
++  );
++});
+diff --git a/tests/workflow-security-contract.test.mjs b/tests/workflow-security-contract.test.mjs
+index 21395ee7..e3f1f983 100644
+--- a/tests/workflow-security-contract.test.mjs
++++ b/tests/workflow-security-contract.test.mjs
+@@ -36,3 +36,47 @@ test("full-history scan runs on main PRs, pushes, schedule and manual dispatch",
+   assert.match(workflow, /--redact/);
+   assert.match(workflow, /--network none/);
+ });
++
++test("classifyWebKitRscAccessControlError closes foreign-origin and non-prefetch false positives and labels uncorroborated cases UNVERIFIED_OWNER_DECISION", async () => {
++  const { classifyWebKitRscAccessControlError } = await import("../scripts/lib/webkit-rsc-prefetch-error.mjs");
++  const base = "http://127.0.0.1:3212";
++
++  const corroborated = classifyWebKitRscAccessControlError(
++    "Fetch API cannot load http: /127.0.0.1:3212/methodology?_rsc=1k73p due to access control checks.",
++    base,
++    [{ url: "http://127.0.0.1:3212/methodology?_rsc=1k73p", prefetch: true, outcome: "failed: cancelled" }],
++  );
++  assert.equal(corroborated.excused, true);
++  assert.equal(corroborated.disposition, "verified-cancelled-rsc-prefetch");
++  assert.equal(corroborated.relatedRsc.length, 1);
++
++  const uncorroborated = classifyWebKitRscAccessControlError(
++    "Fetch API cannot load /127.0.0.1:3212/methodology?_rsc=1k73p due to access control checks",
++    base,
++    [],
++  );
++  assert.equal(uncorroborated.excused, true);
++  assert.equal(uncorroborated.disposition, "UNVERIFIED_OWNER_DECISION");
++  assert.deepEqual(uncorroborated.relatedRsc, []);
++
++  const nonPrefetch = classifyWebKitRscAccessControlError(
++    "Fetch API cannot load http: /127.0.0.1:3212/methodology?_rsc=1k73p due to access control checks",
++    base,
++    [{ url: "http://127.0.0.1:3212/methodology?_rsc=1k73p", prefetch: false, outcome: "failed" }],
++  );
++  assert.equal(nonPrefetch.excused, false);
++  assert.equal(nonPrefetch.disposition, "same-origin-non-prefetch-failure");
++
++  for (const bad of [
++    "Fetch API cannot load https://evil.example/steal?host=127.0.0.1:3212&_rsc=1k73p due to access control checks",
++    "Fetch API cannot load http://127.0.0.1:3212@evil.example/methodology?_rsc=1k73p due to access control checks",
++    "Fetch API cannot load http://evil.example/127.0.0.1:3212/methodology?_rsc=1k73p due to access control checks",
++    "Fetch API cannot load http: /127.0.0.1:3212/methodology due to access control checks",
++    "TypeError: Failed to fetch http://127.0.0.1:3212/methodology?_rsc=1k73p",
++  ]) {
++    const res = classifyWebKitRscAccessControlError(bad, base, [
++      { url: "http://127.0.0.1:3212/methodology?_rsc=1k73p", prefetch: true, outcome: "pending" },
++    ]);
++    assert.equal(res.excused, false, `must reject: ${bad}`);
++  }
++});

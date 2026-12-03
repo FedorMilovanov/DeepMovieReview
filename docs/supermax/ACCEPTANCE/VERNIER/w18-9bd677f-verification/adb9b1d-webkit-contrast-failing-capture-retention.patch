@@ -1,0 +1,169 @@
+diff --git a/scripts/lib/contrast-pixels.mjs b/scripts/lib/contrast-pixels.mjs
+index fcb44999..684e371a 100644
+--- a/scripts/lib/contrast-pixels.mjs
++++ b/scripts/lib/contrast-pixels.mjs
+@@ -30,7 +30,12 @@ export function rectangleContrast(image, rectangle, foreground) {
+   const colors = new Map();
+   for (let y = top; y < bottom; y++) for (let x = left; x < right; x++) {
+     const offset = (y * image.width + x) * 4;
+-    assert.equal(image.data[offset + 3], 255, "Background PNG must be opaque");
++    const alpha = image.data[offset + 3];
++    assert.equal(
++      alpha,
++      255,
++      `Background PNG must be opaque at (${x}, ${y}) rgba(${image.data[offset]}, ${image.data[offset + 1]}, ${image.data[offset + 2]}, ${alpha}) in sample rect (${left}, ${top}, ${right - left}x${bottom - top})`,
++    );
+     const rgb = [...image.data.subarray(offset, offset + 3)];
+     const key = rgb[0] * 65536 + rgb[1] * 256 + rgb[2];
+     let ratio = colors.get(key);
+diff --git a/scripts/lib/rendered-contrast.mjs b/scripts/lib/rendered-contrast.mjs
+index 328b50c2..3b7e2a55 100644
+--- a/scripts/lib/rendered-contrast.mjs
++++ b/scripts/lib/rendered-contrast.mjs
+@@ -442,7 +442,12 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+         await page.evaluate(({ s, boxes }) => {
+           s.currentBoxes = boxes; s.visibleIds = new Set(boxes.map(box => box.id));
+         }, { s: state, boxes: snapshot.boxes });
++        const name = `${id}-${tile}`;
++        const hash = bytes => createHash("sha256").update(bytes).digest("hex");
+         const original = await page.screenshot();
++        // Write original immediately so a subsequent background capture failure on
++        // this tile never leaves the artifact with only earlier tiles on disk.
++        writeFileSync(`${directory}/${name}-original.png`, original);
+         const movedAfterOriginal = await page.evaluate(changedTextGeometry, state);
+         captureTrace.push({ tile, phase: "original", scroll: await page.evaluate(() => scrollY), moved: movedAfterOriginal.length });
+         if (movedAfterOriginal.length) {
+@@ -458,6 +463,17 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+         // running animation on the page: an infinite ambient animation would
+         // otherwise burn the job's whole budget.
+         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
++        const measureBoxContrast = (image, box, phase, bgBytes) => {
++          try {
++            return rectangleContrast(image, box.sample, box.foreground);
++          } catch (error) {
++            const phaseFile = `${name}-${phase}-failed-background.png`;
++            writeFileSync(`${directory}/${phaseFile}`, bgBytes);
++            writeFileSync(`${directory}/${name}-background.png`, bgBytes);
++            error.message = `${error.message} [tile=${tile} scroll=${snapshot.scroll} phase=${phase} box=${box.id}:${box.line} selector=${JSON.stringify(box.selector ?? "")} original=${name}-original.png originalSha256=${hash(original)} background=${phaseFile} backgroundSha256=${hash(bgBytes)}]`;
++            throw error;
++          }
++        };
+         try {
+           await page.evaluate(maskTextPaint, state);
+           // A CSS transition can leave the computed text-fill colour at its
+@@ -488,18 +504,22 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+           // the previous frame for one tick.
+           await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+           background = await page.screenshot();
++          writeFileSync(`${directory}/${name}-background.png`, background);
+           // Prove the capture is a real background, not the glyphs. If a sampled
+           // band is (almost) exactly the text colour, the compositor kept the text
+           // paint; hide the paint owner instead (visibility keeps every box in
+           // place) and capture again. Both facts are recorded, never papered over.
+-          const leaked = (image, boxes) => boxes.filter(box => !box.issue && !box.backgroundExplainable &&
+-            rectangleContrast(image, box.sample, box.foreground).minimum < 1.05).map(box => box.id);
+-          if (leaked(PNG.sync.read(background), snapshot.boxes).length) {
++          const leaked = (image, boxes, phase, bgBytes) => boxes.filter(box => !box.issue && !box.backgroundExplainable &&
++            measureBoxContrast(image, box, phase, bgBytes).minimum < 1.05).map(box => box.id);
++          if (leaked(PNG.sync.read(background), snapshot.boxes, "mask", background).length) {
++            writeFileSync(`${directory}/${name}-mask-leaked-background.png`, background);
+             await page.evaluate(hardMaskTextPaint, state);
+             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+             background = await page.screenshot();
+-            let still = leaked(PNG.sync.read(background), snapshot.boxes);
++            writeFileSync(`${directory}/${name}-background.png`, background);
++            let still = leaked(PNG.sync.read(background), snapshot.boxes, "hard-mask", background);
+             if (still.length) {
++              writeFileSync(`${directory}/${name}-hard-mask-leaked-background.png`, background);
+               // WebKit can serve a cached composite of a fixed layer. Nudging the
+               // scroll by one pixel and restoring it forces a real recomposite
+               // without touching the product's styles or layout.
+@@ -507,7 +527,8 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+                 scrollTo({ top: y, behavior: "instant" }); });
+               await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+               background = await page.screenshot();
+-              still = leaked(PNG.sync.read(background), snapshot.boxes);
++              writeFileSync(`${directory}/${name}-background.png`, background);
++              still = leaked(PNG.sync.read(background), snapshot.boxes, "recomposite", background);
+             }
+             const protectedIds = await page.evaluate(s => s.protectedMaskIds, state);
+             maskEscalations.push({ tile, escalated: snapshot.boxes.map(box => box.id), protectedIds, unresolved: still });
+@@ -526,10 +547,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+         }
+         const image = PNG.sync.read(background);
+         if (image.width !== snapshot.width || image.height !== snapshot.height) throw new Error("Pixel/viewport scale mismatch; do not emulate DPR as contrast evidence");
+-        const name = `${id}-${tile}`;
+-        writeFileSync(`${directory}/${name}-original.png`, original);
+         writeFileSync(`${directory}/${name}-background.png`, background);
+-        const hash = bytes => createHash("sha256").update(bytes).digest("hex");
+         frames.push({ tile, scroll: snapshot.scroll, original: `${name}-original.png`, originalSha256: hash(original), background: `${name}-background.png`, backgroundSha256: hash(background) });
+         // Bounds are computed before they are recorded so that every below-threshold
+         // box can be verified against a capture with only its own glyph paint
+@@ -538,7 +556,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+         for (const box of snapshot.boxes) {
+           if (box.rect.x < 0 || box.rect.right > snapshot.width) { box.issue = "Text range extends outside horizontal viewport"; continue; }
+           if (box.issue) continue;
+-          bounds.set(box, rectangleContrast(image, box.sample, box.foreground));
++          bounds.set(box, measureBoxContrast(image, box, "bounds", background));
+         }
+         const suspects = snapshot.boxes.filter(box => bounds.get(box)?.minimum != null && bounds.get(box).minimum < box.threshold);
+         if (suspects.length) {
+@@ -584,7 +602,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+             const png = PNG.sync.read(bytes);
+             if (png.width !== snapshot.width || png.height !== snapshot.height) throw new Error("Pixel/viewport scale mismatch in a verification capture");
+             writeFileSync(`${directory}/${name}-verified.png`, bytes);
+-            return new Map(suspects.map(box => [box, rectangleContrast(png, box.sample, box.foreground)]));
++            return new Map(suspects.map(box => [box, measureBoxContrast(png, box, `verification-${name}`, bytes)]));
+           };
+           const passes = captures.map((bytes, index) => read(bytes, `${name}-${index}`));
+           // Keep the highest of the two: a capture that still contains the glyphs can
+diff --git a/scripts/publish-a11y-evidence.mjs b/scripts/publish-a11y-evidence.mjs
+index 6964c1bd..d9795db5 100644
+--- a/scripts/publish-a11y-evidence.mjs
++++ b/scripts/publish-a11y-evidence.mjs
+@@ -2,7 +2,7 @@
+ // Use bounded Checks API chunks, multipart receipts and read-back verification.
+ import assert from "node:assert/strict";
+ import { execFileSync } from "node:child_process";
+-import { readFileSync } from "node:fs";
++import { existsSync, readFileSync } from "node:fs";
+ import { createHash } from "node:crypto";
+ import { gzipSync } from "node:zlib";
+ import { planEvidence, publishEvidence } from "./lib/evidence-publisher.mjs";
+@@ -26,6 +26,16 @@ async function main() {
+     const image = readFileSync(`${directory}/${file}`);
+     return { browser: scan.browser, file, sha256: createHash("sha256").update(image).digest("hex"), data: image.toString("base64") };
+   });
++  for (const text of summary.failures) {
++    for (const match of String(text).matchAll(/\b(?:original|background)=([A-Za-z0-9._-]+\.png)\b/g)) {
++      const file = `paint-pairs/${match[1]}`;
++      const path = `${directory}/${file}`;
++      if (existsSync(path) && !screenshots.some(entry => entry.file === file)) {
++        const image = readFileSync(path);
++        screenshots.push({ file, sha256: createHash("sha256").update(image).digest("hex"), data: image.toString("base64") });
++      }
++    }
++  }
+   const bytes = gzipSync(Buffer.from(JSON.stringify({ summary, scans, screenshots })));
+   if (process.env.GITHUB_ACTIONS !== "true") {
+     const { manifest, chunks, groups } = planEvidence(bytes, summary.revision);
+diff --git a/tests/style-contract.test.mjs b/tests/style-contract.test.mjs
+index 1438594b..daeeb8d0 100644
+--- a/tests/style-contract.test.mjs
++++ b/tests/style-contract.test.mjs
+@@ -1446,3 +1446,15 @@ test("the contents list leaves the flow before paint, and only for a scripting r
+   assert.ok(reading.indexOf("readingOutlineHandoverScript }}") > 0);
+   assert.ok(reading.indexOf("readingOutlineHandoverScript }}") < reading.indexOf("<ArticleView"));
+ });
++
++test("rectangleContrast keeps alpha===255 fail-closed and reports the first offending pixel coordinate and rgba", async () => {
++  const { rectangleContrast } = await import("../scripts/lib/contrast-pixels.mjs");
++  const data = Buffer.from([
++    3, 3, 3, 255,  3, 3, 3, 255,
++    3, 3, 3, 255,  10, 11, 12, 254,
++  ]);
++  assert.throws(
++    () => rectangleContrast({ width: 2, height: 2, data }, { x: 0, y: 0, width: 2, height: 2 }, [242, 238, 230, 1]),
++    /Background PNG must be opaque at \(1, 1\) rgba\(10, 11, 12, 254\) in sample rect \(0, 0, 2x2\)/,
++  );
++});
