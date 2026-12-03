@@ -1,0 +1,74 @@
+/* ── Paper for the instrument grid ─────────────────────────────────────────────
+   РЕД.102. `.meaningGrid` is the journal's specification instrument: a label and
+   a value, four or five of them to a block. On screen it is a two-column grid of
+   cards with a 150px floor, so the cards read as instruments on a panel.
+
+   On paper the grid falls to a single column — the sheet's content measure is
+   180mm, under the 720px breakpoint — and every row keeps that 150px floor and
+   its 24px padding. Measured at the real paper width, print media, A4:
+
+     film page, with essay   2 grids, 8 facts  1232px / 325.9mm  slack 705px (57%)
+     film page, research     2 grids, 8 facts  1256px / 332.3mm  slack 680px (54%)
+     film page, fixture A    2 grids, 8 facts  1210px / 320.2mm  slack 756px (62%)
+     film page, fixture B    2 grids, 8 facts  1210px / 320.2mm  slack 732px (60%)
+     methodology             1 grid,  4 facts   605px / 160.1mm  slack 403px (67%)
+
+   325.9mm is more than the height of an A4 sheet. Eight short facts — year,
+   director, genre, question — were spending a page and a tenth of stock, and
+   most of that page was empty card.
+
+   A specification does not need a card. On paper each cell becomes a row of a
+   definition list: the label in the left column, the value beside it, a hairline
+   under the row. Nothing is dropped — every label and every value still prints,
+   in the same order — and the instrument stops costing a page.
+
+   Scoped to `.meaningGrid` wherever the journal prints it. The film page needs
+   that: its grid lives outside `.articleShell`, so `shell/paper.css` opts out of
+   the page entirely and `reading.css` never reaches it. Three classes and two
+   types outrank both the screen card rule and its narrow-screen override, so no
+   `!important` is needed. Print only: no screen pixel is touched.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+@media print {
+  /* The panel becomes a list. The screen draws its hairlines with a 1px gap over
+     a coloured grid background; on paper the row carries its own rule instead,
+     because a background does not print. */
+  html body .appShell .meaningGrid {
+    display: block;
+    margin-top: 4mm;
+    gap: 0;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid #c6c6c6;
+  }
+
+  /* Label and value on one row, aligned on the baseline. The floor is gone: the
+     row is as tall as its value, and a long thesis simply wraps. */
+  html body .appShell .meaningGrid > div {
+    display: grid;
+    grid-template-columns: 42mm 1fr;
+    gap: 0 4mm;
+    align-items: baseline;
+    min-height: 0;
+    padding: 1.6mm 0;
+    background: transparent;
+    border-bottom: 1px solid #c6c6c6;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  html body .appShell .meaningGrid span {
+    font-size: 8.5pt;
+    line-height: 1.35;
+    letter-spacing: 0.08em;
+    color: #404040;
+  }
+
+  html body .appShell .meaningGrid strong {
+    font-size: 10.5pt;
+    line-height: 1.35;
+    font-weight: 600;
+    max-width: none;
+    color: #161616;
+  }
+}

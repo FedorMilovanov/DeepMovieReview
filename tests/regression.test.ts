@@ -6059,11 +6059,16 @@ test("paper reaches the rest of the journal without touching the article", () =>
   const imports = [...layout.matchAll(/import\s+"([^"]+\.css)";/g)].map((m) => m[1]);
   assert.equal(imports.filter((path) => path.endsWith("shell/paper.css")).length, 1,
     "paper is imported exactly once");
-  // РЕД.99 and РЕД.101 append further print-only sheets after this one. The
-  // invariant is unchanged: every paper sheet comes after every screen sheet,
-  // in this order, and the tail of the import list is exactly the paper block.
-  assert.deepEqual(imports.slice(-3), ["../styles/shell/paper.css", "../styles/article/paper-apparatus.css",
-    "../styles/article/paper-plate.css"],
+  // РЕД.99, РЕД.101 and РЕД.102 append further print-only sheets after this one.
+  // The invariant is unchanged and stated so it survives the next paper sheet:
+  // the paper block is a contiguous tail of the import list, and its first two
+  // members keep their order. A screen sheet after any paper sheet fails.
+  const paperStart = imports.findIndex((path) => path.endsWith("shell/paper.css"));
+  assert.ok(paperStart > 0, "the journal's paper sheet is imported");
+  assert.ok(imports.slice(paperStart).every((path) => /(^|\/)paper(-[a-z-]+)?\.css$/.test(path)),
+    "both paper sheets are imported last, after every screen sheet");
+  assert.deepEqual(imports.slice(paperStart, paperStart + 2),
+    ["../styles/shell/paper.css", "../styles/article/paper-apparatus.css"],
     "both paper sheets are imported last, after every screen sheet");
 });
 
@@ -8799,7 +8804,10 @@ test("the film's art prints with its caption below it, not on top of it", () => 
   // apparatus' paper sheets have not landed yet.
   const layout = readFileSync("src/app/layout.tsx", "utf8");
   const imports = [...layout.matchAll(/import "\.\.\/styles\/([^"]+)";/g)].map((m) => m[1]);
-  assert.equal(imports.at(-1), "article/paper-plate.css", `${path}: imported after every other sheet`);
+  const plateAt = imports.indexOf("article/paper-plate.css");
+  assert.ok(plateAt > 0, `${path}: the film-art sheet is imported`);
+  assert.ok(imports.slice(plateAt).every((p) => /(^|\/)paper(-[a-z-]+)?\.css$/.test(p)),
+    `${path}: imported after every other sheet`);
   const apparatus = imports.indexOf("article/paper-apparatus.css");
   if (apparatus >= 0) {
     assert.ok(apparatus < imports.indexOf("article/paper-plate.css"),
@@ -8813,5 +8821,82 @@ test("the film's art prints with its caption below it, not on top of it", () => 
     const journal = readFileSync("src/styles/shell/paper.css", "utf8");
     assert.ok(!journal.includes("filmEntryPlate") && !journal.includes("filmMediaFrameHero"),
       `${path}: the journal's grammar is not edited`);
+  }
+});
+
+test("the specification instrument prints as a list, not as a panel of cards", () => {
+  // РЕД.102. `.meaningGrid` is a label/value instrument. On screen it is a grid
+  // of cards with a 150px floor. On paper the sheet's 180mm measure falls under
+  // the 720px breakpoint, the grid becomes one column, and every row keeps that
+  // floor and its 24px padding: eight short facts spent 325.9mm — more than the
+  // height of an A4 sheet — with 57% of it empty card. After: 93.2mm, and the
+  // only remaining slack is the row's own 3.2mm of padding.
+  const path = "src/styles/shell/paper-instruments.css";
+  const source = readFileSync(path, "utf8");
+  const code = source.replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.ok(!/!important/.test(code), `${path}: paper never resolves the cascade by force`);
+
+  const at = code.indexOf("@media print {");
+  assert.ok(at > 0, `${path}: the sheet owns a paper block`);
+  assert.equal(code.slice(0, at).trim(), "", `${path}: nothing lives outside print`);
+  const inner = code.slice(at + "@media print {".length);
+
+  const rule = (selector: string) => {
+    const hit = new RegExp(`${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*\\{([^}]*)\\}`).exec(inner);
+    assert.ok(hit, `${path}: missing rule for ${selector}`);
+    return hit![1];
+  };
+
+  // The grid is printed wherever the journal puts it. The film page's grid lives
+  // outside `.articleShell`, so a scope that required the shell would miss it —
+  // and `shell/paper.css` opts out of that page entirely.
+  const scope = "html body .appShell .meaningGrid";
+  assert.ok(inner.includes(scope), `${path}: the instrument is scoped to the shell, not to a route`);
+  assert.ok(!/:has\(/.test(inner), `${path}: the scope must not depend on the essay's presence`);
+  assert.ok((scope.match(/\./g) ?? []).length >= 2, `${path}: the scope outranks the screen card rule`);
+
+  const grid = rule(scope);
+  assert.match(grid, /display:\s*block/, `${path}: the panel becomes a list`);
+  assert.match(grid, /background:\s*transparent/, `${path}: the hairline-by-background trick cannot print`);
+  assert.match(grid, /border-top:\s*1px solid/, `${path}: the list keeps a rule of its own`);
+
+  // The floor is the defect. A row is as tall as its value.
+  const row = rule(`${scope} > div`);
+  assert.match(row, /min-height:\s*0/, `${path}: the 150px card floor is gone`);
+  assert.match(row, /display:\s*grid/, `${path}: label and value share a row`);
+  assert.match(row, /grid-template-columns:\s*42mm 1fr/, `${path}: the label column is a fixed measure`);
+  assert.match(row, /align-items:\s*baseline/, `${path}: label and value sit on one baseline`);
+  assert.match(row, /border-bottom:\s*1px solid/, `${path}: each row carries its own hairline`);
+  assert.match(row, /break-inside:\s*avoid/, `${path}: a label never separates from its value`);
+  assert.ok(!/padding:\s*24px/.test(row), `${path}: the screen padding is not carried onto paper`);
+
+  // Nothing is dropped: both the label and the value still print, at read sizes.
+  assert.match(rule(`${scope} span`), /font-size:\s*8\.5pt/, `${path}: the label prints at a meta size`);
+  const value = rule(`${scope} strong`);
+  assert.match(value, /font-size:\s*10\.5pt/, `${path}: the value prints at body size`);
+  assert.match(value, /max-width:\s*none/, `${path}: the value is not held to its screen measure`);
+  const listed = inner.slice(inner.indexOf(scope));
+  assert.ok(!/\.meaningGrid[^{]*\{[^}]*display:\s*none/.test(listed),
+    `${path}: no part of the instrument may be hidden`);
+
+  // Imported last, after the film-art sheet: a paper rule outlives every screen sheet.
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  const imports = [...layout.matchAll(/import "\.\.\/styles\/([^"]+)";/g)].map((m) => m[1]);
+  assert.equal(imports.at(-1), "shell/paper-instruments.css", `${path}: imported after every other sheet`);
+  // Written to hold on the integration head too, where the earlier paper sheets
+  // have not landed yet.
+  const plate = imports.indexOf("article/paper-plate.css");
+  if (plate >= 0) {
+    assert.ok(plate < imports.indexOf("shell/paper-instruments.css"),
+      `${path}: the film-art sheet keeps its place`);
+  }
+
+  // The screen instrument and the earlier paper grammars are not edited.
+  const screen = readFileSync("src/styles/home/discovery.css", "utf8");
+  assert.match(screen, /\.meaningGrid > div \{\n  min-height: 150px;/,
+    `${path}: the screen card keeps its floor`);
+  for (const other of ["src/styles/shell/paper.css", "src/styles/article/paper-plate.css"]) {
+    if (!existsSync(other)) continue;
+    assert.ok(!readFileSync(other, "utf8").includes("meaningGrid"), `${path}: ${other} is not edited`);
   }
 });

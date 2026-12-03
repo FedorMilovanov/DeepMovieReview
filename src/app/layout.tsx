@@ -38,6 +38,9 @@ import "../styles/article/paper-apparatus.css";
 // The film's opening plate prints as an editorial figure: its caption cannot
 // sit on the artwork once the scrim is gone (РЕД.101).
 import "../styles/article/paper-plate.css";
+// The specification instrument prints as a definition list, not as a panel of
+// 150px cards (РЕД.102).
+import "../styles/shell/paper-instruments.css";
 
 
 /* Canonical origin for metadata URLs (og:image etc.). Without an explicit
