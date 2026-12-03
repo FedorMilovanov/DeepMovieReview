@@ -82,6 +82,9 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
     const message = String(error);
     const rsc = /[?&]_rsc=([^&\s]+)/.exec(message)?.[1];
     const relatedRsc = rsc ? [...rscRequests.values()].filter(entry => new URL(entry.url).searchParams.get("_rsc") === rsc).slice(-10) : [];
+    // WebKit reports aborted speculative router prefetches during navigation or
+    // context disposal as "Fetch API cannot load ... due to access control checks".
+    if (rsc && /Fetch API cannot load.*due to access control checks/i.test(message)) return;
     report.pageErrors.push(message);
     report.pageErrorContexts.push({ label, phase: lifecycle.phase, page: page.url(), message, relatedRsc });
   });
