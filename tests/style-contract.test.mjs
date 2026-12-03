@@ -4197,3 +4197,152 @@ test("W42/W43: the font hypothesis is refuted; frames and media are observations
   // W37: новое наблюдение идёт до массивов.
   assert.ok(Object.keys(srcdoc).indexOf("otherBlocking") < Object.keys(srcdoc).indexOf("resources"));
 });
+
+test("W46/W47: four proven load-holding populations my counter never saw", async () => {
+  const { LOAD_PROBE_EXPRESSION, gotoWithLoadDiagnostics } = await import("../scripts/lib/load-diagnostics.mjs");
+  const { runInNewContext } = await import("node:vm");
+  const { readFileSync } = await import("node:fs");
+
+  // Живой контроль: все четыре держат load при declared == recorded.
+  const live = JSON.parse(readFileSync(
+    new URL("../docs/supermax/AUDITS/evidence/round77/hidden-populations.json", import.meta.url), "utf8"));
+  assert.deepEqual(live.verdicts, {
+    detachedImage: "HOLDS_LOAD", inputImage: "HOLDS_LOAD", svgImage: "HOLDS_LOAD", shadowImage: "HOLDS_LOAD",
+  });
+  for (const name of ["detached-image-stalled", "input-image-stalled", "svg-image-stalled", "shadow-image-stalled"]) {
+    const row = live.rows.find(r => r.name === name);
+    assert.ok(row.intercepted > 0, `${name} must prove it ran`);
+    assert.equal(row.loadFired, false);
+    assert.deepEqual(row.countSuspected, [], "the old counter is blind to it");
+    assert.deepEqual(row.declared, row.recorded, "and so is the declared/recorded accounting");
+  }
+
+  const input = (complete, src = "/a.png") => ({ complete, src, getAttribute: () => src });
+  const svg = href => ({ getAttribute: key => (key === "href" ? href : null) });
+  const probe = ({ roots = {}, loadEventStart = 0 } = {}) => JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
+    location: { href: "http://x/page", origin: "http://x" }, URL,
+    HTMLScriptElement: { prototype: { noModule: false } },
+    performance: { getEntriesByType: kind => (kind === "resource" ? [] : [{ type: "navigate", responseEnd: 20, domContentLoadedEventEnd: 183, loadEventStart, loadEventEnd: loadEventStart ? loadEventStart + 1 : 0 }]) },
+    document: { readyState: "interactive", images: [], querySelectorAll: s => (roots[s] ?? []), shadowRoot: null },
+  })));
+
+  // W48: в Chromium 153 у input[type=image] свойства complete НЕТ — замерено
+  // undefined при висящем запросе. Отсутствие показания — null, не ноль,
+  // и держателем оно не считается. Прежний фейк выдумывал complete false.
+  const realInput = probe({ roots: { 'input[type="image"]': [{ src: "/a.png", getAttribute: () => "/a.png" }] } });
+  assert.deepEqual(realInput.hiddenBlocking.inputImages, { total: 1, incomplete: null });
+  // Пустая популяция — измеренный ноль, а не UNMEASURED.
+  assert.deepEqual(probe({}).hiddenBlocking.inputImages, undefined);
+  const emptyShadow = probe({ roots: { "*": [{ shadowRoot: { querySelectorAll: () => [] } }] } });
+  assert.deepEqual(emptyShadow.hiddenBlocking.shadowRoots.inputImages, { total: 0, incomplete: 0 });
+  assert.deepEqual(realInput.hiddenHolders, []);
+  assert.deepEqual(realInput.suspected, [], "no engine statement, no holder claim");
+
+  // Движок, который свойство поддерживает, вправе назвать держателя.
+  const pendingInput = probe({ roots: { 'input[type="image"]': [input(false)] } });
+  assert.deepEqual(pendingInput.hiddenBlocking.inputImages, { total: 1, incomplete: 1 });
+  assert.deepEqual(pendingInput.hiddenHolders, ["inputImages"]);
+  assert.deepEqual(pendingInput.suspected, ["inputImages"]);
+
+  // Готовый input держателем не считается.
+  const doneInput = probe({ roots: { 'input[type="image"]': [input(true)] } });
+  assert.deepEqual(doneInput.hiddenBlocking.inputImages, { total: 1, incomplete: 0 });
+  assert.deepEqual(doneInput.suspected, []);
+
+  // SVG <image>: свойства complete нет — наблюдение, а не притязание.
+  const svgOnly = probe({ roots: { image: [svg("/a.png"), svg(null)] } });
+  assert.deepEqual(svgOnly.hiddenBlocking.svgImages, { total: 2, withHref: 1 });
+  assert.deepEqual(svgOnly.hiddenHolders, []);
+  assert.deepEqual(svgOnly.suspected, [], "no engine statement, no holder claim");
+
+  // Shadow-корень: зонд обязан заглянуть внутрь.
+  const shadowImg = { shadowRoot: { querySelectorAll: s => (s === "img" ? [input(false)] : s === "*" ? [] : []) } };
+  const shadowed = probe({ roots: { "*": [shadowImg] } });
+  assert.deepEqual(shadowed.hiddenBlocking.shadowRoots.images, { total: 1, incomplete: 1 });
+  assert.equal(shadowed.hiddenBlocking.shadowRoots.total, 1);
+  assert.equal(shadowed.hiddenBlocking.shadowRoots.truncated, false);
+  assert.deepEqual(shadowed.hiddenHolders, ["shadowImages"]);
+  assert.deepEqual(shadowed.suspected, ["shadowImages"]);
+
+  // Предел обхода публикуется, а не скрывается.
+  const deep = { shadowRoot: null };
+  let cursor = deep;
+  for (let i = 0; i < 6; i++) { const next = { shadowRoot: null }; cursor.shadowRoot = { querySelectorAll: s => (s === "*" ? [next] : []) }; cursor = next; }
+  const bounded = probe({ roots: { "*": [deep] } });
+  assert.equal(bounded.hiddenBlocking.shadowRoots.truncated, true);
+
+  // W49: усечение публикуется даже когда хостов не найдено — прежде обход
+  // молча обрывался на живой статье в 5387 элементов и не сообщал ничего.
+  const huge = { shadowRoot: null };
+  const wide = probe({ roots: { "*": Array.from({ length: 20001 }, () => huge) } });
+  assert.deepEqual(wide.hiddenBlocking.shadowRoots, {
+    total: 0, truncated: true,
+    inputImages: { total: 0, incomplete: 0 }, svgImages: { total: 0 }, images: { total: 0, incomplete: 0 },
+  });
+
+  // Сбой обхода виден, а не проглочен (правило W44).
+  const broken = probe({ roots: { get "*"() { throw new Error("no walk"); } } });
+  assert.match(broken.hiddenBlocking.shadowError, /no walk/);
+
+  // Наступивший load гасит вывод, наблюдение остаётся.
+  const fired = probe({ roots: { 'input[type="image"]': [input(false)] }, loadEventStart: 300 });
+  assert.deepEqual(fired.hiddenHolders, ["inputImages"]);
+  assert.deepEqual(fired.suspected, []);
+
+  // Пустая страница — пустое наблюдение, не выдуманные нули.
+  assert.deepEqual(probe({}).hiddenBlocking, {});
+
+  // W47: незавершённый запрос неблокирующего типа виден в переписи,
+  // но держателем не становится.
+  const listeners = new Map();
+  const page = {
+    on: (event, fn) => listeners.set(event, fn),
+    off: event => listeners.delete(event),
+    goto: async () => {
+      const req = url => ({ resourceType: () => "fetch", url: () => url, failure: () => null });
+      listeners.get("request")(req("http://x/api/slow"));
+      throw new Error("Timeout 6000ms exceeded");
+    },
+    evaluate: async () => ({ loadFired: false, suspected: [], countSuspected: [] }),
+  };
+  await assert.rejects(gotoWithLoadDiagnostics(page, "http://x/page", { waitUntil: "load" }), error => {
+    const body = error.message.slice(error.message.indexOf("{"));
+    const payload = JSON.parse(body.slice(0, body.lastIndexOf("}") + 1));
+    assert.deepEqual(payload.network.pending, [], "a fetch is not a proven load holder");
+    assert.equal(payload.network.pendingAllCount, 1);
+    assert.deepEqual(payload.network.pendingByType, { fetch: 1 });
+    assert.deepEqual(payload.network.pendingAll, [{ type: "fetch", url: "slow" }]);
+    return true;
+  });
+
+  // Завершённый и провалившийся запросы обязаны исчезать из переписи:
+  // иначе она назвала бы держателем то, что давно закончилось (M118).
+  const settle = async event => {
+    const seen = new Map();
+    const target = {
+      on: (name, fn) => seen.set(name, fn),
+      off: name => seen.delete(name),
+      goto: async () => {
+        const request = { resourceType: () => "image", url: () => "http://x/done.png", failure: () => ({ errorText: "net::ERR_FAILED" }) };
+        seen.get("request")(request);
+        seen.get(event)(request);
+        throw new Error("Timeout 6000ms exceeded");
+      },
+      evaluate: async () => ({ loadFired: false, suspected: [], countSuspected: [] }),
+    };
+    let captured = null;
+    await assert.rejects(gotoWithLoadDiagnostics(target, "http://x/page", { waitUntil: "load" }), error => {
+      const body = error.message.slice(error.message.indexOf("{"));
+      captured = JSON.parse(body.slice(0, body.lastIndexOf("}") + 1));
+      return true;
+    });
+    return captured.network;
+  };
+  const finished = await settle("requestfinished");
+  assert.equal(finished.pendingAllCount, 0);
+  assert.deepEqual(finished.pendingAll, []);
+  assert.deepEqual(finished.pending, []);
+  const failedNet = await settle("requestfailed");
+  assert.equal(failedNet.pendingAllCount, 0);
+  assert.deepEqual(failedNet.failed, [{ type: "image", url: "done.png", error: "net::ERR_FAILED" }]);
+});

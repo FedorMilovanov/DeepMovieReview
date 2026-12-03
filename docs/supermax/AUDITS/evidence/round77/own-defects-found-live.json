@@ -1,0 +1,63 @@
+{
+  "round": 77,
+  "engine": "chromium 153, live product on :3919, /films/the-truman-show/article?spoilers=major",
+  "why": "Both defects below are mine, and both were found by running the shipped instrument against the live page AFTER the unit tests were already green. The unit tests alone would have shipped them.",
+  "defects": [
+    {
+      "id": "W48",
+      "title": "the unit fake invented an engine property that does not exist",
+      "claim": "input[type=image] with complete === false names a load holder",
+      "unitTest": "passed - the fake input carried complete: false",
+      "liveMeasurement": {
+        "inputComplete": [{ "src": "r77-input.png" }],
+        "note": "the complete key is absent from the serialized object because the property is undefined",
+        "outstandingAtProbe": ["r77-input.png"],
+        "loadFired": false,
+        "hiddenBlocking": { "inputImages": { "total": 1, "incomplete": 0 } }
+      },
+      "verdict": "REFUTED - HTMLInputElement has no complete property in Chromium 153, so complete === false is never true and the claim could never fire; worse, incomplete reported a fabricated 0 while the request was demonstrably outstanding",
+      "fix": "incomplete is null (UNMEASURED) when the population is non-empty and no element exposes a boolean complete; a holder may only be named when the engine actually answers",
+      "lesson": "a fake that asserts a state the engine never produces protects the fake, not the product"
+    },
+    {
+      "id": "W49",
+      "title": "my own budget silently aborted the census on the real page",
+      "claim": "shadow-root subresources are enumerated",
+      "unitTest": "passed - the fake document had a handful of elements",
+      "liveMeasurement": {
+        "elementCount": 5387,
+        "cap": 4000,
+        "shadowHostTags": ["div", "next-route-announcer"],
+        "hiddenBlocking": {},
+        "note": "the walk returned on the first root, hosts stayed empty, and because publication was conditional on hosts.length > 0 nothing at all was published - not even the truncation"
+      },
+      "verdict": "CONFIRMED DEFECT - the instrument was blind on exactly the page it exists to measure, and silent about being blind",
+      "fix": "cap raised to 20000 and truncation published whenever it triggers, even with zero hosts found",
+      "afterFix": "shadowImageNamed true on the live page; the healthy article now publishes its real next-route-announcer shadow root and still names no holder"
+    },
+    {
+      "id": "W49b",
+      "title": "an empty population was reported as UNMEASURED",
+      "detail": "inputs.some(...) is false for an empty list, so a population of zero produced incomplete: null",
+      "fix": "zero elements is a measured zero; null means 'elements exist but the engine will not answer'",
+      "mutations": ["M120 empty population reported as UNMEASURED", "M121 unsupported complete fabricated as zero"]
+    }
+  ],
+  "provenBlindSpots": {
+    "method": "each candidate injected before load with its request stalled; an intercepted-request counter proves the scenario ran (D79)",
+    "allFour": {
+      "detachedImage": "HOLDS_LOAD",
+      "inputImage": "HOLDS_LOAD",
+      "svgImage": "HOLDS_LOAD",
+      "shadowImage": "HOLDS_LOAD"
+    },
+    "sharedSignature": "loadFired false, countSuspected [], declared == recorded {scripts 13, styles 4, images 1} - identical to the hosted shape that has resisted naming since R74",
+    "coverage": {
+      "shadowImage": "named by W46, img.complete is a real engine statement",
+      "inputImage": "observed by W46, never claimed (W48)",
+      "svgImage": "observed by W46, never claimed - no completeness property exists",
+      "detachedImage": "invisible to any DOM walk; covered by the transport census (W47), measured outstanding at probe time"
+    }
+  },
+  "stillOpen": "none of these four has been observed on the hosted page yet. The hosted network log was empty, so the next payload must be read with pendingAll and hiddenBlocking before any of them is called the cause."
+}

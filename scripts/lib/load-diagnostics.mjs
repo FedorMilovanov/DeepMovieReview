@@ -104,6 +104,78 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
   // hosted transports refute the font hypothesis (fontFaces loaded 6 /
   // unloaded 6, pending [], fontHolders []), so the remaining load-blocking
   // populations must be visible rather than filtered out.
+  // R77 / W46. Четыре популяции держат load и невидимы счётчику: замерено
+  // живьём, у каждой loadFired false при declared == recorded и
+  // countSuspected []. Это отсоединённая new Image(), input[type=image],
+  // SVG <image> и картинки внутри shadow-корня. Здесь публикуются три
+  // DOM-видимые; отсоединённые считает W47, потому что из DOM их не видно.
+  // Держателем считается только то, где движок прямо говорит 'не готово'
+  // (complete === false). У SVG <image> такого свойства нет — наблюдение.
+  const hiddenBlocking = {};
+  const hiddenHolders = [];
+  const censusOf = root => {
+    const inputs = [...root.querySelectorAll('input[type="image"]')];
+    const svgImages = [...root.querySelectorAll('image')];
+    const images = [...root.querySelectorAll('img')];
+    // R77 / W48. Замерено живьём: у input[type=image] в Chromium 153 свойства
+    // complete НЕТ вовсе (undefined), хотя запрос висит и load не наступает.
+    // Мой юнит-контроль выдумывал complete false — фейк солгал. Отсутствие
+    // показания — null (UNMEASURED), а не ноль, и держателем это не считается.
+    const inputCompleteSupported = inputs.some(n => typeof n.complete === 'boolean');
+    // Пустая популяция измерена vacuously: ноль, а не UNMEASURED. null значит
+    // «элементы есть, но движок не отвечает».
+    const inputIncomplete = inputs.length === 0 ? 0
+      : inputCompleteSupported ? inputs.filter(n => n.complete === false).length : null;
+    return {
+      inputImages: { total: inputs.length, incomplete: inputIncomplete },
+      svgImages: { total: svgImages.length, withHref: svgImages.filter(n => n.getAttribute('href') || n.getAttribute('xlink:href')).length },
+      images: { total: images.length, incomplete: images.filter(n => n.complete === false).length },
+    };
+  };
+  try {
+    const top = censusOf(document);
+    if (top.inputImages.total > 0) {
+      hiddenBlocking.inputImages = top.inputImages;
+      if (top.inputImages.incomplete > 0) hiddenHolders.push('inputImages');
+    }
+    if (top.svgImages.total > 0) hiddenBlocking.svgImages = top.svgImages;
+  } catch (e) { hiddenBlocking.censusError = String((e && e.message) || e); }
+  // Shadow-корни: querySelectorAll сквозь них не ходит. Обход ограниченной
+  // глубины; если предел достигнут, это публикуется, а не скрывается.
+  try {
+    const hosts = [];
+    let truncated = false;
+    const walk = (root, depth) => {
+      if (depth > 4) { truncated = true; return; }
+      const nodes = [...root.querySelectorAll('*')];
+      // R77 / W49. Предел 4000 обрывал обход на живой статье (5387 элементов)
+      // и не публиковал НИЧЕГО: shadow-картинка была, а перепись молчала.
+      // Предел поднят, и усечение публикуется даже когда хостов не найдено.
+      if (nodes.length > 20000) { truncated = true; return; }
+      for (const node of nodes) {
+        if (!node.shadowRoot) continue;
+        if (hosts.length >= 50) { truncated = true; return; }
+        hosts.push(node.shadowRoot);
+        walk(node.shadowRoot, depth + 1);
+      }
+    };
+    walk(document, 0);
+    if (hosts.length > 0 || truncated) {
+      const inner = hosts.map(censusOf);
+      const sum = key => inner.reduce((acc, row) => acc + row[key].total, 0);
+      const sumIncomplete = key => inner.some(row => row[key].incomplete === null)
+        ? null : inner.reduce((acc, row) => acc + row[key].incomplete, 0);
+      hiddenBlocking.shadowRoots = {
+        total: hosts.length, truncated,
+        inputImages: { total: sum('inputImages'), incomplete: sumIncomplete('inputImages') },
+        svgImages: { total: sum('svgImages') },
+        images: { total: sum('images'), incomplete: sumIncomplete('images') },
+      };
+      if (sumIncomplete('images') > 0) hiddenHolders.push('shadowImages');
+      if (sumIncomplete('inputImages') > 0) hiddenHolders.push('shadowInputImages');
+    }
+  } catch (e) { hiddenBlocking.shadowError = String((e && e.message) || e); }
+
   // R76 / W43. Two holder claims were tried here and BOTH failed their live
   // controls, so neither is shipped as a claim:
   //  - a stalled iframe navigation leaves the initial about:blank document,
@@ -263,7 +335,7 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
   // Держателями называет только то, что не зависит от движка: подсчёт узлов,
   // уже отсечённый по наступившему load. Нулевые размеры — наблюдение, не вывод.
   // W34 правило то же: молчим ТОЛЬКО при достоверно наступившем load.
-  const suspected = loadFired === true ? [] : [...new Set([...countSuspected, ...fontHolders])];
+  const suspected = loadFired === true ? [] : [...new Set([...countSuspected, ...fontHolders, ...hiddenHolders])];
   const round = v => (typeof v === 'number' ? Math.round(v) : null);
   // R72 / W37. Both times the discriminating field was cut off: the annotation
   // limit is 3400 chars and sizeReporting sat AFTER the bulk arrays, so the one
@@ -272,7 +344,7 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
   return { loadFired, suspected, countSuspected, countSuspectedRaw,
     sizeSignal: 'observation-only', sizeReporting, sizeReportingByKind, zeroResponseCount, sameOriginEntryCount,
     readyState, initiatorTypes, otherBlocking, unattributedCount, unattributedEntries,
-    fontFaces, fontHolders,
+    fontFaces, fontHolders, hiddenBlocking, hiddenHolders,
     declared, recorded,
     navigation: nav ? { type: nav.type, responseEnd: round(nav.responseEnd), domContentLoaded: round(nav.domContentLoadedEventEnd), loadEventStart: round(nav.loadEventStart), loadEventEnd: round(nav.loadEventEnd) } : null,
     zeroResponse,
@@ -354,13 +426,20 @@ export async function gotoWithLoadDiagnostics(page, url, options = {}) {
     const rawUrl = typeof request?.url === "function" ? request.url() : "";
     return { type, url: String(rawUrl).split("/").pop().slice(0, 60) };
   };
+  // R77 / W47. loadBlocking — это МОЙ список типов, то есть догадка о том,
+  // что держит load. Всё, что в него не попало, исчезало из наблюдения.
+  // Теперь незавершённые запросы публикуются целиком, с типом; право называть
+  // держателя по-прежнему есть только у проверенных типов.
+  const outstanding = new Map();
   const onRequest = request => {
     const detail = describeRequest(request);
+    outstanding.set(request, detail);
     if (loadBlocking.has(detail.type)) pending.set(request, detail);
   };
-  const onRequestFinished = request => pending.delete(request);
+  const onRequestFinished = request => { outstanding.delete(request); pending.delete(request); };
   const onRequestFailed = request => {
     const detail = describeRequest(request);
+    outstanding.delete(request);
     pending.delete(request);
     if (!loadBlocking.has(detail.type)) return;
     const failure = typeof request.failure === "function" ? request.failure() : null;
@@ -384,7 +463,11 @@ export async function gotoWithLoadDiagnostics(page, url, options = {}) {
   } catch (error) {
     const original = error instanceof Error ? error : new Error(String(error));
     const diagnostics = await readLoadDiagnostics(page);
-    const network = { pending: [...pending.values()].slice(0, 4), failed: failed.slice(0, 4), nonOk: nonOk.slice(0, 4) };
+    const all = [...outstanding.values()];
+    const pendingByType = {};
+    for (const detail of all) pendingByType[detail.type] = (pendingByType[detail.type] ?? 0) + 1;
+    const network = { pending: [...pending.values()].slice(0, 4), failed: failed.slice(0, 4), nonOk: nonOk.slice(0, 4),
+      pendingAll: all.slice(0, 8), pendingAllCount: all.length, pendingByType };
     const payload = nameLoadHolders(diagnostics && typeof diagnostics === "object" ? { network, ...diagnostics } : { network, diagnostics });
     const message = `${original.message}\nNavigation diagnostics (awaited ${options.waitUntil ?? "load"}): ${formatLoadDiagnostics(payload)}`;
     const frames = original.stack ? original.stack.split("\n").slice(1).join("\n") : "";

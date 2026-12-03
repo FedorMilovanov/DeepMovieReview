@@ -1,0 +1,82 @@
+{
+  "file": "scripts/lib/load-diagnostics.mjs",
+  "sha256": "83b667cd0ee2c9bd7f1d23427cbbe0ab45b7c2162c822e5d7129bb7cce9aa860",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M107 input images not enumerated",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M108 svg images not enumerated",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M109 incomplete input not a holder",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M110 complete input claimed as holder",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M111 svg claimed as holder without an engine statement",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M112 shadow roots not walked",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M113 shadow truncation hidden",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M114 shadow holder not named",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M115 hidden holders not gated on load",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M116 hidden census dropped from the payload",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M117 outstanding census filtered by the guessed type set",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M118 outstanding requests never cleared on finish",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M120 empty population reported as UNMEASURED",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M121 unsupported complete fabricated as zero",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M119 outstanding type counts hidden",
+      "killed": true,
+      "failingTests": 1
+    }
+  ]
+}
