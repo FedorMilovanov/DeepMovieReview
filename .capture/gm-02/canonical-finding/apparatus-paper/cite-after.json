@@ -1,0 +1,135 @@
+{
+ "truman": {
+  "screen": {
+   "citeCount": 7,
+   "citeTargets": [
+    "evidence-truman-ev-light",
+    "evidence-truman-ev-interviews",
+    "evidence-truman-ev-daycount",
+    "evidence-truman-ev-light-explanation",
+    "truman-mod-sources"
+   ],
+   "targetsInDom": 5,
+   "appendixPresent": true,
+   "registerRows": 7,
+   "sourcesModule": true
+  },
+  "paper": {
+   "printedCites": 6,
+   "resolvableOnPaper": 5,
+   "distinctTargets": 5,
+   "appendixVisible": true,
+   "registerVisible": true,
+   "sourcesVisible": true,
+   "revealVisible": false,
+   "articleChars": 5183,
+   "apparatusChars": 8492
+  },
+  "pdf": "/tmp/w27/pdf/after-truman.pdf"
+ },
+ "truman-minor": {
+  "screen": {
+   "citeCount": 25,
+   "citeTargets": [
+    "evidence-truman-ev-light",
+    "evidence-truman-ev-interviews",
+    "evidence-truman-ev-daycount",
+    "evidence-truman-ev-light-explanation",
+    "truman-mod-sources",
+    "evidence-truman-ev-greeting",
+    "evidence-truman-ev-routine",
+    "evidence-truman-ev-rain",
+    "evidence-truman-ev-radio",
+    "evidence-truman-ev-ghost",
+    "evidence-truman-ev-europe",
+    "evidence-truman-ev-elevator",
+    "evidence-truman-ev-poster"
+   ],
+   "targetsInDom": 13,
+   "appendixPresent": true,
+   "registerRows": 20,
+   "sourcesModule": true
+  },
+  "paper": {
+   "printedCites": 24,
+   "resolvableOnPaper": 13,
+   "distinctTargets": 13,
+   "appendixVisible": true,
+   "registerVisible": true,
+   "sourcesVisible": true,
+   "revealVisible": false,
+   "articleChars": 17799,
+   "apparatusChars": 14674
+  },
+  "pdf": "/tmp/w27/pdf/after-truman-minor.pdf"
+ },
+ "truman-full": {
+  "screen": {
+   "citeCount": 155,
+   "citeTargets": [
+    "evidence-truman-ev-light",
+    "evidence-truman-ev-interviews",
+    "evidence-truman-ev-daycount",
+    "evidence-truman-ev-light-explanation",
+    "truman-mod-sources",
+    "evidence-truman-ev-greeting",
+    "evidence-truman-ev-routine",
+    "evidence-truman-ev-rain",
+    "evidence-truman-ev-radio",
+    "evidence-truman-ev-ghost",
+    "evidence-truman-ev-europe",
+    "evidence-truman-ev-elevator",
+    "evidence-truman-ev-poster",
+    "evidence-truman-ev-fiji",
+    "evidence-truman-ev-drowning",
+    "evidence-truman-ev-manufactured-limits",
+    "evidence-truman-ev-seahaven-design",
+    "evidence-truman-ev-cocoa-subtitles",
+    "evidence-truman-ev-knife-call",
+    "evidence-truman-ev-marlon-retake",
+    "evidence-truman-ev-sylvia",
+    "evidence-truman-ev-trutalk",
+    "evidence-truman-ev-album",
+    "evidence-truman-ev-knife-tools",
+    "evidence-truman-ev-meryl-held",
+    "evidence-truman-ev-mococoa",
+    "evidence-truman-ev-beer",
+    "evidence-truman-ev-marlon",
+    "evidence-truman-ev-reunion",
+    "evidence-truman-ev-knife",
+    "evidence-truman-ev-fingers",
+    "evidence-truman-ev-wall",
+    "evidence-truman-ev-dialog",
+    "evidence-truman-ev-storm",
+    "evidence-truman-ev-setting-sail",
+    "evidence-truman-ev-sail-139",
+    "evidence-truman-ev-exit",
+    "evidence-truman-ev-nocamera",
+    "evidence-truman-ev-nothing-left",
+    "evidence-truman-ev-born-live",
+    "evidence-truman-ev-camera-count",
+    "evidence-truman-ev-reunion-amnesia",
+    "evidence-truman-ev-cuesun",
+    "evidence-truman-ev-guards",
+    "evidence-truman-ev-tools-subtitles",
+    "evidence-truman-ev-escape"
+   ],
+   "targetsInDom": 46,
+   "appendixPresent": true,
+   "registerRows": 53,
+   "sourcesModule": true
+  },
+  "paper": {
+   "printedCites": 154,
+   "resolvableOnPaper": 46,
+   "distinctTargets": 46,
+   "appendixVisible": true,
+   "registerVisible": true,
+   "sourcesVisible": true,
+   "revealVisible": false,
+   "articleChars": 103525,
+   "apparatusChars": 35868
+  },
+  "pdf": "/tmp/w27/pdf/after-truman-full.pdf"
+ }
+}

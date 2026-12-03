@@ -1,0 +1,36 @@
+=== BEFORE (branch 8c0b495, spoilers NONE) ===
+pages: 5
+/Dests object holds 3 names: main, article-top, truman-article-method
+
+named link annotations (citation -> pages it appears on -> present in /Dests):
+  evidence-truman-ev-daycount                  pages 4          ABSENT
+  evidence-truman-ev-interviews                pages 3,4        ABSENT
+  evidence-truman-ev-light                     pages 2,3        ABSENT
+  evidence-truman-ev-light-explanation         pages 4          ABSENT
+
+total named links: 6   dead: 6
+
+=== AFTER (РЕД.99, spoilers NONE) ===
+pages: 19
+/Dests object holds 20 names: main, article-top, truman-article-method, film-evidence-appendix, film-scene-table-title, scene-truman-sc-prologue, scene-truman-sc-day-10909, scene-lenses-truman-sc-day-10909, evidence-register-title, evidence-truman-ev-greeting, evidence-truman-ev-daycount, evidence-truman-ev-interviews, evidence-truman-ev-light-explanation, evidence-truman-ev-light, evidence-truman-ev-routine, truman-mod-story, evidence-truman-ev-kaiser, truman-mod-characters, truman-mod-meaning, truman-mod-sources
+
+named link annotations (citation -> pages it appears on -> present in /Dests):
+  article-top                                  pages 6,7,7      PRESENT
+  evidence-register-title                      pages 7          PRESENT
+  evidence-truman-ev-daycount                  pages 4,9,15     PRESENT
+  evidence-truman-ev-greeting                  pages 9,15       PRESENT
+  evidence-truman-ev-interviews                pages 3,4,9      PRESENT
+  evidence-truman-ev-kaiser                    pages 9          PRESENT
+  evidence-truman-ev-light                     pages 2,3,9,10,10,10,10,11,11 PRESENT
+  evidence-truman-ev-light-explanation         pages 4,9,10,11  PRESENT
+  evidence-truman-ev-routine                   pages 9,15       PRESENT
+  film-scene-table-title                       pages 7          PRESENT
+  scene-lenses-truman-sc-day-10909             pages 9          PRESENT
+  scene-truman-sc-day-10909                    pages 12,12,13,13,13,14 PRESENT
+  scene-truman-sc-prologue                     pages 12         PRESENT
+  truman-mod-characters                        pages 7,7        PRESENT
+  truman-mod-meaning                           pages 7          PRESENT
+  truman-mod-sources                           pages 8          PRESENT
+  truman-mod-story                             pages 7          PRESENT
+
+total named links: 42   dead: 0

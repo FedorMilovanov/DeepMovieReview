@@ -1,0 +1,123 @@
+diff --git a/tests/regression.test.ts b/tests/regression.test.ts
+index 7f8829d..d298676 100644
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -8421,3 +8421,118 @@ test("a session invitation prints the clock of the session it opens, not one typ
+   // not being printed twice by accident.
+   assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
+ });
++
++test("the essay's citations resolve on paper, and the apparatus stays off the screen", () => {
++  // РЕД.99. The essay printed, its evidence did not. `reading-apparatus.css`
++  // drops `.filmReadingAppendix` on paper, so every citation became a live PDF
++  // link with no destination: 6 printed citations at spoilers NONE, 24 at
++  // MINOR, 162 at FULL — 0 resolvable in every case. The PDF /Dests tree held
++  // three names while 46 were cited, and the source register never reached the
++  // sheet. After: 0 dead links at every level, and the leading essay pages stay
++  // pixel-identical (4/4, 14/14, 73/73 at 100 dpi, 0.000%, max channel 0).
++  const css = readFileSync("src/styles/article/paper-apparatus.css", "utf8");
++  const code = css.replace(/\/\*[\s\S]*?\*\//g, "");
++  assert.ok(!/!important/.test(code), "the apparatus paper never resolves the cascade by force");
++
++  // Print-only. A single leaked rule would repaint the reading surface.
++  const trimmed = code.trim();
++  assert.ok(trimmed.startsWith("@media print {") && trimmed.endsWith("}"), "the whole sheet is print-only");
++  const inner = trimmed.slice("@media print {".length, -1);
++  const selectors: string[] = [];
++  let depth = 0, cursor = 0;
++  for (let i = 0; i < inner.length; i += 1) {
++    if (inner[i] === "{") {
++      if (depth === 0) selectors.push(inner.slice(cursor, i).trim().replace(/\s+/g, " "));
++      depth += 1;
++    } else if (inner[i] === "}") {
++      depth -= 1;
++      if (depth === 0) cursor = i + 1;
++    }
++  }
++  assert.ok(selectors.length > 10, "the apparatus paper grammar is present");
++  for (const selector of selectors) {
++    // Exact prefix, not a substring: `:not(:has(.articleShell))` contains
++    // `:has(.articleShell)` and would invert the scope onto every other route.
++    assert.ok(selector.includes("body:has(.articleShell)"),
++      `every rule must be scoped to a page that has the article shell, got "${selector}"`);
++    assert.ok(!selector.includes(":not(:has("),
++      `the apparatus paper must not invert its scope, got "${selector}"`);
++    assert.ok(selector.includes(".filmReadingAppendix"),
++      `every rule must stay inside the appendix, got "${selector}"`);
++  }
++
++  // The appendix is re-admitted, and its OWN ::details-content is opened. A
++  // descendant-only selector leaves the whole apparatus skipped by
++  // content-visibility: the DOM looks visible while the PDF does not grow.
++  assert.match(code, /\.filmReadingAppendix\s*\{[^}]*display:\s*block/,
++    "the appendix is admitted on paper");
++  assert.match(code, /\.filmReadingAppendix::details-content\s*\{[^}]*content-visibility:\s*visible/,
++    "the appendix opens its own UA slot, not only its descendants'");
++  assert.match(code, /\.filmReadingAppendix :where\(details\)::details-content\s*\{[^}]*content-visibility:\s*visible/,
++    "nested disclosures reach paper too");
++
++  // The apparatus is built from instrument vars; a colour reset alone leaves
++  // gold labels at 1.76:1 on white.
++  const reset = /\.filmReadingAppendix :where\(\*\)\s*\{([^}]*)\}/.exec(code);
++  assert.ok(reset, "the ink reset is scoped to the appendix subtree");
++  assert.ok(/color:\s*#161616/.test(reset![1]), "the reset writes dark ink");
++  assert.ok(/background:\s*transparent/.test(reset![1]), "the reset drops screen surfaces");
++  for (const token of ["--ink-1", "--instrument-gold", "--accent-restoration", "--surface-canvas"]) {
++    const declared = new RegExp(`${token}:\\s*(#[0-9a-f]{3,6})`).exec(code);
++    assert.ok(declared, `${token} is redefined for paper`);
++    const hex = /^#([0-9a-f]{6})$/i.exec(declared![1]);
++    if (hex) {
++      const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex[1].slice(i, i + 2), 16));
++      assert.ok(0.2126 * r + 0.7152 * g + 0.0722 * b < 160, `${token} must be paper-dark, got ${declared![1]}`);
++    }
++  }
++
++  // Screen-only surfaces are dropped — and the dropped list must never contain
++  // an ancestor of a citation target. The register row owns `#evidence-<id>`,
++  // the scene table owns `#scene-<id>`, the sources module owns its own id.
++  const hidden = /:where\(([^)]*\.filmPageHero[^)]*)\)/.exec(code);
++  assert.ok(hidden, "the screen-only list exists");
++  const members = hidden![1].split(",").map((item) => item.trim());
++  for (const item of [".filmPageHero", ".filmOutlineSection", ".filmComparison", ".evidenceMapList", "button", "input", "select", "video"]) {
++    assert.ok(members.includes(item), `${item} is dropped on paper`);
++  }
++  for (const target of [".filmEvidenceMap", ".evidenceRegister", ".evidenceRegisterWrap", ".filmSceneTable", ".filmSourcesMethod", ".filmModule"]) {
++    assert.ok(!members.includes(target), `${target} carries citation targets and must reach paper`);
++  }
++
++  // The register scrolls sideways on screen; paper has no scrollbar, so
++  // whatever stays clipped is lost. The merged record layout is deterministic
++  // on paper rather than dependent on the page width, and it keeps every field.
++  assert.match(code, /\.filmReadingAppendix :where\(\.evidenceRegisterWrap, \.articleTableViewport\)\s*\{[^}]*overflow:\s*visible/,
++    "the register viewport opens on paper");
++  assert.match(code, /:where\(\.evidenceRegisterExtra\)\s*\{[^}]*display:\s*none/,
++    "the wide columns yield to the merged record layout");
++  assert.match(code, /:where\(\.evidenceRegisterMobileMeta\)\s*\{[^}]*display:\s*grid/,
++    "the merged record keeps timecode, scene, basis and outcome");
++  // A summary is a control on screen. On paper the disclosure is already open:
++  // the underline read as a link that goes nowhere.
++  assert.match(code, /:where\(details\) > summary\s*\{[^}]*text-decoration:\s*none/,
++    "an open disclosure is not dressed as a link on paper");
++  // The lone column header stranded at the foot of a page; the records already
++  // label their own fields, so the redundant header goes.
++  assert.match(code, /:where\(\.evidenceRegisterWrap\) thead\s*\{[^}]*display:\s*none/,
++    "the redundant single-column header does not orphan");
++  // The narrow-screen instruction is a screen affordance, not content.
++  assert.ok(members.includes(".evidenceRegisterIntro + .microLabel"),
++    "the narrow-screen hint stays off the sheet");
++
++  // The spoiler gate is untouched: the reveal is still hidden on paper, and the
++  // essay's own paper grammar still belongs to `reading.css` alone.
++  const apparatus = readFileSync("src/styles/article/reading-apparatus.css", "utf8");
++  assert.match(apparatus, /@media print \{ \.filmReadingAppendix, \.articleReveal \{ display: none; \} \}/,
++    "the reveal keeps its paper spoiler gate");
++  assert.ok(!/\.articleReveal/.test(code), "the apparatus sheet never unhide the spoiler gate");
++
++  // Order: one import, last, right after the journal's paper sheet.
++  const layout = readFileSync("src/app/layout.tsx", "utf8");
++  const imports = [...layout.matchAll(/import\s+"([^"]+\.css)";/g)].map((m) => m[1]);
++  assert.equal(imports.filter((path) => path.endsWith("article/paper-apparatus.css")).length, 1,
++    "the apparatus paper is imported exactly once");
++  assert.equal(imports.at(-1), "../styles/article/paper-apparatus.css",
++    "the apparatus paper outlives every screen sheet");
++});

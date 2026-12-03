@@ -1,0 +1,82 @@
+{
+ "ab/film/390": {
+  "pct": 0.0,
+  "max": 0
+ },
+ "ab/film/1440": {
+  "pct": 0.0085,
+  "max": 18
+ },
+ "ab/film-full/390": {
+  "pct": 0.0473,
+  "max": 52
+ },
+ "ab/film-full/1440": {
+  "pct": 0.0104,
+  "max": 8
+ },
+ "ab/films/390": {
+  "pct": 0.0,
+  "max": 0
+ },
+ "ab/films/1440": {
+  "pct": 0.0109,
+  "max": 8
+ },
+ "ab/home/390": {
+  "pct": 24.6994,
+  "max": 94
+ },
+ "ab/home/1440": {
+  "pct": 0.007,
+  "max": 10
+ },
+ "ab/methodology/390": {
+  "pct": 0.0,
+  "max": 0
+ },
+ "ab/methodology/1440": {
+  "pct": 0.0,
+  "max": 0
+ },
+ "noise/film/390": {
+  "pct": 0.0,
+  "max": 0
+ },
+ "noise/film/1440": {
+  "pct": 0.0085,
+  "max": 18
+ },
+ "noise/film-full/390": {
+  "pct": 0.0456,
+  "max": 37
+ },
+ "noise/film-full/1440": {
+  "pct": 0.0104,
+  "max": 8
+ },
+ "noise/films/390": {
+  "pct": 0.0,
+  "max": 0
+ },
+ "noise/films/1440": {
+  "pct": 0.0,
+  "max": 0
+ },
+ "noise/home/390": {
+  "pct": 16.7929,
+  "max": 101
+ },
+ "noise/home/1440": {
+  "pct": 28.0749,
+  "max": 164
+ },
+ "noise/methodology/390": {
+  "pct": 0.0,
+  "max": 0
+ },
+ "noise/methodology/1440": {
+  "pct": 0.0109,
+  "max": 8
+ }
+}

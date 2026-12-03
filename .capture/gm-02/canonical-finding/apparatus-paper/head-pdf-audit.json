@@ -1,0 +1,50 @@
+{
+ "headbefore/truman": {
+  "pages": 5,
+  "dests": 3,
+  "namedLinks": 6,
+  "dead": 6,
+  "sources": false,
+  "register": false
+ },
+ "headbefore/truman-minor": {
+  "pages": 15,
+  "dests": 4,
+  "namedLinks": 24,
+  "dead": 24,
+  "sources": false,
+  "register": false
+ },
+ "headbefore/truman-full": {
+  "pages": 77,
+  "dests": 13,
+  "namedLinks": 162,
+  "dead": 162,
+  "sources": false,
+  "register": false
+ },
+ "headafter/truman": {
+  "pages": 19,
+  "dests": 20,
+  "namedLinks": 42,
+  "dead": 0,
+  "sources": true,
+  "register": true
+ },
+ "headafter/truman-minor": {
+  "pages": 41,
+  "dests": 45,
+  "namedLinks": 107,
+  "dead": 0,
+  "sources": true,
+  "register": true
+ },
+ "headafter/truman-full": {
+  "pages": 162,
+  "dests": 109,
+  "namedLinks": 414,
+  "dead": 0,
+  "sources": true,
+  "register": true
+ }
+}

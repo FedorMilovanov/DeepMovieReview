@@ -1,0 +1,140 @@
+[
+ {
+  "mutation": "M1 appendix own details-content removed",
+  "failCount": 1,
+  "failed": [
+   "the essay's citations resolve on paper, and the apparatus stays off the screen",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen"
+  ]
+ },
+ {
+  "mutation": "M2 appendix display:block removed",
+  "failCount": 1,
+  "failed": [
+   "the essay's citations resolve on paper, and the apparatus stays off the screen",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen"
+  ]
+ },
+ {
+  "mutation": "M3 claim cards back on paper",
+  "failCount": 1,
+  "failed": [
+   "the essay's citations resolve on paper, and the apparatus stays off the screen",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen"
+  ]
+ },
+ {
+  "mutation": "M4 evidence map hidden (citations dead)",
+  "failCount": 1,
+  "failed": [
+   "the essay's citations resolve on paper, and the apparatus stays off the screen",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen"
+  ]
+ },
+ {
+  "mutation": "M5 register overflow restored",
+  "failCount": 1,
+  "failed": [
+   "the essay's citations resolve on paper, and the apparatus stays off the screen",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen"
+  ]
+ },
+ {
+  "mutation": "M6 merged record layout removed",
+  "failCount": 1,
+  "failed": [
+   "the essay's citations resolve on paper, and the apparatus stays off the screen",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen"
+  ]
+ },
+ {
+  "mutation": "M7 summary underline returns",
+  "failCount": 1,
+  "failed": [
+   "the essay's citations resolve on paper, and the apparatus stays off the screen",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen"
+  ]
+ },
+ {
+  "mutation": "M8 orphan header returns",
+  "failCount": 1,
+  "failed": [
+   "the essay's citations resolve on paper, and the apparatus stays off the screen",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen"
+  ]
+ },
+ {
+  "mutation": "M9 narrow-screen hint returns",
+  "failCount": 1,
+  "failed": [
+   "the essay's citations resolve on paper, and the apparatus stays off the screen",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen"
+  ]
+ },
+ {
+  "mutation": "M10 scope leaks off the article",
+  "failCount": 1,
+  "failed": [
+   "the essay's citations resolve on paper, and the apparatus stays off the screen",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen"
+  ]
+ },
+ {
+  "mutation": "M11 import moved before screen sheets",
+  "failCount": 2,
+  "failed": [
+   "paper reaches the rest of the journal without touching the article",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen",
+   "paper reaches the rest of the journal without touching the article",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen"
+  ]
+ },
+ {
+  "mutation": "M12 import duplicated",
+  "failCount": 2,
+  "failed": [
+   "paper reaches the rest of the journal without touching the article",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen",
+   "paper reaches the rest of the journal without touching the article",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen"
+  ]
+ },
+ {
+  "mutation": "M13 gold token reset removed",
+  "failCount": 1,
+  "failed": [
+   "the essay's citations resolve on paper, and the apparatus stays off the screen",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen"
+  ]
+ },
+ {
+  "mutation": "M14 cascade forced",
+  "failCount": 1,
+  "failed": [
+   "the essay's citations resolve on paper, and the apparatus stays off the screen",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen"
+  ]
+ },
+ {
+  "mutation": "M15 paper spoiler gate removed",
+  "failCount": 1,
+  "failed": [
+   "the essay's citations resolve on paper, and the apparatus stays off the screen",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen"
+  ]
+ },
+ {
+  "mutation": "M16 nested disclosures closed",
+  "failCount": 1,
+  "failed": [
+   "the essay's citations resolve on paper, and the apparatus stays off the screen",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen"
+  ]
+ },
+ {
+  "restored": {
+   "pass": 215,
+   "fail": 0
+  }
+ }
+]

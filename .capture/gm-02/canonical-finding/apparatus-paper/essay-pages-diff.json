@@ -1,0 +1,23 @@
+{
+ "truman": {
+  "essayPages": 5,
+  "identicalLeadingPages": 4,
+  "worstLeadingPct": 0.0,
+  "lastPageEssayIsPrefix": true,
+  "lastPageGrowth": 46
+ },
+ "truman-minor": {
+  "essayPages": 15,
+  "identicalLeadingPages": 14,
+  "worstLeadingPct": 0.0,
+  "lastPageEssayIsPrefix": true,
+  "lastPageGrowth": 272
+ },
+ "truman-full": {
+  "essayPages": 74,
+  "identicalLeadingPages": 73,
+  "worstLeadingPct": 0.0,
+  "lastPageEssayIsPrefix": true,
+  "lastPageGrowth": 0
+ }
+}

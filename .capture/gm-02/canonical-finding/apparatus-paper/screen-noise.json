@@ -1,0 +1,122 @@
+[
+ {
+  "name": "film",
+  "w": 390,
+  "side": "a",
+  "f": "/tmp/w27/screen/noise-film-390-a.png"
+ },
+ {
+  "name": "film",
+  "w": 1440,
+  "side": "a",
+  "f": "/tmp/w27/screen/noise-film-1440-a.png"
+ },
+ {
+  "name": "film-full",
+  "w": 390,
+  "side": "a",
+  "f": "/tmp/w27/screen/noise-film-full-390-a.png"
+ },
+ {
+  "name": "film-full",
+  "w": 1440,
+  "side": "a",
+  "f": "/tmp/w27/screen/noise-film-full-1440-a.png"
+ },
+ {
+  "name": "films",
+  "w": 390,
+  "side": "a",
+  "f": "/tmp/w27/screen/noise-films-390-a.png"
+ },
+ {
+  "name": "films",
+  "w": 1440,
+  "side": "a",
+  "f": "/tmp/w27/screen/noise-films-1440-a.png"
+ },
+ {
+  "name": "home",
+  "w": 390,
+  "side": "a",
+  "f": "/tmp/w27/screen/noise-home-390-a.png"
+ },
+ {
+  "name": "home",
+  "w": 1440,
+  "side": "a",
+  "f": "/tmp/w27/screen/noise-home-1440-a.png"
+ },
+ {
+  "name": "methodology",
+  "w": 390,
+  "side": "a",
+  "f": "/tmp/w27/screen/noise-methodology-390-a.png"
+ },
+ {
+  "name": "methodology",
+  "w": 1440,
+  "side": "a",
+  "f": "/tmp/w27/screen/noise-methodology-1440-a.png"
+ },
+ {
+  "name": "film",
+  "w": 390,
+  "side": "b",
+  "f": "/tmp/w27/screen/noise-film-390-b.png"
+ },
+ {
+  "name": "film",
+  "w": 1440,
+  "side": "b",
+  "f": "/tmp/w27/screen/noise-film-1440-b.png"
+ },
+ {
+  "name": "film-full",
+  "w": 390,
+  "side": "b",
+  "f": "/tmp/w27/screen/noise-film-full-390-b.png"
+ },
+ {
+  "name": "film-full",
+  "w": 1440,
+  "side": "b",
+  "f": "/tmp/w27/screen/noise-film-full-1440-b.png"
+ },
+ {
+  "name": "films",
+  "w": 390,
+  "side": "b",
+  "f": "/tmp/w27/screen/noise-films-390-b.png"
+ },
+ {
+  "name": "films",
+  "w": 1440,
+  "side": "b",
+  "f": "/tmp/w27/screen/noise-films-1440-b.png"
+ },
+ {
+  "name": "home",
+  "w": 390,
+  "side": "b",
+  "f": "/tmp/w27/screen/noise-home-390-b.png"
+ },
+ {
+  "name": "home",
+  "w": 1440,
+  "side": "b",
+  "f": "/tmp/w27/screen/noise-home-1440-b.png"
+ },
+ {
+  "name": "methodology",
+  "w": 390,
+  "side": "b",
+  "f": "/tmp/w27/screen/noise-methodology-390-b.png"
+ },
+ {
+  "name": "methodology",
+  "w": 1440,
+  "side": "b",
+  "f": "/tmp/w27/screen/noise-methodology-1440-b.png"
+ }
+]

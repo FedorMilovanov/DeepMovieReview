@@ -1,0 +1,110 @@
+[
+ {
+  "width": 390,
+  "route": "/",
+  "lowContrast": [],
+  "noShape": [],
+  "canvas": "rgb(0, 0, 0)",
+  "stops": 13,
+  "noRing": []
+ },
+ {
+  "width": 390,
+  "route": "/films",
+  "lowContrast": [],
+  "noShape": [],
+  "canvas": "rgb(0, 0, 0)",
+  "stops": 11,
+  "noRing": []
+ },
+ {
+  "width": 390,
+  "route": "/films/the-truman-show",
+  "lowContrast": [],
+  "noShape": [],
+  "canvas": "rgb(0, 0, 0)",
+  "stops": 21,
+  "noRing": []
+ },
+ {
+  "width": 390,
+  "route": "/methodology",
+  "lowContrast": [],
+  "noShape": [],
+  "canvas": "rgb(0, 0, 0)",
+  "stops": 6,
+  "noRing": []
+ },
+ {
+  "width": 390,
+  "route": "/labs/six-lenses",
+  "lowContrast": [],
+  "noShape": [],
+  "canvas": "rgb(0, 0, 0)",
+  "stops": 9,
+  "noRing": []
+ },
+ {
+  "width": 390,
+  "route": "/films/the-truman-show/study/kitchen",
+  "lowContrast": [],
+  "noShape": [],
+  "canvas": "rgb(0, 0, 0)",
+  "stops": 10,
+  "noRing": []
+ },
+ {
+  "width": 1440,
+  "route": "/",
+  "lowContrast": [],
+  "noShape": [],
+  "canvas": "rgb(0, 0, 0)",
+  "stops": 14,
+  "noRing": []
+ },
+ {
+  "width": 1440,
+  "route": "/films",
+  "lowContrast": [],
+  "noShape": [],
+  "canvas": "rgb(0, 0, 0)",
+  "stops": 12,
+  "noRing": []
+ },
+ {
+  "width": 1440,
+  "route": "/films/the-truman-show",
+  "lowContrast": [],
+  "noShape": [],
+  "canvas": "rgb(0, 0, 0)",
+  "stops": 22,
+  "noRing": []
+ },
+ {
+  "width": 1440,
+  "route": "/methodology",
+  "lowContrast": [],
+  "noShape": [],
+  "canvas": "rgb(0, 0, 0)",
+  "stops": 7,
+  "noRing": []
+ },
+ {
+  "width": 1440,
+  "route": "/labs/six-lenses",
+  "lowContrast": [],
+  "noShape": [],
+  "canvas": "rgb(0, 0, 0)",
+  "stops": 10,
+  "noRing": []
+ },
+ {
+  "width": 1440,
+  "route": "/films/the-truman-show/study/kitchen",
+  "lowContrast": [],
+  "noShape": [],
+  "canvas": "rgb(0, 0, 0)",
+  "stops": 11,
+  "noRing": []
+ }
+]

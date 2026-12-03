@@ -1,0 +1,20 @@
+{
+ "truman": {
+  "textNodes": 295,
+  "lowContrast": 0,
+  "samples": [],
+  "visibleControls": 0
+ },
+ "truman-minor": {
+  "textNodes": 603,
+  "lowContrast": 0,
+  "samples": [],
+  "visibleControls": 0
+ },
+ "truman-full": {
+  "textNodes": 1951,
+  "lowContrast": 0,
+  "samples": [],
+  "visibleControls": 0
+ }
+}

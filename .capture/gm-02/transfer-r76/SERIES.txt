@@ -13,3 +13,6 @@ C37b-plate-box-test.patch
 
 C38-paper-for-the-journal.patch
 C38b-paper-test.patch
+
+C39-paper-for-the-apparatus.patch
+C39b-apparatus-paper-test.patch
