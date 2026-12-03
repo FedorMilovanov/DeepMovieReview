@@ -1,0 +1,349 @@
+{
+  "baseUrl": "http://127.0.0.1:3919",
+  "outDir": "docs/supermax/AUDITS/evidence/round69",
+  "browser": "153.0.8010.0",
+  "rows": [
+    {
+      "name": "контроль: обычный скрипт",
+      "html": "<p>VISIBLE</p><script>PAYLOAD</script>",
+      "browserScriptCount": 1,
+      "browserScripts": [
+        "PAYLOAD"
+      ],
+      "scannerScriptCount": 1,
+      "scannerScripts": [
+        "<script>PAYLOAD</script>"
+      ],
+      "stripped": "<p>VISIBLE</p>",
+      "visibleTextPreserved": true,
+      "countAgreesWithBrowser": true,
+      "deletesVisibleText": false
+    },
+    {
+      "name": "ложный открывающий токен в комментарии",
+      "html": "<!-- <script> -->VISIBLE<p>keep</p><script>PAYLOAD</script>",
+      "browserScriptCount": 1,
+      "browserScripts": [
+        "PAYLOAD"
+      ],
+      "scannerScriptCount": 1,
+      "scannerScripts": [
+        "<script>PAYLOAD</script>"
+      ],
+      "stripped": "<!-- <script> -->VISIBLE<p>keep</p>",
+      "visibleTextPreserved": true,
+      "countAgreesWithBrowser": true,
+      "deletesVisibleText": false
+    },
+    {
+      "name": "ложный токен в двойных кавычках атрибута",
+      "html": "<div title=\"<script>\">VISIBLE</div><script>PAYLOAD</script>",
+      "browserScriptCount": 1,
+      "browserScripts": [
+        "PAYLOAD"
+      ],
+      "scannerScriptCount": 1,
+      "scannerScripts": [
+        "<script>PAYLOAD</script>"
+      ],
+      "stripped": "<div title=\"<script>\">VISIBLE</div>",
+      "visibleTextPreserved": true,
+      "countAgreesWithBrowser": true,
+      "deletesVisibleText": false
+    },
+    {
+      "name": "ложный токен в одинарных кавычках атрибута",
+      "html": "<div title='<script'>VISIBLE</div><script>PAYLOAD</script>",
+      "browserScriptCount": 1,
+      "browserScripts": [
+        "PAYLOAD"
+      ],
+      "scannerScriptCount": 1,
+      "scannerScripts": [
+        "<script>PAYLOAD</script>"
+      ],
+      "stripped": "<div title='<script'>VISIBLE</div>",
+      "visibleTextPreserved": true,
+      "countAgreesWithBrowser": true,
+      "deletesVisibleText": false
+    },
+    {
+      "name": "ложный токен в кавычках с '>' внутри",
+      "html": "<div title=\"<script x=>\">VISIBLE</div><script>PAYLOAD</script>",
+      "browserScriptCount": 1,
+      "browserScripts": [
+        "PAYLOAD"
+      ],
+      "scannerScriptCount": 1,
+      "scannerScripts": [
+        "<script>PAYLOAD</script>"
+      ],
+      "stripped": "<div title=\"<script x=>\">VISIBLE</div>",
+      "visibleTextPreserved": true,
+      "countAgreesWithBrowser": true,
+      "deletesVisibleText": false
+    },
+    {
+      "name": "целиком скрипт внутри комментария",
+      "html": "<!-- <script>GHOST</script> -->VISIBLE<script>PAYLOAD</script>",
+      "browserScriptCount": 1,
+      "browserScripts": [
+        "PAYLOAD"
+      ],
+      "scannerScriptCount": 1,
+      "scannerScripts": [
+        "<script>PAYLOAD</script>"
+      ],
+      "stripped": "<!-- <script>GHOST</script> -->VISIBLE",
+      "visibleTextPreserved": true,
+      "countAgreesWithBrowser": true,
+      "deletesVisibleText": false
+    },
+    {
+      "name": "комментарий без настоящего скрипта",
+      "html": "<!-- <script>GHOST</script> -->VISIBLE",
+      "browserScriptCount": 0,
+      "browserScripts": [],
+      "scannerScriptCount": 0,
+      "scannerScripts": [],
+      "stripped": "<!-- <script>GHOST</script> -->VISIBLE",
+      "visibleTextPreserved": true,
+      "countAgreesWithBrowser": true,
+      "deletesVisibleText": false
+    },
+    {
+      "name": "ложный токен в незакрытом комментарии",
+      "html": "<!-- <script> -->VISIBLE",
+      "browserScriptCount": 0,
+      "browserScripts": [],
+      "scannerScriptCount": 0,
+      "scannerScripts": [],
+      "stripped": "<!-- <script> -->VISIBLE",
+      "visibleTextPreserved": true,
+      "countAgreesWithBrowser": true,
+      "deletesVisibleText": false
+    },
+    {
+      "name": "'>' внутри комментария ДО ложного токена",
+      "html": "<!-- > <script> -->VISIBLE<p>keep</p><script>PAYLOAD</script>",
+      "browserScriptCount": 1,
+      "browserScripts": [
+        "PAYLOAD"
+      ],
+      "scannerScriptCount": 1,
+      "scannerScripts": [
+        "<script>PAYLOAD</script>"
+      ],
+      "stripped": "<!-- > <script> -->VISIBLE<p>keep</p>",
+      "visibleTextPreserved": true,
+      "countAgreesWithBrowser": true,
+      "deletesVisibleText": false
+    },
+    {
+      "name": "текст с '>' в комментарии перед ложным токеном",
+      "html": "<!-- a > b <script> -->VISIBLE<script>PAYLOAD</script>",
+      "browserScriptCount": 1,
+      "browserScripts": [
+        "PAYLOAD"
+      ],
+      "scannerScriptCount": 1,
+      "scannerScripts": [
+        "<script>PAYLOAD</script>"
+      ],
+      "stripped": "<!-- a > b <script> -->VISIBLE",
+      "visibleTextPreserved": true,
+      "countAgreesWithBrowser": true,
+      "deletesVisibleText": false
+    },
+    {
+      "name": "ложный токен в теле style",
+      "html": "<style>/* <script> */ p{color:red}</style>VISIBLE<script>PAYLOAD</script>",
+      "browserScriptCount": 1,
+      "browserScripts": [
+        "PAYLOAD"
+      ],
+      "scannerScriptCount": 1,
+      "scannerScripts": [
+        "<script>PAYLOAD</script>"
+      ],
+      "stripped": "<style>/* <script> */ p{color:red}</style>VISIBLE",
+      "visibleTextPreserved": true,
+      "countAgreesWithBrowser": true,
+      "deletesVisibleText": false
+    },
+    {
+      "name": "ложный токен в textarea (RCDATA)",
+      "html": "<textarea><script></textarea>VISIBLE<script>PAYLOAD</script>",
+      "browserScriptCount": 1,
+      "browserScripts": [
+        "PAYLOAD"
+      ],
+      "scannerScriptCount": 1,
+      "scannerScripts": [
+        "<script>PAYLOAD</script>"
+      ],
+      "stripped": "<textarea><script></textarea>VISIBLE",
+      "visibleTextPreserved": true,
+      "countAgreesWithBrowser": true,
+      "deletesVisibleText": false
+    },
+    {
+      "name": "ложный токен в title (RCDATA)",
+      "html": "<title><script></title>VISIBLE<script>PAYLOAD</script>",
+      "browserScriptCount": 1,
+      "browserScripts": [
+        "PAYLOAD"
+      ],
+      "scannerScriptCount": 1,
+      "scannerScripts": [
+        "<script>PAYLOAD</script>"
+      ],
+      "stripped": "<title><script></title>VISIBLE",
+      "visibleTextPreserved": true,
+      "countAgreesWithBrowser": true,
+      "deletesVisibleText": false
+    },
+    {
+      "name": "ложный токен в атрибуте без кавычек",
+      "html": "<div data-x=<script>>VISIBLE</div><script>PAYLOAD</script>",
+      "browserScriptCount": 1,
+      "browserScripts": [
+        "PAYLOAD"
+      ],
+      "scannerScriptCount": 1,
+      "scannerScripts": [
+        "<script>PAYLOAD</script>"
+      ],
+      "stripped": "<div data-x=<script>>VISIBLE</div>",
+      "visibleTextPreserved": true,
+      "countAgreesWithBrowser": true,
+      "deletesVisibleText": false
+    },
+    {
+      "name": "два настоящих скрипта и комментарий между",
+      "html": "VISIBLE<script>A</script><!-- <script> --><script>B</script>",
+      "browserScriptCount": 2,
+      "browserScripts": [
+        "A",
+        "B"
+      ],
+      "scannerScriptCount": 2,
+      "scannerScripts": [
+        "<script>A</script>",
+        "<script>B</script>"
+      ],
+      "stripped": "VISIBLE<!-- <script> -->",
+      "visibleTextPreserved": true,
+      "countAgreesWithBrowser": true,
+      "deletesVisibleText": false
+    },
+    {
+      "name": "видимый текст угловыми скобками не тег",
+      "html": "<p>VISIBLE a < b and c > d</p><script>PAYLOAD</script>",
+      "browserScriptCount": 1,
+      "browserScripts": [
+        "PAYLOAD"
+      ],
+      "scannerScriptCount": 1,
+      "scannerScripts": [
+        "<script>PAYLOAD</script>"
+      ],
+      "stripped": "<p>VISIBLE a < b and c > d</p>",
+      "visibleTextPreserved": true,
+      "countAgreesWithBrowser": true,
+      "deletesVisibleText": false
+    },
+    {
+      "name": "ложный токен в noscript (зависит от scripting)",
+      "html": "<noscript><script>GHOST</script></noscript>VISIBLE<script>PAYLOAD</script>",
+      "browserScriptCount": 1,
+      "browserScripts": [
+        "PAYLOAD"
+      ],
+      "scannerScriptCount": 2,
+      "scannerScripts": [
+        "<script>GHOST</script>",
+        "<script>PAYLOAD</script>"
+      ],
+      "stripped": "<noscript></noscript>VISIBLE",
+      "visibleTextPreserved": true,
+      "countAgreesWithBrowser": false,
+      "deletesVisibleText": false
+    }
+  ],
+  "live": [
+    {
+      "route": "/",
+      "status": 200,
+      "bytes": 34602,
+      "scripts": 13,
+      "flightUtf16": 17141,
+      "markupUtf16": 16419,
+      "hasCommentedScriptToken": true
+    },
+    {
+      "route": "/films",
+      "status": 200,
+      "bytes": 22339,
+      "scripts": 13,
+      "flightUtf16": 10876,
+      "markupUtf16": 10421,
+      "hasCommentedScriptToken": true
+    },
+    {
+      "route": "/films/the-truman-show",
+      "status": 200,
+      "bytes": 195919,
+      "scripts": 18,
+      "flightUtf16": 116386,
+      "markupUtf16": 76268,
+      "hasCommentedScriptToken": true
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=full",
+      "status": 200,
+      "bytes": 1790181,
+      "scripts": 18,
+      "flightUtf16": 1093763,
+      "markupUtf16": 693153,
+      "hasCommentedScriptToken": true
+    },
+    {
+      "route": "/films/the-truman-show/making",
+      "status": 200,
+      "bytes": 612070,
+      "scripts": 18,
+      "flightUtf16": 356515,
+      "markupUtf16": 254583,
+      "hasCommentedScriptToken": true
+    },
+    {
+      "route": "/methodology",
+      "status": 200,
+      "bytes": 36331,
+      "scripts": 12,
+      "flightUtf16": 21427,
+      "markupUtf16": 13932,
+      "hasCommentedScriptToken": true
+    }
+  ],
+  "noscriptScriptingStates": [
+    {
+      "javaScriptEnabled": true,
+      "browserScriptCount": 1,
+      "scannerScriptCount": 2
+    },
+    {
+      "javaScriptEnabled": false,
+      "browserScriptCount": 2,
+      "scannerScriptCount": 2
+    }
+  ],
+  "noscriptScannerAgreesWithNoJs": true,
+  "noscriptBoundary": "noscript не считается raw-text: при выключенном scripting его содержимое — разметка, и аудиты идут обоими путями",
+  "deletesVisibleTextCount": 0,
+  "countDisagreements": [
+    "ложный токен в noscript (зависит от scripting)"
+  ],
+  "groundTruth": "document.scripts / document.body.textContent живого Chromium, не моё представление о HTML"
+}

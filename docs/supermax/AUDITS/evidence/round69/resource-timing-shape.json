@@ -1,0 +1,331 @@
+{
+  "baseUrl": "http://127.0.0.1:3919",
+  "route": "/films/the-truman-show/article?spoilers=major",
+  "outDir": "docs/supermax/AUDITS/evidence/round69",
+  "browser": "153.0.8010.0",
+  "rows": [
+    {
+      "name": "healthy",
+      "stylesheet": "2rxy1ize8hakl.css",
+      "entries": [
+        {
+          "name": "2rxy1ize8hakl.css",
+          "initiatorType": "link",
+          "startTime": 219,
+          "responseEnd": 237,
+          "duration": 18,
+          "transferSize": 20266,
+          "encodedBodySize": 19966,
+          "decodedBodySize": 104880,
+          "nextHopProtocol": "http/1.1",
+          "responseStatus": 200
+        },
+        {
+          "name": "2ecb0cw8rsy94.css",
+          "initiatorType": "link",
+          "startTime": 219,
+          "responseEnd": 254,
+          "duration": 35,
+          "transferSize": 23222,
+          "encodedBodySize": 22922,
+          "decodedBodySize": 132821,
+          "nextHopProtocol": "http/1.1",
+          "responseStatus": 200
+        },
+        {
+          "name": "26wcc_mxa54kj.css",
+          "initiatorType": "link",
+          "startTime": 219,
+          "responseEnd": 253,
+          "duration": 34,
+          "transferSize": 9117,
+          "encodedBodySize": 8817,
+          "decodedBodySize": 51116,
+          "nextHopProtocol": "http/1.1",
+          "responseStatus": 200
+        },
+        {
+          "name": "0hmu6sq4xouxa.css",
+          "initiatorType": "link",
+          "startTime": 219,
+          "responseEnd": 253,
+          "duration": 34,
+          "transferSize": 6526,
+          "encodedBodySize": 6226,
+          "decodedBodySize": 31079,
+          "nextHopProtocol": "http/1.1",
+          "responseStatus": 200
+        }
+      ],
+      "loadFired": true,
+      "readyState": "complete"
+    },
+    {
+      "name": "cancelled",
+      "stylesheet": "2rxy1ize8hakl.css",
+      "entries": [
+        {
+          "name": "2rxy1ize8hakl.css",
+          "initiatorType": "link",
+          "startTime": 217,
+          "responseEnd": 235,
+          "duration": 19,
+          "transferSize": 0,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0,
+          "nextHopProtocol": "",
+          "responseStatus": 0
+        },
+        {
+          "name": "2ecb0cw8rsy94.css",
+          "initiatorType": "link",
+          "startTime": 217,
+          "responseEnd": 275,
+          "duration": 58,
+          "transferSize": 23222,
+          "encodedBodySize": 22922,
+          "decodedBodySize": 132821,
+          "nextHopProtocol": "http/1.1",
+          "responseStatus": 200
+        },
+        {
+          "name": "26wcc_mxa54kj.css",
+          "initiatorType": "link",
+          "startTime": 217,
+          "responseEnd": 262,
+          "duration": 44,
+          "transferSize": 9117,
+          "encodedBodySize": 8817,
+          "decodedBodySize": 51116,
+          "nextHopProtocol": "http/1.1",
+          "responseStatus": 200
+        },
+        {
+          "name": "0hmu6sq4xouxa.css",
+          "initiatorType": "link",
+          "startTime": 218,
+          "responseEnd": 268,
+          "duration": 50,
+          "transferSize": 6526,
+          "encodedBodySize": 6226,
+          "decodedBodySize": 31079,
+          "nextHopProtocol": "http/1.1",
+          "responseStatus": 200
+        }
+      ],
+      "loadFired": true,
+      "readyState": "complete"
+    },
+    {
+      "name": "http-500",
+      "stylesheet": "2rxy1ize8hakl.css",
+      "entries": [
+        {
+          "name": "2rxy1ize8hakl.css",
+          "initiatorType": "link",
+          "startTime": 200,
+          "responseEnd": 211,
+          "duration": 11,
+          "transferSize": 300,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0,
+          "nextHopProtocol": "",
+          "responseStatus": 500
+        },
+        {
+          "name": "26wcc_mxa54kj.css",
+          "initiatorType": "link",
+          "startTime": 200,
+          "responseEnd": 225,
+          "duration": 24,
+          "transferSize": 9117,
+          "encodedBodySize": 8817,
+          "decodedBodySize": 51116,
+          "nextHopProtocol": "http/1.1",
+          "responseStatus": 200
+        },
+        {
+          "name": "2ecb0cw8rsy94.css",
+          "initiatorType": "link",
+          "startTime": 200,
+          "responseEnd": 225,
+          "duration": 25,
+          "transferSize": 23222,
+          "encodedBodySize": 22922,
+          "decodedBodySize": 132821,
+          "nextHopProtocol": "http/1.1",
+          "responseStatus": 200
+        },
+        {
+          "name": "0hmu6sq4xouxa.css",
+          "initiatorType": "link",
+          "startTime": 201,
+          "responseEnd": 234,
+          "duration": 34,
+          "transferSize": 6526,
+          "encodedBodySize": 6226,
+          "decodedBodySize": 31079,
+          "nextHopProtocol": "http/1.1",
+          "responseStatus": 200
+        }
+      ],
+      "loadFired": true,
+      "readyState": "complete"
+    },
+    {
+      "name": "empty-200",
+      "stylesheet": "2rxy1ize8hakl.css",
+      "entries": [
+        {
+          "name": "2rxy1ize8hakl.css",
+          "initiatorType": "link",
+          "startTime": 189,
+          "responseEnd": 195,
+          "duration": 6,
+          "transferSize": 300,
+          "encodedBodySize": 0,
+          "decodedBodySize": 0,
+          "nextHopProtocol": "",
+          "responseStatus": 200
+        },
+        {
+          "name": "2ecb0cw8rsy94.css",
+          "initiatorType": "link",
+          "startTime": 189,
+          "responseEnd": 246,
+          "duration": 57,
+          "transferSize": 23222,
+          "encodedBodySize": 22922,
+          "decodedBodySize": 132821,
+          "nextHopProtocol": "http/1.1",
+          "responseStatus": 200
+        },
+        {
+          "name": "26wcc_mxa54kj.css",
+          "initiatorType": "link",
+          "startTime": 190,
+          "responseEnd": 242,
+          "duration": 53,
+          "transferSize": 9117,
+          "encodedBodySize": 8817,
+          "decodedBodySize": 51116,
+          "nextHopProtocol": "http/1.1",
+          "responseStatus": 200
+        },
+        {
+          "name": "0hmu6sq4xouxa.css",
+          "initiatorType": "link",
+          "startTime": 190,
+          "responseEnd": 243,
+          "duration": 53,
+          "transferSize": 6526,
+          "encodedBodySize": 6226,
+          "decodedBodySize": 31079,
+          "nextHopProtocol": "http/1.1",
+          "responseStatus": 200
+        }
+      ],
+      "loadFired": true,
+      "readyState": "complete"
+    },
+    {
+      "name": "cached-second-visit",
+      "stylesheet": "2rxy1ize8hakl.css",
+      "entries": [
+        {
+          "name": "2rxy1ize8hakl.css",
+          "initiatorType": "link",
+          "startTime": 169,
+          "responseEnd": 213,
+          "duration": 44,
+          "transferSize": 20266,
+          "encodedBodySize": 19966,
+          "decodedBodySize": 104880,
+          "nextHopProtocol": "http/1.1",
+          "responseStatus": 200
+        },
+        {
+          "name": "2ecb0cw8rsy94.css",
+          "initiatorType": "link",
+          "startTime": 174,
+          "responseEnd": 214,
+          "duration": 40,
+          "transferSize": 23222,
+          "encodedBodySize": 22922,
+          "decodedBodySize": 132821,
+          "nextHopProtocol": "http/1.1",
+          "responseStatus": 200
+        },
+        {
+          "name": "26wcc_mxa54kj.css",
+          "initiatorType": "link",
+          "startTime": 174,
+          "responseEnd": 205,
+          "duration": 31,
+          "transferSize": 9117,
+          "encodedBodySize": 8817,
+          "decodedBodySize": 51116,
+          "nextHopProtocol": "http/1.1",
+          "responseStatus": 200
+        },
+        {
+          "name": "0hmu6sq4xouxa.css",
+          "initiatorType": "link",
+          "startTime": 174,
+          "responseEnd": 213,
+          "duration": 40,
+          "transferSize": 6526,
+          "encodedBodySize": 6226,
+          "decodedBodySize": 31079,
+          "nextHopProtocol": "http/1.1",
+          "responseStatus": 200
+        }
+      ],
+      "loadFired": true,
+      "readyState": "complete"
+    }
+  ],
+  "classification": [
+    {
+      "name": "healthy",
+      "loadFired": true,
+      "flagged": [],
+      "entryCount": 4
+    },
+    {
+      "name": "cancelled",
+      "loadFired": true,
+      "flagged": [
+        "2rxy1ize8hakl.css"
+      ],
+      "entryCount": 4
+    },
+    {
+      "name": "http-500",
+      "loadFired": true,
+      "flagged": [],
+      "entryCount": 4
+    },
+    {
+      "name": "empty-200",
+      "loadFired": true,
+      "flagged": [],
+      "entryCount": 4
+    },
+    {
+      "name": "cached-second-visit",
+      "loadFired": true,
+      "flagged": [],
+      "entryCount": 4
+    }
+  ],
+  "candidateRule": "responseEnd > 0 && encodedBodySize === 0 && decodedBodySize === 0 && transferSize === 0",
+  "cancelledFlagged": [
+    "2rxy1ize8hakl.css"
+  ],
+  "healthyFlagged": [],
+  "empty200Flagged": [],
+  "cachedFlagged": [],
+  "webkitNotRunLocally": true,
+  "appleEventsTransportNotRunLocally": true
+}

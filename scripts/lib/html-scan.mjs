@@ -40,31 +40,96 @@ function findTagEnd(html, start) {
   return -1;
 }
 
+/**
+ * R69 / W30. Elements whose content is not markup. Inside them a `<script`
+ * token is text, not an element, so the scanner must step over the whole
+ * element instead of pairing that token with a later real closing tag.
+ * `noscript` is deliberately absent: its content model depends on whether
+ * scripting is enabled, and the audits run both paths.
+ */
+const RAW_TEXT = new Set(["style", "xmp", "iframe", "noembed", "noframes", "plaintext"]);
+const RCDATA = new Set(["title", "textarea"]);
+
+function tagNameAt(lower, start) {
+  let index = start;
+  while (index < lower.length) {
+    const code = lower.charCodeAt(index);
+    const isName = (code >= 97 && code <= 122) || (code >= 48 && code <= 57);
+    if (!isName) break;
+    index += 1;
+  }
+  return lower.slice(start, index);
+}
+
 function scanScriptElements(html) {
   if (typeof html !== "string") throw new TypeError("HTML must be a string");
   const lower = html.toLowerCase();
   const elements = [];
   let cursor = 0;
   for (;;) {
-    const start = findTag(lower, "<script", cursor);
-    if (start === -1) return elements;
-    const openingEnd = findTagEnd(html, start);
-    if (openingEnd === -1) {
-      elements.push({ start, end: html.length, bodyStart: html.length, bodyEnd: html.length });
-      return elements;
+    const open = lower.indexOf("<", cursor);
+    if (open === -1) return elements;
+
+    // A comment is not markup. Before this guard a `<script` inside a comment
+    // was paired with the next real closing tag and everything between them —
+    // including text the reader sees — was removed (MAX 7365564576).
+    if (lower.startsWith("<!--", open)) {
+      const close = html.indexOf("-->", open + 4);
+      cursor = close === -1 ? html.length : close + 3;
+      continue;
     }
-    const closing = findTag(lower, "</script", openingEnd + 1);
-    if (closing === -1) {
-      elements.push({ start, end: html.length, bodyStart: openingEnd + 1, bodyEnd: html.length });
-      return elements;
+
+    if (lower.startsWith("<script", open) && hasTagBoundary(lower, open + "<script".length)) {
+      const openingEnd = findTagEnd(html, open);
+      if (openingEnd === -1) {
+        elements.push({ start: open, end: html.length, bodyStart: html.length, bodyEnd: html.length });
+        return elements;
+      }
+      const closing = findTag(lower, "</script", openingEnd + 1);
+      if (closing === -1) {
+        elements.push({ start: open, end: html.length, bodyStart: openingEnd + 1, bodyEnd: html.length });
+        return elements;
+      }
+      const closingEnd = findTagEnd(html, closing);
+      if (closingEnd === -1) {
+        elements.push({ start: open, end: html.length, bodyStart: openingEnd + 1, bodyEnd: html.length });
+        return elements;
+      }
+      elements.push({ start: open, end: closingEnd + 1, bodyStart: openingEnd + 1, bodyEnd: closing });
+      cursor = closingEnd + 1;
+      continue;
     }
-    const closingEnd = findTagEnd(html, closing);
-    if (closingEnd === -1) {
-      elements.push({ start, end: html.length, bodyStart: openingEnd + 1, bodyEnd: html.length });
-      return elements;
+
+    const next = lower[open + 1];
+    // Doctype and processing instructions are skipped to their first '>'.
+    if (next === "!" || next === "?") {
+      const end = html.indexOf(">", open);
+      cursor = end === -1 ? html.length : end + 1;
+      continue;
     }
-    elements.push({ start, end: closingEnd + 1, bodyStart: openingEnd + 1, bodyEnd: closing });
-    cursor = closingEnd + 1;
+    if (next === "/") {
+      const end = findTagEnd(html, open);
+      cursor = end === -1 ? html.length : end + 1;
+      continue;
+    }
+    if (next !== undefined && next >= "a" && next <= "z") {
+      const name = tagNameAt(lower, open + 1);
+      // findTagEnd tracks quotes, so a `<script` inside a quoted attribute
+      // value is stepped over with the whole tag and never becomes an element.
+      const end = findTagEnd(html, open);
+      if (end === -1) { cursor = html.length; continue; }
+      if (RAW_TEXT.has(name) || RCDATA.has(name)) {
+        const close = findTag(lower, `</${name}`, end + 1);
+        if (close === -1) { cursor = html.length; continue; }
+        const closeEnd = findTagEnd(html, close);
+        cursor = closeEnd === -1 ? html.length : closeEnd + 1;
+        continue;
+      }
+      cursor = end + 1;
+      continue;
+    }
+    // A '<' that opens nothing is ordinary text.
+    cursor = open + 1;
   }
 }
 

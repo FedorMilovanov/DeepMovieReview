@@ -377,28 +377,40 @@ jobs:
         run: node scripts/report-interrupted-reader.mjs
 
       - name: Deep-link landing audit
-        if: ${{ always() && steps.browser_server.outcome == 'success' }}
+        # R69 / W31: always() stays true after cancellation, so a long audit
+        # would keep working on a run nobody is waiting for. Cleanup keeps
+        # always(); measurement does not.
+        if: ${{ always() && !cancelled() && steps.browser_server.outcome == 'success' }}
         shell: bash
         run: |
           set -euo pipefail
           timeout 8m env BASE_URL=http://127.0.0.1:3212 RUNS=6 node scripts/deep-link-landing-audit.mjs 2>&1 | tee /tmp/dmr-deep-link-audit.log
 
       - name: Route stability audit
-        if: ${{ always() && steps.browser_server.outcome == 'success' }}
+        # R69 / W31: always() stays true after cancellation, so a long audit
+        # would keep working on a run nobody is waiting for. Cleanup keeps
+        # always(); measurement does not.
+        if: ${{ always() && !cancelled() && steps.browser_server.outcome == 'success' }}
         shell: bash
         run: |
           set -euo pipefail
           timeout 6m env BASE_URL=http://127.0.0.1:3212 node scripts/route-stability-audit.mjs 2>&1 | tee /tmp/dmr-route-stability-audit.log
 
       - name: Reader handover audit
-        if: ${{ always() && steps.browser_server.outcome == 'success' }}
+        # R69 / W31: always() stays true after cancellation, so a long audit
+        # would keep working on a run nobody is waiting for. Cleanup keeps
+        # always(); measurement does not.
+        if: ${{ always() && !cancelled() && steps.browser_server.outcome == 'success' }}
         shell: bash
         run: |
           set -euo pipefail
           timeout 4m env BASE_URL=http://127.0.0.1:3212 RATES=1,4,8,12 RUNS=3 node scripts/reader-handover-audit.mjs 2>&1 | tee /tmp/dmr-reader-handover-audit.log
 
       - name: Spoiler byte contract audit
-        if: ${{ always() && steps.browser_server.outcome == 'success' }}
+        # R69 / W31: always() stays true after cancellation, so a long audit
+        # would keep working on a run nobody is waiting for. Cleanup keeps
+        # always(); measurement does not.
+        if: ${{ always() && !cancelled() && steps.browser_server.outcome == 'success' }}
         shell: bash
         run: |
           set -euo pipefail

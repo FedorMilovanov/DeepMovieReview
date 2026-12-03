@@ -1,0 +1,32 @@
+{
+  "file": ".github/workflows/ci.yml",
+  "sha256": "39e311cb46ac420052fc3cf74a484da839167f7b082ed63e754f9940bdf280bb",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M11 cancellation guard removed from Deep-link",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M12 cancellation guard removed from all four",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M13 cleanup wrongly gated on cancellation",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M14 always() dropped from a long audit",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M15 server precondition dropped",
+      "killed": true,
+      "failingTests": 1
+    }
+  ]
+}

@@ -3476,3 +3476,139 @@ test("W28: the retired reference scanner is pinned without a tag-filter regex", 
   }
   assert.deepEqual(offenders, [], "the retired tag-filter regex must not return to scanned sources");
 });
+
+/* ── R69 / W30: a script token in a comment or an attribute is not an element ── */
+
+test("W30: the scanner steps over comments, quoted attributes and raw-text elements", async () => {
+  const { extractScripts, stripScripts, extractJsonLd } = await import("../scripts/lib/html-scan.mjs");
+  // Каждый случай сверен с document.scripts живого Chromium
+  // (evidence/round69/script-context-fixtures.json), а не с представлением о HTML.
+  const cases = [
+    ["<p>VISIBLE</p><script>PAYLOAD</script>", ["<script>PAYLOAD</script>"], "<p>VISIBLE</p>"],
+    ["<!-- <script> -->VISIBLE<p>keep</p><script>PAYLOAD</script>", ["<script>PAYLOAD</script>"], "<!-- <script> -->VISIBLE<p>keep</p>"],
+    ['<div title="<script>">VISIBLE</div><script>PAYLOAD</script>', ["<script>PAYLOAD</script>"], '<div title="<script>">VISIBLE</div>'],
+    ["<div title='<script'>VISIBLE</div><script>PAYLOAD</script>", ["<script>PAYLOAD</script>"], "<div title='<script'>VISIBLE</div>"],
+    ['<div title="<script x=>">VISIBLE</div><script>PAYLOAD</script>', ["<script>PAYLOAD</script>"], '<div title="<script x=>">VISIBLE</div>'],
+    ["<!-- <script>GHOST</script> -->VISIBLE<script>PAYLOAD</script>", ["<script>PAYLOAD</script>"], "<!-- <script>GHOST</script> -->VISIBLE"],
+    ["<!-- <script>GHOST</script> -->VISIBLE", [], "<!-- <script>GHOST</script> -->VISIBLE"],
+    ["<!-- <script> -->VISIBLE", [], "<!-- <script> -->VISIBLE"],
+    // '>' внутри комментария: без пропуска комментария сканер выходит за него
+    // и принимает ложный токен за элемент. Сверено с браузером.
+    ["<!-- > <script> -->VISIBLE<p>keep</p><script>PAYLOAD</script>", ["<script>PAYLOAD</script>"], "<!-- > <script> -->VISIBLE<p>keep</p>"],
+    ["<!-- a > b <script> -->VISIBLE<script>PAYLOAD</script>", ["<script>PAYLOAD</script>"], "<!-- a > b <script> -->VISIBLE"],
+    ["<style>/* <script> */ p{color:red}</style>VISIBLE<script>PAYLOAD</script>", ["<script>PAYLOAD</script>"], "<style>/* <script> */ p{color:red}</style>VISIBLE"],
+    ["<textarea><script></textarea>VISIBLE<script>PAYLOAD</script>", ["<script>PAYLOAD</script>"], "<textarea><script></textarea>VISIBLE"],
+    ["<title><script></title>VISIBLE<script>PAYLOAD</script>", ["<script>PAYLOAD</script>"], "<title><script></title>VISIBLE"],
+    ["<div data-x=<script>>VISIBLE</div><script>PAYLOAD</script>", ["<script>PAYLOAD</script>"], "<div data-x=<script>>VISIBLE</div>"],
+    ["VISIBLE<script>A</script><!-- <script> --><script>B</script>", ["<script>A</script>", "<script>B</script>"], "VISIBLE<!-- <script> -->"],
+    ["<p>VISIBLE a < b and c > d</p><script>PAYLOAD</script>", ["<script>PAYLOAD</script>"], "<p>VISIBLE a < b and c > d</p>"],
+  ];
+  for (const [html, scripts, stripped] of cases) {
+    assert.deepEqual(extractScripts(html), scripts, `scanner disagrees with the browser: ${html}`);
+    assert.equal(stripScripts(html), stripped, `visible text was removed: ${html}`);
+  }
+  // Ни один случай не имеет права удалить текст, который видит читатель.
+  for (const [html] of cases) {
+    if (!html.includes("VISIBLE")) continue;
+    assert.ok(stripScripts(html).includes("VISIBLE"), `reader text lost: ${html}`);
+  }
+
+  // Bogus comment `<! … >` тоже не разметка: браузер видит 1 скрипт, не 2.
+  assert.deepEqual(extractScripts("<! bogus <script> >VISIBLE<script>PAYLOAD</script>"), ["<script>PAYLOAD</script>"]);
+  assert.equal(stripScripts("<! bogus <script> >VISIBLE<script>PAYLOAD</script>"), "<! bogus <script> >VISIBLE");
+
+  // Комментарий не должен прятать и JSON-LD: блок внутри комментария не блок.
+  assert.deepEqual(extractJsonLd('<!-- <script type="application/ld+json">{"ghost":1}</script> -->'), []);
+  assert.deepEqual(extractJsonLd('<script type="application/ld+json">{"real":1}</script>'), ['{"real":1}']);
+  // Кавычки атрибутов обязаны учитываться при поиске конца открывающего тега:
+  // иначе тело JSON-LD начинается внутри атрибута. Сверено с textContent.
+  assert.deepEqual(extractJsonLd('<script type="application/ld+json" data-x=">">{"real":1}</script>'), ['{"real":1}']);
+
+  // Границы, которые прежний сканер уже держал, не ослаблены.
+  assert.deepEqual(extractScripts("<script>x"), ["<script>x"]);
+  assert.deepEqual(extractScripts("<script>x</script foo>"), ["<script>x</script foo>"]);
+  assert.deepEqual(extractScripts("<script>x</script\t\n bar>"), ["<script>x</script\t\n bar>"]);
+  assert.deepEqual(extractScripts("<scripture>x</scripture>"), []);
+  assert.deepEqual(extractScripts('<script src="a.js" data-note="greater > sign">x</script>'), ['<script src="a.js" data-note="greater > sign">x</script>']);
+
+  // noscript намеренно НЕ raw-text: при выключенном scripting его содержимое —
+  // разметка. Замерено оба состояния: JS-on браузер видит 1, JS-off — 2.
+  // Сканер согласен с JS-off, то есть считает больше, а не меньше.
+  const noscript = "<noscript><script>GHOST</script></noscript>VISIBLE<script>PAYLOAD</script>";
+  assert.equal(extractScripts(noscript).length, 2, "the scanner must agree with the no-JS parse");
+  assert.ok(stripScripts(noscript).includes("VISIBLE"));
+});
+
+test("W32: the in-page probe names a cancelled holder without any network log", async () => {
+  const { LOAD_PROBE_EXPRESSION, LOAD_PROBE_JSON, nameLoadHolders } = await import("../scripts/lib/load-diagnostics.mjs");
+  const { runInNewContext } = await import("node:vm");
+  // Замерено в Chromium (evidence/round69/resource-timing-shape.json):
+  // отменённый лист — responseEnd 235, все три размера 0; пустой 200 и кэш — нет.
+  const probe = ({ entries, styles, scripts = [], images = [] }) => JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
+    location: { href: "http://x/page", origin: "http://x" },
+    URL,
+    HTMLScriptElement: { prototype: { noModule: false } },
+    performance: { getEntriesByType: kind => (kind === "resource" ? entries : [{ loadEventStart: 0, loadEventEnd: 0, responseEnd: 10, domContentLoadedEventEnd: 12, type: "navigate" }]) },
+    document: {
+      readyState: "interactive",
+      images,
+      querySelectorAll: selector => (selector.includes("script") ? scripts : selector.includes("stylesheet") ? styles : []),
+    },
+  })));
+  const entry = (name, over = {}) => ({ name, initiatorType: "css", responseEnd: 235, transferSize: 0, encodedBodySize: 0, decodedBodySize: 0, ...over });
+  const styles = [{ href: "http://x/a.css" }];
+
+  // Отменённый лист: счётчики равны, но держатель назван внутри страницы.
+  const cancelled = probe({ entries: [entry("http://x/a.css")], styles });
+  assert.deepEqual(cancelled.countSuspected, [], "the count reading stays balanced");
+  assert.deepEqual(cancelled.suspected, ["styles"], "the cancelled sheet is named without a network log");
+  assert.equal(cancelled.zeroResponse.length, 1);
+  assert.equal(cancelled.zeroResponse[0].kind, "styles");
+  assert.equal(cancelled.zeroResponse[0].name, "a.css");
+
+  // Пустой, но успешный ответ — не отказ: transferSize ненулевой.
+  const empty200 = probe({ entries: [entry("http://x/a.css", { transferSize: 300 })], styles });
+  assert.deepEqual(empty200.suspected, []);
+  assert.deepEqual(empty200.zeroResponse, []);
+
+  // Кэш — не отказ.
+  const cached = probe({ entries: [entry("http://x/a.css", { transferSize: 20266, encodedBodySize: 19966, decodedBodySize: 104880 })], styles });
+  assert.deepEqual(cached.suspected, []);
+
+  // Зависший запрос Resource Timing не записывает вовсе (замерено: живой
+  // сценарий stylesheet-stalled дал countSuspected ["styles"]). Поэтому его
+  // по-прежнему ловит счётчик, а не новый признак.
+  const stalled = probe({ entries: [], styles });
+  assert.deepEqual(stalled.zeroResponse, []);
+  assert.deepEqual(stalled.countSuspected, ["styles"], "the count hint still names a never-recorded sheet");
+  assert.deepEqual(stalled.suspected, ["styles"]);
+  // Запись с responseEnd 0 не считается zero-response: она не «отказ с нулём».
+  const unfinishedEntry = probe({ entries: [entry("http://x/a.css", { responseEnd: 0 })], styles });
+  assert.deepEqual(unfinishedEntry.zeroResponse, [], "an unfinished entry is not a zero-response entry");
+  assert.equal(unfinishedEntry.resources.length, 1, "it stays in the pre-existing resources field");
+
+  // Чужой origin без Timing-Allow-Origin тоже даёт нули — исключён, не угадан.
+  const crossOrigin = probe({ entries: [entry("https://cdn.test/a.css")], styles: [{ href: "https://cdn.test/a.css" }] });
+  assert.deepEqual(crossOrigin.zeroResponse, [], "cross-origin zeros are UNMEASURED, not evidence");
+
+  // Скрипт и картинка получают свой вид, а не выдуманный.
+  const script = probe({ entries: [entry("http://x/a.js", { initiatorType: "script" })], styles: [], scripts: [{ src: "http://x/a.js", noModule: false }] });
+  assert.deepEqual(script.suspected, ["scripts"]);
+  const image = probe({ entries: [entry("http://x/a.png", { initiatorType: "img" })], styles: [], images: [{ src: "http://x/a.png", complete: true, loading: "eager" }] });
+  assert.deepEqual(image.suspected, ["images"]);
+
+  // Неизвестный адрес держателем считается, но вид не выдумывается.
+  const unknown = probe({ entries: [entry("http://x/orphan.css")], styles: [] });
+  assert.equal(unknown.zeroResponse.length, 1);
+  assert.equal(unknown.zeroResponse[0].kind, null);
+  assert.deepEqual(unknown.suspected, []);
+
+  // Транспорт Apple Events читает то же выражение — правка достаётся обоим.
+  assert.equal(LOAD_PROBE_JSON, `JSON.stringify(${LOAD_PROBE_EXPRESSION})`);
+
+  // Обёртка Playwright сохраняет собственное чтение зонда, а не перезаписывает.
+  const merged = nameLoadHolders({ network: { failed: [{ type: "script", url: "b.js", error: "x" }] },
+    countSuspected: [], suspected: ["styles"], zeroResponse: [{ kind: "styles" }] });
+  assert.deepEqual(merged.countSuspected, []);
+  assert.deepEqual(merged.suspected.sort(), ["scripts", "styles"]);
+});

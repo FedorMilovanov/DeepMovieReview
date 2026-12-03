@@ -82,12 +82,29 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
   }).length;
   const recorded = { scripts: recordedByUrl(scriptNodes), styles: recordedByUrl(styleNodes), images: count('img') };
   const initiatorCounts = { script: count('script'), link: count('link'), css: count('css') };
-  const suspected = Object.keys(declared).filter(k => declared[k] > recorded[k]);
+  const countSuspected = Object.keys(declared).filter(k => declared[k] > recorded[k]);
+  // R69 / W32. W27 named a cancelled holder from the Playwright network log, but
+  // the Apple Events transport (safari-desktop.mjs, Actual AT) has no such log:
+  // on 18053f6 it again reported suspected [] with loadFired false. Measured in
+  // Chromium: a CANCELLED request is recorded with responseEnd > 0 and all three
+  // sizes 0, while an empty-but-successful 200 and a cached hit both carry
+  // transferSize > 0. That signal lives INSIDE the page, so both transports see
+  // it. Cross-origin entries without Timing-Allow-Origin also report zeros, so
+  // they are excluded rather than guessed at (UNMEASURED, not cleared).
+  const sameOrigin = u => { try { return new URL(u, location.href).origin === location.origin; } catch (e) { return false; } };
+  const zeroResponseEntries = entries.filter(e => e.responseEnd > 0 && e.transferSize === 0 &&
+    e.encodedBodySize === 0 && e.decodedBodySize === 0 && sameOrigin(e.name));
+  const styleUrls = new Set(styleNodes.map(n => n.href));
+  const scriptUrls = new Set(scriptNodes.map(n => n.src));
+  const imageUrls = new Set(eager.map(i => i.currentSrc || i.src));
+  const kindOf = u => (styleUrls.has(u) ? 'styles' : scriptUrls.has(u) ? 'scripts' : imageUrls.has(u) ? 'images' : null);
+  const zeroResponse = zeroResponseEntries.slice(0, 5).map(e => ({ name: short(e.name), type: e.initiatorType, kind: kindOf(e.name), responseEnd: Math.round(e.responseEnd) }));
+  const suspected = [...new Set([...countSuspected, ...zeroResponse.map(z => z.kind).filter(Boolean)])];
   const nav = performance.getEntriesByType('navigation')[0] || null;
   const round = v => (typeof v === 'number' ? Math.round(v) : null);
   return { resources, images, scriptElements, scriptResources, missingScripts, noModuleSkipped, supportsModules, initiatorCounts, resourceCount: entries.length, imageCount: all.length,
     lazyIncomplete: all.filter(i => !i.complete && i.loading === 'lazy').length,
-    declared, recorded, suspected,
+    declared, recorded, countSuspected, suspected, zeroResponse,
     loadFired: nav ? nav.loadEventStart > 0 : null,
     navigation: nav ? { type: nav.type, responseEnd: round(nav.responseEnd), domContentLoaded: round(nav.domContentLoadedEventEnd), loadEventStart: round(nav.loadEventStart), loadEventEnd: round(nav.loadEventEnd) } : null };
 })()`;
@@ -121,8 +138,13 @@ export function nameLoadHolders(payload) {
     ...collect(network.nonOk, "nonOk"),
     ...collect(network.pending, "pending"),
   ];
-  const countSuspected = Array.isArray(payload.suspected) ? payload.suspected : [];
-  const suspected = [...new Set([...countSuspected, ...holders.map(h => h.kind).filter(Boolean)])];
+  // R69 / W32: the in-page probe now publishes its own countSuspected and already
+  // unions the zero-response signal. Prefer that reading; fall back to the older
+  // shape so a payload from a previous revision is still understood.
+  const countSuspected = Array.isArray(payload.countSuspected) ? payload.countSuspected
+    : Array.isArray(payload.suspected) ? payload.suspected : [];
+  const inPage = Array.isArray(payload.suspected) ? payload.suspected : [];
+  const suspected = [...new Set([...countSuspected, ...inPage, ...holders.map(h => h.kind).filter(Boolean)])];
   return { ...payload, countSuspected, suspected, holders };
 }
 

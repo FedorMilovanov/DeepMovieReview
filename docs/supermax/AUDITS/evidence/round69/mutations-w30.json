@@ -1,0 +1,57 @@
+{
+  "file": "scripts/lib/html-scan.mjs",
+  "sha256": "d3090c674588a478c7125e842ff006e044a1d9590c893c55396367e94d33e8a4",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M1 comment guard removed",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M2 comment end not consumed",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M3 quoted attributes ignored in tag end",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M4 raw-text set emptied",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M5 RCDATA set emptied",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M6 noscript wrongly treated as raw text",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M7 tag name boundary dropped for script",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M8 bare '<' treated as a tag",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M9 doctype skip removed",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M10 raw-text element not skipped to its end",
+      "killed": true,
+      "failingTests": 1
+    }
+  ]
+}
