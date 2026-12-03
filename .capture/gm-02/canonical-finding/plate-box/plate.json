@@ -1,0 +1,445 @@
+{
+ "rows": [
+  {
+   "build": "before",
+   "width": 900,
+   "dpr": 1,
+   "box": 844,
+   "boxH": 368.13,
+   "sizes": "(max-width: 900px) 100vw, 1100px",
+   "current": "http://127.0.0.1:3225/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=1080&q=75",
+   "nw": 900,
+   "nh": 502,
+   "complete": true,
+   "plate": {
+    "x": 27,
+    "y": 98,
+    "w": 846,
+    "h": 370.13
+   },
+   "key": "996627b57d62",
+   "bytes": 98004,
+   "ct": "image/jpeg",
+   "need": 844,
+   "requestedW": 1080
+  },
+  {
+   "build": "before",
+   "width": 1024,
+   "dpr": 1,
+   "box": 960.55,
+   "boxH": 419.11,
+   "sizes": "(max-width: 900px) 100vw, 1100px",
+   "current": "http://127.0.0.1:3225/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=1200&q=75",
+   "nw": 1100,
+   "nh": 614,
+   "complete": true,
+   "plate": {
+    "x": 30.72,
+    "y": 106,
+    "w": 962.55,
+    "h": 421.11
+   },
+   "key": "d7d1122551f5",
+   "bytes": 117708,
+   "ct": "image/jpeg",
+   "need": 960.55,
+   "requestedW": 1200
+  },
+  {
+   "build": "before",
+   "width": 1152,
+   "dpr": 1,
+   "box": 1080.88,
+   "boxH": 471.75,
+   "sizes": "(max-width: 900px) 100vw, 1100px",
+   "current": "http://127.0.0.1:3225/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=1200&q=75",
+   "nw": 1100,
+   "nh": 614,
+   "complete": true,
+   "plate": {
+    "x": 34.56,
+    "y": 106,
+    "w": 1082.88,
+    "h": 473.75
+   },
+   "key": "d7d1122551f5",
+   "bytes": 117708,
+   "ct": "image/jpeg",
+   "need": 1080.88,
+   "requestedW": 1200
+  },
+  {
+   "build": "before",
+   "width": 1280,
+   "dpr": 1,
+   "box": 1201.19,
+   "boxH": 524.39,
+   "sizes": "(max-width: 900px) 100vw, 1100px",
+   "current": "http://127.0.0.1:3225/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=1200&q=75",
+   "nw": 1100,
+   "nh": 614,
+   "complete": true,
+   "plate": {
+    "x": 38.41,
+    "y": 106,
+    "w": 1203.19,
+    "h": 526.39
+   },
+   "key": "d7d1122551f5",
+   "bytes": 117708,
+   "ct": "image/jpeg",
+   "need": 1201.19,
+   "requestedW": 1200
+  },
+  {
+   "build": "before",
+   "width": 1440,
+   "dpr": 1,
+   "box": 1351.59,
+   "boxH": 590.19,
+   "sizes": "(max-width: 900px) 100vw, 1100px",
+   "current": "http://127.0.0.1:3225/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=1200&q=75",
+   "nw": 1100,
+   "nh": 614,
+   "complete": true,
+   "plate": {
+    "x": 43.2,
+    "y": 106,
+    "w": 1353.59,
+    "h": 592.19
+   },
+   "key": "d7d1122551f5",
+   "bytes": 117708,
+   "ct": "image/jpeg",
+   "need": 1351.59,
+   "requestedW": 1200
+  },
+  {
+   "build": "before",
+   "width": 1600,
+   "dpr": 1,
+   "box": 1438,
+   "boxH": 628,
+   "sizes": "(max-width: 900px) 100vw, 1100px",
+   "current": "http://127.0.0.1:3225/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=1200&q=75",
+   "nw": 1100,
+   "nh": 614,
+   "complete": true,
+   "plate": {
+    "x": 80,
+    "y": 106,
+    "w": 1440,
+    "h": 630
+   },
+   "key": "d7d1122551f5",
+   "bytes": 117708,
+   "ct": "image/jpeg",
+   "need": 1438,
+   "requestedW": 1200
+  },
+  {
+   "build": "before",
+   "width": 1920,
+   "dpr": 1,
+   "box": 1438,
+   "boxH": 628,
+   "sizes": "(max-width: 900px) 100vw, 1100px",
+   "current": "http://127.0.0.1:3225/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=1200&q=75",
+   "nw": 1100,
+   "nh": 614,
+   "complete": true,
+   "plate": {
+    "x": 240,
+    "y": 106,
+    "w": 1440,
+    "h": 630
+   },
+   "key": "d7d1122551f5",
+   "bytes": 117708,
+   "ct": "image/jpeg",
+   "need": 1438,
+   "requestedW": 1200
+  },
+  {
+   "build": "before",
+   "width": 1440,
+   "dpr": 2,
+   "box": 1351.59,
+   "boxH": 590.19,
+   "sizes": "(max-width: 900px) 100vw, 1100px",
+   "current": "http://127.0.0.1:3225/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=3840&q=75",
+   "nw": 394,
+   "nh": 220,
+   "complete": true,
+   "plate": {
+    "x": 43.2,
+    "y": 106,
+    "w": 1353.59,
+    "h": 592.19
+   },
+   "key": "df3e5795aca5",
+   "bytes": 167573,
+   "ct": "image/jpeg",
+   "need": 2703.18,
+   "requestedW": 3840
+  },
+  {
+   "build": "before",
+   "width": 390,
+   "dpr": 2,
+   "box": 349,
+   "boxH": 218.13,
+   "sizes": "(max-width: 900px) 100vw, 1100px",
+   "current": "http://127.0.0.1:3225/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=828&q=75",
+   "nw": 390,
+   "nh": 217,
+   "complete": true,
+   "plate": {
+    "x": 19.5,
+    "y": 92,
+    "w": 351,
+    "h": 549.94
+   },
+   "key": "30f93231dbcb",
+   "bytes": 62040,
+   "ct": "image/jpeg",
+   "need": 698,
+   "requestedW": 828
+  },
+  {
+   "build": "after",
+   "width": 900,
+   "dpr": 1,
+   "box": 844,
+   "boxH": 368.13,
+   "sizes": "(max-width: 900px) 100vw, min(calc(100vw - 2 * clamp(1.1rem, 3vw, 3rem) - 2px), 1438px)",
+   "current": "http://127.0.0.1:3233/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=1080&q=75",
+   "nw": 900,
+   "nh": 502,
+   "complete": true,
+   "plate": {
+    "x": 27,
+    "y": 98,
+    "w": 846,
+    "h": 370.13
+   },
+   "key": "996627b57d62",
+   "bytes": 98004,
+   "ct": "image/jpeg",
+   "need": 844,
+   "requestedW": 1080
+  },
+  {
+   "build": "after",
+   "width": 1024,
+   "dpr": 1,
+   "box": 960.55,
+   "boxH": 419.11,
+   "sizes": "(max-width: 900px) 100vw, min(calc(100vw - 2 * clamp(1.1rem, 3vw, 3rem) - 2px), 1438px)",
+   "current": "http://127.0.0.1:3233/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=1080&q=75",
+   "nw": 960,
+   "nh": 536,
+   "complete": true,
+   "plate": {
+    "x": 30.72,
+    "y": 106,
+    "w": 962.55,
+    "h": 421.11
+   },
+   "key": "996627b57d62",
+   "bytes": 98004,
+   "ct": "image/jpeg",
+   "need": 960.55,
+   "requestedW": 1080
+  },
+  {
+   "build": "after",
+   "width": 1152,
+   "dpr": 1,
+   "box": 1080.88,
+   "boxH": 471.75,
+   "sizes": "(max-width: 900px) 100vw, min(calc(100vw - 2 * clamp(1.1rem, 3vw, 3rem) - 2px), 1438px)",
+   "current": "http://127.0.0.1:3233/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=1200&q=75",
+   "nw": 1080,
+   "nh": 603,
+   "complete": true,
+   "plate": {
+    "x": 34.56,
+    "y": 106,
+    "w": 1082.88,
+    "h": 473.75
+   },
+   "key": "d7d1122551f5",
+   "bytes": 117708,
+   "ct": "image/jpeg",
+   "need": 1080.88,
+   "requestedW": 1200
+  },
+  {
+   "build": "after",
+   "width": 1280,
+   "dpr": 1,
+   "box": 1201.19,
+   "boxH": 524.39,
+   "sizes": "(max-width: 900px) 100vw, min(calc(100vw - 2 * clamp(1.1rem, 3vw, 3rem) - 2px), 1438px)",
+   "current": "http://127.0.0.1:3233/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=1920&q=75",
+   "nw": 860,
+   "nh": 480,
+   "complete": true,
+   "plate": {
+    "x": 38.41,
+    "y": 106,
+    "w": 1203.19,
+    "h": 526.39
+   },
+   "key": "f19dd203eade",
+   "bytes": 167573,
+   "ct": "image/jpeg",
+   "need": 1201.19,
+   "requestedW": 1920
+  },
+  {
+   "build": "after",
+   "width": 1440,
+   "dpr": 1,
+   "box": 1351.59,
+   "boxH": 590.19,
+   "sizes": "(max-width: 900px) 100vw, min(calc(100vw - 2 * clamp(1.1rem, 3vw, 3rem) - 2px), 1438px)",
+   "current": "http://127.0.0.1:3233/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=1920&q=75",
+   "nw": 968,
+   "nh": 540,
+   "complete": true,
+   "plate": {
+    "x": 43.2,
+    "y": 106,
+    "w": 1353.59,
+    "h": 592.19
+   },
+   "key": "f19dd203eade",
+   "bytes": 167573,
+   "ct": "image/jpeg",
+   "need": 1351.59,
+   "requestedW": 1920
+  },
+  {
+   "build": "after",
+   "width": 1600,
+   "dpr": 1,
+   "box": 1438,
+   "boxH": 628,
+   "sizes": "(max-width: 900px) 100vw, min(calc(100vw - 2 * clamp(1.1rem, 3vw, 3rem) - 2px), 1438px)",
+   "current": "http://127.0.0.1:3233/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=1920&q=75",
+   "nw": 1030,
+   "nh": 575,
+   "complete": true,
+   "plate": {
+    "x": 80,
+    "y": 106,
+    "w": 1440,
+    "h": 630
+   },
+   "key": "f19dd203eade",
+   "bytes": 167573,
+   "ct": "image/jpeg",
+   "need": 1438,
+   "requestedW": 1920
+  },
+  {
+   "build": "after",
+   "width": 1920,
+   "dpr": 1,
+   "box": 1438,
+   "boxH": 628,
+   "sizes": "(max-width: 900px) 100vw, min(calc(100vw - 2 * clamp(1.1rem, 3vw, 3rem) - 2px), 1438px)",
+   "current": "http://127.0.0.1:3233/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=1920&q=75",
+   "nw": 1030,
+   "nh": 575,
+   "complete": true,
+   "plate": {
+    "x": 240,
+    "y": 106,
+    "w": 1440,
+    "h": 630
+   },
+   "key": "f19dd203eade",
+   "bytes": 167573,
+   "ct": "image/jpeg",
+   "need": 1438,
+   "requestedW": 1920
+  },
+  {
+   "build": "after",
+   "width": 1440,
+   "dpr": 2,
+   "box": 1351.59,
+   "boxH": 590.19,
+   "sizes": "(max-width: 900px) 100vw, min(calc(100vw - 2 * clamp(1.1rem, 3vw, 3rem) - 2px), 1438px)",
+   "current": "http://127.0.0.1:3233/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=3840&q=75",
+   "nw": 484,
+   "nh": 270,
+   "complete": true,
+   "plate": {
+    "x": 43.2,
+    "y": 106,
+    "w": 1353.59,
+    "h": 592.19
+   },
+   "key": "df3e5795aca5",
+   "bytes": 167573,
+   "ct": "image/jpeg",
+   "need": 2703.18,
+   "requestedW": 3840
+  },
+  {
+   "build": "after",
+   "width": 390,
+   "dpr": 2,
+   "box": 349,
+   "boxH": 218.13,
+   "sizes": "(max-width: 900px) 100vw, min(calc(100vw - 2 * clamp(1.1rem, 3vw, 3rem) - 2px), 1438px)",
+   "current": "http://127.0.0.1:3233/_next/image?url=%2Fart%2Ftruman-home-hero.jpg&w=828&q=75",
+   "nw": 390,
+   "nh": 217,
+   "complete": true,
+   "plate": {
+    "x": 19.5,
+    "y": 92,
+    "w": 351,
+    "h": 549.94
+   },
+   "key": "30f93231dbcb",
+   "bytes": 62040,
+   "ct": "image/jpeg",
+   "need": 698,
+   "requestedW": 828
+  }
+ ],
+ "rasters": [
+  {
+   "key": "996627b57d62",
+   "bytes": 98004,
+   "ct": "image/jpeg"
+  },
+  {
+   "key": "d7d1122551f5",
+   "bytes": 117708,
+   "ct": "image/jpeg"
+  },
+  {
+   "key": "df3e5795aca5",
+   "bytes": 167573,
+   "ct": "image/jpeg"
+  },
+  {
+   "key": "30f93231dbcb",
+   "bytes": 62040,
+   "ct": "image/jpeg"
+  },
+  {
+   "key": "f19dd203eade",
+   "bytes": 167573,
+   "ct": "image/jpeg"
+  }
+ ]
+}

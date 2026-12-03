@@ -1,0 +1,107 @@
+{
+ "mutations": [
+  {
+   "m": "M1 sizes back to the 1100px promise",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "the opening plate declares the box it actually paints",
+    "the opening plate declares the box it actually paints"
+   ]
+  },
+  {
+   "m": "M2 sizes promises 1200px",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "the opening plate declares the box it actually paints",
+    "the opening plate declares the box it actually paints"
+   ]
+  },
+  {
+   "m": "M3 narrow branch dropped",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "the opening plate declares the box it actually paints",
+    "the opening plate declares the box it actually paints"
+   ]
+  },
+  {
+   "m": "M4 cap forgets the borders",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "the opening plate declares the box it actually paints",
+    "the opening plate declares the box it actually paints"
+   ]
+  },
+  {
+   "m": "M5 only one gutter subtracted",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "the opening plate declares the box it actually paints",
+    "the opening plate declares the box it actually paints"
+   ]
+  },
+  {
+   "m": "M6 border term removed",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "the opening plate declares the box it actually paints",
+    "the opening plate declares the box it actually paints"
+   ]
+  },
+  {
+   "m": "M7 container token grows",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "the opening plate declares the box it actually paints",
+    "the opening plate declares the box it actually paints"
+   ]
+  },
+  {
+   "m": "M8 gutter slope drifts",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "the opening plate declares the box it actually paints",
+    "the opening plate declares the box it actually paints"
+   ]
+  },
+  {
+   "m": "M9 frame border thickens",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "the opening plate declares the box it actually paints",
+    "the opening plate declares the box it actually paints"
+   ]
+  },
+  {
+   "m": "M10 min becomes max",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "the opening plate declares the box it actually paints",
+    "the opening plate declares the box it actually paints"
+   ]
+  },
+  {
+   "m": "M11 frame loses the container cap",
+   "exit": 1,
+   "fail": 1,
+   "failed": [
+    "the opening plate declares the box it actually paints",
+    "the opening plate declares the box it actually paints"
+   ]
+  }
+ ],
+ "restored": {
+  "pass": 213,
+  "fail": 0
+ }
+}

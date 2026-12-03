@@ -1,0 +1,37 @@
+{
+ "996627b57d62": {
+  "w": 1080,
+  "h": 603,
+  "fmt": "JPEG",
+  "bytes": 98004,
+  "ct": "image/jpeg"
+ },
+ "d7d1122551f5": {
+  "w": 1200,
+  "h": 670,
+  "fmt": "JPEG",
+  "bytes": 117708,
+  "ct": "image/jpeg"
+ },
+ "df3e5795aca5": {
+  "w": 1376,
+  "h": 768,
+  "fmt": "JPEG",
+  "bytes": 167573,
+  "ct": "image/jpeg"
+ },
+ "30f93231dbcb": {
+  "w": 828,
+  "h": 462,
+  "fmt": "JPEG",
+  "bytes": 62040,
+  "ct": "image/jpeg"
+ },
+ "f19dd203eade": {
+  "w": 1376,
+  "h": 768,
+  "fmt": "JPEG",
+  "bytes": 167573,
+  "ct": "image/jpeg"
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "crop": [
+  67,
+  130,
+  1372,
+  378
+ ],
+ "sharpness": {
+  "before": {
+   "lapVar": 490.168,
+   "lapAbsMean": 11.897,
+   "std": 56.004
+  },
+  "after": {
+   "lapVar": 629.379,
+   "lapAbsMean": 13.355,
+   "std": 56.18
+  }
+ },
+ "noise": {
+  "before": {
+   "changedPct": 0.0,
+   "max": 0,
+   "mean": 0.0
+  },
+  "after": {
+   "changedPct": 0.0,
+   "max": 0,
+   "mean": 0.0
+  }
+ },
+ "ab": {
+  "changedPct": 58.434,
+  "max": 64,
+  "mean": 3.587
+ },
+ "regions": {
+  "picture only (y130..350)": {
+   "changedPct": 57.171,
+   "max": 63,
+   "mean": 3.495
+  },
+  "copy block / DOM text (y430..690)": {
+   "changedPct": 23.391,
+   "max": 38,
+   "mean": 1.462
+  },
+  "outside the plate (y760..880)": {
+   "changedPct": 0.0,
+   "max": 0,
+   "mean": 0.0
+  }
+ }
+}

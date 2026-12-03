@@ -5934,6 +5934,58 @@ test("a deep link's own section stands still while the reader is aimed at it", (
   assert.ok(/animation:\s*none/.test(reduced), "reduced motion stops the rise everywhere");
 });
 
+test("the opening plate declares the box it actually paints", () => {
+  // РЕД.97. `sizes` is a promise about the painted box, and the browser buys a
+  // raster with it. The plate used to promise 1100px while its frame is
+  // min(100% - 2 * gutter, --container-max) minus a 1px border each side: the
+  // real media box is 1351.59px at 1440 and 1438px at 1920. Believing 1100, the
+  // browser took the 1200w candidate and the opening image was upscaled —
+  // delivered coverage 88.8% at 1440 and 83.4% at 1600/1920 on a 1x screen.
+  // With the truthful declaration: 101.8% and 95.7%, and 1024 drops from the
+  // 1200w raster to 1080w (-19,704 bytes) because it no longer over-declares.
+  const tsx = readFileSync("src/components/film-article/film-entry-plate.tsx", "utf8");
+  const tokens = readFileSync("src/styles/tokens.css", "utf8");
+  const plate = readFileSync("src/styles/article/entry-plate.css", "utf8");
+  const sizes = /sizes="([^"]+)"/.exec(tsx)?.[1];
+  assert.ok(sizes, "the plate image declares sizes");
+  // The narrow branch stays conservative: below 720px the gutter token has its
+  // own clamp, and 100vw never under-declares the frame.
+  const branches = sizes!.split(",").map((part) => part.trim());
+  assert.equal(branches[0], "(max-width: 900px) 100vw", "the narrow branch keeps the conservative 100vw");
+  const wide = sizes!.slice(sizes!.indexOf(",") + 1).trim();
+  // Read the geometry out of the stylesheets instead of hardcoding it, so a
+  // token change fails here rather than silently softening the plate.
+  const gutter = /--gutter:\s*clamp\(([\d.]+)rem,\s*([\d.]+)vw,\s*([\d.]+)rem\)/.exec(tokens);
+  const container = /--container-max:\s*([\d.]+)px/.exec(tokens);
+  assert.ok(gutter && container, "the layout tokens the plate is built from are readable");
+  const frame = /\.filmEntryPlate\s*\{([\s\S]*?)\n\}/.exec(plate)?.[1];
+  assert.ok(frame, "the plate frame rule is readable");
+  assert.ok(/width:\s*min\(calc\(100%\s*-\s*2 \* max\(var\(--gutter\)/.test(frame!), "the frame is still gutter-inset");
+  assert.ok(/var\(--container-max\)\)/.test(frame!), "the frame is still capped by the container token");
+  const border = /border:\s*([\d.]+)px/.exec(frame!);
+  assert.ok(border, "the frame border is readable");
+  const borderPx = Number(border![1]) * 2;
+  // The declaration must mirror that geometry: min(100vw - 2 * gutter - border, cap).
+  const declared = /^min\(calc\(100vw - 2 \* clamp\(([\d.]+)rem, ([\d.]+)vw, ([\d.]+)rem\) - ([\d.]+)px\), ([\d.]+)px\)$/.exec(wide);
+  assert.ok(declared, `the wide branch states the real box, got "${wide}"`);
+  const [, gMin, gVw, gMax, inset, cap] = declared!.map(Number);
+  assert.equal(gMin, Number(gutter![1]), "the declared gutter floor is the token's");
+  assert.equal(gVw, Number(gutter![2]), "the declared gutter slope is the token's");
+  assert.equal(gMax, Number(gutter![3]), "the declared gutter ceiling is the token's");
+  assert.equal(inset, borderPx, "the declaration subtracts both borders");
+  assert.equal(cap, Number(container![1]) - borderPx, "the cap is the container minus both borders");
+  // Arithmetic, not string equality: at every desktop width the promise must
+  // equal the box the frame computes, within half a pixel.
+  const rem = 16;
+  for (const width of [901, 1024, 1280, 1440, 1600, 1920, 2560]) {
+    const tokenGutter = Math.min(Math.max(gMin * rem, (gVw / 100) * width), gMax * rem);
+    const box = Math.min(width - 2 * tokenGutter - borderPx, Number(container![1]) - borderPx);
+    const promise = Math.min(width - 2 * tokenGutter - inset, cap);
+    assert.ok(Math.abs(promise - box) <= 0.5, `sizes must match the painted box at ${width}px: ${promise} vs ${box}`);
+    assert.ok(promise >= box - 0.5, `sizes must never under-declare at ${width}px`);
+  }
+});
+
 test("the page survives paper, anchors and the sticky header", () => {
   // Three failures that only a browser shows, and that are cheap to keep out:
   // a print render with no scroll timeline, a jump link that lands under the

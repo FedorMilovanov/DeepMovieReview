@@ -7,3 +7,6 @@ C35b-reel-kicker-tests.patch
 
 C36-deep-link-target-stands-still.patch
 C36b-deep-link-target-tests.patch
+
+C37-plate-declares-its-box.patch
+C37b-plate-box-test.patch

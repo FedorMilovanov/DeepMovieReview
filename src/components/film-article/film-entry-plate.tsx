@@ -27,7 +27,22 @@ export function FilmEntryPlate({ filmPackage }: { filmPackage: FilmPackage }) {
   return (
     <figure className="filmEntryPlate" aria-labelledby="film-entry-plate-question">
       <div className="filmEntryPlateMedia" aria-hidden="true">
-        <Image src={art.src} alt="" fill sizes="(max-width: 900px) 100vw, 1100px" priority />
+        {/* РЕД.97 — sizes must describe the box the plate actually paints.
+            The frame is min(100% - 2 * gutter, --container-max) with a 1px
+            border each side, so at 1440 the media box is 1351.59px, not the
+            1100px this used to declare. The browser believed 1100 and took the
+            1200w candidate: the opening image was upscaled 11.2% at 1440 and
+            16.5% at 1920 on a 1x screen. Declaring the real box picks 1920w,
+            which the optimizer serves at the art's own 1376px — pixel-exact at
+            1440. Below 900px the conservative 100vw stays: the narrow gutter
+            override lives at 720px and 100vw never under-declares there. */}
+        <Image
+          src={art.src}
+          alt=""
+          fill
+          sizes="(max-width: 900px) 100vw, min(calc(100vw - 2 * clamp(1.1rem, 3vw, 3rem) - 2px), 1438px)"
+          priority
+        />
         <div className="filmEntryPlateShade" />
         <div className="filmEntryPlateRing" />
       </div>
