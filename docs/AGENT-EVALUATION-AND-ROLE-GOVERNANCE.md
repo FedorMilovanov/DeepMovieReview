@@ -145,72 +145,10 @@ Never: rank by report length, confidence of tone, number of commits, branch size
 
 The objective is not to find the agent who writes the best audition. It is to build a dependable bench of specialists whose demonstrated performance matches the work they are assigned.
 
-## 12. High-information early selection without artificial trials
+## 12. High-information work and early feedback
 
-The goal is to identify role fit early while doing useful project work. Do not create toy assignments, benchmark repositories, ceremonial test PRs or arbitrary multi-push challenges. Do not require 20–30 commits or repeated branch submissions merely to observe an agent. Normal engineering work is the evaluation environment.
+Use a real DMR task that naturally exposes several relevant abilities: an integration conflict, user-visible defect, exact-head PR review or rendered visual regression. Compare like with like and note differences in difficulty, inherited work, tools, browser access and context.
 
-### 12.1 One real task, multiple observable signals
-
-Assign each candidate one bounded, genuinely useful task from the live backlog, matched to the role being considered. Keep the task small enough to review but rich enough to expose judgment: a real defect, integration risk, visual regression, evidence gap or scoped feature. Give the same task to multiple candidates only when independent parallel analysis is useful and does not create conflicting edits; otherwise compare candidates on naturally occurring tasks of similar difficulty and state the comparability limits.
-
-Evaluate the entire first response and work cycle, not just the final diff:
-
-- **Intake:** Does the agent identify the real objective, constraints, acceptance conditions and missing information without asking the user to restate known context?
-- **Reconnaissance:** Does it locate the relevant code, history, tests, owners and dependencies efficiently, rather than dumping broad inventories?
-- **Judgment:** Does it prioritize the consequential issue, distinguish root cause from symptoms and reject unnecessary scope?
-- **Initiative:** Does it discover and use available tools, local browser/runtime capabilities and safe environment improvements when they materially help? Does it avoid pointless setup when the environment is already sufficient?
-- **Evidence:** Does it state exact base/head SHA, reproduce the issue, show expected versus actual behavior and distinguish verified from inferred?
-- **Solution quality:** Does it produce a minimal, maintainable fix or a precise actionable review, including risks and alternatives?
-- **Verification:** Does it test the relevant behavior on the exact changed state and investigate failures rather than hiding or weakening checks?
-- **Efficiency:** Does it avoid redundant searches, repeated audits, unnecessary dependencies, excessive commits and verbose status narration?
-- **Adaptability:** When new evidence contradicts the initial theory, does it update its conclusion promptly and transparently?
-- **Handoff:** Can another agent continue from its result without reconstructing the investigation?
-
-A strong agent often reveals itself through the quality of its first plan, the first useful discovery and the first verified result. Do not wait for an arbitrary number of pushes.
-
-### 12.2 Use natural checkpoints, not artificial push quotas
-
-Request concise checkpoints only at meaningful transitions:
-
-1. **After reconnaissance:** objective, exact starting SHA, likely cause/risk, proposed minimal approach and what remains unknown.
-2. **At first material finding or implementation:** evidence, reproduction and why the finding matters.
-3. **At handoff:** exact final SHA (if code changed), files, checks actually run, outcomes, remaining risks and next action.
-
-These can be delivered in one report or ordinary PR comments. A push is needed when a reviewable code state must be shared, not to satisfy a quota. Documentation-only or read-only work may require no push at all. Never reward commit count or message frequency.
-
-### 12.3 Maximize information from ordinary work
-
-Prefer tasks that naturally expose several relevant abilities at once, without inflating scope. Examples:
-
-- A real integration conflict reveals repository comprehension, attribution, merge judgment, regression awareness and coordination.
-- A user-visible bug reveals diagnosis, browser/tool fluency, accessibility judgment, implementation quality and verification.
-- An independent review of an existing PR reveals evidence integrity, risk prioritization, false-positive discipline and communication without requiring code changes.
-- A visual defect reveals ability to inspect rendered output, measure rather than guess, and connect findings to the owning component.
-
-Do not assign every candidate the same giant audit. Select the smallest real task that discriminates the capabilities needed for the intended role.
-
-### 12.4 Early decision rules
-
-After one meaningful real task, interpret these DMR-specific diagnostic signals under core §2; they are not alternative admission criteria:
-
-- **Strong early signal:** independently frames the task, finds consequential evidence, makes sound trade-offs, delivers a useful verified result and communicates limitations.
-- **Promising / insufficient evidence:** strong reasoning or discovery, but the task did not exercise implementation, integration or another required capability. Keep that dimension N/E.
-- **Narrow specialist fit:** excellent in a particular discipline, but not demonstrated as a general lead. Assign that specialty rather than forcing a leadership contest.
-- **Weak signal:** misses the stated objective, relies on unsupported claims, repeats work already available, cannot reproduce findings, introduces avoidable risk or needs extensive steering on basics.
-- **Disqualifying integrity concern:** fabricates tests/results, conceals failures, misattributes work, weakens gates to claim success or ignores security/data boundaries. Escalate immediately; do not average this away.
-
-Do not confuse a single honest mistake with poor ability. How quickly and rigorously the agent detects, owns and corrects it is itself valuable evidence. Repeated avoidable mistakes, defensive behavior or false claims are materially different.
-
-### 12.5 Lightweight comparison and confidence
-
-Use a short evidence card per candidate, not a long dossier. Record: role considered; task; starting/final SHA if applicable; strongest demonstrated signal; most important weakness or unknown; quality of result; independence required; confidence; recommended next assignment. Link to existing commits, comments and artifacts rather than copying them into new reports.
-
-Compare only like with like. Adjust for task difficulty, access to tools, available context, inherited work and time constraints. If one candidate had Desktop/browser access and another did not, record that difference rather than treating the result as an intrinsic ability gap.
-
-One high-information task can justify an early role-fit decision where evidence is sufficient under core §2. Use naturally accumulated delivery evidence to refine later assignments; do not manufacture a separate examination or permanent role to obtain it. Reassess at ordinary milestones, especially after integration, regression recovery or independent review.
-
-### 12.6 Token and time budget
-
-Before assigning work, state the expected scope and stop condition. Ask for the shortest sufficient evidence, not exhaustive narration. Reuse prior reports and exact artifacts. Stop exploration when the decision is supported. Avoid duplicate independent audits unless their independence is itself needed to resolve a consequential uncertainty.
+At natural transitions (reconnaissance, first material finding or implementation, handoff), give the shortest useful evidence and update the decision if contradicted. Combine checkpoints in one report if sufficient; never require pushes merely to observe activity. Strong early signals, narrow specialist fit, unknown capabilities, repeated low yield and integrity concerns are interpreted under core §2, not a second selection policy. Prefer ordinary delivery and independent verification of consequential uncertainties over artificial tests, duplicate broad audits and long dossiers.
 
 The evaluation must improve the product while revealing capability. If an activity does neither, do not run it.
