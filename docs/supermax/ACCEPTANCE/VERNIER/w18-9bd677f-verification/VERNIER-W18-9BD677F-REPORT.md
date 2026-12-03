@@ -318,4 +318,44 @@ No product source, native harness, CI workflow, PR branch, timeout, or retry pol
 
 ### 17.5 Subsequent `#160` movement
 
-At a later API readback, `#160` remained open but advanced to `92f971bc856e37aff2e4188b3f54cd1f9ff7a5f5`. The only delta from `9849234` is `docs/supermax/INTEGRATION-CANDIDATE.md`; no product or native harness file changed. CI run `47201430544` on `92f971bc` was **queued** at that readback. Thus the failure and partial evidence in §17 are historical and exact for `9849234`; they are not a verdict on `92f971bc` or its pending run. The current-head native check is unresolved until that run completes.
+At a later API readback, `#160` remained open but advanced to `92f971bc856e37aff2e4188b3f54cd1f9ff7a5f5`. The only delta from `9849234` is `docs/supermax/INTEGRATION-CANDIDATE.md`; no product or native harness file changed. CI run `47201430544` on `92f971bc` was **queued** at the time of that readback; it has since completed and is documented separately in §18. W31 remains historical exact-head evidence for `9849234` and is not a verdict on `92f971bc`.
+
+---
+
+## 18. `W32` Exact-Head Review on `#160` (`92f971bc856e37aff2e4188b3f54cd1f9ff7a5f5`): Three Independent Gates Failed
+
+This is the exact-head readback for [CI run `47201430544`](https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47201430544), not an update to W31's verdict. The PR remains open. The GitHub compare API shows that `92f971bc` adds just one commit after `9849234`, changing only `docs/supermax/INTEGRATION-CANDIDATE.md`; no product source, native harness, or workflow changed between these heads.
+
+### 18.1 Run result
+
+- The run has **12 jobs: 9 success, 3 failure**. The failed jobs are `Native iOS Safari` (`144593842250`), `Actual AT (macos-15)` (`144593842377`), and `Rendered contrast (webkit)` (`144593842389`). Axe, Windows Actual AT, Chromium and Firefox rendered contrast, app-shell, all three full CodeQL jobs, and Swift CodeQL succeeded.
+- The `Accessibility evidence (…)` Checks are separate evidence-publication/readback checks; their success is not a pass for the failed test jobs.
+- The four current-head payloads below were retrieved from the Checks annotations API, paginated, and decoded with `scripts/lib/evidence-transfer.mjs`. Chunk counts, canonical base64, byte lengths, SHA-256, gzip, and payload revision were verified. Actions artifact metadata was also read; the ZIPs were not downloaded or unpacked.
+
+### 18.2 Native iOS Safari stopped before its first route observation
+
+- The iPhone 17 Pro / iOS 26.5 Simulator booted in `150,149 ms` (under its `480,000 ms` cap); Safari launched in `5,577 ms`. The SafariDriver phase then timed out waiting for a stable native target on `/`: `POST /session/…/execute/sync` aborted at `waitForStableNativeTarget()` (`native-safari.mjs:31`, called from `ios-safari-audit.mjs:287`).
+- The exact-head `ios-safari` payload (`144604188660`, one chunk, 2,636 bytes, SHA-256 `e7fdd58f…e80d3b0d`) records **zero route actions and zero screenshots**. Its `violations: 0` and `incomplete: 0` are empty evidence sets, not a route pass.
+- The independent gesture fallback was attempted, but failed before XCTest while `xcrun simctl spawn … defaults read com.apple.mobilesafari RemoteAutomationEnabled` timed out (`ETIMEDOUT`). The payload separately reports timeouts in Safari preference restoration, system Xcode restoration (`sudo`), and `ps` host-process diagnostics. The `ios-gesture` receipt (`144604243891`, one chunk, 342 bytes, SHA-256 `55a82be8…bd1a505f`) says `phase: not started`, `Native gesture test did not run`, with zero actions/screenshots. **No XCTest execution is evidenced.**
+- The check annotation's generic macOS arm64 capacity notice is informational only; it does not diagnose this run. The direct evidence establishes separate SafariDriver and `xcrun`/cleanup timeouts, not their underlying cause. Do not carry W31's `xcodebuild`-during-build failure onto this head: W31 (`9849234`) saved six Safari screenshots and then its separate XCTest build timed out; W32 (`92f971bc`) failed before saving the first route observation.
+
+### 18.3 macOS VoiceOver / Actual AT reached partial mobile evidence, then its eight-minute deadline
+
+- The `Actual AT (macos-15)` evidence is pinned to `92f971bc` (`144606423908`, 104 chunks, 310,627 bytes, SHA-256 `3b433371…6f00955b`). Its reported result is `timeout` at `mobile evidence outcome`, after `480,002 ms` against an eight-minute (`480,000 ms`) scenario bound. The active outcome action started at `478,904 ms` and had run `1,098 ms` when the summary was captured.
+- The payload retains **56 actions** and **three valid PNG screenshots** (`960×681` each). They include VoiceOver table reading, native zoom/reflow, and mobile scene/evidence-register observations; the last completed mobile action is `mobile evidence basis`. The final `mobile evidence outcome` did not complete or produce a result. The screenshots were hash-verified but not visually reviewed.
+- Axe `violations` and `incomplete` are both zero in the saved scan; that does not turn the timed-out actual VoiceOver scenario into PASS. The payload also records seven `osascript` read errors during warm-up while retaining the preflight phrase “VoiceOver is on.” Neither fact proves why the final bounded action ran out of time. Keep this separate from both iOS Simulator Safari and the W31 run.
+
+### 18.4 WebKit rendered contrast failed its strict pixel-opacity assertion
+
+- The `contrast-webkit` evidence (`144604156888`, 95 chunks, 282,708 bytes, SHA-256 `c2a0ea6f…0debd8802`) reports the exact exception for sample `webkit-390-0 /`: **`Background PNG must be opaque`, `254 !== 255`**, from `rectangleContrast()` (`contrast-pixels.mjs:33`, called by `rendered-contrast.mjs:496`). The run has nine `page-rendered-contrast` records; this WebKit job still failed.
+- This is an observed strict opacity-invariant failure in the contrast measurement path, not a WCAG contrast assertion or proof of a user-visible product contrast defect. The evidence does not establish why that sample's alpha was 254. Chromium and Firefox passed, but neither substitutes for the failed WebKit gate. This is consistent with the previously documented W39 alpha-gate concern; no related source change occurred between `9849234` and `92f971bc`.
+
+### 18.5 Disposition and historical payload separation
+
+- **All three failures remain failures for exact head `92f971bc`.** Native iOS produced no route/touch evidence; macOS VoiceOver produced partial observations but timed out before the final mobile outcome; WebKit rendered contrast stopped at the alpha assertion. No native acceptance PASS is established.
+- The check `Accessibility evidence (native-historical)` (`144609267567`) is attached to the `92f971bc` run but its manifest explicitly names source revision `9849234` (130 chunks; SHA-256 `e922997b…a1c8a618`). It is historical evidence for W31's source revision and is **excluded** from this W32 verdict.
+- Exact failing-job annotations, evidence manifests, screenshot metadata/hashes, artifact metadata, and the head-to-head comparison are preserved in `92f971bc-w32-exact-head-ci-evidence.json`. No product source, native harness, CI workflow, timeout, retry policy, PR branch, or dispatch was changed by this W32 verification. Do not infer a common root cause from the three distinct failure modes.
+
+### 18.6 Subsequent `#160` movement
+
+At a later API readback, `#160` remained open but advanced one commit to `0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac`, parent `92f971bc`. The only changed file in that delta is `scripts/reading-quality-audit.mjs` (14 additions, 6 deletions); its commit message says the SIRIUS palette settle check now reports when the sample surface continues moving. This is an audit-script change, not the Native iOS harness. CI run `47224988002` on `0ce1e` was **in progress**; the Native iOS Safari job (`144676821267`) was also `in_progress` at readback. Therefore §18 is a completed, historical exact-head verdict for `92f971bc`; it does not resolve the new head or its running CI.
