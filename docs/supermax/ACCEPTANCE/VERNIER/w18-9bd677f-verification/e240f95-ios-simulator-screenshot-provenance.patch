@@ -1,0 +1,255 @@
+diff --git a/scripts/lib/simulator-screenshot.mjs b/scripts/lib/simulator-screenshot.mjs
+index 71d25d84..a3b5a59f 100644
+--- a/scripts/lib/simulator-screenshot.mjs
++++ b/scripts/lib/simulator-screenshot.mjs
+@@ -1,16 +1,89 @@
+ import assert from "node:assert/strict";
++import { rmSync } from "node:fs";
++import { crc32 } from "node:zlib";
++import { PNG } from "pngjs";
+ 
+ const PNG_HEADER = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+ const DEVICE_ID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+ 
++/**
++ * Verify that a buffer is a structurally complete, CRC-valid, decodable PNG
++ * (IHDR first with positive dimensions, >= 1 non-empty IDAT, terminal IEND,
++ * and full pixel decompression via pngjs).
++ */
++export function isCompletePng(bytes) {
++  if (!Buffer.isBuffer(bytes) || bytes.length < 45) return false;
++  if (!bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER)) return false;
++
++  let offset = PNG_HEADER.length;
++  let sawIhdr = false;
++  let sawIdat = false;
++  let sawIend = false;
++
++  while (offset < bytes.length) {
++    if (offset + 12 > bytes.length) return false;
++    const length = bytes.readUInt32BE(offset);
++    const type = bytes.toString("ascii", offset + 4, offset + 8);
++    const dataStart = offset + 8;
++    const dataEnd = dataStart + length;
++    const crcEnd = dataEnd + 4;
++    if (crcEnd > bytes.length) return false;
++
++    const expectedCrc = bytes.readUInt32BE(dataEnd);
++    const actualCrc = crc32(bytes.subarray(offset + 4, dataEnd));
++    if (actualCrc !== expectedCrc) return false;
++
++    if (!sawIhdr) {
++      if (type !== "IHDR" || length !== 13) return false;
++      const width = bytes.readUInt32BE(dataStart);
++      const height = bytes.readUInt32BE(dataStart + 4);
++      if (width <= 0 || height <= 0) return false;
++      sawIhdr = true;
++    } else if (type === "IHDR") {
++      return false;
++    } else if (type === "IDAT") {
++      if (length > 0) sawIdat = true;
++    } else if (type === "IEND") {
++      if (length !== 0 || !sawIdat || crcEnd !== bytes.length) return false;
++      sawIend = true;
++    }
++    offset = crcEnd;
++  }
++
++  if (!sawIhdr || !sawIdat || !sawIend) return false;
++
++  try {
++    const decoded = PNG.sync.read(bytes);
++    return (
++      decoded.width > 0 &&
++      decoded.height > 0 &&
++      decoded.data.length === decoded.width * decoded.height * 4
++    );
++  } catch {
++    return false;
++  }
++}
++
++function clearOwnedCapturePath(target) {
++  rmSync(target, { force: true });
++}
++
+ /**
+  * Capture the real Simulator framebuffer. A single ETIMEDOUT may be a transient
+- * simctl transport stall; retry that command once, but never accept a missing or
+- * corrupt PNG, and never retry a different command failure.
++ * simctl transport stall; retry that command once, but never accept a missing,
++ * stale, or corrupt PNG, and never retry a different command failure.
+  */
+-export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45000 }) {
++export function captureSimulatorScreenshot({
++  run,
++  read,
++  clear = clearOwnedCapturePath,
++  udid,
++  file,
++  timeout = 45000,
++}) {
+   assert.equal(typeof run, "function");
+   assert.equal(typeof read, "function");
++  assert.equal(typeof clear, "function");
+   assert.match(udid ?? "", DEVICE_ID);
+   assert.ok(typeof file === "string" && file.length > 0);
+   assert.ok(Number.isInteger(timeout) && timeout > 0);
+@@ -21,6 +94,10 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
+   // about the capture, not about the attempt that happened to return bytes.
+   let timedOut = false;
+   for (let attempt = 1; attempt <= 2; attempt += 1) {
++    // Clear the owned output path before each attempt so an older valid PNG from
++    // a previous local run or attempt cannot survive an ETIMEDOUT.
++    clear(file);
++
+     let commandError;
+     try {
+       run("xcrun", ["simctl", "io", udid, "screenshot", file], { timeout });
+@@ -38,18 +115,14 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
+ 
+     if (commandError && commandError.code !== "ETIMEDOUT") throw commandError;
+     if (commandError) timedOut = true;
+-    if (bytes && Buffer.isBuffer(bytes) && bytes.length > PNG_HEADER.length &&
+-      bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER)) {
++    if (isCompletePng(bytes)) {
+       return { bytes, attempts: attempt, recoveredFromTimeout: timedOut };
+     }
+ 
+     if (!commandError) {
+-      assert.ok(bytes && Buffer.isBuffer(bytes) && bytes.length > PNG_HEADER.length,
+-        "Native simulator display capture must be a real PNG");
+-      assert.ok(bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER),
+-        "Native simulator display capture must be a real PNG");
++      assert.fail("Native simulator display capture must be a real PNG");
+     }
+-    if (attempt === 2) throw commandError ?? new Error("Native simulator display capture failed without a valid PNG");
++    if (attempt === 2) throw lastError ?? new Error("Native simulator display capture failed without a valid PNG");
+   }
+   throw lastError ?? new Error("Native simulator display capture failed without a valid PNG");
+ }
+diff --git a/tests/ios-gesture.test.mjs b/tests/ios-gesture.test.mjs
+index 9993d83e..07e06485 100644
+--- a/tests/ios-gesture.test.mjs
++++ b/tests/ios-gesture.test.mjs
+@@ -14,7 +14,8 @@ import { retryableSimulatorCancellation } from "../scripts/lib/ios-cancellation-
+ import { withFreshGestureSimulator } from "../scripts/lib/ios-fresh-simulator.mjs";
+ import { validateSwiftCodeQL } from "../scripts/check-swift-codeql.mjs";
+ import { packageSwiftEvidence } from "../scripts/publish-swift-codeql-evidence.mjs";
+-import { captureSimulatorScreenshot } from "../scripts/lib/simulator-screenshot.mjs";
++import { PNG } from "pngjs";
++import { captureSimulatorScreenshot, isCompletePng } from "../scripts/lib/simulator-screenshot.mjs";
+ import { projectSafariCapabilities, safariSessionId } from "../scripts/lib/safari-capabilities.mjs";
+ 
+ const origin = "http://127.0.0.1:1234";
+@@ -727,25 +728,79 @@ test("loopback proxy distinguishes client-aborted navigations from upstream rese
+   }
+ });
+ 
+-test("native Simulator screenshot retries only ETIMEDOUT and still requires a valid PNG", () => {
++test("native Simulator screenshot retries only ETIMEDOUT, clears stale output before each attempt, and requires a structurally valid decodable PNG", () => {
+   const udid = "01234567-89ab-cdef-0123-456789abcdef";
+-  const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x01]);
++  const image = new PNG({ width: 1, height: 1 });
++  image.data[0] = 3;
++  image.data[1] = 8;
++  image.data[2] = 14;
++  image.data[3] = 255;
++  const png = PNG.sync.write(image);
++  assert.equal(isCompletePng(png), true);
++
++  // Truncated / malformed fixtures that must be rejected:
++  const missingIend = png.subarray(0, png.length - 12);
++  const truncatedIdat = Buffer.concat([png.subarray(0, png.length - 18), png.subarray(png.length - 12)]);
++  const badCrc = Buffer.from(png);
++  badCrc[png.length - 13] ^= 0xff;
++  const fake24ByteHeaderPlusIend = Buffer.from([
++    0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
++    0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
++    0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82,
++  ]);
++  for (const invalid of [missingIend, truncatedIdat, badCrc, fake24ByteHeaderPlusIend]) {
++    assert.equal(isCompletePng(invalid), false);
++  }
++
+   const timeout = () => Object.assign(new Error("simctl timed out"), { code: "ETIMEDOUT" });
+   const missing = () => Object.assign(new Error("capture not written"), { code: "ENOENT" });
+ 
+   let calls = 0;
++  let cleared = [];
+   const recovered = captureSimulatorScreenshot({
++    clear: (target) => { cleared.push(target); },
+     run: () => { calls += 1; if (calls === 1) throw timeout(); },
+     read: () => { if (calls === 1) throw missing(); return png; },
+     udid, file: "capture.png",
+   });
+   assert.equal(calls, 2);
++  assert.deepEqual(cleared, ["capture.png", "capture.png"]);
+   assert.equal(recovered.attempts, 2);
+   assert.equal(recovered.recoveredFromTimeout, true);
+   assert.deepEqual(recovered.bytes, png);
+ 
++  // Stale-file negative control: if an older valid PNG already exists on disk at
++  // capture.png before captureSimulatorScreenshot is called and simctl times out
++  // without writing a fresh frame, clear(file) removes the stale file before each
++  // attempt so the stale PNG is never mistaken for current-attempt evidence.
++  let diskFile = png;
++  calls = 0;
++  assert.throws(() => captureSimulatorScreenshot({
++    clear: () => { diskFile = null; },
++    run: () => { calls += 1; throw timeout(); },
++    read: () => { if (!diskFile) throw missing(); return diskFile; },
++    udid, file: "capture.png",
++  }), /simctl timed out/);
++  assert.equal(calls, 2);
++  assert.equal(diskFile, null);
++
++  // Truncated capture written during ETIMEDOUT on attempt 1 must not be accepted;
++  // it must retry and report recoveredFromTimeout: true when attempt 2 succeeds.
++  calls = 0;
++  const recoveredFromTruncated = captureSimulatorScreenshot({
++    clear: () => {},
++    run: () => { calls += 1; if (calls === 1) throw timeout(); },
++    read: () => (calls === 1 ? missingIend : png),
++    udid, file: "capture.png",
++  });
++  assert.equal(calls, 2);
++  assert.equal(recoveredFromTruncated.attempts, 2);
++  assert.equal(recoveredFromTruncated.recoveredFromTimeout, true);
++  assert.deepEqual(recoveredFromTruncated.bytes, png);
++
+   calls = 0;
+   const writtenDespiteTimeout = captureSimulatorScreenshot({
++    clear: () => {},
+     run: () => { calls += 1; throw timeout(); },
+     read: () => png, udid, file: "capture.png",
+   });
+@@ -755,21 +810,18 @@ test("native Simulator screenshot retries only ETIMEDOUT and still requires a va
+ 
+   calls = 0;
+   assert.throws(() => captureSimulatorScreenshot({
++    clear: () => {},
+     run: () => { calls += 1; throw Object.assign(new Error("permission denied"), { code: "EPERM" }); },
+     read: () => png, udid, file: "capture.png",
+   }), /permission denied/);
+   assert.equal(calls, 1);
+ 
+-  calls = 0;
+-  assert.throws(() => captureSimulatorScreenshot({
+-    run: () => { calls += 1; throw timeout(); },
+-    read: () => { throw missing(); }, udid, file: "capture.png",
+-  }), /simctl timed out/);
+-  assert.equal(calls, 2);
+-
+-  assert.throws(() => captureSimulatorScreenshot({
+-    run: () => {}, read: () => Buffer.from("not a PNG"), udid, file: "capture.png",
+-  }), /real PNG/);
++  for (const invalid of [Buffer.from("not a PNG"), missingIend, truncatedIdat, badCrc, fake24ByteHeaderPlusIend]) {
++    assert.throws(() => captureSimulatorScreenshot({
++      clear: () => {},
++      run: () => {}, read: () => invalid, udid, file: "capture.png",
++    }), /real PNG/);
++  }
+ });
+ 
+ test("native baseline failures retain the URL and nested transport cause without retry", async () => {

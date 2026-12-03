@@ -1,0 +1,55 @@
+diff --git a/scripts/assistive-audit.mjs b/scripts/assistive-audit.mjs
+index 318fa626..03e66aca 100644
+--- a/scripts/assistive-audit.mjs
++++ b/scripts/assistive-audit.mjs
+@@ -200,10 +200,31 @@ async function assertEvidenceDisclosure(id) {
+   }
+   throw new Error(`The actual article deep link did not reveal ${id}`);
+ }
++async function openVoiceOverItemChooser(label, expected = voiceOverChooserSpeech) {
++  const automatic = await action(
++    label,
++    () => reader.perform(reader.commanderCommands.ITEM_CHOOSER, navigationOptions),
++    expected,
++    { required: false, observeDuring: true },
++  );
++  if (expected.test(automatic.join(" "))) return automatic;
++  // Safari 27.2 on an English macOS runner can announce its address-bar
++  // "Page Menu, Translation Available" badge while the Item Chooser is opening,
++  // overwriting the chooser's initial phrase in VoiceOver's single-slot last
++  // phrase buffer even though Item Chooser is open on screen (observed on 9bd677f).
++  // Request a read-only Describe Item once without re-issuing ITEM_CHOOSER (which
++  // is a toggle and would close the open chooser) and still require expected speech.
++  return action(
++    `${label}: VoiceOver Describe Item`,
++    () => perform(reader.keyboardCommands.describeItem, navigationOptions),
++    expected,
++    { observeDuring: true },
++  );
++}
+ async function positionAtDocumentStart(prefix, probe) {
+   if (mac) {
+     await macOSActivate(MacOSApplications.Safari);
+-    await action(`${prefix} Item Chooser`, () => reader.perform(reader.commanderCommands.ITEM_CHOOSER, navigationOptions), /item chooser|VoiceOver Menu|On item\s+(?:Перейти к содержимому\.\s*Page Menu|Шоу Трумана: человек, который заметил камеру)/i);
++    await openVoiceOverItemChooser(`${prefix} Item Chooser`, /item chooser|VoiceOver Menu|On item\s+(?:vertical splitter|Перейти к содержимому\.\s*Page Menu|Шоу Трумана: человек, который заметил камеру)/i);
+     await action(`${prefix} web content selection`, () => typeVoiceOverQuery(reader, "web content", navigationOptions), /web content/i, { observeDuring: true });
+     await action(`${prefix} web content chosen`, () => reader.press("Enter", navigationOptions), /web content/i);
+     await enterVoiceOverWebArea(prefix, probe);
+@@ -254,7 +275,7 @@ try {
+     await macOSActivate(MacOSApplications.Safari);
+     // Initial-only capture can return while Item Chooser is still dismissing;
+     // the following interact then lands outside, not inside, the web area.
+-    await action("VoiceOver Item Chooser", () => reader.perform(reader.commanderCommands.ITEM_CHOOSER, navigationOptions), voiceOverChooserSpeech);
++    await openVoiceOverItemChooser("VoiceOver Item Chooser", voiceOverChooserSpeech);
+     await action("VoiceOver web content selection", () => typeVoiceOverQuery(reader, "web content", navigationOptions), /web content/i, { observeDuring: true });
+     await action("VoiceOver web content chosen", () => reader.press("Enter", navigationOptions), /web content/i);
+     // With the real page (no injected marker), interact reaches its skip link.
+@@ -416,7 +437,7 @@ try {
+   // at the measured ~320 CSS-pixel browser UI zoom, not a simulated AT tree.
+   if (mac) {
+     await macOSActivate(MacOSApplications.Safari);
+-    await action("mobile VoiceOver Item Chooser", () => reader.perform(reader.commanderCommands.ITEM_CHOOSER, navigationOptions), voiceOverChooserSpeech);
++    await openVoiceOverItemChooser("mobile VoiceOver Item Chooser", voiceOverChooserSpeech);
+     await action("mobile VoiceOver web content selection", () => typeVoiceOverQuery(reader, "web content", navigationOptions), /web content/i, { observeDuring: true });
+     await action("mobile VoiceOver web content chosen", () => reader.press("Enter", navigationOptions), /web content/i);
+     await enterVoiceOverWebArea("mobile VoiceOver", "mobileFocusProbe");

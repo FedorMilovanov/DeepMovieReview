@@ -1,0 +1,26 @@
+diff --git a/scripts/lib/style-sources.mjs b/scripts/lib/style-sources.mjs
+index 2227b6c4..84708411 100644
+--- a/scripts/lib/style-sources.mjs
++++ b/scripts/lib/style-sources.mjs
+@@ -5,7 +5,7 @@ import { dirname, resolve, relative, join } from "node:path";
+ export function readStylesheet(path, ancestors = []) {
+   const absolute = resolve(path);
+   if (ancestors.includes(absolute)) throw new Error(`CSS import cycle: ${path}`);
+-  return readFileSync(absolute, "utf8").replace(
++  return readFileSync(absolute, "utf8").replaceAll("\r\n", "\n").replace(
+     /@import\s+["'](\.[^"']+)["']\s*;/g,
+     (_, target) => readStylesheet(resolve(dirname(absolute), target), [...ancestors, absolute]),
+   );
+diff --git a/tests/full-codeql.test.mjs b/tests/full-codeql.test.mjs
+index ae84013e..87bd0ed2 100644
+--- a/tests/full-codeql.test.mjs
++++ b/tests/full-codeql.test.mjs
+@@ -21,7 +21,7 @@ function report(language) {
+ }
+ 
+ test("full CodeQL keeps the database upload permission without enabling conflicting SARIF upload", () => {
+-  const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
++  const workflow = readFileSync(".github/workflows/ci.yml", "utf8").replaceAll("\r\n", "\n");
+   const job = workflow.match(/^  full-codeql:\n([\s\S]*?)(?=^  [a-z][a-z0-9-]*:\n|$(?![\s\S]))/m)?.[1];
+   assert.ok(job, "The full CodeQL job must exist");
+   const permissions = job.match(/^    permissions:\n([\s\S]*?)(?=^    \S)/m)?.[1];
