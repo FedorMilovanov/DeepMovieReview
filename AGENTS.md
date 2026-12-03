@@ -59,4 +59,4 @@ Route `params` and `searchParams` are asynchronous. Keep client boundaries narro
 
 ## Multi-agent work and evaluation
 
-For agent selection, role assignment, evidence attribution, provisional ratings and real-work trials, follow docs/AGENT-EVALUATION-AND-ROLE-GOVERNANCE.md. First-round audits are provisional; do not infer sustained implementation or delivery ability without observing real work cycles.
+For Arena assignments and admission, use the single [AuditRepo Arena Core](https://github.com/FedorMilovanov/AuditRepo/blob/main/references/ARENA_CORE_PROMPT.md) after AuditRepo #630 is integrated. [DMR evaluation reference](docs/AGENT-EVALUATION-AND-ROLE-GOVERNANCE.md) adds local diagnostic dimensions and historical evidence, not another prompt, screening gate or set of mandatory trials. Respect current owner-authorized MAX/SOLO and project restrictions.
