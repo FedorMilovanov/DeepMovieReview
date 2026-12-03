@@ -175,6 +175,36 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
   // open, and it points the next question at these nine entries: with
   // declared == recorded, otherBlocking empty and loadEventStart 0, nothing
   // the probe enumerates holds this load. Name them, bounded, as observations.
+  // R75 / W41. W40 named the unattributed population and it turned out to be
+  // PRELOADED WEBFONTS (check 144343609168 at 725691f: inter-latin.woff2,
+  // inter-cyrillic.woff2, oswald-latin.woff2, oswald-cyrillic.woff2,
+  // jetbrains-mono-latin.woff2, all link-initiated). Fonts are the one
+  // load-blocking population 'declared' never counted — it covers scripts,
+  // styles and images only. Resource Timing does not enumerate in-flight
+  // requests (R53 / D65), so 'declared == recorded' can hold while a font is
+  // still being fetched and holds load.
+  //
+  // FontFace.status is a DIRECT statement by the engine that a face is loading,
+  // not an inference from a size — which is why it may name a holder where the
+  // retracted size signal could not. Absent API is UNMEASURED (null), never 0.
+  const fontSet = document.fonts ?? null;
+  let fontFaces = null, fontPending = [];
+  if (fontSet && typeof fontSet.forEach === 'function') {
+    const byStatus = {};
+    let total = 0;
+    fontSet.forEach(face => {
+      total += 1;
+      const status = String(face.status ?? 'unknown');
+      byStatus[status] = (byStatus[status] ?? 0) + 1;
+      if (status === 'loading' || status === 'error') {
+        if (fontPending.length < 5) fontPending.push({ family: String(face.family ?? ''), status });
+      }
+    });
+    fontFaces = { total, byStatus, setStatus: String(fontSet.status ?? 'unknown'), pending: fontPending };
+  }
+  // Держателем называется только незавершённая загрузка лица — прямой факт
+  // движка. Ошибка лица load не держит, поэтому она наблюдение, а не держатель.
+  const fontHolders = fontFaces && (fontFaces.byStatus.loading ?? 0) > 0 ? ['fonts'] : [];
   const unattributedEntries = sameOriginEntries.filter(e => kindOf(e.name) === null).slice(0, 5)
     .map(e => ({ name: short(e.name), type: e.initiatorType, responseEnd: Math.round(e.responseEnd), sizesReported: nonZero(e) }));
   const unattributedCount = sameOriginEntries.filter(e => kindOf(e.name) === null).length;
@@ -185,7 +215,8 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
   const sameOriginEntryCount = sameOriginEntries.length;
   // Держателями называет только то, что не зависит от движка: подсчёт узлов,
   // уже отсечённый по наступившему load. Нулевые размеры — наблюдение, не вывод.
-  const suspected = countSuspected;
+  // W34 правило то же: молчим ТОЛЬКО при достоверно наступившем load.
+  const suspected = loadFired === true ? [] : [...new Set([...countSuspected, ...fontHolders])];
   const round = v => (typeof v === 'number' ? Math.round(v) : null);
   // R72 / W37. Both times the discriminating field was cut off: the annotation
   // limit is 3400 chars and sizeReporting sat AFTER the bulk arrays, so the one
@@ -194,6 +225,7 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
   return { loadFired, suspected, countSuspected, countSuspectedRaw,
     sizeSignal: 'observation-only', sizeReporting, sizeReportingByKind, zeroResponseCount, sameOriginEntryCount,
     readyState, initiatorTypes, otherBlocking, unattributedCount, unattributedEntries,
+    fontFaces, fontHolders,
     declared, recorded,
     navigation: nav ? { type: nav.type, responseEnd: round(nav.responseEnd), domContentLoaded: round(nav.domContentLoadedEventEnd), loadEventStart: round(nav.loadEventStart), loadEventEnd: round(nav.loadEventEnd) } : null,
     zeroResponse,

@@ -1,0 +1,37 @@
+{
+  "claim": "The hosted shape that no instrument could name is now reproducible locally.",
+  "shape": {
+    "ci": {
+      "loadFired": false,
+      "readyState": "interactive",
+      "declaredEqualsRecorded": true,
+      "suspected": []
+    },
+    "localFontStalled": {
+      "loadFired": false,
+      "readyState": "interactive",
+      "declaredEqualsRecorded": true,
+      "suspectedBeforeW41": [],
+      "suspectedAfterW41": [
+        "fonts"
+      ]
+    }
+  },
+  "matches": [
+    "loadFired false",
+    "readyState interactive",
+    "declared == recorded",
+    "count hint empty"
+  ],
+  "whatThisProves": "A pending webfont holds the load event, is invisible to the declared/recorded arithmetic (fonts were never counted), and FontFace.status states it directly. W41 names it.",
+  "whatThisDoesNotProve": "That the hosted failure IS a font. On the hosted payload every named font had responseEnd > 0 and reported sizes, i.e. those five completed. document.fonts was not published there because W41 is new; the next run will show whether any face is loading at the timeout.",
+  "firstProbeMiss": "The first run of this probe searched the HTML for a font preload and found none — fonts are declared in CSS via @font-face. All font scenarios were no-ops and were reported UNMEASURED, not as a negative result. Intercepting by URL pattern produced the control.",
+  "positiveControl": "font-stalled: 6 faces loading, families Inter Variable / Oswald Variable / JetBrains Mono Variable named",
+  "negativeControls": [
+    "healthy: nothing named",
+    "font-aborted: 6 faces error, load fired, nothing named",
+    "sheet-stalled: still named by the count hint"
+  ],
+  "interceptedFont": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+  "fontsIntercepted": 6
+}

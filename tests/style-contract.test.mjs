@@ -4030,3 +4030,79 @@ test("W40b: a per-kind calibrator would still fabricate holders on Playwright We
   const perKindWouldName = shape.sizeReportingByKind.scripts.nonZero > 0 && shape.zeroResponseCount > 0;
   assert.equal(perKindWouldName, true, "this is exactly the shape a per-kind rule would misjudge");
 });
+
+test("W41: fonts are counted, and a loading face is a holder the engine states directly", async () => {
+  const { LOAD_PROBE_EXPRESSION } = await import("../scripts/lib/load-diagnostics.mjs");
+  const { runInNewContext } = await import("node:vm");
+  const { readFileSync } = await import("node:fs");
+
+  // W40 назвал неприписанную популяцию — это оказались предзагруженные шрифты.
+  const payoff = JSON.parse(readFileSync(
+    new URL("./../docs/supermax/AUDITS/evidence/round75/w40-payoff-unattributed-are-fonts.json", import.meta.url), "utf8"));
+  assert.equal(payoff.finding.theUnattributedPopulationIsFonts, true);
+  assert.ok(payoff.measured.unattributedEntries.every(e => e.name.endsWith(".woff2")));
+  assert.deepEqual(payoff.measured.declared, payoff.measured.recorded,
+    "declared never counted fonts, so it balances while a font may hold load");
+  assert.equal(payoff.finding.notClaimed.includes("does NOT prove"), true, "the population is named, not the culprit");
+
+  const probe = ({ faces, setStatus = "loaded", loadEventStart = 0, fonts = true }) => {
+    const context = {
+      location: { href: "http://x/page", origin: "http://x" }, URL,
+      HTMLScriptElement: { prototype: { noModule: false } },
+      performance: { getEntriesByType: kind => (kind === "resource" ? [] : [{ type: "navigate", responseEnd: 156, domContentLoadedEventEnd: 183, loadEventStart, loadEventEnd: loadEventStart ? loadEventStart + 1 : 0 }]) },
+      document: { readyState: "interactive", images: [], querySelectorAll: () => [] },
+    };
+    if (fonts) context.document.fonts = { status: setStatus, forEach: cb => faces.forEach(cb) };
+    return JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, context)));
+  };
+  const face = (family, status) => ({ family, status });
+
+  // Лицо загружается — движок говорит это прямо, держатель назван.
+  const loading = probe({ faces: [face("Inter", "loaded"), face("Oswald", "loading")] });
+  assert.deepEqual(loading.fontFaces.byStatus, { loaded: 1, loading: 1 });
+  assert.equal(loading.fontFaces.total, 2);
+  assert.deepEqual(loading.fontFaces.pending, [{ family: "Oswald", status: "loading" }]);
+  assert.deepEqual(loading.fontHolders, ["fonts"]);
+  assert.deepEqual(loading.suspected, ["fonts"]);
+  assert.deepEqual(loading.countSuspected, [], "the arithmetic hint is untouched");
+
+  // Все загружены — держателя нет, даже если load ещё не наступил.
+  const done = probe({ faces: [face("Inter", "loaded"), face("Oswald", "loaded")] });
+  assert.deepEqual(done.fontHolders, []);
+  assert.deepEqual(done.suspected, []);
+  assert.equal(done.loadFired, false);
+
+  // unloaded не держит load: лицо не запрошено.
+  const idle = probe({ faces: [face("Inter", "unloaded")] });
+  assert.deepEqual(idle.fontHolders, []);
+  assert.deepEqual(idle.fontFaces.pending, [], "an unrequested face is not pending");
+
+  // Ошибка лица — наблюдение, а не держатель: она load не держит.
+  const broken = probe({ faces: [face("Inter", "error")] });
+  assert.deepEqual(broken.fontFaces.pending, [{ family: "Inter", status: "error" }]);
+  assert.deepEqual(broken.fontHolders, []);
+  assert.deepEqual(broken.suspected, []);
+
+  // Наступивший load: держать нечему, наблюдение остаётся.
+  const fired = probe({ faces: [face("Oswald", "loading")], loadEventStart: 300 });
+  assert.equal(fired.loadFired, true);
+  assert.deepEqual(fired.fontHolders, ["fonts"], "the engine fact is still published");
+  assert.deepEqual(fired.suspected, [], "but nothing holds an event that already fired");
+
+  // API нет — UNMEASURED, а не выдуманный ноль.
+  const absent = probe({ faces: [], fonts: false });
+  assert.equal(absent.fontFaces, null);
+  assert.deepEqual(absent.fontHolders, []);
+  assert.deepEqual(absent.suspected, []);
+
+  // Список ограничен пятью, счётчик — нет.
+  const many = probe({ faces: Array.from({ length: 9 }, (_, i) => face(`F${i}`, "loading")) });
+  assert.equal(many.fontFaces.total, 9);
+  assert.equal(many.fontFaces.byStatus.loading, 9);
+  assert.equal(many.fontFaces.pending.length, 5);
+
+  // W37: наблюдение идёт до массивов.
+  const keys = Object.keys(loading);
+  assert.ok(keys.indexOf("fontFaces") < keys.indexOf("resources"));
+  assert.ok(JSON.stringify(loading).slice(0, 800).includes("fontFaces"));
+});

@@ -1,0 +1,191 @@
+{
+  "provenance": {
+    "source": "app-shell check-run 144343609168 annotations, run 47131910854",
+    "checkHead": "725691f88afc15fb2bec56394118638749adfab9",
+    "engine": "Playwright WebKit (mobile-path-audit)",
+    "route": "/films/the-truman-show/article?spoilers=major",
+    "parsedFrom": "the visible annotation prefix up to the zeroResponse array, which the 3400-char limit cut mid-element; that array is excluded, nothing past the cut is reconstructed"
+  },
+  "measured": {
+    "unattributedCount": 16,
+    "unattributedEntries": [
+      {
+        "name": "inter-latin.woff2",
+        "type": "link",
+        "responseEnd": 172,
+        "sizesReported": true
+      },
+      {
+        "name": "inter-cyrillic.woff2",
+        "type": "link",
+        "responseEnd": 173,
+        "sizesReported": true
+      },
+      {
+        "name": "oswald-latin.woff2",
+        "type": "link",
+        "responseEnd": 173,
+        "sizesReported": true
+      },
+      {
+        "name": "oswald-cyrillic.woff2",
+        "type": "link",
+        "responseEnd": 173,
+        "sizesReported": true
+      },
+      {
+        "name": "jetbrains-mono-latin.woff2",
+        "type": "link",
+        "responseEnd": 173,
+        "sizesReported": true
+      }
+    ],
+    "sizeReportingByKind": {
+      "styles": {
+        "entries": 3,
+        "nonZero": 0,
+        "zero": 3
+      },
+      "unattributed": {
+        "entries": 16,
+        "nonZero": 15,
+        "zero": 1
+      },
+      "scripts": {
+        "entries": 13,
+        "nonZero": 3,
+        "zero": 10
+      }
+    },
+    "initiatorTypes": {
+      "link": 11,
+      "script": 12,
+      "fetch": 9
+    },
+    "declared": {
+      "scripts": 13,
+      "styles": 3,
+      "images": 0
+    },
+    "recorded": {
+      "scripts": 13,
+      "styles": 3,
+      "images": 0
+    },
+    "otherBlocking": {},
+    "readyState": "interactive",
+    "navigation": {
+      "type": "navigate",
+      "responseEnd": 156,
+      "domContentLoaded": 183,
+      "loadEventStart": 0,
+      "loadEventEnd": 0
+    },
+    "loadFired": false,
+    "suspected": [],
+    "zeroResponseCount": 14
+  },
+  "finding": {
+    "theUnattributedPopulationIsFonts": true,
+    "named": [
+      "inter-latin.woff2",
+      "inter-cyrillic.woff2",
+      "oswald-latin.woff2",
+      "oswald-cyrillic.woff2",
+      "jetbrains-mono-latin.woff2"
+    ],
+    "allFiveAreLinkInitiated": true,
+    "allFiveReportSizes": true,
+    "whyThisMatters": "W40 named the only population that reports sizes on this engine, and it turns out to be preloaded webfonts. Fonts are the one load-blocking population the probe never counted: declared covers scripts, styles and images only. A font that is requested but never completes is therefore invisible to the count hint, and Resource Timing does not enumerate in-flight requests (R53/D65), so declared == recorded can hold while a font holds load.",
+    "notClaimed": "This does NOT prove a font holds this particular load. All five named fonts have responseEnd > 0 and report sizes, so these five completed. 16 unattributed entries exist and only 5 are published; the other 11 are not named. The observation identifies the population, not the culprit."
+  },
+  "payload": {
+    "network": {
+      "pending": [],
+      "failed": [],
+      "nonOk": []
+    },
+    "loadFired": false,
+    "suspected": [],
+    "countSuspected": [],
+    "countSuspectedRaw": [],
+    "sizeSignal": "observation-only",
+    "sizeReporting": "populated",
+    "sizeReportingByKind": {
+      "styles": {
+        "entries": 3,
+        "nonZero": 0,
+        "zero": 3
+      },
+      "unattributed": {
+        "entries": 16,
+        "nonZero": 15,
+        "zero": 1
+      },
+      "scripts": {
+        "entries": 13,
+        "nonZero": 3,
+        "zero": 10
+      }
+    },
+    "zeroResponseCount": 14,
+    "sameOriginEntryCount": 32,
+    "readyState": "interactive",
+    "initiatorTypes": {
+      "link": 11,
+      "script": 12,
+      "fetch": 9
+    },
+    "otherBlocking": {},
+    "unattributedCount": 16,
+    "unattributedEntries": [
+      {
+        "name": "inter-latin.woff2",
+        "type": "link",
+        "responseEnd": 172,
+        "sizesReported": true
+      },
+      {
+        "name": "inter-cyrillic.woff2",
+        "type": "link",
+        "responseEnd": 173,
+        "sizesReported": true
+      },
+      {
+        "name": "oswald-latin.woff2",
+        "type": "link",
+        "responseEnd": 173,
+        "sizesReported": true
+      },
+      {
+        "name": "oswald-cyrillic.woff2",
+        "type": "link",
+        "responseEnd": 173,
+        "sizesReported": true
+      },
+      {
+        "name": "jetbrains-mono-latin.woff2",
+        "type": "link",
+        "responseEnd": 173,
+        "sizesReported": true
+      }
+    ],
+    "declared": {
+      "scripts": 13,
+      "styles": 3,
+      "images": 0
+    },
+    "recorded": {
+      "scripts": 13,
+      "styles": 3,
+      "images": 0
+    },
+    "navigation": {
+      "type": "navigate",
+      "responseEnd": 156,
+      "domContentLoaded": 183,
+      "loadEventStart": 0,
+      "loadEventEnd": 0
+    }
+  }
+}
