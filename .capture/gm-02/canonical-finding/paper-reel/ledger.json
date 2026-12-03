@@ -1,0 +1,614 @@
+[
+ {
+  "route": "truman",
+  "before": {
+   "pages": 18,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 3,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [
+    2
+   ],
+   "medianFill": 0.8439,
+   "atOnly": 3,
+   "scrollers": 1
+  },
+  "after": {
+   "pages": 18,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 3,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [
+    2
+   ],
+   "medianFill": 0.8439,
+   "atOnly": 3,
+   "scrollers": 1
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "imagesBefore": [
+   [
+    44,
+    41,
+    396,
+    195
+   ],
+   [
+    44,
+    62,
+    396,
+    261
+   ],
+   [
+    44,
+    633,
+    396,
+    780
+   ],
+   [
+    346,
+    154,
+    538,
+    282
+   ]
+  ],
+  "imagesAfter": [
+   [
+    44,
+    41,
+    396,
+    195
+   ],
+   [
+    44,
+    62,
+    396,
+    261
+   ],
+   [
+    44,
+    633,
+    396,
+    780
+   ],
+   [
+    346,
+    154,
+    538,
+    282
+   ]
+  ]
+ },
+ {
+  "route": "making",
+  "before": {
+   "pages": 72,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.9227,
+   "atOnly": 0,
+   "scrollers": 0
+  },
+  "after": {
+   "pages": 72,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.9227,
+   "atOnly": 0,
+   "scrollers": 0
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "imagesBefore": [
+   [
+    44,
+    188,
+    553,
+    473
+   ]
+  ],
+  "imagesAfter": [
+   [
+    44,
+    188,
+    553,
+    473
+   ]
+  ]
+ },
+ {
+  "route": "fast",
+  "before": {
+   "pages": 20,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 3,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.775,
+   "atOnly": 3,
+   "scrollers": 2
+  },
+  "after": {
+   "pages": 20,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 3,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.775,
+   "atOnly": 3,
+   "scrollers": 2
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "imagesBefore": [
+   [
+    44,
+    65,
+    396,
+    212
+   ]
+  ],
+  "imagesAfter": [
+   [
+    44,
+    65,
+    396,
+    212
+   ]
+  ]
+ },
+ {
+  "route": "pilot",
+  "before": {
+   "pages": 14,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 2,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [
+    7
+   ],
+   "medianFill": 0.7607,
+   "atOnly": 2,
+   "scrollers": 1
+  },
+  "after": {
+   "pages": 14,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 2,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [
+    7
+   ],
+   "medianFill": 0.7607,
+   "atOnly": 2,
+   "scrollers": 1
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "imagesBefore": [
+   [
+    44,
+    65,
+    396,
+    212
+   ]
+  ],
+  "imagesAfter": [
+   [
+    44,
+    65,
+    396,
+    212
+   ]
+  ]
+ },
+ {
+  "route": "second",
+  "before": {
+   "pages": 4,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 1,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.7853,
+   "atOnly": 1,
+   "scrollers": 0
+  },
+  "after": {
+   "pages": 4,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 1,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.7853,
+   "atOnly": 1,
+   "scrollers": 0
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "imagesBefore": [
+   [
+    44,
+    65,
+    396,
+    212
+   ]
+  ],
+  "imagesAfter": [
+   [
+    44,
+    65,
+    396,
+    212
+   ]
+  ]
+ },
+ {
+  "route": "methodology",
+  "before": {
+   "pages": 6,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [
+    3
+   ],
+   "medianFill": 0.7803,
+   "atOnly": 0,
+   "scrollers": 0
+  },
+  "after": {
+   "pages": 6,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [
+    3
+   ],
+   "medianFill": 0.7803,
+   "atOnly": 0,
+   "scrollers": 0
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "imagesBefore": [
+   [
+    44,
+    64,
+    396,
+    262
+   ]
+  ],
+  "imagesAfter": [
+   [
+    44,
+    64,
+    396,
+    262
+   ]
+  ]
+ },
+ {
+  "route": "home",
+  "before": {
+   "pages": 4,
+   "lost": 1,
+   "lostWords": [
+    "РАЗРАБОТКЕ"
+   ],
+   "clipped": 1,
+   "pastEdge": 8,
+   "stranded": 0,
+   "sparse": [
+    1
+   ],
+   "medianFill": 0.594,
+   "atOnly": 0,
+   "scrollers": 1
+  },
+  "after": {
+   "pages": 4,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [
+    1
+   ],
+   "medianFill": 0.7549,
+   "atOnly": 0,
+   "scrollers": 0
+  },
+  "tokensLost": [],
+  "tokensGained": [
+   "РАЗРАБОТКЕ"
+  ],
+  "imagesBefore": [
+   [
+    43,
+    40,
+    553,
+    328
+   ],
+   [
+    71,
+    99,
+    461,
+    256
+   ],
+   [
+    473,
+    99,
+    525,
+    256
+   ]
+  ],
+  "imagesAfter": [
+   [
+    43,
+    40,
+    553,
+    328
+   ],
+   [
+    71,
+    99,
+    525,
+    281
+   ],
+   [
+    71,
+    364,
+    525,
+    546
+   ]
+  ]
+ },
+ {
+  "route": "films",
+  "before": {
+   "pages": 1,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.6759,
+   "atOnly": 0,
+   "scrollers": 0
+  },
+  "after": {
+   "pages": 1,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.6759,
+   "atOnly": 0,
+   "scrollers": 0
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "imagesBefore": [],
+  "imagesAfter": []
+ },
+ {
+  "route": "living-frame",
+  "before": {
+   "pages": 4,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 1,
+   "sparse": [],
+   "medianFill": 0.7888,
+   "atOnly": 0,
+   "scrollers": 0
+  },
+  "after": {
+   "pages": 4,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.8062,
+   "atOnly": 0,
+   "scrollers": 0
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "imagesBefore": [],
+  "imagesAfter": []
+ },
+ {
+  "route": "six-lenses",
+  "before": {
+   "pages": 3,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.7815,
+   "atOnly": 0,
+   "scrollers": 1
+  },
+  "after": {
+   "pages": 3,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.7815,
+   "atOnly": 0,
+   "scrollers": 1
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "imagesBefore": [],
+  "imagesAfter": []
+ },
+ {
+  "route": "moral-lens",
+  "before": {
+   "pages": 2,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.6045,
+   "atOnly": 0,
+   "scrollers": 0
+  },
+  "after": {
+   "pages": 2,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.6045,
+   "atOnly": 0,
+   "scrollers": 0
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "imagesBefore": [],
+  "imagesAfter": []
+ },
+ {
+  "route": "scene-autopsy",
+  "before": {
+   "pages": 4,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.719,
+   "atOnly": 0,
+   "scrollers": 0
+  },
+  "after": {
+   "pages": 4,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.719,
+   "atOnly": 0,
+   "scrollers": 0
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "imagesBefore": [],
+  "imagesAfter": []
+ },
+ {
+  "route": "narrative",
+  "before": {
+   "pages": 3,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.946,
+   "atOnly": 0,
+   "scrollers": 0
+  },
+  "after": {
+   "pages": 3,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.946,
+   "atOnly": 0,
+   "scrollers": 0
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "imagesBefore": [],
+  "imagesAfter": []
+ },
+ {
+  "route": "observatory",
+  "before": {
+   "pages": 3,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.7533,
+   "atOnly": 0,
+   "scrollers": 0
+  },
+  "after": {
+   "pages": 3,
+   "lost": 0,
+   "lostWords": [],
+   "clipped": 0,
+   "pastEdge": 0,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.7533,
+   "atOnly": 0,
+   "scrollers": 0
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "imagesBefore": [],
+  "imagesAfter": []
+ }
+]

@@ -1,0 +1,246 @@
+{
+ "before": {
+  "pages": 4,
+  "stranded": 0,
+  "clipped": 1,
+  "pastEdge": 8,
+  "track": null,
+  "cards": null,
+  "medianFill": 0.594,
+  "posters": [
+   [
+    2,
+    71.2,
+    99.0,
+    461.2,
+    255.7
+   ],
+   [
+    2,
+    473.2,
+    99.0,
+    525.0,
+    255.7
+   ]
+  ],
+  "posterWidthsPt": [
+   390.0,
+   51.8
+  ]
+ },
+ "vtwo": {
+  "pages": 4,
+  "stranded": 0,
+  "clipped": 0,
+  "pastEdge": 0,
+  "track": {
+   "w": 604,
+   "sw": 604,
+   "cw": 604,
+   "display": "grid",
+   "cols": "293.906px 293.922px"
+  },
+  "cards": [
+   {
+    "w": 294,
+    "h": 123,
+    "left": 38,
+    "right": 332
+   },
+   {
+    "w": 294,
+    "h": 123,
+    "left": 348,
+    "right": 642
+   }
+  ],
+  "medianFill": 0.5474,
+  "posters": [
+   [
+    2,
+    71.2,
+    99.0,
+    291.8,
+    187.7
+   ],
+   [
+    2,
+    303.8,
+    99.0,
+    524.2,
+    187.7
+   ]
+  ],
+  "posterWidthsPt": [
+   220.6,
+   220.4
+  ]
+ },
+ "vlist": {
+  "pages": 4,
+  "stranded": 0,
+  "clipped": 0,
+  "pastEdge": 0,
+  "track": {
+   "w": 604,
+   "sw": 604,
+   "cw": 604,
+   "display": "block",
+   "cols": "none"
+  },
+  "cards": [
+   {
+    "w": 604,
+    "h": 253,
+    "left": 38,
+    "right": 642
+   },
+   {
+    "w": 604,
+    "h": 253,
+    "left": 38,
+    "right": 642
+   }
+  ],
+  "medianFill": 0.6543,
+  "posters": [
+   [
+    2,
+    71.2,
+    99.0,
+    524.9,
+    281.2
+   ],
+   [
+    2,
+    71.2,
+    300.8,
+    524.9,
+    483.0
+   ]
+  ],
+  "posterWidthsPt": [
+   453.7,
+   453.7
+  ]
+ },
+ "vwide": {
+  "pages": 4,
+  "stranded": 0,
+  "clipped": 0,
+  "pastEdge": 0,
+  "track": {
+   "w": 604,
+   "sw": 604,
+   "cw": 604,
+   "display": "grid",
+   "cols": "603.828px"
+  },
+  "cards": [
+   {
+    "w": 604,
+    "h": 253,
+    "left": 38,
+    "right": 642
+   },
+   {
+    "w": 604,
+    "h": 253,
+    "left": 38,
+    "right": 642
+   }
+  ],
+  "medianFill": 0.6543,
+  "posters": [
+   [
+    2,
+    71.2,
+    99.0,
+    524.9,
+    281.2
+   ],
+   [
+    2,
+    71.2,
+    300.8,
+    524.9,
+    483.0
+   ]
+  ],
+  "posterWidthsPt": [
+   453.7,
+   453.7
+  ]
+ },
+ "vtwonocard": {
+  "pages": 4,
+  "stranded": 0,
+  "clipped": 0,
+  "pastEdge": 0,
+  "track": {
+   "w": 604,
+   "sw": 604,
+   "cw": 604,
+   "display": "grid",
+   "cols": "293.906px 293.922px"
+  },
+  "cards": [
+   {
+    "w": 294,
+    "h": 123,
+    "left": 38,
+    "right": 332
+   },
+   {
+    "w": 294,
+    "h": 123,
+    "left": 348,
+    "right": 642
+   }
+  ],
+  "medianFill": 0.5474,
+  "posters": [
+   [
+    2,
+    71.2,
+    99.0,
+    291.8,
+    187.7
+   ],
+   [
+    2,
+    303.8,
+    99.0,
+    524.2,
+    187.7
+   ]
+  ],
+  "posterWidthsPt": [
+   220.6,
+   220.4
+  ]
+ },
+ "afterParts1to3": {
+  "posters": [
+   [
+    2,
+    71.3,
+    99.3,
+    524.9,
+    281.5
+   ],
+   [
+    2,
+    71.3,
+    364.5,
+    524.9,
+    546.4
+   ]
+  ],
+  "posterWidthsPt": [
+   453.6,
+   453.6
+  ]
+ },
+ "note": "Variant probes carried parts 1-2 only, so their captions still sat over the art; the comparison is about the poster geometry. Part 3 moves each caption under its art, which is why the shipped second poster sits at y 364.5 instead of 300.8. Poster boxes are [sheet, x0, y0, x1, y1] in PDF points, measured from the printed sheet."
+}

@@ -1,0 +1,53 @@
+{
+ "finding": "the stranded heading appears under prefers-reduced-motion: reduce at either viewport; the viewport is not the cause",
+ "conditions": {
+  "680px / reduce": {
+   "pages": 4,
+   "stranded": 1,
+   "strandedText": [
+    "Trust / Control"
+   ],
+   "fills": [
+    0.9462,
+    0.7284,
+    0.8492,
+    0.491
+   ]
+  },
+  "1280px / no-preference": {
+   "pages": 4,
+   "stranded": 0,
+   "strandedText": [],
+   "fills": [
+    0.9208,
+    0.7089,
+    0.8492,
+    0.491
+   ]
+  },
+  "680px / no-preference": {
+   "pages": 4,
+   "stranded": 0,
+   "strandedText": [],
+   "fills": [
+    0.9208,
+    0.7089,
+    0.8492,
+    0.491
+   ]
+  },
+  "1280px / reduce": {
+   "pages": 4,
+   "stranded": 1,
+   "strandedText": [
+    "Trust / Control"
+   ],
+   "fills": [
+    0.9462,
+    0.7284,
+    0.8492,
+    0.491
+   ]
+  }
+ }
+}

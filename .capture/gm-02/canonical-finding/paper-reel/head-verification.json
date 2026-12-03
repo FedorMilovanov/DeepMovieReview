@@ -1,0 +1,49 @@
+{
+ "head": "0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+ "previousHead": "92f971bc856e37aff2e4188b3f54cd1f9ff7a5f5",
+ "pr": 160,
+ "headMovedDuringWave": true,
+ "headDelta": "one commit, scripts/reading-quality-audit.mjs only; no carrier of this wave changed",
+ "patches": {
+  "C44-paper-reel.patch": 157,
+  "C44b-paper-reel-test.patch": 140
+ },
+ "cleanApply": true,
+ "cssByteIdentical": true,
+ "guardByteIdentical": true,
+ "gates": {
+  "regression": [
+   266,
+   0
+  ],
+  "nodeSuite": [
+   165,
+   0
+  ],
+  "build": 0,
+  "styleContract": [
+   101,
+   0
+  ],
+  "sheets": {
+   "branch": 80,
+   "head": 75
+  }
+ },
+ "environment": "the head pins minimatch 11.0.10; the shared sandbox tree carried 11.0.3, so the head worktree was given its own pinned copy",
+ "inkRecount": {
+  "reason": "the band's fallback end cut the last caption once the next section moved to the following sheet",
+  "before": [
+   12,
+   9
+  ],
+  "parts1to2": [
+   14,
+   10
+  ],
+  "after": [
+   14,
+   0
+  ]
+ }
+}

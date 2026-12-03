@@ -1,0 +1,128 @@
+[
+ {
+  "text": "В Ы Б О Р",
+  "size": 8.2,
+  "ink": "#161616",
+  "backdropMedian": 1.0,
+  "contrastMedian": 18.1,
+  "contrastWorst": 18.1,
+  "needed": 4.5
+ },
+ {
+  "text": "Ф И Л Ь М А",
+  "size": 8.2,
+  "ink": "#161616",
+  "backdropMedian": 1.0,
+  "contrastMedian": 18.1,
+  "contrastWorst": 18.1,
+  "needed": 4.5
+ },
+ {
+  "text": "0 1",
+  "size": 7.2,
+  "ink": "#161616",
+  "backdropMedian": 0.6666,
+  "contrastMedian": 12.35,
+  "contrastWorst": 12.95,
+  "needed": 4.5
+ },
+ {
+  "text": "ШОУ",
+  "size": 11.4,
+  "ink": "#161616",
+  "backdropMedian": 0.0652,
+  "contrastMedian": 1.98,
+  "contrastWorst": 5.37,
+  "needed": 4.5
+ },
+ {
+  "text": "Т РУМАНА",
+  "size": 11.4,
+  "ink": "#161616",
+  "backdropMedian": 0.0304,
+  "contrastMedian": 1.39,
+  "contrastWorst": 4.05,
+  "needed": 4.5
+ },
+ {
+  "text": "1998",
+  "size": 9.0,
+  "ink": "#404040",
+  "backdropMedian": 0.0301,
+  "contrastMedian": 1.26,
+  "contrastWorst": 1.71,
+  "needed": 4.5
+ },
+ {
+  "text": "ОПУБЛИКОВАНО",
+  "size": 9.0,
+  "ink": "#404040",
+  "backdropMedian": 0.1609,
+  "contrastMedian": 2.08,
+  "contrastWorst": 3.17,
+  "needed": 4.5
+ },
+ {
+  "text": "ОТКРЫТЬ",
+  "size": 7.9,
+  "ink": "#161616",
+  "backdropMedian": 0.1335,
+  "contrastMedian": 3.16,
+  "contrastWorst": 6.85,
+  "needed": 4.5
+ },
+ {
+  "text": "РАЗБОР",
+  "size": 7.9,
+  "ink": "#161616",
+  "backdropMedian": 0.0902,
+  "contrastMedian": 2.42,
+  "contrastWorst": 6.02,
+  "needed": 4.5
+ },
+ {
+  "text": "0 2",
+  "size": 7.2,
+  "ink": "#161616",
+  "backdropMedian": 0.0036,
+  "contrastMedian": 1.08,
+  "contrastWorst": 1.09,
+  "needed": 4.5
+ },
+ {
+  "text": "ФОРСАЖ",
+  "size": 11.4,
+  "ink": "#161616",
+  "backdropMedian": 0.0032,
+  "contrastMedian": 1.09,
+  "contrastWorst": 1.14,
+  "needed": 4.5
+ },
+ {
+  "text": "2001",
+  "size": 9.0,
+  "ink": "#404040",
+  "backdropMedian": 0.0029,
+  "contrastMedian": 1.91,
+  "contrastWorst": 1.99,
+  "needed": 4.5
+ },
+ {
+  "text": "В",
+  "size": 10.5,
+  "ink": "#161616",
+  "backdropMedian": 0.2102,
+  "contrastMedian": 4.48,
+  "contrastWorst": 9.13,
+  "needed": 4.5
+ },
+ {
+  "text": "разработке",
+  "size": 10.5,
+  "ink": "#161616",
+  "backdropMedian": 0.229,
+  "contrastMedian": 4.81,
+  "contrastWorst": 17.08,
+  "needed": 4.5
+ }
+]

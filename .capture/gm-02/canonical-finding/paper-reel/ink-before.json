@@ -1,0 +1,110 @@
+[
+ {
+  "text": "В Ы Б О Р",
+  "size": 8.2,
+  "ink": "#161616",
+  "backdropMedian": 1.0,
+  "contrastMedian": 18.1,
+  "contrastWorst": 18.1,
+  "needed": 4.5
+ },
+ {
+  "text": "Ф И Л Ь М А",
+  "size": 8.2,
+  "ink": "#161616",
+  "backdropMedian": 1.0,
+  "contrastMedian": 18.1,
+  "contrastWorst": 18.1,
+  "needed": 4.5
+ },
+ {
+  "text": "0 1",
+  "size": 7.2,
+  "ink": "#161616",
+  "backdropMedian": 0.655,
+  "contrastMedian": 12.15,
+  "contrastWorst": 12.75,
+  "needed": 4.5
+ },
+ {
+  "text": "ШОУ",
+  "size": 11.4,
+  "ink": "#161616",
+  "backdropMedian": 0.0179,
+  "contrastMedian": 1.17,
+  "contrastWorst": 4.18,
+  "needed": 4.5
+ },
+ {
+  "text": "Т РУМАНА",
+  "size": 11.4,
+  "ink": "#161616",
+  "backdropMedian": 0.0415,
+  "contrastMedian": 1.58,
+  "contrastWorst": 9.21,
+  "needed": 4.5
+ },
+ {
+  "text": "1998",
+  "size": 9.0,
+  "ink": "#404040",
+  "backdropMedian": 0.0392,
+  "contrastMedian": 1.13,
+  "contrastWorst": 1.7,
+  "needed": 4.5
+ },
+ {
+  "text": "ОПУБЛИКОВАНО",
+  "size": 9.0,
+  "ink": "#404040",
+  "backdropMedian": 0.1362,
+  "contrastMedian": 1.84,
+  "contrastWorst": 2.71,
+  "needed": 4.5
+ },
+ {
+  "text": "ОТКРЫТЬ",
+  "size": 7.9,
+  "ink": "#161616",
+  "backdropMedian": 0.1138,
+  "contrastMedian": 2.82,
+  "contrastWorst": 6.41,
+  "needed": 4.5
+ },
+ {
+  "text": "РАЗБОР",
+  "size": 7.9,
+  "ink": "#161616",
+  "backdropMedian": 0.1078,
+  "contrastMedian": 2.72,
+  "contrastWorst": 6.15,
+  "needed": 4.5
+ },
+ {
+  "text": "0 2",
+  "size": 7.2,
+  "ink": "#161616",
+  "backdropMedian": 0.004,
+  "contrastMedian": 1.07,
+  "contrastWorst": 1.08,
+  "needed": 4.5
+ },
+ {
+  "text": "ФОРСАЖ",
+  "size": 11.4,
+  "ink": "#161616",
+  "backdropMedian": 0.0035,
+  "contrastMedian": 1.08,
+  "contrastWorst": 1.13,
+  "needed": 4.5
+ },
+ {
+  "text": "2001",
+  "size": 9.0,
+  "ink": "#404040",
+  "backdropMedian": 0.0031,
+  "contrastMedian": 1.91,
+  "contrastWorst": 1.98,
+  "needed": 4.5
+ }
+]

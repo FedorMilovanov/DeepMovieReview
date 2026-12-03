@@ -1,0 +1,140 @@
+diff --git a/tests/regression.test.ts b/tests/regression.test.ts
+index 7f8829d..ef3f19a 100644
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -8421,3 +8421,135 @@ test("a session invitation prints the clock of the session it opens, not one typ
+   // not being printed twice by accident.
+   assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
+ });
++
++test("paper: the film-choice reel prints whole, not as a cut-off scroller", () => {
++  // РЕД.104. On screen the reel is a horizontal carousel. A sheet cannot be
++  // swiped: at the paper measure the track measured clientWidth 604 against
++  // scrollWidth 1079, eight boxes reached past the sheet edge, the second film's
++  // cover printed as 52pt of its 390pt (13.4%), and its availability label
++  // «В разработке» was in the print DOM but absent from the PDF. After: 0 words
++  // lost, 0 boxes past the edge, both covers at the full 454pt measure, and the
++  // page count unchanged on all 14 routes (158 sheets before and after).
++  const path = "src/styles/shell/paper-reel.css";
++  const source = readFileSync(path, "utf8");
++  const code = source.replace(/\/\*[\s\S]*?\*\//g, "");
++  assert.ok(!/!important/.test(code), `${path}: paper never resolves the cascade by force`);
++
++  const at = code.indexOf("@media print {");
++  assert.ok(at > 0, `${path}: the sheet owns a paper block`);
++  assert.equal(code.slice(0, at).trim(), "", `${path}: nothing lives outside print`);
++  const inner = code.slice(at + "@media print {".length);
++  assert.ok(!/:has\(/.test(inner), `${path}: the scope must not depend on a focus state`);
++
++  const selectors = [...inner.matchAll(/(?:^|\})\s*([^{}]+)\{/g)].map((m) => m[1].trim()).filter(Boolean);
++  assert.ok(selectors.length >= 3, `${path}: the sheet keeps its full set of rules`);
++  for (const selector of selectors) {
++    assert.ok(selector.startsWith("html body .appShell"),
++      `${path}: «${selector}» is scoped to the shell, not to a route`);
++  }
++
++  const bodies = (selector: string) => {
++    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
++    const hits = [...inner.matchAll(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`, "g"))].map((m) => m[1]);
++    assert.ok(hits.length > 0, `${path}: missing rule for ${selector}`);
++    return hits.join("\n");
++  };
++
++  const track = bodies("html body .appShell :where(.coverReelTrack)");
++  assert.match(track, /(?:^|[\s;{])display:\s*block/, `${path}: the track lays out in the reading direction`);
++  assert.match(track, /(?:^|[\s;{])overflow-x:\s*visible/, `${path}: a sheet has no scroll offset to hide content behind`);
++  assert.match(track, /(?:^|[\s;{])scroll-snap-type:\s*none/, `${path}: snapping has no meaning on paper`);
++  assert.match(track, /(?:^|[\s;{])margin:\s*0/, `${path}: the hover-lift buffer is a screen affordance`);
++  assert.match(bodies("html body .appShell :where(.coverReelTrack) > * + *"), /(?:^|[\s;{])margin-top:\s*1rem/,
++    `${path}: the grid's gap is kept as a margin`);
++  const card = bodies("html body .appShell :where(.coverReelCard)");
++  assert.match(card, /(?:^|[\s;{])break-inside:\s*avoid/, `${path}: a cover prints whole`);
++  assert.match(card, /page-break-inside:\s*avoid/, `${path}: the legacy property is kept`);
++
++  // The rejected values may not come back: any clipping overflow re-opens the
++  // defect, and a column flow rebuilds the scroller.
++  assert.ok(!/overflow-x:\s*(auto|scroll|hidden|clip)/.test(inner),
++    `${path}: the track must not become a clipping box again`);
++  assert.ok(!/grid-auto-flow:\s*column/.test(inner), `${path}: the column flow is the defect`);
++  assert.ok(!/visibility:\s*hidden|content-visibility/.test(inner),
++    `${path}: no cover may be made invisible instead of printed`);
++  // РЕД.104 part 3: the caption cannot stay on the photograph. A gradient scrim
++  // does not print and the paper reset darkens every ink, so the title landed as
++  // near-black on the picture: measured against a text-free raster at DPI 144,
++  // nine of ten spans under 4.5:1, the second film's title at 1.09:1. Printing
++  // the second cover whole would have printed MORE unreadable text (ten of
++  // fourteen), so the caption moves under the art — the plate's own grammar
++  // (РЕД.101). After: every span on the paper's white, 18.1:1 and 10.37:1, none
++  // below threshold.
++  const link = bodies("html body .appShell :where(.coverReelLink)");
++  assert.match(link, /(?:^|[\s;{])aspect-ratio:\s*auto/, `${path}: the cover grows to hold its caption`);
++  assert.match(link, /(?:^|[\s;{])overflow:\s*visible/, `${path}: the caption is not clipped by the art's frame`);
++  assert.match(link, /(?:^|[\s;{])contain:\s*none/, `${path}: paint containment would clip the caption`);
++  const media = bodies("html body .appShell :where(.coverReelMedia)");
++  assert.match(media, /(?:^|[\s;{])position:\s*relative/, `${path}: the poster inside still has a box to fill`);
++  assert.match(media, /(?:^|[\s;{])aspect-ratio:\s*2\.39\s*\/\s*1/, `${path}: the art keeps the owner's scope ratio`);
++  const caption = bodies("html body .appShell :where(.coverReelCaption)");
++  assert.match(caption, /(?:^|[\s;{])position:\s*static/, `${path}: the caption leaves the overlay`);
++  assert.match(caption, /(?:^|[\s;{])display:\s*block/, `${path}: the caption reads in order under the art`);
++  assert.match(bodies("html body .appShell :where(.coverReelIndex)"), /(?:^|[\s;{])position:\s*static/,
++    `${path}: the index prints as a number, not as an empty pill`);
++
++  // §26.2: the art's own appearance is the owner's. The only ratio declarations
++  // are the link's `auto` and the media's scope ratio; the only thing hidden is
++  // the scrim, which is a gradient and cannot print at all.
++  assert.ok(!/(?:^|[\s;{])(color|border-radius|font-size|font-family|opacity|transform|min-height|max-width)\s*:/m.test(inner),
++    `${path}: the cover's type, colour and corners are not edited`);
++  const ratios = [...inner.matchAll(/aspect-ratio:\s*([^;]+);/g)].map((m) => m[1].trim()).sort();
++  assert.deepEqual(ratios, ["2.39 / 1", "auto"], `${path}: no other scope ratio is introduced`);
++  const hidden = [...inner.matchAll(/([^{}]+)\{[^}]*display:\s*none[^}]*\}/g)].map((m) => m[1].trim());
++  assert.deepEqual(hidden, ["html body .appShell :where(.coverReelScrim)"],
++    `${path}: only the unprintable gradient may be hidden, never content`);
++  assert.ok(!/\.coverReelPoster|\.coverReelTitle strong|\.coverReelAvailability/.test(inner),
++    `${path}: the poster and the journal's own ink reset are left alone`);
++
++  // The screen keeps its carousel, and the cover keeps its scope ratio.
++  const screen = readFileSync("src/styles/home/cover-reel.css", "utf8");
++  const screenTrack = /\.coverReelTrack \{([^}]*)\}/.exec(screen)?.[1] ?? "";
++  assert.match(screenTrack, /grid-auto-flow:\s*column/, `${path}: the screen track keeps its column flow`);
++  assert.match(screenTrack, /overflow-x:\s*auto/, `${path}: the screen track keeps its scroll`);
++  assert.match(screenTrack, /scroll-snap-type:\s*x mandatory/, `${path}: the screen track keeps its snapping`);
++  assert.match(screen, /\.coverReelLink \{[^}]*aspect-ratio:\s*2\.39\/1/,
++    `${path}: the cover keeps the owner's scope ratio`);
++
++  // РЕД.104 part 2: under prefers-reduced-motion the living-frame lab prints one
++  // more paragraph, which pushed its experiment topline to the foot of a sheet.
++  // The title is a <strong>, so the journal's heading rules never reached it.
++  // The class belongs to a CSS module and is unreachable from a global sheet.
++  const labPath = "src/components/labs/living-frame-lab.module.css";
++  const lab = readFileSync(labPath, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++  const labAt = lab.lastIndexOf("@media print {");
++  assert.ok(labAt > 0, `${labPath}: the module owns a paper block`);
++  const labPrint = lab.slice(labAt);
++  assert.match(labPrint, /\.labShell \.experimentTopline\s*\{[^}]*(?:^|[\s;{])break-after:\s*avoid/,
++    `${labPath}: the experiment topline may not end a sheet`);
++  assert.match(labPrint, /\.labShell \.experimentTopline\s*\{[^}]*page-break-after:\s*avoid/,
++    `${labPath}: the legacy property is kept`);
++  assert.ok(!/\.experiment\s*\{[^}]*break-inside:\s*avoid/.test(lab),
++    `${labPath}: the experiment is taller than a sheet and must stay breakable`);
++
++  // Imported in the paper tail. Written to hold on an integration head where the
++  // earlier paper sheets have not landed yet.
++  const layout = readFileSync("src/app/layout.tsx", "utf8");
++  const imports = [...layout.matchAll(/import "\.\.\/styles\/([^"]+)";/g)].map((m) => m[1]);
++  const mine = imports.indexOf("shell/paper-reel.css");
++  const paperStart = imports.findIndex((p) => /(^|\/)paper(-[a-z-]+)?\.css$/.test(p));
++  assert.ok(mine > 0, `${path}: the sheet is imported`);
++  assert.ok(paperStart >= 0 && mine >= paperStart,
++    `${path}: imported inside the paper tail, after every screen sheet`);
++  assert.ok(imports.slice(paperStart).every((p) => /(^|\/)paper(-[a-z-]+)?\.css$/.test(p)),
++    `${path}: no screen sheet follows any paper sheet`);
++  const breaks = imports.indexOf("shell/paper-breaks.css");
++  if (breaks >= 0) assert.ok(breaks < mine, `${path}: the heading sheet keeps its place`);
++
++  // The heading sheet is not edited: the reel's track and cards belong here.
++  const heading = "src/styles/shell/paper-breaks.css";
++  if (existsSync(heading)) {
++    const text = readFileSync(heading, "utf8");
++    assert.ok(!/coverReelTrack|coverReelCard/.test(text), `${path}: ${heading} is not edited`);
++  }
++});

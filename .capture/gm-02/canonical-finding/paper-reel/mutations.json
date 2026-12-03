@@ -1,0 +1,276 @@
+[
+ {
+  "mutation": "M1 paper block removed",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M2 cascade forced",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M3 rule leaked to screen",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M4 track stays a grid",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M5 track clips again",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M6 overflow declaration dropped",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M7 snapping kept on paper",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M8 hover buffer kept on paper",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M9 gap lost between covers",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M10 cover may split",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M11 cover legacy property dropped",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M12 column flow returns",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M13 cover hidden instead of printed",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M14 scope ratio edited",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M15 corner radius edited",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M16 scope weakened to one class",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M17 scope tied to a focus state",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M18 import removed",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M19 import before screen sheets",
+  "failCount": 3,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet",
+   "paper: the film-choice reel prints whole, not as a cut-off scroller",
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "mutation": "M20 screen column flow edited",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M21 screen scroll edited",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M22 screen scope ratio edited",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M23 module topline rule removed",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M24 module legacy property dropped",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M25 module experiment unbreakable",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M26 heading sheet edited instead",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M27 caption stays on the photo",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M28 caption keeps its flex row",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M29 art loses its scope ratio",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M30 media stays absolute",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M31 link keeps paint containment",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M32 link keeps the art ratio",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M33 scrim kept on paper",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M34 a cover hidden too",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M35 index pill kept",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M36 cover type recoloured",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M37 cover corners squared",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "mutation": "M38 poster rule added",
+  "failCount": 1,
+  "failed": [
+   "paper: the film-choice reel prints whole, not as a cut-off scroller"
+  ]
+ },
+ {
+  "restored": {
+   "pass": 220,
+   "fail": 0
+  }
+ }
+]

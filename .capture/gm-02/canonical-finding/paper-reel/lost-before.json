@@ -1,0 +1,308 @@
+[
+ {
+  "route": "truman",
+  "tag": "before",
+  "pages": 18,
+  "domWords": 932,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [
+   {
+    "chain": "span.visuallyHidden < figure.livingFrame.livingFrameLive < section.sectionShell.filmPageHero < details.sectionShell.filmReadingAppendix < main < div.appShell",
+    "over": 344,
+    "scrollWidth": 345,
+    "clientWidth": 1,
+    "overflowX": "clip",
+    "left": -1,
+    "right": 0,
+    "text": "Редакционная ИИ-иллюстрация, не кадр фильма."
+   },
+   {
+    "chain": "caption.visuallyHidden < table < div.filmSceneTableWrap < section.sectionShell.sectionRule < details.sectionShell.filmReadingAppendix < main",
+    "over": 498,
+    "scrollWidth": 499,
+    "clientWidth": 1,
+    "overflowX": "clip",
+    "left": 0,
+    "right": 1,
+    "text": "Сцены фильма: начало, название, состояние проверки и число опор"
+   },
+   {
+    "chain": "caption.visuallyHidden < table < div.evidenceRegisterWrap < div.evidenceRegister < section.sectionShell.sectionRule < details.sectionShell.filmReadingAppendix",
+    "over": 449,
+    "scrollWidth": 450,
+    "clientWidth": 1,
+    "overflowX": "clip",
+    "left": -1,
+    "right": 0,
+    "text": "Реестр проверок: таймкод, сцена, запись, материал и итог проверки"
+   }
+  ],
+  "pastEdge": []
+ },
+ {
+  "route": "making",
+  "tag": "before",
+  "pages": 72,
+  "domWords": 4156,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ },
+ {
+  "route": "fast",
+  "tag": "before",
+  "pages": 20,
+  "domWords": 701,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [
+   {
+    "chain": "span.visuallyHidden < figure.livingFrame.livingFrameLive < section.sectionShell.filmPageHero < main < div.appShell",
+    "over": 431,
+    "scrollWidth": 432,
+    "clientWidth": 1,
+    "overflowX": "clip",
+    "left": -1,
+    "right": 0,
+    "text": "Декоративный платформенный арт: рисунок, не кадр фильма."
+   },
+   {
+    "chain": "caption.visuallyHidden < table < div.filmSceneTableWrap < section.sectionShell.sectionRule < main < div.appShell",
+    "over": 401,
+    "scrollWidth": 402,
+    "clientWidth": 1,
+    "overflowX": "clip",
+    "left": 0,
+    "right": 1,
+    "text": "Сцены фильма: начало, название, состояние проверки и число опор"
+   },
+   {
+    "chain": "caption.visuallyHidden < table < div.evidenceRegisterWrap < div.evidenceRegister < section.sectionShell.sectionRule < main",
+    "over": 404,
+    "scrollWidth": 405,
+    "clientWidth": 1,
+    "overflowX": "clip",
+    "left": -1,
+    "right": 0,
+    "text": "Реестр проверок: таймкод, сцена, запись, материал и итог проверки"
+   }
+  ],
+  "pastEdge": []
+ },
+ {
+  "route": "pilot",
+  "tag": "before",
+  "pages": 14,
+  "domWords": 408,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [
+   {
+    "chain": "span.visuallyHidden < figure.livingFrame.livingFrameLive < section.sectionShell.filmPageHero < main < div.appShell",
+    "over": 431,
+    "scrollWidth": 432,
+    "clientWidth": 1,
+    "overflowX": "clip",
+    "left": -1,
+    "right": 0,
+    "text": "Декоративный платформенный арт: рисунок, не кадр фильма."
+   },
+   {
+    "chain": "caption.visuallyHidden < table < div.evidenceRegisterWrap < div.evidenceRegister < section.sectionShell.sectionRule < main",
+    "over": 404,
+    "scrollWidth": 405,
+    "clientWidth": 1,
+    "overflowX": "clip",
+    "left": -1,
+    "right": 0,
+    "text": "Реестр проверок: таймкод, сцена, запись, материал и итог проверки"
+   }
+  ],
+  "pastEdge": []
+ },
+ {
+  "route": "second",
+  "tag": "before",
+  "pages": 4,
+  "domWords": 146,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [
+   {
+    "chain": "span.visuallyHidden < figure.livingFrame.livingFrameLive < section.sectionShell.filmPageHero < main < div.appShell",
+    "over": 431,
+    "scrollWidth": 432,
+    "clientWidth": 1,
+    "overflowX": "clip",
+    "left": -1,
+    "right": 0,
+    "text": "Декоративный платформенный арт: рисунок, не кадр фильма."
+   }
+  ],
+  "pastEdge": []
+ },
+ {
+  "route": "methodology",
+  "tag": "before",
+  "pages": 6,
+  "domWords": 352,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ },
+ {
+  "route": "home",
+  "tag": "before",
+  "pages": 4,
+  "domWords": 190,
+  "lost": [
+   "РАЗРАБОТКЕ"
+  ],
+  "lostSample": [
+   "разработке"
+  ],
+  "clipped": [
+   {
+    "chain": "ul.coverReelTrack < section.coverReel < div.coverReelSection < main < div.appShell",
+    "over": 475,
+    "scrollWidth": 1079,
+    "clientWidth": 604,
+    "overflowX": "auto",
+    "left": 38,
+    "right": 642,
+    "text": "01Шоу Трумана1998ОпубликованоОткрыть разбор02Форсаж2001В разработке"
+   }
+  ],
+  "pastEdge": [
+   {
+    "chain": "li.coverReelCard < ul.coverReelTrack < section.coverReel < div.coverReelSection < main < div.appShell",
+    "right": 1117,
+    "width": 531,
+    "overflowX": "visible",
+    "text": "02Форсаж2001В разработке"
+   },
+   {
+    "chain": "div.coverReelLink < li.coverReelCard < ul.coverReelTrack < section.coverReel < div.coverReelSection < main",
+    "right": 1117,
+    "width": 531,
+    "overflowX": "hidden",
+    "text": "02Форсаж2001В разработке"
+   },
+   {
+    "chain": "span.coverReelMedia < div.coverReelLink < li.coverReelCard < ul.coverReelTrack < section.coverReel < div.coverReelSection",
+    "right": 1117,
+    "width": 531,
+    "overflowX": "hidden",
+    "text": ""
+   },
+   {
+    "chain": "picture.coverReelPoster < span.coverReelMedia < div.coverReelLink < li.coverReelCard < ul.coverReelTrack < section.coverReel",
+    "right": 1117,
+    "width": 531,
+    "overflowX": "visible",
+    "text": ""
+   },
+   {
+    "chain": "img < picture.coverReelPoster < span.coverReelMedia < div.coverReelLink < li.coverReelCard < ul.coverReelTrack",
+    "right": 1117,
+    "width": 531,
+    "overflowX": "clip",
+    "text": ""
+   },
+   {
+    "chain": "span.coverReelScrim < span.coverReelMedia < div.coverReelLink < li.coverReelCard < ul.coverReelTrack < section.coverReel",
+    "right": 1117,
+    "width": 531,
+    "overflowX": "visible",
+    "text": ""
+   },
+   {
+    "chain": "span.coverReelCaption < div.coverReelLink < li.coverReelCard < ul.coverReelTrack < section.coverReel < div.coverReelSection",
+    "right": 1117,
+    "width": 531,
+    "overflowX": "visible",
+    "text": "Форсаж2001В разработке"
+   },
+   {
+    "chain": "span.coverReelStatus < span.coverReelCaption < div.coverReelLink < li.coverReelCard < ul.coverReelTrack < section.coverReel",
+    "right": 1102,
+    "width": 93,
+    "overflowX": "visible",
+    "text": "В разработке"
+   }
+  ]
+ },
+ {
+  "route": "films",
+  "tag": "before",
+  "pages": 1,
+  "domWords": 51,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ },
+ {
+  "route": "living-frame",
+  "tag": "before",
+  "pages": 4,
+  "domWords": 175,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ },
+ {
+  "route": "six-lenses",
+  "tag": "before",
+  "pages": 3,
+  "domWords": 98,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ },
+ {
+  "route": "moral-lens",
+  "tag": "before",
+  "pages": 2,
+  "domWords": 110,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ },
+ {
+  "route": "scene-autopsy",
+  "tag": "before",
+  "pages": 4,
+  "domWords": 157,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ },
+ {
+  "route": "narrative",
+  "tag": "before",
+  "pages": 3,
+  "domWords": 132,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ },
+ {
+  "route": "observatory",
+  "tag": "before",
+  "pages": 3,
+  "domWords": 109,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ }
+]

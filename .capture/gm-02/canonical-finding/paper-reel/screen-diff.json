@@ -1,0 +1,142 @@
+[
+ {
+  "pair": "w32-fast-1440",
+  "w": 1440,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-fast-390",
+  "w": 390,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-films-1440",
+  "w": 1440,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-films-390",
+  "w": 390,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-home-1440",
+  "w": 1440,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-home-390",
+  "w": 390,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-living-frame-1440",
+  "w": 1440,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-living-frame-390",
+  "w": 390,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-methodology-1440",
+  "w": 1440,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-methodology-390",
+  "w": 390,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-observatory-1440",
+  "w": 1440,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-observatory-390",
+  "w": 390,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-pilot-1440",
+  "w": 1440,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-pilot-390",
+  "w": 390,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-second-1440",
+  "w": 1440,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-second-390",
+  "w": 390,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-six-lenses-1440",
+  "w": 1440,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-six-lenses-390",
+  "w": 390,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-truman-1440",
+  "w": 1440,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ },
+ {
+  "pair": "w32-truman-390",
+  "w": 390,
+  "h": 900,
+  "diffPx": 0,
+  "diffPct": 0.0
+ }
+]
