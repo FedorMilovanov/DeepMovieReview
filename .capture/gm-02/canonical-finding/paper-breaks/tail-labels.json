@@ -1,0 +1,121 @@
+{
+ "truman": [
+  "2МИНОТКРЫТОГОТЕКСТА",
+  "ОСНОВАПРОВЕРКИ",
+  "РЕДАКЦИОННАЯ",
+  "1998",
+  "ПОДАЧА",
+  "ИДЕНТИФИКАЦИЯ",
+  "20261028"
+ ],
+ "making": [
+  "ОРИГИНАЛЬНАЯИЛЛЮСТРАЦИЯГЛУБОКИХВОДНЕКАДРИЗФИЛЬМА",
+  "108ИСТОЧНИКОВ",
+  "BFI1",
+  "ACMI107",
+  "BFI13",
+  "BAFTA106",
+  "CBR53",
+  "28102026",
+  "29102026",
+  "04112026",
+  "30102026",
+  "03112026"
+ ],
+ "fast": [
+  "ФИЛЬМЫФОРСАЖ",
+  "ФИЛЬМЫ",
+  "ФОРСАЖ",
+  "ПЛАТФОРМЕННЫЙАРТ",
+  "2001",
+  "СЦЕНАЧЕРНОВАЯ",
+  "ОСНОВАПРОВЕРКИ",
+  "000130",
+  "000500",
+  "000800",
+  "001100",
+  "001320",
+  "001140",
+  "000420",
+  "ДОСТОВЕРНОСТЬВЫСОКАЯ",
+  "20260912"
+ ],
+ "pilot": [
+  "ФИЛЬМЫPILOTFILM",
+  "ФИЛЬМЫ",
+  "PILOTFILM",
+  "ПЛАТФОРМЕННЫЙАРТ",
+  "2026",
+  "ДОКАЗАТЕЛЬСТВО",
+  "ОСНОВАПРОВЕРКИ",
+  "КОНТРДОКАЗАТЕЛЬСТВО",
+  "ДОСТОВЕРНОСТЬСРЕДНЯЯ"
+ ],
+ "methodology": [],
+ "home": [
+  "EXPLORETHEJOURNAL",
+  "ОПУБЛИКОВАНО",
+  "ОТКРЫТЬРАЗБОР",
+  "2001",
+  "ШОУТРУМАНА",
+  "СИНТЕЗ",
+  "ВСЯМЕТОДОЛОГИЯ"
+ ],
+ "films": [
+  "ПРЕДПРОСМОТР",
+  "",
+  "ЧИТАТЬРАЗБОР"
+ ],
+ "living-frame": [
+  "ГЛУБОКИЕВОДЫ",
+  "INSPECTDEPTHRUN12SBENCHMARK",
+  "BOUNDEDINTERACTIONIDLESETTLES",
+  "FIXTURESTATEMENTNOEDITORIALAUTHORITY",
+  "0",
+  "0B"
+ ],
+ "six-lenses": [
+  "ГЛУБОКИЕВОДЫ",
+  "STORY",
+  "PEOPLE",
+  "RELATIONSHIPS",
+  "IDEAS",
+  "MORALWORLD",
+  "06CRAFT",
+  "CRAFT",
+  "LENSSTORY",
+  "ONEFRAMEONEDATASOURCE"
+ ],
+ "moral-lens": [
+  "ГЛУБОКИЕВОДЫ",
+  "SELECTEDEXAMINE",
+  "KEYBOARDTOUCHREMAINNATIVE"
+ ],
+ "scene-autopsy": [
+  "ГЛУБОКИЕВОДЫ",
+  "ANCHORS4NODEPTHNOGPU",
+  "NODEPTHNOGPU",
+  "GESTURE",
+  "OBJECT",
+  "REACTION",
+  "SPACE"
+ ],
+ "narrative": [
+  "ГЛУБОКИЕВОДЫ",
+  "CONDEMNEDCOSTLYQUESTIONED",
+  "QUESTIONED",
+  "UNCHALLENGEDAMBIGUOUS",
+  "AMBIGUOUS",
+  "NORMALIZEDREWARDEDCELEBRATED",
+  "CELEBRATED",
+  "COSTLY",
+  "UNCHALLENGED",
+  "REWARDED",
+  "NORMALIZED",
+  "CONFIDENCEHIGH"
+ ],
+ "observatory": [
+  "ГЛУБОКИЕВОДЫ",
+  "REPAIR"
+ ]
+}

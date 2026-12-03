@@ -1,0 +1,653 @@
+[
+ {
+  "route": "truman",
+  "before": {
+   "pages": 18,
+   "stranded": 0,
+   "sparse": [
+    2,
+    15
+   ],
+   "medianFill": 0.8439,
+   "splits": 0,
+   "empty": []
+  },
+  "ship": {
+   "pages": 18,
+   "stranded": 0,
+   "sparse": [
+    2
+   ],
+   "medianFill": 0.8439,
+   "splits": 0,
+   "empty": []
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "charDelta": 0,
+  "fillsBefore": [
+   0.6123,
+   0.2066,
+   0.5474,
+   0.8941,
+   0.8552,
+   0.8326,
+   0.8026,
+   0.9183,
+   0.9335,
+   0.9376,
+   0.9731,
+   0.7589,
+   0.9767,
+   0.9393,
+   0.2998,
+   0.9575,
+   0.783,
+   0.1594
+  ],
+  "fillsShip": [
+   0.6123,
+   0.2066,
+   0.5474,
+   0.8941,
+   0.8552,
+   0.8326,
+   0.8026,
+   0.9183,
+   0.9335,
+   0.9376,
+   0.9731,
+   0.7589,
+   0.6707,
+   0.7655,
+   0.8882,
+   0.9243,
+   0.96,
+   0.4668
+  ]
+ },
+ {
+  "route": "making",
+  "before": {
+   "pages": 70,
+   "stranded": 9,
+   "sparse": [],
+   "medianFill": 0.9562,
+   "splits": 0,
+   "empty": []
+  },
+  "ship": {
+   "pages": 72,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.9227,
+   "splits": 0,
+   "empty": []
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "charDelta": 0,
+  "fillsBefore": [
+   0.8819,
+   0.9677,
+   0.8629,
+   0.9759,
+   0.9873,
+   0.8813,
+   0.9088,
+   0.9846,
+   0.9022,
+   0.976,
+   0.9396,
+   0.9923,
+   0.9229,
+   0.9225,
+   0.9284,
+   0.9608,
+   0.9776,
+   0.9559,
+   0.9246,
+   0.9251,
+   0.9289,
+   0.9554,
+   0.9751,
+   0.9222,
+   0.9342,
+   0.9575,
+   0.9304,
+   0.9584,
+   0.9612,
+   0.9289,
+   0.9712,
+   0.9421,
+   0.9707,
+   0.9152,
+   0.9878,
+   0.9727,
+   0.8629,
+   0.9131,
+   0.9564,
+   0.9349,
+   0.934,
+   0.8535,
+   0.6707,
+   0.9291,
+   0.96,
+   0.9579,
+   0.8911,
+   0.9597,
+   0.9375,
+   0.969,
+   0.9611,
+   0.9752,
+   0.9764,
+   0.9544,
+   0.965,
+   0.9888,
+   0.9737,
+   0.8858,
+   0.9323,
+   0.971,
+   0.9864,
+   0.9599,
+   0.9713,
+   0.9146,
+   0.893,
+   0.9712,
+   0.9796,
+   0.9828,
+   0.9664,
+   0.6061
+  ],
+  "fillsShip": [
+   0.8189,
+   0.9601,
+   0.9096,
+   0.9213,
+   0.9103,
+   0.9952,
+   0.9187,
+   0.9846,
+   0.9022,
+   0.976,
+   0.9396,
+   0.9923,
+   0.9229,
+   0.9225,
+   0.9284,
+   0.9608,
+   0.9776,
+   0.9559,
+   0.71,
+   0.8981,
+   0.9324,
+   0.9143,
+   0.9142,
+   0.9682,
+   0.9476,
+   0.955,
+   0.9682,
+   0.9137,
+   0.9264,
+   0.9521,
+   0.9824,
+   0.9844,
+   0.9318,
+   0.9504,
+   0.9486,
+   0.9346,
+   0.9668,
+   0.9698,
+   0.9717,
+   0.9912,
+   0.9595,
+   0.951,
+   0.8307,
+   0.9291,
+   0.96,
+   0.7875,
+   0.9727,
+   0.8278,
+   0.7761,
+   0.7967,
+   0.9598,
+   0.8635,
+   0.9156,
+   0.9372,
+   0.8753,
+   0.7761,
+   0.7938,
+   0.838,
+   0.8183,
+   0.9323,
+   0.7918,
+   0.8164,
+   0.8635,
+   0.7722,
+   0.9156,
+   0.9156,
+   0.893,
+   0.8714,
+   0.893,
+   0.8272,
+   0.8498,
+   0.7938
+  ]
+ },
+ {
+  "route": "fast",
+  "before": {
+   "pages": 18,
+   "stranded": 5,
+   "sparse": [],
+   "medianFill": 0.8935,
+   "splits": 1,
+   "empty": []
+  },
+  "ship": {
+   "pages": 20,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.775,
+   "splits": 0,
+   "empty": []
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "charDelta": 5,
+  "fillsBefore": [
+   0.9609,
+   0.7662,
+   0.7684,
+   0.8601,
+   0.8739,
+   0.8906,
+   0.8965,
+   0.8797,
+   0.923,
+   0.9528,
+   0.9759,
+   0.9406,
+   0.9759,
+   0.6456,
+   0.9325,
+   0.6537,
+   0.951,
+   0.5426
+  ],
+  "fillsShip": [
+   0.9609,
+   0.7662,
+   0.7684,
+   0.7816,
+   0.8757,
+   0.8983,
+   0.8983,
+   0.8698,
+   0.8924,
+   0.7594,
+   0.7431,
+   0.7461,
+   0.7255,
+   0.9759,
+   0.5013,
+   0.9099,
+   0.6921,
+   0.7037,
+   0.9271,
+   0.0445
+  ]
+ },
+ {
+  "route": "pilot",
+  "before": {
+   "pages": 13,
+   "stranded": 3,
+   "sparse": [],
+   "medianFill": 0.8647,
+   "splits": 0,
+   "empty": []
+  },
+  "ship": {
+   "pages": 14,
+   "stranded": 0,
+   "sparse": [
+    7
+   ],
+   "medianFill": 0.7607,
+   "splits": 0,
+   "empty": []
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "charDelta": 0,
+  "fillsBefore": [
+   0.9547,
+   0.8729,
+   0.9672,
+   0.7658,
+   0.6912,
+   0.9342,
+   0.8647,
+   0.6129,
+   0.6742,
+   0.8047,
+   0.9531,
+   0.9586,
+   0.0445
+  ],
+  "fillsShip": [
+   0.9547,
+   0.8729,
+   0.8896,
+   0.7551,
+   0.6775,
+   0.8147,
+   0.2534,
+   0.7662,
+   0.6129,
+   0.6742,
+   0.6731,
+   0.8576,
+   0.8344,
+   0.5417
+  ]
+ },
+ {
+  "route": "methodology",
+  "before": {
+   "pages": 5,
+   "stranded": 2,
+   "sparse": [],
+   "medianFill": 0.8855,
+   "splits": 0,
+   "empty": []
+  },
+  "ship": {
+   "pages": 6,
+   "stranded": 0,
+   "sparse": [
+    3
+   ],
+   "medianFill": 0.7803,
+   "splits": 0,
+   "empty": []
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "charDelta": 0,
+  "fillsBefore": [
+   0.8517,
+   0.7999,
+   0.8855,
+   0.9634,
+   0.9396
+  ],
+  "fillsShip": [
+   0.3574,
+   0.6211,
+   0.1668,
+   0.9521,
+   0.9634,
+   0.9396
+  ]
+ },
+ {
+  "route": "home",
+  "before": {
+   "pages": 4,
+   "stranded": 1,
+   "sparse": [],
+   "medianFill": 0.7643,
+   "splits": 0,
+   "empty": []
+  },
+  "ship": {
+   "pages": 4,
+   "stranded": 0,
+   "sparse": [
+    1
+   ],
+   "medianFill": 0.594,
+   "splits": 0,
+   "empty": []
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "charDelta": 0,
+  "fillsBefore": [
+   0.6887,
+   0.84,
+   0.9134,
+   0.1727
+  ],
+  "fillsShip": [
+   0.3066,
+   0.8815,
+   0.9134,
+   0.1727
+  ]
+ },
+ {
+  "route": "films",
+  "before": {
+   "pages": 1,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.6759,
+   "splits": 0,
+   "empty": []
+  },
+  "ship": {
+   "pages": 1,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.6759,
+   "splits": 0,
+   "empty": []
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "charDelta": 0,
+  "fillsBefore": [
+   0.6759
+  ],
+  "fillsShip": [
+   0.6759
+  ]
+ },
+ {
+  "route": "living-frame",
+  "before": {
+   "pages": 4,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.7791,
+   "splits": 0,
+   "empty": []
+  },
+  "ship": {
+   "pages": 4,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.7791,
+   "splits": 0,
+   "empty": []
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "charDelta": 0,
+  "fillsBefore": [
+   0.9208,
+   0.7089,
+   0.8492,
+   0.491
+  ],
+  "fillsShip": [
+   0.9208,
+   0.7089,
+   0.8492,
+   0.491
+  ]
+ },
+ {
+  "route": "six-lenses",
+  "before": {
+   "pages": 3,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.7815,
+   "splits": 0,
+   "empty": []
+  },
+  "ship": {
+   "pages": 3,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.7815,
+   "splits": 0,
+   "empty": []
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "charDelta": 0,
+  "fillsBefore": [
+   0.7815,
+   0.8398,
+   0.1246
+  ],
+  "fillsShip": [
+   0.7815,
+   0.8398,
+   0.1246
+  ]
+ },
+ {
+  "route": "moral-lens",
+  "before": {
+   "pages": 2,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.6045,
+   "splits": 0,
+   "empty": []
+  },
+  "ship": {
+   "pages": 2,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.6045,
+   "splits": 0,
+   "empty": []
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "charDelta": 0,
+  "fillsBefore": [
+   0.6886,
+   0.5205
+  ],
+  "fillsShip": [
+   0.6886,
+   0.5205
+  ]
+ },
+ {
+  "route": "scene-autopsy",
+  "before": {
+   "pages": 4,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.719,
+   "splits": 0,
+   "empty": []
+  },
+  "ship": {
+   "pages": 4,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.719,
+   "splits": 0,
+   "empty": []
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "charDelta": 0,
+  "fillsBefore": [
+   0.9371,
+   0.5914,
+   0.8466,
+   0.1482
+  ],
+  "fillsShip": [
+   0.9371,
+   0.5914,
+   0.8466,
+   0.1482
+  ]
+ },
+ {
+  "route": "narrative",
+  "before": {
+   "pages": 3,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.946,
+   "splits": 0,
+   "empty": []
+  },
+  "ship": {
+   "pages": 3,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.946,
+   "splits": 0,
+   "empty": []
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "charDelta": 0,
+  "fillsBefore": [
+   0.978,
+   0.946,
+   0.3692
+  ],
+  "fillsShip": [
+   0.978,
+   0.946,
+   0.3692
+  ]
+ },
+ {
+  "route": "observatory",
+  "before": {
+   "pages": 3,
+   "stranded": 1,
+   "sparse": [],
+   "medianFill": 0.9097,
+   "splits": 0,
+   "empty": []
+  },
+  "ship": {
+   "pages": 3,
+   "stranded": 0,
+   "sparse": [],
+   "medianFill": 0.7533,
+   "splits": 0,
+   "empty": []
+  },
+  "tokensLost": [],
+  "tokensGained": [],
+  "charDelta": 0,
+  "fillsBefore": [
+   0.9097,
+   0.9776,
+   0.4768
+  ],
+  "fillsShip": [
+   0.9097,
+   0.7533,
+   0.5146
+  ]
+ }
+]

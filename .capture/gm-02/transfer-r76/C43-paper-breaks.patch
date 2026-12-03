@@ -1,0 +1,160 @@
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index e330d71..fa43ff3 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -35,6 +35,8 @@ import "../styles/film-article.css";
+ import "../styles/film-modules.css";
+ import "../styles/film-verdict.css";
+ import "../styles/experience.css";
++// A heading keeps its own lines and its label on one page (РЕД.103).
++import "../styles/shell/paper-breaks.css";
+ 
+ const homepageFilmPackage = requireFilmPackageBySlug(homepageFeaturedFilmSlug);
+ const previewContentEnabled = isPreviewContentEnabled();
+diff --git a/src/components/labs/relationship-observatory-lab.module.css b/src/components/labs/relationship-observatory-lab.module.css
+index de005aa..62564c7 100644
+--- a/src/components/labs/relationship-observatory-lab.module.css
++++ b/src/components/labs/relationship-observatory-lab.module.css
+@@ -401,3 +401,11 @@
+   .selectedEvent,
+   .dimensionTable { forced-color-adjust: auto; }
+ }
++
++@media print {
++  /* РЕД.103: the rules kicker is a module class, so the journal's label rule
++     cannot reach it. It printed alone at the foot of a page while its heading
++     started the next one. Four classes keep the pair together without force. */
++  .labShell .rules .kicker { break-after: avoid; page-break-after: avoid; }
++  .labShell .rules .kicker + h2 { break-inside: avoid; page-break-inside: avoid; }
++}
+diff --git a/src/styles/shell/paper-breaks.css b/src/styles/shell/paper-breaks.css
+new file mode 100644
+index 0000000..6d0f152
+--- /dev/null
++++ b/src/styles/shell/paper-breaks.css
+@@ -0,0 +1,125 @@
++/* ── Paper: a heading is never split and never left alone ──────────────────────
++   РЕД.103. The journal's paper grammars set `break-after: avoid` on headings, so
++   a heading is not supposed to end a page. Two gaps remained, and the printed
++   sheet shows both.
++
++   First: nothing set `break-inside` on a heading, so a heading that wraps over
++   two or three lines can break IN THE MIDDLE of its own phrase. Measured on A4,
++   printBackground:false, by reading the last block of every page:
++
++     methodology p1  «Не сводить разные вопросы» | p2 «к одному вердикту.»
++     methodology p2  «Моральный слой глубок, потому» | p3 «что слой фильма — первичен.»
++     fixture film p10 «FILMS TEACH THROUGH / PATTERNS, REWARDS» | p11 «AND FORM — NOT…」
++
++   Second: the label that introduces a heading is not a heading, so `break-after`
++   never reached it. On the production dossier `.sectionIndex` sits inside
++   `.articleSectionHead`; the essay's grammar gives the group `break-after: avoid`
++   but no `break-inside`, so the group splits and the number lands alone at the
++   foot of a page while its title starts the next one.
++
++   The strict census — last block on a page is a heading or a lone label, with no
++   body text after it on that page — found 21 stranded headings and labels across
++   six routes, including the three split phrases above. A heading whose standfirst
++   follows on the same page is NOT counted: that is ordinary typography, and an
++   earlier looser probe reported it wrongly.
++
++   This sheet closes both gaps. A heading keeps its own lines together; a label
++   keeps its heading; a source entry keeps its number, publisher, description and
++   link on one page. Nothing is hidden, moved or resized — only where the sheet is
++   allowed to break changes. Print only, so no screen pixel is touched.
++   ──────────────────────────────────────────────────────────────────────────── */
++
++@media print {
++  /* A heading is one unit of meaning. Its lines may not be divided by a page
++     boundary, whatever the heading's level or measure. */
++  html body .appShell :where(h1, h2, h3, h4, h5, h6) {
++    break-inside: avoid;
++    page-break-inside: avoid;
++  }
++
++  /* The eyebrow that names a section is not a heading, so the heading rules
++     never covered it. It may not be the last thing on a page. */
++  html body .appShell :where(.sectionIndex, .microLabel, .coverReelKicker) {
++    break-after: avoid;
++    page-break-after: avoid;
++  }
++
++  /* The number and the title are one group: keep the group whole as well, so a
++     break cannot fall between them even when the label's own rule is honoured. */
++  html body .appShell :where(.articleSectionHead, .coverReelHead, .articleSectionHead h2) {
++    break-inside: avoid;
++    page-break-inside: avoid;
++  }
++
++  /* A source entry is a citation: number, publisher, verification date, what it
++     supports, and the link. Splitting it puts the claim on one page and its
++     provenance on another, which is the opposite of what a register is for. */
++  html body .appShell :where(.productionSourceEntry) {
++    break-inside: avoid;
++    page-break-inside: avoid;
++  }
++
++  html body .appShell :where(.productionSourceEntry) > :where(h4, small) {
++    break-after: avoid;
++    page-break-after: avoid;
++  }
++
++  /* A disclosure's summary line carries a title and a counter and wraps to two
++     lines on the sheet. `break-after` was already set for it; without
++     `break-inside` the line broke inside itself and the counter («… записей»)
++     landed alone at the foot of a page. */
++  html body .appShell :where(summary) {
++    break-inside: avoid;
++    page-break-inside: avoid;
++  }
++
++  /* `break-after: avoid` on the last child of a group does not reach the group's
++     own boundary: the kicker kept its rule and still ended the page, because the
++     break fell after its wrapper. The group has to carry the rule too. */
++  html body .appShell :where(.coverReelHead, .articleSectionHead) {
++    break-after: avoid;
++    page-break-after: avoid;
++  }
++
++  /* The reference chips are the tail of a claim item. They may not be pushed to
++     the next page away from the claim they cite. */
++  html body .appShell :where(.productionRefs) {
++    break-before: avoid;
++    page-break-before: avoid;
++  }
++
++  /* A disclosure summary is the heading of its cards, so it may not end a page
++     either. */
++  html body .appShell :where(summary) {
++    break-after: avoid;
++    page-break-after: avoid;
++  }
++
++  /* Chromium does not carry `break-after: avoid` across a grid boundary: a
++     heading kept its rule and still ended the page because the block after it
++     was a grid. At the paper measure these card grids are already single-column
++     (678px, one track), so block flow prints identically — same order, same 1px
++     separators — and lets the heading rules reach the first card. */
++  html body .appShell :where(.filmCraftGrid) {
++    display: block;
++  }
++
++  html body .appShell :where(.filmCraftGrid) > * + * {
++    margin-top: 1px;
++  }
++
++  /* A short card grid fits on one sheet: keep it whole rather than reflowing it.
++     A grid taller than a page simply ignores this, which is the safe fallback. */
++  html body .appShell :where(.characterGrid, .coverReel) {
++    break-inside: avoid;
++    page-break-inside: avoid;
++  }
++
++  /* An evidence claim is a summary line plus its cards. Keeping the claim whole
++     stops the counter («… записей») from being cut off at the foot of a sheet.
++     A claim taller than a page ignores the rule and breaks normally. */
++  html body .appShell :where(.evidenceMapClaim) {
++    break-inside: avoid;
++    page-break-inside: avoid;
++  }
++}

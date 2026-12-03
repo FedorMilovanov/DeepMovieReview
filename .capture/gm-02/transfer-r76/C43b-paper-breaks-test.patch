@@ -1,0 +1,143 @@
+diff --git a/tests/regression.test.ts b/tests/regression.test.ts
+index 7f8829d..b266897 100644
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -8421,3 +8421,138 @@ test("a session invitation prints the clock of the session it opens, not one typ
+   // not being printed twice by accident.
+   assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
+ });
++
++test("paper: a heading keeps its lines, its label and its citation on one sheet", () => {
++  // РЕД.103. The paper grammars already said `break-after: avoid` on headings,
++  // but nothing said `break-inside`, so a heading that wraps broke inside its own
++  // phrase, and the eyebrow that names a section is not a heading at all. The
++  // strict census (last block on a page is a heading or a lone label, with no
++  // body after it on that page) found 21 stranded headings and labels on six of
++  // thirteen routes; after this sheet, 0 on all thirteen, with every word still
++  // printed. The cost is 6 sheets over 148 — pagination, not content.
++  const path = "src/styles/shell/paper-breaks.css";
++  const source = readFileSync(path, "utf8");
++  const code = source.replace(/\/\*[\s\S]*?\*\//g, "");
++  assert.ok(!/!important/.test(code), `${path}: paper never resolves the cascade by force`);
++
++  const at = code.indexOf("@media print {");
++  assert.ok(at > 0, `${path}: the sheet owns a paper block`);
++  assert.equal(code.slice(0, at).trim(), "", `${path}: nothing lives outside print`);
++  const inner = code.slice(at + "@media print {".length);
++  assert.ok(!/:has\(/.test(inner), `${path}: the scope must not depend on the essay's presence`);
++
++  // Every rule is scoped to the shell, never to a route, and outranks the screen
++  // rule it corrects. A one-class selector would lose to the carrier.
++  const selectors = [...inner.matchAll(/(?:^|\})\s*([^{}]+)\{/g)].map((m) => m[1].trim()).filter(Boolean);
++  assert.ok(selectors.length >= 10, `${path}: the sheet keeps its full set of rules`);
++  for (const selector of selectors) {
++    assert.ok(selector.startsWith("html body .appShell"),
++      `${path}: «${selector}» is scoped to the shell, not to a route`);
++  }
++
++  // A selector may carry more than one rule (a summary keeps its lines AND may
++  // not end a page). Read every body for it, so a presence-only guard cannot be
++  // satisfied by the wrong declaration.
++  const bodies = (selector: string) => {
++    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
++    const hits = [...inner.matchAll(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`, "g"))].map((m) => m[1]);
++    assert.ok(hits.length > 0, `${path}: missing rule for ${selector}`);
++    return hits.join("\n");
++  };
++
++  const heading = bodies("html body .appShell :where(h1, h2, h3, h4, h5, h6)");
++  assert.match(heading, /(?:^|[\s;{])break-inside:\s*avoid/, `${path}: a heading's own lines stay together`);
++  assert.match(heading, /page-break-inside:\s*avoid/, `${path}: the legacy property is kept for older engines`);
++
++  const label = bodies("html body .appShell :where(.sectionIndex, .microLabel, .coverReelKicker)");
++  assert.match(label, /(?:^|[\s;{])break-after:\s*avoid/, `${path}: the eyebrow may not end a page`);
++  assert.match(label, /page-break-after:\s*avoid/, `${path}: the legacy property is kept`);
++
++  const head = bodies("html body .appShell :where(.articleSectionHead, .coverReelHead, .articleSectionHead h2)");
++  assert.match(head, /(?:^|[\s;{])break-inside:\s*avoid/, `${path}: number and title are one group`);
++  const group = bodies("html body .appShell :where(.coverReelHead, .articleSectionHead)");
++  assert.match(group, /(?:^|[\s;{])break-after:\s*avoid/, `${path}: the group carries the rule, not only its last child`);
++
++  const entry = bodies("html body .appShell :where(.productionSourceEntry)");
++  assert.match(entry, /(?:^|[\s;{])break-inside:\s*avoid/, `${path}: a citation prints whole`);
++  assert.match(bodies("html body .appShell :where(.productionSourceEntry) > :where(h4, small)"),
++    /(?:^|[\s;{])break-after:\s*avoid/, `${path}: a publisher keeps its description`);
++  assert.match(bodies("html body .appShell :where(.productionRefs)"),
++    /(?:^|[\s;{])break-before:\s*avoid/, `${path}: reference chips stay with the claim they cite`);
++
++  const summary = bodies("html body .appShell :where(summary)");
++  assert.match(summary, /(?:^|[\s;{])break-inside:\s*avoid/, `${path}: a disclosure title keeps its counter`);
++  assert.match(summary, /(?:^|[\s;{])break-after:\s*avoid/, `${path}: a disclosure title is the heading of its cards`);
++
++  // Chromium does not carry `break-after` across a grid boundary. At the paper
++  // measure this grid is already one track, so block flow prints the same order
++  // and the same hairline while letting the heading rule reach the first card.
++  assert.match(bodies("html body .appShell :where(.filmCraftGrid)"), /display:\s*block/,
++    `${path}: the craft grid becomes block flow on paper`);
++  assert.match(bodies("html body .appShell :where(.filmCraftGrid) > * + *"), /margin-top:\s*1px/,
++    `${path}: block flow keeps the grid's 1px separator`);
++  assert.match(bodies("html body .appShell :where(.characterGrid, .coverReel)"), /(?:^|[\s;{])break-inside:\s*avoid/,
++    `${path}: a short card grid prints whole`);
++  assert.match(bodies("html body .appShell :where(.evidenceMapClaim)"), /(?:^|[\s;{])break-inside:\s*avoid/,
++    `${path}: a claim keeps its summary and its cards together`);
++
++  // The rejected values may not come back. `auto` anywhere re-opens the defect;
++  // the sibling form of the heading rule set `break-before` on blocks taller
++  // than a page and cost sheets without fixing a single strand.
++  assert.ok(!/break-inside:\s*auto|break-after:\s*auto/.test(inner),
++    `${path}: no rule may hand the break back to the engine`);
++  assert.ok(!/\+\s*\*\s*\{[^}]*break-before/.test(inner),
++    `${path}: the rejected «heading + *» rule must not return`);
++  assert.ok(!/\.sectionShell|\.labShell/.test(inner),
++    `${path}: a whole section is taller than a page and must never be made unbreakable`);
++
++  // §26.2: only where the sheet may break changes. Nothing is hidden, resized,
++  // recoloured or re-spaced beyond the 1px separator the grid already drew.
++  assert.ok(!/display:\s*none|visibility:\s*hidden|content-visibility/.test(inner),
++    `${path}: no part of the page may be hidden to fix pagination`);
++  assert.ok(!/(?:^|[\s;{])(color|background|border|font-size|font-family|padding|opacity|transform|min-height|max-width)\s*:/m.test(inner),
++    `${path}: the printed appearance is not edited`);
++
++  // A CSS-module class is unreachable from a global sheet: the lab's own print
++  // block has to carry its label rule, at a specificity that beats the module.
++  const labPath = "src/components/labs/relationship-observatory-lab.module.css";
++  const lab = readFileSync(labPath, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++  const labAt = lab.lastIndexOf("@media print {");
++  assert.ok(labAt > 0, `${labPath}: the module owns a paper block`);
++  const labPrint = lab.slice(labAt);
++  assert.match(labPrint, /\.labShell \.rules \.kicker\s*\{[^}]*(?:^|[\s;{])break-after:\s*avoid/,
++    `${labPath}: the rules kicker may not end a page`);
++  assert.match(labPrint, /\.labShell \.rules \.kicker \+ h2\s*\{[^}]*(?:^|[\s;{])break-inside:\s*avoid/,
++    `${labPath}: the heading that follows the kicker keeps its lines`);
++  assert.ok(!/\.rules\s*\{[^}]*break-inside:\s*avoid/.test(lab),
++    `${labPath}: the rules block is taller than a page and must stay breakable`);
++
++  // Imported in the paper tail, after the instrument sheet. Written to hold on
++  // an integration head where the earlier paper sheets have not landed yet.
++  const layout = readFileSync("src/app/layout.tsx", "utf8");
++  const imports = [...layout.matchAll(/import "\.\.\/styles\/([^"]+)";/g)].map((m) => m[1]);
++  const mine = imports.indexOf("shell/paper-breaks.css");
++  const paperStart = imports.findIndex((p) => /(^|\/)paper(-[a-z-]+)?\.css$/.test(p));
++  assert.ok(mine > 0, `${path}: the sheet is imported`);
++  assert.ok(paperStart >= 0 && mine >= paperStart,
++    `${path}: imported inside the paper tail, after every screen sheet`);
++  assert.ok(imports.slice(paperStart).every((p) => /(^|\/)paper(-[a-z-]+)?\.css$/.test(p)),
++    `${path}: no screen sheet follows any paper sheet`);
++  const instruments = imports.indexOf("shell/paper-instruments.css");
++  if (instruments >= 0) {
++    assert.ok(instruments < mine, `${path}: the instrument sheet keeps its place`);
++  }
++
++  // The carriers are not edited: the journal keeps its heading grammar and the
++  // screen keeps its two-column card grid.
++  const journal = "src/styles/shell/paper.css";
++  if (existsSync(journal)) {
++    const paper = readFileSync(journal, "utf8");
++    assert.match(paper, /:where\(h1, h2, h3, h4, summary, figcaption, \.sectionIndex\) \{\n    break-after: avoid;/,
++      `${path}: the journal's heading grammar is not rewritten`);
++    assert.ok(!paper.includes("evidenceMapClaim"), `${path}: ${journal} is not edited`);
++  }
++  const screen = readFileSync("src/styles/home/discovery.css", "utf8");
++  assert.match(screen, /\.characterGrid \{\n  display: grid;\n  grid-template-columns: repeat\(2, 1fr\);/,
++    `${path}: the screen card grid keeps its two columns`);
++});

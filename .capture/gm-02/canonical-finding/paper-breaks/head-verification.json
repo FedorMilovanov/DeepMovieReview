@@ -1,0 +1,27 @@
+{
+ "head": "92f971bc856e37aff2e4188b3f54cd1f9ff7a5f5",
+ "pr": 160,
+ "patches": {
+  "C43-paper-breaks.patch": 160,
+  "C43b-paper-breaks-test.patch": 143
+ },
+ "cleanApply": true,
+ "cssByteIdentical": true,
+ "guardByteIdentical": true,
+ "gates": {
+  "regression": [
+   266,
+   0
+  ],
+  "styleContract": [
+   101,
+   0
+  ],
+  "nodeSuite": [
+   165,
+   0
+  ],
+  "build": 0
+ },
+ "environment": "head pins minimatch 11.0.10; the shared sandbox tree carried 11.0.3, so the head worktree was given its own pinned copy before the node suite was run"
+}

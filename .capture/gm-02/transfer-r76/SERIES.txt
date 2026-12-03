@@ -25,3 +25,6 @@ C41b-film-art-paper-test.patch
 
 C42-instrument-grid-on-paper.patch
 C42b-instrument-paper-test.patch
+
+C43-paper-breaks.patch
+C43b-paper-breaks-test.patch

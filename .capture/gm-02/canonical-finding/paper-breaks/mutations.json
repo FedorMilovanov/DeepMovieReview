@@ -1,0 +1,219 @@
+[
+ {
+  "mutation": "M1 paper block removed",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M2 cascade forced",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M3 rule leaked to screen",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M4 heading may split inside",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M5 heading legacy property dropped",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M6 label hands the break back",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M7 label rule deleted",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M8 number may separate from title",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M9 group loses break-after",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M10 citation may split",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M11 reference chips may leave the claim",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M12 summary may split inside",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M13 summary may end a page",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M14 craft grid stays a grid",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M15 block flow loses the separator",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M16 short card grid may split",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M17 evidence claim may split",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M18 scope weakened to one class",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M19 scope tied to the essay",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M20 rejected sibling rule returns",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M21 whole section made unbreakable",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M22 printed appearance edited",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M23 content hidden to fix pagination",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M24 module kicker rule removed",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M25 module heading rule removed",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M26 module rules block unbreakable",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M27 import removed",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M28 import before screen sheets",
+  "failCount": 2,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet",
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "mutation": "M29 journal grammar rewritten",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "mutation": "M30 screen card grid edited",
+  "failCount": 1,
+  "failed": [
+   "paper: a heading keeps its lines, its label and its citation on one sheet"
+  ]
+ },
+ {
+  "restored": {
+   "pass": 219,
+   "fail": 0
+  }
+ }
+]

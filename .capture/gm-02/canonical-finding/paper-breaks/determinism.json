@@ -1,0 +1,149 @@
+{
+ "note": "same build, server restarted, 13 routes re-printed",
+ "routes": {
+  "truman": {
+   "pages": [
+    18,
+    18
+   ],
+   "fillsIdentical": true,
+   "stranded": [
+    0,
+    0
+   ]
+  },
+  "making": {
+   "pages": [
+    72,
+    72
+   ],
+   "fillsIdentical": true,
+   "stranded": [
+    0,
+    0
+   ]
+  },
+  "fast": {
+   "pages": [
+    20,
+    20
+   ],
+   "fillsIdentical": true,
+   "stranded": [
+    0,
+    0
+   ]
+  },
+  "pilot": {
+   "pages": [
+    14,
+    14
+   ],
+   "fillsIdentical": true,
+   "stranded": [
+    0,
+    0
+   ]
+  },
+  "methodology": {
+   "pages": [
+    6,
+    6
+   ],
+   "fillsIdentical": true,
+   "stranded": [
+    0,
+    0
+   ]
+  },
+  "home": {
+   "pages": [
+    4,
+    4
+   ],
+   "fillsIdentical": true,
+   "stranded": [
+    0,
+    0
+   ]
+  },
+  "films": {
+   "pages": [
+    1,
+    1
+   ],
+   "fillsIdentical": true,
+   "stranded": [
+    0,
+    0
+   ]
+  },
+  "living-frame": {
+   "pages": [
+    4,
+    4
+   ],
+   "fillsIdentical": true,
+   "stranded": [
+    0,
+    0
+   ]
+  },
+  "six-lenses": {
+   "pages": [
+    3,
+    3
+   ],
+   "fillsIdentical": true,
+   "stranded": [
+    0,
+    0
+   ]
+  },
+  "moral-lens": {
+   "pages": [
+    2,
+    2
+   ],
+   "fillsIdentical": true,
+   "stranded": [
+    0,
+    0
+   ]
+  },
+  "scene-autopsy": {
+   "pages": [
+    4,
+    4
+   ],
+   "fillsIdentical": true,
+   "stranded": [
+    0,
+    0
+   ]
+  },
+  "narrative": {
+   "pages": [
+    3,
+    3
+   ],
+   "fillsIdentical": true,
+   "stranded": [
+    0,
+    0
+   ]
+  },
+  "observatory": {
+   "pages": [
+    3,
+    3
+   ],
+   "fillsIdentical": true,
+   "stranded": [
+    0,
+    0
+   ]
+  }
+ },
+ "identical": 13
+}
