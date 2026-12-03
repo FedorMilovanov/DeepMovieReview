@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { inspect } from "node:util";
 import { arch, release } from "node:os";
 import { spawn, execFileSync } from "node:child_process";
-import { existsSync, rmSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
 import { newestStableXcode, runtimeMatchesSdk, nativeSimulatorProcessLines, simulatorBootLog } from "./lib/apple-toolchain.mjs";
 import { simulatorAutomation } from "./lib/simulator-automation.mjs";
 import { nativeSafari, waitForStableNativeTarget } from "./lib/native-safari.mjs";
@@ -12,6 +12,7 @@ import { retryableSimulatorCancellation } from "./lib/ios-cancellation-retry.mjs
 import { withFreshGestureSimulator } from "./lib/ios-fresh-simulator.mjs";
 import { parseArticleSectionIds } from "./lib/ios-spoiler-observation.mjs";
 import { workflowError } from "./lib/audit-report.mjs";
+import { captureSimulatorScreenshot } from "./lib/simulator-screenshot.mjs";
 const directory = "at-report/ios-safari", gestureDirectory = "at-report/ios-gesture";
 mkdirSync(directory, { recursive: true });
 mkdirSync(gestureDirectory, { recursive: true });
@@ -27,7 +28,6 @@ const systemEnv = { ...process.env };
 delete systemEnv.DEVELOPER_DIR;
 let safari, restoreDeveloperDirectory, automation;
 const sceneRoute = "/films/the-truman-show?spoilers=none#scene-truman-sc-day-10909";
-const pngHeader = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 let capturedSimulatorScreenshots = 0;
 // Capture the real displayed iPhone Simulator framebuffer independently of
 // SafariDriver. Screenshot transport must not hold the WebDriver session in
@@ -36,13 +36,10 @@ let capturedSimulatorScreenshots = 0;
 function captureNativeSimulatorScreenshot() {
   assert.match(report.device?.udid ?? "", /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i);
   const file = `${directory}/native-simulator-screen-${String(++capturedSimulatorScreenshots).padStart(2, "0")}.png`;
-  if (existsSync(file)) rmSync(file);
-  execFileSync("xcrun", ["simctl", "io", report.device.udid, "screenshot", file], { timeout: 45000 });
-  const bytes = readFileSync(file);
-  assert.ok(bytes.length > pngHeader.length && bytes.subarray(0, pngHeader.length).equals(pngHeader),
-    "Native simulator display capture must be a real PNG");
-  report.nativeScreenshotTransport = { command: "simctl io screenshot", count: capturedSimulatorScreenshots };
-  return bytes.toString("base64");
+  const capture = captureSimulatorScreenshot({ run: execFileSync, read: readFileSync, udid: report.device.udid, file, timeout: 45000 });
+  report.nativeScreenshotTransport = { command: "simctl io screenshot", count: capturedSimulatorScreenshots,
+    attempts: capture.attempts, recoveredFromTimeout: capture.recoveredFromTimeout };
+  return capture.bytes.toString("base64");
 }
 
 async function runAndRecordNativeGesture(device = report.device, directory = gestureDirectory) {
@@ -52,7 +49,7 @@ async function runAndRecordNativeGesture(device = report.device, directory = ges
   const driverVersion = report.safariVersion ?? report.capabilities?.browserVersion ?? "not-started";
   gestureReport.results[0].version = device.udid === report.device.udid ? driverVersion : `same installed iOS runtime as SafariDriver (${driverVersion}); retry version not independently queried`;
   try {
-    await runNativeGestureXCTest({ device, directory, report: gestureReport, evidence: gestureEvidence, onStage: stage });
+    await runNativeGestureXCTest({ device, directory, report: gestureReport, evidence: gestureEvidence });
   } catch (error) {
     if (!gestureReport.failures.length) gestureReport.failures.push(inspect(error, { depth: 8, maxStringLength: 16000 }));
     throw error;
@@ -145,11 +142,9 @@ async function runNativeGestureOnIndependentSimulator() {
     original: report.device, simulatorApp: report.toolchain.simulatorApp, ci: true,
     diagnostic: item => {
       report.nativeGestureIsolation.lifecycle.push(structuredClone(item));
-      stage(`gesture simulator isolation: ${item.phase ?? "unknown"}`);
       if (item.phase === "original-shutdown") report.device.state = "Shutdown";
     },
   }, async device => {
-    stage(`provisioned fresh gesture simulator ${device.udid}`);
     await runNativeGestureWithOneIsolatedRetry(device, `${gestureDirectory}/independent-device`);
   });
   report.nativeGestureIsolation.status = "passed all strict native tests";
@@ -160,20 +155,7 @@ function hostSimulatorProcesses() {
     return nativeSimulatorProcessLines(execFileSync("ps", ["-axo", "pid=,state=,pcpu=,comm="], { encoding: "utf8", timeout: 10000 }));
   } catch (error) { return `Host process diagnostics unavailable: ${error.message}`; }
 }
-
-const stageTimestamps = [];
-function stage(name) {
-  const now = new Date().toISOString();
-  console.log(`[iOS-Audit ${now}] Stage: ${name}`);
-  if (process.env.GITHUB_ACTIONS === "true") {
-    console.log(`::notice title=iOS Stage::${name}`);
-  }
-  stageTimestamps.push({ name, time: now, elapsedMs: Math.round(performance.now()) });
-  report.stageTimestamps = stageTimestamps;
-}
-
 try {
-  stage("resolving initial developer directory");
   report.initialDeveloperDirectory = execFileSync("xcode-select", ["-p"], { encoding: "utf8", timeout: 30000, env: systemEnv }).trim();
   // Pin a complete installed Xcode+iOS Simulator runtime only when CI
   // explicitly asks for one. Xcode 26.6/iOS 26.5 has shown a real CoreSimulator
@@ -191,21 +173,17 @@ try {
   // LaunchServices/XPC helpers do not necessarily inherit this Node process's
   // DEVELOPER_DIR. Align the disposable hosted runner's system selection too.
   if (process.env.GITHUB_ACTIONS === "true") {
-    stage("switching system Xcode to target developer directory");
     restoreDeveloperDirectory = report.initialDeveloperDirectory;
     execFileSync("sudo", ["-n", "xcode-select", "--switch", developerDirectory], { stdio: "inherit", timeout: 30000 });
   }
   report.systemDeveloperDirectory = execFileSync("xcode-select", ["-p"], { encoding: "utf8", timeout: 30000, env: systemEnv }).trim();
   if (process.env.GITHUB_ACTIONS === "true") assert.equal(report.systemDeveloperDirectory, developerDirectory);
   const simulatorApp = `${developerDirectory}/Applications/Simulator.app`;
-  stage("querying iphonesimulator SDK version");
   const simulatorSdk = execFileSync("xcrun", ["--sdk", "iphonesimulator", "--show-sdk-version"], { encoding: "utf8", timeout: 30000 }).trim();
   report.toolchain = { developerDirectory, simulatorApp, simulatorSdk };
-  stage("querying xcodebuild version");
   report.host = { platform: process.platform, release: release(), arch: arch(),
     xcode: execFileSync("xcodebuild", ["-version"], { encoding: "utf8", timeout: 30000 }).trim() };
-  stage("querying available Simulator devices via simctl");
-  const devices = JSON.parse(execFileSync("xcrun", ["simctl", "list", "devices", "available", "-j"], { encoding: "utf8", timeout: 30000 }));
+  const devices = JSON.parse(execFileSync("xcrun", ["simctl", "list", "devices", "available", "-j"], { encoding: "utf8" }));
   report.availableRuntimes = Object.keys(devices.devices);
   // The list is oldest-first on hosted images; prefer the newest installed iOS
   // runtime rather than silently pairing Safari26 with the first iOS18 device.
@@ -224,15 +202,12 @@ try {
     .sort(([a], [b]) => b.localeCompare(a, undefined, { numeric: true })).flatMap(([runtime, devices]) => devices.map(device => ({ ...device, runtime })));
   const device = candidates.find(device => device.name.startsWith("iPhone") && device.isAvailable);
   assert.ok(device, "No installed iPhone Simulator runtime");
-  stage(`selected target device: ${device.name} (${device.udid})`);
   report.device = { ...device, physicalDevice: false };
   // Start the host driver before CoreSimulator's expensive first boot. Only the
   // iOS session needs the booted device; keep driver startup and boot separate.
-  stage("launching nativeSafari driver");
   safari = await nativeSafari({ platformName: "iOS", "safari:useSimulator": true, "safari:deviceUDID": device.udid }, {
     beforeSession: async () => {
       report.phase = "booting iPhone Simulator after host driver readiness";
-      stage("beforeSession: opening Simulator.app");
       // Bring up the device frontend while SpringBoard is booting, not after
       // waiting for a headless cold boot that may never finish on hosted Intel.
       execFileSync("open", ["-a", simulatorApp, "--args", "-CurrentDeviceUDID", device.udid], { stdio: "inherit", timeout: 30000 });
@@ -244,7 +219,6 @@ try {
       // boot completion with plain `bootstatus`, which never boots anything.
       let bootNote = "";
       try {
-        stage("beforeSession: simctl boot device");
         execFileSync("xcrun", ["simctl", "boot", device.udid], { encoding: "utf8", timeout: 120000, maxBuffer: 1024 * 1024 });
       } catch (error) {
         const detail = `${error.stdout ?? ""}${error.stderr ?? ""}${error.message ?? ""}`;
@@ -257,7 +231,6 @@ try {
       const bootStarted = performance.now();
       report.bootTiming = { timeoutMs: 480000 };
       try {
-        stage("beforeSession: waiting for simctl bootstatus");
         const output = execFileSync("xcrun", ["simctl", "bootstatus", device.udid], {
           encoding: "utf8", timeout: report.bootTiming.timeoutMs, maxBuffer: 16 * 1024 * 1024,
         });
@@ -272,7 +245,6 @@ try {
       report.device.state = "Booted";
       report.hostSimulatorProcesses = hostSimulatorProcesses();
       report.phase = "enabling Simulator Safari Remote Automation";
-      stage("beforeSession: enabling Simulator Remote Automation preference");
       automation = simulatorAutomation(device.udid, { ci: process.env.GITHUB_ACTIONS === "true" });
       report.automationPreference = { original: automation.original, enabled: automation.enabled };
       // This is Safari's actual iOS Settings switch, not a layout/AT simulation.
@@ -285,7 +257,6 @@ try {
       const launchStarted = performance.now();
       report.safariLaunchTiming = { timeoutMs: 120000 };
       try {
-        stage("beforeSession: launching com.apple.mobilesafari via simctl");
         report.safariLaunch = execFileSync("xcrun", ["simctl", "launch", device.udid, "com.apple.mobilesafari"], {
           encoding: "utf8", timeout: report.safariLaunchTiming.timeoutMs,
         }).trim();
@@ -293,13 +264,11 @@ try {
         report.safariLaunchTiming.elapsedMs = Math.round(performance.now() - launchStarted);
       }
       report.phase = "creating native iOS Safari session";
-      stage("beforeSession: ready for native session creation");
     },
     // A simulator Safari that never exposed RWI is restarted for a second
     // session attempt. This repairs host setup only; no product step is redone.
     retrySetup: async () => {
       report.sessionRetry = (report.sessionRetry ?? 0) + 1;
-      stage(`retrySetup: attempt #${report.sessionRetry}`);
       try { execFileSync("xcrun", ["simctl", "terminate", device.udid, "com.apple.mobilesafari"], { timeout: 30000 }); }
       catch (error) { report.safariTerminate = error.message; }
       await new Promise(resolve => setTimeout(resolve, 3000));
@@ -309,13 +278,11 @@ try {
   assert.equal(safari.capabilities.platformName, "iOS");
   assert.equal(safari.capabilities["safari:useSimulator"], true);
   assert.equal(safari.capabilities["safari:deviceUDID"], device.udid);
-  stage("native Safari session established, starting route evaluations");
   // SafariDriver measures the installed Safari layout but sends NO pointer or
   // touch actions. All four menu interactions remain mandatory in normal
   // MobileSafari/XCTest, with a stricter passive trusted-event/state oracle.
   for (const route of ["/", "/films", "/films/the-truman-show/article?spoilers=full", "/films/the-truman-show/making"]) {
     report.phase = `native iOS route ${route}`;
-    stage(`evaluating route ${route}`);
     await safari.goto(`http://127.0.0.1:3213${route}`);
     const box = await waitForStableNativeTarget(() => safari.execute(`const el=document.querySelector('.menuButton');
       const nav=document.getElementById('site-menu'), r=el?.getBoundingClientRect();
@@ -392,12 +359,10 @@ try {
   // normal MobileSafari. Both the earlier projection checks and this separate
   // native touch + scroll + post-scroll input remain required for the job.
   report.phase = "closing SafariDriver before independent native gesture test";
-  stage("closing SafariDriver before independent native gesture test");
   report.safariVersion = safari.version;
   await safari.close();
   safari = undefined;
   report.phase = "XCUITest native menus, scroll, scene and spoiler input on independent iPhone";
-  stage("running independent native gesture on fresh simulator (normal path)");
   await runNativeGestureOnIndependentSimulator();
 } catch (error) {
   // These are bounded, boolean/timing-only samples from the failed passive
@@ -443,7 +408,6 @@ try {
   report.failures.push(inspect(error, { depth: 8, maxStringLength: 16000 }));
   console.error(workflowError(`iOS Safari Simulator: ${error.stack ?? error}`));
 } finally {
-  stage("teardown: cleaning up sessions and processes");
   report.results.push({ browser: "ios-safari-simulator", version: report.safariVersion ?? safari?.version ?? "not-started", width: 0,
     route: "/", state: "native-ios-simulator", scope: "iPhone Simulator, not physical hardware", file: "actual-ios.json" });
   await safari?.close().catch(() => {});
@@ -453,7 +417,6 @@ try {
   if (shouldRunGestureAfterDriverFailure(report, gestureReport)) {
     report.independentGestureAfterDriverFailure = { attempted: true, driverFailurePhase: report.phase };
     try {
-      stage("running independent gesture after driver failure");
       await runNativeGestureOnIndependentSimulator();
       report.independentGestureAfterDriverFailure.result = "passed";
     } catch (error) {
@@ -474,7 +437,6 @@ try {
       assert.equal(report.restoredSystemDeveloperDirectory, restoreDeveloperDirectory);
     } catch (error) { report.failures.push(`System Xcode restoration failed: ${error.message}`); }
   }
-  stage("writing audit evidence and summary reports");
   writeFileSync(`${directory}/actual-ios.json`, JSON.stringify(evidence, null, 2));
   writeFileSync(`${directory}/summary.json`, JSON.stringify(report, null, 2));
   writeFileSync(`${gestureDirectory}/actual-ios-gesture.json`, JSON.stringify(gestureEvidence, null, 2));
