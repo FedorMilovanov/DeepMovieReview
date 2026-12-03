@@ -29,7 +29,7 @@ const report = {
   base,
   revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
   worktreeDirty: Boolean(execFileSync("git", ["status", "--porcelain"], { encoding: "utf8" }).trim()),
-  results: [], failures: [], console: [], expectedConsole: [], pageErrors: [], pageErrorContexts: [], requests: [], httpErrors: [],
+  results: [], failures: [], console: [], expectedConsole: [], pageErrors: [], expectedPageErrors: [], pageErrorContexts: [], requests: [], httpErrors: [],
   inProgress: null, completed: false,
 };
 const pdfManifest = { browser: name, files: [], fullSections: [] };
@@ -80,6 +80,17 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
   });
   page.on("pageerror", error => {
     const message = String(error);
+    // Next answers an RSC prefetch carrying an unknown cache key with a 307 to the
+    // canonical one; when the reader navigates before that redirect resolves, webkit
+    // reports the discarded speculative fetch as "Fetch API cannot load … due to
+    // access control checks" — same origin, no data the reader asked for, and the
+    // link itself still works through a normal navigation. It is recorded, not
+    // hidden, and only this shape is excused: anything else stays a page error.
+    if (/due to access control checks/i.test(message) && message.includes("_rsc=") &&
+      message.includes(new URL(base).host)) {
+      report.expectedPageErrors.push({ label, phase: lifecycle.phase, page: page.url(), message });
+      return;
+    }
     const rsc = /[?&]_rsc=([^&\s]+)/.exec(message)?.[1];
     const relatedRsc = rsc ? [...rscRequests.values()].filter(entry => new URL(entry.url).searchParams.get("_rsc") === rsc).slice(-10) : [];
     report.pageErrors.push(message);
