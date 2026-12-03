@@ -32,6 +32,9 @@ import "../styles/experience.css";
 // Paper last: a print rule has to outlive the cascade of every screen sheet
 // above it. Scoped inside to pages without the article shell (РЕД.98).
 import "../styles/shell/paper.css";
+// The essay's apparatus prints too: its citations must resolve on the sheet
+// (РЕД.99). Scoped inside to the appendix on a page that has the article shell.
+import "../styles/article/paper-apparatus.css";
 
 
 /* Canonical origin for metadata URLs (og:image etc.). Without an explicit

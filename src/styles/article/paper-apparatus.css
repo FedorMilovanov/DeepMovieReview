@@ -1,0 +1,230 @@
+/* ── Paper for the essay's apparatus ───────────────────────────────────────────
+   РЕД.99. The film essay has printed on real paper since РЕД.60, and РЕД.98 gave
+   the rest of the journal the same stock. Both left one hole: the essay cites
+   its evidence, and the apparatus those citations point at was never printed.
+
+   `reading-apparatus.css` drops `.filmReadingAppendix` on paper, so every
+   citation in the essay became a live PDF link with no destination. Measured on
+   A4, printBackground:false, against the untouched sheet:
+
+     spoilers NONE   6 printed citations -> 0 resolvable destinations
+     spoilers MINOR 24 printed citations -> 0 resolvable destinations
+     spoilers FULL 154 printed citations -> 0 resolvable destinations
+
+   The PDF /Dests tree held exactly three names (main, article-top,
+   truman-article-method); all 46 cited names at FULL were absent. The source
+   register — the bibliography that makes the essay checkable — never reached
+   the sheet at all.
+
+   This sheet re-admits the apparatus, and only the apparatus. The essay's own
+   paper grammar in `reading.css` stays authoritative: every rule here is scoped
+   to `.filmReadingAppendix` on a page that HAS the article shell, so no other
+   route and no screen pixel is touched. The spoiler gate is untouched too —
+   `.articleReveal` stays hidden, and the appendix only ever contains what the
+   server already rendered for the reader's current spoiler level.
+
+   Imported last, after `shell/paper.css`: a print rule has to outlive the
+   cascade of every screen sheet. The four-part prefix carries three classes and
+   two types, so it beats authored rules like
+   `.evidenceRegisterWrap tr[data-outcome="refused"] td` by specificity and the
+   rest by order, without a single `!important`. */
+
+@media print {
+  /* Tokens first: the apparatus is built from instrument vars, and a colour
+     reset alone would leave `var(--instrument-gold)` labels at 1.76:1 on white.
+     Same paper palette the article shell and РЕД.98 already use. */
+  html body:has(.articleShell) .appShell .filmReadingAppendix {
+    --surface-canvas: #fff;
+    --surface-1: #fff;
+    --surface-2: #fff;
+    --surface-3: #fff;
+    --surface-warm: #fff;
+    --instrument-base: #fff;
+    --instrument-panel: #fff;
+    --instrument-raised: #f2f2f2;
+    --instrument-selected: #e8e8e8;
+    --instrument-line: #c6c6c6;
+    --instrument-line-strong: #767676;
+    --instrument-gold: #6b5433;
+    --instrument-warning: #8f2027;
+    --ink-1: #161616;
+    --ink-2: #292929;
+    --ink-3: #404040;
+    --ink-4: #404040;
+    --ink-inverse: #161616;
+    --accent-fracture: #8f2027;
+    --accent-fracture-bright: #8f2027;
+    --accent-restoration: #6b5433;
+    --accent-restoration-soft: #6b5433;
+    --stroke-subtle: #c6c6c6;
+    --stroke-default: #aaa;
+    --stroke-strong: #767676;
+    --stroke-warm: #aaa;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+    color: #161616;
+    background: #fff;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  /* The disclosure summary is a screen affordance; on paper there is nothing
+     left to disclose. */
+  html body:has(.articleShell) .appShell .filmReadingAppendix > summary {
+    display: none;
+  }
+
+  /* Authored dark-theme colour, glow and motion cannot survive paper. */
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(*) {
+    color: #161616;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
+    animation: none;
+    transition: none;
+  }
+
+  /* Screen-only surfaces: the cover hero, the jump outline, the reader's
+     spoiler control, and the interactive comparison matrix. None of them is a
+     citation target, and none of them means anything on a sheet.
+
+     `.evidenceMapList` is the claim-card browser. One record can appear under
+     six claims, so opening it on paper repeats the same evidence six times
+     (measured: 9 of 25 A4 pages at spoilers NONE). The register row is the one
+     canonical target for a record — the cards are a browsing affordance, and
+     the register below them carries every citation. */
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(
+    .filmPageHero,
+    .filmOutlineSection,
+    .filmComparison,
+    .evidenceMapList,
+    [aria-labelledby="spoiler-title"],
+    [aria-labelledby="comparison-locked-title"],
+    .filmMediaFrame,
+    .articleTableScrollHint,
+    .evidenceRegisterIntro + .microLabel,
+    button,
+    input,
+    select,
+    textarea,
+    video,
+    [role="button"]
+  ) {
+    display: none;
+  }
+
+  /* A closed disclosure prints as nothing. The appendix is itself a <details>,
+     so it needs its own ::details-content: a descendant selector alone leaves
+     the whole apparatus skipped by content-visibility and the sheet unchanged.
+     The apparatus keeps its native disclosures on screen; on paper all are open. */
+  html body:has(.articleShell) .appShell .filmReadingAppendix::details-content {
+    display: block;
+    content-visibility: visible;
+  }
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(details)::details-content {
+    display: block;
+    content-visibility: visible;
+  }
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(details) > summary {
+    list-style: none;
+    cursor: auto;
+    /* `.evidenceRegisterBasis summary` is underlined on screen because it is a
+       control. On paper the disclosure is already open and nothing is clickable:
+       the underline read as a link that goes nowhere. */
+    text-decoration: none;
+  }
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(details) > summary::after {
+    display: none;
+  }
+
+  /* Links stay distinct on paper, exactly as in the essay body. */
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(a) {
+    color: #173f55;
+    text-decoration: underline;
+  }
+
+  /* Sections fragment freely and keep their kicker with their heading. */
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(.sectionShell) {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 5mm 0 0;
+    padding: 5mm 0 0;
+  }
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(h2) {
+    max-width: none;
+    font-size: 17pt;
+    line-height: 1.2;
+  }
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(h3) {
+    max-width: none;
+    font-size: 13pt;
+    line-height: 1.25;
+  }
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(p, li, dd, td, th, figcaption) {
+    orphans: 3;
+    widows: 3;
+  }
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(h2, h3, h4, summary, figcaption, .sectionIndex) {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* The register scrolls sideways on screen. Paper has no scrollbar: whatever
+     stays clipped is simply lost, so the viewport opens and the table sizes
+     itself to the sheet. */
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(.evidenceRegisterWrap, .articleTableViewport) {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+  }
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(.evidenceRegisterWrap) table {
+    min-width: 0;
+    table-layout: auto;
+    width: 100%;
+  }
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(.evidenceRegisterWrap) :where(th, td) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+  }
+
+  /* An A4 text block is ~680px wide, below the register's 720px breakpoint.
+     Make the merged record layout deterministic on paper instead of letting it
+     depend on the page size: the record cell already carries the timecode, the
+     scene, the basis and the outcome, so nothing is dropped. */
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(.evidenceRegisterExtra) {
+    display: none;
+  }
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(.evidenceRegisterMobileMeta) {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 0.7rem;
+    color: #292929;
+    font-weight: 400;
+  }
+
+  /* A register row is one record: never split it across two pages. */
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(.evidenceRegisterWrap) tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  /* On paper the register is one column, and every record already labels its own
+     timecode, scene, basis and outcome. The lone «Запись» column header repeated
+     the section heading and stranded alone at the foot of a page while its first
+     record opened the next one; `break-after: avoid` on a thead does not survive
+     Chrome's table fragmentation. Dropping the redundant header removes the
+     orphan without losing a single field. The scene table keeps its own header:
+     there the columns carry data the rows do not restate. */
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(.evidenceRegisterWrap) thead {
+    display: none;
+  }
+
+  /* Sticky row headers are a scrolling affordance and would overprint. */
+  html body:has(.articleShell) .appShell .filmReadingAppendix :where(.articleTable) :where(th) {
+    position: static;
+  }
+}
