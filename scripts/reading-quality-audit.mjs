@@ -621,21 +621,29 @@ try {
           };
           const signature = list => list.map(item => item.background + "|" + item.image).sort().join(";");
           let settled = snapshot();
+          let stable = false;
           for (let attempt = 0; attempt < 20; attempt += 1) {
             await new Promise(resolve => setTimeout(resolve, 150));
             const current = snapshot();
-            if (signature(current) === signature(settled)) { settled = current; break; }
+            if (signature(current) === signature(settled)) { settled = current; stable = true; break; }
             settled = current;
           }
-          return settled.map(item => ({ background: item.background, image: item.image, owners: [...item.owners] }));
+          return {
+            painted: settled.map(item => ({ background: item.background, image: item.image, owners: [...item.owners] })),
+            stable,
+          };
         });
-        assert.ok(painted.length > 0, "SIRIUS act: expected the investigation to paint a surface");
-        for (const surface of painted) {
+        // If three seconds of sampling never agreed, the report must say so: a verdict
+        // read off a moving surface is a weaker claim, and the next reader of this
+        // failure should not have to guess which one it was.
+        const colourNote = painted.stable ? "" : " (the surface set was still changing after 3 s)";
+        assert.ok(painted.painted.length > 0, "SIRIUS act: expected the investigation to paint a surface");
+        for (const surface of painted.painted) {
           const match = /^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/.exec(surface.background);
-          assert.ok(match, `SIRIUS act: expected an opaque interface surface, got ${surface.background} on ${surface.owners.join(", ")}`);
+          assert.ok(match, `SIRIUS act: expected an opaque interface surface, got ${surface.background} on ${surface.owners.join(", ")}${colourNote}`);
           const channels = match.slice(1).map(Number);
           assert.ok(Math.max(...channels) <= 40 && Math.max(...channels) - Math.min(...channels) <= 2,
-            `SIRIUS act: black palette drift: ${surface.background} on ${surface.owners.join(", ")}`);
+            `SIRIUS act: black palette drift: ${surface.background} on ${surface.owners.join(", ")}${colourNote}`);
           assert.equal(surface.image, "none", "SIRIUS act: unexpected interface background image");
         }
         await page.screenshot({path:`${dir}/dive-${viewport.label}-standalone.png`});
