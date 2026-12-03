@@ -1,0 +1,117 @@
+/* ── Paper: the film-choice reel is a list, not a cut-off scroller ─────────────
+   РЕД.104. On screen the reel is a horizontal carousel: a grid with
+   `grid-auto-flow: column`, tracks of `min(680px, 86%)` and `overflow-x: auto`,
+   so the reader swipes between covers. A sheet cannot be swiped.
+
+   Measured at the real paper measure (A4, 180mm content = 680 CSS px,
+   printBackground:false), on the journal's front page:
+
+     track      clientWidth 604  scrollWidth 1079   (475px never reachable)
+     card 1     left 38   right 569   poster printed 390pt wide  — whole
+     card 2     left 586  right 1117  poster printed  52pt wide  — 13.4% of it
+     card 2     status «В РАЗРАБОТКЕ»  present in the print DOM, absent from the PDF
+
+   Eight boxes reached past the sheet edge, all of them inside the reel. The
+   second film's cover was sliced by the right margin and its availability label
+   never reached the paper at all: a reader of the sheet could not tell that the
+   second analysis is still in development.
+
+   The fix is the medium, not the design: on paper the track becomes block flow,
+   so every cover takes the full measure and nothing is clipped. The screen keeps
+   its carousel — this sheet is print-only. The 1rem gap the grid drew between
+   cards is kept as a margin, and each card stays whole on its sheet.
+
+   After, on the same route: 0 clipped boxes, 0 boxes past the edge, 0 words lost,
+   both posters printed at 454pt (the full measure) from the same 1568×672 and
+   1470×630 rasters, and the page count unchanged at 4 — the last sheet's fill
+   rises from .17 to .44 because the reel no longer hides a card.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+@media print {
+  /* A sheet has no scroll offset. The track stops being a scroll container and
+     lays its cards out in the reading direction, at the full measure. The
+     negative top margin and its equal padding were a hover-lift buffer for the
+     screen; on paper they cancel, so they are simply removed. */
+  html body .appShell :where(.coverReelTrack) {
+    display: block;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    margin: 0;
+    padding: 0 0 1rem;
+  }
+
+  /* The grid's 1rem gap, kept. */
+  html body .appShell :where(.coverReelTrack) > * + * {
+    margin-top: 1rem;
+  }
+
+  /* A cover is a picture with its title, year and availability on it. It prints
+     whole or not at all; a sliced cover is worse than a moved one. */
+  html body .appShell :where(.coverReelCard) {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* The caption cannot stay on the photograph. On screen a gradient scrim sits
+     between the art and the cream type; a gradient does not print, and the
+     journal's paper reset darkens every ink, so the title lands as near-black on
+     the picture. Measured against a text-free raster of the sheet at DPI 144,
+     inside each span's own box: the second film's title 1.09:1, the first's
+     1.39:1, the year 1.26:1, the availability 2.08:1 — nine of ten spans under
+     4.5:1. Printing the second cover whole would have printed more unreadable
+     text, so the caption has to move with it.
+
+     The plate already solved this (РЕД.101): the caption leaves the overlay and
+     takes its place under the art, in reading order. The same grammar here. The
+     art keeps its own 2.39:1 scope and its rounded frame; only the caption moves,
+     and the ink is the journal's ink on the paper's white. */
+  html body .appShell :where(.coverReelLink) {
+    display: block;
+    aspect-ratio: auto;
+    overflow: visible;
+    contain: none;
+  }
+
+  /* The media wrapper becomes a flow box with a definite scope ratio, so the
+     absolutely positioned poster inside it still has a box to fill. */
+  html body .appShell :where(.coverReelMedia) {
+    position: relative;
+    inset: auto;
+    display: block;
+    aspect-ratio: 2.39 / 1;
+  }
+
+  /* A gradient cannot print. Without the caption on top of it, it has no job. */
+  html body .appShell :where(.coverReelScrim) {
+    display: none;
+  }
+
+  /* The index pill was a background and a hairline; on paper the background is
+     gone and only an empty outlined box would remain. It prints as a number. */
+  html body .appShell :where(.coverReelIndex) {
+    position: static;
+    inset: auto;
+    display: block;
+    margin: 2mm 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  html body .appShell :where(.coverReelCaption) {
+    position: static;
+    inset: auto;
+    display: block;
+    padding: 0;
+    margin: 1mm 0 0;
+  }
+
+  html body .appShell :where(.coverReelTitle) {
+    display: block;
+  }
+
+  html body .appShell :where(.coverReelCta, .coverReelStatus) {
+    display: block;
+    margin-top: 1mm;
+  }
+}

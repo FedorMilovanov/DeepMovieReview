@@ -561,4 +561,15 @@
   .frame { aspect-ratio: auto; min-height: 0; overflow: visible; border: 0; }
   .frameMeta,
   .frameCaption { position: static; }
+
+  /* РЕД.104: with Reduced Motion active the lab prints one more paragraph — the
+     notice that the effective path is C / Lite static — and that paragraph pushes
+     the experiment's topline to the foot of the sheet. The topline carries the
+     fixture label and its title «Trust / Control», and the title is a <strong>,
+     so the journal's heading rules never reached it: sheet 1 ended with the
+     title alone and sheet 2 opened with the frame's measurements. Measured at
+     the paper measure under prefers-reduced-motion: reduce, 1 stranded heading
+     -> 0, four sheets before and after, sheet 1 fill .9462 -> .8151. The rule is
+     on the topline itself, whose next sibling is a block, so it is honoured. */
+  .labShell .experimentTopline { break-after: avoid; page-break-after: avoid; }
 }

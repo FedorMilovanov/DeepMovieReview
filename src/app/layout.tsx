@@ -43,6 +43,8 @@ import "../styles/article/paper-plate.css";
 import "../styles/shell/paper-instruments.css";
 // A heading keeps its own lines and its label on one page (РЕД.103).
 import "../styles/shell/paper-breaks.css";
+// The film-choice reel prints as a list, not as a cut-off scroller (РЕД.104).
+import "../styles/shell/paper-reel.css";
 
 
 /* Canonical origin for metadata URLs (og:image etc.). Without an explicit
