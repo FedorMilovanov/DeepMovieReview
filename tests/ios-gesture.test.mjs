@@ -14,6 +14,7 @@ import { retryableSimulatorCancellation } from "../scripts/lib/ios-cancellation-
 import { withFreshGestureSimulator } from "../scripts/lib/ios-fresh-simulator.mjs";
 import { validateSwiftCodeQL } from "../scripts/check-swift-codeql.mjs";
 import { packageSwiftEvidence } from "../scripts/publish-swift-codeql-evidence.mjs";
+import { captureSimulatorScreenshot } from "../scripts/lib/simulator-screenshot.mjs";
 import { projectSafariCapabilities, safariSessionId } from "../scripts/lib/safari-capabilities.mjs";
 
 const origin = "http://127.0.0.1:1234";
@@ -691,11 +692,89 @@ test("loopback observer is valid JavaScript, is passive and requires a fresh tok
     assert.equal((await fetch(`${proxy.baseUrl}/__dmr_native_ios_event`, { method: "POST", body: JSON.stringify({ token: "bad", pageId: "x", seq: 1, kind: "ready" }) })).status, 400);
     assert.equal(proxy.events.length, 0);
     assert.equal(proxy.errors.length, 1);
+    assert.equal(proxy.cancellations.length, 0);
   } finally { await proxy.close(); await new Promise(resolve => upstream.close(resolve)); }
 });
 
+test("loopback proxy distinguishes client-aborted navigations from upstream resets", async () => {
+  const upstream = http.createServer((req, res) => {
+    if (req.url === "/slow") return;
+    if (req.url === "/reset") { req.socket.destroy(); return; }
+    res.writeHead(200).end("ok");
+  }).listen(0, "127.0.0.1");
+  await once(upstream, "listening");
+  const proxy = await startNativeObservationProxy({ upstream: "http://127.0.0.1:" + upstream.address().port });
+  try {
+    const client = http.get(proxy.baseUrl + "/slow");
+    client.on("error", () => {});
+    await once(upstream, "request");
+    client.destroy();
+    for (let i = 0; i < 20 && proxy.cancellations.length === 0; i += 1) {
+      await new Promise(resolve => setTimeout(resolve, 5));
+    }
+    assert.equal(proxy.errors.length, 0);
+    assert.equal(proxy.cancellations.length, 1);
+    assert.equal(proxy.cancellations[0].path, "/slow");
+    assert.equal(proxy.cancellations[0].reason, "client-aborted");
+
+    const response = await fetch(proxy.baseUrl + "/reset");
+    assert.equal(response.status, 502);
+    assert.equal(proxy.errors.length, 1);
+    assert.match(proxy.errors[0], /GET \/reset/);
+  } finally {
+    await proxy.close();
+    await new Promise(resolve => upstream.close(resolve));
+  }
+});
+
+test("native Simulator screenshot retries only ETIMEDOUT and still requires a valid PNG", () => {
+  const udid = "01234567-89ab-cdef-0123-456789abcdef";
+  const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x01]);
+  const timeout = () => Object.assign(new Error("simctl timed out"), { code: "ETIMEDOUT" });
+  const missing = () => Object.assign(new Error("capture not written"), { code: "ENOENT" });
+
+  let calls = 0;
+  const recovered = captureSimulatorScreenshot({
+    run: () => { calls += 1; if (calls === 1) throw timeout(); },
+    read: () => { if (calls === 1) throw missing(); return png; },
+    udid, file: "capture.png",
+  });
+  assert.equal(calls, 2);
+  assert.equal(recovered.attempts, 2);
+  assert.equal(recovered.recoveredFromTimeout, true);
+  assert.deepEqual(recovered.bytes, png);
+
+  calls = 0;
+  const writtenDespiteTimeout = captureSimulatorScreenshot({
+    run: () => { calls += 1; throw timeout(); },
+    read: () => png, udid, file: "capture.png",
+  });
+  assert.equal(calls, 1);
+  assert.equal(writtenDespiteTimeout.attempts, 1);
+  assert.equal(writtenDespiteTimeout.recoveredFromTimeout, true);
+
+  calls = 0;
+  assert.throws(() => captureSimulatorScreenshot({
+    run: () => { calls += 1; throw Object.assign(new Error("permission denied"), { code: "EPERM" }); },
+    read: () => png, udid, file: "capture.png",
+  }), /permission denied/);
+  assert.equal(calls, 1);
+
+  calls = 0;
+  assert.throws(() => captureSimulatorScreenshot({
+    run: () => { calls += 1; throw timeout(); },
+    read: () => { throw missing(); }, udid, file: "capture.png",
+  }), /simctl timed out/);
+  assert.equal(calls, 2);
+
+  assert.throws(() => captureSimulatorScreenshot({
+    run: () => {}, read: () => Buffer.from("not a PNG"), udid, file: "capture.png",
+  }), /real PNG/);
+});
+
 test("native baseline failures retain the URL and nested transport cause without retry", async () => {
-  const { nativeBaselineHtml } = await import("../scripts/lib/ios-xctest-gesture.mjs");
+  const { nativeBaselineHtml, NATIVE_BASELINE_TIMEOUT_MS } = await import("../scripts/lib/ios-xctest-gesture.mjs");
+  assert.equal(NATIVE_BASELINE_TIMEOUT_MS, 60000);
   const url = "http://127.0.0.1:3213/films";
   const cause = Object.assign(new Error("connection refused"), { code: "ECONNREFUSED" });
   const transport = new TypeError("fetch failed", { cause });

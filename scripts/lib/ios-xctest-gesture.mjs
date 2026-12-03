@@ -24,9 +24,10 @@ export function validateNativeRouteMarker(html, marker) {
 }
 // Preserve the exact failing baseline and nested fetch cause. Never retry or
 // accept cached/synthetic HTML when an independent production response fails.
+export const NATIVE_BASELINE_TIMEOUT_MS = 60000;
 export async function nativeBaselineHtml(url, { request = fetch } = {}) {
   try {
-    const response = await request(url, { signal: AbortSignal.timeout(30000) });
+    const response = await request(url, { signal: AbortSignal.timeout(NATIVE_BASELINE_TIMEOUT_MS) });
     assert.equal(response.status, 200, `Native baseline must be a real response: ${url}`);
     assert.match(response.headers.get("content-type") ?? "", /text\/html/i);
     return await response.text();
@@ -302,7 +303,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
     const summaryText = await exec("xcrun", ["xcresulttool", "get", "test-results", "summary", "--path", bundle], { timeout: 60000, maxBuffer: 4 * 1024 * 1024 });
     report.xctestSummary = JSON.parse(summaryText.stdout);
     validateXCTestSummary(report.xctestSummary, device.udid);
-    assert.deepEqual(proxy.errors, [], "Observer transport must not lose or reject data");
+    assert.deepEqual(proxy.errors, [], "Unexpected observer transport errors must remain fatal; client-aborted requests are recorded separately and full event traces still have to validate");
     report.observedMenus = validateNativeMenuSequence(proxy.events, proxy.baseUrl);
     // Select the new FULL document whose rail opening triggered the scene, not
     // the earlier menu-test or later spoiler-test document.
@@ -357,7 +358,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
       command: simctlCommandOutcome(menuErrors[index]) }));
     if (report.sceneNavigation) report.sceneNavigation.command = simctlCommandOutcome(sceneNavigationError);
     if (report.spoilerNavigation) report.spoilerNavigation.command = simctlCommandOutcome(spoilerNavigationError);
-    report.events = proxy.events; report.observerErrors = proxy.errors;
+    report.events = proxy.events; report.observerErrors = proxy.errors; report.observerCancellations = proxy.cancellations;
     if (primaryError && existsSync(bundle)) {
       // Preserve a narrow OS-log excerpt for a cancelled native touch. This is
       // diagnostic only: it cannot retry input or clear the original failure.

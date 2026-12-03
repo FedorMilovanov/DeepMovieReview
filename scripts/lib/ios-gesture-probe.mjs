@@ -162,7 +162,7 @@ export async function startNativeObservationProxy({ upstream = "http://127.0.0.1
   assert.equal(origin.protocol, "http:");
   assert.equal(origin.hostname, "127.0.0.1", "The audit proxy may only reach the local build");
   const token = randomBytes(16).toString("hex");
-  const events = [], errors = [];
+  const events = [], errors = [], cancellations = [];
   const server = http.createServer((request, response) => {
     const url = new URL(request.url, "http://127.0.0.1");
     if (url.pathname === scriptPath && request.method === "GET") {
@@ -204,8 +204,11 @@ export async function startNativeObservationProxy({ upstream = "http://127.0.0.1
     }
     const headers = forwardedHeaders(request.headers);
     headers["accept-encoding"] = "identity";
+    let clientDisconnected = false, cancellation, proxyErrorRecorded = false, upstreamResponseRef;
     const upstreamRequest = http.request({ protocol: origin.protocol, hostname: origin.hostname, port: origin.port,
       path: request.url, method: request.method, headers }, upstreamResponse => {
+      upstreamResponseRef = upstreamResponse;
+      upstreamResponse.on("error", recordProxyError);
       const outgoing = forwardedHeaders(upstreamResponse.headers);
       const isObservedPage = ["/", "/films", nativeArticlePath, `${nativeScenePath}/making`].includes(url.pathname) && request.method === "GET" &&
         /^text\/html\b/i.test(String(outgoing["content-type"] ?? ""));
@@ -224,12 +227,35 @@ export async function startNativeObservationProxy({ upstream = "http://127.0.0.1
         response.writeHead(upstreamResponse.statusCode, outgoing); response.end(body);
       });
     });
-    upstreamRequest.on("error", error => { errors.push(`Proxy: ${error.message}`); if (!response.headersSent) response.writeHead(502); response.end(); });
+    const markClientDisconnected = () => {
+      if (clientDisconnected) return;
+      clientDisconnected = true;
+      cancellation = { method: request.method, path: url.pathname, reason: "client-aborted", errorCode: null };
+      cancellations.push(cancellation);
+      if (upstreamResponseRef && !upstreamResponseRef.destroyed) upstreamResponseRef.destroy();
+      if (!upstreamRequest.destroyed) upstreamRequest.destroy();
+    };
+    const recordProxyError = error => {
+      const clientClosed = clientDisconnected || request.aborted || (response.destroyed && !response.writableEnded);
+      if (error.code === "ECONNRESET" && clientClosed) {
+        if (!clientDisconnected) markClientDisconnected();
+        if (cancellation) cancellation.errorCode = error.code;
+        return;
+      }
+      if (proxyErrorRecorded) return;
+      proxyErrorRecorded = true;
+      errors.push("Proxy " + request.method + " " + url.pathname + ": " + error.message);
+      if (!response.headersSent && !response.destroyed) response.writeHead(502);
+      if (!response.destroyed) response.end();
+    };
+    request.on("aborted", markClientDisconnected);
+    response.on("close", () => { if (!response.writableEnded) markClientDisconnected(); });
+    upstreamRequest.on("error", recordProxyError);
     request.pipe(upstreamRequest);
   });
   server.listen(0, "127.0.0.1"); await once(server, "listening");
   const baseUrl = `http://127.0.0.1:${server.address().port}`;
-  return { baseUrl, barrierUrl: `${baseUrl}${barrierPath}?token=${token}`, events, errors,
+  return { baseUrl, barrierUrl: `${baseUrl}${barrierPath}?token=${token}`, events, errors, cancellations,
     async close() { await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve())); } };
 }
 
