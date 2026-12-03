@@ -318,3 +318,39 @@
   .stageNoise { display: none; }
   .target { forced-color-adjust: auto; }
 }
+
+/* ── Paper ─────────────────────────────────────────────────────────────────────
+   РЕД.100. The journal's paper grammar drops every control, because a button
+   that only acts means nothing on a sheet. In this lab the buttons are not
+   chrome: they carry the numbered entries themselves, so the printed page kept
+   its heading and lost its substance. Re-admitted here as prose, in the lab's
+   own sheet, because only the lab knows which of its controls carry content.
+   Four classes outrank the journal reset's two, so no `!important` is needed.
+   Pure-action controls stay hidden. */
+@media print {
+  .labShell .stage .targetGrid .target {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    text-align: start;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    margin: 0 0 3mm;
+    cursor: auto;
+    pointer-events: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .labShell .stage .targetGrid .target > * { display: block; justify-self: start; }
+  .labShell .stage .targetGrid .target > span:first-child { display: inline-block; margin-inline-end: 0.5em; }
+  .labShell .stage .targetGrid .target strong { max-width: none; font-size: 12pt; line-height: 1.25; }
+
+  /* `justify-self: end` still aligns a block box in block layout, so the
+     category landed against the right margin on its own line. */
+  .labShell .stage .targetGrid .target .targetEyebrow { display: inline-block; }
+  .targetGrid { display: block; grid-template-columns: none; min-height: 0; padding: 0; }
+  /* The reticle follows a pointer that does not exist on paper. */
+  .lensCursor,
+  .stageNoise { display: none; }
+}

@@ -417,3 +417,40 @@
   .annotation,
   .lensButton { forced-color-adjust: auto; }
 }
+
+/* ── Paper ─────────────────────────────────────────────────────────────────────
+   РЕД.100. The journal's paper grammar drops every control, because a button
+   that only acts means nothing on a sheet. In this lab the buttons are not
+   chrome: they carry the numbered entries themselves, so the printed page kept
+   its heading and lost its substance. Re-admitted here as prose, in the lab's
+   own sheet, because only the lab knows which of its controls carry content.
+   Four classes outrank the journal reset's two, so no `!important` is needed.
+   Pure-action controls stay hidden. */
+@media print {
+  .labShell .experience .lensRail .lensButton {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    text-align: start;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    margin: 0 0 3mm;
+    cursor: auto;
+    pointer-events: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .labShell .experience .lensRail .lensButton > * { display: block; justify-self: start; }
+  .labShell .experience .lensRail .lensButton > span:first-child { display: inline-block; margin-inline-end: 0.5em; }
+  .labShell .experience .lensRail .lensButton strong { max-width: none; font-size: 12pt; line-height: 1.25; }
+  .labShell .experience .lensRail .lensButton strong { display: inline; font-size: 10.5pt; }
+
+  .lensRail { display: block; grid-template-columns: none; }
+  .scene,
+  .annotationPoint { display: none; }
+  .frame { min-height: 0; overflow: visible; }
+  .frameTopline { position: static; }
+  .annotation { position: static; transform: none; max-width: none; }
+  .frameShell { grid-template-columns: minmax(0, 1fr); }
+}

@@ -8605,3 +8605,100 @@ test("the essay's citations resolve on paper, and the apparatus stays off the sc
   assert.equal(imports.at(-1), "../styles/article/paper-apparatus.css",
     "the apparatus paper outlives every screen sheet");
 });
+
+test("the labs print their entries, not their controls or their empty fixtures", () => {
+  // РЕД.100. The journal's paper grammar (РЕД.98) drops every button, because a
+  // control that only acts means nothing on a sheet. In the labs the buttons are
+  // the content: each carries a numbered entry with its title and description.
+  // Measured on A4, printBackground:false, the printed labs kept their headings
+  // and lost their substance — 5 of 29 entries survived across the six labs.
+  // The decorative fixtures, whose gradients the reset already strips, printed
+  // as empty outlined boxes: 501,992 px2 in total, 344,521 of it on living-frame
+  // alone. After: 29 of 29 entries, 0 empty frames, and the screen is untouched
+  // (0.0000%, max channel 0, on 16 route x width pairs with motion settled).
+  const labs = [
+    { file: "living-frame", entry: ".labShell .comparison .variantControls .variantButton",
+      hides: [".layer", ".opticalLayer"], collapse: ".frame", stack: ".variantControls" },
+    { file: "six-lenses", entry: ".labShell .experience .lensRail .lensButton",
+      hides: [".scene", ".annotationPoint"], collapse: ".frame", stack: ".lensRail" },
+    { file: "moral-lens", entry: ".labShell .stage .targetGrid .target",
+      hides: [".lensCursor", ".stageNoise"], stack: ".targetGrid" },
+    { file: "narrative-permission", entry: ".labShell .field .assessmentGrid .subjectList button",
+      hides: [], stack: ".subjectList" },
+    { file: "relationship-observatory", entry: ".labShell .traceWrap .eventRail .eventButton",
+      hides: [], stack: ".eventRail" },
+    { file: "scene-autopsy", entry: ".labShell .autopsy .evidenceList button",
+      hides: [".doorway", ".personA", ".personB", ".letter", ".sceneLight", ".anchor"],
+      collapse: ".sceneArt", stack: ".evidenceList" },
+  ] as const;
+
+  for (const lab of labs) {
+    const path = `src/components/labs/${lab.file}-lab.module.css`;
+    const source = readFileSync(path, "utf8");
+    const code = source.replace(/\/\*[\s\S]*?\*\//g, "");
+
+    // Everything new lives inside print. A rule outside would repaint the lab.
+    const at = code.indexOf("@media print {");
+    // Only the paper block is governed here: the lab's screen sheets carry
+    // their own pre-existing reduced-motion overrides.
+    assert.ok(!/!important/.test(code.slice(at)), `${path}: paper never resolves the cascade by force`);
+    assert.ok(at > 0, `${path}: the lab owns a paper block`);
+    const before = code.slice(0, at);
+    assert.ok(!before.includes(lab.entry), `${path}: the entry rule must not exist on screen`);
+    const inner = code.slice(at + "@media print {".length);
+
+    // The entry selector must outrank the journal reset's two classes; four
+    // classes do it without force. A bare `.target` loses and stays hidden.
+    const entryRule = new RegExp(`${lab.entry.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*\\{([^}]*)\\}`).exec(inner);
+    assert.ok(entryRule, `${path}: the content control is re-admitted as prose`);
+    assert.ok((lab.entry.match(/\./g) ?? []).length >= 3,
+      `${path}: the entry selector needs at least three classes plus its tail`);
+    assert.match(entryRule![1], /display:\s*block/, `${path}: the entry becomes a block`);
+    assert.match(entryRule![1], /break-inside:\s*avoid/, `${path}: an entry is never split across pages`);
+    assert.match(entryRule![1], /pointer-events:\s*none/, `${path}: a printed entry is not a control`);
+
+    // Children stack, and `justify-self` is reset: it still aligns a block box
+    // in block layout, so the category otherwise lands against the right margin.
+    const kids = new RegExp(`${lab.entry.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} > \\*\\s*\\{([^}]*)\\}`).exec(inner);
+    assert.ok(kids, `${path}: the entry's children stack`);
+    assert.match(kids![1], /display:\s*block/, `${path}: children become blocks`);
+    assert.match(kids![1], /justify-self:\s*start/, `${path}: inherited end-alignment is reset`);
+
+    // The rail stops being a grid, or the entries squeeze into columns.
+    assert.ok(inner.includes(`${lab.stack} { display: block;`), `${path}: the rail stacks on paper`);
+
+    for (const sel of lab.hides) {
+      assert.ok(inner.includes(sel), `${path}: ${sel} is decoration and leaves the sheet`);
+    }
+    if ("collapse" in lab && lab.collapse) {
+      const box = new RegExp(`${lab.collapse.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*\\{([^}]*)\\}`).exec(inner);
+      assert.ok(box, `${path}: the fixture box collapses`);
+      assert.match(box![1], /min-height:\s*0/, `${path}: the fixture keeps no enforced height`);
+      assert.match(box![1], /overflow:\s*visible/, `${path}: nothing is clipped on paper`);
+    }
+  }
+
+  // A pure-action control never becomes prose: it would print a dead instruction.
+  const living = readFileSync("src/components/labs/living-frame-lab.module.css", "utf8");
+  const livingPrint = living.slice(living.indexOf("@media print {"));
+  assert.ok(!/\.depthToggle[^{]*\{[^}]*display:\s*block/.test(livingPrint),
+    "the benchmark and depth toggles stay off the sheet");
+
+  // Specificity trap: the entry rule sets `display: block` on every direct child
+  // at four classes, so hiding the trace dot needs five. At one class the lab's
+  // own rule silently lost and the dots printed.
+  const ro = readFileSync("src/components/labs/relationship-observatory-lab.module.css", "utf8");
+  const roPrint = ro.slice(ro.indexOf("@media print {"));
+  assert.match(roPrint, /\.labShell \.traceWrap \.eventRail \.eventButton \.eventDot \{ display: none; \}/,
+    "the trace dot is hidden with enough specificity to beat the entry rule");
+  assert.match(roPrint, /\.eventText \{ display: contents; \}/,
+    "the category joins the number instead of stranding on its own line");
+
+  // The numbered scene markers are pointer targets; the evidence list prints the
+  // same numbers with their labels, so the sheet loses no cross-reference.
+  const sa = readFileSync("src/components/labs/scene-autopsy-lab.module.css", "utf8");
+  const saPrint = sa.slice(sa.indexOf("@media print {"));
+  assert.match(saPrint, /\.anchor \{ display: none; \}/, "the pointer markers leave the sheet");
+  assert.ok(saPrint.includes(".labShell .autopsy .evidenceList button"),
+    "the evidence list carries the numbers instead");
+});

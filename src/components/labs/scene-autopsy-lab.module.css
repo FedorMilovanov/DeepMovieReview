@@ -452,3 +452,43 @@
   .forensicGrid { forced-color-adjust: auto; }
   .sceneLight { display: none; }
 }
+
+/* ── Paper ─────────────────────────────────────────────────────────────────────
+   РЕД.100. The journal's paper grammar drops every control, because a button
+   that only acts means nothing on a sheet. In this lab the buttons are not
+   chrome: they carry the numbered entries themselves, so the printed page kept
+   its heading and lost its substance. Re-admitted here as prose, in the lab's
+   own sheet, because only the lab knows which of its controls carry content.
+   Four classes outrank the journal reset's two, so no `!important` is needed.
+   Pure-action controls stay hidden. */
+@media print {
+  .labShell .autopsy .evidenceList button {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    text-align: start;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    margin: 0 0 3mm;
+    cursor: auto;
+    pointer-events: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .labShell .autopsy .evidenceList button > * { display: block; justify-self: start; }
+  .labShell .autopsy .evidenceList button > span:first-child { display: inline-block; margin-inline-end: 0.5em; }
+  .labShell .autopsy .evidenceList button strong { max-width: none; font-size: 12pt; line-height: 1.25; }
+
+  .evidenceList { display: block; grid-template-columns: none; }
+  .doorway,
+  .personA,
+  .personB,
+  .letter,
+  .sceneLight { display: none; }
+  /* The numbered markers are pointer targets on the scene; the evidence list
+     prints the same numbers with their labels, so nothing is lost. */
+  .anchor { display: none; }
+  .sceneArt { height: auto; min-height: 0; overflow: visible; border: 0; }
+  .scenePanel { min-height: 0; }
+}

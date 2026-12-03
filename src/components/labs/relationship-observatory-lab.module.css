@@ -401,3 +401,40 @@
   .selectedEvent,
   .dimensionTable { forced-color-adjust: auto; }
 }
+
+/* ── Paper ─────────────────────────────────────────────────────────────────────
+   РЕД.100. The journal's paper grammar drops every control, because a button
+   that only acts means nothing on a sheet. In this lab the buttons are not
+   chrome: they carry the numbered entries themselves, so the printed page kept
+   its heading and lost its substance. Re-admitted here as prose, in the lab's
+   own sheet, because only the lab knows which of its controls carry content.
+   Four classes outrank the journal reset's two, so no `!important` is needed.
+   Pure-action controls stay hidden. */
+@media print {
+  .labShell .traceWrap .eventRail .eventButton {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    text-align: start;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    margin: 0 0 3mm;
+    cursor: auto;
+    pointer-events: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .labShell .traceWrap .eventRail .eventButton > * { display: block; justify-self: start; }
+  .labShell .traceWrap .eventRail .eventButton > span:first-child { display: inline-block; margin-inline-end: 0.5em; }
+  .labShell .traceWrap .eventRail .eventButton strong { max-width: none; font-size: 12pt; line-height: 1.25; }
+
+  .eventRail { display: block; grid-template-columns: none; }
+  /* The entry rule above sets `display: block` on every direct child at four
+     classes, so hiding the dot needs five: it is a trace marker, not content. */
+  .labShell .traceWrap .eventRail .eventButton .eventDot { display: none; }
+  /* Let the category join the number on one line, and the label start its own. */
+  .eventText { display: contents; }
+  .eventText > small { display: inline-block; justify-self: start; }
+  .eventText > strong { display: block; justify-self: start; }
+}
