@@ -1,0 +1,56 @@
+{
+  "head": "0e16fc6c416c3f1920f100a732a6319690a39aaa",
+  "run": 47032730207,
+  "previous": {
+    "head": "23210bc99af92c5567c30eaa0281e56c58882dee",
+    "run": 47025851304,
+    "failures": 3
+  },
+  "r70Head": {
+    "head": "d4388e7e201199e3986480366fc7e016d5d33d92",
+    "run": 47031319764,
+    "note": "app-shell and Actual AT were CANCELLED, not run to a verdict: pushing R71 superseded the in-flight R70 run. No hosted verdict exists for d4388e7."
+  },
+  "failures": 3,
+  "rows": [
+    {
+      "job": "app-shell",
+      "id": 144001749577,
+      "conclusion": "failure",
+      "signature": "mobile-webkit page.goto 30000ms; zeroResponseCount 13 with network empty — W33 false positive survived"
+    },
+    {
+      "job": "Actual AT (macos-15)",
+      "id": 144001749657,
+      "conclusion": "failure",
+      "signature": "CHANGED: Native Safari page/fonts readiness timed out on /making, readyState interactive, fonts loaded, loadEventStart 0 — NOT the eight-minute deadline"
+    },
+    {
+      "job": "Native iOS Safari",
+      "id": 144001749172,
+      "conclusion": "failure",
+      "signature": "XCUITest code 65, timedOut false — same as base"
+    },
+    {
+      "job": "Full CodeQL (javascript)",
+      "id": 144001749500,
+      "conclusion": "success"
+    },
+    {
+      "job": "Actual AT (windows-2022)",
+      "id": 144001749548,
+      "conclusion": "success"
+    },
+    {
+      "job": "Rendered contrast x3",
+      "conclusion": "success"
+    },
+    {
+      "job": "Swift CodeQL",
+      "id": 144001749568,
+      "conclusion": "success"
+    }
+  ],
+  "w35VerifiedOnHostedCI": false,
+  "w35Note": "budgetWindow only runs in the eight-minute deadline handler. The AT job failed earlier, at native readiness, so summary.budget is absent and W35 was NOT exercised on the real engine."
+}

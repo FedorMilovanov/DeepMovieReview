@@ -1,0 +1,47 @@
+{
+  "file": "scripts/lib/load-diagnostics.mjs",
+  "sha256": "ca693127c0531418580ecff729bb88a12bcaf1b3ad0aefa2927ca51f728fad8d",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M44 sizes name holders again",
+      "killed": true,
+      "failingTests": 3
+    },
+    {
+      "mutation": "M45 per-kind stats dropped",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M46 non-zero counted as zero",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M47 conclusion moved back after the bulk",
+      "killed": true,
+      "failingTests": 2
+    },
+    {
+      "mutation": "M48 observation-only label removed",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M49 observation dropped entirely (over-retraction)",
+      "killed": true,
+      "failingTests": 2
+    },
+    {
+      "mutation": "M50 count hint retracted too (over-retraction)",
+      "killed": true,
+      "failingTests": 3
+    },
+    {
+      "mutation": "M51 zero-response filter ignores responseEnd",
+      "killed": true,
+      "failingTests": 1
+    }
+  ]
+}

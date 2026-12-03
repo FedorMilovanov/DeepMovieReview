@@ -82,6 +82,30 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
   }).length;
   const recorded = { scripts: recordedByUrl(scriptNodes), styles: recordedByUrl(styleNodes), images: count('img') };
   const initiatorCounts = { script: count('script'), link: count('link'), css: count('css') };
+  // R72 / W38. The first COMPLETE real-Safari payload (check 144011542082 on
+  // 0e16fc6, /films/the-truman-show/making) shows the blind spot exactly:
+  // declared == recorded {scripts 10, styles 2, images 1}, network empty,
+  // domContentLoaded 597ms, loadEventStart 0, readyState interactive. Every
+  // declared node is recorded and load STILL never fires, so neither the count
+  // hint nor (after W36) the size observation can name a holder. The probe never
+  // enumerated the OTHER elements that block load, nor published readyState, nor
+  // the initiator types beyond script/link/css — 9 of those 28 entries were
+  // invisible. These are OBSERVATIONS, never holder claims: they exist so the
+  // next real-engine failure is addressable instead of merely unexplained.
+  const readyState = document.readyState;
+  const initiatorTypes = {};
+  for (const entry of entries) {
+    const type = entry.initiatorType || 'unknown';
+    initiatorTypes[type] = (initiatorTypes[type] ?? 0) + 1;
+  }
+  const otherBlocking = {};
+  for (const selector of ['iframe', 'object', 'embed', 'frame']) {
+    try {
+      const nodes = [...document.querySelectorAll(selector)];
+      const withSource = nodes.filter(n => n.src || n.data);
+      if (withSource.length > 0) otherBlocking[selector] = withSource.length;
+    } catch (e) { /* узел не поддерживается движком — не выдумываем ноль */ }
+  }
   const nav = performance.getEntriesByType('navigation')[0] || null;
   const loadFired = nav ? nav.loadEventStart > 0 : null;
   // R70 / W34. The count hint answers 'what is holding the load event'. When load
@@ -114,27 +138,56 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
   // the reading is UNMEASURED and names nothing — an empty hint is honest, a
   // fabricated holder is not.
   const sameOriginEntries = entries.filter(e => sameOrigin(e.name));
-  const sizesPopulated = sameOriginEntries.some(e => e.transferSize > 0 || e.encodedBodySize > 0 || e.decodedBodySize > 0);
-  const sizeReporting = sameOriginEntries.length === 0 ? 'no-same-origin-entries' : sizesPopulated ? 'populated' : 'all-zero-unmeasured';
-  const zeroResponseAll = sizesPopulated ? sameOriginEntries.filter(e => e.responseEnd > 0 &&
-    e.transferSize === 0 && e.encodedBodySize === 0 && e.decodedBodySize === 0) : [];
-  const zeroResponseEntries = zeroResponseAll;
   const styleUrls = new Set(styleNodes.map(n => n.href));
   const scriptUrls = new Set(scriptNodes.map(n => n.src));
   const imageUrls = new Set(eager.map(i => i.currentSrc || i.src));
   const kindOf = u => (styleUrls.has(u) ? 'styles' : scriptUrls.has(u) ? 'scripts' : imageUrls.has(u) ? 'images' : null);
-  const zeroResponse = zeroResponseEntries.slice(0, 5).map(e => ({ name: short(e.name), type: e.initiatorType, kind: kindOf(e.name), responseEnd: Math.round(e.responseEnd) }));
+  const nonZero = e => e.transferSize > 0 || e.encodedBodySize > 0 || e.decodedBodySize > 0;
+  const sizesPopulated = sameOriginEntries.some(nonZero);
+  const sizeReporting = sameOriginEntries.length === 0 ? 'no-same-origin-entries' : sizesPopulated ? 'populated' : 'all-zero-unmeasured';
+  // R72 / W36. W33 calibrated per PAGE and still failed on real WebKit: run
+  // 47032730207 at 0e16fc6 reported zeroResponseCount 13 with network
+  // {pending: [], failed: [], nonOk: []}. So this engine DOES report a non-zero
+  // size somewhere (the page-level calibrator passed) while reporting zeros for
+  // the resources it named. The W33 fixture had encoded my HYPOTHESIS that every
+  // entry is zero — not the observed shape; the recorded payload was cut exactly
+  // before sizeReporting, and I pinned a guess as if it were a measurement.
+  // Two calibration attempts failed on the one engine I cannot run locally
+  // (cdn.playwright.dev is unreachable). A third guess would be the same error.
+  // Therefore the size signal NO LONGER NAMES HOLDERS AT ALL. It is published as
+  // an observation, with per-kind reporting counts so a future run on a real
+  // engine can decide whether it can ever be trusted. On Chromium the cancelled
+  // request was already named by the Playwright network log before W32 existed,
+  // so nothing that worked is lost; on WebKit only the false positive is lost.
+  const sizeReportingByKind = {};
+  for (const entry of sameOriginEntries) {
+    const kind = kindOf(entry.name) ?? 'unattributed';
+    const row = sizeReportingByKind[kind] ?? (sizeReportingByKind[kind] = { entries: 0, nonZero: 0, zero: 0 });
+    row.entries += 1;
+    if (nonZero(entry)) row.nonZero += 1;
+    else if (entry.responseEnd > 0) row.zero += 1;
+  }
+  const zeroResponseAll = sameOriginEntries.filter(e => e.responseEnd > 0 &&
+    e.transferSize === 0 && e.encodedBodySize === 0 && e.decodedBodySize === 0);
+  const zeroResponse = zeroResponseAll.slice(0, 5).map(e => ({ name: short(e.name), type: e.initiatorType, kind: kindOf(e.name), responseEnd: Math.round(e.responseEnd) }));
   const zeroResponseCount = zeroResponseAll.length;
   const sameOriginEntryCount = sameOriginEntries.length;
-  // На наступившем load держателей нет по определению; наблюдения остаются.
-  const suspected = loadFired === true ? []
-    : [...new Set([...countSuspected, ...zeroResponse.map(z => z.kind).filter(Boolean)])];
+  // Держателями называет только то, что не зависит от движка: подсчёт узлов,
+  // уже отсечённый по наступившему load. Нулевые размеры — наблюдение, не вывод.
+  const suspected = countSuspected;
   const round = v => (typeof v === 'number' ? Math.round(v) : null);
-  return { resources, images, scriptElements, scriptResources, missingScripts, noModuleSkipped, supportsModules, initiatorCounts, resourceCount: entries.length, imageCount: all.length,
-    lazyIncomplete: all.filter(i => !i.complete && i.loading === 'lazy').length,
-    declared, recorded, countSuspectedRaw, countSuspected, suspected, zeroResponse, zeroResponseCount, sameOriginEntryCount, sizeReporting,
-    loadFired,
-    navigation: nav ? { type: nav.type, responseEnd: round(nav.responseEnd), domContentLoaded: round(nav.domContentLoadedEventEnd), loadEventStart: round(nav.loadEventStart), loadEventEnd: round(nav.loadEventEnd) } : null };
+  // R72 / W37. Both times the discriminating field was cut off: the annotation
+  // limit is 3400 chars and sizeReporting sat AFTER the bulk arrays, so the one
+  // value that would have shown the truth never reached the reader. The
+  // conclusion now precedes the evidence it summarises.
+  return { loadFired, suspected, countSuspected, countSuspectedRaw,
+    sizeSignal: 'observation-only', sizeReporting, sizeReportingByKind, zeroResponseCount, sameOriginEntryCount,
+    readyState, initiatorTypes, otherBlocking,
+    declared, recorded,
+    navigation: nav ? { type: nav.type, responseEnd: round(nav.responseEnd), domContentLoaded: round(nav.domContentLoadedEventEnd), loadEventStart: round(nav.loadEventStart), loadEventEnd: round(nav.loadEventEnd) } : null,
+    zeroResponse,
+    resources, images, scriptElements, scriptResources, missingScripts, noModuleSkipped, supportsModules, initiatorCounts, resourceCount: entries.length, imageCount: all.length,
+    lazyIncomplete: all.filter(i => !i.complete && i.loading === 'lazy').length };
 })()`;
 /** The same expression as an Apple Events payload (Safari reads a JSON string). */
 export const LOAD_PROBE_JSON = `JSON.stringify(${LOAD_PROBE_EXPRESSION})`;

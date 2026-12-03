@@ -3550,7 +3550,7 @@ test("W30: the scanner steps over comments, quoted attributes and raw-text eleme
   assert.ok(stripScripts(noscript).includes("VISIBLE"));
 });
 
-test("W32: the in-page probe names a cancelled holder without any network log", async () => {
+test("W32/W36: the in-page probe reports a cancellation without a network log, but claims no holder", async () => {
   const { LOAD_PROBE_EXPRESSION, LOAD_PROBE_JSON, nameLoadHolders } = await import("../scripts/lib/load-diagnostics.mjs");
   const { runInNewContext } = await import("node:vm");
   // Замерено в Chromium (evidence/round69/resource-timing-shape.json):
@@ -3576,7 +3576,9 @@ test("W32: the in-page probe names a cancelled holder without any network log", 
   // Отменённый лист: счётчики равны, но держатель назван внутри страницы.
   const cancelled = probe({ entries: [healthySibling, entry("http://x/a.css")], styles });
   assert.deepEqual(cancelled.countSuspected, [], "the count reading stays balanced");
-  assert.deepEqual(cancelled.suspected, ["styles"], "the cancelled sheet is named without a network log");
+  // R72 / W36: наблюдение остаётся, вывод о держателе отозван — два раза
+  // откалибровать его на реальном WebKit не удалось.
+  assert.deepEqual(cancelled.suspected, [], "a zero size is an observation, not a holder");
   assert.equal(cancelled.zeroResponse.length, 1);
   assert.equal(cancelled.zeroResponse[0].kind, "styles");
   assert.equal(cancelled.zeroResponse[0].name, "a.css");
@@ -3608,9 +3610,11 @@ test("W32: the in-page probe names a cancelled holder without any network log", 
 
   // Скрипт и картинка получают свой вид, а не выдуманный.
   const script = probe({ entries: [healthySibling, entry("http://x/a.js", { initiatorType: "script" })], styles: [{ href: "http://x/ok.css" }], scripts: [{ src: "http://x/a.js", noModule: false }] });
-  assert.deepEqual(script.suspected, ["scripts"]);
+  assert.deepEqual(script.zeroResponse[0].kind, "scripts", "the kind is still attributed");
+  assert.deepEqual(script.suspected, []);
   const image = probe({ entries: [healthySibling, entry("http://x/a.png", { initiatorType: "img" })], styles: [{ href: "http://x/ok.css" }], images: [{ src: "http://x/a.png", complete: true, loading: "eager" }] });
-  assert.deepEqual(image.suspected, ["images"]);
+  assert.deepEqual(image.zeroResponse[0].kind, "images");
+  assert.deepEqual(image.suspected, []);
 
   // Неизвестный адрес держателем считается, но вид не выдумывается.
   const unknown = probe({ entries: [healthySibling, entry("http://x/orphan.css")], styles: [{ href: "http://x/ok.css" }] });
@@ -3623,61 +3627,79 @@ test("W32: the in-page probe names a cancelled holder without any network log", 
 
   // Обёртка Playwright сохраняет собственное чтение зонда, а не перезаписывает.
   const merged = nameLoadHolders({ network: { failed: [{ type: "script", url: "b.js", error: "x" }] },
-    countSuspected: [], suspected: ["styles"], zeroResponse: [{ kind: "styles" }] });
-  assert.deepEqual(merged.countSuspected, []);
+    countSuspected: ["styles"], suspected: ["styles"], zeroResponse: [{ kind: "styles" }] });
+  assert.deepEqual(merged.countSuspected, ["styles"]);
   assert.deepEqual(merged.suspected.sort(), ["scripts", "styles"]);
 });
 
-test("W33: the zero-size signal is calibrated, so WebKit's universal zeros name nothing", async () => {
+test("W36: the size signal names no holder on any engine shape — retracted, not re-guessed", async () => {
   const { LOAD_PROBE_EXPRESSION } = await import("../scripts/lib/load-diagnostics.mjs");
   const { runInNewContext } = await import("node:vm");
-  const probe = ({ entries, styles = [], scripts = [] }) => JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
+  const probe = ({ entries, styles = [], scripts = [], images = [] }) => JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
     location: { href: "http://x/page", origin: "http://x" },
     URL,
     HTMLScriptElement: { prototype: { noModule: false } },
     performance: { getEntriesByType: kind => (kind === "resource" ? entries : [{ loadEventStart: 0, loadEventEnd: 0, responseEnd: 14, domContentLoadedEventEnd: 251, type: "navigate" }]) },
-    document: { readyState: "interactive", images: [], querySelectorAll: s => (s.includes("script") ? scripts : s.includes("stylesheet") ? styles : []) },
+    document: { readyState: "interactive", images, querySelectorAll: s => (s.includes("script") ? scripts : s.includes("stylesheet") ? styles : []) },
   })));
-  // ТОЧНАЯ форма CI 47025851304 на 23210bc: WebKit, network.failed пуст,
-  // zeroResponse назвал 3 листа и 2 скрипта, suspected стал ['styles','scripts'].
-  // Все размеры нулевые у ВСЕХ записей — движок их не сообщает.
-  const zero = (name, initiatorType) => ({ name, initiatorType, responseEnd: 36, transferSize: 0, encodedBodySize: 0, decodedBodySize: 0 });
-  const webkitStyles = [{ href: "http://x/s1.css" }, { href: "http://x/s2.css" }, { href: "http://x/s3.css" }];
-  const webkitScripts = [{ src: "http://x/j1.js", noModule: false }, { src: "http://x/j2.js", noModule: false }];
-  const webkit = probe({
-    entries: [zero("http://x/s1.css", "link"), zero("http://x/s2.css", "link"), zero("http://x/s3.css", "link"),
-      zero("http://x/j1.js", "link"), zero("http://x/j2.js", "script")],
-    styles: webkitStyles, scripts: webkitScripts,
-  });
-  assert.equal(webkit.sizeReporting, "all-zero-unmeasured", "the engine does not report sizes");
-  assert.deepEqual(webkit.zeroResponse, [], "no holder may be fabricated from universal zeros");
-  assert.equal(webkit.zeroResponseCount, 0);
-  assert.equal(webkit.sameOriginEntryCount, 5, "the observation is still reported");
-  assert.deepEqual(webkit.countSuspected, []);
-  assert.deepEqual(webkit.suspected, [], "an empty hint is honest; a fabricated holder is not");
-  assert.equal(webkit.loadFired, false, "the stuck load is still reported as a fact");
+  const zero = (name, initiatorType) => ({ name, initiatorType, responseEnd: 207, transferSize: 0, encodedBodySize: 0, decodedBodySize: 0 });
+  const styles = [{ href: "http://x/s1.css" }, { href: "http://x/s2.css" }, { href: "http://x/s3.css" }];
+  const scripts = [{ src: "http://x/j1.js", noModule: false }, { src: "http://x/j2.js", noModule: false }];
+  const zeros = [zero("http://x/s1.css", "link"), zero("http://x/s2.css", "link"), zero("http://x/s3.css", "link"),
+    zero("http://x/j1.js", "link"), zero("http://x/j2.js", "script")];
 
-  // Калиброванный движок: один ненулевой размер включает признак.
-  const chromium = probe({
-    entries: [{ name: "http://x/s2.css", initiatorType: "link", responseEnd: 240, transferSize: 20266, encodedBodySize: 19966, decodedBodySize: 104880 },
-      zero("http://x/s1.css", "link"), zero("http://x/s3.css", "link")],
-    styles: webkitStyles,
-  });
-  assert.equal(chromium.sizeReporting, "populated");
+  // Форма A — моя ГИПОТЕЗА из W33: все записи нулевые. Наблюдением она не была:
+  // груз CI обрезан ровно перед sizeReporting, и я закрепил догадку как замер.
+  const allZero = probe({ entries: zeros, styles, scripts });
+  assert.equal(allZero.sizeReporting, "all-zero-unmeasured");
+  assert.deepEqual(allZero.suspected, []);
+  assert.equal(allZero.zeroResponseCount, 5, "the observation survives the retraction");
+  assert.equal(allZero.sizeSignal, "observation-only");
+
+  // Форма B — то, что РЕАЛЬНО наблюдалось на 0e16fc6 (прогон 47032730207):
+  // zeroResponseCount 13 при network {pending: [], failed: [], nonOk: []}.
+  // Значит ненулевой размер где-то ЕСТЬ (калибратор W33 пропустил), а нули —
+  // у названных листов и скриптов. Какая именно запись ненулевая, из обрезанного
+  // груза не установлено; проверяются ОБА возможных источника.
+  const image = { name: "http://x/p.png", initiatorType: "img", responseEnd: 210, transferSize: 4000, encodedBodySize: 3800, decodedBodySize: 9000 };
+  const mixedImage = probe({ entries: [...zeros, image], styles, scripts, images: [{ src: "http://x/p.png", complete: true, loading: "eager" }] });
+  assert.equal(mixedImage.sizeReporting, "populated", "the page-level calibrator passes — this is why W33 failed");
+  assert.equal(mixedImage.zeroResponseCount, 5);
+  assert.deepEqual(mixedImage.suspected, [], "and yet no holder may be named");
+  assert.deepEqual(mixedImage.sizeReportingByKind.styles, { entries: 3, nonZero: 0, zero: 3 });
+  assert.deepEqual(mixedImage.sizeReportingByKind.scripts, { entries: 2, nonZero: 0, zero: 2 });
+  assert.deepEqual(mixedImage.sizeReportingByKind.images, { entries: 1, nonZero: 1, zero: 0 });
+
+  const mixedScript = probe({ entries: [...zeros, { name: "http://x/ok.js", initiatorType: "script", responseEnd: 210, transferSize: 5000, encodedBodySize: 4800, decodedBodySize: 12000 }],
+    styles, scripts: [...scripts, { src: "http://x/ok.js", noModule: false }] });
+  assert.equal(mixedScript.sizeReportingByKind.scripts.nonZero, 1, "a non-zero sibling of the SAME kind");
+  assert.deepEqual(mixedScript.suspected, [], "even a per-kind calibrator would not have saved this");
+
+  // Chromium: отменённый лист виден как наблюдение, держателя называет сетевой
+  // лог — он умел это и до W32, так что отзыв ничего работающего не отнимает.
+  const chromium = probe({ entries: [{ name: "http://x/s2.css", initiatorType: "link", responseEnd: 240, transferSize: 20266, encodedBodySize: 19966, decodedBodySize: 104880 },
+    zero("http://x/s1.css", "link"), zero("http://x/s3.css", "link")], styles });
   assert.equal(chromium.zeroResponseCount, 2);
-  assert.deepEqual(chromium.suspected, ["styles"]);
+  assert.deepEqual(chromium.suspected, []);
 
-  // Совсем нет своих записей — тоже не улика.
+  // Счётчик по-прежнему называет держателя, пока load не наступил.
+  const stalled = probe({ entries: [], styles });
+  assert.deepEqual(stalled.countSuspected, ["styles"]);
+  assert.deepEqual(stalled.suspected, ["styles"], "the engine-independent hint is untouched");
+
+  // Нет своих записей — тоже не улика.
   const none = probe({ entries: [], styles: [] });
   assert.equal(none.sizeReporting, "no-same-origin-entries");
   assert.deepEqual(none.suspected, []);
 
-  // Достаточно ОДНОГО ненулевого поля любого вида: encoded или decoded.
-  const encodedOnly = probe({ entries: [
-    { name: "http://x/s2.css", initiatorType: "link", responseEnd: 240, transferSize: 0, encodedBodySize: 19966, decodedBodySize: 0 },
-    zero("http://x/s1.css", "link")], styles: webkitStyles });
-  assert.equal(encodedOnly.sizeReporting, "populated");
-  assert.deepEqual(encodedOnly.suspected, ["styles"]);
+  // W37: вывод идёт ДО массивов, иначе лимит аннотации 3400 знаков съедает
+  // именно то поле, которое одно и показывает правду.
+  const keys = Object.keys(mixedImage);
+  assert.ok(keys.indexOf("sizeReporting") < keys.indexOf("zeroResponse"));
+  assert.ok(keys.indexOf("sizeReportingByKind") < keys.indexOf("resources"));
+  assert.ok(keys.indexOf("suspected") < keys.indexOf("scriptElements"));
+  const cut = JSON.stringify(mixedImage).slice(0, 400);
+  assert.ok(cut.includes("sizeReportingByKind"), "the discriminating field survives an early cut");
 });
 
 test("W34: a load that already fired has no holder, so the hint stays empty", async () => {
@@ -3779,4 +3801,58 @@ test("W35: the published phase window accounts for every millisecond it leaves o
   const junk = [];
   recordPhase(junk, "", 10); recordPhase(junk, "x", -5); recordPhase(junk, "y", Number.NaN);
   assert.equal(budgetWindow({ deadlineMs: 480000, elapsedMs: 100, phases: junk }).recordedPhases, 0);
+});
+
+test("W38: the probe publishes what it never enumerated, without claiming a holder", async () => {
+  const { LOAD_PROBE_EXPRESSION } = await import("../scripts/lib/load-diagnostics.mjs");
+  const { runInNewContext } = await import("node:vm");
+  const { readFileSync } = await import("node:fs");
+  const probe = ({ entries, readyState = "interactive", others = {} }) => JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
+    location: { href: "http://x/page", origin: "http://x" },
+    URL,
+    HTMLScriptElement: { prototype: { noModule: false } },
+    performance: { getEntriesByType: kind => (kind === "resource" ? entries : [{ type: "navigate", responseEnd: 53, domContentLoadedEventEnd: 597, loadEventStart: 0, loadEventEnd: 0 }]) },
+    document: { readyState, images: [], querySelectorAll: s => (others[s] ?? []) },
+  })));
+
+  // Точная форма первого ПОЛНОГО груза настоящего Safari (чек 144011542082):
+  // declared == recorded, load не наступил, доменContentLoaded 597 мс.
+  const real = JSON.parse(readFileSync(
+    new URL("./../docs/supermax/AUDITS/evidence/round72/real-safari-navigation-payload.json", import.meta.url), "utf8"));
+  assert.equal(real.payload.sizeReporting, "populated", "this is why the page-level calibrator of W33 passed");
+  assert.equal(real.payload.zeroResponseCount, 13);
+  assert.equal(real.payload.loadFired, false);
+  assert.deepEqual(real.payload.declared, real.payload.recorded, "nothing declared is unrecorded");
+  assert.equal(real.verdict.perKindBreakdownProven, false, "the per-kind truth is still unproven");
+
+  const entries = [
+    { name: "http://x/a.js", initiatorType: "script", responseEnd: 30, transferSize: 0, encodedBodySize: 0, decodedBodySize: 0 },
+    { name: "http://x/f", initiatorType: "fetch", responseEnd: 40, transferSize: 100, encodedBodySize: 80, decodedBodySize: 80 },
+    { name: "http://x/g", initiatorType: "fetch", responseEnd: 41, transferSize: 100, encodedBodySize: 80, decodedBodySize: 80 },
+    { name: "http://x/h", initiatorType: "xmlhttprequest", responseEnd: 42, transferSize: 100, encodedBodySize: 80, decodedBodySize: 80 },
+    { name: "http://x/i", initiatorType: "", responseEnd: 43, transferSize: 100, encodedBodySize: 80, decodedBodySize: 80 },
+  ];
+  const shape = probe({ entries, others: { iframe: [{ src: "http://x/frame" }, { src: "" }], object: [{ data: "http://x/o" }], embed: [], frame: [] } });
+  assert.equal(shape.readyState, "interactive", "the document state is published, not inferred");
+  assert.deepEqual(shape.initiatorTypes, { script: 1, fetch: 2, xmlhttprequest: 1, unknown: 1 },
+    "the nine entries that were invisible outside script/link/css are now counted");
+  assert.deepEqual(shape.initiatorCounts, { script: 1, link: 0, css: 0 }, "the old three-key reading is unchanged");
+  assert.deepEqual(shape.otherBlocking, { iframe: 1, object: 1 }, "only elements that actually carry a source");
+  assert.deepEqual(shape.suspected, [], "an observation never becomes a holder claim");
+  assert.equal(shape.loadFired, false);
+
+  // Ничего лишнего нет — пустой объект, а не выдуманные нули.
+  const plain = probe({ entries: [], others: {} });
+  assert.deepEqual(plain.otherBlocking, {});
+  assert.deepEqual(plain.initiatorTypes, {});
+  assert.equal(plain.readyState, "interactive");
+
+  // complete тоже публикуется как факт.
+  assert.equal(probe({ entries: [], readyState: "complete" }).readyState, "complete");
+
+  // W37: новые наблюдения тоже идут до массивов, иначе их съест обрез.
+  const keys = Object.keys(shape);
+  assert.ok(keys.indexOf("readyState") < keys.indexOf("resources"));
+  assert.ok(keys.indexOf("otherBlocking") < keys.indexOf("scriptElements"));
+  assert.ok(JSON.stringify(shape).slice(0, 500).includes("otherBlocking"));
 });

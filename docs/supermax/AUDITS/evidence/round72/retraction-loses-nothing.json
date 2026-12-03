@@ -1,0 +1,122 @@
+{
+  "base": "http://127.0.0.1:3919",
+  "route": "/films/the-truman-show/article?spoilers=major",
+  "engine": "chromium",
+  "webkit": "NOT RUN locally (cdn.playwright.dev unreachable)",
+  "note": "Chromium fires load even when a stylesheet is aborted, so the cancelled route produces no failure-path diagnostic; its network-log capability is asserted by the W32/W36 unit contract instead. Only fields physically present in the truncated prefix are read.",
+  "rows": [
+    {
+      "name": "healthy",
+      "stylesheet": "2rxy1ize8hakl.css",
+      "gotoThrew": false,
+      "diagnosticPresent": false,
+      "diagnosticTruncated": null,
+      "networkFailedRaw": null,
+      "inPageSuspectedRaw": null,
+      "sizeReporting": null,
+      "zeroResponseCount": null,
+      "sizeReportingByKindPresent": null,
+      "liveLoadFired": true,
+      "liveSuspected": [],
+      "liveZeroResponseCount": 0,
+      "liveSizeReportingByKind": {
+        "images": {
+          "entries": 1,
+          "nonZero": 1,
+          "zero": 0
+        },
+        "styles": {
+          "entries": 4,
+          "nonZero": 4,
+          "zero": 0
+        },
+        "scripts": {
+          "entries": 11,
+          "nonZero": 11,
+          "zero": 0
+        },
+        "unattributed": {
+          "entries": 8,
+          "nonZero": 8,
+          "zero": 0
+        }
+      }
+    },
+    {
+      "name": "cancelled",
+      "stylesheet": "2rxy1ize8hakl.css",
+      "gotoThrew": false,
+      "diagnosticPresent": false,
+      "diagnosticTruncated": null,
+      "networkFailedRaw": null,
+      "inPageSuspectedRaw": null,
+      "sizeReporting": null,
+      "zeroResponseCount": null,
+      "sizeReportingByKindPresent": null,
+      "liveLoadFired": true,
+      "liveSuspected": [],
+      "liveZeroResponseCount": 1,
+      "liveSizeReportingByKind": {
+        "images": {
+          "entries": 1,
+          "nonZero": 1,
+          "zero": 0
+        },
+        "styles": {
+          "entries": 4,
+          "nonZero": 3,
+          "zero": 1
+        },
+        "scripts": {
+          "entries": 11,
+          "nonZero": 11,
+          "zero": 0
+        },
+        "unattributed": {
+          "entries": 5,
+          "nonZero": 5,
+          "zero": 0
+        }
+      }
+    },
+    {
+      "name": "stalled",
+      "stylesheet": "2rxy1ize8hakl.css",
+      "gotoThrew": true,
+      "diagnosticPresent": true,
+      "diagnosticTruncated": true,
+      "networkFailedRaw": "[]",
+      "inPageSuspectedRaw": "[\"styles\"]",
+      "sizeReporting": "populated",
+      "zeroResponseCount": "0",
+      "sizeReportingByKindPresent": true,
+      "liveLoadFired": false,
+      "liveSuspected": [
+        "styles"
+      ],
+      "liveZeroResponseCount": 0,
+      "liveSizeReportingByKind": {
+        "unattributed": {
+          "entries": 3,
+          "nonZero": 3,
+          "zero": 0
+        },
+        "styles": {
+          "entries": 3,
+          "nonZero": 3,
+          "zero": 0
+        },
+        "scripts": {
+          "entries": 10,
+          "nonZero": 10,
+          "zero": 0
+        }
+      }
+    }
+  ],
+  "cancelledObservedNotClaimed": true,
+  "stalledStillNamedByCountHint": true,
+  "stalledDiscriminatingFieldSurvivesCut": true,
+  "stalledSizeReportingVisible": "populated",
+  "healthyReadsNoDiagnostic": true
+}
