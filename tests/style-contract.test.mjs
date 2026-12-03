@@ -3726,3 +3726,57 @@ test("W34: a load that already fired has no holder, so the hint stays empty", as
   assert.equal(unknown.loadFired, null);
   assert.deepEqual(unknown.countSuspected, ["scripts"], "an unknown load state must not silence the hint");
 });
+
+test("W35: the published phase window accounts for every millisecond it leaves out", async () => {
+  const { budgetWindow, recordPhase } = await import("../scripts/lib/scenario-budget.mjs");
+  const { readFileSync } = await import("node:fs");
+
+  // Реальный груз CI: чек 143986813898 на 23210bc. Дайджест заявил 94 фазы,
+  // а payload нёс 40 — и сумма этих 40 равна 244426 мс из 480002 мс стены.
+  const recorded = JSON.parse(readFileSync(
+    new URL("./../docs/supermax/AUDITS/evidence/round71/published-phases-23210bc.json", import.meta.url), "utf8"));
+  assert.equal(recorded.recordedPhasesClaimedByDigest, 94);
+  assert.equal(recorded.publishedPhases, 40);
+  assert.equal(recorded.phases.length, 40);
+  const realSum = recorded.phases.reduce((t, p) => t + p.ms, 0);
+  assert.equal(realSum, 244426, "the published tail covers 51% of the wall");
+
+  // То, что мы получили, честно показывает недостающую половину стены.
+  const asReceived = budgetWindow({ deadlineMs: recorded.deadlineMs, elapsedMs: recorded.elapsedMs, phases: recorded.phases });
+  assert.equal(asReceived.recordedMs, 244426);
+  assert.equal(asReceived.coveredMs, 244426);
+  assert.equal(asReceived.unaccountedMs, 235576, "the missing half is named, not silently absent");
+  assert.equal(asReceived.unpublishedMs, 0);
+
+  // Механика окна: ledger больше окна ⇒ непокрытое время названо.
+  const ledger = [];
+  for (let i = 1; i <= 94; i += 1) recordPhase(ledger, `phase ${i}`, i === 1 ? 235576 : 2600);
+  const window = budgetWindow({ deadlineMs: 480000, elapsedMs: 480002, phases: ledger, limit: 40 });
+  assert.equal(window.recordedPhases, 94);
+  assert.equal(window.publishedPhases, 40);
+  assert.equal(window.truncated, true);
+  assert.equal(window.unpublishedMs, ledger.slice(0, 54).reduce((t, p) => t + p.ms, 0));
+  assert.equal(window.coveredMs + window.unpublishedMs + window.unaccountedMs, 480002,
+    "every millisecond of the wall is accounted for exactly once");
+
+  // Полное окно по умолчанию: 94 фазы публикуются целиком, ничего не теряется.
+  const full = budgetWindow({ deadlineMs: 480000, elapsedMs: 480002, phases: ledger });
+  assert.equal(full.publishedPhases, 94);
+  assert.equal(full.truncated, false);
+  assert.equal(full.unpublishedMs, 0);
+
+  // Граница самого ledger тоже видна, а не молча забывает.
+  const dropped = budgetWindow({ deadlineMs: 480000, elapsedMs: 480002, phases: ledger, droppedPhases: 7 });
+  assert.equal(dropped.droppedPhases, 7);
+  assert.equal(dropped.truncated, true, "a trimmed ledger is a truncated report even when the window is full");
+
+  // Пустой и мусорный ledger не выдумывает время.
+  const empty = budgetWindow({ deadlineMs: 480000, elapsedMs: 480002, phases: [] });
+  assert.equal(empty.recordedPhases, 0);
+  assert.equal(empty.coveredMs, 0);
+  assert.equal(empty.unaccountedMs, 480002);
+  assert.equal(empty.truncated, false);
+  const junk = [];
+  recordPhase(junk, "", 10); recordPhase(junk, "x", -5); recordPhase(junk, "y", Number.NaN);
+  assert.equal(budgetWindow({ deadlineMs: 480000, elapsedMs: 100, phases: junk }).recordedPhases, 0);
+});

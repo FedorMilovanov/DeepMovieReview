@@ -1,0 +1,47 @@
+{
+  "file": "scripts/lib/scenario-budget.mjs",
+  "sha256": "b482fe367fedcfab948cce5f5a74db7a2f3c7b5bf6f9275f941e2137ea19e06b",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M36 window silently truncates again",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M37 unpublished time reported as zero",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M38 unaccounted time reported as zero",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M39 truncated flag always false",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M40 ledger bound forgotten",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M41 covered time is the whole ledger",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M42 phase count claims the full ledger",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M43 limit ignored, whole ledger always published",
+      "killed": true,
+      "failingTests": 1
+    }
+  ]
+}

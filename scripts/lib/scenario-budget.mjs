@@ -43,6 +43,44 @@ export function deadlineDigest({ deadlineMs, elapsedMs, phases, limit = 5 }) {
 }
 
 /**
+ * R71 / W35 — a published window must say what it left out.
+ *
+ * The deadline report used `phaseTimings.slice(-40)` with no label. On hosted
+ * run 47025851304 (23210bc, safari-voiceover) 94 phases were recorded and 40
+ * published: the published tail sums to 244426ms of a 480002ms wall, so a reader
+ * adding up the payload sees 51% of the scenario and no hint that the desktop
+ * half is missing. The digest said "94 phase(s) recorded" while the payload
+ * carried 40 — the same class as a truncated annotation presented as complete.
+ *
+ * This publishes the whole bounded ledger and accounts for every millisecond:
+ * what the window covers, what it omits, and what no phase claims at all. It
+ * reports only; it never raises the wall or relaxes an assertion.
+ */
+export function budgetWindow({ deadlineMs, elapsedMs, phases, droppedPhases = 0, limit = 400 }) {
+  const recorded = Array.isArray(phases) ? phases.filter(p => Number.isFinite(p?.ms)) : [];
+  const sum = list => list.reduce((total, p) => total + p.ms, 0);
+  const published = recorded.slice(-Math.max(0, limit));
+  const recordedMs = sum(recorded);
+  const coveredMs = sum(published);
+  const spent = Math.round(elapsedMs);
+  return {
+    deadlineMs,
+    elapsedMs: spent,
+    recordedPhases: recorded.length,
+    publishedPhases: published.length,
+    droppedPhases,
+    recordedMs,
+    coveredMs,
+    // Time in phases the window did not carry, and time no phase claims at all
+    // (before the first checkpoint, or dropped by the ledger bound).
+    unpublishedMs: recordedMs - coveredMs,
+    unaccountedMs: spent - recordedMs,
+    truncated: published.length < recorded.length || droppedPhases > 0,
+    phases: published,
+  };
+}
+
+/**
  * R52 / D63 — a queued job is not a running job.
  *
  * The Actions API fills `started_at` for a job that has never been picked up by

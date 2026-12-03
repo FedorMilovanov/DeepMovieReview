@@ -1,0 +1,28 @@
+{
+  "method": "scripts/publish-a11y-evidence.mjs dry run (GITHUB_ACTIONS unset) on the real retrieved transcript, budget replaced per case",
+  "source": "check 143986813898, sha 23210bc99af92c5567c30eaa0281e56c58882dee",
+  "rows": [
+    {
+      "case": "slice(-40) as shipped at 23210bc",
+      "chunks": 113,
+      "gzipBytes": 338263,
+      "parts": 1,
+      "deltaBytesVsShipped": 0
+    },
+    {
+      "case": "full 94-phase ledger via budgetWindow",
+      "chunks": 113,
+      "gzipBytes": 338551,
+      "parts": 1,
+      "deltaBytesVsShipped": 288
+    },
+    {
+      "case": "400-phase ledger bound, worst case",
+      "chunks": 114,
+      "gzipBytes": 339956,
+      "parts": 1,
+      "deltaBytesVsShipped": 1693
+    }
+  ],
+  "verdict": "Publishing the whole recorded ledger costs +288 gzip bytes in the real case and +1693 at the 400-phase bound (one extra chunk, still one part). The slice(-40) hid 235576ms of a 480002ms wall to save 288 bytes."
+}

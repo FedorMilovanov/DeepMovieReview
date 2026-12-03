@@ -10,7 +10,7 @@ import { nvda, voiceOver, macOSActivate, MacOSApplications } from "@guidepup/gui
 import { firstTableCellSpoken, firstTableHeaderSpoken, libraryDetectionRowSpeech, macKeyboardShortcut, nativeTableRoleSpeech, needsNamedTableRead, needsTableRowRead, observeNativeSpeechDuring, sceneSupportDisclosureCollapsed, sceneSupportDisclosureRole, sceneSupportDisclosureSpeech, settleNativeSpeech, validateVoiceOverSkipLink, voiceOverChooserSpeech, warmVoiceOver } from "./lib/assistive-commands.mjs";
 import { safariDesktop } from "./lib/safari-desktop.mjs";
 import { workflowError } from "./lib/audit-report.mjs";
-import { deadlineDigest, recordPhase } from "./lib/scenario-budget.mjs";
+import { budgetWindow, deadlineDigest, recordPhase } from "./lib/scenario-budget.mjs";
 
 assert.ok(["darwin", "win32"].includes(platform()), "Real AT requires macOS or Windows");
 const mac = platform() === "darwin";
@@ -27,11 +27,16 @@ let phase = "initializing";
 const scenarioStarted = performance.now();
 let phaseStarted = scenarioStarted;
 const phaseTimings = [];
+let droppedPhases = 0;
 function checkpoint(next, announce = false) {
   const now = performance.now();
   recordPhase(phaseTimings, phase, now - phaseStarted);
   // Bound the ledger so a long scenario cannot grow the summary without limit.
-  if (phaseTimings.length > 400) phaseTimings.splice(0, phaseTimings.length - 400);
+  // R71 / W35: the bound itself must stay visible, or the ledger silently forgets.
+  if (phaseTimings.length > 400) {
+    droppedPhases += phaseTimings.length - 400;
+    phaseTimings.splice(0, phaseTimings.length - 400);
+  }
   phaseStarted = now;
   phase = next;
   report.phase = phase;
@@ -48,7 +53,10 @@ const deadline = setTimeout(() => {
   // The wall is never raised and no assertion is relaxed: the digest only says
   // which phases spent it, so a slow stand is distinguishable from a slow step.
   const message = `${name}: eight-minute scenario deadline at ${phase}\n${budget}`;
-  report.budget = { deadlineMs: SCENARIO_DEADLINE_MS, elapsedMs: Math.round(elapsedMs), phases: phaseTimings.slice(-40) };
+  // R71 / W35: publish the whole bounded ledger and account for every
+  // millisecond. The old slice(-40) carried 40 of 94 phases on run 47025851304
+  // and 51% of the wall, with nothing saying so.
+  report.budget = budgetWindow({ deadlineMs: SCENARIO_DEADLINE_MS, elapsedMs, phases: phaseTimings, droppedPhases });
   report.failures.push(message);
   report.results = [{ browser: name, version: report.browser?.version ?? "not-started", width: 0,
     route: "/films/the-truman-show/article?spoilers=full", state: "timeout", scope: "actual desktop OS", file: "actual-at.json" }];
