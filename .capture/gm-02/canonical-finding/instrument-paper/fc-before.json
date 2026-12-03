@@ -1,0 +1,128 @@
+[
+ {
+  "width": 390,
+  "route": "/films/the-truman-show",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 1,
+  "focusStops": 17,
+  "noRing": 0
+ },
+ {
+  "width": 390,
+  "route": "/films/the-fast-and-the-furious",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 0,
+  "focusStops": 23,
+  "noRing": 0
+ },
+ {
+  "width": 390,
+  "route": "/films/pilot-film",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 0,
+  "focusStops": 23,
+  "noRing": 0
+ },
+ {
+  "width": 390,
+  "route": "/films/second-fixture",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 0,
+  "focusStops": 19,
+  "noRing": 0
+ },
+ {
+  "width": 390,
+  "route": "/methodology",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 0,
+  "focusStops": 11,
+  "noRing": 0
+ },
+ {
+  "width": 390,
+  "route": "/",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 2,
+  "focusStops": 19,
+  "noRing": 0
+ },
+ {
+  "width": 390,
+  "route": "/films",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 0,
+  "focusStops": 16,
+  "noRing": 0
+ },
+ {
+  "width": 1440,
+  "route": "/films/the-truman-show",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 1,
+  "focusStops": 17,
+  "noRing": 0
+ },
+ {
+  "width": 1440,
+  "route": "/films/the-fast-and-the-furious",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 0,
+  "focusStops": 22,
+  "noRing": 0
+ },
+ {
+  "width": 1440,
+  "route": "/films/pilot-film",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 0,
+  "focusStops": 22,
+  "noRing": 0
+ },
+ {
+  "width": 1440,
+  "route": "/films/second-fixture",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 0,
+  "focusStops": 17,
+  "noRing": 0
+ },
+ {
+  "width": 1440,
+  "route": "/methodology",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 0,
+  "focusStops": 9,
+  "noRing": 0
+ },
+ {
+  "width": 1440,
+  "route": "/",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 2,
+  "focusStops": 17,
+  "noRing": 0
+ },
+ {
+  "width": 1440,
+  "route": "/films",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 0,
+  "focusStops": 16,
+  "noRing": 0
+ }
+]

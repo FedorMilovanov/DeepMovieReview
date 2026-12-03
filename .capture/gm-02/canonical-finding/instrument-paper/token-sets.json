@@ -1,0 +1,37 @@
+{
+ "truman": {
+  "uniqueTokensIdentical": true,
+  "lost": [],
+  "gained": []
+ },
+ "fast": {
+  "uniqueTokensIdentical": true,
+  "lost": [],
+  "gained": []
+ },
+ "pilot": {
+  "uniqueTokensIdentical": true,
+  "lost": [],
+  "gained": []
+ },
+ "second": {
+  "uniqueTokensIdentical": true,
+  "lost": [],
+  "gained": []
+ },
+ "methodology": {
+  "uniqueTokensIdentical": true,
+  "lost": [],
+  "gained": []
+ },
+ "home": {
+  "uniqueTokensIdentical": true,
+  "lost": [],
+  "gained": []
+ },
+ "films": {
+  "uniqueTokensIdentical": true,
+  "lost": [],
+  "gained": []
+ }
+}

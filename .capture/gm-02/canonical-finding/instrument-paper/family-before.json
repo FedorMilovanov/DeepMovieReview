@@ -1,0 +1,55 @@
+{
+ "truman": {
+  "appShell": {
+   "n": 1,
+   "h": 16594,
+   "slack": 0,
+   "minH": "900px"
+  },
+  "DIV": {
+   "n": 8,
+   "h": 1222,
+   "slack": 693,
+   "minH": "150px"
+  },
+  "sectionShell": {
+   "n": 1,
+   "h": 846,
+   "slack": 20,
+   "minH": "630px"
+  }
+ },
+ "fast": {
+  "DIV": {
+   "n": 8,
+   "h": 1246,
+   "slack": 669,
+   "minH": "150px"
+  }
+ },
+ "methodology": {
+  "DIV": {
+   "n": 4,
+   "h": 600,
+   "slack": 396,
+   "minH": "150px"
+  }
+ },
+ "home": {
+  "observatoryHero": {
+   "n": 1,
+   "h": 838,
+   "slack": 0,
+   "minH": "838px"
+  }
+ },
+ "films": {},
+ "six-lenses": {
+  "MoBSZa_labShell": {
+   "n": 1,
+   "h": 2083,
+   "slack": 160,
+   "minH": "900px"
+  }
+ }
+}

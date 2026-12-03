@@ -1,0 +1,160 @@
+{
+ "truman": {
+  "grids": []
+ },
+ "fast": {
+  "grids": [
+   {
+    "display": "block",
+    "cols": "1fr",
+    "w": 635,
+    "h": 148,
+    "hMm": 39.1,
+    "rows": 4,
+    "cells": 4,
+    "contentH": 94,
+    "slack": 53,
+    "minH": "0px",
+    "pad": "6.04724px 0px",
+    "labels": [
+     "Год",
+     "Режиссёр",
+     "Жанр",
+     "Вопрос"
+    ]
+   },
+   {
+    "display": "block",
+    "cols": "1fr",
+    "w": 635,
+    "h": 288,
+    "hMm": 76.1,
+    "rows": 4,
+    "cells": 4,
+    "contentH": 234,
+    "slack": 53,
+    "minH": "0px",
+    "pad": "6.04724px 0px",
+    "labels": [
+     "Тема",
+     "Предполагаемый тезис",
+     "Другая перспектива",
+     "Достоверность"
+    ]
+   }
+  ]
+ },
+ "pilot": {
+  "grids": [
+   {
+    "display": "block",
+    "cols": "1fr",
+    "w": 635,
+    "h": 148,
+    "hMm": 39.1,
+    "rows": 4,
+    "cells": 4,
+    "contentH": 94,
+    "slack": 53,
+    "minH": "0px",
+    "pad": "6.04724px 0px",
+    "labels": [
+     "Год",
+     "Режиссёр",
+     "Жанр",
+     "Вопрос"
+    ]
+   },
+   {
+    "display": "block",
+    "cols": "1fr",
+    "w": 635,
+    "h": 193,
+    "hMm": 51.1,
+    "rows": 4,
+    "cells": 4,
+    "contentH": 140,
+    "slack": 53,
+    "minH": "0px",
+    "pad": "6.04724px 0px",
+    "labels": [
+     "Тема",
+     "Предполагаемый тезис",
+     "Другая перспектива",
+     "Достоверность"
+    ]
+   }
+  ]
+ },
+ "second": {
+  "grids": [
+   {
+    "display": "block",
+    "cols": "1fr",
+    "w": 635,
+    "h": 148,
+    "hMm": 39.1,
+    "rows": 4,
+    "cells": 4,
+    "contentH": 94,
+    "slack": 53,
+    "minH": "0px",
+    "pad": "6.04724px 0px",
+    "labels": [
+     "Год",
+     "Режиссёр",
+     "Жанр",
+     "Вопрос"
+    ]
+   },
+   {
+    "display": "block",
+    "cols": "1fr",
+    "w": 635,
+    "h": 167,
+    "hMm": 44.1,
+    "rows": 4,
+    "cells": 4,
+    "contentH": 113,
+    "slack": 53,
+    "minH": "0px",
+    "pad": "6.04724px 0px",
+    "labels": [
+     "Тема",
+     "Предполагаемый тезис",
+     "Другая перспектива",
+     "Достоверность"
+    ]
+   }
+  ]
+ },
+ "methodology": {
+  "grids": [
+   {
+    "display": "block",
+    "cols": "1fr",
+    "w": 635,
+    "h": 129,
+    "hMm": 34.1,
+    "rows": 4,
+    "cells": 4,
+    "contentH": 76,
+    "slack": 53,
+    "minH": "0px",
+    "pad": "6.04724px 0px",
+    "labels": [
+     "Рубрики",
+     "Разборы фильмов",
+     "Аудитория",
+     "Неопределённость"
+    ]
+   }
+  ]
+ },
+ "home": {
+  "grids": []
+ },
+ "films": {
+  "grids": []
+ }
+}

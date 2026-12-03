@@ -1,0 +1,199 @@
+{
+ "truman": {
+  "grids": [
+   {
+    "display": "block",
+    "cols": "1fr",
+    "w": 680,
+    "h": 148,
+    "hMm": 39.1,
+    "rows": 4,
+    "cells": 4,
+    "contentH": 94,
+    "slack": 53,
+    "minH": "0px",
+    "pad": "6.04724px 0px",
+    "labels": [
+     "Год",
+     "Режиссёр",
+     "Жанр",
+     "Вопрос"
+    ]
+   },
+   {
+    "display": "block",
+    "cols": "1fr",
+    "w": 680,
+    "h": 205,
+    "hMm": 54.1,
+    "rows": 4,
+    "cells": 4,
+    "contentH": 151,
+    "slack": 53,
+    "minH": "0px",
+    "pad": "6.04724px 0px",
+    "labels": [
+     "Тема",
+     "Предполагаемый тезис",
+     "Другая перспектива",
+     "Достоверность"
+    ]
+   }
+  ]
+ },
+ "fast": {
+  "grids": [
+   {
+    "display": "block",
+    "cols": "1fr",
+    "w": 680,
+    "h": 148,
+    "hMm": 39.1,
+    "rows": 4,
+    "cells": 4,
+    "contentH": 94,
+    "slack": 53,
+    "minH": "0px",
+    "pad": "6.04724px 0px",
+    "labels": [
+     "Год",
+     "Режиссёр",
+     "Жанр",
+     "Вопрос"
+    ]
+   },
+   {
+    "display": "block",
+    "cols": "1fr",
+    "w": 680,
+    "h": 242,
+    "hMm": 64.1,
+    "rows": 4,
+    "cells": 4,
+    "contentH": 189,
+    "slack": 53,
+    "minH": "0px",
+    "pad": "6.04724px 0px",
+    "labels": [
+     "Тема",
+     "Предполагаемый тезис",
+     "Другая перспектива",
+     "Достоверность"
+    ]
+   }
+  ]
+ },
+ "pilot": {
+  "grids": [
+   {
+    "display": "block",
+    "cols": "1fr",
+    "w": 680,
+    "h": 148,
+    "hMm": 39.1,
+    "rows": 4,
+    "cells": 4,
+    "contentH": 94,
+    "slack": 53,
+    "minH": "0px",
+    "pad": "6.04724px 0px",
+    "labels": [
+     "Год",
+     "Режиссёр",
+     "Жанр",
+     "Вопрос"
+    ]
+   },
+   {
+    "display": "block",
+    "cols": "1fr",
+    "w": 680,
+    "h": 148,
+    "hMm": 39.1,
+    "rows": 4,
+    "cells": 4,
+    "contentH": 94,
+    "slack": 53,
+    "minH": "0px",
+    "pad": "6.04724px 0px",
+    "labels": [
+     "Тема",
+     "Предполагаемый тезис",
+     "Другая перспектива",
+     "Достоверность"
+    ]
+   }
+  ]
+ },
+ "second": {
+  "grids": [
+   {
+    "display": "block",
+    "cols": "1fr",
+    "w": 680,
+    "h": 148,
+    "hMm": 39.1,
+    "rows": 4,
+    "cells": 4,
+    "contentH": 94,
+    "slack": 53,
+    "minH": "0px",
+    "pad": "6.04724px 0px",
+    "labels": [
+     "Год",
+     "Режиссёр",
+     "Жанр",
+     "Вопрос"
+    ]
+   },
+   {
+    "display": "block",
+    "cols": "1fr",
+    "w": 680,
+    "h": 148,
+    "hMm": 39.1,
+    "rows": 4,
+    "cells": 4,
+    "contentH": 94,
+    "slack": 53,
+    "minH": "0px",
+    "pad": "6.04724px 0px",
+    "labels": [
+     "Тема",
+     "Предполагаемый тезис",
+     "Другая перспектива",
+     "Достоверность"
+    ]
+   }
+  ]
+ },
+ "methodology": {
+  "grids": [
+   {
+    "display": "block",
+    "cols": "1fr",
+    "w": 680,
+    "h": 129,
+    "hMm": 34.1,
+    "rows": 4,
+    "cells": 4,
+    "contentH": 76,
+    "slack": 53,
+    "minH": "0px",
+    "pad": "6.04724px 0px",
+    "labels": [
+     "Рубрики",
+     "Разборы фильмов",
+     "Аудитория",
+     "Неопределённость"
+    ]
+   }
+  ]
+ },
+ "home": {
+  "grids": []
+ },
+ "films": {
+  "grids": []
+ }
+}

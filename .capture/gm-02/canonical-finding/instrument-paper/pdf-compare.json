@@ -1,0 +1,79 @@
+{
+ "truman": {
+  "pages": [
+   18,
+   18
+  ],
+  "chars": [
+   20632,
+   20632
+  ],
+  "textIdentical": false
+ },
+ "fast": {
+  "pages": [
+   19,
+   18
+  ],
+  "chars": [
+   17889,
+   17889
+  ],
+  "textIdentical": false
+ },
+ "pilot": {
+  "pages": [
+   13,
+   13
+  ],
+  "chars": [
+   8362,
+   8329
+  ],
+  "textIdentical": false
+ },
+ "second": {
+  "pages": [
+   4,
+   4
+  ],
+  "chars": [
+   1890,
+   1890
+  ],
+  "textIdentical": false
+ },
+ "methodology": {
+  "pages": [
+   6,
+   5
+  ],
+  "chars": [
+   4500,
+   4500
+  ],
+  "textIdentical": true
+ },
+ "home": {
+  "pages": [
+   4,
+   4
+  ],
+  "chars": [
+   2170,
+   2170
+  ],
+  "textIdentical": true
+ },
+ "films": {
+  "pages": [
+   1,
+   1
+  ],
+  "chars": [
+   592,
+   592
+  ],
+  "textIdentical": true
+ }
+}

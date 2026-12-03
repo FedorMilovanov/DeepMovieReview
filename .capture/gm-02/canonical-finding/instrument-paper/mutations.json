@@ -1,0 +1,120 @@
+[
+ {
+  "mutation": "M1 whole paper block removed",
+  "failCount": 1,
+  "failed": [
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "mutation": "M2 cascade forced",
+  "failCount": 1,
+  "failed": [
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "mutation": "M3 rule leaked to screen",
+  "failCount": 1,
+  "failed": [
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "mutation": "M4 card floor returns",
+  "failCount": 1,
+  "failed": [
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "mutation": "M5 screen padding carried over",
+  "failCount": 1,
+  "failed": [
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "mutation": "M6 row stops being a label/value pair",
+  "failCount": 1,
+  "failed": [
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "mutation": "M7 label column loses its measure",
+  "failCount": 1,
+  "failed": [
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "mutation": "M8 baseline alignment dropped",
+  "failCount": 1,
+  "failed": [
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "mutation": "M9 row hairline dropped",
+  "failCount": 1,
+  "failed": [
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "mutation": "M10 row may split across pages",
+  "failCount": 1,
+  "failed": [
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "mutation": "M11 grid keeps its background hairlines",
+  "failCount": 1,
+  "failed": [
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "mutation": "M12 scope weakened to one class",
+  "failCount": 1,
+  "failed": [
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "mutation": "M13 scope tied to the essay",
+  "failCount": 1,
+  "failed": [
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "mutation": "M14 value held to screen measure",
+  "failCount": 1,
+  "failed": [
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "mutation": "M15 sheet imported before screen sheets",
+  "failCount": 1,
+  "failed": [
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "mutation": "M16 screen card floor edited instead",
+  "failCount": 1,
+  "failed": [
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "restored": {
+   "pass": 218,
+   "fail": 0
+  }
+ }
+]

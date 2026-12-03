@@ -22,3 +22,6 @@ C40b-lab-paper-test.patch
 
 C41-film-art-on-paper.patch
 C41b-film-art-paper-test.patch
+
+C42-instrument-grid-on-paper.patch
+C42b-instrument-paper-test.patch
