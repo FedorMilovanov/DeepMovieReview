@@ -1,0 +1,120 @@
+[
+ {
+  "mutation": "M1 living-frame paper block removed",
+  "failCount": 1,
+  "failed": [
+   "the labs print their entries, not their controls or their empty fixtures"
+  ]
+ },
+ {
+  "mutation": "M2 entry selector weakened to one class",
+  "failCount": 1,
+  "failed": [
+   "the labs print their entries, not their controls or their empty fixtures"
+  ]
+ },
+ {
+  "mutation": "M3 cascade forced in moral-lens",
+  "failCount": 1,
+  "failed": [
+   "the labs print their entries, not their controls or their empty fixtures"
+  ]
+ },
+ {
+  "mutation": "M4 entry rule leaked to screen",
+  "failCount": 1,
+  "failed": [
+   "the labs print their entries, not their controls or their empty fixtures"
+  ]
+ },
+ {
+  "mutation": "M5 justify-self reset removed",
+  "failCount": 1,
+  "failed": [
+   "the labs print their entries, not their controls or their empty fixtures"
+  ]
+ },
+ {
+  "mutation": "M6 trace dot hide removed",
+  "failCount": 1,
+  "failed": [
+   "the labs print their entries, not their controls or their empty fixtures"
+  ]
+ },
+ {
+  "mutation": "M7 trace dot hide weakened",
+  "failCount": 1,
+  "failed": [
+   "the labs print their entries, not their controls or their empty fixtures"
+  ]
+ },
+ {
+  "mutation": "M8 benchmark toggle printed as prose",
+  "failCount": 1,
+  "failed": [
+   "the labs print their entries, not their controls or their empty fixtures"
+  ]
+ },
+ {
+  "mutation": "M9 fixture layers return to the sheet",
+  "failCount": 1,
+  "failed": [
+   "the labs print their entries, not their controls or their empty fixtures"
+  ]
+ },
+ {
+  "mutation": "M10 six-lenses scene returns",
+  "failCount": 1,
+  "failed": [
+   "the labs print their entries, not their controls or their empty fixtures"
+  ]
+ },
+ {
+  "mutation": "M11 scene pointer markers return",
+  "failCount": 1,
+  "failed": [
+   "the labs print their entries, not their controls or their empty fixtures"
+  ]
+ },
+ {
+  "mutation": "M12 fixture keeps its enforced height",
+  "failCount": 1,
+  "failed": [
+   "the labs print their entries, not their controls or their empty fixtures"
+  ]
+ },
+ {
+  "mutation": "M13 entry stops being a block",
+  "failCount": 1,
+  "failed": [
+   "the labs print their entries, not their controls or their empty fixtures"
+  ]
+ },
+ {
+  "mutation": "M14 category strands on its own line",
+  "failCount": 1,
+  "failed": [
+   "the labs print their entries, not their controls or their empty fixtures"
+  ]
+ },
+ {
+  "mutation": "M15 rail keeps its columns",
+  "failCount": 1,
+  "failed": [
+   "the labs print their entries, not their controls or their empty fixtures"
+  ]
+ },
+ {
+  "mutation": "M16 entry may split across pages",
+  "failCount": 1,
+  "failed": [
+   "the labs print their entries, not their controls or their empty fixtures"
+  ]
+ },
+ {
+  "restored": {
+   "pass": 216,
+   "fail": 0
+  }
+ }
+]

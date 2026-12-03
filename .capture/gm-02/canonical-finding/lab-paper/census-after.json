@@ -1,0 +1,112 @@
+{
+ "living-frame": {
+  "textNodes": 77,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 429,
+  "entriesPresent": 6,
+  "entriesTotal": 6
+ },
+ "six-lenses": {
+  "textNodes": 44,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 196,
+  "entriesPresent": 5,
+  "entriesTotal": 5
+ },
+ "moral-lens": {
+  "textNodes": 34,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 180,
+  "entriesPresent": 4,
+  "entriesTotal": 4
+ },
+ "narrative-permission": {
+  "textNodes": 56,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 245,
+  "entriesPresent": 5,
+  "entriesTotal": 5
+ },
+ "relationship-observatory": {
+  "textNodes": 62,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 206,
+  "entriesPresent": 5,
+  "entriesTotal": 5
+ },
+ "scene-autopsy": {
+  "textNodes": 59,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 320,
+  "entriesPresent": 4,
+  "entriesTotal": 4
+ },
+ "home": {
+  "textNodes": 68,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 315,
+  "entriesPresent": 0,
+  "entriesTotal": 0
+ },
+ "films": {
+  "textNodes": 26,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 84,
+  "entriesPresent": 0,
+  "entriesTotal": 0
+ },
+ "truman": {
+  "textNodes": 361,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 1,
+  "emptyArea": 602538,
+  "tokens": 2869,
+  "entriesPresent": 0,
+  "entriesTotal": 0
+ },
+ "methodology": {
+  "textNodes": 91,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 603,
+  "entriesPresent": 0,
+  "entriesTotal": 0
+ },
+ "making": {
+  "textNodes": 1573,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 18339,
+  "entriesPresent": 0,
+  "entriesTotal": 0
+ }
+}

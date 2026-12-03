@@ -16,3 +16,6 @@ C38b-paper-test.patch
 
 C39-paper-for-the-apparatus.patch
 C39b-apparatus-paper-test.patch
+
+C40-lab-entries-on-paper.patch
+C40b-lab-paper-test.patch

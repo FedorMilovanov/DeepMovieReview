@@ -1,0 +1,105 @@
+{
+ "living-frame": {
+  "empties": [
+   {
+    "tag": "span",
+    "cls": "JRHCFa_wallB",
+    "w": 610.1,
+    "h": 311.2,
+    "area": 189867,
+    "border": "1px rgba(127, 23, 29, 0.18)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "tag": "span",
+    "cls": "JRHCFa_wallA",
+    "w": 569.4,
+    "h": 271.6,
+    "area": 154654,
+    "border": "1px rgba(255, 255, 255, 0.07)",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "emptyCount": 2,
+  "totalEmptyArea": 344521,
+  "orphanHeads": []
+ },
+ "moral-lens": {
+  "empties": [
+   {
+    "tag": "span",
+    "cls": "rYhf1a_lensRing",
+    "w": 84,
+    "h": 84,
+    "area": 7056,
+    "border": "1px rgba(242, 238, 230, 0.72)",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "emptyCount": 1,
+  "totalEmptyArea": 7056,
+  "orphanHeads": []
+ },
+ "scene-autopsy": {
+  "empties": [
+   {
+    "tag": "span",
+    "cls": "rJpx-q_doorway",
+    "w": 164.7,
+    "h": 386.3,
+    "area": 63627,
+    "border": "1px rgba(242, 238, 230, 0.12)",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "emptyCount": 1,
+  "totalEmptyArea": 63627,
+  "orphanHeads": []
+ },
+ "relationship-observatory": {
+  "empties": [],
+  "emptyCount": 0,
+  "totalEmptyArea": 0,
+  "orphanHeads": []
+ },
+ "narrative-permission": {
+  "empties": [],
+  "emptyCount": 0,
+  "totalEmptyArea": 0,
+  "orphanHeads": []
+ },
+ "six-lenses": {
+  "empties": [
+   {
+    "tag": "span",
+    "cls": "MoBSZa_door",
+    "w": 194.4,
+    "h": 446.4,
+    "area": 86788,
+    "border": "1px rgba(242, 238, 230, 0.11)",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "emptyCount": 1,
+  "totalEmptyArea": 86788,
+  "orphanHeads": []
+ },
+ "dive": {
+  "empties": [],
+  "emptyCount": 0,
+  "totalEmptyArea": 0,
+  "orphanHeads": []
+ },
+ "home": {
+  "empties": [],
+  "emptyCount": 0,
+  "totalEmptyArea": 0,
+  "orphanHeads": []
+ },
+ "films": {
+  "empties": [],
+  "emptyCount": 0,
+  "totalEmptyArea": 0,
+  "orphanHeads": []
+ }
+}

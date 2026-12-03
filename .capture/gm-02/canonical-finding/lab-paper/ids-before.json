@@ -1,0 +1,104 @@
+{
+ "home": {
+  "totalIds": 8,
+  "duplicates": [],
+  "dangling": [],
+  "unlabelled": []
+ },
+ "films": {
+  "totalIds": 6,
+  "duplicates": [],
+  "dangling": [],
+  "unlabelled": []
+ },
+ "truman": {
+  "totalIds": 49,
+  "duplicates": [],
+  "dangling": [],
+  "unlabelled": []
+ },
+ "truman-full": {
+  "totalIds": 345,
+  "duplicates": [],
+  "dangling": [],
+  "unlabelled": []
+ },
+ "ff": {
+  "totalIds": 30,
+  "duplicates": [],
+  "dangling": [],
+  "unlabelled": []
+ },
+ "ff-full": {
+  "totalIds": 77,
+  "duplicates": [],
+  "dangling": [],
+  "unlabelled": []
+ },
+ "pilot": {
+  "totalIds": 22,
+  "duplicates": [],
+  "dangling": [],
+  "unlabelled": []
+ },
+ "making": {
+  "totalIds": 139,
+  "duplicates": [],
+  "dangling": [],
+  "unlabelled": []
+ },
+ "dive": {
+  "totalIds": 8,
+  "duplicates": [],
+  "dangling": [],
+  "unlabelled": []
+ },
+ "study": {
+  "totalIds": 5,
+  "duplicates": [],
+  "dangling": [],
+  "unlabelled": []
+ },
+ "methodology": {
+  "totalIds": 10,
+  "duplicates": [],
+  "dangling": [],
+  "unlabelled": []
+ },
+ "six-lenses": {
+  "totalIds": 13,
+  "duplicates": [],
+  "dangling": [],
+  "unlabelled": []
+ },
+ "living-frame": {
+  "totalIds": 8,
+  "duplicates": [],
+  "dangling": [],
+  "unlabelled": []
+ },
+ "moral-lens": {
+  "totalIds": 5,
+  "duplicates": [],
+  "dangling": [],
+  "unlabelled": []
+ },
+ "narrative-permission": {
+  "totalIds": 6,
+  "duplicates": [],
+  "dangling": [],
+  "unlabelled": []
+ },
+ "relationship-observatory": {
+  "totalIds": 6,
+  "duplicates": [],
+  "dangling": [],
+  "unlabelled": []
+ },
+ "scene-autopsy": {
+  "totalIds": 7,
+  "duplicates": [],
+  "dangling": [],
+  "unlabelled": []
+ }
+}

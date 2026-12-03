@@ -1,0 +1,301 @@
+{
+ "living-frame": {
+  "textNodes": 94,
+  "lowContrast": 93,
+  "samples": [
+   {
+    "cls": "",
+    "color": "rgb(242, 238, 230)",
+    "ratio": 1.16
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   }
+  ],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 481,
+  "entriesPresent": 6,
+  "entriesTotal": 6
+ },
+ "six-lenses": {
+  "textNodes": 59,
+  "lowContrast": 58,
+  "samples": [
+   {
+    "cls": "",
+    "color": "rgb(242, 238, 230)",
+    "ratio": 1.16
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   }
+  ],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 243,
+  "entriesPresent": 5,
+  "entriesTotal": 5
+ },
+ "moral-lens": {
+  "textNodes": 49,
+  "lowContrast": 48,
+  "samples": [
+   {
+    "cls": "",
+    "color": "rgb(242, 238, 230)",
+    "ratio": 1.16
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   }
+  ],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 227,
+  "entriesPresent": 4,
+  "entriesTotal": 4
+ },
+ "narrative-permission": {
+  "textNodes": 71,
+  "lowContrast": 70,
+  "samples": [
+   {
+    "cls": "",
+    "color": "rgb(242, 238, 230)",
+    "ratio": 1.16
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   }
+  ],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 292,
+  "entriesPresent": 5,
+  "entriesTotal": 5
+ },
+ "relationship-observatory": {
+  "textNodes": 77,
+  "lowContrast": 76,
+  "samples": [
+   {
+    "cls": "",
+    "color": "rgb(242, 238, 230)",
+    "ratio": 1.16
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   }
+  ],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 253,
+  "entriesPresent": 5,
+  "entriesTotal": 5
+ },
+ "scene-autopsy": {
+  "textNodes": 74,
+  "lowContrast": 73,
+  "samples": [
+   {
+    "cls": "",
+    "color": "rgb(242, 238, 230)",
+    "ratio": 1.16
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   }
+  ],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 367,
+  "entriesPresent": 4,
+  "entriesTotal": 4
+ },
+ "home": {
+  "textNodes": 83,
+  "lowContrast": 82,
+  "samples": [
+   {
+    "cls": "",
+    "color": "rgb(242, 238, 230)",
+    "ratio": 1.16
+   },
+   {
+    "cls": "",
+    "color": "rgb(213, 213, 213)",
+    "ratio": 1.47
+   },
+   {
+    "cls": "",
+    "color": "rgb(216, 216, 216)",
+    "ratio": 1.43
+   },
+   {
+    "cls": "",
+    "color": "rgb(216, 216, 216)",
+    "ratio": 1.43
+   }
+  ],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 363,
+  "entriesPresent": 0,
+  "entriesTotal": 0
+ },
+ "films": {
+  "textNodes": 43,
+  "lowContrast": 42,
+  "samples": [
+   {
+    "cls": "",
+    "color": "rgb(242, 238, 230)",
+    "ratio": 1.16
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   }
+  ],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 139,
+  "entriesPresent": 0,
+  "entriesTotal": 0
+ },
+ "truman": {
+  "textNodes": 70,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 1,
+  "emptyArea": 602538,
+  "tokens": 785,
+  "entriesPresent": 0,
+  "entriesTotal": 0
+ },
+ "methodology": {
+  "textNodes": 106,
+  "lowContrast": 105,
+  "samples": [
+   {
+    "cls": "",
+    "color": "rgb(242, 238, 230)",
+    "ratio": 1.16
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   },
+   {
+    "cls": "",
+    "color": "rgb(176, 171, 162)",
+    "ratio": 2.28
+   },
+   {
+    "cls": "",
+    "color": "rgb(242, 238, 230)",
+    "ratio": 1.16
+   }
+  ],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 650,
+  "entriesPresent": 0,
+  "entriesTotal": 0
+ },
+ "making": {
+  "textNodes": 1573,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 18344,
+  "entriesPresent": 0,
+  "entriesTotal": 0
+ }
+}

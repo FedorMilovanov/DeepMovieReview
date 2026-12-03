@@ -1,0 +1,110 @@
+[
+ {
+  "width": 390,
+  "route": "/labs/living-frame",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 5,
+  "focusStops": 18,
+  "noRing": 0
+ },
+ {
+  "width": 390,
+  "route": "/labs/six-lenses",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 6,
+  "focusStops": 15,
+  "noRing": 0
+ },
+ {
+  "width": 390,
+  "route": "/labs/moral-lens",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 4,
+  "focusStops": 16,
+  "noRing": 0
+ },
+ {
+  "width": 390,
+  "route": "/labs/narrative-permission",
+  "noShape": 1,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 5,
+  "focusStops": 18,
+  "noRing": 0
+ },
+ {
+  "width": 390,
+  "route": "/labs/relationship-observatory",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 5,
+  "focusStops": 18,
+  "noRing": 0
+ },
+ {
+  "width": 390,
+  "route": "/labs/scene-autopsy",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 4,
+  "focusStops": 16,
+  "noRing": 0
+ },
+ {
+  "width": 1440,
+  "route": "/labs/living-frame",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 5,
+  "focusStops": 17,
+  "noRing": 0
+ },
+ {
+  "width": 1440,
+  "route": "/labs/six-lenses",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 6,
+  "focusStops": 12,
+  "noRing": 0
+ },
+ {
+  "width": 1440,
+  "route": "/labs/moral-lens",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 4,
+  "focusStops": 16,
+  "noRing": 0
+ },
+ {
+  "width": 1440,
+  "route": "/labs/narrative-permission",
+  "noShape": 1,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 5,
+  "focusStops": 17,
+  "noRing": 0
+ },
+ {
+  "width": 1440,
+  "route": "/labs/relationship-observatory",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 5,
+  "focusStops": 17,
+  "noRing": 0
+ },
+ {
+  "width": 1440,
+  "route": "/labs/scene-autopsy",
+  "noShape": 0,
+  "canvas": "rgb(0, 0, 0)",
+  "buttons": 4,
+  "focusStops": 16,
+  "noRing": 0
+ }
+]

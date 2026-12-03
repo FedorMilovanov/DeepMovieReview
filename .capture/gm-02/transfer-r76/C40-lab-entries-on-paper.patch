@@ -1,0 +1,265 @@
+diff --git a/src/components/labs/living-frame-lab.module.css b/src/components/labs/living-frame-lab.module.css
+index 4aa7d67..75d0264 100644
+--- a/src/components/labs/living-frame-lab.module.css
++++ b/src/components/labs/living-frame-lab.module.css
+@@ -525,3 +525,40 @@
+     text-align: left;
+   }
+ }
++
++/* ── Paper ─────────────────────────────────────────────────────────────────────
++   РЕД.100. The journal's paper grammar drops every control, because a button
++   that only acts means nothing on a sheet. In this lab the buttons are not
++   chrome: they carry the numbered entries themselves, so the printed page kept
++   its heading and lost its substance. Re-admitted here as prose, in the lab's
++   own sheet, because only the lab knows which of its controls carry content.
++   Four classes outrank the journal reset's two, so no `!important` is needed.
++   Pure-action controls stay hidden. */
++@media print {
++  .labShell .comparison .variantControls .variantButton {
++    display: block;
++    width: 100%;
++    min-height: 0;
++    text-align: start;
++    border: 0;
++    border-radius: 0;
++    padding: 0;
++    margin: 0 0 3mm;
++    cursor: auto;
++    pointer-events: none;
++    break-inside: avoid;
++    page-break-inside: avoid;
++  }
++  .labShell .comparison .variantControls .variantButton > * { display: block; justify-self: start; }
++  .labShell .comparison .variantControls .variantButton > span:first-child { display: inline-block; margin-inline-end: 0.5em; }
++  .labShell .comparison .variantControls .variantButton strong { max-width: none; font-size: 12pt; line-height: 1.25; }
++
++  .variantControls { display: block; grid-template-columns: none; }
++  /* The fixture is decoration: the reset already strips its gradients and only
++     an empty outlined box survives, 344,521 px2 of it across two shapes. */
++  .layer,
++  .opticalLayer { display: none; }
++  .frame { aspect-ratio: auto; min-height: 0; overflow: visible; border: 0; }
++  .frameMeta,
++  .frameCaption { position: static; }
++}
+diff --git a/src/components/labs/moral-lens-lab.module.css b/src/components/labs/moral-lens-lab.module.css
+index 8265cf8..91a43ea 100644
+--- a/src/components/labs/moral-lens-lab.module.css
++++ b/src/components/labs/moral-lens-lab.module.css
+@@ -318,3 +318,39 @@
+   .stageNoise { display: none; }
+   .target { forced-color-adjust: auto; }
+ }
++
++/* ── Paper ─────────────────────────────────────────────────────────────────────
++   РЕД.100. The journal's paper grammar drops every control, because a button
++   that only acts means nothing on a sheet. In this lab the buttons are not
++   chrome: they carry the numbered entries themselves, so the printed page kept
++   its heading and lost its substance. Re-admitted here as prose, in the lab's
++   own sheet, because only the lab knows which of its controls carry content.
++   Four classes outrank the journal reset's two, so no `!important` is needed.
++   Pure-action controls stay hidden. */
++@media print {
++  .labShell .stage .targetGrid .target {
++    display: block;
++    width: 100%;
++    min-height: 0;
++    text-align: start;
++    border: 0;
++    border-radius: 0;
++    padding: 0;
++    margin: 0 0 3mm;
++    cursor: auto;
++    pointer-events: none;
++    break-inside: avoid;
++    page-break-inside: avoid;
++  }
++  .labShell .stage .targetGrid .target > * { display: block; justify-self: start; }
++  .labShell .stage .targetGrid .target > span:first-child { display: inline-block; margin-inline-end: 0.5em; }
++  .labShell .stage .targetGrid .target strong { max-width: none; font-size: 12pt; line-height: 1.25; }
++
++  /* `justify-self: end` still aligns a block box in block layout, so the
++     category landed against the right margin on its own line. */
++  .labShell .stage .targetGrid .target .targetEyebrow { display: inline-block; }
++  .targetGrid { display: block; grid-template-columns: none; min-height: 0; padding: 0; }
++  /* The reticle follows a pointer that does not exist on paper. */
++  .lensCursor,
++  .stageNoise { display: none; }
++}
+diff --git a/src/components/labs/narrative-permission-lab.module.css b/src/components/labs/narrative-permission-lab.module.css
+index ef8a469..57d957c 100644
+--- a/src/components/labs/narrative-permission-lab.module.css
++++ b/src/components/labs/narrative-permission-lab.module.css
+@@ -324,3 +324,33 @@
+   .subjectList,
+   .inspector { forced-color-adjust: auto; }
+ }
++
++/* ── Paper ─────────────────────────────────────────────────────────────────────
++   РЕД.100. The journal's paper grammar drops every control, because a button
++   that only acts means nothing on a sheet. In this lab the buttons are not
++   chrome: they carry the numbered entries themselves, so the printed page kept
++   its heading and lost its substance. Re-admitted here as prose, in the lab's
++   own sheet, because only the lab knows which of its controls carry content.
++   Four classes outrank the journal reset's two, so no `!important` is needed.
++   Pure-action controls stay hidden. */
++@media print {
++  .labShell .field .assessmentGrid .subjectList button {
++    display: block;
++    width: 100%;
++    min-height: 0;
++    text-align: start;
++    border: 0;
++    border-radius: 0;
++    padding: 0;
++    margin: 0 0 3mm;
++    cursor: auto;
++    pointer-events: none;
++    break-inside: avoid;
++    page-break-inside: avoid;
++  }
++  .labShell .field .assessmentGrid .subjectList button > * { display: block; justify-self: start; }
++  .labShell .field .assessmentGrid .subjectList button > span:first-child { display: inline-block; margin-inline-end: 0.5em; }
++  .labShell .field .assessmentGrid .subjectList button strong { max-width: none; font-size: 12pt; line-height: 1.25; }
++
++  .subjectList { display: block; grid-template-columns: none; }
++}
+diff --git a/src/components/labs/relationship-observatory-lab.module.css b/src/components/labs/relationship-observatory-lab.module.css
+index de005aa..5af2021 100644
+--- a/src/components/labs/relationship-observatory-lab.module.css
++++ b/src/components/labs/relationship-observatory-lab.module.css
+@@ -401,3 +401,40 @@
+   .selectedEvent,
+   .dimensionTable { forced-color-adjust: auto; }
+ }
++
++/* ── Paper ─────────────────────────────────────────────────────────────────────
++   РЕД.100. The journal's paper grammar drops every control, because a button
++   that only acts means nothing on a sheet. In this lab the buttons are not
++   chrome: they carry the numbered entries themselves, so the printed page kept
++   its heading and lost its substance. Re-admitted here as prose, in the lab's
++   own sheet, because only the lab knows which of its controls carry content.
++   Four classes outrank the journal reset's two, so no `!important` is needed.
++   Pure-action controls stay hidden. */
++@media print {
++  .labShell .traceWrap .eventRail .eventButton {
++    display: block;
++    width: 100%;
++    min-height: 0;
++    text-align: start;
++    border: 0;
++    border-radius: 0;
++    padding: 0;
++    margin: 0 0 3mm;
++    cursor: auto;
++    pointer-events: none;
++    break-inside: avoid;
++    page-break-inside: avoid;
++  }
++  .labShell .traceWrap .eventRail .eventButton > * { display: block; justify-self: start; }
++  .labShell .traceWrap .eventRail .eventButton > span:first-child { display: inline-block; margin-inline-end: 0.5em; }
++  .labShell .traceWrap .eventRail .eventButton strong { max-width: none; font-size: 12pt; line-height: 1.25; }
++
++  .eventRail { display: block; grid-template-columns: none; }
++  /* The entry rule above sets `display: block` on every direct child at four
++     classes, so hiding the dot needs five: it is a trace marker, not content. */
++  .labShell .traceWrap .eventRail .eventButton .eventDot { display: none; }
++  /* Let the category join the number on one line, and the label start its own. */
++  .eventText { display: contents; }
++  .eventText > small { display: inline-block; justify-self: start; }
++  .eventText > strong { display: block; justify-self: start; }
++}
+diff --git a/src/components/labs/scene-autopsy-lab.module.css b/src/components/labs/scene-autopsy-lab.module.css
+index 86a3fae..cdeee99 100644
+--- a/src/components/labs/scene-autopsy-lab.module.css
++++ b/src/components/labs/scene-autopsy-lab.module.css
+@@ -452,3 +452,43 @@
+   .forensicGrid { forced-color-adjust: auto; }
+   .sceneLight { display: none; }
+ }
++
++/* ── Paper ─────────────────────────────────────────────────────────────────────
++   РЕД.100. The journal's paper grammar drops every control, because a button
++   that only acts means nothing on a sheet. In this lab the buttons are not
++   chrome: they carry the numbered entries themselves, so the printed page kept
++   its heading and lost its substance. Re-admitted here as prose, in the lab's
++   own sheet, because only the lab knows which of its controls carry content.
++   Four classes outrank the journal reset's two, so no `!important` is needed.
++   Pure-action controls stay hidden. */
++@media print {
++  .labShell .autopsy .evidenceList button {
++    display: block;
++    width: 100%;
++    min-height: 0;
++    text-align: start;
++    border: 0;
++    border-radius: 0;
++    padding: 0;
++    margin: 0 0 3mm;
++    cursor: auto;
++    pointer-events: none;
++    break-inside: avoid;
++    page-break-inside: avoid;
++  }
++  .labShell .autopsy .evidenceList button > * { display: block; justify-self: start; }
++  .labShell .autopsy .evidenceList button > span:first-child { display: inline-block; margin-inline-end: 0.5em; }
++  .labShell .autopsy .evidenceList button strong { max-width: none; font-size: 12pt; line-height: 1.25; }
++
++  .evidenceList { display: block; grid-template-columns: none; }
++  .doorway,
++  .personA,
++  .personB,
++  .letter,
++  .sceneLight { display: none; }
++  /* The numbered markers are pointer targets on the scene; the evidence list
++     prints the same numbers with their labels, so nothing is lost. */
++  .anchor { display: none; }
++  .sceneArt { height: auto; min-height: 0; overflow: visible; border: 0; }
++  .scenePanel { min-height: 0; }
++}
+diff --git a/src/components/labs/six-lenses-lab.module.css b/src/components/labs/six-lenses-lab.module.css
+index d02aa15..6d53f25 100644
+--- a/src/components/labs/six-lenses-lab.module.css
++++ b/src/components/labs/six-lenses-lab.module.css
+@@ -417,3 +417,40 @@
+   .annotation,
+   .lensButton { forced-color-adjust: auto; }
+ }
++
++/* ── Paper ─────────────────────────────────────────────────────────────────────
++   РЕД.100. The journal's paper grammar drops every control, because a button
++   that only acts means nothing on a sheet. In this lab the buttons are not
++   chrome: they carry the numbered entries themselves, so the printed page kept
++   its heading and lost its substance. Re-admitted here as prose, in the lab's
++   own sheet, because only the lab knows which of its controls carry content.
++   Four classes outrank the journal reset's two, so no `!important` is needed.
++   Pure-action controls stay hidden. */
++@media print {
++  .labShell .experience .lensRail .lensButton {
++    display: block;
++    width: 100%;
++    min-height: 0;
++    text-align: start;
++    border: 0;
++    border-radius: 0;
++    padding: 0;
++    margin: 0 0 3mm;
++    cursor: auto;
++    pointer-events: none;
++    break-inside: avoid;
++    page-break-inside: avoid;
++  }
++  .labShell .experience .lensRail .lensButton > * { display: block; justify-self: start; }
++  .labShell .experience .lensRail .lensButton > span:first-child { display: inline-block; margin-inline-end: 0.5em; }
++  .labShell .experience .lensRail .lensButton strong { max-width: none; font-size: 12pt; line-height: 1.25; }
++  .labShell .experience .lensRail .lensButton strong { display: inline; font-size: 10.5pt; }
++
++  .lensRail { display: block; grid-template-columns: none; }
++  .scene,
++  .annotationPoint { display: none; }
++  .frame { min-height: 0; overflow: visible; }
++  .frameTopline { position: static; }
++  .annotation { position: static; transform: none; max-width: none; }
++  .frameShell { grid-template-columns: minmax(0, 1fr); }
++}

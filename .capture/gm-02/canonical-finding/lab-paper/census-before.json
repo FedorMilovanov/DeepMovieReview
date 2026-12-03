@@ -1,0 +1,112 @@
+{
+ "living-frame": {
+  "textNodes": 71,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 2,
+  "emptyArea": 344521,
+  "tokens": 377,
+  "entriesPresent": 3,
+  "entriesTotal": 6
+ },
+ "six-lenses": {
+  "textNodes": 32,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 1,
+  "emptyArea": 86788,
+  "tokens": 189,
+  "entriesPresent": 1,
+  "entriesTotal": 5
+ },
+ "moral-lens": {
+  "textNodes": 19,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 1,
+  "emptyArea": 7056,
+  "tokens": 103,
+  "entriesPresent": 0,
+  "entriesTotal": 4
+ },
+ "narrative-permission": {
+  "textNodes": 41,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 221,
+  "entriesPresent": 0,
+  "entriesTotal": 5
+ },
+ "relationship-observatory": {
+  "textNodes": 47,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 178,
+  "entriesPresent": 0,
+  "entriesTotal": 5
+ },
+ "scene-autopsy": {
+  "textNodes": 51,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 1,
+  "emptyArea": 63627,
+  "tokens": 307,
+  "entriesPresent": 0,
+  "entriesTotal": 4
+ },
+ "home": {
+  "textNodes": 68,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 315,
+  "entriesPresent": 0,
+  "entriesTotal": 0
+ },
+ "films": {
+  "textNodes": 26,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 84,
+  "entriesPresent": 0,
+  "entriesTotal": 0
+ },
+ "truman": {
+  "textNodes": 361,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 1,
+  "emptyArea": 602538,
+  "tokens": 2869,
+  "entriesPresent": 0,
+  "entriesTotal": 0
+ },
+ "methodology": {
+  "textNodes": 91,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 603,
+  "entriesPresent": 0,
+  "entriesTotal": 0
+ },
+ "making": {
+  "textNodes": 1573,
+  "lowContrast": 0,
+  "samples": [],
+  "emptyFrames": 0,
+  "emptyArea": 0,
+  "tokens": 18339,
+  "entriesPresent": 0,
+  "entriesTotal": 0
+ }
+}

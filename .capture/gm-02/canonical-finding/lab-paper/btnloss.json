@@ -1,0 +1,879 @@
+{
+ "home": {
+  "paperTokens": 315,
+  "hiddenControls": 7,
+  "withText": 5,
+  "losingContent": 5,
+  "lostTokens": 5,
+  "samples": [
+   {
+    "tag": "button",
+    "cls": "menuButton",
+    "text": "Меню",
+    "absent": [
+     "Меню"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "auto",
+    "absent": [
+     "auto"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "lite",
+    "absent": [
+     "lite"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "system",
+    "absent": [
+     "system"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "reduced",
+    "absent": [
+     "reduced"
+    ]
+   }
+  ]
+ },
+ "films": {
+  "paperTokens": 84,
+  "hiddenControls": 6,
+  "withText": 5,
+  "losingContent": 5,
+  "lostTokens": 5,
+  "samples": [
+   {
+    "tag": "button",
+    "cls": "menuButton",
+    "text": "Меню",
+    "absent": [
+     "Меню"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "auto",
+    "absent": [
+     "auto"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "lite",
+    "absent": [
+     "lite"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "system",
+    "absent": [
+     "system"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "reduced",
+    "absent": [
+     "reduced"
+    ]
+   }
+  ]
+ },
+ "truman": {
+  "paperTokens": 2869,
+  "hiddenControls": 8,
+  "withText": 8,
+  "losingContent": 8,
+  "lostTokens": 9,
+  "samples": [
+   {
+    "tag": "button",
+    "cls": "readingOutlineTrigger",
+    "text": "Разделы 01",
+    "absent": [
+     "Разделы"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "menuButton",
+    "text": "Меню",
+    "absent": [
+     "Меню"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "diveEntryAction",
+    "text": "Войти в исследование",
+    "absent": [
+     "Войти"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "diveExit",
+    "text": "Выйти к статье ×",
+    "absent": [
+     "Выйти",
+     "×"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "auto",
+    "absent": [
+     "auto"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "lite",
+    "absent": [
+     "lite"
+    ]
+   }
+  ]
+ },
+ "ff": {
+  "paperTokens": 2684,
+  "hiddenControls": 5,
+  "withText": 5,
+  "losingContent": 5,
+  "lostTokens": 5,
+  "samples": [
+   {
+    "tag": "button",
+    "cls": "menuButton",
+    "text": "Меню",
+    "absent": [
+     "Меню"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "auto",
+    "absent": [
+     "auto"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "lite",
+    "absent": [
+     "lite"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "system",
+    "absent": [
+     "system"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "reduced",
+    "absent": [
+     "reduced"
+    ]
+   }
+  ]
+ },
+ "pilot": {
+  "paperTokens": 1219,
+  "hiddenControls": 5,
+  "withText": 5,
+  "losingContent": 5,
+  "lostTokens": 5,
+  "samples": [
+   {
+    "tag": "button",
+    "cls": "menuButton",
+    "text": "Меню",
+    "absent": [
+     "Меню"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "auto",
+    "absent": [
+     "auto"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "lite",
+    "absent": [
+     "lite"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "system",
+    "absent": [
+     "system"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "reduced",
+    "absent": [
+     "reduced"
+    ]
+   }
+  ]
+ },
+ "making": {
+  "paperTokens": 18339,
+  "hiddenControls": 5,
+  "withText": 5,
+  "losingContent": 5,
+  "lostTokens": 5,
+  "samples": [
+   {
+    "tag": "button",
+    "cls": "menuButton",
+    "text": "Меню",
+    "absent": [
+     "Меню"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "auto",
+    "absent": [
+     "auto"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "lite",
+    "absent": [
+     "lite"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "system",
+    "absent": [
+     "system"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "reduced",
+    "absent": [
+     "reduced"
+    ]
+   }
+  ]
+ },
+ "dive": {
+  "paperTokens": 1666,
+  "hiddenControls": 51,
+  "withText": 50,
+  "losingContent": 49,
+  "lostTokens": 100,
+  "samples": [
+   {
+    "tag": "button",
+    "cls": "menuButton",
+    "text": "Меню",
+    "absent": [
+     "Меню"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "00:03:30 · Прожектор «Сириус»",
+    "absent": [
+     "Прожектор",
+     "«Сириус»"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "absent": [
+     "on"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "absent": [
+     "on"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "00:03:30 · Прожектор «Сириус»",
+    "absent": [
+     "00:03:30",
+     "Прожектор",
+     "«Сириус»"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "00:03:50 · Объяснение в тексте субтитров",
+    "absent": [
+     "00:03:50",
+     "Объяснение"
+    ]
+   }
+  ]
+ },
+ "study": {
+  "paperTokens": 52,
+  "hiddenControls": 5,
+  "withText": 5,
+  "losingContent": 5,
+  "lostTokens": 5,
+  "samples": [
+   {
+    "tag": "button",
+    "cls": "menuButton",
+    "text": "Меню",
+    "absent": [
+     "Меню"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "auto",
+    "absent": [
+     "auto"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "lite",
+    "absent": [
+     "lite"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "system",
+    "absent": [
+     "system"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "reduced",
+    "absent": [
+     "reduced"
+    ]
+   }
+  ]
+ },
+ "methodology": {
+  "paperTokens": 603,
+  "hiddenControls": 5,
+  "withText": 5,
+  "losingContent": 5,
+  "lostTokens": 5,
+  "samples": [
+   {
+    "tag": "button",
+    "cls": "menuButton",
+    "text": "Меню",
+    "absent": [
+     "Меню"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "auto",
+    "absent": [
+     "auto"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "lite",
+    "absent": [
+     "lite"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "system",
+    "absent": [
+     "system"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "reduced",
+    "absent": [
+     "reduced"
+    ]
+   }
+  ]
+ },
+ "six-lenses": {
+  "paperTokens": 189,
+  "hiddenControls": 11,
+  "withText": 11,
+  "losingContent": 11,
+  "lostTokens": 12,
+  "samples": [
+   {
+    "tag": "button",
+    "cls": "menuButton",
+    "text": "Меню",
+    "absent": [
+     "Меню"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "MoBSZa_lensButton",
+    "text": "01STORY",
+    "absent": [
+     "01STORY"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "MoBSZa_lensButton",
+    "text": "02PEOPLE",
+    "absent": [
+     "02PEOPLE"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "MoBSZa_lensButton",
+    "text": "03RELATIONSHIPS",
+    "absent": [
+     "03RELATIONSHIPS"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "MoBSZa_lensButton",
+    "text": "04IDEAS",
+    "absent": [
+     "04IDEAS"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "MoBSZa_lensButton",
+    "text": "05MORAL WORLD",
+    "absent": [
+     "05MORAL",
+     "WORLD"
+    ]
+   }
+  ]
+ },
+ "living-frame": {
+  "paperTokens": 377,
+  "hiddenControls": 10,
+  "withText": 10,
+  "losingContent": 10,
+  "lostTokens": 28,
+  "samples": [
+   {
+    "tag": "button",
+    "cls": "menuButton",
+    "text": "Меню",
+    "absent": [
+     "Меню"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "JRHCFa_variantButton",
+    "text": "A / Depth mesh2.39:1 procedural master + 96×40 displaced mesh + matched depth te",
+    "absent": [
+     "mesh2.39:1",
+     "master",
+     "+",
+     "96×40",
+     "displaced",
+     "+",
+     "matched",
+     "te"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "JRHCFa_variantButton",
+    "text": "B / Segmented planesForeground, subject and environment planes. Event-driven CSS",
+    "absent": [
+     "planesForeground,",
+     "subject",
+     "environment",
+     "Event-driven",
+     "CSS"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "JRHCFa_variantButton",
+    "text": "C / Lite staticStatic designed composition. No pointer choreography, GPU depende",
+    "absent": [
+     "staticStatic",
+     "designed",
+     "composition.",
+     "choreography,",
+     "depende"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "JRHCFa_depthToggle",
+    "text": "Inspect depth",
+    "absent": [
+     "Inspect",
+     "depth"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "JRHCFa_depthToggle",
+    "text": "Run ~1.2s benchmark",
+    "absent": [
+     "Run",
+     "~1.2s",
+     "benchmark"
+    ]
+   }
+  ]
+ },
+ "moral-lens": {
+  "paperTokens": 103,
+  "hiddenControls": 9,
+  "withText": 9,
+  "losingContent": 9,
+  "lostTokens": 44,
+  "samples": [
+   {
+    "tag": "button",
+    "cls": "menuButton",
+    "text": "Меню",
+    "absent": [
+     "Меню"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "rYhf1a_target",
+    "text": "01FILM / ENTRYOpen the frameThe cursor stays quiet until the viewer approaches a",
+    "absent": [
+     "01FILM",
+     "ENTRYOpen",
+     "frameThe",
+     "cursor",
+     "stays",
+     "quiet",
+     "until",
+     "the",
+     "viewer",
+     "approaches"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "rYhf1a_target",
+    "text": "02SCENE / EVIDENCEExamine the sceneThe reticle becomes an analytical lens only w",
+    "absent": [
+     "02SCENE",
+     "EVIDENCEExamine",
+     "the",
+     "sceneThe",
+     "reticle",
+     "becomes",
+     "an",
+     "analytical",
+     "only",
+     "w"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "rYhf1a_target",
+    "text": "03DECISION / PRESSUREWeigh the choiceDifficult decisions use a distinct verb so ",
+    "absent": [
+     "03DECISION",
+     "PRESSUREWeigh",
+     "the",
+     "choiceDifficult",
+     "decisions",
+     "a",
+     "distinct",
+     "verb",
+     "so"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "rYhf1a_target",
+    "text": "04OBJECT / SPATIALHold to inspectFuture 3D objects can inherit this state withou",
+    "absent": [
+     "04OBJECT",
+     "SPATIALHold",
+     "inspectFuture",
+     "3D",
+     "objects",
+     "can",
+     "inherit",
+     "this",
+     "state",
+     "withou"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "auto",
+    "absent": [
+     "auto"
+    ]
+   }
+  ]
+ },
+ "narrative-permission": {
+  "paperTokens": 221,
+  "hiddenControls": 10,
+  "withText": 10,
+  "losingContent": 9,
+  "lostTokens": 17,
+  "samples": [
+   {
+    "tag": "button",
+    "cls": "menuButton",
+    "text": "Меню",
+    "absent": [
+     "Меню"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "01Protective deceptionCOSTLY",
+    "absent": [
+     "01Protective",
+     "deceptionCOSTLY"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "02Emotionally absent parentingUNCHALLENGED",
+    "absent": [
+     "02Emotionally",
+     "absent",
+     "parentingUNCHALLENGED"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "03Status through peer crueltyREWARDED",
+    "absent": [
+     "03Status",
+     "through",
+     "peer",
+     "crueltyREWARDED"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "04Casual dishonestyNORMALIZED",
+    "absent": [
+     "04Casual",
+     "dishonestyNORMALIZED"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "05Revenge as restorationAMBIGUOUS",
+    "absent": [
+     "05Revenge",
+     "restorationAMBIGUOUS"
+    ]
+   }
+  ]
+ },
+ "relationship-observatory": {
+  "paperTokens": 178,
+  "hiddenControls": 10,
+  "withText": 10,
+  "losingContent": 10,
+  "lostTokens": 16,
+  "samples": [
+   {
+    "tag": "button",
+    "cls": "menuButton",
+    "text": "Меню",
+    "absent": [
+     "Меню"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "dtwqaa_eventButton",
+    "text": "01OPENING / TRUSTShared dependence",
+    "absent": [
+     "01OPENING",
+     "TRUSTShared"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "dtwqaa_eventButton",
+    "text": "02FRACTURE / CONTROLConcealment",
+    "absent": [
+     "02FRACTURE",
+     "CONTROLConcealment"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "dtwqaa_eventButton",
+    "text": "03PRESSURE / DISCLOSUREConfrontation",
+    "absent": [
+     "03PRESSURE",
+     "DISCLOSUREConfrontation"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "dtwqaa_eventButton",
+    "text": "04TURN / RESPONSIBILITYCostly honesty",
+    "absent": [
+     "04TURN",
+     "RESPONSIBILITYCostly",
+     "honesty"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "dtwqaa_eventButton",
+    "text": "05AFTERMATH / TESTPartial repair",
+    "absent": [
+     "05AFTERMATH",
+     "TESTPartial"
+    ]
+   }
+  ]
+ },
+ "scene-autopsy": {
+  "paperTokens": 307,
+  "hiddenControls": 9,
+  "withText": 9,
+  "losingContent": 9,
+  "lostTokens": 14,
+  "samples": [
+   {
+    "tag": "button",
+    "cls": "menuButton",
+    "text": "Меню",
+    "absent": [
+     "Меню"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "01Blocked exitgesture",
+    "absent": [
+     "01Blocked",
+     "exitgesture"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "02Concealed letterobject",
+    "absent": [
+     "02Concealed",
+     "letterobject"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "03Reaction before answerreaction",
+    "absent": [
+     "03Reaction",
+     "before",
+     "answerreaction"
+    ]
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "04Closing distancespace",
+    "absent": [
+     "04Closing",
+     "distancespace"
+    ]
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "auto",
+    "absent": [
+     "auto"
+    ]
+   }
+  ]
+ }
+}

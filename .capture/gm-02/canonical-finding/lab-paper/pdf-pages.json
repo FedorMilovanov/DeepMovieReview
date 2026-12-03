@@ -1,0 +1,62 @@
+{
+ "living-frame": {
+  "before": {
+   "pages": 6,
+   "chars": 2542
+  },
+  "after": {
+   "pages": 5,
+   "chars": 2906
+  }
+ },
+ "six-lenses": {
+  "before": {
+   "pages": 3,
+   "chars": 1237
+  },
+  "after": {
+   "pages": 3,
+   "chars": 1306
+  }
+ },
+ "moral-lens": {
+  "before": {
+   "pages": 2,
+   "chars": 720
+  },
+  "after": {
+   "pages": 2,
+   "chars": 1251
+  }
+ },
+ "narrative-permission": {
+  "before": {
+   "pages": 3,
+   "chars": 1705
+  },
+  "after": {
+   "pages": 3,
+   "chars": 1889
+  }
+ },
+ "relationship-observatory": {
+  "before": {
+   "pages": 3,
+   "chars": 1307
+  },
+  "after": {
+   "pages": 3,
+   "chars": 1545
+  }
+ },
+ "scene-autopsy": {
+  "before": {
+   "pages": 4,
+   "chars": 2123
+  },
+  "after": {
+   "pages": 4,
+   "chars": 2223
+  }
+ }
+}

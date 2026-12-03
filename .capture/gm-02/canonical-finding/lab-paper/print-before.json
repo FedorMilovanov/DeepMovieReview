@@ -1,0 +1,146 @@
+{
+ "home": {
+  "status": 200,
+  "textNodes": 68,
+  "lowContrast": 0,
+  "pct": 0,
+  "samples": [],
+  "visibleControls": 0,
+  "canvas": "rgb(255, 255, 255)"
+ },
+ "films": {
+  "status": 200,
+  "textNodes": 26,
+  "lowContrast": 0,
+  "pct": 0,
+  "samples": [],
+  "visibleControls": 0,
+  "canvas": "rgb(255, 255, 255)"
+ },
+ "truman": {
+  "status": 200,
+  "textNodes": 361,
+  "lowContrast": 0,
+  "pct": 0,
+  "samples": [],
+  "visibleControls": 0,
+  "canvas": "rgb(255, 255, 255)"
+ },
+ "ff": {
+  "status": 200,
+  "textNodes": 431,
+  "lowContrast": 0,
+  "pct": 0,
+  "samples": [],
+  "visibleControls": 0,
+  "canvas": "rgb(255, 255, 255)"
+ },
+ "pilot": {
+  "status": 200,
+  "textNodes": 294,
+  "lowContrast": 0,
+  "pct": 0,
+  "samples": [],
+  "visibleControls": 0,
+  "canvas": "rgb(255, 255, 255)"
+ },
+ "making": {
+  "status": 200,
+  "textNodes": 1573,
+  "lowContrast": 0,
+  "pct": 0,
+  "samples": [],
+  "visibleControls": 0,
+  "canvas": "rgb(255, 255, 255)"
+ },
+ "dive": {
+  "status": 200,
+  "textNodes": 172,
+  "lowContrast": 0,
+  "pct": 0,
+  "samples": [],
+  "visibleControls": 0,
+  "canvas": "rgb(255, 255, 255)"
+ },
+ "study": {
+  "status": 200,
+  "textNodes": 8,
+  "lowContrast": 0,
+  "pct": 0,
+  "samples": [],
+  "visibleControls": 0,
+  "canvas": "rgb(255, 255, 255)"
+ },
+ "methodology": {
+  "status": 200,
+  "textNodes": 91,
+  "lowContrast": 0,
+  "pct": 0,
+  "samples": [],
+  "visibleControls": 0,
+  "canvas": "rgb(255, 255, 255)"
+ },
+ "six-lenses": {
+  "status": 200,
+  "textNodes": 32,
+  "lowContrast": 0,
+  "pct": 0,
+  "samples": [],
+  "visibleControls": 0,
+  "canvas": "rgb(255, 255, 255)"
+ },
+ "living-frame": {
+  "status": 200,
+  "textNodes": 71,
+  "lowContrast": 0,
+  "pct": 0,
+  "samples": [],
+  "visibleControls": 0,
+  "canvas": "rgb(255, 255, 255)"
+ },
+ "moral-lens": {
+  "status": 200,
+  "textNodes": 18,
+  "lowContrast": 0,
+  "pct": 0,
+  "samples": [],
+  "visibleControls": 0,
+  "canvas": "rgb(255, 255, 255)"
+ },
+ "narrative-permission": {
+  "status": 200,
+  "textNodes": 41,
+  "lowContrast": 0,
+  "pct": 0,
+  "samples": [],
+  "visibleControls": 0,
+  "canvas": "rgb(255, 255, 255)"
+ },
+ "relationship-observatory": {
+  "status": 200,
+  "textNodes": 47,
+  "lowContrast": 0,
+  "pct": 0,
+  "samples": [],
+  "visibleControls": 0,
+  "canvas": "rgb(255, 255, 255)"
+ },
+ "scene-autopsy": {
+  "status": 200,
+  "textNodes": 51,
+  "lowContrast": 0,
+  "pct": 0,
+  "samples": [],
+  "visibleControls": 0,
+  "canvas": "rgb(255, 255, 255)"
+ },
+ "notfound": {
+  "status": 404,
+  "textNodes": 5,
+  "lowContrast": 0,
+  "pct": 0,
+  "samples": [],
+  "visibleControls": 0,
+  "canvas": "rgb(255, 255, 255)"
+ }
+}
