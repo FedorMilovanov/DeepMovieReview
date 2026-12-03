@@ -591,7 +591,11 @@ LD_LIBRARY_PATH=/tmp/al2023libs/lib CHROMIUM_PATH=/tmp/chromium \
 ```
 
 Сервер должен быть собран с `DMR_PREVIEW_CONTENT_ENABLED=true` — маршруты `/session/…` в обычной
-сборке отсутствуют. Важно: workflow `session-evidence.yml` висит на `workflow_dispatch` и на ветку
+сборке отсутствуют. **И запущен с ним же:** `generateStaticParams` фильтрует фикстуры на сборке, а
+`page.tsx:70` вызывает `notFound()` на запросе, если флаг не выставлен в процессе сервера. Один прогон
+`browser-audit` я так и потерял: сборка была правильной, а `next start` — без флага, и `/films/pilot-film`
+отдал 404, из-за чего упал селектор `[data-film-transition-media="pilot-film"]`. После перезапуска с
+флагом — 562 PASS и только два известных GPU-отказа (в песочнице нет SwiftShader рядом с бинарём). Важно: workflow `session-evidence.yml` висит на `workflow_dispatch` и на ветку
 GM-04, поэтому для этой ветки прогон выше — единственный, автоматического подтверждения нет.
 
 ## 3.16. Критическая уязвимость в зависимостях — исправлена
