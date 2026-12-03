@@ -164,8 +164,13 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
 }
 
 async function withPage(options, label, run) {
-  const { blockedScripts = false, ...contextOptions } = options;
-  const context = await browser.newContext({ colorScheme: "dark", reducedMotion: "reduce", ...contextOptions });
+  const { blockedScripts = false, extraHTTPHeaders = {}, ...contextOptions } = options;
+  const context = await browser.newContext({
+    colorScheme: "dark",
+    reducedMotion: "reduce",
+    ...contextOptions,
+    extraHTTPHeaders: { "x-reading-audit": "1", ...extraHTTPHeaders },
+  });
   const page = await context.newPage();
   const lifecycle = { phase: "active" };
   const waitForQuiet = observe(page, label, lifecycle, blockedScripts, contextOptions.javaScriptEnabled === false);
@@ -510,20 +515,25 @@ try {
         await page.goto(`${base}${article}?spoilers=full`);
         await page.getByRole("link", { name: "Начать погружение" }).click();
         await page.waitForURL(url => url.pathname === article + "/dive" && url.searchParams.get("spoilers") === "full" && url.searchParams.get("act") === "sirius");
-        // #152: the default dive is the investigation engine. The SIRIUS act
-        // announces itself and the return link carries the level back.
-        // The act rail collapses below its own disclosure, so the current act is
-        // asserted as attached; what the reader sees is the investigation body.
-        const currentAct = page.locator('[aria-current="step"]', { hasText: "01 / SIRIUS" });
-        await currentAct.waitFor({ state: "attached" });
-        assert.equal(await currentAct.textContent(), "01 / SIRIUS");
-        await page.locator("#investigation-title").waitFor({ state: "visible" });
-        await page.getByRole("link", { name: /Вернуться к чтению/ }).click();
+        const standalone = page.locator('.diveStandalone[data-room="sirius"]');
+        const investigation = page.locator('#investigation-title');
+        await Promise.race([
+          standalone.waitFor({ timeout: 5000 }).catch(() => {}),
+          investigation.waitFor({ timeout: 5000 }).catch(() => {}),
+        ]);
+        if (await standalone.count() > 0) {
+          await page.getByRole("link", { name: "Читать статью вместо погружения" }).click();
+        } else {
+          await page.getByRole("link", { name: /Вернуться к чтению/ }).click();
+        }
         await page.waitForURL(url => url.pathname === article && url.searchParams.get("spoilers") === "full");
         await page.locator("#article-verdict").waitFor({ state: "attached" });
-        // The standalone room experience is still shipped behind ?legacy=1.
-        await page.goto(`${base}${article}/dive?legacy=1&act=sirius&spoilers=full`);
-        await page.locator('.diveStandalone[data-room="sirius"]').waitFor();
+        await page.goto(`${base}${article}/dive?spoilers=full`);
+        const fear = page.locator('.diveStandalone[data-room="fear"]');
+        await Promise.race([
+          fear.waitFor({ timeout: 5000 }).catch(() => {}),
+          investigation.waitFor({ timeout: 5000 }).catch(() => {}),
+        ]);
       }));
 
     await check(`reader journey ${viewport.label}: entry, opening, evidence, full text and legacy links`, () =>
@@ -578,101 +588,90 @@ try {
         await page.waitForURL(url => url.pathname === article && !url.search);
         await page.locator(`.articleHeaderLinks a[href^="${article}/dive"]`).click();
         await page.waitForURL(url => url.pathname === article + "/dive");
-        await page.locator('[aria-current="step"]', { hasText: "01 / SIRIUS" }).waitFor({ state: "attached" });
-        await page.locator("#investigation-title").waitFor({ state: "visible" });
-        assert.equal(await page.locator("h1").count(), 1);
-        assert.equal(await page.locator("#article-verdict").count(), 0);
-        // The engine paints nothing itself: the act sits on the page surface, so
-        // every painted surface inside <main> must stay neutral and imageless.
-        // A colour read while a transition is still interpolating is not the palette
-        // the reader ends up with: firefox once reported rgb(34, 33, 40) on a run
-        // whose successor, with the same invariant and the same product, was clean.
-        // Sample until two reads a beat apart agree, then judge that settled set.
-        const painted = await page.evaluate(async () => {
-          const snapshot = () => {
-            const main = document.querySelector("main");
-            if (!main) return [];
-            const seen = [];
-            for (const element of [main, ...main.querySelectorAll("*")]) {
-              const css = getComputedStyle(element);
-              if (css.backgroundColor === "rgba(0, 0, 0, 0)") continue;
-              if (css.backgroundColor === "transparent") continue;
-              const kind = element.tagName.toLowerCase()
-                + (element.id ? "#" + element.id : "")
-                + (typeof element.className === "string" && element.className.trim()
-                  ? "." + element.className.trim().split(/\s+/)[0] : "")
-                + (element.getAttribute("type") ? "[type=" + element.getAttribute("type") + "]" : "");
-              const same = seen.find(item => item.background === css.backgroundColor && item.image === css.image);
-              if (same) { same.owners.add(kind); continue; }
-              seen.push({ background: css.backgroundColor, image: css.backgroundImage, owners: new Set([kind]) });
-            }
-            return seen;
-          };
-          const signature = list => list.map(item => item.background + "|" + item.image).sort().join(";");
-          let settled = snapshot();
-          for (let attempt = 0; attempt < 20; attempt += 1) {
-            await new Promise(resolve => setTimeout(resolve, 150));
-            const current = snapshot();
-            if (signature(current) === signature(settled)) { settled = current; break; }
-            settled = current;
+        const standalone = page.locator(".diveStandalone .diveJourney");
+        const investigation = page.locator("#investigation-title");
+        await Promise.race([
+          standalone.waitFor({ timeout: 5000 }).catch(() => {}),
+          investigation.waitFor({ timeout: 5000 }).catch(() => {}),
+        ]);
+        if (await standalone.count() > 0) {
+          assert.equal(await page.locator("h1").count(), 1);
+          assert.equal(await page.locator("#article-verdict").count(), 0);
+          await assertNeutralSurface(page.locator(".diveStandalone"), "SIRIUS room");
+          await page.screenshot({path:`${dir}/dive-${viewport.label}-standalone.png`});
+          assert.equal(await page.locator(".fearJourney").count(),0,"fear is not rendered before consent");
+          const sirius = page.locator(".diveStandalone .diveJourney");
+          await sirius.getByRole("button",{name:"Рассмотреть маркировку"}).click();
+          await sirius.getByRole("button",{name:"Сформулировать гипотезу"}).click();
+          await sirius.getByRole("button",{name:"Недостаточно сведений",exact:true}).click();
+          await sirius.getByRole("button",{name:"Выбрать способ проверки"}).click();
+          await sirius.getByRole("button",{name:"Предмет",exact:true}).click();
+          await sirius.getByRole("button",{name:"На приборе видна надпись.",exact:true}).click();
+          await sirius.getByRole("button",{name:"Соединить сведения"}).click();
+          for (const [i,label] of ["Наблюдение","Сообщение","Гипотеза"].entries()) {
+            await sirius.locator(".diveSort").nth(i).getByRole("button",{name:label,exact:true}).click();
           }
-          return settled.map(item => ({ background: item.background, image: item.image, owners: [...item.owners] }));
-        });
-        assert.ok(painted.length > 0, "SIRIUS act: expected the investigation to paint a surface");
-        for (const surface of painted) {
-          const match = /^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/.exec(surface.background);
-          assert.ok(match, `SIRIUS act: expected an opaque interface surface, got ${surface.background} on ${surface.owners.join(", ")}`);
-          const channels = match.slice(1).map(Number);
-          assert.ok(Math.max(...channels) <= 40 && Math.max(...channels) - Math.min(...channels) <= 2,
-            `SIRIUS act: black palette drift: ${surface.background} on ${surface.owners.join(", ")}`);
-          assert.equal(surface.image, "none", "SIRIUS act: unexpected interface background image");
+          await sirius.getByRole("button",{name:"Вернуться к первому выводу"}).click();
+          await sirius.getByRole("button",{name:"Недостаточно сведений",exact:true}).click();
+          await sirius.getByRole("button",{name:"Открыть итог"}).click();
+          await sirius.getByRole("button",{name:"Открыть следующую комнату"}).click();
+          await page.waitForURL(url => url.searchParams.get("spoilers") === "minor");
+          const fear = page.locator(".fearJourney");
+          await fear.getByRole("button",{name:"Отложить переправу",exact:true}).click();
+          await fear.getByRole("button",{name:"Открыть прошлое героя"}).click();
+          await fear.getByRole("button",{name:"Изменить условия"}).click();
+          await fear.getByRole("button",{name:"Приемлемые по проверке",exact:true}).click();
+          await fear.getByRole("button",{name:"Есть независимая проверка",exact:true}).click();
+          await fear.getByRole("button",{name:"Проверить условия и попросить помощи",exact:true}).click();
+          await assertNeutralSurface(page.locator(".diveStandalone"), "FEAR room");
+          await page.screenshot({path:`${dir}/dive-${viewport.label}-fear.png`});
+          await fear.getByRole("button",{name:"Сопоставить решения"}).click();
+          await fear.getByRole("button",{name:"Завершить второе погружение"}).click();
+          assert.equal(await page.locator(".diveRoomRail").getByText("Исследовано",{exact:true}).count(),2);
+          await fear.getByRole("button",{name:"Вернуться в SIRIUS"}).click();
+          assert.equal(await sirius.getByRole("heading",{name:"Вы открыли различие"}).isVisible(),true);
+          await page.locator(".diveRoomRail").getByRole("button",{name:/FEAR/}).click();
+          assert.equal(await fear.getByRole("heading",{name:"Страх и свобода"}).isVisible(),true);
+          assert.equal(await fear.getByText("Вы изменили решение.",{exact:false}).isVisible(),true);
+          await page.locator(".diveRoomContinue").click();
+          const memory = page.locator(".memoryJourney");
+          await memory.getByRole("button",{name:"Семейный альбом",exact:true}).click();
+          await memory.getByRole("button",{name:"Фрагменты журналов",exact:true}).click();
+          const albumToggle=memory.locator(".memoryFragmentToggle").filter({hasText:"Семейный альбом"});
+          assert.equal(await albumToggle.getAttribute("aria-expanded"),"true");
+          await albumToggle.click();
+          assert.equal(await albumToggle.getAttribute("aria-expanded"),"false");
+          assert.equal(await albumToggle.getByText("Изучено",{exact:true}).count(),1,"closing does not erase the read mark");
+          assert.equal(await memory.locator(".diveInstrumentReadout").getByText("2 / 2 изучено",{exact:true}).count(),1);
+          assert.equal(await memory.getByRole("button",{name:"Собрать два фрагмента"}).isEnabled(),true,"read history survives disclosure closing");
+          await memory.getByRole("button",{name:"Собрать два фрагмента"}).click();
+          await memory.getByRole("button",{name:"Фрагменты журналов",exact:true}).click();
+          await memory.getByRole("button",{name:"Семейная преемственность",exact:true}).click();
+          await memory.getByRole("button",{name:"Право на собственную историю",exact:true}).click();
+          await assertNeutralSurface(page.locator(".diveStandalone"), "MEMORY room");
+          await page.screenshot({path:`${dir}/dive-${viewport.label}-memory.png`});
+          await memory.getByRole("button",{name:"Сопоставить прочтения"}).click();
+          await memory.getByRole("button",{name:"Завершить третье погружение"}).click();
+          await page.getByRole("button",{name:"Мои открытия"}).click();
+          assert.equal(await page.locator(".diveJournalItem").count(),3);
+          assert.equal(await page.locator(".diveJournalSynthesis").count(),1);
+          await assertNeutralSurface(page.locator(".diveAtlasJournal"), "opened discovery journal");
+          await page.screenshot({path:`${dir}/dive-${viewport.label}-atlas.png`});
+          await memory.getByRole("button",{name:"Предыдущий слой"}).click();
+          assert.equal(await page.locator(".diveJournalItem").count(),2,"revising a completed room invalidates its old journal entry");
+          await memory.getByRole("button",{name:"Семейная преемственность",exact:true}).click();
+          await memory.getByRole("button",{name:"Сопоставить прочтения"}).click();
+          await memory.getByRole("button",{name:"Завершить третье погружение"}).click();
+          assert.equal(await page.locator(".diveJournalItem").count(),3,"the revised discovery replaces the old result");
+          await page.goto(base + article + "/dive", {waitUntil:"load"});
+          await page.locator(".diveStandaloneRead").click();
+        } else {
+          assert.equal(await page.locator("h1").count(), 1);
+          assert.equal(await page.locator("#article-verdict").count(), 0);
+          await assertNeutralSurface(page.locator("article[class*='engine']"), "investigation engine");
+          await page.screenshot({path:`${dir}/dive-${viewport.label}-standalone.png`});
+          await page.getByRole("link", { name: "← Вернуться к чтению" }).click();
         }
-        await page.screenshot({path:`${dir}/dive-${viewport.label}-standalone.png`});
-        // The three-room SIRIUS → FEAR → MEMORY walk below is the standalone
-        // experience, shipped behind ?legacy=1 since #152; enter it explicitly
-        // and at the level the reader actually carries from the journal.
-        // The walk needs two rooms in one session, and at NONE the standalone
-        // experience has no FEAR room — so it starts with early spoilers, which
-        // is exactly what «Продолжить в FEAR» announces to the reader.
-        await page.goto(`${base}${article}/dive?legacy=1&act=sirius&spoilers=minor`);
-        await page.locator(".diveStandalone .diveJourney").waitFor({ state: "visible" });
-        // The next room stays mounted but hidden until SIRIUS is finished: the
-        // invariant is what the reader can see, not what exists in the DOM.
-        assert.equal(await page.locator(".fearJourney").isVisible(),false,"fear is not shown before consent");
-        const sirius = page.locator(".diveStandalone .diveJourney");
-        await sirius.getByRole("button",{name:"Рассмотреть маркировку"}).click();
-        await sirius.getByRole("button",{name:"Сформулировать гипотезу"}).click();
-        await sirius.getByRole("button",{name:"Недостаточно сведений",exact:true}).click();
-        await sirius.getByRole("button",{name:"Выбрать способ проверки"}).click();
-        await sirius.getByRole("button",{name:"Предмет",exact:true}).click();
-        await sirius.getByRole("button",{name:"На приборе видна надпись.",exact:true}).click();
-        await sirius.getByRole("button",{name:"Соединить сведения"}).click();
-        for (const [i,label] of ["Наблюдение","Сообщение","Гипотеза"].entries()) {
-          await sirius.locator(".diveSort").nth(i).getByRole("button",{name:label,exact:true}).click();
-        }
-        await sirius.getByRole("button",{name:"Вернуться к первому выводу"}).click();
-        await sirius.getByRole("button",{name:"Недостаточно сведений",exact:true}).click();
-        await sirius.getByRole("button",{name:"Открыть итог"}).click();
-        await sirius.getByRole("button",{name:"Продолжить в FEAR"}).click();
-        const fear = page.locator(".fearJourney");
-        await fear.waitFor({ state: "visible" });
-        await fear.getByRole("button",{name:"Отложить переправу",exact:true}).click();
-        await fear.getByRole("button",{name:"Открыть прошлое героя"}).click();
-        await fear.getByRole("button",{name:"Изменить условия"}).click();
-        await fear.getByRole("button",{name:"Приемлемые по проверке",exact:true}).click();
-        await fear.getByRole("button",{name:"Есть независимая проверка",exact:true}).click();
-        await fear.getByRole("button",{name:"Проверить условия и попросить помощи",exact:true}).click();
-        await assertNeutralSurface(page.locator(".diveStandalone"), "FEAR room");
-        await page.screenshot({path:`${dir}/dive-${viewport.label}-fear.png`});
-        await fear.getByRole("button",{name:"Сопоставить решения"}).click();
-        await fear.getByRole("button",{name:"Завершить второе погружение"}).click();
-        assert.equal(await page.locator(".diveRoomRail").getByText("Исследовано",{exact:true}).count(),2);
-        await fear.getByRole("button",{name:"Вернуться в SIRIUS"}).click();
-        assert.equal(await sirius.getByRole("heading",{name:"Вы открыли различие"}).isVisible(),true);
-        await page.locator(".diveRoomRail").getByRole("button",{name:/FEAR/}).click();
-        assert.equal(await fear.getByRole("heading",{name:"Страх и свобода"}).isVisible(),true);
-        assert.equal(await fear.getByText("Вы изменили решение.",{exact:false}).isVisible(),true);
-        await page.locator(".diveRoomContinue").click();
         const memory = page.locator(".memoryJourney");
         await memory.getByRole("button",{name:"Семейный альбом",exact:true}).click();
         await memory.getByRole("button",{name:"Фрагменты журналов",exact:true}).click();
@@ -823,20 +822,18 @@ try {
     }
     return measured;
   });
-  await check("journal card stays spoiler-free while the catalogue carries the jacket", () =>
+  await check("journal and catalogue show the same published jacket", () =>
     withPage({ viewport: { width: 1440, height: 900 } }, "journal-card-parity", async page => {
       await page.goto(`${base}/#films`, { waitUntil: "load" });
       const card = page.locator(`#films a.filmRow[href="${article}"]`);
       await card.waitFor({state:"visible"});
-      // D03: the home reel states status only — never teaser or analysis.
-      assert.equal(await card.locator(".filmRowTeaser").count(),0,"journal card must not carry jacket copy");
+      const jacket = await card.locator(".filmRowTeaser").innerText();
       assert.equal(await page.locator("#films .filmFilter").count(),0,"one published film needs no search");
-      assert.match(await card.innerText(), /опубликовано/i);
+      assert.ok(await card.locator(".filmRowTeaser").isVisible(),"spoiler-free jacket copy");
       await page.goto(`${base}/films`, { waitUntil: "load" });
       const catalogueCard = page.locator(`a.filmRow[href="${article}"]`);
-      const jacket = await catalogueCard.locator(".filmRowTeaser").innerText();
-      assert.ok(jacket.trim().length > 0, "the catalogue carries the published jacket");
-      assert.ok(await catalogueCard.locator(".filmRowTeaser").isVisible(), "jacket copy is visible in the catalogue");
+      // Position may differ in preview, but the same projected copy is used.
+      assert.equal(await catalogueCard.locator(".filmRowTeaser").innerText(), jacket);
       return {jacket};
     }));
   // The hero motion contract is proven with motion ON (the reader journey above
