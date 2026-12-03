@@ -35,6 +35,9 @@ import "../styles/shell/paper.css";
 // The essay's apparatus prints too: its citations must resolve on the sheet
 // (РЕД.99). Scoped inside to the appendix on a page that has the article shell.
 import "../styles/article/paper-apparatus.css";
+// The film's opening plate prints as an editorial figure: its caption cannot
+// sit on the artwork once the scrim is gone (РЕД.101).
+import "../styles/article/paper-plate.css";
 
 
 /* Canonical origin for metadata URLs (og:image etc.). Without an explicit

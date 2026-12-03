@@ -43,7 +43,7 @@ const run=async(name,path,needles)=>{
  const f=`/tmp/w28/pdf/${TAG}-${name}.pdf`;
  await page.pdf({path:f,format:"A4",printBackground:false,margin:{top:"14mm",bottom:"14mm",left:"15mm",right:"15mm"}}).catch(()=>{});
  const present=needles?needles.filter(n=>m.text.includes(n)).length:0;
- const {text,...rest}=m;
+ const rest={...m}; delete rest.text;
  res[name]={...rest,entriesPresent:present,entriesTotal:needles?needles.length:0};
  console.log(`${name.padEnd(24)} nodes ${String(rest.textNodes).padStart(4)} low ${rest.lowContrast} frames ${rest.emptyFrames} area ${String(rest.emptyArea).padStart(6)} tokens ${String(rest.tokens).padStart(4)} entries ${present}/${needles?needles.length:0}`);
  await ctx.close();

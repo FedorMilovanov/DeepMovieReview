@@ -6059,9 +6059,11 @@ test("paper reaches the rest of the journal without touching the article", () =>
   const imports = [...layout.matchAll(/import\s+"([^"]+\.css)";/g)].map((m) => m[1]);
   assert.equal(imports.filter((path) => path.endsWith("shell/paper.css")).length, 1,
     "paper is imported exactly once");
-  // РЕД.99 appends one more print-only sheet after this one. The invariant is
-  // unchanged: both paper sheets come after every screen sheet, in this order.
-  assert.deepEqual(imports.slice(-2), ["../styles/shell/paper.css", "../styles/article/paper-apparatus.css"],
+  // РЕД.99 and РЕД.101 append further print-only sheets after this one. The
+  // invariant is unchanged: every paper sheet comes after every screen sheet,
+  // in this order, and the tail of the import list is exactly the paper block.
+  assert.deepEqual(imports.slice(-3), ["../styles/shell/paper.css", "../styles/article/paper-apparatus.css",
+    "../styles/article/paper-plate.css"],
     "both paper sheets are imported last, after every screen sheet");
 });
 
@@ -8597,12 +8599,17 @@ test("the essay's citations resolve on paper, and the apparatus stays off the sc
     "the reveal keeps its paper spoiler gate");
   assert.ok(!/\.articleReveal/.test(code), "the apparatus sheet never unhide the spoiler gate");
 
-  // Order: one import, last, right after the journal's paper sheet.
+  // Order: one import, inside the paper block at the tail, right after the
+  // journal's paper sheet. РЕД.101 appends the film-art sheet after this one;
+  // the invariant is that no screen sheet follows any paper sheet.
   const layout = readFileSync("src/app/layout.tsx", "utf8");
   const imports = [...layout.matchAll(/import\s+"([^"]+\.css)";/g)].map((m) => m[1]);
   assert.equal(imports.filter((path) => path.endsWith("article/paper-apparatus.css")).length, 1,
     "the apparatus paper is imported exactly once");
-  assert.equal(imports.at(-1), "../styles/article/paper-apparatus.css",
+  const at = imports.indexOf("../styles/article/paper-apparatus.css");
+  assert.ok(at > 0 && imports[at - 1] === "../styles/shell/paper.css",
+    "the apparatus paper follows the journal's paper sheet");
+  assert.ok(imports.slice(at).every((path) => /\/paper-[a-z-]+\.css$/.test(path)),
     "the apparatus paper outlives every screen sheet");
 });
 
@@ -8701,4 +8708,110 @@ test("the labs print their entries, not their controls or their empty fixtures",
   assert.match(saPrint, /\.anchor \{ display: none; \}/, "the pointer markers leave the sheet");
   assert.ok(saPrint.includes(".labShell .autopsy .evidenceList button"),
     "the evidence list carries the numbers instead");
+});
+
+test("the film's art prints with its caption below it, not on top of it", () => {
+  // РЕД.101. A caption over a picture needs its scrim, and a scrim is a
+  // background: `printBackground:false` drops it. The film's opening plate and
+  // the dossier hero both set their credits over the artwork, so on paper the
+  // essay's dark ink landed straight on the picture. Measured on A4 by
+  // rasterising a second copy of the same layout with the ink removed and
+  // sampling what is actually behind each glyph box: 48 fragments sat on art
+  // across the four films, 31 below 3:1, the worst 1.02:1. After: 0 and 0.
+  const path = "src/styles/article/paper-plate.css";
+  const source = readFileSync(path, "utf8");
+  const code = source.replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.ok(!/!important/.test(code), `${path}: paper never resolves the cascade by force`);
+
+  // Print only. One rule outside would repaint the film page on screen.
+  const at = code.indexOf("@media print {");
+  assert.ok(at > 0, `${path}: the sheet owns a paper block`);
+  assert.equal(code.slice(0, at).trim(), "", `${path}: nothing lives outside print`);
+  const inner = code.slice(at + "@media print {".length);
+
+  const rule = (selector: string) => {
+    const hit = new RegExp(`${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*\\{([^}]*)\\}`).exec(inner);
+    assert.ok(hit, `${path}: missing rule for ${selector}`);
+    return hit![1];
+  };
+
+  // The plate is the essay's first child, so it is scoped to pages that have
+  // the article shell; three classes and two types outrank the essay's
+  // `body:has(.articleShell) .articleShell *` colour reset without force.
+  const plateScope = "html body:has(.articleShell) .appShell .filmEntryPlate";
+  const plate = rule(plateScope);
+  assert.match(plate, /aspect-ratio:\s*auto/, `${path}: the plate keeps no enforced screen ratio`);
+  assert.match(plate, /min-height:\s*0/, `${path}: the plate keeps no viewport floor`);
+  assert.match(plate, /overflow:\s*visible/, `${path}: nothing is clipped on paper`);
+  assert.match(plate, /break-inside:\s*avoid/, `${path}: art and caption stay together`);
+  assert.ok((plateScope.match(/\./g) ?? []).length >= 3, `${path}: the plate scope outranks the essay reset`);
+
+  // `next/image fill` carries inline position:absolute/inset:0/100%, which no
+  // stylesheet can outrank without force. The wrapper must therefore stay
+  // positioned and own a definite box, or the picture collapses to nothing.
+  const media = rule(`${plateScope} .filmEntryPlateMedia`);
+  assert.match(media, /position:\s*relative/, `${path}: the media wrapper stays positioned for the fill image`);
+  assert.match(media, /aspect-ratio:\s*16 \/ 7/, `${path}: the editor's crop is preserved`);
+  assert.match(media, /overflow:\s*hidden/, `${path}: the crop still clips`);
+
+  // The caption leaves the overlay. This is the whole fix: static, in flow.
+  assert.match(rule(`${plateScope} .filmEntryPlateCopy`), /position:\s*static/,
+    `${path}: the plate caption prints below the art`);
+  assert.match(rule(`${plateScope} .filmEntryPlateQuestion`), /max-width:\s*none/,
+    `${path}: the thesis question is not held to its screen measure`);
+
+  // Scrim and hairline are decoration; neither carries meaning. Presence of the
+  // selector is not enough — a mutant that keeps the selector and flips the
+  // declaration to `block` must fail, so the declaration itself is asserted.
+  const hidden = inner.slice(inner.indexOf(`${plateScope} .filmEntryPlateShade`));
+  const hideRule = hidden.slice(0, hidden.indexOf("}") + 1);
+  assert.ok(hideRule.includes(`${plateScope} .filmEntryPlateShade`), `${path}: the scrim leaves the sheet`);
+  assert.ok(hideRule.includes(`${plateScope} .filmEntryPlateRing`), `${path}: the hairline leaves the sheet`);
+  assert.match(hideRule, /display:\s*none/, `${path}: scrim and hairline are actually hidden`);
+  assert.ok(!/display:\s*(block|inline|flex|grid)/.test(hideRule), `${path}: no decoration is re-admitted`);
+
+  // The hero frame appears on every film page, including the three without an
+  // essay, so its scope must NOT require the article shell.
+  const heroScope = "html body .appShell .filmMediaFrameHero";
+  assert.ok(inner.includes(heroScope), `${path}: the dossier hero is covered on every film page`);
+  assert.ok(!inner.includes("html body:has(.articleShell) .appShell .filmMediaFrameHero"),
+    `${path}: the hero must not be scoped to the essay's presence`);
+  const heroMedia = rule(`${heroScope} .lfMedia`);
+  assert.match(heroMedia, /position:\s*relative/, `${path}: the hero media owns its box`);
+  assert.match(heroMedia, /transform:\s*none/, `${path}: the pointer plane rests flat on paper`);
+  assert.match(rule(`${heroScope} .frameMeta`), /position:\s*static/,
+    `${path}: the provenance label prints below the art, not on it`);
+
+  // The label is aria-hidden but it is NOT decoration: it says the picture is
+  // an editorial illustration and not a film frame. Hiding it would be wrong.
+  const heroBlock = inner.slice(inner.indexOf(heroScope));
+  assert.ok(!/\.frameMeta\s*\{[^}]*display:\s*none/.test(heroBlock),
+    `${path}: the provenance label must never be hidden`);
+  const graded = inner.slice(inner.indexOf(`${heroScope} .lfGrade`));
+  const gradeRule = graded.slice(0, graded.indexOf("}") + 1);
+  for (const sel of [".lfGrade", ".lfLight", ".lfGrain", ".lfVignette"]) {
+    assert.ok(gradeRule.includes(`${heroScope} ${sel}`), `${path}: ${sel} is a screen grade and leaves the sheet`);
+  }
+  assert.match(gradeRule, /display:\s*none/, `${path}: the screen grades are actually hidden`);
+
+  // The sheet is imported last: a paper rule has to outlive every screen sheet.
+  // Written to hold on the integration head too, where the journal's and the
+  // apparatus' paper sheets have not landed yet.
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  const imports = [...layout.matchAll(/import "\.\.\/styles\/([^"]+)";/g)].map((m) => m[1]);
+  assert.equal(imports.at(-1), "article/paper-plate.css", `${path}: imported after every other sheet`);
+  const apparatus = imports.indexOf("article/paper-apparatus.css");
+  if (apparatus >= 0) {
+    assert.ok(apparatus < imports.indexOf("article/paper-plate.css"),
+      `${path}: the apparatus sheet keeps its place`);
+  }
+
+  // The essay's own paper grammar and the journal's stay untouched.
+  const reading = readFileSync("src/styles/article/reading.css", "utf8");
+  assert.ok(!reading.includes("filmEntryPlate"), `${path}: the essay's grammar is not edited`);
+  if (existsSync("src/styles/shell/paper.css")) {
+    const journal = readFileSync("src/styles/shell/paper.css", "utf8");
+    assert.ok(!journal.includes("filmEntryPlate") && !journal.includes("filmMediaFrameHero"),
+      `${path}: the journal's grammar is not edited`);
+  }
 });
