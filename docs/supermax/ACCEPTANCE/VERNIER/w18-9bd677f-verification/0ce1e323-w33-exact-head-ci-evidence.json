@@ -426,5 +426,72 @@
     "rootCauseProven": false,
     "requiredNativeGateRemainsFailed": true,
     "previousHeadsDistinct": "W32 92f971bc had three failed jobs including macOS Actual AT and WebKit; those two pass on 0ce1e, while Native iOS remains failed and app-shell now fails. Do not move outcomes across heads or infer causality from this run alone."
+  },
+  "laterPrState": {
+    "head": "eb61e93095a36b6714cd79a09db319b79dd41232",
+    "state": "OPEN",
+    "parent": "0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+    "deltaFromW33": {
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "additions": 5,
+          "deletions": 0
+        },
+        {
+          "path": "scripts/canonical-reader-audit.mjs",
+          "additions": 23,
+          "deletions": 3
+        },
+        {
+          "path": "docs/supermax/ACCEPTANCE-MATRIX.md",
+          "additions": 10,
+          "deletions": 0
+        }
+      ],
+      "workflowEnvironment": {
+        "name": "DMR_COLD_ANCHOR_DEFECT",
+        "value": "#167",
+        "scope": "Investigation and canonical-reader production evidence step"
+      },
+      "acceptanceAuditChanged": true,
+      "productUiSourceChanged": false,
+      "nativeIosHarnessChanged": false
+    },
+    "latestCiAtReadback": {
+      "id": 47247175131,
+      "head": "eb61e93095a36b6714cd79a09db319b79dd41232",
+      "runStatus": "queued",
+      "conclusion": null,
+      "nativeIosJob": {
+        "id": 144753293705,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      "otherInProgressJobs": [
+        "Accessibility axe (three engines)",
+        "Actual AT (macos-15)",
+        "Swift CodeQL (native test harness)",
+        "app-shell",
+        "Native iOS Safari"
+      ],
+      "completedPassAtReadback": [
+        "Actual AT (windows-2022)"
+      ],
+      "appShellJob": {
+        "id": 144753293619,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      "otherQueuedJobs": [
+        "Rendered contrast (chromium)",
+        "Rendered contrast (firefox)",
+        "Rendered contrast (webkit)",
+        "Full CodeQL (actions)",
+        "Full CodeQL (javascript)",
+        "Full CodeQL (python)"
+      ]
+    },
+    "note": "W33 is historical exact-head evidence for 0ce1e; do not infer the result of eb61e from it."
   }
 }
