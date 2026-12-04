@@ -45,11 +45,19 @@
   "note": "the first census reported 576 uncovered; that was a probe artifact measured before the print stylesheet settled (orphans reads 2 at +0ms and 3 from +100ms)"
  },
  "archive": {
-  "files": 33,
+  "files": 34,
   "tarBytes": 1000290,
   "tarEntries": 89,
   "hubTiles": 42,
   "hubHrefs": 395,
   "hubBroken": 0
+ },
+ "published": {
+  "pr": 160,
+  "comment": 7415191050,
+  "url": "https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7415191050",
+  "productCommit": "e66b79c",
+  "archiveCommit": "a3339d1",
+  "reportBytes": 8896
  }
 }
