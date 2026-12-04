@@ -341,7 +341,21 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
   // limit is 3400 chars and sizeReporting sat AFTER the bulk arrays, so the one
   // value that would have shown the truth never reached the reader. The
   // conclusion now precedes the evidence it summarises.
+  // R78 / W50. Прямые факты о документе вместо вывода из loadEventStart.
+  let loadEvents = null;
+  try {
+    if (typeof __dmrLoadEvents !== 'undefined' && Array.isArray(__dmrLoadEvents)) {
+      loadEvents = __dmrLoadEvents.slice(0, 24);
+    }
+  } catch (e) { loadEvents = null; }
+  let prerendering = null;
+  try { prerendering = typeof document.prerendering === 'boolean' ? document.prerendering : null; } catch (e) { prerendering = null; }
+  // visibilityState сознательно не публикуется: он второстепенен для load,
+  // а бюджет аннотации нет. Порог не поднимался ради моего добавления.
+  const documentAge = typeof performance.now === 'function' ? round(performance.now()) : null;
+
   return { loadFired, suspected, countSuspected, countSuspectedRaw,
+    loadEvents, documentAge, prerendering,
     sizeSignal: 'observation-only', sizeReporting, sizeReportingByKind, zeroResponseCount, sameOriginEntryCount,
     readyState, initiatorTypes, otherBlocking, unattributedCount, unattributedEntries,
     fontFaces, fontHolders, hiddenBlocking, hiddenHolders,
@@ -351,6 +365,36 @@ export const LOAD_PROBE_EXPRESSION = `(() => {
     resources, images, scriptElements, scriptResources, missingScripts, noModuleSkipped, supportsModules, initiatorCounts, resourceCount: entries.length, imageCount: all.length,
     lazyIncomplete: all.filter(i => !i.complete && i.loading === 'lazy').length };
 })()`;
+/**
+ * R78 / W50. Все перечислимые популяции на хосте исчерпаны: pendingAllCount 0
+ * по всем типам, кадры и медиа отсутствуют, шрифты загружены, обход shadow
+ * дошёл до конца — а load не наступает. Значит пора наблюдать САМО событие,
+ * а не выводить его из популяций (D81).
+ *
+ * Скрипт пассивный: два слушателя и массив меток. Он не оборачивает ни один
+ * конструктор и не меняет поведение продукта. Каждое новое окно получает свой
+ * пустой массив, поэтому переиспользование страницы не накапливает мусор.
+ * Отсутствие записи — null (UNMEASURED), а не «события не было».
+ */
+export const LOAD_EVENT_RECORDER = `(() => {
+  if (typeof window === 'undefined' || window.__dmrLoadEvents) return;
+  const marks = [];
+  window.__dmrLoadEvents = marks;
+  const stamp = (type, state) => {
+    try {
+      if (marks.length >= 24) return;
+      marks.push({ type, state: state ?? null, t: Math.round(performance.now()) });
+    } catch (e) { /* метка не важнее страницы */ }
+  };
+  try {
+    document.addEventListener('readystatechange', () => stamp('readystatechange', document.readyState));
+    window.addEventListener('DOMContentLoaded', () => stamp('DOMContentLoaded'));
+    window.addEventListener('load', () => stamp('load'));
+    window.addEventListener('pageshow', event => stamp('pageshow', event && event.persisted ? 'persisted' : 'fresh'));
+    stamp('installed', document.readyState);
+  } catch (e) { /* движок без слушателей — записи не будет, это видно как null */ }
+})();`;
+
 /** The same expression as an Apple Events payload (Safari reads a JSON string). */
 export const LOAD_PROBE_JSON = `JSON.stringify(${LOAD_PROBE_EXPRESSION})`;
 
@@ -416,7 +460,16 @@ export async function readLoadDiagnostics(page) {
  * probe is read, the response is returned as-is, and the caller's options —
  * including `waitUntil` and `timeout` — are passed through unchanged.
  */
+const recorderInstalled = new WeakSet();
+
 export async function gotoWithLoadDiagnostics(page, url, options = {}) {
+  // R78 / W50. Регистратор ставится один раз на страницу и до goto, чтобы
+  // метки существовали к моменту отказа. absence API — не ошибка: тогда
+  // loadEvents останется null, и это будет видно как неизмеренность.
+  if (typeof page?.addInitScript === "function" && !recorderInstalled.has(page)) {
+    try { await page.addInitScript({ content: LOAD_EVENT_RECORDER }); recorderInstalled.add(page); }
+    catch { /* нет возможности поставить — прибор это опубликует как null */ }
+  }
   const pending = new Map();
   const failed = [];
   const nonOk = [];
@@ -451,8 +504,16 @@ export async function gotoWithLoadDiagnostics(page, url, options = {}) {
     const detail = describeRequest(response.request());
     if (loadBlocking.has(detail.type)) nonOk.push({ ...detail, status });
   };
+  // Вторая навигация внутри ожидаемой и дерево фреймов: то, чего в DOM уже
+  // может не быть. Считается только main frame, дочерние не путаются.
+  let navigations = 0;
+  const onFrameNavigated = frame => {
+    try { if (typeof page.mainFrame === "function" ? frame === page.mainFrame() : true) navigations += 1; }
+    catch { navigations += 1; }
+  };
   const canObserve = typeof page.on === "function";
   if (canObserve) {
+    page.on("framenavigated", onFrameNavigated);
     page.on("request", onRequest);
     page.on("requestfinished", onRequestFinished);
     page.on("requestfailed", onRequestFailed);
@@ -467,15 +528,27 @@ export async function gotoWithLoadDiagnostics(page, url, options = {}) {
     const pendingByType = {};
     for (const detail of all) pendingByType[detail.type] = (pendingByType[detail.type] ?? 0) + 1;
     const network = { pending: [...pending.values()].slice(0, 4), failed: failed.slice(0, 4), nonOk: nonOk.slice(0, 4),
-      pendingAll: all.slice(0, 8), pendingAllCount: all.length, pendingByType };
-    const payload = nameLoadHolders(diagnostics && typeof diagnostics === "object" ? { network, ...diagnostics } : { network, diagnostics });
+      pendingAll: all.slice(0, 8), pendingAllCount: all.length, pendingByType, navigations };
+    // Дерево фреймов собирается отдельно: сбой чтения не должен рушить
+    // диагностику, но и не должен выглядеть как «фреймов нет».
+    let frames = null;
+    try {
+      if (typeof page.frames === "function") {
+        frames = page.frames().slice(0, 8).map(frame => ({
+          url: String(typeof frame.url === "function" ? frame.url() : "").slice(-60),
+          detached: typeof frame.isDetached === "function" ? frame.isDetached() : null,
+        }));
+      }
+    } catch (error) { frames = { error: String((error && error.message) || error) }; }
+    const payload = nameLoadHolders(diagnostics && typeof diagnostics === "object" ? { network, frames, ...diagnostics } : { network, frames, diagnostics });
     const message = `${original.message}\nNavigation diagnostics (awaited ${options.waitUntil ?? "load"}): ${formatLoadDiagnostics(payload)}`;
-    const frames = original.stack ? original.stack.split("\n").slice(1).join("\n") : "";
+    const stackTail = original.stack ? original.stack.split("\n").slice(1).join("\n") : "";
     original.message = message;
-    original.stack = frames ? `${message}\n${frames}` : message;
+    original.stack = stackTail ? `${message}\n${stackTail}` : message;
     throw original;
   } finally {
     if (canObserve && typeof page.off === "function") {
+      page.off("framenavigated", onFrameNavigated);
       page.off("request", onRequest);
       page.off("requestfinished", onRequestFinished);
       page.off("requestfailed", onRequestFailed);

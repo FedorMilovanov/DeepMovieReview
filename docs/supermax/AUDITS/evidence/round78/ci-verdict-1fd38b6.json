@@ -1,0 +1,70 @@
+{
+  "head": "1fd38b6",
+  "round": "R77 verdict, read after push; belongs to R78 work",
+  "run": 47220140231,
+  "status": "completed",
+  "conclusion": "failure",
+  "red": ["app-shell", "Actual AT (macos-15)"],
+  "green": [
+    "Actual AT (windows-2022)", "Full CodeQL (actions)", "Full CodeQL (javascript)", "Full CodeQL (python)",
+    "Native iOS Safari", "Rendered contrast (chromium)", "Rendered contrast (firefox)", "Rendered contrast (webkit)",
+    "Swift CodeQL (native test harness)"
+  ],
+  "iosHistory": [
+    { "head": "312c023", "conclusion": "success" },
+    { "head": "725691f", "conclusion": "failure" },
+    { "head": "015aeae", "conclusion": "cancelled" },
+    { "head": "fa94c5b", "conclusion": "failure" },
+    { "head": "1fd38b6", "conclusion": "success" }
+  ],
+  "iosNote": "Five heads, four different outcomes. No outcome is stable and none is attributed to the product; Swift CodeQL also returned to success on this head.",
+  "w46w47Payoff": {
+    "checkId": 144659905224,
+    "source": "annotations, visible prefix; nothing past the cut reconstructed",
+    "network": { "pending": [], "failed": [], "nonOk": [], "pendingAll": [], "pendingAllCount": 0, "pendingByType": {} },
+    "loadFired": false,
+    "readyState": "interactive",
+    "suspected": [],
+    "countSuspected": [],
+    "fontFaces": { "total": 12, "byStatus": { "loaded": 6, "unloaded": 6 }, "setStatus": "loaded", "pending": [] },
+    "fontHolders": [],
+    "otherBlocking": {},
+    "hiddenBlocking": { "shadowRoots": { "total": 1, "truncated": false } },
+    "sizeReportingByKind": {
+      "styles": { "entries": 3, "nonZero": 0, "zero": 3 },
+      "unattributed": { "entries": 16, "nonZero": 16, "zero": 0 },
+      "scripts": { "entries": 13, "nonZero": 3, "zero": 10 }
+    },
+    "zeroResponseCount": 13,
+    "sameOriginEntryCount": 32
+  },
+  "verdict": {
+    "statement": "Every population the instrument can enumerate is now accounted for on the hosted page, and the full outstanding census is EMPTY: pendingAllCount 0 across all resource types. The shadow census ran to completion (truncated false) and found the one real shadow root. Frames and media are absent. Every used font face is loaded. Yet loadFired is false and readyState stays interactive.",
+    "ruledOut": [
+      "scripts / styles / images: declared == recorded",
+      "fonts: loaded 6, unloaded 6, none loading (three heads in a row)",
+      "frames and media: absent",
+      "input[type=image], SVG <image>, shadow-root subresources: census ran, nothing incomplete",
+      "detached images and every other request type: pendingAll empty, so nothing is in flight at all"
+    ],
+    "conclusion": "The delay is NOT an outstanding request and NOT any enumerable element population. Continuing to add populations cannot answer it.",
+    "nextInstrument": {
+      "id": "W50 proposal",
+      "principle": "Observe the event itself instead of inferring it from populations (D81: the right field about the right event).",
+      "measure": [
+        "record readystatechange and load timestamps from an init script, so 'load never fired' becomes a direct observation rather than an inference from loadEventStart",
+        "publish the Playwright frame tree (URLs and per-frame readyState), which can contain frames the DOM no longer has",
+        "publish document.prerendering and the elapsed time since navigationStart at probe time",
+        "record whether a second navigation started during the awaited one"
+      ],
+      "status": "PROPOSED, not implemented. Each measure needs a live positive control before it may name anything."
+    }
+  },
+  "context": {
+    "caller": "scripts/mobile-path-audit.mjs",
+    "waitUntil": "load",
+    "timeoutOption": "not passed by the caller, so the Playwright default applies",
+    "pageReuse": "the same page object navigates repeatedly (/, article?spoilers=full, film and article per spoiler level)",
+    "note": "Raising a timeout remains the owner's decision (#146); nothing here proposes raising it."
+  }
+}

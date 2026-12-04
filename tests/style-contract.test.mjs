@@ -4346,3 +4346,141 @@ test("W46/W47: four proven load-holding populations my counter never saw", async
   assert.equal(failedNet.pendingAllCount, 0);
   assert.deepEqual(failedNet.failed, [{ type: "image", url: "done.png", error: "net::ERR_FAILED" }]);
 });
+
+test("W50: the load event is observed directly, not inferred from populations", async () => {
+  const { LOAD_PROBE_EXPRESSION, LOAD_EVENT_RECORDER, gotoWithLoadDiagnostics } = await import("../scripts/lib/load-diagnostics.mjs");
+  const { runInNewContext } = await import("node:vm");
+  const { readFileSync } = await import("node:fs");
+
+  // Живой контроль: здоровая страница пишет load, зависшая — нет, но пишет
+  // interactive. Это прямое наблюдение события, а не вывод из loadEventStart.
+  const live = JSON.parse(readFileSync(
+    new URL("../docs/supermax/AUDITS/evidence/round78/load-events.json", import.meta.url), "utf8"));
+  const healthy = live.rows.find(r => r.name === "healthy");
+  const stalled = live.rows.find(r => r.name === "image-stalled");
+  assert.ok(healthy.marks.some(m => m.type === "load"));
+  assert.ok(stalled.intercepted > 0, "the control must prove it ran");
+  assert.equal(stalled.loadFired, false);
+  assert.ok(!stalled.marks.some(m => m.type === "load"), "no load mark on a held page");
+  assert.ok(stalled.marks.some(m => m.type === "readystatechange" && m.state === "interactive"));
+  assert.ok(stalled.documentAge > 0);
+  // Переадресация даёт фон в две навигации; второй переход обязан быть больше.
+  assert.equal(live.checks.baselineNavigations, 2);
+  assert.ok(live.rows.find(r => r.name === "second-navigation").navigations > 2);
+  // Удалённый фрейм в дереве не появляется — гипотеза не подтверждена.
+  assert.equal(live.checks.detachedFrameVisibleInTree, false);
+
+  const probe = ({ marks, now = 1234, prerendering, loadEventStart = 0 } = {}) => {
+    const context = {
+      location: { href: "http://x/page", origin: "http://x" }, URL,
+      HTMLScriptElement: { prototype: { noModule: false } },
+      performance: { getEntriesByType: kind => (kind === "resource" ? [] : [{ type: "navigate", responseEnd: 20, domContentLoadedEventEnd: 183, loadEventStart, loadEventEnd: 0 }]) },
+      document: { readyState: "interactive", images: [], querySelectorAll: () => [] },
+    };
+    if (marks !== undefined) context.__dmrLoadEvents = marks;
+    if (typeof now === "number") context.performance.now = () => now;
+    if (prerendering !== undefined) context.document.prerendering = prerendering;
+    return JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, context)));
+  };
+
+  // Отсутствие регистратора — null, а не пустой массив «событий не было».
+  const absent = probe({});
+  assert.equal(absent.loadEvents, null);
+  assert.equal(absent.documentAge, 1234);
+  assert.equal(absent.prerendering, null);
+
+  // Пустой массив — это измеренное «меток нет», отличное от null.
+  const empty = probe({ marks: [] });
+  assert.deepEqual(empty.loadEvents, []);
+  assert.notEqual(empty.loadEvents, null);
+
+  const marked = probe({ marks: [{ type: "readystatechange", state: "interactive", t: 10 }] });
+  assert.deepEqual(marked.loadEvents, [{ type: "readystatechange", state: "interactive", t: 10 }]);
+  assert.equal(probe({ marks: Array.from({ length: 40 }, (_, i) => ({ type: "x", t: i })) }).loadEvents.length, 24);
+  assert.equal(probe({ prerendering: true }).prerendering, true);
+  assert.equal(probe({ prerendering: false }).prerendering, false);
+  assert.equal(probe({ prerendering: "yes" }).prerendering, null, "a non-boolean is not a measurement");
+  assert.equal(probe({ now: null }).documentAge, null, "absent API is UNMEASURED, never zero");
+
+  // Регистратор ИСПОЛНЯЕТСЯ, а не только читается как текст: иначе снятие
+  // слушателя load проходило бы незамеченным (M134 выживала именно так).
+  const runRecorder = () => {
+    const listeners = new Map();
+    const win = { addEventListener: (n, fn) => listeners.set(`window:${n}`, fn) };
+    const doc = { readyState: "loading", addEventListener: (n, fn) => listeners.set(`document:${n}`, fn) };
+    const context = { window: win, document: doc, performance: { now: () => 42 } };
+    runInNewContext(LOAD_EVENT_RECORDER, context);
+    return { listeners, win, doc };
+  };
+  const rec = runRecorder();
+  assert.ok(Array.isArray(rec.win.__dmrLoadEvents));
+  // Объекты приходят из другого realm: сравнивается значение, не прототип.
+  const plain = value => JSON.parse(JSON.stringify(value));
+  assert.deepEqual(plain(rec.win.__dmrLoadEvents[0]), { type: "installed", state: "loading", t: 42 });
+  rec.doc.readyState = "interactive";
+  rec.listeners.get("document:readystatechange")();
+  rec.listeners.get("window:DOMContentLoaded")();
+  rec.listeners.get("window:load")();
+  rec.listeners.get("window:pageshow")({ persisted: false });
+  assert.deepEqual(plain(rec.win.__dmrLoadEvents).map(m => m.type),
+    ["installed", "readystatechange", "DOMContentLoaded", "load", "pageshow"]);
+  assert.equal(rec.win.__dmrLoadEvents[1].state, "interactive");
+  assert.equal(rec.win.__dmrLoadEvents[4].state, "fresh");
+  // Повторная установка не плодит слушателей и не сбрасывает метки.
+  const before = rec.win.__dmrLoadEvents.length;
+  runInNewContext(LOAD_EVENT_RECORDER, { window: rec.win, document: rec.doc, performance: { now: () => 99 } });
+  assert.equal(rec.win.__dmrLoadEvents.length, before);
+  // Метки ограничены, чтобы не раздуть диагностику.
+  for (let i = 0; i < 40; i++) rec.listeners.get("window:load")();
+  assert.equal(rec.win.__dmrLoadEvents.length, 24);
+  // Регистратор пассивен: никаких обёрток конструкторов.
+  assert.ok(!/window\.Image\s*=|document\.createElement\s*=/.test(LOAD_EVENT_RECORDER));
+
+  // Транспорт: регистратор ставится один раз, навигации считаются, дерево
+  // фреймов публикуется, и сбой его чтения виден, а не выглядит как «нет фреймов».
+  const build = ({ frameThrow = false, withFrames = true } = {}) => {
+    const seen = new Map();
+    const installs = [];
+    const main = { url: () => "http://x/main", isDetached: () => false };
+    return {
+      installs,
+      page: {
+        addInitScript: async script => installs.push(script),
+        mainFrame: () => main,
+        frames: () => { if (frameThrow) throw new Error("frames refused"); return [main]; },
+        on: (n, fn) => seen.set(n, fn),
+        off: n => seen.delete(n),
+        goto: async () => {
+          seen.get("framenavigated")(main);
+          seen.get("framenavigated")(main);
+          throw new Error("Timeout 6000ms exceeded");
+        },
+        evaluate: async () => ({ loadFired: false, suspected: [], countSuspected: [] }),
+        ...(withFrames ? {} : { frames: undefined }),
+      },
+    };
+  };
+  const read = async page => {
+    let payload = null;
+    await assert.rejects(gotoWithLoadDiagnostics(page, "http://x/page", { waitUntil: "load" }), error => {
+      const at = error.message.indexOf("Navigation diagnostics (awaited load): ");
+      const body = error.message.slice(at + 39);
+      payload = JSON.parse(body.slice(0, body.lastIndexOf("}") + 1));
+      return true;
+    });
+    return payload;
+  };
+  const first = build();
+  const payload = await read(first.page);
+  assert.equal(first.installs.length, 1);
+  assert.equal(payload.network.navigations, 2);
+  assert.deepEqual(payload.frames, [{ url: "http://x/main", detached: false }]);
+  await read(first.page);
+  assert.equal(first.installs.length, 1, "the recorder is installed once per page, not per navigation");
+
+  const broken = build({ frameThrow: true });
+  const brokenPayload = await read(broken.page);
+  assert.match(brokenPayload.frames.error, /frames refused/);
+  const noApi = build({ withFrames: false });
+  assert.equal((await read(noApi.page)).frames, null, "no API is UNMEASURED, not an empty tree");
+});

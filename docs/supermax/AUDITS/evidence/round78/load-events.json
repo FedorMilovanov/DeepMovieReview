@@ -1,0 +1,229 @@
+{
+  "base": "http://127.0.0.1:3919",
+  "route": "/films/the-truman-show/article?spoilers=major",
+  "engine": "chromium",
+  "webkit": "NOT RUN locally",
+  "rows": [
+    {
+      "name": "healthy",
+      "threw": false,
+      "intercepted": 0,
+      "marks": [
+        {
+          "type": "installed",
+          "state": "loading",
+          "t": 341
+        },
+        {
+          "type": "readystatechange",
+          "state": "interactive",
+          "t": 1012
+        },
+        {
+          "type": "DOMContentLoaded",
+          "state": null,
+          "t": 1013
+        },
+        {
+          "type": "readystatechange",
+          "state": "complete",
+          "t": 1014
+        },
+        {
+          "type": "load",
+          "state": null,
+          "t": 1014
+        },
+        {
+          "type": "pageshow",
+          "state": "fresh",
+          "t": 1019
+        }
+      ],
+      "readyState": "complete",
+      "documentAge": 1044,
+      "loadFired": null,
+      "payloadLoadEvents": null,
+      "payloadDocumentAge": null,
+      "prerendering": null,
+      "navigations": null,
+      "frames": null,
+      "pendingAllCount": null
+    },
+    {
+      "name": "image-stalled",
+      "threw": true,
+      "intercepted": 1,
+      "marks": [
+        {
+          "type": "installed",
+          "state": "loading",
+          "t": 183
+        },
+        {
+          "type": "readystatechange",
+          "state": "interactive",
+          "t": 841
+        },
+        {
+          "type": "DOMContentLoaded",
+          "state": null,
+          "t": 842
+        }
+      ],
+      "readyState": "interactive",
+      "documentAge": 6036,
+      "loadFired": false,
+      "payloadLoadEvents": [
+        {
+          "type": "installed",
+          "state": "loading",
+          "t": 183
+        },
+        {
+          "type": "readystatechange",
+          "state": "interactive",
+          "t": 841
+        },
+        {
+          "type": "DOMContentLoaded",
+          "state": null,
+          "t": 842
+        }
+      ],
+      "payloadDocumentAge": 6025,
+      "prerendering": false,
+      "navigations": 2,
+      "frames": [
+        {
+          "url": "http://127.0.0.1:3919/films/the-truman-show?spoilers=major",
+          "detached": false
+        }
+      ],
+      "pendingAllCount": 1
+    },
+    {
+      "name": "second-navigation",
+      "threw": true,
+      "intercepted": 2,
+      "marks": [
+        {
+          "type": "installed",
+          "state": "loading",
+          "t": 259
+        },
+        {
+          "type": "readystatechange",
+          "state": "interactive",
+          "t": 838
+        },
+        {
+          "type": "DOMContentLoaded",
+          "state": null,
+          "t": 838
+        }
+      ],
+      "readyState": "interactive",
+      "documentAge": 4794,
+      "loadFired": false,
+      "payloadLoadEvents": [
+        {
+          "type": "installed",
+          "state": "loading",
+          "t": 259
+        },
+        {
+          "type": "readystatechange",
+          "state": "interactive",
+          "t": 838
+        },
+        {
+          "type": "DOMContentLoaded",
+          "state": null,
+          "t": 838
+        }
+      ],
+      "payloadDocumentAge": 4773,
+      "prerendering": false,
+      "navigations": 4,
+      "frames": [
+        {
+          "url": "7.0.0.1:3919/films/the-truman-show?spoilers=major&r78=second",
+          "detached": false
+        }
+      ],
+      "pendingAllCount": 4
+    },
+    {
+      "name": "detached-frame",
+      "threw": true,
+      "intercepted": 44,
+      "marks": [
+        {
+          "type": "installed",
+          "state": "loading",
+          "t": 227
+        },
+        {
+          "type": "readystatechange",
+          "state": "interactive",
+          "t": 990
+        },
+        {
+          "type": "DOMContentLoaded",
+          "state": null,
+          "t": 1507
+        }
+      ],
+      "readyState": "interactive",
+      "documentAge": 6027,
+      "loadFired": false,
+      "payloadLoadEvents": [
+        {
+          "type": "installed",
+          "state": "loading",
+          "t": 227
+        },
+        {
+          "type": "readystatechange",
+          "state": "interactive",
+          "t": 990
+        },
+        {
+          "type": "DOMContentLoaded",
+          "state": null,
+          "t": 1507
+        }
+      ],
+      "payloadDocumentAge": 6011,
+      "prerendering": false,
+      "navigations": 2,
+      "frames": [
+        {
+          "url": "http://127.0.0.1:3919/films/the-truman-show?spoilers=major",
+          "detached": false
+        }
+      ],
+      "pendingAllCount": 1
+    }
+  ],
+  "checks": {
+    "recorderInstalledOnEveryScenario": true,
+    "healthyRecordsLoad": true,
+    "healthyRecordsInteractive": true,
+    "stalledScenarioRan": true,
+    "stalledRecordsNoLoad": true,
+    "stalledStillRecordsInteractive": true,
+    "stalledDocumentAgeMeasured": true,
+    "payloadCarriesMarks": true,
+    "payloadCarriesNavigations": true,
+    "payloadCarriesFrames": true,
+    "secondNavigationRan": true,
+    "baselineNavigations": 2,
+    "secondNavigationCounted": true,
+    "detachedFrameRan": true,
+    "frameTreePublished": true,
+    "detachedFrameVisibleInTree": false
+  },
+  "note": "A missing recorder would publish loadEvents null (UNMEASURED), never an empty array that looks like 'no events'."
+}
