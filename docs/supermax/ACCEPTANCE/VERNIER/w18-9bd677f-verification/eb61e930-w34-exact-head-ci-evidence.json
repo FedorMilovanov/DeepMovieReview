@@ -757,7 +757,9 @@
       "axeArtifactPresent": false,
       "webkitArtifactPresent": false
     },
-    "note": "Run-level status remains queued. Six CI jobs passed, axe and WebKit jobs were cancelled at their install-step execution limits without producing scans, Native iOS and Full CodeQL JavaScript remain active, and Full CodeQL Actions/Python remain queued. No overall verdict exists for 5765eed."
+    "note": "Run-level status remains queued. Six CI jobs passed, axe and WebKit jobs were cancelled at their install-step execution limits without producing scans, Native iOS and Full CodeQL JavaScript remain active, and Full CodeQL Actions/Python remain queued. No overall verdict exists for 5765eed.",
+    "snapshotStatus": "Historical W35 progress snapshot; superseded by the final exact-head readback.",
+    "finalReadbackFile": "5765eed-w35-exact-head-ci-evidence.json"
   },
   "previousHeadProgressReadback": {
     "pr": {
@@ -1060,6 +1062,20 @@
       "axeArtifactPresent": false,
       "webkitArtifactPresent": false
     },
-    "note": "Run-level status remains queued. Six CI jobs passed, axe and WebKit jobs were cancelled at their install-step execution limits without producing scans, Native iOS and Full CodeQL JavaScript remain active, and Full CodeQL Actions/Python remain queued. No overall verdict exists for 5765eed."
+    "note": "Run-level status remains queued. Six CI jobs passed, axe and WebKit jobs were cancelled at their install-step execution limits without producing scans, Native iOS and Full CodeQL JavaScript remain active, and Full CodeQL Actions/Python remain queued. No overall verdict exists for 5765eed.",
+    "snapshotStatus": "Historical W35 progress snapshot; superseded by the final exact-head readback.",
+    "finalReadbackFile": "5765eed-w35-exact-head-ci-evidence.json"
+  },
+  "w35FinalReadback": {
+    "head": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+    "runId": 47254583316,
+    "runConclusion": "cancelled",
+    "counts": {
+      "success": 9,
+      "failure": 1,
+      "cancelled": 2
+    },
+    "evidenceFile": "5765eed-w35-exact-head-ci-evidence.json",
+    "note": "This later record is separate from the W34 exact-head verdict for eb61e."
   }
 }

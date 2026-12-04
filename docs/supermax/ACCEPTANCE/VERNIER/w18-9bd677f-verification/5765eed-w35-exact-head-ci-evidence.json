@@ -1,0 +1,352 @@
+{
+  "target": {
+    "pr": 160,
+    "head": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+    "parent": "eb61e93095a36b6714cd79a09db319b79dd41232",
+    "headBranch": "arena/79915da1-deepmoviereview",
+    "state": "OPEN",
+    "runId": 47254583316,
+    "runNumber": 999,
+    "runAttempt": 1,
+    "runUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47254583316",
+    "event": "pull_request",
+    "runStatus": "completed",
+    "runConclusion": "cancelled",
+    "runStartedAt": "2026-12-04T02:49:46Z",
+    "runUpdatedAt": "2026-12-04T03:53:39Z",
+    "prUpdatedAt": "2026-12-04T03:52:11Z"
+  },
+  "exactHeadRelation": {
+    "previousHead": "eb61e93095a36b6714cd79a09db319b79dd41232",
+    "aheadBy": 1,
+    "changedFiles": [
+      {
+        "path": "docs/supermax/ACCEPTANCE-MATRIX.md",
+        "additions": 1,
+        "deletions": 1
+      },
+      {
+        "path": "docs/supermax/INTEGRATION-CANDIDATE.md",
+        "additions": 1,
+        "deletions": 1
+      }
+    ],
+    "workflowChangedFromW34": false,
+    "productUiOrContentChangedFromW34": false,
+    "note": "The head delta is documentation-only; W35 test results remain pinned to 5765eed."
+  },
+  "ci": {
+    "jobCount": 12,
+    "success": 9,
+    "failure": 1,
+    "cancelled": 2,
+    "jobs": [
+      { "id": 144778537548, "name": "Swift CodeQL (native test harness)", "conclusion": "success" },
+      { "id": 144778537791, "name": "Accessibility axe (three engines)", "conclusion": "cancelled" },
+      { "id": 144778537795, "name": "Native iOS Safari", "conclusion": "failure" },
+      { "id": 144778537809, "name": "Rendered contrast (chromium)", "conclusion": "success" },
+      { "id": 144778537815, "name": "Actual AT (windows-2022)", "conclusion": "success" },
+      { "id": 144778537889, "name": "Full CodeQL (actions)", "conclusion": "success" },
+      { "id": 144778537895, "name": "Rendered contrast (firefox)", "conclusion": "success" },
+      { "id": 144778537913, "name": "Actual AT (macos-15)", "conclusion": "success" },
+      { "id": 144778537962, "name": "Rendered contrast (webkit)", "conclusion": "cancelled" },
+      { "id": 144778538005, "name": "app-shell", "conclusion": "success" },
+      { "id": 144778538065, "name": "Full CodeQL (javascript)", "conclusion": "success" },
+      { "id": 144778538273, "name": "Full CodeQL (python)", "conclusion": "success" }
+    ],
+    "failedJob": {
+      "id": 144778537795,
+      "name": "Native iOS Safari",
+      "runner": "GitHub Actions 1000331045",
+      "jobStartedAt": "2026-12-04T03:20:17Z",
+      "jobCompletedAt": "2026-12-04T03:47:03Z",
+      "failedStep": {
+        "number": 9,
+        "name": "Native iOS Safari on installed iPhone Simulator",
+        "startedAt": "2026-12-04T03:21:16Z",
+        "completedAt": "2026-12-04T03:46:12Z",
+        "conclusion": "failure"
+      },
+      "checkAnnotations": [
+        "Independent iOS XCUITest after driver failure: XCUITest failed or timed out with code null, signal SIGTERM, timedOut true.",
+        "iOS Safari Simulator: spawnSync xcrun ETIMEDOUT during simulator screenshot capture.",
+        "Historical forensic extraction unavailable at artifact validation; no cause or current pass is inferred."
+      ]
+    },
+    "cancelledJobs": [
+      {
+        "id": 144778537791,
+        "name": "Accessibility axe (three engines)",
+        "conclusion": "cancelled",
+        "displayedAsByGhPrChecks": "fail",
+        "completedAt": "2026-12-04T03:27:32Z",
+        "maxExecutionMs": 1200000,
+        "cancelledStep": {
+          "number": 5,
+          "name": "Run npx playwright-core install --with-deps chromium firefox webkit",
+          "conclusion": "cancelled"
+        },
+        "skippedSteps": [
+          "Run npm run build",
+          "Scan production accessibility independently of reader and observer"
+        ],
+        "annotations": [
+          "The job has exceeded the maximum execution time of 20m0s.",
+          "No a11y-report/ or axe logs were found for artifact upload.",
+          "Setup/build/scan did not produce evidence; preceding failure remains authoritative."
+        ],
+        "axeReceiptPresent": false,
+        "interpretation": "No axe scan ran; cancellation is not an axe accessibility finding."
+      },
+      {
+        "id": 144778537962,
+        "name": "Rendered contrast (webkit)",
+        "conclusion": "cancelled",
+        "displayedAsByGhPrChecks": "fail",
+        "runner": "GitHub Actions 1000331022",
+        "startedAt": "2026-12-04T03:09:37Z",
+        "completedAt": "2026-12-04T03:39:52Z",
+        "duration": "30m15s",
+        "maxExecutionMs": 1800000,
+        "cancelledStep": {
+          "number": 5,
+          "name": "Install the actual engine under assessment",
+          "startedAt": "2026-12-04T03:09:52Z",
+          "completedAt": "2026-12-04T03:39:49Z",
+          "conclusion": "cancelled"
+        },
+        "skippedSteps": [
+          "Run npm run build",
+          "Assess configured contrast states (film page comparison and scoped navigation)"
+        ],
+        "postJobEvidenceSteps": [
+          {
+            "number": 8,
+            "name": "Publish measured bounds without relabeling incomplete as pass",
+            "conclusion": "failure"
+          },
+          {
+            "number": 9,
+            "name": "Preserve original and background-isolation PNG pairs",
+            "conclusion": "failure"
+          }
+        ],
+        "annotations": [
+          "The job has exceeded the maximum execution time of 30m0s.",
+          "No a11y-report/ files were found for upload.",
+          "Evidence transport failed with ENOENT opening a11y-report/summary.json.",
+          "The operation was canceled."
+        ],
+        "contrastWebkitReceiptPresent": false,
+        "interpretation": "No WebKit contrast scan ran; cancellation is not a product contrast verdict."
+      }
+    ],
+    "passedJobs": [
+      "Swift CodeQL (native test harness)",
+      "Rendered contrast (chromium)",
+      "Actual AT (windows-2022)",
+      "Rendered contrast (firefox)",
+      "Actual AT (macos-15)",
+      "app-shell",
+      "Full CodeQL (actions)",
+      "Full CodeQL (javascript)",
+      "Full CodeQL (python)"
+    ]
+  },
+  "verifiedChecksEvidence": {
+    "method": "Checks API annotations decoded with scripts/lib/evidence-transfer.mjs; for these receipts, manifest/chunk ordering, canonical base64, compressed byte count, SHA-256, gzip and payload revision were validated.",
+    "nativeSafari": {
+      "jobId": 144778537795,
+      "receiptCheckId": 144802252447,
+      "receiptName": "Accessibility evidence (ios-safari)",
+      "receiptConclusion": "success",
+      "revision": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+      "sha256": "0241874e70d83178187948f7a160a3ab66865a14365437caef2b54844a8f85be",
+      "encoding": "gzip+base64",
+      "chunks": 692,
+      "compressedBytes": 2075381,
+      "device": {
+        "name": "iPhone 17 Pro",
+        "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+        "runtime": "iOS 26.5",
+        "physicalDevice": false
+      },
+      "phase": "native iOS route /",
+      "bootTimeoutMs": 480000,
+      "bootElapsedMs": 171217,
+      "safariLaunchTimeoutMs": 120000,
+      "safariLaunchElapsedMs": 2255,
+      "safariLaunch": "com.apple.mobilesafari: 4377",
+      "failedPageState": {
+        "url": "http://127.0.0.1:3213/",
+        "width": 402,
+        "scrollY": 0,
+        "menuExpanded": "false"
+      },
+      "recordedActions": 0,
+      "receiptScreenshots": 0,
+      "screenshotTransport": {
+        "command": "simctl io screenshot",
+        "count": 2,
+        "attempts": 1,
+        "recoveredFromTimeout": false,
+        "error": "spawnSync xcrun ETIMEDOUT"
+      },
+      "payloadFailures": [
+        "spawnSync xcrun ETIMEDOUT during simulator screenshot capture",
+        "Independent native gesture XCUITest timed out with code null, SIGTERM, timedOut true"
+      ],
+      "independentGesture": {
+        "receiptCheckId": 144802375359,
+        "receiptName": "Accessibility evidence (ios-gesture)",
+        "revision": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+        "sha256": "61f1d2298c5e3c477ab06e210bb7c7ae3f60fcf0255ec76a6fda9c0fb8ed3071",
+        "encoding": "gzip+base64",
+        "chunks": 2,
+        "compressedBytes": 3269,
+        "device": "DMR isolated native retry; iPhone 17 Pro / iOS 26.5 Simulator; not physical hardware",
+        "simulatorBootElapsedMs": 179145,
+        "safariWarmupElapsedMs": 80193,
+        "safariLaunch": "com.apple.mobilesafari: 8709",
+        "attempted": true,
+        "initialNavigation": "completed",
+        "proxyEventCount": 1,
+        "proxyEventKinds": ["menu-ready"],
+        "proxyObserverOnly": true,
+        "menuNavigations": 0,
+        "recordedActions": 0,
+        "screenshots": 0,
+        "xcodebuildTimeoutMs": 660000,
+        "xcodebuildCode": null,
+        "xcodebuildSignal": "SIGTERM",
+        "xcodebuildTimedOut": true,
+        "xcodebuildTailLength": 16000,
+        "xcodebuildTailEnd": "** BUILD INTERRUPTED **",
+        "searchedXctestMarkers": {
+          "Test Case": false,
+          "Test Suite": false,
+          "Testing started": false,
+          "** TEST": false,
+          "Executed ": false,
+          "Test session results": false,
+          "Test Runner": false
+        },
+        "xcresulttoolSummary": "Could not open result bundle: Info.plist was absent.",
+        "xcresulttoolAttachmentExport": "Could not open result bundle: Info.plist was absent.",
+        "systemTouchDiagnostics": "no-observed-complete-cancellation-window",
+        "interpretation": "XCTest PASS and test-case/gesture execution are not established."
+      },
+      "interpretation": "This receipt's successful check status records publication transport; its payload includes failures and no completed native actions. No iOS product defect or root cause is established."
+    },
+    "actualAtMacos": {
+      "jobId": 144778537913,
+      "receiptCheckId": 144782973737,
+      "revision": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+      "sha256": "665561689d7b27de8f588129a5a3a13e4c972db97dea47526612ec48830c1938",
+      "chunks": 133,
+      "compressedBytes": 397757,
+      "state": "real-AT-native-zoom",
+      "elapsedMs": 409969,
+      "actions": 57,
+      "failures": 0,
+      "violations": 0,
+      "incomplete": 0
+    },
+    "actualAtWindows": {
+      "jobId": 144778537815,
+      "receiptCheckId": 144798382283,
+      "revision": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+      "sha256": "6596e07093baccc4a5aafbaba1a9dacef1687306769b42d3d2fc121150f41dfd",
+      "chunks": 72,
+      "compressedBytes": 213733,
+      "state": "real-AT-native-zoom",
+      "elapsedMs": 41662,
+      "actions": 31,
+      "failures": 0,
+      "violations": 0,
+      "incomplete": 0
+    },
+    "contrastChromium": {
+      "jobId": 144778537809,
+      "receiptCheckId": 144787620778,
+      "revision": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+      "sha256": "fefbb5dd218e9a0a35672cef92ce49dddb5d34035ce67b9ad7e01c8aa496d1ee",
+      "chunks": 95,
+      "compressedBytes": 283913,
+      "records": 55,
+      "summaryFailures": 0,
+      "violations": 0,
+      "incomplete": 29
+    },
+    "contrastFirefox": {
+      "jobId": 144778537895,
+      "receiptCheckId": 144797056581,
+      "revision": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+      "sha256": "4f35d8a5a1718c6317c91f9324268cf15839d2b841adbbf05ad28b791cfacc4a",
+      "chunks": 101,
+      "compressedBytes": 300019,
+      "records": 55,
+      "summaryFailures": 0,
+      "violations": 0,
+      "incomplete": 29
+    },
+    "swiftCodeql": {
+      "jobId": 144778537548,
+      "receiptCheckId": 144796242431,
+      "revision": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+      "sha256": "28dccebba7eec7e1ff3710ec1b3aba0191949ad76b8922e23f9a920119b7b9dc",
+      "chunks": 16,
+      "compressedBytes": 47393,
+      "summaryFailures": 0
+    },
+    "historicalNativeExcluded": {
+      "checkId": 144798822177,
+      "name": "Accessibility evidence (native-historical)",
+      "checkHead": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+      "sourceRevision": "0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+      "reason": "Not W35 Native iOS evidence."
+    }
+  },
+  "appShell": {
+    "jobId": 144778538005,
+    "conclusion": "success",
+    "step18": "Investigation and canonical-reader production evidence: success",
+    "step20": "Browser visual and reader audit: success",
+    "configuredException": "DMR_COLD_ANCHOR_DEFECT=#167",
+    "browserAuditArtifactId": 15806262288,
+    "browserAuditZipRead": false,
+    "knownDefectsRecordVerified": false,
+    "interpretation": "The job passed under the configured exception; this is not evidence that the cold-anchor behavior was fixed, and it is unknown whether the exception branch was exercised."
+  },
+  "artifactMetadata": {
+    "source": "Actions run-scoped artifacts API",
+    "count": 11,
+    "allNonExpiredAtReadback": true,
+    "archiveContentsDownloaded": false,
+    "items": [
+      { "id": 15807782782, "name": "full-actions-codeql-5765eed02da7dc0ac59bc3e085b227a1e7bdeded", "sizeBytes": 27028 },
+      { "id": 15806937520, "name": "full-python-codeql-5765eed02da7dc0ac59bc3e085b227a1e7bdeded", "sizeBytes": 49838 },
+      { "id": 15806841758, "name": "actual-ios-5765eed02da7dc0ac59bc3e085b227a1e7bdeded", "sizeBytes": 6242928 },
+      { "id": 15806515044, "name": "contrast-firefox-5765eed02da7dc0ac59bc3e085b227a1e7bdeded", "sizeBytes": 164709820 },
+      { "id": 15806310802, "name": "actual-at-chrome-nvda-5765eed02da7dc0ac59bc3e085b227a1e7bdeded", "sizeBytes": 421827 },
+      { "id": 15806262288, "name": "browser-audit-5765eed02da7dc0ac59bc3e085b227a1e7bdeded", "sizeBytes": 90838551 },
+      { "id": 15805761045, "name": "contrast-chromium-5765eed02da7dc0ac59bc3e085b227a1e7bdeded", "sizeBytes": 134805512 },
+      { "id": 15805384857, "name": "full-javascript-codeql-5765eed02da7dc0ac59bc3e085b227a1e7bdeded", "sizeBytes": 92736 },
+      { "id": 15804502275, "name": "investigation-5765eed02da7dc0ac59bc3e085b227a1e7bdeded", "sizeBytes": 5017880 },
+      { "id": 15804114103, "name": "swift-codeql-5765eed02da7dc0ac59bc3e085b227a1e7bdeded", "sizeBytes": 20487 },
+      { "id": 15803779027, "name": "actual-at-safari-voiceover-5765eed02da7dc0ac59bc3e085b227a1e7bdeded", "sizeBytes": 787278 }
+    ],
+    "missingExpectedForCancelledJobs": ["Axe scan artifact (no a11y-report was produced)", "WebKit contrast artifact (no a11y-report was produced)"]
+  },
+  "separateRuns": {
+    "dynamicAnalysis": { "id": 47254579101, "head": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded", "conclusion": "success" },
+    "secretScan": { "id": 47254583244, "head": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded", "conclusion": "success" }
+  },
+  "interpretation": {
+    "runConclusion": "The Actions run-level conclusion is cancelled; job-level results are 9 success, 1 failure (Native iOS Safari), 2 cancelled (axe and WebKit installer timeouts).",
+    "productRootCause": "Not established.",
+    "overallCiPass": false,
+    "doNotTransferW33W34": true,
+    "noPrSourceOrWorkflowChangeByThisReview": true
+  }
+}
