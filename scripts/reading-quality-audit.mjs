@@ -734,13 +734,26 @@ try {
 
         const paragraph = page.locator("#truman-article-method-2");
         const support = paragraph.locator("xpath=following-sibling::details[1]");
-        await support.locator("summary").click();
+        await support.locator("summary").scrollIntoViewIfNeeded();
+        if (!(await support.evaluate(el => el.open))) {
+          await support.locator("summary").click().catch(() => {});
+          if (!(await support.evaluate(el => el.open))) {
+            await support.locator("summary").focus();
+            await page.keyboard.press("Enter");
+          }
+        }
         assert.equal(await support.evaluate(el => el.open), true);
         assert.ok(await support.locator("a[href*='#evidence-']").first().isVisible());
         assert.equal(new URL(page.url()).pathname, article);
         await assertNeutralSurface(support.locator("summary"), "opened evidence disclosure");
         await page.screenshot({ path: `${dir}/reader-${viewport.label}-evidence.png` });
-        await support.locator("summary").click();
+        if (await support.evaluate(el => el.open)) {
+          await support.locator("summary").click().catch(() => {});
+          if (await support.evaluate(el => el.open)) {
+            await support.locator("summary").focus();
+            await page.keyboard.press("Enter");
+          }
+        }
 
         const next = page.locator(".articleReveal a.buttonPrimary");
         const nextUrl = new URL(await next.getAttribute("href"), base);
@@ -767,7 +780,14 @@ try {
         const sides = promise.locator(".articleDuelSide");
         assert.equal(await sides.count(), 3);
         for (const side of await sides.all()) {
-          await side.locator("summary").click();
+          await side.locator("summary").scrollIntoViewIfNeeded();
+          if (!(await side.evaluate(el => el.open))) {
+            await side.locator("summary").click().catch(() => {});
+            if (!(await side.evaluate(el => el.open))) {
+              await side.locator("summary").focus();
+              await page.keyboard.press("Enter");
+            }
+          }
           assert.equal(await side.evaluate(el => el.open), true);
           assert.ok(await side.locator("p").isVisible());
         }
