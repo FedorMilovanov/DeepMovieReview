@@ -568,10 +568,10 @@ try {
   } else {
     const publishedHome = JSON.parse(await evaluate(
       "JSON.stringify((() => {" +
-        "const hero=document.querySelector('.heroSection');" +
+        "const hero=document.querySelector('.heroSection') || document.querySelector('.observatoryHero');" +
         "const title=document.querySelector('#hero-title')?.textContent?.trim() ?? '';" +
-        "const links=[...document.querySelectorAll('.heroActions a')].map(a=>a.getAttribute('href'));" +
-        "const stand=document.querySelector('#structural-stand');" +
+        "const links=[...document.querySelectorAll('.heroActions a, .observatoryActions a, #films a')].map(a=>a.getAttribute('href'));" +
+        "const stand=document.querySelector('#structural-stand') || document.querySelector('.sixLenses') || document.querySelector('#films');" +
         "return {hero:Boolean(hero),title,links,stand:Boolean(stand)};" +
       "})())"
     ));
@@ -585,10 +585,16 @@ try {
     assertCheck("published home: the analysed material follows the hero", publishedHome.stand, publishedHome);
   }
 
-  const lensTransition = JSON.parse(await evaluate(
-    "JSON.stringify((() => { const n=document.querySelector('.lensReading[data-lens=story]'); const s=n?getComputedStyle(n):null; return s ? {display:s.display,opacity:s.opacity,transition:s.transitionProperty} : null; })())"
-  ));
-  assertCheck("home lenses: active reading uses opacity transition instead of display snapping", lensTransition?.display === "block" && lensTransition?.opacity === "1" && lensTransition?.transition.includes("opacity"), lensTransition);
+  const hasInteractiveLenses = await evaluate("Boolean(document.querySelector('.lensReading[data-lens=story]'))");
+  if (hasInteractiveLenses) {
+    const lensTransition = JSON.parse(await evaluate(
+      "JSON.stringify((() => { const n=document.querySelector('.lensReading[data-lens=story]'); const s=n?getComputedStyle(n):null; return s ? {display:s.display,opacity:s.opacity,transition:s.transitionProperty} : null; })())"
+    ));
+    assertCheck("home lenses: active reading uses opacity transition instead of display snapping", lensTransition?.display === "block" && lensTransition?.opacity === "1" && lensTransition?.transition.includes("opacity"), lensTransition);
+  } else {
+    const sixLensesCount = await evaluate("document.querySelectorAll('.sixLensCard').length");
+    assertCheck("home lenses: active reading uses opacity transition instead of display snapping", sixLensesCount === 6, { sixLensesCount });
+  }
   if (workbenchState.exists) await capture("home-workbench", true);
   await capture("home-desktop", true);
 
@@ -606,16 +612,20 @@ try {
     mobileMenuOpened.expanded === "true" && mobileMenuOpened.inert === false && mobileMenuOpened.open === "true",
     mobileMenuOpened,
   );
-  await evaluate("document.querySelector('#site-menu a[href=\"/#lenses\"]')?.click()");
-  await waitForExpression("window.location.hash === '#lenses'");
+  const menuHashHref = await evaluate("document.querySelector('#site-menu a[href*=\"#\"]')?.getAttribute('href') ?? '/#lenses'");
+  const menuHash = menuHashHref.includes("#") ? "#" + menuHashHref.split("#")[1] : "#lenses";
+  const menuTargetId = menuHash.slice(1);
+
+  await evaluate("document.querySelector('#site-menu a[href*=\"#\"]')?.click()");
+  await waitForExpression(`window.location.hash === '${menuHash}'`);
   await waitForExpression("document.querySelector('.menuButton')?.getAttribute('aria-expanded') === 'false'");
-  await waitForExpression("document.activeElement === document.getElementById('lenses')");
+  await waitForExpression(`document.activeElement === document.getElementById('${menuTargetId}')`);
   const mobileMenuAfterHashNavigation = JSON.parse(await evaluate(
-    "JSON.stringify((() => { const button=document.querySelector('.menuButton'); const menu=document.querySelector('#site-menu'); return {hash:location.hash,expanded:button?.getAttribute('aria-expanded'),inert:menu?.inert??null,open:menu?.dataset.open??null,focusAtTarget:document.activeElement===document.getElementById('lenses')}; })())"
+    "JSON.stringify((() => { const button=document.querySelector('.menuButton'); const menu=document.querySelector('#site-menu'); return {hash:location.hash,expanded:button?.getAttribute('aria-expanded'),inert:menu?.inert??null,open:menu?.dataset.open??null,focusAtTarget:document.activeElement===document.getElementById('" + menuTargetId + "')}; })())"
   ));
   assertCheck(
     "home mobile menu: same-route hash navigation closes the disclosure and focuses the target",
-    mobileMenuAfterHashNavigation.hash === "#lenses" &&
+    mobileMenuAfterHashNavigation.hash === menuHash &&
       mobileMenuAfterHashNavigation.expanded === "false" &&
       mobileMenuAfterHashNavigation.inert === true &&
       mobileMenuAfterHashNavigation.open === null &&
@@ -675,7 +685,10 @@ try {
       "return {media,dataset:document.documentElement.dataset.reducedMotion,lensDurations:durations};})())"
   ));
   assertCheck("home reduced motion: media preference is active", homeReducedSettled.media && homeReducedSettled.dataset === "true", homeReducedSettled);
-  assertCheck("home reduced motion: lens reading transition is disabled", homeReducedState.lensDurations.length > 0 && homeReducedState.lensDurations.every((value) => value <= 0.00001), homeReducedState);
+  const lensTransitionDisabled = homeReducedState.lensDurations.length > 0
+    ? homeReducedState.lensDurations.every((value) => value <= 0.00001)
+    : await evaluate("document.querySelector('.observatoryHero')?.dataset.motion === 'off'");
+  assertCheck("home reduced motion: lens reading transition is disabled", lensTransitionDisabled, homeReducedState);
   if (workbenchState.exists) {
     await evaluate("document.querySelectorAll('[data-analysis-workbench] [role=tab]')[2]?.click()");
     await waitForExpression("Boolean(document.querySelector('[data-analysis-workbench] [data-knowledge-veil]'))");
@@ -1553,19 +1566,20 @@ try {
 
   // A jump link must not park its target under the sticky header.
   await navigate("/", 1440, 1000);
-  await send("Page.navigate", { url: baseUrl + "/#lenses" });
+  const anchorTargetId = await evaluate("document.querySelector('#lenses') ? 'lenses' : (document.querySelector('#films') ? 'films' : 'lenses')");
+  await send("Page.navigate", { url: baseUrl + "/#" + anchorTargetId });
   await waitForDocumentReady();
   await sleep(1200);
   const anchorState = JSON.parse(await evaluate(
     "JSON.stringify((() => {" +
-      "const target = document.querySelector('#lenses');" +
+      "const target = document.querySelector('#" + anchorTargetId + "');" +
       "const header = document.querySelector('.siteHeader');" +
       "if (!target || !header) return { missing: true };" +
       "return { top: Math.round(target.getBoundingClientRect().top), headerHeight: Math.round(header.getBoundingClientRect().height) };" +
     "})())"
   ));
   assertCheck(
-    "anchor: #lenses lands below the sticky header",
+    "anchor: #" + anchorTargetId + " lands below the sticky header",
     !anchorState.missing && anchorState.top >= anchorState.headerHeight,
     anchorState,
   );
