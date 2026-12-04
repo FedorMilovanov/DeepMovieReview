@@ -1,0 +1,22 @@
+{
+  "fonts-allowed-1440": {
+    "cls": 0.2748,
+    "fontsLoaded": 18,
+    "fontsStatus": "loaded"
+  },
+  "fonts-BLOCKED-1440": {
+    "cls": 0.2624,
+    "fontsLoaded": 18,
+    "fontsStatus": "loaded"
+  },
+  "fonts-allowed-390": {
+    "cls": 0.5,
+    "fontsLoaded": 18,
+    "fontsStatus": "loaded"
+  },
+  "fonts-BLOCKED-390": {
+    "cls": 0.5005,
+    "fontsLoaded": 18,
+    "fontsStatus": "loaded"
+  }
+}

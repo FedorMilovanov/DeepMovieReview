@@ -406,7 +406,18 @@ for (const engine of requested) {
             assert.doesNotMatch(method, /хеш повторно не пересчитан|не означает, что её прослушали|remains draft|scene-by-scene|Dialogue basis/i);
             await page.goto(`${base}/films/the-truman-show/article?spoilers=FULL`, { waitUntil: "domcontentloaded" });
             const closing = await page.locator(".articleClosing").innerText();
-            assert.match(closing, /4 ноября 2026 года исходный MKV независимо пересчитан по SHA-256 и размеру/i);
+            // OCTANT R42 / D47. R31 (eadb8af) moved the method out of reader prose
+            // into the registry: the container name and the hash algorithm are
+            // asserted above, on .filmMethodMeta, where they belong. Three sibling
+            // assertions were updated then; this fourth one was missed, and
+            // because this instrument was never run locally the stale expectation
+            // survived eleven rounds until CI finally reached the browser step.
+            // No limit is dropped: the recount date, the fact of the recount, the
+            // match against the registry and the sampling caveat are all required,
+            // and the closing must now also distinguish a notes update from a new
+            // editorial revision — a positive fact the old wording did not carry.
+            assert.match(closing, /4 ноября 2026 года.*независимо пересчитан.*совпал с реестром/i);
+            assert.match(closing, /обновление примечаний, а не новая редакция разбора/i);
             assert.match(closing, /полного непрерывного просмотра со звуком это не заменяет/i);
           });
         }

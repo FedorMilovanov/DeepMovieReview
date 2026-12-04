@@ -346,6 +346,11 @@ article.filmKnowledgeFog {
 .filmMethodMeta strong {
   font-weight: 500;
   line-height: 1.4;
+  /* R57 / D75: the edition line carries long unbreakable tokens. The narrow
+     breakpoint already broke them; at 1440px under a reader's WCAG 1.4.12
+     spacing the same line still ran 48px past the viewport and .appShell
+     clipped it. Breaking is not a narrow-screen concern, so it lives here. */
+  overflow-wrap: anywhere;
 }
 
 .filmSourceList {

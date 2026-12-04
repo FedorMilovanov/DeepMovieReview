@@ -1,0 +1,18 @@
+{
+  "early": {
+    "outlineInArticle": 468,
+    "readingOutlineInArticle": 0,
+    "slot": 0,
+    "slotChildren": 0,
+    "targetAbs": 14844,
+    "docH": 23999
+  },
+  "late": {
+    "outlineInArticle": null,
+    "readingOutlineInArticle": null,
+    "slot": 44,
+    "slotChildren": 1,
+    "targetAbs": 14376,
+    "docH": 24024
+  }
+}

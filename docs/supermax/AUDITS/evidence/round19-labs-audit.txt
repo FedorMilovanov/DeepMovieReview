@@ -1,0 +1,49 @@
+ROUND 19 — LABS AS PROMOTION CANDIDATES: FIRST MEASURED AUDIT
+Target: candidate server 127.0.0.1:3111 (worktree wt-eng d820fae), chromium 153 headless, playwright 1.64.1.
+Probe: /tmp/arena-browser/audit19-labs.mjs ; raw rows: round19-labs-audit.json (21 rows).
+axe config identical to scripts/accessibility-audit.mjs (wcag2a/aa, wcag21a/aa, wcag22aa, best-practice + label-content-name-mismatch).
+
+== DESKTOP 1440x900 ==
+route | words | img | canvas | interactive | headings | longtasks | CLS | axe violations/nodes
+/labs/six-lenses | 198 | 0 | 0 | 8 | 3 | 1 | 0.0041 | 0/0
+/labs/scene-autopsy | 317 | 0 | 0 | 5 | 5 | 2 | 0.0539 | 0/0
+/labs/living-frame | 425 | 0 | 0 | 6 | 4 | 2 | 0.0025 | 0/0
+/labs/moral-lens | 176 | 0 | 0 | 5 | 2 | 1 | 0.0255 | 0/0
+/labs/narrative-permission | 242 | 0 | 0 | 6 | 7 | 1 | 0.0045 | 0/0
+/labs/relationship-observatory | 196 | 0 | 0 | 6 | 4 | 1 | 0.0044 | 0/0
+/films/the-truman-show/article?spoilers=full | 5869 | 36 | 1 | 561 | 289 | 4 | 0.0278 | 0/0
+/films/the-truman-show/making | 12378 | 1 | 0 | 411 | 47 | 2 | 0.0001 | 0/0
+/films/the-truman-show?spoilers=ENDING | 5438 | 36 | 0 | 521 | 271 | 3 | 0.0278 | 0/0
+
+== MOBILE 390x900 ==
+route | words | CLS | axe violations/nodes
+/labs/six-lenses | 179 | 0.0019 | 0/0
+/labs/scene-autopsy | 317 | 0.0841 | 0/0
+/labs/living-frame | 425 | 0.0301 | 0/0
+/labs/moral-lens | 176 | 0.0328 | 0/0
+/labs/narrative-permission | 242 | 0.0515 | 0/0
+/labs/relationship-observatory | 193 | 0.026 | 0/0
+
+== REDUCED MOTION 1440 (DOM survival) ==
+/labs/six-lenses | words=198 | canvas=0
+/labs/scene-autopsy | words=317 | canvas=0
+/labs/living-frame | words=441 | canvas=0
+/labs/moral-lens | words=176 | canvas=0
+/labs/narrative-permission | words=242 | canvas=0
+/labs/relationship-observatory | words=196 | canvas=0
+
+== DERIVED ==
+Average rendered words: labs=259 ; canonical=7895 ; ratio=30.5x
+Richest lab=425 words vs thinnest canonical=5438 words (12.8x)
+Interactive elements: labs 5-8 vs canonical 411-561. Headings: labs 2-7 vs canonical 47-289.
+Images: labs 0 on every route (no real stills wired) vs canonical article/film 36.
+axe: 0 violations / 0 nodes across all 15 scanned rows (6 labs @1440, 6 labs @390, 3 canonical @1440).
+Mobile CLS >0.025 on 5 of 6 labs; worst scene-autopsy 0.0841 mobile / 0.0539 desktop.
+Fixture strings rendered to the user: scene-autopsy shows "Character A/B" x6 at BOTH widths.
+Reduced motion: word counts preserved (living-frame 425 -> 441), canvas=0 => semantic DOM survives without motion.
+
+== HONEST LIMITS ==
+canvas=0 on ALL labs in this headless environment => the R3F/WebGPU layer did NOT mount here;
+this audit measures the DOM/semantic layer only. GPU cost, frame budget and INP are NOT measured.
+No Firefox/WebKit, no physical assistive tech, no production deployment measured.
+Word counts are rendered innerText of <main>, not source-file counts (round 16 measured source: dossier 8949 words).

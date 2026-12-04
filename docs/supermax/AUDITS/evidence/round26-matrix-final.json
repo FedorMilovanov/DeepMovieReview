@@ -1,0 +1,469 @@
+{
+  "revision": "3d53ebf8b59fce741e2cf6c94c1ac836654ab1f3",
+  "playwright": "1.64.1",
+  "base": "http://127.0.0.1:3717",
+  "runs": 3,
+  "thresholds": {
+    "maxCls": 0.02,
+    "maxDelta": 8
+  },
+  "results": [
+    {
+      "width": 390,
+      "entry": "article-top",
+      "mode": "cold",
+      "run": 1,
+      "cls": 0,
+      "landingDelta": null,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "entry": "article-top",
+      "mode": "cold",
+      "run": 2,
+      "cls": 0,
+      "landingDelta": null,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "entry": "article-top",
+      "mode": "cold",
+      "run": 3,
+      "cls": 0,
+      "landingDelta": null,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "entry": "article-top",
+      "mode": "warm",
+      "run": 1,
+      "cls": 0,
+      "landingDelta": null,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "entry": "article-top",
+      "mode": "warm",
+      "run": 2,
+      "cls": 0,
+      "landingDelta": null,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "entry": "article-top",
+      "mode": "warm",
+      "run": 3,
+      "cls": 0,
+      "landingDelta": null,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "entry": "article-anchor",
+      "mode": "cold",
+      "run": 1,
+      "cls": 0,
+      "landingDelta": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "entry": "article-anchor",
+      "mode": "cold",
+      "run": 2,
+      "cls": 0,
+      "landingDelta": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "entry": "article-anchor",
+      "mode": "cold",
+      "run": 3,
+      "cls": 0,
+      "landingDelta": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "entry": "article-anchor",
+      "mode": "warm",
+      "run": 1,
+      "cls": 0,
+      "landingDelta": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "entry": "article-anchor",
+      "mode": "warm",
+      "run": 2,
+      "cls": 0,
+      "landingDelta": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "entry": "article-anchor",
+      "mode": "warm",
+      "run": 3,
+      "cls": 0,
+      "landingDelta": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "entry": "evidence-anchor",
+      "mode": "cold",
+      "run": 1,
+      "cls": 0,
+      "landingDelta": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "entry": "evidence-anchor",
+      "mode": "cold",
+      "run": 2,
+      "cls": 0,
+      "landingDelta": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "entry": "evidence-anchor",
+      "mode": "cold",
+      "run": 3,
+      "cls": 0,
+      "landingDelta": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "entry": "evidence-anchor",
+      "mode": "warm",
+      "run": 1,
+      "cls": 0,
+      "landingDelta": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "entry": "evidence-anchor",
+      "mode": "warm",
+      "run": 2,
+      "cls": 0,
+      "landingDelta": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "entry": "evidence-anchor",
+      "mode": "warm",
+      "run": 3,
+      "cls": 0,
+      "landingDelta": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "entry": "article-top",
+      "mode": "cold",
+      "run": 1,
+      "cls": 0.0008,
+      "landingDelta": null,
+      "shifts": [
+        {
+          "value": 0.0008,
+          "startTime": 314,
+          "sources": [
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "entry": "article-top",
+      "mode": "cold",
+      "run": 2,
+      "cls": 0.0008,
+      "landingDelta": null,
+      "shifts": [
+        {
+          "value": 0.0008,
+          "startTime": 303,
+          "sources": [
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "entry": "article-top",
+      "mode": "cold",
+      "run": 3,
+      "cls": 0.0008,
+      "landingDelta": null,
+      "shifts": [
+        {
+          "value": 0.0008,
+          "startTime": 334,
+          "sources": [
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "entry": "article-top",
+      "mode": "warm",
+      "run": 1,
+      "cls": 0.0008,
+      "landingDelta": null,
+      "shifts": [
+        {
+          "value": 0.0008,
+          "startTime": 320,
+          "sources": [
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "entry": "article-top",
+      "mode": "warm",
+      "run": 2,
+      "cls": 0.0008,
+      "landingDelta": null,
+      "shifts": [
+        {
+          "value": 0.0008,
+          "startTime": 279,
+          "sources": [
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "entry": "article-top",
+      "mode": "warm",
+      "run": 3,
+      "cls": 0.0008,
+      "landingDelta": null,
+      "shifts": [
+        {
+          "value": 0.0008,
+          "startTime": 255,
+          "sources": [
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "entry": "article-anchor",
+      "mode": "cold",
+      "run": 1,
+      "cls": 0.0008,
+      "landingDelta": 0,
+      "shifts": [
+        {
+          "value": 0.0008,
+          "startTime": 286,
+          "sources": [
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "entry": "article-anchor",
+      "mode": "cold",
+      "run": 2,
+      "cls": 0.0008,
+      "landingDelta": 0,
+      "shifts": [
+        {
+          "value": 0.0008,
+          "startTime": 325,
+          "sources": [
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "entry": "article-anchor",
+      "mode": "cold",
+      "run": 3,
+      "cls": 0.0008,
+      "landingDelta": 0,
+      "shifts": [
+        {
+          "value": 0.0008,
+          "startTime": 323,
+          "sources": [
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "entry": "article-anchor",
+      "mode": "warm",
+      "run": 1,
+      "cls": 0.0008,
+      "landingDelta": 0,
+      "shifts": [
+        {
+          "value": 0.0008,
+          "startTime": 325,
+          "sources": [
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "entry": "article-anchor",
+      "mode": "warm",
+      "run": 2,
+      "cls": 0.0008,
+      "landingDelta": 0,
+      "shifts": [
+        {
+          "value": 0.0008,
+          "startTime": 284,
+          "sources": [
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "entry": "article-anchor",
+      "mode": "warm",
+      "run": 3,
+      "cls": 0.0008,
+      "landingDelta": 0,
+      "shifts": [
+        {
+          "value": 0.0008,
+          "startTime": 252,
+          "sources": [
+            "NAV.siteNav"
+          ]
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "entry": "evidence-anchor",
+      "mode": "cold",
+      "run": 1,
+      "cls": 0,
+      "landingDelta": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "entry": "evidence-anchor",
+      "mode": "cold",
+      "run": 2,
+      "cls": 0,
+      "landingDelta": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "entry": "evidence-anchor",
+      "mode": "cold",
+      "run": 3,
+      "cls": 0,
+      "landingDelta": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "entry": "evidence-anchor",
+      "mode": "warm",
+      "run": 1,
+      "cls": 0,
+      "landingDelta": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "entry": "evidence-anchor",
+      "mode": "warm",
+      "run": 2,
+      "cls": 0,
+      "landingDelta": 0,
+      "shifts": [],
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "entry": "evidence-anchor",
+      "mode": "warm",
+      "run": 3,
+      "cls": 0,
+      "landingDelta": 0,
+      "shifts": [],
+      "pageErrors": []
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,142 @@
+{
+  "browser": "chromium",
+  "base": "http://127.0.0.1:3919",
+  "revision": "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
+  "completed": true,
+  "results": [
+    {
+      "label": "DIVE Sirius phone: inspect, branch, classify, reconsider, return",
+      "status": "pass"
+    },
+    {
+      "label": "DIVE Sirius desktop: inspect, branch, classify, reconsider, return",
+      "status": "pass"
+    },
+    {
+      "label": "full article and SIRIUS round trip on phone",
+      "status": "pass"
+    },
+    {
+      "label": "reader journey phone: entry, opening, evidence, full text and legacy links",
+      "status": "pass"
+    },
+    {
+      "label": "full article and SIRIUS round trip on desktop",
+      "status": "pass"
+    },
+    {
+      "label": "reader journey desktop: entry, opening, evidence, full text and legacy links",
+      "status": "pass"
+    },
+    {
+      "label": "outline phone: real wheel, panel, Escape, every link",
+      "status": "pass"
+    },
+    {
+      "label": "outline small-phone: real wheel, panel, Escape, every link",
+      "status": "pass"
+    },
+    {
+      "label": "outline landscape: real wheel, panel, Escape, every link",
+      "status": "pass"
+    },
+    {
+      "label": "outline desktop: real wheel, panel, Escape, every link",
+      "status": "pass"
+    },
+    {
+      "label": "menu / keyboard: hash, focus, next Tab, history",
+      "status": "pass"
+    },
+    {
+      "label": "menu / mouse: hash, focus, next Tab, history",
+      "status": "pass"
+    },
+    {
+      "label": "menu /films keyboard: hash, focus, next Tab, history",
+      "status": "pass"
+    },
+    {
+      "label": "menu /films mouse: hash, focus, next Tab, history",
+      "status": "pass"
+    },
+    {
+      "label": "headlines: article and making retain readable line spacing",
+      "status": "pass"
+    },
+    {
+      "label": "journal card stays spoiler-free while the catalogue carries the jacket",
+      "status": "pass"
+    },
+    {
+      "label": "hero motion contract: still plate, owner's films via seamless loop",
+      "status": "pass"
+    },
+    {
+      "label": "journal emblem is a single frozen video surface with natural playback",
+      "status": "pass"
+    },
+    {
+      "label": "touch and reduced-motion entry keep the emblem as its poster",
+      "status": "pass"
+    },
+    {
+      "label": "desktop navigation reselects the journal fragment with keyboard focus",
+      "status": "pass"
+    },
+    {
+      "label": "footer: settings panel is opaque over underlying text",
+      "status": "pass"
+    },
+    {
+      "label": "menu: Escape returns focus; a repeated same-hash link scrolls back to the section",
+      "status": "pass"
+    },
+    {
+      "label": "outline mouse: repeated hash and back/forward history",
+      "status": "pass"
+    },
+    {
+      "label": "outline keyboard: first and last projected links at every spoiler level",
+      "status": "pass"
+    },
+    {
+      "label": "outline: delayed fragment completion retains heading focus",
+      "status": "pass"
+    },
+    {
+      "label": "outline: long-distance and repeated same-hash jumps with motion enabled",
+      "status": "pass"
+    },
+    {
+      "label": "print media exposes closed support and context without changing screen state",
+      "status": "pass"
+    },
+    {
+      "label": "safe-area insets: landscape and portrait controls, text, and panel",
+      "status": "pass"
+    },
+    {
+      "label": "zoom reflow equivalents at 200% and 400%",
+      "status": "pass"
+    },
+    {
+      "label": "Chromium A4 PDFs: light/dark × backgrounds × open/closed",
+      "status": "pass"
+    },
+    {
+      "label": "Chromium A4 PDFs: all spoiler levels, with and without JavaScript",
+      "status": "pass"
+    },
+    {
+      "label": "fallback contents works when scripts are blocked",
+      "status": "pass"
+    }
+  ],
+  "failures": [
+    {
+      "label": "outline: modified click opens the projected fragment in a new tab",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+    }
+  ]
+}

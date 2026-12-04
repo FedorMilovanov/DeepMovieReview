@@ -38,7 +38,15 @@ final class NativeGestureTests: XCTestCase {
                 "Safari native onboarding is visible but its Close button is unavailable")
             XCTAssertTrue(closeSafariOnboarding.isHittable,
                 "Safari native onboarding Close button is not hittable")
+            // R82 / W58. On 21b9aab this exact assertion failed on the host and
+            // the receipt carried NO screenshot of the blocking overlay, so it
+            // cannot distinguish a dismissal still animating from a tip that
+            // stayed put. Capture the real screen on both sides of the tap.
+            // Diagnostics only: the verdict below is unchanged, because the
+            // evidence does not yet say which of the two it is.
+            capture("DMR-safari-onboarding-before-close")
             closeSafariOnboarding.tap()
+            capture("DMR-safari-onboarding-after-close")
             XCTAssertFalse(safariOnboarding.exists,
                 "Safari native onboarding remained visible after a real Close tap")
         }

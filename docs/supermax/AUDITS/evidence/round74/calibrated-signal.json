@@ -1,0 +1,83 @@
+{
+  "baseUrl": "http://127.0.0.1:3919",
+  "route": "/films/the-truman-show/article?spoilers=major",
+  "outDir": "docs/supermax/AUDITS/evidence/round74",
+  "browser": "153.0.8010.0",
+  "rows": [
+    {
+      "name": "healthy",
+      "stylesheet": "2rxy1ize8hakl.css",
+      "sizeReporting": "populated",
+      "loadFired": true,
+      "countSuspected": [],
+      "suspected": [],
+      "zeroResponseCount": 0,
+      "sameOriginEntryCount": 26,
+      "zeroResponse": []
+    },
+    {
+      "name": "cancelled",
+      "stylesheet": "2rxy1ize8hakl.css",
+      "sizeReporting": "populated",
+      "loadFired": true,
+      "countSuspected": [],
+      "suspected": [],
+      "zeroResponseCount": 1,
+      "sameOriginEntryCount": 24,
+      "zeroResponse": [
+        {
+          "name": "2rxy1ize8hakl.css",
+          "type": "link",
+          "kind": "styles",
+          "responseEnd": 231
+        }
+      ]
+    },
+    {
+      "name": "empty-200",
+      "stylesheet": "2rxy1ize8hakl.css",
+      "sizeReporting": "populated",
+      "loadFired": true,
+      "countSuspected": [],
+      "suspected": [],
+      "zeroResponseCount": 0,
+      "sameOriginEntryCount": 24,
+      "zeroResponse": []
+    },
+    {
+      "name": "http-500",
+      "stylesheet": "2rxy1ize8hakl.css",
+      "sizeReporting": "populated",
+      "loadFired": true,
+      "countSuspected": [],
+      "suspected": [],
+      "zeroResponseCount": 0,
+      "sameOriginEntryCount": 24,
+      "zeroResponse": []
+    },
+    {
+      "name": "stalled",
+      "stylesheet": "2rxy1ize8hakl.css",
+      "sizeReporting": "populated",
+      "loadFired": false,
+      "countSuspected": [
+        "styles"
+      ],
+      "suspected": [
+        "styles"
+      ],
+      "zeroResponseCount": 0,
+      "sameOriginEntryCount": 16,
+      "zeroResponse": []
+    }
+  ],
+  "chromiumCalibrates": true,
+  "healthyNamesNothing": true,
+  "cancelledStillObserved": true,
+  "cancelledNotClaimedAsHolderWhenLoadFired": true,
+  "stalledNamedAsHolder": true,
+  "empty200NotNamed": true,
+  "http500NotNamedBySizeSignal": true,
+  "webkitNotRunLocally": true,
+  "webkitShapePinnedInTest": "W33 replays the exact recorded CI payload shape: all sizes zero => UNMEASURED, no holder"
+}

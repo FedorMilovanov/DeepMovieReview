@@ -57,6 +57,22 @@ public/og/*.png
 
 # Portable accessibility audit evidence
 a11y-report/
+deep-link-report/
+route-stability-report/
+reader-handover-report/
+spoiler-contract-report/
+
+# Local payload-budget runtime report (scripts/payload-budget-audit.mjs output)
+payload-audit/
+
+# Local labs accessibility runtime report (scripts/labs-accessibility-audit.mjs output)
+labs-a11y-report/
+
+# Local text-spacing runtime report (scripts/text-spacing-audit.mjs output)
+text-spacing-report/
+
+# Local visual acceptance runtime report (scripts/visual-acceptance-audit.mjs output)
+visual-acceptance-report/
 
 # Actual desktop screen-reader transcripts and screenshots
 at-report/

@@ -1,0 +1,36 @@
+ROUND 14 — RESIDUAL AXE (spoilerControl landmark-unique) FIXED ON P4 => 31/0
+P4 union re-assembled (round-10 recipe + round-13 layout correction) + variant B + label fix.
+
+DEFECT (round 10): SpoilerLevelControl hard-codes aria-label="Уровень спойлеров"; rendered at TWO sites
+in P4 (E81 article-view articleSpoilerBar:470 + ENG films/[slug]/page.tsx:210) => two identical nav landmarks
+=> axe landmark-unique violation (2 FAIL on chromium-1440-2 / -390-2, /films/the-truman-show?spoilers=ENDING).
+
+FIX (minimal, owner-revisitable):
+  1. spoiler-level-control.tsx: add optional label?: string prop, default "Уровень спойлеров";
+     nav aria-label={label}. Default preserves every existing single-control page (ENG, etc.).
+  2. article-view.tsx articleSpoilerBar call-site: label="Уровень спойлеров в статье" (distinct).
+     film-page call-site keeps default. Two landmarks now have distinct accessible names.
+
+RENDERED PROOF (curl ?spoilers=ENDING):
+  1 aria-label="Уровень спойлеров в статье"  (article control)
+  1 aria-label="Уровень спойлеров"          (film-page control)
+
+AXE RESULT:
+  axe: 31 scans; 0 separate rendered assessments; 0 failures. Raw incomplete results retained; see a11y-report/summary.json.
+  P4 baseline (round 10/13) was 31/2 => label fix removes BOTH failures => 31/0 (matches ENG).
+
+GATES ON P4+LABELFIX BUILD:
+  tsc: 0 errors
+  lint: Found 0 warnings and 0 errors.
+  ℹ tests 214
+  ℹ pass 214
+  ℹ fail 0
+
+N10 NOT REGRESSED (variant B still present):
+  CLS 1440: 0.0277 390: 0 (both good <0.1; run-variance vs R13 0.0008/0.0099)
+  focused: True True | targetTop: 160 140 | noJS links: 5
+
+OWNER DECISION: distinct labels (chosen here, verified) vs single shared control. Distinct labels is the
+minimal change that keeps both controls (article bar + page bar) and clears axe. A single control would
+require removing one render site — a product/UX decision. Both are valid; distinct labels is verified 31/0.
+Experiment reverted; worktree clean; server stopped. Not a delivery.

@@ -38,10 +38,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .filmMethodMeta strong {
-    overflow-wrap: anywhere;
-  }
-
   .filmObservationGrid > article,
   .filmCraftGrid > article,
   .filmDecisionOptions > article,

@@ -1,0 +1,55 @@
+ROUND 24 — READER-FACING COPY CENSUS (banalities, bureaucracy, provenance leaking into prose)
+Scope: src/data/films/** and src/components/** in the arena tree. 2602 reader-facing candidate lines.
+Method: quoted prose strings (>=20 chars, Cyrillic, with spaces) plus JSX text lines; comments excluded.
+
+== CATEGORY COUNTS (raw matches; the scanner double-counts a line matched as both string and JSX) ==
+  provenance-in-prose: 29
+  ai-cliche: 4
+
+== FINDING 1: THE PROSE CORPUS IS CLEAN ==
+kancelyarit 0, condescending-explainer 0, tech-jargon-reader-facing 0.
+The 4 ai-cliche matches are FALSE POSITIVES: "не просто смена постановщика, а ..." and
+"не просто годами, а ..." are legitimate Russian contrast in factual sentences, not filler.
+=> the banality the owner saw is NOT in the article/dossier prose.
+
+== FINDING 2: PROVENANCE PRINTED TO THE READER (the real defect) ==
+The registry doctrine already forbids it — src/data/film-illustrations.ts:8:
+  "Illustration captions remain provenance in the model, not visible prose under the picture."
+The validator REQUIRES the model caption to contain "не кадр" (src/lib/film-article-integrity.ts:366-368),
+and tests/regression.test.ts:5676 asserts a caption without it fails. So the caption must stay in the
+MODEL; the defect is rendering it to the reader.
+
+Offenders in CANDIDATE branches (cannot be edited from this branch):
+  GM-02 42232aa  src/components/film-article/article-view.tsx:86
+    <figcaption>Авторская иллюстрация · {block.caption}</figcaption>
+    captions begin with "Карикатура:" and end with "Рисунок, не кадр из фильма." => the reader sees
+    "Авторская иллюстрация · Карикатура: ... Рисунок, не кадр из фильма." — exactly the owner complaint.
+  ENG d820fae    src/components/film-article/article-view.tsx (same pattern)
+  GM-02 42232aa  src/components/film-study/scene-study.tsx:134  <span>Авторская иллюстрация · не кадр фильма</span>
+The arena/main tree does NOT render that figcaption — main already keeps provenance in alt only.
+
+Offenders in THIS tree (fixed this round):
+  src/components/film-article/production-view.tsx:203-205 visible figcaption
+    "Оригинальная иллюстрация «Глубоких вод» · не кадр из фильма" -> removed; provenance moved into alt.
+  src/components/film-media-frame.tsx:48-49 visible meta strip metaLeft="Иллюстрация"
+    metaRight="редакционная"/"платформенный арт" -> removed; the screen-reader-only label already
+    carries honest provenance (src/components/living-frame.tsx:233 renders it visuallyHidden).
+
+== FINDING 3: ENGINEERING VOCABULARY AS UI HEADINGS IN LABS ==
+15 uppercase English schema labels are rendered as headings in src/components/labs/*.tsx:
+  VARIANTS, MEASUREMENTS, ACCEPTANCE CONTRACT, POINTER / FINE INPUT, PASS / FAIL RULES,
+  FIELD / FIXTURE EVIDENCE, COMPREHENSION GATES, FORM MATTERS, RELATIONSHIP / FIXTURE,
+  NO DEPTH / NO GPU, FEATURED CLAIM, PHASE A GATES, ONE FRAME / ONE DATA SOURCE, HOMEPAGE GATES.
+Acceptable inside a noindex prototype; forbidden in the canonical reading path (rule docs/09 §34).
+
+== GATES AFTER THE TWO COPY FIXES ==
+  regression: 169 tests / 168 pass / 1 fail (the same pre-existing cross-branch path failure)
+  tsc --noEmit: 0 errors ; eslint+oxlint: 0 warnings / 0 errors ; next build: exit 0
+  Side fix: eslint globalIgnores now excludes docs/supermax/AUDITS/evidence/** — the audit probes
+  published in rounds 22-23 were failing lint in this tree (require() in a .cjs, unused import).
+  That was a gap in my own publish gate: lint had been run only in candidate worktrees.
+
+== HONEST LIMITS ==
+Pattern census is a heuristic: it can miss paraphrased bureaucracy and can flag legitimate contrast.
+Every category above was manually reviewed; the 4 cliche hits were rejected as false positives.
+Candidate-branch offenders are reported, not edited: this session may only commit to its own branch.

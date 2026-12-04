@@ -1,0 +1,45 @@
+{
+ "route": "/films/the-truman-show/making",
+ "domPreloadLinks": 12,
+ "uniquePreloadHrefs": 6,
+ "fontNetworkRequests": 6,
+ "perFont": {
+  "inter-latin.woff2": 1,
+  "inter-cyrillic.woff2": 1,
+  "oswald-latin.woff2": 1,
+  "oswald-cyrillic.woff2": 1,
+  "jetbrains-mono-latin.woff2": 1,
+  "jetbrains-mono-cyrillic.woff2": 1
+ },
+ "preloadWarnings": []
+}
+{
+ "route": "/",
+ "domPreloadLinks": 12,
+ "uniquePreloadHrefs": 6,
+ "fontNetworkRequests": 6,
+ "perFont": {
+  "inter-latin.woff2": 1,
+  "inter-cyrillic.woff2": 1,
+  "oswald-latin.woff2": 1,
+  "oswald-cyrillic.woff2": 1,
+  "jetbrains-mono-latin.woff2": 1,
+  "jetbrains-mono-cyrillic.woff2": 1
+ },
+ "preloadWarnings": []
+}
+{
+ "route": "/films/the-truman-show/article?spoilers=full",
+ "domPreloadLinks": 6,
+ "uniquePreloadHrefs": 6,
+ "fontNetworkRequests": 6,
+ "perFont": {
+  "inter-latin.woff2": 1,
+  "inter-cyrillic.woff2": 1,
+  "oswald-latin.woff2": 1,
+  "oswald-cyrillic.woff2": 1,
+  "jetbrains-mono-latin.woff2": 1,
+  "jetbrains-mono-cyrillic.woff2": 1
+ },
+ "preloadWarnings": []
+}

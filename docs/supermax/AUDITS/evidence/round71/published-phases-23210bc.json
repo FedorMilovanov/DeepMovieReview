@@ -1,0 +1,169 @@
+{
+  "source": "summary.budget.phases of check 143986813898, verbatim",
+  "recordedPhasesClaimedByDigest": 94,
+  "publishedPhases": 40,
+  "deadlineMs": 480000,
+  "elapsedMs": 480002,
+  "phases": [
+    {
+      "label": "native zoom: navigating /films/the-truman-show/article?spoilers=full",
+      "ms": 773
+    },
+    {
+      "label": "native zoom: measuring /films/the-truman-show/article?spoilers=full",
+      "ms": 111
+    },
+    {
+      "label": "native zoom: navigating /films/the-truman-show/making",
+      "ms": 687
+    },
+    {
+      "label": "native zoom: measuring /films/the-truman-show/making",
+      "ms": 124
+    },
+    {
+      "label": "native zoom: navigating /films/the-truman-show?spoilers=none",
+      "ms": 790
+    },
+    {
+      "label": "native zoom: measuring /films/the-truman-show?spoilers=none",
+      "ms": 216
+    },
+    {
+      "label": "mobile VoiceOver Item Chooser",
+      "ms": 6637
+    },
+    {
+      "label": "mobile VoiceOver Item Chooser: recorded",
+      "ms": 3
+    },
+    {
+      "label": "mobile VoiceOver web content selection",
+      "ms": 68338
+    },
+    {
+      "label": "mobile VoiceOver web content selection: recorded",
+      "ms": 6
+    },
+    {
+      "label": "mobile VoiceOver web content chosen",
+      "ms": 9242
+    },
+    {
+      "label": "mobile VoiceOver web content chosen: recorded",
+      "ms": 25
+    },
+    {
+      "label": "mobile VoiceOver enter web area",
+      "ms": 5256
+    },
+    {
+      "label": "mobile VoiceOver enter web area: recorded",
+      "ms": 2
+    },
+    {
+      "label": "mobile VoiceOver describe skip link",
+      "ms": 4797
+    },
+    {
+      "label": "mobile VoiceOver describe skip link: recorded",
+      "ms": 90
+    },
+    {
+      "label": "mobile VoiceOver enter web area: native focus probed",
+      "ms": 23
+    },
+    {
+      "label": "mobile VoiceOver skip link verified",
+      "ms": 2
+    },
+    {
+      "label": "mobile scene table name",
+      "ms": 5281
+    },
+    {
+      "label": "mobile scene table name: recorded",
+      "ms": 6471
+    },
+    {
+      "label": "mobile first scene row",
+      "ms": 8750
+    },
+    {
+      "label": "mobile first scene row: recorded",
+      "ms": 4
+    },
+    {
+      "label": "mobile scene supports row",
+      "ms": 5336
+    },
+    {
+      "label": "mobile scene supports row: recorded",
+      "ms": 5
+    },
+    {
+      "label": "mobile scene supports control",
+      "ms": 5712
+    },
+    {
+      "label": "mobile scene supports control: recorded",
+      "ms": 5
+    },
+    {
+      "label": "mobile open scene supports",
+      "ms": 6640
+    },
+    {
+      "label": "mobile open scene supports: recorded",
+      "ms": 154
+    },
+    {
+      "label": "mobile evidence link in scene",
+      "ms": 5466
+    },
+    {
+      "label": "mobile evidence link in scene: recorded",
+      "ms": 7
+    },
+    {
+      "label": "mobile VoiceOver leave scene-table group 1",
+      "ms": 6325
+    },
+    {
+      "label": "mobile VoiceOver leave scene-table group 1: recorded",
+      "ms": 12
+    },
+    {
+      "label": "mobile evidence register name",
+      "ms": 11990
+    },
+    {
+      "label": "mobile evidence register name: recorded",
+      "ms": 9
+    },
+    {
+      "label": "mobile evidence register name: VoiceOver Describe Item",
+      "ms": 15683
+    },
+    {
+      "label": "mobile evidence register name: VoiceOver Describe Item: recorded",
+      "ms": 12
+    },
+    {
+      "label": "mobile evidence register name: locate named table in VoiceOver rotor",
+      "ms": 57488
+    },
+    {
+      "label": "mobile evidence register name: locate named table in VoiceOver rotor: recorded",
+      "ms": 5
+    },
+    {
+      "label": "mobile evidence register name: VoiceOver selected table description",
+      "ms": 7178
+    },
+    {
+      "label": "mobile evidence register name: VoiceOver selected table description: recorded",
+      "ms": 4771
+    }
+  ]
+}

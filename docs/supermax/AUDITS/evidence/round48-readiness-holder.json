@@ -1,0 +1,66 @@
+{
+  "defect": "D57",
+  "round": 48,
+  "hosted": {
+    "run": 46893260531,
+    "revision": "4c41bcdd7fc5f03a0c47dcfd1e6c19c856aa86e0",
+    "macosAT": {
+      "job": 143502748063,
+      "conclusion": "failure",
+      "messages": [
+        "Process completed with exit code 1.",
+        "safari-voiceover: Error: Native Safari page/fonts readiness timed out: http://127.0.0.1:3213/films; last observed {\"href\":\"http://127.0.0.1:3213/films\",\"readyState\":\"interactive\",\"fonts\":\"loaded\"}\n    at Object.goto (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/safari-desktop.mjs:87:15)\n    at async file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/assistive-audit.mjs:368:5"
+      ]
+    },
+    "windowsAT": "success",
+    "swiftCodeQL": "success",
+    "codeqlActions": "success",
+    "others": "queued"
+  },
+  "d51SecondRoute": {
+    "route": "/films",
+    "signature": "readyState interactive, fonts loaded, href matched",
+    "previousRoute": "/making (65e2871, run 46809196226)",
+    "chromiumCounterEvidence": {
+      "/films": {
+        "loadMs": 226,
+        "images": 1,
+        "eager": 0,
+        "lazy": 1,
+        "pendingAtLoad": 0,
+        "totalRequests": 19
+      },
+      "/making": {
+        "loadMs": 312,
+        "images": 1,
+        "eager": 1,
+        "lazy": 0,
+        "pendingAtLoad": 0,
+        "totalRequests": 17
+      }
+    },
+    "disposition": "product exonerated a second time; native Safari stand transient, BLOCKED_WITH_EVIDENCE"
+  },
+  "d55Prediction": "not exercised — this failure was readiness, not the eight-minute wall; the consumer digest remains unproven on a runner",
+  "fix": "read-only 'pending' probe (unfinished resource entries with responseEnd 0, incomplete images, counts), read ONLY on the timeout path; timeout message now carries 'unfinished {...}'. Bounded to 5 entries / 60-char names.",
+  "notWeakened": {
+    "readinessTimeoutMs": 90000,
+    "pollMs": 100,
+    "probeCostPerPoll": "unchanged"
+  },
+  "gates": {
+    "file": "tests/style-contract.test.mjs",
+    "tests": 91,
+    "mutations": {
+      "timeout drops holder payload": "91/90/1",
+      "holder probe inside poll loop": "91/87/4",
+      "second commit SHA in delivery row": "91/90/1",
+      "restored": "91/91/0"
+    }
+  },
+  "sideObservation": "/making eager hero sits below the fold at 1440x900 (top 910) — intentional hero eager, measured, not changed",
+  "limits": [
+    "native Safari unavailable locally: the holder probe is proven with an injected resource-timing context, not a live Safari run",
+    "the hosted readiness failure itself was not reproduced locally"
+  ]
+}

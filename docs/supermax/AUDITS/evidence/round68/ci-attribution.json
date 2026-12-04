@@ -1,0 +1,107 @@
+{
+  "runs": {
+    "main_4fc661bf": {
+      "runId": "42137196407",
+      "url": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/42137196407"
+    },
+    "branch_5ddfbe2": {
+      "runId": "47011653915",
+      "url": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47011653915"
+    }
+  },
+  "jobs": {
+    "app-shell": {
+      "main_4fc661bf": {
+        "jobId": 127628248844,
+        "conclusion": "failure",
+        "signatureMarkers": [
+          "locator.innerText: Timeout"
+        ]
+      },
+      "branch_5ddfbe2": {
+        "jobId": 143933165172,
+        "conclusion": "failure",
+        "signatureMarkers": [
+          "Load request cancelled",
+          "page.goto: Timeout"
+        ]
+      }
+    },
+    "Full CodeQL (javascript)": {
+      "main_4fc661bf": {
+        "jobId": 127628249073,
+        "conclusion": "success",
+        "signatureMarkers": []
+      },
+      "branch_5ddfbe2": {
+        "jobId": 143933165030,
+        "conclusion": "failure",
+        "signatureMarkers": []
+      }
+    },
+    "Native iOS Safari": {
+      "main_4fc661bf": {
+        "jobId": 127628249161,
+        "conclusion": "failure",
+        "signatureMarkers": [
+          "XCUITest failed or timed out"
+        ]
+      },
+      "branch_5ddfbe2": {
+        "jobId": 143933164609,
+        "conclusion": "failure",
+        "signatureMarkers": [
+          "The operation was aborted due to timeout"
+        ]
+      }
+    },
+    "Actual AT (macos-15)": {
+      "main_4fc661bf": {
+        "jobId": 127628249369,
+        "conclusion": "failure",
+        "signatureMarkers": [
+          "Link not found"
+        ]
+      },
+      "branch_5ddfbe2": {
+        "jobId": 143933165184,
+        "conclusion": "failure",
+        "signatureMarkers": [
+          "readiness timed out"
+        ]
+      }
+    }
+  },
+  "attribution": {
+    "Full CodeQL (javascript)": {
+      "verdict": "INTRODUCED_BY_OWN_COMMIT",
+      "ownCommit": "a9776fe",
+      "finding": "js/bad-tag-filter x2",
+      "paths": [
+        "docs/supermax/AUDITS/evidence/round63/script-scan-equivalence-probe.mjs:13",
+        "tests/style-contract.test.mjs:3289"
+      ],
+      "mainConclusion": "success",
+      "fixedIn": "R68"
+    },
+    "app-shell": {
+      "verdict": "JOB_ALREADY_RED_ON_MAIN",
+      "sameSurface": false,
+      "mainSurface": "reader-webkit locator.innerText timeout",
+      "branchSurface": "mobile-webkit page.goto load timeout, cancelled stylesheet"
+    },
+    "Native iOS Safari": {
+      "verdict": "JOB_ALREADY_RED_ON_MAIN",
+      "sameSurface": false,
+      "mainSurface": "XCUITest code 65",
+      "branchSurface": "TimeoutError aborted"
+    },
+    "Actual AT (macos-15)": {
+      "verdict": "JOB_ALREADY_RED_ON_MAIN",
+      "sameSurface": false,
+      "mainSurface": "spoken 'Link not found'",
+      "branchSurface": "Safari page/fonts readiness timeout"
+    }
+  },
+  "boundary": "Three jobs were already failing at the main base commit, but with DIFFERENT signatures. 'Same job red' is established; 'same defect' is NOT. No claim is made that the branch product changes are innocent of the mobile-webkit timeout."
+}

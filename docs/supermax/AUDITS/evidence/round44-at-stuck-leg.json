@@ -1,0 +1,19 @@
+{
+  "defect": "D51 (validation of R43 observability fix)",
+  "hostedRun": 46809196226,
+  "revision": "65e2871222a7",
+  "job": "Actual AT (macos-15)",
+  "jobId": 143214826171,
+  "failureAnnotation": "safari-voiceover: Error: Native Safari page/fonts readiness timed out: http://127.0.0.1:3213/films/the-truman-show/making; last observed {\"href\":\"http://127.0.0.1:3213/films/the-truman-show/making\",\"readyState\":\"interactive\",\"fonts\":\"loaded\"}\n    at Object.goto (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/safari-desktop.mjs:87:15)\n    at async file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/assistive-audit.mjs:350:5",
+  "stuckLeg": "readyState=interactive (href matches target, fonts=loaded)",
+  "phaseNotices": [
+    "safari-voiceover: native zoom: reading original browser geometry",
+    "safari-voiceover: article loaded; positioning real AT cursor",
+    "safari-voiceover: opening article",
+    "safari-voiceover: screen reader started",
+    "safari-voiceover: starting real screen reader",
+    "safari-voiceover: warming real public VoiceOver app/service",
+    "safari-voiceover: opening native Safari Apple Events window"
+  ],
+  "interpretation": "The R43 fix made the timeout name the stuck leg. readyState never reached complete in native Safari; href and fonts were ready. Chromium counter-evidence (round44-making-readystate-chromium.txt) shows /making reaches complete in ~330ms at 320/dpr3, 480/dpr2, 1440/dpr1 with zero pending/failed requests => product innocent, native-stand transient."
+}

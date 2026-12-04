@@ -1,0 +1,97 @@
+{
+  "measuredAt": "2026-12-01",
+  "candidateCommit": "1d69615b9b8b336a34462b6df38a998a3225ca20",
+  "headAtMeasurementTime": "bf568e5d985aa3913a494a26c0ed1b86b7072ebb (docs-only advance, code identical)",
+  "browser": "chromium",
+  "width": 390,
+  "route": "/",
+  "state": "page",
+  "question": "the owner's acceptance matrix attributes 2 of the 4 missing owners to .readingOutlinePosition",
+  "finding": "all four are inside ul.coverReelTrack (scroll-snap-type: x mandatory); none is inside a readingOutline",
+  "nodes": [
+    {
+      "sel": "div[data-upcoming=\"true\"] > .coverReelIndex[aria-hidden=\"true\"]",
+      "found": true,
+      "snapAncestor": {
+        "node": "ul.coverReelTrack",
+        "snap": "x mandatory",
+        "overflowX": "auto",
+        "overflowY": "auto"
+      },
+      "inReel": true,
+      "inOutline": false,
+      "chain": [
+        "span.coverReelIndex",
+        "div.coverReelLink.filmRow",
+        "li.coverReelCard",
+        "ul.coverReelTrack",
+        "section.coverReel",
+        "div.journalFilms.coverReelSection",
+        "main"
+      ]
+    },
+    {
+      "sel": "div[data-upcoming=\"true\"] > .coverReelCaption > .coverReelTitle > strong",
+      "found": true,
+      "snapAncestor": {
+        "node": "ul.coverReelTrack",
+        "snap": "x mandatory",
+        "overflowX": "auto",
+        "overflowY": "auto"
+      },
+      "inReel": true,
+      "inOutline": false,
+      "chain": [
+        "strong",
+        "span.coverReelTitle",
+        "span.coverReelCaption",
+        "div.coverReelLink.filmRow",
+        "li.coverReelCard",
+        "ul.coverReelTrack",
+        "section.coverReel"
+      ]
+    },
+    {
+      "sel": "div[data-upcoming=\"true\"] > .coverReelCaption > .coverReelTitle > .coverReelMeta > small:nth-child(1)",
+      "found": true,
+      "snapAncestor": {
+        "node": "ul.coverReelTrack",
+        "snap": "x mandatory",
+        "overflowX": "auto",
+        "overflowY": "auto"
+      },
+      "inReel": true,
+      "inOutline": false,
+      "chain": [
+        "small",
+        "span.coverReelMeta",
+        "span.coverReelTitle",
+        "span.coverReelCaption",
+        "div.coverReelLink.filmRow",
+        "li.coverReelCard",
+        "ul.coverReelTrack"
+      ]
+    },
+    {
+      "sel": "small[data-state=\"draft\"]",
+      "found": true,
+      "snapAncestor": {
+        "node": "ul.coverReelTrack",
+        "snap": "x mandatory",
+        "overflowX": "auto",
+        "overflowY": "auto"
+      },
+      "inReel": true,
+      "inOutline": false,
+      "chain": [
+        "small.coverReelAvailability",
+        "span.coverReelMeta",
+        "span.coverReelTitle",
+        "span.coverReelCaption",
+        "div.coverReelLink.filmRow",
+        "li.coverReelCard",
+        "ul.coverReelTrack"
+      ]
+    }
+  ]
+}

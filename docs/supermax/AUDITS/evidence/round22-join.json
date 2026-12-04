@@ -1,0 +1,141 @@
+{
+  "sceneId": "truman-sc-mococoa",
+  "anchor": "truman-article-duel-kitchen",
+  "beats": [
+    "kitchen-cocoa",
+    "kitchen-package",
+    "kitchen-tools",
+    "kitchen-call",
+    "kitchen-held"
+  ],
+  "trees": {
+    "GM-02_42232aa": {
+      "sceneResolves": true,
+      "evidenceResolved": 5,
+      "articleResolved": 5,
+      "rows": [
+        {
+          "beat": "kitchen-cocoa",
+          "evidenceResolves": true,
+          "articleResolves": true,
+          "blockWords": 68,
+          "evidenceWords": null,
+          "sectionTitle": "Брак, у которого есть спонсор",
+          "sectionWords": 313
+        },
+        {
+          "beat": "kitchen-package",
+          "evidenceResolves": true,
+          "articleResolves": true,
+          "blockWords": 52,
+          "evidenceWords": null,
+          "sectionTitle": "Брак, у которого есть спонсор",
+          "sectionWords": 313
+        },
+        {
+          "beat": "kitchen-tools",
+          "evidenceResolves": true,
+          "articleResolves": true,
+          "blockWords": 26,
+          "evidenceWords": null,
+          "sectionTitle": "Чья камера? Кухня и монитор",
+          "sectionWords": 74
+        },
+        {
+          "beat": "kitchen-call",
+          "evidenceResolves": true,
+          "articleResolves": true,
+          "blockWords": 52,
+          "evidenceWords": null,
+          "sectionTitle": "Брак, у которого есть спонсор",
+          "sectionWords": 313
+        },
+        {
+          "beat": "kitchen-held",
+          "evidenceResolves": true,
+          "articleResolves": true,
+          "blockWords": 43,
+          "evidenceWords": null,
+          "sectionTitle": "Чья камера? Кухня и монитор",
+          "sectionWords": 74
+        }
+      ],
+      "anchorBlockWords": 126,
+      "anchorSection": {
+        "title": "Брак, у которого есть спонсор",
+        "words": 313
+      },
+      "sumBlockWords": 241,
+      "sumEvidenceWords": 0,
+      "uniqueSectionWords": 387,
+      "sections": [
+        "Брак, у которого есть спонсор",
+        "Чья камера? Кухня и монитор"
+      ]
+    },
+    "main_based_arena": {
+      "sceneResolves": true,
+      "evidenceResolved": 5,
+      "articleResolved": 5,
+      "rows": [
+        {
+          "beat": "kitchen-cocoa",
+          "evidenceResolves": true,
+          "articleResolves": true,
+          "blockWords": 43,
+          "evidenceWords": null,
+          "sectionTitle": "Брак, у которого есть спонсор",
+          "sectionWords": 264
+        },
+        {
+          "beat": "kitchen-package",
+          "evidenceResolves": true,
+          "articleResolves": true,
+          "blockWords": 31,
+          "evidenceWords": null,
+          "sectionTitle": "Брак, у которого есть спонсор",
+          "sectionWords": 264
+        },
+        {
+          "beat": "kitchen-tools",
+          "evidenceResolves": true,
+          "articleResolves": true,
+          "blockWords": 26,
+          "evidenceWords": null,
+          "sectionTitle": "Чья камера? Кухня и монитор",
+          "sectionWords": 74
+        },
+        {
+          "beat": "kitchen-call",
+          "evidenceResolves": true,
+          "articleResolves": true,
+          "blockWords": 31,
+          "evidenceWords": null,
+          "sectionTitle": "Брак, у которого есть спонсор",
+          "sectionWords": 264
+        },
+        {
+          "beat": "kitchen-held",
+          "evidenceResolves": true,
+          "articleResolves": true,
+          "blockWords": 43,
+          "evidenceWords": null,
+          "sectionTitle": "Чья камера? Кухня и монитор",
+          "sectionWords": 74
+        }
+      ],
+      "anchorBlockWords": 126,
+      "anchorSection": {
+        "title": "Брак, у которого есть спонсор",
+        "words": 264
+      },
+      "sumBlockWords": 174,
+      "sumEvidenceWords": 0,
+      "uniqueSectionWords": 338,
+      "sections": [
+        "Брак, у которого есть спонсор",
+        "Чья камера? Кухня и монитор"
+      ]
+    }
+  }
+}

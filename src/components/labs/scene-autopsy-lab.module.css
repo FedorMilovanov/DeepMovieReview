@@ -17,8 +17,23 @@
 .intro {
   display: grid;
   gap: 1.25rem;
+  /* R57 / D75: a reader's WCAG 1.4.12 spacing (letter-spacing .12em,
+     word-spacing .16em, line-height 1.5) raises the min-content width of this
+     grid's single `auto` track past the viewport. Measured on the production
+     build at 320px: the moral-lens h1 lost 7.38px of glyphs to .appShell's
+     `overflow: clip`, and the relationship-observatory and scene-autopsy intro
+     boxes overflowed it by 8px and 6.36px. A shrinkable track plus breakable
+     words keeps every glyph reachable, at every width and every spacing. */
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: break-word;
   padding-bottom: clamp(3.5rem, 8vw, 7rem);
 }
+
+/* Grid items must be allowed to shrink below their min-content width. */
+.intro > * {
+  min-width: 0;
+}
+
 
 .kicker,
 .sceneTopline span,
@@ -186,6 +201,16 @@
   width: 38px;
   height: 38px;
   transform: translate(-50%, -50%);
+  /* R55 / D70: the index label is a text child of this circle. Without centering
+     it renders in the top-left corner of the content box, where the 1px ring
+     crosses the glyphs. Measured on the production build at 1440px with the
+     product's own pixel sampler: glyph pixels at (622,291) and (625,286) sit on
+     the active marker's --ink-1 ring at 1.101:1 and 1.296:1, and the sampled band
+     bottomed out at 1.044:1 against the required 4.5:1. Centering the label moves
+     it onto the marker's own fill (10.874:1 active) without changing any colour,
+     size, position or hit area of the marker itself. */
+  display: grid;
+  place-items: center;
   border: 1px solid rgba(242, 238, 230, 0.48);
   border-radius: 50%;
   background: rgba(3, 3, 3, 0.72);
@@ -213,6 +238,13 @@
   justify-content: space-between;
   gap: 1rem;
   padding-top: 0.8rem;
+  /* R54 / D67: this row sits over the scene media, not over the page canvas.
+     Measured with the product's own pixel sampler on the production build at
+     1440px: --ink-3 on the worst background pixel rgb(73, 71, 69) is 4.049:1,
+     below the 4.5:1 this micro-text needs. One step up the existing ink scale
+     measures 5.389:1 on the same pixel and keeps the metadata dimmer than the
+     primary ink. No new colour, no scrim, no type change. */
+  color: var(--ink-2);
 }
 
 .evidenceInspector {

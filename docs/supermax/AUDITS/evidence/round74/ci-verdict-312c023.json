@@ -1,0 +1,85 @@
+{
+  "head": "312c02359120feac47493060beb56a8a5d42225e",
+  "run": 47126554759,
+  "runConclusion": "failure",
+  "waitedForCompletion": true,
+  "note": "First round in three where the previous run was allowed to finish instead of being cancelled by my next push. R70 (d4388e7) and R72 (5c6fa12) both lost their verdicts that way.",
+  "failures": [
+    "app-shell",
+    "Actual AT (macos-15)"
+  ],
+  "successes": [
+    "Native iOS Safari",
+    "Swift CodeQL (native test harness)",
+    "Rendered contrast (firefox)",
+    "Rendered contrast (webkit)",
+    "Rendered contrast (chromium)",
+    "Full CodeQL (python)",
+    "Actual AT (windows-2022)",
+    "Full CodeQL (javascript)",
+    "Full CodeQL (actions)"
+  ],
+  "rows": [
+    {
+      "id": 144324439135,
+      "name": "Native iOS Safari",
+      "conclusion": "success"
+    },
+    {
+      "id": 144324439685,
+      "name": "Swift CodeQL (native test harness)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144324439691,
+      "name": "app-shell",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144324439817,
+      "name": "Rendered contrast (firefox)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144324439875,
+      "name": "Actual AT (macos-15)",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144324439984,
+      "name": "Rendered contrast (webkit)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144324440123,
+      "name": "Rendered contrast (chromium)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144324440134,
+      "name": "Full CodeQL (python)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144324440148,
+      "name": "Actual AT (windows-2022)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144324440150,
+      "name": "Full CodeQL (javascript)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144324440349,
+      "name": "Full CodeQL (actions)",
+      "conclusion": "success"
+    }
+  ],
+  "changes": {
+    "nativeIosSafari": "SUCCESS at 312c023 after failure at 23210bc and 0e16fc6. Non-deterministic job; causation with my changes neither established nor denied.",
+    "renderedContrastWebkit": "SUCCESS, but 0 alpha defects occurred — W39 was not exercised. Not evidence of a fix.",
+    "appShell": "FAILURE, same load timeout; suspected [] confirms W36 removed the fabricated holders on this transport too.",
+    "actualAtMacos": "FAILURE at native readiness, not the deadline, so W35 budget window still not exercised."
+  }
+}

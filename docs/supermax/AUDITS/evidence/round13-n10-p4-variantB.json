@@ -1,0 +1,32 @@
+{
+  "label": "p4-variantB",
+  "port": "3919",
+  "deeplink-1440": {
+    "cls": 0.0008,
+    "scrollY": 1557,
+    "targetTop": 160,
+    "focused": true,
+    "fallbackOutlinePresent": false,
+    "docH": 22047
+  },
+  "deeplink-390": {
+    "cls": 0.0099,
+    "scrollY": 1337,
+    "targetTop": 140,
+    "focused": true,
+    "fallbackOutlinePresent": false,
+    "docH": 24739
+  },
+  "plain-1440": {
+    "cls": 0.0008,
+    "scrollY": 0,
+    "targetTop": 1751,
+    "focused": false,
+    "fallbackOutlinePresent": false,
+    "docH": 22047
+  },
+  "noJS": {
+    "fallbackOutlinePresent": true,
+    "outlineLinks": 5
+  }
+}

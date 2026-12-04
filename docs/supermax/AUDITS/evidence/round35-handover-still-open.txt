@@ -1,0 +1,5 @@
+8x run1 cls=0.2332 list=446px survived=false landing=194px  OVER BUDGET
+   sources: [{"value":0.2332,"startTime":1659,"sources":["SECTION.sectionShell sectionRule articleSection","NAV.siteNav"]}]
+8x run2 cls=0.0008 list=446px survived=false landing=194px
+
+2 runs, 1 over budget (max CLS 0.02). Raw rows in reader-handover-report/summary.json

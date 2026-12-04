@@ -1,0 +1,58 @@
+[
+  {
+    "id": "N1",
+    "mutation": "строка снаружи округляется вниз вместо вверх",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 132 - D86: the first raster row outside is pinned by geometry, not searched for"
+    ]
+  },
+  {
+    "id": "N2",
+    "mutation": "допуск насыщенных пикселей поднят до 500",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 133 - D86: a one-raster-row leak outside the card fails while the rows inside stay clean",
+      "not ok 134 - D86: the audit pins the leak row and the criterion cannot be satisfied by a warm row inside"
+    ]
+  },
+  {
+    "id": "N3",
+    "mutation": "неизмеренный срез считается пройденным",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 133 - D86: a one-raster-row leak outside the card fails while the rows inside stay clean"
+    ]
+  },
+  {
+    "id": "N4",
+    "mutation": "ячейка игнорирует строку утечки",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 133 - D86: a one-raster-row leak outside the card fails while the rows inside stay clean",
+      "not ok 134 - D86: the audit pins the leak row and the criterion cannot be satisfied by a warm row inside"
+    ]
+  },
+  {
+    "id": "N5",
+    "mutation": "контроль второй строки отключён",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 133 - D86: a one-raster-row leak outside the card fails while the rows inside stay clean"
+    ]
+  },
+  {
+    "id": "N6",
+    "mutation": "геометрия снова берётся от элемента списка",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 134 - D86: the audit pins the leak row and the criterion cannot be satisfied by a warm row inside"
+    ]
+  }
+]

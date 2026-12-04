@@ -33,10 +33,19 @@ export function FilmIndexFilter({ films }: { films: FilmIndexEntry[] }) {
           aria-describedby={!hydrated ? "film-filter-unavailable" : undefined}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Название, год, статус…"
+          placeholder={hydrated ? "Название, год, статус…" : "Поиск пока недоступен"}
           autoComplete="off"
         />
-        {!hydrated ? <p id="film-filter-unavailable">Поиск доступен после загрузки скриптов; полный список ниже.</p> : null}
+        {/* The notice used to be a paragraph in the flow: 53px of text plus
+            margins, removed at hydration, which lifted the whole list by 92px
+            (CLS 0.0399 at 390). The placeholder says it inside the field, where
+            it costs no layout and stays visible even with scripts off; the
+            longer wording stays available to assistive technology. */}
+        {!hydrated ? (
+          <p id="film-filter-unavailable" className="visuallyHidden">
+            Поиск недоступен, пока не загружены скрипты. Ниже — полный список фильмов.
+          </p>
+        ) : null}
       </div>
       <p className="filmFilterCount" aria-live="polite">
         Показано {visible.length} из {films.length}

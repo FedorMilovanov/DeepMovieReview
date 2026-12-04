@@ -1,0 +1,689 @@
+{
+  "provenance": {
+    "transport": "check-run evidence (scripts/read-a11y-evidence.mjs), NOT the Actions artifact zip",
+    "command": "node scripts/read-a11y-evidence.mjs 143986813898 <out> 23210bc99af92c5567c30eaa0281e56c58882dee",
+    "checkId": 143986813898,
+    "checkName": "Accessibility evidence (safari-voiceover)",
+    "checkHead": "23210bc99af92c5567c30eaa0281e56c58882dee",
+    "run": 47025851304,
+    "job": 143978446287,
+    "manifest": {
+      "chunks": 113,
+      "bytes": 338452,
+      "sha256": "0526ac1f0be568ca86ed3277e71b7aa955ff158d8424be929367737a78adf85c",
+      "encoding": "gzip+base64"
+    },
+    "transportVerified": true,
+    "decodedBytes": 487931,
+    "decodedSha256": "012dab2bc93ae3f56dcfb0e0fcef7d67a75ce02b6b7d62614624eec7ec509bb1",
+    "screenshotsOmitted": true,
+    "screenshotCount": 3,
+    "note": "Summary, speech transcript and focus probes are verbatim. Base64 screenshots omitted for size; nothing else removed or reconstructed."
+  },
+  "summary": {
+    "revision": "23210bc99af92c5567c30eaa0281e56c58882dee",
+    "os": {
+      "platform": "darwin",
+      "release": "24.6.0",
+      "arch": "arm64"
+    },
+    "results": [
+      {
+        "browser": "safari-voiceover",
+        "version": "27.2",
+        "width": 0,
+        "route": "/films/the-truman-show/article?spoilers=full",
+        "state": "timeout",
+        "scope": "actual desktop OS",
+        "file": "actual-at.json"
+      }
+    ],
+    "failures": [
+      "safari-voiceover: eight-minute scenario deadline at mobile evidence register name: VoiceOver selected table description: recorded\nscenario budget: 480002ms of 480000ms (100%), 94 phase(s) recorded\nslowest phases: mobile VoiceOver web content selection 68338ms (14%); VoiceOver web content selection 66165ms (14%); mobile evidence register name: locate named table in VoiceOver rotor 57488ms (12%); mobile evidence register name: VoiceOver Describe Item 15683ms (3%); VoiceOver rotor category 1 14597ms (3%)"
+    ],
+    "phase": "mobile evidence register name: VoiceOver selected table description: recorded",
+    "browser": {
+      "name": "Safari",
+      "version": "27.2",
+      "control": "Safari Apple Events + native keyboard; OS window PNG"
+    },
+    "nativeWarmup": {
+      "publicAppPreflight": true,
+      "lastPhrase": "missing value",
+      "readErrors": [
+        "Command failed: /usr/bin/osascript -e tell application \"VoiceOver\" to return content of last phrase\n",
+        "Command failed: /usr/bin/osascript -e tell application \"VoiceOver\" to return content of last phrase\n",
+        "Command failed: /usr/bin/osascript -e tell application \"VoiceOver\" to return content of last phrase\n",
+        "Command failed: /usr/bin/osascript -e tell application \"VoiceOver\" to return content of last phrase\n",
+        "Command failed: /usr/bin/osascript -e tell application \"VoiceOver\" to return content of last phrase\n"
+      ]
+    },
+    "screenReader": {
+      "name": "VoiceOver",
+      "version": "0.0.1-VoiceOver4"
+    },
+    "focusProbe": {
+      "tag": "A",
+      "text": "Перейти к содержимому",
+      "href": "#main",
+      "className": "skipLink"
+    },
+    "mobileFocusProbe": {
+      "tag": "A",
+      "text": "Перейти к содержимому",
+      "href": "#main",
+      "className": "skipLink"
+    },
+    "sceneTableExitDepth": 1,
+    "budget": {
+      "deadlineMs": 480000,
+      "elapsedMs": 480002,
+      "phases": [
+        {
+          "label": "native zoom: navigating /films/the-truman-show/article?spoilers=full",
+          "ms": 773
+        },
+        {
+          "label": "native zoom: measuring /films/the-truman-show/article?spoilers=full",
+          "ms": 111
+        },
+        {
+          "label": "native zoom: navigating /films/the-truman-show/making",
+          "ms": 687
+        },
+        {
+          "label": "native zoom: measuring /films/the-truman-show/making",
+          "ms": 124
+        },
+        {
+          "label": "native zoom: navigating /films/the-truman-show?spoilers=none",
+          "ms": 790
+        },
+        {
+          "label": "native zoom: measuring /films/the-truman-show?spoilers=none",
+          "ms": 216
+        },
+        {
+          "label": "mobile VoiceOver Item Chooser",
+          "ms": 6637
+        },
+        {
+          "label": "mobile VoiceOver Item Chooser: recorded",
+          "ms": 3
+        },
+        {
+          "label": "mobile VoiceOver web content selection",
+          "ms": 68338
+        },
+        {
+          "label": "mobile VoiceOver web content selection: recorded",
+          "ms": 6
+        },
+        {
+          "label": "mobile VoiceOver web content chosen",
+          "ms": 9242
+        },
+        {
+          "label": "mobile VoiceOver web content chosen: recorded",
+          "ms": 25
+        },
+        {
+          "label": "mobile VoiceOver enter web area",
+          "ms": 5256
+        },
+        {
+          "label": "mobile VoiceOver enter web area: recorded",
+          "ms": 2
+        },
+        {
+          "label": "mobile VoiceOver describe skip link",
+          "ms": 4797
+        },
+        {
+          "label": "mobile VoiceOver describe skip link: recorded",
+          "ms": 90
+        },
+        {
+          "label": "mobile VoiceOver enter web area: native focus probed",
+          "ms": 23
+        },
+        {
+          "label": "mobile VoiceOver skip link verified",
+          "ms": 2
+        },
+        {
+          "label": "mobile scene table name",
+          "ms": 5281
+        },
+        {
+          "label": "mobile scene table name: recorded",
+          "ms": 6471
+        },
+        {
+          "label": "mobile first scene row",
+          "ms": 8750
+        },
+        {
+          "label": "mobile first scene row: recorded",
+          "ms": 4
+        },
+        {
+          "label": "mobile scene supports row",
+          "ms": 5336
+        },
+        {
+          "label": "mobile scene supports row: recorded",
+          "ms": 5
+        },
+        {
+          "label": "mobile scene supports control",
+          "ms": 5712
+        },
+        {
+          "label": "mobile scene supports control: recorded",
+          "ms": 5
+        },
+        {
+          "label": "mobile open scene supports",
+          "ms": 6640
+        },
+        {
+          "label": "mobile open scene supports: recorded",
+          "ms": 154
+        },
+        {
+          "label": "mobile evidence link in scene",
+          "ms": 5466
+        },
+        {
+          "label": "mobile evidence link in scene: recorded",
+          "ms": 7
+        },
+        {
+          "label": "mobile VoiceOver leave scene-table group 1",
+          "ms": 6325
+        },
+        {
+          "label": "mobile VoiceOver leave scene-table group 1: recorded",
+          "ms": 12
+        },
+        {
+          "label": "mobile evidence register name",
+          "ms": 11990
+        },
+        {
+          "label": "mobile evidence register name: recorded",
+          "ms": 9
+        },
+        {
+          "label": "mobile evidence register name: VoiceOver Describe Item",
+          "ms": 15683
+        },
+        {
+          "label": "mobile evidence register name: VoiceOver Describe Item: recorded",
+          "ms": 12
+        },
+        {
+          "label": "mobile evidence register name: locate named table in VoiceOver rotor",
+          "ms": 57488
+        },
+        {
+          "label": "mobile evidence register name: locate named table in VoiceOver rotor: recorded",
+          "ms": 5
+        },
+        {
+          "label": "mobile evidence register name: VoiceOver selected table description",
+          "ms": 7178
+        },
+        {
+          "label": "mobile evidence register name: VoiceOver selected table description: recorded",
+          "ms": 4771
+        }
+      ]
+    }
+  },
+  "speechTranscript": [
+    {
+      "label": "VoiceOver Item Chooser",
+      "speech": [
+        "On item Перейти к содержимому. Page Menu, Translation Available. You are currently in a VoiceOver Menu. This is a list of VoiceOver menu options. To navigate up and down the list, use the arrow keys. To choose a menu item, press Return. To close the menu, press Escape."
+      ]
+    },
+    {
+      "label": "VoiceOver web content selection",
+      "speech": [
+        "Шоу Трумана: человек, который заметил камеру · Глубокие воды web content",
+        "6 items",
+        "2 items",
+        "Шоу Трумана: человек, который заметил камеру · Глубокие воды web content",
+        "Шоу Трумана: человек, который заметил камеру · Глубокие воды web content",
+        "Шоу Трумана: человек, который заметил камеру · Глубокие воды web content",
+        "Шоу Трумана: человек, который заметил камеру · Глубокие воды web content",
+        "Шоу Трумана: человек, который заметил камеру · Глубокие воды web content",
+        "Шоу Трумана: человек, который заметил камеру · Глубокие воды web content",
+        "Шоу Трумана: человек, который заметил камеру · Глубокие воды web content",
+        "Шоу Трумана: человек, который заметил камеру · Глубокие воды web content"
+      ]
+    },
+    {
+      "label": "VoiceOver web content chosen",
+      "speech": [
+        "Шоу Трумана: человек, который заметил камеру · Глубокие воды web content. You are currently on web content. To enter the web area, press Control-Option-Shift-Down Arrow."
+      ]
+    },
+    {
+      "label": "VoiceOver enter web area",
+      "speech": [
+        "In Шоу Трумана: человек, который заметил камеру · Глубокие воды web content link Перейти к содержимому"
+      ]
+    },
+    {
+      "label": "VoiceOver describe skip link",
+      "speech": [
+        "Перейти к содержимому link is in the VoiceOver cursor"
+      ]
+    },
+    {
+      "label": "VoiceOver entry speech observation",
+      "automaticNameObserved": true
+    },
+    {
+      "label": "VoiceOver rotor category",
+      "category": 0,
+      "speech": [
+        "Links menu. On item Deep Waters Deep Waters — на главную"
+      ]
+    },
+    {
+      "label": "VoiceOver rotor category",
+      "category": 1,
+      "speech": [
+        "Links menu. On item Deep Waters Deep Waters — на главную",
+        "On item 1: ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ"
+      ]
+    },
+    {
+      "label": "structural heading navigation",
+      "speech": [
+        "Links menu",
+        "On item Deep Waters Deep Waters —  на главную",
+        "On item 1: ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ",
+        "1: ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ",
+        "heading level 1 ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ",
+        "ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ heading level 1 is in the VoiceOver cursor",
+        "1: ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ",
+        "heading level 1 ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ",
+        "ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ heading level 1 is in the VoiceOver cursor"
+      ],
+      "concurrent": {
+        "speech": [
+          "Links menu",
+          "On item Deep Waters Deep Waters —  на главную",
+          "On item 1: ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ",
+          "1: ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ",
+          "heading level 1 ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ",
+          "ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ heading level 1 is in the VoiceOver cursor"
+        ],
+        "readErrors": [],
+        "baselineEstablished": true
+      },
+      "guidepupSpeech": [
+        "1: ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ",
+        "heading level 1 ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ",
+        "ШОУ ТРУМАНА: ЧЕЛОВЕК, КОТОРЫЙ ЗАМЕТИЛ КАМЕРУ heading level 1 is in the VoiceOver cursor"
+      ]
+    },
+    {
+      "label": "native table navigation",
+      "speech": [
+        "Четыре окна, в которых видно, как фильм дышит. table 3 columns, 5 rows"
+      ]
+    },
+    {
+      "label": "table column header",
+      "speech": [
+        "ОБНАРУЖЕННЫЕ ПЕРЕХОДЫ column 2 of 3. You are currently on a selectable text, inside of a cell."
+      ]
+    },
+    {
+      "label": "table row navigation",
+      "speech": [
+        "row 2 of 5 Библиотека: Труман, посетители и девушка в красном  and 22:00–23:00 · 1:00 · 0,0  перехода в минуту 0 обнаруженных переходов",
+        "row 2 of 5 Библиотека: Труман, посетители и девушка в красном and 22:00–23:00 · 1:00 · 0,0 перехода в минуту 0 обнаруженных переходов"
+      ],
+      "concurrent": {
+        "speech": [
+          "row 2 of 5 Библиотека: Труман, посетители и девушка в красном  and 22:00–23:00 · 1:00 · 0,0  перехода в минуту 0 обнаруженных переходов"
+        ],
+        "readErrors": [],
+        "baselineEstablished": true
+      },
+      "guidepupSpeech": [
+        "row 2 of 5 Библиотека: Труман, посетители и девушка в красном and 22:00–23:00 · 1:00 · 0,0 перехода в минуту 0 обнаруженных переходов"
+      ]
+    },
+    {
+      "label": "leave first table interaction",
+      "speech": [
+        "Out of table. You are currently on a table."
+      ]
+    },
+    {
+      "label": "corrections table name",
+      "speech": [
+        "Пять утверждений из пересказов: кухонный эпизод разделён на три проверяемые части. Опоры показывают отдельные изображения или текст субтитров, не непрерывную сцену. Ранее мы ошибочно отрицали сам эпизод с дождём; исправление сохранено. table 2 columns, 8 rows"
+      ]
+    },
+    {
+      "label": "corrections column header",
+      "speech": [
+        "ЧТО УДАЛОСЬ ПРОВЕРИТЬ column 2 of 2. You are currently on a selectable text, inside of a cell."
+      ]
+    },
+    {
+      "label": "native browser zoom200",
+      "original": {
+        "width": 960,
+        "outer": 960,
+        "dpr": 1,
+        "scroll": 945
+      },
+      "zoom": {
+        "width": 480,
+        "outer": 960,
+        "dpr": 2,
+        "scroll": 473
+      }
+    },
+    {
+      "label": "zoom200 reflow",
+      "route": "/",
+      "box": {
+        "width": 480,
+        "outer": 960,
+        "dpr": 2,
+        "scroll": 473
+      }
+    },
+    {
+      "label": "zoom200 reflow",
+      "route": "/films",
+      "box": {
+        "width": 480,
+        "outer": 960,
+        "dpr": 2,
+        "scroll": 473
+      }
+    },
+    {
+      "label": "zoom200 reflow",
+      "route": "/films/the-truman-show/article?spoilers=full",
+      "box": {
+        "width": 480,
+        "outer": 960,
+        "dpr": 2,
+        "scroll": 473
+      }
+    },
+    {
+      "label": "zoom200 reflow",
+      "route": "/films/the-truman-show/making",
+      "box": {
+        "width": 480,
+        "outer": 960,
+        "dpr": 2,
+        "scroll": 473
+      }
+    },
+    {
+      "label": "native zoom reflow320",
+      "route": "/",
+      "box": {
+        "width": 320,
+        "outer": 960,
+        "dpr": 3,
+        "scroll": 315
+      }
+    },
+    {
+      "label": "native zoom reflow320",
+      "route": "/films",
+      "box": {
+        "width": 320,
+        "outer": 960,
+        "dpr": 3,
+        "scroll": 315
+      }
+    },
+    {
+      "label": "native zoom reflow320",
+      "route": "/films/the-truman-show/article?spoilers=full",
+      "box": {
+        "width": 320,
+        "outer": 960,
+        "dpr": 3,
+        "scroll": 315
+      }
+    },
+    {
+      "label": "native zoom reflow320",
+      "route": "/films/the-truman-show/making",
+      "box": {
+        "width": 320,
+        "outer": 960,
+        "dpr": 3,
+        "scroll": 315
+      }
+    },
+    {
+      "label": "native zoom reflow320",
+      "route": "/films/the-truman-show?spoilers=none",
+      "box": {
+        "width": 320,
+        "outer": 960,
+        "dpr": 3,
+        "scroll": 315
+      }
+    },
+    {
+      "label": "mobile VoiceOver Item Chooser",
+      "speech": [
+        "On item Перейти к содержимому. Page Menu, Reader Available. Page Menu, Translation Available"
+      ]
+    },
+    {
+      "label": "mobile VoiceOver web content selection",
+      "speech": [
+        "Шоу Трумана · Глубокие воды web content",
+        "4 items. You are currently in a VoiceOver Menu. This is a list of VoiceOver menu options. To navigate up and down the list, use the arrow keys. To choose a menu item, press Return. To close the menu, press Escape.",
+        "2 items",
+        "Шоу Трумана · Глубокие воды web content",
+        "Шоу Трумана · Глубокие воды web content",
+        "Шоу Трумана · Глубокие воды web content",
+        "Шоу Трумана · Глубокие воды web content",
+        "Шоу Трумана · Глубокие воды web content",
+        "Шоу Трумана · Глубокие воды web content",
+        "Шоу Трумана · Глубокие воды web content",
+        "Шоу Трумана · Глубокие воды web content"
+      ]
+    },
+    {
+      "label": "mobile VoiceOver web content chosen",
+      "speech": [
+        "Шоу Трумана · Глубокие воды web content. You are currently on web content. To enter the web area, press Control-Option-Shift-Down Arrow."
+      ]
+    },
+    {
+      "label": "mobile VoiceOver enter web area",
+      "speech": [
+        "In Шоу Трумана · Глубокие воды web content link Перейти к содержимому"
+      ]
+    },
+    {
+      "label": "mobile VoiceOver describe skip link",
+      "speech": [
+        "Перейти к содержимому link is in the VoiceOver cursor"
+      ]
+    },
+    {
+      "label": "mobile VoiceOver entry speech observation",
+      "automaticNameObserved": true
+    },
+    {
+      "label": "mobile scene table name",
+      "speech": [
+        "Сцены фильма: начало, название, состояние проверки и число опор table 1 column, 7 rows"
+      ]
+    },
+    {
+      "label": "mobile first scene row",
+      "speech": [
+        "row 2 of 7 Пролог: интервью без героя. You are currently on a selectable text, inside of a cell."
+      ]
+    },
+    {
+      "label": "mobile scene supports row",
+      "speech": [
+        "row 3 of 7 День 10 909Сцена 02 · 00:02:42 · проверена",
+        "row 3 of 7 День 10 909Сцена 02 · 00:02:42 · проверена"
+      ],
+      "concurrent": {
+        "speech": [
+          "row 3 of 7 День 10 909Сцена 02 · 00:02:42 · проверена"
+        ],
+        "readErrors": [],
+        "baselineEstablished": true
+      },
+      "guidepupSpeech": [
+        "row 3 of 7 День 10 909Сцена 02 · 00:02:42 · проверена"
+      ]
+    },
+    {
+      "label": "mobile scene supports control",
+      "speech": [
+        "Опоры · 6 — сцена «День 10 909» collapsed summary"
+      ]
+    },
+    {
+      "label": "mobile open scene supports",
+      "speech": [
+        "Опоры. You are currently on a selectable text, inside of a summary."
+      ]
+    },
+    {
+      "label": "mobile evidence link in scene",
+      "speech": [
+        "«День 10 909» — опора сцены «День 10 909» link"
+      ]
+    },
+    {
+      "label": "mobile VoiceOver leave scene-table group 1",
+      "speech": [
+        "Out of table. You are currently on a table."
+      ]
+    },
+    {
+      "label": "mobile evidence register name",
+      "speech": [
+        "Last table"
+      ]
+    },
+    {
+      "label": "mobile evidence register name: VoiceOver Describe Item",
+      "speech": [
+        "Сцены фильма: начало, название, состояние проверки и число опор table 1 column, 7 rows is in the VoiceOver cursor No selection."
+      ]
+    },
+    {
+      "label": "mobile evidence register name: native rotor item",
+      "step": 0,
+      "speech": "On item 2: ПУТЬ ОТ ТЕЗИСА К ИСТОЧНИКУ."
+    },
+    {
+      "label": "mobile evidence register name: native rotor item",
+      "step": 1,
+      "speech": "On item Опоры · 1 — сцена «Пролог: интервью без героя» collapsed summary"
+    },
+    {
+      "label": "mobile evidence register name: native rotor item",
+      "step": 2,
+      "speech": "No items in Tables menu"
+    },
+    {
+      "label": "mobile evidence register name: native rotor item",
+      "step": 3,
+      "speech": "On item ПУТЬ ОТ ТЕЗИСА К ИСТОЧНИКУ. region"
+    },
+    {
+      "label": "mobile evidence register name: native rotor item",
+      "step": 4,
+      "speech": "Window Spots menu"
+    },
+    {
+      "label": "mobile evidence register name: native rotor item",
+      "step": 5,
+      "speech": "Links menu. On item «День 10 909» → «День 10 909» — опора сцены «День 10 909»"
+    },
+    {
+      "label": "mobile evidence register name: native rotor item",
+      "step": 6,
+      "speech": "Headings menu"
+    },
+    {
+      "label": "mobile evidence register name: native rotor item",
+      "step": 7,
+      "speech": "On item Опоры · 1 — сцена «Пролог: интервью без героя» collapsed summary"
+    },
+    {
+      "label": "mobile evidence register name: native rotor item",
+      "step": 8,
+      "speech": "On item Реестр проверок: таймкод, сцена, запись, материал и итог проверки РЕЕСТР ПРОВЕРОК РЕЕСТР ПРОВЕРОК 1 column, 8 rows"
+    },
+    {
+      "label": "mobile evidence register name: locate named table in VoiceOver rotor",
+      "speech": [
+        "On item 2: ПУТЬ ОТ ТЕЗИСА К ИСТОЧНИКУ.",
+        "On item Опоры · 1 — сцена «Пролог: интервью без героя» collapsed summary",
+        "No items in Tables menu",
+        "On item ПУТЬ ОТ ТЕЗИСА К ИСТОЧНИКУ. region",
+        "Window Spots menu",
+        "Links menu. On item «День 10 909» → «День 10 909» — опора сцены «День 10 909»",
+        "Headings menu",
+        "On item Опоры · 1 — сцена «Пролог: интервью без героя» collapsed summary",
+        "On item Реестр проверок: таймкод, сцена, запись, материал и итог проверки РЕЕСТР ПРОВЕРОК РЕЕСТР ПРОВЕРОК 1 column, 8 rows",
+        "РЕЕСТР ПРОВЕРОК You are currently in a table. To navigate the cells within this table press Control-Option, and then Up Arrow, Down Arrow, Left Arrow, or Right Arrow."
+      ]
+    },
+    {
+      "label": "mobile evidence register name: VoiceOver selected table description",
+      "speech": [
+        "Реестр проверок: таймкод, сцена, запись, материал и итог проверки table 1 column, 8 rows is in the VoiceOver cursor No selection.",
+        "Реестр проверок: таймкод, сцена, запись, материал и итог проверки table 1 column, 8 rows is in the VoiceOver cursor No selection."
+      ],
+      "concurrent": {
+        "speech": [
+          "Реестр проверок: таймкод, сцена, запись, материал и итог проверки table 1 column, 8 rows is in the VoiceOver cursor No selection."
+        ],
+        "readErrors": [],
+        "baselineEstablished": true
+      },
+      "guidepupSpeech": [
+        "Реестр проверок: таймкод, сцена, запись, материал и итог проверки table 1 column, 8 rows is in the VoiceOver cursor No selection."
+      ]
+    }
+  ],
+  "focusProbe": {
+    "tag": "A",
+    "text": "Перейти к содержимому",
+    "href": "#main",
+    "className": "skipLink"
+  },
+  "mobileFocusProbe": {
+    "tag": "A",
+    "text": "Перейти к содержимому",
+    "href": "#main",
+    "className": "skipLink"
+  },
+  "violations": [],
+  "incomplete": []
+}

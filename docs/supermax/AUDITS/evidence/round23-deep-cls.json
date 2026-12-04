@@ -1,0 +1,281 @@
+[
+  {
+    "anchor": "truman-article-bonds",
+    "cls": 0.4766,
+    "n": 3,
+    "top": [
+      {
+        "v": 0.468,
+        "t": 526,
+        "src": [
+          {
+            "n": "SECTION#truman-article-bonds.sectionShell.sectionRule",
+            "from": [
+              614,
+              286
+            ],
+            "to": [
+              146,
+              754
+            ]
+          },
+          {
+            "n": "SECTION#truman-article-cast.sectionShell.sectionRule",
+            "from": [
+              0,
+              614
+            ],
+            "to": [
+              0,
+              146
+            ]
+          }
+        ]
+      },
+      {
+        "v": 0.0086,
+        "t": 355,
+        "src": [
+          {
+            "n": "FIGCAPTION.filmEntryPlateCopy",
+            "from": [
+              93,
+              261
+            ],
+            "to": [
+              93,
+              261
+            ]
+          }
+        ]
+      },
+      {
+        "v": 0,
+        "t": 299,
+        "src": [
+          {
+            "n": "",
+            "from": [
+              17,
+              20
+            ],
+            "to": [
+              15,
+              20
+            ]
+          },
+          {
+            "n": "::after",
+            "from": [
+              40,
+              1
+            ],
+            "to": [
+              40,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "scrollY": 14230
+  },
+  {
+    "anchor": "truman-article-bonds-marriage",
+    "cls": 0.4698,
+    "n": 2,
+    "top": [
+      {
+        "v": 0.468,
+        "t": 544,
+        "src": [
+          {
+            "n": "SECTION#truman-article-bonds.sectionShell.sectionRule",
+            "from": [
+              0,
+              900
+            ],
+            "to": [
+              0,
+              900
+            ]
+          }
+        ]
+      },
+      {
+        "v": 0.0018,
+        "t": 317,
+        "src": [
+          {
+            "n": "FIGCAPTION.filmEntryPlateCopy",
+            "from": [
+              93,
+              261
+            ],
+            "to": [
+              93,
+              261
+            ]
+          },
+          {
+            "n": "",
+            "from": [
+              887,
+              13
+            ],
+            "to": [
+              890,
+              10
+            ]
+          },
+          {
+            "n": "",
+            "from": [
+              17,
+              20
+            ],
+            "to": [
+              15,
+              20
+            ]
+          },
+          {
+            "n": "SPAN",
+            "from": [
+              387,
+              13
+            ],
+            "to": [
+              387,
+              14
+            ]
+          }
+        ]
+      }
+    ],
+    "scrollY": 15010
+  },
+  {
+    "anchor": "evidence-truman-ev-cocoa-subtitles",
+    "cls": 0.0086,
+    "n": 2,
+    "top": [
+      {
+        "v": 0.0086,
+        "t": 377,
+        "src": [
+          {
+            "n": "FIGCAPTION.filmEntryPlateCopy",
+            "from": [
+              93,
+              261
+            ],
+            "to": [
+              93,
+              261
+            ]
+          }
+        ]
+      },
+      {
+        "v": 0,
+        "t": 271,
+        "src": [
+          {
+            "n": "",
+            "from": [
+              17,
+              20
+            ],
+            "to": [
+              15,
+              20
+            ]
+          },
+          {
+            "n": "::after",
+            "from": [
+              40,
+              1
+            ],
+            "to": [
+              40,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "scrollY": 49752
+  },
+  {
+    "anchor": "(top)",
+    "cls": 0.0192,
+    "n": 3,
+    "top": [
+      {
+        "v": 0.0139,
+        "t": 550,
+        "src": [
+          {
+            "n": "FIGCAPTION.filmEntryPlateCopy",
+            "from": [
+              93,
+              261
+            ],
+            "to": [
+              93,
+              261
+            ]
+          }
+        ]
+      },
+      {
+        "v": 0.0053,
+        "t": 398,
+        "src": [
+          {
+            "n": "FIGCAPTION.filmEntryPlateCopy",
+            "from": [
+              93,
+              261
+            ],
+            "to": [
+              93,
+              261
+            ]
+          }
+        ]
+      },
+      {
+        "v": 0,
+        "t": 334,
+        "src": [
+          {
+            "n": "",
+            "from": [
+              17,
+              20
+            ],
+            "to": [
+              15,
+              20
+            ]
+          },
+          {
+            "n": "::after",
+            "from": [
+              40,
+              1
+            ],
+            "to": [
+              40,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "scrollY": 0
+  }
+]

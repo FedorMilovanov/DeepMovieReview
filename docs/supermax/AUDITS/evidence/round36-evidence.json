@@ -1,0 +1,114 @@
+{
+  "round": 36,
+  "date": "2026-12-01",
+  "subject": "PR #153 acceptance walk",
+  "sha": "06c699adcee45154031607ea92bf3fc832252693",
+  "branch": "max/152-truman-reading",
+  "method": "detached worktree /tmp/wt-r36 at the exact HEAD, real npm ci (312 packages, next 16.4.5), real build, server :3921. MAIN's portable instruments run against the candidate server; the candidate's own audits run inside its tree.",
+  "standard_read": "AuditRepo ARENA_AGENT_MASTER_PROMPT.md @ f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8, read before the build; six-state vocabulary applied below.",
+  "claims_verified": [
+    {
+      "claim": "единый маршрут /films/the-truman-show, /article перенаправляется с уровнем спойлеров",
+      "state": "READY_VERIFIED",
+      "evidence": "/article -> 308 -> /films/the-truman-show; ?spoilers=major and ?spoilers=ending preserved; fragment survives the redirect in Chromium"
+    },
+    {
+      "claim": "старые якоря досье остаются в раскрываемом приложении",
+      "state": "READY_VERIFIED",
+      "evidence": "#truman-mod-biblical exists, sits inside #film-evidence-appendix, and the appendix opens itself (open=true)"
+    },
+    {
+      "claim": "опоры у тезиса, кадры и авторские иллюстрации с раздельными подписями",
+      "state": "READY_VERIFIED",
+      "evidence": "corpus structure intact: 10 sections, 83 paragraphs, 1 aside, 13 illustrations, 9 timelines; IM06/IM07/IM08 pass"
+    },
+    {
+      "claim": "реестр кадров и права #43 не изменены",
+      "state": "READY_VERIFIED",
+      "evidence": "git diff 4fc661b..06c699ad touches neither the stills registry nor docs/"
+    },
+    {
+      "claim": "сохранение абзаца при открытии полной статьи",
+      "state": "PARTIALLY_VERIFIED",
+      "evidence": "the paragraph text is identical after opening the full article, but the reading position is not kept — see loss L2"
+    },
+    {
+      "claim": "56 абзацев переписаны",
+      "state": "AVAILABLE_NOT_TESTED",
+      "evidence": "structure and word count are consistent with rewriting (6368 -> 6233 words, -2.1%), but a per-paragraph diff of 56 rewrites was not performed"
+    }
+  ],
+  "proven_losses": [
+    {
+      "id": "L1",
+      "title": "Anchor landing is broken on the unified route",
+      "state": "READY_VERIFIED",
+      "measurement": "MAIN's deep-link instrument against :3921, RUNS=2: 24 runs, 28 failures. Delta -502px at 390, -536px at 1440 (probe at #truman-article-bonds: -585px). Budget MAX_LANDING_DELTA=8. Stable at 500/1500/3000/5000ms — not a settling artefact.",
+      "note": "MAIN's own reader path passes 72/0 on the same instrument."
+    },
+    {
+      "id": "L2",
+      "title": "Opening the full article keeps the paragraph but loses the reader's place",
+      "state": "READY_VERIFIED",
+      "measurement": "from ?spoilers=minor#truman-article-method-1 (scrollY 1497) clicking «Полный разбор» lands at ?spoilers=full with no fragment, scrollY 0, and the same paragraph 1287px below the viewport top."
+    },
+    {
+      "id": "L3",
+      "title": "The candidate fails its own premium audit",
+      "state": "READY_VERIFIED",
+      "measurement": "MAIN 69/69 (100/100) -> candidate 61/69 (88/100). New failures: LA08, LA09, MO04, IM03, IM04, CR07, CR11, CR12.",
+      "detail": "IM03 forbids any PNG in public/art and the PR adds deep-waters-emblem.png; IM04 caps art at 10 MB and the tree reaches 10.1 MB."
+    },
+    {
+      "id": "L4",
+      "title": "film001 audit loses I18",
+      "state": "READY_VERIFIED",
+      "measurement": "72/73; I18 reports the eight new art files as unreferenced by its scanner."
+    },
+    {
+      "id": "L5",
+      "title": "Layout shift on the reader path",
+      "state": "READY_VERIFIED",
+      "measurement": "CLS up to 0.2186 at 390 (evidence-anchor warm#1); 0.0458-0.1522 across most runs. MAIN unthrottled: 0.0008."
+    },
+    {
+      "id": "L6",
+      "title": "Four of eight new art files carry no provenance manifest",
+      "state": "READY_VERIFIED",
+      "measurement": "observatory-manifests.ts covers the four webp variants with accurate byteSize and a generated provenance block. deep-waters-emblem.png, deep-waters-hover.mp4, observatory-desktop.mp4 and observatory-mobile.mp4 have no manifest anywhere: 2,310,950 bytes, 90% of the 2,565,680 bytes added.",
+      "rule": "#158 — MANIFEST proves bytes, not licence; unverified assets are not promoted to public."
+    },
+    {
+      "id": "L7",
+      "title": "The declared source reference matches no shipped byte",
+      "state": "READY_VERIFIED",
+      "measurement": "provenance.sourceReference sha256:abeeefd70519b7cd02fb4a6951d2e65c3bb1096b9c101a61c789118af5189565 equals none of the eight shipped sha256 digests. The referenced master is not in the repository, so the provenance cannot be verified against what ships."
+    },
+    {
+      "id": "L8",
+      "title": "Dependency lock is below the chosen security fix",
+      "state": "READY_VERIFIED",
+      "measurement": "#153 carries next 16.4.5; MAIN carries 16.4.6. Same class as #155 (16.4.3). The old lock must not be poured over the candidate."
+    },
+    {
+      "id": "L9",
+      "title": "The known candidate test still fails",
+      "state": "READY_VERIFIED",
+      "measurement": "candidate regression 144 tests, 143 pass, 1 fail — «Node and shell bundle tools preserve source PTS, scan threshold and subtitle identity» (test №34). MAIN: 183/183/0."
+    }
+  ],
+  "fair_nuances": [
+    "CR12 and I18 read a fixed list of data modules and do not know about the two new ones (observatory-manifests.ts, observatory-artwork.ts). All eight files ARE referenced in code, so 'orphan' is partly a scanner coverage gap. The fix is to widen the scanner, not to delete assets.",
+    "The four webp variants DO have a real per-asset registry with accurate byte sizes — that part of #158's requirement is met by this PR.",
+    "The corpus is not lost: identical block counts, -2.1% words, consistent with the claimed rewrite."
+  ],
+  "environment": {
+    "chromium": "READY_VERIFIED",
+    "firefox": "BLOCKED_WITH_EVIDENCE",
+    "webkit": "BLOCKED_WITH_EVIDENCE",
+    "physical_devices": "UNKNOWN",
+    "candidate_build": "READY_VERIFIED (npm ci 312 packages, build exit 0, next 16.4.5)"
+  },
+  "verdict": "NOT READY TO MERGE. The redirect, appendix, spoiler gate and corpus preservation are verified. Two reader-facing regressions (L1 landing, L2 reading position) and the art/provenance gaps (L6, L7) are proven losses that must be handed back, not fixed by building a second Reader.",
+  "scope_rule": "#153 MAX SOLO — no second Reader built, no self-merge, no art promoted automatically."
+}

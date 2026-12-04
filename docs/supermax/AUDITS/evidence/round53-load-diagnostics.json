@@ -1,0 +1,264 @@
+{
+  "round": 53,
+  "date": "2026-12-02",
+  "branch": "arena/070bf537-deepmoviereview",
+  "headBeforeRound": "8ca056abcd60bbbf24752ae203634c7e51531acb",
+  "standard": {
+    "sha": "f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8",
+    "bytes": 28651,
+    "identicalToRound52": true,
+    "copiedIntoProduct": false
+  },
+  "D64": {
+    "claim": "the Playwright navigation failure path carried no load diagnostic; two WebKit implementations fail the same way",
+    "liveEvidence": {
+      "run": 46905120054,
+      "sha": "b581ef0",
+      "webkitMobile": "page.goto: Timeout 30000ms exceeded, waiting until load, /films/the-truman-show/article?spoilers=major, mobile-path-audit.mjs:228",
+      "nativeSafari": "readiness timed out after 90000 ms on /films/the-truman-show/making, readyState interactive, job 143545104637",
+      "chromiumAndFirefox": "the same routes pass"
+    },
+    "instrument": "scripts/lib/load-diagnostics.mjs — one browser-side expression, two transports",
+    "sharedProbe": {
+      "safariIsPlaywright": true,
+      "expressionChars": 912
+    },
+    "wiredSites": 7,
+    "bareGotoRemaining": 0,
+    "contract": "no retry, no timeout change, no wait-condition change; the original error object, message and frames survive"
+  },
+  "D65": {
+    "claim": "an empty Resource Timing list is not proof that nothing is pending — the R51 conclusion was too strong",
+    "measuredIn": "Chromium 153.0.8010.0, local production build, planted stalled subresources",
+    "controls": [
+      {
+        "planted": "/script",
+        "gotoTimedOut": true,
+        "resources": [],
+        "images": [],
+        "loadFired": false,
+        "declared": {
+          "scripts": 1,
+          "styles": 0,
+          "images": 0
+        },
+        "recorded": {
+          "scripts": 0,
+          "styles": 0,
+          "images": 0
+        },
+        "suspected": [
+          "scripts"
+        ],
+        "lazyIncomplete": 0
+      },
+      {
+        "planted": "/css",
+        "gotoTimedOut": true,
+        "resources": [],
+        "images": [],
+        "loadFired": false,
+        "declared": {
+          "scripts": 0,
+          "styles": 1,
+          "images": 0
+        },
+        "recorded": {
+          "scripts": 0,
+          "styles": 0,
+          "images": 0
+        },
+        "suspected": [
+          "styles"
+        ],
+        "lazyIncomplete": 0
+      },
+      {
+        "planted": "/img",
+        "gotoTimedOut": true,
+        "resources": [],
+        "images": [
+          {
+            "src": "stall",
+            "loading": "auto"
+          }
+        ],
+        "loadFired": false,
+        "declared": {
+          "scripts": 0,
+          "styles": 0,
+          "images": 1
+        },
+        "recorded": {
+          "scripts": 0,
+          "styles": 0,
+          "images": 0
+        },
+        "suspected": [
+          "images"
+        ],
+        "lazyIncomplete": 0
+      },
+      {
+        "planted": "/lazy",
+        "gotoTimedOut": false,
+        "resources": [],
+        "images": [],
+        "loadFired": true,
+        "declared": {
+          "scripts": 0,
+          "styles": 0,
+          "images": 0
+        },
+        "recorded": {
+          "scripts": 0,
+          "styles": 0,
+          "images": 0
+        },
+        "suspected": [],
+        "lazyIncomplete": 1
+      }
+    ],
+    "initiatorTypesMeasured": {
+      "stylesheet": "link",
+      "cssImport": "css",
+      "script": "script",
+      "image": "img"
+    },
+    "conclusion": "a stalled script and a stalled stylesheet both yield resources:[] and images:[] with loadFired:false — the exact shape of the live macOS Safari payload; a stalled lazy image does NOT block load (loadFired:true)",
+    "correction": {
+      "surface": "round51-load-fired.json d57ConfirmedLive.interpretation and OCTANT-ROUND-51.md §2",
+      "firstInterpretation": "nothing was pending, the subresource hypothesis is refuted",
+      "corrected": "only images and recorded entries were observable; the hypothesis is not refuted"
+    },
+    "hintNotProof": "declared > recorded can also arise from caching, preload or duplicate URLs; the field is named suspected"
+  },
+  "wrapperControls": [
+    {
+      "control": "healthy",
+      "status": 200
+    },
+    {
+      "control": "load-never-fires",
+      "message": "page.goto: Timeout 4000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:38443/never-load\", waiting until \"load\"\n\nNavigation diagnostics (awaited load): {\"resources\":[],\"images\":[{\"src\":\"stall\",\"loading\":\"auto\"}],\"resourceCount\":0,\"imageCount\":1,\"lazyIncomplete\":0,\"declared\":{\"scripts\":0,\"styles\":0,\"images\":1},\"recorded\":{\"scripts\":0,\"styles\":0,\"images\":0},\"suspected\":[\"images\"],\"loadFired\":false,\"navigation\":{\"type\":\"navigate\",\"responseEnd\":3,\"domContentLoaded\":16,\"loadEventStart\":0,\"loadEventEnd\":0}}",
+      "framesPreserved": true
+    },
+    {
+      "control": "load-fired-but-not-idle",
+      "message": "page.goto: Timeout 4000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:38443/never-idle\", waiting until \"networkidle\"\n\nNavigation diagnostics (awaited networkidle): {\"resources\":[],\"images\":[],\"resourceCount\":0,\"imageCount\":0,\"lazyIncomplete\":0,\"declared\":{\"scripts\":0,\"styles\":0,\"images\":0},\"recorded\":{\"scripts\":0,\"styles\":0,\"images\":0},\"suspected\":[],\"loadFired\":true,\"navigation\":{\"type\":\"navigate\",\"responseEnd\":4,\"domContentLoaded\":15,\"loadEventStart\":15,\"loadEventEnd\":17}}",
+      "framesPreserved": true
+    },
+    {
+      "control": "probe-unavailable",
+      "message": "page.goto: Target page, context or browser has been closed\nNavigation diagnostics (awaited load): {\"probeError\":\"page.evaluate: Target page, context or browser has been closed\"}"
+    }
+  ],
+  "localGates": {
+    "styleContractGate": {
+      "tests": 103,
+      "pass": 103,
+      "fail": 0,
+      "before": 101
+    },
+    "npmTest": {
+      "first": 167,
+      "second": 191,
+      "total": 358,
+      "exit": 0
+    },
+    "lint": {
+      "warnings": 0,
+      "errors": 0,
+      "files": 229,
+      "exit": 0
+    },
+    "typecheck": {
+      "exit": 0
+    },
+    "build": {
+      "exit": 0
+    },
+    "mobilePathAudit": {
+      "engine": "chromium",
+      "baseUrl": "http://127.0.0.1:3717",
+      "checks": 16,
+      "failures": 0,
+      "exit": 0,
+      "note": "includes the exact check that failed on webkit in CI"
+    }
+  },
+  "mutations": [
+    {
+      "id": "M1",
+      "change": "suspected always empty (blind spot restored)",
+      "tests": 103,
+      "pass": 102,
+      "fail": 1
+    },
+    {
+      "id": "M2",
+      "change": "lazy images blamed as blocking",
+      "tests": 103,
+      "pass": 102,
+      "fail": 1
+    },
+    {
+      "id": "M3",
+      "change": "wrapper swallows the original message",
+      "tests": 103,
+      "pass": 102,
+      "fail": 1
+    },
+    {
+      "id": "M4",
+      "change": "probe read on the success path",
+      "tests": 103,
+      "pass": 102,
+      "fail": 1
+    },
+    {
+      "id": "M5",
+      "change": "probeError replaced by a healthy payload",
+      "tests": 103,
+      "pass": 102,
+      "fail": 1
+    },
+    {
+      "id": "M6",
+      "change": "one goto site left bare",
+      "tests": 103,
+      "pass": 102,
+      "fail": 1
+    },
+    {
+      "id": "M7",
+      "change": "transports drift apart",
+      "tests": 103,
+      "pass": 100,
+      "fail": 3
+    },
+    {
+      "id": "M8",
+      "change": "payload unbounded",
+      "tests": 103,
+      "pass": 102,
+      "fail": 1
+    }
+  ],
+  "mutationsRestored": {
+    "tests": 103,
+    "pass": 103,
+    "fail": 0
+  },
+  "capabilityStates": {
+    "load diagnostic in chromium locally": "READY_VERIFIED (four planted controls, positive and negative)",
+    "load diagnostic in Playwright webkit": "AVAILABLE_NOT_TESTED locally — no webkit binary in this sandbox; installed only on the runner (ci.yml step 15)",
+    "load diagnostic in native Safari": "UNKNOWN — macOS only; the shared expression is gated identical to the Playwright one",
+    "next webkit/mobile failure will name the holder kind": "UNKNOWN until a runner executes the new SHA"
+  },
+  "notConfirmed": [
+    "whether the live webkit and macOS failures are caused by a stalled subresource — the instrument now can answer it, but has not run on a runner yet",
+    "whether declared-vs-recorded distinguishes a cached subresource from an in-flight one in every case (documented as a hint)",
+    "the four reader gates in CI: app-shell reached step 17 and died at mobile webkit, so browser-audit, axe and the four gates never ran (tenth round)"
+  ]
+}

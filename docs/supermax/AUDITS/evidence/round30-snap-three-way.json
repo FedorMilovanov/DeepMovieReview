@@ -1,0 +1,120 @@
+{
+ "base": "http://127.0.0.1:3818",
+ "oldLib": "/tmp/wt-r29/scripts/lib/rendered-contrast.before.mjs",
+ "newLib": "/tmp/wt-r29/scripts/lib/rendered-contrast.mjs",
+ "results": [
+  {
+   "label": "before",
+   "track": {
+    "snapType": "x mandatory",
+    "overflowX": "auto",
+    "scrollWidth": 648,
+    "clientWidth": 346
+   },
+   "restored": {
+    "snapType": "x mandatory",
+    "inline": null
+   },
+   "axeIncompleteColorContrast": 28,
+   "violations": [],
+   "ranges": 33,
+   "failingRanges": 0,
+   "failingDetail": [],
+   "missing": 4,
+   "missingTargets": [
+    [
+     "div[data-upcoming=\"true\"] > .coverReelIndex[aria-hidden=\"true\"]"
+    ],
+    [
+     "div[data-upcoming=\"true\"] > .coverReelCaption > .coverReelTitle > strong"
+    ],
+    [
+     "div[data-upcoming=\"true\"] > .coverReelCaption > .coverReelTitle > .coverReelMeta > small:nth-child(1)"
+    ],
+    [
+     "small[data-state=\"draft\"]"
+    ]
+   ],
+   "tileLimit": false,
+   "horizontalRevisits": [],
+   "verticalRevisits": [],
+   "pass": false
+  },
+  {
+   "label": "octant-suspend",
+   "track": {
+    "snapType": "x mandatory",
+    "overflowX": "auto",
+    "scrollWidth": 648,
+    "clientWidth": 346
+   },
+   "restored": {
+    "snapType": "x mandatory",
+    "inline": null
+   },
+   "axeIncompleteColorContrast": 28,
+   "violations": [],
+   "ranges": 37,
+   "failingRanges": 0,
+   "failingDetail": [],
+   "missing": 0,
+   "missingTargets": [],
+   "tileLimit": false,
+   "horizontalRevisits": [
+    {
+     "tile": 5,
+     "id": 16,
+     "line": 0,
+     "moves": [
+      {
+       "element": "UL",
+       "className": "coverReelTrack",
+       "before": 0,
+       "after": 302
+      }
+     ]
+    }
+   ],
+   "verticalRevisits": [],
+   "pass": true
+  },
+  {
+   "label": "dcd-snap-align",
+   "track": {
+    "snapType": "x mandatory",
+    "overflowX": "auto",
+    "scrollWidth": 648,
+    "clientWidth": 346
+   },
+   "restored": {
+    "snapType": "x mandatory",
+    "inline": null
+   },
+   "axeIncompleteColorContrast": 28,
+   "violations": [],
+   "ranges": 37,
+   "failingRanges": 0,
+   "failingDetail": [],
+   "missing": 0,
+   "missingTargets": [],
+   "tileLimit": false,
+   "horizontalRevisits": [
+    {
+     "tile": 5,
+     "id": 16,
+     "line": 0,
+     "moves": [
+      {
+       "element": "UL",
+       "className": "coverReelTrack",
+       "before": 0,
+       "after": 302
+      }
+     ]
+    }
+   ],
+   "verticalRevisits": [],
+   "pass": true
+  }
+ ]
+}

@@ -8,7 +8,7 @@ import { GET as getFilmStill } from "../src/app/film-stills/[file]/route";
 import { EvidenceBasisLine } from "../src/components/evidence-basis";
 import { FilmEvidenceMap } from "../src/components/film-modules/evidence-map";
 import { SourcesMethodModuleView } from "../src/components/film-modules/module-components";
-import { requireFilmPackageBySlug } from "../src/data/film-registry";
+import { filmPackages, requireFilmPackageBySlug } from "../src/data/film-registry";
 import { FilmSceneTable } from "../src/components/film-modules/scene-table";
 import { FilmComparisonView } from "../src/components/film-comparison";
 import { theFastAndTheFuriousDraftPackage } from "../src/data/films/the-fast-and-the-furious";
@@ -21,8 +21,15 @@ const { readStylesheet } = createRequire(`${process.cwd()}/package.json`)(
 ) as { readStylesheet: (path: string) => string };
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { projectFilmComparison, projectFilmModule } from "../src/lib/film-module-projection";
+import { existsSync, globSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { projectFilmComparison, projectFilmModule, projectFilmModules } from "../src/lib/film-module-projection";
+import {
+  CharactersModuleView,
+  CraftModuleView,
+  RelationshipModuleView,
+} from "../src/components/film-modules/module-components";
 import { filmStillsServable, publishedFilmStillsEnabled } from "../src/data/site-config";
 import { trumanArticleStills } from "../src/data/films/the-truman-show-stills";
 import { getFilmHomeAsset } from "../src/data/film-home-assets";
@@ -56,6 +63,7 @@ import {
   identificationLabels,
 } from "../src/lib/presentation-labels";
 import { validateFilmArticle } from "../src/lib/film-article-integrity";
+import { formatTimecode } from "../src/lib/timecode";
 import { reviewBasis, tallyReviewBasis } from "../src/lib/evidence-review";
 import { evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels } from "../src/lib/presentation-labels";
 import {
@@ -66,7 +74,7 @@ import {
 import { validateVisualAssetManifest } from "../src/lib/visual-assets";
 import { downgradeTier, lowerOfTier, selectInitialTier } from "../src/lib/experience-quality";
 import { continueIntervalBenchmark, intervalP95, validInterval } from "../src/lib/interval-benchmark";
-import { canRevealSpoiler, filterBySpoilerLevel, parseSpoilerLevel, withSpoilerQuery } from "../src/lib/spoilers";
+import { SPOILER_LEVELS, canRevealSpoiler, filterBySpoilerLevel, parseSpoilerLevel, withSpoilerQuery } from "../src/lib/spoilers";
 import { filterFilmIndex, filmIndexStatusLabel } from "../src/lib/film-index";
 import { pluralRu } from "../src/lib/plural-ru";
 import { COMPARISON_DIMENSIONS, type ArticleBlock, type EvidenceRecord, type FilmPackage, type CharactersModule } from "../src/lib/film-package";
@@ -238,6 +246,60 @@ test("a deployment indexes itself without anyone setting a variable", () => {
     resolveSiteOrigin(undefined, undefined, { VERCEL_PROJECT_PRODUCTION_URL: "prod.vercel.app" }),
     "https://prod.vercel.app",
   );
+});
+
+test("an indexable build refuses to guess its own public origin", () => {
+  // The localhost fallback is correct for a developer machine, where indexing is
+  // off. With indexing on it would publish canonical URLs, sitemap entries and
+  // share cards pointing at a laptop, so that one combination must fail closed.
+  assert.throws(
+    () => resolveSiteOrigin(undefined, undefined, { DMR_SITE_INDEXING_ENABLED: "true" }),
+    /no public origin is configured/,
+  );
+  assert.throws(
+    () => resolveSiteOrigin(undefined, undefined, { DMR_SITE_INDEXING_ENABLED: "true", DMR_SITE_URL: "   " }),
+    /no public origin is configured/,
+  );
+  // Every honest way of naming the origin still works.
+  assert.equal(
+    resolveSiteOrigin(undefined, undefined, { DMR_SITE_INDEXING_ENABLED: "true", DMR_SITE_URL: "https://public.example/x" }),
+    "https://public.example",
+  );
+  assert.equal(
+    resolveSiteOrigin(undefined, undefined, { DMR_SITE_INDEXING_ENABLED: "true", VERCEL_PROJECT_PRODUCTION_URL: "public.vercel.app" }),
+    "https://public.vercel.app",
+  );
+  // A preview deployment stays closed and still resolves, so local work and
+  // preview builds are not broken by the new guard.
+  assert.equal(
+    resolveSiteOrigin(undefined, undefined, { VERCEL_ENV: "preview", DMR_SITE_INDEXING_ENABLED: "true", VERCEL_URL: "p.vercel.app" }),
+    "https://p.vercel.app",
+  );
+  assert.equal(resolveSiteOrigin(undefined, undefined, {}), "http://localhost:3000");
+});
+
+test("a noindex route may only follow links when the build itself is public", () => {
+  // Auxiliary research surfaces (labs, session, study, dive, spoiler projections)
+  // are noindex by design. `follow` is the half that leaks: on a closed build it
+  // invites a crawler to walk from a preview host into the rest of the site.
+  // One rule for all of them, so a new route cannot invent its own policy.
+  const offenders: string[] = [];
+  const pages = globSync("src/app/**/*.tsx");
+  assert.ok(pages.length > 0, "the walk actually finds route files");
+  for (const page of pages) {
+    const source = readFileSync(page, "utf8");
+    // Every robots object that turns indexing off, however it is written.
+    for (const match of source.matchAll(/\{[^{}]*index:\s*false[^{}]*\}/g)) {
+      const object = match[0];
+      const follow = /follow:\s*([^,}]+)/.exec(object);
+      if (!follow) continue;
+      const value = follow[1].trim();
+      if (value === "false") continue;
+      if (value.includes("siteIndexingEnabled()")) continue;
+      offenders.push(`${page}: follow: ${value}`);
+    }
+  }
+  assert.deepEqual(offenders, []);
 });
 
 test("site origin normalization keeps only a safe http(s) origin", () => {
@@ -2996,6 +3058,19 @@ test("documentation preserves the SECONDARY_SOURCES pre-lock exception", () => {
   ));
 });
 
+// Paths a document names *because* they are missing or stale in another branch.
+// Declared here, with the reason, so a new broken reference still fails. Each
+// entry expires by itself: once the path exists, or the citation is gone, the
+// leftover declaration is a failure too. Nothing is silently skipped.
+const documentedAbsentPaths = new Map<string, string>([
+  ["src/app/films/[slug]/study/[studyId]/page.tsx",
+    "docs/119 records that this route is absent in e81; the plan asks for it, it does not claim it exists."],
+  ["src/lib/evidence-reliability.ts",
+    "docs/119 records the stale REGE copy in e81; the file is not part of this branch."],
+  ["scripts/lib/journal-audit.mjs",
+    "docs/119 D34 records the integration candidate's journal audit at #160; the file lives on the integration branch, not here."],
+]);
+
 test("documentation concrete repository file references resolve", () => {
   const markdownFiles = [
     "README.md",
@@ -3007,16 +3082,33 @@ test("documentation concrete repository file references resolve", () => {
   const concreteRepoPath =
     /`((?:src|scripts|tests|docs|\.github)\/[^`\n]+?\.(?:ts|tsx|md|mjs|cjs|js|jsx|json|yml|yaml|css))`/g;
   const missing: string[] = [];
+  const citedAbsent = new Set<string>();
 
   for (const markdownFile of markdownFiles) {
     const markdown = readFileSync(markdownFile, "utf8");
 
     for (const match of markdown.matchAll(concreteRepoPath)) {
       const reference = match[1];
-      if (reference && !existsSync(reference)) {
-        missing.push(markdownFile + ": " + reference);
+      if (!reference) continue;
+      // A glob is a pattern, not a concrete path. It must still match something:
+      // an empty glob is a broken reference just like a missing file.
+      if (reference.includes("*")) {
+        if (globSync(reference).length === 0) missing.push(markdownFile + ": " + reference);
+        continue;
       }
+      if (existsSync(reference)) continue;
+      if (documentedAbsentPaths.has(reference)) {
+        citedAbsent.add(reference);
+        continue;
+      }
+      missing.push(markdownFile + ": " + reference);
     }
+  }
+
+  // A declaration that no longer describes reality must be removed, not kept.
+  for (const [path] of documentedAbsentPaths) {
+    if (existsSync(path)) missing.push("stale absent-path declaration, the file now exists: " + path);
+    else if (!citedAbsent.has(path)) missing.push("stale absent-path declaration, no document cites it: " + path);
   }
 
   assert.deepEqual(missing, []);
@@ -5199,7 +5291,7 @@ test("Film 001 source tiers and confirmed claims use independent research", () =
   for (const source of nov4) {
     assert.ok(RECHECKED_ON_NOVEMBER_4.has(source.id), source.id + " must be documented");
   }
-  const audited = ["claim-niccol-direct","claim-robin-williams","claim-hopper-cast","claim-hopper-two-days","claim-harris-hunchback","claim-cgi-upper-floors","claim-dallwitz-hired","claim-glass-cameo","claim-bafta-wins","claim-weir-irony","claim-day-count"];
+  const audited = ["claim-niccol-direct","claim-robin-williams","claim-hopper-cast","claim-hopper-one-day","claim-harris-hunchback","claim-cgi-upper-floors","claim-dallwitz-hired","claim-glass-cameo","claim-bafta-wins","claim-weir-irony","claim-day-count"];
   for (const id of audited) {
     const claim = dossier.claims.find((item) => item.id === id);
     assert.ok(claim, "retained claim " + id);
@@ -5209,7 +5301,7 @@ test("Film 001 source tiers and confirmed claims use independent research", () =
       return source && source.tier !== "TERTIARY" && !/(^|\.)wikipedia\.org$/u.test(new URL(source.url).hostname);
     }), id + " must have independently credible support");
   }
-  const hopper = dossier.claims.find((claim) => claim.id === "claim-hopper-two-days");
+  const hopper = dossier.claims.find((claim) => claim.id === "claim-hopper-one-day");
   assert.ok(hopper?.text.includes("одном съёмочном дне"));
   assert.ok(!dossier.sections.some((section) => section.heading === "Семь имён на одну режиссёрскую ставку"));
   assert.doesNotMatch(JSON.stringify(dossier.sections), /пресс-джуне/);
@@ -5808,6 +5900,582 @@ test("The moral account names the grey zones and the complicity of watching", ()
     assert.ok(dossierHosts.includes(host), `the dossier cites ${host}`);
   }
 });
+
+/**
+ * Collect string and template literals, skipping comments.
+ *
+ * A regex for "..." pairs quotes left to right, so a quotation mark inside a
+ * comment shifts every later pairing and real prose gets skipped: the first
+ * version of this gate reported 0 SHA-256 hits in a file that contained three.
+ * A gate that silently under-reports is worse than a loud one.
+ */
+function stringLiterals(source: string): string[] {
+  const out: string[] = [];
+  let index = 0;
+  while (index < source.length) {
+    const char = source[index];
+    const next = source[index + 1];
+    if (char === "/" && next === "/") {
+      const end = source.indexOf("\n", index);
+      index = end === -1 ? source.length : end + 1;
+      continue;
+    }
+    if (char === "/" && next === "*") {
+      const end = source.indexOf("*/", index + 2);
+      index = end === -1 ? source.length : end + 2;
+      continue;
+    }
+    if (char === '"' || char === "'" || char === "`") {
+      let cursor = index + 1;
+      let value = "";
+      while (cursor < source.length) {
+        if (source[cursor] === "\\") {
+          value += source[cursor + 1] ?? "";
+          cursor += 2;
+          continue;
+        }
+        if (source[cursor] === char) break;
+        value += source[cursor];
+        cursor += 1;
+      }
+      out.push(value);
+      index = cursor + 1;
+      continue;
+    }
+    index += 1;
+  }
+  return out;
+}
+
+/**
+ * Source with comments removed, string literals kept verbatim.
+ *
+ * JSX text is not a string literal, so a literal-only walk misses a reader-visible
+ * caption written directly between tags — the homepage carried "залоченное издание"
+ * that way and the first prose gate never saw it. Comments are removed so an
+ * explanatory note about a banned word is not itself a defect.
+ */
+function withoutComments(source: string): string {
+  let out = "";
+  let index = 0;
+  while (index < source.length) {
+    const char = source[index];
+    const next = source[index + 1];
+    if (char === "/" && next === "/") {
+      const end = source.indexOf("\n", index);
+      index = end === -1 ? source.length : end + 1;
+      out += "\n";
+      continue;
+    }
+    if (char === "/" && next === "*") {
+      const end = source.indexOf("*/", index + 2);
+      index = end === -1 ? source.length : end + 2;
+      continue;
+    }
+    if (char === '"' || char === "'" || char === "`") {
+      let cursor = index + 1;
+      out += char;
+      while (cursor < source.length) {
+        if (source[cursor] === "\\") {
+          out += source.slice(cursor, cursor + 2);
+          cursor += 2;
+          continue;
+        }
+        out += source[cursor];
+        if (source[cursor] === char) {
+          cursor += 1;
+          break;
+        }
+        cursor += 1;
+      }
+      index = cursor;
+      continue;
+    }
+    out += char;
+    index += 1;
+  }
+  return out;
+}
+
+test("reader-facing prose carries no internal process tokens", () => {
+  // Two independent editors found the same class on the candidate: a tracker id,
+  // a hash algorithm, an editorial status word and a note about how numbers are
+  // produced, all inside text a reader reads. The registry is where method
+  // belongs; the article is where the reading belongs. This walks the surfaces a
+  // reader actually sees, so a new film package cannot reintroduce the leak.
+  const forbidden: Array<[RegExp, string]> = [
+    [/задач[аеи]\s*№\s*\d+/i, "a tracker issue number"],
+    [/\bSHA-?256\b/i, "a hash algorithm name"],
+    [/залоченн/i, "the internal status word instead of «зафиксированное»"],
+    [/не набираются руками/i, "a note about how the numbers are produced"],
+    [/на делегированных полномочиях/i, "the delegation behind the byline"],
+    // No \b here: it is ASCII-only and never fires before a Cyrillic letter, which
+    // silently dropped the breadcrumb from the walk.
+    [/Схема\s*\{?\s*(?:filmPackage\.)?schemaVersion/i, "the package schema serial"],
+    [/\bMatroska\b|\bDTS-HD\b/i, "container/codec identifiers"],
+  ];
+  // Prove the literal scanner first. A comment containing quotation marks used to
+  // shift every later quote pairing, so the gate reported zero hits in a file that
+  // carried three. Under-reporting is the dangerous direction: it looks green.
+  const scannerFixture = [
+    '// a comment with "quotes" that must not swallow the next literal',
+    'const note = "пересчитан по SHA-256 и совпал с реестром издания";',
+    '/* another "quoted" comment */ const clean = "обычная читательская фраза без служебных слов";',
+  ].join("\n");
+  // JSX text is a reader surface as well; a comment about a banned word is not.
+  const jsxFixture = [
+    '// the crumb once read "залоченное издание" — that wording is banned',
+    '<div className="sectionIndex">Разбор · залоченное издание</div>',
+    '<div className="sectionIndex">Разбор · издание зафиксировано</div>',
+  ].join("\n");
+  const jsxText = withoutComments(jsxFixture);
+  assert.ok(/залоченн/.test(jsxText), "JSX text is visible to the walk");
+  assert.equal((jsxText.match(/залоченн/g) ?? []).length, 1, "the comment about the banned word is not counted");
+
+  const scanned = stringLiterals(scannerFixture).filter((text) => text.length >= 25);
+  assert.ok(scanned.some((text) => /SHA-256/.test(text)), "the scanner sees a literal after a quoted comment");
+  assert.ok(scanned.some((text) => /обычная читательская фраза/.test(text)), "the scanner sees a literal after a block comment");
+
+  const offenders: string[] = [];
+  // Reader-facing data: the article, the dossier and the interactive sessions.
+  const surfaces = globSync("src/data/films/*.ts").filter((file) =>
+    /-(article|production|kitchen-session|session|scene-studies)\.ts$/.test(file));
+  assert.ok(surfaces.length > 0, "the walk finds reader-facing packages");
+  for (const file of surfaces) {
+    const source = readFileSync(file, "utf8");
+    for (const text of stringLiterals(source)) {
+      if (text.length < 25) continue;
+      for (const [pattern, label] of forbidden) {
+        if (pattern.test(text)) offenders.push(`${file}: ${label} — ${text.slice(0, 70)}…`);
+      }
+    }
+  }
+  // Routes and components are reader surfaces too, and JSX text is not a string
+  // literal: the homepage said "FILM 001 · залоченное издание, черновик" straight
+  // between tags, which a literal-only walk cannot see. Comments are stripped, so
+  // a note explaining a banned word is not itself a defect.
+  const surfacesJsx = [...globSync("src/app/**/*.tsx"), ...globSync("src/components/**/*.tsx")];
+  assert.ok(surfacesJsx.length > 0, "the walk finds routes and components");
+  for (const file of surfacesJsx) {
+    const text = withoutComments(readFileSync(file, "utf8"));
+    for (const [pattern, label] of forbidden) {
+      const hit = pattern.exec(text);
+      if (!hit) continue;
+      const at = hit.index ?? 0;
+      offenders.push(`${file}: ${label} — ${text.slice(Math.max(0, at - 40), at + 50).replace(/\s+/g, " ")}`);
+    }
+  }
+  assert.deepEqual(offenders, []);
+});
+
+test("a claim id that encodes a quantity agrees with its own text", () => {
+  // Stable ids own cross-entity references, so an id is read as a fact by everyone
+  // who cites it. `claim-hopper-two-days` carried a text about ONE shooting day —
+  // the content had been corrected and the id had not, so the ledger kept
+  // republishing the refuted number to anyone writing new prose against it.
+  // Regex literals, not RegExp-from-string: \w and \b are ASCII-only and never
+  // match Cyrillic, and building the pattern from a string doubled the escapes on
+  // top of that. Both mistakes made the first version of this gate match nothing.
+  const dayCount: Record<string, RegExp> = {
+    one: /одн[а-яё]*\s+(?:съёмочн[а-яё]*\s+)?дн/i,
+    two: /дв[а-яё]*\s+(?:съёмочн[а-яё]*\s+)?дн/i,
+    three: /тр[а-яё]*\s+(?:съёмочн[а-яё]*\s+)?дн/i,
+    four: /четыр[а-яё]*\s+(?:съёмочн[а-яё]*\s+)?дн/i,
+    five: /пят[а-яё]*\s+(?:съёмочн[а-яё]*\s+)?дн/i,
+    six: /шест[а-яё]*\s+(?:съёмочн[а-яё]*\s+)?дн/i,
+    seven: /сем[а-яё]*\s+(?:съёмочн[а-яё]*\s+)?дн/i,
+    ten: /десят[а-яё]*\s+(?:съёмочн[а-яё]*\s+)?дн/i,
+  };
+  const scan = (claims: Array<{ id: string; text: string }>): string[] => {
+    const found: string[] = [];
+    for (const claim of claims) {
+      const match = /-([a-z]+)-days?$/.exec(claim.id);
+      if (!match || !dayCount[match[1]]) continue;
+      if (!dayCount[match[1]].test(claim.text)) {
+        found.push(`${claim.id}: id says ${match[1]}, text disagrees — ${claim.text.slice(0, 70)}…`);
+      }
+    }
+    return found;
+  };
+
+  assert.equal(
+    scan([{ id: "claim-x-two-days", text: "рассказывал об одном съёмочном дне" }]).length,
+    1,
+    "an id whose number contradicts the text is caught",
+  );
+  assert.deepEqual(
+    scan([
+      { id: "claim-x-one-day", text: "рассказывал об одном съёмочном дне" },
+      { id: "claim-x-two-days", text: "пересказы называют два дня" },
+      { id: "claim-x-cast", text: "без числа в id" },
+    ]),
+    [],
+    "agreeing ids and ids without a number are left alone",
+  );
+
+  assert.deepEqual(scan(theTrumanShowProductionDossier.claims ?? []), []);
+});
+
+test("an institution named as the authority is a declared source, not a mention inside another one", () => {
+  // Film 002 said «по данным NHTSA» while the only declared source carrying that
+  // number was an AskMen overview relaying it. researchRole is provenance
+  // classification: naming the agency as the data owner upgrades a secondary relay
+  // to a primary authority the package never declared.
+  const scan = (
+    texts: string[],
+    sources: Array<{ label?: string; publisher?: string; href?: string; url?: string; locator?: string }>,
+  ): string[] => {
+    const declared = sources
+      .map((source) => `${source.label ?? ""} ${source.publisher ?? ""} ${source.href ?? source.url ?? ""}`)
+      .join(" ")
+      .toLowerCase();
+    const found: string[] = [];
+    for (const text of texts) {
+      for (const match of text.matchAll(/по данным\s+([A-ZА-Я][A-Za-zА-Яа-яЁё]{2,})/g)) {
+        const name = match[1];
+        if (declared.includes(name.toLowerCase())) continue;
+        const relayed = sources.some((source) => (source.locator ?? "").includes(name));
+        found.push(
+          `«по данным ${name}» is not a declared source${relayed ? " — it appears only inside another source's locator" : ""}`,
+        );
+      }
+    }
+    return found;
+  };
+
+  const relay = [{ label: "AskMen — хроника последствий", href: "https://www.askmen.com/x", locator: "NHTSA: не менее 135 погибших" }];
+  assert.equal(scan(["по данным NHTSA, погибло 135 человек"], relay).length, 1, "a relayed authority is caught");
+  assert.deepEqual(
+    scan(["по данным NHTSA, погибло 135 человек"], [{ label: "NHTSA — отчёт", href: "https://www.nhtsa.gov/report" }]),
+    [],
+    "a declared primary source is left alone",
+  );
+  assert.deepEqual(scan(["обзор AskMen со ссылкой на NHTSA сообщает"], relay), [], "an honest relay attribution is left alone");
+
+  const offenders: string[] = [];
+  for (const pkg of filmPackages) {
+    const sources: Array<{ label?: string; publisher?: string; href?: string; url?: string; locator?: string }> = [];
+    const texts: string[] = [];
+    for (const filmModule of pkg.modules ?? []) {
+      const record = filmModule as unknown as Record<string, unknown>;
+      for (const source of (record.sources as typeof sources | undefined) ?? []) sources.push(source);
+      for (const item of (record.qualifications as string[] | undefined) ?? []) texts.push(item);
+      if (typeof record.summary === "string") texts.push(record.summary);
+    }
+    for (const finding of scan(texts, sources)) offenders.push(`${pkg.film.slug}: ${finding}`);
+  }
+  assert.deepEqual(offenders, []);
+});
+
+test("a claim may not assert what its own cited evidence says it cannot establish", () => {
+  // Film 001's evidence record for the kitchen frame states outright that the
+  // gesture's intent cannot be determined from stills. Two claims citing that very
+  // record asserted it anyway: the moral summary called the tools "a threat", and a
+  // character field said they "betray panic". The corrections table in the article
+  // already ruled the opposite. A summary is an interpretive claim, so its support
+  // has to carry it — this walks the real registry, not the source text.
+  const disclaimed = /нельзя определить намерение|не доказывает намерений|нельзя установить|не устанавливают|не устанавливает|не доказывает отсутствие/i;
+  const asserts = /угроза|угрожает|выдают панику|намеренно|собирается ударить|заносит для удара/i;
+
+  const scan = (
+    evidence: Map<string, string>,
+    claims: Array<{ where: string; text: string; ids: readonly string[] }>,
+  ): string[] => {
+    const found: string[] = [];
+    for (const claim of claims) {
+      const limits = claim.ids.filter((id) => disclaimed.test(evidence.get(id) ?? ""));
+      if (!limits.length || !asserts.test(claim.text)) continue;
+      found.push(`${claim.where} cites ${limits.join(",")}: ${claim.text.slice(0, 80)}…`);
+    }
+    return found;
+  };
+
+  // Self-proof: the detector must catch an overreach and must leave alone both a
+  // claim that stays inside the limit and one whose evidence carries no limit.
+  const fixtureEvidence = new Map([
+    ["limited", "Мэрил держит инструменты перед собой. По отдельным кадрам нельзя определить намерение этого жеста."],
+    ["plain", "На столе лежит упаковка."],
+  ]);
+  assert.equal(
+    scan(fixtureEvidence, [{ where: "overreach", text: "инструменты — тоже угроза", ids: ["limited"] }]).length,
+    1,
+    "an assertion beyond a disclaiming record is caught",
+  );
+  assert.deepEqual(
+    scan(fixtureEvidence, [
+      { where: "inside", text: "намерение жеста по кадрам не установить", ids: ["limited"] },
+      { where: "unlimited", text: "упаковка — угроза", ids: ["plain"] },
+    ]),
+    [],
+    "a claim inside the limit, and one whose evidence sets no limit, are left alone",
+  );
+
+  const offenders: string[] = [];
+  for (const pkg of filmPackages) {
+    const evidence = new Map<string, string>();
+    for (const record of pkg.evidence ?? []) evidence.set(record.id, record.observation ?? "");
+    const claims: Array<{ where: string; text: string; ids: readonly string[] }> = [];
+    for (const filmModule of pkg.modules ?? []) {
+      const record = filmModule as unknown as Record<string, unknown>;
+      if (typeof record.summary === "string") {
+        const support = record.summarySupport as { evidenceIds?: string[] } | undefined;
+        claims.push({ where: `${pkg.film.slug} ${filmModule.kind}.summary`, text: record.summary, ids: support?.evidenceIds ?? [] });
+      }
+      for (const character of (record.characters as Array<Record<string, unknown>> | undefined) ?? []) {
+        const support = (character.interpretiveSupport ?? character.profileSupport) as { evidenceIds?: string[] } | undefined;
+        for (const field of ["selfDeception", "believes", "contradiction", "arcSummary", "wants", "fears"] as const) {
+          const value = character[field];
+          if (typeof value !== "string") continue;
+          claims.push({
+            where: `${pkg.film.slug} ${String(character.id ?? "?")}.${field}`,
+            text: value,
+            ids: support?.evidenceIds ?? [],
+          });
+        }
+      }
+    }
+    offenders.push(...scan(evidence, claims));
+  }
+  assert.deepEqual(offenders, []);
+});
+
+test("Scripture is cited for what the cited text actually says", () => {
+  // R35. Three defects of one class, all in the biblical surfaces: a crowd was
+  // asserted to be one and the same crowd that shouted both «осанна» and
+  // «распни» (the Gospels do not report that, and no entry/Passion verse was
+  // declared at all); «Бытие 1:3» was quoted inline but never declared; and a
+  // purpose — «чтобы очнуться и вернуться» — rested on Иона 1:4, which reports
+  // the storm, not its goal. The outcome verses (1:16, 3:10) carry the purpose;
+  // the event verse alone does not.
+  //
+  // Book abbreviations are normalised because the prose writes «Ин 8:31–32»
+  // while scriptureRefs writes «Иоанна 8:31–32»: a gate comparing raw strings
+  // would report every abbreviation as an undeclared citation.
+  const books: Record<string, string> = {
+    "бытие": "gen", "быт": "gen",
+    "исход": "exod", "исх": "exod",
+    "псалом": "ps", "псал": "ps", "пс": "ps",
+    "деяния": "acts", "деян": "acts",
+    "иоанна": "john", "иоанн": "john", "ин": "john",
+    "римлянам": "rom", "рим": "rom",
+    "галатам": "gal", "гал": "gal",
+    "матфея": "matt", "матфе": "matt", "мф": "matt",
+    "марка": "mark", "марк": "mark", "мк": "mark",
+    "луки": "luke", "лука": "luke", "лк": "luke",
+    "коринфянам": "cor", "кор": "cor",
+    "иона": "jonah", "ионы": "jonah", "ион": "jonah",
+    "притчи": "prov", "притч": "prov",
+    "иаков": "james", "иак": "james",
+    "судей": "judg", "суд": "judg",
+    "тимофею": "tim", "тим": "tim",
+    "ефесянам": "eph", "еф": "eph",
+    "второзаконие": "deut", "втор": "deut",
+    "евреям": "heb", "евр": "heb",
+  };
+  const citations = (text: string): string[] => {
+    const found: string[] = [];
+    for (const match of text.matchAll(/([А-Я][а-яё]+)\s(\d+):(\d+(?:[–-]\d+)?)/g)) {
+      const id = books[match[1].toLowerCase()];
+      if (id) found.push(`${id} ${match[2]}:${match[3].replace(/-/g, "–")}`);
+    }
+    return found;
+  };
+
+  // A quoted cry needs a verse for that cry, not merely a Gospel reference.
+  const cries: Record<string, string[]> = {
+    "осанна": ["matt 21:9", "mark 11:9", "john 12:13"],
+    "распни": ["luke 23:21", "john 19:15", "matt 27:22"],
+  };
+  // Verses that report an act without stating its purpose. A purpose claimed
+  // from one of these needs a second verse from the same book that carries it.
+  const eventOnly = new Set(["jonah 1:4"]);
+  const purpose = /с другой целью|чтобы очнуться и вернуться/i;
+  // Two crowds, one identity: the wording that asserts what the text leaves open.
+  const sameCrowd = /та толпа, что кричала/i;
+
+  type Surface = { where: string; text: string; refs: string[] };
+  const scan = (surfaces: Surface[]): string[] => {
+    const found: string[] = [];
+    for (const surface of surfaces) {
+      const declared = new Set(surface.refs.flatMap(citations));
+      for (const cite of new Set(citations(surface.text))) {
+        if (!declared.has(cite)) found.push(`${surface.where}: inline ${cite} is not declared`);
+      }
+      for (const [cry, allowed] of Object.entries(cries)) {
+        if (!new RegExp(`«${cry}»`, "i").test(surface.text)) continue;
+        if (!allowed.some((ref) => declared.has(ref))) {
+          found.push(`${surface.where}: «${cry}» is quoted without a verse for it`);
+        }
+      }
+      if (purpose.test(surface.text)) {
+        const events = surface.refs.flatMap(citations).filter((cite) => eventOnly.has(cite));
+        const eventBooks = new Set(events.map((cite) => cite.split(" ")[0]));
+        const carries = surface.refs.flatMap(citations)
+          .some((cite) => eventBooks.has(cite.split(" ")[0]) && !eventOnly.has(cite));
+        if (events.length && !carries) {
+          found.push(`${surface.where}: a purpose rests on ${events.join(",")} alone`);
+        }
+      }
+      if (sameCrowd.test(surface.text)) {
+        found.push(`${surface.where}: asserts one crowd shouted both cries`);
+      }
+    }
+    return found;
+  };
+
+  // Self-proof, both directions, one fixture per rule. Without this the gate
+  // could be green because it matches nothing at all — the R33 §50 failure.
+  // One fixture per rule, asserted separately: a single total would let one
+  // rule go silent while another double-counted and kept the sum right.
+  const rules: Array<[string, Surface, RegExp]> = [
+    ["undeclared citation", { where: "undeclared", text: "эхо «да будет свет» (Бытие 1:3)", refs: ["Бытие 1:26–27"] }, /is not declared/],
+    ["cry without a verse", { where: "cry", text: "толпа кричала «распни»", refs: ["Иоанна 8:31–32"] }, /without a verse for it/],
+    ["purpose on an event verse", { where: "purpose", text: "буря посылается с другой целью", refs: ["Иона 1:4"] }, /purpose rests on/],
+    ["one crowd, two cries", { where: "crowd", text: "та толпа, что кричала «распни» и «осанна»", refs: ["Матфея 21:9", "Луки 23:21"] }, /one crowd shouted both/],
+  ];
+  for (const [name, fixture, expected] of rules) {
+    const found = scan([fixture]);
+    assert.equal(found.length, 1, `${name}: exactly one finding, got ${found.join(" | ")}`);
+    assert.match(found[0], expected, `${name}: the finding names its own rule`);
+  }
+  assert.deepEqual(
+    scan([
+      { where: "declared", text: "эхо «да будет свет» (Быт 1:3)", refs: ["Бытие 1:3"] },
+      { where: "cry-cited", text: "кричала «распни» (Луки 23:21)", refs: ["Луки 23:21"] },
+      { where: "purpose-carried", text: "буря посылается с другой целью", refs: ["Иона 1:4", "Иона 3:10"] },
+      { where: "no-purpose", text: "Господь воздвигнул ветер (Иона 1:4)", refs: ["Иона 1:4"] },
+      { where: "two-crowds", text: "и те, кто кричал «осанна», и те, кто кричал «распни»", refs: ["Матфея 21:9", "Луки 23:21"] },
+    ]),
+    [],
+    "an abbreviated citation, a cited cry, a carried purpose and two distinct crowds are left alone",
+  );
+
+  const surfaces: Surface[] = [];
+  for (const pkg of filmPackages) {
+    for (const filmModule of pkg.modules ?? []) {
+      const record = filmModule as unknown as Record<string, unknown>;
+      if (record.kind !== "biblical-synthesis") continue;
+      surfaces.push({
+        where: `${pkg.film.slug}/${filmModule.id}`,
+        text: ["observation", "principle", "application", "qualification"]
+          .map((field) => (typeof record[field] === "string" ? (record[field] as string) : ""))
+          .join("\n"),
+        refs: (record.scriptureRefs as string[] | undefined) ?? [],
+      });
+    }
+    const article = (pkg as unknown as Record<string, unknown>).article as
+      | { sections?: Array<{ blocks?: Array<Record<string, unknown>> }> }
+      | undefined;
+    for (const section of article?.sections ?? []) {
+      for (const block of section.blocks ?? []) {
+        if (typeof block.text !== "string") continue;
+        const refs = (block.scriptureRefs as string[] | undefined) ?? [];
+        if (!refs.length) continue;
+        surfaces.push({ where: `${pkg.film.slug}/${String(block.id)}`, text: block.text, refs });
+      }
+    }
+  }
+  // Coverage must be real: the walk has to reach the surfaces it claims to guard.
+  assert.ok(surfaces.length >= 3, `the walk reaches the biblical surfaces: ${surfaces.length}`);
+  assert.deepEqual(scan(surfaces), []);
+});
+
+test("no surface denies a verification the registry records", () => {
+  // Film 001's registry records an independent re-count of the master on
+  // 2026-11-04. Three other surfaces still told the reader the file had not been
+  // re-checked or was unavailable — each well written, together contradictory.
+  // The denial phrases are the defect class, so the walk covers every surface of
+  // this package, not just the one an editor happened to quote.
+  const denials = [
+    /повторно не проверялся/i,
+    /в этой проверке недоступен/i,
+    /исходный файл здесь повторно не/i,
+    /повторно сам мастер мы не проверяли/i,
+    /хеш повторно не пересчитан/i,
+  ];
+  const files = globSync("src/data/films/the-truman-show*.ts");
+  assert.ok(files.length >= 3, "the walk covers the article, the card and the dossier");
+  const offenders: string[] = [];
+  for (const file of files) {
+    for (const text of stringLiterals(readFileSync(file, "utf8"))) {
+      for (const denial of denials) {
+        if (denial.test(text)) offenders.push(`${file}: ${text.slice(0, 90)}…`);
+      }
+    }
+  }
+  assert.deepEqual(offenders, []);
+});
+
+test("a timecode written next to a measured second count agrees with it", () => {
+  // The kitchen session labelled frame 3265.943 s as 53:46, which is the neighbouring
+  // plate's time: 3265.943 s is 54:25. A reader who seeks by that label lands on the
+  // wrong shot. Arithmetic catches this without anyone re-watching the film.
+  const measurementOf = (text: string): number | null => {
+    const field = /timecodeSeconds:\s*([0-9]+(?:\.[0-9]+)?)/.exec(text);
+    if (field) return Number(field[1]);
+    // A plate may carry its measurement as prose ("Отметка 3265 с") instead of a
+    // field. That is still a measured second count.
+    const prose = /Отметка\s*([0-9]+(?:[.,][0-9]+)?)\s*с/.exec(text);
+    return prose ? Number(prose[1].replace(",", ".")) : null;
+  };
+  const scan = (source: string, file: string): string[] => {
+    const found: string[] = [];
+    const spans: Array<{ start: number; end: number }> = [];
+    const stack: number[] = [];
+    for (let index = 0; index < source.length; index += 1) {
+      if (source[index] === "{") stack.push(index);
+      else if (source[index] === "}" && stack.length) spans.push({ start: stack.pop()!, end: index });
+    }
+    for (const owner of spans) {
+      // This object's own text, with nested objects cut out. A child plate's
+      // measurement is not this label's alibi, and a parent session's time is not
+      // a cross-reference's verdict — both directions produced false defects.
+      const nested = spans.filter((span) => span.start > owner.start && span.end < owner.end);
+      let own = source.slice(owner.start, owner.end + 1);
+      for (const child of nested.sort((a, b) => b.start - a.start)) {
+        own = own.slice(0, child.start - owner.start) + " " + own.slice(child.end - owner.start + 1);
+      }
+      const seconds = measurementOf(own);
+      if (seconds === null) continue;
+      for (const label of own.matchAll(/\b(\d{1,3}:\d{2}(?::\d{2})?)\b/g)) {
+        // "Марк 10:43–44" is scripture, not a timecode.
+        const before = own.slice(Math.max(0, (label.index ?? 0) - 24), label.index ?? 0);
+        if (/(?:Марк|Матфе|Мф|Лук[аи]|Лк|Иоанн|Ин|Псал|Пс|Быт|Исх|Ион[аы]|Рим|Кор|Евр)[\s.]*$/i.test(before)) continue;
+        const parts = label[1].split(":").map(Number);
+        const labelled = parts.length === 3
+          ? parts[0] * 3600 + parts[1] * 60 + parts[2]
+          : parts[0] * 60 + parts[1];
+        // Labels are whole seconds, so allow the truncation, never a minute.
+        if (Math.abs(labelled - Math.floor(seconds)) > 1) {
+          found.push(`${file}: ${seconds}s, label ${label[1]} points at ${labelled}s`);
+        }
+      }
+    }
+    return found;
+  };
+
+  // Prove the detector on a fixture first, so a tree without sessions still
+  // exercises it instead of passing by having nothing to look at. The fixture
+  // reproduces the real defect: a plate whose label was copied from its neighbour.
+  const fixture = [
+    'const bad = { label: "Кадр 53:46 · инструменты", sourceLine: "Отметка 3265 с по журналу",',
+    '  markers: [{ id: "k", x: 50 }] };',
+    'const good = { timecodeSeconds: 3226.152, label: "Реклама какао · 53:46" };',
+    'const hours = { timecodeSeconds: 2110, label: "Сеанс 00:35:10" };',
+    'const crossRef = { timecodeSeconds: 3265.943, next: { text: "кадр 35:10 в первом сеансе" } };',
+    'const scripture = { timecodeSeconds: 2110, text: "кто хочет быть первым (Марк 10:43–44)" };',
+  ].join("\n");
+  const fixtureFindings = scan(fixture, "fixture");
+  assert.equal(fixtureFindings.length, 1, "the copied label is caught");
+  assert.match(fixtureFindings[0], /3265s, label 53:46/);
+
+  const offenders: string[] = [];
+  for (const file of globSync("src/data/films/*.ts")) {
+    offenders.push(...scan(readFileSync(file, "utf8"), file));
+  }
+  assert.deepEqual(offenders, []);
+});
+
 
 test("a breadcrumb names the film, never the edition's state", () => {
   // The trail is what a reader who lands from search uses to understand where
@@ -6614,7 +7282,11 @@ test("comparison is source-bound, symmetric, static without scripts and server-p
   const markup = renderToStaticMarkup(createElement(FilmComparisonView, { comparison, evidence: film.evidence ?? [] }));
   assert.match(markup, /Труман Бёрбанк/);
   assert.match(markup, /Вацлав Гавел/);
-  assert.match(markup, /Выбор сторон доступен после загрузки скриптов/);
+  // The no-script explanation must still be served, but it may not own the
+  // reading flow: a paragraph deleted at hydration lifts the table below it.
+  assert.match(markup, /Выбор сторон недоступен, пока не загружены скрипты/);
+  assert.match(markup, /id="truman-comparison-controls-unavailable" class="visuallyHidden"/);
+  assert.match(markup, /aria-describedby="truman-comparison-controls-unavailable"/);
   assert.match(markup, /Сила бессильных/);
   assert.equal((markup.match(/scope="row"/g) ?? []).length, 7);
   assert.match(markup, /id="truman-comparison"/);
@@ -6788,8 +7460,24 @@ test("published methodology does not turn supplied metadata into a viewing or au
   assert.ok(verdict && verdict.kind === "final-synthesis");
   assert.ok(verdict.qualifications.some((item) => /не заменяют просмотр со звуком/.test(item)));
   assert.doesNotMatch(verdict.qualifications.join(" "), /фильм при этом остаётся черновиком/);
-  assert.match(theTrumanShowArticle.closing?.text ?? "", /4 ноября 2026 года.*независимо пересчитан по SHA-256.*полного непрерывного просмотра со звуком это не заменяет/i);
+  // The substance is enforced, not the algorithm's name: the reader is told when
+  // the file was re-counted, that it was independent, and what selective checks
+  // do not replace. The method itself stays in the registry, asserted above, so
+  // dropping "SHA-256" from reader prose loses no evidence and no guarantee.
+  assert.match(theTrumanShowArticle.closing?.text ?? "", /4 ноября 2026 года.*независимо пересчитан.*полного непрерывного просмотра со звуком это не заменяет/i);
+  assert.match(theTrumanShowArticle.closing?.text ?? "", /30 октября 2026 года/);
   assert.doesNotMatch(theTrumanShowArticle.closing?.text ?? "", /исходный файл здесь повторно не проверялся/i);
+  // The same fact must not be told two ways on two surfaces. The registry and the
+  // closing both record the independent re-count of 2026-11-04; the canonical
+  // card's editorial note still said the file "was not re-checked here", so a
+  // reader who trusted the card reached the opposite conclusion.
+  const canonicalNote = theTrumanShowCanonicalPackage.modules
+    .flatMap((module) => ("sources" in module ? module.sources : []))
+    .find((source) => source.id === "truman-src-note-research");
+  assert.ok(canonicalNote, "the card keeps its editorial note");
+  assert.doesNotMatch(canonicalNote?.locator ?? "", /повторно не проверялся|здесь повторно не/i);
+  assert.match(canonicalNote?.locator ?? "", /4 ноября 2026 года/);
+  assert.doesNotMatch(canonicalNote?.locator ?? "", /\bLOCKED\b|\bSHA-?256\b/);
   assert.doesNotMatch(theTrumanShowArticle.standfirst, /на измеренном файле/i);
   const productionMethod = theTrumanShowProductionDossier.sections.flatMap((section) => section.blocks)
     .find((block) => block.id === "prod-met-1");
@@ -6831,9 +7519,12 @@ test("Film 001 reader distinguishes local master verification from detector reru
 
   const totals = blocks.find((item) => item.id === "truman-article-craft-totals");
   assert.ok(totals && totals.kind === "measurement");
-  assert.match(totals.text, /SHA-256 исходного файла независимо пересчитан.*детектор кадровой разницы заново не запускался/);
+  assert.match(totals.text, /исходный файл независимо пересчитан.*детектор кадровой разницы заново не запускался/i);
   const craftLimit = paragraph("truman-article-craft-4");
-  assert.match(craftLimit, /повторная проверка SHA-256.*не означает повторного запуска самого детектора/);
+  // The limitation is the requirement, not the algorithm's name: a re-count of the
+  // file is not a re-run of the detector. The method itself is asserted in the
+  // registry, so reader prose keeps the caveat without the plumbing.
+  assert.match(craftLimit, /повторная проверка исходного файла.*не означает повторного запуска самого детектора/);
   assert.doesNotMatch([totals.text, craftLimit].join(" "), /сам файл здесь повторно не проверялся|повторно сам мастер мы не проверяли/);
 });
 
@@ -7496,4 +8187,565 @@ test("atomic FilmPackage promotion delegates verifiedAt validity to the canonica
     ),
   );
   assert.equal(source.ingest?.edition.state, "MASTER_IDENTIFIED");
+});
+
+test("entry path keeps its geometry: critical font subsets are self-hosted and preloaded", () => {
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  const faces = readFileSync("src/styles/fonts.css", "utf8");
+  const preloads = readFileSync("src/lib/self-hosted-fonts.ts", "utf8");
+  const hrefs = [...faces.matchAll(/src:\s*url\("([^"]+)"\)/g)].map((match) => match[1]);
+
+  // A hashed bundler URL cannot be named in a preload, and without the preload
+  // the first paint uses fallback metrics: the article title collapsed 242->145px
+  // on swap, CLS 0.0896 at 390. Stable same-origin URLs are the contract.
+  assert.ok(hrefs.length >= 12, `only ${hrefs.length} faces declared`);
+  for (const href of hrefs) {
+    assert.ok(href.startsWith("/fonts/"), `${href} must be same-origin`);
+    assert.ok(existsSync(`public${href}`), `${href} is declared but not shipped`);
+  }
+  for (const href of hrefs.filter((name) => /-(latin|cyrillic)\.woff2$/.test(name))) {
+    assert.ok(preloads.includes(`"${href}"`), `${href} must be preloaded`);
+  }
+  // Real elements in the served head: react-dom's preload() only reached the
+  // flight payload on a prerendered route, where the preload scanner never looks.
+  assert.match(layout, /<link key=\{href\} rel="preload" as="font" type="font\/woff2" href=\{href\} crossOrigin="anonymous" \/>/);
+  assert.match(layout, /fontPreloads\.map/);
+  assert.doesNotMatch(layout, /fonts\.googleapis|@import url\(http/);
+
+  // The families and weight ranges the tokens ask for must still be declared.
+  const tokens = readFileSync("src/styles/tokens.css", "utf8");
+  for (const family of ["Inter Variable", "Oswald Variable", "JetBrains Mono Variable"]) {
+    assert.ok(tokens.includes(family), `${family} lost from tokens`);
+    assert.ok(faces.includes(`font-family: "${family}"`), `${family} lost from faces`);
+  }
+});
+
+test("article stills stay lazy so they never block the load event (D53)", () => {
+  // R45 / D53. On c4a3ccc (run 46816040951) mobile-path-audit timed out on webkit
+  // navigating article?spoilers=major with waitUntil:"load" (30 s). Chromium loads
+  // the same page in ~276 ms with all 11 stills lazy and the reused-page 10-step
+  // pattern passes in 86–392 ms, so the product was innocent — a WebKit-family
+  // runner transient. The load-event contract the audit relies on is that the
+  // article's stills do not block `load`: every <img> in the article view is lazy.
+  // If a still became eager, `load` would wait for it and a slow engine could time
+  // out. This protects that contract without a browser. (The production hero is
+  // intentionally eager and lives in production-view.tsx, not here.)
+  const view = readFileSync("src/components/film-article/article-view.tsx", "utf8");
+  const imgs = [...view.matchAll(/<img\b[\s\S]*?\/>/g)].map((m) => m[0]);
+  assert.ok(imgs.length >= 2, `expected the article's still images, found ${imgs.length}`);
+  for (const img of imgs) {
+    assert.match(img, /loading="lazy"/, `an article still is not lazy and would block the load event: ${img.slice(0, 90)}`);
+  }
+  // Self-proof in both directions: the extractor sees an eager img and passes a lazy one.
+  const eager = [...'<img src="x" loading="eager" />'.matchAll(/<img\b[\s\S]*?\/>/g)].map((m) => m[0]);
+  assert.equal(/loading="lazy"/.test(eager[0]), false, "an eager still must be detected");
+  const lazy = [...'<img src="x" loading="lazy" decoding="async" />'.matchAll(/<img\b[\s\S]*?\/>/g)].map((m) => m[0]);
+  assert.equal(/loading="lazy"/.test(lazy[0]), true, "a lazy still must pass");
+});
+
+test("the PDF inspector's required qualifications exist in the shipped verdict", () => {
+  // R43 / D50. The R42 sweep for stale prose expectations covered scripts/*.mjs
+  // only. The PDF inspector is Python, so it was invisible to that sweep — and
+  // it still demanded «Исходный файл в этой проверке недоступен…», a sentence
+  // R31b removed from the product because the registry contradicts it. A gate
+  // that requires a refuted statement enshrines the defect it should catch.
+  //
+  // This closes the class across languages: every literal the Python inspector
+  // requires in a FULL print must exist in the verdict the data ships. No
+  // browser, no PDF toolchain, no rasterizer.
+  const inspector = readFileSync("scripts/inspect-reading-pdf.py", "utf8");
+  const block = /required = \[([\s\S]*?)\]/.exec(inspector);
+  assert.ok(block, "the inspector declares a required-qualifications list");
+  const required = [...block[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+
+  // Self-proof: the extractor reads the list, not the surrounding file.
+  const fixture = /required = \[([\s\S]*?)\]/.exec('required = [\n "a",\n "b",\n]\nx = "not required"');
+  assert.deepEqual([...(fixture?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]), ["a", "b"]);
+
+  assert.ok(required.length >= 4, `expected at least 4 required qualifications, found ${required.length}`);
+  const synthesis = theTrumanShowCanonicalPackage.modules.find((m) => m.kind === "final-synthesis");
+  assert.ok(synthesis && synthesis.kind === "final-synthesis");
+  const verdictText = [synthesis.verdict, ...synthesis.qualifications].join(" ");
+  for (const item of required) {
+    assert.ok(verdictText.includes(item),
+      `inspect-reading-pdf.py requires "${item.slice(0, 80)}" in a FULL print, which the shipped verdict does not contain`);
+  }
+
+  // The refuted wording must not come back into either surface. A negative
+  // match cannot tell an assertion from a quotation (the R39 lesson), and this
+  // file's own comment quotes the claim in order to refute it — so the scan
+  // reads executable lines only.
+  const refuted = "Исходный файл в этой проверке недоступен";
+  const code = (source: string): string => source
+    .split(/\r?\n/)
+    .filter((line) => !line.trimStart().startsWith("#"))
+    .join("\n");
+  // Self-proof in both directions.
+  assert.equal(code(`# ${refuted}\nx = 1`).includes(refuted), false, "a comment quoting the claim is allowed");
+  assert.equal(code(`required = ["${refuted}"]`).includes(refuted), true, "an executable requirement is still seen");
+  assert.equal(verdictText.includes(refuted), false, "the refuted availability claim is back in the verdict");
+  assert.equal(code(inspector).includes(refuted), false, "the refuted availability claim is back in the inspector");
+});
+
+test("the reader instrument's prose expectations match the shipped article and method text", () => {
+  // R42 / D47. In R31 the method moved out of reader prose into the registry, and
+  // three assertions were updated. A fourth, in scripts/reader-regression.mjs,
+  // still demanded «исходный MKV … по SHA-256 и размеру» in the closing. That
+  // instrument needs a browser and a production server, so nothing local checked
+  // it: the stale expectation survived eleven rounds and only surfaced when CI
+  // finally reached the browser step (run 46790271927, 92/93).
+  //
+  // This gate closes the class without a browser: every regex the reader
+  // instrument asserts against the closing must match the closing the data
+  // actually ships. The prose and the instrument can no longer drift apart
+  // silently.
+  const reader = readFileSync("scripts/reader-regression.mjs", "utf8");
+  const closingText = theTrumanShowArticle.closing?.text ?? "";
+  assert.ok(closingText.length > 0, "the shipped article has a closing");
+
+  // The method locator renders four fields of the sources-method module, not the
+  // article prose. Reconstructing it statically lets the same gate protect the
+  // surface where the container name and hash algorithm are still required.
+  const sourcesMethod = theTrumanShowCanonicalPackage.modules.find((m) => m.kind === "sources-method");
+  assert.ok(sourcesMethod && sourcesMethod.kind === "sources-method");
+  const methodText = [
+    `Методология ${sourcesMethod.methodologyVersion}`,
+    `Редакционная ревизия ${sourcesMethod.editorialRevision}`,
+    `Издание / статус ${sourcesMethod.analyzedEdition}`,
+    `Дата редакционной ревизии ${sourcesMethod.lastReviewedAt ?? "Не опубликовано"}`,
+  ].join(" ");
+
+  // Extract `assert.match(<locator>, /…/flags)` respecting escaped slashes, so a
+  // pattern containing `\/` is not cut short.
+  const patterns = (source: string, locator = "closing"): { source: string; flags: string }[] => {
+    const found: { source: string; flags: string }[] = [];
+    const marker = `assert.match(${locator},`;
+    let at = source.indexOf(marker);
+    while (at !== -1) {
+      let index = at + marker.length;
+      while (index < source.length && /\s/.test(source[index])) index += 1;
+      if (source[index] === "/") {
+        index += 1;
+        const start = index;
+        while (index < source.length) {
+          if (source[index] === "\\") index += 2;
+          else if (source[index] === "/") break;
+          else index += 1;
+        }
+        const body = source.slice(start, index);
+        const flags = /^[a-z]*/.exec(source.slice(index + 1))?.[0] ?? "";
+        found.push({ source: body, flags });
+      }
+      at = source.indexOf(marker, at + marker.length);
+    }
+    return found;
+  };
+
+  // Self-proof, including an escaped slash the naive splitter would truncate.
+  const fixture = patterns('assert.match(closing, /a\\/b/i); assert.match(closing, /c/);');
+  assert.equal(fixture.length, 2, "both patterns are found");
+  assert.equal(fixture[0].source, "a\\/b", "an escaped slash does not end the pattern");
+  assert.equal(fixture[0].flags, "i");
+  assert.equal(patterns("assert.match(other, /x/);").length, 0, "only the closing locator is read");
+
+  const surfaces: { locator: string; text: string; minimum: number }[] = [
+    { locator: "closing", text: closingText, minimum: 3 },
+    { locator: "method", text: methodText, minimum: 3 },
+  ];
+  for (const surface of surfaces) {
+    const checks = patterns(reader, surface.locator);
+    assert.ok(checks.length >= surface.minimum,
+      `expected at least ${surface.minimum} ${surface.locator} expectations, found ${checks.length}`);
+    for (const check of checks) {
+      assert.match(surface.text, new RegExp(check.source, check.flags),
+        `reader-regression.mjs expects /${check.source}/${check.flags} in .${surface.locator}, which the data does not satisfy`);
+    }
+  }
+});
+
+test("a module render context without a spoiler level reveals nothing above NONE", () => {
+  // R41 / D43. The spoiler boundary in `resolveSupport` was fail-OPEN:
+  //   !context.spoilerLevel || canRevealSpoiler(context.spoilerLevel, ...)
+  // so a caller that forgot one prop published every anchor above the reader's
+  // boundary, and TypeScript did not require the prop.
+  //
+  // Measured on the fixture package before the fix, rendering the three views
+  // that take a context: with a level 0 leaks over 9 package×level pairs; with
+  // the level omitted, «Material concealment» (MINOR) at NONE and «Repair
+  // requires truth» (MAJOR) at MINOR reached the markup. The hub passes the
+  // level today, so this was latent, not live — one prop away from a leak.
+  //
+  // This asserts both directions for every package and level, so the guard
+  // cannot go back to treating "unknown" as "unlimited".
+  const views: Record<string, unknown> = {
+    characters: CharactersModuleView,
+    relationship: RelationshipModuleView,
+    craft: CraftModuleView,
+  };
+  let pairs = 0;
+  let rendered = 0;
+  let hiddenSeen = 0;
+  for (const pkg of filmPackages) {
+    const evidenceById = new Map((pkg.evidence ?? []).map((record) => [record.id, record]));
+    for (const level of SPOILER_LEVELS) {
+      const hidden = (pkg.evidence ?? []).filter((record) => !canRevealSpoiler(level, record.spoilerLevel));
+      const visible = projectFilmModules(pkg.modules, level).filter((module) => views[module.kind]);
+      if (visible.length === 0) continue;
+      pairs += 1;
+      rendered += visible.length;
+      hiddenSeen += hidden.length;
+      for (const context of [
+        { evidenceById, spoilerLevel: level, formatTimecode },
+        { evidenceById, formatTimecode },
+      ]) {
+        const html = renderToStaticMarkup(createElement("div", null,
+          visible.map((module) => createElement(views[module.kind] as never, { key: module.id, module, context }))));
+        for (const record of hidden) {
+          assert.equal(html.includes(record.label), false,
+            `${pkg.film.slug} ${level} (level ${"spoilerLevel" in context ? "present" : "omitted"}): label of ${record.id} (${record.spoilerLevel}) rendered`);
+          assert.equal(html.includes(record.observation), false,
+            `${pkg.film.slug} ${level} (level ${"spoilerLevel" in context ? "present" : "omitted"}): observation of ${record.id} (${record.spoilerLevel}) rendered`);
+          assert.equal(html.includes(`#evidence-${record.id}`), false,
+            `${pkg.film.slug} ${level}: anchor href of hidden ${record.id} rendered`);
+        }
+      }
+    }
+  }
+  // Coverage self-proof: a loop that never renders anything would pass vacuously.
+  assert.ok(pairs >= 9, `expected at least 9 package×level pairs with a context view, saw ${pairs}`);
+  assert.ok(rendered >= 20, `expected at least 20 rendered modules, saw ${rendered}`);
+  assert.ok(hiddenSeen > 0, "the fixtures must actually carry records above the boundary");
+});
+
+test("article gating hides a suffix because the integrity rule forbids a level drop", () => {
+  // R41 / D44. `projectArticleSections` computes the withheld part positionally:
+  //   article.sections.slice(visibleSections.length)
+  // That is only correct while sections are monotone by level. The rule that
+  // makes it correct lives in film-article-integrity.ts and runs at build time —
+  // but nothing asserted it, so the projection's correctness rested on an
+  // untested guard. This pins the guard itself, per rule, with both fixtures.
+  const base = structuredClone(theTrumanShowArticle);
+  assert.deepEqual(validateFilmArticle(base, trumanArticleContext()), []);
+
+  const ranks = SPOILER_LEVELS as readonly string[];
+  const monotone = base.sections.every((section, index) =>
+    index === 0 || ranks.indexOf(section.spoilerLevel) >= ranks.indexOf(base.sections[index - 1].spoilerLevel));
+  assert.ok(monotone, "the shipped article is monotone by spoiler level");
+
+  // Negative fixture: swap two adjacent sections' levels so the level drops.
+  const dropping = structuredClone(base);
+  const first = dropping.sections.findIndex((section) => section.spoilerLevel !== "NONE");
+  assert.ok(first > 0, "the fixture has a boundary to break");
+  dropping.sections[first - 1].spoilerLevel = dropping.sections[first].spoilerLevel;
+  dropping.sections[first].spoilerLevel = "NONE";
+  const errors = validateFilmArticle(dropping, trumanArticleContext()).join("\n");
+  assert.match(errors, /may not drop below the previous section's/);
+  assert.match(errors, /gating hides a suffix/);
+
+  // The projection's own contract, on the real data: the withheld count is the
+  // complement of the visible one and the offered level is the lowest hidden.
+  for (const level of SPOILER_LEVELS) {
+    const projection = projectArticleSections(base, level);
+    const hidden = base.sections.filter((section) => !canRevealSpoiler(level, section.spoilerLevel));
+    assert.equal(projection.hiddenSections, hidden.length, `${level}: withheld count`);
+    assert.equal(projection.visibleSections.length + projection.hiddenSections, base.sections.length,
+      `${level}: visible + withheld covers the article`);
+    assert.equal(projection.nextHiddenLevel, hidden[0]?.spoilerLevel, `${level}: offered level`);
+  }
+});
+
+test("print drops every outline surface, and the two stylesheets agree about it", () => {
+  // R39. Two files write the print contract and one of them described it wrongly.
+  // outline.css claimed "print keeps the no-JS contents" while reading.css hid
+  // `.articleOutline` along with the breadcrumbs and the spoiler bar. Measured in
+  // a browser with print media emulated: 0 visible outline links, both with
+  // scripting running and with it disabled.
+  //
+  // The behaviour is coherent — paper has no use for a navigation menu — so this
+  // pins the measured contract instead of changing it. Whether a printed table of
+  // contents should survive is the owner's design call, recorded as open.
+  const outline = readStylesheet("src/styles/article/outline.css");
+  const reading = readStylesheet("src/styles/article/reading.css");
+
+  const printBlock = (css: string): string => {
+    const start = css.indexOf("@media print");
+    assert.ok(start >= 0, "a print block exists");
+    let depth = 0;
+    for (let index = css.indexOf("{", start); index < css.length; index += 1) {
+      if (css[index] === "{") depth += 1;
+      else if (css[index] === "}") {
+        depth -= 1;
+        if (depth === 0) return css.slice(start, index + 1);
+      }
+    }
+    throw new Error("unbalanced print block");
+  };
+
+  // Self-proof: the extractor must return one block, not the rest of the file.
+  const fixture = printBlock("@media print { .a { display: none; } }\n.b { display: grid; }");
+  assert.ok(fixture.includes(".a"), "the block's own rule is inside");
+  assert.ok(!fixture.includes(".b"), "rules after the block are outside");
+
+  const readingPrint = printBlock(reading);
+  for (const surface of [".articleOutline", ".readingOutline"]) {
+    assert.ok(readingPrint.includes(surface), `reading.css hides ${surface} on paper`);
+  }
+  assert.match(readingPrint, /display: none;/);
+  assert.match(printBlock(outline), /\.readingOutline \{ display: none; \}/);
+
+  // The file must record the measurement, not merely avoid the old wording.
+  // A phrase ban was my first attempt and it failed on my own comment, which
+  // quotes the refuted claim in order to refute it — a negative match cannot
+  // tell an assertion from a quotation. Requiring the measured fact is positive
+  // and the old file cannot satisfy it.
+  assert.match(outline, /zero visible outline links on paper/i);
+});
+
+test("CI keeps every required job and gates the reader's landing and stability", () => {
+  // R38. Two defects of the same kind, both about an unguarded workflow.
+  //
+  // First, coverage: the deep-link, route-stability and contents-handover
+  // instruments caught a 446px handover (CLS 0.2365 under CPU load) and a
+  // candidate's 502px variant, and none of them was gating anything. A reader
+  // could lose their place or watch the page move while CI stayed green.
+  //
+  // Second, truth: because no test read this file, a claim that a PR "removes the
+  // accessibility-axe job, 7 jobs vs 6" survived several rounds unchallenged. It
+  // was false — MAIN has six jobs and axe runs as a step inside app-shell; the
+  // seventh job is an addition by the candidate, not a deletion by that PR. A
+  // contract nobody asserts is a contract nobody can check.
+  const ci = readFileSync(".github/workflows/ci.yml", "utf8");
+
+  // Every job that exists today must stay. Names, not a count: a count would let
+  // one job be swapped for another and still pass.
+  const requiredJobs = [
+    "app-shell", "assistive-desktop", "swift-codeql",
+    "full-codeql", "native-ios", "rendered-contrast",
+  ];
+  for (const job of requiredJobs) {
+    assert.match(ci, new RegExp(`^  ${job}:$`, "m"), `${job} must remain a job`);
+  }
+
+  // axe is a step, not a job. Asserting the invocation is what actually protects
+  // it; asserting a job named accessibility-axe would enshrine the false claim.
+  assert.match(ci, /npm run test:a11y/);
+  assert.match(ci, /for engine in chromium firefox webkit; do/);
+  for (const script of ["reader-regression.mjs", "mobile-path-audit.mjs", "reading-quality-audit.mjs", "browser-audit.mjs"]) {
+    assert.ok(ci.includes(script), `${script} must keep running`);
+  }
+
+  // The three reader-stability instruments must gate, and their evidence must be
+  // uploaded, or a failure cannot be diagnosed from the run.
+  // R41 added the spoiler byte contract to the same list: a boundary that holds
+  // only in the DOM is not a boundary, and nothing was checking the response.
+  for (const script of [
+    "deep-link-landing-audit.mjs", "route-stability-audit.mjs", "reader-handover-audit.mjs",
+    "spoiler-byte-contract-audit.mjs",
+  ]) {
+    assert.ok(ci.includes(`node scripts/${script}`), `${script} must gate CI`);
+  }
+  for (const report of [
+    "deep-link-report/", "route-stability-report/", "reader-handover-report/",
+    "spoiler-contract-report/",
+  ]) {
+    assert.ok(ci.includes(report), `${report} must be uploaded as evidence`);
+  }
+
+  // R41 / D45. The CI gate is `npm test`, not the regression sub-suite. Running
+  // only scripts/run-regression-tests.mjs reported 186/186 green while `npm test`
+  // was red on three lint-toolchain assertions and a 32-file engine divergence.
+  // Pin the command, and pin that every test file is actually invoked somewhere:
+  // seven .test.mjs files run inside `npm test` and the eighth belongs to the
+  // secret-scanning workflow, so a new file must not be silently unrun.
+  assert.match(ci, /^\s+run: npm test$/m);
+  const manifest = JSON.parse(readFileSync("package.json", "utf8")) as { scripts: Record<string, string> };
+  const testScript = manifest.scripts.test;
+  assert.ok(testScript.includes("run-regression-tests.mjs"), "npm test must run the domain regression suite");
+  assert.ok(testScript.includes("node --test tests/"), "npm test must run the toolchain suites");
+  const workflows = readdirSync(".github/workflows")
+    .filter((name) => name.endsWith(".yml") || name.endsWith(".yaml"))
+    .map((name) => readFileSync(`.github/workflows/${name}`, "utf8"))
+    .join("\n");
+  const invoked = (name: string): boolean => testScript.includes(name) || workflows.includes(name);
+  // Self-proof: the matcher must reject a file nobody runs.
+  assert.equal(invoked("tests/definitely-not-invoked.test.mjs"), false);
+  const testFiles = readdirSync("tests").filter((name) => name.endsWith(".test.mjs"));
+  assert.ok(testFiles.length >= 8, `expected at least 8 toolchain test files, saw ${testFiles.length}`);
+  for (const name of testFiles) {
+    assert.ok(invoked(`tests/${name}`), `tests/${name} is not invoked by npm test or any workflow`);
+  }
+
+  // Thresholds may be tightened, never relaxed. Parse every override so a new
+  // line cannot smuggle a looser budget past this gate.
+  const budgets = (source: string): string[] => {
+    const found: string[] = [];
+    for (const match of source.matchAll(/\b(MAX_CLS|MAX_LANDING_DELTA)=([0-9.]+)/g)) {
+      const limit = match[1] === "MAX_CLS" ? 0.02 : 8;
+      if (Number(match[2]) > limit) found.push(`${match[1]}=${match[2]} exceeds ${limit}`);
+    }
+    return found;
+  };
+  // Self-proof in both directions, including a tightened value that must pass.
+  assert.equal(budgets("MAX_CLS=0.05").length, 1, "a looser CLS budget is caught");
+  assert.equal(budgets("MAX_LANDING_DELTA=40").length, 1, "a looser landing budget is caught");
+  assert.deepEqual(budgets("MAX_CLS=0.01 MAX_LANDING_DELTA=4 MAX_CLS=0.02"), [], "tighter and equal budgets are allowed");
+  assert.deepEqual(budgets(ci), []);
+});
+
+test("the contents handover leaves the flow before paint, and only for a scripting reader", () => {
+  // R37. The no-JS list used to be painted in flow and deleted at hydration,
+  // lifting every section below it by 446px (CLS up to 0.2365 under CPU load).
+  // The fix must not become a way to hide the list from the readers who need it,
+  // so each half of the mechanism is pinned here.
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  const css = readStylesheet("src/styles/article/outline.css");
+
+  // The marker is set before the first paint, by script execution itself.
+  assert.match(layout, /document\.documentElement\.dataset\.js="on"/);
+  // `noscript` cannot be the mechanism: it fires when scripting is disabled, not
+  // when it is enabled but blocked, and the blocked reader must keep the list.
+  // A failed bundle fires an error on its own element — that revokes at once.
+  assert.match(layout, /tagName==="SCRIPT"\)delete document\.documentElement\.dataset\.js/);
+  // Backstop for a bundle that loads and then throws. Measured slot delivery is
+  // 0.35s at 1x and 2.7s at 12x, so the deadline must stay above hydration.
+  const backstop = layout.match(/reading-outline-slot[\s\S]{0,140}?\},\s*(\d+)\);/);
+  assert.ok(backstop, "the backstop checks the header slot");
+  assert.ok(Number(backstop![1]) >= 4000, `the backstop outlives slow hydration: ${backstop![1]}ms`);
+
+  // Selected by the exact accessible name. The header panel and the production
+  // view's outline both carry `articleOutline`; hiding by class cost `/making`
+  // its 836px contents and produced CLS 0.5459 when the marker was revoked.
+  assert.match(css, /html\[data-js="on"\] \.articleOutline\[aria-label="Разделы статьи без JavaScript"\] \{ display: none; \}/);
+  assert.doesNotMatch(css, /html\[data-js="on"\] \.sectionShell\.articleOutline/);
+  // Print is untouched: the no-JS contents is the only outline on paper.
+  assert.match(css, /@media print \{ \.readingOutline \{ display: none; \} \}/);
+  const screenScoped = css.slice(css.indexOf("@media screen"));
+  assert.ok(screenScoped.includes('aria-label="Разделы статьи без JavaScript"'), "the rule is screen-scoped");
+
+  // The selector's precision depends on the two outlines having different names.
+  const production = readFileSync("src/components/film-article/production-view.tsx", "utf8");
+  assert.match(production, /className="sectionShell sectionRule articleOutline" aria-label="Разделы материала"/);
+  assert.notEqual("Разделы материала", "Разделы статьи без JavaScript");
+});
+
+test("no-JS contents stays an open list, and a deep link holds its landing line", () => {
+  const outline = renderToStaticMarkup(createElement(ReadingOutline, {
+    sections: [{ id: "first", number: 1, heading: "Первый раздел" }, { id: "second", number: 2, heading: "Второй раздел" }],
+  }));
+  // The fallback stays an open, ordinary list: a reader whose scripts are absent
+  // or blocked must see the contents without interacting (reading-quality audit).
+  // It is not hidden from the readers who depend on it.
+  //
+  // Measured history (OCTANT R34/R37): the handover was 446px, not the 412px this
+  // comment once claimed, and landing after the structure settles did NOT make it
+  // harmless — landing and stability are separate contracts. Under CPU throttling
+  // the target settled 194px from the top in every run while CLS reached 0.2365,
+  // because the list was painted and then removed above the reader.
+  //
+  // R37 closed it without touching this contract: the list now leaves the reading
+  // column before the first paint, keyed on a marker only real script execution
+  // sets. The end state for a scripting reader is unchanged (hydration already
+  // removed this list); only the interval when it was painted and then deleted is
+  // gone. Measured after: 12 runs across 1x/4x/8x/12x, CLS 0.0008 in every run,
+  // landing still 194px. The two protected reader classes were verified in a real
+  // browser: scripting disabled and scripting enabled-but-blocked both still get
+  // the open 446px list with four links and no collapsed ancestor.
+  // The assertions below are unchanged: they protect the list, not the shift.
+  assert.match(outline, /<nav class="sectionShell articleOutline" aria-label="Разделы статьи без JavaScript">/);
+  assert.doesNotMatch(outline, /<details/);
+  assert.doesNotMatch(outline, /articleOutlineFallback/);
+
+  const outlineCss = readStylesheet("src/styles/article/outline.css");
+  // Measured correction (OCTANT R39): this comment used to claim print keeps the
+  // no-JS contents. It does not — reading.css hides `.articleOutline` in print as
+  // navigation chrome, so paper shows zero visible outline links with scripting
+  // on and with it off. The assertion below is unchanged; only the claim is fixed.
+  assert.match(outlineCss, /@media print \{ \.readingOutline \{ display: none; \} \}/);
+  assert.doesNotMatch(outlineCss, /articleOutlineFallback/);
+
+  const anchor = readFileSync("src/components/reader-initial-anchor.tsx", "utf8");
+  assert.match(anchor, /behavior: "instant"/);
+  assert.match(anchor, /HTMLDetailsElement/);
+  assert.match(anchor, /scrollPaddingTop/);
+  assert.match(anchor, /scrollMarginBlockStart/);
+  // The reader's own input ends the hold; so does navigating to another fragment.
+  for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+    assert.ok(anchor.includes(`"${event}"`), `${event} must stop the hold`);
+  }
+  assert.match(anchor, /window\.addEventListener\("hashchange", stop\)/);
+  assert.match(anchor, /root\.style\.scrollBehavior = previousBehavior/);
+  assert.match(anchor, /document\.fonts\.ready\.then\(start, start\)/);
+
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  assert.match(layout, /<ReaderInitialAnchor \/>/);
+});
+
+test("pre-hydration notices never own the reading flow", () => {
+  const filter = readFileSync("src/components/film-index-filter.tsx", "utf8");
+  const comparison = readFileSync("src/components/film-comparison.tsx", "utf8");
+
+  // A service sentence rendered in the flow and deleted at hydration lifts
+  // everything below it: the index list moved 92px, CLS 0.0399 at 390. The
+  // explanation must live where it costs no layout, and stay reachable.
+  assert.match(filter, /<p id="film-filter-unavailable" className="visuallyHidden">/);
+  assert.match(filter, /placeholder=\{hydrated \? "Название, год, статус…" : "Поиск пока недоступен"\}/);
+  assert.match(filter, /aria-describedby=\{!hydrated \? "film-filter-unavailable" : undefined\}/);
+  assert.match(comparison, /className="visuallyHidden"/);
+  assert.match(comparison, /aria-describedby=\{!hydrated \? `\$\{comparison\.id\}-controls-unavailable` : undefined\}/);
+
+  // The visible wording is gone from both, and no orphan class is left behind.
+  assert.doesNotMatch(filter + comparison, /доступен после загрузки скриптов|доступна после загрузки скриптов/);
+  assert.doesNotMatch(filter + comparison, /comparisonFallback/);
+  const comparisonCss = readStylesheet("src/styles/modules/comparison.css");
+  assert.doesNotMatch(comparisonCss, /comparisonFallback/);
+
+  // The hidden helper must really be out of the flow, not merely small.
+  const primitives = readStylesheet("src/styles/primitives.css");
+  assert.match(primitives, /\.visuallyHidden \{[^}]*position: absolute;/);
+});
+
+test("art orphan detection sees component references, not only data files", () => {
+  const { collectArtReferences, orphanArtFiles } = createRequire(`${process.cwd()}/package.json`)(
+    "./scripts/lib/art-references.mjs",
+  ) as {
+    collectArtReferences: (root: string) => Set<string>;
+    orphanArtFiles: (artDir: string, root: string) => string[];
+  };
+  const root = mkdtempSync(join(tmpdir(), "art-refs-"));
+  try {
+    mkdirSync(join(root, "src", "data"), { recursive: true });
+    mkdirSync(join(root, "src", "components"), { recursive: true });
+    mkdirSync(join(root, "public", "art"), { recursive: true });
+    writeFileSync(join(root, "src", "data", "registry.ts"), 'export const a = "/art/from-data.jpg";');
+    // The three shapes a component actually uses. The old detector walked only
+    // src/data/*.ts and called all of them orphans, blocking a candidate over
+    // media that the rules forbid deleting.
+    writeFileSync(join(root, "src", "components", "header.tsx"),
+      'export const H = () => <video poster="/art/from-poster.png" src="/art/from-video.mp4" />;');
+    writeFileSync(join(root, "src", "components", "imported.tsx"),
+      'import master from "../../public/art/from-import.jpg";\nexport const I = () => <img src={master} />;');
+    for (const name of ["from-data.jpg", "from-poster.png", "from-video.mp4", "from-import.jpg", "truly-orphan.webp"]) {
+      writeFileSync(join(root, "public", "art", name), "fixture");
+    }
+    assert.deepEqual([...collectArtReferences(join(root, "src"))].sort(),
+      ["from-data.jpg", "from-import.jpg", "from-poster.png", "from-video.mp4"]);
+    assert.deepEqual(orphanArtFiles(join(root, "public", "art"), join(root, "src")), ["truly-orphan.webp"]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a visual baseline carries authorship and a mismatch names its age", () => {
+  const script = readFileSync("scripts/style-fingerprint.mjs", "utf8");
+  // A baseline is the owner's sign: it must point at a commit, and a mismatch
+  // must not be blamed on the candidate when the sign predates the work.
+  assert.match(script, /revision: git\(\["rev-parse", "HEAD"\]\)/);
+  assert.match(script, /recordedAt: new Date\(\)\.toISOString\(\)/);
+  assert.match(script, /dirty: dirtyTree/);
+  assert.match(script, /--allow-dirty/);
+  assert.match(script, /git\(\["log", "-1", "--format=%H", "--", BASELINE\]\)/);
+  assert.match(script, /rev-list", "--count", `\$\{sha\}\.\.HEAD`/);
+  assert.match(script, /расхождение не атрибутируется/);
+  // The gate is not weakened: a mismatch still exits non-zero.
+  assert.match(script, /process\.exit\(problems\.length === 0 \? 0 : 1\)/);
 });

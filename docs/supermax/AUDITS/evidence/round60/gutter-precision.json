@@ -1,0 +1,87 @@
+{
+  "head": "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
+  "contexts": [
+    {
+      "width": 390,
+      "tabs": 6,
+      "restNoFocus": {
+        "scrollLeft": 0,
+        "padding": "0px",
+        "neighbourVisible": [
+          18.64
+        ],
+        "firstVisible": 311.67,
+        "trackLeft": 21.84,
+        "trackRight": 368.16
+      },
+      "focusedWithGutter": {
+        "scrollLeft": 293,
+        "padding": "5px",
+        "neighbourVisible": [
+          311.67
+        ],
+        "firstVisible": 23.67,
+        "trackLeft": 16.84,
+        "trackRight": 373.16
+      },
+      "focusedNoGutter": {
+        "scrollLeft": 293,
+        "padding": "0px",
+        "neighbourVisible": [
+          311.64
+        ],
+        "firstVisible": 18.67,
+        "trackLeft": 21.84,
+        "trackRight": 368.16
+      },
+      "gutterInducedNeighbourDelta": [
+        0.03
+      ],
+      "leftGoldFocused": 0,
+      "leftGoldNoGutter": 0,
+      "leftFile": null,
+      "leftNoGutterFile": null
+    },
+    {
+      "width": 1440,
+      "tabs": 7,
+      "restNoFocus": {
+        "scrollLeft": 0,
+        "padding": "0px",
+        "neighbourVisible": [
+          582.72
+        ],
+        "firstVisible": 680,
+        "trackLeft": 80.64,
+        "trackRight": 1359.36
+      },
+      "focusedWithGutter": {
+        "scrollLeft": 97,
+        "padding": "5px",
+        "neighbourVisible": [
+          680
+        ],
+        "firstVisible": 588,
+        "trackLeft": 75.64,
+        "trackRight": 1364.36
+      },
+      "focusedNoGutter": {
+        "scrollLeft": 97,
+        "padding": "0px",
+        "neighbourVisible": [
+          679.72
+        ],
+        "firstVisible": 583,
+        "trackLeft": 80.64,
+        "trackRight": 1359.36
+      },
+      "gutterInducedNeighbourDelta": [
+        0.28
+      ],
+      "leftGoldFocused": 0,
+      "leftGoldNoGutter": 0,
+      "leftFile": "/tmp/r60-gutter/1440-left-contour-focused.png",
+      "leftNoGutterFile": "/tmp/r60-gutter/1440-left-contour-focused-no-gutter.png"
+    }
+  ]
+}

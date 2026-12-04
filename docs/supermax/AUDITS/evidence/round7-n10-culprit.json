@@ -1,0 +1,59 @@
+{
+  "frames": [
+    {
+      "t": 219,
+      "docH": 900,
+      "tY": null
+    },
+    {
+      "t": 363,
+      "docH": 22139,
+      "tY": 2219
+    },
+    {
+      "t": 504,
+      "docH": 22139,
+      "tY": 2253
+    },
+    {
+      "t": 563,
+      "docH": 22139,
+      "tY": 2219
+    },
+    {
+      "t": 676,
+      "docH": 21637,
+      "tY": 1717
+    }
+  ],
+  "collapse": {
+    "atMs": 676,
+    "docHBefore": 22139,
+    "docHAfter": 21637,
+    "nodeHeightDeltas": [
+      {
+        "tag": "ARTICLE",
+        "cls": "articleShell",
+        "id": null,
+        "before": 21772,
+        "after": 21270,
+        "delta": -502
+      }
+    ],
+    "removedNodes": [
+      {
+        "tag": "NAV",
+        "cls": "sectionShell articleOutline",
+        "id": null,
+        "h": 502
+      },
+      {
+        "tag": "DIV",
+        "cls": "readingOutline",
+        "id": null,
+        "h": 0
+      }
+    ],
+    "addedNodes": []
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "base": "http://127.0.0.1:3920",
+  "route": "/films/the-truman-show/article?spoilers=major",
+  "engine": "chromium",
+  "webkit": "NOT RUN locally",
+  "buildIdentity": {
+    "expected": "3ZHRj5OeiLnP7M4e2x7B6",
+    "status": 200,
+    "matches": true,
+    "reason": "served build matches the working tree"
+  },
+  "productClaimsValid": true,
+  "question": "Which populations invisible to the DOM probe actually delay the load event?",
+  "rows": [
+    {
+      "name": "healthy",
+      "gotoThrew": false,
+      "intercepted": 0,
+      "outstandingAtProbe": [
+        "films?_rsc=3u5vdflLlQnDjfGW",
+        "making?_rsc=3u5vdflLlQnDjfGW",
+        "3sc2qf8kb0emd.css",
+        "?_rsc=l3gQPl7C0aWIBN6m",
+        "the-truman-show?spoilers=major&_rsc=Nzoq"
+      ],
+      "loadFired": true,
+      "readyState": "complete",
+      "suspected": [],
+      "countSuspected": [],
+      "hiddenBlocking": {
+        "shadowRoots": {
+          "total": 1,
+          "truncated": false,
+          "inputImages": {
+            "total": 0,
+            "incomplete": 0
+          },
+          "svgImages": {
+            "total": 0
+          },
+          "images": {
+            "total": 0,
+            "incomplete": 0
+          }
+        }
+      },
+      "hiddenHolders": [],
+      "declared": {
+        "scripts": 10,
+        "styles": 3,
+        "images": 0
+      },
+      "recorded": {
+        "scripts": 10,
+        "styles": 3,
+        "images": 1
+      },
+      "dom": {
+        "inputImage": 0,
+        "svgImage": 0,
+        "shadowHosts": 1,
+        "images": 11,
+        "elementCount": 642,
+        "inputComplete": [],
+        "shadowHostTags": [
+          "next-route-announcer"
+        ]
+      }
+    },
+    {
+      "name": "detached-image-stalled",
+      "gotoThrew": true,
+      "intercepted": 1,
+      "outstandingAtProbe": [
+        "r77-detached.png"
+      ],
+      "loadFired": false,
+      "readyState": "interactive",
+      "suspected": [],
+      "countSuspected": [],
+      "hiddenBlocking": {
+        "shadowRoots": {
+          "total": 1,
+          "truncated": false,
+          "inputImages": {
+            "total": 0,
+            "incomplete": 0
+          },
+          "svgImages": {
+            "total": 0
+          },
+          "images": {
+            "total": 0,
+            "incomplete": 0
+          }
+        }
+      },
+      "hiddenHolders": [],
+      "declared": {
+        "scripts": 13,
+        "styles": 3,
+        "images": 0
+      },
+      "recorded": {
+        "scripts": 13,
+        "styles": 3,
+        "images": 1
+      },
+      "dom": {
+        "inputImage": 0,
+        "svgImage": 0,
+        "shadowHosts": 1,
+        "images": 11,
+        "elementCount": 645,
+        "inputComplete": [],
+        "shadowHostTags": [
+          "next-route-announcer"
+        ]
+      }
+    },
+    {
+      "name": "input-image-stalled",
+      "gotoThrew": true,
+      "intercepted": 1,
+      "outstandingAtProbe": [
+        "r77-input.png"
+      ],
+      "loadFired": false,
+      "readyState": "interactive",
+      "suspected": [],
+      "countSuspected": [],
+      "hiddenBlocking": {
+        "inputImages": {
+          "total": 1,
+          "incomplete": null
+        },
+        "shadowRoots": {
+          "total": 1,
+          "truncated": false,
+          "inputImages": {
+            "total": 0,
+            "incomplete": 0
+          },
+          "svgImages": {
+            "total": 0
+          },
+          "images": {
+            "total": 0,
+            "incomplete": 0
+          }
+        }
+      },
+      "hiddenHolders": [],
+      "declared": {
+        "scripts": 13,
+        "styles": 3,
+        "images": 0
+      },
+      "recorded": {
+        "scripts": 13,
+        "styles": 3,
+        "images": 1
+      },
+      "dom": {
+        "inputImage": 1,
+        "svgImage": 0,
+        "shadowHosts": 1,
+        "images": 11,
+        "elementCount": 646,
+        "inputComplete": [
+          {
+            "src": "r77-input.png"
+          }
+        ],
+        "shadowHostTags": [
+          "next-route-announcer"
+        ]
+      }
+    },
+    {
+      "name": "svg-image-stalled",
+      "gotoThrew": true,
+      "intercepted": 1,
+      "outstandingAtProbe": [
+        "r77-svg.png"
+      ],
+      "loadFired": false,
+      "readyState": "interactive",
+      "suspected": [],
+      "countSuspected": [],
+      "hiddenBlocking": {
+        "svgImages": {
+          "total": 1,
+          "withHref": 1
+        },
+        "shadowRoots": {
+          "total": 1,
+          "truncated": false,
+          "inputImages": {
+            "total": 0,
+            "incomplete": 0
+          },
+          "svgImages": {
+            "total": 0
+          },
+          "images": {
+            "total": 0,
+            "incomplete": 0
+          }
+        }
+      },
+      "hiddenHolders": [],
+      "declared": {
+        "scripts": 13,
+        "styles": 3,
+        "images": 0
+      },
+      "recorded": {
+        "scripts": 13,
+        "styles": 3,
+        "images": 1
+      },
+      "dom": {
+        "inputImage": 0,
+        "svgImage": 1,
+        "shadowHosts": 1,
+        "images": 11,
+        "elementCount": 647,
+        "inputComplete": [],
+        "shadowHostTags": [
+          "next-route-announcer"
+        ]
+      }
+    },
+    {
+      "name": "shadow-image-stalled",
+      "gotoThrew": true,
+      "intercepted": 1,
+      "outstandingAtProbe": [
+        "r77-shadow.png"
+      ],
+      "loadFired": false,
+      "readyState": "interactive",
+      "suspected": [
+        "shadowImages"
+      ],
+      "countSuspected": [],
+      "hiddenBlocking": {
+        "shadowRoots": {
+          "total": 2,
+          "truncated": false,
+          "inputImages": {
+            "total": 0,
+            "incomplete": 0
+          },
+          "svgImages": {
+            "total": 0
+          },
+          "images": {
+            "total": 1,
+            "incomplete": 1
+          }
+        }
+      },
+      "hiddenHolders": [
+        "shadowImages"
+      ],
+      "declared": {
+        "scripts": 13,
+        "styles": 3,
+        "images": 0
+      },
+      "recorded": {
+        "scripts": 13,
+        "styles": 3,
+        "images": 1
+      },
+      "dom": {
+        "inputImage": 0,
+        "svgImage": 0,
+        "shadowHosts": 2,
+        "images": 11,
+        "elementCount": 646,
+        "inputComplete": [],
+        "shadowHostTags": [
+          "div",
+          "next-route-announcer"
+        ]
+      }
+    }
+  ],
+  "verdicts": {
+    "detachedImage": "HOLDS_LOAD",
+    "inputImage": "HOLDS_LOAD",
+    "svgImage": "HOLDS_LOAD",
+    "shadowImage": "HOLDS_LOAD"
+  },
+  "healthyNamesNothing": true,
+  "shipped": {
+    "inputImageObservedUnmeasured": true,
+    "shadowImageNamed": true,
+    "svgObservedNotClaimed": true,
+    "detachedInvisibleToDom": true,
+    "detachedSeenByTransport": true,
+    "healthyObservesButNamesNothing": true
+  },
+  "note": "A candidate may only be published as a holder if this control says HOLDS_LOAD. R76 withdrew two claims that failed exactly this test."
+}

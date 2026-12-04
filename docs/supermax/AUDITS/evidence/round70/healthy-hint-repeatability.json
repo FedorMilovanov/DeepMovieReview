@@ -1,0 +1,398 @@
+{
+  "baseUrl": "http://127.0.0.1:3919",
+  "route": "/films/the-truman-show/article?spoilers=major",
+  "outDir": "docs/supermax/AUDITS/evidence/round70",
+  "browser": "153.0.8010.0",
+  "repeats": 16,
+  "rows": [
+    {
+      "attempt": 1,
+      "loadFired": true,
+      "sizeReporting": "populated",
+      "declared": {
+        "scripts": 11,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 11,
+        "styles": 4,
+        "images": 1
+      },
+      "countSuspected": [],
+      "suspected": [],
+      "missingScripts": [],
+      "zeroResponseCount": 0,
+      "unrecordedNonNomodule": [],
+      "hintOnHealthyPage": false
+    },
+    {
+      "attempt": 2,
+      "loadFired": true,
+      "sizeReporting": "populated",
+      "declared": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "countSuspected": [],
+      "suspected": [],
+      "missingScripts": [],
+      "zeroResponseCount": 0,
+      "unrecordedNonNomodule": [],
+      "hintOnHealthyPage": false
+    },
+    {
+      "attempt": 3,
+      "loadFired": true,
+      "sizeReporting": "populated",
+      "declared": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 12,
+        "styles": 4,
+        "images": 1
+      },
+      "countSuspected": [],
+      "suspected": [],
+      "missingScripts": [
+        "148e-jffm0eym.js"
+      ],
+      "zeroResponseCount": 0,
+      "unrecordedNonNomodule": [],
+      "hintOnHealthyPage": false
+    },
+    {
+      "attempt": 4,
+      "loadFired": true,
+      "sizeReporting": "populated",
+      "declared": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "countSuspected": [],
+      "suspected": [],
+      "missingScripts": [],
+      "zeroResponseCount": 0,
+      "unrecordedNonNomodule": [],
+      "hintOnHealthyPage": false
+    },
+    {
+      "attempt": 5,
+      "loadFired": true,
+      "sizeReporting": "populated",
+      "declared": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "countSuspected": [],
+      "suspected": [],
+      "missingScripts": [],
+      "zeroResponseCount": 0,
+      "unrecordedNonNomodule": [],
+      "hintOnHealthyPage": false
+    },
+    {
+      "attempt": 6,
+      "loadFired": true,
+      "sizeReporting": "populated",
+      "declared": {
+        "scripts": 11,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 11,
+        "styles": 4,
+        "images": 1
+      },
+      "countSuspected": [],
+      "suspected": [],
+      "missingScripts": [],
+      "zeroResponseCount": 0,
+      "unrecordedNonNomodule": [
+        {
+          "src": "39cb8oec_--vg.js",
+          "noModule": false,
+          "recorded": false,
+          "async": true,
+          "defer": false,
+          "inHead": "HEAD"
+        },
+        {
+          "src": "148e-jffm0eym.js",
+          "noModule": false,
+          "recorded": false,
+          "async": true,
+          "defer": false,
+          "inHead": "HEAD"
+        }
+      ],
+      "hintOnHealthyPage": false
+    },
+    {
+      "attempt": 7,
+      "loadFired": true,
+      "sizeReporting": "populated",
+      "declared": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "countSuspected": [],
+      "suspected": [],
+      "missingScripts": [],
+      "zeroResponseCount": 0,
+      "unrecordedNonNomodule": [],
+      "hintOnHealthyPage": false
+    },
+    {
+      "attempt": 8,
+      "loadFired": true,
+      "sizeReporting": "populated",
+      "declared": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "countSuspected": [],
+      "suspected": [],
+      "missingScripts": [],
+      "zeroResponseCount": 0,
+      "unrecordedNonNomodule": [],
+      "hintOnHealthyPage": false
+    },
+    {
+      "attempt": 9,
+      "loadFired": true,
+      "sizeReporting": "populated",
+      "declared": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "countSuspected": [],
+      "suspected": [],
+      "missingScripts": [],
+      "zeroResponseCount": 0,
+      "unrecordedNonNomodule": [],
+      "hintOnHealthyPage": false
+    },
+    {
+      "attempt": 10,
+      "loadFired": true,
+      "sizeReporting": "populated",
+      "declared": {
+        "scripts": 12,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 11,
+        "styles": 4,
+        "images": 1
+      },
+      "countSuspected": [],
+      "suspected": [],
+      "missingScripts": [
+        "39cb8oec_--vg.js"
+      ],
+      "zeroResponseCount": 0,
+      "unrecordedNonNomodule": [
+        {
+          "src": "148e-jffm0eym.js",
+          "noModule": false,
+          "recorded": false,
+          "async": true,
+          "defer": false,
+          "inHead": "HEAD"
+        }
+      ],
+      "hintOnHealthyPage": false
+    },
+    {
+      "attempt": 11,
+      "loadFired": true,
+      "sizeReporting": "populated",
+      "declared": {
+        "scripts": 11,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 11,
+        "styles": 4,
+        "images": 1
+      },
+      "countSuspected": [],
+      "suspected": [],
+      "missingScripts": [],
+      "zeroResponseCount": 0,
+      "unrecordedNonNomodule": [],
+      "hintOnHealthyPage": false
+    },
+    {
+      "attempt": 12,
+      "loadFired": true,
+      "sizeReporting": "populated",
+      "declared": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 11,
+        "styles": 4,
+        "images": 1
+      },
+      "countSuspected": [],
+      "suspected": [],
+      "missingScripts": [
+        "39cb8oec_--vg.js",
+        "148e-jffm0eym.js"
+      ],
+      "zeroResponseCount": 0,
+      "unrecordedNonNomodule": [],
+      "hintOnHealthyPage": false
+    },
+    {
+      "attempt": 13,
+      "loadFired": true,
+      "sizeReporting": "populated",
+      "declared": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 11,
+        "styles": 4,
+        "images": 1
+      },
+      "countSuspected": [],
+      "suspected": [],
+      "missingScripts": [
+        "39cb8oec_--vg.js",
+        "148e-jffm0eym.js"
+      ],
+      "zeroResponseCount": 0,
+      "unrecordedNonNomodule": [],
+      "hintOnHealthyPage": false
+    },
+    {
+      "attempt": 14,
+      "loadFired": true,
+      "sizeReporting": "populated",
+      "declared": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "countSuspected": [],
+      "suspected": [],
+      "missingScripts": [],
+      "zeroResponseCount": 0,
+      "unrecordedNonNomodule": [],
+      "hintOnHealthyPage": false
+    },
+    {
+      "attempt": 15,
+      "loadFired": true,
+      "sizeReporting": "populated",
+      "declared": {
+        "scripts": 12,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 11,
+        "styles": 4,
+        "images": 1
+      },
+      "countSuspected": [],
+      "suspected": [],
+      "missingScripts": [
+        "39cb8oec_--vg.js"
+      ],
+      "zeroResponseCount": 0,
+      "unrecordedNonNomodule": [
+        {
+          "src": "148e-jffm0eym.js",
+          "noModule": false,
+          "recorded": false,
+          "async": true,
+          "defer": false,
+          "inHead": "HEAD"
+        }
+      ],
+      "hintOnHealthyPage": false
+    },
+    {
+      "attempt": 16,
+      "loadFired": true,
+      "sizeReporting": "populated",
+      "declared": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "countSuspected": [],
+      "suspected": [],
+      "missingScripts": [],
+      "zeroResponseCount": 0,
+      "unrecordedNonNomodule": [],
+      "hintOnHealthyPage": false
+    }
+  ],
+  "firedCount": 0,
+  "firedOnLoadFiredTrue": 0,
+  "allAttemptsLoadFired": true,
+  "distinctUnrecordedNames": [],
+  "verdict": "no hint on a healthy page in this sample",
+  "sampleIsNotProofOfAbsence": true
+}

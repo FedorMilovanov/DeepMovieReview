@@ -1,0 +1,614 @@
+{
+  "head": "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
+  "chromium": "153.0.8010.0",
+  "rows": [
+    {
+      "width": 820,
+      "index": 0,
+      "state": "rest",
+      "facts": {
+        "title": "Шоу Трумана",
+        "cardBottom": 621.594,
+        "cardLeft": 45.92,
+        "cardWidth": 626.2,
+        "posterBottom": 621.594,
+        "overhang": 0,
+        "videoPaused": false,
+        "videoTime": 1.62,
+        "videoOpacity": "1"
+      },
+      "firstOutsideRow": 6,
+      "leak": {
+        "y": 6,
+        "distinctRgb": 499,
+        "redRange": 100,
+        "saturated": 380,
+        "share": 0.4847,
+        "position": "FIRST_OUTSIDE"
+      },
+      "profile": [
+        {
+          "y": 3,
+          "distinctRgb": 9,
+          "redRange": 54,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 4,
+          "distinctRgb": 9,
+          "redRange": 61,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 5,
+          "distinctRgb": 12,
+          "redRange": 59,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 6,
+          "distinctRgb": 499,
+          "redRange": 100,
+          "saturated": 380,
+          "share": 0.4847,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 7,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 8,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r61-bothcards/820-card0-rest.png"
+    },
+    {
+      "width": 820,
+      "index": 0,
+      "state": "hover",
+      "facts": {
+        "title": "Шоу Трумана",
+        "cardBottom": 617.594,
+        "cardLeft": 45.92,
+        "cardWidth": 626.2,
+        "posterBottom": 620.214,
+        "overhang": 2.62,
+        "videoPaused": false,
+        "videoTime": 2.67,
+        "videoOpacity": "1"
+      },
+      "firstOutsideRow": 6,
+      "leak": {
+        "y": 6,
+        "distinctRgb": 519,
+        "redRange": 139,
+        "saturated": 487,
+        "share": 0.6212,
+        "position": "FIRST_OUTSIDE"
+      },
+      "profile": [
+        {
+          "y": 3,
+          "distinctRgb": 12,
+          "redRange": 70,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 4,
+          "distinctRgb": 12,
+          "redRange": 70,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 5,
+          "distinctRgb": 14,
+          "redRange": 66,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 6,
+          "distinctRgb": 519,
+          "redRange": 139,
+          "saturated": 487,
+          "share": 0.6212,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 7,
+          "distinctRgb": 8,
+          "redRange": 4,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 8,
+          "distinctRgb": 6,
+          "redRange": 6,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r61-bothcards/820-card0-hover.png"
+    },
+    {
+      "width": 820,
+      "index": 1,
+      "state": "rest",
+      "facts": {
+        "title": "Форсаж",
+        "cardBottom": 621.594,
+        "cardLeft": 148.13,
+        "cardWidth": 626.2,
+        "posterBottom": 621.594,
+        "overhang": 0,
+        "videoPaused": false,
+        "videoTime": 0.65,
+        "videoOpacity": "0.978777"
+      },
+      "firstOutsideRow": 6,
+      "leak": {
+        "y": 6,
+        "distinctRgb": 567,
+        "redRange": 121,
+        "saturated": 237,
+        "share": 0.3023,
+        "position": "FIRST_OUTSIDE"
+      },
+      "profile": [
+        {
+          "y": 3,
+          "distinctRgb": 7,
+          "redRange": 15,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 4,
+          "distinctRgb": 8,
+          "redRange": 27,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 5,
+          "distinctRgb": 9,
+          "redRange": 30,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 6,
+          "distinctRgb": 567,
+          "redRange": 121,
+          "saturated": 237,
+          "share": 0.3023,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 7,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 8,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r61-bothcards/820-card1-rest.png"
+    },
+    {
+      "width": 820,
+      "index": 1,
+      "state": "hover",
+      "facts": {
+        "title": "Форсаж",
+        "cardBottom": 617.594,
+        "cardLeft": 148.13,
+        "cardWidth": 626.2,
+        "posterBottom": 620.214,
+        "overhang": 2.62,
+        "videoPaused": false,
+        "videoTime": 1.63,
+        "videoOpacity": "1"
+      },
+      "firstOutsideRow": 6,
+      "leak": {
+        "y": 6,
+        "distinctRgb": 604,
+        "redRange": 143,
+        "saturated": 243,
+        "share": 0.3099,
+        "position": "FIRST_OUTSIDE"
+      },
+      "profile": [
+        {
+          "y": 3,
+          "distinctRgb": 7,
+          "redRange": 40,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 4,
+          "distinctRgb": 9,
+          "redRange": 48,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 5,
+          "distinctRgb": 9,
+          "redRange": 54,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 6,
+          "distinctRgb": 604,
+          "redRange": 143,
+          "saturated": 243,
+          "share": 0.3099,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 7,
+          "distinctRgb": 6,
+          "redRange": 6,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 8,
+          "distinctRgb": 6,
+          "redRange": 6,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r61-bothcards/820-card1-hover.png"
+    },
+    {
+      "width": 1440,
+      "index": 0,
+      "state": "rest",
+      "facts": {
+        "title": "Шоу Трумана",
+        "cardBottom": 633.328,
+        "cardLeft": 80.64,
+        "cardWidth": 680,
+        "posterBottom": 633.328,
+        "overhang": 0,
+        "videoPaused": false,
+        "videoTime": 1.58,
+        "videoOpacity": "1"
+      },
+      "firstOutsideRow": 6,
+      "leak": {
+        "y": 6,
+        "distinctRgb": 4,
+        "redRange": 3,
+        "saturated": 0,
+        "share": 0,
+        "position": "FIRST_OUTSIDE"
+      },
+      "profile": [
+        {
+          "y": 3,
+          "distinctRgb": 10,
+          "redRange": 51,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 4,
+          "distinctRgb": 17,
+          "redRange": 59,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 5,
+          "distinctRgb": 7,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 6,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 7,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 8,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r61-bothcards/1440-card0-rest.png"
+    },
+    {
+      "width": 1440,
+      "index": 0,
+      "state": "hover",
+      "facts": {
+        "title": "Шоу Трумана",
+        "cardBottom": 629.328,
+        "cardLeft": 80.64,
+        "cardWidth": 680,
+        "posterBottom": 632.173,
+        "overhang": 2.845,
+        "videoPaused": false,
+        "videoTime": 2.61,
+        "videoOpacity": "1"
+      },
+      "firstOutsideRow": 6,
+      "leak": {
+        "y": 6,
+        "distinctRgb": 6,
+        "redRange": 6,
+        "saturated": 0,
+        "share": 0,
+        "position": "FIRST_OUTSIDE"
+      },
+      "profile": [
+        {
+          "y": 3,
+          "distinctRgb": 13,
+          "redRange": 58,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 4,
+          "distinctRgb": 18,
+          "redRange": 69,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 5,
+          "distinctRgb": 16,
+          "redRange": 27,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 6,
+          "distinctRgb": 6,
+          "redRange": 6,
+          "saturated": 0,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 7,
+          "distinctRgb": 6,
+          "redRange": 6,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 8,
+          "distinctRgb": 5,
+          "redRange": 5,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r61-bothcards/1440-card0-hover.png"
+    },
+    {
+      "width": 1440,
+      "index": 1,
+      "state": "rest",
+      "facts": {
+        "title": "Форсаж",
+        "cardBottom": 633.328,
+        "cardLeft": 679.64,
+        "cardWidth": 680,
+        "posterBottom": 633.328,
+        "overhang": 0,
+        "videoPaused": false,
+        "videoTime": 4.14,
+        "videoOpacity": "1"
+      },
+      "firstOutsideRow": 6,
+      "leak": {
+        "y": 6,
+        "distinctRgb": 3,
+        "redRange": 2,
+        "saturated": 0,
+        "share": 0,
+        "position": "FIRST_OUTSIDE"
+      },
+      "profile": [
+        {
+          "y": 3,
+          "distinctRgb": 8,
+          "redRange": 18,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 4,
+          "distinctRgb": 16,
+          "redRange": 23,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 5,
+          "distinctRgb": 6,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 6,
+          "distinctRgb": 3,
+          "redRange": 2,
+          "saturated": 0,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 7,
+          "distinctRgb": 3,
+          "redRange": 2,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 8,
+          "distinctRgb": 3,
+          "redRange": 2,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r61-bothcards/1440-card1-rest.png"
+    },
+    {
+      "width": 1440,
+      "index": 1,
+      "state": "hover",
+      "facts": {
+        "title": "Форсаж",
+        "cardBottom": 629.328,
+        "cardLeft": 679.64,
+        "cardWidth": 680,
+        "posterBottom": 632.173,
+        "overhang": 2.845,
+        "videoPaused": false,
+        "videoTime": 5.13,
+        "videoOpacity": "1"
+      },
+      "firstOutsideRow": 6,
+      "leak": {
+        "y": 6,
+        "distinctRgb": 5,
+        "redRange": 4,
+        "saturated": 0,
+        "share": 0,
+        "position": "FIRST_OUTSIDE"
+      },
+      "profile": [
+        {
+          "y": 3,
+          "distinctRgb": 8,
+          "redRange": 37,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 4,
+          "distinctRgb": 11,
+          "redRange": 46,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 5,
+          "distinctRgb": 5,
+          "redRange": 4,
+          "saturated": 0,
+          "share": 0,
+          "position": "inside"
+        },
+        {
+          "y": 6,
+          "distinctRgb": 5,
+          "redRange": 4,
+          "saturated": 0,
+          "share": 0,
+          "position": "FIRST_OUTSIDE"
+        },
+        {
+          "y": 7,
+          "distinctRgb": 5,
+          "redRange": 4,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        },
+        {
+          "y": 8,
+          "distinctRgb": 4,
+          "redRange": 3,
+          "saturated": 0,
+          "share": 0,
+          "position": "below"
+        }
+      ],
+      "file": "/tmp/r61-bothcards/1440-card1-hover.png"
+    }
+  ]
+}

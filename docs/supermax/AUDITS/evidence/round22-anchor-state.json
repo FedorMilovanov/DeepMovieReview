@@ -1,0 +1,74 @@
+[
+  {
+    "id": "evidence-truman-ev-cocoa-subtitles",
+    "tag": "TR",
+    "visibleText": 280,
+    "html": 1617,
+    "hasDetails": true,
+    "detailsOpen": false,
+    "detailsText": 225,
+    "display": "table-row",
+    "hidden": false,
+    "inViewport": false
+  },
+  {
+    "id": "evidence-truman-ev-knife",
+    "tag": "TR",
+    "visibleText": 260,
+    "html": 1813,
+    "hasDetails": true,
+    "detailsOpen": false,
+    "detailsText": 340,
+    "display": "table-row",
+    "hidden": false,
+    "inViewport": false
+  },
+  {
+    "id": "evidence-truman-ev-knife-tools",
+    "tag": "TR",
+    "visibleText": 247,
+    "html": 1754,
+    "hasDetails": true,
+    "detailsOpen": false,
+    "detailsText": 317,
+    "display": "table-row",
+    "hidden": false,
+    "inViewport": false
+  },
+  {
+    "id": "evidence-truman-ev-knife-call",
+    "tag": "TR",
+    "visibleText": 429,
+    "html": 2170,
+    "hasDetails": true,
+    "detailsOpen": false,
+    "detailsText": 419,
+    "display": "table-row",
+    "hidden": false,
+    "inViewport": false
+  },
+  {
+    "id": "evidence-truman-ev-meryl-held",
+    "tag": "TR",
+    "visibleText": 234,
+    "html": 1739,
+    "hasDetails": true,
+    "detailsOpen": false,
+    "detailsText": 316,
+    "display": "table-row",
+    "hidden": false,
+    "inViewport": false
+  },
+  {
+    "id": "truman-article-bonds-marriage",
+    "tag": "P",
+    "visibleText": 470,
+    "html": 470,
+    "hasDetails": false,
+    "detailsOpen": null,
+    "detailsText": null,
+    "display": "block",
+    "hidden": false,
+    "inViewport": true
+  }
+]

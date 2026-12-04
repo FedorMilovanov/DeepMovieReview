@@ -12,6 +12,7 @@ import { retryableSimulatorCancellation } from "./lib/ios-cancellation-retry.mjs
 import { withFreshGestureSimulator } from "./lib/ios-fresh-simulator.mjs";
 import { parseArticleSectionIds } from "./lib/ios-spoiler-observation.mjs";
 import { workflowError } from "./lib/audit-report.mjs";
+import { localBuildId, waitForVerifiedServer } from "./lib/build-identity.mjs";
 const directory = "at-report/ios-safari", gestureDirectory = "at-report/ios-gesture";
 mkdirSync(directory, { recursive: true });
 mkdirSync(gestureDirectory, { recursive: true });
@@ -23,6 +24,8 @@ const newGestureReport = () => ({ revision: report.revision, phase: "not started
 const newGestureEvidence = () => ({ violations: [], incomplete: [], actions: [], screenshots: [] });
 let gestureReport = newGestureReport(), gestureEvidence = newGestureEvidence();
 const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "0.0.0.0", "-p", "3213"], { stdio: "inherit" });
+let serverError;
+server.on("error", error => { serverError = error; });
 const systemEnv = { ...process.env };
 delete systemEnv.DEVELOPER_DIR;
 let safari, restoreDeveloperDirectory, automation;
@@ -280,6 +283,16 @@ try {
   assert.equal(safari.capabilities.platformName, "iOS");
   assert.equal(safari.capabilities["safari:useSimulator"], true);
   assert.equal(safari.capabilities["safari:deviceUDID"], device.udid);
+  // R81 / W54. Здесь готовности не было вовсе: сервер поднимался, и первая
+  // навигация шла без всякого опроса — старт симулятора молча служил ожиданием.
+  // Если сосед занимает 3213, нативный Safari читал бы чужую сборку. Готовность
+  // теперь требует совпадения манифеста сборки с рабочим деревом.
+  report.phase = "verifying the preview serves this working tree's build";
+  report.buildIdentity = await waitForVerifiedServer("http://127.0.0.1:3213", {
+    server: { get error() { return serverError; }, get exitCode() { return server.exitCode; } },
+    expected: localBuildId(),
+  });
+  assert.equal(report.buildIdentity.matches, true, "Native iOS preview must serve this working tree's build");
   // SafariDriver measures the installed Safari layout but sends NO pointer or
   // touch actions. All four menu interactions remain mandatory in normal
   // MobileSafari/XCTest, with a stricter passive trusted-event/state oracle.

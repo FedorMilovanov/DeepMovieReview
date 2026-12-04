@@ -2,7 +2,7 @@
 import { PNG } from "pngjs";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { rectangleContrast } from "./contrast-pixels.mjs";
+import { assertOpaqueBackground, rectangleContrast, textPaintLeaked } from "./contrast-pixels.mjs";
 
 // Scoped axe scans only need tiles intersecting their own live text ranges.
 // Whole-document scans still traverse the document, except the explicitly
@@ -39,6 +39,25 @@ export function restoreTextPaint(s) {
 
 // A text-coloured background is a real contrast failure, not a failed mask.
 // Only call the mask lost when no opaque ancestor paints that same colour.
+/**
+ * R55 / D69 — does real background paint explain a band that matches the glyphs?
+ *
+ * The page collects opaque paint candidates (ancestor backgrounds and drawn
+ * borders); this is the rule, kept on the Node side so it can be tested. A
+ * text-coloured background is a real contrast failure to be MEASURED, not a
+ * failed mask to be reported as unknown. Nothing here relaxes a threshold: an
+ * explained band is still measured against the same 4.5/3:1 requirement, and
+ * paint equal to the foreground makes that measurement fail.
+ */
+export function foregroundPaintExplained(facts, foreground, tolerance = 12) {
+  if (!Array.isArray(facts)) throw new TypeError("Paint facts must be an array");
+  if (!Array.isArray(foreground)) throw new TypeError("A foreground colour is required");
+  const drawn = (border) => border && Number.isFinite(border.width) && border.width > 0 &&
+    border.style !== "none" && border.style !== "hidden";
+  return facts.some(fact => samePaintedColor(fact?.background, foreground, tolerance) ||
+    (Array.isArray(fact?.borders) && fact.borders.some(border => drawn(border) && samePaintedColor(border.color, foreground, tolerance))));
+}
+
 export function samePaintedColor(a, b, tolerance = 12) {
   if (!a || !b || a.length < 3 || b.length < 3) return false;
   if ((a[3] ?? 1) < 1 || (b[3] ?? 1) < 1) return false;
@@ -123,6 +142,35 @@ export function exposedRows(height, isOverlay) {
   return best && best[1] > best[0] ? best : null;
 }
 
+/**
+ * R55 / D69 — the page reports paint FACTS; Node applies the rule.
+ *
+ * Self-contained and serialised into the page alongside snapshotTextPaint, so it
+ * can also be exercised directly in a test with a modelled element chain. It
+ * reports every ancestor's background and all four border colours with their
+ * width and style, converted through the page's own colour normaliser. It does
+ * not decide anything: whether a border is drawn, opaque, or equal to the glyphs
+ * is judged on the Node side by foregroundPaintExplained.
+ */
+export const PAINT_ANCESTOR_LIMIT = 8;
+
+export function collectPaintFacts(element, rgba, limit) {
+  const facts = [];
+  let ancestors = 0;
+  for (let node = element; node && ancestors < limit; node = node.parentElement, ancestors++) {
+    const style = getComputedStyle(node);
+    facts.push({
+      background: rgba(style.backgroundColor),
+      borders: ["Top", "Right", "Bottom", "Left"].map(side => ({
+        color: rgba(style[`border${side}Color`]),
+        width: parseFloat(style[`border${side}Width`] || "0"),
+        style: style[`border${side}Style`],
+      })),
+    });
+  }
+  return facts;
+}
+
 export function snapshotTextPaint(s) {
   // A fully visible line can be sampled on an overlapping scroll tile. Do not use
   // a fixed header's paint as if it were the background behind an occluded line.
@@ -188,16 +236,15 @@ export function snapshotTextPaint(s) {
       }
     }
     if (unpainted) continue;
-    // Walk real ancestors for an opaque background colour equal to the glyphs.
-    // Inline comparison: this function is serialised into the page, so it may
-    // not reference module-scope helpers.
-    const samePainted = (a, b, tolerance = 12) => (a[3] ?? 1) >= 1 && (b[3] ?? 1) >= 1 &&
-      [0, 1, 2].every(index => Math.abs(a[index] - b[index]) <= tolerance);
-    let backgroundExplainable = false;
-    for (let element = record.element; element; element = element.parentElement) {
-      const painted = rgba(getComputedStyle(element).backgroundColor);
-      if (samePainted(painted, foreground)) { backgroundExplainable = true; break; }
-    }
+    // R55 / D69: collect the FACTS here and let Node apply the rule. The old
+    // inline decision only looked at ancestor backgroundColor, so a border
+    // painted in the glyph colour was misread as "the mask failed". Measured on
+    // /labs/scene-autopsy: with the text hidden by visibility, making only the
+    // active marker's border transparent moved the band minimum 1.035 -> 2.147,
+    // proving the near-foreground pixels were border paint, not surviving glyphs.
+    // Only opaque paint is collected; a border counts only when it is actually
+    // drawn (width > 0 and a visible style). Bounded to eight ancestors.
+    const paintFacts = collectPaintFacts(record.element, rgba, PAINT_ANCESTOR_LIMIT);
     const threshold = parseFloat(style.fontSize) >= 24 || (parseFloat(style.fontWeight) >= 700 && parseFloat(style.fontSize) >= 14 * 4 / 3) ? 3 : 4.5;
     [...record.range.getClientRects()].forEach((rect, line) => {
       if (!(rect.width > 0 && rect.height > 0 && exposed(record.element, rect, innerWidth, innerHeight, (x, y) => document.elementFromPoint(x, y)))) return;
@@ -217,7 +264,7 @@ export function snapshotTextPaint(s) {
       const rowOrigin = Math.floor(rect.top), rowEnd = Math.ceil(rect.bottom);
       const occluded = Array.from({ length: Math.max(0, rowEnd - rowOrigin) }, (_, row) =>
         overlayAt(rect.left + inset, rowOrigin + row + 0.5) || overlayAt(rect.right - inset, rowOrigin + row + 0.5));
-      boxes.push({ id: record.id, version: record.version, line, rect: rect.toJSON(), rowOrigin, occluded, foreground, color, threshold, issue, settling, backgroundExplainable });
+      boxes.push({ id: record.id, version: record.version, line, rect: rect.toJSON(), rowOrigin, occluded, foreground, color, threshold, issue, settling, paintFacts });
     });
   }
   s.visibleIds = new Set(boxes.map(box => box.id));
@@ -276,7 +323,26 @@ export function revealHorizontalScroll({ s, id, line }) {
     if (!delta) continue;
     const before = ancestor.scrollLeft;
     ancestor.scrollTo({ left: before + delta, behavior: "instant" });
-    const after = ancestor.scrollLeft;
+    let after = ancestor.scrollLeft;
+    // РЕД.57 — a mandatory scroll-snap can reject a small delta and spring back
+    // to the origin, leaving a real, reader-reachable card unmeasured (the home
+    // reel's draft card at 390). When the naive scroll did not move and the
+    // container snaps on this axis, land on the snap position of the snap-aligned
+    // child that owns the text — exactly where a reader's swipe would settle —
+    // so the line becomes measurable. Styles are never changed; a container with
+    // no snap-aligned owner still leaves the text missing, never waived.
+    if (after === before) {
+      const snapType = getComputedStyle(ancestor).scrollSnapType;
+      if (snapType !== "none" && (snapType.includes("x") || snapType.includes("both") || snapType.includes("inline"))) {
+        let snapChild = record.element;
+        while (snapChild && snapChild.parentElement !== ancestor) snapChild = snapChild.parentElement;
+        if (snapChild && getComputedStyle(snapChild).scrollSnapAlign !== "none") {
+          const target = snapChild.getBoundingClientRect().left - bounds.left + before;
+          ancestor.scrollTo({ left: target, behavior: "instant" });
+          after = ancestor.scrollLeft;
+        }
+      }
+    }
     if (after !== before) {
       if (!s.horizontalScroll.has(ancestor)) s.horizontalScroll.set(ancestor, before);
       moves.push({ element: ancestor.tagName, className: String(ancestor.className || "").slice(0, 80), before, after });
@@ -313,7 +379,25 @@ export function revealVerticalScroll({ s, id, line }) {
     if (!covered || rect.height > ancestor.clientHeight) continue;
     const before = ancestor.scrollTop;
     ancestor.scrollTo({ top: before + rect.top - (top + (ancestor.clientHeight - rect.height) / 2), behavior: "instant" });
-    const after = ancestor.scrollTop;
+    let after = ancestor.scrollTop;
+    // РЕД.57 on the vertical axis, same rule as the horizontal one above: a
+    // mandatory snap can reject the centering scroll and spring back, leaving a
+    // reader-reachable row unmeasured. Land on the snap position of the aligned
+    // child that owns the text — where a reader's scroll would settle — rather
+    // than disabling snapping. Styles are never changed; a container without a
+    // snap-aligned owner still leaves the text missing, never waived.
+    if (after === before) {
+      const snapType = getComputedStyle(ancestor).scrollSnapType;
+      if (snapType !== "none" && (snapType.includes("y") || snapType.includes("both") || snapType.includes("block"))) {
+        let snapChild = record.element;
+        while (snapChild && snapChild.parentElement !== ancestor) snapChild = snapChild.parentElement;
+        if (snapChild && getComputedStyle(snapChild).scrollSnapAlign !== "none") {
+          const target = snapChild.getBoundingClientRect().top - bounds.top + before;
+          ancestor.scrollTo({ top: target, behavior: "instant" });
+          after = ancestor.scrollTop;
+        }
+      }
+    }
     if (after !== before) {
       if (!s.verticalScroll.has(ancestor)) s.verticalScroll.set(ancestor, before);
       moves.push({ element: ancestor.tagName, className: String(ancestor.className || "").slice(0, 80), before, after });
@@ -321,6 +405,15 @@ export function revealVerticalScroll({ s, id, line }) {
   }
   return moves;
 }
+
+/**
+ * Compose the serialised page function from named, separately testable parts.
+ * `page.evaluate` sends only the function it is given, so the collector is bound
+ * inside the returned function rather than referenced from module scope.
+ */
+export const pageSnapshot = new Function("s", `const collectPaintFacts = ${collectPaintFacts.toString()};
+const PAINT_ANCESTOR_LIMIT = ${PAINT_ANCESTOR_LIMIT};
+return (${snapshotTextPaint.toString()})(s);`);
 
 export async function renderedContrast(page, nodes, directory, id, options = {}) {
   mkdirSync(directory, { recursive: true });
@@ -389,7 +482,9 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
         let snapshot, previousGeometry, stable = 0, attempts = 0;
         for (; attempts < 30; attempts++) {
           await page.evaluate(refreshTextRanges, state);
-          snapshot = await page.evaluate(snapshotTextPaint, state);
+          snapshot = await page.evaluate(pageSnapshot, state);
+          // The page reports paint facts; the verdict rule lives here (D69).
+          for (const box of snapshot.boxes) box.backgroundExplainable = foregroundPaintExplained(box.paintFacts, box.foreground);
           const geometry = JSON.stringify({ scroll: snapshot.scroll, boxes: snapshot.boxes.map(box =>
             [box.id, box.version, box.line, box.rect.x, box.rect.y, box.rect.width, box.rect.height]) });
           stable = !snapshot.boxes.some(box => box.settling) && geometry === previousGeometry ? stable + 1 : 0;
@@ -459,8 +554,13 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
           // band is (almost) exactly the text colour, the compositor kept the text
           // paint; hide the paint owner instead (visibility keeps every box in
           // place) and capture again. Both facts are recorded, never papered over.
-          const leaked = (image, boxes) => boxes.filter(box => !box.issue && !box.backgroundExplainable &&
-            rectangleContrast(image, box.sample, box.foreground).minimum < 1.05).map(box => box.id);
+          // R73 / W39: the opacity gate no longer lives inside this predicate.
+          // A non-opaque pixel used to throw from here and make the whole
+          // recovery ladder below unreachable. The predicate now only answers
+          // 'did the text paint survive'; opacity is judged after the ladder,
+          // on the final capture, with the failing PNG already on disk.
+          const alphaDefective = new Set();
+          const leaked = (image, boxes) => textPaintLeaked(image, boxes, alphaDefective);
           if (leaked(PNG.sync.read(background), snapshot.boxes).length) {
             await page.evaluate(hardMaskTextPaint, state);
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -481,7 +581,8 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
             for (const box of snapshot.boxes) if (still.includes(box.id)) box.issue = "Text paint survived both masks";
           }
           const movedAfterCapture = await page.evaluate(changedTextGeometry, state);
-          captureTrace.push({ tile, phase: "background", scroll: await page.evaluate(() => scrollY), moved: movedAfterCapture.length });
+          captureTrace.push({ tile, phase: "background", scroll: await page.evaluate(() => scrollY), moved: movedAfterCapture.length,
+            alphaDefectiveBoxes: [...alphaDefective] });
           if (movedAfterCapture.length) {
             maskValidation.push({ tile, phase: "after-background-capture", moved: movedAfterCapture });
             for (const box of snapshot.boxes) if (movedAfterCapture.some(record => record.id === box.id && record.line === box.line)) {
@@ -498,6 +599,15 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
         writeFileSync(`${directory}/${name}-background.png`, background);
         const hash = bytes => createHash("sha256").update(bytes).digest("hex");
         frames.push({ tile, scroll: snapshot.scroll, original: `${name}-original.png`, originalSha256: hash(original), background: `${name}-background.png`, backgroundSha256: hash(background) });
+        // R73 / W39: judge opacity HERE — after the recovery ladder has had its
+        // chance and after the failing capture is written. Strictness is
+        // unchanged; a compositor artefact the ladder can fix is now actually
+        // given that chance, and one it cannot fix fails with an address
+        // instead of a bare '254 !== 255'.
+        for (const box of snapshot.boxes) {
+          if (box.issue) continue;
+          assertOpaqueBackground(rectangleContrast(image, box.sample, box.foreground), `${id}-${tile} ${box.id}`);
+        }
         // Bounds are computed before they are recorded so that every below-threshold
         // box can be verified against a capture with only its own glyph paint
         // removed. A real failure keeps failing there; a compositor leak does not.
@@ -551,7 +661,10 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
             const png = PNG.sync.read(bytes);
             if (png.width !== snapshot.width || png.height !== snapshot.height) throw new Error("Pixel/viewport scale mismatch in a verification capture");
             writeFileSync(`${directory}/${name}-verified.png`, bytes);
-            return new Map(suspects.map(box => [box, rectangleContrast(png, box.sample, box.foreground)]));
+            const measured = new Map(suspects.map(box => [box, rectangleContrast(png, box.sample, box.foreground)]));
+            // Тот же гейт на проверочном снимке, и тоже после записи PNG.
+            for (const [box, value] of measured) assertOpaqueBackground(value, `${name} ${box.id}`);
+            return measured;
           };
           const passes = captures.map((bytes, index) => read(bytes, `${name}-${index}`));
           // Keep the highest of the two: a capture that still contains the glyphs can

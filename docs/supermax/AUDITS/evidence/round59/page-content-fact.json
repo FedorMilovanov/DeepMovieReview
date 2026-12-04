@@ -1,0 +1,19 @@
+{
+  "navigationStatus": 200,
+  "navigationBodyHasLeak": true,
+  "pageContentLength": 183,
+  "pageContentHasLeak": true,
+  "pageContentHasFlightScript": true,
+  "pageContentHasMain": true,
+  "extraRequestsMade": 2,
+  "requests": [
+    {
+      "conditional": false,
+      "answer": 200
+    },
+    {
+      "conditional": true,
+      "answer": 304
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "links": [
+    "/films/the-truman-show?spoilers=major#truman-article-bonds-marriage",
+    "/films/the-truman-show?spoilers=major#evidence-truman-ev-cocoa-subtitles",
+    "/films/the-truman-show?spoilers=major#truman-article-bonds",
+    "/films/the-truman-show?spoilers=major#truman-article-bonds-marriage-2",
+    "/films/the-truman-show?spoilers=major#evidence-truman-ev-knife",
+    "/films/the-truman-show?spoilers=major#truman-article-camera-film",
+    "/films/the-truman-show?spoilers=major#evidence-truman-ev-knife-tools",
+    "/films/the-truman-show?spoilers=major#evidence-truman-ev-knife-call",
+    "/films/the-truman-show?spoilers=major#truman-article-camera-show",
+    "/films/the-truman-show?spoilers=major#evidence-truman-ev-meryl-held"
+  ],
+  "checks": [
+    {
+      "href": "/films/the-truman-show?spoilers=major#truman-article-bonds-marriage",
+      "status": 200,
+      "anchor": "truman-article-bonds-marriage",
+      "exists": true,
+      "text": "На кухне личный разговор соседствует с рекламным текстом о какао Mococoa. Предст"
+    },
+    {
+      "href": "/films/the-truman-show?spoilers=major#evidence-truman-ev-cocoa-subtitles",
+      "status": 200,
+      "anchor": "evidence-truman-ev-cocoa-subtitles",
+      "exists": true,
+      "text": ""
+    },
+    {
+      "href": "/films/the-truman-show?spoilers=major#truman-article-bonds",
+      "status": 200,
+      "anchor": "truman-article-bonds",
+      "exists": true,
+      "text": "04 / СВЯЗИ\nЛюбовь и дружба, в которых нельзя сказать правду\n\nУ брака есть спонсо"
+    },
+    {
+      "href": "/films/the-truman-show?spoilers=major#truman-article-bonds-marriage-2",
+      "status": 200,
+      "anchor": "truman-article-bonds-marriage-2",
+      "exists": true,
+      "text": "В другом кадре Мэрил держит кухонные инструменты, позднее Труман физически удерж"
+    },
+    {
+      "href": "/films/the-truman-show?spoilers=major#evidence-truman-ev-knife",
+      "status": 200,
+      "anchor": "evidence-truman-ev-knife",
+      "exists": true,
+      "text": ""
+    },
+    {
+      "href": "/films/the-truman-show?spoilers=major#truman-article-camera-film",
+      "status": 200,
+      "anchor": "truman-article-camera-film",
+      "exists": true,
+      "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонн"
+    },
+    {
+      "href": "/films/the-truman-show?spoilers=major#evidence-truman-ev-knife-tools",
+      "status": 200,
+      "anchor": "evidence-truman-ev-knife-tools",
+      "exists": true,
+      "text": ""
+    },
+    {
+      "href": "/films/the-truman-show?spoilers=major#evidence-truman-ev-knife-call",
+      "status": 200,
+      "anchor": "evidence-truman-ev-knife-call",
+      "exists": true,
+      "text": ""
+    },
+    {
+      "href": "/films/the-truman-show?spoilers=major#truman-article-camera-show",
+      "status": 200,
+      "anchor": "truman-article-camera-show",
+      "exists": true,
+      "text": "Экран внутри фильма. На другом изображении Труман удерживает Мэрил, и оба видны "
+    },
+    {
+      "href": "/films/the-truman-show?spoilers=major#evidence-truman-ev-meryl-held",
+      "status": 200,
+      "anchor": "evidence-truman-ev-meryl-held",
+      "exists": true,
+      "text": ""
+    }
+  ]
+}

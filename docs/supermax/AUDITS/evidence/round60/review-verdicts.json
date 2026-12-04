@@ -1,0 +1,68 @@
+{
+  "round": "R60",
+  "head": "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
+  "engine": "chromium 153",
+  "reviewedAtNativeSize": true,
+  "reviews": [
+    {
+      "file": "contour-crops/820-dpr1.25-integrated-rest-f1500.png",
+      "verdict": "FAIL",
+      "observation": "Нижний контур при покое несёт яркую светлую линию с розоватым участком в середине и тёмными разрывами; 135 ярких пикселей, дыра 59 px. Утечка видна без наведения."
+    },
+    {
+      "file": "contour-crops/820-dpr1.25-oldWillChange-rest-f1500.png",
+      "verdict": "PASS",
+      "observation": "Тот же кадр с возвращённым will-change:transform,box-shadow: ровный тусклый золотой контур, 0 ярких пикселей. Причина регрессии изолирована."
+    },
+    {
+      "file": "contour-crops/1440-dpr1.25-integrated-hover-f1500.png",
+      "verdict": "PASS",
+      "observation": "Контур непрерывный тусклый золотой, разрывов нет; последний кадр наведения чистый. Контекст владельца вылечен."
+    },
+    {
+      "file": "contour-crops/1440-dpr1.25-oldWillChange-hover-f1500.png",
+      "verdict": "FAIL",
+      "observation": "Яркая светло-золотая линия с тёмными провалами по середине — исходный дефект владельца; 365 ярких пикселей, дыра 88 px, устойчиво."
+    },
+    {
+      "file": "visual/chromium-1440-dpr1-draft-card.png",
+      "verdict": "PASS",
+      "observation": "«ФОРСАЖ» и «2001» слева внизу, «В РАЗРАБОТКЕ» пилюлей в правом нижнем слоте на оси CTA; ни стрелки, ни ложной кнопки, кинематографичная обложка сохранена."
+    },
+    {
+      "file": "visual/chromium-390-dpr1-draft-card.png",
+      "verdict": "PASS",
+      "observation": "Узкая ширина: подпись переносится, пилюля статуса остаётся в правом нижнем углу, не налезна на заголовок, обрезки нет."
+    },
+    {
+      "file": "visual/chromium-1440-dpr1-control-caption-card.png",
+      "verdict": "PASS",
+      "observation": "Положительный контроль: статус, помещённый в правый слот, выглядит так же, как продуктовый — критерий принимает корректное размещение."
+    },
+    {
+      "file": "visual/chromium-820-dpr1.25-normal-f400.png",
+      "verdict": "FAIL",
+      "observation": "Покой, указатель убран: яркая линия под карточкой с розоватым участком и разрывами. Тот же дефект, что в A/B, подтверждён в основном прогоне."
+    },
+    {
+      "file": "visual/chromium-820-dpr1.25-hover-f0.png",
+      "verdict": "FAIL",
+      "observation": "Наведение: яркая линия разорвана тёмными провалами, справа переходит в тусклый золотой — переходный кадр дефекта."
+    },
+    {
+      "file": "visual/chromium-390-dpr1.25-hover-f200.png",
+      "verdict": "NOT REVIEWED",
+      "observation": "Сохранено как доказательство устойчивого отказа; в нативном размере в этом раунде не просмотрено."
+    },
+    {
+      "file": "visual/chromium-820-dpr1.25-crossfade-f450.png",
+      "verdict": "NOT REVIEWED",
+      "observation": "Сохранено как доказательство устойчивого отказа в кроссфейде; в нативном размере не просмотрено."
+    },
+    {
+      "file": "visual/chromium-820-dpr1.25-leave-f900.png",
+      "verdict": "NOT REVIEWED",
+      "observation": "Сохранено как доказательство устойчивого отказа после ухода указателя; в нативном размере не просмотрено."
+    }
+  ]
+}

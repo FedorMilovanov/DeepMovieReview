@@ -1,0 +1,26 @@
+{
+  "head": "1ee96f5963f8e1ec145c138ae674a2b9ed7ce00e",
+  "command": "node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs",
+  "note": "denominators are not comparable across branches: 165 = candidate suite, 207 = audit branch suite",
+  "before": {
+    "tests": 165,
+    "pass": 164,
+    "fail": 1,
+    "failing": "native Simulator screenshot retries only ETIMEDOUT and still requires a valid PNG",
+    "assertion": "tests/ios-gesture.test.mjs:744 assert.equal(recovered.recoveredFromTimeout, true)",
+    "actual": false,
+    "expected": true,
+    "cause": "recoveredFromTimeout reads commandError, which is re-declared inside the retry loop and unset on a successful second attempt"
+  },
+  "afterPatch": {
+    "tests": 165,
+    "pass": 165,
+    "fail": 0,
+    "iosGestureAlone": {
+      "tests": 26,
+      "pass": 26,
+      "fail": 0
+    }
+  },
+  "patch": "docs/supermax/ACCEPTANCE/OCTANT/w24-ios-evidence-integrity/1ee96f59-ios-screenshot-integrity.patch"
+}

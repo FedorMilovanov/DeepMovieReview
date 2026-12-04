@@ -1,0 +1,100 @@
+{
+  "head": "ef7ed599a0f21151723fba1766902ed2c8ad10c5",
+  "engine": "Chromium 153 (Firefox NOT RUN)",
+  "route": "/films/the-truman-show/dive",
+  "moduleSheetDisabled": 1,
+  "withSheet": [
+    {
+      "background": "rgb(17, 17, 15)",
+      "owners": [
+        "button",
+        "p.B6x6uG_limit"
+      ],
+      "max": 17,
+      "spread": 2,
+      "gatePass": true
+    },
+    {
+      "background": "rgb(11, 11, 11)",
+      "owners": [
+        "details.B6x6uG_panel",
+        "fieldset.B6x6uG_panel",
+        "textarea"
+      ],
+      "max": 11,
+      "spread": 0,
+      "gatePass": true
+    },
+    {
+      "background": "rgb(7, 7, 7)",
+      "owners": [
+        "dialog.B6x6uG_dialog",
+        "div.B6x6uG_dialogBar"
+      ],
+      "max": 7,
+      "spread": 0,
+      "gatePass": true
+    }
+  ],
+  "withoutSheet": [
+    {
+      "background": "rgb(107, 107, 107)",
+      "owners": [
+        "button"
+      ],
+      "max": 107,
+      "spread": 0,
+      "gatePass": false
+    },
+    {
+      "background": "rgb(59, 59, 59)",
+      "owners": [
+        "textarea"
+      ],
+      "max": 59,
+      "spread": 0,
+      "gatePass": false
+    },
+    {
+      "background": "rgb(18, 18, 18)",
+      "owners": [
+        "dialog.B6x6uG_dialog"
+      ],
+      "max": 18,
+      "spread": 0,
+      "gatePass": true
+    }
+  ],
+  "withoutSheetGuarded": [
+    {
+      "background": "rgb(18, 18, 18)",
+      "owners": [
+        "dialog.B6x6uG_dialog"
+      ],
+      "max": 18,
+      "spread": 0,
+      "gatePass": true
+    }
+  ],
+  "gateFailuresWithoutSheet": [
+    {
+      "background": "rgb(107, 107, 107)",
+      "owners": [
+        "button"
+      ],
+      "max": 107,
+      "spread": 0,
+      "gatePass": false
+    },
+    {
+      "background": "rgb(59, 59, 59)",
+      "owners": [
+        "textarea"
+      ],
+      "max": 59,
+      "spread": 0,
+      "gatePass": false
+    }
+  ],
+  "gateFailuresWithoutSheetGuarded": []
+}

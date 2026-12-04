@@ -1,0 +1,42 @@
+{
+  "file": "scripts/lib/load-diagnostics.mjs",
+  "sha256": "818c446dd9bc0dff6b695b933fff8cd20de75a9eb3c859aef3a8002e1e6e3f17",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M1 count-only hint (union dropped)",
+      "killed": true,
+      "failingTests": 2
+    },
+    {
+      "mutation": "M2 count reading not preserved",
+      "killed": true,
+      "failingTests": 2
+    },
+    {
+      "mutation": "M3 load-blocking filter removed",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M4 pending requests ignored",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M5 non-OK responses ignored",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M6 font invents a counter kind",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M7 helper not wired into the timeout path",
+      "killed": true,
+      "failingTests": 1
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+diff --git a/src/styles/shell/catalog.css b/src/styles/shell/catalog.css
+index c85d459d..00000000 100644
+--- a/src/styles/shell/catalog.css
++++ b/src/styles/shell/catalog.css
+@@ -134,7 +134,12 @@
+ .journalFilms h2 { position:relative; }
+ .journalFilms:focus-visible h2::before { content:""; position:absolute; inset-block:.13em; inset-inline-start:-.6rem; border-inline-start:3px solid var(--focus-color); pointer-events:none; }
+ @media (forced-colors:active) { .journalFilms:focus-visible h2::before { border-color:Highlight; } }
++/* The journal/catalogue heading face must not reach the cover-reel kicker:
++   the reel section carries both classes, and `.journalFilms h2` (0,1,1)
++   outranks `.coverReelKicker` (0,1,0), so the kicker was painted 32px
++   Georgia at 320px and 57.6px at 1440px instead of the designed
++   .68rem mono, pushing the nav 18.59px past the reel edge. */
++.journalFilms:not(.coverReelSection) h2 { font:400 clamp(2rem,4vw,3.8rem)/1.15 Georgia,"Times New Roman",serif; text-transform:none; letter-spacing:-.03em; }
+-.journalFilms h2 { font:400 clamp(2rem,4vw,3.8rem)/1.15 Georgia,"Times New Roman",serif; text-transform:none; letter-spacing:-.03em; }
+ .journalFilms .sectionIntro { max-width:64ch; }
+ .filmRowTeaser { font-size:.94rem; line-height:1.55; color:var(--ink-2); max-width:54ch; }
+ .filmRowRead { color:var(--instrument-gold); font-family:var(--font-meta); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; }

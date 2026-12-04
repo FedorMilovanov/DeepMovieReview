@@ -1,0 +1,94 @@
+{
+  "sha": "c3988b2",
+  "run": 47298354806,
+  "measuredAt": "2026-12-04T14:26:56.241434+00:00",
+  "runConclusion": "failure",
+  "jobs": [
+    {
+      "id": 144923376459,
+      "name": "Native iOS Safari",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144923376643,
+      "name": "Full CodeQL (python)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144923376649,
+      "name": "Actual AT (macos-15)",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144923376666,
+      "name": "Full CodeQL (actions)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144923376670,
+      "name": "Full CodeQL (javascript)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144923376683,
+      "name": "Swift CodeQL (native test harness)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144923376725,
+      "name": "Rendered contrast (webkit)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144923376767,
+      "name": "Rendered contrast (firefox)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144923376785,
+      "name": "app-shell",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144923376828,
+      "name": "Actual AT (windows-2022)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144923376842,
+      "name": "Rendered contrast (chromium)",
+      "conclusion": "success"
+    }
+  ],
+  "failed": [
+    "Native iOS Safari",
+    "Actual AT (macos-15)",
+    "app-shell"
+  ],
+  "succeeded": [
+    "Full CodeQL (python)",
+    "Full CodeQL (actions)",
+    "Full CodeQL (javascript)",
+    "Swift CodeQL (native test harness)",
+    "Rendered contrast (webkit)",
+    "Rendered contrast (firefox)",
+    "Actual AT (windows-2022)",
+    "Rendered contrast (chromium)"
+  ],
+  "engineConfinement": {
+    "sameCommitSameRoute": "mobile-path-audit awaits load on /films/the-truman-show/article?spoilers=<level> in all three engines",
+    "chromium": "success",
+    "firefox": "success",
+    "webkit": "failure (page.goto timeout 30000ms, loadFired false, documentAge 30007)",
+    "nativeSafari": "failure (AT macOS readiness timeout, loadFired false, documentAge 90215)",
+    "counterObservation": "Rendered contrast (webkit) PASSED and accessibility-audit visits the same article route with the default load wait, so WebKit does not always fail there",
+    "conclusion": "the delay is confined to Apple engines on this commit, but it is intermittent within WebKit too; the narrowed suspicion is the sequential same-route navigation pattern of mobile-path-audit, UNPROVEN"
+  },
+  "iosFailure": {
+    "kind": "spawnSync xcrun ETIMEDOUT in withFreshGestureSimulator",
+    "gestureTest": "not started",
+    "w58CapturesExecuted": false,
+    "note": "third consecutive iOS run, third distinct host-setup outcome; the onboarding question stays open"
+  },
+  "codeqlJavascript": "success — the new receipt reader introduced no findings"
+}

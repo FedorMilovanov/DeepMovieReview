@@ -1,0 +1,34 @@
+{
+  "noJsFilms": {
+    "disabled": true,
+    "placeholder": "Поиск пока недоступен",
+    "describedby": "film-filter-unavailable",
+    "descText": "Поиск недоступен, пока не загружены скрипты. Ниже — полный список фильмов.",
+    "descHeight": 1,
+    "rows": 1,
+    "count": "Показано 1 из 1"
+  },
+  "search": {
+    "before": {
+      "rows": 1,
+      "ph": "Название, год, статус…",
+      "notice": false
+    },
+    "after": {
+      "rows": 1,
+      "count": "Показано 1 из 1"
+    },
+    "none": {
+      "rows": 0,
+      "empty": true
+    }
+  },
+  "comparison": {
+    "initial": {
+      "status": "Сравниваются: Труман Бёрбанк и Вацлав Гавел.",
+      "disabled": false,
+      "notice": false
+    },
+    "swapped": "Сравниваются: Вацлав Гавел и Труман Бёрбанк."
+  }
+}

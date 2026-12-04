@@ -1,0 +1,41 @@
+P3 delta quantification + root cause of N1/N8 — GM-02 42232aa (dcd061ab) vs MAX2 a273cd0 (e81caa50), base main 4fc661b.
+merge-base(GM-02, e81) = 4fc661b  => independent lines from main; #157 took GM-02 CONTENT, not its routes/assets.
+
+FILE-LEVEL QUANTIFICATION (git diff --name-only main..branch, then blob-hash comparison)
+  GM-02 changed vs main:            190 files
+  E81   changed vs main:            204 files
+  changed by BOTH:                  151 files
+    of those, IDENTICAL blobs:      112  (E81 took GM-02's change as-is)
+    of those, DIFFERENT blobs:       39  (delta remains)
+  GM-02-ONLY files:                  39  (never carried into E81)
+  => P3 reconciliation surface = 39 GM02-only + 39 different = 78 files (not 190).
+
+N1 ROOT CAUSE — study route is an INCOMPLETE CHERRY-PICK (proven at file level)
+  E81 HAS the whole study quartet, byte-identical to GM-02:
+    src/components/film-study/scene-study.tsx            IDENTICAL
+    src/data/films/the-truman-show-scene-studies.ts      IDENTICAL
+    src/data/scene-studies.ts                            IDENTICAL
+    src/lib/scene-study.ts                               IDENTICAL
+  E81 LACKS the route page:
+    src/app/films/[slug]/study/[studyId]/page.tsx        GM-02 = 5859 bytes; E81 = MISSING
+  E81 nevertheless builds the CTA:
+    src/components/film-article/film-article-reading.tsx:29
+      href: withSpoilerQuery(`/films/${filmPackage.film.slug}/study/${primaryStudy.id}`, spoilerLevel)
+  => data + component + CTA carried, route not carried => HTTP 404 "В ЭТОМ КАДРЕ ПУСТО." (round 2 N1).
+  FIX: carry GM-02's route page (5.9 KB). No new implementation required.
+
+N8 ROOT CAUSE — header art is an INCOMPLETE CHERRY-PICK; TWO broken refs, not one
+    public/art/caustics-emblem.png   GM-02 = 38544 B; E81 = MISSING; main = MISSING
+      referenced E81 src/components/site-header.tsx:175  poster="/art/caustics-emblem.png"
+    public/art/caustics-hover.mp4    GM-02 = 45221 B; E81 = MISSING
+      referenced E81 src/components/site-header.tsx:165  video.src = "/art/caustics-hover.mp4"
+  HTTP on PR157-alone (:3212): both 404. Runtime browser probe confirms both 404 on PR157 AND candidate.
+  FIX: carry both GM-02 assets (83.7 KB total). No new implementation required.
+
+OTHER GM-02-ONLY FILES (context for P3 scope)
+  routes/config: src/app/sitemap.ts, next.config.ts, .github/workflows/study-evidence.yml, .gitignore
+  policy/components: src/lib/site-indexing.ts, src/lib/site-publication-policy.ts,
+                     src/components/spoiler-level-control.tsx, src/components/experience/experience-controls.tsx
+  tests: tests/ios-gesture.test.mjs
+  assets not referenced by E81 (no broken ref): public/art/observatory-{1600,960,mobile-540,mobile-720}.webp
+  docs: 77..97 + NATIVE-39FF63C-FAILURE-RECEIPT.md + READER-CONTINUATION-VERIFICATION.md

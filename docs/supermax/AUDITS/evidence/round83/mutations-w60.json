@@ -1,0 +1,37 @@
+{
+  "file": "scripts/lib/ios-fresh-simulator.mjs",
+  "sha256": "ee71ddea5621657d49b52f46de41590eb81ec5da55996ac786600341ec37d5bb",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M191 probe masks the launch error",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M192 probe runs on the happy path",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M193 launch timeout raised",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M194 wrapper drops the original message",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M195 safariRunning inverted",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M196 unmeasured becomes false",
+      "killed": true,
+      "failingTests": 1
+    }
+  ]
+}

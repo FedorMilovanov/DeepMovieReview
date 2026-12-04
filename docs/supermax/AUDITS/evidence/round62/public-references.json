@@ -1,0 +1,1108 @@
+{
+  "head": "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
+  "productFileCount": 239,
+  "dirs": {
+    "art": {
+      "files": 79,
+      "bytes": 8386735,
+      "unreferenced": 4,
+      "unreferencedBytes": 254730,
+      "dead": [
+        {
+          "name": "art/observatory-1600.webp",
+          "bytes": 127114
+        },
+        {
+          "name": "art/observatory-960.webp",
+          "bytes": 59322
+        },
+        {
+          "name": "art/observatory-mobile-540.webp",
+          "bytes": 28390
+        },
+        {
+          "name": "art/observatory-mobile-720.webp",
+          "bytes": 39904
+        }
+      ],
+      "rows": [
+        {
+          "name": "art/autopsy-master.jpg",
+          "bytes": 89795,
+          "pathReferences": [
+            "src/components/analysis-workbench.tsx",
+            "src/components/home/autopsy-examine.tsx",
+            "src/data/visual-assets.ts"
+          ],
+          "basenameReferences": [
+            "src/components/analysis-workbench.tsx",
+            "src/components/home/autopsy-examine.tsx",
+            "src/data/visual-assets.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/caustics-emblem.png",
+          "bytes": 38544,
+          "pathReferences": [
+            "src/components/site-header.tsx"
+          ],
+          "basenameReferences": [
+            "src/components/site-header.tsx"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/caustics-hover.mp4",
+          "bytes": 45221,
+          "pathReferences": [
+            "src/components/site-header.tsx"
+          ],
+          "basenameReferences": [
+            "src/components/site-header.tsx"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/craft-master.jpg",
+          "bytes": 118725,
+          "pathReferences": [
+            "src/data/visual-assets.ts"
+          ],
+          "basenameReferences": [
+            "src/data/visual-assets.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/decision-master.jpg",
+          "bytes": 103717,
+          "pathReferences": [
+            "src/components/analysis-workbench.tsx",
+            "src/components/film-media-frame.tsx",
+            "src/data/visual-assets.ts"
+          ],
+          "basenameReferences": [
+            "src/components/analysis-workbench.tsx",
+            "src/components/film-media-frame.tsx",
+            "src/data/visual-assets.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/discovery-master.jpg",
+          "bytes": 226967,
+          "pathReferences": [
+            "src/data/visual-assets.ts"
+          ],
+          "basenameReferences": [
+            "src/data/visual-assets.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/hero-master.jpg",
+          "bytes": 86919,
+          "pathReferences": [
+            "src/components/film-media-frame.tsx",
+            "src/data/observatory-artwork.ts",
+            "src/data/visual-assets.ts"
+          ],
+          "basenameReferences": [
+            "src/components/film-media-frame.tsx",
+            "src/data/observatory-artwork.ts",
+            "src/data/visual-assets.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/lens-master.jpg",
+          "bytes": 109736,
+          "pathReferences": [
+            "src/components/film-media-frame.tsx",
+            "src/data/visual-assets.ts"
+          ],
+          "basenameReferences": [
+            "src/components/film-media-frame.tsx",
+            "src/data/visual-assets.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/observatory-1600.webp",
+          "bytes": 127114,
+          "pathReferences": [],
+          "basenameReferences": [],
+          "referenced": false
+        },
+        {
+          "name": "art/observatory-960.webp",
+          "bytes": 59322,
+          "pathReferences": [],
+          "basenameReferences": [],
+          "referenced": false
+        },
+        {
+          "name": "art/observatory-mobile-540.webp",
+          "bytes": 28390,
+          "pathReferences": [],
+          "basenameReferences": [],
+          "referenced": false
+        },
+        {
+          "name": "art/observatory-mobile-720.webp",
+          "bytes": 39904,
+          "pathReferences": [],
+          "basenameReferences": [],
+          "referenced": false
+        },
+        {
+          "name": "art/relationship-master.jpg",
+          "bytes": 106958,
+          "pathReferences": [
+            "src/components/analysis-workbench.tsx",
+            "src/components/film-media-frame.tsx",
+            "src/data/visual-assets.ts"
+          ],
+          "basenameReferences": [
+            "src/components/analysis-workbench.tsx",
+            "src/components/film-media-frame.tsx",
+            "src/data/visual-assets.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-born-1200.avif",
+          "bytes": 46092,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-born-1200.jpg",
+          "bytes": 97326,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-born-800.avif",
+          "bytes": 19831,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-born-800.jpg",
+          "bytes": 43521,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-born-master.jpg",
+          "bytes": 224472,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-canvas-1200.avif",
+          "bytes": 86541,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-canvas-1200.jpg",
+          "bytes": 157461,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-canvas-800.avif",
+          "bytes": 32770,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-canvas-800.jpg",
+          "bytes": 63358,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-canvas-master.jpg",
+          "bytes": 365389,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-friend-1200.avif",
+          "bytes": 46115,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-friend-1200.jpg",
+          "bytes": 95888,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-friend-800.avif",
+          "bytes": 20902,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-friend-800.jpg",
+          "bytes": 42373,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-friend-master.jpg",
+          "bytes": 224824,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-grater-1200.avif",
+          "bytes": 59061,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-grater-1200.jpg",
+          "bytes": 143555,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-grater-800.avif",
+          "bytes": 34855,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-grater-800.jpg",
+          "bytes": 79569,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-grater-master.jpg",
+          "bytes": 255089,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-row-1200.avif",
+          "bytes": 45873,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-row-1200.jpg",
+          "bytes": 94569,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-row-800.avif",
+          "bytes": 19788,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-row-800.jpg",
+          "bytes": 41581,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-row-master.jpg",
+          "bytes": 219588,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-shift-1200.avif",
+          "bytes": 60373,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-shift-1200.jpg",
+          "bytes": 116706,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-shift-800.avif",
+          "bytes": 26298,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-shift-800.jpg",
+          "bytes": 52661,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-shift-master.jpg",
+          "bytes": 259647,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-sky-1200.avif",
+          "bytes": 32514,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-sky-1200.jpg",
+          "bytes": 72394,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-sky-800.avif",
+          "bytes": 13353,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-sky-800.jpg",
+          "bytes": 30031,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-sky-master.jpg",
+          "bytes": 186163,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-storm-1200.avif",
+          "bytes": 75453,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-storm-1200.jpg",
+          "bytes": 143396,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-storm-800.avif",
+          "bytes": 33035,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-storm-800.jpg",
+          "bytes": 63081,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-storm-master.jpg",
+          "bytes": 305460,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-tag-1200.avif",
+          "bytes": 55510,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-tag-1200.jpg",
+          "bytes": 111012,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-tag-800.avif",
+          "bytes": 18664,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-tag-800.jpg",
+          "bytes": 44722,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-tag-master.jpg",
+          "bytes": 275804,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-trophy-1200.avif",
+          "bytes": 38885,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-trophy-1200.jpg",
+          "bytes": 92019,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-trophy-800.avif",
+          "bytes": 20542,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-trophy-800.jpg",
+          "bytes": 47361,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-trophy-master.jpg",
+          "bytes": 182343,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-window-1200.avif",
+          "bytes": 87501,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-window-1200.jpg",
+          "bytes": 171019,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-window-800.avif",
+          "bytes": 37716,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-window-800.jpg",
+          "bytes": 74919,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-caric-window-master.jpg",
+          "bytes": 359816,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-home-hero.jpg",
+          "bytes": 182387,
+          "pathReferences": [
+            "src/data/film-home-assets.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-home-assets.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-illu-shadows-1200.avif",
+          "bytes": 74367,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-illu-shadows-1200.jpg",
+          "bytes": 149261,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-illu-shadows-800.avif",
+          "bytes": 27649,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-illu-shadows-800.jpg",
+          "bytes": 62279,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-illu-shadows-master.jpg",
+          "bytes": 341883,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-illu-watching-1200.avif",
+          "bytes": 87296,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-illu-watching-1200.jpg",
+          "bytes": 164005,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-illu-watching-800.avif",
+          "bytes": 29191,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-illu-watching-800.jpg",
+          "bytes": 61902,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "art/truman-illu-watching-master.jpg",
+          "bytes": 376414,
+          "pathReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-illustrations.ts"
+          ],
+          "referenced": true
+        }
+      ]
+    },
+    "covers": {
+      "files": 9,
+      "bytes": 11180068,
+      "unreferenced": 0,
+      "unreferencedBytes": 0,
+      "dead": [],
+      "rows": [
+        {
+          "name": "covers/cinematic-nocturnal-light.mp4",
+          "bytes": 2901640,
+          "pathReferences": [
+            "src/data/cover-reel.ts"
+          ],
+          "basenameReferences": [
+            "src/data/cover-reel.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "covers/cinematic-nocturnal-poster.webp",
+          "bytes": 105596,
+          "pathReferences": [
+            "src/data/cover-reel.ts"
+          ],
+          "basenameReferences": [
+            "src/data/cover-reel.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "covers/gemini-locked-off-motion.mp4",
+          "bytes": 1616034,
+          "pathReferences": [
+            "src/data/observatory-artwork.ts"
+          ],
+          "basenameReferences": [
+            "src/data/observatory-artwork.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "covers/gemini-locked-off-poster.webp",
+          "bytes": 59222,
+          "pathReferences": [
+            "src/data/observatory-artwork.ts"
+          ],
+          "basenameReferences": [
+            "src/data/observatory-artwork.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "covers/kling-hypnotic-mobile.webp",
+          "bytes": 49760,
+          "pathReferences": [
+            "src/data/observatory-manifests.ts"
+          ],
+          "basenameReferences": [
+            "src/data/observatory-manifests.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "covers/kling-hypnotic-motion.mp4",
+          "bytes": 1757847,
+          "pathReferences": [
+            "src/data/observatory-artwork.ts"
+          ],
+          "basenameReferences": [
+            "src/data/observatory-artwork.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "covers/kling-hypnotic.webp",
+          "bytes": 44920,
+          "pathReferences": [
+            "src/data/observatory-manifests.ts"
+          ],
+          "basenameReferences": [
+            "src/data/observatory-manifests.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "covers/truman-show-motion.mp4",
+          "bytes": 4547607,
+          "pathReferences": [
+            "src/data/cover-reel.ts"
+          ],
+          "basenameReferences": [
+            "src/data/cover-reel.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "covers/truman-show-poster.webp",
+          "bytes": 97442,
+          "pathReferences": [
+            "src/data/cover-reel.ts"
+          ],
+          "basenameReferences": [
+            "src/data/cover-reel.ts"
+          ],
+          "referenced": true
+        }
+      ]
+    },
+    "og": {
+      "files": 8,
+      "bytes": 1582845,
+      "unreferenced": 0,
+      "unreferencedBytes": 0,
+      "dead": [],
+      "rows": [
+        {
+          "name": "og/truman-making-master.avif",
+          "bytes": 113481,
+          "pathReferences": [
+            "src/data/film-share-assets.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-share-assets.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "og/truman-making-master.jpg",
+          "bytes": 336581,
+          "pathReferences": [
+            "src/data/film-share-assets.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-share-assets.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "og/truman-making-share.jpg",
+          "bytes": 140181,
+          "pathReferences": [
+            "src/data/film-share-assets.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-share-assets.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "og/truman-making-wide.avif",
+          "bytes": 72908,
+          "pathReferences": [
+            "src/data/film-share-assets.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-share-assets.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "og/truman-making-wide.jpg",
+          "bytes": 156301,
+          "pathReferences": [
+            "src/data/film-share-assets.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-share-assets.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "og/truman-show-master.jpg",
+          "bytes": 498059,
+          "pathReferences": [
+            "src/data/film-share-assets.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-share-assets.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "og/truman-show-share.jpg",
+          "bytes": 124314,
+          "pathReferences": [
+            "src/data/film-share-assets.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-share-assets.ts"
+          ],
+          "referenced": true
+        },
+        {
+          "name": "og/truman-show-wide.jpg",
+          "bytes": 141020,
+          "pathReferences": [
+            "src/data/film-share-assets.ts"
+          ],
+          "basenameReferences": [
+            "src/data/film-share-assets.ts"
+          ],
+          "referenced": true
+        }
+      ]
+    }
+  }
+}

@@ -17,8 +17,23 @@
 .intro {
   display: grid;
   gap: 1.25rem;
+  /* R57 / D75: a reader's WCAG 1.4.12 spacing (letter-spacing .12em,
+     word-spacing .16em, line-height 1.5) raises the min-content width of this
+     grid's single `auto` track past the viewport. Measured on the production
+     build at 320px: the moral-lens h1 lost 7.38px of glyphs to .appShell's
+     `overflow: clip`, and the relationship-observatory and scene-autopsy intro
+     boxes overflowed it by 8px and 6.36px. A shrinkable track plus breakable
+     words keeps every glyph reachable, at every width and every spacing. */
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: break-word;
   padding-bottom: clamp(3rem, 7vw, 6rem);
 }
+
+/* Grid items must be allowed to shrink below their min-content width. */
+.intro > * {
+  min-width: 0;
+}
+
 
 .kicker,
 .experimentTopline,
@@ -29,6 +44,17 @@
   font-size: 0.68rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+/* R57 / D76: the two overlays that print ON the frame are not on a solid
+   surface. Pinning the frame's width (D74) rescaled the composition under them:
+   measured on the production build at 390px, the caption's worst background
+   became rgb(100, 101, 99) and --ink-3 printed at 2.565:1 against the required
+   4.5:1. --ink-2 reaches only 3.41:1 on that pixel, so the overlays take --ink-1
+   (5.06:1). The rule grid keeps --ink-3: it sits on the canvas, not on imagery. */
+.frameMeta,
+.frameCaption span {
+  color: var(--ink-1);
 }
 
 .intro h1,
@@ -111,6 +137,14 @@
   overflow: hidden;
   aspect-ratio: 2.39 / 1;
   min-height: 310px;
+  /* R57 / D74: the trap styles/home/hero.css already documents. `aspect-ratio`
+     with a definite `min-height` transfers into the used WIDTH: measured on the
+     production build, this frame was 520px wide at both 390px and 320px, so
+     .appShell's `overflow: clip` cut 149.5px (390px viewport) and 216px (320px)
+     off its right edge — and with it 48.92px of the fixture-statement line at
+     320px. Pinning the width to the track is the product's own remedy. */
+  width: 100%;
+  min-width: 0;
   border: 1px solid var(--stroke-strong);
   background: #050505;
   box-shadow: 0 55px 140px rgba(0, 0, 0, 0.56);

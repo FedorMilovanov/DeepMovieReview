@@ -1,0 +1,75 @@
+{
+  "provenance": {
+    "head": "015aeae69aa4e0a1eff7a3e0a7427822e3b85ebe",
+    "run": 47195841382,
+    "appShell": {
+      "checkId": 144573571000,
+      "source": "annotations, visible prefix up to declared; nothing past the cut reconstructed"
+    },
+    "appleEvents": {
+      "checkId": 144578107442,
+      "transport": "scripts/read-a11y-evidence.mjs",
+      "transportVerified": true
+    }
+  },
+  "question": "R75 reproduced the hosted SHAPE with a stalled font and explicitly did not claim the hosted CAUSE was a font. W41 published fontFaces; this run answers it.",
+  "playwrightWebkit": {
+    "fontFaces": {
+      "total": 12,
+      "byStatus": {
+        "loaded": 6,
+        "unloaded": 6
+      },
+      "setStatus": "loaded",
+      "pending": []
+    },
+    "fontHolders": [],
+    "suspected": [],
+    "otherBlocking": {},
+    "readyState": "interactive",
+    "loadFired": false
+  },
+  "appleEventsSafari": {
+    "fontFaces": {
+      "total": 12,
+      "byStatus": {
+        "loaded": 6,
+        "unloaded": 6
+      },
+      "setStatus": "loaded",
+      "pending": []
+    },
+    "fontHolders": [],
+    "suspected": [],
+    "otherBlocking": {},
+    "declared": {
+      "scripts": 13,
+      "styles": 3,
+      "images": 0
+    },
+    "recorded": {
+      "scripts": 13,
+      "styles": 3,
+      "images": 0
+    },
+    "readyState": "interactive",
+    "loadFired": false
+  },
+  "verdict": {
+    "fontIsTheHolder": false,
+    "bothTransportsAgree": true,
+    "explanation": "Every used face is loaded, six unused faces are unloaded, none is loading and none errored. fontHolders is empty on both transports, so W41 correctly named nothing rather than fabricating a holder.",
+    "ruledOut": [
+      "scripts/styles/images: declared == recorded",
+      "fonts: all used faces loaded",
+      "iframe/object/embed/frame WITH a source: none",
+      "network pending/failed/nonOk: empty"
+    ],
+    "stillPossible": [
+      "a source-less or srcdoc iframe (W38 filtered these out — my gap)",
+      "video/audio still loading (never enumerated)",
+      "a cross-origin frame whose state is inaccessible"
+    ],
+    "nextStep": "W42 makes those populations visible; the next hosted run can rule them in or out."
+  }
+}

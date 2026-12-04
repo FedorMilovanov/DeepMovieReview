@@ -1,0 +1,82 @@
+[
+  {
+    "id": "N1",
+    "mutation": "выборка flight снова регистрозависима",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 1",
+    "failedTests": [
+      "not ok 125 - D81: the flight split reads the same script tags the markup split removes"
+    ]
+  },
+  {
+    "id": "N2",
+    "mutation": "инвариант трека принимает любую ширину",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 1",
+    "failedTests": [
+      "not ok 126 - D82: the track invariant accepts another spelling and still refuses the defect"
+    ]
+  },
+  {
+    "id": "N3",
+    "mutation": "инвариант трека принимает любой минимум",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 1",
+    "failedTests": [
+      "not ok 126 - D82: the track invariant accepts another spelling and still refuses the defect"
+    ]
+  },
+  {
+    "id": "N4",
+    "mutation": "порог AA опущен до 3.0",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 1",
+    "failedTests": [
+      "not ok 127 - D82: the legibility invariant accepts another token and still refuses a low-contrast one"
+    ]
+  },
+  {
+    "id": "N5",
+    "mutation": "инвариант читаемости принимает сырой hex",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 1",
+    "failedTests": [
+      "not ok 127 - D82: the legibility invariant accepts another token and still refuses a low-contrast one"
+    ]
+  },
+  {
+    "id": "N6",
+    "mutation": "продукт: ширина кадра снова auto",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 1",
+    "failedTests": [
+      "not ok 111 - D74: a lab frame with an aspect ratio and a minimum height pins its width to the track"
+    ]
+  },
+  {
+    "id": "N7",
+    "mutation": "продукт: оверлей на медиа снова ink-2",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 1",
+    "failedTests": [
+      "not ok 113 - D76: the living-frame overlays clear AA on the media pixel the width fix exposed"
+    ]
+  },
+  {
+    "id": "N8",
+    "mutation": "визуальный отпечаток подключён к npm test",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 1",
+    "failedTests": [
+      "not ok 128 - D82: no visual-baseline audit is wired into CI, so design is not frozen by a gate"
+    ]
+  }
+]

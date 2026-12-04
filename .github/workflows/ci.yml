@@ -5,6 +5,13 @@ on:
     branches: [main]
   push:
     branches: [main]
+  # R50 / D59: a full run needs ~46 minutes (measured on the macos-15 AT job),
+  # while audit rounds land every 12-39 minutes, so each push cancels the previous
+  # run before it finishes. A dispatch run uses the ref-based concurrency group
+  # instead of the PR group, so it survives later pushes to the PR branch.
+  # NOTE: GitHub only accepts a dispatch when this trigger exists on the DEFAULT
+  # branch; until it lands on main the API answers 422 (measured, see A81).
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -298,34 +305,39 @@ jobs:
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
 
+      - name: Start production server for browser audits
+        id: browser_server
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf browser-audit
+          server_log="${RUNNER_TEMP}/dmr-browser-audit-next.log"
+          server_pid_file="${RUNNER_TEMP}/dmr-browser-audit-server.pid"
+          PORT=3212 nohup node node_modules/next/dist/bin/next start -p 3212 > "$server_log" 2>&1 < /dev/null &
+          server_pid=$!
+          printf '%s\n' "$server_pid" > "$server_pid_file"
+          ready=false
+          for _ in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3212/ > /dev/null; then
+              ready=true
+              break
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if [[ "$ready" != "true" ]]; then
+            echo "Browser-audit production server did not become ready."
+            cat "$server_log"
+            kill "$server_pid" 2>/dev/null || true
+            rm -f "$server_pid_file"
+            exit 1
+          fi
+
       - name: Browser visual and accessibility audit
         id: browser_audit
         shell: bash
         run: |
           set -euo pipefail
-          rm -rf browser-audit
-          PORT=3212 npm run start -- -p 3212 > /tmp/deep-movie-review-browser-next.log 2>&1 &
-          server_pid=$!
-
-          cleanup() {
-            kill "$server_pid" 2>/dev/null || true
-          }
-          trap cleanup EXIT
-
-          ready=false
-          for _ in $(seq 1 30); do
-            if curl --fail --silent --show-error http://127.0.0.1:3212/ > /dev/null; then
-              ready=true
-              break
-            fi
-            sleep 1
-          done
-
-          if [[ "$ready" != "true" ]]; then
-            echo "Browser-audit production server did not become ready."
-            cat /tmp/deep-movie-review-browser-next.log
-            exit 1
-          fi
 
           echo '::notice title=CI progress::Calibrating the passive native-iOS observer in Chromium (not an iOS test)'
           BASE_URL=http://127.0.0.1:3212 node scripts/ios-observer-smoke.mjs
@@ -358,11 +370,73 @@ jobs:
           BASE_URL=http://127.0.0.1:3212 node scripts/browser-audit.mjs 2>&1 | tee /tmp/dmr-browser-audit.log
           echo '::notice title=CI progress::Browser audit finished; starting axe scans'
           BASE_URL=http://127.0.0.1:3212 npm run test:a11y 2>&1 | tee /tmp/dmr-axe-audit.log
-          echo '::notice title=CI progress::Browser and accessibility audits finished'
+          echo '::notice title=CI progress::Accessibility scans finished'
 
       - name: Preserve interrupted reader diagnostics
         if: always() && steps.browser_audit.outcome == 'failure'
         run: node scripts/report-interrupted-reader.mjs
+
+      - name: Deep-link landing audit
+        # R69 / W31: always() stays true after cancellation, so a long audit
+        # would keep working on a run nobody is waiting for. Cleanup keeps
+        # always(); measurement does not.
+        if: ${{ always() && !cancelled() && steps.browser_server.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 8m env BASE_URL=http://127.0.0.1:3212 RUNS=6 node scripts/deep-link-landing-audit.mjs 2>&1 | tee /tmp/dmr-deep-link-audit.log
+
+      - name: Route stability audit
+        # R69 / W31: always() stays true after cancellation, so a long audit
+        # would keep working on a run nobody is waiting for. Cleanup keeps
+        # always(); measurement does not.
+        if: ${{ always() && !cancelled() && steps.browser_server.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 6m env BASE_URL=http://127.0.0.1:3212 node scripts/route-stability-audit.mjs 2>&1 | tee /tmp/dmr-route-stability-audit.log
+
+      - name: Reader handover audit
+        # R69 / W31: always() stays true after cancellation, so a long audit
+        # would keep working on a run nobody is waiting for. Cleanup keeps
+        # always(); measurement does not.
+        if: ${{ always() && !cancelled() && steps.browser_server.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 4m env BASE_URL=http://127.0.0.1:3212 RATES=1,4,8,12 RUNS=3 node scripts/reader-handover-audit.mjs 2>&1 | tee /tmp/dmr-reader-handover-audit.log
+
+      - name: Spoiler byte contract audit
+        # R69 / W31: always() stays true after cancellation, so a long audit
+        # would keep working on a run nobody is waiting for. Cleanup keeps
+        # always(); measurement does not.
+        if: ${{ always() && !cancelled() && steps.browser_server.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 4m env BASE_URL=http://127.0.0.1:3212 node scripts/spoiler-byte-contract-audit.mjs 2>&1 | tee /tmp/dmr-spoiler-contract-audit.log
+
+      - name: Stop production server for browser audits
+        if: ${{ always() && steps.browser_server.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          server_pid_file="${RUNNER_TEMP}/dmr-browser-audit-server.pid"
+          if [[ -f "$server_pid_file" ]]; then
+            server_pid="$(cat "$server_pid_file")"
+            if [[ "$server_pid" =~ ^[0-9]+$ ]] && kill -0 "$server_pid" 2>/dev/null; then
+              kill "$server_pid"
+              for _ in $(seq 1 10); do
+                kill -0 "$server_pid" 2>/dev/null || break
+                sleep 1
+              done
+              if kill -0 "$server_pid" 2>/dev/null; then
+                echo "Browser-audit server did not stop gracefully; terminating its owned PID."
+                kill -KILL "$server_pid" 2>/dev/null || true
+              fi
+            fi
+            rm -f "$server_pid_file"
+          fi
 
       - name: Test historical native evidence selection
         run: python3 -m unittest discover -s tests -p 'test_recover_native_evidence.py'
@@ -404,6 +478,10 @@ jobs:
           path: |
             browser-audit/
             a11y-report/
+            deep-link-report/
+            route-stability-report/
+            reader-handover-report/
+            spoiler-contract-report/
           if-no-files-found: warn
           retention-days: 7
 

@@ -1,0 +1,593 @@
+[
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell",
+    "from": 8653,
+    "d": -8653
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody",
+    "from": 8127,
+    "d": -8127
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell",
+    "from": 5561,
+    "d": -5561
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody",
+    "from": 5213,
+    "d": -5213
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell",
+    "from": 4292,
+    "d": -4292
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody",
+    "from": 3799,
+    "d": -3799
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/4:SECTION#truman-article-method.sectionShell",
+    "from": 3282,
+    "d": -3282
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/4:SECTION#truman-article-method.sectionShell/1:DIV.articleBody",
+    "from": 3000,
+    "d": -3000
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/22:SECTION#truman-article-duel-promise.articleDuel",
+    "from": 880,
+    "d": -880
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/19:DIV#truman-article-machine-4-frames.articleSceneSequence",
+    "from": 866,
+    "d": -866
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/7:DIV#truman-article-bonds-marriage-2-frames.articleSceneSequence",
+    "from": 830,
+    "d": -830
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/10:SECTION#truman-article-duel-kitchen.articleDuel",
+    "from": 643,
+    "d": -643
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/11:ASIDE.studyEntry",
+    "from": 531,
+    "d": -531
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/4:SECTION#truman-article-method.sectionShell/1:DIV.articleBody/2:DIV#truman-article-method-anchors.articleSceneSequence",
+    "from": 487,
+    "d": -487
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell",
+    "from": 23828,
+    "to": 23360,
+    "d": -468
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/2:NAV.sectionShell",
+    "from": 468,
+    "d": -468
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/22:DIV#truman-article-machine-5-frames.articleSceneSequence",
+    "from": 447,
+    "d": -447
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/12:DIV#truman-article-cast-sylvia-frames.articleSceneSequence",
+    "from": 447,
+    "d": -447
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/9:DIV#truman-article-machine-rain-frames.articleSceneSequence",
+    "from": 429,
+    "d": -429
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/25:DIV#truman-article-bonds-friendship-3-frames.articleSceneSequence",
+    "from": 429,
+    "d": -429
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/4:SECTION#truman-article-method.sectionShell/1:DIV.articleBody/7:FIGURE.articleKnowledgeDiagram",
+    "from": 425,
+    "d": -425
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/1:P#truman-article-cast-truman.articleParagraph",
+    "from": 419,
+    "d": -419
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/4:SECTION#truman-article-method.sectionShell/1:DIV.articleBody/9:ASIDE.diveEntry",
+    "from": 417,
+    "d": -417
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/8:SECTION.sectionShell",
+    "from": 395,
+    "d": -395
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/2:P#truman-article-bonds-marriage.articleParagraph",
+    "from": 363,
+    "d": -363
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/20:P#truman-article-bonds-friendship-2.articleParagraph",
+    "from": 363,
+    "d": -363
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/0:DIV.articleSectionHead",
+    "from": 329,
+    "d": -329
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/28:FIGURE#truman-article-illu-trophy.articleIllustration",
+    "from": 328,
+    "d": -328
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/6:P#truman-article-cast-meryl.articleParagraph",
+    "from": 307,
+    "d": -307
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/8:P#truman-article-cast-marlon.articleParagraph",
+    "from": 307,
+    "d": -307
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/4:FIGURE#truman-article-illu-grater.articleIllustration",
+    "from": 307,
+    "d": -307
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/0:DIV.articleSectionHead",
+    "from": 296,
+    "d": -296
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/4:SECTION#truman-article-method.sectionShell/1:DIV.articleBody/3:P#truman-article-method-2.articleParagraph",
+    "from": 279,
+    "d": -279
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/17:P#truman-article-machine-4.articleParagraph",
+    "from": 279,
+    "d": -279
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/3:P#truman-article-cast-truman-2.articleParagraph",
+    "from": 279,
+    "d": -279
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/5:P#truman-article-bonds-marriage-2.articleParagraph",
+    "from": 279,
+    "d": -279
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/4:SECTION#truman-article-method.sectionShell/1:DIV.articleBody/5:P#truman-article-method-3.articleParagraph",
+    "from": 251,
+    "d": -251
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/10:P#truman-article-rain-form.articleParagraph",
+    "from": 251,
+    "d": -251
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/20:P#truman-article-machine-5.articleParagraph",
+    "from": 251,
+    "d": -251
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/4:P#truman-article-cast-christof.articleParagraph",
+    "from": 251,
+    "d": -251
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/8:P#truman-article-bonds-marriage-3.articleParagraph",
+    "from": 251,
+    "d": -251
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/8:SECTION.sectionShell/0:DIV.articleSectionHead",
+    "from": 226,
+    "d": -226
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/4:SECTION#truman-article-method.sectionShell/1:DIV.articleBody/0:P#truman-article-method-1.articleParagraph",
+    "from": 223,
+    "d": -223
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/4:SECTION#truman-article-method.sectionShell/1:DIV.articleBody/8:P#truman-article-method-4.articleParagraph",
+    "from": 223,
+    "d": -223
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/4:SECTION#truman-article-method.sectionShell/1:DIV.articleBody/10:P#truman-article-method-5.articleParagraph",
+    "from": 223,
+    "d": -223
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/0:P#truman-article-machine-1.articleParagraph",
+    "from": 223,
+    "d": -223
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/2:P#truman-article-machine-2.articleParagraph",
+    "from": 223,
+    "d": -223
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/0:P#truman-article-cast-1.articleParagraph",
+    "from": 223,
+    "d": -223
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/10:P#truman-article-cast-sylvia.articleParagraph",
+    "from": 223,
+    "d": -223
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/13:P#truman-article-cast-mother.articleParagraph",
+    "from": 223,
+    "d": -223
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/0:P#truman-article-bonds-1.articleParagraph",
+    "from": 223,
+    "d": -223
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/15:P#truman-article-camera-show.articleParagraph",
+    "from": 223,
+    "d": -223
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/23:P#truman-article-bonds-friendship-3.articleParagraph",
+    "from": 223,
+    "d": -223
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/7:P#truman-article-machine-rain.articleParagraph",
+    "from": 195,
+    "d": -195
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/12:P#truman-article-rain-meaning.articleParagraph",
+    "from": 195,
+    "d": -195
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/24:P#truman-article-machine-6.articleParagraph",
+    "from": 195,
+    "d": -195
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/17:P#truman-article-cast-2.articleParagraph",
+    "from": 195,
+    "d": -195
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/18:P#truman-article-bonds-friendship.articleParagraph",
+    "from": 195,
+    "d": -195
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/27:P#truman-article-bonds-3.articleParagraph",
+    "from": 195,
+    "d": -195
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/30:P#truman-article-bonds-4.articleParagraph",
+    "from": 195,
+    "d": -195
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/14:P#truman-article-rain-limits.articleParagraph",
+    "from": 168,
+    "d": -168
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/0:DIV.articleSectionHead",
+    "from": 151,
+    "d": -151
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/4:P#truman-article-machine-3.articleParagraph",
+    "from": 140,
+    "d": -140
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/13:P#truman-article-camera-film.articleParagraph",
+    "from": 140,
+    "d": -140
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/0:DIV.articleSectionHead/2:P.sectionIntro",
+    "from": 130,
+    "d": -130
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/0:DIV.articleSectionHead/2:P.sectionIntro",
+    "from": 130,
+    "d": -130
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/23:BLOCKQUOTE#truman-article-machine-pullquote.articlePullquote",
+    "from": 110,
+    "d": -110
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/15:BLOCKQUOTE#truman-article-cast-pullquote.articlePullquote",
+    "from": 110,
+    "d": -110
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/26:BLOCKQUOTE#truman-article-bonds-pullquote.articlePullquote",
+    "from": 110,
+    "d": -110
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/0:DIV.articleSectionHead/1:H2#truman-article-machine-title",
+    "from": 98,
+    "d": -98
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/0:DIV.articleSectionHead/1:H2#truman-article-bonds-title",
+    "from": 98,
+    "d": -98
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/4:SECTION#truman-article-method.sectionShell/0:DIV.articleSectionHead",
+    "from": 85,
+    "d": -85
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/6:H3#truman-article-rain-layers.articleSubhead",
+    "from": 70,
+    "d": -70
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/0:DIV.articleSectionHead/1:H2#truman-article-cast-title",
+    "from": 66,
+    "d": -66
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/8:SECTION.sectionShell/0:DIV.articleSectionHead/0:H2#article-reveal-title",
+    "from": 66,
+    "d": -66
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/2:NAV.sectionShell/1:A",
+    "from": 58,
+    "d": -58
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/2:NAV.sectionShell/2:A",
+    "from": 58,
+    "d": -58
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/2:NAV.sectionShell/3:A",
+    "from": 58,
+    "d": -58
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/16:DIV#truman-article-machine-anchors.articleSceneSequence",
+    "from": 58,
+    "d": -58
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/16:DIV#truman-article-cast-anchors.articleSceneSequence",
+    "from": 58,
+    "d": -58
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/29:DIV#truman-article-bonds-anchors.articleSceneSequence",
+    "from": 58,
+    "d": -58
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/8:SECTION.sectionShell/0:DIV.articleSectionHead/1:P.sectionIntro",
+    "from": 52,
+    "d": -52
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/2:NAV.sectionShell/4:A.readingOutlineFull",
+    "from": 47,
+    "d": -47
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/8:SECTION.sectionShell/0:DIV.articleSectionHead/2:A.buttonPrimary",
+    "from": 46,
+    "d": -46
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/4:SECTION#truman-article-method.sectionShell/1:DIV.articleBody/1:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/4:SECTION#truman-article-method.sectionShell/1:DIV.articleBody/4:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/4:SECTION#truman-article-method.sectionShell/1:DIV.articleBody/6:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/4:SECTION#truman-article-method.sectionShell/1:DIV.articleBody/11:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/1:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/3:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/5:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/8:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/11:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/13:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/15:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/18:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/21:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/25:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/5:SECTION#truman-article-machine.sectionShell/1:DIV.articleBody/26:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/2:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/5:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/7:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/9:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/11:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/14:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/6:SECTION#truman-article-cast.sectionShell/1:DIV.articleBody/18:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/3:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/6:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/9:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/14:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/16:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/19:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/21:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/24:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/31:DETAILS.articleSupport",
+    "from": 44,
+    "d": -44
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/1:H3#truman-article-bonds-marriage-head.articleSubhead",
+    "from": 43,
+    "d": -43
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/12:H3#truman-article-camera-head.articleSubhead",
+    "from": 43,
+    "d": -43
+  },
+  {
+    "key": "main/2:ARTICLE.articleShell/7:SECTION#truman-article-bonds.sectionShell/1:DIV.articleBody/17:H3#truman-article-bonds-friendship-head.articleSubhead",
+    "from": 43,
+    "d": -43
+  }
+]

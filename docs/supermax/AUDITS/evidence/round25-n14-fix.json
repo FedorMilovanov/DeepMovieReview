@@ -1,0 +1,86 @@
+[
+  {
+    "width": 390,
+    "variant": "baseline",
+    "js": true,
+    "cls": 0.4698,
+    "top": 146,
+    "outlineInArticle": null,
+    "words": 2486,
+    "matched": 0,
+    "seen": 1,
+    "err": null
+  },
+  {
+    "width": 390,
+    "variant": "noscript",
+    "js": true,
+    "cls": 0.0161,
+    "top": 146,
+    "outlineInArticle": null,
+    "words": 2486,
+    "matched": 1,
+    "seen": 1,
+    "err": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]"
+  },
+  {
+    "width": 390,
+    "variant": "noscript",
+    "js": true,
+    "cls": 0.0087,
+    "top": 146,
+    "outlineInArticle": null,
+    "words": 2486,
+    "matched": 1,
+    "seen": 1,
+    "err": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]"
+  },
+  {
+    "width": 390,
+    "variant": "strip",
+    "js": true,
+    "cls": 0.0018,
+    "top": 146,
+    "outlineInArticle": null,
+    "words": 2486,
+    "matched": 1,
+    "seen": 1,
+    "err": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]"
+  },
+  {
+    "width": 1440,
+    "variant": "baseline",
+    "js": true,
+    "cls": 0.2748,
+    "top": 160,
+    "outlineInArticle": null,
+    "words": 2486,
+    "matched": 0,
+    "seen": 1,
+    "err": null
+  },
+  {
+    "width": 1440,
+    "variant": "noscript",
+    "js": true,
+    "cls": 0.0132,
+    "top": 160,
+    "outlineInArticle": null,
+    "words": 2486,
+    "matched": 1,
+    "seen": 1,
+    "err": "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]"
+  },
+  {
+    "width": 390,
+    "variant": "noscript",
+    "js": false,
+    "cls": 0,
+    "top": 146,
+    "outlineInArticle": 468,
+    "words": 2517,
+    "matched": 1,
+    "seen": 1,
+    "err": null
+  }
+]

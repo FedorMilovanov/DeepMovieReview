@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/oswald";
-import "@fontsource-variable/jetbrains-mono";
+import { fontPreloads } from "@/lib/self-hosted-fonts";
 import { ExperienceDiagnostics } from "@/components/experience/experience-diagnostics";
 import { ExperienceQualityProvider } from "@/components/experience/experience-quality-provider";
 import { MoralLensCursor } from "@/components/moral-lens-cursor";
+import { ReaderInitialAnchor } from "@/components/reader-initial-anchor";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { requireFilmPackageBySlug } from "@/data/film-registry";
@@ -13,6 +12,9 @@ import { resolveSiteOrigin } from "@/lib/site-publication-policy";
 import { siteIndexingEnabled } from "@/lib/site-indexing";
 // This side-effect import executes the fail-closed visual manifest registry assertion.
 import "@/data/visual-assets";
+// Self-hosted faces with stable URLs, so the two subsets a Russian page paints
+// with are preloaded below and the first paint is already the final typography.
+import "../styles/fonts.css";
 import "../styles/platform.css";
 import "../styles/tokens.css";
 import "./globals.css";
@@ -93,6 +95,40 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru">
+      <head>
+        {/* The no-JS contents list is 446px of in-flow markup. Handing it to the
+            header at hydration deleted it above the reader: CLS 0.2365 under CPU
+            load, while the landing itself stayed correct (OCTANT R34/R37). The
+            marker is set only when scripting actually runs, so the list leaves
+            the reading column before the first paint instead of after it.
+            `noscript` cannot be used for this: it fires when scripting is
+            disabled, not when it is enabled but blocked, and the blocked reader
+            must keep the list. No reader-visible end state changes — hydration
+            already removed this list; only the interval when it was painted and
+            then deleted is gone. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: [
+              'document.documentElement.dataset.js="on";',
+              // A blocked or failed bundle fires an error on its own element. That
+              // reader must get the list back at once, not after a timeout.
+              'addEventListener("error",function(e){if(e.target&&e.target.tagName==="SCRIPT")delete document.documentElement.dataset.js},true);',
+              // Backstop for a bundle that loads and then throws: measured slot
+              // delivery is 0.35s at 1x and 2.7s at 12x, so 5s is past hydration.
+              'setTimeout(function(){var s=document.getElementById("reading-outline-slot");if(!s||!s.childElementCount)delete document.documentElement.dataset.js},5000);',
+            ].join("\n"),
+          }}
+        />
+        {/* The bundler hashes the npm font URLs, so they cannot be named ahead of
+            time. Preloading the stable copies removes the fallback-metrics first
+            paint: the article title used to collapse 242px -> 145px on swap
+            (CLS 0.0896 at 390). These must be real elements in the served head —
+            react-dom's preload() only reached the flight payload on a prerendered
+            route, where the preload scanner never sees it. */}
+        {fontPreloads.map((href) => (
+          <link key={href} rel="preload" as="font" type="font/woff2" href={href} crossOrigin="anonymous" />
+        ))}
+      </head>
       <body>
         {/* Without scripting the streamed route never swaps its fallback, and
             the entrance choreography never runs — both leave the reader on a
@@ -116,6 +152,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <main id="main" tabIndex={-1}>{children}</main>
             <SiteFooter />
           </div>
+          {/* Every route owes a deep link its target: hold the landing line
+              while fonts and hydration finish moving the page. */}
+          <ReaderInitialAnchor />
           <ExperienceDiagnostics />
           <MoralLensCursor />
         </ExperienceQualityProvider>

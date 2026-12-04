@@ -1,0 +1,32 @@
+{
+  "navigationStatus": 200,
+  "navigationTextLength": 178,
+  "navigationTextError": null,
+  "navigationTextHasLeak": true,
+  "fallbackStatus": 304,
+  "fallbackOk": false,
+  "fallbackTextLength": 0,
+  "fallbackHasLeak": false,
+  "fallbackEqualsServedBody": false,
+  "serverHits": 3,
+  "requests": [
+    {
+      "hit": 1,
+      "status": 200,
+      "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+      "conditional": false
+    },
+    {
+      "hit": 2,
+      "status": 304,
+      "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+      "conditional": true
+    },
+    {
+      "hit": 3,
+      "status": 304,
+      "accept": "*/*",
+      "conditional": false
+    }
+  ]
+}

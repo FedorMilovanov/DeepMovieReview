@@ -1,0 +1,107 @@
+{
+  "head": "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
+  "artFileCount": 79,
+  "srcFileCount": 241,
+  "orphans": {
+    "current": [
+      "caustics-emblem.png",
+      "caustics-hover.mp4",
+      "observatory-1600.webp",
+      "observatory-960.webp",
+      "observatory-mobile-540.webp",
+      "observatory-mobile-720.webp"
+    ],
+    "proposed": [
+      "observatory-1600.webp",
+      "observatory-960.webp",
+      "observatory-mobile-540.webp",
+      "observatory-mobile-720.webp"
+    ],
+    "plusCss": [
+      "observatory-1600.webp",
+      "observatory-960.webp",
+      "observatory-mobile-540.webp",
+      "observatory-mobile-720.webp"
+    ]
+  },
+  "detail": {
+    "caustics-emblem.png": {
+      "sizeBytes": 38544,
+      "referencedByCurrent": [],
+      "referencedByProposed": [
+        "src/components/site-header.tsx"
+      ],
+      "referencedByPlusCss": [
+        "src/components/site-header.tsx"
+      ],
+      "basenameAnywhere": [
+        "src/components/site-header.tsx"
+      ],
+      "prefixAnywhere": []
+    },
+    "caustics-hover.mp4": {
+      "sizeBytes": 45221,
+      "referencedByCurrent": [],
+      "referencedByProposed": [
+        "src/components/site-header.tsx"
+      ],
+      "referencedByPlusCss": [
+        "src/components/site-header.tsx"
+      ],
+      "basenameAnywhere": [
+        "src/components/site-header.tsx"
+      ],
+      "prefixAnywhere": []
+    },
+    "observatory-1600.webp": {
+      "sizeBytes": 127114,
+      "referencedByCurrent": [],
+      "referencedByProposed": [],
+      "referencedByPlusCss": [],
+      "basenameAnywhere": [],
+      "prefixAnywhere": [
+        "src/app/labs/relationship-observatory/page.tsx",
+        "src/app/methodology/page.tsx",
+        "src/app/page.tsx",
+        "src/components/home/observatory-hero.tsx",
+        "src/components/investigation/act-mechanic.tsx",
+        "src/components/labs/relationship-observatory-lab.tsx",
+        "src/data/observatory-artwork.ts",
+        "src/data/observatory-manifests.ts"
+      ]
+    },
+    "observatory-960.webp": {
+      "sizeBytes": 59322,
+      "referencedByCurrent": [],
+      "referencedByProposed": [],
+      "referencedByPlusCss": [],
+      "basenameAnywhere": [],
+      "prefixAnywhere": [
+        "src/app/labs/relationship-observatory/page.tsx",
+        "src/app/methodology/page.tsx",
+        "src/app/page.tsx",
+        "src/components/home/observatory-hero.tsx",
+        "src/components/investigation/act-mechanic.tsx",
+        "src/components/labs/relationship-observatory-lab.tsx",
+        "src/data/observatory-artwork.ts",
+        "src/data/observatory-manifests.ts"
+      ]
+    },
+    "observatory-mobile-540.webp": {
+      "sizeBytes": 28390,
+      "referencedByCurrent": [],
+      "referencedByProposed": [],
+      "referencedByPlusCss": [],
+      "basenameAnywhere": [],
+      "prefixAnywhere": []
+    },
+    "observatory-mobile-720.webp": {
+      "sizeBytes": 39904,
+      "referencedByCurrent": [],
+      "referencedByProposed": [],
+      "referencedByPlusCss": [],
+      "basenameAnywhere": [],
+      "prefixAnywhere": []
+    }
+  }
+}

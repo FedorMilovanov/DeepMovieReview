@@ -1,0 +1,32 @@
+{
+  "candidate-home-1440": {
+    "lcpMs": 244,
+    "element": "IMG.",
+    "url": "kling-hypnotic.webp"
+  },
+  "candidate-home-390": {
+    "lcpMs": 144,
+    "element": "IMG.",
+    "url": "kling-hypnotic-mobile.webp"
+  },
+  "candidate-article-1440": {
+    "lcpMs": 476,
+    "element": "IMG.",
+    "url": "image?url=%2Fart%2Ftruman-home-hero.jpg&w=1200&q=75"
+  },
+  "brand-home-1440": {
+    "lcpMs": 272,
+    "element": "VIDEO.coverHeroMedia",
+    "url": "cover-gemini-full.jpg"
+  },
+  "brand-home-390": {
+    "lcpMs": 272,
+    "element": "VIDEO.coverHeroMedia",
+    "url": "cover-gemini-full.jpg"
+  },
+  "eng-article-1440": {
+    "lcpMs": 376,
+    "element": "H1.articleTitle",
+    "url": null
+  }
+}

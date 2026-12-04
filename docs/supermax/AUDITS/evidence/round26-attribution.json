@@ -1,0 +1,644 @@
+[
+  {
+    "width": 390,
+    "samples": [
+      {
+        "t": 378,
+        "scrollY": 0,
+        "geo": {
+          ".siteHeader": {
+            "h": 64,
+            "abs": 0
+          },
+          "#reading-outline-slot": {
+            "h": 0,
+            "abs": 0
+          },
+          ".articleHeader": {
+            "h": 1000,
+            "abs": 64
+          },
+          ".breadcrumbs": {
+            "h": 15,
+            "abs": 144
+          },
+          ".sectionIndex": {
+            "h": 14,
+            "abs": 179
+          },
+          ".articleTitle": {
+            "h": 145,
+            "abs": 237
+          },
+          ".articleSpoilerBar": {
+            "h": 226,
+            "abs": 402
+          },
+          ".articleStandfirst": {
+            "h": 130,
+            "abs": 664
+          },
+          ".articleByline": {
+            "h": 85,
+            "abs": 831
+          },
+          "article.articleShell nav.articleOutline": {
+            "h": 412,
+            "abs": 1064
+          },
+          "#truman-article-bonds": {
+            "h": 10094,
+            "abs": 14111
+          }
+        },
+        "targetTop": 14111,
+        "fontsStatus": "loaded",
+        "oswald": true,
+        "inter": true,
+        "titleFont": "\"Oswald Variable\""
+      },
+      {
+        "t": 559,
+        "scrollY": 226,
+        "geo": {
+          ".siteHeader": {
+            "h": 64,
+            "abs": 226
+          },
+          "#reading-outline-slot": {
+            "h": 44,
+            "abs": 236
+          },
+          ".articleHeader": {
+            "h": 1000,
+            "abs": 64
+          },
+          ".breadcrumbs": {
+            "h": 15,
+            "abs": 144
+          },
+          ".sectionIndex": {
+            "h": 14,
+            "abs": 179
+          },
+          ".articleTitle": {
+            "h": 145,
+            "abs": 237
+          },
+          ".articleSpoilerBar": {
+            "h": 226,
+            "abs": 402
+          },
+          ".articleStandfirst": {
+            "h": 130,
+            "abs": 664
+          },
+          ".articleByline": {
+            "h": 85,
+            "abs": 831
+          },
+          "article.articleShell nav.articleOutline": null,
+          "#truman-article-bonds": {
+            "h": 10094,
+            "abs": 13699
+          }
+        },
+        "targetTop": 13473,
+        "fontsStatus": "loaded",
+        "oswald": true,
+        "inter": true,
+        "titleFont": "\"Oswald Variable\""
+      },
+      {
+        "t": 717,
+        "scrollY": 2354,
+        "geo": {
+          ".siteHeader": {
+            "h": 64,
+            "abs": 2354
+          },
+          "#reading-outline-slot": {
+            "h": 44,
+            "abs": 2364
+          },
+          ".articleHeader": {
+            "h": 1000,
+            "abs": 64
+          },
+          ".breadcrumbs": {
+            "h": 15,
+            "abs": 144
+          },
+          ".sectionIndex": {
+            "h": 14,
+            "abs": 179
+          },
+          ".articleTitle": {
+            "h": 145,
+            "abs": 237
+          },
+          ".articleSpoilerBar": {
+            "h": 226,
+            "abs": 402
+          },
+          ".articleStandfirst": {
+            "h": 130,
+            "abs": 664
+          },
+          ".articleByline": {
+            "h": 85,
+            "abs": 831
+          },
+          "article.articleShell nav.articleOutline": null,
+          "#truman-article-bonds": {
+            "h": 10094,
+            "abs": 13699
+          }
+        },
+        "targetTop": 11345,
+        "fontsStatus": "loaded",
+        "oswald": true,
+        "inter": true,
+        "titleFont": "\"Oswald Variable\""
+      },
+      {
+        "t": 1020,
+        "scrollY": 10392,
+        "geo": {
+          ".siteHeader": {
+            "h": 64,
+            "abs": 10392
+          },
+          "#reading-outline-slot": {
+            "h": 44,
+            "abs": 10402
+          },
+          ".articleHeader": {
+            "h": 1000,
+            "abs": 64
+          },
+          ".breadcrumbs": {
+            "h": 15,
+            "abs": 144
+          },
+          ".sectionIndex": {
+            "h": 14,
+            "abs": 179
+          },
+          ".articleTitle": {
+            "h": 145,
+            "abs": 237
+          },
+          ".articleSpoilerBar": {
+            "h": 226,
+            "abs": 402
+          },
+          ".articleStandfirst": {
+            "h": 130,
+            "abs": 664
+          },
+          ".articleByline": {
+            "h": 85,
+            "abs": 831
+          },
+          "article.articleShell nav.articleOutline": null,
+          "#truman-article-bonds": {
+            "h": 10094,
+            "abs": 13699
+          }
+        },
+        "targetTop": 3307,
+        "fontsStatus": "loaded",
+        "oswald": true,
+        "inter": true,
+        "titleFont": "\"Oswald Variable\""
+      },
+      {
+        "t": 1623,
+        "scrollY": 13686,
+        "geo": {
+          ".siteHeader": {
+            "h": 64,
+            "abs": 13686
+          },
+          "#reading-outline-slot": {
+            "h": 44,
+            "abs": 13696
+          },
+          ".articleHeader": {
+            "h": 1000,
+            "abs": 64
+          },
+          ".breadcrumbs": {
+            "h": 15,
+            "abs": 144
+          },
+          ".sectionIndex": {
+            "h": 14,
+            "abs": 179
+          },
+          ".articleTitle": {
+            "h": 145,
+            "abs": 237
+          },
+          ".articleSpoilerBar": {
+            "h": 226,
+            "abs": 402
+          },
+          ".articleStandfirst": {
+            "h": 130,
+            "abs": 664
+          },
+          ".articleByline": {
+            "h": 85,
+            "abs": 831
+          },
+          "article.articleShell nav.articleOutline": null,
+          "#truman-article-bonds": {
+            "h": 10094,
+            "abs": 13665
+          }
+        },
+        "targetTop": -21,
+        "fontsStatus": "loaded",
+        "oswald": true,
+        "inter": true,
+        "titleFont": "\"Oswald Variable\""
+      },
+      {
+        "t": 3028,
+        "scrollY": 13931,
+        "geo": {
+          ".siteHeader": {
+            "h": 64,
+            "abs": 13931
+          },
+          "#reading-outline-slot": {
+            "h": 44,
+            "abs": 13941
+          },
+          ".articleHeader": {
+            "h": 1000,
+            "abs": 64
+          },
+          ".breadcrumbs": {
+            "h": 15,
+            "abs": 144
+          },
+          ".sectionIndex": {
+            "h": 14,
+            "abs": 179
+          },
+          ".articleTitle": {
+            "h": 145,
+            "abs": 237
+          },
+          ".articleSpoilerBar": {
+            "h": 226,
+            "abs": 402
+          },
+          ".articleStandfirst": {
+            "h": 130,
+            "abs": 664
+          },
+          ".articleByline": {
+            "h": 85,
+            "abs": 831
+          },
+          "article.articleShell nav.articleOutline": null,
+          "#truman-article-bonds": {
+            "h": 10094,
+            "abs": 13665
+          }
+        },
+        "targetTop": -266,
+        "fontsStatus": "loaded",
+        "oswald": true,
+        "inter": true,
+        "titleFont": "\"Oswald Variable\""
+      }
+    ],
+    "mut": []
+  },
+  {
+    "width": 1440,
+    "samples": [
+      {
+        "t": 412,
+        "scrollY": 0,
+        "geo": {
+          ".siteHeader": {
+            "h": 78,
+            "abs": 0
+          },
+          "#reading-outline-slot": {
+            "h": 0,
+            "abs": 0
+          },
+          ".articleHeader": {
+            "h": 980,
+            "abs": 78
+          },
+          ".breadcrumbs": {
+            "h": 15,
+            "abs": 193
+          },
+          ".sectionIndex": {
+            "h": 14,
+            "abs": 228
+          },
+          ".articleTitle": {
+            "h": 190,
+            "abs": 310
+          },
+          ".articleSpoilerBar": {
+            "h": 123,
+            "abs": 520
+          },
+          ".articleStandfirst": {
+            "h": 100,
+            "abs": 685
+          },
+          ".articleByline": {
+            "h": 38,
+            "abs": 827
+          },
+          "article.articleShell nav.articleOutline": {
+            "h": 446,
+            "abs": 1058
+          },
+          "#truman-article-bonds": {
+            "h": 8166,
+            "abs": 12662
+          }
+        },
+        "targetTop": 12662,
+        "fontsStatus": "loaded",
+        "oswald": true,
+        "inter": true,
+        "titleFont": "\"Oswald Variable\""
+      },
+      {
+        "t": 570,
+        "scrollY": 472,
+        "geo": {
+          ".siteHeader": {
+            "h": 78,
+            "abs": 472
+          },
+          "#reading-outline-slot": {
+            "h": 44,
+            "abs": 489
+          },
+          ".articleHeader": {
+            "h": 980,
+            "abs": 78
+          },
+          ".breadcrumbs": {
+            "h": 15,
+            "abs": 193
+          },
+          ".sectionIndex": {
+            "h": 14,
+            "abs": 228
+          },
+          ".articleTitle": {
+            "h": 190,
+            "abs": 310
+          },
+          ".articleSpoilerBar": {
+            "h": 123,
+            "abs": 520
+          },
+          ".articleStandfirst": {
+            "h": 100,
+            "abs": 685
+          },
+          ".articleByline": {
+            "h": 38,
+            "abs": 827
+          },
+          "article.articleShell nav.articleOutline": null,
+          "#truman-article-bonds": {
+            "h": 8166,
+            "abs": 12216
+          }
+        },
+        "targetTop": 11744,
+        "fontsStatus": "loaded",
+        "oswald": true,
+        "inter": true,
+        "titleFont": "\"Oswald Variable\""
+      },
+      {
+        "t": 723,
+        "scrollY": 3050,
+        "geo": {
+          ".siteHeader": {
+            "h": 78,
+            "abs": 3050
+          },
+          "#reading-outline-slot": {
+            "h": 44,
+            "abs": 3067
+          },
+          ".articleHeader": {
+            "h": 980,
+            "abs": 78
+          },
+          ".breadcrumbs": {
+            "h": 15,
+            "abs": 193
+          },
+          ".sectionIndex": {
+            "h": 14,
+            "abs": 228
+          },
+          ".articleTitle": {
+            "h": 190,
+            "abs": 310
+          },
+          ".articleSpoilerBar": {
+            "h": 123,
+            "abs": 520
+          },
+          ".articleStandfirst": {
+            "h": 100,
+            "abs": 685
+          },
+          ".articleByline": {
+            "h": 38,
+            "abs": 827
+          },
+          "article.articleShell nav.articleOutline": null,
+          "#truman-article-bonds": {
+            "h": 8166,
+            "abs": 12216
+          }
+        },
+        "targetTop": 9166,
+        "fontsStatus": "loaded",
+        "oswald": true,
+        "inter": true,
+        "titleFont": "\"Oswald Variable\""
+      },
+      {
+        "t": 1026,
+        "scrollY": 9662,
+        "geo": {
+          ".siteHeader": {
+            "h": 78,
+            "abs": 9662
+          },
+          "#reading-outline-slot": {
+            "h": 44,
+            "abs": 9679
+          },
+          ".articleHeader": {
+            "h": 980,
+            "abs": 78
+          },
+          ".breadcrumbs": {
+            "h": 15,
+            "abs": 193
+          },
+          ".sectionIndex": {
+            "h": 14,
+            "abs": 228
+          },
+          ".articleTitle": {
+            "h": 190,
+            "abs": 310
+          },
+          ".articleSpoilerBar": {
+            "h": 123,
+            "abs": 520
+          },
+          ".articleStandfirst": {
+            "h": 100,
+            "abs": 685
+          },
+          ".articleByline": {
+            "h": 38,
+            "abs": 827
+          },
+          "article.articleShell nav.articleOutline": null,
+          "#truman-article-bonds": {
+            "h": 8166,
+            "abs": 12216
+          }
+        },
+        "targetTop": 2554,
+        "fontsStatus": "loaded",
+        "oswald": true,
+        "inter": true,
+        "titleFont": "\"Oswald Variable\""
+      },
+      {
+        "t": 1632,
+        "scrollY": 12316,
+        "geo": {
+          ".siteHeader": {
+            "h": 78,
+            "abs": 12316
+          },
+          "#reading-outline-slot": {
+            "h": 44,
+            "abs": 12333
+          },
+          ".articleHeader": {
+            "h": 980,
+            "abs": 78
+          },
+          ".breadcrumbs": {
+            "h": 15,
+            "abs": 193
+          },
+          ".sectionIndex": {
+            "h": 14,
+            "abs": 228
+          },
+          ".articleTitle": {
+            "h": 190,
+            "abs": 310
+          },
+          ".articleSpoilerBar": {
+            "h": 123,
+            "abs": 520
+          },
+          ".articleStandfirst": {
+            "h": 100,
+            "abs": 685
+          },
+          ".articleByline": {
+            "h": 38,
+            "abs": 827
+          },
+          "article.articleShell nav.articleOutline": null,
+          "#truman-article-bonds": {
+            "h": 8166,
+            "abs": 12182
+          }
+        },
+        "targetTop": -134,
+        "fontsStatus": "loaded",
+        "oswald": true,
+        "inter": true,
+        "titleFont": "\"Oswald Variable\""
+      },
+      {
+        "t": 3037,
+        "scrollY": 12468,
+        "geo": {
+          ".siteHeader": {
+            "h": 78,
+            "abs": 12468
+          },
+          "#reading-outline-slot": {
+            "h": 44,
+            "abs": 12485
+          },
+          ".articleHeader": {
+            "h": 980,
+            "abs": 78
+          },
+          ".breadcrumbs": {
+            "h": 15,
+            "abs": 193
+          },
+          ".sectionIndex": {
+            "h": 14,
+            "abs": 228
+          },
+          ".articleTitle": {
+            "h": 190,
+            "abs": 310
+          },
+          ".articleSpoilerBar": {
+            "h": 123,
+            "abs": 520
+          },
+          ".articleStandfirst": {
+            "h": 100,
+            "abs": 685
+          },
+          ".articleByline": {
+            "h": 38,
+            "abs": 827
+          },
+          "article.articleShell nav.articleOutline": null,
+          "#truman-article-bonds": {
+            "h": 8166,
+            "abs": 12182
+          }
+        },
+        "targetTop": -286,
+        "fontsStatus": "loaded",
+        "oswald": true,
+        "inter": true,
+        "titleFont": "\"Oswald Variable\""
+      }
+    ],
+    "mut": []
+  }
+]

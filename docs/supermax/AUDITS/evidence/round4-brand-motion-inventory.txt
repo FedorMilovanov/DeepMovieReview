@@ -1,0 +1,25 @@
+BRAND ba9c8af public/brand/motion inventory (SERVED = referenced in src, DEAD = unreferenced)
+SERVED   508K cover-arch-full.mp4
+SERVED   196K cover-arch-lite.mp4
+SERVED   532K cover-gemini-full.mp4
+SERVED   292K cover-gemini-lite.mp4
+SERVED   348K cover-kling-full.mp4
+SERVED   188K cover-kling-lite.mp4
+DEAD   576K cover-light-lite.mp4
+DEAD   444K cover-light-lite.webm
+DEAD   6.3M cover-light.mp4
+DEAD   3.7M cover-light.webm
+DEAD   1.7M cover-v3.mp4
+DEAD   776K cover-v3.webm
+DEAD   588K cover-v6-lite.mp4
+DEAD   472K cover-v6-lite.webm
+DEAD   6.4M cover-v6.mp4
+DEAD   3.8M cover-v6.webm
+DEAD   464K cover-water-full.mp4
+DEAD   176K cover-water-lite.mp4
+DEAD   336K cover-water-seedance-4s.mp4
+DEAD   336K cover-water-seedance-8s-lite.mp4
+DEAD   700K cover-water-seedance-8s.mp4
+SERVED   676K threshold-full.mp4
+SERVED   184K threshold-lite.mp4
+public total: 41M; motion dir: 31M; DEAD video weight: 26.4 MB

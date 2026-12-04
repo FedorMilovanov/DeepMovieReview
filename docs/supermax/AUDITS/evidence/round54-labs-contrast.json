@@ -1,0 +1,770 @@
+{
+  "round": 54,
+  "date": "2026-12-02",
+  "branch": "arena/070bf537-deepmoviereview",
+  "headBeforeRound": "3cedfdffd3660e9c7cf7e30764f568fd43a6811a",
+  "standard": {
+    "sha": "f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8",
+    "bytes": 28651,
+    "identicalToRound53": true,
+    "copiedIntoProduct": false
+  },
+  "D66": {
+    "claim": "the six labs were scanned by no accessibility gate and ~500 contrast decisions were resolved by nothing",
+    "mainAuditRoutes": [
+      "/",
+      "/films",
+      "/films/the-truman-show?spoilers=ENDING",
+      "/films/the-truman-show/article?spoilers=full",
+      "/films/the-truman-show/making"
+    ],
+    "renderedContrastJob": "run-contrast-audit.mjs runs accessibility-audit.mjs with A11Y_RENDERED_CONTRAST=true, therefore the same five routes",
+    "labsDiscovered": [
+      "/labs/living-frame",
+      "/labs/moral-lens",
+      "/labs/narrative-permission",
+      "/labs/relationship-observatory",
+      "/labs/scene-autopsy",
+      "/labs/six-lenses"
+    ],
+    "scans": {
+      "scans": 12,
+      "violations": 0,
+      "undecidedContrast": 508,
+      "renderedRanges": 808,
+      "failures": 2
+    },
+    "axeViolations": 0,
+    "structural": "every lab: one main h1, lang=ru, no horizontal overflow, zero uncaught page errors",
+    "instrument": "scripts/labs-accessibility-audit.mjs + scripts/lib/lab-routes.mjs + scripts/lib/axe-contract.mjs (shared with accessibility-audit.mjs)"
+  },
+  "D67": {
+    "claim": "scene-autopsy frame metadata measured 4.049:1 over the scene media, below the 4.5:1 it needs",
+    "element": ".frameMeta > span (ANCHORS / n, NO DEPTH / NO GPU) in src/components/labs/scene-autopsy-lab.module.css",
+    "tokenBefore": "--ink-3 (#b0aba2)",
+    "tokenAfter": "--ink-2 (#cbc5ba)",
+    "worstBackgroundPixel": [
+      73,
+      71,
+      69
+    ],
+    "analyticContrast": {
+      "ink-3": 4.049,
+      "ink-2": 5.389,
+      "ink-1": 7.993
+    },
+    "before": {
+      "1440": {
+        "failed": 7,
+        "frameMeta": [
+          {
+            "id": 15,
+            "minimum": 4.04880822408569,
+            "color": "rgb(176, 171, 162)",
+            "worstBackground": {
+              "rgb": [
+                73,
+                71,
+                69
+              ],
+              "x": 60,
+              "y": 580
+            },
+            "pass": false
+          },
+          {
+            "id": 16,
+            "minimum": 4.04880822408569,
+            "color": "rgb(176, 171, 162)",
+            "worstBackground": {
+              "rgb": [
+                73,
+                71,
+                69
+              ],
+              "x": 140,
+              "y": 580
+            },
+            "pass": false
+          },
+          {
+            "id": 17,
+            "minimum": 4.04880822408569,
+            "color": "rgb(176, 171, 162)",
+            "worstBackground": {
+              "rgb": [
+                73,
+                71,
+                69
+              ],
+              "x": 736,
+              "y": 580
+            },
+            "pass": false
+          }
+        ],
+        "failingOwners": [
+          "span[data-active=\"true\"] > span",
+          ".rJpx-q_anchor[data-active=\"false\"][aria-hidden=\"true\"]:nth-child(7) > span",
+          ".rJpx-q_anchor[data-active=\"false\"][aria-hidden=\"true\"]:nth-child(8) > span",
+          ".rJpx-q_anchor[data-active=\"false\"][aria-hidden=\"true\"]:nth-child(9) > span",
+          ".rJpx-q_frameMeta > span:nth-child(1)",
+          ".rJpx-q_frameMeta > span:nth-child(2)"
+        ],
+        "failedRanges": [
+          {
+            "id": 13,
+            "minimum": 4.319318899933398,
+            "threshold": 4.5,
+            "color": "rgb(242, 238, 230)",
+            "worstBackground": {
+              "rgb": [
+                114,
+                111,
+                107
+              ],
+              "x": 504,
+              "y": 883
+            },
+            "issues": []
+          },
+          {
+            "id": 11,
+            "minimum": null,
+            "threshold": 4.5,
+            "color": null,
+            "worstBackground": null,
+            "issues": [
+              "Text paint survived both masks"
+            ]
+          },
+          {
+            "id": 12,
+            "minimum": 4.461857529803031,
+            "threshold": 4.5,
+            "color": "rgb(242, 238, 230)",
+            "worstBackground": {
+              "rgb": [
+                111,
+                109,
+                105
+              ],
+              "x": 342,
+              "y": 395
+            },
+            "issues": []
+          },
+          {
+            "id": 14,
+            "minimum": 4.342364154270649,
+            "threshold": 4.5,
+            "color": "rgb(242, 238, 230)",
+            "worstBackground": {
+              "rgb": [
+                112,
+                111,
+                108
+              ],
+              "x": 435,
+              "y": 310
+            },
+            "issues": []
+          },
+          {
+            "id": 15,
+            "minimum": 4.04880822408569,
+            "threshold": 4.5,
+            "color": "rgb(176, 171, 162)",
+            "worstBackground": {
+              "rgb": [
+                73,
+                71,
+                69
+              ],
+              "x": 60,
+              "y": 580
+            },
+            "issues": []
+          },
+          {
+            "id": 16,
+            "minimum": 4.04880822408569,
+            "threshold": 4.5,
+            "color": "rgb(176, 171, 162)",
+            "worstBackground": {
+              "rgb": [
+                73,
+                71,
+                69
+              ],
+              "x": 140,
+              "y": 580
+            },
+            "issues": []
+          },
+          {
+            "id": 17,
+            "minimum": 4.04880822408569,
+            "threshold": 4.5,
+            "color": "rgb(176, 171, 162)",
+            "worstBackground": {
+              "rgb": [
+                73,
+                71,
+                69
+              ],
+              "x": 736,
+              "y": 580
+            },
+            "issues": []
+          }
+        ]
+      },
+      "390": {
+        "failed": 4,
+        "frameMeta": [
+          {
+            "id": 11,
+            "minimum": 6.441688083588767,
+            "color": "rgb(176, 171, 162)",
+            "worstBackground": {
+              "rgb": [
+                41,
+                40,
+                39
+              ],
+              "x": 36,
+              "y": 679
+            },
+            "pass": true
+          },
+          {
+            "id": 12,
+            "minimum": 6.441688083588767,
+            "color": "rgb(176, 171, 162)",
+            "worstBackground": {
+              "rgb": [
+                41,
+                40,
+                39
+              ],
+              "x": 116,
+              "y": 679
+            },
+            "pass": true
+          },
+          {
+            "id": 13,
+            "minimum": 6.441688083588767,
+            "color": "rgb(176, 171, 162)",
+            "worstBackground": {
+              "rgb": [
+                41,
+                40,
+                39
+              ],
+              "x": 217,
+              "y": 679
+            },
+            "pass": true
+          }
+        ],
+        "failingOwners": [
+          "span[data-active=\"true\"] > span",
+          ".rJpx-q_anchor[data-active=\"false\"][aria-hidden=\"true\"]:nth-child(7) > span",
+          ".rJpx-q_anchor[data-active=\"false\"][aria-hidden=\"true\"]:nth-child(8) > span",
+          ".rJpx-q_anchor[data-active=\"false\"][aria-hidden=\"true\"]:nth-child(9) > span"
+        ],
+        "failedRanges": [
+          {
+            "id": 7,
+            "minimum": null,
+            "threshold": 4.5,
+            "color": null,
+            "worstBackground": null,
+            "issues": [
+              "Text paint survived both masks"
+            ]
+          },
+          {
+            "id": 8,
+            "minimum": 4.152502853419131,
+            "threshold": 4.5,
+            "color": "rgb(242, 238, 230)",
+            "worstBackground": {
+              "rgb": [
+                116,
+                114,
+                109
+              ],
+              "x": 133,
+              "y": 532
+            },
+            "issues": []
+          },
+          {
+            "id": 9,
+            "minimum": 4.256894487301576,
+            "threshold": 4.5,
+            "color": "rgb(242, 238, 230)",
+            "worstBackground": {
+              "rgb": [
+                115,
+                112,
+                108
+              ],
+              "x": 196,
+              "y": 394
+            },
+            "issues": []
+          },
+          {
+            "id": 10,
+            "minimum": 4.217802511871568,
+            "threshold": 4.5,
+            "color": "rgb(242, 238, 230)",
+            "worstBackground": {
+              "rgb": [
+                114,
+                113,
+                110
+              ],
+              "x": 168,
+              "y": 477
+            },
+            "issues": []
+          }
+        ]
+      }
+    },
+    "after": {
+      "1440": {
+        "failed": 4,
+        "frameMeta": [
+          {
+            "id": 15,
+            "minimum": 5.388554523558242,
+            "color": "rgb(203, 197, 186)",
+            "worstBackground": {
+              "rgb": [
+                73,
+                71,
+                69
+              ],
+              "x": 60,
+              "y": 580
+            },
+            "pass": true
+          },
+          {
+            "id": 16,
+            "minimum": 5.388554523558242,
+            "color": "rgb(203, 197, 186)",
+            "worstBackground": {
+              "rgb": [
+                73,
+                71,
+                69
+              ],
+              "x": 140,
+              "y": 580
+            },
+            "pass": true
+          },
+          {
+            "id": 17,
+            "minimum": 5.388554523558242,
+            "color": "rgb(203, 197, 186)",
+            "worstBackground": {
+              "rgb": [
+                73,
+                71,
+                69
+              ],
+              "x": 736,
+              "y": 580
+            },
+            "pass": true
+          }
+        ],
+        "failingOwners": [
+          "span[data-active=\"true\"] > span",
+          ".rJpx-q_anchor[data-active=\"false\"][aria-hidden=\"true\"]:nth-child(7) > span",
+          ".rJpx-q_anchor[data-active=\"false\"][aria-hidden=\"true\"]:nth-child(8) > span",
+          ".rJpx-q_anchor[data-active=\"false\"][aria-hidden=\"true\"]:nth-child(9) > span"
+        ],
+        "failedRanges": [
+          {
+            "id": 13,
+            "minimum": 4.319318899933398,
+            "threshold": 4.5,
+            "color": "rgb(242, 238, 230)",
+            "worstBackground": {
+              "rgb": [
+                114,
+                111,
+                107
+              ],
+              "x": 504,
+              "y": 883
+            },
+            "issues": []
+          },
+          {
+            "id": 11,
+            "minimum": null,
+            "threshold": 4.5,
+            "color": null,
+            "worstBackground": null,
+            "issues": [
+              "Text paint survived both masks"
+            ]
+          },
+          {
+            "id": 12,
+            "minimum": 4.461857529803031,
+            "threshold": 4.5,
+            "color": "rgb(242, 238, 230)",
+            "worstBackground": {
+              "rgb": [
+                111,
+                109,
+                105
+              ],
+              "x": 342,
+              "y": 395
+            },
+            "issues": []
+          },
+          {
+            "id": 14,
+            "minimum": 4.342364154270649,
+            "threshold": 4.5,
+            "color": "rgb(242, 238, 230)",
+            "worstBackground": {
+              "rgb": [
+                112,
+                111,
+                108
+              ],
+              "x": 435,
+              "y": 310
+            },
+            "issues": []
+          }
+        ]
+      },
+      "390": {
+        "failed": 4,
+        "frameMeta": [
+          {
+            "id": 11,
+            "minimum": 8.573235762484668,
+            "color": "rgb(203, 197, 186)",
+            "worstBackground": {
+              "rgb": [
+                41,
+                40,
+                39
+              ],
+              "x": 36,
+              "y": 679
+            },
+            "pass": true
+          },
+          {
+            "id": 12,
+            "minimum": 8.573235762484668,
+            "color": "rgb(203, 197, 186)",
+            "worstBackground": {
+              "rgb": [
+                41,
+                40,
+                39
+              ],
+              "x": 116,
+              "y": 679
+            },
+            "pass": true
+          },
+          {
+            "id": 13,
+            "minimum": 8.573235762484668,
+            "color": "rgb(203, 197, 186)",
+            "worstBackground": {
+              "rgb": [
+                41,
+                40,
+                39
+              ],
+              "x": 217,
+              "y": 679
+            },
+            "pass": true
+          }
+        ],
+        "failingOwners": [
+          "span[data-active=\"true\"] > span",
+          ".rJpx-q_anchor[data-active=\"false\"][aria-hidden=\"true\"]:nth-child(7) > span",
+          ".rJpx-q_anchor[data-active=\"false\"][aria-hidden=\"true\"]:nth-child(8) > span",
+          ".rJpx-q_anchor[data-active=\"false\"][aria-hidden=\"true\"]:nth-child(9) > span"
+        ],
+        "failedRanges": [
+          {
+            "id": 7,
+            "minimum": null,
+            "threshold": 4.5,
+            "color": null,
+            "worstBackground": null,
+            "issues": [
+              "Text paint survived both masks"
+            ]
+          },
+          {
+            "id": 8,
+            "minimum": 4.152502853419131,
+            "threshold": 4.5,
+            "color": "rgb(242, 238, 230)",
+            "worstBackground": {
+              "rgb": [
+                116,
+                114,
+                109
+              ],
+              "x": 133,
+              "y": 532
+            },
+            "issues": []
+          },
+          {
+            "id": 9,
+            "minimum": 4.256894487301576,
+            "threshold": 4.5,
+            "color": "rgb(242, 238, 230)",
+            "worstBackground": {
+              "rgb": [
+                115,
+                112,
+                108
+              ],
+              "x": 196,
+              "y": 394
+            },
+            "issues": []
+          },
+          {
+            "id": 10,
+            "minimum": 4.217802511871568,
+            "threshold": 4.5,
+            "color": "rgb(242, 238, 230)",
+            "worstBackground": {
+              "rgb": [
+                114,
+                113,
+                110
+              ],
+              "x": 168,
+              "y": 477
+            },
+            "issues": []
+          }
+        ]
+      }
+    },
+    "verified": "the product's own pixel sampler re-measured the row after the rebuild: 5.389 at 1440 and 8.573 at 390, all three ranges pass at both widths",
+    "change": "one token step inside the product's existing ink scale; no new colour, no scrim, no type or layout change"
+  },
+  "D68": {
+    "claim": "three decorative anchors and one unmeasurable range remain below threshold — owner decision",
+    "anchors": {
+      "selector": ".anchor[data-active=\"false\"][aria-hidden=\"true\"] > span",
+      "color": "rgb(242, 238, 230) = --ink-1",
+      "measuredRatios": [
+        4.319,
+        4.462,
+        4.342,
+        4.153,
+        4.257,
+        4.218
+      ],
+      "question": "WCAG 1.4.3 exempts inactive UI components and pure decoration; these markers are aria-hidden and data-active=false, so the exemption may apply. The auditor does not decide that and does not restyle them.",
+      "existingProductPattern": "--surface-media-caption: rgba(3,3,3,0.92) is already used for text over media in analysis-workbench.module.css and home/hero.css"
+    },
+    "unmeasurable": {
+      "selector": "span[data-active=\"true\"] > span",
+      "issue": "Text paint survived both masks",
+      "minimum": null,
+      "state": "UNKNOWN — the instrument could not hide the glyphs, so no ratio exists; it fails closed rather than reporting a pass"
+    }
+  },
+  "otherLabs": {
+    "/labs/living-frame@1440": {
+      "undecided": 45,
+      "ranges": 74,
+      "minimum": 7.948972727917987,
+      "pass": true
+    },
+    "/labs/moral-lens@1440": {
+      "undecided": 48,
+      "ranges": 69,
+      "minimum": 8.450697295120433,
+      "pass": true
+    },
+    "/labs/narrative-permission@1440": {
+      "undecided": 31,
+      "ranges": 49,
+      "minimum": 8.716878496225922,
+      "pass": true
+    },
+    "/labs/relationship-observatory@1440": {
+      "undecided": 50,
+      "ranges": 73,
+      "minimum": 8.227245234729915,
+      "pass": true
+    },
+    "/labs/six-lenses@1440": {
+      "undecided": 50,
+      "ranges": 71,
+      "minimum": 7.867398802159684,
+      "pass": true
+    },
+    "/labs/living-frame@390": {
+      "undecided": 41,
+      "ranges": 79,
+      "minimum": 6.834852313878569,
+      "pass": true
+    },
+    "/labs/moral-lens@390": {
+      "undecided": 44,
+      "ranges": 77,
+      "minimum": 8.437982522954039,
+      "pass": true
+    },
+    "/labs/narrative-permission@390": {
+      "undecided": 27,
+      "ranges": 49,
+      "minimum": 8.702340669027079,
+      "pass": true
+    },
+    "/labs/relationship-observatory@390": {
+      "undecided": 46,
+      "ranges": 72,
+      "minimum": 8.563254858002258,
+      "pass": true
+    },
+    "/labs/six-lenses@390": {
+      "undecided": 42,
+      "ranges": 64,
+      "minimum": 7.6297973592536374,
+      "pass": true
+    }
+  },
+  "auditExitCode": 1,
+  "localGates": {
+    "styleContractGate": {
+      "tests": 105,
+      "pass": 105,
+      "fail": 0,
+      "before": 103
+    },
+    "npmTest": {
+      "first": 169,
+      "second": 191,
+      "total": 360,
+      "exit": 0
+    },
+    "lint": {
+      "warnings": 0,
+      "errors": 0,
+      "files": 232,
+      "exit": 0
+    },
+    "typecheck": {
+      "exit": 0
+    },
+    "build": {
+      "exit": 0
+    },
+    "premiumAudit": {
+      "exit": 1,
+      "summary": "102/103",
+      "note": "PE01 still red — R52/D61, unchanged, not silently fixed"
+    },
+    "labsAudit": {
+      "exit": 1,
+      "scans": 12,
+      "violations": 0,
+      "undecided": 508,
+      "ranges": 808,
+      "failures": 2
+    }
+  },
+  "mutations": [
+    {
+      "id": "M1",
+      "change": "frameMeta back to muted ink-3",
+      "tests": 105,
+      "pass": 104,
+      "fail": 1
+    },
+    {
+      "id": "M2",
+      "change": "frameMeta colour declaration removed",
+      "tests": 105,
+      "pass": 104,
+      "fail": 1
+    },
+    {
+      "id": "M3",
+      "change": "empty lab family reported as a pass",
+      "tests": 105,
+      "pass": 104,
+      "fail": 1
+    },
+    {
+      "id": "M4",
+      "change": "one lab dropped from discovery",
+      "tests": 105,
+      "pass": 104,
+      "fail": 1
+    },
+    {
+      "id": "M5",
+      "change": "main audit restates the rule selection",
+      "tests": 105,
+      "pass": 104,
+      "fail": 1
+    },
+    {
+      "id": "M6",
+      "change": "contract returns a shared mutable object",
+      "tests": 105,
+      "pass": 104,
+      "fail": 1
+    },
+    {
+      "id": "M7",
+      "change": "labs audit always exits green",
+      "tests": 105,
+      "pass": 104,
+      "fail": 1
+    }
+  ],
+  "mutationsRestored": {
+    "tests": 105,
+    "pass": 105,
+    "fail": 0
+  },
+  "capabilityStates": {
+    "labs audit in chromium locally": "READY_VERIFIED (12 scans, 808 measured ranges, fails closed on the two remaining questions)",
+    "labs audit in firefox/webkit": "AVAILABLE_NOT_TESTED — no binaries in this sandbox; installed only on the runner",
+    "CI wiring of audit:labs-a11y": "BLOCKED_WITH_EVIDENCE — owner decision (#146); wiring today is red on D68",
+    "native Safari / VoiceOver on labs": "UNKNOWN"
+  },
+  "notConfirmed": [
+    "whether the decorative anchors are exempt under WCAG 1.4.3 (owner judgement)",
+    "the contrast of the active anchor span: the mask could not hide its glyphs, so no ratio was measured",
+    "firefox and webkit behaviour on the labs (no local binaries)",
+    "whether the CI rendered-contrast job should adopt the labs (runtime cost measured locally at ~6 s per route in chromium)"
+  ]
+}

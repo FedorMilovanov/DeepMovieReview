@@ -1,0 +1,53 @@
+{
+  "defect": "D54",
+  "round": 46,
+  "date": "2026-12-02",
+  "source": "hosted run 46816040951 on c4a3ccc, job app-shell 143237785204, step 17",
+  "measured": {
+    "annotationsPage1": 23,
+    "annotationsPage2": 0,
+    "diagnosticAnnotations": 10,
+    "emissionOrder": [
+      "browser-audit/reading-chromium/results.json",
+      "/tmp/dmr-reading-chromium.log",
+      "browser-audit/reading-firefox/results.json",
+      "/tmp/dmr-reading-firefox.log",
+      "/tmp/dmr-pdf-inspection.log",
+      "/tmp/dmr-reader-chromium.log",
+      "browser-audit/reader-chromium/results.json",
+      "/tmp/dmr-mobile-chromium.log",
+      "browser-audit/mobile-chromium/summary.json",
+      "/tmp/dmr-reader-firefox.log"
+    ],
+    "failingSurface": "mobile-path-audit on webkit (article?spoilers=major load timeout, D53)",
+    "failingEngineLogPublished": false,
+    "lastPublishedPath": "/tmp/dmr-reader-firefox.log",
+    "nextPathInReporterOrder": "browser-audit/reader-firefox/results.json",
+    "conclusion": "exactly ten diagnostics survived, in the reporter's fixed order, cut mid-list; the failing webkit mobile log and summary were never published"
+  },
+  "cause": "scripts/report-interrupted-reader.mjs ordered reading-first across all engines, so healthy chromium/firefox logs consumed GitHub's per-step annotation budget before the failing engine's own log",
+  "fix": "scripts/lib/interrupted-diagnostics.mjs — classify failure from the bytes, publish failing surfaces first (newest first), emit one bounded inventory annotation naming every available diagnostic; every path still collected, 3400-char bound unchanged",
+  "gates": {
+    "file": "tests/evidence-transfer.test.mjs",
+    "tests": 19,
+    "new": [
+      "failing surface published before healthy engines (end-to-end subprocess, 9 diagnostics)",
+      "ordering replays the real R45 18-file inventory within the budget",
+      "classification reads bytes not file name (8 controls incl. ERR_FAILED false-positive)"
+    ],
+    "mutations": {
+      "healthy-first order": "19/17/2 (not ok 17, 18)",
+      "classification always false": "19/17/2 (not ok 17, 19)",
+      "restored": "19/19/0"
+    },
+    "existingAssertionPreserved": "the reading-firefox budget assertion now selects the diagnostic annotation explicitly, so the new inventory line cannot shadow it"
+  },
+  "capability": {
+    "google_drive": {
+      "validate_credential": "success",
+      "list_files": "success (5 items, read-only)",
+      "state": "INSTALLED_SMOKE_TEST_PASS for read/list; upload AVAILABLE_NOT_TESTED (owner approval per artifact)",
+      "writes performed": 0
+    }
+  }
+}

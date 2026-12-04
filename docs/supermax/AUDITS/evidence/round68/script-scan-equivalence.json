@@ -1,0 +1,148 @@
+{
+  "baseUrl": "http://127.0.0.1:3919",
+  "outDir": "/tmp/r68/r63-rerun",
+  "liveRoutes": [
+    {
+      "route": "/",
+      "status": 200,
+      "bytes": 34602,
+      "scriptsBefore": 13,
+      "scriptsAfter": 13,
+      "flightUtf16Before": 17141,
+      "flightUtf16After": 17141,
+      "markupUtf16": 16419,
+      "identical": true
+    },
+    {
+      "route": "/films",
+      "status": 200,
+      "bytes": 22339,
+      "scriptsBefore": 13,
+      "scriptsAfter": 13,
+      "flightUtf16Before": 10876,
+      "flightUtf16After": 10876,
+      "markupUtf16": 10421,
+      "identical": true
+    },
+    {
+      "route": "/films/the-truman-show",
+      "status": 200,
+      "bytes": 195919,
+      "scriptsBefore": 18,
+      "scriptsAfter": 18,
+      "flightUtf16Before": 116386,
+      "flightUtf16After": 116386,
+      "markupUtf16": 76268,
+      "identical": true
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=full",
+      "status": 200,
+      "bytes": 1790181,
+      "scriptsBefore": 18,
+      "scriptsAfter": 18,
+      "flightUtf16Before": 1093763,
+      "flightUtf16After": 1093763,
+      "markupUtf16": 693153,
+      "identical": true
+    },
+    {
+      "route": "/films/the-truman-show/making",
+      "status": 200,
+      "bytes": 612070,
+      "scriptsBefore": 18,
+      "scriptsAfter": 18,
+      "flightUtf16Before": 356515,
+      "flightUtf16After": 356515,
+      "markupUtf16": 254583,
+      "identical": true
+    },
+    {
+      "route": "/methodology",
+      "status": 200,
+      "bytes": 36331,
+      "scriptsBefore": 12,
+      "scriptsAfter": 12,
+      "flightUtf16Before": 21427,
+      "flightUtf16After": 21427,
+      "markupUtf16": 13932,
+      "identical": true
+    }
+  ],
+  "liveAllIdentical": true,
+  "edgeCases": [
+    {
+      "name": "plain lower case",
+      "before": 1,
+      "after": 1,
+      "flightBefore": 42,
+      "flightAfter": 42,
+      "same": true
+    },
+    {
+      "name": "upper case tags (D81)",
+      "before": 1,
+      "after": 1,
+      "flightBefore": 42,
+      "flightAfter": 42,
+      "same": true
+    },
+    {
+      "name": "attributes on the open tag",
+      "before": 1,
+      "after": 1,
+      "flightBefore": 74,
+      "flightAfter": 74,
+      "same": true
+    },
+    {
+      "name": "closing tag with a space",
+      "before": 1,
+      "after": 1,
+      "flightBefore": 43,
+      "flightAfter": 43,
+      "same": true
+    },
+    {
+      "name": "closing token inside the payload",
+      "before": 1,
+      "after": 1,
+      "flightBefore": 40,
+      "flightAfter": 40,
+      "same": true
+    },
+    {
+      "name": "two flight blocks",
+      "before": 2,
+      "after": 2,
+      "flightBefore": 84,
+      "flightAfter": 84,
+      "same": true
+    },
+    {
+      "name": "unterminated script",
+      "before": 0,
+      "after": 1,
+      "flightBefore": 0,
+      "flightAfter": 33,
+      "same": false
+    },
+    {
+      "name": "no scripts",
+      "before": 0,
+      "after": 0,
+      "flightBefore": 0,
+      "flightAfter": 0,
+      "same": true
+    },
+    {
+      "name": "closing tag with an attribute (intentional divergence)",
+      "before": 0,
+      "after": 1,
+      "flightBefore": 0,
+      "flightAfter": 46,
+      "same": false
+    }
+  ],
+  "intentionalDivergence": "closing tag with an attribute: the walker accepts it (as stripScripts does), the retired regex did not"
+}

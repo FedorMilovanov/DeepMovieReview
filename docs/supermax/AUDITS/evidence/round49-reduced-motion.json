@@ -1,0 +1,105 @@
+{
+  "defect": "D58",
+  "round": 49,
+  "date": "2026-12-02",
+  "question": "does the reduced-motion selector allowlist let real motion escape on the reader routes?",
+  "method": "chromium, reducedMotion reduce, 1440x900, five routes, sampled after hydration and after scrolling to the foot; document.getAnimations() keyframes measured, not counted",
+  "measured": {
+    "routes": [
+      {
+        "route": "/",
+        "animations": 0,
+        "running": 0,
+        "perceptible": 0,
+        "settled": 0
+      },
+      {
+        "route": "/films",
+        "animations": 0,
+        "running": 0,
+        "perceptible": 0,
+        "settled": 0
+      },
+      {
+        "route": "/films/the-truman-show",
+        "animations": 0,
+        "running": 0,
+        "perceptible": 0,
+        "settled": 0
+      },
+      {
+        "route": "/films/the-truman-show/article?spoilers=full",
+        "animations": 2,
+        "running": 2,
+        "perceptible": 0,
+        "settled": 2
+      },
+      {
+        "route": "/films/the-truman-show/making",
+        "animations": 0,
+        "running": 0,
+        "perceptible": 0,
+        "settled": 0
+      }
+    ],
+    "perceptibleViolations": [],
+    "controlsDetected": 5,
+    "articleSettleKeyframes": {
+      "opacity": [
+        "0.680034",
+        "0.68"
+      ],
+      "transform": [
+        "rotate(0.000387deg)",
+        "rotate(0deg)"
+      ],
+      "durationMs": 12000,
+      "iterations": 1
+    },
+    "source": "src/components/experience/verdict-core.tsx:174 opticsAnimate static target under reduce, transition duration 12 repeat 0",
+    "conclusion": "no perceptible motion under reduce on any measured route; the two running animations are sub-perceptual settles (delta opacity 3.4e-5, delta rotate 3.9e-4 deg). BENIGN — product unchanged, like D52."
+  },
+  "instrumentDefectsFoundAndFixed": [
+    {
+      "what": "unit-suffix false positive",
+      "detail": "the first parser stripped only the function name and read the leftover 'deg' as unknown syntax, reporting rotate(0.0005333deg) -> rotate(0deg) as motion",
+      "caught": "the audit's own first run reported 1 violation on the article",
+      "fix": "per-function parsing with a known-kind table; unknown syntax still fails closed",
+      "permanentControl": "the exact false-positive string is asserted stillness in the gate"
+    },
+    {
+      "what": "float noise at the threshold",
+      "detail": "0.70 - 0.68 measures 0.020000000000000018, so a value exactly on the bound read as motion",
+      "fix": "EPSILON 1e-9 in the comparison, nine orders below perceptibility"
+    },
+    {
+      "what": "my own gate was string-presence only",
+      "detail": "mutation 'if (false) assert.ok(found, ...)' kept the message and dropped the check — MUT4 passed 92/92 undetected",
+      "fix": "control extracted to verifyMotionControl and gated with fixtures; structural assertion now requires an unguarded call line",
+      "reMutation": "guard the call 92/91/1; remove the call 92/91/1"
+    }
+  ],
+  "gates": {
+    "file": "tests/style-contract.test.mjs",
+    "tests": 92,
+    "mutations": {
+      "detector always stillness": "92/91/1",
+      "unit-suffix false positive restored": "92/91/1",
+      "epsilon removed": "92/91/1",
+      "control call guarded": "92/91/1",
+      "control call removed": "92/91/1",
+      "restored": "92/92/0"
+    }
+  },
+  "newSurfaces": [
+    "scripts/lib/motion-contract.mjs",
+    "scripts/reduced-motion-audit.mjs",
+    "npm run audit:motion"
+  ],
+  "ciWiring": "deliberately not added to ci.yml step 17: that chain already dies before its tail (D56/runner starvation), so the contract gates were placed in npm test, which executes today; the browser audit is a standalone script the owner can wire as its own job",
+  "limits": [
+    "chromium only — firefox/webkit reduced-motion behaviour is BLOCKED_WITH_EVIDENCE locally",
+    "the settle deltas are measured on my build at 1440x900; other viewports were not swept for this surface",
+    "hosted run on e3dedd9 is queued at every job, so the R48 single-commit prediction is still UNKNOWN"
+  ]
+}

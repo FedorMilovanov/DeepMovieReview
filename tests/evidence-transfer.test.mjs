@@ -9,6 +9,7 @@ import { gzipSync } from "node:zlib";
 import { decodeEvidence, evidenceManifest } from "../scripts/lib/evidence-transfer.mjs";
 import { planEvidence, publishEvidence } from "../scripts/lib/evidence-publisher.mjs";
 import { appShellFailureExcerpt, iosTransportErrorExcerpt } from "../scripts/lib/ios-transport-history.mjs";
+import { ANNOTATION_BUDGET, diagnosticFailed, diagnosticInventory, orderDiagnostics } from "../scripts/lib/interrupted-diagnostics.mjs";
 
 const revision = "a".repeat(40), head = "b".repeat(40);
 
@@ -19,6 +20,10 @@ function fakeChecks({ corruptReadBack = false } = {}) {
     if (method === "POST" && path === "") {
       const check = { id: ++nextId, app: { slug: "github-actions" }, name: body.name,
         head_sha: body.head_sha, status: body.status, output: {}, rows: [] };
+      // R76: реальный Checks API принимает output уже при создании; фейк тоже
+      // должен его сохранять, иначе заголовок при создании не проверяется.
+      for (const key of ["title", "summary"]) if (body.output?.[key] !== undefined) check.output[key] = body.output[key];
+      check.createdOutput = { ...check.output };
       checks.set(check.id, check);
       return { id: check.id };
     }
@@ -385,7 +390,11 @@ test("interrupted reading diagnostics expose the engine, revision and original f
     assert.match(output, /end-of-trace/);
     // The Checks API truncates long annotation messages; the runner decodes
     // workflow-command escapes before publishing. Both ends must fit.
-    const annotation = output.split("\n").find(line => line.includes("reading-firefox/results.json"));
+    // R46: the inventory annotation also names this path, so select the
+    // diagnostic itself — the budget assertion must keep measuring the body.
+    const annotation = output.split("\n").find(line =>
+      line.includes("Interrupted audit diagnostic:") && line.includes("reading-firefox/results.json"));
+    assert.ok(annotation, "the diagnostic annotation itself must be published");
     const decoded = annotation.replaceAll("%0A", "\n").replaceAll("%0D", "\r").replaceAll("%25", "%");
     assert.ok(decoded.length < 4096, `diagnostic exceeds one annotation: ${decoded.length}`);
   } finally { rmSync(dir, { recursive: true, force: true }); }
@@ -400,4 +409,149 @@ test("publisher errors before check creation are visible in workflow annotations
   } catch (caught) { error = caught; }
   assert.ok(error);
   assert.match(error.stderr, /::error title=Browser audit::Evidence transport \(ios-safari\).*ENOENT/);
+});
+
+test("the failing surface is published before healthy engines spend the annotation budget (D54)", () => {
+  // R46 / D54, replayed from run 46816040951: app-shell failed in
+  // mobile-path-audit on webkit, but all ten published diagnostics were
+  // chromium/firefox — the failing engine's own log never reached the check.
+  const dir = mkdtempSync(join(tmpdir(), "dmr-diagnostic-order-"));
+  try {
+    const surfaces = ["reading", "reader", "mobile"];
+    for (const engine of ["chromium", "firefox", "webkit"]) {
+      for (const surface of surfaces) {
+        const failing = engine === "webkit" && surface === "mobile";
+        const rel = surface === "mobile"
+          ? join("browser-audit", `mobile-${engine}`, "summary.json")
+          : join("browser-audit", `${surface}-${engine}`, "results.json");
+        mkdirSync(join(dir, "browser-audit", `${surface}-${engine}`), { recursive: true });
+        writeFileSync(join(dir, rel), JSON.stringify({
+          revision, browser: engine, completed: !failing, inProgress: null,
+          results: [{ name: "homepage", pass: true }],
+          failures: failing ? [{ name: "all spoiler levels", error: "page.goto: Timeout 30000ms exceeded" }] : [],
+        }));
+      }
+    }
+    const script = join(process.cwd(), "scripts", "report-interrupted-reader.mjs");
+    const output = execFileSync(process.execPath, [script], { cwd: dir, encoding: "utf8" });
+    const lines = output.split("\n").filter(Boolean);
+    const diagnostics = lines.filter(line => line.includes("Interrupted audit diagnostic:"));
+    assert.equal(diagnostics.length, 9, "every available diagnostic must still be collected");
+    assert.match(diagnostics[0], /mobile-webkit\/summary\.json/, "the failing surface must be published first");
+    assert.match(diagnostics[0], /FAILING surface/);
+    assert.match(diagnostics[0], /Timeout 30000ms exceeded/);
+    // The inventory is published first and names the failing surface, so the
+    // annotation budget can no longer hide which engine failed.
+    assert.match(lines[0], /Interrupted audit inventory: 9 diagnostic\(s\) available, 1 failing/);
+    assert.match(lines[0], /FAILING browser-audit\/mobile-webkit\/summary\.json/);
+    // Healthy engines are demoted, never dropped.
+    assert.ok(diagnostics.some(line => line.includes("reading-chromium/results.json")));
+    assert.ok(diagnostics.slice(1).every(line => !line.includes("FAILING surface")),
+      "a healthy engine must not be labelled failing");
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("diagnostic ordering replays the real R45 inventory within the annotation budget", () => {
+  // The exact file set the runner had on run 46816040951 (page 2 of the
+  // annotations was empty: 23 annotations, ten diagnostics, cut mid-list).
+  const healthy = (path, priority) => ({ path, priority, failed: false, mtimeMs: 1000 + priority });
+  const entries = [
+    healthy("browser-audit/reading-chromium/results.json", 0),
+    healthy("/tmp/dmr-reading-chromium.log", 1),
+    healthy("browser-audit/reading-firefox/results.json", 2),
+    healthy("/tmp/dmr-reading-firefox.log", 3),
+    healthy("/tmp/dmr-pdf-inspection.log", 4),
+    healthy("/tmp/dmr-reader-chromium.log", 5),
+    healthy("browser-audit/reader-chromium/results.json", 6),
+    healthy("/tmp/dmr-mobile-chromium.log", 7),
+    healthy("browser-audit/mobile-chromium/summary.json", 8),
+    healthy("/tmp/dmr-reader-firefox.log", 9),
+    healthy("browser-audit/reader-firefox/results.json", 10),
+    healthy("/tmp/dmr-mobile-firefox.log", 11),
+    healthy("browser-audit/mobile-firefox/summary.json", 12),
+    healthy("/tmp/dmr-reader-webkit.log", 13),
+    healthy("browser-audit/reader-webkit/results.json", 14),
+    { path: "/tmp/dmr-mobile-webkit.log", priority: 15, failed: true, mtimeMs: 9000 },
+    { path: "browser-audit/mobile-webkit/summary.json", priority: 16, failed: true, mtimeMs: 9001 },
+    healthy("/tmp/deep-movie-review-browser-next.log", 17),
+  ];
+  // Before the fix the failing log sat at position 15 — outside the budget.
+  assert.ok(entries.findIndex(e => e.path === "/tmp/dmr-mobile-webkit.log") >= ANNOTATION_BUDGET);
+  const ordered = orderDiagnostics(entries);
+  assert.equal(ordered.length, entries.length, "ordering must not discard a diagnostic");
+  const published = ordered.slice(0, ANNOTATION_BUDGET - 1); // the inventory takes one slot
+  assert.ok(published.some(e => e.path === "/tmp/dmr-mobile-webkit.log"),
+    "the failing engine's log must survive the annotation budget");
+  assert.ok(published.some(e => e.path === "browser-audit/mobile-webkit/summary.json"));
+  assert.equal(ordered[0].path, "browser-audit/mobile-webkit/summary.json", "newest failing surface first");
+  assert.match(diagnosticInventory(ordered), /18 diagnostic\(s\) available, 2 failing/);
+});
+
+test("diagnostic failure classification reads the bytes, not the file name", () => {
+  assert.equal(diagnosticFailed("/tmp/dmr-mobile-webkit.log", "PASS homepage\nFAIL all spoiler levels\n"), true);
+  assert.equal(diagnosticFailed("/tmp/dmr-mobile-webkit.log",
+    "::error title=Browser audit::FAIL all spoiler levels%0Apage.goto: Timeout"), true);
+  assert.equal(diagnosticFailed("browser-audit/mobile-webkit/summary.json",
+    JSON.stringify({ completed: true, failures: [{ name: "x" }] })), true);
+  assert.equal(diagnosticFailed("browser-audit/mobile-chromium/summary.json",
+    JSON.stringify({ completed: false, failures: [] })), true, "an interrupted run is a failing surface");
+  // Controls: a healthy engine must not be promoted into the failing slot.
+  assert.equal(diagnosticFailed("/tmp/dmr-mobile-chromium.log", "PASS homepage\nPASS article\n"), false);
+  assert.equal(diagnosticFailed("browser-audit/mobile-chromium/summary.json",
+    JSON.stringify({ completed: true, failures: [] })), false);
+  assert.equal(diagnosticFailed("/tmp/dmr-reading-chromium.log",
+    "Failed to load resource: net::ERR_FAILED\nPASS closed print context\n"), false,
+    "an expected console message is not an audit failure");
+  assert.equal(diagnosticFailed("browser-audit/reader-webkit/results.json", "{\"completed\": tr"), true,
+    "incomplete JSON is evidence of an interrupted audit");
+});
+
+test("W45: a green transport check states the verdict of the measurement it carries", async () => {
+  // Замерено на 015aeae: семь проверок «evidence» зелёные за 2–7 с, а внутри
+  // safari-voiceover лежит провал готовности. Зелёный перенос не должен
+  // читаться как пройденное измерение.
+  const small = gzipSync(Buffer.from(JSON.stringify({ summary: { revision, failures: [] }, scans: [] })));
+  const publish = async summary => {
+    const { api, checks } = fakeChecks();
+    const { manifest, checks: ids } = await publishEvidence({ bytes: small, revision, head, label: "safari-voiceover", summary, api });
+    return { manifest, root: checks.get(ids[0].id) };
+  };
+
+  const failed = await publish({ revision, phase: "failure: screenshot recorded", failures: ["readiness timed out"] });
+  assert.equal(failed.root.conclusion, "success", "transport really did succeed; decode requires success");
+  assert.match(failed.root.output.title, /ПРОВАЛ \(1\)/, "the carried failure is visible on the check itself");
+  assert.match(failed.root.output.title, /перенос проверен/);
+  assert.deepEqual(failed.manifest.measured, { phase: "failure: screenshot recorded", failures: 1 });
+  assert.deepEqual(JSON.parse(failed.root.output.summary).measured, failed.manifest.measured);
+
+  const clean = await publish({ revision, phase: "measured", failures: [] });
+  assert.match(clean.root.output.title, /без отказов/);
+  assert.deepEqual(clean.manifest.measured, { phase: "measured", failures: 0 });
+
+  // Отсутствие данных — НЕИЗМЕРЯНО и null, а не выдуманный ноль.
+  const unknown = await publish({ revision });
+  assert.match(unknown.root.output.title, /НЕИЗМЕРЯНО/);
+  assert.deepEqual(unknown.manifest.measured, { phase: null, failures: null });
+  const notArray = await publish({ revision, failures: "oops" });
+  assert.equal(notArray.manifest.measured.failures, null);
+
+  // failedPhase важнее phase: прерванный аудит не должен выглядеть измеренным.
+  const interrupted = await publish({ revision, phase: "measured", failedPhase: "axe interrupted", failures: ["a", "b"] });
+  assert.deepEqual(interrupted.manifest.measured, { phase: "axe interrupted", failures: 2 });
+
+  // Заголовок ставится уже при создании: читающий незавершённую проверку не
+  // должен видеть голое имя. M104 выживал, пока проверялось только итог.
+  assert.match(failed.root.createdOutput.title, /ПРОВАЛ \(1\)/, "verdict visible from creation, not only after annotations");
+  assert.match(failed.root.output.title, /Accessibility evidence \(safari-voiceover\)/);
+  assert.ok(failed.root.rows.length > 0, "annotations survived the verdict title");
+  const decoded = decodeEvidence(failed.root, failed.root.rows, revision, head);
+  assert.deepEqual(decoded.manifest.measured, { phase: "failure: screenshot recorded", failures: 1 });
+
+  // Многочастный перенос: манифест с вердиктом одинаков в корне и в частях.
+  const { api, checks } = fakeChecks();
+  const many = await publishEvidence({ bytes, revision, head, label: "ios-safari", summary: payload.summary, api });
+  const root = checks.get(many.checks[0].id), child = checks.get(many.checks[1].id);
+  assert.deepEqual(JSON.parse(child.output.summary), JSON.parse(root.output.summary));
+  assert.match(child.output.title, /ПРОВАЛ \(1\)/);
+  assert.equal(decodeEvidence(root, root.rows, revision, head, [{ check: child, rows: child.rows }]).manifest.measured.failures, 1);
 });

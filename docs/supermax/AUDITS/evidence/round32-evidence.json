@@ -1,0 +1,114 @@
+{
+  "round": 32,
+  "date": "2026-12-01",
+  "base_head": "dd99bffe52a8e238da9535fb7e6c7d2a6eafbc0c",
+  "candidate": "4a09e96a5102164998b601711d89788c3fea56f7",
+  "method": "structural walk of the real film registry (not regex over source), plus rendered HTML on both public and preview-content builds",
+  "confirmed_and_fixed": [
+    {
+      "id": "D28",
+      "class": "a claim asserts what its own cited evidence disclaims",
+      "where": "canonical.ts moral-analysis.summary and truman-ch-meryl.selfDeception",
+      "evidence_says": "truman-ev-knife-tools: «По отдельным кадрам нельзя определить намерение этого жеста»",
+      "claims_said": "«кухонные инструменты … тоже угроза, и она остаётся угрозой» / «инструменты в руках не выдают панику»",
+      "remedy": "moral point preserved and grounded in truman-ev-meryl-held («Труман удерживает Мэрил руками» — on screen); support now cites that record; the intent limit is stated instead of exceeded",
+      "gate": "a claim may not assert what its own cited evidence says it cannot establish",
+      "main_before": 2,
+      "main_after": 0,
+      "candidate": 2
+    },
+    {
+      "id": "D29",
+      "class": "internal status jargon in a homepage caption",
+      "where": "src/app/page.tsx:943 — «FILM 001 · залоченное издание, черновик»",
+      "visibility": "LATENT, not currently rendered: EditionEntry requires a draft+LOCKED film and film 001 is published. Verified on a preview-content build (DMR_PREVIEW_CONTENT_ENABLED=true, :3919): the section is still absent.",
+      "remedy": "caption rewritten to «Разбор · издание зафиксировано»; the gate catches it at source level so the next draft film cannot reintroduce it",
+      "note": "my R31 prose gate walked only string literals in data files; JSX text between tags is not a literal, so this was invisible to it"
+    },
+    {
+      "id": "D30",
+      "class": "attribution not traceable from the surface that quotes it",
+      "where": "article.ts verdict-weakness paragraph",
+      "finding": "the editors reported «Rosenbaum quote without claimId». The quote IS sourced in the dossier (production-sources.ts:475, publisher Chicago Reader), so it is not an unsourced claim — the article simply never named the publication.",
+      "remedy": "article now reads «Джонатан Розенбаум в Chicago Reader назвал концепт…»",
+      "severity": "low; the editors' framing was stronger than the facts"
+    }
+  ],
+  "disagreed_with_editors": [
+    {
+      "item": "«вручную» in scene-inventory.ts:266 and canonical.ts:1065",
+      "verdict": "not a defect. Christof intensifies the storm by hand from the control room; the word is accurate film description, not jargon. Left unchanged."
+    },
+    {
+      "item": "scene-study.tsx:289 «залоченного» + EN credo",
+      "verdict": "the path in the report is wrong: the file is src/components/film-study/scene-study.tsx, and it does not exist in MAIN. The candidate does carry «залоченного издания» there — caught by the widened gate."
+    },
+    {
+      "item": "hedging density: candidate 1:170 vs main 1:90",
+      "verdict": "does not reproduce, and the direction reverses under one instrument applied to both trees.",
+      "instrument": "long string literals of the article; hedges = возможно/вероятно/по-видимому/похоже/кажется/не исключено/скорее всего/по всей видимости; limits = не установить/нельзя определить/не доказывает/не устанавливает/не заменяет/приблизительн/выборочн/по отдельным кадрам/по этим материалам",
+      "measured": {
+        "main": {
+          "words": 5461,
+          "hedges": 2,
+          "limit_clauses": 35,
+          "words_per_hedge": 2730,
+          "words_per_limit": 156
+        },
+        "candidate": {
+          "words": 5351,
+          "hedges": 1,
+          "limit_clauses": 23,
+          "words_per_hedge": 5351,
+          "words_per_limit": 233
+        }
+      },
+      "interpretation": "epistemic hedges are almost absent in both trees (MAIN 2, candidate 1). What the report counted as hedging is mostly evidence limits, which are content, not noise. MAIN carries MORE limits than the candidate, not fewer."
+    }
+  ],
+  "gate_coverage_widened": {
+    "before": "string literals in src/data/films/*.ts + one explicit crumb check",
+    "after": "the same data walk plus every src/app/**/*.tsx and src/components/**/*.tsx, comments stripped, JSX text included",
+    "surfaces": {
+      "main": {
+        "data": 2,
+        "jsx": 56
+      },
+      "candidate": {
+        "data": 5,
+        "jsx": 87
+      }
+    },
+    "offenders": {
+      "main": 0,
+      "candidate": 8
+    },
+    "self_proofs": [
+      "a literal after a quoted comment is still seen",
+      "a literal after a block comment is still seen",
+      "JSX text is visible to the walk while a comment about the banned word is not",
+      "the evidence gate catches an overreach and leaves alone a claim inside the limit and one whose evidence sets no limit"
+    ]
+  },
+  "own_errors_found_and_fixed": [
+    "the prose gate could not see JSX text at all — a whole reader surface was uncovered",
+    "\\b is ASCII-only: /\\bСхема…/ never fires before a Cyrillic letter, so the breadcrumb check silently stopped matching when it moved into the shared list. Removed the boundary and proved the match.",
+    "a loop variable named `module` tripped @next/next/no-assign-module-variable; renamed"
+  ],
+  "flake_not_hidden": {
+    "observation": "deep-link 36 runs produced 1 failure: 390 article-anchor warm#3 CLS 0.021 > 0.02, source P.sectionShell.spoilerOmissionNotice",
+    "follow_up": "re-run with RUNS=6 → 72 runs, 0 failures",
+    "conclusion": "a race, not a regression from this round's text edits. Threshold NOT lowered. The spoiler-omission notice sits within 0.001 of the budget at 390px and is flagged as a watch item."
+  },
+  "final_gates": {
+    "regression": "180/180/0",
+    "premium": "69/69 (100/100)",
+    "homepage": "42/42",
+    "route_stability": "28 measured / 8 absent / 0",
+    "deep_link": "72 runs / 0 (36-run pass had 1 flake)",
+    "axe": "33 Chromium scans / 0 violations; 2 failures are missing Firefox/WebKit executables",
+    "lint": "0/0 on 209 files",
+    "tsc": 0,
+    "build": 0
+  }
+}

@@ -1,0 +1,38 @@
+390 /                                                entry=0 reading=0
+390 /films                                           entry=0 reading=0
+390 /methodology                                     entry=0 reading=0
+390 /films/the-truman-show?spoilers=major            entry=0 reading=0
+390 /films/the-truman-show/article?spoilers=major    entry=0 reading=0
+390 /films/the-truman-show?spoilers=full             entry=0 reading=0
+390 /films/the-truman-show/article?spoilers=full     entry=0 reading=0
+390 /films/the-truman-show/dive?spoilers=major       absent in this tree (404)
+390 /films/the-truman-show/dive?spoilers=full        absent in this tree (404)
+390 /films/the-truman-show/study/kitchen?spoilers=major absent in this tree (404)
+390 /films/the-truman-show/study/kitchen?spoilers=full absent in this tree (404)
+390 /films/the-truman-show/making                    entry=0 reading=0
+390 /labs/living-frame                               entry=0 reading=0
+390 /labs/moral-lens                                 entry=0 reading=0
+390 /labs/narrative-permission                       entry=0 reading=0
+390 /labs/relationship-observatory                   entry=0 reading=0
+390 /labs/scene-autopsy                              entry=0 reading=0
+390 /labs/six-lenses                                 entry=0 reading=0
+1440 /                                               entry=0 reading=0
+1440 /films                                          entry=0 reading=0
+1440 /methodology                                    entry=0 reading=0
+1440 /films/the-truman-show?spoilers=major           entry=0 reading=0
+1440 /films/the-truman-show/article?spoilers=major   entry=0.0008 reading=0
+1440 /films/the-truman-show?spoilers=full            entry=0 reading=0
+1440 /films/the-truman-show/article?spoilers=full    entry=0.0008 reading=0
+1440 /films/the-truman-show/dive?spoilers=major      absent in this tree (404)
+1440 /films/the-truman-show/dive?spoilers=full       absent in this tree (404)
+1440 /films/the-truman-show/study/kitchen?spoilers=major absent in this tree (404)
+1440 /films/the-truman-show/study/kitchen?spoilers=full absent in this tree (404)
+1440 /films/the-truman-show/making                   entry=0 reading=0
+1440 /labs/living-frame                              entry=0 reading=0
+1440 /labs/moral-lens                                entry=0 reading=0
+1440 /labs/narrative-permission                      entry=0 reading=0
+1440 /labs/relationship-observatory                  entry=0 reading=0
+1440 /labs/scene-autopsy                             entry=0 reading=0
+1440 /labs/six-lenses                                entry=0 reading=0
+
+28 route/width pairs measured, 8 absent in this tree, 0 failures

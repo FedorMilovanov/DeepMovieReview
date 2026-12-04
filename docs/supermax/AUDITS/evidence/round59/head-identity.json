@@ -1,0 +1,53 @@
+{
+  "round": "R59",
+  "previousMeasuredHead": "b5b9dae7716f6453c6f6ee36d96baa83b1119c07",
+  "currentIntegrationHead": "4497db4fc1737cb850fc110a130a5483e546479a",
+  "pullRequest": 160,
+  "branch": "arena/79915da1-deepmoviereview",
+  "commitsBetween": [
+    "4497db4 fix(reader-audit): accept a revalidated journal document, still prove its source"
+  ],
+  "changedPaths": [
+    "scripts/lib/journal-audit.mjs"
+  ],
+  "productDelta": [],
+  "productTrees": [
+    {
+      "path": "src",
+      "oldTree": "387ac4b8187845bd5f18c43264e970cde61e0bf2",
+      "newTree": "387ac4b8187845bd5f18c43264e970cde61e0bf2",
+      "identical": true
+    },
+    {
+      "path": "public",
+      "oldTree": "9dc0a2095efe374b1715e589c463880acb4b53da",
+      "newTree": "9dc0a2095efe374b1715e589c463880acb4b53da",
+      "identical": true
+    },
+    {
+      "path": "package.json",
+      "oldTree": "b722f1ccb19a4305d71d22a7de4e36630bf2b97e",
+      "newTree": "b722f1ccb19a4305d71d22a7de4e36630bf2b97e",
+      "identical": true
+    },
+    {
+      "path": "next.config.ts",
+      "oldTree": "fde7d80e2aae1bf2debe0474811134353407c1c3",
+      "newTree": "fde7d80e2aae1bf2debe0474811134353407c1c3",
+      "identical": true
+    },
+    {
+      "path": "tsconfig.json",
+      "oldTree": "b3b4611eec4809e247b8a63118e56072770ce82a",
+      "newTree": "b3b4611eec4809e247b8a63118e56072770ce82a",
+      "identical": true
+    },
+    {
+      "path": "postcss.config.mjs",
+      "oldTree": "61e36849cf7cfa9f1f71b4a3964a4953e3e243d3",
+      "newTree": "61e36849cf7cfa9f1f71b4a3964a4953e3e243d3",
+      "identical": true
+    }
+  ],
+  "conclusion": "Дельта интеграции — один коммит, только scripts/lib/journal-audit.mjs. Продуктовые деревья побитово совпадают по git-хешам, поэтому оба дефекта владельца на текущем голове не исправлены, а архив R58 относится и к 4497db4."
+}

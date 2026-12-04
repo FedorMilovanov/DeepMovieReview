@@ -17,8 +17,23 @@
 .intro {
   display: grid;
   gap: 1.25rem;
+  /* R57 / D75: a reader's WCAG 1.4.12 spacing (letter-spacing .12em,
+     word-spacing .16em, line-height 1.5) raises the min-content width of this
+     grid's single `auto` track past the viewport. Measured on the production
+     build at 320px: the moral-lens h1 lost 7.38px of glyphs to .appShell's
+     `overflow: clip`, and the relationship-observatory and scene-autopsy intro
+     boxes overflowed it by 8px and 6.36px. A shrinkable track plus breakable
+     words keeps every glyph reachable, at every width and every spacing. */
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: break-word;
   padding-bottom: clamp(3rem, 7vw, 6rem);
 }
+
+/* Grid items must be allowed to shrink below their min-content width. */
+.intro > * {
+  min-width: 0;
+}
+
 
 .kicker,
 .stageHeader,

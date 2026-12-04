@@ -1,0 +1,30 @@
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index 30b12d7..cc055aa 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -7,7 +7,6 @@ import { ExperienceQualityProvider } from "@/components/experience/experience-qu
+ import { MoralLensCursor } from "@/components/moral-lens-cursor";
+ import { SiteFooter } from "@/components/site-footer";
+ import { SiteHeader } from "@/components/site-header";
+-import { requireFilmPackageBySlug } from "@/data/film-registry";
+ import {
+   SITE_CREDO,
+   SITE_NAME,
+@@ -16,7 +15,6 @@ import {
+   SITE_TITLE_LINE,
+   SITE_TITLE_SUFFIX,
+ } from "@/data/site-identity";
+-import { homepageFeaturedFilmSlug, isPreviewContentEnabled } from "@/data/site-config";
+ import { resolveSiteOrigin } from "@/lib/site-publication-policy";
+ import { siteIndexingEnabled } from "@/lib/site-indexing";
+ // This side-effect import executes the fail-closed visual manifest registry assertion.
+diff --git a/src/lib/content.ts b/src/lib/content.ts
+index 4b186ac..307cfef 100644
+--- a/src/lib/content.ts
++++ b/src/lib/content.ts
+@@ -38,5 +38,4 @@ export type ShellFilm = {
+   catalogTeaser?: string;
+   thesisQuestion: string;
+   status: "fixture" | "draft" | "published";
+-  catalogTeaser?: string;
+ };

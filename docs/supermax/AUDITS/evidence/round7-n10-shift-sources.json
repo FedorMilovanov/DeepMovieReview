@@ -1,0 +1,194 @@
+{
+  "deeplink-1440": [
+    {
+      "value": 0.2624,
+      "time": 740,
+      "tag": "SECTION",
+      "cls": "sectionShell sectionRule articleSection",
+      "id": "truman-article-method",
+      "prev": [
+        180,
+        160,
+        1080,
+        740
+      ],
+      "curr": [
+        180,
+        0,
+        1080,
+        900
+      ]
+    },
+    {
+      "value": 0.2624,
+      "time": 740,
+      "tag": "NAV",
+      "cls": "siteNav",
+      "id": null,
+      "prev": [
+        1233,
+        26,
+        164,
+        25
+      ],
+      "curr": [
+        1053,
+        26,
+        164,
+        25
+      ]
+    },
+    {
+      "value": 0.0269,
+      "time": 447,
+      "tag": "FIGCAPTION",
+      "cls": "filmEntryPlateCopy",
+      "id": null,
+      "prev": [
+        44,
+        243,
+        1352,
+        454
+      ],
+      "curr": [
+        44,
+        325,
+        1352,
+        372
+      ]
+    },
+    {
+      "value": 0,
+      "time": 392,
+      "tag": "NAV",
+      "cls": "siteNav",
+      "id": null,
+      "prev": [
+        1237,
+        26,
+        160,
+        24
+      ],
+      "curr": [
+        1233,
+        26,
+        164,
+        25
+      ]
+    },
+    {
+      "value": 0,
+      "time": 392,
+      "cls": "",
+      "id": null,
+      "prev": [
+        95,
+        22,
+        118,
+        25
+      ],
+      "curr": [
+        107,
+        19,
+        99,
+        25
+      ]
+    }
+  ],
+  "deeplink-390": [
+    {
+      "value": 0.498,
+      "time": 607,
+      "tag": "SECTION",
+      "cls": "sectionShell sectionRule articleSection",
+      "id": "truman-article-method",
+      "prev": [
+        20,
+        139,
+        351,
+        705
+      ],
+      "curr": [
+        20,
+        0,
+        351,
+        844
+      ]
+    },
+    {
+      "value": 0.002,
+      "time": 440,
+      "tag": "FIGCAPTION",
+      "cls": "filmEntryPlateCopy",
+      "id": null,
+      "prev": [
+        21,
+        93,
+        349,
+        261
+      ],
+      "curr": [
+        21,
+        93,
+        349,
+        261
+      ]
+    },
+    {
+      "value": 0.002,
+      "time": 440,
+      "cls": "",
+      "id": null,
+      "prev": [
+        67,
+        17,
+        93,
+        20
+      ],
+      "curr": [
+        73,
+        15,
+        78,
+        20
+      ]
+    },
+    {
+      "value": 0.002,
+      "time": 440,
+      "tag": "SPAN",
+      "cls": "",
+      "id": null,
+      "prev": [
+        89,
+        387,
+        89,
+        13
+      ],
+      "curr": [
+        92,
+        387,
+        94,
+        14
+      ]
+    },
+    {
+      "value": 0.002,
+      "time": 440,
+      "tag": "::after",
+      "cls": "",
+      "id": null,
+      "prev": [
+        159,
+        40,
+        6,
+        1
+      ],
+      "curr": [
+        155,
+        40,
+        6,
+        1
+      ]
+    }
+  ]
+}

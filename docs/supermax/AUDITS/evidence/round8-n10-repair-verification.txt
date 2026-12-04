@@ -1,0 +1,36 @@
+N10 REPAIR VERIFICATION — controlled experiment, throwaway worktree /tmp/wt-n10 @ a273cd0 (PR157 alone).
+NOT a product deliverable: no repo file was changed, no branch/PR created, experiment reverted, worktree git-clean.
+Purpose: verify the round-7 diagnosis and measure candidate remedies instead of recommending untested ones.
+
+BASELINE (a273cd0, port 3717) reproduces the candidate exactly:
+  deep-link 1440: CLS 0.2893, scrollY 2059, targetTop -342
+  deep-link  390: CLS 0.5079, scrollY 1805, targetTop -328
+  plain      1440: CLS 0.0277
+  no-JS: fallback outline present, 5 links
+  => N10 belongs to PR157 itself, not merge-born (independent confirmation).
+
+VARIANT A — hide SSR fallback by CSS, restore it via the layout's EXISTING <noscript><style> (4 inserted lines)
+  deep-link 1440: CLS 0.0277 (good), targetTop +160
+  deep-link  390: CLS 0.0099 (good), targetTop +140
+  no-JS: fallback present, 5 links  (preserved)
+  BLOCKED BUNDLES: fallback HIDDEN -> regression of the case the source comment explicitly protects.
+    (article still has 8 in-article anchor links; text 17599 vs 17785 chars)
+
+VARIANT B — move <ReadingOutline> from before the sections to just before </article> (1 line moved)
+  deep-link 1440: CLS 0.0277 (good), scrollY 1557, targetTop +160
+  deep-link  390: CLS 0.0020 (good), scrollY 1337, targetTop +140
+  no-JS: fallback present, 5 links  (preserved)
+  BLOCKED BUNDLES: fallback VISIBLE, 5 links, article text 17785 chars — IDENTICAL to baseline (preserved)
+  Domain tests: 196 / 196 pass, 0 fail
+  Native axe gate: 25 scans, 4 failures — failure set IDENTICAL to baseline a273cd0 (AXE-1 landmark-unique
+    breadcrumbs + AXE-2 canonical-qualifications selector, on both viewports). NO new failures introduced.
+
+CONCLUSION
+  The round-7 diagnosis is CONFIRMED causally: removing the 502 px SSR fallback from the flow above the
+  article takes CLS from "poor" to "good" on both viewports and fixes the deep-link landing error.
+  VARIANT B STRICTLY DOMINATES VARIANT A: same CLS/landing benefit, and it preserves BOTH protected
+  fallback cases (no-JS and scripts-enabled-but-blocked), passes the domain suite, and adds no axe failures.
+  Trade-off of B (for owner decision): for no-JS / blocked-bundle readers the outline list now appears at
+  the END of the article instead of the top — a reading-order/discoverability choice, not a loss of function.
+  Focus is still not transferred (focused:false) because PR157 has no HashTarget; that is the separate
+  defect that ENG/P4 fixes. The two remedies are complementary, not overlapping.

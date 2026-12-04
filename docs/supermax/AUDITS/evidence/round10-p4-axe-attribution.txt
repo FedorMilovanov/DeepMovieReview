@@ -1,0 +1,21 @@
+ROUND 10 — P4 UNION AXE ATTRIBUTION (ENG d820fae x E81 a273cd0)
+
+BASELINE E81 (a273cd0): 25 scans / 4 failures. landmark-unique had TWO nodes per viewport:
+  #article-top > .breadcrumbs[aria-label="Хлебные крошки"]   (AXE-1 breadcrumbs duplicate)
+  .articleSpoilerBar > .spoilerControl[aria-label="Уровень спойлеров"]  (spoiler-control duplicate)
+  + AXE-2 stale canonical-qualifications assertion (.articleVerdictContext) x2 viewports
+
+P4 UNION: 31 scans / 2 failures. landmark-unique has ONE node per viewport:
+  .articleSpoilerBar > .spoilerControl[aria-label="Уровень спойлеров"]  (spoiler-control duplicate REMAINS)
+
+FIXED BY P4 (ENG):
+  - breadcrumbs landmark duplicate: GONE (ENG breadcrumbs fix)
+  - AXE-2 canonical-qualifications: FIXED (accessibility-audit.mjs hunk3 -> ENG .articleQualifications selector)
+RESIDUAL (pre-existing in E81, NOT merge-born):
+  - spoilerControl landmark duplicate: TWO render sites both <nav aria-label="Уровень спойлеров">:
+      src/components/film-article/article-view.tsx:484 (E81 articleSpoilerBar)
+      src/app/films/[slug]/page.tsx:210 (film page SpoilerLevelControl)
+    Both exist in E81 alone => inherited, not introduced by the union.
+    Candidate fix (owner decision): distinct aria-labels, or a single control. Not decided unilaterally.
+
+Scan count 25->31: ENG accessibility-audit scans more reader/session states; failure count 4->2.

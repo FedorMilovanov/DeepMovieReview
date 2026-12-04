@@ -1,0 +1,46 @@
+{
+  "forcedColors": {
+    "forcedActive": true,
+    "h1Color": "rgb(0, 0, 0)",
+    "h1Visible": true,
+    "boxes": {
+      "h1": true,
+      ".sixLenses a, .sixLenses [class*=\"cell\"]": true,
+      ".coverReel a, [class*=\"coverReel\"] a": true,
+      ".siteHeader a": true,
+      ".proverbsSection, [class*=\"proverbs\"]": true
+    },
+    "videosPlaying": 0,
+    "pageErrors": []
+  },
+  "mediaError": {
+    "videoCount": 7,
+    "withPoster": 7,
+    "visiblePosters": 7,
+    "brokenLayout": false,
+    "heroImgFallback": true,
+    "pageErrors": []
+  },
+  "deepLink": {
+    "chaptersAvailable": 4,
+    "target": "truman-article-method",
+    "afterDeep": {
+      "id": "truman-article-method",
+      "exists": true,
+      "top": -341.609375,
+      "scrollY": 2059,
+      "focused": "BODY"
+    },
+    "afterBack": {
+      "url": "http://localhost:3111/films/the-truman-show?spoilers=MAJOR",
+      "scrollY": 2059
+    },
+    "spoilerPreservedOnBack": true
+  },
+  "keyboardJourney": {
+    "outlineOpens": "true",
+    "outlineCloses": "false",
+    "appendixOpens": true,
+    "spoilerLinks": 10
+  }
+}

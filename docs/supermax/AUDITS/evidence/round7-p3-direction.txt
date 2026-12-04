@@ -1,0 +1,46 @@
+P3 direction check — 39 files changed by BOTH GM-02 (42232aa) and e81 (a273cd0) with DIFFERENT blobs.
+Method: last commit date touching each file on each branch (git log -1 --format=%ad --date=short <branch> -- <file>).
+Recency is an indicator, not proof of semantic superiority; each still needs a content decision.
+
+FILE                                                     GM02         E81          NEWER
+AGENTS.md                                                2026-11-29   2026-11-29   tie
+package-lock.json                                        2026-11-30   2026-11-17   GM02
+package.json                                             2026-11-30   2026-11-17   GM02
+public/covers/kling-hypnotic-mobile.webp                 2026-11-30   2026-11-30   tie
+public/covers/kling-hypnotic-motion.mp4                  2026-11-30   2026-11-30   tie
+public/covers/kling-hypnotic.webp                        2026-11-30   2026-11-30   tie
+scripts/accessibility-audit.mjs                          2026-11-28   2026-11-30   E81
+scripts/canonical-reader-audit.mjs                       2026-11-29   2026-11-30   E81
+scripts/homepage-audit.mjs                               2026-11-30   2026-11-30   tie
+scripts/lib/ios-gesture-probe.mjs                        2026-11-29   2026-11-30   E81
+scripts/loop-src-regression.mjs                          2026-11-30   2026-11-30   tie
+scripts/study-evidence.mjs                               2026-11-30   2026-11-30   tie
+src/app/films/[slug]/page.tsx                            2026-11-28   2026-11-30   E81
+src/app/films/page.tsx                                   2026-11-28   2026-11-30   E81
+src/app/layout.tsx                                       2026-11-28   2026-11-29   E81
+src/app/methodology/page.tsx                             2026-11-30   2026-11-30   tie
+src/app/page.tsx                                         2026-11-30   2026-11-30   tie
+src/components/film-article/article-view.tsx             2026-11-29   2026-11-30   E81
+src/components/film-article/dive-entry.tsx               2026-11-28   2026-11-30   E81
+src/components/home/cover-reel.tsx                       2026-11-30   2026-11-30   tie
+src/components/home/proverbs-plaque.tsx                  2026-11-30   2026-11-30   tie
+src/components/investigation/film-quest-engine.tsx       2026-11-29   2026-11-30   E81
+src/components/spoiler-deep-link-guard.tsx               2026-11-28   2026-11-30   E81
+src/data/films/the-fast-and-the-furious.ts               2026-11-29   2026-11-30   E81
+src/data/films/the-truman-show-article.ts                2026-11-29   2026-11-30   E81
+src/data/films/the-truman-show-canonical.ts              2026-11-29   2026-11-30   E81
+src/data/observatory-artwork.ts                          2026-11-30   2026-11-30   tie
+src/data/observatory-manifests.ts                        2026-11-30   2026-11-30   tie
+src/data/visual-assets.ts                                2026-11-28   2026-11-30   E81
+src/lib/content.ts                                       2026-11-28   2026-11-30   E81
+src/lib/page-metadata.ts                                 2026-11-28   2026-11-30   E81
+src/styles/home/cover-reel.css                           2026-11-30   2026-11-30   tie
+src/styles/home/lenses.css                               2026-11-30   2026-11-30   tie
+src/styles/home/plaque.css                               2026-11-30   2026-11-30   tie
+src/styles/modules/analysis.css                          2026-11-28   2026-11-30   E81
+src/styles/study/bench.css                               2026-11-30   2026-11-30   tie
+src/styles/study/timeline.css                            2026-11-30   2026-11-30   tie
+src/styles/verdict/composition.css                       2026-11-28   2026-11-30   E81
+tests/regression.test.ts                                 2026-11-29   2026-11-30   E81
+
+TOTALS: GM02 newer=2  E81 newer=19  same-date=18

@@ -1,0 +1,58 @@
+{
+  "defect": "D51",
+  "hostedRun": 46798430179,
+  "revision": "cd3debf79fd34d8eea6deebed5e25c4a4b89df16",
+  "job": "Actual AT (macos-15)",
+  "evidenceCheck": 143194489889,
+  "chunks": 131,
+  "gzipSha256": "2d5bcb3b8397ba5409d3d6210907d262bf844d6f35f86999119c463376ad122b",
+  "os": {
+    "platform": "darwin",
+    "release": "24.6.0",
+    "arch": "arm64"
+  },
+  "browser": {
+    "name": "Safari",
+    "version": "27.2",
+    "control": "Safari Apple Events + native keyboard; OS window PNG"
+  },
+  "screenReader": {
+    "name": "VoiceOver",
+    "version": "0.0.1-VoiceOver4"
+  },
+  "state": "failure",
+  "failedPhase": "native zoom: navigating /films/the-truman-show/making",
+  "failures": [
+    "Error: Native Safari page/fonts readiness timed out: http://127.0.0.1:3213/films/the-truman-show/making\n    at Object.goto (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/safari-desktop.mjs:71:15)\n    at async file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/assistive-audit.mjs:350:5"
+  ],
+  "nativeWarmup": {
+    "lastPhrase": "missing value",
+    "readErrors": 5
+  },
+  "zoom200ReflowRoutes": [
+    "/",
+    "/films",
+    "/films/the-truman-show/article?spoilers=full",
+    "/films/the-truman-show/making"
+  ],
+  "reflow320RoutesReached": [
+    "/",
+    "/films",
+    "/films/the-truman-show/article?spoilers=full"
+  ],
+  "attribution": {
+    "productNavigationFontSurfaceChanged_676049d_to_HEAD": false,
+    "zeroLossMakingIdenticalAt5Levels": true,
+    "sameMakingRouteLoadedAtZoom200InSameRun": true,
+    "voiceOverBridgeDegradedAtWarmup": true,
+    "conclusion": "BLOCKED_WITH_EVIDENCE: native-stand transient, not a measured product regression. Instrument observability gap fixed (D51) so the next timeout names the stuck leg."
+  },
+  "instrumentFix": {
+    "file": "scripts/lib/safari-desktop.mjs",
+    "change": "timeout error now appends last observed {href,readyState,fonts}; deadline pinned via SAFARI_READINESS_TIMEOUT_MS=90000 / SAFARI_READINESS_POLL_MS=100; injectable only as a test seam, production call site uses defaults",
+    "deadlineRaised": false,
+    "scenarioShortened": false,
+    "gatesAdded": 3,
+    "mutationsCaught": 3
+  }
+}

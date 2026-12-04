@@ -1,0 +1,54 @@
+ROUND 25 — N14 ATTRIBUTED TO A COMPONENT AND ITS REMEDY VERIFIED
+Target: GM-02 42232aa on :3313, /films/the-truman-show?spoilers=major#truman-article-bonds, 390x900.
+Raw: round25-n14-{mutations,outline-move,fix,variance}.json ; probes: round25-probe-{mutations,fix}.mjs
+
+== 1. MUTATION LOG (only 8 structural mutations after hydration) ==
+REMOVED from MAIN#main > ARTICLE.articleShell:
+  NAV.sectionShell.articleOutline
+  DIV.readingOutline
+ADDED to HEADER.siteHeader > DIV#reading-outline-slot.readingOutlineSlot:
+  DIV.readingOutline
+Also: DETAILS.siteMenuFallback removed, BUTTON.menuButton added (menu, unrelated to the shift).
+
+== 2. QUANTIFIED ==
+t=200ms : nav.articleOutline inside article = 468 px ; header slot = 0 px ; target abs offset 14844
+t=2000ms: nav.articleOutline inside article = absent ; header slot = 44 px (1 child) ; target abs 14376
+Removed from the article flow = 468 px — EXACTLY the target's -468 px shift reported in round 23.
+=> N14 is the post-hydration RELOCATION of the reading outline from the article flow into the header slot.
+
+== 3. RESPONSIBLE CODE (GM-02 42232aa) ==
+src/components/film-article/reading-outline.tsx:206
+  const slot = hydrated ? document.getElementById("reading-outline-slot") : null;
+src/components/film-article/reading-outline.tsx:210
+  <nav className="sectionShell articleOutline" aria-label="Разделы статьи без JavaScript">
+src/components/site-header.tsx:213
+  <div id="reading-outline-slot" className="readingOutlineSlot" />
+Before hydration the no-JS fallback nav is rendered IN FLOW (468 px); after hydration the component
+portals into the header slot (44 px). Every deep-link target below the outline moves up by 468 px.
+CORRECTION to round 23: I wrote "the outline is NOT the culprit (it grows)". I had measured only the
+destination slot (0 -> 44). The mutation log shows the removed SOURCE (468 px). The outline IS the culprit.
+
+== 4. SEVERITY IS A RACE, NOT A CONSTANT ==
+Six baseline runs on identical bytes @390: 0.4698, 0.4872, 0.4698, 0.4698, 0.4771, 0.4771 (min 0.4698, max 0.4872).
+Later runs in the same session, with the server warm, produced 0.0018-0.0603 on the SAME bytes.
+=> the damage depends on whether hydration lands before or after the browser's hash scroll. Cold loads
+take the hit; warm loads often escape it. Field severity is therefore intermittent and worst-case ~0.49.
+
+== 5. REMEDY VERIFIED (mechanism), WITH AN HONEST CAVEAT ==
+Simulated by rewriting the served HTML: wrap the no-JS fallback nav in <noscript>, or strip it.
+  390 baseline           CLS 0.4698
+  390 noscript (2 runs)  CLS 0.0161 / 0.0087
+  390 strip              CLS 0.0018
+  1440 baseline          CLS 0.2748
+  1440 noscript          CLS 0.0132
+  NO-JS + noscript       outline present in article = 468 px, words 2517 (reader without JS keeps it)
+CAVEAT: the byte-level simulation raises React error #418 (hydration mismatch) because the client
+component still renders the old structure. A real fix must change the COMPONENT so SSR and client
+agree — e.g. render the no-JS outline inside <noscript> in reading-outline.tsx, or SSR the compact
+header-slot version directly. The measurement proves the mechanism and the size of the win, not a
+shippable patch. Verification on a real build is assigned work (see the delegation ledger).
+
+== 6. HONEST LIMITS ==
+Single route, single anchor class for the fix matrix; the evidence-row anchors of round 23 were not
+re-tested with this remedy. No Firefox/WebKit, no field data, no production. The warm/cold difference
+was observed, not controlled: a throttled cold-load protocol is still missing.

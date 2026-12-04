@@ -1,0 +1,22 @@
+Release-safety mutation matrix — ENG d820fae (b698036e). All mutations confined to /tmp/wt-eng, reverted, .test-build removed, worktree git-clean.
+Method: edit guard in src; tsc -p tsconfig.tests.json; node --require scripts/test-path-alias.cjs --test <compiled test>; revert; re-verify green.
+
+GUARD 1 — Spoiler monotonicity (src/lib/spoilers.ts canRevealSpoiler -> `return true`, leak every level at NONE)
+  Test file: spoiler-contract.test.ts (6 tests)
+  MUTATED: 3 pass / 3 FAIL. Caught by:
+    - NONE projection hides suffix, never a hole
+    - evidence with MAJOR level does not leak into NONE visibleEvidence
+    - removing gate would be caught — simulated broken projection leaks
+  REVERTED: 6 pass / 0 fail.
+
+GUARD 2 — Edition FSM: research tier rejected once LOCKED (film-package-integrity.ts:237, `if (research && edition.state==="LOCKED")` -> `if (false && ...)`)
+  Test file: regression.test.ts (184 tests)
+  MUTATED: 183 pass / 1 FAIL. Caught by: "research tier is rejected once the edition is LOCKED"
+  REVERTED: 184 pass / 0 fail.
+
+GUARD 3 — Research-tier scenes DRAFT until master lock (film-package-integrity.ts:411, `if (research && scene.verificationState==="VERIFIED")` -> `if (false && ...)`)
+  Test file: regression.test.ts (184 tests)
+  MUTATED: 183 pass / 1 FAIL. Caught by: "research-tier scenes must stay DRAFT until the master is locked"
+  REVERTED: 184 pass / 0 fail.
+
+CONCLUSION: the spoiler guard, the edition FSM (LOCKED) guard, and the DRAFT-until-lock guard are each protected by a test that fails when the guard is removed. Not green theater. Independently reproduces the ENG handoff spoiler mutation claim (3 PASS/3 FAIL) and extends the matrix to the release-safety integrity gates.

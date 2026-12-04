@@ -940,7 +940,7 @@ function EditionEntry() {
 
   return (
     <section className="sectionShell editionEntry" aria-labelledby="edition-entry-title">
-      <div className="sectionIndex">FILM 001 · залоченное издание, черновик</div>
+      <div className="sectionIndex">Разбор · издание зафиксировано</div>
       <h2 id="edition-entry-title">{edition.film.title}</h2>
       <p className="sectionIntro">{edition.film.thesisQuestion}</p>
       <dl className="editionEntryCounts">

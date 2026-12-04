@@ -1,0 +1,47 @@
+{
+  "note": "модель последовательности шагов по условиям из ci.yml; тела гейтов — заглушки; настоящий CI не запускался",
+  "gateCount": 6,
+  "scenarios": [
+    {
+      "failingId": "browser_audit",
+      "splitStepsExecuted": 8,
+      "splitJobFailed": true,
+      "splitGatesReportedAfterFailure": 5,
+      "retiredGatesReportedAfterFailure": 0,
+      "retiredExit": 1,
+      "splitStillFailsTheJob": true
+    },
+    {
+      "failingId": "Deep-link landing audit",
+      "splitStepsExecuted": 8,
+      "splitJobFailed": true,
+      "splitGatesReportedAfterFailure": 3,
+      "retiredGatesReportedAfterFailure": 0,
+      "retiredExit": 1,
+      "splitStillFailsTheJob": true
+    },
+    {
+      "failingId": "Route stability audit",
+      "splitStepsExecuted": 8,
+      "splitJobFailed": true,
+      "splitGatesReportedAfterFailure": 2,
+      "retiredGatesReportedAfterFailure": 0,
+      "retiredExit": 1,
+      "splitStillFailsTheJob": true
+    }
+  ],
+  "verdict": "изоляция подтверждена: после провала гейта остальные отрабатывают, задание всё равно падает",
+  "headModelled": "71d6e1079b597401dd52ec183e10093a59c36a3d (правка другого автора, принятая как база)",
+  "residualGap": {
+    "step": "Browser visual and accessibility audit (id browser_audit)",
+    "stillContains": [
+      "цикл по трём движкам: reader-regression, mobile-path-audit, reading-quality-audit",
+      "инспекция PDF (chromium)",
+      "browser-audit.mjs",
+      "npm run test:a11y"
+    ],
+    "consequence": "Провал mobile-path-audit на WebKit внутри этого шага по-прежнему лишает результата reading-quality WebKit, инспекцию PDF, browser-audit и axe — 4 инструмента. Четыре гейта устойчивости/спойлеров теперь изолированы и отрабатывают.",
+    "recommendation": "Вынести цикл по движкам в отдельные шаги (по шагу на движок и инструмент) с тем же условием always(); дедлайны и пороги не менять.",
+    "notApplied": "Файл ci.yml принадлежит другому автору в этом раунде; моя версия с 20 шагами не применена, чтобы не перезаписать его работу. Передана как рекомендация с замером."
+  }
+}

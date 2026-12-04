@@ -1,0 +1,40 @@
+{
+  "deepLinkFocus": {
+    "activeId": "truman-article-method",
+    "activeTag": "SECTION",
+    "targetIsFocused": true,
+    "targetTabindex": "-1",
+    "scrollY": 1291,
+    "targetTop": -342
+  },
+  "wheelNoSnapback": {
+    "before": 1291,
+    "after": 2491,
+    "moved": true,
+    "snappedBack": false
+  },
+  "back": {
+    "url": "http://localhost:3414/films/the-truman-show?spoilers=MAJOR#truman-article-method"
+  },
+  "sessionReturn": [
+    {
+      "text": "Шоу Трумана",
+      "href": "/films/the-truman-show?spoilers=full#truman-article-machine"
+    },
+    {
+      "text": "К чтению →",
+      "href": "/films/the-truman-show?spoilers=full#truman-article-machine"
+    },
+    {
+      "text": "Пропустить исследование — сразу к главе, которую р",
+      "href": "/films/the-truman-show?spoilers=full#truman-article-machine"
+    },
+    {
+      "text": "Читать главу 02 целиком",
+      "href": "/films/the-truman-show?spoilers=full#truman-article-machine"
+    }
+  ],
+  "gateAtMajor": {
+    "gatePresent": false
+  }
+}

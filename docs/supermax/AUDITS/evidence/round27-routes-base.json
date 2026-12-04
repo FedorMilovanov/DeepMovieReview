@@ -1,0 +1,463 @@
+[
+  {
+    "width": 390,
+    "route": "/",
+    "entry": {
+      "cls": 0,
+      "imgs": 3,
+      "imgsNoDims": 2,
+      "imgsLazy": 1,
+      "height": 7384
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 0,
+      "longTotal": 0
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 390,
+    "route": "/films",
+    "entry": {
+      "cls": 0.0399,
+      "imgs": 1,
+      "imgsNoDims": 1,
+      "imgsLazy": 1,
+      "height": 1152
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 0,
+      "longTotal": 0
+    },
+    "shifts": [
+      {
+        "phase": "entry",
+        "v": 0.0399,
+        "t": 233,
+        "src": [
+          "DIV.filmList",
+          "FOOTER.siteFooter"
+        ]
+      }
+    ],
+    "errs": []
+  },
+  {
+    "width": 390,
+    "route": "/films/the-truman-show?spoilers=major",
+    "entry": {
+      "cls": 0,
+      "imgs": 5,
+      "imgsNoDims": 1,
+      "imgsLazy": 5,
+      "height": 55705
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 1,
+      "longTotal": 60
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 390,
+    "route": "/films/the-truman-show/article?spoilers=major",
+    "entry": {
+      "cls": 0,
+      "imgs": 11,
+      "imgsNoDims": 0,
+      "imgsLazy": 11,
+      "height": 24186
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 2,
+      "longTotal": 127
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 390,
+    "route": "/films/the-truman-show/making",
+    "entry": {
+      "cls": 0,
+      "imgs": 1,
+      "imgsNoDims": 0,
+      "imgsLazy": 0,
+      "height": 85528
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 2,
+      "longTotal": 232
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 390,
+    "route": "/methodology",
+    "entry": {
+      "cls": 0,
+      "imgs": 0,
+      "imgsNoDims": 0,
+      "imgsLazy": 0,
+      "height": 7778
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 1,
+      "longTotal": 71
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 390,
+    "route": "/labs/living-frame",
+    "entry": {
+      "cls": 0,
+      "imgs": 0,
+      "imgsNoDims": 0,
+      "imgsLazy": 0,
+      "height": 5770
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 3,
+      "longTotal": 249
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 390,
+    "route": "/labs/moral-lens",
+    "entry": {
+      "cls": 0,
+      "imgs": 0,
+      "imgsNoDims": 0,
+      "imgsLazy": 0,
+      "height": 3059
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 1,
+      "longTotal": 58
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 390,
+    "route": "/labs/narrative-permission",
+    "entry": {
+      "cls": 0,
+      "imgs": 0,
+      "imgsNoDims": 0,
+      "imgsLazy": 0,
+      "height": 4524
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 1,
+      "longTotal": 73
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 390,
+    "route": "/labs/relationship-observatory",
+    "entry": {
+      "cls": 0,
+      "imgs": 0,
+      "imgsNoDims": 0,
+      "imgsLazy": 0,
+      "height": 4160
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 1,
+      "longTotal": 56
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 390,
+    "route": "/labs/scene-autopsy",
+    "entry": {
+      "cls": 0,
+      "imgs": 0,
+      "imgsNoDims": 0,
+      "imgsLazy": 0,
+      "height": 5288
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 1,
+      "longTotal": 57
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 390,
+    "route": "/labs/six-lenses",
+    "entry": {
+      "cls": 0,
+      "imgs": 0,
+      "imgsNoDims": 0,
+      "imgsLazy": 0,
+      "height": 3684
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 0,
+      "longTotal": 0
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 1440,
+    "route": "/",
+    "entry": {
+      "cls": 0,
+      "imgs": 3,
+      "imgsNoDims": 2,
+      "imgsLazy": 1,
+      "height": 6419
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 0,
+      "longTotal": 0
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 1440,
+    "route": "/films",
+    "entry": {
+      "cls": 0.0177,
+      "imgs": 1,
+      "imgsNoDims": 1,
+      "imgsLazy": 1,
+      "height": 1057
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 0,
+      "longTotal": 0
+    },
+    "shifts": [
+      {
+        "phase": "entry",
+        "v": 0.0177,
+        "t": 223,
+        "src": [
+          "DIV.filmList",
+          "P.filmFilterCount"
+        ]
+      }
+    ],
+    "errs": []
+  },
+  {
+    "width": 1440,
+    "route": "/films/the-truman-show?spoilers=major",
+    "entry": {
+      "cls": 0,
+      "imgs": 5,
+      "imgsNoDims": 1,
+      "imgsLazy": 5,
+      "height": 35138
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 2,
+      "longTotal": 232
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 1440,
+    "route": "/films/the-truman-show/article?spoilers=major",
+    "entry": {
+      "cls": 0.0008,
+      "imgs": 11,
+      "imgsNoDims": 0,
+      "imgsLazy": 11,
+      "height": 20508
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 1,
+      "longTotal": 91
+    },
+    "shifts": [
+      {
+        "phase": "entry",
+        "v": 0.0008,
+        "t": 298,
+        "src": [
+          "NAV.siteNav"
+        ]
+      }
+    ],
+    "errs": []
+  },
+  {
+    "width": 1440,
+    "route": "/films/the-truman-show/making",
+    "entry": {
+      "cls": 0,
+      "imgs": 1,
+      "imgsNoDims": 0,
+      "imgsLazy": 0,
+      "height": 57607
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 2,
+      "longTotal": 163
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 1440,
+    "route": "/methodology",
+    "entry": {
+      "cls": 0,
+      "imgs": 0,
+      "imgsNoDims": 0,
+      "imgsLazy": 0,
+      "height": 6628
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 1,
+      "longTotal": 77
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 1440,
+    "route": "/labs/living-frame",
+    "entry": {
+      "cls": 0,
+      "imgs": 0,
+      "imgsNoDims": 0,
+      "imgsLazy": 0,
+      "height": 4581
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 3,
+      "longTotal": 250
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 1440,
+    "route": "/labs/moral-lens",
+    "entry": {
+      "cls": 0,
+      "imgs": 0,
+      "imgsNoDims": 0,
+      "imgsLazy": 0,
+      "height": 2893
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 1,
+      "longTotal": 80
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 1440,
+    "route": "/labs/narrative-permission",
+    "entry": {
+      "cls": 0,
+      "imgs": 0,
+      "imgsNoDims": 0,
+      "imgsLazy": 0,
+      "height": 3556
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 0,
+      "longTotal": 0
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 1440,
+    "route": "/labs/relationship-observatory",
+    "entry": {
+      "cls": 0,
+      "imgs": 0,
+      "imgsNoDims": 0,
+      "imgsLazy": 0,
+      "height": 3581
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 1,
+      "longTotal": 60
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 1440,
+    "route": "/labs/scene-autopsy",
+    "entry": {
+      "cls": 0,
+      "imgs": 0,
+      "imgsNoDims": 0,
+      "imgsLazy": 0,
+      "height": 4021
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 2,
+      "longTotal": 136
+    },
+    "shifts": [],
+    "errs": []
+  },
+  {
+    "width": 1440,
+    "route": "/labs/six-lenses",
+    "entry": {
+      "cls": 0,
+      "imgs": 0,
+      "imgsNoDims": 0,
+      "imgsLazy": 0,
+      "height": 3151
+    },
+    "reading": {
+      "cls": 0,
+      "longTasks": 1,
+      "longTotal": 63
+    },
+    "shifts": [],
+    "errs": []
+  }
+]

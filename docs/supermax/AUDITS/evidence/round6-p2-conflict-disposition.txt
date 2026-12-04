@@ -1,0 +1,30 @@
+P2 conflict disposition — REGE d51648b (f834eeb3) × MAX2 a273cd0 (e81caa50), base main 4fc661b.
+Derived with: git merge-tree --write-tree --name-only <REGE> <E81>  (8 content conflicts, reproducible).
+
+Real reconciliation cost = diff(REGE version, E81 version), NOT diff-vs-main:
+  file                              REGE-vs-E81   changed-vs-main(REGE/E81)   recommended disposition
+  scripts/run-regression-tests.mjs        6 lines      5 / 1                  UNION of both test lists (no test may be dropped)
+  src/app/page.tsx                     1005 lines     15 / 1004               take E81 structure; re-apply REGE's manifest-alt delta
+  src/components/film-article/article-view.tsx 434    12 / 434                take E81 structure; re-apply REGE's 12-line helper delta
+  src/components/film-modules/film-module-renderer.tsx 14      12 / 14        take E81 (passes context to StoryModuleView); rest is prop-order only
+  src/components/film-modules/final-synthesis-view.tsx 3       11 / 14        union: E81 ledger + REGE confidence label decision
+  src/components/film-modules/module-components.tsx   35       25 / 40        UNION: E81 story/beat ledgers + REGE accessibleImageAlt
+  src/lib/evidence-reliability.ts         3 lines    239 / 236                take REGE (superset: interview/secondary/production-doc source-class map)
+  src/lib/presentation-labels.ts        146 lines    148 / 10                 take REGE (superset: accessibleImageAlt, supportLineQualifiers, evidenceBasisCaveatLabels)
+
+KEY DE-RISKING FINDINGS
+1. evidence-reliability.ts looked like the hardest conflict (239 vs 236 changed lines vs main) but the two
+   implementations CONVERGED: REGE vs E81 differ by only 3 lines — REGE adds source-class mappings
+   interview:"mediated", secondary:"reported", "production-doc":"reported". Take REGE. Trivial.
+2. film-module-renderer.tsx's 14-line diff is almost entirely PROP ORDER (context/module swapped) — semantically
+   identical. The only functional difference: E81 passes context to StoryModuleView. Take E81.
+3. N3 (hand-written alt) IS ALREADY FIXED IN REGE, systematically, in three files:
+     - article-view.tsx: alt={accessibleImageAlt(view.alt)} instead of hand-written prefix
+     - module-components.tsx: alt={accessibleImageAlt(art.alt)} instead of "Иллюстрация ИИ, не кадр из фильма."
+     - src/app/page.tsx: alt={lensMasterAsset.alt}/{heroMasterAsset.alt}/{craftMasterAsset.alt} from the manifest
+   E81 has NONE of the three helpers in presentation-labels (grep count 0). The assembled candidate kept E81's
+   hand-written alt (accessibleImageAlt count 0, hand-written count 1) => N3 is a DISPOSITION outcome, not missing work.
+   accessibleImageAlt is smarter than the hand-written form: it skips the prefix when the alt already states
+   "not a frame" (statesNotAFrame) and honours sourceKind.
+4. Both branches have ClaimLedgerNote (3 referencing files each). E81 additionally places it on Story summary and
+   each beat; REGE uses a plain confidence span for observations. The union must keep BOTH placements.

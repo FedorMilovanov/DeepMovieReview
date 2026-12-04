@@ -50,7 +50,10 @@ import {
 export type FilmModuleRenderContext = {
   evidenceById?: ReadonlyMap<string, EvidenceRecord>;
   formatTimecode?: (seconds: number) => string;
-  /** Reader's level: an anchor above it must not be rendered, even as a title. */
+  /**
+   * Reader's level: an anchor above it must not be rendered, even as a title.
+   * Omitting it means NONE, not "no boundary" — see `resolveSupport`.
+   */
   spoilerLevel?: SpoilerLevel;
   /** Already-projected production/context sources; never film evidence. */
   sourcesById?: ReadonlyMap<string, SourcesMethodModule["sources"][number]>;
@@ -63,8 +66,13 @@ function resolveSupport(
   context: FilmModuleRenderContext | undefined,
 ): ResolvedSupport[] {
   if (!support || !context?.evidenceById) return [];
+  // Fail closed. An absent level used to mean "reveal everything", so a caller
+  // that forgot one prop published every anchor above the reader's boundary.
+  // Measured on the fixture package: without a level the rendered modules
+  // emitted «Material concealment» (MINOR) at NONE and «Repair requires truth»
+  // (MAJOR) at MINOR. An unknown level is the strictest one, never the loosest.
   const revealable = (record: EvidenceRecord) =>
-    !context.spoilerLevel || canRevealSpoiler(context.spoilerLevel, record.spoilerLevel);
+    canRevealSpoiler(context.spoilerLevel ?? "NONE", record.spoilerLevel);
   const resolved: ResolvedSupport[] = [];
   for (const id of support.evidenceIds) {
     const record = context.evidenceById.get(id);

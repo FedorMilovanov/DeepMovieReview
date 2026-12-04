@@ -1,0 +1,33 @@
+{
+  "question": "does the 30000 -> 60000 ms NATIVE_BASELINE_TIMEOUT_MS raise hide a product regression?",
+  "head": "1ee96f5963f8e1ec145c138ae674a2b9ed7ce00e",
+  "route": "/films/the-truman-show?spoilers=none",
+  "server": "local production build on :3919 (product blobs identical to the candidate for this route)",
+  "runs": [
+    {
+      "http": 200,
+      "ttfbSeconds": 0.026061,
+      "totalSeconds": 0.026605,
+      "bytes": 243293
+    },
+    {
+      "http": 200,
+      "ttfbSeconds": 0.021459,
+      "totalSeconds": 0.021553,
+      "bytes": 243293
+    },
+    {
+      "http": 200,
+      "ttfbSeconds": 0.022486,
+      "totalSeconds": 0.023087,
+      "bytes": 243293
+    }
+  ],
+  "verdict": "infrastructure accommodation, not a masked product defect: product SSR is ~1000x below even the former 30 s limit",
+  "limits": [
+    "the >30 s stall cause on the macOS runner is UNMEASURED",
+    "a local measurement does not transfer to the macOS runner",
+    "raising a limit is the owner's decision (#146), not an agent's"
+  ],
+  "classification": "infrastructure limit — must not be reported as a product PASS"
+}

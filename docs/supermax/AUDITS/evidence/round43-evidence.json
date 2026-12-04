@@ -1,0 +1,123 @@
+{
+  "round": 43,
+  "date": "2026-12-02",
+  "branch": "arena/070bf537-deepmoviereview",
+  "base": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+  "headBeforeRound": "cd3debf",
+  "standard": {
+    "file": "ARENA_AGENT_MASTER_PROMPT.md",
+    "repo": "FedorMilovanov/AuditRepo",
+    "ref": "f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8",
+    "bytes": 28651,
+    "rereadThisRound": true,
+    "byteIdenticalToPriorRead": true,
+    "copiedIntoDeepMovieReview": false
+  },
+  "hostedRunRead": {
+    "id": 46798430179,
+    "revision": "cd3debf",
+    "durationMinutes": 52,
+    "conclusion": "failure",
+    "appShellStep17": "failure at PDF inspection",
+    "readerChromium": "93/93",
+    "mobileChromium": "16/16",
+    "readingQuality": "23/23",
+    "fullCodeQLJavascript": "SUCCESS (D48 confirmed on runner)",
+    "green": [
+      "Actual AT windows-2022",
+      "Rendered contrast chromium/firefox/webkit",
+      "CodeQL python/actions",
+      "Swift CodeQL"
+    ],
+    "failures": [
+      "app-shell step 17 (PDF inspection, D50)",
+      "Actual AT macos-15 (D51, new phase)",
+      "Native iOS Safari (D42, known)"
+    ]
+  },
+  "defects": {
+    "D50": {
+      "status": "FIXED_LOCALLY + GATED",
+      "summary": "Python PDF inspector required a claim R31b removed from the product; replaced by two stricter measured requirements; inspector 17/17 exit 0; regression gate 190/190, mutation 190/189/1 restored",
+      "ciBlocker": true
+    },
+    "D51": {
+      "status": "INSTRUMENT FIXED + GATED; hosted failure BLOCKED_WITH_EVIDENCE",
+      "summary": "Native Safari readiness timeout named only the URL, making the hosted failure unattributable; now appends last observed {href,readyState,fonts}; deadline pinned at 90s, not raised; 3 gates, 3 mutations caught",
+      "ciBlocker": false
+    },
+    "D47": {
+      "status": "CLOSED_RUNNER_CONFIRMED",
+      "summary": "reader-chromium 93/93 on cd3debf"
+    },
+    "D48": {
+      "status": "CLOSED_RUNNER_CONFIRMED",
+      "summary": "Full CodeQL javascript SUCCESS on cd3debf"
+    },
+    "D49": {
+      "status": "BLOCKED_WITH_EVIDENCE",
+      "summary": "R42 VoiceOver bridge timeout; deadline not raised; superseded in phase by D51 which got further"
+    }
+  },
+  "localGates": {
+    "npmTest": {
+      "batch1": 149,
+      "batch2": 190,
+      "total": 339,
+      "fail": 0,
+      "exit": 0,
+      "note": "+3 D51 gates over the 336 baseline; ffmpeg/ffprobe on PATH from /tmp/r41-bin as CI installs via apt"
+    },
+    "lint": {
+      "warnings": 0,
+      "errors": 0,
+      "files": 221,
+      "exit": 0
+    },
+    "typecheck": {
+      "exit": 0
+    },
+    "build": {
+      "exit": 0
+    },
+    "pdfInspector": {
+      "pass": 17,
+      "fail": 0,
+      "exit": 0,
+      "backend": "PyMuPDF 2.2 / MuPDF 1.28.6"
+    },
+    "deepLink": {
+      "runs": 72,
+      "failures": 0
+    },
+    "routeStability": {
+      "measured": 28,
+      "absent": 8,
+      "failures": 0
+    },
+    "readerHandover": {
+      "runs": 12,
+      "overBudget": 0,
+      "maxCls": 0.02,
+      "observedCls": 0.0008,
+      "landingTopPx": 194
+    },
+    "spoilerContract": {
+      "rows": 10,
+      "withheldSentences": 1937,
+      "leaks": 0,
+      "controls": "8/8"
+    }
+  },
+  "filesChangedThisRound": [
+    "scripts/inspect-reading-pdf.py",
+    "scripts/lib/safari-desktop.mjs",
+    "tests/regression.test.ts",
+    "tests/style-contract.test.mjs"
+  ],
+  "notConfirmed": [
+    "browser-audit.mjs and test:a11y and the four reader gates have still never executed in CI (step 17 died at PDF inspection, before them) — UNKNOWN in CI a fourth round",
+    "Firefox/WebKit locally BLOCKED_WITH_EVIDENCE; contrast passed on all three engines on hosted runners",
+    "Native iOS Safari (D42) and the macos-15 AT hosted failure (D51) are native-stand owner items, not reproduced locally"
+  ]
+}

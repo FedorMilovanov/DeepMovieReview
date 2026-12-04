@@ -1,0 +1,76 @@
+{
+  "metrics": {
+    "oswald": {
+      "family": "\"Oswald Variable\"",
+      "width": 917,
+      "asc": 119,
+      "desc": 29,
+      "resolved": "100px \"Oswald Variable\""
+    },
+    "inter": {
+      "family": "\"Inter Variable\"",
+      "width": 1196,
+      "asc": 97,
+      "desc": 24,
+      "resolved": "100px \"Inter Variable\""
+    },
+    "arial": {
+      "family": "Arial",
+      "width": 1265,
+      "asc": 93,
+      "desc": 24,
+      "resolved": "100px Arial"
+    },
+    "arialNarrow": {
+      "family": "\"Arial Narrow\"",
+      "width": 1265,
+      "asc": 93,
+      "desc": 24,
+      "resolved": "100px \"Arial Narrow\""
+    },
+    "helvetica": {
+      "family": "\"Helvetica Neue\"",
+      "width": 1265,
+      "asc": 93,
+      "desc": 24,
+      "resolved": "100px \"Helvetica Neue\""
+    },
+    "sans": {
+      "family": "sans-serif",
+      "width": 1265.381,
+      "asc": 93,
+      "desc": 24,
+      "resolved": "100px sans-serif"
+    },
+    "loaded": [
+      "Inter Variable:unloaded",
+      "Inter Variable:loaded",
+      "Inter Variable:unloaded",
+      "Inter Variable:unloaded",
+      "Inter Variable:unloaded",
+      "Inter Variable:unloaded",
+      "Inter Variable:loaded",
+      "Oswald Variable:unloaded",
+      "Oswald Variable:loaded",
+      "Oswald Variable:unloaded",
+      "Oswald Variable:unloaded",
+      "Oswald Variable:loaded"
+    ],
+    "displayStack": "\"Oswald Variable\", \"Arial Narrow\", \"Aptos Narrow\", \"Helvetica Neue\", Arial, sans-serif",
+    "bodyStack": "\"Inter Variable\", Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"
+  },
+  "osw": {
+    "name": "Oswald Metric Fallback",
+    "sizeAdjust": 0.724901185770751,
+    "asc": 1.6416030534351143,
+    "desc": 0.4000545256270447,
+    "css": "@font-face{font-family:\"Oswald Metric Fallback\";src:local(\"Arial\"),local(\"Liberation Sans\"),local(\"DejaVu Sans\");size-adjust:72.49%;ascent-override:164.16%;descent-override:40.01%;line-gap-override:0%;}"
+  },
+  "intr": {
+    "name": "Inter Metric Fallback",
+    "sizeAdjust": 0.9454545454545454,
+    "asc": 1.0259615384615384,
+    "desc": 0.25384615384615383,
+    "css": "@font-face{font-family:\"Inter Metric Fallback\";src:local(\"Arial\"),local(\"Liberation Sans\"),local(\"DejaVu Sans\");size-adjust:94.55%;ascent-override:102.60%;descent-override:25.38%;line-gap-override:0%;}"
+  }
+}

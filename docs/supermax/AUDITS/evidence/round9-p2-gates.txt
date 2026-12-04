@@ -1,0 +1,26 @@
+ROUND 9 — P2 UNION FINAL GATES (worktree /tmp/wt-p2, REGE d51648b x E81 a273cd0)
+State: 8 conflicts resolved + 3 merge-born duplicate fixes + N3 scene-study + N2 candidate resolution.
+
+tsc --noEmit exit: 0
+npm run lint exit: 0
+Found 0 warnings and 0 errors.
+Finished in 408ms on 246 files with 16 rules using 2 threads.
+
+Domain tests (scripts/run-regression-tests.mjs, UNION of 5 suites):
+ℹ tests 238
+ℹ pass 238
+ℹ fail 0
+
+Production build (DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_INDEXING_ENABLED=true): exit 0
+✓ Compiled successfully in 13.3s
+  Generating static pages using 1 worker (0/23) ...
+  Generating static pages using 1 worker (5/23) 
+  Generating static pages using 1 worker (11/23) 
+
+Native axe gate (scripts/accessibility-audit.mjs, chromium, BASE_URL=:3818):
+axe: 25 scans; 0 separate rendered assessments; 4 failures. Raw incomplete results retained; see a11y-report/summary.json.
+Violation set vs baseline a273cd0 (axe-e81-alone-summary.json): IDENTICAL=True
+  chromium-1440 appendix-open landmark-unique (AXE-1 duplicate breadcrumbs)
+  chromium-390  appendix-open landmark-unique (AXE-1)
+  + AXE-2 stale canonical-qualifications assertion (both viewports) => 4 failures total
+No NEW axe failures introduced by the union. AXE-1/AXE-2 fixes live in ENG (P4), not P2.

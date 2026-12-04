@@ -1,0 +1,89 @@
+{
+  "base": "http://127.0.0.1:3717",
+  "routes": [
+    {
+      "route": "/",
+      "animations": 0,
+      "running": 0,
+      "perceptible": 0,
+      "settled": 0
+    },
+    {
+      "route": "/films",
+      "animations": 0,
+      "running": 0,
+      "perceptible": 0,
+      "settled": 0
+    },
+    {
+      "route": "/films/the-truman-show",
+      "animations": 0,
+      "running": 0,
+      "perceptible": 0,
+      "settled": 0
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=full",
+      "animations": 2,
+      "running": 2,
+      "perceptible": 0,
+      "settled": 2
+    },
+    {
+      "route": "/films/the-truman-show/making",
+      "animations": 0,
+      "running": 0,
+      "perceptible": 0,
+      "settled": 0
+    }
+  ],
+  "violations": [],
+  "controls": [
+    {
+      "route": "/",
+      "planted": 1,
+      "detected": true,
+      "reasons": [
+        "infinite repeat under reduced motion",
+        "translateY delta 40"
+      ]
+    },
+    {
+      "route": "/films",
+      "planted": 1,
+      "detected": true,
+      "reasons": [
+        "infinite repeat under reduced motion",
+        "translateY delta 40"
+      ]
+    },
+    {
+      "route": "/films/the-truman-show",
+      "planted": 1,
+      "detected": true,
+      "reasons": [
+        "infinite repeat under reduced motion",
+        "translateY delta 40"
+      ]
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=full",
+      "planted": 1,
+      "detected": true,
+      "reasons": [
+        "infinite repeat under reduced motion",
+        "translateY delta 40"
+      ]
+    },
+    {
+      "route": "/films/the-truman-show/making",
+      "planted": 1,
+      "detected": true,
+      "reasons": [
+        "infinite repeat under reduced motion",
+        "translateY delta 40"
+      ]
+    }
+  ],
+  "completed": true
+}

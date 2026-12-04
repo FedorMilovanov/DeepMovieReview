@@ -1,0 +1,47 @@
+{
+  "file": "scripts/lib/build-identity.mjs",
+  "sha256": "94adab935812d5efabf246a226b55a7a9f4fb42591c394ecac1dd378422e0aca",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M149 status 200 accepted without content",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M150 content mismatch read as UNMEASURED",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M151 unreadable local manifest treated as match",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M152 readiness accepts a foreign build",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M153 readiness ignores identity entirely",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M154 exited preview keeps waiting",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M155 budget exhaustion returns instead of failing",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M156 foreign build retried until the budget ends",
+      "killed": true,
+      "failingTests": 1
+    }
+  ]
+}

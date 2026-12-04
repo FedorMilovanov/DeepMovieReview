@@ -1,0 +1,44 @@
+{
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M178 manifest part ids unvalidated",
+      "file": "scripts/lib/evidence-receipt.mjs",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M179 repository slug unvalidated",
+      "file": "scripts/read-evidence-receipt.mjs",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M180 API path unconstrained",
+      "file": "scripts/read-evidence-receipt.mjs",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M181 annotation id unvalidated",
+      "file": "scripts/read-evidence-receipt.mjs",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M182 pagination stops at first page",
+      "file": "scripts/read-evidence-receipt.mjs",
+      "killed": true,
+      "failingTests": 1
+    }
+  ],
+  "firstRunSurvivors": {
+    "survived": [
+      "M180 API path unconstrained",
+      "M182 pagination stops at first page"
+    ],
+    "cause": "the test never exercised a multi-page read nor the API path guard, so both were unprotected",
+    "repair": "multi-page pagination and the path allowlist are now executed directly",
+    "secondRun": "5/5 killed"
+  }
+}

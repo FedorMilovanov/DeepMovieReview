@@ -1,0 +1,147 @@
+{
+ "measuredAt": "2026-12-01",
+ "heads": {
+  "octant070": "2a36947070391b2ff4e79e1665de4f5bbe529457",
+  "candidate160": "4a09e96a5102164998b601711d89788c3fea56f7",
+  "dcd": "393269144685ec70bc33777e7aea57f59f309ab1",
+  "main": "4fc661bfb564318bee37c0df771a5e32c9069dd6"
+ },
+ "method": "git show <rev>:<path>, byte comparison",
+ "files": [
+  {
+   "path": "scripts/deep-link-landing-audit.mjs",
+   "mineBytes": 6153,
+   "dcdBytes": 6153,
+   "candidateBytes": null,
+   "mineVsDcd": "identical",
+   "dcdVsCandidate": "absent-in-candidate",
+   "mineVsCandidate": "absent-in-candidate"
+  },
+  {
+   "path": "scripts/route-stability-audit.mjs",
+   "mineBytes": 5420,
+   "dcdBytes": 6025,
+   "candidateBytes": null,
+   "mineVsDcd": "differs",
+   "dcdVsCandidate": "absent-in-candidate",
+   "mineVsCandidate": "absent-in-candidate"
+  },
+  {
+   "path": "scripts/sync-self-hosted-fonts.mjs",
+   "mineBytes": 3837,
+   "dcdBytes": 3837,
+   "candidateBytes": null,
+   "mineVsDcd": "identical",
+   "dcdVsCandidate": "absent-in-candidate",
+   "mineVsCandidate": "absent-in-candidate"
+  },
+  {
+   "path": "src/components/reader-initial-anchor.tsx",
+   "mineBytes": 4994,
+   "dcdBytes": 4994,
+   "candidateBytes": null,
+   "mineVsDcd": "identical",
+   "dcdVsCandidate": "absent-in-candidate",
+   "mineVsCandidate": "absent-in-candidate"
+  },
+  {
+   "path": "src/app/layout.tsx",
+   "mineBytes": 6527,
+   "dcdBytes": 7336,
+   "candidateBytes": 4890,
+   "mineVsDcd": "differs",
+   "dcdVsCandidate": "differs",
+   "mineVsCandidate": "differs"
+  },
+  {
+   "path": "src/components/film-index-filter.tsx",
+   "mineBytes": 3139,
+   "dcdBytes": 4199,
+   "candidateBytes": 3642,
+   "mineVsDcd": "differs",
+   "dcdVsCandidate": "differs",
+   "mineVsCandidate": "differs"
+  },
+  {
+   "path": "src/components/film-comparison.tsx",
+   "mineBytes": 6848,
+   "dcdBytes": 6951,
+   "candidateBytes": 6428,
+   "mineVsDcd": "differs",
+   "dcdVsCandidate": "differs",
+   "mineVsCandidate": "differs"
+  },
+  {
+   "path": "scripts/lib/art-references.mjs",
+   "mineBytes": 1323,
+   "dcdBytes": null,
+   "candidateBytes": null,
+   "mineVsDcd": "absent-in-dcd",
+   "dcdVsCandidate": "absent-in-dcd",
+   "mineVsCandidate": "absent-in-candidate"
+  },
+  {
+   "path": "scripts/film001-audit.mjs",
+   "mineBytes": 25930,
+   "dcdBytes": 26450,
+   "candidateBytes": 26168,
+   "mineVsDcd": "differs",
+   "dcdVsCandidate": "differs",
+   "mineVsCandidate": "differs"
+  },
+  {
+   "path": "scripts/style-fingerprint.mjs",
+   "mineBytes": 21811,
+   "dcdBytes": 19006,
+   "candidateBytes": 19006,
+   "mineVsDcd": "differs",
+   "dcdVsCandidate": "identical",
+   "mineVsCandidate": "differs"
+  },
+  {
+   "path": "scripts/lib/rendered-contrast.mjs",
+   "mineBytes": 49377,
+   "dcdBytes": 48565,
+   "candidateBytes": 47340,
+   "mineVsDcd": "differs",
+   "dcdVsCandidate": "differs",
+   "mineVsCandidate": "differs"
+  },
+  {
+   "path": "tests/regression.test.ts",
+   "mineBytes": 321976,
+   "dcdBytes": 339290,
+   "candidateBytes": 353134,
+   "mineVsDcd": "differs",
+   "dcdVsCandidate": "differs",
+   "mineVsCandidate": "differs"
+  },
+  {
+   "path": "tests/style-contract.test.mjs",
+   "mineBytes": 70378,
+   "dcdBytes": 83417,
+   "candidateBytes": 83247,
+   "mineVsDcd": "differs",
+   "dcdVsCandidate": "differs",
+   "mineVsCandidate": "differs"
+  },
+  {
+   "path": "package.json",
+   "mineBytes": 2345,
+   "dcdBytes": 2393,
+   "candidateBytes": 2549,
+   "mineVsDcd": "differs",
+   "dcdVsCandidate": "differs",
+   "mineVsCandidate": "differs"
+  },
+  {
+   "path": "src/lib/site-publication-policy.ts",
+   "mineBytes": 3120,
+   "dcdBytes": 3128,
+   "candidateBytes": 3128,
+   "mineVsDcd": "differs",
+   "dcdVsCandidate": "identical",
+   "mineVsCandidate": "differs"
+  }
+ ]
+}

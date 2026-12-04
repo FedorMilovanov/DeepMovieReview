@@ -1,0 +1,66 @@
+{
+  "counts": {
+    "total": 8,
+    "adds": 5,
+    "removes": 3,
+    "attrs": 0
+  },
+  "muts": [
+    {
+      "t": 602,
+      "kind": "add",
+      "node": "NEXT-ROUTE-ANNOUNCER",
+      "parent": "HTML > BODY",
+      "h": 0
+    },
+    {
+      "t": 612,
+      "kind": "remove",
+      "node": "DETAILS.siteMenuFallback",
+      "parent": "HTML > BODY > DIV.appShell > HEADER.siteHeader",
+      "h": 0
+    },
+    {
+      "t": 612,
+      "kind": "add",
+      "node": "BUTTON.menuButton",
+      "parent": "HTML > BODY > DIV.appShell > HEADER.siteHeader",
+      "h": 44
+    },
+    {
+      "t": 612,
+      "kind": "remove",
+      "node": "NAV.sectionShell.articleOutline",
+      "parent": "BODY > DIV.appShell > MAIN#main > ARTICLE.articleShell",
+      "h": 0
+    },
+    {
+      "t": 612,
+      "kind": "remove",
+      "node": "DIV.readingOutline",
+      "parent": "BODY > DIV.appShell > MAIN#main > ARTICLE.articleShell",
+      "h": 0
+    },
+    {
+      "t": 612,
+      "kind": "add",
+      "node": "DIV.readingOutline",
+      "parent": "BODY > DIV.appShell > HEADER.siteHeader > DIV#reading-outline-slot.readingOutlineSlot",
+      "h": 44
+    },
+    {
+      "t": 612,
+      "kind": "add",
+      "node": "DIV.QhjdFG_lens",
+      "parent": "HTML > BODY",
+      "h": 900
+    },
+    {
+      "t": 641,
+      "kind": "add",
+      "node": "SCRIPT",
+      "parent": "HTML > HEAD",
+      "h": 0
+    }
+  ]
+}

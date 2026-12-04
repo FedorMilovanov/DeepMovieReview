@@ -1,0 +1,93 @@
+[
+  {
+    "id": "M1",
+    "mutation": "порог провала поднят до 400 px",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 4"
+  },
+  {
+    "id": "M2",
+    "mutation": "порог яркости поднят до 200",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 2"
+  },
+  {
+    "id": "M3",
+    "mutation": "минимум сегментов поднят до 50",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 4"
+  },
+  {
+    "id": "M4",
+    "mutation": "порог покрытия поднят до 0.9",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 4"
+  },
+  {
+    "id": "M5",
+    "mutation": "дробный DPR выброшен из матрицы",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 3"
+  },
+  {
+    "id": "M6",
+    "mutation": "hover сведён к одному устоявшемуся кадру",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 3"
+  },
+  {
+    "id": "M7",
+    "mutation": "ячейка проходит, если прошёл любой кадр",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 2"
+  },
+  {
+    "id": "M8",
+    "mutation": "проверка оси CTA снята",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 2"
+  },
+  {
+    "id": "M9",
+    "mutation": "черновику разрешена ссылка",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 2"
+  },
+  {
+    "id": "M10",
+    "mutation": "NOT REVIEWED считается приёмкой",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 2"
+  },
+  {
+    "id": "M11",
+    "mutation": "пустой кроп считается чистым",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 2"
+  },
+  {
+    "id": "M12",
+    "mutation": "состояние crossfade выброшено из матрицы",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 3"
+  },
+  {
+    "id": "M13",
+    "mutation": "прибор пишет в исходники продукта",
+    "killed": true,
+    "exit": 1,
+    "failLine": "# fail 2"
+  }
+]

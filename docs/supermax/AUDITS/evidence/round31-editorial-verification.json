@@ -1,0 +1,181 @@
+{
+  "round": 31,
+  "date": "2026-12-01",
+  "candidate_verified": "4a09e96a5102164998b601711d89788c3fea56f7",
+  "main_branch_head": "b895eb91c7511b88e8a47a70127695bbfd93e47b",
+  "method": "every editorial CRITICAL re-measured on the extracted candidate tree; arithmetic and grep, not reading alone",
+  "confirmed": [
+    {
+      "id": "E1",
+      "class": "timecode disagrees with its own measurement",
+      "where": "the-truman-show-kitchen-session.ts:21,25,104",
+      "measurement": "3265.943 s = 54:25.94; 3226.152 s = 53:46.15",
+      "finding": "three labels say 53:46 for the 3265.943 s frame; 53:46 belongs to the neighbouring cocoa plate",
+      "gate": "a timecode written next to a measured second count agrees with it",
+      "candidate_offenders": 3,
+      "main_offenders": 0
+    },
+    {
+      "id": "E2",
+      "class": "internal process tokens in reader prose",
+      "where": "the-truman-show-article.ts closing; films/[slug]/page.tsx:139",
+      "finding": "«задача № 152», «залоченное издание», SHA-256 in prose, «не набираются руками», «Схема {schemaVersion}»",
+      "gate": "reader-facing prose carries no internal process tokens",
+      "candidate_offenders": 5,
+      "main_offenders": 0
+    },
+    {
+      "id": "E3",
+      "class": "date paradox",
+      "where": "the-truman-show-article.ts closing",
+      "finding": "published 30.10.2026 while the same paragraph reports a 04.11.2026 re-check with no distinction between the two events",
+      "remedy": "the closing now states publication first and frames the later count as a note update, not a new edition"
+    },
+    {
+      "id": "E4",
+      "class": "Hopper one day vs two days",
+      "where": "production.ts vs production-sources.ts (src-weir-2010, claim-hopper-was-fired-or-left)",
+      "finding": "the dossier proves one day (prod-hop-2, claim-hopper-cast) while three source records still say two days; id claim-hopper-two-days contradicts its own text",
+      "status": "confirmed by grep; owner = film-001 editorial, not fixed here because the competing claims need an editorial decision, not a mechanical edit"
+    },
+    {
+      "id": "E5",
+      "class": "unsourced quantitative claim",
+      "where": "the-fast-and-the-furious.ts:1584 and locator",
+      "finding": "NHTSA «не менее 135 погибших» appears twice with no claimId anywhere near it (regex over 400 chars: no match)",
+      "status": "confirmed; film 002 stays draft. Owner must attach a source or delete the number"
+    },
+    {
+      "id": "E6",
+      "class": "two surfaces state opposite facts",
+      "where": "the-truman-show-canonical.ts:1659",
+      "finding": "the card's editorial note said «Исходный файл здесь повторно не проверялся» while the registry and closing record the independent 04.11.2026 re-count",
+      "found_by": "rendered-HTML walk, not by the editors' reports",
+      "remedy": "note rewritten to agree with the registry; assertion added so the two surfaces cannot diverge again"
+    },
+    {
+      "id": "D26",
+      "class": "two surfaces state opposite facts (third instance)",
+      "where": "the-truman-show-canonical.ts:1342, final-synthesis qualifications",
+      "finding": "«Исходный файл в этой проверке недоступен» plus a hash literal, while the registry records the 04.11.2026 re-count",
+      "found_by": "rendered-HTML walk at spoilers=FULL after the first fix",
+      "remedy": "qualification rewritten; a phrase-level gate now walks every surface of the package"
+    },
+    {
+      "id": "D27",
+      "class": "method tokens in three more article paragraphs",
+      "where": "the-truman-show-article.ts:66,691,774",
+      "finding": "Matroska/DTS/frame-rate list and SHA-256 named three times in reader prose — the duplication the editors flagged",
+      "remedy": "method moved to the registry; every limitation kept, including «повторная проверка исходного файла … не означает повторного запуска самого детектора»",
+      "note": "two existing assertions demanded the algorithm name in prose; both moved to the substance, neither deleted"
+    }
+  ],
+  "gate_results": {
+    "internal_tokens": {
+      "main": {
+        "tree": "/home/user/DeepMovieReview",
+        "surfaces": 2,
+        "offenders": []
+      },
+      "candidate": {
+        "tree": "/tmp/r31-cand",
+        "surfaces": 5,
+        "offenders": [
+          "src/data/films/the-truman-show-article.ts: a hash algorithm name — Полный SHA-256 исходного файла независимо пересчитан 4 ноября 2026 год…",
+          "src/data/films/the-truman-show-article.ts: a hash algorithm name — Эти монтажные сопоставления имеют ограниченный смысл: повторная провер…",
+          "src/data/films/the-truman-show-article.ts: a tracker issue number — Текст опирается на данные о залоченном издании: 4 ноября 2026 года исх…",
+          "src/data/films/the-truman-show-article.ts: a hash algorithm name — Текст опирается на данные о залоченном издании: 4 ноября 2026 года исх…",
+          "src/data/films/the-truman-show-article.ts: the internal status word instead of «зафиксированное» — Текст опирается на данные о залоченном издании: 4 ноября 2026 года исх…",
+          "src/data/films/the-truman-show-article.ts: a note about how the numbers are produced — Текст опирается на данные о залоченном издании: 4 ноября 2026 года исх…",
+          "src/app/films/[slug]/page.tsx: schema serial in the crumb"
+        ]
+      },
+      "corrected": "first measurement under-reported: a regex for quoted literals mis-paired quotes across comments and skipped real prose. Replaced with a comment-aware scanner plus a fixture. MAIN 4 additional real offenders found and fixed; candidate count rose 5 → 7."
+    },
+    "timecode": {
+      "main_offenders": 0,
+      "candidate_offenders": 3,
+      "self_proof": "a fixture reproducing the copied label plus both false-positive classes (cross-reference to another session, scripture «Марк 10:43–44») runs inside the test, so a tree without sessions still exercises the detector"
+    },
+    "stale_denials": {
+      "main_offenders": 0,
+      "candidate_offenders": 3,
+      "surfaces_walked": "every src/data/films/the-truman-show*.ts file (21 in the candidate)",
+      "class": "a surface denying a verification the registry records"
+    }
+  },
+  "false_positives_found_and_fixed_in_my_own_gate": [
+    "matching \\d+:\\d\\d read the 00:35 prefix of 00:35:10 as minutes:seconds — 3 invented defects",
+    "inheriting an ancestor object's measurement judged a cross-reference to another session against this session's time — 1 invented defect",
+    "scripture «Марк 10:43–44» parsed as a timecode — 1 invented defect",
+    "the quoted-literal regex mis-paired quotes across comments and UNDER-reported: 0 SHA-256 hits in a file containing 3. Replaced with a comment-aware scanner; a fixture now proves a literal after a quoted comment is still seen"
+  ],
+  "rendered_verification": {
+    "route": "/films/the-truman-show/article",
+    "levels": {
+      "NONE": {
+        "visible_chars": 3647,
+        "hidden_sections": 9,
+        "closing_rendered": false,
+        "publication_date": false,
+        "recount": false,
+        "detector_caveat": false,
+        "hash_in_prose": false,
+        "codec_in_prose": false,
+        "stale_denial": false,
+        "internal_status": false,
+        "tracker_id": false
+      },
+      "MAJOR": {
+        "visible_chars": 23562,
+        "hidden_sections": 6,
+        "closing_rendered": false,
+        "publication_date": false,
+        "recount": false,
+        "detector_caveat": false,
+        "hash_in_prose": false,
+        "codec_in_prose": false,
+        "stale_denial": false,
+        "internal_status": false,
+        "tracker_id": false
+      },
+      "ENDING": {
+        "visible_chars": 54767,
+        "hidden_sections": 1,
+        "closing_rendered": false,
+        "publication_date": false,
+        "recount": true,
+        "detector_caveat": true,
+        "hash_in_prose": false,
+        "codec_in_prose": false,
+        "stale_denial": false,
+        "internal_status": false,
+        "tracker_id": false
+      },
+      "FULL": {
+        "visible_chars": 62074,
+        "hidden_sections": 0,
+        "closing_rendered": true,
+        "publication_date": true,
+        "recount": true,
+        "detector_caveat": true,
+        "hash_in_prose": false,
+        "codec_in_prose": false,
+        "stale_denial": false,
+        "internal_status": false,
+        "tracker_id": false
+      }
+    },
+    "note": "all four spoiler levels free of hash names, codec identifiers, stale denials, internal status words and tracker ids; the detector caveat survives at ENDING and FULL"
+  },
+  "final_gate_numbers": {
+    "regression": "179/179/0",
+    "premium": "69/69 (100/100)",
+    "route_stability": "28 measured / 8 absent / 0 failures",
+    "deep_link": "36 runs / 0 failures",
+    "axe": "33 Chromium scans / 0 violations; 2 failures are missing Firefox/WebKit executables",
+    "lint": "0/0 on 209 files",
+    "tsc": 0,
+    "build": 0
+  }
+}

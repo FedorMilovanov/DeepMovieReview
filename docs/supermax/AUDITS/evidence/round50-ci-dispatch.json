@@ -1,0 +1,90 @@
+{
+  "defect": "D59",
+  "round": 50,
+  "date": "2026-12-02",
+  "finding": "D56 removed intra-round cancellation, but inter-round cadence is still shorter than the longest job, so every round's push cancels the previous run before it can finish",
+  "measured": {
+    "jobDurationsFromRun46816040951": {
+      "assistive-desktop macos-15": 46.5,
+      "native-ios": 21.5,
+      "app-shell": 9.7
+    },
+    "appShellNote": "9.7 min is the FAILED duration (died at step 17); a full pass would be longer",
+    "roundCommitCadenceMinutes": [
+      {
+        "from": "532819b",
+        "to": "e3dedd9",
+        "minutes": 22.0
+      },
+      {
+        "from": "e3dedd9",
+        "to": "4c41bcd",
+        "minutes": 31.0
+      },
+      {
+        "from": "4c41bcd",
+        "to": "474861f",
+        "minutes": 0.5
+      },
+      {
+        "from": "474861f",
+        "to": "37e3de5",
+        "minutes": 38.9
+      },
+      {
+        "from": "37e3de5",
+        "to": "3478e4f",
+        "minutes": 0.5
+      }
+    ],
+    "onlyCompletedRun": "c4a3ccc — the next push came ~7 hours later (05:17 -> 12:43)"
+  },
+  "capabilityBoundary": {
+    "ciDispatchAttempt": "gh workflow run ci.yml --ref arena/070bf537-deepmoviereview => HTTP 422: Workflow does not have 'workflow_dispatch' trigger",
+    "mechanismControl": "gh workflow run secret-scan.yml --ref <same branch> => accepted, run 46904058712 event=workflow_dispatch on 532819b",
+    "reason": "GitHub accepts a dispatch only when the trigger exists on the DEFAULT branch; main's ci.yml has pull_request and push only",
+    "state": "INSTALLED_SMOKE_TEST_PASS — dispatch accepted, live run 46905120054 on b581ef0 in its own concurrency group",
+    "firstConclusionWasWrong": "inferred from a single 422 that the trigger must exist on the default branch, and published it; the post-change re-measurement refuted it in the same round",
+    "postChangeAttempt": "gh workflow run ci.yml --ref arena/070bf537-deepmoviereview AFTER adding the trigger => accepted, run 46905075962 event=workflow_dispatch on b581ef0",
+    "actualRule": "the workflow file must exist on the default branch; the trigger is read from the dispatched ref",
+    "repeatDispatch": "a second dispatch cancels the first (same ci-<ref> group): 46905075962 cancelled by my retry; dispatch once"
+  },
+  "fix": {
+    "change": ".github/workflows/ci.yml: +workflow_dispatch (7 added lines, nothing removed)",
+    "whyItHelps": "a dispatch run uses group ci-<ref> instead of ci-<PR number>, so later pushes to the PR branch do not cancel it",
+    "notChanged": [
+      "cancel-in-progress stays true (owner policy)",
+      "all 6 jobs",
+      "browser-audit, axe and the four reader gates",
+      "every timeout"
+    ],
+    "ownerAction": "none required on main; the remaining owner question is runner resource policy"
+  },
+  "validation": {
+    "yamlParse": "triggers = pull_request, push, workflow_dispatch; 6 jobs intact",
+    "bashSyntax": "47 run blocks checked, 0 failures",
+    "gate": "tests/style-contract.test.mjs 93 (+1)",
+    "mutations": {
+      "dispatch removed": "93/92/1",
+      "required job dropped": "93/92/1",
+      "concurrency ref fallback removed": "93/92/1",
+      "reader gate removed from chain": "93/92/1",
+      "restored": "93/93/0"
+    },
+    "gateSelfCorrection": "the first version asserted npm aliases (audit:deep-links) that the chain does not use; corrected to the real invocation paths and npm run test:a11y"
+  },
+  "limits": [
+    "the dispatched run has not completed, so the four reader gates, browser-audit and axe are still UNKNOWN in CI"
+  ],
+  "concurrencyProof": {
+    "push": "76e802d (correction commit) pushed to the PR branch",
+    "prGroupRunsOnB581ef0": {
+      "46905066742": "cancelled",
+      "46905066784": "cancelled"
+    },
+    "dispatchRunOnB581ef0": {
+      "46905120054": "queued — survived"
+    },
+    "conclusion": "a PR push cancels the PR concurrency group and does not touch the dispatch run: measured contrast, not inference"
+  }
+}

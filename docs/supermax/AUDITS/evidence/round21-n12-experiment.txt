@@ -1,0 +1,61 @@
+ROUND 21 — N12 TREATMENT TESTED: FIVE REMEDIES MEASURED, ONE WORKS
+Target: study/kitchen (GM-02 42232aa, production build on :3313) and /labs/scene-autopsy (d820fae, :3111).
+Method: CSS/HTML response interception in Playwright — the exact bytes a source change would serve,
+        without mutating any repository tree. No product code was edited; nothing to revert.
+Repetitions: 3 runs per cell unless noted. Raw: round21-{ab,cyr,reserve,block,preload,lab-confirm,minimal,font-metrics}.json
+Probes saved: round21-probe-preload.mjs, round21-probe-isolate.mjs
+
+== ISOLATION: WHAT ACTUALLY CAUSES THE SHIFT ==
+study/kitchen @390, one shift per load:
+  all resources live      CLS 0.1777
+  web fonts blocked       CLS 0.0000   <- cause is the font swap
+  images blocked          CLS 0.1777   <- images are NOT the cause
+  fonts+images blocked    CLS 0.0000
+Shift sources (y,height): studyPorthole [696,204]->[675,225]; studyStandfirst [516,156]->[519,130];
+  studyBench [801,99]->[780,120]; H1#study-title [416,70]->[414,80]; mono eyebrow [377,14]->[392,14].
+So THREE families re-wrap (display Oswald, body Inter, mono JetBrains), not just the lede.
+
+== REMEDY COMPARISON (study/kitchen @390, 3 runs each, all deterministic) ==
+remedy                                        | CLS    | typography after load        | verdict
+baseline (font-display: swap, no preload)     | 0.1777 | Inter+Oswald                 | defect
+metric fallback, Latin-calibrated size-adjust | 0.1777 | Inter+Oswald                 | NO EFFECT at 390
+metric fallback, Cyrillic-calibrated          | 0.1777 | Inter+Oswald                 | NO EFFECT at 390
+reserve min-block-size on .studyStandfirst    | 0.1714 | Inter+Oswald                 | barely helps
+font-display: optional                        | 0.0000 | FALLBACK kept on first visit| works, design cost
+preload all 6 font files                      | 0.0000 | Inter+Oswald (intact)        | WINNER
+preload subsets: inter only (2 files)         | 0.1612 | Inter+Oswald                 | residual shift
+preload subsets: inter+oswald (4 files)       | 0.1603 | Inter+Oswald                 | residual shift
+preload subsets: cyrillic only (2 files)      | 0.1620 | Inter+Oswald                 | residual shift
+
+Desktop @1440 (2-3 runs): baseline 0.0092 -> metric fallback 0.0018 -> preload 0.0000.
+Transfer check, /labs/scene-autopsy @390 (3 runs): baseline 0.0841 -> preload 0.0000, words 317 unchanged.
+
+== WHY THE METRIC FALLBACK FAILED AT 390 (measured, not assumed) ==
+With fonts blocked and the Cyrillic-calibrated override applied, the fallback face renders the lede
+text 9692px wide vs Inter 9739px (0.5% apart) — yet the lede still occupies 156.19px (6 lines) while
+live Inter occupies 130.16px (5 lines). Line breaking is per word, so near-equal total width does not
+guarantee equal wrap count. Metric overrides reduced desktop CLS by 80% but cannot cure a wrap-count
+difference at this width. Reserving one block also fails because H1, porthole, bench and the mono
+eyebrow re-wrap too.
+
+== THE VERIFIED RECIPE (not applied to the repo) ==
+Preload every font file the surface actually uses BEFORE first paint. On study/kitchen that is 6 files:
+  oswald-latin, oswald-cyrillic, inter-latin, inter-cyrillic, jetbrains-mono-latin, jetbrains-mono-cyrillic
+Partial sets leave ~0.16 CLS. With the full set: CLS 0.0000 at 390 and 1440, fonts still applied,
+word counts unchanged (342 / 317).
+Durable implementation for this repo (Next 16 App Router, React 19):
+  Option A (preferred): load the three families through next/font (local or google). Next emits the
+    preload links and a metric-matched fallback automatically and owns the hashed filenames.
+    Today src/app/layout.tsx:2-4 imports @fontsource-variable/* CSS instead, which ships
+    font-display: swap with NO preload — next/font is not used anywhere in src.
+  Option B (minimal diff): keep fontsource and emit ReactDOM.preload(href, {as:'font',type:'font/woff2',
+    crossOrigin:'anonymous'}) for each file. Caveat: the filenames are content-hashed per build, so
+    hardcoding them is brittle; Option A avoids that.
+Verification after the change: CLS at 390 and 1440, at least 3 runs, on the exact SHA.
+
+== HONEST LIMITS ==
+Interception simulates the served bytes, not a rebuilt tree; a real build must be re-measured.
+The sandbox resolves Arial/Arial Narrow/Helvetica to one installed sans, so fallback geometry here is
+not Android's Roboto; the preload result does not depend on that, the metric-fallback result does.
+Local server, warm cache, no network throttling; field CLS on real devices/networks is unmeasured.
+No Firefox/WebKit. GPU layer still unmounted (canvas=0). Product code, tests and deps untouched.

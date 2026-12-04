@@ -1,0 +1,89 @@
+{
+ "measuredAt": "2026-12-01",
+ "asked": "manager in #160: verify fail-closed canonical host and one SEO policy for DIVE/STUDY/SESSION",
+ "canonicalFailClosed": {
+  "defect": "DMR_SITE_INDEXING_ENABLED=true with no configured origin yields an indexable build whose canonical, sitemap and share URLs point at http://localhost:3000",
+  "presentIn": [
+   "main 4fc661b",
+   "070 before this round",
+   "candidate 4a09e96a"
+  ],
+  "policyFilesDifferOnlyByComment": true,
+  "matrix": [
+   {
+    "env": "both set",
+    "index": true,
+    "originBefore": "https://deepmoviereview.com",
+    "originAfter": "https://deepmoviereview.com"
+   },
+   {
+    "env": "vercel production",
+    "index": true,
+    "originBefore": "https://deepmoviereview.com",
+    "originAfter": "https://deepmoviereview.com"
+   },
+   {
+    "env": "vercel preview + stray flag",
+    "index": false,
+    "originBefore": "https://x.vercel.app",
+    "originAfter": "https://x.vercel.app"
+   },
+   {
+    "env": "nothing configured",
+    "index": false,
+    "originBefore": "http://localhost:3000",
+    "originAfter": "http://localhost:3000"
+   },
+   {
+    "env": "INDEXING=true, no origin",
+    "index": true,
+    "originBefore": "http://localhost:3000",
+    "originAfter": "THROWS"
+   },
+   {
+    "env": "INDEXING=true, blank origin",
+    "index": true,
+    "originBefore": "http://localhost:3000",
+    "originAfter": "THROWS"
+   },
+   {
+    "env": "INDEXING=true, malformed origin",
+    "index": true,
+    "originBefore": "THROWS",
+    "originAfter": "THROWS"
+   }
+  ],
+  "realBuildProof": {
+   "indexingTrueNoOrigin": "exit 1",
+   "indexingTrueWithOrigin": "exit 0",
+   "plainBuild": "exit 0"
+  },
+  "ciSafety": ".github/workflows/ci.yml sets DMR_SITE_INDEXING_ENABLED and DMR_SITE_URL together"
+ },
+ "followPolicy": {
+  "liveCandidate": {
+   "dive": "noindex, nofollow",
+   "study/kitchen": "noindex, nofollow",
+   "session": "noindex, follow"
+  },
+  "rule": "in a robots object with index:false, follow must be false or reference siteIndexingEnabled()",
+  "offendersMain": 0,
+  "offendersCandidate": [
+   "src/app/films/[slug]/page.tsx: follow: true",
+   "src/app/films/[slug]/session/page.tsx: follow: filmPackage.film.status === \"published\"",
+   "src/app/films/[slug]/session/[sessionId]/page.tsx: follow: filmPackage.film.status === \"published\""
+  ]
+ },
+ "dependabot": {
+  "apiStatus": 403,
+  "defaultBranchManifestAudit": {
+   "critical": 1,
+   "moderate": 1,
+   "total": 2,
+   "advisories": 8
+  },
+  "colleagueClaim": "14 moderate",
+  "reconciled": false,
+  "note": "only one manifest exists in the tree; the claim does not reproduce from it"
+ }
+}

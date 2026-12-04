@@ -1,0 +1,207 @@
+{
+  "head": "ef7ed599a0f21151723fba1766902ed2c8ad10c5",
+  "route": "/films/the-truman-show/dive",
+  "engine": "Chromium 153",
+  "controlCount": 46,
+  "hunk1Changes": [
+    {
+      "kind": "input[radio]",
+      "from": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "to": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(242, 238, 230)"
+      }
+    },
+    {
+      "kind": "input[radio]",
+      "from": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "to": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(242, 238, 230)"
+      }
+    },
+    {
+      "kind": "input[radio]",
+      "from": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "to": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(242, 238, 230)"
+      }
+    },
+    {
+      "kind": "input[radio]",
+      "from": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "to": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(242, 238, 230)"
+      }
+    },
+    {
+      "kind": "input[radio]",
+      "from": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "to": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(242, 238, 230)"
+      }
+    },
+    {
+      "kind": "input[radio]",
+      "from": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "to": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(242, 238, 230)"
+      }
+    },
+    {
+      "kind": "input[radio]",
+      "from": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "to": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(242, 238, 230)"
+      }
+    },
+    {
+      "kind": "input[radio]",
+      "from": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "to": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(242, 238, 230)"
+      }
+    },
+    {
+      "kind": "input[radio]",
+      "from": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "to": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(242, 238, 230)"
+      }
+    },
+    {
+      "kind": "input[radio]",
+      "from": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "to": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(242, 238, 230)"
+      }
+    },
+    {
+      "kind": "input[radio]",
+      "from": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "to": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(242, 238, 230)"
+      }
+    },
+    {
+      "kind": "input[radio]",
+      "from": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "to": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(242, 238, 230)"
+      }
+    },
+    {
+      "kind": "input[radio]",
+      "from": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "to": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(242, 238, 230)"
+      }
+    },
+    {
+      "kind": "input[radio]",
+      "from": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "to": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(242, 238, 230)"
+      }
+    },
+    {
+      "kind": "input[radio]",
+      "from": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "to": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(242, 238, 230)"
+      }
+    },
+    {
+      "kind": "input[radio]",
+      "from": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "to": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(242, 238, 230)"
+      }
+    },
+    {
+      "kind": "input[radio]",
+      "from": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "to": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(242, 238, 230)"
+      }
+    },
+    {
+      "kind": "input[radio]",
+      "from": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "to": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(242, 238, 230)"
+      }
+    }
+  ],
+  "hunk2Changes": []
+}

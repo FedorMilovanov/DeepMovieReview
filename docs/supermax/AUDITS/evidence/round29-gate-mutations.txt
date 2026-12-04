@@ -1,0 +1,22 @@
+R29 doc-path gate mutation proof (Node 24.22.3, branch arena/070bf537-deepmoviereview)
+
+--- baseline ---
+174 tests / 174 pass / 0 fail
+
+--- mutation 1: cite a bogus glob and a bogus concrete path in docs/09 ---
+174 / 173 / 1
+  docs/09-AGENT-BUILD-RULES.md: src/data/does-not-exist-*.ts
+  docs/09-AGENT-BUILD-RULES.md: src/lib/definitely-absent.ts
+
+--- mutation 2: remove the citation that a declared-absent path relies on ---
+174 / 173 / 1
+  stale absent-path declaration, no document cites it: src/lib/evidence-reliability.ts
+
+--- restored ---
+174 / 174 / 0
+
+--- serialisation ratchet mutation: move suspendSnap back to module scope ---
+style-contract: 85 / 81 / 4
+  AssertionError: revealVerticalScroll must not call module-scope suspendSnap
+--- restored ---
+style-contract: 85 / 85 / 0

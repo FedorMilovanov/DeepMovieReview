@@ -1,0 +1,3 @@
+Candidate d51648b×a273cd0 — npm run lint (eslint . --max-warnings=0 && oxlint --config .oxlintrc.json --deny-warnings .)
+Result: PASS, exit 0. eslint: 0 warnings/0 errors. oxlint: "Found 0 warnings and 0 errors. Finished in 645ms on 246 files with 16 rules using 2 threads."
+CI runs this exact gate (.github/workflows/ci.yml:92). Previously unverified locally; now confirmed green on the assembled candidate.

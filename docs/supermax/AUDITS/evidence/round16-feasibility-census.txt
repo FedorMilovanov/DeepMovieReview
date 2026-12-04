@@ -1,0 +1,47 @@
+ROUND 16 — FEASIBILITY CENSUS (repo @ main 4fc661b; live candidate :3111, GM-02 :3313)
+
+STACK (package.json):
+  next 16.4.3 | react 19.3.1 | motion 14.9.0 | @react-three/fiber 9.8.2 | @react-three/drei 10.7.9 | three 0.187.0 | tailwindcss 4.3.3
+
+TECHNIQUE CENSUS (files in src using each):
+  backdrop-filter: 5 | blur(: 7 | @react-three/fiber: 2 | useFrame: 2 | Canvas: 10
+  motion: 2 | view-transition: 3 | animation-timeline: 3 | prefers-reduced-motion: 19 | will-change: 5 | WebGL: 3
+
+CONCRETE STATE-OF-THE-ART COMPONENTS ALREADY IN PRODUCT:
+  src/components/experience/verdict-core.tsx — R3F Canvas + three/webgpu (WebGPU renderer) + motion + drei Float;
+    useFrame p95 frame sampling, error-boundary static fallback, eventless manager, freeze on reduced-motion, quality tiers.
+  src/components/labs/living-frame-depth-mesh.tsx — R3F + three/webgpu pointer-driven depth mesh, inspectDepth,
+    interval p95 benchmark, pointer-latency measurement, error-boundary fallback.
+  src/components/film-transition-link.tsx — motion animateView + Next useLinkStatus + View Transitions;
+    timer-based waitForNavigation (rAF suppressed during VT update callback) — correct VT semantics.
+  src/components/labs/six-lenses-lab.tsx — 6 lenses (STORY/PEOPLE/RELATIONSHIPS/IDEAS/MORAL WORLD/CRAFT),
+    spatial annotations x/y + target A/B/SPACE/OBJECT, keyboard handling.
+  src/components/labs/scene-autopsy-lab.tsx — evidence anchors x/y + observation/supports/limitation,
+    structured claim table ACT/MOTIVE/KNOWLEDGE/PRESSURE + FEATURED CLAIM.
+
+QUALITY GOVERNANCE (src/lib/experience-quality.ts):
+  GraphicsBackend = unknown | webgpu | webgl2 | none ; ExperienceTier = ULTRA | HIGH | MEDIUM | LITE
+  frameBudgetForTier: ULTRA 22ms | HIGH 26ms | MEDIUM 34ms | LITE infinity
+  ExperienceQualityProvider detects navigator.gpu (WebGPU), single motion/capability state machine, degradation ladder.
+
+CONTRACT (AGENTS.md): meaningful content/navigation/evidence/conclusions stay in semantic DOM; GPU is progressive
+  enhancement. Motion owns DOM/layout animation; Three/R3F owns GPU/3D; no overlap without architectural reason.
+
+CONTENT DEPTH (the 'powerful base', measured):
+  the-truman-show-production.ts: 8949 words, 167 source ids, 75691 bytes
+  the-truman-show article: 128 kind: blocks ; source records across data: 225 id: entries
+  scene-autopsy anchors carry observation+supports+limitation; claim tables ACT/MOTIVE/KNOWLEDGE/PRESSURE.
+
+LABS ROUTES (noindex R&D, render HTTP 200 on :3111 and :3313):
+  /labs/six-lenses /labs/living-frame /labs/scene-autopsy /labs/moral-lens /labs/narrative-permission /labs/relationship-observatory
+  Lab intros state the exact design philosophy the owner asks for:
+    six-lenses: 'ONE FRAME. SIX DIFFERENT ANALYTICAL QUESTIONS ... without six disconnected cards.'
+    living-frame: 'DEPTH MUST EARN ITS COST ... cheapest treatment ... without making reading wait for GPU.'
+    scene-autopsy: 'EVIDENCE SHOULD BE INSPECTABLE BEFORE A VERDICT IS PERSUASIVE ... semantic prototype ...'
+      'Depth, masks and relighting are deliberately absent until this evidence relationship works without [them].'
+
+VERDICT: the owner's vision is ~70% already prototyped in the product's own labs with state-of-the-art techniques
+  (WebGPU/R3F, Motion, View Transitions, scroll-driven animation, backdrop blur, quality tiers + p95 benchmarks,
+  reduced-motion, error-boundary fallbacks) and a deep content corpus. The gap is PROMOTION/INTEGRATION from
+  /labs (noindex) into the canonical reading path + real film stills in place of placeholder fixtures + content wiring.
+  Not a greenfield rewrite. Product code untouched; live screenshots only.

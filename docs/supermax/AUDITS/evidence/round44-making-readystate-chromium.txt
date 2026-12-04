@@ -1,0 +1,45 @@
+{
+ "condition": "reflow320",
+ "width": 320,
+ "dpr": 3,
+ "domContentLoadedMs": 333,
+ "readyCompleteMs": 387,
+ "timedOut": false,
+ "lastObserved": {
+  "href": "http://127.0.0.1:3717/films/the-truman-show/making",
+  "readyState": "complete",
+  "fonts": "loaded"
+ },
+ "failedRequests": [],
+ "stillPending": []
+}
+{
+ "condition": "zoom200",
+ "width": 480,
+ "dpr": 2,
+ "domContentLoadedMs": 313,
+ "readyCompleteMs": 331,
+ "timedOut": false,
+ "lastObserved": {
+  "href": "http://127.0.0.1:3717/films/the-truman-show/making",
+  "readyState": "complete",
+  "fonts": "loaded"
+ },
+ "failedRequests": [],
+ "stillPending": []
+}
+{
+ "condition": "desktop",
+ "width": 1440,
+ "dpr": 1,
+ "domContentLoadedMs": 226,
+ "readyCompleteMs": 291,
+ "timedOut": false,
+ "lastObserved": {
+  "href": "http://127.0.0.1:3717/films/the-truman-show/making",
+  "readyState": "complete",
+  "fonts": "loaded"
+ },
+ "failedRequests": [],
+ "stillPending": []
+}

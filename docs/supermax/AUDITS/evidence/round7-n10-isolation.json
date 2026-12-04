@@ -1,0 +1,32 @@
+{
+  "baseline-1440": {
+    "cls": 0.2893,
+    "scrollY": 2059,
+    "targetTop": -342
+  },
+  "reduced-motion-1440": {
+    "cls": 0.2342,
+    "scrollY": 1523,
+    "targetTop": 194
+  },
+  "images-blocked-1440": {
+    "cls": 0.2893,
+    "scrollY": 2059,
+    "targetTop": -342
+  },
+  "baseline-390": {
+    "cls": 0.5,
+    "scrollY": 1805,
+    "targetTop": -328
+  },
+  "reduced-motion-390": {
+    "cls": 0.4064,
+    "scrollY": 1304,
+    "targetTop": 173
+  },
+  "images-blocked-390": {
+    "cls": 0.5,
+    "scrollY": 1805,
+    "targetTop": -328
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "chooseFilmLink": [
+    "#films"
+  ],
+  "filmsAnchor": true,
+  "filmRow": 0,
+  "filmsLinks": 1,
+  "reelLinks": [
+    {
+      "href": "/films/the-truman-show",
+      "text": "01Шоу Трумана1998Открыть разбо"
+    }
+  ],
+  "keyboardReachFilmCard": {
+    "tabs": 9,
+    "href": "/films/the-truman-show",
+    "cls": "coverReelLink"
+  }
+}

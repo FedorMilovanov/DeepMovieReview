@@ -1,0 +1,64 @@
+{
+  "source": "CI run 47259371049 on 913164d, job 144796538603 Actual AT (macos-15)",
+  "channel": "safari-voiceover / native Safari page+fonts readiness",
+  "route": "/films/the-truman-show/article?spoilers=full",
+  "observed": {
+    "readyState": "interactive",
+    "loadFired": false,
+    "documentAge": 90056,
+    "suspected": [],
+    "countSuspected": [],
+    "zeroResponseCount": 17,
+    "sameOriginEntryCount": 30,
+    "resourceCount": 30,
+    "imageCount": 30,
+    "lazyIncomplete": 30,
+    "declared": {
+      "scripts": 13,
+      "styles": 3,
+      "images": 0
+    },
+    "recorded": {
+      "scripts": 13,
+      "styles": 3,
+      "images": 0
+    },
+    "fontFaces": {
+      "total": 12,
+      "byStatus": {
+        "loaded": 6,
+        "unloaded": 6
+      },
+      "setStatus": "loaded",
+      "pending": []
+    },
+    "fontHolders": [],
+    "hiddenHolders": [],
+    "navigation": {
+      "type": "navigate",
+      "responseEnd": 123,
+      "domContentLoaded": 393,
+      "loadEventStart": 0,
+      "loadEventEnd": 0
+    },
+    "pendingFonts": [],
+    "otherBlocking": {},
+    "hiddenBlocking": {
+      "shadowRoots": {
+        "total": 1,
+        "truncated": false,
+        "inputImages": {
+          "total": 0,
+          "incomplete": 0
+        },
+        "svgImages": {
+          "total": 0
+        },
+        "images": {
+          "total": 0,
+          "incomplete": 0
+        }
+      }
+    }
+  }
+}

@@ -75,3 +75,22 @@ test("full CodeQL security gate rejects diff/overlay, missing coverage, diagnost
   }
   assert.throws(() => validateFullCodeQL(report("javascript"), "swift", ["file.swift"]));
 });
+
+
+test("archived browser evidence probes use private per-run temporary directories", () => {
+  const probes = [
+    "docs/supermax/AUDITS/evidence/round59/journal-304-probe.mjs",
+    "docs/supermax/AUDITS/evidence/round60/contour-ab-probe.mjs",
+    "docs/supermax/AUDITS/evidence/round60/gutter-precision-probe.mjs",
+    "docs/supermax/AUDITS/evidence/round60/patch-claims-probe.mjs",
+    "docs/supermax/AUDITS/evidence/round61/both-cards-probe.mjs",
+    "docs/supermax/AUDITS/evidence/round61/leak-row-ab-probe.mjs",
+  ];
+  for (const path of probes) {
+    const source = readFileSync(path, "utf8");
+    assert.match(source, /mkdtempSync/);
+    assert.match(source, /tmpdir/);
+    assert.doesNotMatch(source, /["']\/tmp\/r(?:59|60|61)-/);
+    assert.doesNotMatch(source, /const out\s*=\s*["']\/tmp\//);
+  }
+});

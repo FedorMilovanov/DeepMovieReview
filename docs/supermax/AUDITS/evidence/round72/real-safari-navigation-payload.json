@@ -1,0 +1,137 @@
+{
+  "provenance": {
+    "why": "First COMPLETE real-Safari navigation diagnostic obtained this session. The app-shell annotation cut it at 3400 chars exactly before sizeReporting; the AT failure message carries the same probe and the check-run transport delivers it whole.",
+    "transport": "node scripts/read-a11y-evidence.mjs 144011542082 <out> 0e16fc6c416c3f1920f100a732a6319690a39aaa",
+    "checkId": 144011542082,
+    "checkName": "Accessibility evidence (safari-voiceover)",
+    "checkHead": "0e16fc6c416c3f1920f100a732a6319690a39aaa",
+    "run": 47032730207,
+    "job": 144001749657,
+    "manifest": {
+      "chunks": 132,
+      "bytes": 393161,
+      "sha256": "547ffcf84f3a724f89893597217e42153e1769827dc8a22501f8fe9c6482c782"
+    },
+    "transportVerified": true,
+    "engine": "real Safari 27.2 on macOS 15 (Apple Events transport), NOT WebKit-in-Playwright and NOT an emulation",
+    "route": "http://127.0.0.1:3213/films/the-truman-show/making",
+    "failureClass": "Native Safari page/fonts readiness timed out (NOT the eight-minute deadline)",
+    "parsedFrom": "summary.failures[0], substring after \"unfinished \", up to the last closing brace; the trailing stack frames are excluded",
+    "nothingReconstructed": true
+  },
+  "verdict": {
+    "sizeReportingIsPopulated": true,
+    "explanation": "W33 calibrated per PAGE: it trusted zeros as soon as ANY same-origin entry reported a non-zero size. Real Safari reports non-zero sizes for some entries and zeros for the declared stylesheets and scripts, so the page-level calibrator passed and the false positive survived. This is why W33 failed and why a third guess was refused.",
+    "zeroResponseCount": 13,
+    "sameOriginEntryCount": 28,
+    "declared": {
+      "scripts": 10,
+      "styles": 2,
+      "images": 1
+    },
+    "declaredTotal": 13,
+    "arithmeticNote": "declared scripts+styles+images = 13 equals zeroResponseCount 13, which SUGGESTS every declared node reports zero sizes. It is not proven: zeroResponse is capped at 5 and the raw per-entry sizes are not in the payload. sizeReportingByKind (W36) will settle it on the next run.",
+    "perKindBreakdownProven": false
+  },
+  "payload": {
+    "resources": [],
+    "images": [],
+    "scriptElements": [
+      {
+        "src": "2cfils7t-_h-m.js",
+        "type": "classic",
+        "async": true,
+        "defer": false
+      },
+      {
+        "src": "3fb-bejtm1a8q.js",
+        "type": "classic",
+        "async": true,
+        "defer": false
+      },
+      {
+        "src": "turbopack-2u1d16houkiyo.js",
+        "type": "classic",
+        "async": true,
+        "defer": false
+      },
+      {
+        "src": "07t41c9ozkahz.js",
+        "type": "classic",
+        "async": true,
+        "defer": false
+      }
+    ],
+    "scriptResources": [],
+    "missingScripts": [],
+    "noModuleSkipped": 1,
+    "supportsModules": true,
+    "initiatorCounts": {
+      "script": 9,
+      "link": 10,
+      "css": 0
+    },
+    "resourceCount": 28,
+    "imageCount": 1,
+    "lazyIncomplete": 0,
+    "declared": {
+      "scripts": 10,
+      "styles": 2,
+      "images": 1
+    },
+    "recorded": {
+      "scripts": 10,
+      "styles": 2,
+      "images": 1
+    },
+    "countSuspectedRaw": [],
+    "countSuspected": [],
+    "suspected": [
+      "styles",
+      "scripts"
+    ],
+    "zeroResponse": [
+      {
+        "name": "0v9orlklx_g4q.css",
+        "type": "link",
+        "kind": "styles",
+        "responseEnd": 33
+      },
+      {
+        "name": "01ha1qax-9m63.css",
+        "type": "link",
+        "kind": "styles",
+        "responseEnd": 37
+      },
+      {
+        "name": "0g150t1zj6yxu.js",
+        "type": "link",
+        "kind": "scripts",
+        "responseEnd": 38
+      },
+      {
+        "name": "2cfils7t-_h-m.js",
+        "type": "script",
+        "kind": "scripts",
+        "responseEnd": 38
+      },
+      {
+        "name": "3fb-bejtm1a8q.js",
+        "type": "script",
+        "kind": "scripts",
+        "responseEnd": 38
+      }
+    ],
+    "zeroResponseCount": 13,
+    "sameOriginEntryCount": 28,
+    "sizeReporting": "populated",
+    "loadFired": false,
+    "navigation": {
+      "type": "navigate",
+      "responseEnd": 53,
+      "domContentLoaded": 597,
+      "loadEventStart": 0,
+      "loadEventEnd": 0
+    }
+  }
+}

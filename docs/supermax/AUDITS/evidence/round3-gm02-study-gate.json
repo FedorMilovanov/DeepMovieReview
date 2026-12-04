@@ -1,0 +1,23 @@
+{
+  "study": {
+    "status": 200,
+    "h1": "КУХНЯ: ОДНА СЦЕНА — ДВА ФИЛЬМА",
+    "title": "Кухня: одна сцена — два фильма — Шоу Трумана · Глубокие воды",
+    "beats": 0,
+    "positions": 0,
+    "linksToArticle": 3,
+    "evidenceLinks": 0,
+    "hasTimeline": 0,
+    "hasBench": 0,
+    "overflow": false,
+    "afterClickActive": "BODY"
+  },
+  "studyNone": {
+    "status": 200,
+    "chars": 725,
+    "mentionsEnding": false
+  },
+  "studyMobile": {
+    "overflow": false
+  }
+}

@@ -1,0 +1,624 @@
+{
+  "requestedBrowsers": [
+    "chromium"
+  ],
+  "revision": "d820fae6c8dd5c0aff6bfc4a47a1ff2321724bd7",
+  "axe": "4.14.0",
+  "playwright": "1.64.1",
+  "results": [
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 1440,
+      "route": "/",
+      "url": "http://127.0.0.1:3414/",
+      "state": "page",
+      "scope": "document",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 25,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element",
+            "Element's background color could not be determined because it is overlapped by another element",
+            "Element's background color could not be determined due to a background gradient",
+            "Element content contains only non-text characters"
+          ]
+        }
+      ],
+      "file": "chromium-1440-0-page.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 1440,
+      "route": "/",
+      "url": "http://127.0.0.1:3414/#films",
+      "state": "journal-selection",
+      "scope": "#films",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 4,
+          "reasons": [
+            "Element's background color could not be determined due to a background gradient",
+            "Element content contains only non-text characters"
+          ]
+        }
+      ],
+      "file": "chromium-1440-0-journal-selection.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 1440,
+      "route": "/films",
+      "url": "http://127.0.0.1:3414/films",
+      "state": "page",
+      "scope": "document",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 20,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element",
+            "Element's background color could not be determined due to a background gradient",
+            "Element content contains only non-text characters"
+          ]
+        }
+      ],
+      "file": "chromium-1440-1-page.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 1440,
+      "route": "/films/the-truman-show?spoilers=ENDING",
+      "url": "http://127.0.0.1:3414/films/the-truman-show?spoilers=ENDING",
+      "state": "page",
+      "scope": "document",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 170,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element",
+            "Element's background color could not be determined due to a background gradient",
+            "Element's background color could not be determined because it is overlapped by another element",
+            "Element content contains only non-text characters"
+          ]
+        }
+      ],
+      "file": "chromium-1440-2-page.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 1440,
+      "route": "/films/the-truman-show?spoilers=ENDING",
+      "url": "http://127.0.0.1:3414/films/the-truman-show?spoilers=ENDING",
+      "state": "appendix-open",
+      "scope": "document",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 441,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element",
+            "Element's background color could not be determined due to a background gradient",
+            "Element's background color could not be determined because it is overlapped by another element",
+            "Element content contains only non-text characters",
+            "Element's background color could not be determined because it partially overlaps other elements"
+          ]
+        }
+      ],
+      "file": "chromium-1440-2-appendix-open.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 1440,
+      "route": "/films/the-truman-show?spoilers=ENDING",
+      "url": "http://127.0.0.1:3414/films/the-truman-show?spoilers=ENDING",
+      "state": "reading-paths",
+      "scope": ".filmReadingPaths",
+      "violations": 0,
+      "review": [],
+      "file": "chromium-1440-2-reading-paths.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 1440,
+      "route": "/films/the-truman-show?spoilers=ENDING",
+      "url": "http://127.0.0.1:3414/films/the-truman-show?spoilers=ENDING",
+      "state": "scene-links-open",
+      "scope": "#scene-truman-sc-day-10909 .filmSceneSupports",
+      "violations": 0,
+      "review": [],
+      "file": "chromium-1440-2-scene-links-open.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 1440,
+      "route": "/films/the-truman-show?spoilers=full",
+      "url": "http://127.0.0.1:3414/films/the-truman-show?spoilers=full",
+      "state": "page",
+      "scope": "document",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 182,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element",
+            "Element's background color could not be determined due to a background gradient",
+            "Element's background color could not be determined because it is overlapped by another element",
+            "Element content contains only non-text characters"
+          ]
+        }
+      ],
+      "file": "chromium-1440-3-page.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 1440,
+      "route": "/films/the-truman-show?spoilers=full",
+      "url": "http://127.0.0.1:3414/films/the-truman-show?spoilers=full",
+      "state": "outline-open",
+      "scope": ".readingOutline",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 14,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element"
+          ]
+        }
+      ],
+      "file": "chromium-1440-3-outline-open.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 1440,
+      "route": "/films/the-truman-show?spoilers=full",
+      "url": "http://127.0.0.1:3414/films/the-truman-show?spoilers=full#truman-article-method",
+      "state": "measurements-open",
+      "scope": "#truman-article-craft-windows",
+      "violations": 0,
+      "review": [],
+      "file": "chromium-1440-3-measurements-open.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 1440,
+      "route": "/films/the-truman-show?spoilers=full",
+      "url": "http://127.0.0.1:3414/films/the-truman-show",
+      "state": "spoilers-none",
+      "scope": "document",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 41,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element",
+            "Element's background color could not be determined due to a background gradient",
+            "Element's background color could not be determined because it is overlapped by another element"
+          ]
+        }
+      ],
+      "file": "chromium-1440-3-spoilers-none.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 1440,
+      "route": "/films/the-truman-show/making",
+      "url": "http://127.0.0.1:3414/films/the-truman-show/making",
+      "state": "page",
+      "scope": "document",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 204,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element",
+            "Element's background color could not be determined due to a background gradient"
+          ]
+        }
+      ],
+      "file": "chromium-1440-4-page.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 1440,
+      "route": "/films/the-truman-show/making",
+      "url": "http://127.0.0.1:3414/films/the-truman-show/making",
+      "state": "production-claim-open",
+      "scope": ".productionParagraphClaims",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 3,
+          "reasons": [
+            "Element's background color could not be determined due to a background gradient"
+          ]
+        }
+      ],
+      "file": "chromium-1440-4-production-claim-open.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 390,
+      "route": "/",
+      "url": "http://127.0.0.1:3414/",
+      "state": "page",
+      "scope": "document",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 23,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element",
+            "Element's background color could not be determined because it is overlapped by another element",
+            "Element's background color could not be determined due to a background gradient",
+            "Element content contains only non-text characters"
+          ]
+        }
+      ],
+      "file": "chromium-390-0-page.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 390,
+      "route": "/",
+      "url": "http://127.0.0.1:3414/#films",
+      "state": "journal-selection",
+      "scope": "#films",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 4,
+          "reasons": [
+            "Element's background color could not be determined due to a background gradient",
+            "Element content contains only non-text characters"
+          ]
+        }
+      ],
+      "file": "chromium-390-0-journal-selection.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 390,
+      "route": "/",
+      "url": "http://127.0.0.1:3414/#films",
+      "state": "menu-open",
+      "scope": ".siteHeader",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 2,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element"
+          ]
+        }
+      ],
+      "file": "chromium-390-0-menu-open.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 390,
+      "route": "/films",
+      "url": "http://127.0.0.1:3414/films",
+      "state": "page",
+      "scope": "document",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 17,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element",
+            "Element's background color could not be determined due to a background gradient",
+            "Element content contains only non-text characters"
+          ]
+        }
+      ],
+      "file": "chromium-390-1-page.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 390,
+      "route": "/films",
+      "url": "http://127.0.0.1:3414/films",
+      "state": "menu-open",
+      "scope": ".siteHeader",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 1,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element"
+          ]
+        }
+      ],
+      "file": "chromium-390-1-menu-open.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 390,
+      "route": "/films/the-truman-show?spoilers=ENDING",
+      "url": "http://127.0.0.1:3414/films/the-truman-show?spoilers=ENDING",
+      "state": "page",
+      "scope": "document",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 168,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element",
+            "Element's background color could not be determined due to a background gradient",
+            "Element's background color could not be determined because it is overlapped by another element",
+            "Element's background color could not be determined because element contains an image node",
+            "Element content contains only non-text characters"
+          ]
+        }
+      ],
+      "file": "chromium-390-2-page.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 390,
+      "route": "/films/the-truman-show?spoilers=ENDING",
+      "url": "http://127.0.0.1:3414/films/the-truman-show?spoilers=ENDING",
+      "state": "appendix-open",
+      "scope": "document",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 444,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element",
+            "Element's background color could not be determined due to a background gradient",
+            "Element's background color could not be determined because it is overlapped by another element",
+            "Element's background color could not be determined because element contains an image node",
+            "Element content contains only non-text characters"
+          ]
+        }
+      ],
+      "file": "chromium-390-2-appendix-open.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 390,
+      "route": "/films/the-truman-show?spoilers=ENDING",
+      "url": "http://127.0.0.1:3414/films/the-truman-show?spoilers=ENDING",
+      "state": "reading-paths",
+      "scope": ".filmReadingPaths",
+      "violations": 0,
+      "review": [],
+      "file": "chromium-390-2-reading-paths.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 390,
+      "route": "/films/the-truman-show?spoilers=ENDING",
+      "url": "http://127.0.0.1:3414/films/the-truman-show?spoilers=ENDING",
+      "state": "scene-links-open",
+      "scope": "#scene-truman-sc-day-10909 .filmSceneSupports",
+      "violations": 0,
+      "review": [],
+      "file": "chromium-390-2-scene-links-open.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 390,
+      "route": "/films/the-truman-show?spoilers=ENDING",
+      "url": "http://127.0.0.1:3414/films/the-truman-show?spoilers=ENDING",
+      "state": "menu-open",
+      "scope": ".siteHeader",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 3,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element"
+          ]
+        }
+      ],
+      "file": "chromium-390-2-menu-open.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 390,
+      "route": "/films/the-truman-show?spoilers=full",
+      "url": "http://127.0.0.1:3414/films/the-truman-show?spoilers=full",
+      "state": "page",
+      "scope": "document",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 180,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element",
+            "Element's background color could not be determined due to a background gradient",
+            "Element's background color could not be determined because it is overlapped by another element",
+            "Element's background color could not be determined because element contains an image node",
+            "Element content contains only non-text characters"
+          ]
+        }
+      ],
+      "file": "chromium-390-3-page.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 390,
+      "route": "/films/the-truman-show?spoilers=full",
+      "url": "http://127.0.0.1:3414/films/the-truman-show?spoilers=full",
+      "state": "menu-open",
+      "scope": ".siteHeader",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 3,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element"
+          ]
+        }
+      ],
+      "file": "chromium-390-3-menu-open.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 390,
+      "route": "/films/the-truman-show?spoilers=full",
+      "url": "http://127.0.0.1:3414/films/the-truman-show?spoilers=full",
+      "state": "outline-open",
+      "scope": ".readingOutline",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 14,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element"
+          ]
+        }
+      ],
+      "file": "chromium-390-3-outline-open.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 390,
+      "route": "/films/the-truman-show?spoilers=full",
+      "url": "http://127.0.0.1:3414/films/the-truman-show?spoilers=full#truman-article-method",
+      "state": "measurements-open",
+      "scope": "#truman-article-craft-windows",
+      "violations": 0,
+      "review": [],
+      "file": "chromium-390-3-measurements-open.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 390,
+      "route": "/films/the-truman-show?spoilers=full",
+      "url": "http://127.0.0.1:3414/films/the-truman-show",
+      "state": "spoilers-none",
+      "scope": "document",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 39,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element",
+            "Element's background color could not be determined due to a background gradient",
+            "Element's background color could not be determined because it is overlapped by another element",
+            "Element's background color could not be determined because element contains an image node"
+          ]
+        }
+      ],
+      "file": "chromium-390-3-spoilers-none.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 390,
+      "route": "/films/the-truman-show/making",
+      "url": "http://127.0.0.1:3414/films/the-truman-show/making",
+      "state": "page",
+      "scope": "document",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 201,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element",
+            "Element's background color could not be determined due to a background gradient"
+          ]
+        }
+      ],
+      "file": "chromium-390-4-page.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 390,
+      "route": "/films/the-truman-show/making",
+      "url": "http://127.0.0.1:3414/films/the-truman-show/making",
+      "state": "production-claim-open",
+      "scope": ".productionParagraphClaims",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 3,
+          "reasons": [
+            "Element's background color could not be determined due to a background gradient"
+          ]
+        }
+      ],
+      "file": "chromium-390-4-production-claim-open.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "width": 390,
+      "route": "/films/the-truman-show/making",
+      "url": "http://127.0.0.1:3414/films/the-truman-show/making",
+      "state": "menu-open",
+      "scope": ".siteHeader",
+      "violations": 0,
+      "review": [
+        {
+          "rule": "color-contrast",
+          "nodes": 1,
+          "reasons": [
+            "Element's background color could not be determined due to a pseudo element"
+          ]
+        }
+      ],
+      "file": "chromium-390-4-menu-open.json"
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,43 @@
+{
+  "noJs": {
+    "before": {
+      "present": true,
+      "links": 4,
+      "height": 412,
+      "visibleWithoutInteraction": true,
+      "label": "Разделы статьи без JavaScript"
+    },
+    "after": {
+      "navHeight": 412,
+      "navVisible": true,
+      "firstHref": "#truman-article-method"
+    },
+    "landed": {
+      "hash": "#truman-article-method",
+      "scrollY": 683
+    }
+  },
+  "landing": {
+    "timeToLandMs": 487,
+    "targetTop": 180,
+    "titleHeight": 145,
+    "titleFont": "\"Oswald Variable\", \"Arial Narrow\", \"Aptos Narrow\", \"Helvetica Neue\", Arial, sans-serif",
+    "bodyFont": "\"Inter Variable\", Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+    "oswaldLoaded": true,
+    "interLoaded": true,
+    "monoLoaded": true,
+    "headerControl": true,
+    "slotHeight": 44,
+    "fallbackGone": true,
+    "scrollBehaviorRestored": "smooth",
+    "pageErrors": []
+  },
+  "headerPanel": {
+    "hidden": false,
+    "links": 4
+  },
+  "inputWins": {
+    "scrollY": 13485,
+    "behavior": "auto"
+  }
+}

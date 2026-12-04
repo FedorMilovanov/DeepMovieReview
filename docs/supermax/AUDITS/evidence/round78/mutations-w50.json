@@ -1,0 +1,72 @@
+{
+  "file": "scripts/lib/load-diagnostics.mjs",
+  "sha256": "3f8fa41ba138f485a8815ea3886d72e7521a426c263ef95b50c768d5b2abed62",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M122 event marks dropped",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M123 absent recorder reported as empty",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M124 marks uncapped",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M125 document age fabricated when API absent",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M126 non-boolean prerendering accepted",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M127 recorder never installed",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M128 recorder reinstalled on every navigation",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M129 navigations not counted",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M130 navigation count dropped",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M131 frame tree dropped",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M132 frame read failure looks like no frames",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M133 recorder wraps a constructor",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M134 load listener removed from the recorder",
+      "killed": true,
+      "failingTests": 1
+    }
+  ]
+}

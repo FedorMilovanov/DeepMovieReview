@@ -1,0 +1,37 @@
+{
+  "file": "scripts/lib/load-diagnostics.mjs",
+  "sha256": "b3daf83cac968a816a6a347eff30e2dd9d013b6264e13a298e78add339607aa9",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M24 calibration removed (trust zeros unconditionally)",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M25 calibration inverted",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M26 sizeReporting always populated",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M27 observation count dropped",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M28 only transferSize calibrates",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M29 uncalibrated entries still filtered",
+      "killed": true,
+      "failingTests": 1
+    }
+  ]
+}

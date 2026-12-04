@@ -1,0 +1,68 @@
+scripting runs {
+ "screen": {
+  "noJsList": null,
+  "panel": {
+   "display": "none",
+   "height": 0,
+   "links": 4
+  },
+  "headerControl": {
+   "display": "block",
+   "height": 44,
+   "links": 4
+  },
+  "anyVisibleOutlineLinks": 0
+ },
+ "print": {
+  "noJsList": null,
+  "panel": {
+   "display": "none",
+   "height": 0,
+   "links": 4
+  },
+  "headerControl": {
+   "display": "none",
+   "height": 0,
+   "links": 4
+  },
+  "anyVisibleOutlineLinks": 0
+ }
+}
+scripting disabled {
+ "screen": {
+  "noJsList": {
+   "display": "grid",
+   "height": 446,
+   "links": 4
+  },
+  "panel": {
+   "display": "none",
+   "height": 0,
+   "links": 4
+  },
+  "headerControl": {
+   "display": "none",
+   "height": 0,
+   "links": 4
+  },
+  "anyVisibleOutlineLinks": 4
+ },
+ "print": {
+  "noJsList": {
+   "display": "none",
+   "height": 0,
+   "links": 4
+  },
+  "panel": {
+   "display": "none",
+   "height": 0,
+   "links": 4
+  },
+  "headerControl": {
+   "display": "none",
+   "height": 0,
+   "links": 4
+  },
+  "anyVisibleOutlineLinks": 0
+ }
+}

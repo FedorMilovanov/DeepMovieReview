@@ -1,0 +1,82 @@
+{
+  "round": 35,
+  "date": "2026-12-01",
+  "tree": "ede384d + round 35 edits",
+  "scope": "The two editorial items left open since R31: the «распни»/«осанна» crowd claim and the Jonah teleology.",
+  "method": "Probe first (evidence/round35-probe.ts), then edit, then turn the probe into a permanent gate with per-rule fixtures.",
+  "defects_found": [
+    {
+      "id": "D34",
+      "where": "the-truman-show-canonical.ts truman-mod-biblical.observation",
+      "defect": "«та толпа, что кричала «распни» и кричала «осанна»» asserts the Palm Sunday crowd and the crowd before Pilate were the same people. The Gospels do not report that identity.",
+      "fix": "Two crowds named as kindred, not identical; the silence stated outright («одни ли это были люди, Евангелие не сообщает»); the moral point kept.",
+      "refs_added": [
+        "Матфея 21:9",
+        "Луки 23:21"
+      ]
+    },
+    {
+      "id": "D35",
+      "where": "the-truman-show-canonical.ts truman-mod-biblical.observation",
+      "defect": "«да будет свет» (Бытие 1:3) quoted inline but never declared in scriptureRefs; both cries quoted with no entry/Passion verse declared at all.",
+      "fix": "Бытие 1:3 declared alongside the two cry references.",
+      "refs_added": [
+        "Бытие 1:3"
+      ]
+    },
+    {
+      "id": "D36",
+      "where": "the-truman-show-article.ts truman-article-biblical-aside",
+      "defect": "«буря … посылается с другой целью — чтобы очнуться и вернуться» cited Иона 1:4, which reports the storm, not its purpose. Same class as D28: the conclusion exceeds the cited text.",
+      "fix": "Purpose grounded in the outcome verses the book actually supplies — sailors fear God and sacrifice (Иона 1:16), Nineveh turns and God relents (Иона 3:10). Иона 1:4 kept for the storm's onset only.",
+      "refs_added": [
+        "Иона 1:16",
+        "Иона 3:10"
+      ]
+    }
+  ],
+  "gate": {
+    "name": "Scripture is cited for what the cited text actually says",
+    "rules": [
+      "an inline citation must be declared (abbreviations normalised)",
+      "a quoted cry needs a verse for that cry",
+      "a purpose may not rest on an event-only verse",
+      "two crowds may not be asserted to be one"
+    ],
+    "fixtures": "one positive and one negative fixture per rule, asserted separately so a silent rule cannot hide behind another's double count",
+    "main_before": 5,
+    "main_after": 0,
+    "candidate_4a09e96a": 5,
+    "candidate_findings": [
+      "inline gen 1:3 not declared",
+      "«осанна» without a verse",
+      "«распни» without a verse",
+      "one crowd, two cries",
+      "purpose rests on jonah 1:4 alone"
+    ],
+    "candidate_method": "source-text scan with the same rules; the candidate tree cannot be compiled inside this rootDir (TS5011), so the gate was not executed against its registry"
+  },
+  "own_error": "The first fixture asserted a total of 5 findings where the rules produce 4. Replaced the total with one assertion per rule — stronger than the count it replaced.",
+  "rendered_verification": {
+    "dossier": "/films/the-truman-show?spoilers=ending — 200, two crowds + Gospel silence + both cry refs present, stale wording absent",
+    "article": "/films/the-truman-show/article?spoilers=ending — 200, Иона 1:16 + 3:10 + both outcomes present, stale purpose wording absent",
+    "note": "Each surface was checked for its own text; the module lives on the dossier and the aside in the article, so a single combined check reported false failures first."
+  },
+  "gates": {
+    "regression": "183/183/0",
+    "lint": "0 warnings / 0 errors (213 files)",
+    "tsc": 0,
+    "build": 0,
+    "route_stability": "28 pairs, 8 absent, 0 failures",
+    "deep_link": "72 runs, 0 failures",
+    "axe": "33 Chromium scans, 0 violations; 2 failures = missing Firefox/WebKit binaries",
+    "reader_handover": "8x, 2 runs, 1 over budget — D33 still open, unchanged by this round"
+  },
+  "honesty_note": "The 72/0 deep-link result does not contradict R34: without CPU throttling the handover defect stays asleep. Re-measured under throttling in the same round and it still fails.",
+  "environment": {
+    "chromium": "READY_VERIFIED",
+    "firefox": "BLOCKED_WITH_EVIDENCE",
+    "webkit": "BLOCKED_WITH_EVIDENCE",
+    "physical_devices": "UNKNOWN"
+  }
+}

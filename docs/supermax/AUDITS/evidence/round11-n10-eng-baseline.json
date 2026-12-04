@@ -1,0 +1,32 @@
+{
+  "label": "eng-baseline",
+  "port": "3414",
+  "deeplink-1440": {
+    "cls": 0.264,
+    "scrollY": 1291,
+    "targetTop": -342,
+    "focused": true,
+    "fallbackOutlinePresent": false,
+    "docH": 20913
+  },
+  "deeplink-390": {
+    "cls": 0.5545,
+    "scrollY": 1275,
+    "targetTop": -329,
+    "focused": true,
+    "fallbackOutlinePresent": false,
+    "docH": 23667
+  },
+  "plain-1440": {
+    "cls": 0.0016,
+    "scrollY": 0,
+    "targetTop": 983,
+    "focused": false,
+    "fallbackOutlinePresent": false,
+    "docH": 20913
+  },
+  "noJS": {
+    "fallbackOutlinePresent": true,
+    "outlineLinks": 5
+  }
+}

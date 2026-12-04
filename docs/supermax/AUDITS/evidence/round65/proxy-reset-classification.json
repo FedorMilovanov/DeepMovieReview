@@ -1,0 +1,40 @@
+{
+  "head": "1ee96f5963f8e1ec145c138ae674a2b9ed7ce00e",
+  "file": "scripts/lib/ios-gesture-probe.mjs",
+  "note": "MAX's test covers reset-before-headers only; mid-body reset after 200 was uncovered",
+  "rows": [
+    {
+      "case": "reset before headers (covered by MAX)",
+      "observedPage": false,
+      "status": 502,
+      "bodyBytes": 0,
+      "clientError": null,
+      "fatalErrors": [
+        "Proxy GET /reset: socket hang up"
+      ],
+      "cancellations": []
+    },
+    {
+      "case": "reset MID-BODY after 200 headers, plain path",
+      "observedPage": false,
+      "status": 200,
+      "bodyBytes": 1024,
+      "clientError": null,
+      "fatalErrors": [
+        "Proxy GET /partial: aborted"
+      ],
+      "cancellations": []
+    },
+    {
+      "case": "reset MID-BODY after 200 headers, OBSERVED page /",
+      "observedPage": true,
+      "status": 502,
+      "bodyBytes": 0,
+      "clientError": null,
+      "fatalErrors": [
+        "Proxy GET /: aborted"
+      ],
+      "cancellations": []
+    }
+  ]
+}

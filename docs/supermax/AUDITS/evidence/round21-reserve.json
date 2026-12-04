@@ -1,0 +1,215 @@
+{
+  "css": "@media (max-width:430px){.studyStandfirst{min-block-size:156.19px;}}",
+  "rows": [
+    {
+      "variant": "reserve",
+      "width": 390,
+      "cls": 0.1714,
+      "shifts": 1,
+      "top": [
+        {
+          "v": 0.1714,
+          "t": 297,
+          "n": [
+            "DIV.studyPorthole",
+            "P.studyStandfirst",
+            "DIV.studyBench"
+          ]
+        }
+      ],
+      "ledeBox": 156.19,
+      "ledeText": 124.13,
+      "interUsed": true,
+      "words": 342
+    },
+    {
+      "variant": "reserve",
+      "width": 390,
+      "cls": 0.1714,
+      "shifts": 1,
+      "top": [
+        {
+          "v": 0.1714,
+          "t": 215,
+          "n": [
+            "DIV.studyPorthole",
+            "P.studyStandfirst",
+            "DIV.studyBench"
+          ]
+        }
+      ],
+      "ledeBox": 156.19,
+      "ledeText": 124.13,
+      "interUsed": true,
+      "words": 342
+    },
+    {
+      "variant": "reserve",
+      "width": 390,
+      "cls": 0.1714,
+      "shifts": 1,
+      "top": [
+        {
+          "v": 0.1714,
+          "t": 208,
+          "n": [
+            "DIV.studyPorthole",
+            "P.studyStandfirst",
+            "DIV.studyBench"
+          ]
+        }
+      ],
+      "ledeBox": 156.19,
+      "ledeText": 124.13,
+      "interUsed": true,
+      "words": 342
+    },
+    {
+      "variant": "reserve",
+      "width": 1440,
+      "cls": 0.0092,
+      "shifts": 1,
+      "top": [
+        {
+          "v": 0.0092,
+          "t": 252,
+          "n": [
+            "",
+            "DIV.studyReading",
+            "NAV.spoilerControl"
+          ]
+        }
+      ],
+      "ledeBox": 100.41,
+      "ledeText": 92.94,
+      "interUsed": true,
+      "words": 342
+    },
+    {
+      "variant": "reserve",
+      "width": 1440,
+      "cls": 0.0092,
+      "shifts": 2,
+      "top": [
+        {
+          "v": 0.0091,
+          "t": 216,
+          "n": [
+            "",
+            "DIV.studyReading",
+            "NAV.spoilerControl"
+          ]
+        }
+      ],
+      "ledeBox": 100.41,
+      "ledeText": 92.94,
+      "interUsed": true,
+      "words": 342
+    },
+    {
+      "variant": "reserve+metric",
+      "width": 390,
+      "cls": 0.1714,
+      "shifts": 1,
+      "top": [
+        {
+          "v": 0.1714,
+          "t": 231,
+          "n": [
+            "DIV.studyPorthole",
+            "P.studyStandfirst",
+            "DIV.studyBench"
+          ]
+        }
+      ],
+      "ledeBox": 156.19,
+      "ledeText": 124.13,
+      "interUsed": true,
+      "words": 342
+    },
+    {
+      "variant": "reserve+metric",
+      "width": 390,
+      "cls": 0.1574,
+      "shifts": 2,
+      "top": [
+        {
+          "v": 0.1568,
+          "t": 180,
+          "n": [
+            "DIV.studyPorthole",
+            "P.studyStandfirst",
+            "DIV.studyBench"
+          ]
+        }
+      ],
+      "ledeBox": 156.19,
+      "ledeText": 124.13,
+      "interUsed": true,
+      "words": 342
+    },
+    {
+      "variant": "reserve+metric",
+      "width": 390,
+      "cls": 0.1714,
+      "shifts": 1,
+      "top": [
+        {
+          "v": 0.1714,
+          "t": 253,
+          "n": [
+            "DIV.studyPorthole",
+            "P.studyStandfirst",
+            "DIV.studyBench"
+          ]
+        }
+      ],
+      "ledeBox": 156.19,
+      "ledeText": 124.13,
+      "interUsed": true,
+      "words": 342
+    },
+    {
+      "variant": "reserve+metric",
+      "width": 1440,
+      "cls": 0.0092,
+      "shifts": 1,
+      "top": [
+        {
+          "v": 0.0092,
+          "t": 287,
+          "n": [
+            "",
+            "DIV.studyReading",
+            "NAV.spoilerControl"
+          ]
+        }
+      ],
+      "ledeBox": 100.41,
+      "ledeText": 92.94,
+      "interUsed": true,
+      "words": 342
+    },
+    {
+      "variant": "reserve+metric",
+      "width": 1440,
+      "cls": 0.0092,
+      "shifts": 1,
+      "top": [
+        {
+          "v": 0.0092,
+          "t": 283,
+          "n": [
+            "",
+            "DIV.studyReading",
+            "NAV.spoilerControl"
+          ]
+        }
+      ],
+      "ledeBox": 100.41,
+      "ledeText": 92.94,
+      "interUsed": true,
+      "words": 342
+    }
+  ]
+}

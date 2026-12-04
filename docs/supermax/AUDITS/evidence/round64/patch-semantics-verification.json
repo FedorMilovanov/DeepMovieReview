@@ -1,0 +1,62 @@
+{
+  "head": "ef7ed599a0f21151723fba1766902ed2c8ad10c5",
+  "patch": "ef7ed599-scope-legacy-journal-heading.patch",
+  "baseBlob": "c85d459d",
+  "engine": "Chromium 153",
+  "rows": [
+    {
+      "width": 320,
+      "before": {
+        "font": "32px Georgia",
+        "weight": "400",
+        "tracking": "-0.96px",
+        "textRight": 216.69,
+        "navLeft": 232.67,
+        "navRight": 320.67,
+        "reelRight": 302.08
+      },
+      "after": {
+        "font": "10.88px \"JetBrains Mono Variable\"",
+        "weight": "500",
+        "tracking": "1.4144px",
+        "textRight": 113.2,
+        "navLeft": 214.08,
+        "navRight": 302.08,
+        "reelRight": 302.08
+      },
+      "rulesRewritten": 1,
+      "focusMarker": {
+        "content": "\"\"",
+        "border": "3px solid rgb(242, 238, 230)"
+      },
+      "activeId": "films"
+    },
+    {
+      "width": 1440,
+      "before": {
+        "font": "57.6px Georgia",
+        "weight": "400",
+        "tracking": "-1.728px",
+        "textRight": 637.77,
+        "navLeft": 1271.36,
+        "navRight": 1359.36,
+        "reelRight": 1359.36
+      },
+      "after": {
+        "font": "10.88px \"JetBrains Mono Variable\"",
+        "weight": "500",
+        "tracking": "1.4144px",
+        "textRight": 175.92,
+        "navLeft": 1271.36,
+        "navRight": 1359.36,
+        "reelRight": 1359.36
+      },
+      "rulesRewritten": 1,
+      "focusMarker": {
+        "content": "\"\"",
+        "border": "3px solid rgb(242, 238, 230)"
+      },
+      "activeId": "films"
+    }
+  ]
+}

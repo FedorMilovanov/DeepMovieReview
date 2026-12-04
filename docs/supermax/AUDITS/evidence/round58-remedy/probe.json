@@ -1,0 +1,452 @@
+[
+  {
+    "width": 1440,
+    "name": "baseline",
+    "pass": false,
+    "measured": true,
+    "bright": {
+      "y": 7,
+      "ink": 343,
+      "coverage": 0.3988372093023256,
+      "maxRed": 142,
+      "meanRed": 113.75801749271137,
+      "runs": 18,
+      "longestRun": 123,
+      "maxGap": 88,
+      "gaps": [
+        9,
+        2,
+        3,
+        88,
+        5,
+        2,
+        1,
+        7,
+        1,
+        3,
+        5,
+        8,
+        3,
+        18,
+        24,
+        1,
+        4
+      ],
+      "span": [
+        24,
+        550
+      ]
+    },
+    "geom": {
+      "bottom": 631.328125,
+      "bottomDevice": 789.16015625,
+      "height": 284.515625
+    },
+    "file": "/tmp/r58-remedy2/1440-baseline.png",
+    "reasons": [
+      "light-gold coverage 0.399 >= 0.05",
+      "18 separate runs >= 2",
+      "hole 88px >= 8"
+    ]
+  },
+  {
+    "width": 1440,
+    "name": "decomposite",
+    "pass": true,
+    "measured": true,
+    "bright": {
+      "y": 10,
+      "ink": 0,
+      "coverage": 0,
+      "maxRed": 0,
+      "meanRed": 0,
+      "runs": 0,
+      "longestRun": 0,
+      "maxGap": 0,
+      "gaps": [],
+      "span": null
+    },
+    "geom": {
+      "bottom": 635.328125,
+      "bottomDevice": 794.16015625,
+      "height": 284.515625
+    },
+    "file": "/tmp/r58-remedy2/1440-decomposite.png",
+    "reasons": []
+  },
+  {
+    "width": 1440,
+    "name": "no-overflow-clip",
+    "pass": false,
+    "measured": true,
+    "bright": {
+      "y": 8,
+      "ink": 622,
+      "coverage": 0.7232558139534884,
+      "maxRed": 199,
+      "meanRed": 129.63022508038586,
+      "runs": 40,
+      "longestRun": 406,
+      "maxGap": 23,
+      "gaps": [
+        1,
+        5,
+        7,
+        3,
+        18,
+        21,
+        7,
+        2,
+        6,
+        1,
+        10,
+        8,
+        23,
+        6,
+        3,
+        1,
+        2,
+        1,
+        1,
+        16,
+        4,
+        3,
+        5,
+        4,
+        4,
+        10,
+        7,
+        6,
+        1,
+        6,
+        9,
+        7,
+        1,
+        10,
+        4,
+        1,
+        1,
+        4,
+        4
+      ],
+      "span": [
+        5,
+        859
+      ]
+    },
+    "geom": {
+      "bottom": 631.328125,
+      "bottomDevice": 789.16015625,
+      "height": 284.515625
+    },
+    "file": "/tmp/r58-remedy2/1440-no-overflow-clip.png",
+    "reasons": [
+      "light-gold coverage 0.723 >= 0.05",
+      "40 separate runs >= 2",
+      "hole 23px >= 8"
+    ]
+  },
+  {
+    "width": 1440,
+    "name": "border-ring",
+    "pass": true,
+    "measured": true,
+    "bright": {
+      "y": 6,
+      "ink": 826,
+      "coverage": 0.9604651162790697,
+      "maxRed": 129,
+      "meanRed": 126.3317191283293,
+      "runs": 1,
+      "longestRun": 826,
+      "maxGap": 0,
+      "gaps": [],
+      "span": [
+        17,
+        842
+      ]
+    },
+    "geom": {
+      "bottom": 631.328125,
+      "bottomDevice": 789.16015625,
+      "height": 284.515625
+    },
+    "file": "/tmp/r58-remedy2/1440-border-ring.png",
+    "reasons": [
+      "light-gold coverage 0.960 >= 0.05"
+    ]
+  },
+  {
+    "width": 1440,
+    "name": "snap-device-px",
+    "pass": false,
+    "measured": true,
+    "bright": {
+      "y": 7,
+      "ink": 343,
+      "coverage": 0.3988372093023256,
+      "maxRed": 142,
+      "meanRed": 113.6268221574344,
+      "runs": 18,
+      "longestRun": 123,
+      "maxGap": 94,
+      "gaps": [
+        1,
+        1,
+        8,
+        94,
+        6,
+        1,
+        1,
+        3,
+        1,
+        3,
+        5,
+        8,
+        4,
+        19,
+        24,
+        1,
+        5
+      ],
+      "span": [
+        23,
+        550
+      ]
+    },
+    "geom": {
+      "bottom": 643.796875,
+      "bottomDevice": 804.74609375,
+      "height": 284.796875
+    },
+    "file": "/tmp/r58-remedy2/1440-snap-device-px.png",
+    "reasons": [
+      "light-gold coverage 0.399 >= 0.05",
+      "18 separate runs >= 2",
+      "hole 94px >= 8"
+    ]
+  },
+  {
+    "width": 820,
+    "name": "baseline",
+    "pass": false,
+    "measured": true,
+    "bright": {
+      "y": 8,
+      "ink": 177,
+      "coverage": 0.223203026481715,
+      "maxRed": 102,
+      "meanRed": 94.31638418079096,
+      "runs": 16,
+      "longestRun": 81,
+      "maxGap": 73,
+      "gaps": [
+        1,
+        2,
+        1,
+        3,
+        6,
+        4,
+        1,
+        1,
+        1,
+        41,
+        11,
+        53,
+        13,
+        73,
+        44
+      ],
+      "span": [
+        20,
+        451
+      ]
+    },
+    "geom": {
+      "bottom": 619.59375,
+      "bottomDevice": 774.4921875,
+      "height": 262
+    },
+    "file": "/tmp/r58-remedy2/820-baseline.png",
+    "reasons": [
+      "light-gold coverage 0.223 >= 0.05",
+      "16 separate runs >= 2",
+      "hole 73px >= 8"
+    ]
+  },
+  {
+    "width": 820,
+    "name": "decomposite",
+    "pass": false,
+    "measured": true,
+    "bright": {
+      "y": 13,
+      "ink": 136,
+      "coverage": 0.17150063051702397,
+      "maxRed": 109,
+      "meanRed": 95.31617647058823,
+      "runs": 7,
+      "longestRun": 59,
+      "maxGap": 21,
+      "gaps": [
+        2,
+        2,
+        14,
+        16,
+        21,
+        4
+      ],
+      "span": [
+        310,
+        504
+      ]
+    },
+    "geom": {
+      "bottom": 623.59375,
+      "bottomDevice": 779.4921875,
+      "height": 262
+    },
+    "file": "/tmp/r58-remedy2/820-decomposite.png",
+    "reasons": [
+      "light-gold coverage 0.172 >= 0.05",
+      "7 separate runs >= 2",
+      "hole 21px >= 8"
+    ]
+  },
+  {
+    "width": 820,
+    "name": "no-overflow-clip",
+    "pass": false,
+    "measured": true,
+    "bright": {
+      "y": 11,
+      "ink": 517,
+      "coverage": 0.6519546027742749,
+      "maxRed": 201,
+      "meanRed": 129.49903288201162,
+      "runs": 26,
+      "longestRun": 379,
+      "maxGap": 61,
+      "gaps": [
+        5,
+        8,
+        16,
+        20,
+        2,
+        1,
+        27,
+        15,
+        2,
+        21,
+        1,
+        3,
+        4,
+        61,
+        5,
+        21,
+        3,
+        11,
+        24,
+        4,
+        3,
+        5,
+        2,
+        6,
+        1
+      ],
+      "span": [
+        5,
+        792
+      ]
+    },
+    "geom": {
+      "bottom": 619.59375,
+      "bottomDevice": 774.4921875,
+      "height": 262
+    },
+    "file": "/tmp/r58-remedy2/820-no-overflow-clip.png",
+    "reasons": [
+      "light-gold coverage 0.652 >= 0.05",
+      "26 separate runs >= 2",
+      "hole 61px >= 8"
+    ]
+  },
+  {
+    "width": 820,
+    "name": "border-ring",
+    "pass": true,
+    "measured": true,
+    "bright": {
+      "y": 8,
+      "ink": 751,
+      "coverage": 0.9470365699873896,
+      "maxRed": 102,
+      "meanRed": 101.00798934753662,
+      "runs": 1,
+      "longestRun": 751,
+      "maxGap": 0,
+      "gaps": [],
+      "span": [
+        22,
+        772
+      ]
+    },
+    "geom": {
+      "bottom": 619.59375,
+      "bottomDevice": 774.4921875,
+      "height": 262
+    },
+    "file": "/tmp/r58-remedy2/820-border-ring.png",
+    "reasons": [
+      "light-gold coverage 0.947 >= 0.05"
+    ]
+  },
+  {
+    "width": 820,
+    "name": "snap-device-px",
+    "pass": false,
+    "measured": true,
+    "bright": {
+      "y": 6,
+      "ink": 176,
+      "coverage": 0.22194199243379573,
+      "maxRed": 101,
+      "meanRed": 94.24431818181819,
+      "runs": 16,
+      "longestRun": 75,
+      "maxGap": 74,
+      "gaps": [
+        3,
+        1,
+        1,
+        5,
+        2,
+        8,
+        3,
+        41,
+        5,
+        3,
+        53,
+        13,
+        74,
+        46,
+        37
+      ],
+      "span": [
+        20,
+        490
+      ]
+    },
+    "geom": {
+      "bottom": 631.59375,
+      "bottomDevice": 789.4921875,
+      "height": 262.390625
+    },
+    "file": "/tmp/r58-remedy2/820-snap-device-px.png",
+    "reasons": [
+      "light-gold coverage 0.222 >= 0.05",
+      "16 separate runs >= 2",
+      "hole 74px >= 8"
+    ]
+  }
+]

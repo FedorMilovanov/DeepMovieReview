@@ -1,0 +1,73 @@
+{
+  "method": "isolated npm prefixes /tmp/r41-mm-<version>, --ignore-scripts --no-audit",
+  "pattern": "Array(n).fill('**/../a/b').join('/')",
+  "options": {
+    "optimizationLevel": 2,
+    "braceExpandMax": 64
+  },
+  "rows": [
+    {
+      "version": "11.0.3",
+      "repeats": 2,
+      "patterns": 4
+    },
+    {
+      "version": "11.0.3",
+      "repeats": 3,
+      "patterns": 8
+    },
+    {
+      "version": "11.0.3",
+      "repeats": 30,
+      "patterns": 64
+    },
+    {
+      "version": "11.0.8",
+      "repeats": 2,
+      "patterns": 4
+    },
+    {
+      "version": "11.0.8",
+      "repeats": 3,
+      "patterns": 8
+    },
+    {
+      "version": "11.0.8",
+      "repeats": 30,
+      "throws": "RangeError",
+      "message": "optimizationLevel 2: too many patterns from '**/..'"
+    },
+    {
+      "version": "11.0.9",
+      "repeats": 2,
+      "patterns": 4
+    },
+    {
+      "version": "11.0.9",
+      "repeats": 3,
+      "patterns": 8
+    },
+    {
+      "version": "11.0.9",
+      "repeats": 30,
+      "throws": "RangeError",
+      "message": "optimizationLevel 2: too many patterns from '**/..'"
+    },
+    {
+      "version": "11.0.10",
+      "repeats": 2,
+      "patterns": 4
+    },
+    {
+      "version": "11.0.10",
+      "repeats": 3,
+      "patterns": 8
+    },
+    {
+      "version": "11.0.10",
+      "repeats": 30,
+      "throws": "RangeError",
+      "message": "optimizationLevel 2: too many patterns from '**/..'"
+    }
+  ]
+}

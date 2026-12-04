@@ -1,0 +1,60 @@
+{
+ "source": "check-run 143155456716 Accessibility evidence (safari-voiceover), 114 chunks",
+ "publishedSha256": "e19a957d5957e7ecf8d339baa6db55c62f37c4d9638242c2f29135148299f133",
+ "digestVerified": true,
+ "summary": {
+  "revision": "496923b927d513ba6738fb03470eba13c2723c4e",
+  "os": {
+   "platform": "darwin",
+   "release": "24.6.0",
+   "arch": "arm64"
+  },
+  "results": [
+   {
+    "browser": "safari-voiceover",
+    "version": "27.2",
+    "width": 0,
+    "route": "/films/the-truman-show/article?spoilers=full",
+    "state": "timeout",
+    "scope": "actual desktop OS",
+    "file": "actual-at.json"
+   }
+  ],
+  "failures": [
+   "safari-voiceover: eight-minute scenario deadline at mobile VoiceOver leave scene-table group 1"
+  ],
+  "phase": "mobile VoiceOver leave scene-table group 1",
+  "browser": {
+   "name": "Safari",
+   "version": "27.2",
+   "control": "Safari Apple Events + native keyboard; OS window PNG"
+  },
+  "nativeWarmup": {
+   "publicAppPreflight": true,
+   "lastPhrase": "missing value",
+   "readErrors": [
+    "Command failed: /usr/bin/osascript -e tell application \"VoiceOver\" to return content of last phrase\n",
+    "Command failed: /usr/bin/osascript -e tell application \"VoiceOver\" to return content of last phrase\n",
+    "Command failed: /usr/bin/osascript -e tell application \"VoiceOver\" to return content of last phrase\n",
+    "Command failed: /usr/bin/osascript -e tell application \"VoiceOver\" to return content of last phrase\n",
+    "Command failed: /usr/bin/osascript -e tell application \"VoiceOver\" to return content of last phrase\n"
+   ]
+  },
+  "screenReader": {
+   "name": "VoiceOver",
+   "version": "0.0.1-VoiceOver4"
+  },
+  "focusProbe": {
+   "tag": "A",
+   "text": "Перейти к содержимому",
+   "href": "#main",
+   "className": "skipLink"
+  },
+  "mobileFocusProbe": {
+   "tag": "A",
+   "text": "Перейти к содержимому",
+   "href": "#main",
+   "className": "skipLink"
+  }
+ }
+}

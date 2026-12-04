@@ -1,0 +1,62 @@
+{
+  "baseUrl": "http://127.0.0.1:3919",
+  "liveRoutes": [
+    {
+      "route": "/",
+      "status": 200,
+      "bytes": 34602,
+      "regex": 13,
+      "walker": 13,
+      "identical": true
+    },
+    {
+      "route": "/films",
+      "status": 200,
+      "bytes": 22339,
+      "regex": 13,
+      "walker": 13,
+      "identical": true
+    },
+    {
+      "route": "/films/the-truman-show",
+      "status": 200,
+      "bytes": 195919,
+      "regex": 18,
+      "walker": 18,
+      "identical": true
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=full",
+      "status": 200,
+      "bytes": 1790181,
+      "regex": 18,
+      "walker": 18,
+      "identical": true
+    },
+    {
+      "route": "/films/the-truman-show/making",
+      "status": 200,
+      "bytes": 612070,
+      "regex": 18,
+      "walker": 18,
+      "identical": true
+    },
+    {
+      "route": "/methodology",
+      "status": 200,
+      "bytes": 36331,
+      "regex": 12,
+      "walker": 12,
+      "identical": true
+    }
+  ],
+  "liveAllIdentical": true,
+  "generatedCases": 40021,
+  "seed": 20261130,
+  "regexMatches": 5694,
+  "walkerMatches": 5694,
+  "mismatches": [],
+  "mismatchCount": 0,
+  "identicalOnEveryCase": true,
+  "casesWhereProductWalkerDiffersFromRetiredRegex": 20793
+}

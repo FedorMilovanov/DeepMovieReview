@@ -1,0 +1,49 @@
+{
+ "route": "/films",
+ "loadMs": 189,
+ "readyState": "complete",
+ "fonts": "loaded",
+ "images": 1,
+ "eager": 0,
+ "lazy": 1,
+ "eagerBelowFold": [],
+ "eagerAboveFold": 0,
+ "videos": 0,
+ "iframes": 0,
+ "totalRequests": 19,
+ "byType": {
+  "document": 1,
+  "font": 6,
+  "stylesheet": 2,
+  "script": 9,
+  "image": 1
+ },
+ "pendingAtLoad": []
+}
+{
+ "route": "/films/the-truman-show/making",
+ "loadMs": 302,
+ "readyState": "complete",
+ "fonts": "loaded",
+ "images": 1,
+ "eager": 1,
+ "lazy": 0,
+ "eagerBelowFold": [
+  {
+   "src": "truman-making-wide.avif",
+   "top": 910
+  }
+ ],
+ "eagerAboveFold": 0,
+ "videos": 0,
+ "iframes": 0,
+ "totalRequests": 17,
+ "byType": {
+  "document": 1,
+  "font": 6,
+  "stylesheet": 2,
+  "script": 7,
+  "image": 1
+ },
+ "pendingAtLoad": []
+}

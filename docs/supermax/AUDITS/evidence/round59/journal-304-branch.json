@@ -1,0 +1,131 @@
+{
+  "candidateHead": "4497db4fc1737cb850fc110a130a5483e546479a",
+  "partA": [
+    {
+      "leakPlanted": true,
+      "navigationStatusReportedByPlaywright": 200,
+      "navigationBodyLength": 416,
+      "navigationBodyHasLeak": true,
+      "serverRequests": [
+        {
+          "url": "/",
+          "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+          "conditional": false,
+          "answer": 200
+        },
+        {
+          "url": "/",
+          "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+          "conditional": true,
+          "answer": 304
+        },
+        {
+          "url": "/",
+          "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+          "conditional": true,
+          "answer": 304
+        }
+      ],
+      "leakCaught": true,
+      "failureMessage": "journal HTML/RSC must not expose later plot or standalone film frames",
+      "verdict": "AS_EXPECTED"
+    },
+    {
+      "leakPlanted": false,
+      "navigationStatusReportedByPlaywright": 200,
+      "navigationBodyLength": 420,
+      "navigationBodyHasLeak": false,
+      "serverRequests": [
+        {
+          "url": "/",
+          "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+          "conditional": false,
+          "answer": 200
+        },
+        {
+          "url": "/",
+          "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+          "conditional": true,
+          "answer": 304
+        },
+        {
+          "url": "/",
+          "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+          "conditional": true,
+          "answer": 304
+        }
+      ],
+      "leakCaught": false,
+      "failureMessage": "keyboard selection reveals the published film",
+      "verdict": "AS_EXPECTED"
+    }
+  ],
+  "partB": [
+    {
+      "id": "B1",
+      "navigationStatus": 304,
+      "fallbackStatus": 200,
+      "fallbackBody": "<!doctype html><html lang=\"ru\"><head><meta charset=\"utf-8\"><title>Журнал</title></head>\n<body><div class=\"appShell\"><main><h1>Журнал</h1>\n<p class=\"observatoryPromise\">Обещание</p><p class=\"observatoryIntro\">Введение</p>\n<a href=\"#films\">Выбрать фильм</a></main>\n<footer class=\"siteFooter\"><p class=\"footerMeta\">Опубликовано: 1 разбор</p></footer></div>\n<script>self.__next_f.push([1,\"Фиджи\"])</script></body></html>",
+      "expectCaught": true,
+      "note": "повторный запрос 200 отдаёт настоящий документ с утечкой",
+      "leakCaught": true,
+      "passedSpoilerCheck": false,
+      "failureMessage": "journal HTML/RSC must not expose later plot or standalone film frames",
+      "verdict": "AS_EXPECTED"
+    },
+    {
+      "id": "B2",
+      "navigationStatus": 304,
+      "fallbackStatus": 500,
+      "fallbackBody": "<html><body>502 Bad Gateway</body></html>",
+      "expectCaught": true,
+      "note": "повторный запрос упал: проверена страница ошибки, а не журнал",
+      "leakCaught": false,
+      "passedSpoilerCheck": true,
+      "failureMessage": "journal is not a film dossier",
+      "verdict": "FALSE_GREEN"
+    },
+    {
+      "id": "B3",
+      "navigationStatus": 304,
+      "fallbackStatus": 204,
+      "fallbackBody": "",
+      "expectCaught": true,
+      "note": "повторный запрос без тела: исходник пуст",
+      "leakCaught": false,
+      "passedSpoilerCheck": true,
+      "failureMessage": "journal is not a film dossier",
+      "verdict": "FALSE_GREEN"
+    },
+    {
+      "id": "B4",
+      "navigationStatus": 304,
+      "fallbackStatus": 200,
+      "fallbackBody": "<!doctype html><html lang=\"ru\"><head><meta charset=\"utf-8\"><title>Журнал</title></head>\n<body><div class=\"appShell\"><main><h1>Журнал</h1>\n<p class=\"observatoryPromise\">Обещание</p><p class=\"observatoryIntro\">Введение</p>\n<a href=\"#films\">Выбрать фильм</a></main>\n<footer class=\"siteFooter\"><p class=\"footerMeta\">Опубликовано: 1 разбор</p></footer></div>\n<script>self.__next_f.push([1,\"безопасно\"])</script></body></html>",
+      "expectCaught": true,
+      "note": "повторный запрос отдал ДРУГОЙ документ, не тот, что получил читатель",
+      "leakCaught": false,
+      "passedSpoilerCheck": true,
+      "failureMessage": "journal is not a film dossier",
+      "verdict": "FALSE_GREEN"
+    },
+    {
+      "id": "B5",
+      "navigationStatus": 200,
+      "fallbackStatus": 500,
+      "fallbackBody": "ignored",
+      "expectCaught": true,
+      "note": "ветка 200: исходник берётся из навигации, повторный запрос не используется",
+      "leakCaught": true,
+      "passedSpoilerCheck": false,
+      "failureMessage": "journal HTML/RSC must not expose later plot or standalone film frames",
+      "verdict": "AS_EXPECTED"
+    }
+  ],
+  "totals": {
+    "partA": 2,
+    "partAFalsGreen": 0,
+    "partB": 5,
+    "partBFalseGreen": 3
+  }
+}

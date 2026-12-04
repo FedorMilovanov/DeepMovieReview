@@ -1,0 +1,268 @@
+{
+  "early": {
+    "abs": 14844,
+    "docH": 24492,
+    "scrollY": 0,
+    "secs": [
+      {
+        "id": "truman-article-method",
+        "h": 3282
+      },
+      {
+        "id": "truman-article-machine",
+        "h": 5561
+      },
+      {
+        "id": "truman-article-cast",
+        "h": 4292
+      },
+      {
+        "id": "truman-article-bonds",
+        "h": 8653
+      },
+      {
+        "id": "truman-article-duel-kitchen",
+        "h": 643
+      },
+      {
+        "id": "truman-article-duel-promise",
+        "h": 880
+      },
+      {
+        "id": "",
+        "h": 395
+      },
+      {
+        "id": "",
+        "h": 2100
+      },
+      {
+        "id": "",
+        "h": 1169
+      },
+      {
+        "id": "",
+        "h": 724
+      },
+      {
+        "id": "",
+        "h": 418
+      },
+      {
+        "id": "",
+        "h": 9579
+      },
+      {
+        "id": "",
+        "h": 16648
+      },
+      {
+        "id": "truman-mod-story",
+        "h": 1929
+      },
+      {
+        "id": "truman-mod-characters",
+        "h": 10618
+      },
+      {
+        "id": "truman-mod-relationship",
+        "h": 2553
+      },
+      {
+        "id": "truman-mod-friendship",
+        "h": 2466
+      },
+      {
+        "id": "truman-mod-family",
+        "h": 3397
+      },
+      {
+        "id": "truman-mod-meaning",
+        "h": 1258
+      },
+      {
+        "id": "truman-mod-teaching",
+        "h": 2219
+      },
+      {
+        "id": "truman-mod-craft",
+        "h": 2481
+      },
+      {
+        "id": "truman-mod-permission",
+        "h": 621
+      },
+      {
+        "id": "truman-mod-sources",
+        "h": 4610
+      }
+    ],
+    "plates": [
+      {
+        "c": "filmEntryPlate",
+        "h": 263
+      },
+      {
+        "c": "filmEntryPlateMedia",
+        "h": 261
+      },
+      {
+        "c": "filmEntryPlateShade",
+        "h": 261
+      },
+      {
+        "c": "filmEntryPlateRing",
+        "h": 245
+      },
+      {
+        "c": "filmEntryPlateCopy",
+        "h": 323
+      },
+      {
+        "c": "filmEntryPlateKicker",
+        "h": 18
+      },
+      {
+        "c": "filmEntryPlateQuestion",
+        "h": 96
+      },
+      {
+        "c": "filmEntryPlateMeta",
+        "h": 64
+      }
+    ]
+  },
+  "late": {
+    "abs": 14376,
+    "docH": 24024,
+    "scrollY": 14230,
+    "secs": [
+      {
+        "id": "truman-article-method",
+        "h": 3282
+      },
+      {
+        "id": "truman-article-machine",
+        "h": 5561
+      },
+      {
+        "id": "truman-article-cast",
+        "h": 4292
+      },
+      {
+        "id": "truman-article-bonds",
+        "h": 8653
+      },
+      {
+        "id": "truman-article-duel-kitchen",
+        "h": 643
+      },
+      {
+        "id": "truman-article-duel-promise",
+        "h": 880
+      },
+      {
+        "id": "",
+        "h": 395
+      },
+      {
+        "id": "",
+        "h": 2100
+      },
+      {
+        "id": "",
+        "h": 1169
+      },
+      {
+        "id": "",
+        "h": 724
+      },
+      {
+        "id": "",
+        "h": 418
+      },
+      {
+        "id": "",
+        "h": 9579
+      },
+      {
+        "id": "",
+        "h": 16648
+      },
+      {
+        "id": "truman-mod-story",
+        "h": 1929
+      },
+      {
+        "id": "truman-mod-characters",
+        "h": 10618
+      },
+      {
+        "id": "truman-mod-relationship",
+        "h": 2553
+      },
+      {
+        "id": "truman-mod-friendship",
+        "h": 2466
+      },
+      {
+        "id": "truman-mod-family",
+        "h": 3397
+      },
+      {
+        "id": "truman-mod-meaning",
+        "h": 1258
+      },
+      {
+        "id": "truman-mod-teaching",
+        "h": 2219
+      },
+      {
+        "id": "truman-mod-craft",
+        "h": 2481
+      },
+      {
+        "id": "truman-mod-permission",
+        "h": 621
+      },
+      {
+        "id": "truman-mod-sources",
+        "h": 4610
+      }
+    ],
+    "plates": [
+      {
+        "c": "filmEntryPlate",
+        "h": 263
+      },
+      {
+        "c": "filmEntryPlateMedia",
+        "h": 261
+      },
+      {
+        "c": "filmEntryPlateShade",
+        "h": 261
+      },
+      {
+        "c": "filmEntryPlateRing",
+        "h": 245
+      },
+      {
+        "c": "filmEntryPlateCopy",
+        "h": 323
+      },
+      {
+        "c": "filmEntryPlateKicker",
+        "h": 18
+      },
+      {
+        "c": "filmEntryPlateQuestion",
+        "h": 96
+      },
+      {
+        "c": "filmEntryPlateMeta",
+        "h": 64
+      }
+    ]
+  }
+}

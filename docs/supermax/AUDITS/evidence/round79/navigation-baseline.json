@@ -1,0 +1,28 @@
+{
+  "rows": [
+    {
+      "base": "http://127.0.0.1:3920",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3920/films/the-truman-show/article?spoilers=major",
+      "navigations": 1,
+      "events": [
+        {
+          "main": true,
+          "url": "http://127.0.0.1:3920/films/the-truman-show/article?spoilers=major"
+        }
+      ]
+    },
+    {
+      "base": "http://127.0.0.1:3919",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3919/films/the-truman-show?spoilers=major",
+      "navigations": 1,
+      "events": [
+        {
+          "main": true,
+          "url": "http://127.0.0.1:3919/films/the-truman-show?spoilers=major"
+        }
+      ]
+    }
+  ]
+}

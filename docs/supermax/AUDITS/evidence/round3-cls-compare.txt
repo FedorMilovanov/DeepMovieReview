@@ -1,0 +1,2 @@
+candidate {"t0":{"scrollY":2059,"top":160,"focused":false,"activeTag":"BODY"},"t1":{"scrollY":2059,"top":-342,"focused":false,"activeTag":"BODY"},"shift":502}
+eng {"t0":{"scrollY":1291,"top":160,"focused":false,"activeTag":"BODY"},"t1":{"scrollY":1291,"top":-342,"focused":true,"activeTag":"SECTION"},"shift":502}

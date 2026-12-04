@@ -1,0 +1,68 @@
+[
+  {
+    "variant": "baseline",
+    "id": "evidence-truman-ev-cocoa-subtitles",
+    "top": -320,
+    "bottom": -234,
+    "vh": 900,
+    "inView": false,
+    "scrollY": 38477,
+    "ancestorDetailsClosed": false,
+    "rowText": 280
+  },
+  {
+    "variant": "baseline",
+    "id": "evidence-truman-ev-meryl-held",
+    "top": -320,
+    "bottom": -233,
+    "vh": 900,
+    "inView": false,
+    "scrollY": 39055,
+    "ancestorDetailsClosed": false,
+    "rowText": 234
+  },
+  {
+    "variant": "baseline",
+    "id": "truman-article-bonds-marriage",
+    "top": 160,
+    "bottom": 327,
+    "vh": 900,
+    "inView": true,
+    "scrollY": 13916,
+    "ancestorDetailsClosed": false,
+    "rowText": 470
+  },
+  {
+    "variant": "preload",
+    "id": "evidence-truman-ev-cocoa-subtitles",
+    "top": -320,
+    "bottom": -234,
+    "vh": 900,
+    "inView": false,
+    "scrollY": 38477,
+    "ancestorDetailsClosed": false,
+    "rowText": 280
+  },
+  {
+    "variant": "preload",
+    "id": "evidence-truman-ev-meryl-held",
+    "top": -320,
+    "bottom": -233,
+    "vh": 900,
+    "inView": false,
+    "scrollY": 39055,
+    "ancestorDetailsClosed": false,
+    "rowText": 234
+  },
+  {
+    "variant": "preload",
+    "id": "truman-article-bonds-marriage",
+    "top": -342,
+    "bottom": -175,
+    "vh": 900,
+    "inView": false,
+    "scrollY": 14418,
+    "ancestorDetailsClosed": false,
+    "rowText": 470
+  }
+]

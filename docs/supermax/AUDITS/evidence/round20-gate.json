@@ -1,0 +1,290 @@
+[
+  {
+    "id": "study-kitchen",
+    "route": "/films/the-truman-show/study/kitchen?spoilers=MAJOR",
+    "width": 1440,
+    "reduced": false,
+    "dom": {
+      "words": 342,
+      "img": 1,
+      "canvas": 0,
+      "fixtures": 0,
+      "interactive": 18,
+      "buttons": 8,
+      "linksToStudy": 5
+    },
+    "keyboard": {
+      "tabs": 25,
+      "uniqueStops": 21,
+      "escapedToBody": true,
+      "withoutRing": 0,
+      "focusVisibleTrue": 24,
+      "sample": [
+        "A:Перейти к содержимому",
+        "A:CAUSTICS Beyond the frame — на главную",
+        "A:Фильмы",
+        "A:О журнале",
+        "A:Фильмы",
+        "A:Шоу Трумана"
+      ]
+    },
+    "interactions": 8,
+    "inp": {
+      "samples": 239,
+      "p50": 48,
+      "p95": 144,
+      "max": 248,
+      "worst": [
+        {
+          "name": "pointerover",
+          "d": 248,
+          "proc": 0
+        },
+        {
+          "name": "pointerenter",
+          "d": 248,
+          "proc": 0
+        },
+        {
+          "name": "pointerenter",
+          "d": 248,
+          "proc": 0
+        }
+      ]
+    },
+    "cls": 0.0086,
+    "axe": [],
+    "axeCount": 0,
+    "axeNodes": 0,
+    "ok": true
+  },
+  {
+    "id": "study-kitchen",
+    "route": "/films/the-truman-show/study/kitchen?spoilers=MAJOR",
+    "width": 390,
+    "reduced": false,
+    "dom": {
+      "words": 342,
+      "img": 1,
+      "canvas": 0,
+      "fixtures": 0,
+      "interactive": 18,
+      "buttons": 8,
+      "linksToStudy": 5
+    },
+    "cls": 0.1777,
+    "axe": [],
+    "axeCount": 0,
+    "axeNodes": 0,
+    "ok": true
+  },
+  {
+    "id": "study-kitchen",
+    "route": "/films/the-truman-show/study/kitchen?spoilers=MAJOR",
+    "width": 1440,
+    "reduced": true,
+    "dom": {
+      "words": 342,
+      "img": 1,
+      "canvas": 0,
+      "fixtures": 0,
+      "interactive": 18,
+      "buttons": 8,
+      "linksToStudy": 5
+    },
+    "cls": 0.0037,
+    "ok": true
+  },
+  {
+    "id": "lab-scene-autopsy",
+    "route": "/labs/scene-autopsy",
+    "width": 1440,
+    "reduced": false,
+    "dom": {
+      "words": 317,
+      "img": 0,
+      "canvas": 0,
+      "fixtures": 6,
+      "interactive": 5,
+      "buttons": 4,
+      "linksToStudy": 0
+    },
+    "keyboard": {
+      "tabs": 13,
+      "uniqueStops": 10,
+      "escapedToBody": true,
+      "withoutRing": 0,
+      "focusVisibleTrue": 12,
+      "sample": [
+        "A:Перейти к содержимому",
+        "A:CAUSTICS Beyond the frame — на главную",
+        "A:Фильмы",
+        "A:О журнале",
+        "A:← CAUSTICS",
+        "BUTTON:01Blocked exitgesture"
+      ]
+    },
+    "interactions": 4,
+    "inp": {
+      "samples": 96,
+      "p50": 120,
+      "p95": 184,
+      "max": 184,
+      "worst": [
+        {
+          "name": "pointerover",
+          "d": 184,
+          "proc": 1
+        },
+        {
+          "name": "pointerenter",
+          "d": 184,
+          "proc": 0
+        },
+        {
+          "name": "pointerenter",
+          "d": 184,
+          "proc": 0
+        }
+      ]
+    },
+    "cls": 0.0539,
+    "axe": [],
+    "axeCount": 0,
+    "axeNodes": 0,
+    "ok": true
+  },
+  {
+    "id": "lab-scene-autopsy",
+    "route": "/labs/scene-autopsy",
+    "width": 390,
+    "reduced": false,
+    "dom": {
+      "words": 317,
+      "img": 0,
+      "canvas": 0,
+      "fixtures": 6,
+      "interactive": 5,
+      "buttons": 4,
+      "linksToStudy": 0
+    },
+    "cls": 0.0841,
+    "axe": [],
+    "axeCount": 0,
+    "axeNodes": 0,
+    "ok": true
+  },
+  {
+    "id": "lab-scene-autopsy",
+    "route": "/labs/scene-autopsy",
+    "width": 1440,
+    "reduced": true,
+    "dom": {
+      "words": 317,
+      "img": 0,
+      "canvas": 0,
+      "fixtures": 6,
+      "interactive": 5,
+      "buttons": 4,
+      "linksToStudy": 0
+    },
+    "cls": 0.0537,
+    "ok": true
+  },
+  {
+    "id": "lab-six-lenses",
+    "route": "/labs/six-lenses",
+    "width": 1440,
+    "reduced": false,
+    "dom": {
+      "words": 198,
+      "img": 0,
+      "canvas": 0,
+      "fixtures": 0,
+      "interactive": 8,
+      "buttons": 6,
+      "linksToStudy": 0
+    },
+    "keyboard": {
+      "tabs": 11,
+      "uniqueStops": 8,
+      "escapedToBody": true,
+      "withoutRing": 0,
+      "focusVisibleTrue": 10,
+      "sample": [
+        "A:Перейти к содержимому",
+        "A:CAUSTICS Beyond the frame — на главную",
+        "A:Фильмы",
+        "A:О журнале",
+        "A:← CAUSTICS",
+        "BUTTON:01STORY"
+      ]
+    },
+    "interactions": 6,
+    "inp": {
+      "samples": 92,
+      "p50": 80,
+      "p95": 304,
+      "max": 304,
+      "worst": [
+        {
+          "name": "pointerover",
+          "d": 304,
+          "proc": 0
+        },
+        {
+          "name": "pointerenter",
+          "d": 304,
+          "proc": 0
+        },
+        {
+          "name": "pointerenter",
+          "d": 304,
+          "proc": 0
+        }
+      ]
+    },
+    "cls": 0.0041,
+    "axe": [],
+    "axeCount": 0,
+    "axeNodes": 0,
+    "ok": true
+  },
+  {
+    "id": "lab-six-lenses",
+    "route": "/labs/six-lenses",
+    "width": 390,
+    "reduced": false,
+    "dom": {
+      "words": 179,
+      "img": 0,
+      "canvas": 0,
+      "fixtures": 0,
+      "interactive": 8,
+      "buttons": 6,
+      "linksToStudy": 0
+    },
+    "cls": 0.0019,
+    "axe": [],
+    "axeCount": 0,
+    "axeNodes": 0,
+    "ok": true
+  },
+  {
+    "id": "lab-six-lenses",
+    "route": "/labs/six-lenses",
+    "width": 1440,
+    "reduced": true,
+    "dom": {
+      "words": 198,
+      "img": 0,
+      "canvas": 0,
+      "fixtures": 0,
+      "interactive": 8,
+      "buttons": 6,
+      "linksToStudy": 0
+    },
+    "cls": 0.0042,
+    "ok": true
+  }
+]

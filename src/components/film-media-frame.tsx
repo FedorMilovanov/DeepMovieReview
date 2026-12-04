@@ -45,8 +45,6 @@ export function FilmMediaFrame({ slug, variant }: FilmMediaFrameProps) {
       art={art}
       alt={filmArt?.alt ?? ""}
       sizes="100vw"
-      metaLeft="Иллюстрация"
-      metaRight={filmArt ? "редакционная" : "платформенный арт"}
       className="filmMediaFrameHero"
       transitionSlug={slug}
       label={filmArt ? "Редакционная ИИ-иллюстрация, не кадр фильма." : "Декоративный платформенный арт: рисунок, не кадр фильма."}

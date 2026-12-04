@@ -1,0 +1,66 @@
+{
+  "round": 38,
+  "date": "2026-12-01",
+  "tree": "4a08f57 + round 38",
+  "two_findings": [
+    {
+      "id": "D37",
+      "title": "My own repeated claim about #146 was false",
+      "state": "READY_VERIFIED",
+      "claim_as_published": "'#146 removes the accessibility-axe job — 7 jobs vs 6; do not merge the file'",
+      "measurement": {
+        "main_4fc661b_jobs": 6,
+        "pr146_28fa7c07_jobs": 6,
+        "identical_job_names": true,
+        "identical_workflow_file_set": true,
+        "only_delta": "CodeQL pin 9b325408… -> 33d7b85d… (v4.39.1 -> v4.39.3), 5 occurrences, 10 diff lines",
+        "pr146_changed_files": [
+          ".github/workflows/ci.yml"
+        ],
+        "accessibility_axe_as_a_job_in_main_history": "never existed (git log -S found nothing)",
+        "where_7_jobs_actually_come_from": "#160 candidate 4a09e96a ADDS accessibility-axe as a seventh job"
+      },
+      "correction": "#146 deletes nothing. I compared #146's six jobs against #160's seven and attributed the difference to a deletion by #146, inverting the direction. axe runs in MAIN as a step inside app-shell (npm run test:a11y), not as a job.",
+      "what_survives": "The advice 'transfer only the CodeQL pin, do not merge the whole file' is still correct, but for a different reason: merging #146's older file after #160 would overwrite #160's new job. That is a merge-order hazard, not a deletion by #146.",
+      "why_it_lasted": "no test read ci.yml, so the claim was never machine-checked"
+    },
+    {
+      "id": "D38",
+      "title": "The reader's landing and stability were not gated by CI at all",
+      "state": "READY_VERIFIED",
+      "measurement": "grep for deep-link / route-stability / reader-handover in ci.yml: 0 occurrences before this round",
+      "consequence": "the three instruments that caught D33 (446px, CLS 0.2365) and the candidate's 502px variant were manual-only; a reader could lose their place or watch the page move while CI stayed green",
+      "fix": "three gates appended to the existing app-shell browser-audit step, after axe, against the same :3212 server",
+      "settings": {
+        "deep_link": "RUNS=6 (72 runs), timeout 8m",
+        "route_stability": "all 28 route/width pairs, timeout 6m",
+        "reader_handover": "RATES=1,4,8,12 RUNS=3 (12 runs), timeout 4m"
+      },
+      "thresholds": "unchanged — MAX_CLS 0.02 and MAX_LANDING_DELTA 8 remain the instruments' defaults; nothing relaxed",
+      "measured_local_cost": "landing 72 runs ~4m, stability 28 pairs ~3m, handover 12 runs ~1m on a 2-vCPU sandbox",
+      "preserved": "6 jobs by name, 24 named app-shell steps, axe invocation, the three-engine loop, reader-regression / mobile-path / reading-quality / browser-audit, and the artifact upload now also carries the three new report dirs"
+    }
+  ],
+  "verification": {
+    "yaml_parsed": "6 jobs, 24 named app-shell steps, all eight audit invocations present",
+    "shell_syntax": "bash -n on the extracted step: OK",
+    "gate": "CI keeps every required job and gates the reader's landing and stability",
+    "gate_design": "jobs asserted by name, not by count, so one job cannot be swapped for another; axe asserted as an invocation, because asserting a job named accessibility-axe would enshrine the false claim",
+    "budget_parser": "every MAX_CLS / MAX_LANDING_DELTA override parsed; tighter and equal allowed, looser rejected; positive and negative fixtures",
+    "mutation_replays": [
+      "removing the route-stability gate -> 185/184/1, 'route-stability-audit.mjs must gate CI'",
+      "relaxing MAX_CLS to 0.09 -> 185/184/1, 'MAX_CLS=0.09 exceeds 0.02'",
+      "restoring -> 185/185/0"
+    ],
+    "regression": "185/185/0",
+    "lint": "0/0 (219 files)",
+    "tsc": 0
+  },
+  "limits": "The workflow was parsed and its shell syntax checked, and the three gates were run locally against a production build. CI itself was NOT executed on a hosted runner: that is UNKNOWN until a run on the exact SHA. Local timing on 2 vCPUs is not a hosted-runner timing.",
+  "environment": {
+    "chromium": "READY_VERIFIED",
+    "firefox": "BLOCKED_WITH_EVIDENCE",
+    "webkit": "BLOCKED_WITH_EVIDENCE",
+    "hosted_ci_run": "UNKNOWN"
+  }
+}

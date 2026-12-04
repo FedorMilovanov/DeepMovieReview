@@ -1,0 +1,11 @@
+exit=1
+::error title=Browser audit::/films/the-truman-show/article NONE: 1 withheld sentences present in withScripts {"samples":["02 / История Сюжет как машина, у которой нет режиссёра в кадре Аналитический модуль этого раздела Как устроена история→ Фильм не спешит показать героя."]}
+::error title=Browser audit::/films/the-truman-show/article NONE: 1 withheld sentences present in flight {"samples":["02 / История Сюжет как машина, у которой нет режиссёра в кадре Аналитический модуль этого раздела Как устроена история→ Фильм не спешит показать героя."]}
+/films/the-truman-show/article NONE bytes=38005 dom=2775 hidden=336 leaks=0/1/1 controls=ok
+/films/the-truman-show/article MINOR bytes=63191 dom=7407 hidden=305 leaks=0/0/0 controls=ok
+/films/the-truman-show/article MAJOR bytes=134706 dom=20917 hidden=215 leaks=0/0/0 controls=ok
+/films/the-truman-show/article ENDING bytes=293588 dom=47809 hidden=43 leaks=0/0/0 controls=ok
+/films/the-truman-show/article FULL bytes=324584 dom=54627 hidden=0 leaks=0/0/0
+
+5 route×level rows, 899 withheld sentences searched, 2 failures.
+

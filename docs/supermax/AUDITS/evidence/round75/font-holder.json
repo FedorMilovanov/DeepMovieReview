@@ -1,0 +1,188 @@
+{
+  "base": "http://127.0.0.1:3919",
+  "route": "/films/the-truman-show/article?spoilers=major",
+  "engine": "chromium",
+  "webkit": "NOT RUN locally",
+  "rows": [
+    {
+      "name": "healthy",
+      "gotoThrew": false,
+      "fontTarget": null,
+      "fontsIntercepted": 0,
+      "loadFired": true,
+      "readyState": "complete",
+      "suspected": [],
+      "countSuspected": [],
+      "fontHolders": [],
+      "fontFaces": {
+        "total": 18,
+        "byStatus": {
+          "unloaded": 12,
+          "loaded": 6
+        },
+        "setStatus": "loaded",
+        "pending": []
+      },
+      "declared": {
+        "scripts": 11,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 11,
+        "styles": 4,
+        "images": 1
+      },
+      "unattributedCount": 8
+    },
+    {
+      "name": "font-stalled",
+      "gotoThrew": true,
+      "fontTarget": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+      "fontsIntercepted": 6,
+      "loadFired": false,
+      "readyState": "interactive",
+      "suspected": [
+        "fonts"
+      ],
+      "countSuspected": [],
+      "fontHolders": [
+        "fonts"
+      ],
+      "fontFaces": {
+        "total": 18,
+        "byStatus": {
+          "unloaded": 12,
+          "loading": 6
+        },
+        "setStatus": "loading",
+        "pending": [
+          {
+            "family": "Inter Variable",
+            "status": "loading"
+          },
+          {
+            "family": "Inter Variable",
+            "status": "loading"
+          },
+          {
+            "family": "Oswald Variable",
+            "status": "loading"
+          },
+          {
+            "family": "Oswald Variable",
+            "status": "loading"
+          },
+          {
+            "family": "JetBrains Mono Variable",
+            "status": "loading"
+          }
+        ]
+      },
+      "declared": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 13,
+        "styles": 4,
+        "images": 1
+      },
+      "unattributedCount": 6
+    },
+    {
+      "name": "sheet-stalled",
+      "gotoThrew": true,
+      "fontTarget": null,
+      "fontsIntercepted": 0,
+      "loadFired": false,
+      "readyState": "loading",
+      "suspected": [
+        "styles"
+      ],
+      "countSuspected": [
+        "styles"
+      ],
+      "fontHolders": [],
+      "fontFaces": {
+        "total": 0,
+        "byStatus": {},
+        "setStatus": "loaded",
+        "pending": []
+      },
+      "declared": {
+        "scripts": 10,
+        "styles": 4,
+        "images": 0
+      },
+      "recorded": {
+        "scripts": 10,
+        "styles": 3,
+        "images": 0
+      },
+      "unattributedCount": 3
+    },
+    {
+      "name": "font-aborted",
+      "gotoThrew": false,
+      "fontTarget": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+      "fontsIntercepted": 6,
+      "loadFired": true,
+      "readyState": "complete",
+      "suspected": [],
+      "countSuspected": [],
+      "fontHolders": [],
+      "fontFaces": {
+        "total": 18,
+        "byStatus": {
+          "unloaded": 12,
+          "error": 6
+        },
+        "setStatus": "loaded",
+        "pending": [
+          {
+            "family": "Inter Variable",
+            "status": "error"
+          },
+          {
+            "family": "Inter Variable",
+            "status": "error"
+          },
+          {
+            "family": "Oswald Variable",
+            "status": "error"
+          },
+          {
+            "family": "Oswald Variable",
+            "status": "error"
+          },
+          {
+            "family": "JetBrains Mono Variable",
+            "status": "error"
+          }
+        ]
+      },
+      "declared": {
+        "scripts": 11,
+        "styles": 4,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 11,
+        "styles": 4,
+        "images": 1
+      },
+      "unattributedCount": 10
+    }
+  ],
+  "fontsObservedOnHealthyPage": true,
+  "healthyNamesNothing": true,
+  "fontScenarioActuallyRan": true,
+  "stalledFontHoldsLoad": true,
+  "stalledFontNamedAsHolder": true,
+  "stalledFontInvisibleToCountHint": true,
+  "stalledFontDeclaredEqualsRecorded": true,
+  "sheetStalledStillNamedByCount": true,
+  "abortedFontNotClaimedAsHolder": true
+}

@@ -1,0 +1,54 @@
+{
+  "measuredAt": "2026-12-04T04:48:24.401Z",
+  "head": "913164da6711285761ff276b9bb606667eb18c91",
+  "expectedBuildId": "kw4FIVCc07TcCVtgkOBFQ",
+  "instrument": "scripts/lib/build-identity.mjs#measureRevisionClaim",
+  "persisted": "judgements only: network-derived text is printed, never written",
+  "rows": [
+    {
+      "case": "own build, claim equals HEAD",
+      "verdict": "OWN_BUILD_CLAIM_MATCHES_HEAD",
+      "verified": true,
+      "claimPresent": true,
+      "servedMatches": true,
+      "documentRead": true,
+      "documentDiffersFromOwn": false
+    },
+    {
+      "case": "own build, claim is a different revision",
+      "verdict": "FALSE_CLAIM",
+      "verified": false,
+      "claimPresent": true,
+      "servedMatches": true,
+      "documentRead": true,
+      "documentDiffersFromOwn": false
+    },
+    {
+      "case": "own build, no claim at all",
+      "verdict": "NO_CLAIM",
+      "verified": null,
+      "claimPresent": false,
+      "servedMatches": true,
+      "documentRead": true,
+      "documentDiffersFromOwn": false
+    },
+    {
+      "case": "foreign 200-to-everything server, claim present",
+      "verdict": "FOREIGN_BUILD_UNVERIFIED",
+      "verified": null,
+      "claimPresent": true,
+      "servedMatches": false,
+      "documentRead": true,
+      "documentDiffersFromOwn": true
+    }
+  ],
+  "verdicts": {
+    "ownClaimVerified": true,
+    "falseClaimCaught": true,
+    "noClaimIsUnverified": true,
+    "foreignNeverConfirmed": true,
+    "everyDocumentHashed": true,
+    "foreignDocumentDiffers": true
+  },
+  "verdict": "CLAIM_SEPARATED_FROM_OBSERVATION"
+}

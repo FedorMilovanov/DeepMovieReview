@@ -1,0 +1,31 @@
+ROUND 11 — N10 COMBINED REMEDY VERIFIED END-TO-END ON ENG (d820fae)
+ENG carries BOTH components: HashTarget (focus transfer) + reading-outline.tsx (502px SSR fallback, identical to E81).
+Variant B = move <ReadingOutline> from after </header> (article-view.tsx:487) to just before </article> (:565). 1 line moved.
+
+METRIC                     ENG BASELINE        ENG + VARIANT B
+CLS deep-link 1440         0.264               0.0022  (good)
+CLS deep-link 390          0.5545              0.0498  (good)
+targetTop 1440             -342                +160    (visible)
+targetTop 390              -329                +139    (visible)
+focused (HashTarget)       true                true    (PRESERVED)
+plain-1440 CLS             0.0016              0.0016
+no-JS fallback             5 links             5 links (PRESERVED)
+
+BLOCKED-BUNDLES (scripts-enabled-but-blocked, the case the source comment protects):
+  fallbackOutlineVisible: true | fallbackLinks: 5 | articleTextChars: 17484 | sectionLinksInArticle: 8
+  => fallback preserved (variant B keeps it visible; only its POSITION moves to article end).
+
+GATES ON VARIANT-B BUILD:
+  ℹ tests 200
+  ℹ pass 200
+  ℹ fail 0
+  axe: 31 scans; 0 separate rendered assessments; 0 failures. Raw incomplete results retained; see a11y-report/summary.json.
+  ENG baseline axe was 31/0 => variant B adds NO axe failures.
+
+CONCLUSION: N10 = two complementary defects. Variant B alone (round 8, on E81) fixed CLS/landing but NOT focus
+(focused:false, no HashTarget). P4/HashTarget alone (round 10) fixed focus but NOT CLS/landing. COMBINED on ENG:
+CLS good + focus transferred + landing correct + no-JS/blocked preserved + 200/200 tests + axe 31/0.
+The full N10 remedy is verified end-to-end. Apply BOTH: variant B (1-line move) + HashTarget (ENG/P4).
+
+TRADE-OFF (owner): for no-JS/blocked readers the outline list now renders at article END (reading-order choice).
+Experiment reverted (git checkout article-view.tsx); worktree clean; server stopped. Not a delivery.

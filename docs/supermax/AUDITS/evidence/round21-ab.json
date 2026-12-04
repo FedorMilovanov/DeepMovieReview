@@ -1,0 +1,297 @@
+[
+  {
+    "variant": "baseline",
+    "width": 390,
+    "cls": 0.1777,
+    "shifts": 1,
+    "top": [
+      {
+        "v": 0.1777,
+        "t": 280,
+        "src": [
+          "DIV.studyPorthole",
+          "P.studyStandfirst",
+          "DIV.studyBench"
+        ]
+      }
+    ],
+    "h1h": 67.38,
+    "ledeh": 130.16,
+    "words": 342,
+    "oswaldUsed": true,
+    "h1width": 351,
+    "cssTouched": 3,
+    "cssWithSwap": 1,
+    "ok": true
+  },
+  {
+    "variant": "baseline",
+    "width": 390,
+    "cls": 0.1777,
+    "shifts": 1,
+    "top": [
+      {
+        "v": 0.1777,
+        "t": 212,
+        "src": [
+          "DIV.studyPorthole",
+          "P.studyStandfirst",
+          "DIV.studyBench"
+        ]
+      }
+    ],
+    "h1h": 67.38,
+    "ledeh": 130.16,
+    "words": 342,
+    "oswaldUsed": true,
+    "h1width": 351,
+    "cssTouched": 3,
+    "cssWithSwap": 1,
+    "ok": true
+  },
+  {
+    "variant": "baseline",
+    "width": 390,
+    "cls": 0.1777,
+    "shifts": 1,
+    "top": [
+      {
+        "v": 0.1777,
+        "t": 181,
+        "src": [
+          "DIV.studyPorthole",
+          "P.studyStandfirst",
+          "DIV.studyBench"
+        ]
+      }
+    ],
+    "h1h": 67.38,
+    "ledeh": 130.16,
+    "words": 342,
+    "oswaldUsed": true,
+    "h1width": 351,
+    "cssTouched": 3,
+    "cssWithSwap": 1,
+    "ok": true
+  },
+  {
+    "variant": "optional",
+    "width": 390,
+    "cls": 0,
+    "shifts": 0,
+    "top": [],
+    "h1h": 67.38,
+    "ledeh": 156.19,
+    "words": 342,
+    "oswaldUsed": true,
+    "h1width": 351,
+    "cssTouched": 3,
+    "cssWithSwap": 1,
+    "ok": true
+  },
+  {
+    "variant": "optional",
+    "width": 390,
+    "cls": 0,
+    "shifts": 0,
+    "top": [],
+    "h1h": 67.38,
+    "ledeh": 156.19,
+    "words": 342,
+    "oswaldUsed": true,
+    "h1width": 351,
+    "cssTouched": 3,
+    "cssWithSwap": 1,
+    "ok": true
+  },
+  {
+    "variant": "optional",
+    "width": 390,
+    "cls": 0,
+    "shifts": 0,
+    "top": [],
+    "h1h": 67.38,
+    "ledeh": 156.19,
+    "words": 342,
+    "oswaldUsed": true,
+    "h1width": 351,
+    "cssTouched": 3,
+    "cssWithSwap": 1,
+    "ok": true
+  },
+  {
+    "variant": "metric",
+    "width": 390,
+    "cls": 0.1777,
+    "shifts": 1,
+    "top": [
+      {
+        "v": 0.1777,
+        "t": 185,
+        "src": [
+          "DIV.studyPorthole",
+          "P.studyStandfirst",
+          "DIV.studyBench"
+        ]
+      }
+    ],
+    "h1h": 67.38,
+    "ledeh": 130.16,
+    "words": 342,
+    "oswaldUsed": true,
+    "h1width": 351,
+    "cssTouched": 3,
+    "cssWithSwap": 1,
+    "ok": true
+  },
+  {
+    "variant": "metric",
+    "width": 390,
+    "cls": 0.1777,
+    "shifts": 1,
+    "top": [
+      {
+        "v": 0.1777,
+        "t": 255,
+        "src": [
+          "DIV.studyPorthole",
+          "P.studyStandfirst",
+          "DIV.studyBench"
+        ]
+      }
+    ],
+    "h1h": 67.38,
+    "ledeh": 130.16,
+    "words": 342,
+    "oswaldUsed": true,
+    "h1width": 351,
+    "cssTouched": 3,
+    "cssWithSwap": 1,
+    "ok": true
+  },
+  {
+    "variant": "metric",
+    "width": 390,
+    "cls": 0.1777,
+    "shifts": 1,
+    "top": [
+      {
+        "v": 0.1777,
+        "t": 277,
+        "src": [
+          "DIV.studyPorthole",
+          "P.studyStandfirst",
+          "DIV.studyBench"
+        ]
+      }
+    ],
+    "h1h": 67.38,
+    "ledeh": 130.16,
+    "words": 342,
+    "oswaldUsed": true,
+    "h1width": 351,
+    "cssTouched": 3,
+    "cssWithSwap": 1,
+    "ok": true
+  },
+  {
+    "variant": "baseline",
+    "width": 1440,
+    "cls": 0.0092,
+    "shifts": 1,
+    "top": [
+      {
+        "v": 0.0092,
+        "t": 325,
+        "src": [
+          "",
+          "DIV.studyReading",
+          "NAV.spoilerControl"
+        ]
+      }
+    ],
+    "h1h": 124.38,
+    "ledeh": 100.41,
+    "words": 342,
+    "oswaldUsed": true,
+    "h1width": 744,
+    "cssTouched": 3,
+    "cssWithSwap": 1,
+    "ok": true
+  },
+  {
+    "variant": "baseline",
+    "width": 1440,
+    "cls": 0.0092,
+    "shifts": 1,
+    "top": [
+      {
+        "v": 0.0092,
+        "t": 277,
+        "src": [
+          "",
+          "DIV.studyReading",
+          "NAV.spoilerControl"
+        ]
+      }
+    ],
+    "h1h": 124.38,
+    "ledeh": 100.41,
+    "words": 342,
+    "oswaldUsed": true,
+    "h1width": 744,
+    "cssTouched": 3,
+    "cssWithSwap": 1,
+    "ok": true
+  },
+  {
+    "variant": "metric",
+    "width": 1440,
+    "cls": 0.0018,
+    "shifts": 1,
+    "top": [
+      {
+        "v": 0.0018,
+        "t": 280,
+        "src": [
+          "NAV.spoilerControl",
+          "",
+          ""
+        ]
+      }
+    ],
+    "h1h": 124.38,
+    "ledeh": 100.41,
+    "words": 342,
+    "oswaldUsed": true,
+    "h1width": 744,
+    "cssTouched": 3,
+    "cssWithSwap": 1,
+    "ok": true
+  },
+  {
+    "variant": "metric",
+    "width": 1440,
+    "cls": 0.0018,
+    "shifts": 1,
+    "top": [
+      {
+        "v": 0.0018,
+        "t": 301,
+        "src": [
+          "NAV.spoilerControl",
+          "",
+          ""
+        ]
+      }
+    ],
+    "h1h": 124.38,
+    "ledeh": 100.41,
+    "words": 342,
+    "oswaldUsed": true,
+    "h1width": 744,
+    "cssTouched": 3,
+    "cssWithSwap": 1,
+    "ok": true
+  }
+]

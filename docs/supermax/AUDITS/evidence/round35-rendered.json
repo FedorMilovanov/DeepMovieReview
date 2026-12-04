@@ -1,0 +1,26 @@
+{
+  "dossier": {
+    "url": "/films/the-truman-show?spoilers=ending",
+    "chars": 1151154,
+    "checks": {
+      "two crowds": true,
+      "Gospels silent": true,
+      "entry ref": true,
+      "passion ref": true,
+      "no stale wording": true
+    },
+    "all_pass": true
+  },
+  "article": {
+    "url": "/films/the-truman-show/article?spoilers=ending",
+    "chars": 292599,
+    "checks": {
+      "Jonah 1:16": true,
+      "Jonah 3:10": true,
+      "sailors' outcome": true,
+      "Nineveh outcome": true,
+      "no stale wording": true
+    },
+    "all_pass": true
+  }
+}

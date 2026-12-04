@@ -1,0 +1,8 @@
+8x run1 cls=0.2924 list=502px survived=false landing=160px  OVER BUDGET
+   sources: [{"value":0,"startTime":1278,"sources":["NAV.siteNav","."]},{"value":0.0292,"startTime":1718,"sources":["::before."]},{"value":0.2632,"startTime":3230,"sources":["SECTION.sectionShell sectionRule articleSection","SECTION.sectionShell sectionRule articleSection","NAV.siteNav"]}]
+8x run2 cls=0.2768 list=502px survived=false landing=160px  OVER BUDGET
+   sources: [{"value":0.0136,"startTime":1229,"sources":["::before.","NAV.siteNav",".","SPAN."]},{"value":0.2632,"startTime":3217,"sources":["SECTION.sectionShell sectionRule articleSection","SECTION.sectionShell sectionRule articleSection","NAV.siteNav"]}]
+8x run3 cls=0.2924 list=502px survived=false landing=160px  OVER BUDGET
+   sources: [{"value":0,"startTime":835,"sources":["NAV.siteNav","."]},{"value":0.0292,"startTime":1104,"sources":["::before."]},{"value":0.2632,"startTime":3184,"sources":["SECTION.sectionShell sectionRule articleSection","SECTION.sectionShell sectionRule articleSection","NAV.siteNav"]}]
+
+3 runs, 3 over budget (max CLS 0.02). Raw rows in reader-handover-report/summary.json

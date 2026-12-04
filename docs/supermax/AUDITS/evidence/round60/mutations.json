@@ -1,0 +1,57 @@
+[
+  {
+    "id": "M1",
+    "mutation": "резолвер статуса снова знает только левый класс",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 129 - D83: the reel status resolver reads both DOM spellings and the audit uses it"
+    ]
+  },
+  {
+    "id": "M2",
+    "mutation": "критерий снова сравнивает центры вместо нижней кромки",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 131 - D83: a padded pill on the CTA row passes, a lifted or mislaid one still fails"
+    ]
+  },
+  {
+    "id": "M3",
+    "mutation": "допуск нижней кромки поднят до 20 px",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 131 - D83: a padded pill on the CTA row passes, a lifted or mislaid one still fails"
+    ]
+  },
+  {
+    "id": "M4",
+    "mutation": "отсутствующий статус считается пройденным",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 122 - D77: a draft card may not gain a link, a CTA or a missing status",
+      "not ok 130 - D83: a status without data-state is still judged, and its absence still fails"
+    ]
+  },
+  {
+    "id": "M5",
+    "mutation": "черновик снова ищется по data-state",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 129 - D83: the reel status resolver reads both DOM spellings and the audit uses it"
+    ]
+  },
+  {
+    "id": "M6",
+    "mutation": "коллектор снова зашивает один класс",
+    "killed": true,
+    "exit": 1,
+    "failedTests": [
+      "not ok 129 - D83: the reel status resolver reads both DOM spellings and the audit uses it"
+    ]
+  }
+]

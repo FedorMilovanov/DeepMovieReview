@@ -1,0 +1,114 @@
+{
+  "round": 31,
+  "date": "2026-12-01",
+  "measured_on_branch_head": "b895eb91c7511b88e8a47a70127695bbfd93e47b",
+  "standard": "AuditRepo references/ARENA_AGENT_MASTER_PROMPT.md @ f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8",
+  "vocabulary": [
+    "present-and-ready",
+    "present-not-configured",
+    "installable",
+    "connectable",
+    "restricted",
+    "unknown-unverified"
+  ],
+  "chromium": {
+    "state": "present-and-ready",
+    "binary": "/tmp/chromium",
+    "proof": "33 axe scans / 0 violations; route-stability 28 measured / 0 failures; deep-link 36 runs / 0 failures",
+    "note": "requires LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib prepended; private libs, no system dirs touched"
+  },
+  "firefox": {
+    "state": "restricted",
+    "binary": null,
+    "routes_tried": [
+      {
+        "route": "npx playwright install firefox",
+        "result": "blocked",
+        "evidence": "cdn.playwright.dev HTTP 000, playwright.azureedge.net HTTP 000"
+      },
+      {
+        "route": "npm @playwright/browser-firefox",
+        "result": "not a binary",
+        "evidence": "1.65.1, ~15.5 KB unpacked — install-time downloader that fetches the same blocked CDN"
+      },
+      {
+        "route": "npm playwright-firefox / firefox",
+        "result": "not a binary",
+        "evidence": "playwright-firefox 1.65.1 ~0.0 MB; firefox 0.0.1 ~0.0 MB"
+      },
+      {
+        "route": "npm firefox-bin / webkit-bin",
+        "result": "absent from registry",
+        "evidence": "registry lookup returned no such package"
+      },
+      {
+        "route": "apt-get install firefox-esr",
+        "result": "blocked",
+        "evidence": "deb.debian.org HTTP 000 (apt-get and dpkg themselves are present)"
+      },
+      {
+        "route": "Mozilla upstream",
+        "result": "blocked",
+        "evidence": "archive.mozilla.org HTTP 000"
+      },
+      {
+        "route": "@puppeteer/browsers installer",
+        "result": "blocked",
+        "evidence": "package is a 0.5 MB installer; its download hosts (storage.googleapis.com HTTP 000, archive.mozilla.org HTTP 000) are unreachable"
+      },
+      {
+        "route": "GitHub mirror of browser builds",
+        "result": "unknown-unverified",
+        "evidence": "api.github.com returned HTTP 403 'API rate limit exceeded', not 404; existence of a mirror could not be established either way"
+      }
+    ],
+    "conclusion": "restricted on every route that could be measured; the GitHub-mirror route stays unknown-unverified and must not be reported as absent"
+  },
+  "webkit": {
+    "state": "restricted",
+    "binary": null,
+    "routes_tried": [
+      {
+        "route": "npx playwright install webkit",
+        "result": "blocked",
+        "evidence": "same two CDNs, HTTP 000"
+      },
+      {
+        "route": "npm @playwright/browser-webkit",
+        "result": "not a binary",
+        "evidence": "1.65.1, ~15.5 KB unpacked"
+      },
+      {
+        "route": "GitHub mirror",
+        "result": "unknown-unverified",
+        "evidence": "API rate-limited (403), not 404"
+      }
+    ],
+    "conclusion": "restricted on measured routes; GitHub-mirror route unknown-unverified"
+  },
+  "github_api": {
+    "state": "restricted",
+    "evidence": "core limit 5000, remaining 0, reset 1796142218 = 2026-12-01T16:23:38Z",
+    "consequence": "403 responses during this window are rate limiting, NOT evidence that a repository or file is absent"
+  },
+  "honest_gaps": [
+    "Firefox and WebKit have not been run in this sandbox; every three-engine claim remains CI-only",
+    "physical assistive technology, Lighthouse, field CLS/INP and GPU budgets remain unproven locally"
+  ],
+  "owner_broadcast_vocabulary_mapping": {
+    "chromium": "READY_VERIFIED (33 axe scans, 28 route pairs, 36 deep-link runs, plus a fresh smoke test on re-extracted libraries)",
+    "firefox": "BLOCKED_WITH_EVIDENCE on measured routes; the GitHub-mirror route is UNKNOWN",
+    "webkit": "BLOCKED_WITH_EVIDENCE on measured routes; the GitHub-mirror route is UNKNOWN",
+    "github_api": "BLOCKED_WITH_EVIDENCE during the exhausted window (core 5000/0, reset 16:23:38Z); recovered afterwards",
+    "physical_AT": "UNKNOWN locally; CI-attributed only",
+    "lighthouse": "UNKNOWN"
+  },
+  "safe_extraction_recipe_verified": {
+    "reason": "the #147 recipe used bare tarfile.extractall(), which the owner's standard forbids for unverified archives",
+    "python": "3.11.2 — tarfile has no filter= argument, so each member must be checked explicitly",
+    "brotli": "the sandbox Python has no brotli module; decompress with Node zlib.brotliDecompressSync",
+    "result": "12 members kept, 0 rejected, 0 path-escape attempts; lib dir with 12 files",
+    "smoke": "Chromium launched against the freshly extracted libraries and read /films/the-truman-show/article?spoilers=FULL; title returned, SHA-256 absent from visible text",
+    "classification": "INSTALLED_SMOKE_TEST_PASS for the recipe, READY_VERIFIED for the resulting browser"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "4fc661b": [
+    "app-shell",
+    "assistive-desktop",
+    "swift-codeql",
+    "full-codeql",
+    "native-ios",
+    "rendered-contrast"
+  ],
+  "28fa7c07": [
+    "app-shell",
+    "assistive-desktop",
+    "swift-codeql",
+    "full-codeql",
+    "native-ios",
+    "rendered-contrast"
+  ],
+  "4a09e96a": [
+    "app-shell",
+    "accessibility-axe",
+    "assistive-desktop",
+    "swift-codeql",
+    "full-codeql",
+    "native-ios",
+    "rendered-contrast"
+  ],
+  "06c699ad": [
+    "app-shell",
+    "assistive-desktop",
+    "swift-codeql",
+    "full-codeql",
+    "native-ios",
+    "rendered-contrast"
+  ],
+  "0401e86b": [
+    "app-shell",
+    "assistive-desktop",
+    "swift-codeql",
+    "full-codeql",
+    "native-ios",
+    "rendered-contrast"
+  ],
+  "HEAD (R38)": [
+    "app-shell",
+    "assistive-desktop",
+    "swift-codeql",
+    "full-codeql",
+    "native-ios",
+    "rendered-contrast"
+  ]
+}

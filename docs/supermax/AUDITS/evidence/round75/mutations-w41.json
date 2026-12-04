@@ -1,0 +1,52 @@
+{
+  "file": "scripts/lib/load-diagnostics.mjs",
+  "sha256": "a9989bd012fcf83e054e6f2ed1059e82885c6702f2f5657cef23ce390d0acf06",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M78 font observation dropped",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M79 loading face does not name a holder",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M80 error face names a holder",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M81 unloaded face names a holder",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M82 absent API reported as zero fonts",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M83 font holder not gated on load",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M84 pending list unbounded",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M85 pending faces not recorded",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M86 unknown load state silences the font holder",
+      "killed": true,
+      "failingTests": 4
+    }
+  ]
+}

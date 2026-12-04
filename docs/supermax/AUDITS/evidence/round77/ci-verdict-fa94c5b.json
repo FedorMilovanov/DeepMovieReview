@@ -1,0 +1,171 @@
+{
+  "head": "fa94c5b",
+  "round": "R76 verdict, read after push; belongs to R77 work",
+  "run": 47205370343,
+  "status": "completed",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "id": 144607937375,
+      "name": "app-shell",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144607937402,
+      "name": "Actual AT (macos-15)",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144607936783,
+      "name": "Native iOS Safari",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144607937393,
+      "name": "Swift CodeQL (native test harness)",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 144607937308,
+      "name": "Actual AT (windows-2022)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144607937429,
+      "name": "Full CodeQL (actions)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144607937713,
+      "name": "Full CodeQL (javascript)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144607937638,
+      "name": "Full CodeQL (python)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144607937504,
+      "name": "Rendered contrast (chromium)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144607937342,
+      "name": "Rendered contrast (firefox)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144607937520,
+      "name": "Rendered contrast (webkit)",
+      "conclusion": "success"
+    }
+  ],
+  "iosHistory": [
+    {
+      "head": "312c023",
+      "conclusion": "success"
+    },
+    {
+      "head": "725691f",
+      "conclusion": "failure"
+    },
+    {
+      "head": "015aeae",
+      "conclusion": "cancelled"
+    },
+    {
+      "head": "fa94c5b",
+      "conclusion": "failure"
+    }
+  ],
+  "iosFailureText": "Independent iOS XCUITest after driver failure: AssertionError: XCUITest failed or timed out: {\"code\":65,\"signal\":null,\"timedOut\":false}; no matching completed prior iOS transport failure found, no historical result claimed",
+  "w42Payoff": {
+    "question": "W42 made source-less frames and media visible so the hosted payload could rule them in or out.",
+    "appShell": {
+      "checkId": 144607937375,
+      "route": "/films/the-truman-show/article?spoilers=major",
+      "otherBlocking": {},
+      "unattributedCount": 16,
+      "note": "visible annotation prefix; nothing past the cut reconstructed"
+    },
+    "appleEventsSafari": {
+      "checkId": 144607937402,
+      "route": "/films/the-truman-show/making",
+      "otherBlocking": {},
+      "fontFaces": {
+        "total": 12,
+        "byStatus": {
+          "loaded": 6,
+          "unloaded": 6
+        },
+        "setStatus": "loaded",
+        "pending": []
+      },
+      "fontHolders": [],
+      "declared": {
+        "scripts": 10,
+        "styles": 2,
+        "images": 1
+      },
+      "recorded": {
+        "scripts": 10,
+        "styles": 2,
+        "images": 1
+      },
+      "readyState": "interactive",
+      "loadFired": false,
+      "navigation": {
+        "responseEnd": 27,
+        "domContentLoaded": 27,
+        "loadEventStart": 0
+      },
+      "initiatorTypes": {
+        "link": 10,
+        "script": 9,
+        "img": 1,
+        "fetch": 8
+      },
+      "unattributedCount": 15
+    },
+    "verdict": "RULED OUT. There is no iframe, frame, object, embed, video or audio on either hosted page. Both W43 candidate populations are empty, so neither could be the holder even if the withdrawn claims had been sound."
+  },
+  "whatRemains": {
+    "established": [
+      "scripts, styles and images: declared == recorded on both transports",
+      "fonts: every used face loaded, none loading, none errored (015aeae and fa94c5b)",
+      "frames and media: absent entirely (fa94c5b)",
+      "Playwright network log: pending, failed and nonOk all empty"
+    ],
+    "contradiction": "Nothing the probe enumerates is outstanding, yet readyState stays 'interactive' and loadEventStart stays 0 on three routes across two engines.",
+    "unenumeratedCandidates": [
+      "input[type=image] - blocks load and is NOT in document.images",
+      "SVG <image> and external <use> references - not matched by document.querySelectorAll('img')",
+      "subresources inside shadow roots - querySelectorAll does not pierce them",
+      "module dependency fetches - a module graph fetch is not a script element"
+    ],
+    "status": "UNNAMED. These are candidates to measure, not conclusions.",
+    "nextWave": "W46 should enumerate these populations and, as in R76, prove each candidate against a live positive control before it is allowed to name a holder."
+  },
+  "w45HostVerified": {
+    "status": "VERIFIED on the real runner and the real Checks API",
+    "observedTitles": [
+      "Accessibility evidence (safari-voiceover) — перенос проверен; измерение: ПРОВАЛ (1)",
+      "Accessibility evidence (ios-safari) — перенос проверен; измерение: ПРОВАЛ (2)",
+      "Accessibility evidence (ios-gesture) — перенос проверен; измерение: ПРОВАЛ (1)",
+      "Accessibility evidence (contrast-webkit) — перенос проверен; измерение: без отказов",
+      "Security evidence (javascript-codeql) — перенос проверен; измерение: без отказов"
+    ],
+    "annotationsSurvived": {
+      "check": 144611814112,
+      "reader": "scripts/read-a11y-evidence.mjs",
+      "decoded": {
+        "phase": "failure: screenshot recorded",
+        "failures": 1,
+        "scans": 1
+      },
+      "meaning": "The decision to leave output untouched on the final PATCH held: the receipt still decodes losslessly, so the verdict title cost no evidence."
+    },
+    "closesCaveat": "R76 said W45 was verified only against the fake Checks API. That caveat is now closed by measurement."
+  }
+}

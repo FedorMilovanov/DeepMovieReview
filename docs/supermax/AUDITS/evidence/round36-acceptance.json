@@ -1,0 +1,28 @@
+[
+  {
+    "test": "old article anchor",
+    "finalUrl": "/films/the-truman-show?spoilers=ending#truman-article-bonds",
+    "exists": true,
+    "top": -585,
+    "visible": true
+  },
+  {
+    "test": "unified anchor",
+    "finalUrl": "/films/the-truman-show?spoilers=ending#truman-article-bonds",
+    "exists": true,
+    "top": -585,
+    "visible": true
+  },
+  {
+    "test": "old dossier anchor",
+    "exists": true,
+    "appendixOpen": true,
+    "top": -640,
+    "insideAppendix": true
+  },
+  {
+    "test": "spoiler NONE gate",
+    "endingSection": false,
+    "bodyChars": 3486
+  }
+]

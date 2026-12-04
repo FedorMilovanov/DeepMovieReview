@@ -1,0 +1,157 @@
+{
+  "round": 34,
+  "date": "2026-12-01",
+  "tree": "e33d25e + round 34 instrument",
+  "finding": "The CLS outlier recorded in R33 §6 is not load-dependent noise. It is a deterministic defect that CPU throttling reproduces.",
+  "root_cause": {
+    "file": "src/components/film-article/reading-outline.tsx:195-206",
+    "mechanism": "Before hydration the article renders an open in-flow <nav class='sectionShell articleOutline' aria-label='Разделы статьи без JavaScript'>; after hydration ReadingOutline returns createPortal(outline, #reading-outline-slot) and the list leaves the document flow.",
+    "measured_height_px": 446,
+    "stale_claim": "tests/regression.test.ts previously stated 412px and that the handover was made harmless by landing after settle; the comment has been corrected, the assertions were not weakened."
+  },
+  "why_it_looked_like_a_flake": "On a fast CPU hydration wins the first paint, so the list is never painted and CLS stays 0.0008. R33 saw one outlier in 72 runs and correctly refused to call it noise, but could not reproduce it in 26 isolated runs.",
+  "throttle_table": [
+    {
+      "rate": 1,
+      "run": 1,
+      "cls": 0.0008,
+      "list_px": 446,
+      "list_survived": false,
+      "landing_px": 194
+    },
+    {
+      "rate": 1,
+      "run": 2,
+      "cls": 0.0008,
+      "list_px": 446,
+      "list_survived": false,
+      "landing_px": 194
+    },
+    {
+      "rate": 1,
+      "run": 3,
+      "cls": 0.0008,
+      "list_px": 446,
+      "list_survived": false,
+      "landing_px": 194
+    },
+    {
+      "rate": 1,
+      "run": 4,
+      "cls": 0.0008,
+      "list_px": 446,
+      "list_survived": false,
+      "landing_px": 194
+    },
+    {
+      "rate": 4,
+      "run": 1,
+      "cls": 0.2365,
+      "list_px": 446,
+      "list_survived": false,
+      "landing_px": 194
+    },
+    {
+      "rate": 4,
+      "run": 2,
+      "cls": 0.0008,
+      "list_px": 446,
+      "list_survived": false,
+      "landing_px": 194
+    },
+    {
+      "rate": 4,
+      "run": 3,
+      "cls": 0.1664,
+      "list_px": 446,
+      "list_survived": false,
+      "landing_px": 194
+    },
+    {
+      "rate": 4,
+      "run": 4,
+      "cls": 0.0008,
+      "list_px": 446,
+      "list_survived": false,
+      "landing_px": 194
+    },
+    {
+      "rate": 8,
+      "run": 1,
+      "cls": 0.1293,
+      "list_px": 446,
+      "list_survived": false,
+      "landing_px": 194
+    },
+    {
+      "rate": 8,
+      "run": 2,
+      "cls": 0.2332,
+      "list_px": 446,
+      "list_survived": false,
+      "landing_px": 194
+    },
+    {
+      "rate": 8,
+      "run": 3,
+      "cls": 0.2332,
+      "list_px": 446,
+      "list_survived": false,
+      "landing_px": 194
+    },
+    {
+      "rate": 8,
+      "run": 4,
+      "cls": 0.0645,
+      "list_px": 446,
+      "list_survived": false,
+      "landing_px": 194
+    }
+  ],
+  "budget": 0.02,
+  "runs": 12,
+  "over_budget": 6,
+  "max_cls": 0.2365,
+  "landing_correct_in_every_run": true,
+  "shift_sources": [
+    "SECTION.sectionShell sectionRule articleSection",
+    "P.sectionShell spoilerOmissionNotice",
+    "NAV.siteNav"
+  ],
+  "header_not_the_cause": "siteHeader height stayed 78px and #reading-outline-slot was filled (display block, opacity 1) in every run; the header moves because the page below it moves.",
+  "ruled_out": {
+    "spoiler-deep-link-guard": "it only clears a stale hash when the target was projected out; the target exists here",
+    "site-header data-scrolled": "no CSS rule consumes the attribute"
+  },
+  "instrument": "scripts/reader-handover-audit.mjs (npm run audit:handover), BASE_URL/RATES/RUNS/MAX_CLS/WIDTH/TARGET env, writes reader-handover-report/summary.json, exits non-zero over budget",
+  "fix_status": "NOT_IMPLEMENTED — open reader decision, see OCTANT-ROUND-34.md §3",
+  "constraints_on_any_fix": [
+    "tests/regression.test.ts requires the exact open <nav class='sectionShell articleOutline' aria-label='Разделы статьи без JavaScript'> markup with the outline inside it",
+    "the same test forbids articleOutlineFallback and a collapsed <details> handover",
+    "scripts/accessibility-audit.mjs:335 and scripts/browser-audit.mjs:1346,1357 consume .articleOutline a",
+    "the no-JS list must remain visible without interaction to readers whose scripts are blocked",
+    "MAX_CLS must not be lowered or raised to make the number pass"
+  ],
+  "final_gates": {
+    "regression": "182/182/0",
+    "lint": "0 warnings / 0 errors (212 files)"
+  },
+  "environment": {
+    "chromium": "READY_VERIFIED",
+    "firefox": "BLOCKED_WITH_EVIDENCE",
+    "webkit": "BLOCKED_WITH_EVIDENCE",
+    "physical_devices": "UNKNOWN"
+  },
+  "candidate_160_157": {
+    "tree": "/tmp/r31-cand @ 4a09e96a, server :3818",
+    "measured": true,
+    "runs": 3,
+    "rate": 8,
+    "over_budget": 3,
+    "max_cls": 0.2924,
+    "list_height_px": 502,
+    "landing_px": 160,
+    "dominant_shift": 0.2632,
+    "conclusion": "Same defect, worse: the candidate's no-JS list is 502px (MAIN 446px) and every throttled run exceeds the budget. The candidate does not fix this and must not be credited with fixing it."
+  }
+}

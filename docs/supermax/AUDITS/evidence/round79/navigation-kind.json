@@ -1,0 +1,38 @@
+{
+  "events": [
+    {
+      "ms": 107,
+      "main": true,
+      "url": "http://127.0.0.1:3920/films/the-truman-show/article?spoilers=major"
+    },
+    {
+      "ms": 711,
+      "main": true,
+      "url": "http://127.0.0.1:3920/films/the-truman-show/article?spoilers=major"
+    }
+  ],
+  "installedMarks": 1,
+  "marks": [
+    {
+      "type": "installed",
+      "state": "loading",
+      "t": 90
+    },
+    {
+      "type": "readystatechange",
+      "state": "interactive",
+      "t": 597
+    },
+    {
+      "type": "DOMContentLoaded",
+      "state": null,
+      "t": 599
+    }
+  ],
+  "observedNavigations": 2,
+  "reportedNavigations": null,
+  "documentStarts": 1,
+  "sameDocumentNavigations": 1,
+  "sameUrl": true,
+  "verdict": "SECOND_NAVIGATION_IS_SAME_DOCUMENT"
+}

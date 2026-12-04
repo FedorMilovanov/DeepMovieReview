@@ -1,0 +1,595 @@
+[
+  {
+    "blockFonts": false,
+    "samples": [
+      {
+        "t": 193,
+        "g": {
+          ".breadcrumbs": 14,
+          ".sectionIndex": 13,
+          ".articleTitle": 242,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 156,
+          ".articleByline": 81,
+          ".articleHeader": 1117,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": 44
+        },
+        "fonts": "loading",
+        "cls": 0
+      },
+      {
+        "t": 300,
+        "g": {
+          ".breadcrumbs": 15,
+          ".sectionIndex": 14,
+          ".articleTitle": 145,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 130,
+          ".articleByline": 85,
+          ".articleHeader": 1000,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": 44
+        },
+        "fonts": "loading",
+        "cls": 0
+      },
+      {
+        "t": 372,
+        "g": {
+          ".breadcrumbs": 15,
+          ".sectionIndex": 14,
+          ".articleTitle": 145,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 130,
+          ".articleByline": 85,
+          ".articleHeader": 1000,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0.0896
+      },
+      {
+        "t": 467,
+        "g": {
+          ".breadcrumbs": 15,
+          ".sectionIndex": 14,
+          ".articleTitle": 145,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 130,
+          ".articleByline": 85,
+          ".articleHeader": 1000,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0.0896
+      },
+      {
+        "t": 529,
+        "g": {
+          ".breadcrumbs": 15,
+          ".sectionIndex": 14,
+          ".articleTitle": 145,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 130,
+          ".articleByline": 85,
+          ".articleHeader": 1000,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0.0896
+      },
+      {
+        "t": 592,
+        "g": {
+          ".breadcrumbs": 15,
+          ".sectionIndex": 14,
+          ".articleTitle": 145,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 130,
+          ".articleByline": 85,
+          ".articleHeader": 1000,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0.0896
+      },
+      {
+        "t": 656,
+        "g": {
+          ".breadcrumbs": 15,
+          ".sectionIndex": 14,
+          ".articleTitle": 145,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 130,
+          ".articleByline": 85,
+          ".articleHeader": 1000,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0.0896
+      },
+      {
+        "t": 719,
+        "g": {
+          ".breadcrumbs": 15,
+          ".sectionIndex": 14,
+          ".articleTitle": 145,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 130,
+          ".articleByline": 85,
+          ".articleHeader": 1000,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0.0896
+      },
+      {
+        "t": 782,
+        "g": {
+          ".breadcrumbs": 15,
+          ".sectionIndex": 14,
+          ".articleTitle": 145,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 130,
+          ".articleByline": 85,
+          ".articleHeader": 1000,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0.0896
+      },
+      {
+        "t": 845,
+        "g": {
+          ".breadcrumbs": 15,
+          ".sectionIndex": 14,
+          ".articleTitle": 145,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 130,
+          ".articleByline": 85,
+          ".articleHeader": 1000,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0.0896
+      },
+      {
+        "t": 907,
+        "g": {
+          ".breadcrumbs": 15,
+          ".sectionIndex": 14,
+          ".articleTitle": 145,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 130,
+          ".articleByline": 85,
+          ".articleHeader": 1000,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0.0896
+      },
+      {
+        "t": 970,
+        "g": {
+          ".breadcrumbs": 15,
+          ".sectionIndex": 14,
+          ".articleTitle": 145,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 130,
+          ".articleByline": 85,
+          ".articleHeader": 1000,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0.0896
+      },
+      {
+        "t": 1032,
+        "g": {
+          ".breadcrumbs": 15,
+          ".sectionIndex": 14,
+          ".articleTitle": 145,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 130,
+          ".articleByline": 85,
+          ".articleHeader": 1000,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0.0896
+      },
+      {
+        "t": 1095,
+        "g": {
+          ".breadcrumbs": 15,
+          ".sectionIndex": 14,
+          ".articleTitle": 145,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 130,
+          ".articleByline": 85,
+          ".articleHeader": 1000,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0.0896
+      },
+      {
+        "t": 1158,
+        "g": {
+          ".breadcrumbs": 15,
+          ".sectionIndex": 14,
+          ".articleTitle": 145,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 130,
+          ".articleByline": 85,
+          ".articleHeader": 1000,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0.0896
+      },
+      {
+        "t": 1221,
+        "g": {
+          ".breadcrumbs": 15,
+          ".sectionIndex": 14,
+          ".articleTitle": 145,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 130,
+          ".articleByline": 85,
+          ".articleHeader": 1000,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0.0896
+      }
+    ],
+    "shifts": [
+      {
+        "v": 0.0896,
+        "t": 288
+      }
+    ]
+  },
+  {
+    "blockFonts": true,
+    "samples": [
+      {
+        "t": 125,
+        "g": {
+          ".breadcrumbs": 57,
+          ".sectionIndex": 19,
+          ".articleTitle": 114,
+          ".articleSpoilerBar": 76,
+          ".spoilerControl": 76,
+          ".spoilerOptions": 57,
+          ".articleStandfirst": 95,
+          ".articleByline": 76,
+          ".articleHeader": 547,
+          ".siteHeader": 76,
+          ".articleOutlineFallback": 19
+        },
+        "fonts": "loaded",
+        "cls": 0
+      },
+      {
+        "t": 263,
+        "g": {
+          ".breadcrumbs": 14,
+          ".sectionIndex": 13,
+          ".articleTitle": 242,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 156,
+          ".articleByline": 81,
+          ".articleHeader": 1117,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": 44
+        },
+        "fonts": "loading",
+        "cls": 0
+      },
+      {
+        "t": 333,
+        "g": {
+          ".breadcrumbs": 14,
+          ".sectionIndex": 13,
+          ".articleTitle": 242,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 156,
+          ".articleByline": 81,
+          ".articleHeader": 1117,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": 44
+        },
+        "fonts": "loaded",
+        "cls": 0
+      },
+      {
+        "t": 403,
+        "g": {
+          ".breadcrumbs": 14,
+          ".sectionIndex": 13,
+          ".articleTitle": 242,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 156,
+          ".articleByline": 81,
+          ".articleHeader": 1117,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0
+      },
+      {
+        "t": 470,
+        "g": {
+          ".breadcrumbs": 14,
+          ".sectionIndex": 13,
+          ".articleTitle": 242,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 156,
+          ".articleByline": 81,
+          ".articleHeader": 1117,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0
+      },
+      {
+        "t": 533,
+        "g": {
+          ".breadcrumbs": 14,
+          ".sectionIndex": 13,
+          ".articleTitle": 242,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 156,
+          ".articleByline": 81,
+          ".articleHeader": 1117,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0
+      },
+      {
+        "t": 596,
+        "g": {
+          ".breadcrumbs": 14,
+          ".sectionIndex": 13,
+          ".articleTitle": 242,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 156,
+          ".articleByline": 81,
+          ".articleHeader": 1117,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0
+      },
+      {
+        "t": 658,
+        "g": {
+          ".breadcrumbs": 14,
+          ".sectionIndex": 13,
+          ".articleTitle": 242,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 156,
+          ".articleByline": 81,
+          ".articleHeader": 1117,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0
+      },
+      {
+        "t": 721,
+        "g": {
+          ".breadcrumbs": 14,
+          ".sectionIndex": 13,
+          ".articleTitle": 242,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 156,
+          ".articleByline": 81,
+          ".articleHeader": 1117,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0
+      },
+      {
+        "t": 784,
+        "g": {
+          ".breadcrumbs": 14,
+          ".sectionIndex": 13,
+          ".articleTitle": 242,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 156,
+          ".articleByline": 81,
+          ".articleHeader": 1117,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0
+      },
+      {
+        "t": 847,
+        "g": {
+          ".breadcrumbs": 14,
+          ".sectionIndex": 13,
+          ".articleTitle": 242,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 156,
+          ".articleByline": 81,
+          ".articleHeader": 1117,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0
+      },
+      {
+        "t": 910,
+        "g": {
+          ".breadcrumbs": 14,
+          ".sectionIndex": 13,
+          ".articleTitle": 242,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 156,
+          ".articleByline": 81,
+          ".articleHeader": 1117,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0
+      },
+      {
+        "t": 974,
+        "g": {
+          ".breadcrumbs": 14,
+          ".sectionIndex": 13,
+          ".articleTitle": 242,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 156,
+          ".articleByline": 81,
+          ".articleHeader": 1117,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0
+      },
+      {
+        "t": 1037,
+        "g": {
+          ".breadcrumbs": 14,
+          ".sectionIndex": 13,
+          ".articleTitle": 242,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 156,
+          ".articleByline": 81,
+          ".articleHeader": 1117,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0
+      },
+      {
+        "t": 1101,
+        "g": {
+          ".breadcrumbs": 14,
+          ".sectionIndex": 13,
+          ".articleTitle": 242,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 156,
+          ".articleByline": 81,
+          ".articleHeader": 1117,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0
+      },
+      {
+        "t": 1164,
+        "g": {
+          ".breadcrumbs": 14,
+          ".sectionIndex": 13,
+          ".articleTitle": 242,
+          ".articleSpoilerBar": 226,
+          ".spoilerControl": 197,
+          ".spoilerOptions": 146,
+          ".articleStandfirst": 156,
+          ".articleByline": 81,
+          ".articleHeader": 1117,
+          ".siteHeader": 64,
+          ".articleOutlineFallback": null
+        },
+        "fonts": "loaded",
+        "cls": 0
+      }
+    ],
+    "shifts": []
+  }
+]

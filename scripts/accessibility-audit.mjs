@@ -7,6 +7,7 @@ import axe from "axe-core";
 import { calibrateRenderedContrast } from "./lib/contrast-calibration.mjs";
 import { renderedContrast, restrictContrastToTargets } from "./lib/rendered-contrast.mjs";
 import { workflowError } from "./lib/audit-report.mjs";
+import { axeScanOptions } from "./lib/axe-contract.mjs";
 
 const require = createRequire(import.meta.url);
 const base = process.env.BASE_URL ?? "http://127.0.0.1:3212";
@@ -71,13 +72,12 @@ for (const name of selected) {
               return running.length === 0;
             }, scope, { timeout: 5000 }).catch(() => {});
             await page.addScriptTag({ content: axe.source });
-            const result = await page.evaluate(async scope => window.axe.run(scope === "document" ? document : document.querySelector(scope), {
-              runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] },
-              // In axe 4.11 this WCAG 2.5.3 rule is tagged experimental and
-              // omitted by default even when wcag21a is selected. Keep it
-              // enabled explicitly on both old and new axe versions.
-              rules: { "label-content-name-mismatch": { enabled: true } },
-            }), scope);
+            // R54 / D66: the selection is shared with the labs audit so the two
+            // scans cannot drift. In axe 4.11 the WCAG 2.5.3 rule is tagged
+            // experimental and omitted by default even when wcag21a is selected;
+            // the contract keeps it explicitly enabled.
+            const result = await page.evaluate(async ({ scope, options }) => window.axe.run(scope === "document" ? document : document.querySelector(scope), options),
+              { scope, options: axeScanOptions() });
             if (scope === "document") {
               assert.ok([...(result.passes ?? []), ...(result.violations ?? []), ...(result.incomplete ?? []), ...(result.inapplicable ?? [])]
                 .some(rule => rule.id === "label-content-name-mismatch"), "label-in-name rule must actually be selected");

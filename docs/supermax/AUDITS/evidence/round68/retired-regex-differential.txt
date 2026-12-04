@@ -1,0 +1,84 @@
+R68 / W28 — differential harness, archived as TEXT on purpose.
+
+Full CodeQL (javascript) on CI run 47011653915 at 5ddfbe2 reported exactly two
+js/bad-tag-filter findings, both on copies of the expression R63 retired:
+  docs/supermax/AUDITS/evidence/round63/script-scan-equivalence-probe.mjs:13
+  tests/style-contract.test.mjs:3289
+Both copies were introduced by a9776fe (R63). Main at 4fc661bf contains neither
+file nor expression, and its Full CodeQL (javascript) job succeeded.
+
+The expression is genuinely defective — that is the defect R63 measured — so it
+is not suppressed. scripts/lib/retired-script-scan.mjs reproduces its behaviour
+without any tag-filter pattern. This harness holds the only remaining copy of
+the expression; it is a .txt file so it is not in the CodeQL source set.
+
+Run with:  node --input-type=module -e "$(cat this-file | sed -n '/^---8<---/,$p' | tail -n +2)"
+The JSON result is retired-regex-differential.json next to this file.
+
+---8<---
+import { writeFileSync } from "node:fs";
+import { retiredScriptScan } from "../../../../../scripts/lib/retired-script-scan.mjs";
+import { extractScripts } from "../../../../../scripts/lib/html-scan.mjs";
+
+// The retired expression, verbatim, for differential comparison only.
+const retired = (html) => [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map((m) => m[0]);
+
+const base = (process.env.BASE_URL ?? "http://127.0.0.1:3919").replace(/\/$/, "");
+const routes = ["/", "/films", "/films/the-truman-show", "/films/the-truman-show/article?spoilers=full", "/films/the-truman-show/making", "/methodology"];
+const live = [];
+for (const route of routes) {
+  const response = await fetch(`${base}${route}`);
+  const html = await response.text();
+  const a = retired(html), b = retiredScriptScan(html);
+  live.push({ route, status: response.status, bytes: html.length, regex: a.length, walker: b.length,
+    identical: a.length === b.length && a.every((s, i) => s === b[i]) });
+}
+
+// Alphabet chosen to hit every branch: word boundary, '>' search, lazy body,
+// whitespace run before '>', non-ASCII case folding, nested/odd closing tokens.
+const pieces = ["<script", "<SCRIPT", "<Script", "<script>", "<script ", "<script\t\n", "<scriptx", "<script_", "<script9",
+  "<script async=\"\">", "<script\u00a0>", "</script", "</SCRIPT", "</script>", "</script ", "</script\t\n >", "</script foo>",
+  "</script\u00a0>", "</scriptx>", "</script", "<scrıpt>", "<ſcript>", "<scriptK>", "self.__next_f.push(1,\"x\")", ">", " ", "\t", "\n", "\u00a0", "<p>a</p>", ""];
+let seed = 20261130;
+const rnd = (n) => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n; };
+const cases = [
+  '<p>a</p><script>self.__next_f.push(1,"x")</script><p>b</p>',
+  '<SCRIPT>self.__next_f.push(1,"x")</SCRIPT>',
+  '<script async="">self.__next_f.push(1,"x")</script>',
+  '<script>self.__next_f.push(1,"x")</script >',
+  '<script>self.__next_f.push(1,"a</script>b")</script>',
+  '<script>self.__next_f.push(1,"a")</script><script>self.__next_f.push(1,"b")</script>',
+  "<p>plain</p>",
+  '<p>a</p><script>self.__next_f.push(1,"x")',
+  '<script>self.__next_f.push(1,"x")</script foo>',
+  "", "<script", "<script>", "<script></script>", "<script></script foo><script>x</script>",
+  "<ſcript>x</ſcript>", "<scriptK>x</scriptK>", "<script>x</ſcript>", "<script>x</scriptK>",
+  "<script>x</script\u00a0>", "<script>x</script\u2028>", "<script>x</script\v\f>",
+];
+for (let i = 0; i < 40000; i++) {
+  let s = "";
+  const n = 1 + rnd(9);
+  for (let j = 0; j < n; j++) s += pieces[rnd(pieces.length)];
+  cases.push(s);
+}
+const mismatches = [];
+let regexMatches = 0, walkerMatches = 0, divergentFromProduct = 0;
+for (const html of cases) {
+  const a = retired(html), b = retiredScriptScan(html);
+  regexMatches += a.length; walkerMatches += b.length;
+  if (a.length !== b.length || a.some((s, i) => s !== b[i])) {
+    if (mismatches.length < 10) mismatches.push({ html, regex: a, walker: b });
+  }
+  if (JSON.stringify(extractScripts(html)) !== JSON.stringify(a)) divergentFromProduct++;
+}
+const report = {
+  baseUrl: base, liveRoutes: live, liveAllIdentical: live.every(r => r.identical),
+  generatedCases: cases.length, seed: 20261130, regexMatches, walkerMatches,
+  mismatches, mismatchCount: mismatches.length,
+  identicalOnEveryCase: mismatches.length === 0,
+  casesWhereProductWalkerDiffersFromRetiredRegex: divergentFromProduct,
+};
+writeFileSync(new URL("./retired-regex-differential.json", import.meta.url), JSON.stringify(report, null, 2) + "\n");
+console.log(JSON.stringify({ liveAllIdentical: report.liveAllIdentical, generatedCases: cases.length,
+  mismatchCount: report.mismatchCount, regexMatches, walkerMatches,
+  casesWhereProductWalkerDiffersFromRetiredRegex: divergentFromProduct }, null, 2));

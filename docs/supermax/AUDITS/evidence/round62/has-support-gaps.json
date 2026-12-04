@@ -1,0 +1,105 @@
+{
+  "head": "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
+  "files": 61,
+  "gaps": 16,
+  "focusCritical": [
+    {
+      "file": "src/styles/experience.css",
+      "line": 215,
+      "selector": ".experienceControls label:has(input:focus-visible)",
+      "focusCritical": true
+    },
+    {
+      "file": "src/styles/home/cover-reel.css",
+      "line": 35,
+      "selector": ".coverReelTrack:has(.coverReelLink:focus-visible)",
+      "focusCritical": true
+    },
+    {
+      "file": "src/styles/modules/comparison.css",
+      "line": 106,
+      "selector": ".comparisonChoices label:has(input:focus-visible)",
+      "focusCritical": true
+    }
+  ],
+  "decorative": [
+    {
+      "file": "src/styles/article/dive.css",
+      "line": 35,
+      "selector": "html:has(.diveDialog[open])",
+      "focusCritical": false
+    },
+    {
+      "file": "src/styles/article/reading.css",
+      "line": 79,
+      "selector": "html:has(.articleShell), body:has(.articleShell)",
+      "focusCritical": false
+    },
+    {
+      "file": "src/styles/article/reading.css",
+      "line": 80,
+      "selector": "html:has(.articleShell), body:has(.articleShell)",
+      "focusCritical": false
+    },
+    {
+      "file": "src/styles/article/reading.css",
+      "line": 86,
+      "selector": "body:has(.articleShell) :is(.skipLink, .siteHeader, .siteFooter, .experienceDiagnostics), .articleShell :is(.breadcrumbs, .articleHeaderLinks, .articleOutline, .readingOutline, .articleSpoilerBar, .ar",
+      "focusCritical": false
+    },
+    {
+      "file": "src/styles/article/reading.css",
+      "line": 114,
+      "selector": "body:has(.articleShell) .articleShell *",
+      "focusCritical": false
+    },
+    {
+      "file": "src/styles/article/reading.css",
+      "line": 120,
+      "selector": "body:has(.articleShell) .articleShell a",
+      "focusCritical": false
+    },
+    {
+      "file": "src/styles/experience.css",
+      "line": 214,
+      "selector": ".experienceControls label:has(input:checked)",
+      "focusCritical": false
+    },
+    {
+      "file": "src/styles/experience.css",
+      "line": 219,
+      "selector": ".experienceControls label:has(input:checked)",
+      "focusCritical": false
+    },
+    {
+      "file": "src/styles/methodology.css",
+      "line": 191,
+      "selector": ":is(.methodologyHero,.methodologyEvidence,.methodologyPermission,.methodologyVersion) h2,main:has(.methodologyHero) .sectionShell h2",
+      "focusCritical": false
+    },
+    {
+      "file": "src/styles/modules/comparison.css",
+      "line": 32,
+      "selector": ".comparisonChoices label:has(input:checked)",
+      "focusCritical": false
+    },
+    {
+      "file": "src/styles/modules/comparison.css",
+      "line": 104,
+      "selector": ".comparisonChoices label:has(input:checked)",
+      "focusCritical": false
+    },
+    {
+      "file": "src/styles/modules/comparison.css",
+      "line": 119,
+      "selector": ".comparisonChoices label:has(input:checked)",
+      "focusCritical": false
+    },
+    {
+      "file": "src/styles/optics/lenses.css",
+      "line": 222,
+      "selector": ".lensTab:has(.lensRadio:checked)",
+      "focusCritical": false
+    }
+  ]
+}

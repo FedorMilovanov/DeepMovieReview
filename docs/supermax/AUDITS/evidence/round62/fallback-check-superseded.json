@@ -1,0 +1,86 @@
+{
+  "head": "9bd677f524057f7c9a8a88f325ce4b49a1e846f5",
+  "modelling": "правило :has() снято; блок страховки добавлен как @supports not selector(:has(*)) сработал бы",
+  "rows": [
+    {
+      "width": 320,
+      "variant": "has-only-inert",
+      "pad": "0px",
+      "clipped": 5,
+      "cardLeft": 17.92,
+      "trackLeft": 17.92,
+      "docScroll": 320,
+      "inner": 320
+    },
+    {
+      "width": 320,
+      "variant": "fallback-applied",
+      "pad": "0px",
+      "clipped": 5,
+      "cardLeft": 17.92,
+      "trackLeft": 17.92,
+      "docScroll": 320,
+      "inner": 320
+    },
+    {
+      "width": 390,
+      "variant": "has-only-inert",
+      "pad": "0px",
+      "clipped": 5,
+      "cardLeft": 21.84,
+      "trackLeft": 21.84,
+      "docScroll": 390,
+      "inner": 390
+    },
+    {
+      "width": 390,
+      "variant": "fallback-applied",
+      "pad": "0px",
+      "clipped": 5,
+      "cardLeft": 21.84,
+      "trackLeft": 21.84,
+      "docScroll": 390,
+      "inner": 390
+    },
+    {
+      "width": 820,
+      "variant": "has-only-inert",
+      "pad": "0px",
+      "clipped": 5,
+      "cardLeft": 45.92,
+      "trackLeft": 45.92,
+      "docScroll": 820,
+      "inner": 820
+    },
+    {
+      "width": 820,
+      "variant": "fallback-applied",
+      "pad": "0px",
+      "clipped": 5,
+      "cardLeft": 45.92,
+      "trackLeft": 45.92,
+      "docScroll": 820,
+      "inner": 820
+    },
+    {
+      "width": 1440,
+      "variant": "has-only-inert",
+      "pad": "0px",
+      "clipped": 5,
+      "cardLeft": 80.64,
+      "trackLeft": 80.64,
+      "docScroll": 1440,
+      "inner": 1440
+    },
+    {
+      "width": 1440,
+      "variant": "fallback-applied",
+      "pad": "0px",
+      "clipped": 5,
+      "cardLeft": 80.64,
+      "trackLeft": 80.64,
+      "docScroll": 1440,
+      "inner": 1440
+    }
+  ]
+}

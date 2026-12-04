@@ -1,0 +1,94 @@
+{
+  "rule": "js/insecure-temporary-file",
+  "count": 22,
+  "locations": [
+    {
+      "file": "docs/supermax/AUDITS/evidence/round21-probe-isolate.mjs",
+      "line": 20
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round21-probe-preload.mjs",
+      "line": 47
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round20-probe-inp-cls.mjs",
+      "line": 57
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round22-probe-hash-timing.mjs",
+      "line": 19
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round20-probe-gate.mjs",
+      "line": 120
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round22-probe-links.mjs",
+      "line": 33
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round23-probe-combined.mjs",
+      "line": 40
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round23-probe-anchor-ab.mjs",
+      "line": 73
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round22-probe-join.cjs",
+      "line": 81
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round25-probe-fix.mjs",
+      "line": 44
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round24-probe-copy-census.cjs",
+      "line": 41
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round26-probe-attribution.mjs",
+      "line": 63
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round26-probe-input.mjs",
+      "line": 21
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round25-probe-mutations.mjs",
+      "line": 56
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round26-probe-fonts-ab.mjs",
+      "line": 41
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round27-probe-n15.mjs",
+      "line": 35
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round27-probe-function.mjs",
+      "line": 54
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round26-probe-matrix.mjs",
+      "line": 102
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round26-probe-verify.mjs",
+      "line": 98
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round28-probe-gates.mjs",
+      "line": 57
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round29-snap-probe.mjs",
+      "line": 68
+    },
+    {
+      "file": "docs/supermax/AUDITS/evidence/round27-probe-routes.mjs",
+      "line": 79
+    }
+  ]
+}

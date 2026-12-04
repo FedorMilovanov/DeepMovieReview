@@ -1,0 +1,58 @@
+ROUND 23 — N13 REMEDY VERIFIED; NEW DEFECT N14 (deep-link entry CLS) DISCOVERED
+Target: GM-02 42232aa on :3313. Chromium 153 headless. Remedies simulated by HTML/CSS response
+interception (the bytes a source change would serve); no repository tree was mutated.
+Raw: round23-{anchor-ab,combined,deep-cls,section-growth,hydration,outline,diff,above}.json
+Probes: round23-probe-anchor-ab.mjs, round23-probe-combined.mjs
+
+== 1. N13 LANDING: THREE VARIANTS, SIX TARGETS, TWO WIDTHS (36 runs) ==
+Targets: 2 evidence rows + 2 article targets on the film page, 2 article targets on /article.
+"comfortable" = target top >= 0 and < 60% of viewport height after settle.
+  variant      | 1440 comfortable | 390 comfortable
+  baseline     | 3/6              | 4/6
+  no-smooth    | 4/6              | 4/6
+  anchor-fix   | 6/6              | 6/6
+Baseline failures: evidence rows settle at top -320 (1440) / -300 (390); the section head
+truman-article-bonds settles at -342 on 1440 (reader lands mid-section, missing the heading).
+Disabling smooth scrolling alone is NOT sufficient: evidence rows still miss at both widths.
+anchor-fix = after load + document.fonts.ready + 2 rAF, re-assert scrollIntoView({block:'start',
+behavior:'instant'}) for ANY target, reveal closed ancestor disclosures, re-assert on ResizeObserver
+during settle (1.8 s window), and stop on first user input. Evidence rows then land at +182 / +168.
+Note: /article targets landed fine at baseline in this run — the missing bootstrap there is a latent
+risk, not a permanent failure; it breaks when layout settles late.
+
+== 2. NEW DEFECT N14 — CLS ON DEEP-LINK ENTRY IS SEVERE ==
+Film page @390, CLS by entry path (same page, same build):
+  entry at top                        0.0192
+  #truman-article-bonds               0.4766  (single shift 0.468 at t=526 ms)
+  #truman-article-bonds-marriage      0.4698  (single shift 0.468 at t=544 ms)
+  #evidence-truman-ev-cocoa-subtitles 0.0086
+@1440: #truman-article-bonds 0.2893; top entry 0.0277 (round 19).
+Effect of the round-21 preload remedy: 0.4949 -> 0.4680 @390 and 0.2893 -> 0.2624 @1440 — reduced,
+NOT removed. Effect of anchor-fix: landing 6/6 but CLS unchanged (0.4677 @390 on the evidence anchor,
+where baseline showed 0.0086 — the corrected landing places the reader where the shift is visible).
+=> N12 and N13 remedies do not cure N14, and a landing fix can EXPOSE a shift that was previously
+   off-screen. Fixes must be measured in combination, not one at a time.
+
+== 3. WHAT MOVES (measured) ==
+Absolute document offset of #truman-article-bonds: 14844 -> 14376 (-468 px) between 260 ms and 1660 ms;
+document height 24492 -> 24024 (-468 px). IDENTICAL when entering at top — the shrink is global, but it
+only counts as CLS when it happens above the reader's position, which is why top-entry measurement
+(0.0192) hid a 0.47 defect.
+The section itself is stable (8653 px at 250/600/1500 ms), so the movement comes from ABOVE it.
+Post-hydration DOM census: sections 13 -> 23, details 197 -> 204, open details 4 -> 10,
+readingOutlineSlot 0 -> 44 px, rendered words 2517 -> 2486. Index-based element paths taken at 260 ms
+stop matching at 1660 ms => the article DOM is RESTRUCTURED after hydration, not merely resized.
+The reading outline is NOT the culprit (it grows by 44 px). Exact responsible component not pinned
+this round; honest gap. The symptom, magnitude, timing and entry-path dependence are measured.
+
+== 4. RECOMMENDATION ==
+Keep the two verified remedies (preload for N12, anchor re-assertion for N13) and treat N14 separately:
+stabilise the article DOM across hydration so content above a deep-link target does not change height
+(server-render the final structure, or reserve the space the hydrated apparatus will occupy).
+Verify by measuring CLS on BOTH entry paths (top and at least two deep anchors) at 390 and 1440.
+
+== 5. HONEST LIMITS ==
+Interception simulates served bytes, not a rebuilt tree. Single run per cell for the combination
+matrix (the 36-run landing matrix is one run per cell too, but every baseline failure reproduced
+identically in round 22). No Firefox/WebKit, no field data, no production. N14's exact component is
+not attributed. GPU layer still unmounted in headless.

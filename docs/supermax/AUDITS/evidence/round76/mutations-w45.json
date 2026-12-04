@@ -1,0 +1,42 @@
+{
+  "file": "scripts/lib/evidence-publisher.mjs",
+  "sha256": "e21f90dcecec0300c4712fff757f14cc050d423d276a58613c410a27c185f1f7",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M99 verdict title reverts to the bare name",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M100 measured verdict dropped from the manifest",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M101 absent failures fabricated as zero",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M102 failing measurement reported as clean",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M103 failedPhase ignored in favour of phase",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M104 creation-time verdict omitted",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M105 transport marked failed for a failed measurement",
+      "killed": true,
+      "failingTests": 7
+    }
+  ]
+}

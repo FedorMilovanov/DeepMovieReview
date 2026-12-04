@@ -1,0 +1,684 @@
+{
+  "round": 55,
+  "date": "2026-12-02",
+  "branch": "arena/070bf537-deepmoviereview",
+  "headBeforeRound": "8d0933370d4ad575128c4be3e966f9cf1413d219",
+  "measuredWorkingTree": {
+    "note": "measurements were taken on HEAD 8d09333 plus these three uncommitted files; the hash covers exactly their diff (ledgers, report and evidence are not part of the measured surface). The instrument and the CSS are byte-identical to the versions the audits ran against; the only later edit to the test file removed an unused lint parameter.",
+    "files": [
+      "scripts/lib/rendered-contrast.mjs",
+      "src/components/labs/scene-autopsy-lab.module.css",
+      "tests/style-contract.test.mjs"
+    ],
+    "gitDiffSha256": "d63ee2a7b2ea652c4d7b9db13faac6993b1efb6bb080aab1eae0c2e8b4c97813",
+    "diffScope": "git diff -- scripts/lib/rendered-contrast.mjs src/components/labs/scene-autopsy-lab.module.css tests/style-contract.test.mjs",
+    "verifiedByteIdentical": {
+      "scripts/lib/rendered-contrast.mjs": true,
+      "src/components/labs/scene-autopsy-lab.module.css": true
+    }
+  },
+  "standard": {
+    "sha": "f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8",
+    "bytes": 28651,
+    "identicalToRound54": true,
+    "copiedIntoProduct": false
+  },
+  "toolchain": {
+    "node": "v22.22.3",
+    "chromium": "153.0.8010.0",
+    "playwright-core": "1.64.1",
+    "axe-core": "4.14.0",
+    "next": "16.4.6",
+    "baseUrl": "http://127.0.0.1:3717 (production build of this working tree)"
+  },
+  "D69": {
+    "claim": "the leak detector read a border painted in the glyph colour as a failed mask, so R54's UNKNOWN was an instrument artefact",
+    "defect": "backgroundExplainable inspected only ancestor backgroundColor; the active marker's 1px border is var(--ink-1), the same colour as its label",
+    "decisiveControl": {
+      "script": "/tmp/r55-border-proof.mjs",
+      "method": "text hidden by visibility; the ONLY changed property is border-color -> transparent",
+      "bandMinimumWithBorder": 1.035,
+      "bandMinimumWithoutBorder": 2.147,
+      "worstBackgroundWithoutBorder": [
+        186,
+        158,
+        155
+      ],
+      "unmaskedBand": 1.01,
+      "softMaskedBand": 1.035,
+      "hardMaskedBand": 1.044
+    },
+    "geometry": {
+      "anchorRect": {
+        "x": 620.484,
+        "y": 480.64,
+        "width": 48,
+        "height": 48
+      },
+      "border": "1px rgb(242, 238, 230)",
+      "textRect": {
+        "x": 621.484,
+        "y": 486.64,
+        "width": 11.594,
+        "height": 12
+      }
+    },
+    "remedy": "the page reports paint FACTS (collectPaintFacts: every ancestor background plus all four border colours with width and style, bounded by PAINT_ANCESTOR_LIMIT=8); Node applies foregroundPaintExplained. Explainability only suppresses the mask-failure flag — the band is still measured against the same 4.5/3:1.",
+    "effectOnMeasurement": {
+      "maskEscalations": {
+        "r54": 1,
+        "afterInstrumentFix": 0
+      },
+      "range11": {
+        "r54": {
+          "minimum": null,
+          "pass": false,
+          "issues": [
+            "Text paint survived both masks"
+          ],
+          "worstBackground": null
+        },
+        "afterInstrumentFix": {
+          "minimum": 1.0442884307746674,
+          "pass": false,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              238,
+              233,
+              225
+            ],
+            "x": 621,
+            "y": 294
+          }
+        }
+      },
+      "range12": {
+        "r54": {
+          "minimum": 4.461857529803031,
+          "pass": false,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              111,
+              109,
+              105
+            ],
+            "x": 342,
+            "y": 395
+          }
+        },
+        "afterInstrumentFix": {
+          "minimum": 4.590667684018376,
+          "pass": true,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              109,
+              107,
+              104
+            ],
+            "x": 347,
+            "y": 384
+          }
+        }
+      },
+      "failedRangesAt1440": {
+        "r54": 4,
+        "afterInstrumentFix": 3
+      }
+    }
+  },
+  "D70": {
+    "claim": "the marker's index label is printed in the top-left corner of its own circle, where the 1px ring crosses the glyphs — a real product AA failure, not a sampling artefact",
+    "hypothesisTested": "R55 opened with the hypothesis that rectangleContrast's Math.floor(rect.x) sampled the adjacent border column (a band-floor artefact). REFUTED as the cause: glyph ink itself sits on ring pixels.",
+    "method": "diff of the paired captures for tile 2 (original vs the verification capture with only this range's glyphs masked): a pixel where the two differ carries glyph ink; its background is the masked pixel at the same coordinate",
+    "glyphPixelsOverSubThresholdBackground": [
+      {
+        "x": 625,
+        "y": 286,
+        "delta": 19,
+        "background": [
+          216,
+          210,
+          203
+        ],
+        "ratio": 1.2962
+      },
+      {
+        "x": 622,
+        "y": 290,
+        "delta": 78,
+        "background": [
+          115,
+          110,
+          108
+        ],
+        "ratio": 4.3459
+      },
+      {
+        "x": 622,
+        "y": 291,
+        "delta": 10,
+        "background": [
+          233,
+          227,
+          220
+        ],
+        "ratio": 1.1008
+      },
+      {
+        "x": 622,
+        "y": 292,
+        "delta": 41,
+        "background": [
+          185,
+          158,
+          155
+        ],
+        "ratio": 2.1536
+      }
+    ],
+    "bandMinimumPixel": {
+      "x": 621,
+      "y": 294,
+      "background": [
+        238,
+        233,
+        225
+      ],
+      "ratio": 1.0443,
+      "glyphDelta": 1,
+      "note": "this band pixel carries no ink in its own row: the outward rounding of the sampler is conservative by design and was NOT relaxed. The defect is proven independently by the ink-bearing pixels above."
+    },
+    "samplerUnchanged": "scripts/lib/contrast-pixels.mjs is untouched this round (Math.floor/Math.ceil outward bounds, 4.5/3:1 thresholds)",
+    "remedy": "src/components/labs/scene-autopsy-lab.module.css .anchor { display: grid; place-items: center; } — placement only; no colour, size, border, position or hit-area change",
+    "before": {
+      "1440": {
+        "11": {
+          "minimum": 1.0442884307746674,
+          "pass": false,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              238,
+              233,
+              225
+            ],
+            "x": 621,
+            "y": 294
+          }
+        },
+        "12": {
+          "minimum": 4.590667684018376,
+          "pass": true,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              109,
+              107,
+              104
+            ],
+            "x": 347,
+            "y": 384
+          }
+        },
+        "13": {
+          "minimum": 4.319318899933398,
+          "pass": false,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              114,
+              111,
+              107
+            ],
+            "x": 504,
+            "y": 883
+          }
+        },
+        "14": {
+          "minimum": 4.342364154270649,
+          "pass": false,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              112,
+              111,
+              108
+            ],
+            "x": 435,
+            "y": 310
+          }
+        }
+      },
+      "390": {
+        "7": {
+          "minimum": 1.0348070917441394,
+          "pass": false,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              239,
+              234,
+              226
+            ],
+            "x": 241,
+            "y": 461
+          }
+        },
+        "8": {
+          "minimum": 4.152502853419131,
+          "pass": false,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              116,
+              114,
+              109
+            ],
+            "x": 133,
+            "y": 532
+          }
+        },
+        "9": {
+          "minimum": 4.256894487301576,
+          "pass": false,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              115,
+              112,
+              108
+            ],
+            "x": 196,
+            "y": 394
+          }
+        },
+        "10": {
+          "minimum": 4.217802511871568,
+          "pass": false,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              114,
+              113,
+              110
+            ],
+            "x": 168,
+            "y": 477
+          }
+        }
+      }
+    },
+    "after": {
+      "1440": {
+        "11": {
+          "minimum": 10.874071956643558,
+          "pass": true,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              99,
+              23,
+              27
+            ],
+            "x": 638,
+            "y": 294
+          }
+        },
+        "12": {
+          "minimum": 17.42240304743737,
+          "pass": true,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              6,
+              7,
+              8
+            ],
+            "x": 360,
+            "y": 390
+          }
+        },
+        "13": {
+          "minimum": 17.393938513836932,
+          "pass": true,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              8,
+              7,
+              6
+            ],
+            "x": 517,
+            "y": 878
+          }
+        },
+        "14": {
+          "minimum": 17.321456043403305,
+          "pass": true,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              7,
+              8,
+              9
+            ],
+            "x": 443,
+            "y": 316
+          }
+        }
+      },
+      "390": {
+        "7": {
+          "minimum": 10.999231191747858,
+          "pass": true,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              98,
+              22,
+              27
+            ],
+            "x": 258,
+            "y": 462
+          }
+        },
+        "8": {
+          "minimum": 17.42240304743737,
+          "pass": true,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              6,
+              7,
+              8
+            ],
+            "x": 151,
+            "y": 533
+          }
+        },
+        "9": {
+          "minimum": 17.30054578085049,
+          "pass": true,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              9,
+              8,
+              6
+            ],
+            "x": 213,
+            "y": 395
+          }
+        },
+        "10": {
+          "minimum": 17.321456043403305,
+          "pass": true,
+          "issues": [],
+          "worstBackground": {
+            "rgb": [
+              7,
+              8,
+              9
+            ],
+            "x": 181,
+            "y": 478
+          }
+        }
+      }
+    },
+    "crops": {
+      "before": "docs/supermax/AUDITS/evidence/round55-marker-before.png",
+      "after": "docs/supermax/AUDITS/evidence/round55-marker-after.png",
+      "note": "6x nearest-neighbour crop of the same 76x64 region of the tile-2 original capture, x=608 y=268"
+    },
+    "supersedes": "R54/D68 — the three decorative anchors now measure 17.30-17.42:1, so the WCAG 1.4.3 exemption judgement is no longer required. The owner may still choose a different label placement, but the measured corner placement fails 1.4.3."
+  },
+  "labsAudit": {
+    "command": "BASE_URL=... LABS_BROWSER=chromium LABS_AUDIT_DIR=... npm run audit:labs-a11y",
+    "before": {
+      "scans": 12,
+      "axeViolations": 0,
+      "undecidedContrast": 508,
+      "ranges": 808,
+      "routeFailures": 2,
+      "exit": 1
+    },
+    "after": {
+      "scans": 12,
+      "axeViolations": 0,
+      "undecidedContrast": 508,
+      "ranges": 808,
+      "routeFailures": 0,
+      "exit": 0
+    },
+    "perRouteMinimumAfter": {
+      "chromium-1440-living-frame": 7.948972727917987,
+      "chromium-1440-moral-lens": 8.450697295120433,
+      "chromium-1440-narrative-permission": 8.716878496225922,
+      "chromium-1440-relationship-observatory": 8.227245234729915,
+      "chromium-1440-scene-autopsy": 5.388554523558242,
+      "chromium-1440-six-lenses": 7.867398802159684,
+      "chromium-390-living-frame": 6.834852313878569,
+      "chromium-390-moral-lens": 8.437982522954039,
+      "chromium-390-narrative-permission": 8.702340669027079,
+      "chromium-390-relationship-observatory": 8.563254858002258,
+      "chromium-390-scene-autopsy": 5.765671720361691,
+      "chromium-390-six-lenses": 7.6297973592536374
+    },
+    "coverage": {
+      "ranges1440": 66,
+      "ranges390": 65,
+      "missing": 0,
+      "uncovered": 0,
+      "tileLimit": false
+    }
+  },
+  "gates": {
+    "styleContract": {
+      "before": 105,
+      "afterD69": 106,
+      "afterD70": 107,
+      "pass": 107,
+      "fail": 0
+    },
+    "npmTest": {
+      "first": 171,
+      "second": 191,
+      "total": 362,
+      "exit": 0,
+      "before": 360
+    },
+    "lint": {
+      "warnings": 0,
+      "errors": 0,
+      "files": 232,
+      "exit": 0
+    },
+    "typecheck": {
+      "exit": 0
+    },
+    "build": {
+      "exit": 0
+    },
+    "premiumAudit": {
+      "exit": 1,
+      "summary": "102/103",
+      "failedCheck": "PE01",
+      "measured": "317 Ki UTF-16 code units against a 300 Ki budget",
+      "note": "R52/D61 unchanged; not silently fixed"
+    },
+    "mainAccessibilityAudit": {
+      "command": "A11Y_BROWSERS=chromium A11Y_RENDERED_CONTRAST=true node scripts/accessibility-audit.mjs",
+      "scans": 33,
+      "renderedAssessments": 33,
+      "failures": 0,
+      "exit": 0,
+      "note": "re-run on the FINAL instrument (collectPaintFacts / pageSnapshot); an earlier run of the same five routes with the first form of the D69 fix also returned 33/33/0"
+    }
+  },
+  "mutations": {
+    "instrument": [
+      {
+        "id": "M1",
+        "change": "collector reports no borders",
+        "detected": true
+      },
+      {
+        "id": "M2",
+        "change": "rule tolerance widened 12 -> 60",
+        "detected": true
+      },
+      {
+        "id": "M3",
+        "change": "explainability grants an unmeasured pass",
+        "detected": true
+      },
+      {
+        "id": "M4",
+        "change": "page decides explainability inline",
+        "detected": true
+      },
+      {
+        "id": "M5",
+        "change": "rule always explains",
+        "detected": true
+      },
+      {
+        "id": "M6",
+        "change": "undrawn borders accepted",
+        "detected": true
+      },
+      {
+        "id": "M7",
+        "change": "PAINT_ANCESTOR_LIMIT 8 -> 8000",
+        "detected": true
+      },
+      {
+        "id": "M8",
+        "change": "composed page probe binds a stub collector",
+        "detected": true
+      },
+      {
+        "id": "M9",
+        "change": "translucent paint accepted",
+        "detected": true
+      }
+    ],
+    "productCss": [
+      {
+        "id": "N1",
+        "change": "centring removed entirely",
+        "detected": true
+      },
+      {
+        "id": "N2",
+        "change": "place-items dropped",
+        "detected": true
+      },
+      {
+        "id": "N3",
+        "change": "display:grid dropped",
+        "detected": true
+      },
+      {
+        "id": "N4",
+        "change": "centring commented out",
+        "detected": true
+      },
+      {
+        "id": "N5",
+        "change": "place-items:start",
+        "detected": true
+      },
+      {
+        "id": "N6",
+        "change": "ring erased instead of centring",
+        "detected": true
+      },
+      {
+        "id": "N7",
+        "change": "active fill changed",
+        "detected": true
+      },
+      {
+        "id": "N8",
+        "change": "label rule loses font-size (scan blind spot)",
+        "detected": true
+      }
+    ],
+    "note": "the first D69 gate used source regexes and M1/M7 SURVIVED it; the gate was rewritten to execute the serialised collector in a page-like context and to assert exact bounds, after which all nine were detected",
+    "restored": {
+      "tests": 107,
+      "pass": 107,
+      "fail": 0
+    }
+  },
+  "capabilityStates": {
+    "labs audit in chromium locally": "READY_VERIFIED (12 scans, 808 ranges, 0 failures, exit 0)",
+    "main five-route audit in chromium locally": "READY_VERIFIED (33 scans, 33 rendered assessments, 0 failures, exit 0 on the final instrument)",
+    "labs and main audit in firefox/webkit": "AVAILABLE_NOT_TESTED — no binaries in this sandbox; installed only on the runner",
+    "CI wiring of audit:labs-a11y": "BLOCKED_WITH_EVIDENCE — owner decision (#146/A86); the suite is now green locally, wiring is still not performed by the auditor",
+    "native Safari / VoiceOver on labs": "UNKNOWN"
+  },
+  "notConfirmed": [
+    "firefox and webkit rendering of the centred marker (no local binaries)",
+    "physical devices, native Safari, screen readers",
+    "CI browser-audit / axe / reader gates on this branch (never picked up a runner)"
+  ],
+  "ciCensus": {
+    "dispatchRun": 46905120054,
+    "dispatchHead": "b581ef06ba67c4e9a4f9a0eaafdb329f471ef8b4",
+    "runConclusion": "failure",
+    "runUpdated": "2026-12-02T16:55:48Z",
+    "success": [
+      "Actual AT (windows-2022)",
+      "Full CodeQL (actions)",
+      "Full CodeQL (javascript)",
+      "Full CodeQL (python)",
+      "Swift CodeQL (native test harness)",
+      "Rendered contrast (chromium)",
+      "Rendered contrast (firefox)",
+      "Rendered contrast (webkit)"
+    ],
+    "failure": [
+      "Actual AT (macos-15)",
+      "app-shell (step 17: Browser visual and accessibility audit)"
+    ],
+    "nativeIosSafari": {
+      "status": "completed",
+      "conclusion": "cancelled",
+      "startedAt": "2026-12-02T14:39:25Z",
+      "completedAt": "2026-12-02T16:55:47Z",
+      "queuedFor": "2h16m",
+      "runnerName": "",
+      "steps": 0,
+      "state": "BLOCKED_WITH_EVIDENCE — never picked up by a runner; not a product failure"
+    },
+    "headCheckRuns": {
+      "sha": "8d0933370d4ad575128c4be3e966f9cf1413d219",
+      "observedAt": "2026-12-02T17:08:00Z",
+      "total": 16,
+      "completedSuccess": [
+        "Full CodeQL (python)",
+        "Security evidence (python-codeql)"
+      ],
+      "inProgress": {
+        "name": "Actual AT (windows-2022)",
+        "startedAt": "2026-12-02T17:07:07Z",
+        "queueWait": "~22 min"
+      },
+      "queued": 13,
+      "queuedSince": "2026-12-02T16:36:37Z .. 16:45:11Z",
+      "neverExecuted": [
+        "app-shell",
+        "browser-audit",
+        "axe",
+        "four reader gates"
+      ]
+    },
+    "repeatDispatch": "not performed — a repeat dispatch cancels the previous run (measured in R50)"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "round": 42,
+  "date": "2026-12-02",
+  "branch": "arena/070bf537-deepmoviereview",
+  "hostedRunRead": {
+    "id": 46790271927,
+    "sha": "496923b",
+    "duration": "21m43s",
+    "conclusion": "failure",
+    "appShellSteps": {
+      "11 Domain regression tests": "success",
+      "12 Lint": "success",
+      "13 Build": "success",
+      "14 Production route smoke test": "success",
+      "15 Install portable accessibility browsers": "success",
+      "16 Install PDF text and raster inspection tools": "success",
+      "17 Browser visual and accessibility audit": "failure"
+    },
+    "otherJobs": {
+      "Rendered contrast chromium/firefox/webkit": "success",
+      "Full CodeQL python/actions": "success",
+      "Swift CodeQL": "success",
+      "Actual AT windows-2022": "success",
+      "Full CodeQL javascript": "failure",
+      "Actual AT macos-15": "failure",
+      "Native iOS Safari": "failure"
+    }
+  },
+  "findings": {
+    "D47": {
+      "class": "reader instrument expected prose that R31 deliberately rewrote",
+      "state": "FIXED",
+      "introducedBy": "eadb8af (R31), assertion from upstream 5c97d7c (#141)",
+      "reproduced": "92/93, 1 failed, identical message to CI",
+      "fix": "closing assertion aligned with the R31 decision; method surface keeps SHA-256/MKV; new positive requirement 'обновление примечаний, а не новая редакция разбора'",
+      "gate": "browser-free cross-check of every closing/method regex in reader-regression.mjs against shipped data",
+      "mutation": "189/188/1",
+      "after": "reader-regression 93/93"
+    },
+    "D48": {
+      "class": "two CodeQL findings in the R41 instrument, both producing FALSE leaks",
+      "state": "FIXED",
+      "rules": [
+        "js/bad-tag-filter",
+        "js/incomplete-multi-character-sanitization"
+      ],
+      "measured": "old extractor left <script>x</script > and an unterminated <script> in the RENDERED view",
+      "fix": "\\s*> in end tags, unterminated block to end of response, comment removal to a fixed point",
+      "controls": "8 per row (was 4)",
+      "mutation": "two new controls fail on every restricted level, exit 1",
+      "after": "10 rows, 1937 sentences, 0 leaks, 8/8 controls"
+    },
+    "D49": {
+      "class": "hosted VoiceOver AppleScript bridge timeout",
+      "state": "BLOCKED_WITH_EVIDENCE",
+      "evidence": "check-run 143155456716, 114 chunks, sha256 e19a957d… verified",
+      "failure": "safari-voiceover: eight-minute scenario deadline at mobile VoiceOver leave scene-table group 1",
+      "readErrors": 5,
+      "lastPhrase": "missing value",
+      "attribution": "same job passed on 676049d and R41 proved 15/15 responses byte-identical, so the product the screen reader sees did not change"
+    }
+  },
+  "localVerification": {
+    "npmTest": "146/146 + 189/189 = 335",
+    "lint": "0/0 on 221 files",
+    "typecheck": 0,
+    "readerRegression": "93/93",
+    "mobilePath": "16/16",
+    "readingQuality": "exit 0",
+    "spoilerContract": "10 rows, 1937 sentences, 0 leaks, 8/8 controls",
+    "browserAudit": {
+      "state": "BLOCKED_WITH_EVIDENCE",
+      "reason": "22 minutes without progress past the three home captures; next block is the living-frame WebGL benchmarks at scripts/browser-audit.mjs:712-733; renderer sustained ~16.5% CPU on software rendering",
+      "cleanup": "own process stopped, no chromium processes left, port 9222 free, preview server intact"
+    }
+  },
+  "stillUnknownInCI": [
+    "browser-audit.mjs",
+    "test:a11y",
+    "deep-link-landing-audit",
+    "route-stability-audit",
+    "reader-handover-audit",
+    "spoiler-byte-contract-audit"
+  ]
+}

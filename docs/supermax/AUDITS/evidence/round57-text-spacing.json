@@ -1,0 +1,749 @@
+{
+  "round": 57,
+  "date": "2026-12-02",
+  "branch": "arena/070bf537-deepmoviereview",
+  "base": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+  "headBefore": "b1303652b4d17c9bbe338bf90a7364cfee4b3d20",
+  "standard": {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/blob/f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8/references/ARENA_AGENT_MASTER_PROMPT.md",
+    "bytes": 28651,
+    "identicalToRound56Copy": true
+  },
+  "measuredSurface": {
+    "gitDiffSha256": "37f5e514f6d39c1ffa9c9aff6e181ad3c313872ea6277931334fe9f991f2b4c8",
+    "gitDiffBytes": 35292,
+    "newFiles": {
+      "scripts/lib/text-spacing.mjs": {
+        "sha256": "14ec16477c2fea466aeaf263d51a5d085bcd7ef2ea461a7f991c2446e9de7639",
+        "bytes": 15776
+      },
+      "scripts/text-spacing-audit.mjs": {
+        "sha256": "fb5b4ce88663d13ee96bace43a0b4028584573cde29865c2011c671ab603e2b7",
+        "bytes": 8764
+      }
+    },
+    "productFiles": {
+      "src/components/labs/living-frame-lab.module.css": "ef7d601a3657e588ade8504fd447c308f0a7781b01a753872dbfce2896c1d95b",
+      "src/components/labs/moral-lens-lab.module.css": "c8209562a713d1fcd3faf82066e35d0e25b0770ba77208f1a7eee519e39a3ca3",
+      "src/components/labs/narrative-permission-lab.module.css": "f98f2c58f1fd33a3a19234a46a2f3d4b168e4b84f996baeacd8e669ccb7d424b",
+      "src/components/labs/relationship-observatory-lab.module.css": "da3af41a726522116b1496c1697c67c662a9eb1b55b82d6fad8483575e40b853",
+      "src/components/labs/scene-autopsy-lab.module.css": "e04f32d8931f1ff50e8e5c1e09aa6a34a3fd9f12a76cfdb0d792096b17b3e653",
+      "src/components/labs/six-lenses-lab.module.css": "ed6e43e7073defc902d8311a6bae838ef665d24a2a2dc92a8d9fdb987e93f99d",
+      "src/styles/methodology.css": "c06138c049fee2da4ecae6a5ae4ed951c44ae187eee7f04cbc95b9f851453b78",
+      "src/styles/modules/analysis.css": "0405e0a34cd1d5fb2b721b1a654adbe0a4d430ef4f093c8e162dd1b115656ab6",
+      "src/styles/modules/responsive.css": "d6d055ce9a357e821a9ad0dff7c003aa48bd6562c26968e3d2192aa9fcf094dc"
+    },
+    "buildBefore": "production build of HEAD b130365 with the round's product edits reverted",
+    "buildAfter": "production build with the round's product edits, next 16.4.6 (Turbopack)",
+    "browser": "chromium 153.0.8010.0 via playwright-core 1.64.1"
+  },
+  "defects": {
+    "D73": {
+      "kind": "instrument",
+      "claim": "document-level reflow assertions cannot see a clipped ancestor",
+      "existingAssertions": [
+        "scripts/accessibility-audit.mjs:59",
+        "scripts/labs-accessibility-audit.mjs:74"
+      ],
+      "clipper": "src/styles/shell/header.css .appShell { overflow: clip }",
+      "probe": {
+        "routes": 11,
+        "widths": [
+          1440,
+          390,
+          320
+        ],
+        "combinations": 33,
+        "documentOverflowBefore": 0,
+        "documentOverflowAfter": 0,
+        "introducedClippedContainers": 4,
+        "introduced": [
+          {
+            "route": "/films/the-truman-show",
+            "width": 1440,
+            "dx": 48
+          },
+          {
+            "route": "/labs/relationship-observatory",
+            "width": 320,
+            "dx": 63
+          },
+          {
+            "route": "/labs/moral-lens",
+            "width": 320,
+            "dx": 7
+          },
+          {
+            "route": "/labs/scene-autopsy",
+            "width": 320,
+            "dx": 6
+          }
+        ]
+      },
+      "textSpacingOverridesFoundInRepoBefore": 0,
+      "instrumentDefects": [
+        {
+          "id": "nearest-clipper-only",
+          "evidence": "the caption's innermost clipper is the frame; the outer .appShell cuts it",
+          "fix": "walk every ancestor",
+          "mutation": "M1"
+        },
+        {
+          "id": "scrollable-reported-as-lost",
+          "evidence": "first version reported 5 article table cells and 8 six-lenses rail items",
+          "source": [
+            "src/styles/article/tables.css .articleTableViewport { overflow-x: auto }",
+            "src/components/labs/six-lenses-lab.module.css @media (max-width:680px) .lensRail { overflow-x: auto }"
+          ],
+          "fix": "a scrollable axis narrows the region without recording loss",
+          "mutation": "M2"
+        },
+        {
+          "id": "refused-stylesheet",
+          "evidence": {
+            "httpStatus": 500,
+            "contentType": "text/plain",
+            "console": "Refused to apply style",
+            "invalidMeasurements": 39
+          },
+          "fix": "stylesheetIntegrity() fails closed",
+          "mutation": "M14, M15"
+        },
+        {
+          "id": "planted-control-below-wrapper",
+          "evidence": {
+            "failures": 39,
+            "message": "The spacing audit failed to detect planted clipped text"
+          },
+          "fix": "controls anchored bottom:0 inside .appShell",
+          "mutation": "M12"
+        },
+        {
+          "id": "fixed-position-blamed-on-ancestor",
+          "evidence": "a fixed box escapes ancestor overflow unless a containing block is established",
+          "fix": "establishesBlock() guard",
+          "mutation": "M3"
+        }
+      ]
+    },
+    "D74": {
+      "kind": "product",
+      "file": "src/components/labs/living-frame-lab.module.css",
+      "selector": ".frame",
+      "measured": {
+        "usedWidthPx": 520,
+        "at390": {
+          "clippedPx": 149.5,
+          "lostGlyphsPx": 0
+        },
+        "at320": {
+          "clippedPx": 216,
+          "lostGlyphsPx": 48.92
+        }
+      },
+      "remedy": [
+        "width: 100%",
+        "min-width: 0"
+      ],
+      "precedent": "src/styles/home/hero.css .livingFrame",
+      "after": {
+        "shellClientWidth390": 390,
+        "shellScrollWidth390": 390,
+        "shellClientWidth320": 320,
+        "shellScrollWidth320": 320
+      }
+    },
+    "D75": {
+      "kind": "product",
+      "class": "min-content track grows under a reader's text spacing",
+      "lostGlyphs": [
+        {
+          "route": "/films/the-truman-show",
+          "width": 1440,
+          "phase": "textSpacing",
+          "target": "strong",
+          "dx": 48.0
+        },
+        {
+          "route": "/labs/living-frame",
+          "width": 320,
+          "phase": "baseline",
+          "target": "span",
+          "dx": 48.92
+        },
+        {
+          "route": "/labs/living-frame",
+          "width": 320,
+          "phase": "textSpacing",
+          "target": "span",
+          "dx": 39.34
+        },
+        {
+          "route": "/labs/moral-lens",
+          "width": 320,
+          "phase": "textSpacing",
+          "target": "h1",
+          "dx": 7.38
+        },
+        {
+          "route": "/methodology",
+          "width": 390,
+          "phase": "textSpacing",
+          "target": "h1#methodology-title",
+          "dx": 45.13
+        },
+        {
+          "route": "/methodology",
+          "width": 320,
+          "phase": "textSpacing",
+          "target": "h1#methodology-title",
+          "dx": 37.52
+        }
+      ],
+      "boxOverflowWithoutGlyphLoss": [
+        {
+          "route": "/labs/relationship-observatory",
+          "width": 320,
+          "px": 8
+        },
+        {
+          "route": "/labs/scene-autopsy",
+          "width": 320,
+          "px": 6.36
+        }
+      ],
+      "remedy": {
+        "labIntros": 6,
+        "track": "minmax(0, 1fr)",
+        "wrap": "break-word",
+        "children": "min-width: 0",
+        "methodologyHeroH1": "overflow-wrap: break-word (max-width 12ch unchanged)",
+        "filmMethodMetaStrong": "overflow-wrap: anywhere moved out of the 720px media query"
+      }
+    },
+    "D76": {
+      "kind": "product",
+      "cause": "D74 rescaled the composition under the frame overlays",
+      "element": ".frameCaption > span",
+      "width": 390,
+      "worstBackground": [
+        100,
+        101,
+        99
+      ],
+      "at": [
+        300,
+        253
+      ],
+      "ratios": {
+        "ink-3": 2.5653,
+        "ink-2": 3.4142,
+        "ink-1": 5.0643
+      },
+      "threshold": 4.5,
+      "remedy": "--ink-1 on .frameMeta and .frameCaption span; .ruleGrid article > span stays --ink-3",
+      "after": {
+        "labsAuditMinimumAt390": 5.064
+      }
+    }
+  },
+  "audit": {
+    "before": {
+      "totals": {
+        "measurements": 39,
+        "phases": 78,
+        "contentViolations": 6,
+        "controls": 78,
+        "documentBlind": 5,
+        "failures": 6
+      },
+      "exitCode": 1,
+      "violations": [
+        {
+          "route": "/films/the-truman-show",
+          "width": 1440,
+          "phase": "textSpacing",
+          "target": "strong",
+          "clipper": "div.appShell",
+          "kind": "content",
+          "control": null,
+          "clipperControl": false,
+          "dx": 48,
+          "dy": 0,
+          "text": "По предоставленной записи об издании: The Truman Show (1998) BDRip.mkv; Matroska"
+        },
+        {
+          "route": "/methodology",
+          "width": 390,
+          "phase": "textSpacing",
+          "target": "h1#methodology-title",
+          "clipper": "div.appShell",
+          "kind": "content",
+          "control": null,
+          "clipperControl": false,
+          "dx": 45.13,
+          "dy": 0,
+          "text": "Сначала понять фильм. Потом судить по доказательствам."
+        },
+        {
+          "route": "/labs/living-frame",
+          "width": 320,
+          "phase": "baseline",
+          "target": "span",
+          "clipper": "div.appShell",
+          "kind": "content",
+          "control": null,
+          "clipperControl": false,
+          "dx": 48.92,
+          "dy": 0,
+          "text": "Fixture statement / no editorial authority"
+        },
+        {
+          "route": "/labs/living-frame",
+          "width": 320,
+          "phase": "textSpacing",
+          "target": "span",
+          "clipper": "div.appShell",
+          "kind": "content",
+          "control": null,
+          "clipperControl": false,
+          "dx": 39.34,
+          "dy": 0,
+          "text": "Fixture statement / no editorial authority"
+        },
+        {
+          "route": "/labs/moral-lens",
+          "width": 320,
+          "phase": "textSpacing",
+          "target": "h1",
+          "clipper": "div.appShell",
+          "kind": "content",
+          "control": null,
+          "clipperControl": false,
+          "dx": 7.38,
+          "dy": 0,
+          "text": "Cursor as an instrument, not decoration."
+        },
+        {
+          "route": "/methodology",
+          "width": 320,
+          "phase": "textSpacing",
+          "target": "h1#methodology-title",
+          "clipper": "div.appShell",
+          "kind": "content",
+          "control": null,
+          "clipperControl": false,
+          "dx": 37.52,
+          "dy": 0,
+          "text": "Сначала понять фильм. Потом судить по доказательствам."
+        }
+      ]
+    },
+    "after": {
+      "totals": {
+        "measurements": 39,
+        "phases": 78,
+        "contentViolations": 0,
+        "controls": 78,
+        "documentBlind": 0,
+        "failures": 0
+      },
+      "exitCode": 0,
+      "routes": [
+        "/",
+        "/films",
+        "/films/the-truman-show",
+        "/films/the-truman-show/article",
+        "/films/the-truman-show/article?spoilers=full",
+        "/films/the-truman-show/making",
+        "/labs/living-frame",
+        "/labs/moral-lens",
+        "/labs/narrative-permission",
+        "/labs/relationship-observatory",
+        "/labs/scene-autopsy",
+        "/labs/six-lenses",
+        "/methodology"
+      ],
+      "widths": [
+        1440,
+        390,
+        320
+      ],
+      "override": "*, *::before, *::after { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }",
+      "controls": 78
+    }
+  },
+  "gates": {
+    "styleContract": {
+      "tests": 113,
+      "pass": 113,
+      "fail": 0,
+      "added": [
+        "D73",
+        "D74",
+        "D75",
+        "D76"
+      ]
+    },
+    "npmTest": {
+      "domain": 177,
+      "regression": 191,
+      "total": 368,
+      "exitCode": 0,
+      "previousTotal": 364
+    },
+    "lint": {
+      "warnings": 0,
+      "errors": 0,
+      "files": 235,
+      "exitCode": 0
+    },
+    "typecheck": {
+      "exitCode": 0
+    },
+    "labsAccessibility": {
+      "scans": 12,
+      "axeViolations": 0,
+      "undecidedContrast": 508,
+      "renderedRanges": 809,
+      "failures": 0,
+      "exitCode": 0
+    },
+    "reducedMotion": {
+      "routes": 11,
+      "perceptible": 0,
+      "geometryMovers": 0,
+      "unstable": 0,
+      "registryControls": 11,
+      "geometryControls": 11,
+      "exitCode": 0
+    },
+    "mainAccessibility": {
+      "scans": 33,
+      "renderedAssessments": 33,
+      "failures": 0,
+      "exitCode": 0
+    },
+    "premium": {
+      "passed": 102,
+      "total": 103,
+      "exitCode": 1,
+      "knownFailure": "PE01 (D61) — budget not raised"
+    }
+  },
+  "mutations": {
+    "total": 28,
+    "killed": 28,
+    "detail": [
+      {
+        "id": "M1",
+        "file": "scripts/lib/text-spacing.mjs",
+        "why": "stop at the innermost clipper (the measured blind spot)",
+        "killed": true,
+        "failed": [
+          "not ok 1 - D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see"
+        ]
+      },
+      {
+        "id": "M23",
+        "file": "scripts/lib/text-spacing.mjs",
+        "why": "the visible region is never narrowed by an ancestor",
+        "killed": true,
+        "failed": [
+          "not ok 1 - D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see"
+        ]
+      },
+      {
+        "id": "M24",
+        "file": "scripts/lib/text-spacing.mjs",
+        "why": "the screen-reader technique is only checked on the text owner",
+        "killed": true,
+        "failed": [
+          "not ok 1 - D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see"
+        ]
+      },
+      {
+        "id": "M25",
+        "file": "scripts/lib/text-spacing.mjs",
+        "why": "aria-hidden is only checked on the text owner",
+        "killed": true,
+        "failed": [
+          "not ok 1 - D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see"
+        ]
+      },
+      {
+        "id": "M2",
+        "file": "scripts/lib/text-spacing.mjs",
+        "why": "a scrollable viewport is reported as lost text",
+        "killed": true,
+        "failed": [
+          "not ok 1 - D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see"
+        ]
+      },
+      {
+        "id": "M3",
+        "file": "scripts/lib/text-spacing.mjs",
+        "why": "fixed boxes are blamed on the ancestor clip",
+        "killed": true,
+        "failed": [
+          "not ok 1 - D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see"
+        ]
+      },
+      {
+        "id": "M4",
+        "file": "scripts/lib/text-spacing.mjs",
+        "why": "the 1px screen-reader technique counts as lost content",
+        "killed": true,
+        "failed": [
+          "not ok 1 - D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see"
+        ]
+      },
+      {
+        "id": "M5",
+        "file": "scripts/lib/text-spacing.mjs",
+        "why": "aria-hidden decoration counts as lost content",
+        "killed": true,
+        "failed": [
+          "not ok 1 - D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see"
+        ]
+      },
+      {
+        "id": "M6",
+        "file": "scripts/lib/text-spacing.mjs",
+        "why": "the tolerance is raised until the defect fits",
+        "killed": true,
+        "failed": [
+          "not ok 1 - D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see"
+        ]
+      },
+      {
+        "id": "M7",
+        "file": "scripts/lib/text-spacing.mjs",
+        "why": "an unmeasured page passes",
+        "killed": true,
+        "failed": [
+          "not ok 1 - D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see"
+        ]
+      },
+      {
+        "id": "M8",
+        "file": "scripts/lib/text-spacing.mjs",
+        "why": "the positive control is not required",
+        "killed": true,
+        "failed": [
+          "not ok 1 - D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see"
+        ]
+      },
+      {
+        "id": "M9",
+        "file": "scripts/lib/text-spacing.mjs",
+        "why": "an unexercised negative control passes",
+        "killed": true,
+        "failed": [
+          "not ok 1 - D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see"
+        ]
+      },
+      {
+        "id": "M10",
+        "file": "scripts/lib/text-spacing.mjs",
+        "why": "the reader's override loses to the product's type scale",
+        "killed": true,
+        "failed": [
+          "not ok 1 - D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see"
+        ]
+      },
+      {
+        "id": "M11",
+        "file": "scripts/lib/text-spacing.mjs",
+        "why": "word spacing is not applied",
+        "killed": true,
+        "failed": [
+          "not ok 1 - D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see"
+        ]
+      },
+      {
+        "id": "M12",
+        "file": "scripts/lib/text-spacing.mjs",
+        "why": "the controls escape the product's clip wrapper",
+        "killed": true,
+        "failed": [
+          "not ok 1 - D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see"
+        ]
+      },
+      {
+        "id": "M13",
+        "file": "scripts/text-spacing-audit.mjs",
+        "why": "a crashed half-run reads as a pass",
+        "killed": true,
+        "failed": [
+          "not ok 1 - D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see"
+        ]
+      },
+      {
+        "id": "M14",
+        "file": "scripts/text-spacing-audit.mjs",
+        "why": "a refused stylesheet is not a failure",
+        "killed": true,
+        "failed": [
+          "not ok 1 - D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see"
+        ]
+      },
+      {
+        "id": "M15",
+        "file": "scripts/lib/text-spacing.mjs",
+        "why": "an empty stylesheet counts as loaded",
+        "killed": true,
+        "failed": [
+          "not ok 1 - D73: text spacing is judged at every clipping ancestor, and the instrument proves it can see"
+        ]
+      },
+      {
+        "id": "M16",
+        "file": "src/components/labs/living-frame-lab.module.css",
+        "why": "the frame's used width is unpinned again",
+        "killed": true,
+        "failed": [
+          "not ok 2 - D74: a lab frame with an aspect ratio and a minimum height pins its width to the track"
+        ]
+      },
+      {
+        "id": "M17",
+        "file": "src/components/labs/living-frame-lab.module.css",
+        "why": "the automatic minimum re-introduces the min-content floor",
+        "killed": true,
+        "failed": [
+          "not ok 2 - D74: a lab frame with an aspect ratio and a minimum height pins its width to the track"
+        ]
+      },
+      {
+        "id": "M18",
+        "file": "src/components/labs/moral-lens-lab.module.css",
+        "why": "the intro track is sized to min-content again",
+        "killed": true,
+        "failed": [
+          "not ok 3 - D75: every lab intro and the two measured text owners stay breakable under a reader's spacing"
+        ]
+      },
+      {
+        "id": "M19",
+        "file": "src/components/labs/six-lenses-lab.module.css",
+        "why": "a shrinkable track without breakable words",
+        "killed": true,
+        "failed": [
+          "not ok 3 - D75: every lab intro and the two measured text owners stay breakable under a reader's spacing"
+        ]
+      },
+      {
+        "id": "M20",
+        "file": "src/components/labs/scene-autopsy-lab.module.css",
+        "why": "grid items keep their automatic minimum",
+        "killed": true,
+        "failed": [
+          "not ok 3 - D75: every lab intro and the two measured text owners stay breakable under a reader's spacing"
+        ]
+      },
+      {
+        "id": "M21",
+        "file": "src/styles/methodology.css",
+        "why": "the methodology heading cannot break a long word",
+        "killed": true,
+        "failed": [
+          "not ok 3 - D75: every lab intro and the two measured text owners stay breakable under a reader's spacing"
+        ]
+      },
+      {
+        "id": "M26",
+        "file": "src/components/labs/living-frame-lab.module.css",
+        "why": "the overlays go back to the ink that measured 2.565:1",
+        "killed": true,
+        "failed": [
+          "not ok 4 - D76: the living-frame overlays clear AA on the media pixel the width fix exposed"
+        ]
+      },
+      {
+        "id": "M27",
+        "file": "src/components/labs/living-frame-lab.module.css",
+        "why": "the D67 ink tier is reused where it only reaches 3.414:1",
+        "killed": true,
+        "failed": [
+          "not ok 4 - D76: the living-frame overlays clear AA on the media pixel the width fix exposed"
+        ]
+      },
+      {
+        "id": "M28",
+        "file": "src/components/labs/living-frame-lab.module.css",
+        "why": "canvas text is brightened along with the overlays",
+        "killed": true,
+        "failed": [
+          "not ok 4 - D76: the living-frame overlays clear AA on the media pixel the width fix exposed"
+        ]
+      },
+      {
+        "id": "M22",
+        "file": "src/styles/modules/analysis.css",
+        "why": "the edition line only breaks below a breakpoint",
+        "killed": true,
+        "failed": [
+          "not ok 3 - D75: every lab intro and the two measured text owners stay breakable under a reader's spacing"
+        ]
+      }
+    ],
+    "note": "the first version of the D73 gate did not kill M1; the mutation was rewritten to reproduce the measured blind spot"
+  },
+  "ciCensus": {
+    "head": "b1303652b4d17c9bbe338bf90a7364cfee4b3d20",
+    "workflowRuns": 3,
+    "runs": [
+      {
+        "id": 46940573978,
+        "name": "CI",
+        "status": "queued"
+      },
+      {
+        "id": 46940573746,
+        "name": "Secret scanning",
+        "conclusion": "success"
+      },
+      {
+        "id": 46938913376,
+        "name": "PR #162",
+        "event": "dynamic",
+        "conclusion": "success"
+      }
+    ],
+    "checkRuns": 22,
+    "hostedAppShellSteps": {
+      "typecheck": "success",
+      "domainRegressionTests": "success",
+      "lint": "success",
+      "build": "success",
+      "productionRouteSmoke": "success",
+      "installLockedDependencies": "success",
+      "auditAllLockedDependencies": "success",
+      "browserVisualAndAccessibilityAudit": "in_progress"
+    },
+    "nativeIosSafari": {
+      "conclusion": "failure",
+      "step": "Native iOS Safari on installed iPhone Simulator",
+      "message": "XCUITest failed or timed out: code 65 at scripts/lib/ios-xctest-gesture.mjs:288",
+      "runnerNotice": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    },
+    "queuedJobsWithEmptyRunner": [
+      "Rendered contrast (firefox)",
+      "Rendered contrast (chromium)",
+      "Rendered contrast (webkit)",
+      "Full CodeQL (javascript)",
+      "Full CodeQL (actions)",
+      "Actual AT (windows-2022)"
+    ],
+    "dispatch": "none — concurrency and cancel-in-progress untouched (#146)"
+  },
+  "capabilityStates": {
+    "audit:text-spacing chromium local": "READY_VERIFIED",
+    "firefox/webkit under reader spacing": "AVAILABLE_NOT_TESTED",
+    "native devices, Safari, VoiceOver": "UNKNOWN",
+    "CI wiring of audit:text-spacing": "BLOCKED_WITH_EVIDENCE (#146)",
+    "real user stylesheet / extension": "UNKNOWN"
+  },
+  "generatedAt": "2026-12-02T19:10:28.897261+00:00"
+}

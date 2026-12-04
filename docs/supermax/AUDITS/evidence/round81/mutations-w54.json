@@ -1,0 +1,57 @@
+{
+  "file": "scripts/lib/build-identity.mjs",
+  "sha256": "4a21188eb1e7c0418e49f94792383f2377b82f1776ff8c047bce939739f85601",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M157 any claim confirmed without checking",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M158 false claim read as UNVERIFIED",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M159 foreign build allowed to confirm",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M160 blank claim treated as a real claim",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M161 missing HEAD confirms the claim",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M162 unreadable document silently hashed",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M163 document hash dropped",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M164 document fetch failure swallowed as measured",
+      "killed": true,
+      "failingTests": 1
+    }
+  ],
+  "firstRunSurvivors": {
+    "survived": [
+      "M159 foreign build allowed to confirm",
+      "M163 document hash dropped",
+      "M164 document fetch failure swallowed as measured"
+    ],
+    "cause": "the first W54 test read the saved live artifact instead of executing the discriminating cases, so it protected the artifact rather than the code",
+    "repair": "the test now executes a foreign-404 build, a same-status-different-content impostor, a real sha256 comparison and a failed document request",
+    "secondRun": "8/8 killed"
+  }
+}

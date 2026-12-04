@@ -1,0 +1,75 @@
+{
+  "provenance": {
+    "source": "app-shell check-run 144324439691 annotations, run 47126554759",
+    "checkHead": "312c02359120feac47493060beb56a8a5d42225e",
+    "engine": "Playwright WebKit (mobile-path-audit), NOT the Apple Events transport",
+    "route": "/films/the-truman-show/article?spoilers=major",
+    "parseNote": "parsed the visible prefix up to the zeroResponse array, which the annotation cut mid-element; that array is excluded, not reconstructed",
+    "truncated": true,
+    "nothingReconstructedPastTheCut": true
+  },
+  "measured": {
+    "loadFired": false,
+    "suspected": [],
+    "countSuspected": [],
+    "sizeSignal": "observation-only",
+    "sizeReporting": "populated",
+    "sizeReportingByKind": {
+      "styles": {
+        "entries": 3,
+        "nonZero": 0,
+        "zero": 3
+      },
+      "unattributed": {
+        "entries": 16,
+        "nonZero": 16,
+        "zero": 0
+      },
+      "scripts": {
+        "entries": 13,
+        "nonZero": 3,
+        "zero": 10
+      }
+    },
+    "zeroResponseCount": 13,
+    "sameOriginEntryCount": 32,
+    "readyState": "interactive",
+    "initiatorTypes": {
+      "link": 11,
+      "script": 12,
+      "fetch": 9
+    },
+    "otherBlocking": {},
+    "declared": {
+      "scripts": 13,
+      "styles": 3,
+      "images": 0
+    },
+    "recorded": {
+      "scripts": 13,
+      "styles": 3,
+      "images": 0
+    },
+    "navigation": {
+      "type": "navigate",
+      "responseEnd": 20,
+      "domContentLoaded": 267,
+      "loadEventStart": 0,
+      "loadEventEnd": 0
+    },
+    "network": {
+      "pending": [],
+      "failed": [],
+      "nonOk": []
+    }
+  },
+  "verdict": {
+    "w36ConfirmedOnSecondTransport": "suspected is [] while zeroResponseCount is 13 and network is empty — the fabricated holders are gone here too.",
+    "w37Confirmed": "every discriminating field is inside the visible prefix; before the reorder sizeReporting sat past the cut.",
+    "perKindCalibrationREFUTED": "scripts report {entries 13, nonZero 3, zero 10}. A per-kind calibrator would see nonZero > 0 for scripts, trust the ten zeros and name holders again. The false positive would have SURVIVED per-kind calibration on this transport.",
+    "twoWebKitTransportsDiffer": "Apple Events Safari 27.2 reported scripts nonZero 0; Playwright WebKit reports scripts nonZero 3. Same engine family, different size reporting — so even a per-engine assumption is unsafe.",
+    "correctsMyOwnR74Claim": "The first draft of OCTANT-ROUND-74 said per-kind calibration would have worked. That was based on the Apple Events payload alone and is WRONG for this transport. Corrected in the report and ledger.",
+    "productNotFixed": "app-shell still fails: loadFired false, declared == recorded, otherBlocking empty. Better diagnostics is not a product fix."
+  },
+  "visiblePrefix": "{\\\"network\\\":{\\\"pending\\\":[],\\\"failed\\\":[],\\\"nonOk\\\":[]},\\\"loadFired\\\":false,\\\"suspected\\\":[],\\\"countSuspected\\\":[],\\\"countSuspectedRaw\\\":[],\\\"sizeSignal\\\":\\\"observation-only\\\",\\\"sizeReporting\\\":\\\"populated\\\",\\\"sizeReportingByKind\\\":{\\\"styles\\\":{\\\"entries\\\":3,\\\"nonZero\\\":0,\\\"zero\\\":3},\\\"unattributed\\\":{\\\"entries\\\":16,\\\"nonZero\\\":16,\\\"zero\\\":0},\\\"scripts\\\":{\\\"entries\\\":13,\\\"nonZero\\\":3,\\\"zero\\\":10}},\\\"zeroResponseCount\\\":13,\\\"sameOriginEntryCount\\\":32,\\\"readyState\\\":\\\"interactive\\\",\\\"initiatorTypes\\\":{\\\"link\\\":11,\\\"script\\\":12,\\\"fetch\\\":9},\\\"otherBlocking\\\":{},\\\"declared\\\":{\\\"scripts\\\":13,\\\"styles\\\":3,\\\"images\\\":0},\\\"recorded\\\":{\\\"scripts\\\":13,\\\"styles\\\":3,\\\"images\\\":0},\\\"navigation\\\":{\\\"type\\\":\\\"navigate\\\",\\\"responseEnd\\\":20,\\\"domContentLoaded\\\":267,\\\"loadEventStart\\\":0,\\\"loadEventEnd\\\":0},\\\"zeroResponse\\\":[{\\\"name\\\":\\\"0v9orlklx_g4q.css\\\",\\\"type\\\":\\\"link\\\",\\\"kind\\\":\\\"styles\\\",\\\"responseEnd\\\":247},{\\\"name\\\":\\\"01ha1qax-9m63.css\\\",\\\"type\\\":\\\"link\\\",\\\"kind\\\":\\\"styles\\\",\\\"responseEnd\\\":254},{\\\"name\\\":\\\"2nqonp6tu-k5u.css\\\",\\\"type\\\":\\\"link\\\",\\\"kind\\\":\\\"styles\\\",\\\"responseEnd\\\":254},{\\\"name\\\":\\\"0g150t1zj6yxu.js\\\",\\\"type\\\":\\\"link\\\",\\\"kind\\\":\\\"scripts\\\",\\\"responseEnd\\\":255},{\\\"name\\\":\\\"2cfils7t-_h-m.js\\\",\\\"type\\\":\\\"script\\\",\\\"kind\\\":\\\"scripts\\\",\\\"responseEnd\\\":255}],\\\"resources\\\":[],\\\"images\\\":[],\\\"scriptElements\\\":[{\\\"src\\\":\\\"2cfils7t-_h-m.js\\\",\\\"type\\\":\\\"classic\\\",\\\"asy…"
+}

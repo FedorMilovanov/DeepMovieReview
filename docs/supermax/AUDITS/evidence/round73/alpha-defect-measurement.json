@@ -1,0 +1,49 @@
+{
+  "claim": "MAX §17 LVII/LVII-бис: the opacity assertion sits inside the pixel loop and the caller runs it inside a .filter() predicate, so one non-opaque pixel destroys the whole measurement and makes the recovery ladder unreachable.",
+  "verifiedIndependently": true,
+  "before": {
+    "source": "pre-fix copy of contrast-pixels.mjs",
+    "attempts": 1000,
+    "succeeded": 0,
+    "threw": 1000,
+    "rectangle": "200x50 = 10000 pixels, exactly one with alpha 254",
+    "defectShareOfArea": 0.0001,
+    "measurementLoss": 1,
+    "message": "Background PNG must be opaque\n\n254 !== 255\n",
+    "messageNamesCoordinates": false,
+    "messageNamesCount": false
+  },
+  "control": {
+    "allOpaque": true,
+    "minimum": 18.422536070011546,
+    "pixels": 10000
+  },
+  "after": {
+    "pixelsMeasured": 9999,
+    "sampled": 10000,
+    "minimum": 18.422536070011546,
+    "alphaDefects": {
+      "pixels": 1,
+      "sampled": 10000,
+      "share": 0.0001,
+      "values": [
+        254
+      ],
+      "first": {
+        "x": 199,
+        "y": 49,
+        "alpha": 254
+      }
+    },
+    "gateStillFails": true,
+    "gateMessage": "Background PNG must be opaque [tile-3 box-7]: 1 of 10000 sampled pixel(s) (0.0100%) are not opaque; alpha values 254; first at x=199, y=49, alpha=254"
+  },
+  "callSiteOnThisBranch": {
+    "file": "scripts/lib/rendered-contrast.mjs",
+    "note": "MAX cited rendered-contrast.mjs:495-497 on #160; on this branch the same predicate was at :557-558 before the fix. Structure confirmed identical: .filter() predicate, recovery ladder below it, background PNG written only AFTER the predicate ran.",
+    "recoveryLadderUnreachableBefore": true,
+    "failingPngRetainedBefore": false
+  },
+  "stackCorroboration": "MAX read `at Array.filter (<anonymous>)` in CI check 143994825364 on 427298f; not re-fetched here, the local reproduction and the source structure agree with it.",
+  "notRun": "Rendered contrast on real WebKit — no WebKit locally. Whether the ladder actually fixes the WebKit composite is UNMEASURED."
+}

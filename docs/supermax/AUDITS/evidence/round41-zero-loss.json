@@ -1,0 +1,111 @@
+{
+  "oldBuildId": "zVc0EyOMfV6FY62N6gyAY",
+  "newBuildId": "k_mgfWXRLySOyDRTSW1AZ",
+  "rows": [
+    {
+      "file": "article-ending.html",
+      "bytesBefore": 392739,
+      "bytesAfter": 392739,
+      "buildIdOccurrences": 1,
+      "identicalAfterBuildIdNormalization": true
+    },
+    {
+      "file": "article-full.html",
+      "bytesBefore": 436355,
+      "bytesAfter": 436355,
+      "buildIdOccurrences": 1,
+      "identicalAfterBuildIdNormalization": true
+    },
+    {
+      "file": "article-major.html",
+      "bytesBefore": 175802,
+      "bytesAfter": 175802,
+      "buildIdOccurrences": 1,
+      "identicalAfterBuildIdNormalization": true
+    },
+    {
+      "file": "article-minor.html",
+      "bytesBefore": 78258,
+      "bytesAfter": 78258,
+      "buildIdOccurrences": 1,
+      "identicalAfterBuildIdNormalization": true
+    },
+    {
+      "file": "article-none.html",
+      "bytesBefore": 44840,
+      "bytesAfter": 44840,
+      "buildIdOccurrences": 1,
+      "identicalAfterBuildIdNormalization": true
+    },
+    {
+      "file": "hub-ending.html",
+      "bytesBefore": 1475554,
+      "bytesAfter": 1475554,
+      "buildIdOccurrences": 1,
+      "identicalAfterBuildIdNormalization": true
+    },
+    {
+      "file": "hub-full.html",
+      "bytesBefore": 1572511,
+      "bytesAfter": 1572511,
+      "buildIdOccurrences": 1,
+      "identicalAfterBuildIdNormalization": true
+    },
+    {
+      "file": "hub-major.html",
+      "bytesBefore": 859661,
+      "bytesAfter": 859661,
+      "buildIdOccurrences": 1,
+      "identicalAfterBuildIdNormalization": true
+    },
+    {
+      "file": "hub-minor.html",
+      "bytesBefore": 401811,
+      "bytesAfter": 401811,
+      "buildIdOccurrences": 1,
+      "identicalAfterBuildIdNormalization": true
+    },
+    {
+      "file": "hub-none.html",
+      "bytesBefore": 187051,
+      "bytesAfter": 187051,
+      "buildIdOccurrences": 1,
+      "identicalAfterBuildIdNormalization": true
+    },
+    {
+      "file": "making-ending.html",
+      "bytesBefore": 801681,
+      "bytesAfter": 801681,
+      "buildIdOccurrences": 1,
+      "identicalAfterBuildIdNormalization": true
+    },
+    {
+      "file": "making-full.html",
+      "bytesBefore": 801681,
+      "bytesAfter": 801681,
+      "buildIdOccurrences": 1,
+      "identicalAfterBuildIdNormalization": true
+    },
+    {
+      "file": "making-major.html",
+      "bytesBefore": 801681,
+      "bytesAfter": 801681,
+      "buildIdOccurrences": 1,
+      "identicalAfterBuildIdNormalization": true
+    },
+    {
+      "file": "making-minor.html",
+      "bytesBefore": 801681,
+      "bytesAfter": 801681,
+      "buildIdOccurrences": 1,
+      "identicalAfterBuildIdNormalization": true
+    },
+    {
+      "file": "making-none.html",
+      "bytesBefore": 801681,
+      "bytesAfter": 801681,
+      "buildIdOccurrences": 1,
+      "identicalAfterBuildIdNormalization": true
+    }
+  ]
+}

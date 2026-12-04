@@ -1,0 +1,20 @@
+{
+  "/films/the-truman-show/making": {
+    "status": 200,
+    "visible_chars": 126579,
+    "two_days_misattributed": false,
+    "one_day_present": true,
+    "nhtsa_as_authority": false,
+    "honest_relay": false,
+    "number_kept": false
+  },
+  "/films/the-fast-and-the-furious": {
+    "status": 404,
+    "visible_chars": 0,
+    "two_days_misattributed": false,
+    "one_day_present": false,
+    "nhtsa_as_authority": false,
+    "honest_relay": false,
+    "number_kept": false
+  }
+}

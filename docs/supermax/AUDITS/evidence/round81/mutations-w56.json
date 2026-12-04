@@ -1,0 +1,43 @@
+{
+  "file": "scripts/lib/build-identity.mjs",
+  "sha256": "14ce0af98b155b05e85c67f34c7b225209404e22e96cc4f43c77e9489d86fbd4",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M165 alphabet check removed",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M166 unsafe id still reaches the network",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M167 length bound removed",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M168 empty id accepted",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M169 output taken from input not alphabet",
+      "killed": false,
+      "failingTests": 0
+    }
+  ],
+  "equivalentMutants": [
+    {
+      "mutation": "M169 output taken from input not alphabet",
+      "proof": "for every character of the constant alphabet A, A[A.indexOf(ch)] === ch (measured: 0 differences over all 64 characters)",
+      "conclusion": "RUNTIME-EQUIVALENT: no input can distinguish the two forms, so no runtime test can kill it",
+      "whyTheConstantFormIsKept": "taking the character from the constant, not from the input, is what breaks the taint path for static analysis; runtime behaviour is identical by construction",
+      "notForced": "a fake assertion added to kill an equivalent mutant would protect the test, not the code"
+    }
+  ],
+  "killedOfDistinct": "4/4",
+  "codeqlVerification": "NOT VERIFIED LOCALLY: the CodeQL CLI download redirects off the sandbox allowlist; the next hosted run is the verification"
+}

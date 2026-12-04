@@ -1,0 +1,166 @@
+{
+  "N1": {
+    "ctaText": "ИССЛЕДОВАТЬ СЦЕНУ →",
+    "href": "/films/the-truman-show/study/kitchen",
+    "landedUrl": "http://localhost:3111/films/the-truman-show",
+    "looks404": false,
+    "h1": "В ЭТОМ КАДРЕ ПУСТО."
+  },
+  "N2": {
+    "before": {
+      "appendixExists": true,
+      "appendixOpen": false,
+      "totalLedgers": 46,
+      "ledgersInArticleFlow": 0,
+      "ledgersInsideAppendix": 46
+    },
+    "after": {
+      "appendixOpen": true,
+      "visibleLedgers": 46
+    }
+  },
+  "spoiler": {
+    "noneArticleChars": 3346,
+    "fullArticleChars": 40967,
+    "revealPresent": 1,
+    "revealBtn": "Читать всё, включая финал",
+    "noneHasEndingHeading": true
+  },
+  "mobile": {
+    "320": {
+      "/": {
+        "sw": 320,
+        "iw": 320,
+        "overflow": false
+      },
+      "/films": {
+        "sw": 320,
+        "iw": 320,
+        "overflow": false
+      },
+      "/films/the-truman-show": {
+        "sw": 320,
+        "iw": 320,
+        "overflow": false
+      },
+      "/methodology": {
+        "sw": 320,
+        "iw": 320,
+        "overflow": false
+      }
+    },
+    "390": {
+      "/": {
+        "sw": 390,
+        "iw": 390,
+        "overflow": false
+      },
+      "/films": {
+        "sw": 390,
+        "iw": 390,
+        "overflow": false
+      },
+      "/films/the-truman-show": {
+        "sw": 390,
+        "iw": 390,
+        "overflow": false
+      },
+      "/methodology": {
+        "sw": 390,
+        "iw": 390,
+        "overflow": false
+      }
+    },
+    "768": {
+      "/": {
+        "sw": 768,
+        "iw": 768,
+        "overflow": false
+      },
+      "/films": {
+        "sw": 768,
+        "iw": 768,
+        "overflow": false
+      },
+      "/films/the-truman-show": {
+        "sw": 768,
+        "iw": 768,
+        "overflow": false
+      },
+      "/methodology": {
+        "sw": 768,
+        "iw": 768,
+        "overflow": false
+      }
+    },
+    "1440": {
+      "/": {
+        "sw": 1440,
+        "iw": 1440,
+        "overflow": false
+      },
+      "/films": {
+        "sw": 1440,
+        "iw": 1440,
+        "overflow": false
+      },
+      "/films/the-truman-show": {
+        "sw": 1440,
+        "iw": 1440,
+        "overflow": false
+      },
+      "/methodology": {
+        "sw": 1440,
+        "iw": 1440,
+        "overflow": false
+      }
+    }
+  },
+  "reducedMotion": {
+    "videoCount": 7,
+    "playing": 0,
+    "withSrc": 0,
+    "posters": 7
+  },
+  "videoNetwork": {
+    "onInitialLoad": [
+      "kling-hypnotic-motion.mp4"
+    ],
+    "afterScrollToReel": [
+      "kling-hypnotic-motion.mp4",
+      "truman-show-motion.mp4",
+      "cinematic-nocturnal-light.mp4"
+    ]
+  },
+  "keyboard": {
+    "firstTabStop": {
+      "text": "Перейти к содержимому",
+      "href": "#main",
+      "cls": "skipLink"
+    }
+  },
+  "noJS": {
+    "articleParagraphs": 5,
+    "h1": "Шоу Трумана: человек, который заметил камеру",
+    "studyLink": true,
+    "spoilerLinks": 12,
+    "appendixPresent": true
+  },
+  "consoleErrors": {
+    "/": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "/films": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "/films/the-truman-show": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "/methodology": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "/films/the-truman-show/dive": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  }
+}

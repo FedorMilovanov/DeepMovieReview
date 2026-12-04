@@ -1,0 +1,244 @@
+{
+  "revision": "e240f95cb0a1a60ddd7e8ed0f3a0ed48935565fb",
+  "ref": "pr160-r68",
+  "base": "http://127.0.0.1:3212",
+  "condition": "(/due to access control checks/i.test(message) && message.includes(\"_rsc=\") &&\n      message.includes(new URL(base).host))",
+  "outDir": "docs/supermax/AUDITS/evidence/round68",
+  "rows": [
+    {
+      "name": "наблюдавшаяся строка CI (положительный контроль)",
+      "message": "Fetch API cannot load http: /127.0.0.1:3212/methodology?_rsc=LVGQgsQG-zdr86pA due to access control checks.",
+      "intended": true,
+      "excused": true,
+      "matchesIntent": true,
+      "note": null
+    },
+    {
+      "name": "тот же origin, другой путь (форма WebKit)",
+      "message": "Fetch API cannot load http: /127.0.0.1:3212/films?_rsc=k due to access control checks.",
+      "intended": true,
+      "excused": true,
+      "matchesIntent": true,
+      "note": null
+    },
+    {
+      "name": "ЧУЖОЙ origin, наш хост в query",
+      "message": "Fetch API cannot load https: /evil.test/steal?next=127.0.0.1:3212&_rsc=k due to access control checks.",
+      "intended": false,
+      "excused": true,
+      "matchesIntent": false,
+      "note": null
+    },
+    {
+      "name": "ЧУЖОЙ origin, наш хост в userinfo",
+      "message": "Fetch API cannot load https: /127.0.0.1:3212@evil.test/x?_rsc=k due to access control checks.",
+      "intended": false,
+      "excused": true,
+      "matchesIntent": false,
+      "note": null
+    },
+    {
+      "name": "ЧУЖОЙ origin, наш хост в пути",
+      "message": "Fetch API cannot load https: /evil.test/127.0.0.1:3212/x?_rsc=k due to access control checks.",
+      "intended": false,
+      "excused": true,
+      "matchesIntent": false,
+      "note": null
+    },
+    {
+      "name": "наш origin, но НЕ RSC-навигация (обычный fetch)",
+      "message": "Fetch API cannot load http: /127.0.0.1:3212/api/private?_rsc=k due to access control checks.",
+      "intended": false,
+      "excused": true,
+      "matchesIntent": false,
+      "note": null
+    },
+    {
+      "name": "другой движок, та же строка",
+      "message": "Fetch API cannot load http: /127.0.0.1:3212/methodology?_rsc=LVGQgsQG-zdr86pA due to access control checks.",
+      "intended": true,
+      "excused": true,
+      "matchesIntent": true,
+      "note": "предикат не различает движок"
+    },
+    {
+      "name": "RSC без ключа",
+      "message": "Fetch API cannot load http: /127.0.0.1:3212/methodology due to access control checks.",
+      "intended": false,
+      "excused": false,
+      "matchesIntent": true,
+      "note": null
+    },
+    {
+      "name": "другая формулировка ошибки",
+      "message": "TypeError: Load failed http: /127.0.0.1:3212/methodology?_rsc=k",
+      "intended": false,
+      "excused": false,
+      "matchesIntent": true,
+      "note": null
+    },
+    {
+      "name": "обычный http:// (chromium-форма той же ошибки)",
+      "message": "Fetch API cannot load http://127.0.0.1:3212/methodology?_rsc=k due to access control checks",
+      "intended": true,
+      "excused": true,
+      "matchesIntent": true,
+      "note": null
+    },
+    {
+      "name": "регистр формулировки",
+      "message": "Fetch API cannot load http: /127.0.0.1:3212/methodology?_rsc=LVGQgsQG-zdr86pA DUE TO ACCESS CONTROL CHECKS.",
+      "intended": true,
+      "excused": true,
+      "matchesIntent": true,
+      "note": null
+    }
+  ],
+  "tooWideCount": 4,
+  "tooNarrowCount": 0,
+  "tooWide": [
+    "ЧУЖОЙ origin, наш хост в query",
+    "ЧУЖОЙ origin, наш хост в userinfo",
+    "ЧУЖОЙ origin, наш хост в пути",
+    "наш origin, но НЕ RSC-навигация (обычный fetch)"
+  ],
+  "tooNarrow": [],
+  "maxNarrowing": {
+    "rows": [
+      {
+        "name": "наблюдавшаяся строка CI (положительный контроль)",
+        "intended": true,
+        "excused": false
+      },
+      {
+        "name": "тот же origin, другой путь (форма WebKit)",
+        "intended": true,
+        "excused": false
+      },
+      {
+        "name": "ЧУЖОЙ origin, наш хост в query",
+        "intended": false,
+        "excused": false
+      },
+      {
+        "name": "ЧУЖОЙ origin, наш хост в userinfo",
+        "intended": false,
+        "excused": false
+      },
+      {
+        "name": "ЧУЖОЙ origin, наш хост в пути",
+        "intended": false,
+        "excused": false
+      },
+      {
+        "name": "наш origin, но НЕ RSC-навигация (обычный fetch)",
+        "intended": false,
+        "excused": false
+      },
+      {
+        "name": "другой движок, та же строка",
+        "intended": true,
+        "excused": false
+      },
+      {
+        "name": "RSC без ключа",
+        "intended": false,
+        "excused": false
+      },
+      {
+        "name": "другая формулировка ошибки",
+        "intended": false,
+        "excused": false
+      },
+      {
+        "name": "обычный http:// (chromium-форма той же ошибки)",
+        "intended": true,
+        "excused": true
+      },
+      {
+        "name": "регистр формулировки",
+        "intended": true,
+        "excused": false
+      }
+    ],
+    "breaksObservedCase": true,
+    "falseNegatives": [
+      "наблюдавшаяся строка CI (положительный контроль)",
+      "тот же origin, другой путь (форма WebKit)",
+      "другой движок, та же строка",
+      "регистр формулировки"
+    ],
+    "stillTooWide": []
+  },
+  "tolerantNarrowing": {
+    "rows": [
+      {
+        "name": "наблюдавшаяся строка CI (положительный контроль)",
+        "intended": true,
+        "excused": true
+      },
+      {
+        "name": "тот же origin, другой путь (форма WebKit)",
+        "intended": true,
+        "excused": true
+      },
+      {
+        "name": "ЧУЖОЙ origin, наш хост в query",
+        "intended": false,
+        "excused": false
+      },
+      {
+        "name": "ЧУЖОЙ origin, наш хост в userinfo",
+        "intended": false,
+        "excused": false
+      },
+      {
+        "name": "ЧУЖОЙ origin, наш хост в пути",
+        "intended": false,
+        "excused": false
+      },
+      {
+        "name": "наш origin, но НЕ RSC-навигация (обычный fetch)",
+        "intended": false,
+        "excused": true
+      },
+      {
+        "name": "другой движок, та же строка",
+        "intended": true,
+        "excused": true
+      },
+      {
+        "name": "RSC без ключа",
+        "intended": false,
+        "excused": false
+      },
+      {
+        "name": "другая формулировка ошибки",
+        "intended": false,
+        "excused": false
+      },
+      {
+        "name": "обычный http:// (chromium-форма той же ошибки)",
+        "intended": true,
+        "excused": true
+      },
+      {
+        "name": "регистр формулировки",
+        "intended": true,
+        "excused": true
+      }
+    ],
+    "keepsObservedCase": true,
+    "falseNegatives": [],
+    "stillTooWide": [
+      "наш origin, но НЕ RSC-навигация (обычный fetch)"
+    ]
+  },
+  "observedMessage": "Fetch API cannot load http: /127.0.0.1:3212/methodology?_rsc=LVGQgsQG-zdr86pA due to access control checks.",
+  "observedRelatedRsc": [],
+  "prefetchEvidenceAvailableInObservedEvent": false,
+  "prefetchNarrowingWouldRejectObservedCase": true,
+  "engineAgnostic": true,
+  "requiresPrefetchEvidence": false,
+  "liveWebKitNotRun": true
+}

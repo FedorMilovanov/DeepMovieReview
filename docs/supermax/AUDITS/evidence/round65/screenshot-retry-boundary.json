@@ -1,0 +1,120 @@
+{
+  "head": "1ee96f5963f8e1ec145c138ae674a2b9ed7ce00e",
+  "file": "scripts/lib/simulator-screenshot.mjs",
+  "method": "real exported function invoked with injected run/read; no Simulator involved",
+  "note": "a truncated capture keeps the 8-byte signature but loses the closing IEND chunk",
+  "newWeakening": "ETIMEDOUT + truncated PNG: before this commit any command error was fatal; now a partial file is accepted with attempts=1",
+  "preExisting": "success + truncated PNG: header-only validation predates this commit",
+  "rows": [
+    {
+      "case": "healthy capture",
+      "expected": "accept",
+      "onCandidate": {
+        "outcome": "accept",
+        "attempts": 1,
+        "recoveredFromTimeout": false,
+        "bytes": 24
+      },
+      "withPatch": {
+        "outcome": "accept",
+        "attempts": 1,
+        "recoveredFromTimeout": false,
+        "bytes": 24
+      },
+      "candidateVerdict": "as intended",
+      "patchVerdict": "as intended"
+    },
+    {
+      "case": "ETIMEDOUT then successful retry",
+      "expected": "accept",
+      "onCandidate": {
+        "outcome": "accept",
+        "attempts": 2,
+        "recoveredFromTimeout": false,
+        "bytes": 24
+      },
+      "withPatch": {
+        "outcome": "accept",
+        "attempts": 2,
+        "recoveredFromTimeout": true,
+        "bytes": 24
+      },
+      "candidateVerdict": "as intended",
+      "patchVerdict": "as intended"
+    },
+    {
+      "case": "non-timeout command error",
+      "expected": "reject",
+      "onCandidate": {
+        "outcome": "reject",
+        "message": "device not booted"
+      },
+      "withPatch": {
+        "outcome": "reject",
+        "message": "device not booted"
+      },
+      "candidateVerdict": "as intended",
+      "patchVerdict": "as intended"
+    },
+    {
+      "case": "ETIMEDOUT twice, no PNG",
+      "expected": "reject",
+      "onCandidate": {
+        "outcome": "reject",
+        "message": "spawnSync xcrun ETIMEDOUT"
+      },
+      "withPatch": {
+        "outcome": "reject",
+        "message": "spawnSync xcrun ETIMEDOUT"
+      },
+      "candidateVerdict": "as intended",
+      "patchVerdict": "as intended"
+    },
+    {
+      "case": "success but no PNG signature",
+      "expected": "reject",
+      "onCandidate": {
+        "outcome": "reject",
+        "message": "Native simulator display capture must be a real PNG"
+      },
+      "withPatch": {
+        "outcome": "reject",
+        "message": "Native simulator display capture must be a real PNG with a complete IEND chunk"
+      },
+      "candidateVerdict": "as intended",
+      "patchVerdict": "as intended"
+    },
+    {
+      "case": "ETIMEDOUT + truncated PNG (no IEND)",
+      "expected": "reject",
+      "onCandidate": {
+        "outcome": "accept",
+        "attempts": 1,
+        "recoveredFromTimeout": true,
+        "bytes": 72
+      },
+      "withPatch": {
+        "outcome": "reject",
+        "message": "spawnSync xcrun ETIMEDOUT"
+      },
+      "candidateVerdict": "GATE WEAKENED",
+      "patchVerdict": "as intended"
+    },
+    {
+      "case": "success + truncated PNG (no IEND)",
+      "expected": "reject",
+      "onCandidate": {
+        "outcome": "accept",
+        "attempts": 1,
+        "recoveredFromTimeout": false,
+        "bytes": 72
+      },
+      "withPatch": {
+        "outcome": "reject",
+        "message": "Native simulator display capture must be a real PNG with a complete IEND chunk"
+      },
+      "candidateVerdict": "GATE WEAKENED",
+      "patchVerdict": "as intended"
+    }
+  ]
+}
