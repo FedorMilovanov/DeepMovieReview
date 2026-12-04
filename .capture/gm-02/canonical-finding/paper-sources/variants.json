@@ -1,0 +1,80 @@
+{
+ "none": {
+  "css": "",
+  "making": {
+   "docW": 680,
+   "past": 0,
+   "widest": 680
+  },
+  "truman": {
+   "docW": 680,
+   "past": 0,
+   "widest": 680
+  }
+ },
+ "v1block": {
+  "css": "html body .appShell :where(.productionSourceEntry) > a, html body .appShell :where(.filmSourceList) a{display:block}html body .appShell :where(.productionSourceEntry) > a::after, html body .appShell :where(.filmSourceList) a::after{content:attr(href);display:block;word-break:break-all}",
+  "making": {
+   "docW": 680,
+   "past": 0,
+   "widest": 680
+  },
+  "truman": {
+   "docW": 680,
+   "past": 0,
+   "widest": 680
+  }
+ },
+ "v2plain": {
+  "css": "html body .appShell :where(.productionSourceEntry) > a::after, html body .appShell :where(.filmSourceList) a::after{content:attr(href);display:block;word-break:break-all}",
+  "making": {
+   "docW": 680,
+   "past": 0,
+   "widest": 680
+  },
+  "truman": {
+   "docW": 680,
+   "past": 0,
+   "widest": 680
+  }
+ },
+ "v3small": {
+  "css": "html body .appShell :where(.productionSourceEntry) > a::after, html body .appShell :where(.filmSourceList) a::after{content:attr(href);display:block;word-break:break-all;font-size:.85em}",
+  "making": {
+   "docW": 680,
+   "past": 0,
+   "widest": 680
+  },
+  "truman": {
+   "docW": 680,
+   "past": 0,
+   "widest": 680
+  }
+ },
+ "v4inline": {
+  "css": "html body .appShell :where(.productionSourceEntry) > a::after, html body .appShell :where(.filmSourceList) a::after{content:\" — \" attr(href);word-break:break-all}",
+  "making": {
+   "docW": 680,
+   "past": 0,
+   "widest": 680
+  },
+  "truman": {
+   "docW": 680,
+   "past": 0,
+   "widest": 680
+  }
+ },
+ "v5nobreak": {
+  "css": "html body .appShell :where(.productionSourceEntry) > a::after, html body .appShell :where(.filmSourceList) a::after{content:attr(href);display:block}",
+  "making": {
+   "docW": 680,
+   "past": 0,
+   "widest": 680
+  },
+  "truman": {
+   "docW": 680,
+   "past": 0,
+   "widest": 680
+  }
+ }
+}

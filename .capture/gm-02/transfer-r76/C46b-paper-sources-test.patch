@@ -1,0 +1,124 @@
+diff --git a/tests/regression.test.ts b/tests/regression.test.ts
+index 7f8829d..c9cfffd 100644
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -8421,3 +8421,119 @@ test("a session invitation prints the clock of the session it opens, not one typ
+   // not being printed twice by accident.
+   assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
+ });
++
++test("print: a cited source prints the address it points at", () => {
++  // РЕД.106. The journal asks a reader to check its verdicts against the sources.
++  // On paper that ask ended at an arrow: A4, printBackground:false, 680 px — 121
++  // external citations reach the sheet (108 in the making-of register, 13 in the
++  // article bibliography) and 0 printed their address. The PDF kept 457 link
++  // annotations, so a reader on screen could click and a reader at a desk could
++  // not. After: 121/121 addresses in ink, 0 clipped, 0 past the edge, one extra
++  // sheet on the register (72 -> 73) and the other 13 routes byte-identical.
++  const path = "src/styles/shell/paper-sources.css";
++  const source = readFileSync(path, "utf8");
++  const code = source.replace(/\/\*[\s\S]*?\*\//g, "");
++  assert.ok(!/!important/.test(code), `${path}: the cascade is not resolved by force`);
++
++  const at = code.indexOf("@media print {");
++  assert.ok(at > 0, `${path}: the sheet is a paper sheet`);
++  assert.equal(code.slice(0, at).trim(), "", `${path}: nothing lives outside the print block`);
++  assert.ok(!/@media\s+screen/.test(code), `${path}: the screen never grows an address`);
++  const inner = code.slice(at + "@media print {".length);
++
++  const groups = [...inner.matchAll(/(?:^|\})\s*([^{}]+)\{/g)].map((m) => m[1].trim()).filter(Boolean);
++  const bodies = [...inner.matchAll(/\{([^}]*)\}/g)].map((m) => m[1]);
++  assert.equal(groups.length, 2, `${path}: the addresses and the label that owns them`);
++  assert.equal(bodies.length, 2, `${path}: two rules, no nested grammar`);
++
++  // A pseudo-element on a comma list binds to the LAST selector only. The first
++  // carrier measured 13/121 for exactly that reason while el.matches() said the
++  // whole family was covered. Each family carries its own `::after`.
++  const family = groups[0].split(",").map((s) => s.trim()).sort();
++  assert.deepEqual(family, [
++    "html body .appShell :where(.productionSourceEntry) > a::after",
++    "html body .appShell :where(.filmSourceList) a::after",
++  ].sort(), `${path}: the two citation families, and only they`);
++  assert.ok(family.every((s) => s.endsWith("::after")),
++    `${path}: every selector in the list carries the pseudo-element itself`);
++  assert.ok(family.every((s) => /:where\(\.(productionSourceEntry|filmSourceList)\)/.test(s)),
++    `${path}: navigation keeps its silence on paper — every selector is scoped to a citation family`);
++
++  const address = bodies[0];
++  assert.match(address, /content:\s*"\s*—\s*"\s*attr\(href\)/,
++    `${path}: the address is the link's own href, appended to its own line`);
++  assert.ok(!/attr\((?!href\))/.test(address), `${path}: nothing but href can name the destination`);
++  assert.ok(!/https?:\/\//.test(address), `${path}: no address is written into the sheet by hand`);
++  assert.match(address, /(?:^|[\s;{])word-break:\s*break-all/,
++    `${path}: the longest address in the register is 227 characters and must wrap`);
++  assert.match(address, /(?:^|[\s;{])overflow-wrap:\s*anywhere/,
++    `${path}: a single unbroken token still fits the measure`);
++
++  // The address is ink at the citation's own size and colour: measured 8.16–10.5 pt
++  // at 11.18:1 against the stock. A carrier that shrank or recoloured it, or moved
++  // it into a box of its own, cost two or three sheets instead of one.
++  for (const banned of [
++    /(?:^|[\s;{])display/, /(?:^|[\s;{])position/, /(?:^|[\s;{])color/,
++    /(?:^|[\s;{])font-size/, /(?:^|[\s;{])font-family/, /(?:^|[\s;{])margin/,
++    /(?:^|[\s;{])padding/, /(?:^|[\s;{])visibility/, /(?:^|[\s;{])content-visibility/,
++    /(?:^|[\s;{])text-decoration/, /(?:^|[\s;{])white-space/,
++  ]) {
++    assert.ok(!banned.test(address), `${path}: ${banned} is not the lever — the address inherits the citation`);
++  }
++
++  // РЕД.103 gave the tier label `break-after` but not `break-inside`. Once the
++  // addresses moved the pagination, a two-line label split across sheets 52/53.
++  assert.equal(groups[1], "html body .appShell :where(.productionSourceGroup) > :where(.microLabel)",
++    `${path}: the label above a source group keeps its own lines`);
++  const label = bodies[1];
++  assert.match(label, /(?:^|[\s;{])break-inside:\s*avoid/, `${path}: a label does not split`);
++  assert.match(label, /(?:^|[\s;{])page-break-inside:\s*avoid/, `${path}: the legacy alias travels with it`);
++  assert.ok(!/break-before|break-after/.test(label), `${path}: the label's place in the flow is not changed`);
++
++  // Paper tail: the address sheet follows every screen sheet and the heading sheet.
++  const layout = readFileSync("src/app/layout.tsx", "utf8");
++  const imports = [...layout.matchAll(/import "\.\.\/styles\/([^"]+)";/g)].map((m) => m[1]);
++  const mine = imports.indexOf("shell/paper-sources.css");
++  const paperStart = imports.findIndex((p) => /(^|\/)paper(-[a-z-]+)?\.css$/.test(p));
++  assert.ok(mine > 0, `${path}: the sheet is imported`);
++  assert.ok(paperStart >= 0 && mine >= paperStart, `${path}: imported inside the paper tail`);
++  assert.ok(imports.slice(paperStart).every((p) => /(^|\/)paper(-[a-z-]+)?\.css$/.test(p)),
++    `${path}: no screen sheet follows any paper sheet`);
++  const breaks = imports.indexOf("shell/paper-breaks.css");
++  if (breaks >= 0) assert.ok(breaks < mine, `${path}: the heading sheet keeps its place`);
++  const press = imports.indexOf("shell/press-targets.css");
++  if (press >= 0) assert.ok(press < mine, `${path}: the press sheet keeps its place`);
++
++  // The screen carriers are not edited: the fix is additive, print only.
++  for (const [file, rule] of [
++    ["src/styles/modules/analysis.css", ".filmSourceList a"],
++    ["src/styles/article/production.css", ".productionSourceEntry a"],
++  ] as const) {
++    if (!existsSync(file)) continue;
++    const text = readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++    const own = new RegExp(`${rule.replace(".", "\\.")}\\s*\\{([^}]*)\\}`).exec(text);
++    assert.ok(own, `${file}: the citation keeps its own rule`);
++    assert.ok(!/content:/.test(own[1]), `${file}: the citation's screen rule grows no address`);
++    assert.ok(!new RegExp(`${rule.replace(".", "\\.")}[^{]*::after`).test(text),
++      `${file}: no pseudo-element is added to the citation family here`);
++  }
++
++  // `attr(href)` can only print what the data holds. A relative or empty href
++  // would put an unfindable string on the sheet, so the register's own addresses
++  // are part of the contract.
++  const urls = theTrumanShowProductionDossier.sources.map((s) => s.url);
++  assert.ok(urls.length > 100, "the register keeps its measured size");
++  for (const url of urls) {
++    assert.match(url, /^https:\/\/[^\s/]+\.[^\s/]+(?:\/[^\s]*)?$/,
++      `${url}: a printed address must be absolute and complete`);
++  }
++  const register = renderToStaticMarkup(createElement(ProductionDossierView, {
++    dossier: theTrumanShowProductionDossier, filmSlug: "the-truman-show", filmTitle: "Шоу Трумана",
++  }));
++  const unescape = (v: string) => v.replace(/&#x27;/g, "'").replace(/&quot;/g, '"')
++    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
++  const printed = [...register.matchAll(/<div class="productionSourceEntry">[\s\S]*?<a href="([^"]+)"/g)]
++    .map((m) => unescape(m[1]));
++  assert.equal(printed.length, urls.length, "every register entry prints one address");
++  assert.deepEqual(new Set(printed), new Set(urls), "the sheet prints the href the entry links to");
++});

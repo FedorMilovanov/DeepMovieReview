@@ -1,0 +1,74 @@
+{
+ "none": {
+  "making": {
+   "pages": 72,
+   "links": 108,
+   "full": 0
+  },
+  "truman": {
+   "pages": 18,
+   "links": 13,
+   "full": 0
+  }
+ },
+ "v1block": {
+  "making": {
+   "pages": 74,
+   "links": 108,
+   "full": 108
+  },
+  "truman": {
+   "pages": 18,
+   "links": 13,
+   "full": 13
+  }
+ },
+ "v2plain": {
+  "making": {
+   "pages": 75,
+   "links": 108,
+   "full": 108
+  },
+  "truman": {
+   "pages": 18,
+   "links": 13,
+   "full": 13
+  }
+ },
+ "v3small": {
+  "making": {
+   "pages": 74,
+   "links": 108,
+   "full": 108
+  },
+  "truman": {
+   "pages": 18,
+   "links": 13,
+   "full": 13
+  }
+ },
+ "v4inline": {
+  "making": {
+   "pages": 73,
+   "links": 108,
+   "full": 108
+  },
+  "truman": {
+   "pages": 18,
+   "links": 13,
+   "full": 13
+  }
+ },
+ "v5nobreak": {
+  "making": {
+   "pages": 75,
+   "links": 108,
+   "full": 108
+  },
+  "truman": {
+   "pages": 18,
+   "links": 13,
+   "full": 13
+  }
+ }
+}

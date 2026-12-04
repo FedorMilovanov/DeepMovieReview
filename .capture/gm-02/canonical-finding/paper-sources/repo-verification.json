@@ -1,0 +1,68 @@
+{
+ "commit": "b6f9dee",
+ "branch": "arena/dcd061ab-deepmoviereview",
+ "port": 3225,
+ "build": "npm run build in the repository checkout, then next start with the runtime flags",
+ "routesChecked": [
+  "/films/the-truman-show",
+  "/films/the-truman-show/making",
+  "/",
+  "/methodology",
+  "/labs/living-frame"
+ ],
+ "externalLinks": 121,
+ "addressInInk": 121,
+ "hostOnlyInInk": 0,
+ "nothingInInk": 0,
+ "linkAnnotations": 512,
+ "making": {
+  "pages": 73,
+  "links": 108,
+  "addressLines": 42,
+  "addressSpans": 443,
+  "minSize": 8.16,
+  "maxSize": 9.19,
+  "minContrast": 11.18,
+  "minRightMargin": 58.3,
+  "pastEdge": 0,
+  "belowThreshold": 0,
+  "ink": "#173f55"
+ },
+ "truman": {
+  "pages": 18,
+  "links": 13,
+  "addressLines": 10,
+  "addressSpans": 143,
+  "minSize": 10.5,
+  "maxSize": 10.5,
+  "minContrast": 11.18,
+  "minRightMargin": 45.1,
+  "pastEdge": 0,
+  "belowThreshold": 0,
+  "ink": "#173f55"
+ },
+ "census": {
+  "sheetsBefore": 158,
+  "sheetsAfter": 159,
+  "routesIdentical": 12,
+  "stranded": 0,
+  "lost": 0,
+  "clipped": 0,
+  "pastEdge": 0,
+  "makingPages": [
+   72,
+   73
+  ],
+  "trumanPages": [
+   18,
+   18
+  ]
+ },
+ "matchesWorktree": true,
+ "correction": {
+  "field": "tightest right margin of a printed address",
+  "commitMessage": "43.2 pt",
+  "measured": "45.1 pt",
+  "why": "the first address-line test accepted any line whose letters were a substring of a cited URL, so an English title line entered the sample; the strict test (no Cyrillic, no spaces unless the scheme is present) leaves only address lines. 43.2 pt belonged to a title, not to an address."
+ }
+}

@@ -1,0 +1,178 @@
+[
+ {
+  "width": 390,
+  "route": "/films/the-truman-show",
+  "screen": [
+   {
+    "sel": "div.productionSourceEntry > a",
+    "n": 0,
+    "withAfter": 0,
+    "colours": [],
+    "labelBreakInside": []
+   },
+   {
+    "sel": "ol.filmSourceList a",
+    "n": 13,
+    "withAfter": 0,
+    "colours": [
+     "rgb(255, 255, 255)"
+    ],
+    "labelBreakInside": []
+   }
+  ],
+  "print": [
+   {
+    "sel": "div.productionSourceEntry > a",
+    "n": 0,
+    "withAfter": 0,
+    "colours": [],
+    "labelBreakInside": []
+   },
+   {
+    "sel": "ol.filmSourceList a",
+    "n": 13,
+    "withAfter": 13,
+    "colours": [
+     "rgb(255, 255, 0)"
+    ],
+    "labelBreakInside": []
+   }
+  ]
+ },
+ {
+  "width": 390,
+  "route": "/films/the-truman-show/making",
+  "screen": [
+   {
+    "sel": "div.productionSourceEntry > a",
+    "n": 108,
+    "withAfter": 0,
+    "colours": [
+     "rgb(255, 255, 255)"
+    ],
+    "labelBreakInside": [
+     "auto"
+    ]
+   },
+   {
+    "sel": "ol.filmSourceList a",
+    "n": 0,
+    "withAfter": 0,
+    "colours": [],
+    "labelBreakInside": [
+     "auto"
+    ]
+   }
+  ],
+  "print": [
+   {
+    "sel": "div.productionSourceEntry > a",
+    "n": 108,
+    "withAfter": 108,
+    "colours": [
+     "rgb(255, 255, 0)"
+    ],
+    "labelBreakInside": [
+     "avoid"
+    ]
+   },
+   {
+    "sel": "ol.filmSourceList a",
+    "n": 0,
+    "withAfter": 0,
+    "colours": [],
+    "labelBreakInside": [
+     "avoid"
+    ]
+   }
+  ]
+ },
+ {
+  "width": 1440,
+  "route": "/films/the-truman-show",
+  "screen": [
+   {
+    "sel": "div.productionSourceEntry > a",
+    "n": 0,
+    "withAfter": 0,
+    "colours": [],
+    "labelBreakInside": []
+   },
+   {
+    "sel": "ol.filmSourceList a",
+    "n": 13,
+    "withAfter": 0,
+    "colours": [
+     "rgb(255, 255, 255)"
+    ],
+    "labelBreakInside": []
+   }
+  ],
+  "print": [
+   {
+    "sel": "div.productionSourceEntry > a",
+    "n": 0,
+    "withAfter": 0,
+    "colours": [],
+    "labelBreakInside": []
+   },
+   {
+    "sel": "ol.filmSourceList a",
+    "n": 13,
+    "withAfter": 13,
+    "colours": [
+     "rgb(255, 255, 0)"
+    ],
+    "labelBreakInside": []
+   }
+  ]
+ },
+ {
+  "width": 1440,
+  "route": "/films/the-truman-show/making",
+  "screen": [
+   {
+    "sel": "div.productionSourceEntry > a",
+    "n": 108,
+    "withAfter": 0,
+    "colours": [
+     "rgb(255, 255, 255)"
+    ],
+    "labelBreakInside": [
+     "auto"
+    ]
+   },
+   {
+    "sel": "ol.filmSourceList a",
+    "n": 0,
+    "withAfter": 0,
+    "colours": [],
+    "labelBreakInside": [
+     "auto"
+    ]
+   }
+  ],
+  "print": [
+   {
+    "sel": "div.productionSourceEntry > a",
+    "n": 108,
+    "withAfter": 108,
+    "colours": [
+     "rgb(255, 255, 0)"
+    ],
+    "labelBreakInside": [
+     "avoid"
+    ]
+   },
+   {
+    "sel": "ol.filmSourceList a",
+    "n": 0,
+    "withAfter": 0,
+    "colours": [],
+    "labelBreakInside": [
+     "avoid"
+    ]
+   }
+  ]
+ }
+]

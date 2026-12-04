@@ -1,0 +1,236 @@
+[
+ {
+  "route": "truman",
+  "tag": "repo",
+  "pages": 18,
+  "domWords": 932,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [
+   {
+    "chain": "span.visuallyHidden < figure.livingFrame.livingFrameLive < section.sectionShell.filmPageHero < details.sectionShell.filmReadingAppendix < main < div.appShell",
+    "over": 344,
+    "scrollWidth": 345,
+    "clientWidth": 1,
+    "overflowX": "clip",
+    "left": -1,
+    "right": 0,
+    "text": "Редакционная ИИ-иллюстрация, не кадр фильма."
+   },
+   {
+    "chain": "caption.visuallyHidden < table < div.filmSceneTableWrap < section.sectionShell.sectionRule < details.sectionShell.filmReadingAppendix < main",
+    "over": 498,
+    "scrollWidth": 499,
+    "clientWidth": 1,
+    "overflowX": "clip",
+    "left": 0,
+    "right": 1,
+    "text": "Сцены фильма: начало, название, состояние проверки и число опор"
+   },
+   {
+    "chain": "caption.visuallyHidden < table < div.evidenceRegisterWrap < div.evidenceRegister < section.sectionShell.sectionRule < details.sectionShell.filmReadingAppendix",
+    "over": 449,
+    "scrollWidth": 450,
+    "clientWidth": 1,
+    "overflowX": "clip",
+    "left": -1,
+    "right": 0,
+    "text": "Реестр проверок: таймкод, сцена, запись, материал и итог проверки"
+   }
+  ],
+  "pastEdge": []
+ },
+ {
+  "route": "making",
+  "tag": "repo",
+  "pages": 73,
+  "domWords": 4156,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ },
+ {
+  "route": "fast",
+  "tag": "repo",
+  "pages": 20,
+  "domWords": 701,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [
+   {
+    "chain": "span.visuallyHidden < figure.livingFrame.livingFrameLive < section.sectionShell.filmPageHero < main < div.appShell",
+    "over": 431,
+    "scrollWidth": 432,
+    "clientWidth": 1,
+    "overflowX": "clip",
+    "left": -1,
+    "right": 0,
+    "text": "Декоративный платформенный арт: рисунок, не кадр фильма."
+   },
+   {
+    "chain": "caption.visuallyHidden < table < div.filmSceneTableWrap < section.sectionShell.sectionRule < main < div.appShell",
+    "over": 401,
+    "scrollWidth": 402,
+    "clientWidth": 1,
+    "overflowX": "clip",
+    "left": 0,
+    "right": 1,
+    "text": "Сцены фильма: начало, название, состояние проверки и число опор"
+   },
+   {
+    "chain": "caption.visuallyHidden < table < div.evidenceRegisterWrap < div.evidenceRegister < section.sectionShell.sectionRule < main",
+    "over": 404,
+    "scrollWidth": 405,
+    "clientWidth": 1,
+    "overflowX": "clip",
+    "left": -1,
+    "right": 0,
+    "text": "Реестр проверок: таймкод, сцена, запись, материал и итог проверки"
+   }
+  ],
+  "pastEdge": []
+ },
+ {
+  "route": "pilot",
+  "tag": "repo",
+  "pages": 14,
+  "domWords": 408,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [
+   {
+    "chain": "span.visuallyHidden < figure.livingFrame.livingFrameLive < section.sectionShell.filmPageHero < main < div.appShell",
+    "over": 431,
+    "scrollWidth": 432,
+    "clientWidth": 1,
+    "overflowX": "clip",
+    "left": -1,
+    "right": 0,
+    "text": "Декоративный платформенный арт: рисунок, не кадр фильма."
+   },
+   {
+    "chain": "caption.visuallyHidden < table < div.evidenceRegisterWrap < div.evidenceRegister < section.sectionShell.sectionRule < main",
+    "over": 404,
+    "scrollWidth": 405,
+    "clientWidth": 1,
+    "overflowX": "clip",
+    "left": -1,
+    "right": 0,
+    "text": "Реестр проверок: таймкод, сцена, запись, материал и итог проверки"
+   }
+  ],
+  "pastEdge": []
+ },
+ {
+  "route": "second",
+  "tag": "repo",
+  "pages": 4,
+  "domWords": 146,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [
+   {
+    "chain": "span.visuallyHidden < figure.livingFrame.livingFrameLive < section.sectionShell.filmPageHero < main < div.appShell",
+    "over": 431,
+    "scrollWidth": 432,
+    "clientWidth": 1,
+    "overflowX": "clip",
+    "left": -1,
+    "right": 0,
+    "text": "Декоративный платформенный арт: рисунок, не кадр фильма."
+   }
+  ],
+  "pastEdge": []
+ },
+ {
+  "route": "methodology",
+  "tag": "repo",
+  "pages": 6,
+  "domWords": 352,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ },
+ {
+  "route": "home",
+  "tag": "repo",
+  "pages": 4,
+  "domWords": 190,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ },
+ {
+  "route": "films",
+  "tag": "repo",
+  "pages": 1,
+  "domWords": 51,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ },
+ {
+  "route": "living-frame",
+  "tag": "repo",
+  "pages": 4,
+  "domWords": 175,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ },
+ {
+  "route": "six-lenses",
+  "tag": "repo",
+  "pages": 3,
+  "domWords": 98,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ },
+ {
+  "route": "moral-lens",
+  "tag": "repo",
+  "pages": 2,
+  "domWords": 110,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ },
+ {
+  "route": "scene-autopsy",
+  "tag": "repo",
+  "pages": 4,
+  "domWords": 157,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ },
+ {
+  "route": "narrative",
+  "tag": "repo",
+  "pages": 3,
+  "domWords": 132,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ },
+ {
+  "route": "observatory",
+  "tag": "repo",
+  "pages": 3,
+  "domWords": 109,
+  "lost": [],
+  "lostSample": [],
+  "clipped": [],
+  "pastEdge": []
+ }
+]

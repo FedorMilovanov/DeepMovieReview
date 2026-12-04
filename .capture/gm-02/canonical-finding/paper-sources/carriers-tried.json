@@ -1,0 +1,91 @@
+{
+ "measured": "A4, 680 px, printBackground:false, reducedMotion:reduce; 121 внешняя ссылка",
+ "carriers": [
+  {
+   "carrier": "none",
+   "name": "без адреса (дефект)",
+   "css": "",
+   "makingPages": 72,
+   "trumanPages": 18,
+   "sheets": 90,
+   "addressInInk": 0,
+   "accepted": false
+  },
+  {
+   "carrier": "v1block",
+   "name": "адрес блоком + ссылка блоком",
+   "css": "html body .appShell :where(.productionSourceEntry) > a, html body .appShell :where(.filmSourceList) a{display:block}html body .appShell :where(.productionSourceEntry) > a::after, html body .appShell :where(.filmSourceList) a::after{content:attr(href);display:block;word-break:break-all}",
+   "makingPages": 74,
+   "trumanPages": 18,
+   "sheets": 92,
+   "addressInInk": 121,
+   "accepted": false
+  },
+  {
+   "carrier": "v2plain",
+   "name": "адрес отдельной строкой",
+   "css": "html body .appShell :where(.productionSourceEntry) > a::after, html body .appShell :where(.filmSourceList) a::after{content:attr(href);display:block;word-break:break-all}",
+   "makingPages": 75,
+   "trumanPages": 18,
+   "sheets": 93,
+   "addressInInk": 121,
+   "accepted": false
+  },
+  {
+   "carrier": "v3small",
+   "name": "адрес отдельной строкой, 0.85em",
+   "css": "html body .appShell :where(.productionSourceEntry) > a::after, html body .appShell :where(.filmSourceList) a::after{content:attr(href);display:block;word-break:break-all;font-size:.85em}",
+   "makingPages": 74,
+   "trumanPages": 18,
+   "sheets": 92,
+   "addressInInk": 121,
+   "accepted": false
+  },
+  {
+   "carrier": "v4inline",
+   "name": "адрес в строке ссылки (принят)",
+   "css": "html body .appShell :where(.productionSourceEntry) > a::after, html body .appShell :where(.filmSourceList) a::after{content:\" — \" attr(href);word-break:break-all}",
+   "makingPages": 73,
+   "trumanPages": 18,
+   "sheets": 91,
+   "addressInInk": 121,
+   "accepted": true
+  },
+  {
+   "carrier": "v5nobreak",
+   "name": "адрес в строке, без переноса токена",
+   "css": "html body .appShell :where(.productionSourceEntry) > a::after, html body .appShell :where(.filmSourceList) a::after{content:attr(href);display:block}",
+   "makingPages": 75,
+   "trumanPages": 18,
+   "sheets": 93,
+   "addressInInk": 121,
+   "accepted": false
+  }
+ ],
+ "rejected": [
+  {
+   "lever": "адрес блоком",
+   "why": "74 листа реестра против 73: каждая запись выше на строку"
+  },
+  {
+   "lever": "отдельная строка",
+   "why": "75 листов: адрес отрывается от подписи и читается как отдельная запись"
+  },
+  {
+   "lever": "0.85em",
+   "why": "мельче 8.16 pt на бумаге; экономии листов нет (74)"
+  },
+  {
+   "lever": "без переноса токена",
+   "why": "75 листов и риск выхода за поле: адрес 227 знаков"
+  },
+  {
+   "lever": "только host",
+   "why": "читатель не найдёт страницу: 108 записей ведут на разные страницы одного издания"
+  },
+  {
+   "lever": "адрес в тексте ссылки (JSX)",
+   "why": "правит разметку и экранный вид; носитель должен быть печатным"
+  }
+ ]
+}

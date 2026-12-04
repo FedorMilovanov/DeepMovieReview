@@ -1,0 +1,40 @@
+{
+ "head": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+ "previousHead": "eb61e93095a36b6714cd79a09db319b79dd41232",
+ "pr": 160,
+ "headMovedDuringWave": true,
+ "headDelta": "one commit, integration docs only (the cold-anchor verdict and the eb61e93 run); no carrier of this wave changed",
+ "patches": {
+  "C46-paper-sources.patch": 61,
+  "C46b-paper-sources-test.patch": 124
+ },
+ "cleanApply": true,
+ "cssByteIdentical": true,
+ "guardByteIdentical": true,
+ "guardBytes": 7379,
+ "gates": {
+  "regression": [
+   266,
+   0
+  ],
+  "regressionBase": [
+   265,
+   0
+  ],
+  "styleContract": [
+   101,
+   0
+  ],
+  "nodeSuite": [
+   165,
+   0
+  ],
+  "build": 0
+ },
+ "sheets": {
+  "branch": 82,
+  "head": 75
+ },
+ "adaptation": "the head has no paper tail: C46 puts the import after experience.css and the guard's paper-tail check is satisfied by the sheet itself (shell/paper-sources.css matches the paper-* pattern); the guard text is byte-identical to the branch",
+ "environment": "the head pins minimatch 11.0.10; the shared sandbox tree carried 11.0.3, so the head worktree was given its own pinned copy"
+}

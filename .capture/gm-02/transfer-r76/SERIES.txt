@@ -34,3 +34,6 @@ C44b-paper-reel-test.patch
 
 C45-press-targets.patch
 C45b-press-targets-test.patch
+
+C46-paper-sources.patch
+C46b-paper-sources-test.patch

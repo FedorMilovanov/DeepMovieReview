@@ -1,0 +1,51 @@
+{
+ "paper": "A4, 680 px, printBackground:false, reducedMotion:reduce",
+ "sheetsBefore": 158,
+ "sheetsAfter": 159,
+ "routes": 14,
+ "routesIdentical": 12,
+ "strandedBefore": 0,
+ "strandedAfter": 0,
+ "emptyPagesAfter": 0,
+ "lostLinesAfter": 0,
+ "clippedAfter": 0,
+ "pastEdgeAfter": 0,
+ "truman": {
+  "pages": 18,
+  "medianFill": 0.8439,
+  "pagesWithMoreInk": [
+   {
+    "page": 16,
+    "fillBefore": 0.9243,
+    "fillAfter": 0.944,
+    "charsBefore": 1700,
+    "charsAfter": 1767
+   },
+   {
+    "page": 17,
+    "fillBefore": 0.96,
+    "fillAfter": 0.9532,
+    "charsBefore": 2009,
+    "charsAfter": 2339
+   },
+   {
+    "page": 18,
+    "fillBefore": 0.4668,
+    "fillAfter": 0.6268,
+    "charsBefore": 1012,
+    "charsAfter": 1373
+   }
+  ]
+ },
+ "making": {
+  "pagesBefore": 72,
+  "pagesAfter": 73,
+  "medianFillBefore": 0.9227,
+  "medianFillAfter": 0.9225,
+  "intermediateBuild": {
+   "stranded": 1,
+   "where": "лист 52/53: «…КАССОВЫЕ СВОДКИ,» / «ГАЗЕТНЫЕ РЕЦЕНЗИИ.»",
+   "fix": "break-inside:avoid на .productionSourceGroup > .microLabel"
+  }
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "truman": {
+  "pagesBefore": 18,
+  "pagesAfter": 18,
+  "medianFillBefore": 0.8439,
+  "medianFillAfter": 0.8439,
+  "strandedAfter": 0,
+  "sparseAfter": null,
+  "identical": true
+ },
+ "making": {
+  "pagesBefore": 72,
+  "pagesAfter": 73,
+  "medianFillBefore": 0.9227,
+  "medianFillAfter": 0.9225,
+  "strandedAfter": 0,
+  "sparseAfter": null,
+  "identical": false
+ },
+ "fast": {
+  "pagesBefore": 20,
+  "pagesAfter": 20,
+  "medianFillBefore": 0.775,
+  "medianFillAfter": 0.775,
+  "strandedAfter": 0,
+  "sparseAfter": null,
+  "identical": true
+ },
+ "pilot": {
+  "pagesBefore": 14,
+  "pagesAfter": 14,
+  "medianFillBefore": 0.7607,
+  "medianFillAfter": 0.7607,
+  "strandedAfter": 0,
+  "sparseAfter": null,
+  "identical": true
+ },
+ "second": {
+  "pagesBefore": 4,
+  "pagesAfter": 4,
+  "medianFillBefore": 0.7853,
+  "medianFillAfter": 0.7853,
+  "strandedAfter": 0,
+  "sparseAfter": null,
+  "identical": true
+ },
+ "methodology": {
+  "pagesBefore": 6,
+  "pagesAfter": 6,
+  "medianFillBefore": 0.7803,
+  "medianFillAfter": 0.7803,
+  "strandedAfter": 0,
+  "sparseAfter": null,
+  "identical": true
+ },
+ "home": {
+  "pagesBefore": 4,
+  "pagesAfter": 4,
+  "medianFillBefore": 0.7549,
+  "medianFillAfter": 0.7549,
+  "strandedAfter": 0,
+  "sparseAfter": null,
+  "identical": true
+ },
+ "films": {
+  "pagesBefore": 1,
+  "pagesAfter": 1,
+  "medianFillBefore": 0.6759,
+  "medianFillAfter": 0.6759,
+  "strandedAfter": 0,
+  "sparseAfter": null,
+  "identical": true
+ },
+ "living-frame": {
+  "pagesBefore": 4,
+  "pagesAfter": 4,
+  "medianFillBefore": 0.8062,
+  "medianFillAfter": 0.8062,
+  "strandedAfter": 0,
+  "sparseAfter": null,
+  "identical": true
+ },
+ "six-lenses": {
+  "pagesBefore": 3,
+  "pagesAfter": 3,
+  "medianFillBefore": 0.7815,
+  "medianFillAfter": 0.7815,
+  "strandedAfter": 0,
+  "sparseAfter": null,
+  "identical": true
+ },
+ "moral-lens": {
+  "pagesBefore": 2,
+  "pagesAfter": 2,
+  "medianFillBefore": 0.6045,
+  "medianFillAfter": 0.6045,
+  "strandedAfter": 0,
+  "sparseAfter": null,
+  "identical": true
+ },
+ "scene-autopsy": {
+  "pagesBefore": 4,
+  "pagesAfter": 4,
+  "medianFillBefore": 0.719,
+  "medianFillAfter": 0.719,
+  "strandedAfter": 0,
+  "sparseAfter": null,
+  "identical": true
+ },
+ "narrative": {
+  "pagesBefore": 3,
+  "pagesAfter": 3,
+  "medianFillBefore": 0.946,
+  "medianFillAfter": 0.946,
+  "strandedAfter": 0,
+  "sparseAfter": null,
+  "identical": true
+ },
+ "observatory": {
+  "pagesBefore": 3,
+  "pagesAfter": 3,
+  "medianFillBefore": 0.7533,
+  "medianFillAfter": 0.7533,
+  "strandedAfter": 0,
+  "sparseAfter": null,
+  "identical": true
+ }
+}

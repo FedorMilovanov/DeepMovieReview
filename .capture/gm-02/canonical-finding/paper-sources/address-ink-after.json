@@ -1,0 +1,72 @@
+[
+ {
+  "route": "making",
+  "pages": 73,
+  "addressLines": 42,
+  "addressSpans": 443,
+  "belowThreshold": 0,
+  "pastEdge": 0,
+  "minSize": 8.16,
+  "maxSize": 9.19,
+  "minContrast": 11.18,
+  "minRightMargin": 58.3,
+  "inks": [
+   "#173f55"
+  ],
+  "sample": [
+   {
+    "page": 6,
+    "text": "Wikipedia",
+    "size": 9.19,
+    "ink": "#173f55",
+    "contrast": 11.18,
+    "rightMargin": 461.0,
+    "pastEdge": false
+   },
+   {
+    "page": 6,
+    "text": "Wikipedia",
+    "size": 9.19,
+    "ink": "#173f55",
+    "contrast": 11.18,
+    "rightMargin": 461.0,
+    "pastEdge": false
+   }
+  ]
+ },
+ {
+  "route": "truman",
+  "pages": 18,
+  "addressLines": 10,
+  "addressSpans": 143,
+  "belowThreshold": 0,
+  "pastEdge": 0,
+  "minSize": 10.5,
+  "maxSize": 10.5,
+  "minContrast": 11.18,
+  "minRightMargin": 45.1,
+  "inks": [
+   "#173f55"
+  ],
+  "sample": [
+   {
+    "page": 16,
+    "text": "https",
+    "size": 10.5,
+    "ink": "#173f55",
+    "contrast": 11.18,
+    "rightMargin": 395.7,
+    "pastEdge": false
+   },
+   {
+    "page": 16,
+    "text": "://",
+    "size": 10.5,
+    "ink": "#173f55",
+    "contrast": 11.18,
+    "rightMargin": 385.4,
+    "pastEdge": false
+   }
+  ]
+ }
+]

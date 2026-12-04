@@ -1,0 +1,882 @@
+{
+ "summary": {
+  "tag": "after",
+  "externalLinks": 121,
+  "addressInInk": 121,
+  "hostOnlyInInk": 0,
+  "nothingInInk": 0,
+  "pages": 91,
+  "linkAnnotations": 512
+ },
+ "routes": [
+  {
+   "route": "making",
+   "pages": 73,
+   "externalLinks": 108,
+   "addressInInk": 108,
+   "hostOnlyInInk": 0,
+   "nothingInInk": 0,
+   "linkAnnotations": 438,
+   "detail": [
+    {
+     "href": "https://www.bfi.org.uk/interviews/how-we-made-truman-show-20th-anniversary",
+     "text": "Открыть источник: BFI ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://theasc.com/article/the-truman-show-cinematography/",
+     "text": "Открыть источник: American Cinematographer / ASC ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://eu.oklahoman.com/story/news/1998/06/07/ed-harris-brings-intensity-to-the-truman-show-role/62279136007/",
+     "text": "Открыть источник: The Oklahoman (press junket interview) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.newsherald.com/photogallery/da/20191203/photogallery/120309992/PH/1",
+     "text": "Открыть источник: Northwest Florida Daily News ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://history.hanover.edu/courses/excerpts/165havel.html",
+     "text": "Открыть источник: Hanover College, History Department ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.splicedwire.com/features/weir.html",
+     "text": "Открыть источник: SPLICEDwire ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.baltimoresun.com/1998/06/08/director-star-of-truman-talk-truths-facades-jim-carrey-and-peter-weir-of-the-truman-show-talk-about-working-together-and-the-films-satiric-views-of-television-risk-reality-and-conformity/",
+     "text": "Открыть источник: The Baltimore Sun ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.afcinema.com/Looking-back-on-the-meeting-and-discussion-with-Peter-Biziou-BSC.html?lang=fr",
+     "text": "Открыть источник: AFCinema (Association française des directeurs de la",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.loc.gov/programs/national-film-preservation-board/film-registry/complete-national-film-registry-listing/",
+     "text": "Открыть источник: Library of Congress ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.thehugoawards.org/hugo-history/1999-hugo-awards/",
+     "text": "Открыть источник: The Hugo Awards (официальный сайт) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.oscars.org/oscars/ceremonies/1999",
+     "text": "Открыть источник: Academy of Motion Picture Arts and Sciences ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://splicedwire.com/02features/aniccol.html",
+     "text": "Открыть источник: SPLICEDwire ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.dga.org/craft/dgaq/issues/1002-summer-2010/dga-interview-peter-weir",
+     "text": "Открыть источник: Directors Guild of America ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.indexmagazine.com/interviews-dennis-hopper",
+     "text": "Открыть источник: Index Magazine ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://philipglass.com/recordings/truman_show/",
+     "text": "Открыть источник: Philip Glass / Milan Records ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.bafta.org/awards/film/?award-year=1999",
+     "text": "Открыть источник: BAFTA ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.acmi.net.au/stories-and-ideas/truman-show-25-pt-2-peter-weir/",
+     "text": "Открыть источник: ACMI ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.gutenberg.org/ebooks/31979",
+     "text": "Открыть источник: Project Gutenberg ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://variety.com/1998/film/news/truman-suit-retort-1117477740/",
+     "text": "Открыть источник: Variety ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.bfi.org.uk/film/7678fd69-38bd-5728-b5f7-01ad5f6d8849/the-truman-show",
+     "text": "Открыть источник: BFI ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.tcm.com/articles/021191/the-truman-show-1998",
+     "text": "Открыть источник: Turner Classic Movies ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://goldenglobes.com/film/the-truman-show/",
+     "text": "Открыть источник: Golden Globes (HFPA) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.boxofficemojo.com/title/tt0120382/",
+     "text": "Открыть источник: Box Office Mojo ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://saturation.io/budgets/the-truman-show-1998",
+     "text": "Открыть источник: Saturation.io ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://archive.nytimes.com/www.nytimes.com/library/film/060598truman-film-review.html",
+     "text": "Открыть источник: The New York Times (Janet Maslin) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://sowal.com/stories/all-about-the-truman-show-filming-locations-in-seaside-florida",
+     "text": "Открыть источник: SoWal (Walton County) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://sowal.com/story/watching-the-truman-show-spotting-filming-locations-in-seaside-florida",
+     "text": "Открыть источник: SoWal (Walton County) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.industriamovies.com/classic-scene-the-truman-show/",
+     "text": "Открыть источник: Industria Movies ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.yahoo.com/entertainment/the-truman-show-jim-carrey-the-real-world-jury-duty-utopia-kim-kardashian-151719289.html",
+     "text": "Открыть источник: Yahoo Entertainment ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://ilovelibraries.org/article/library-of-congress-adds-25-films-to-national-film-registry/",
+     "text": "Открыть источник: I Love Libraries (ALA) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://thecitylife.org/2026/01/29/library-names-25-films-to-the-national-film-registry-for-preservation/",
+     "text": "Открыть источник: City Life Org ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.theguardian.com/science/shortcuts/2012/jun/03/not-reality-truman-show-disorder",
+     "text": "Открыть источник: The Guardian ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.psychologytoday.com/au/blog/in-excess/201608/the-truman-show-delusion",
+     "text": "Открыть источник: Psychology Today ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://unspooledpodcast.substack.com/p/the-truman-show",
+     "text": "Открыть источник: Unspooled / Paul Scheer ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.jimcarreyonline.com/recent/news.php?id=83",
+     "text": "Открыть источник: Jim Carrey Online (архив новостей) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10033285/",
+     "text": "Открыть источник: AI & Society (Springer) — разбор концепции Баумана ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://advance.sagepub.com/doi/full/10.31124/advance.172381661.12067990/v1",
+     "text": "Открыть источник: SAGE Advance ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.bps.org.uk/psychologist/looking-back-making-infamous-experiment",
+     "text": "Открыть источник: The Psychologist (British Psychological Society) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.intechopen.com/chapters/1244307",
+     "text": "Открыть источник: IntechOpen (глава, Бауман/Арендт/Батсон) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://philosophychatter.substack.com/p/bonhoeffer-on-stupidity-507",
+     "text": "Открыть источник: Philosophy Chatter — перевод эссе Бонхёффера ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://summitborn.com/live-not-by-lies-essay-review/",
+     "text": "Открыть источник: Summitborn ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.patheos.com/blogs/filmchat/1998/06/review-the-truman-show-dir-peter-weir-1998.html",
+     "text": "Открыть источник: Patheos / Filmchat (Peter T. Chattaway) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://lozierinstitute.org/movie-reviews/the-truman-show-1998/",
+     "text": "Открыть источник: Lozier Institute ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.rogerebert.com/reviews/the-truman-show-1998",
+     "text": "Открыть источник: RogerEbert.com (Chicago Sun-Times) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://chicagoreader.com/film-tv/the-audience-is-us/",
+     "text": "Открыть источник: Chicago Reader (Jonathan Rosenbaum) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.semanticscholar.org/paper/Reading-'The-Truman-Show'-inside-out-Knox/a7a3c34d1a9c83ec8386d12cf9a245bb48b4e015",
+     "text": "Открыть источник: Film Criticism, vol. 35, no. 1 (Simone Knox) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.semanticscholar.org/paper/Good-Afternoon,-Good-Evening,-and-Good-Night:-The-Bishop/07262f17ae1195b85df95ffa9ce7c134c3843b29",
+     "text": "Открыть источник: Journal of Communication Inquiry, 24(1) (Ronald Bish",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.theguardian.com/film/filmblog/2011/dec/16/my-favourite-film-truman-show",
+     "text": "Открыть источник: The Guardian (David Thomson) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.diggitmagazine.com/case-i-dont-see-ya-trumans-escape-public-sphere-0",
+     "text": "Открыть источник: Diggit Magazine (Tilburg University) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.goldderby.com/feature/the-truman-show-25th-anniversary-1205449674/",
+     "text": "Открыть источник: Gold Derby (Brian Rowe) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://opensiuc.lib.siu.edu/cgi/viewcontent.cgi?article=1111&context=gs_rp",
+     "text": "Открыть источник: OpenSIUC (Southern Illinois University research pape",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://cinephiliabeyond.org/truman-show-weir-niccols-uplifting-yet-prophetically-disturbing-dystopian-satire/",
+     "text": "Открыть источник: Cinephilia & Beyond ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.gainesville.com/story/news/2008/06/15/fla-town-remembers-the-truman-show/31569020007/",
+     "text": "Открыть источник: The Gainesville Sun / Associated Press ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.mentalfloss.com/entertainment/movies/15-truths-about-truman-show",
+     "text": "Открыть источник: Mental Floss ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.cambridge.org/core/journals/the-british-journal-of-psychiatry/article/truman-signs-and-vulnerability-to-psychosis/81472D687BD05092D3E696F5B90A6B5D",
+     "text": "Открыть источник: The British Journal of Psychiatry (Cambridge Univers",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.researchgate.net/publication/225068181_The_Truman_Show_delusion_Psychosis_in_the_global_village",
+     "text": "Открыть источник: Cognitive Neuropsychiatry (запись на ResearchGate) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.indiewire.com/news/breaking-news/national-film-registry-2025-thing-before-sunrise-inception-1235176192/",
+     "text": "Открыть источник: IndieWire ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.qobuz.com/au-en/album/the-truman-show-original-motion-picture-soundtrack-burkhard-dallwitz-philip-glass/datoc62zqgfza",
+     "text": "Открыть источник: Qobuz ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.cnu.org/publicsquare/town-seaside-florida-received-tremendous-visibility",
+     "text": "Открыть источник: Congress for the New Urbanism ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.locusmag.com/1999/News/MediaRefractions01.html",
+     "text": "Открыть источник: Locus Online ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.latimes.com/archives/la-xpm-1997-04-09-ca-46744-story.html",
+     "text": "Открыть источник: Los Angeles Times ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.denofgeek.com/movies/iconic-movie-roles-that-were-landed-at-the-last-minute/",
+     "text": "Открыть источник: Den of Geek ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://philipglass.com/glassnotes/shiftinglayers/",
+     "text": "Открыть источник: BFI / Philip Glass ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.filmfestival.be/en/film/the-truman-show",
+     "text": "Открыть источник: Film Fest Gent ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.truman-show.com/",
+     "text": "Открыть источник: Truman-Show.com (текущий издатель не установлен) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://en.wikipedia.org/wiki/The_Truman_Show",
+     "text": "Открыть источник: Wikipedia (English) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://en.wikipedia.org/wiki/Seaside,_Florida",
+     "text": "Открыть источник: Wikipedia (English) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://en.wikipedia.org/wiki/The_Truman_Show:_Music_from_the_Motion_Picture",
+     "text": "Открыть источник: Wikipedia (English) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://en.wikipedia.org/wiki/Burkhard_Dallwitz",
+     "text": "Открыть источник: Wikipedia (English) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://en.wikipedia.org/wiki/Special_Service",
+     "text": "Открыть источник: Wikipedia (English) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://filmdaze.net/how-the-truman-show-depicts-the-spectrum-of-abuse/",
+     "text": "Открыть источник: Film Daze ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://thinkingsociologically.com/2025/08/29/watching-without-seeing-the-ethics-of-spectatorship-in-the-truman-show/",
+     "text": "Открыть источник: Thinking Sociologically ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.highonfilms.com/the-truman-show-1998-movie-review/",
+     "text": "Открыть источник: High On Films ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.gradesaver.com/the-truman-show/study-guide/character-list",
+     "text": "Открыть источник: GradeSaver ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.moviefone.com/news/the-truman-show-jim-carrey-movie-trivia/",
+     "text": "Открыть источник: Moviefone ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://markpshea.com/archive_sheavings/a-catholic-look-at-the-truman-show/",
+     "text": "Открыть источник: Mark P. Shea (личный сайт) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.transparencynow.com/trusig.htm",
+     "text": "Открыть источник: Transparency (media-studies site) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.cbr.com/jim-carrey-the-truman-show-divisive-ending/",
+     "text": "Открыть источник: CBR ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://alchetron.com/The-Truman-Show",
+     "text": "Открыть источник: Alchetron ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://baike.baidu.com/en/item/The%20Truman%20Show/1472448",
+     "text": "Открыть источник: Baidu Baike ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.gradesaver.com/the-truman-show",
+     "text": "Открыть источник: GradeSaver ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.florida-scout.com/en/places-of-interest-panhandle/seaside/",
+     "text": "Открыть источник: Florida Scout ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://grahmsguide.com/truman-show-filming-location/",
+     "text": "Открыть источник: GrahmsGuide ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.imdb.com/title/tt0120382/trivia/",
+     "text": "Открыть источник: IMDb ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.imdb.com/title/tt0120382/quotes/",
+     "text": "Открыть источник: IMDb ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://m.imdb.com/title/tt0120382/criticreviews/",
+     "text": "Открыть источник: IMDb (сводка Metacritic) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://simple.wikipedia.org/wiki/The_Truman_Show",
+     "text": "Открыть источник: Wikipedia (Simple English) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.filmaffinity.com/us/movie-awards.php?movie-id=504889",
+     "text": "Открыть источник: FilmAffinity ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://the-take.com/film/page/the-truman-show",
+     "text": "Открыть источник: The Take ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://awakeinthedark.com/2025/11/higher-ed-the-truman-show/",
+     "text": "Открыть источник: Awake in the Dark ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.lunaticsproject.com/post/the-history-of-the-truman-show",
+     "text": "Открыть источник: Lunatics Project ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://movieweb.com/philip-glass-movie-scores/",
+     "text": "Открыть источник: MovieWeb ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.tunefind.com/artist/burkhard-dallwitz",
+     "text": "Открыть источник: Tunefind ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://rationalpsychiatry.substack.com/p/the-truman-show-and-the-air-loom",
+     "text": "Открыть источник: Rational Psychiatry (Substack) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://dailyillini.com/buzz-stories/buzz-columns/2023/06/05/column-the-truman-show-remains-relevant-25-years-later/",
+     "text": "Открыть источник: The Daily Illini ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://jaced.com/2014/10/12/the-twilight-zone-special-service/",
+     "text": "Открыть источник: Jaced.com ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://culture.fandom.com/wiki/The_Truman_Show",
+     "text": "Открыть источник: Culture Wikia (Fandom) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://movies.fandom.com/wiki/The_Truman_Show",
+     "text": "Открыть источник: Movies Wikia (Fandom) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://total-movies.fandom.com/wiki/The_Truman_Show",
+     "text": "Открыть источник: Total Movies Wikia (Fandom) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://soundeffects.fandom.com/wiki/The_Truman_Show_(1998)",
+     "text": "Открыть источник: Soundeffects Wikia (Fandom) ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://spoilertown.com/the-truman-show-1998/",
+     "text": "Открыть источник: Spoiler Town ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://medium.com/@sadissinger/a-film-to-remember-the-truman-show-1998-18f94ebc4520",
+     "text": "Открыть источник: Medium ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://movieburnerentertainment.org/2024/08/23/the-truman-show-peter-weirs-masterpiece-of-satirical-drama/",
+     "text": "Открыть источник: Movie Burner Entertainment ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://letterboxd.com/film/the-truman-show-tru-talk/",
+     "text": "Открыть источник: Letterboxd ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.neatorama.com/2015/06/04/15-Truths-About-The-Truman-Show/",
+     "text": "Открыть источник: Neatorama ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://en.wikipedia.org/wiki/52nd_British_Academy_Film_Awards",
+     "text": "Открыть источник: Wikipedia ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://en.wikipedia.org/wiki/56th_Golden_Globe_Awards",
+     "text": "Открыть источник: Wikipedia ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://en.wikipedia.org/wiki/Big_Brother_(franchise)",
+     "text": "Открыть источник: Wikipedia ↗",
+     "chain": "a < div.productionSourceEntry < li < ol",
+     "full": true,
+     "host": true
+    }
+   ]
+  },
+  {
+   "route": "truman",
+   "pages": 18,
+   "externalLinks": 13,
+   "addressInInk": 13,
+   "hostOnlyInInk": 0,
+   "nothingInInk": 0,
+   "linkAnnotations": 74,
+   "detail": [
+    {
+     "href": "https://www.blu-ray.com/movies/The-Truman-Show-4K-Blu-ray/337202/",
+     "text": "Ранее выбранный target: The Truman Show 4K UHD (Paramount, 2023)",
+     "chain": "a < div < li < ol.filmSourceList",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.blu-ray.com/movies/The-Truman-Show-4K-Blu-ray/337202/",
+     "text": "Blu-ray.com — карточка издания The Truman Show 4K UHD",
+     "chain": "a < div < li < ol.filmSourceList",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.paramount.com/movies/the-truman-show",
+     "text": "Paramount Pictures — официальная страница фильма",
+     "chain": "a < div < li < ol.filmSourceList",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.bfi.org.uk/film/7678fd69-38bd-5728-b5f7-01ad5f6d8849/the-truman-show",
+     "text": "BFI — каталожная карточка The Truman Show",
+     "chain": "a < div < li < ol.filmSourceList",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.bfi.org.uk/interviews/how-we-made-truman-show-20th-anniversary",
+     "text": "BFI — «How we made The Truman Show» (интервью к 20-летию)",
+     "chain": "a < div < li < ol.filmSourceList",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://theasc.com/article/the-truman-show-cinematography/",
+     "text": "American Cinematographer — Eric Rudolph, интервью Питера Уира и Питера",
+     "chain": "a < div < li < ol.filmSourceList",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.imdb.com/title/tt0120382/",
+     "text": "The Truman Show — IMDb",
+     "chain": "a < div < li < ol.filmSourceList",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.kinomania.ru/movies/shou-trumana",
+     "text": "КиноМания — Шоу Трумана (рус.)",
+     "chain": "a < div < li < ol.filmSourceList",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://goldenglobes.com/film/the-truman-show/",
+     "text": "Golden Globes — The Truman Show",
+     "chain": "a < div < li < ol.filmSourceList",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://oscars.fandom.com/wiki/The_Truman_Show",
+     "text": "71-я премия «Оскар» — номинации фильма",
+     "chain": "a < div < li < ol.filmSourceList",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.rogerebert.com/reviews/the-truman-show-1998",
+     "text": "Роджер Эберт — рецензия (4/4)",
+     "chain": "a < div < li < ol.filmSourceList",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://www.rottentomatoes.com/m/the_truman_show",
+     "text": "Rotten Tomatoes — The Truman Show",
+     "chain": "a < div < li < ol.filmSourceList",
+     "full": true,
+     "host": true
+    },
+    {
+     "href": "https://pmgcare.com/understanding-truman-show-delusion/",
+     "text": "Kirk Tjalas, F.N.P. / Priority Medical Group — обзор «Truman Show Delu",
+     "chain": "a < div < li < ol.filmSourceList",
+     "full": true,
+     "host": true
+    }
+   ]
+  }
+ ]
+}

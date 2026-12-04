@@ -1,0 +1,61 @@
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index e330d71..680c097 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -35,6 +35,9 @@ import "../styles/film-article.css";
+ import "../styles/film-modules.css";
+ import "../styles/film-verdict.css";
+ import "../styles/experience.css";
++// A cited source has to be findable from the sheet: the address becomes ink
++// on paper, and only on paper (РЕД.106).
++import "../styles/shell/paper-sources.css";
+ 
+ const homepageFilmPackage = requireFilmPackageBySlug(homepageFeaturedFilmSlug);
+ const previewContentEnabled = isPreviewContentEnabled();
+diff --git a/src/styles/shell/paper-sources.css b/src/styles/shell/paper-sources.css
+new file mode 100644
+index 0000000..9bdd1bb
+--- /dev/null
++++ b/src/styles/shell/paper-sources.css
+@@ -0,0 +1,41 @@
++/* РЕД.106 — a cited source has to be findable from the sheet.
++ *
++ * The journal's claim is that a verdict can be checked against its sources. On
++ * paper that claim broke at the last step: the register printed «Открыть источник:
++ * AFCinema ↗» and nothing else. Measured on A4, printBackground:false, 680 px:
++ * 121 external citations reach the sheet (108 in the making-of register, 13 in the
++ * article's bibliography) and **0** of them print their address. The PDF keeps 457
++ * link annotations, so a PDF reader can click; a printed sheet cannot, and the
++ * arrow points at nothing.
++ *
++ * The address becomes ink. It is appended to the link's own line rather than put
++ * on a line of its own: measured against four other carriers, the inline form
++ * costs one sheet on the making-of dossier (72 -> 73) where a block address costs
++ * two or three, and it keeps the citation reading as one sentence.
++ *
++ * `word-break: break-all` is not cosmetic here: the longest address in the
++ * register is 227 characters and would otherwise run past the sheet edge.
++ * `attr(href)` prints exactly what the link points at — no shortener, no host
++ * only, nothing for the reader to guess.
++ *
++ * Print only, and only the two citation families. Navigation links keep their
++ * silence: a printed menu does not need its own addresses.
++ */
++
++@media print {
++  html body .appShell :where(.productionSourceEntry) > a::after,
++  html body .appShell :where(.filmSourceList) a::after {
++    content: " — " attr(href);
++    word-break: break-all;
++    overflow-wrap: anywhere;
++  }
++
++  /* РЕД.103 gave a label `break-after` but not `break-inside`. The tier note above
++     a source group runs to two lines on the sheet, and once the addresses moved
++     the pagination it split across sheets: «…КАССОВЫЕ СВОДКИ,» at the foot of 52,
++     «ГАЗЕТНЫЕ РЕЦЕНЗИИ.» alone at the head of 53. A label keeps its own lines. */
++  html body .appShell :where(.productionSourceGroup) > :where(.microLabel) {
++    break-inside: avoid;
++    page-break-inside: avoid;
++  }
++}

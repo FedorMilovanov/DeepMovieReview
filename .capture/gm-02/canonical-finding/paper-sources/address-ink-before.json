@@ -1,0 +1,51 @@
+[
+ {
+  "route": "making",
+  "pages": 72,
+  "addressLines": 6,
+  "addressSpans": 6,
+  "belowThreshold": 0,
+  "pastEdge": 0,
+  "minSize": 9.19,
+  "maxSize": 9.19,
+  "minContrast": 11.18,
+  "minRightMargin": 461.0,
+  "inks": [
+   "#173f55"
+  ],
+  "sample": [
+   {
+    "page": 6,
+    "text": "Wikipedia",
+    "size": 9.19,
+    "ink": "#173f55",
+    "contrast": 11.18,
+    "rightMargin": 461.0,
+    "pastEdge": false
+   },
+   {
+    "page": 6,
+    "text": "Wikipedia",
+    "size": 9.19,
+    "ink": "#173f55",
+    "contrast": 11.18,
+    "rightMargin": 461.0,
+    "pastEdge": false
+   }
+  ]
+ },
+ {
+  "route": "truman",
+  "pages": 18,
+  "addressLines": 0,
+  "addressSpans": 0,
+  "belowThreshold": 0,
+  "pastEdge": 0,
+  "minSize": null,
+  "maxSize": null,
+  "minContrast": null,
+  "minRightMargin": null,
+  "inks": [],
+  "sample": []
+ }
+]

@@ -1,0 +1,370 @@
+[
+ {
+  "mutation": "M1 sheet emptied",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M2 print wrapper removed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M3 screen instead of print",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M4 the comma-list trap",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M5 pseudo dropped from both",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M6 publisher instead of address",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M7 attr(data-url)",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M8 hand-written address",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M9 content removed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M10 word-break removed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M11 word-break normal",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M12 overflow-wrap removed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M13 overflow-wrap normal",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M14 nowrap",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M15 block carrier (rejected)",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M16 smaller ink (rejected)",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M17 recoloured ink",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M18 margin added",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M19 padding added",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M20 absolute positioning",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M21 hidden ink",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M22 content-visibility",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M23 underline stripped",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M24 register family lost",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M25 bibliography family lost",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M26 blanket anchor selector",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M27 prose selector added",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M28 label rule removed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M29 label break-inside auto",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M30 break-inside removed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M31 legacy alias removed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M32 break-after instead",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M33 label scope widened",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M34 forced cascade",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M35 import removed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M36 import before the paper tail",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M37 import before the heading sheet",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M38 screen carrier grows an address",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M39 screen pseudo added",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a cited source prints the address it points at",
+   "print: a cited source prints the address it points at"
+  ]
+ },
+ {
+  "mutation": "M40 relative href in the data",
+  "failCount": 6,
+  "caught": true,
+  "failed": [
+   "Film 001 production dossier holds its own register",
+   "the production registry and its page metadata agree with the data",
+   "Film 001 production dossier records the arguments about the film, not just its facts",
+   "Metadata fits the places it is shown: tabs truncate at 60, snippets at 160"
+  ]
+ },
+ {
+  "restored": {
+   "fail": 0,
+   "failed": []
+  }
+ }
+]
