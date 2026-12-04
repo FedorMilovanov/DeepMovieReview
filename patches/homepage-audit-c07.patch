@@ -1,0 +1,13 @@
+--- a/scripts/homepage-audit.mjs
++++ b/scripts/homepage-audit.mjs
+@@ -251,3 +251,9 @@
+   const layout = read("src/app/layout.tsx");
+-  return !/fonts\.googleapis|@import url\(http/.test(layout) && layout.includes("@fontsource-variable/inter");
++  // Fonts may arrive through the package import or through the repository's own
++  // face declarations (which exist so the fallback policy is versioned with the
++  // code, not with node_modules). Either way they must be local: no CDN request.
++  const localFaces = read("src/styles/fonts.css");
++  const declaresFaces = /@font-face/.test(localFaces) && /@fontsource-variable\//.test(localFaces);
++  const importsPackage = layout.includes("@fontsource-variable/inter");
++  return !/fonts\.googleapis|@import url\(http/.test(layout) && (importsPackage || declaresFaces);
+ });

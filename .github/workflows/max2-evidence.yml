@@ -1,0 +1,60 @@
+name: MAX 2 evidence (e81caa50)
+
+# PRE-INTEGRATION EVIDENCE ONLY — DELETE AT MERGE TO main.
+#
+# Bound to the MAX AGENT 2 working branch (arena/e81caa50-deepmoviereview).
+# Verifies types, lint, the style contract, legacy name absence, regression tests
+# and a clean Turbopack production build in GitHub Actions.
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/e81caa50-deepmoviereview]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: max2-evidence-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  max2-evidence:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      DMR_PREVIEW_CONTENT_ENABLED: "true"
+      DMR_SITE_INDEXING_ENABLED: "false"
+      DMR_SITE_URL: "https://caustics.example.test"
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Legacy name is gone
+        run: node scripts/brand/rename-legacy-name.mjs --check
+
+      - name: Style contract
+        run: node scripts/style-contract.mjs
+
+      - name: Domain regressions
+        run: node scripts/run-regression-tests.mjs
+
+      - name: Production build
+        run: npm run build

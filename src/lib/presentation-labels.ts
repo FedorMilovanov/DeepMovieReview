@@ -207,3 +207,13 @@ export const evidenceBasisOutcomeLabels: Record<EvidenceReviewBasis["outcome"], 
   refused: "запись не подтвердилась",
   pending: "на этом таймкоде проверка не записана",
 };
+/**
+ * The two ways a support can be unknown. `pending` reuses the wording of the
+ * basis line instead of paraphrasing it, so one state is not described in two
+ * vocabularies on the same page.
+ */
+export const evidenceUnreadableLabels: Record<"unrecorded" | "pending", string> = {
+  unrecorded: "основа проверки не записана в журнале",
+  pending: evidenceBasisOutcomeLabels.pending,
+};
+

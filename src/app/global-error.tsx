@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SITE_NAME } from "@/data/site-identity";
 
 export default function GlobalError({ reset }: { reset: () => void }) {
   return (
@@ -22,7 +23,7 @@ export default function GlobalError({ reset }: { reset: () => void }) {
               assertive live region. */}
           <div role="alert" style={{ display: "grid", gap: "1.25rem", alignContent: "center" }}>
             <p style={{ margin: 0, opacity: 0.6, letterSpacing: "0.12em", textTransform: "uppercase", fontSize: "0.72rem" }}>
-              Глубокие воды · критическая ошибка приложения
+              {SITE_NAME} · критическая ошибка приложения
             </p>
             <h1 id="global-error-title" style={{ margin: 0, maxWidth: "14ch", fontSize: "clamp(2.2rem, 7vw, 5rem)", lineHeight: 0.96 }}>
               Оболочка приложения не смогла восстановить этот кадр.

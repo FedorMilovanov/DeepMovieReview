@@ -1,0 +1,312 @@
+/* Scene Study shell: obsidian base, a faint deep-water glow behind the stage,
+   bronze instrument grammar inherited from the Observatory porthole. */
+
+.studyShell {
+  /* Position light temperatures: warm human, cool audience, phosphor control.
+     Index-keyed so the shared sheet never knows a film or character identity. */
+  --study-lamp-0: var(--instrument-gold);
+  --study-lamp-1: #8fc1d4;
+  --study-lamp-2: #9fbf8f;
+  --study-accent: var(--study-lamp-0);
+  --study-ring: var(--accent-restoration-soft);
+  width: min(calc(100% - 2 * max(var(--gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))), var(--container-max));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-block: var(--space-6) var(--space-8);
+  overflow-wrap: anywhere;
+}
+
+.studyShell[data-position="1"] { --study-accent: var(--study-lamp-1); }
+.studyShell[data-position="2"] { --study-accent: var(--study-lamp-2); }
+
+.studyTopBar {
+  width: min(calc(100% - 2 * var(--gutter)), var(--container-max));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  padding-top: var(--space-5);
+}
+
+/* The shared spoiler control stays a single compact horizontal strip here. */
+.studyTopBar .spoilerControl { border-top: 0; padding-top: 0; }
+.studyTopBar .spoilerControl > .microLabel { display: none; }
+.studyTopBar .spoilerOptions { display: flex; margin-top: 0; flex-wrap: nowrap; }
+.studyTopBar .spoilerOption { white-space: nowrap; }
+
+.studyHeader {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 70rem;
+}
+
+.studyEyebrow {
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--study-accent);
+}
+
+.studyHeader h1 {
+  font-family: var(--font-display);
+  font-size: var(--type-display-2);
+  line-height: 1.08;
+  letter-spacing: var(--tracking-display);
+  max-width: 24ch;
+}
+
+.studyStandfirst {
+  color: var(--ink-2);
+  font-size: var(--type-lede);
+  line-height: 1.55;
+  max-width: 62ch;
+}
+
+.studyMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  align-items: baseline;
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.studyMeta a {
+  /* WCAG 2.5.8: the header cross-link is a standalone action; give it a 24px
+     hit area and keep the underline tight to the text via text-decoration. */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--stroke-warm);
+  text-underline-offset: 0.25em;
+}
+
+.studyMeta a:hover,
+.studyMeta a:focus-visible { color: var(--ink-1); }
+
+/* Spoiler threshold gate, consistent with the article reveal vocabulary. */
+.studyGate {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 60rem;
+  padding-block: var(--space-8);
+}
+
+.studyGate h1 {
+  font-family: var(--font-display);
+  font-size: var(--type-display-2);
+  line-height: 1.1;
+}
+
+.studyGateActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+}
+
+.studySecondary {
+  /* WCAG 2.5.8: secondary gate/synthesis action — 24px hit area, underline kept
+     tight to the text via text-decoration (hover recolours the underline). */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--ink-2);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: var(--stroke-default);
+  text-underline-offset: 0.25em;
+}
+
+.studySecondary:hover,
+.studySecondary:focus-visible { color: var(--ink-1); text-decoration-color: var(--stroke-warm); }
+
+/* Synthesis: the payoff. Quiet until unlocked, then a lit instrument panel. */
+.studySynthesis {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--stroke-default);
+  border-left: 2px solid var(--stroke-strong);
+  background: var(--surface-1);
+  max-width: 70rem;
+}
+
+.studySynthesis[data-unlocked="true"] {
+  border-left-color: var(--study-accent);
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--study-accent) 9%, transparent), transparent 55%),
+    var(--surface-1);
+}
+
+.studySynthesis h2 {
+  font-family: var(--font-display);
+  font-size: var(--type-display-3);
+  line-height: 1.12;
+}
+
+.studySynthesisText {
+  color: var(--ink-2);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  max-width: var(--reading-max);
+}
+
+.studySynthesisHint {
+  color: var(--ink-3);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  max-width: var(--reading-max);
+}
+
+.studySynthesisOpen {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--ink-3);
+  font-size: var(--type-body);
+  line-height: 1.6;
+  max-width: var(--reading-max);
+  border-top: 1px solid var(--stroke-subtle);
+  padding-top: var(--space-3);
+}
+
+.studyOpenLabel {
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--study-accent);
+}
+
+.studySynthesisLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+  padding-top: var(--space-2);
+}
+
+.studyPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--stroke-warm);
+  background: var(--surface-warm);
+  color: var(--ink-1);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.studyPrimary:hover,
+.studyPrimary:focus-visible { border-color: var(--study-accent); }
+
+.studyFoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  border-top: 1px solid var(--stroke-subtle);
+  padding-top: var(--space-4);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: 0.06em;
+  color: var(--ink-4);
+  max-width: 70rem;
+}
+
+.studyNoScript {
+  max-width: 70rem;
+  padding-block: var(--space-6);
+}
+
+.studyNoScript > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--instrument-gold);
+}
+
+.studyNoScript > p { margin-block: var(--space-3); color: var(--ink-2); }
+
+.studyNoScript article {
+  border-top: 1px solid var(--stroke-subtle);
+  padding-top: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.studyNoScript dt {
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.studyNoScript dd { margin: 0 0 var(--space-2); color: var(--ink-2); line-height: 1.6; }
+
+/* Inline invitation from the reading layer into a scene study. */
+.studyEntry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+  margin: var(--space-5) 0;
+  padding: var(--space-5);
+  border: 1px solid var(--stroke-default);
+  border-left: 2px solid var(--accent-restoration);
+  background:
+    radial-gradient(140% 120% at 0% 0%, color-mix(in srgb, var(--instrument-gold) 7%, transparent), transparent 55%),
+    var(--surface-1);
+}
+
+.studyEntryOrb { width: 5rem; height: 5rem; color: var(--instrument-gold); flex: none; }
+.studyEntryOrb svg { width: 100%; height: 100%; }
+
+.studyEntryCopy { display: grid; gap: var(--space-2); }
+.studyEntryCopy h3 { font-family: var(--font-display); font-size: var(--type-display-3); line-height: 1.12; }
+.studyEntryCopy > p { color: var(--ink-2); font-size: var(--type-body); line-height: 1.55; max-width: 60ch; }
+.studyEntryCopy small { color: var(--ink-4); font-size: 0.74rem; }
+
+.studyEntryAction {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: start;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--stroke-warm);
+  background: var(--surface-warm);
+  color: var(--ink-1);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.studyEntryAction svg { width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 1.5; }
+.studyEntryAction:hover,
+.studyEntryAction:focus-visible { border-color: var(--instrument-gold); }
+
+@media (max-width: 560px) {
+  .studyEntry { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding: var(--space-4); }
+  .studyEntryOrb { width: 3.5rem; height: 3.5rem; }
+}

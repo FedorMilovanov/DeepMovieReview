@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FilmMediaFrame } from "@/components/film-media-frame";
+import { FilmArticleReading } from "@/components/film-article/film-article-reading";
 import { FilmEvidenceMap } from "@/components/film-modules/evidence-map";
 import { FilmModuleList, getVisibleFilmModules } from "@/components/film-modules/film-module-renderer";
 import { FilmSceneTable } from "@/components/film-modules/scene-table";
 import { FilmComparisonView } from "@/components/film-comparison";
 import { projectFilmComparison } from "@/lib/film-module-projection";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { FilmAppendixHashSync } from "@/components/film-modules/film-appendix-hash-sync";
 import { SpoilerDeepLinkGuard } from "@/components/spoiler-deep-link-guard";
 import { SpoilerLevelControl } from "@/components/spoiler-level-control";
 import { filmPackages, getFilmPackageBySlug } from "@/data/film-registry";
@@ -16,7 +18,7 @@ import { getFilmShareAsset } from "@/data/film-share-assets";
 import { getProductionDossier } from "@/data/films/production-dossiers";
 import { pluralRu } from "@/lib/plural-ru";
 import { formatTimecode } from "@/lib/timecode";
-import { filmPageMetadata, shareImageFromAsset } from "@/lib/page-metadata";
+import { articlePageMetadata, filmPageMetadata, shareImageFromAsset } from "@/lib/page-metadata";
 import { siteIndexingEnabled } from "@/lib/site-indexing";
 import { canRevealSpoiler, parseSpoilerLevel, withSpoilerQuery } from "@/lib/spoilers";
 
@@ -40,16 +42,16 @@ export function generateStaticParams() {
     .map((filmPackage) => ({ slug: filmPackage.film.slug }));
 }
 
-export async function generateMetadata({ params }: FilmPageProps): Promise<Metadata> {
-  const { slug } = await params;
+export async function generateMetadata({ params, searchParams }: FilmPageProps): Promise<Metadata> {
+  const [{ slug }, query] = await Promise.all([params, searchParams]);
   const filmPackage = getFilmPackageBySlug(slug);
   if (!filmPackage || (filmPackage.film.status !== "published" && !isPreviewContentEnabled())) return {};
   const { film } = filmPackage;
   const shareAsset = getFilmShareAsset(film.slug);
-  const page = filmPageMetadata(
-    filmPackage,
-    shareAsset ? shareImageFromAsset(shareAsset) : undefined,
-  );
+  const share = shareAsset ? shareImageFromAsset(shareAsset) : undefined;
+  const page = articlePageMetadata(filmPackage, share) ?? filmPageMetadata(filmPackage, share);
+  const hasSpoilerQuery = query?.spoilers !== undefined;
+  const isPublicPublished = film.status === "published" && siteIndexingEnabled();
   return {
     title: page.title,
     description: page.description,
@@ -58,9 +60,12 @@ export async function generateMetadata({ params }: FilmPageProps): Promise<Metad
     alternates: film.status === "published" ? { canonical: `/films/${film.slug}` } : undefined,
     // A published page is indexable only when the build itself is: on a preview
     // deployment the layout's noindex must not be dropped by this route.
+    // Query-driven spoiler views are non-canonical alternate states and must be noindex, follow.
     robots:
-      film.status === "published" && siteIndexingEnabled()
-        ? undefined
+      isPublicPublished
+        ? hasSpoilerQuery
+          ? { index: false, follow: true }
+          : undefined
         : { index: false, follow: false },
   };
 }
@@ -96,17 +101,17 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
     sourcesById: new Map(sourceRecords.map((source) => [source.id, source])),
   };
 
-  return (
+  const dossier = (
     <>
-      <SpoilerDeepLinkGuard spoilerLevel={spoilerLevel} />
-
       <section className="sectionShell filmPageHero" aria-labelledby="film-title">
-        <Breadcrumbs
-          trail={[{ label: "Фильмы", href: "/films" }, { label: film.title }]}
-        />
+        {!filmPackage.article ? (
+          <Breadcrumbs
+            trail={[{ label: "Фильмы", href: "/films" }, { label: film.title }]}
+          />
+        ) : null}
         <FilmMediaFrame slug={film.slug} variant="hero" />
         <div className="sectionIndex">Фильм / {researchDraft ? "исследовательский черновик" : statusLabels[film.status]} / Схема {filmPackage.schemaVersion}</div>
-        <h1 id="film-title">{film.title}</h1>
+        {filmPackage.article ? <h2 id="film-title">{film.title}: аналитическое досье</h2> : <h1 id="film-title">{film.title}</h1>}
         <p className="sectionIntro">{film.premise}</p>
         <div className="meaningGrid">
           <div><span>Год</span><strong>{film.year}</strong></div>
@@ -117,9 +122,9 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
         {filmPackage.article ? (
           <Link
             className="articleEntryLink"
-            href={withSpoilerQuery(`/films/${film.slug}/article`, spoilerLevel)}
+            href={withSpoilerQuery(`/films/${film.slug}#article-top`, spoilerLevel)}
           >
-            <span>Читать разбор целиком</span>
+            <span>Вернуться к статье</span>
             <strong>{filmPackage.article.title}</strong>
             <small>{filmPackage.article.standfirst}</small>
           </Link>
@@ -151,7 +156,7 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
           {filmPackage.article || characters || decision || hasVisibleScenes || hasVisibleEvidence ? (
             <nav className="filmReadingPaths" aria-label="Быстрые маршруты чтения">
               <p>Начать с интересующего</p>
-              {filmPackage.article ? <Link href={withSpoilerQuery(`/films/${film.slug}/article`, spoilerLevel)}>Текст целиком</Link> : null}
+              {filmPackage.article ? <Link href={withSpoilerQuery(`/films/${film.slug}#article-top`, spoilerLevel)}>К статье</Link> : null}
               {characters ? <Link href={`${outlineBase}#${characters.id}`}>По героям</Link> : null}
               {decision ? <Link href={`${outlineBase}#${decision.id}`}>По решениям</Link> : null}
               {hasVisibleScenes ? <Link href={`${outlineBase}#film-scene-table-title`}>По сценам</Link> : null}
@@ -171,21 +176,23 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
         </nav>
       </section>
 
-      <section className="sectionShell sectionRule" aria-labelledby="spoiler-title">
-        <div className="sectionIndex">Платформа / Спойлеры</div>
-        <div className="spoilerHeading">
-          <div>
-            <h2 id="spoiler-title">Показывать только то, что разрешил читатель.</h2>
-            <p className="sectionIntro">Видимость модулей и их пунктов вычисляется из того же уровня спойлеров — до рендера аналитического содержимого.</p>
+      {!filmPackage.article ? (
+        <section className="sectionShell sectionRule" aria-labelledby="spoiler-title">
+          <div className="sectionIndex">Платформа / Спойлеры</div>
+          <div className="spoilerHeading">
+            <div>
+              <h2 id="spoiler-title">Показывать только то, что разрешил читатель.</h2>
+              <p className="sectionIntro">Видимость модулей и их пунктов вычисляется из того же уровня спойлеров — до рендера аналитического содержимого.</p>
+            </div>
+            <SpoilerLevelControl pathname={pathname} current={spoilerLevel} />
           </div>
-          <SpoilerLevelControl pathname={pathname} current={spoilerLevel} />
-        </div>
-        {hiddenModuleCount > 0 ? (
-          <p className="spoilerOmissionNotice" aria-live="polite">По текущему уровню спойлеров скрыт{pluralRu(hiddenModuleCount, "", "ы", "о")} {hiddenModuleCount} {pluralRu(hiddenModuleCount, "аналитический", "аналитических", "аналитических")} {pluralRu(hiddenModuleCount, "модуль", "модуля", "модулей")}.</p>
-        ) : (
-          <p className="spoilerOmissionNotice" aria-live="polite">Сейчас видны все модули разбора.</p>
-        )}
-      </section>
+          {hiddenModuleCount > 0 ? (
+            <p className="spoilerOmissionNotice" aria-live="polite">По текущему уровню спойлеров скрыт{pluralRu(hiddenModuleCount, "", "ы", "о")} {hiddenModuleCount} {pluralRu(hiddenModuleCount, "аналитический", "аналитических", "аналитических")} {pluralRu(hiddenModuleCount, "модуль", "модуля", "модулей")}.</p>
+          ) : (
+            <p className="spoilerOmissionNotice" aria-live="polite">Сейчас видны все модули разбора.</p>
+          )}
+        </section>
+      ) : null}
 
       {comparison ? (
         <FilmComparisonView comparison={comparison} evidence={comparisonEvidence} />
@@ -215,6 +222,45 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
       />
 
       <FilmModuleList context={moduleContext} modules={visibleModules} />
+    </>
+  );
+
+  return (
+    <>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `(function(){
+            function reveal(){
+              var h=location.hash.slice(1);
+              if(!h)return;
+              try{h=decodeURIComponent(h);}catch(e){}
+              var el=document.getElementById(h);
+              if(!el)return;
+              for(var p=el;p;p=p.parentElement){
+                if(p.tagName==='DETAILS'&&!p.open){p.open=true;}
+              }
+              try{el.focus();}catch(e){}
+            }
+            if(document.readyState==='loading'){
+              document.addEventListener('DOMContentLoaded',reveal);
+            }else{
+              reveal();
+            }
+            window.addEventListener('hashchange',reveal);
+          })();`,
+        }}
+      />
+      <SpoilerDeepLinkGuard spoilerLevel={spoilerLevel} />
+      {filmPackage.article ? (
+        <>
+          <FilmArticleReading filmPackage={filmPackage} spoilerLevel={spoilerLevel} />
+          <details className="sectionShell filmReadingAppendix" id="film-evidence-appendix">
+            <summary>Приложение: сцены, источники и аналитическое досье</summary>
+            <FilmAppendixHashSync />
+            {dossier}
+          </details>
+        </>
+      ) : dossier}
     </>
   );
 }

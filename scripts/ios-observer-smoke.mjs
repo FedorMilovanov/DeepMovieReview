@@ -134,4 +134,10 @@ try {
     sceneOpened: sceneMeasured.opened.scene.open, evidence: new URL(sceneMeasured.arrived.url).hash,
     spoilerSections: [spoilerMeasured.before.sectionIds.length, spoilerMeasured.after.sectionIds.length], syntheticControls: "rejected",
     browserErrors, observerErrors: proxy.errors }, null, 2));
+} catch (error) {
+  console.error(error.stack ?? error);
+  if (process.env.GITHUB_ACTIONS === "true") {
+    console.error(`::error title=iOS Observer Smoke Failure::${(error.stack ?? error.message ?? String(error)).split("\n").slice(0, 5).join(" %0A ")}`);
+  }
+  throw error;
 } finally { await browser?.close(); await proxy.close(); }

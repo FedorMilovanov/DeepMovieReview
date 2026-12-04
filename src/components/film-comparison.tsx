@@ -99,7 +99,7 @@ export function FilmComparisonView({ comparison, evidence: evidenceRecords }: {
           Поменять местами
         </button>
       </div>
-      {!hydrated ? <p className="comparisonFallback">Выбор сторон доступен после загрузки скриптов; сравнение Трумана и Гавела приведено ниже.</p> : null}
+      {!hydrated ? <p className="comparisonFallback visuallyHidden">Выбор сторон доступен после загрузки скриптов; сравнение Трумана и Гавела приведено ниже.</p> : null}
       <p className="comparisonStatus" role="status">Сравниваются: {left.name} и {right.name}.</p>
       <p className="microLabel comparisonScrollHint">Таблицу можно прокрутить по горизонтали.</p>
       <div className="comparisonViewport" role="region" aria-label="Сравнительная таблица решений" tabIndex={0}>

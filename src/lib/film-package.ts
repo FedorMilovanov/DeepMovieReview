@@ -1,4 +1,5 @@
 import type { LensKey, NarrativePermissionState, ShellFilm } from "@/lib/content";
+import type { FilmInvestigation } from "@/lib/film-investigation";
 import type { SpoilerLevel } from "@/lib/spoilers";
 
 export type Confidence = "HIGH" | "MEDIUM" | "LOW";
@@ -1014,6 +1015,11 @@ export type FilmPackage = {
   evidence?: EvidenceRecord[];
   /** Optional, server-projected comparison of decisions; never an automatic verdict. */
   comparison?: FilmComparison;
+  /**
+   * Optional declarative interactive investigation layer over this package's
+   * canonical scenes, evidence, modules, stills, illustrations and dossier.
+   */
+  investigation?: FilmInvestigation;
   modules: FilmModule[];
 };
 

@@ -2,12 +2,21 @@ import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/oswald";
 import "@fontsource-variable/jetbrains-mono";
+import { ReaderInitialAnchor } from "@/components/reader-initial-anchor";
 import { ExperienceDiagnostics } from "@/components/experience/experience-diagnostics";
 import { ExperienceQualityProvider } from "@/components/experience/experience-quality-provider";
 import { MoralLensCursor } from "@/components/moral-lens-cursor";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { requireFilmPackageBySlug } from "@/data/film-registry";
+import {
+  SITE_CREDO,
+  SITE_NAME,
+  SITE_SUMMARY,
+  SITE_TAGLINE,
+  SITE_TITLE_LINE,
+  SITE_TITLE_SUFFIX,
+} from "@/data/site-identity";
 import { homepageFeaturedFilmSlug, isPreviewContentEnabled } from "@/data/site-config";
 import { resolveSiteOrigin } from "@/lib/site-publication-policy";
 import { siteIndexingEnabled } from "@/lib/site-indexing";
@@ -51,35 +60,32 @@ export const viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
-  applicationName: "Глубокие воды",
+  applicationName: SITE_NAME,
   title: {
-    default: "Глубокие воды — исследование кино через библейскую картину мира",
-    template: "%s · Глубокие воды",
+    default: `${SITE_NAME} — ${SITE_TITLE_LINE}`,
+    template: `%s${SITE_TITLE_SUFFIX}`,
   },
-  description:
-    "Глубокие воды: глубокий анализ кино — история, люди, отношения, идеи, форма, моральная структура и библейский синтез. Сначала фильм — потом вердикт.",
+  description: `${SITE_NAME}: ${SITE_TAGLINE}. История, люди, отношения, форма, моральная структура и библейский синтез. ${SITE_CREDO}`,
   openGraph: {
     type: "website",
-    siteName: "Глубокие воды",
-    title: "Глубокие воды — исследование кино через библейскую картину мира",
-    description:
-      "Исследование кино через библейскую картину мира: сначала фильм — потом вердикт.",
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} — ${SITE_TITLE_LINE}`,
+    description: `${SITE_SUMMARY} ${SITE_CREDO}`,
     locale: "ru_RU",
     images: [
       {
-        url: "/og-home.png",
+        url: "/og-home.jpg",
         width: 1200,
         height: 630,
-        alt: "Deep Waters / Глубокие воды — исследование кино через библейскую картину мира",
+        alt: `${SITE_NAME} — ${SITE_TITLE_LINE}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Глубокие воды — исследование кино через библейскую картину мира",
-    description:
-      "Исследование кино через библейскую картину мира: сначала фильм — потом вердикт.",
-    images: ["/og-home.png"],
+    title: `${SITE_NAME} — ${SITE_TITLE_LINE}`,
+    description: `${SITE_SUMMARY} ${SITE_CREDO}`,
+    images: ["/og-home.jpg"],
   },
   robots: indexingEnabled
     ? { index: true, follow: true }
@@ -116,6 +122,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <main id="main" tabIndex={-1}>{children}</main>
             <SiteFooter />
           </div>
+          <ReaderInitialAnchor />
           <ExperienceDiagnostics />
           <MoralLensCursor />
         </ExperienceQualityProvider>

@@ -1,4 +1,5 @@
 import type { FilmPackage } from "@/lib/film-package";
+import { theFastAndTheFuriousInvestigation } from "./the-fast-and-the-furious-investigation";
 
 /**
  * «Форсаж» (The Fast and the Furious, 2001, Роб Коэн).
@@ -1580,7 +1581,7 @@ export const theFastAndTheFuriousDraftPackage: FilmPackage = {
       verdict:
         "Смотреть — с открытыми глазами и с подростком рядом: как документ эпохи, породившей целую субкультуру, и как учебный кейс о том, как кино программирует желания. Для христианского зрителя — образцовый материал для разговора о семье-идоле: редкий фильм, где за столом с молитвой так явно видно, Кто отсутствует.",
       qualifications: [
-        "Эффект внушения реален: по данным NHTSA, в год релиза в авариях «возможных гонок» погибло не менее 135 человек — почти вдвое больше предыдущего года; фильм стоит разбирать именно с той аудиторией, на которую он рассчитан.",
+        "Статистика аварийности требует научной точности: по сводке FARS за 1998–2001 гг. (Knight, Cook, Olson, 2004, Injury Prevention 10:53–55) зафиксировано 315 смертельных ДТП с участием уличных гонок (399 погибших). Сообщения прессы (LA Times, 2003) со ссылкой на представителя NHTSA приводили оценку в 135 смертельных аварий в 2001 г. против 72 в 2000 г. (число ДТП, а не погибших людей); при этом рецензируемые данные фиксируют общий тренд без вывода о прямой кинематографической причинности фильма.",
         "Русское название «Форсаж» смещает смысл с двойственного «быстрый и яростный» (двое героев) на механику ускорения — приятная случайность перевода.",
         "Тайминги и детали сцен в настоящем разборе — исследовательские (по вторичным источникам), до кадровой сверки с целевым изданием.",
       ],
@@ -1593,7 +1594,7 @@ export const theFastAndTheFuriousDraftPackage: FilmPackage = {
       eyebrow: "14 / Метод и источники",
       heading: "Источники и издание — Форсаж",
       spoilerLevel: "NONE",
-      methodologyVersion: "deepwaters-method-v1",
+      methodologyVersion: "editorial-method-v1",
       editorialRevision: "research-draft-1",
       analyzedEdition:
         "Целевое издание: The Fast and the Furious, DVD «Tricked Out Edition» (Universal, 2003) — переиздание с короткометражным приквелом «The Turbo Charged Prelude». Издание определено документально, мастер не заблокирован. Разбор собран по вторичным источникам; границы сцен и таймкоды приблизительны.",
@@ -1895,12 +1896,20 @@ export const theFastAndTheFuriousDraftPackage: FilmPackage = {
           href: "https://www.cinema.com/articles/594/fast-and-the-furious-the-production-notes.phtml",
         },
         {
-          id: "ff-src-askmen",
-          label: "AskMen — «Форсаж» и нелегальные гонки: хроника последствий",
+          id: "ff-src-fars-racing",
+          label: "Knight, Cook, Olson (2004) — FARS: смертельные аварии уличных гонок 1998–2001",
           kind: "reference",
           researchRole: "professional-reference",
-          locator: "NHTSA: не менее 135 погибших в год релиза в авариях «возможных гонок» — почти вдвое больше предыдущего года",
-          href: "https://www.askmen.com/recess/opinions/the-fast-and-the-furious-and-illegal-street-racing.html",
+          locator: "Injury Prevention 10:53–55, DOI 10.1136/ip.2003.003566 (FARS 1998–2001: 315 смертельных ДТП, 399 погибших; без кинематографической каузальности)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/14760028/",
+        },
+        {
+          id: "ff-src-latimes-racing",
+          label: "Los Angeles Times (2003-05-21) — репортаж о статистике аварий уличных гонок",
+          kind: "reference",
+          researchRole: "professional-reference",
+          locator: "LA Times (2003-05-21) со ссылкой на NHTSA: предварительная оценка 135 смертельных ДТП (не погибших) в 2001 г. против 72 в 2000 г.; конфликт датировки с публикацией от 2003-06-06 (2002 против 2001). Без первичной таблицы NHTSA цифры носят статус журналистского сообщения, первичным научным источником остаётся FARS 1998–2001 (Knight et al., 2004)",
+          href: "https://www.latimes.com/archives/la-xpm-2003-may-21-hy-wheels21-story.html",
         },
         {
           id: "ff-src-note-research",
@@ -1912,4 +1921,5 @@ export const theFastAndTheFuriousDraftPackage: FilmPackage = {
       ],
     },
   ],
+  investigation: theFastAndTheFuriousInvestigation,
 };

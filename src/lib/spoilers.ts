@@ -12,6 +12,19 @@ const SPOILER_RANK: Record<SpoilerLevel, number> = {
 
 export const SPOILER_QUERY_KEY = "spoilers";
 
+/**
+ * The level one step above `current`, or `current` when nothing is left to open.
+ *
+ * A reader at the spoiler break asks to continue reading, not to jump to the
+ * ending. Stepping avoids that: each click opens the next section only, so
+ * passing through MAJOR never reveals the finale in the same breath.
+ */
+export function nextSpoilerLevel(current: SpoilerLevel): SpoilerLevel {
+  const rank = SPOILER_RANK[current];
+  const next = SPOILER_LEVELS.find((level) => SPOILER_RANK[level] > rank);
+  return next ?? current;
+}
+
 export function isSpoilerLevel(value: unknown): value is SpoilerLevel {
   return typeof value === "string" && SPOILER_LEVELS.includes(value.toUpperCase() as SpoilerLevel);
 }

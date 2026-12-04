@@ -10,7 +10,7 @@ export const fixtureHeroAsset: VisualAssetManifest = {
   filmSlug: "pilot-film",
   role: "hero",
   title: "Pilot Film hero fixture",
-  alt: "Abstract cinematic fixture used to test the Deep Waters visual asset pipeline.",
+  alt: "Abstract cinematic fixture used to test the CAUSTICS visual asset pipeline.",
   aspectRatio: 2.39,
   focalPoint: { x: 0.58, y: 0.46 },
   mobileFocalPoint: { x: 0.54, y: 0.43 },
@@ -95,7 +95,7 @@ export const fixtureHeroAsset: VisualAssetManifest = {
   ],
   provenance: {
     sourceKind: "fixture",
-    generator: "Deep Waters shell fixture",
+    generator: "CAUSTICS shell fixture",
     promptVersion: "fixture-v1",
     editorialNotes: "Placeholder manifest only; referenced files do not represent final art.",
   },
@@ -225,7 +225,36 @@ export const discoveryMasterAsset: VisualAssetManifest = {
   provenance: { sourceKind: "generated", generator: "Arena image generation", promptVersion: "phase-a-v1", createdAt: "2026-09-14", editorialNotes: "Original platform art generated for the Phase A homepage; the source session did not record an exact model identifier; not a film still." },
 };
 
-const rawVisualAssetManifests: VisualAssetManifest[] = [fixtureHeroAsset, heroMasterAsset, lensMasterAsset, relationshipMasterAsset, autopsyMasterAsset, decisionMasterAsset, craftMasterAsset, discoveryMasterAsset, ...filmShareAssets, ...filmHomeAssets];
+export const causticsHeroMasterAsset: VisualAssetManifest = {
+  schemaVersion: 1,
+  id: "caustics-hero-master",
+  role: "hero",
+  title: "Caustics Cathedral of Light",
+  alt: "Иллюстрация ИИ, не кадр из фильма. Вертикальный столб золотистого каустического света прорезает тёмную толщу океанских глубин",
+  aspectRatio: 1.75,
+  focalPoint: { x: 0.65, y: 0.5 },
+  mobileFocalPoint: { x: 0.65, y: 0.5 },
+  variants: [
+    {
+      id: "caustics-hero-display",
+      purpose: "display",
+      src: "/art/caustics-hero-master.jpg",
+      format: "jpg",
+      width: 1344,
+      height: 768,
+      byteSize: 285553,
+    },
+  ],
+  provenance: {
+    sourceKind: "generated",
+    generator: "Arena Battle community curation",
+    promptVersion: "caustics-water-light-cathedral-v1",
+    createdAt: "2026-11-29",
+    editorialNotes: "Canonical platform entrance artwork: majestic column of water caustics.",
+  },
+};
+
+const rawVisualAssetManifests: VisualAssetManifest[] = [fixtureHeroAsset, heroMasterAsset, causticsHeroMasterAsset, lensMasterAsset, relationshipMasterAsset, autopsyMasterAsset, decisionMasterAsset, craftMasterAsset, discoveryMasterAsset, ...filmShareAssets, ...filmHomeAssets];
 const knownFilmSlugs = filmPackages.map((filmPackage) => filmPackage.film.slug);
 
 assertValidVisualAssetRegistry(rawVisualAssetManifests, knownFilmSlugs);

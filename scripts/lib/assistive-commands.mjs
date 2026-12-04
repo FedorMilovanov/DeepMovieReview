@@ -19,7 +19,7 @@ export const sceneSupportDisclosureCollapsed = /\bcollapsed\b|св[её]рнут
 // VoiceOver may announce the selected skip link and Safari's Page Menu rather
 // than saying "Item Chooser" (observed on bab389e). This only gates the setup:
 // selecting web content, entering it, and speaking the real link remain required.
-export const voiceOverChooserSpeech = /item chooser|VoiceOver Menu|On item\s+Перейти к содержимому\.\s*Page Menu/i;
+export const voiceOverChooserSpeech = /item chooser|VoiceOver Menu|On item\s+(?:vertical splitter|Перейти к содержимому\.\s*Page Menu)/i;
 
 // A generic VoiceOver table-help hint proves neither the expected caption nor
 // the role. A read-only Describe Item can request the missing announcement.
@@ -65,6 +65,15 @@ export function macKeyboardShortcut(command) {
     return names[modifier];
   });
   return [...modifiers, key].join("+");
+}
+
+// Guidepup type() captures and waits after every character by default. Type a
+// chooser query once without per-character waits, then retain one full capture.
+// The caller concurrently observes real native speech and asserts the result.
+// Do not nest type() inside capture(): both use the same serial command queue.
+export async function typeVoiceOverQuery(reader, text, options) {
+  await reader.type(text, { ...options, capture: false });
+  await reader.capture(async () => {}, options);
 }
 
 const execute = promisify(execFile);
@@ -133,7 +142,11 @@ export async function warmVoiceOver({ ci = false,
   while (now() < deadline) {
     try {
       const phrase = await read();
-      if (phrase.trim()) return { publicAppPreflight: true, lastPhrase: phrase, readErrors };
+      // AppleScript serializes absent content as the literal "missing value".
+      // That is service metadata, not an actual VoiceOver announcement.
+      if (typeof phrase === "string" && phrase.trim() && phrase.trim().toLowerCase() !== "missing value") {
+        return { publicAppPreflight: true, lastPhrase: phrase, readErrors };
+      }
     } catch (error) { readErrors.push(error.message); }
     await pause();
   }

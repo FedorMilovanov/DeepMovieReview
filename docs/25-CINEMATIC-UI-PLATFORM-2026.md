@@ -48,7 +48,7 @@ Alpha/canary versions are not used on the production path merely because they ar
 
 ### Lint compatibility boundary
 
-The lint toolchain now uses `eslint@10.14.0` with compatible Next, Hooks, TypeScript and JSX accessibility plugins, plus Oxlint for the previous React/import checks. The temporary minimatch adapter is gone, although a reviewed `minimatch@11.0.3` override remains until upstream dependency ranges catch up. See [dependency security](69-DEPENDENCY-SECURITY.md) for the coverage comparison and remaining compatibility boundary.
+The lint toolchain now uses `eslint@10.14.0` with compatible Next, Hooks, TypeScript and JSX accessibility plugins, plus Oxlint for the previous React/import checks. The temporary minimatch adapter is gone, although a reviewed `minimatch@11.0.10` override remains until upstream dependency ranges catch up. See [dependency security](69-DEPENDENCY-SECURITY.md) for the coverage comparison and remaining compatibility boundary.
 
 ## 2. Rendering tiers
 

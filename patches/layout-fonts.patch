@@ -1,0 +1,18 @@
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -1,7 +1,4 @@
+ import type { Metadata } from "next";
+-import "@fontsource-variable/inter";
+-import "@fontsource-variable/oswald";
+-import "@fontsource-variable/jetbrains-mono";
+ import { ExperienceDiagnostics } from "@/components/experience/experience-diagnostics";
+ import { ExperienceQualityProvider } from "@/components/experience/experience-quality-provider";
+ import { MoralLensCursor } from "@/components/moral-lens-cursor";
+@@ -11,6 +8,7 @@
+ import { siteIndexingEnabled } from "@/lib/site-indexing";
+ // This side-effect import executes the fail-closed visual manifest registry assertion.
+ import "@/data/visual-assets";
++import "../styles/fonts.css";
+ import "../styles/platform.css";
+ import "../styles/tokens.css";
+ import "./globals.css";

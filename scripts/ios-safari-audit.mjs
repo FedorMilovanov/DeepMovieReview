@@ -12,6 +12,7 @@ import { retryableSimulatorCancellation } from "./lib/ios-cancellation-retry.mjs
 import { withFreshGestureSimulator } from "./lib/ios-fresh-simulator.mjs";
 import { parseArticleSectionIds } from "./lib/ios-spoiler-observation.mjs";
 import { workflowError } from "./lib/audit-report.mjs";
+import { captureSimulatorScreenshot } from "./lib/simulator-screenshot.mjs";
 const directory = "at-report/ios-safari", gestureDirectory = "at-report/ios-gesture";
 mkdirSync(directory, { recursive: true });
 mkdirSync(gestureDirectory, { recursive: true });
@@ -27,7 +28,6 @@ const systemEnv = { ...process.env };
 delete systemEnv.DEVELOPER_DIR;
 let safari, restoreDeveloperDirectory, automation;
 const sceneRoute = "/films/the-truman-show?spoilers=none#scene-truman-sc-day-10909";
-const pngHeader = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 let capturedSimulatorScreenshots = 0;
 // Capture the real displayed iPhone Simulator framebuffer independently of
 // SafariDriver. Screenshot transport must not hold the WebDriver session in
@@ -36,12 +36,10 @@ let capturedSimulatorScreenshots = 0;
 function captureNativeSimulatorScreenshot() {
   assert.match(report.device?.udid ?? "", /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i);
   const file = `${directory}/native-simulator-screen-${String(++capturedSimulatorScreenshots).padStart(2, "0")}.png`;
-  execFileSync("xcrun", ["simctl", "io", report.device.udid, "screenshot", file], { timeout: 45000 });
-  const bytes = readFileSync(file);
-  assert.ok(bytes.length > pngHeader.length && bytes.subarray(0, pngHeader.length).equals(pngHeader),
-    "Native simulator display capture must be a real PNG");
-  report.nativeScreenshotTransport = { command: "simctl io screenshot", count: capturedSimulatorScreenshots };
-  return bytes.toString("base64");
+  const capture = captureSimulatorScreenshot({ run: execFileSync, read: readFileSync, udid: report.device.udid, file, timeout: 90000 });
+  report.nativeScreenshotTransport = { command: "simctl io screenshot", count: capturedSimulatorScreenshots,
+    attempts: capture.attempts, recoveredFromTimeout: capture.recoveredFromTimeout };
+  return capture.bytes.toString("base64");
 }
 
 async function runAndRecordNativeGesture(device = report.device, directory = gestureDirectory) {
@@ -53,7 +51,7 @@ async function runAndRecordNativeGesture(device = report.device, directory = ges
   try {
     await runNativeGestureXCTest({ device, directory, report: gestureReport, evidence: gestureEvidence });
   } catch (error) {
-    if (!gestureReport.failures.length) gestureReport.failures.push(String(error.stack ?? error));
+    if (!gestureReport.failures.length) gestureReport.failures.push(inspect(error, { depth: 8, maxStringLength: 16000 }));
     throw error;
   }
   assert.ok(gestureReport.observedMenus?.length === 4 && gestureReport.observedGesture && gestureReport.observedScene &&
@@ -423,7 +421,7 @@ try {
       report.independentGestureAfterDriverFailure.result = "passed";
     } catch (error) {
       report.independentGestureAfterDriverFailure.result = "failed";
-      report.failures.push(`Independent native gesture after driver failure: ${error.stack ?? error}`);
+      report.failures.push(`Independent native gesture after driver failure: ${inspect(error, { depth: 8, maxStringLength: 16000 })}`);
       console.error(workflowError(`Independent iOS XCUITest after driver failure: ${error.stack ?? error}`));
     }
   }

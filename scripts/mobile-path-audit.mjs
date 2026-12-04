@@ -134,6 +134,10 @@ try {
       await entry.focus();
       await page.keyboard.press("Enter");
       await page.waitForURL(/#scene-truman-sc-day-10909$/);
+      if (await page.locator(".filmReadingAppendix:not([open])").count()) {
+        const appendix = page.locator(".filmReadingAppendix");
+        await appendix.locator(":scope > summary").click();
+      }
       const scene = page.locator("#scene-truman-sc-day-10909");
       await anchorSettled(page, "#scene-truman-sc-day-10909");
       assert.equal(await page.evaluate(() => document.activeElement?.id), "scene-truman-sc-day-10909", "scene target receives focus");
@@ -168,7 +172,14 @@ try {
       assert.equal(await page.locator("#evidence-truman-ev-wall").count(), 0, "NONE must not reveal ending evidence");
     });
     await check(`${width}px ${js ? "JS" : "no JS"} six readings and native tables`, async () => {
+      if (await page.locator(".filmReadingAppendix:not([open])").count()) {
+        const appendix = page.locator(".filmReadingAppendix");
+        await appendix.locator(":scope > summary").click();
+      }
       const details = page.locator("#scene-lenses-truman-sc-day-10909");
+      if (!(await details.evaluate((el) => el.open))) {
+        await details.locator("> summary").click();
+      }
       assert.equal(await details.getAttribute("open"), "");
       assert.deepEqual(await details.locator("li strong").allTextContents(), ["История", "Люди", "Отношения", "Идеи", "Моральный мир", "Мастерство"]);
       assert.match(await details.innerText(), /один эпизод, а не отдельные полные разборы/i);
@@ -187,6 +198,11 @@ try {
     });
     await check(`${width}px ${js ? "JS" : "no JS"} article columns by keyboard`, async () => {
       await page.goto(`${base}/films/the-truman-show/article?spoilers=full`, { waitUntil: "load" });
+      for (const d of await page.locator("details:has(.articleTableFigure)").all()) {
+        if (!(await d.evaluate((el) => el.open))) {
+          await d.locator("> summary").click();
+        }
+      }
       for (const figure of await page.locator(".articleTableFigure").all()) {
         assert.equal(await figure.locator(".articleTableScrollHint").isVisible(), true);
         const viewport = figure.locator(".articleTableViewport");
@@ -238,6 +254,10 @@ try {
       await craftPage.goto(`${base}/films/the-truman-show?spoilers=none`, { waitUntil: "load" });
       assert.equal(await craftPage.locator(".filmCraftDetail").count(), 0, "MINOR craft detail must not enter NONE DOM");
       await craftPage.goto(`${base}/films/the-truman-show?spoilers=minor`, { waitUntil: "load" });
+      if (await craftPage.locator(".filmReadingAppendix:not([open])").count()) {
+        const appendix = craftPage.locator(".filmReadingAppendix");
+        await appendix.locator(":scope > summary").click();
+      }
       const detail = craftPage.locator(".filmCraftDetail");
       assert.equal(await detail.count(), 1);
       await detail.locator("summary").focus(); await craftPage.keyboard.press("Enter");
@@ -254,6 +274,11 @@ try {
   page = await context.newPage();
   await check("CSS zoom 200% layout stress: measurement columns still reachable", async () => {
     await page.goto(`${base}/films/the-truman-show/article?spoilers=full`, { waitUntil: "load" });
+    for (const d of await page.locator("details:has(.articleTableViewport)").all()) {
+      if (!(await d.evaluate((el) => el.open))) {
+        await d.locator("> summary").click();
+      }
+    }
     await page.addStyleTag({ content: "html { zoom: 2 }" });
     const viewport = page.locator(".articleTableViewport").first();
     await viewport.scrollIntoViewIfNeeded();

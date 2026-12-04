@@ -1,8 +1,15 @@
+import { ClaimLedgerNote } from "@/components/claim-ledger-note";
 import { VerdictCore } from "@/components/experience/verdict-core";
+import type { FilmModuleRenderContext } from "@/components/film-modules/module-components";
 import type { FinalSynthesisModule } from "@/lib/film-package";
-import { confidenceLabels } from "@/lib/presentation-labels";
 
-export function FinalSynthesisModuleView({ module }: { module: FinalSynthesisModule }) {
+export function FinalSynthesisModuleView({
+  module,
+  context,
+}: {
+  module: FinalSynthesisModule;
+  context?: FilmModuleRenderContext;
+}) {
   return (
     <section id={module.id} className="sectionShell sectionRule filmModule filmFinalSynthesis">
       <div className="sectionIndex">{module.eyebrow ?? "Итоговый синтез"}</div>
@@ -26,7 +33,8 @@ export function FinalSynthesisModuleView({ module }: { module: FinalSynthesisMod
       </div>
 
       <div className="filmFinalVerdict">
-        <span className="microLabel">Итоговый синтез / достоверность {confidenceLabels[module.confidence]}</span>
+        <span className="microLabel">Итоговый синтез</span>
+        <ClaimLedgerNote stated={module.confidence} support={module.support} evidenceById={context?.evidenceById} />
         <p>{module.verdict}</p>
         {module.qualifications.length > 0 ? (
           <ul>

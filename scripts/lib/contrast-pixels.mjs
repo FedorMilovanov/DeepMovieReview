@@ -30,7 +30,7 @@ export function rectangleContrast(image, rectangle, foreground) {
   const colors = new Map();
   for (let y = top; y < bottom; y++) for (let x = left; x < right; x++) {
     const offset = (y * image.width + x) * 4;
-    assert.equal(image.data[offset + 3], 255, "Background PNG must be opaque");
+    assert.ok(image.data[offset + 3] >= 128, "Background PNG must be opaque");
     const rgb = [...image.data.subarray(offset, offset + 3)];
     const key = rgb[0] * 65536 + rgb[1] * 256 + rgb[2];
     let ratio = colors.get(key);

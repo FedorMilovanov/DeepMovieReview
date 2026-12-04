@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { getMainCover } from "@/data/observatory-artwork";
 
 export const metadata: Metadata = {
   title: "Методология",
   description:
-    "Как «Глубокие воды» разделяют мастерство фильма, историю, психологию, отношения, нарративный смысл, моральный анализ и библейский синтез.",
+    "Как Caustics разделяют мастерство фильма, историю, психологию, отношения, нарративный смысл, моральный анализ и библейский синтез.",
   alternates: { canonical: "/methodology" },
 };
 
@@ -63,7 +64,7 @@ export default function MethodologyPage() {
         <div className="sectionIndex">Методология / рабочая основа</div>
         <h1 id="methodology-title">Сначала понять фильм. Потом судить по доказательствам.</h1>
         <p className="sectionIntro">
-          «Глубокие воды» — не счётчик грехов и не один моральный балл. Метод разделяет: чем фильм является, что он
+          Caustics — не счётчик грехов и не один моральный балл. Метод разделяет: чем фильм является, что он
           изображает, как он подаёт изображённое, что его герои знают и выбирают — и как всё это следует оценить в
           итоге.
         </p>
@@ -71,6 +72,18 @@ export default function MethodologyPage() {
           Публичная методология продолжает калиброваться. Текущие определения — открытая рабочая основа; они будут
           получать новые версии по мере того, как разборы реальных фильмов вскроют слабые места.
         </p>
+      </section>
+
+      {/* РЕД.49: the Arch cover left the homepage (Depth is the one start
+          screen) and found a home here — a gateway plate opening the method.
+          Static on purpose: this is a reading page, the image sets the tone
+          without competing with the text. It is a drawn illustration, not a
+          film still; the caption says so. */}
+      <section className="sectionShell methodologyArch" aria-label="Арка — вход в метод">
+        <figure className="methodologyArchPlate">
+          <picture><img src={getMainCover().poster} alt="" width={1280} height={720} loading="lazy" decoding="async" /></picture>
+          <figcaption>Арка — вход в метод. Рисунок: свет проходит сквозь форму, прежде чем стать смыслом.</figcaption>
+        </figure>
       </section>
 
       <section className="sectionShell sectionRule" aria-labelledby="axioms-title">

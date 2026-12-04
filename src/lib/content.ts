@@ -36,4 +36,5 @@ export type ShellFilm = {
   premise: string;
   thesisQuestion: string;
   status: "fixture" | "draft" | "published";
+  catalogTeaser?: string;
 };
