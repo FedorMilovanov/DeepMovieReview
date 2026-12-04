@@ -1,0 +1,84 @@
+{
+  "sha": "21b9aab",
+  "run": 47269484343,
+  "measuredAt": "2026-12-04T08:23:14.045689+00:00",
+  "runConclusion": "failure",
+  "jobs": [
+    {
+      "name": "Actual AT (macos-15)",
+      "conclusion": "success"
+    },
+    {
+      "name": "Actual AT (windows-2022)",
+      "conclusion": "success"
+    },
+    {
+      "name": "Full CodeQL (actions)",
+      "conclusion": "success"
+    },
+    {
+      "name": "Full CodeQL (javascript)",
+      "conclusion": "success"
+    },
+    {
+      "name": "Full CodeQL (python)",
+      "conclusion": "success"
+    },
+    {
+      "name": "Native iOS Safari",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Rendered contrast (chromium)",
+      "conclusion": "success"
+    },
+    {
+      "name": "Rendered contrast (firefox)",
+      "conclusion": "success"
+    },
+    {
+      "name": "Rendered contrast (webkit)",
+      "conclusion": "cancelled"
+    },
+    {
+      "name": "Swift CodeQL (native test harness)",
+      "conclusion": "success"
+    },
+    {
+      "name": "app-shell",
+      "conclusion": "success"
+    }
+  ],
+  "flipsFromPreviousHead": [
+    {
+      "job": "Actual AT (macos-15)",
+      "on913164d": "failure",
+      "on21b9aab": "success"
+    },
+    {
+      "job": "Full CodeQL (javascript)",
+      "on913164d": "failure",
+      "on21b9aab": "success"
+    },
+    {
+      "job": "Native iOS Safari",
+      "on913164d": "success",
+      "on21b9aab": "failure"
+    },
+    {
+      "job": "Rendered contrast (webkit)",
+      "on913164d": "success",
+      "on21b9aab": "cancelled"
+    },
+    {
+      "job": "app-shell",
+      "on913164d": "cancelled",
+      "on21b9aab": "success"
+    }
+  ],
+  "verified": {
+    "codeqlJavascriptFindingFixed": true,
+    "w54ReadinessGateRanOnHost": true
+  },
+  "note": "CodeQL javascript passed: the two R81 findings are gone, host-verified. Native iOS Safari failed later, in XCUITest, after the readiness gate had already passed."
+}

@@ -1,0 +1,25 @@
+{
+  "sha": "21b9aab",
+  "run": 47269484343,
+  "job": 144828285294,
+  "readVia": "scripts/read-evidence-receipt.mjs (W57), sha256 verified",
+  "readinessGate": {
+    "expected": "F-n_VWx9ByCvEkcVchrcv",
+    "status": 200,
+    "matches": true,
+    "reason": "served build manifest is byte-identical to the working tree"
+  },
+  "readinessGatePassedOnHost": true,
+  "failure": "XCTAssertFalse failed - Safari native onboarding remained visible after a real Close tap",
+  "failingTest": "testNativeScrollAndRail()",
+  "xcodebuildExit": 65,
+  "timedOut": false,
+  "productGesturesExercised": 0,
+  "screenshotsInReceipt": 0,
+  "device": "iPhone 17 Pro",
+  "iosVersion": "26.5",
+  "diagnosis": "Safari's own iOS 26 first-launch onboarding coachmark stayed visible after a real Close tap. This is browser setup, not the site: zero product gestures were exercised.",
+  "undetermined": "whether the tip was still animating out or genuinely stuck: the receipt carried no screenshot of the blocking overlay, so the two cannot be told apart",
+  "actionTaken": "W58 adds a real screen capture on both sides of the tap; the assertion itself is unchanged, because the evidence does not yet say which case it is",
+  "notClaimed": "no product defect is shown by this failure, and no product fix is claimed"
+}

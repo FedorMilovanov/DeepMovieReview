@@ -1,0 +1,24 @@
+{
+  "checkRun": 144844090449,
+  "parts": [
+    144844090449,
+    144844094608
+  ],
+  "annotationsRead": 1385,
+  "chunks": 1385,
+  "bytes": 4152713,
+  "sha256Verified": true,
+  "revision": "21b9aab3f0116e6382079fc16df7e9ef7455b31e",
+  "measured": {
+    "phase": "XCUITest native menus, scroll, scene and spoiler input on independent iPhone",
+    "failures": 1
+  },
+  "buildIdentity": {
+    "expected": "F-n_VWx9ByCvEkcVchrcv",
+    "status": 200,
+    "matches": true,
+    "reason": "served build manifest is byte-identical to the working tree"
+  },
+  "hostFailure": "AssertionError [ERR_ASSERTION]: XCUITest failed or timed out: {\"code\":65,\"signal\":null,\"timedOut\":false}",
+  "note": "W54 readiness gate executed on the host and passed; the iOS failure is a later XCUITest step"
+}

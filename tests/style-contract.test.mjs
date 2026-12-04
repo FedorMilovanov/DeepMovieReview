@@ -4922,3 +4922,161 @@ test("W56: a build id reaches the network only through a constant alphabet", asy
   assert.doesNotMatch(race, /answeredBy = \(await response\.text\(\)\)\.slice/);
   assert.match(race, /=== "FOREIGN SERVER" \? "FOREIGN SERVER" : "OTHER"/);
 });
+
+test("W57: an evidence receipt is read whole and verified, never partially", async () => {
+  const { parseManifest, assembleChunks, decodeReceipt, receiptCheckRunIds } = await import("../scripts/lib/evidence-receipt.mjs");
+  const { gzipSync } = await import("node:zlib");
+  const { createHash } = await import("node:crypto");
+  const { readFileSync: read } = await import("node:fs");
+
+  // Настоящая улика хоста: 1385 фрагментов в ДВУХ check-run. Ручной разбор
+  // дважды обманывался — сначала обрезкой, затем первой страницей из пяти.
+  const live = JSON.parse(read(
+    new URL("../docs/supermax/AUDITS/evidence/round82/receipt-read.json", import.meta.url), "utf8"));
+  assert.equal(live.chunks, 1385);
+  assert.equal(live.annotationsRead, 1385);
+  assert.deepEqual(live.parts, [144844090449, 144844094608]);
+  assert.equal(live.sha256Verified, true);
+  assert.equal(live.bytes, 4152713);
+  // Улика доказывает, что моя проверка готовности W54 исполнилась на хосте.
+  assert.equal(live.buildIdentity.matches, true);
+  assert.match(live.buildIdentity.reason, /byte-identical/);
+
+  const payload = { summary: { note: "receipt" }, scans: [], screenshots: [] };
+  const bytes = gzipSync(Buffer.from(JSON.stringify(payload), "utf8"));
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  const base64 = bytes.toString("base64");
+  const size = 40;
+  const pieces = base64.match(new RegExp(`.{1,${size}}`, "g"));
+  const manifest = { revision: "a".repeat(40), sha256, encoding: "gzip+base64", chunks: pieces.length, bytes: bytes.length };
+  const annotations = pieces.map((message, index) => ({ title: `chunk-${String(index + 1).padStart(4, "0")}`, message }));
+
+  const decoded = decodeReceipt({ manifest, annotations });
+  assert.deepEqual(decoded.payload, payload);
+  assert.equal(decoded.sha256, sha256);
+
+  // Порядок берётся из заголовка, а не из порядка выдачи.
+  const shuffled = [...annotations].reverse();
+  assert.deepEqual(decodeReceipt({ manifest, annotations: shuffled }).payload, payload);
+
+  // Недостающий фрагмент — ошибка, а не частичный результат.
+  assert.throws(() => decodeReceipt({ manifest, annotations: annotations.slice(0, -1) }), /Incomplete evidence: 1 of/);
+  // Разрыв нумерации ловится даже при верном количестве.
+  const gapped = annotations.map((row, index) => (index === 2 ? { ...row, title: "chunk-9999" } : row));
+  assert.throws(() => decodeReceipt({ manifest, annotations: gapped }), /Incomplete evidence/);
+  // Дубликат фрагмента — ошибка.
+  assert.throws(() => decodeReceipt({ manifest, annotations: [...annotations, annotations[0]] }), /Duplicate evidence chunk/);
+  // Подмена содержимого при том же числе фрагментов — ошибка по хешу.
+  const tampered = annotations.map((row, index) => (index === 1 ? { ...row, message: "A".repeat(row.message.length) } : row));
+  assert.throws(() => decodeReceipt({ manifest, annotations: tampered }), /sha256 mismatch/);
+  // Обрезанный поток с верным хешем невозможен, но число байт тоже сверяется.
+  assert.throws(() => decodeReceipt({ manifest: { ...manifest, bytes: bytes.length + 1 }, annotations }), /byte count mismatch/);
+  // ОБРЕЗАННЫЙ поток с хешем, пересчитанным по обрезанным байтам: проверка
+  // хеша проходит, поэтому распаковка обязана упасть сама. Без этого случая
+  // мутация с finishFlush=Z_SYNC_FLUSH выживает и выдаёт половину улики.
+  const truncated = bytes.subarray(0, bytes.length - 8);
+  const truncated64 = truncated.toString("base64");
+  const truncatedPieces = truncated64.match(/.{1,40}/g);
+  assert.throws(() => decodeReceipt({
+    manifest: { ...manifest, chunks: truncatedPieces.length, bytes: truncated.length,
+      sha256: createHash("sha256").update(truncated).digest("hex") },
+    annotations: truncatedPieces.map((message, index) => ({ title: `chunk-${String(index + 1).padStart(4, "0")}`, message })),
+  }), /not a complete gzip stream/);
+
+  // Не-gzip содержимое с пересчитанным хешем — всё равно ошибка.
+  const plain = Buffer.from("not gzip", "utf8");
+  const plain64 = plain.toString("base64");
+  assert.throws(() => decodeReceipt({
+    manifest: { ...manifest, chunks: 1, bytes: plain.length, sha256: createHash("sha256").update(plain).digest("hex") },
+    annotations: [{ title: "chunk-0001", message: plain64 }],
+  }), /not a complete gzip stream/);
+
+  // Манифест без обязательных полей не принимается за улику.
+  assert.equal(parseManifest(undefined), null);
+  assert.equal(parseManifest("not json"), null);
+  assert.equal(parseManifest(JSON.stringify({ encoding: "gzip+base64", chunks: 0, sha256 })), null);
+  assert.equal(parseManifest(JSON.stringify({ encoding: "raw", chunks: 1, sha256 })), null);
+  assert.equal(parseManifest(JSON.stringify({ encoding: "gzip+base64", chunks: 1, sha256: "zz" })), null);
+  assert.equal(parseManifest(JSON.stringify(manifest)).chunks, pieces.length);
+  assert.throws(() => decodeReceipt({ manifest: null, annotations }), /No evidence manifest/);
+
+  // Все объявленные части обязательны к чтению.
+  assert.deepEqual(receiptCheckRunIds({ parts: [{ id: 1 }, { id: 2 }] }, 1), [1, 2]);
+  assert.deepEqual(receiptCheckRunIds({}, 7), [7]);
+  assert.throws(() => assembleChunks([], manifest), /Incomplete evidence/);
+
+  // Идентификаторы частей приходят из удалённого манифеста и попадают в
+  // аргумент команды: всё, кроме целого положительного числа, отвергается.
+  for (const bad of ["--help", "1; rm -rf /", "1\n--flag", 0, -1, 1.5, null, undefined, {}, NaN]) {
+    assert.throws(() => receiptCheckRunIds({ parts: [{ id: bad }] }, 1), /Invalid evidence check-run id/);
+  }
+  assert.throws(() => receiptCheckRunIds({}, "--help"), /Invalid evidence check-run id/);
+
+  // Владелец/имя репозитория тоже уходит в аргумент: ведущее тире и пробелы
+  // отвергаются целиком, а не экранируются на месте.
+  const { safeRepository, readAllAnnotations } = await import("../scripts/read-evidence-receipt.mjs");
+  assert.equal(safeRepository("FedorMilovanov/DeepMovieReview"), "FedorMilovanov/DeepMovieReview");
+  for (const bad of ["--upload-pack=x/y", "a/b c", "a/b\nc", "/abs/path", "a/", "/b", "a//b", "", null, 42]) {
+    assert.equal(safeRepository(bad), null, `unsafe repository ${JSON.stringify(bad)} must be refused`);
+  }
+  // Негодный идентификатор не доходит до обращения к сети.
+  let fetched = 0;
+  assert.throws(() => readAllAnnotations("--help", () => { fetched++; return []; }), /Invalid check-run id/);
+  assert.equal(fetched, 0);
+
+  // Первая страница НИКОГДА не считается целым: чтение идёт до пустой.
+  const { safeApiPath } = await import("../scripts/read-evidence-receipt.mjs");
+  const pages = { 1: [{ title: "chunk-0001" }], 2: [{ title: "chunk-0002" }], 3: [] };
+  const asked = [];
+  const all = readAllAnnotations(123, page => { asked.push(page); return pages[page]; });
+  assert.deepEqual(asked, [1, 2, 3]);
+  assert.equal(all.length, 2);
+  // Ровно заполненная последняя страница не останавливает чтение.
+  const full = readAllAnnotations(123, page => (page <= 2 ? [{ title: `chunk-000${page}` }] : []));
+  assert.equal(full.length, 2);
+
+  // Путь API принимает только постоянную форму с целыми числами.
+  assert.equal(safeApiPath("/check-runs/123"), "/check-runs/123");
+  assert.equal(safeApiPath("/check-runs/123/annotations?per_page=100&page=2"), "/check-runs/123/annotations?per_page=100&page=2");
+  for (const bad of ["/check-runs/--help", "/check-runs/1; rm -rf /", "/check-runs/1/annotations?per_page=100&page=1 x",
+    "/repos/x/y", "/check-runs/", "/check-runs/1/../../secrets", "", null, 42]) {
+    assert.equal(safeApiPath(bad), null, `unsafe API path ${JSON.stringify(bad)} must be refused`);
+  }
+});
+
+test("W58: the hosted iOS failure is browser setup, and its blind spot is recorded", async () => {
+  const { readFileSync: read } = await import("node:fs");
+  const diagnosis = JSON.parse(read(
+    new URL("../docs/supermax/AUDITS/evidence/round82/ios-onboarding-failure.json", import.meta.url), "utf8"));
+
+  // Моя проверка готовности W54 исполнилась на хосте и прошла, а не только локально.
+  assert.equal(diagnosis.readinessGatePassedOnHost, true);
+  assert.equal(diagnosis.readinessGate.matches, true);
+  // Провал — в нативном Safari, а не в продукте: жестов продукта не было вовсе.
+  assert.match(diagnosis.failure, /Safari native onboarding remained visible/);
+  assert.equal(diagnosis.productGesturesExercised, 0);
+  assert.equal(diagnosis.xcodebuildExit, 65);
+  assert.equal(diagnosis.timedOut, false);
+  // Слепое пятно: снимка блокирующей накладки в улике нет.
+  assert.equal(diagnosis.screenshotsInReceipt, 0);
+  assert.match(diagnosis.undetermined, /animating out or genuinely stuck/);
+  assert.match(diagnosis.notClaimed, /no product defect is shown/);
+
+  // Диагноз не меняет вердикт: добавлены только снимки на пути провала.
+  const swift = read(new URL("../scripts/ios-native-ui/Tests/NativeGestureTests.swift", import.meta.url), "utf8");
+  assert.match(swift, /capture\("DMR-safari-onboarding-before-close"\)/);
+  assert.match(swift, /capture\("DMR-safari-onboarding-after-close"\)/);
+  // Само утверждение осталось прежним — ожидание не добавлено наугад.
+  assert.match(swift, /XCTAssertFalse\(safariOnboarding\.exists,\s*\n\s*"Safari native onboarding remained visible after a real Close tap"\)/);
+
+  // Вердикт хоста прочитан целиком, и находки CodeQL действительно сняты.
+  const verdict = JSON.parse(read(
+    new URL("../docs/supermax/AUDITS/evidence/round82/ci-verdict-21b9aab.json", import.meta.url), "utf8"));
+  assert.equal(verdict.verified.codeqlJavascriptFindingFixed, true);
+  const byName = Object.fromEntries(verdict.jobs.map(job => [job.name, job.conclusion]));
+  assert.equal(byName["Full CodeQL (javascript)"], "success");
+  assert.equal(byName["Native iOS Safari"], "failure");
+  // Подпись задержки load на этой голове НЕ повторилась ни в одном канале.
+  assert.equal(byName["app-shell"], "success");
+  assert.equal(byName["Actual AT (macos-15)"], "success");
+});

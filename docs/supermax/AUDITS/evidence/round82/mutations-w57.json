@@ -1,0 +1,55 @@
+{
+  "file": "scripts/lib/evidence-receipt.mjs",
+  "sha256": "664c0620ff832ff0948ca0162cacde0bf0f31d52e3562b44854ec708303b5c41",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M170 missing chunks tolerated",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M171 sha256 not compared",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M172 byte count not compared",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M173 duplicate chunk accepted",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M174 order taken from arrival not title",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M175 truncated gzip accepted",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M176 only the first part read",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M177 manifest without sha accepted",
+      "killed": true,
+      "failingTests": 1
+    }
+  ],
+  "firstRunSurvivors": {
+    "survived": [
+      "M175 truncated gzip accepted"
+    ],
+    "cause": "no case truncated the stream while keeping a matching hash, so the hash check masked the decompression guard",
+    "repair": "a truncated stream with a recomputed sha256 and byte count is now executed",
+    "secondRun": "8/8 killed"
+  }
+}
