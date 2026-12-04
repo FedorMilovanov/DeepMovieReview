@@ -1,0 +1,50 @@
+{
+ "no-claims": {
+  "located": 303,
+  "split": 7,
+  "fixable": 6,
+  "routes": "making+truman+methodology"
+ },
+ "no-time": {
+  "located": 303,
+  "split": 2,
+  "fixable": 1,
+  "routes": "making+truman+methodology"
+ },
+ "no-myth": {
+  "located": 303,
+  "split": 3,
+  "fixable": 2,
+  "routes": "making+truman+methodology"
+ },
+ "no-lens": {
+  "located": 303,
+  "split": 2,
+  "fixable": 1,
+  "routes": "making+truman+methodology"
+ },
+ "no-src": {
+  "located": 303,
+  "split": 1,
+  "fixable": 0,
+  "routes": "making+truman+methodology"
+ },
+ "kidsonly": {
+  "located": 303,
+  "split": 11,
+  "fixable": 10,
+  "routes": "making+truman+methodology"
+ },
+ "h1-labelafter": {
+  "located": 303,
+  "split": 1,
+  "fixable": 0,
+  "routes": "making+truman+methodology"
+ },
+ "h2-labeldirect": {
+  "located": 303,
+  "split": 1,
+  "fixable": 0,
+  "routes": "making+truman+methodology"
+ }
+}

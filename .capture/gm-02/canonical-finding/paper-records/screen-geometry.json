@@ -1,0 +1,257 @@
+[
+ {
+  "width": 390,
+  "name": "making",
+  "aa": true,
+  "ab": true,
+  "el": 2614,
+  "height": 121293,
+  "printMatches": false,
+  "removed": [
+   {
+    "cond": "print",
+    "sel": "html body .appShell :where(.characterGrid, .coverReel), html body .appShell :where(.eviden",
+    "body": "break-inside: avoid;"
+   }
+  ],
+  "firstDiff": null
+ },
+ {
+  "width": 390,
+  "name": "truman",
+  "aa": true,
+  "ab": true,
+  "el": 1148,
+  "height": 33831,
+  "printMatches": false,
+  "removed": [
+   {
+    "cond": "print",
+    "sel": "html body .appShell :where(.characterGrid, .coverReel), html body .appShell :where(.eviden",
+    "body": "break-inside: avoid;"
+   }
+  ],
+  "firstDiff": null
+ },
+ {
+  "width": 390,
+  "name": "fast",
+  "aa": true,
+  "ab": true,
+  "el": 933,
+  "height": 24710,
+  "printMatches": false,
+  "removed": [
+   {
+    "cond": "print",
+    "sel": "html body .appShell :where(.characterGrid, .coverReel), html body .appShell :where(.eviden",
+    "body": "break-inside: avoid;"
+   }
+  ],
+  "firstDiff": null
+ },
+ {
+  "width": 390,
+  "name": "methodology",
+  "aa": true,
+  "ab": true,
+  "el": 274,
+  "height": 8216,
+  "printMatches": false,
+  "removed": [
+   {
+    "cond": "print",
+    "sel": "html body .appShell :where(.characterGrid, .coverReel), html body .appShell :where(.eviden",
+    "body": "break-inside: avoid;"
+   }
+  ],
+  "firstDiff": null
+ },
+ {
+  "width": 390,
+  "name": "home",
+  "aa": true,
+  "ab": true,
+  "el": 287,
+  "height": 3919,
+  "printMatches": false,
+  "removed": [
+   {
+    "cond": "print",
+    "sel": "html body .appShell :where(.characterGrid, .coverReel), html body .appShell :where(.eviden",
+    "body": "break-inside: avoid;"
+   }
+  ],
+  "firstDiff": null
+ },
+ {
+  "width": 768,
+  "name": "making",
+  "aa": true,
+  "ab": true,
+  "el": 2614,
+  "height": 79967,
+  "printMatches": false,
+  "removed": [
+   {
+    "cond": "print",
+    "sel": "html body .appShell :where(.characterGrid, .coverReel), html body .appShell :where(.eviden",
+    "body": "break-inside: avoid;"
+   }
+  ],
+  "firstDiff": null
+ },
+ {
+  "width": 768,
+  "name": "truman",
+  "aa": true,
+  "ab": true,
+  "el": 1148,
+  "height": 24391,
+  "printMatches": false,
+  "removed": [
+   {
+    "cond": "print",
+    "sel": "html body .appShell :where(.characterGrid, .coverReel), html body .appShell :where(.eviden",
+    "body": "break-inside: avoid;"
+   }
+  ],
+  "firstDiff": null
+ },
+ {
+  "width": 768,
+  "name": "fast",
+  "aa": true,
+  "ab": true,
+  "el": 933,
+  "height": 18175,
+  "printMatches": false,
+  "removed": [
+   {
+    "cond": "print",
+    "sel": "html body .appShell :where(.characterGrid, .coverReel), html body .appShell :where(.eviden",
+    "body": "break-inside: avoid;"
+   }
+  ],
+  "firstDiff": null
+ },
+ {
+  "width": 768,
+  "name": "methodology",
+  "aa": true,
+  "ab": true,
+  "el": 274,
+  "height": 6288,
+  "printMatches": false,
+  "removed": [
+   {
+    "cond": "print",
+    "sel": "html body .appShell :where(.characterGrid, .coverReel), html body .appShell :where(.eviden",
+    "body": "break-inside: avoid;"
+   }
+  ],
+  "firstDiff": null
+ },
+ {
+  "width": 768,
+  "name": "home",
+  "aa": true,
+  "ab": true,
+  "el": 287,
+  "height": 3003,
+  "printMatches": false,
+  "removed": [
+   {
+    "cond": "print",
+    "sel": "html body .appShell :where(.characterGrid, .coverReel), html body .appShell :where(.eviden",
+    "body": "break-inside: avoid;"
+   }
+  ],
+  "firstDiff": null
+ },
+ {
+  "width": 1440,
+  "name": "making",
+  "aa": true,
+  "ab": true,
+  "el": 2614,
+  "height": 81105,
+  "printMatches": false,
+  "removed": [
+   {
+    "cond": "print",
+    "sel": "html body .appShell :where(.characterGrid, .coverReel), html body .appShell :where(.eviden",
+    "body": "break-inside: avoid;"
+   }
+  ],
+  "firstDiff": null
+ },
+ {
+  "width": 1440,
+  "name": "truman",
+  "aa": true,
+  "ab": true,
+  "el": 1148,
+  "height": 24781,
+  "printMatches": false,
+  "removed": [
+   {
+    "cond": "print",
+    "sel": "html body .appShell :where(.characterGrid, .coverReel), html body .appShell :where(.eviden",
+    "body": "break-inside: avoid;"
+   }
+  ],
+  "firstDiff": null
+ },
+ {
+  "width": 1440,
+  "name": "fast",
+  "aa": true,
+  "ab": true,
+  "el": 933,
+  "height": 18778,
+  "printMatches": false,
+  "removed": [
+   {
+    "cond": "print",
+    "sel": "html body .appShell :where(.characterGrid, .coverReel), html body .appShell :where(.eviden",
+    "body": "break-inside: avoid;"
+   }
+  ],
+  "firstDiff": null
+ },
+ {
+  "width": 1440,
+  "name": "methodology",
+  "aa": true,
+  "ab": true,
+  "el": 274,
+  "height": 7055,
+  "printMatches": false,
+  "removed": [
+   {
+    "cond": "print",
+    "sel": "html body .appShell :where(.characterGrid, .coverReel), html body .appShell :where(.eviden",
+    "body": "break-inside: avoid;"
+   }
+  ],
+  "firstDiff": null
+ },
+ {
+  "width": 1440,
+  "name": "home",
+  "aa": true,
+  "ab": true,
+  "el": 287,
+  "height": 2499,
+  "printMatches": false,
+  "removed": [
+   {
+    "cond": "print",
+    "sel": "html body .appShell :where(.characterGrid, .coverReel), html body .appShell :where(.eviden",
+    "body": "break-inside: avoid;"
+   }
+  ],
+  "firstDiff": null
+ }
+]

@@ -1,0 +1,170 @@
+{
+ "before": {
+  "located": 337,
+  "split": 12,
+  "fixable": 11,
+  "splits": [
+   {
+    "route": "making",
+    "first": 2,
+    "last": 3,
+    "height": 128,
+    "chain": "li < ul < details.productionParagraphClaims < div.productionParagraph"
+   },
+   {
+    "route": "making",
+    "first": 6,
+    "last": 7,
+    "height": 186,
+    "chain": "li < ol < figure.productionTimeline < div.articleBody"
+   },
+   {
+    "route": "making",
+    "first": 8,
+    "last": 9,
+    "height": 128,
+    "chain": "li < ul < details.productionParagraphClaims < div.productionParagraph"
+   },
+   {
+    "route": "making",
+    "first": 10,
+    "last": 11,
+    "height": 128,
+    "chain": "li < ul < details.productionParagraphClaims < div.productionParagraph"
+   },
+   {
+    "route": "making",
+    "first": 12,
+    "last": 13,
+    "height": 128,
+    "chain": "li < ul < details.productionParagraphClaims < div.productionParagraph"
+   },
+   {
+    "route": "making",
+    "first": 27,
+    "last": 28,
+    "height": 128,
+    "chain": "li < ul < details.productionParagraphClaims < div.productionParagraph"
+   },
+   {
+    "route": "making",
+    "first": 36,
+    "last": 37,
+    "height": 128,
+    "chain": "li < ul < details.productionParagraphClaims < div.productionParagraph"
+   },
+   {
+    "route": "making",
+    "first": 42,
+    "last": 43,
+    "height": 331,
+    "chain": "article.productionMyth < div.productionMythList < figure.productionMyths < div.articleBody"
+   },
+   {
+    "route": "making",
+    "first": 45,
+    "last": 46,
+    "height": 306,
+    "chain": "article.productionMyth < div.productionMythList < figure.productionMyths < div.articleBody"
+   },
+   {
+    "route": "methodology",
+    "first": 4,
+    "last": 5,
+    "height": 1059,
+    "chain": "div.methodologyLensList < section.sectionShell.sectionRule < main < div.appShell"
+   },
+   {
+    "route": "truman",
+    "first": 9,
+    "last": 10,
+    "height": 153,
+    "chain": "li < ul < details.sceneLensDetails < section.sectionShell.sectionRule"
+   },
+   {
+    "route": "truman",
+    "first": 17,
+    "last": 18,
+    "height": 105,
+    "chain": "li < ol.filmSourceList < section.sectionShell.sectionRule < details.sectionShell.filmReadingAppendix"
+   }
+  ]
+ },
+ "c-avoidonly": {
+  "located": 337,
+  "split": 2,
+  "fixable": 1,
+  "splits": [
+   {
+    "route": "methodology",
+    "first": 4,
+    "last": 5,
+    "height": 1059,
+    "chain": "div.methodologyLensList < section.sectionShell.sectionRule < main < div.appShell"
+   },
+   {
+    "route": "truman",
+    "first": 18,
+    "last": 19,
+    "height": 175,
+    "chain": "li < ol.filmSourceList < section.sectionShell.sectionRule < details.sectionShell.filmReadingAppendix"
+   }
+  ]
+ },
+ "a-minimal": {
+  "located": 338,
+  "split": 1,
+  "fixable": 0,
+  "splits": [
+   {
+    "route": "methodology",
+    "first": 4,
+    "last": 5,
+    "height": 1059,
+    "chain": "div.methodologyLensList < section.sectionShell.sectionRule < main < div.appShell"
+   }
+  ]
+ },
+ "f-srckids": {
+  "located": 337,
+  "split": 1,
+  "fixable": 0,
+  "splits": [
+   {
+    "route": "methodology",
+    "first": 4,
+    "last": 5,
+    "height": 1059,
+    "chain": "div.methodologyLensList < section.sectionShell.sectionRule < main < div.appShell"
+   }
+  ]
+ },
+ "e-items": {
+  "located": 337,
+  "split": 1,
+  "fixable": 0,
+  "splits": [
+   {
+    "route": "methodology",
+    "first": 4,
+    "last": 5,
+    "height": 1059,
+    "chain": "div.methodologyLensList < section.sectionShell.sectionRule < main < div.appShell"
+   }
+  ]
+ },
+ "shipped": {
+  "located": 337,
+  "split": 1,
+  "fixable": 0,
+  "splits": [
+   {
+    "route": "methodology",
+    "first": 4,
+    "last": 5,
+    "height": 1059,
+    "chain": "div.methodologyLensList < section.sectionShell.sectionRule < main < div.appShell"
+   }
+  ]
+ }
+}

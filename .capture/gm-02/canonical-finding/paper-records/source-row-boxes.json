@@ -1,0 +1,422 @@
+[
+ {
+  "i": 0,
+  "head": "издание фильмаViewing master: The Truman",
+  "h": 223,
+  "display": "grid",
+  "breakInside": "avoid",
+  "cols": "177.688px 592.312px",
+  "rows": "189.703px",
+  "kidCount": 2,
+  "kids": [
+   {
+    "tag": "SPAN",
+    "cls": "microLabel",
+    "h": 190,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "",
+    "h": 190,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   }
+  ]
+ },
+ {
+  "i": 1,
+  "head": "исследовательский источник · база / ката",
+  "h": 125,
+  "display": "grid",
+  "breakInside": "avoid",
+  "cols": "177.688px 592.312px",
+  "rows": "92.4219px",
+  "kidCount": 2,
+  "kids": [
+   {
+    "tag": "SPAN",
+    "cls": "microLabel",
+    "h": 92,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "",
+    "h": 92,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "head": "исследовательский источник · база / ката",
+  "h": 102,
+  "display": "grid",
+  "breakInside": "avoid",
+  "cols": "177.688px 592.312px",
+  "rows": "68.9062px",
+  "kidCount": 2,
+  "kids": [
+   {
+    "tag": "SPAN",
+    "cls": "microLabel",
+    "h": 69,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "",
+    "h": 69,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   }
+  ]
+ },
+ {
+  "i": 3,
+  "head": "исследовательский источник · первичный м",
+  "h": 125,
+  "display": "grid",
+  "breakInside": "avoid",
+  "cols": "177.688px 592.312px",
+  "rows": "92.4219px",
+  "kidCount": 2,
+  "kids": [
+   {
+    "tag": "SPAN",
+    "cls": "microLabel",
+    "h": 92,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "",
+    "h": 92,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "head": "исследовательский источник · институцион",
+  "h": 102,
+  "display": "grid",
+  "breakInside": "avoid",
+  "cols": "177.688px 592.312px",
+  "rows": "68.9062px",
+  "kidCount": 2,
+  "kids": [
+   {
+    "tag": "SPAN",
+    "cls": "microLabel",
+    "h": 69,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "",
+    "h": 69,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   }
+  ]
+ },
+ {
+  "i": 5,
+  "head": "исследовательский источник · первичный м",
+  "h": 102,
+  "display": "grid",
+  "breakInside": "avoid",
+  "cols": "177.688px 592.312px",
+  "rows": "68.9062px",
+  "kidCount": 2,
+  "kids": [
+   {
+    "tag": "SPAN",
+    "cls": "microLabel",
+    "h": 69,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "",
+    "h": 69,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   }
+  ]
+ },
+ {
+  "i": 6,
+  "head": "исследовательский источник · первичный м",
+  "h": 125,
+  "display": "grid",
+  "breakInside": "avoid",
+  "cols": "177.688px 592.312px",
+  "rows": "92.4219px",
+  "kidCount": 2,
+  "kids": [
+   {
+    "tag": "SPAN",
+    "cls": "microLabel",
+    "h": 92,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "",
+    "h": 92,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   }
+  ]
+ },
+ {
+  "i": 7,
+  "head": "исследовательский источник · база / ката",
+  "h": 96,
+  "display": "grid",
+  "breakInside": "avoid",
+  "cols": "177.688px 592.312px",
+  "rows": "63.0625px",
+  "kidCount": 2,
+  "kids": [
+   {
+    "tag": "SPAN",
+    "cls": "microLabel",
+    "h": 63,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "",
+    "h": 63,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   }
+  ]
+ },
+ {
+  "i": 8,
+  "head": "исследовательский источник · база / ката",
+  "h": 96,
+  "display": "grid",
+  "breakInside": "avoid",
+  "cols": "177.688px 592.312px",
+  "rows": "63.0625px",
+  "kidCount": 2,
+  "kids": [
+   {
+    "tag": "SPAN",
+    "cls": "microLabel",
+    "h": 63,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "",
+    "h": 63,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   }
+  ]
+ },
+ {
+  "i": 9,
+  "head": "исследовательский источник · первичный м",
+  "h": 105,
+  "display": "grid",
+  "breakInside": "avoid",
+  "cols": "177.688px 592.312px",
+  "rows": "72.125px",
+  "kidCount": 2,
+  "kids": [
+   {
+    "tag": "SPAN",
+    "cls": "microLabel",
+    "h": 72,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "",
+    "h": 72,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   }
+  ]
+ },
+ {
+  "i": 10,
+  "head": "исследовательский источник · третичный /",
+  "h": 125,
+  "display": "grid",
+  "breakInside": "avoid",
+  "cols": "177.688px 592.312px",
+  "rows": "92.4219px",
+  "kidCount": 2,
+  "kids": [
+   {
+    "tag": "SPAN",
+    "cls": "microLabel",
+    "h": 92,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "",
+    "h": 92,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   }
+  ]
+ },
+ {
+  "i": 11,
+  "head": "исследовательский источник · профессиона",
+  "h": 102,
+  "display": "grid",
+  "breakInside": "avoid",
+  "cols": "177.688px 592.312px",
+  "rows": "68.9062px",
+  "kidCount": 2,
+  "kids": [
+   {
+    "tag": "SPAN",
+    "cls": "microLabel",
+    "h": 69,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "",
+    "h": 69,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   }
+  ]
+ },
+ {
+  "i": 12,
+  "head": "исследовательский источник · база / ката",
+  "h": 125,
+  "display": "grid",
+  "breakInside": "avoid",
+  "cols": "177.688px 592.312px",
+  "rows": "92.4219px",
+  "kidCount": 2,
+  "kids": [
+   {
+    "tag": "SPAN",
+    "cls": "microLabel",
+    "h": 92,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "",
+    "h": 92,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   }
+  ]
+ },
+ {
+  "i": 13,
+  "head": "исследовательский источник · профессиона",
+  "h": 125,
+  "display": "grid",
+  "breakInside": "avoid",
+  "cols": "177.688px 592.312px",
+  "rows": "92.4219px",
+  "kidCount": 2,
+  "kids": [
+   {
+    "tag": "SPAN",
+    "cls": "microLabel",
+    "h": 92,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "",
+    "h": 92,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   }
+  ]
+ },
+ {
+  "i": 14,
+  "head": "редакционная заметкаРедакционная записка",
+  "h": 176,
+  "display": "grid",
+  "breakInside": "avoid",
+  "cols": "177.688px 592.312px",
+  "rows": "142.672px",
+  "kidCount": 2,
+  "kids": [
+   {
+    "tag": "SPAN",
+    "cls": "microLabel",
+    "h": 143,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   },
+   {
+    "tag": "DIV",
+    "cls": "",
+    "h": 143,
+    "display": "block",
+    "breakInside": "auto",
+    "cols": "none"
+   }
+  ]
+ }
+]

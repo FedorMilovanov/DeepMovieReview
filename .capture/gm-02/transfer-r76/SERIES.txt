@@ -40,3 +40,7 @@ C46b-paper-sources-test.patch
 
 C47-paper-folio.patch
 C47b-paper-folio-test.patch
+
+C48-paper-records.patch
+C48b-paper-records-test.patch
+C48c-folio-contrast.patch

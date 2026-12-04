@@ -1,0 +1,17 @@
+diff --git a/src/styles/shell/paper-folio.css b/src/styles/shell/paper-folio.css
+index 9173579..8fd24fe 100644
+--- a/src/styles/shell/paper-folio.css
++++ b/src/styles/shell/paper-folio.css
+@@ -19,9 +19,9 @@
+  * injected one, with `content()`, `content(text)` and a literal alike. A title
+  * that appears on no sheet is worse than no title, so the folio ships alone.
+  *
+- * 8pt at #404040 is 9.74:1 on the stock — the same ink the paper reset gives
+- * secondary text, and legible without becoming a heading. Tabular figures keep
+- * the number from shifting as the digits change.
++ * 8pt at #404040 is 10.37:1 on the stock — the paper reset prints on #fff, and
++ * this is the same ink it gives secondary text, legible without becoming a
++ * heading. Tabular figures keep the number from shifting as the digits change.
+  */
+ 
+ @media print {

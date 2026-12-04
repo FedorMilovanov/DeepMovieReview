@@ -1,0 +1,167 @@
+[
+ {
+  "width": 390,
+  "name": "making",
+  "aa": false,
+  "ab": false,
+  "removed": 1,
+  "media": [
+   "print"
+  ],
+  "height": 121293
+ },
+ {
+  "width": 390,
+  "name": "truman",
+  "aa": false,
+  "ab": false,
+  "removed": 1,
+  "media": [
+   "print"
+  ],
+  "height": 33831
+ },
+ {
+  "width": 390,
+  "name": "fast",
+  "aa": false,
+  "ab": false,
+  "removed": 1,
+  "media": [
+   "print"
+  ],
+  "height": 24710
+ },
+ {
+  "width": 390,
+  "name": "methodology",
+  "aa": false,
+  "ab": false,
+  "removed": 1,
+  "media": [
+   "print"
+  ],
+  "height": 8216
+ },
+ {
+  "width": 390,
+  "name": "home",
+  "aa": true,
+  "ab": true,
+  "removed": 1,
+  "media": [
+   "print"
+  ],
+  "height": 3919
+ },
+ {
+  "width": 768,
+  "name": "making",
+  "aa": true,
+  "ab": true,
+  "removed": 1,
+  "media": [
+   "print"
+  ],
+  "height": 79967
+ },
+ {
+  "width": 768,
+  "name": "truman",
+  "aa": false,
+  "ab": false,
+  "removed": 1,
+  "media": [
+   "print"
+  ],
+  "height": 24391
+ },
+ {
+  "width": 768,
+  "name": "fast",
+  "aa": true,
+  "ab": true,
+  "removed": 1,
+  "media": [
+   "print"
+  ],
+  "height": 18175
+ },
+ {
+  "width": 768,
+  "name": "methodology",
+  "aa": false,
+  "ab": false,
+  "removed": 1,
+  "media": [
+   "print"
+  ],
+  "height": 6288
+ },
+ {
+  "width": 768,
+  "name": "home",
+  "aa": true,
+  "ab": true,
+  "removed": 1,
+  "media": [
+   "print"
+  ],
+  "height": 3003
+ },
+ {
+  "width": 1440,
+  "name": "making",
+  "aa": true,
+  "ab": true,
+  "removed": 1,
+  "media": [
+   "print"
+  ],
+  "height": 81105
+ },
+ {
+  "width": 1440,
+  "name": "truman",
+  "aa": true,
+  "ab": true,
+  "removed": 1,
+  "media": [
+   "print"
+  ],
+  "height": 24781
+ },
+ {
+  "width": 1440,
+  "name": "fast",
+  "aa": true,
+  "ab": true,
+  "removed": 1,
+  "media": [
+   "print"
+  ],
+  "height": 18778
+ },
+ {
+  "width": 1440,
+  "name": "methodology",
+  "aa": true,
+  "ab": true,
+  "removed": 1,
+  "media": [
+   "print"
+  ],
+  "height": 7055
+ },
+ {
+  "width": 1440,
+  "name": "home",
+  "aa": true,
+  "ab": true,
+  "removed": 1,
+  "media": [
+   "print"
+  ],
+  "height": 2499
+ }
+]

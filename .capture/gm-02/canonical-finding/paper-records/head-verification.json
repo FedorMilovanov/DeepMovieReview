@@ -1,0 +1,43 @@
+{
+ "head": "9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+ "previousHead": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+ "pr": 160,
+ "headMovedDuringWave": true,
+ "headMove": "5765eed -> 9c63e19, docs-only (docs/supermax/ACCEPTANCE-MATRIX.md, +14 lines); 5765eed is an ancestor, no code changed",
+ "patches": {
+  "C48-paper-records.patch": 72,
+  "C48b-paper-records-test.patch": 123,
+  "C48c-folio-contrast.patch": 17
+ },
+ "prerequisite": "C43-paper-breaks.patch creates the sheet C48 edits; on a fresh head apply C43, then C48, then C48b",
+ "cleanApply": true,
+ "cssByteIdentical": true,
+ "guardByteIdentical": true,
+ "guardBytes": 6639,
+ "verifiedOn": [
+  "5765eed (with C43)",
+  "9c63e19 (with C43)"
+ ],
+ "gates": {
+  "regression": [
+   266,
+   0
+  ],
+  "regressionBase": [
+   265,
+   0
+  ],
+  "styleContract": [
+   101,
+   0
+  ],
+  "nodeSuite": [
+   165,
+   0
+  ],
+  "build": 0
+ },
+ "adaptation": "the head has no shell/paper.css, so the guard reads it under existsSync; the record rules, the cell rule and the import discipline are asserted unconditionally. C48c is separate because paper-folio.css only exists once C47 is applied.",
+ "environment": "the head pins minimatch 11.0.10; the shared sandbox tree carried 11.0.3, so each head worktree was given its own pinned copy",
+ "cssLines": 188
+}

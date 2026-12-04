@@ -1,0 +1,152 @@
+{
+ "e-items/none/0mm": {
+  "located": 301,
+  "split": 11,
+  "fixable": 11
+ },
+ "e-items/none/4mm": {
+  "located": 301,
+  "split": 11,
+  "fixable": 11
+ },
+ "e-items/none/8mm": {
+  "located": 301,
+  "split": 11,
+  "fixable": 11
+ },
+ "e-items/none/12mm": {
+  "located": 301,
+  "split": 11,
+  "fixable": 11
+ },
+ "e-items/none/16mm": {
+  "located": 301,
+  "split": 11,
+  "fixable": 11
+ },
+ "e-items/none/20mm": {
+  "located": 301,
+  "split": 11,
+  "fixable": 11
+ },
+ "e-items/cont/0mm": {
+  "located": 301,
+  "split": 1,
+  "fixable": 1
+ },
+ "e-items/cont/4mm": {
+  "located": 301,
+  "split": 1,
+  "fixable": 1
+ },
+ "e-items/cont/8mm": {
+  "located": 301,
+  "split": 1,
+  "fixable": 1
+ },
+ "e-items/cont/12mm": {
+  "located": 301,
+  "split": 1,
+  "fixable": 1
+ },
+ "e-items/cont/16mm": {
+  "located": 301,
+  "split": 1,
+  "fixable": 1
+ },
+ "e-items/cont/20mm": {
+  "located": 301,
+  "split": 1,
+  "fixable": 1
+ },
+ "e-items/kids/0mm": {
+  "located": 301,
+  "split": 0,
+  "fixable": 0
+ },
+ "e-items/kids/4mm": {
+  "located": 301,
+  "split": 0,
+  "fixable": 0
+ },
+ "e-items/kids/8mm": {
+  "located": 301,
+  "split": 0,
+  "fixable": 0
+ },
+ "e-items/kids/12mm": {
+  "located": 301,
+  "split": 0,
+  "fixable": 0
+ },
+ "e-items/kids/16mm": {
+  "located": 301,
+  "split": 0,
+  "fixable": 0
+ },
+ "e-items/kids/20mm": {
+  "located": 301,
+  "split": 0,
+  "fixable": 0
+ },
+ "f-srckids/kids/0mm": {
+  "located": 301,
+  "split": 0,
+  "fixable": 0
+ },
+ "f-srckids/kids/4mm": {
+  "located": 301,
+  "split": 0,
+  "fixable": 0
+ },
+ "f-srckids/kids/8mm": {
+  "located": 301,
+  "split": 0,
+  "fixable": 0
+ },
+ "f-srckids/kids/12mm": {
+  "located": 301,
+  "split": 0,
+  "fixable": 0
+ },
+ "f-srckids/kids/16mm": {
+  "located": 301,
+  "split": 0,
+  "fixable": 0
+ },
+ "f-srckids/kids/20mm": {
+  "located": 301,
+  "split": 0,
+  "fixable": 0
+ },
+ "no-src-container/0mm": {
+  "located": 301,
+  "split": 0,
+  "fixable": 0
+ },
+ "no-src-container/4mm": {
+  "located": 301,
+  "split": 0,
+  "fixable": 0
+ },
+ "no-src-container/8mm": {
+  "located": 301,
+  "split": 0,
+  "fixable": 0
+ },
+ "no-src-container/12mm": {
+  "located": 301,
+  "split": 0,
+  "fixable": 0
+ },
+ "no-src-container/16mm": {
+  "located": 301,
+  "split": 0,
+  "fixable": 0
+ },
+ "no-src-container/20mm": {
+  "located": 301,
+  "split": 0,
+  "fixable": 0
+ }
+}

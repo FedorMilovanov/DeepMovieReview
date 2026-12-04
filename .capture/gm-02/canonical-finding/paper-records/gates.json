@@ -1,0 +1,37 @@
+{
+ "branch": {
+  "regression": [
+   224,
+   0
+  ],
+  "styleContract": [
+   97,
+   0
+  ],
+  "nodeSuite": [
+   159,
+   0
+  ],
+  "eslint": 0,
+  "build": 0
+ },
+ "head": {
+  "regression": [
+   266,
+   0
+  ],
+  "regressionBase": [
+   265,
+   0
+  ],
+  "styleContract": [
+   101,
+   0
+  ],
+  "nodeSuite": [
+   165,
+   0
+  ],
+  "build": 0
+ }
+}

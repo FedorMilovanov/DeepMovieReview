@@ -1,0 +1,1 @@
+@media print{html body .appShell :where(.filmSourceList) > li > *{break-inside:avoid;page-break-inside:avoid}}

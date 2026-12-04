@@ -1,0 +1,135 @@
+{
+ "before": {
+  "total": 1,
+  "routes": {
+   "truman": {
+    "count": 0,
+    "sheets": []
+   },
+   "making": {
+    "count": 1,
+    "sheets": [
+     {
+      "sheet": 43,
+      "pairs": [
+       {
+        "a": "номинациям, а не к наградам, и путаница возникает ровно на э",
+        "b": "Academy of Motion Picture Arts and Sciences · 98 Wikipedia (",
+        "overlapPt": 9.6
+       }
+      ]
+     }
+    ]
+   },
+   "fast": {
+    "count": 0,
+    "sheets": []
+   },
+   "pilot": {
+    "count": 0,
+    "sheets": []
+   },
+   "second": {
+    "count": 0,
+    "sheets": []
+   },
+   "methodology": {
+    "count": 0,
+    "sheets": []
+   },
+   "home": {
+    "count": 0,
+    "sheets": []
+   },
+   "films": {
+    "count": 0,
+    "sheets": []
+   },
+   "living-frame": {
+    "count": 0,
+    "sheets": []
+   },
+   "six-lenses": {
+    "count": 0,
+    "sheets": []
+   },
+   "moral-lens": {
+    "count": 0,
+    "sheets": []
+   },
+   "scene-autopsy": {
+    "count": 0,
+    "sheets": []
+   },
+   "narrative": {
+    "count": 0,
+    "sheets": []
+   },
+   "observatory": {
+    "count": 0,
+    "sheets": []
+   }
+  }
+ },
+ "shipped": {
+  "total": 0,
+  "routes": {
+   "truman": {
+    "count": 0,
+    "sheets": []
+   },
+   "making": {
+    "count": 0,
+    "sheets": []
+   },
+   "fast": {
+    "count": 0,
+    "sheets": []
+   },
+   "pilot": {
+    "count": 0,
+    "sheets": []
+   },
+   "second": {
+    "count": 0,
+    "sheets": []
+   },
+   "methodology": {
+    "count": 0,
+    "sheets": []
+   },
+   "home": {
+    "count": 0,
+    "sheets": []
+   },
+   "films": {
+    "count": 0,
+    "sheets": []
+   },
+   "living-frame": {
+    "count": 0,
+    "sheets": []
+   },
+   "six-lenses": {
+    "count": 0,
+    "sheets": []
+   },
+   "moral-lens": {
+    "count": 0,
+    "sheets": []
+   },
+   "scene-autopsy": {
+    "count": 0,
+    "sheets": []
+   },
+   "narrative": {
+    "count": 0,
+    "sheets": []
+   },
+   "observatory": {
+    "count": 0,
+    "sheets": []
+   }
+  }
+ }
+}
