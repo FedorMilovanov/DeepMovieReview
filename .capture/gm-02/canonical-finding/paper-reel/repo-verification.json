@@ -1,0 +1,48 @@
+{
+ "what": "the committed branch build, not the scratch worktree, reproduces the measured sheet",
+ "productCommit": "9445eca",
+ "servedFrom": "/home/user/DeepMovieReview",
+ "port": 3225,
+ "conditions": "A4, printBackground:false, 680 CSS px, prefers-reduced-motion: reduce, 14 routes",
+ "build": 0,
+ "pages": 158,
+ "censusIdenticalToVerify": [
+  "truman",
+  "making",
+  "fast",
+  "pilot",
+  "second",
+  "methodology",
+  "home",
+  "films",
+  "living-frame",
+  "six-lenses",
+  "moral-lens",
+  "scene-autopsy",
+  "narrative",
+  "observatory"
+ ],
+ "lostWords": 0,
+ "stranded": 0,
+ "pastEdge": 0,
+ "inkSpans": 14,
+ "inkBelowThreshold": 0,
+ "environmentTrap": {
+  "finding": "a next start without the runtime flags turns three fixture routes into 404 and the census silently measures the not-found page",
+  "flags": "DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test",
+  "withoutFlags": {
+   "pages": 123,
+   "routes404": [
+    "fast",
+    "pilot",
+    "second"
+   ],
+   "perPageFill": 0.2181
+  },
+  "withFlags": {
+   "pages": 158,
+   "routes404": []
+  },
+  "guard": "check the HTTP status of every measured route before trusting its sheet count"
+ }
+}
