@@ -1,0 +1,370 @@
+{
+  "measuredAt": "2026-12-04T14:25:27.663Z",
+  "engine": "Chromium 153.0.8010.0",
+  "engineScope": "Chromium only: WebKit is not installed in this sandbox, so its baseline stays UNKNOWN until the host runs it",
+  "buildIdentity": {
+    "expected": "c_Bj76cjaEjtsSoJmUsa4",
+    "status": 200,
+    "matches": true,
+    "reason": "served build manifest is byte-identical to the working tree"
+  },
+  "hostedFailure": {
+    "sha": "c3988b2",
+    "webkit": {
+      "loadFired": false,
+      "documentAge": 30007,
+      "zeroResponseCount": 13,
+      "scripts": {
+        "entries": 13,
+        "nonZero": 3,
+        "zero": 10
+      }
+    },
+    "nativeSafari": {
+      "loadFired": false,
+      "documentAge": 90215,
+      "zeroResponseCount": 17,
+      "scripts": {
+        "entries": 13,
+        "nonZero": 0,
+        "zero": 13
+      }
+    }
+  },
+  "baselineLimit": 12,
+  "failureBudgetUnchanged": 1200,
+  "entries": [
+    {
+      "route": "/films/the-truman-show/article?spoilers=none",
+      "waitUntil": "load",
+      "elapsedMs": 224,
+      "loadFired": true,
+      "readyState": "complete",
+      "zeroResponseCount": 0,
+      "sameOriginEntryCount": 20,
+      "sizeReportingByKind": {
+        "unattributed": {
+          "entries": 7,
+          "nonZero": 7,
+          "zero": 0
+        },
+        "styles": {
+          "entries": 3,
+          "nonZero": 3,
+          "zero": 0
+        },
+        "scripts": {
+          "entries": 10,
+          "nonZero": 10,
+          "zero": 0
+        }
+      },
+      "probeError": null
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=none",
+      "waitUntil": "load",
+      "elapsedMs": 216,
+      "loadFired": true,
+      "readyState": "complete",
+      "zeroResponseCount": 0,
+      "sameOriginEntryCount": 20,
+      "sizeReportingByKind": {
+        "unattributed": {
+          "entries": 7,
+          "nonZero": 7,
+          "zero": 0
+        },
+        "styles": {
+          "entries": 3,
+          "nonZero": 3,
+          "zero": 0
+        },
+        "scripts": {
+          "entries": 10,
+          "nonZero": 10,
+          "zero": 0
+        }
+      },
+      "probeError": null
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=none",
+      "waitUntil": "load",
+      "elapsedMs": 201,
+      "loadFired": true,
+      "readyState": "complete",
+      "zeroResponseCount": 0,
+      "sameOriginEntryCount": 20,
+      "sizeReportingByKind": {
+        "unattributed": {
+          "entries": 7,
+          "nonZero": 7,
+          "zero": 0
+        },
+        "styles": {
+          "entries": 3,
+          "nonZero": 3,
+          "zero": 0
+        },
+        "scripts": {
+          "entries": 10,
+          "nonZero": 10,
+          "zero": 0
+        }
+      },
+      "probeError": null
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=none",
+      "waitUntil": "load",
+      "elapsedMs": 196,
+      "loadFired": true,
+      "readyState": "complete",
+      "zeroResponseCount": 0,
+      "sameOriginEntryCount": 20,
+      "sizeReportingByKind": {
+        "unattributed": {
+          "entries": 7,
+          "nonZero": 7,
+          "zero": 0
+        },
+        "styles": {
+          "entries": 3,
+          "nonZero": 3,
+          "zero": 0
+        },
+        "scripts": {
+          "entries": 10,
+          "nonZero": 10,
+          "zero": 0
+        }
+      },
+      "probeError": null
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=none",
+      "waitUntil": "load",
+      "elapsedMs": 161,
+      "loadFired": true,
+      "readyState": "complete",
+      "zeroResponseCount": 0,
+      "sameOriginEntryCount": 20,
+      "sizeReportingByKind": {
+        "unattributed": {
+          "entries": 7,
+          "nonZero": 7,
+          "zero": 0
+        },
+        "styles": {
+          "entries": 3,
+          "nonZero": 3,
+          "zero": 0
+        },
+        "scripts": {
+          "entries": 10,
+          "nonZero": 10,
+          "zero": 0
+        }
+      },
+      "probeError": null
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=none",
+      "waitUntil": "load",
+      "elapsedMs": 162,
+      "loadFired": true,
+      "readyState": "complete",
+      "zeroResponseCount": 0,
+      "sameOriginEntryCount": 20,
+      "sizeReportingByKind": {
+        "unattributed": {
+          "entries": 7,
+          "nonZero": 7,
+          "zero": 0
+        },
+        "styles": {
+          "entries": 3,
+          "nonZero": 3,
+          "zero": 0
+        },
+        "scripts": {
+          "entries": 10,
+          "nonZero": 10,
+          "zero": 0
+        }
+      },
+      "probeError": null
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=none",
+      "waitUntil": "load",
+      "elapsedMs": 189,
+      "loadFired": true,
+      "readyState": "complete",
+      "zeroResponseCount": 0,
+      "sameOriginEntryCount": 20,
+      "sizeReportingByKind": {
+        "unattributed": {
+          "entries": 7,
+          "nonZero": 7,
+          "zero": 0
+        },
+        "styles": {
+          "entries": 3,
+          "nonZero": 3,
+          "zero": 0
+        },
+        "scripts": {
+          "entries": 10,
+          "nonZero": 10,
+          "zero": 0
+        }
+      },
+      "probeError": null
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=none",
+      "waitUntil": "load",
+      "elapsedMs": 171,
+      "loadFired": true,
+      "readyState": "complete",
+      "zeroResponseCount": 0,
+      "sameOriginEntryCount": 20,
+      "sizeReportingByKind": {
+        "unattributed": {
+          "entries": 7,
+          "nonZero": 7,
+          "zero": 0
+        },
+        "styles": {
+          "entries": 3,
+          "nonZero": 3,
+          "zero": 0
+        },
+        "scripts": {
+          "entries": 10,
+          "nonZero": 10,
+          "zero": 0
+        }
+      },
+      "probeError": null
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=none",
+      "waitUntil": "load",
+      "elapsedMs": 176,
+      "loadFired": true,
+      "readyState": "complete",
+      "zeroResponseCount": 0,
+      "sameOriginEntryCount": 20,
+      "sizeReportingByKind": {
+        "unattributed": {
+          "entries": 7,
+          "nonZero": 7,
+          "zero": 0
+        },
+        "styles": {
+          "entries": 3,
+          "nonZero": 3,
+          "zero": 0
+        },
+        "scripts": {
+          "entries": 10,
+          "nonZero": 10,
+          "zero": 0
+        }
+      },
+      "probeError": null
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=none",
+      "waitUntil": "load",
+      "elapsedMs": 202,
+      "loadFired": true,
+      "readyState": "complete",
+      "zeroResponseCount": 0,
+      "sameOriginEntryCount": 20,
+      "sizeReportingByKind": {
+        "unattributed": {
+          "entries": 7,
+          "nonZero": 7,
+          "zero": 0
+        },
+        "styles": {
+          "entries": 3,
+          "nonZero": 3,
+          "zero": 0
+        },
+        "scripts": {
+          "entries": 10,
+          "nonZero": 10,
+          "zero": 0
+        }
+      },
+      "probeError": null
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=none",
+      "waitUntil": "load",
+      "elapsedMs": 168,
+      "loadFired": true,
+      "readyState": "complete",
+      "zeroResponseCount": 0,
+      "sameOriginEntryCount": 20,
+      "sizeReportingByKind": {
+        "unattributed": {
+          "entries": 7,
+          "nonZero": 7,
+          "zero": 0
+        },
+        "styles": {
+          "entries": 3,
+          "nonZero": 3,
+          "zero": 0
+        },
+        "scripts": {
+          "entries": 10,
+          "nonZero": 10,
+          "zero": 0
+        }
+      },
+      "probeError": null
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=none",
+      "waitUntil": "load",
+      "elapsedMs": 133,
+      "loadFired": true,
+      "readyState": "complete",
+      "zeroResponseCount": 0,
+      "sameOriginEntryCount": 20,
+      "sizeReportingByKind": {
+        "unattributed": {
+          "entries": 7,
+          "nonZero": 7,
+          "zero": 0
+        },
+        "styles": {
+          "entries": 3,
+          "nonZero": 3,
+          "zero": 0
+        },
+        "scripts": {
+          "entries": 10,
+          "nonZero": 10,
+          "zero": 0
+        }
+      },
+      "probeError": null
+    }
+  ],
+  "verdicts": {
+    "everyBaselineLoadFired": true,
+    "everyBaselineHasSizeCounts": true,
+    "bufferBounded": true,
+    "sameRouteAsHostedFailure": true,
+    "failureBudgetUntouched": true
+  },
+  "verdict": "SUCCESS_BASELINE_COMPARABLE"
+}

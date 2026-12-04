@@ -6,6 +6,36 @@ import { simulatorBootLog } from "./apple-toolchain.mjs";
 
 const udidPattern = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 
+/**
+ * R83 / W60. После отказа warmup фиксируем, что делал симулятор: завис сам
+ * simctl, или Safari действительно не запустился. На `c3988b2` запуск
+ * `simctl launch com.apple.mobilesafari` умер по ETIMEDOUT (120 с) и в квитанции
+ * осталась голая строка `spawnSync xcrun ETIMEDOUT` — без шага и без состояния
+ * устройства. Проба ограничена 15 с, никогда не бросает и не маскирует
+ * исходную ошибку; таймаут запуска не меняется (это решение владельца, #146).
+ * `null` означает «не измерено», а не «нет».
+ */
+export function probeWarmupState(run, udid) {
+  const probe = { deviceState: null, safariRunning: null, probeError: null };
+  try {
+    const listing = JSON.parse(String(run("xcrun", ["simctl", "list", "devices", "-j"],
+      { encoding: "utf8", timeout: 15000, maxBuffer: 16 * 1024 * 1024 })));
+    const devices = listing?.devices && typeof listing.devices === "object" ? listing.devices : {};
+    for (const runtimeDevices of Object.values(devices)) {
+      const found = Array.isArray(runtimeDevices) ? runtimeDevices.find(entry => entry?.udid === udid) : null;
+      if (found) { probe.deviceState = found.state ?? null; break; }
+    }
+  } catch (error) { probe.probeError = String(error?.message ?? error); }
+  if (probe.deviceState === "Booted") {
+    try {
+      const processes = String(run("xcrun", ["simctl", "spawn", udid, "launchctl", "list"],
+        { encoding: "utf8", timeout: 15000, maxBuffer: 1024 * 1024 }));
+      probe.safariRunning = /com\.apple\.mobilesafari/.test(processes);
+    } catch (error) { probe.probeError ??= String(error?.message ?? error); }
+  }
+  return probe;
+}
+
 export async function withFreshGestureSimulator({ original, simulatorApp, ci, diagnostic }, action, { run = execFileSync } = {}) {
   assert.equal(ci, true, "A fresh retry Simulator may only be created on the disposable CI host");
   assert.equal(original?.physicalDevice, false);
@@ -48,14 +78,19 @@ export async function withFreshGestureSimulator({ original, simulatorApp, ci, di
     // Simulator. Warm the genuine system app before handing input to XCTest.
     // If actual launch fails, the strict native scenario never reports success.
     const warmStarted = performance.now();
-    let safariLaunch;
+    let safariLaunch, warmError;
     try {
       safariLaunch = String(run("xcrun", ["simctl", "launch", udid, "com.apple.mobilesafari"],
         { encoding: "utf8", timeout: 120000 })).trim();
-    } finally {
-      diagnostic({ phase: "native-safari-warmup", elapsedMs: Math.round(performance.now() - warmStarted),
-        timeoutMs: 120000, app: "com.apple.mobilesafari" });
-    }
+    } catch (error) { warmError = error; }
+    const warmElapsedMs = Math.round(performance.now() - warmStarted);
+    const warmProbe = warmError ? probeWarmupState(run, udid) : null;
+    diagnostic({ phase: "native-safari-warmup", elapsedMs: warmElapsedMs,
+      timeoutMs: 120000, app: "com.apple.mobilesafari",
+      ...(warmError ? { error: String(warmError.message ?? warmError), ...warmProbe } : {}) });
+    if (warmError) throw new Error(
+      `native-safari-warmup: simctl launch com.apple.mobilesafari failed after ${warmElapsedMs}ms ` +
+      `(timeout 120000ms): ${warmError.message ?? warmError}`, { cause: warmError });
     diagnostic({ phase: "running", device, safariLaunch });
     result = await action(device);
   } catch (error) { primaryError = error; }

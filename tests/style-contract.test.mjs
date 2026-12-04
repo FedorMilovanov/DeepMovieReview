@@ -1832,7 +1832,7 @@ test("D64: both transports read the same probe and the goto wrapper keeps the or
   assert.equal(/\bpage\.goto\(/.test(mobile), false, "a bare page.goto would lose the diagnostic");
   assert.equal(/\bcraftPage\.goto\(/.test(mobile), false);
   assert.equal((mobile.match(/gotoWithLoadDiagnostics\(/g) ?? []).length, 7);
-  assert.match(mobile, /import \{ gotoWithLoadDiagnostics \} from "\.\/lib\/load-diagnostics\.mjs"/);
+  assert.match(mobile, /import \{ gotoWithLoadDiagnostics, loadBaselineSnapshot \} from "\.\/lib\/load-diagnostics\.mjs"/);
 });
 
 test("D65: an empty resource list is not proof — the probe names the suspected holder kind", async () => {
@@ -5079,4 +5079,81 @@ test("W58: the hosted iOS failure is browser setup, and its blind spot is record
   // Подпись задержки load на этой голове НЕ повторилась ни в одном канале.
   assert.equal(byName["app-shell"], "success");
   assert.equal(byName["Actual AT (macos-15)"], "success");
+});
+
+test("W59: a successful load records a comparable baseline without touching the failure budget", async () => {
+  const { gotoWithLoadDiagnostics, loadBaselineSnapshot, resetLoadBaselines, compactLoadBaseline,
+    recordLoadBaseline, LOAD_BASELINE_LIMIT, LOAD_DIAGNOSTIC_LIMIT } = await import("../scripts/lib/load-diagnostics.mjs");
+  const { readFileSync: read } = await import("node:fs");
+
+  // Живая база на своей сборке: тот же маршрут, где на хосте падал WebKit.
+  const live = JSON.parse(read(
+    new URL("../docs/supermax/AUDITS/evidence/round83/engine-baseline.json", import.meta.url), "utf8"));
+  assert.equal(live.verdict, "SUCCESS_BASELINE_COMPARABLE");
+  assert.deepEqual(live.verdicts, {
+    everyBaselineLoadFired: true, everyBaselineHasSizeCounts: true, bufferBounded: true,
+    sameRouteAsHostedFailure: true, failureBudgetUntouched: true,
+  });
+  assert.match(live.engine, /^Chromium /);
+  assert.match(live.engineScope, /WebKit is not installed/);
+  assert.equal(live.buildIdentity.matches, true);
+  // Здоровый Chromium не даёт нулевых размеров вовсе — в отличие от Apple-движков.
+  const chromiumEntry = live.entries.find(entry => entry.route.includes("/article"));
+  assert.equal(chromiumEntry.zeroResponseCount, 0);
+  assert.equal(chromiumEntry.sizeReportingByKind.scripts.zero, 0);
+  assert.ok(chromiumEntry.sizeReportingByKind.scripts.nonZero > 0);
+  // Хостовые провалы обоих Apple-движков зафиксированы рядом для сравнения.
+  assert.equal(live.hostedFailure.webkit.loadFired, false);
+  assert.equal(live.hostedFailure.nativeSafari.loadFired, false);
+  assert.ok(live.hostedFailure.webkit.zeroResponseCount > 0);
+  assert.ok(live.hostedFailure.nativeSafari.zeroResponseCount > 0);
+
+  // Бюджет аннотации отказа не изменился ради нового поля.
+  assert.equal(LOAD_DIAGNOSTIC_LIMIT, 1200);
+  assert.equal(live.failureBudgetUnchanged, 1200);
+
+  // Компактная база не тащит массивы: только счётчики.
+  const compact = compactLoadBaseline({ loadFired: true, readyState: "complete", zeroResponseCount: 0,
+    sameOriginEntryCount: 20, sizeReportingByKind: { scripts: { entries: 10, nonZero: 10, zero: 0 } },
+    unattributedEntries: [{ name: "big" }], resources: [{ name: "big" }] },
+  { url: "http://x/films/a?spoilers=none", waitUntil: "load", elapsedMs: 123.6 });
+  assert.deepEqual(Object.keys(compact).sort(), ["elapsedMs", "loadFired", "probeError", "readyState",
+    "route", "sameOriginEntryCount", "sizeReportingByKind", "waitUntil", "zeroResponseCount"]);
+  assert.equal(compact.route, "/films/a?spoilers=none");
+  assert.equal(compact.elapsedMs, 124);
+  // Нечитаемый прибор — UNMEASURED, а не выдуманный ноль.
+  const unreadable = compactLoadBaseline({ probeError: "crashed" }, { url: "http://x/a", elapsedMs: NaN });
+  assert.equal(unreadable.loadFired, null);
+  assert.equal(unreadable.zeroResponseCount, null);
+  assert.equal(unreadable.elapsedMs, null);
+  assert.equal(unreadable.probeError, "crashed");
+
+  // Буфер ограничен и отсекает старое, а не растёт без предела.
+  resetLoadBaselines();
+  for (let index = 0; index < LOAD_BASELINE_LIMIT + 5; index++) recordLoadBaseline({ route: `/r${index}` });
+  const snapshot = loadBaselineSnapshot();
+  assert.equal(snapshot.length, LOAD_BASELINE_LIMIT);
+  assert.equal(snapshot[0].route, "/r5");
+  // Снимок — копия: правка снаружи не портит буфер.
+  snapshot[0].route = "tampered";
+  assert.equal(loadBaselineSnapshot()[0].route, "/r5");
+  resetLoadBaselines();
+  assert.deepEqual(loadBaselineSnapshot(), []);
+
+  // Флаг baseline не уходит в Playwright и не включается сам собой.
+  const seen = [];
+  const fakePage = { goto: async (url, options) => { seen.push(options); return { ok: true }; },
+    evaluate: async () => ({ loadFired: true, readyState: "complete", zeroResponseCount: 0, sameOriginEntryCount: 1, sizeReportingByKind: {} }) };
+  await gotoWithLoadDiagnostics(fakePage, "http://x/plain", { waitUntil: "load" });
+  assert.deepEqual(loadBaselineSnapshot(), [], "no baseline unless explicitly requested");
+  await gotoWithLoadDiagnostics(fakePage, "http://x/with", { waitUntil: "load", baseline: true });
+  assert.equal(loadBaselineSnapshot().length, 1);
+  assert.ok(seen.every(options => !("baseline" in options)), "our flag must not reach page.goto");
+  assert.equal(seen[0].waitUntil, "load");
+  resetLoadBaselines();
+
+  // Аудит действительно публикует базу и запрашивает её на маршруте отказа.
+  const audit = read(new URL("../scripts/mobile-path-audit.mjs", import.meta.url), "utf8");
+  assert.match(audit, /spoilers=\$\{level\}`, \{ waitUntil: "load", baseline: true \}/);
+  assert.match(audit, /report\.loadBaselines = loadBaselineSnapshot\(\)/);
 });

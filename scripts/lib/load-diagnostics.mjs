@@ -456,9 +456,52 @@ export async function readLoadDiagnostics(page) {
 }
 
 /**
- * `page.goto` with a failure-path diagnostic. The success path is untouched: no
- * probe is read, the response is returned as-is, and the caller's options —
- * including `waitUntil` and `timeout` — are passed through unchanged.
+ * R83 / W59. Сравнимая база на пути УСПЕХА — по явному запросу вызывающего.
+ *
+ * На `c3988b2` один и тот же маршрут с одним и тем же кодом ждал load в трёх
+ * движках: Chromium и Firefox прошли, WebKit упал; нативный Safari упал так же.
+ * Но сравнить показания было НЕЧЕМ: диагностика снималась только при отказе,
+ * поэтому у прошедшего движка не осталось ни одного числа. Каждый хостовый
+ * провал оказывался несравнимым сам по себе.
+ *
+ * База пишется ТОЛЬКО при `baseline: true`, читается ПОСЛЕ разрешения goto и
+ * потому не может повлиять на то, наступил ли load. Хранятся лишь счётчики,
+ * а не массивы: бюджет аннотации отказа (LOAD_DIAGNOSTIC_LIMIT) не меняется.
+ */
+export const LOAD_BASELINE_LIMIT = 12;
+const loadBaselines = [];
+
+export function resetLoadBaselines() { loadBaselines.length = 0; }
+
+export function loadBaselineSnapshot() { return loadBaselines.map(entry => ({ ...entry })); }
+
+/** Только счётчики: то же самое, что публикается при отказе, но без массивов. */
+export function compactLoadBaseline(diagnostics, { url, waitUntil, elapsedMs }) {
+  const source = diagnostics && typeof diagnostics === "object" ? diagnostics : {};
+  const kinds = source.sizeReportingByKind && typeof source.sizeReportingByKind === "object" ? source.sizeReportingByKind : null;
+  return {
+    route: String(url).replace(/^https?:\/\/[^/]+/, "").slice(-70),
+    waitUntil: waitUntil ?? "load",
+    elapsedMs: Number.isFinite(elapsedMs) ? Math.round(elapsedMs) : null,
+    loadFired: source.loadFired ?? null,
+    readyState: source.readyState ?? null,
+    zeroResponseCount: source.zeroResponseCount ?? null,
+    sameOriginEntryCount: source.sameOriginEntryCount ?? null,
+    sizeReportingByKind: kinds,
+    probeError: source.probeError ?? null,
+  };
+}
+
+export function recordLoadBaseline(entry) {
+  loadBaselines.push(entry);
+  if (loadBaselines.length > LOAD_BASELINE_LIMIT) loadBaselines.shift();
+  return entry;
+}
+
+/**
+ * `page.goto` with a failure-path diagnostic. The success path stays untouched
+ * unless the caller explicitly asks for a comparable baseline; the response is
+ * returned as-is and `waitUntil`/`timeout` are passed through unchanged.
  */
 const recorderInstalled = new WeakSet();
 
@@ -524,7 +567,19 @@ export async function gotoWithLoadDiagnostics(page, url, options = {}) {
     page.on("response", onResponse);
   }
   try {
-    return await page.goto(url, options);
+    const started = Date.now();
+    // `baseline` — наш флаг, а не параметр Playwright: в goto он не уходит.
+    const gotoOptions = { ...options };
+    delete gotoOptions.baseline;
+    const response = await page.goto(url, gotoOptions);
+    // База снимается ПОСЛЕ разрешения goto: на наступление load не влияет.
+    if (options.baseline === true) {
+      try {
+        recordLoadBaseline(compactLoadBaseline(await readLoadDiagnostics(page),
+          { url, waitUntil: options.waitUntil, elapsedMs: Date.now() - started }));
+      } catch { /* база не должна ронять успешный переход */ }
+    }
+    return response;
   } catch (error) {
     const original = error instanceof Error ? error : new Error(String(error));
     const diagnostics = await readLoadDiagnostics(page);

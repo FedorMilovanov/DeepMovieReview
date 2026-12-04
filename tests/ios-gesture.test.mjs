@@ -11,7 +11,7 @@ import { nativeArticlePath, nativeMenuRoutes, nativeScenePath, nativeObservation
 import { nativeMenuBarrierReady, nativePageBarrierReady, nativeRouteMarkers, openInitialNativePage, shouldRunGestureAfterDriverFailure, simctlCommandOutcome, validateMenuNavigationOutcome, validateNativeRouteMarker, validateSceneNavigationOutcome, validateSpoilerNavigationOutcome } from "../scripts/lib/ios-xctest-gesture.mjs";
 import { cancelledTouchWindow, collectTouchDiagnostics, touchLogExcerpt } from "../scripts/lib/ios-touch-diagnostics.mjs";
 import { retryableSimulatorCancellation } from "../scripts/lib/ios-cancellation-retry.mjs";
-import { withFreshGestureSimulator } from "../scripts/lib/ios-fresh-simulator.mjs";
+import { probeWarmupState, withFreshGestureSimulator } from "../scripts/lib/ios-fresh-simulator.mjs";
 import { validateSwiftCodeQL } from "../scripts/check-swift-codeql.mjs";
 import { packageSwiftEvidence } from "../scripts/publish-swift-codeql-evidence.mjs";
 import { projectSafariCapabilities, safariSessionId } from "../scripts/lib/safari-capabilities.mjs";
@@ -688,4 +688,87 @@ test("loopback observer is valid JavaScript, is passive and requires a fresh tok
     assert.equal(proxy.events.length, 0);
     assert.equal(proxy.errors.length, 1);
   } finally { await proxy.close(); await new Promise(resolve => upstream.close(resolve)); }
+});
+
+test("W60: a warmup timeout names its step and records what the Simulator was doing", async () => {
+  const original = { udid: "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE", physicalDevice: false,
+    deviceTypeIdentifier: "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro", runtime: "com.apple.CoreSimulator.SimRuntime.iOS-26-5" };
+  const created = "BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF";
+  const app = "/Applications/Xcode.app/Contents/Developer/Applications/Simulator.app";
+  const launchError = Object.assign(new Error("spawnSync xcrun ETIMEDOUT"), { code: "ETIMEDOUT" });
+  const makeRunner = ({ launchFails = false, safariRunning = true, probeFails = false, deviceState = "Booted" } = {}) => {
+    const calls = [];
+    return { calls, run(command, args, options) {
+      calls.push({ command, args, options });
+      if (args[1] === "create") return created;
+      if (args[1] === "launch" && launchFails) throw launchError;
+      if (args[1] === "list") {
+        if (probeFails) throw new Error("probe list exploded");
+        return JSON.stringify({ devices: { "com.apple.CoreSimulator.SimRuntime.iOS-26-5": [
+          { udid: created, state: deviceState, name: "DMR isolated native retry" },
+          { udid: original.udid, state: "Shutdown", name: "original" }] } });
+      }
+      if (args[1] === "spawn") {
+        if (probeFails) throw new Error("probe spawn exploded");
+        return safariRunning ? "12345  0  com.apple.mobilesafari\n" : "999  0  com.apple.springboard\n";
+      }
+      return "";
+    } };
+  };
+  const config = diagnostics => ({ original, simulatorApp: app, ci: true, diagnostic: item => diagnostics.push(item) });
+
+  // Отказ запуска: шаг назван, исходная ошибка сохранена, состояние записано.
+  let diagnostics = [], fake = makeRunner({ launchFails: true });
+  let thrown;
+  try { await withFreshGestureSimulator(config(diagnostics), async () => {}, fake); } catch (error) { thrown = error; }
+  assert.match(thrown.message, /native-safari-warmup: simctl launch com\.apple\.mobilesafari failed after \d+ms \(timeout 120000ms\): spawnSync xcrun ETIMEDOUT/);
+  assert.equal(thrown.cause, launchError, "the original error must survive as the cause");
+  const warm = diagnostics.find(item => item.phase === "native-safari-warmup");
+  assert.equal(warm.timeoutMs, 120000, "the launch timeout is the owner's, it is not raised here");
+  assert.equal(warm.error, "spawnSync xcrun ETIMEDOUT");
+  assert.equal(warm.deviceState, "Booted");
+  assert.equal(warm.safariRunning, true, "Safari started but the launch call hung");
+  assert.ok(Number.isFinite(warm.elapsedMs));
+  const launchCall = fake.calls.find(call => call.args[1] === "launch");
+  assert.equal(launchCall.options.timeout, 120000);
+  for (const probeCall of fake.calls.filter(call => ["list", "spawn"].includes(call.args[1]))) {
+    assert.equal(probeCall.options.timeout, 15000, "the probe is bounded and short");
+  }
+
+  // Safari действительно не запустился — проба различает эти случаи.
+  diagnostics = []; fake = makeRunner({ launchFails: true, safariRunning: false });
+  await assert.rejects(withFreshGestureSimulator(config(diagnostics), async () => {}, fake), /native-safari-warmup/);
+  assert.equal(diagnostics.find(item => item.phase === "native-safari-warmup").safariRunning, false);
+
+  // Устройство умерло: состояние Shutdown, проба процесса не запускается.
+  diagnostics = []; fake = makeRunner({ launchFails: true, deviceState: "Shutdown" });
+  await assert.rejects(withFreshGestureSimulator(config(diagnostics), async () => {}, fake), /native-safari-warmup/);
+  const deadWarm = diagnostics.find(item => item.phase === "native-safari-warmup");
+  assert.equal(deadWarm.deviceState, "Shutdown");
+  assert.equal(deadWarm.safariRunning, null, "not probed is UNMEASURED, not false");
+  assert.ok(!fake.calls.some(call => call.args[1] === "spawn"));
+
+  // Проба сама упала: исходная ошибка запуска всё равно всплывает, а не ошибка пробы.
+  diagnostics = []; fake = makeRunner({ launchFails: true, probeFails: true });
+  try { await withFreshGestureSimulator(config(diagnostics), async () => {}, fake); } catch (error) { thrown = error; }
+  assert.match(thrown.message, /spawnSync xcrun ETIMEDOUT/, "a failing probe must never mask the launch error");
+  const probedWarm = diagnostics.find(item => item.phase === "native-safari-warmup");
+  assert.equal(probedWarm.deviceState, null);
+  assert.equal(probedWarm.safariRunning, null);
+  assert.match(probedWarm.probeError, /probe list exploded/);
+
+  // Успешный путь не загрязнён пробой: ни list, ни spawn, ни лишних полей.
+  diagnostics = []; fake = makeRunner();
+  const result = await withFreshGestureSimulator(config(diagnostics), async () => "strict pass", fake);
+  assert.equal(result, "strict pass");
+  const okWarm = diagnostics.find(item => item.phase === "native-safari-warmup");
+  assert.deepEqual(Object.keys(okWarm).sort(), ["app", "elapsedMs", "phase", "timeoutMs"]);
+  assert.ok(!fake.calls.some(call => ["list", "spawn"].includes(call.args[1])), "no probe on the happy path");
+
+  // Прямой вызов пробы: нечитаемый вывод — UNMEASURED, а не выдуманный ноль.
+  const unreadable = probeWarmupState(() => "not json", created);
+  assert.deepEqual(unreadable, { deviceState: null, safariRunning: null, probeError: unreadable.probeError });
+  assert.ok(unreadable.probeError.length > 0);
+  const missing = probeWarmupState(() => JSON.stringify({ devices: {} }), created);
+  assert.deepEqual(missing, { deviceState: null, safariRunning: null, probeError: null });
 });
