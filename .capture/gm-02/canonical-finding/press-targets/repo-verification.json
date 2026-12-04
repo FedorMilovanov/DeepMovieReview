@@ -1,0 +1,31 @@
+{
+ "what": "the committed branch build, not the scratch worktree, reproduces the measured press area",
+ "productCommit": "984d689",
+ "servedFrom": "/home/user/DeepMovieReview",
+ "port": 3225,
+ "conditions": "Chromium 158, screen, 390 px, prefers-reduced-motion: reduce",
+ "build": 0,
+ "wrappedLinks": 12,
+ "deadCentres": 0,
+ "bandDeadIdenticalToWorktree": true,
+ "bandDead": [
+  1.4,
+  0,
+  1.4,
+  0,
+  1.4,
+  1.4,
+  0,
+  0,
+  1.3,
+  1.5,
+  0,
+  0
+ ],
+ "sweep390": {
+  "targets": 497,
+  "deadCentre": 0
+ },
+ "runtimeFlags": "DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test",
+ "note": "the flags are needed at start as well as at build (W32 lesson): without them three fixture routes answer 404"
+}
