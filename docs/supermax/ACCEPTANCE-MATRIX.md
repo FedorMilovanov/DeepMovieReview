@@ -101,6 +101,20 @@ Production; поведение после мержа на `main`.
 | app-shell | **success** на `ef1a578`, `9849234`, `92f971b`, **`eb61e93`**; failure на `0ce1e32` и на `3d259e3`/`b73c8f6` | на `0ce1e32` упал шаг 18 `Investigation and canonical-reader production evidence` — разобран до механизма и вынесен в #167 (см. §2a), на `eb61e93` этот шаг зелёный при узком карантине, остальные шаги тоже; на `3d259e3`/`b73c8f6` падал другой шаг — **`Domain regression tests`** (11-й), то есть домен (тест 34) | упавший шаг назван: **`Domain regression tests`** (11-й), то есть домен; воспроизведён по шагам, единственный кандидат-зависимый красный — тест 34 |
 | Native iOS Safari | **failure на `b73c8f6`**, `cancelled` на `3d259e3` | аннотация: `Independent iOS XCUITest after driver failure: XCUITest failed or timed out: {"code":null,"signal":"SIGTERM","timedOut":true}` — обрыв драйвера, не утверждение о продукте. На `main` workflow не запускается, поэтому «унаследован» — не доказательство, а осторожность. Swift CodeQL: success |
 
+## 2b. Проверенная голова `5765eed` (run `47254583316`)
+
+Все джобы доведены до конклюжена на одном коммите; `axe` и `webkit`-контраст сначала были `cancelled` и перезапущены на той же голове.
+
+| Job | Итог на `5765eed` | Что это значит |
+|---|---|---|
+| app-shell | **success**, все шаги | включая шаг 18 и `Browser visual and reader audit` |
+| Accessibility axe (three engines) | **success** (после перезапуска; первый заход отменён на установке браузеров) | три движка |
+| Rendered contrast (chromium / firefox) | **success** / **success** | |
+| Rendered contrast (webkit) | **success** | прежний `254 !== 255` в `leaked()` **не воспроизвёлся** ⇒ нестабильность пути инструмента, а не регресс WCAG |
+| Actual AT (windows-2022 / macos-15) | **success** / **success** | NVDA и VoiceOver прошли |
+| CodeQL (Swift / actions / javascript / python) | **success** | |
+| Native iOS Safari | **failure** | не продуктовое утверждение: на одном коммите два разных подписи — `XCUITest failed or timed out: {signal:"SIGTERM",timedOut:true}` и `Native HTML baseline failed: http://127.0.0.1:3213/films` + `SafariDriver POST …/execute/sync: aborted due to timeout`. Две подписи на неизменном коде ⇒ job не измеритель |
+
 ## 2a. Известные дефекты под карантином
 
 Карантин — не «перезапустить и забыть»: дефект назван, измерен, привязан к issue, и гейт краснеет снова, как только сигнатура меняется или карантин снят.
