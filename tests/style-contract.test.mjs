@@ -4716,3 +4716,209 @@ test("W53: readiness means a verified build, not any server answering 200", asyn
     server: { exitCode: null }, expected: null, root: tree, attempts: 2, delayMs: 0, fetchImpl: honest, sleep: async () => {},
   }), /never served a verified build/);
 });
+
+test("W54: a claimed revision is not a measurement, and every preview proves its build", async () => {
+  const { measureRevisionClaim } = await import("../scripts/lib/build-identity.mjs");
+  const { readFileSync: read, mkdtempSync, writeFileSync, mkdirSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { createHash } = await import("node:crypto");
+
+  // Живой контроль на настоящих серверах: своё дерево, ложное заявление,
+  // отсутствие заявления и посторонний сервер, отвечающий 200 на всё.
+  const live = JSON.parse(read(
+    new URL("../docs/supermax/AUDITS/evidence/round81/revision-claim.json", import.meta.url), "utf8"));
+  assert.equal(live.verdict, "CLAIM_SEPARATED_FROM_OBSERVATION");
+  assert.deepEqual(live.verdicts, {
+    ownClaimVerified: true, falseClaimCaught: true, noClaimIsUnverified: true,
+    foreignNeverConfirmed: true, everyDocumentHashed: true, foreignDocumentDiffers: true,
+  });
+  // В улике лежат суждения, а не сетевой текст (CodeQL js/http-to-file-access).
+  assert.match(live.persisted, /judgements only/);
+  assert.equal(live.rows[0].verified, true);
+  assert.equal(live.rows[0].verdict, "OWN_BUILD_CLAIM_MATCHES_HEAD");
+  assert.equal(live.rows[1].verified, false, "a claim contradicting the served build must be caught");
+  assert.equal(live.rows[1].verdict, "FALSE_CLAIM");
+  assert.equal(live.rows[2].verified, null);
+  assert.equal(live.rows[2].verdict, "NO_CLAIM");
+  assert.equal(live.rows[3].verified, null, "a foreign build can never confirm a claim");
+  assert.equal(live.rows[3].verdict, "FOREIGN_BUILD_UNVERIFIED");
+  assert.equal(live.rows[3].servedMatches, false);
+  // Заявление и наблюдение — разные величины: у чужого сервера иной документ.
+  assert.equal(live.rows[0].documentDiffersFromOwn, false);
+  assert.equal(live.rows[3].documentDiffersFromOwn, true);
+  for (const row of live.rows) assert.equal(row.documentRead, true);
+
+  const id = "buildid81";
+  const tree = mkdtempSync(join(tmpdir(), "dmr-w54-"));
+  mkdirSync(join(tree, ".next", "static", id), { recursive: true });
+  const manifest = "self.__BUILD_MANIFEST = {};";
+  writeFileSync(join(tree, ".next", "static", id, "_buildManifest.js"), manifest);
+  const head = "1111111111111111111111111111111111111111";
+  const ownFetch = async url => ({
+    status: 200, ok: true,
+    text: async () => (url.includes("_buildManifest") ? manifest : "<html>own</html>"),
+  });
+
+  const confirmed = await measureRevisionClaim({ base: "http://x", claimed: head, expected: id, root: tree, headRevision: head, fetchImpl: ownFetch });
+  assert.equal(confirmed.verified, true);
+  assert.equal(confirmed.claimed, head);
+  assert.equal(confirmed.document.bytes, "<html>own</html>".length);
+  // Наблюдение должно быть настоящим хешем, а не сохранённым полем в улике.
+  assert.match(confirmed.document.sha256, /^[0-9a-f]{64}$/);
+  assert.equal(confirmed.document.sha256,
+    createHash("sha256").update(Buffer.from("<html>own</html>", "utf8")).digest("hex"));
+  assert.equal(confirmed.document.reason, "served document hashed as measured");
+
+  // Чужая сборка НЕ подтверждает заявление даже если оно равно HEAD.
+  // Этот случай исполняется, а не читается из улики: иначе мутация выживает.
+  const foreignFetch = async url => ({
+    status: url.includes("_buildManifest") ? 404 : 200, ok: true,
+    text: async () => (url.includes("_buildManifest") ? "" : "<html>foreign</html>"),
+  });
+  const foreignClaim = await measureRevisionClaim({ base: "http://x", claimed: head, expected: id, root: tree, headRevision: head, fetchImpl: foreignFetch });
+  assert.equal(foreignClaim.servedIdentity.matches, false);
+  assert.equal(foreignClaim.verified, null, "a foreign build must never confirm a claim, even a matching one");
+  // Содержимое отличается при том же коде 200 — тоже чужая сборка.
+  const impostorFetch = async url => ({
+    status: 200, ok: true, text: async () => (url.includes("_buildManifest") ? "self.__BUILD_MANIFEST = {fake};" : "<html>foreign</html>"),
+  });
+  const impostorClaim = await measureRevisionClaim({ base: "http://x", claimed: head, expected: id, root: tree, headRevision: head, fetchImpl: impostorFetch });
+  assert.equal(impostorClaim.servedIdentity.matches, false);
+  assert.equal(impostorClaim.verified, null);
+
+  // Порт служит этим деревом, но названа другая ревизия — ловится.
+  const liar = await measureRevisionClaim({ base: "http://x", claimed: "2".repeat(40), expected: id, root: tree, headRevision: head, fetchImpl: ownFetch });
+  assert.equal(liar.verified, false);
+  assert.match(liar.reason, /FALSE CLAIM/);
+
+  // Пробелы не считаются заявлением; пустое заявление — UNVERIFIED, не проход.
+  for (const claimed of [null, "", "   ", undefined, 42]) {
+    const row = await measureRevisionClaim({ base: "http://x", claimed, expected: id, root: tree, headRevision: head, fetchImpl: ownFetch });
+    assert.equal(row.verified, null, `claim ${JSON.stringify(claimed)} must stay UNVERIFIED`);
+    assert.equal(row.claimed, null);
+  }
+
+  // Без HEAD дерева подтвердить нечем — тоже UNVERIFIED.
+  const noHead = await measureRevisionClaim({ base: "http://x", claimed: head, expected: id, root: tree, headRevision: null, fetchImpl: ownFetch });
+  assert.equal(noHead.verified, null);
+
+  // Нечитаемый документ — UNMEASURED, а не молчаливый ноль.
+  const broken = await measureRevisionClaim({
+    base: "http://x", claimed: head, expected: id, root: tree, headRevision: head,
+    fetchImpl: async url => (url.includes("_buildManifest") ? { status: 200, text: async () => manifest } : { status: 200 }),
+  });
+  assert.equal(broken.document.sha256, null);
+  assert.match(broken.document.reason, /UNMEASURED/);
+  const thrown = await measureRevisionClaim({
+    base: "http://x", claimed: head, expected: id, root: tree, headRevision: head,
+    fetchImpl: async url => { if (!url.includes("_buildManifest")) throw new Error("ECONNRESET"); return { status: 200, text: async () => manifest }; },
+  });
+  assert.equal(thrown.document.sha256, null);
+  assert.match(thrown.document.reason, /ECONNRESET/);
+  // Отказ запроса обязан читаться как отказ, а не как измерение.
+  assert.match(thrown.document.reason, /request failed/);
+  assert.match(thrown.document.reason, /UNMEASURED/);
+  assert.doesNotMatch(thrown.document.reason, /^measured/);
+  assert.match(broken.document.reason, /UNMEASURED/);
+
+  // Все три точки подъёма превью обязаны удостоверяать сборку.
+  for (const file of ["run-contrast-audit.mjs", "assistive-audit.mjs", "ios-safari-audit.mjs"]) {
+    const source = read(new URL(`../scripts/${file}`, import.meta.url), "utf8");
+    assert.match(source, /waitForVerifiedServer/, `${file} must wait for a verified build`);
+    assert.doesNotMatch(source, /if \(\(await fetch\(base\)\)\.ok\) \{ ready = true/, `${file} must not accept any 200 as readiness`);
+  }
+  // Визуальный аудит отделяет заявление от наблюдения и проваливает ложь.
+  const visual = read(new URL("../scripts/visual-acceptance-audit.mjs", import.meta.url), "utf8");
+  assert.match(visual, /measureRevisionClaim/);
+  assert.match(visual, /revisionClaim\.verified === false/);
+});
+
+test("W55: an incomplete lazy image is not a load holder, and the eager control proves the instrument", async () => {
+  const { readFileSync: read } = await import("node:fs");
+  const live = JSON.parse(read(
+    new URL("../docs/supermax/AUDITS/evidence/round81/lazy-image-holder.json", import.meta.url), "utf8"));
+
+  // Хостовое наблюдение: 30 незавершённых ленивых узлов при пустом suspected.
+  assert.equal(live.hostedObservation.loadFired, false);
+  assert.equal(live.hostedObservation.lazyIncomplete, 30);
+  assert.equal(live.hostedObservation.declaredImages, 0);
+  assert.deepEqual(live.hostedObservation.suspected, []);
+
+  // Опровержение относится ТОЛЬКО к Chromium: на хосте падает Safari, а WebKit
+  // здесь не установлен. Переносить вывод на другой движок нельзя.
+  assert.match(live.engine, /^Chromium /);
+  assert.match(live.engineScope, /Chromium only/);
+  assert.match(live.safariVerdict, /^UNKNOWN/);
+  assert.equal(live.codeChanged, false);
+  // Гипотеза ОПРОВЕРГНУТА в Chromium, а не принята на веру.
+  assert.equal(live.offscreenVerdict, "LAZY_IMAGE_NEVER_FETCHED_OFFSCREEN");
+  assert.equal(live.inViewportVerdict, "LAZY_IN_VIEWPORT_DOES_NOT_HOLD_LOAD");
+  // Положительный контроль обязан держать load — иначе опыт ничего не значит.
+  assert.equal(live.eagerControl, "EAGER_HOLDS_LOAD");
+  assert.equal(live.instrumentBlindSpotConfirmed, false);
+
+  const offscreen = live.rows.find(row => row.case === "lazy offscreen");
+  const inViewport = live.rows.find(row => row.case === "lazy IN viewport");
+  const eager = live.rows.find(row => row.loading === "eager");
+  // Вне поля зрения ленивый узел вообще не запрашивается.
+  assert.equal(offscreen.imageRequests, 0);
+  assert.equal(offscreen.loadFired, true);
+  assert.equal(offscreen.imageComplete, false);
+  // В поле зрения он запрашивается, но load всё равно наступает.
+  assert.equal(inViewport.imageRequests, 1);
+  assert.equal(inViewport.loadFired, true);
+  assert.equal(inViewport.imageComplete, false);
+  // Тот же незавершённый ответ, но eager — load НЕ наступает. Разница в loading.
+  assert.equal(eager.imageRequests, 1);
+  assert.equal(eager.loadFired, false);
+  assert.equal(eager.readyState, "interactive");
+  assert.equal(eager.holdsLoad, true);
+
+  // Исключение ленивых из арифметики держателей оправдано измерением.
+  const source = read(new URL("../scripts/lib/load-diagnostics.mjs", import.meta.url), "utf8");
+  assert.match(source, /images: eager\.length/);
+  assert.match(source, /const eager = all\.filter\(i => i\.loading !== 'lazy'\)/);
+});
+
+test("W56: a build id reaches the network only through a constant alphabet", async () => {
+  const { safeBuildId, verifyServedBuild } = await import("../scripts/lib/build-identity.mjs");
+  const { readFileSync: read } = await import("node:fs");
+
+  // Хост назвал js/file-access-to-http: значение с диска попадало в адрес
+  // запроса. Каждый символ результата берётся из постоянного алфавита.
+  for (const good of ["3ZHRj5OeiLnP7M4e2x7B6", "abc-DEF_123", "a"]) {
+    assert.equal(safeBuildId(good), good);
+  }
+  // Обход пути, разделители и управляющие символы отвергаются целиком.
+  for (const bad of ["../../etc/passwd", "a/b", "a?b", "a#b", "a b", "a\nb", "a\r\nHost: x", "", "x".repeat(65), null, undefined, 42, {}]) {
+    assert.equal(safeBuildId(bad), null, `unsafe build id ${JSON.stringify(bad)} must be refused`);
+  }
+
+  // Отказ происходит ДО запроса: небезопасный идентификатор не уходит в сеть.
+  let calls = 0;
+  const counting = async () => { calls++; return { status: 200, text: async () => "" }; };
+  const refused = await verifyServedBuild("http://x", "../../etc/passwd", counting);
+  assert.equal(calls, 0, "an unsafe build id must never reach the network");
+  assert.equal(refused.matches, null);
+  assert.match(refused.reason, /not a plain identifier: UNMEASURED/);
+
+  // M169 (взять символ из входа, а не из алфавита) эквивалентен по поведению:
+  // для любого символа алфавита A[A.indexOf(ch)] === ch. Убивать его нечем и
+  // не нужно — форма с константой нужна статическому анализу, а не поведению.
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-";
+  for (const character of alphabet) assert.equal(alphabet[alphabet.indexOf(character)], character);
+
+  // Находка хоста зафиксирована как улика, а не пересказана по памяти.
+  const findings = JSON.parse(read(
+    new URL("../docs/supermax/AUDITS/evidence/round81/codeql-js-findings.json", import.meta.url), "utf8"));
+  assert.equal(findings.findings.length, 2);
+  assert.deepEqual(findings.findings.map(f => f.rule).sort(), ["js/file-access-to-http", "js/http-to-file-access"]);
+  assert.ok(findings.findings.every(f => /build-identity\.mjs|readiness-race\.mjs/.test(f.file)),
+    "both hosted findings were in my own code");
+
+  // Сетевое тело больше не пишется в улику дословно.
+  const race = read(new URL("../docs/supermax/AUDITS/evidence/round80/readiness-race.mjs", import.meta.url), "utf8");
+  assert.doesNotMatch(race, /answeredBy = \(await response\.text\(\)\)\.slice/);
+  assert.match(race, /=== "FOREIGN SERVER" \? "FOREIGN SERVER" : "OTHER"/);
+});

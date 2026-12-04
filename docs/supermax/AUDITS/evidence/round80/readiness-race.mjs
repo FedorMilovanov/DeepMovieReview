@@ -35,7 +35,10 @@ for (let attempt = 0; attempt < 80; attempt++) {
   if (server.exitCode !== null) break;
   try {
     const response = await fetch(base, { signal: AbortSignal.timeout(2000) });
-    if (response.ok) { ready = true; answeredBy = (await response.text()).slice(0, 40); break; }
+    // R81. Тело ответа — недоверенные данные; раньше оно писалось в улику
+    // (CodeQL: js/http-to-file-access). Наблюдение сохраняется как ФАКТ
+    // сравнения с известной константой, а не как полученный текст.
+    if (response.ok) { ready = true; answeredBy = (await response.text()) === "FOREIGN SERVER" ? "FOREIGN SERVER" : "OTHER"; break; }
   } catch { /* bounded startup wait */ }
   await delay(250);
 }

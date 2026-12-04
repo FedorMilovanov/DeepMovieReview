@@ -1,0 +1,70 @@
+{
+  "measuredAt": "2026-12-04T04:48:35.239Z",
+  "engine": "Chromium 153.0.8010.0",
+  "engineScope": "Chromium only: WebKit is not installed in this sandbox",
+  "safariVerdict": "UNKNOWN — the hosted failure is Safari, and the refutation above does not transfer to it",
+  "codeChanged": false,
+  "mutationSet": "none: W55 changed no code, so there is nothing to mutate; the test locks the recorded refutation and the instrument's eager-only rule",
+  "hostedObservation": {
+    "job": "144796538603",
+    "loadFired": false,
+    "documentAge": 90056,
+    "imageCount": 30,
+    "lazyIncomplete": 30,
+    "declaredImages": 0,
+    "suspected": []
+  },
+  "instrumentGap": "declared.images counts only eager nodes, so incomplete lazy images never enter countSuspected",
+  "rows": [
+    {
+      "case": "lazy offscreen",
+      "loading": "lazy",
+      "viewport": "out",
+      "imageRequests": 0,
+      "loadFired": true,
+      "readyState": "complete",
+      "imageComplete": false,
+      "imageLoading": "lazy",
+      "naturalWidth": 0,
+      "documentImages": 1,
+      "lazyIncomplete": 1,
+      "eagerDeclared": 0,
+      "holdsLoad": false
+    },
+    {
+      "case": "lazy IN viewport",
+      "loading": "lazy",
+      "viewport": "in",
+      "imageRequests": 1,
+      "loadFired": true,
+      "readyState": "complete",
+      "imageComplete": false,
+      "imageLoading": "lazy",
+      "naturalWidth": 0,
+      "documentImages": 1,
+      "lazyIncomplete": 1,
+      "eagerDeclared": 0,
+      "holdsLoad": false
+    },
+    {
+      "case": "eager offscreen (positive control)",
+      "loading": "eager",
+      "viewport": "out",
+      "imageRequests": 1,
+      "loadFired": false,
+      "readyState": "interactive",
+      "imageComplete": false,
+      "imageLoading": "eager",
+      "naturalWidth": 0,
+      "documentImages": 1,
+      "lazyIncomplete": 0,
+      "eagerDeclared": 1,
+      "holdsLoad": true
+    }
+  ],
+  "offscreenVerdict": "LAZY_IMAGE_NEVER_FETCHED_OFFSCREEN",
+  "inViewportVerdict": "LAZY_IN_VIEWPORT_DOES_NOT_HOLD_LOAD",
+  "eagerControl": "EAGER_HOLDS_LOAD",
+  "verdict": "LAZY_IN_VIEWPORT_DOES_NOT_HOLD_LOAD",
+  "instrumentBlindSpotConfirmed": false
+}

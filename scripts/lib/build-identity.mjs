@@ -13,6 +13,26 @@
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 
+/**
+ * R81. Идентификатор сборки читается с диска и попадает в адрес запроса.
+ * CodeQL на хосте назвал это js/file-access-to-http — и был прав: без ограничения
+ * алфавита значение могло бы унести в адрес обход пути или разрыв запроса.
+ * Каждый символ результата берётся ИЗ ПОСТОЯННОГО алфавита, а не из входа,
+ * поэтому в адрес не может попасть ничего, кроме разрешённых символов.
+ * Это настоящая защита, а не подавление находки.
+ */
+const BUILD_ID_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-";
+export function safeBuildId(value) {
+  if (typeof value !== "string" || value.length === 0 || value.length > 64) return null;
+  let out = "";
+  for (const character of value) {
+    const index = BUILD_ID_ALPHABET.indexOf(character);
+    if (index < 0) return null;
+    out += BUILD_ID_ALPHABET[index];
+  }
+  return out;
+}
+
 /** Идентификатор сборки, лежащей в рабочем дереве. null, если сборки нет. */
 export function localBuildId(root = process.cwd()) {
   try {
@@ -34,14 +54,19 @@ export async function verifyServedBuild(base, expected, fetchImpl = globalThis.f
   if (typeof fetchImpl !== "function") {
     return { expected, status: null, matches: null, reason: "no fetch available: UNMEASURED" };
   }
-  const relative = `/_next/static/${expected}/_buildManifest.js`;
+  // Адрес и путь на диске строятся только из проверенного алфавитом значения.
+  const identifier = safeBuildId(expected);
+  if (identifier === null) {
+    return { expected, status: null, matches: null, reason: "build id is not a plain identifier: UNMEASURED" };
+  }
+  const relative = `/_next/static/${identifier}/_buildManifest.js`;
   const url = `${String(base).replace(/\/$/, "")}${relative}`;
   // R80 / W53. Одного кода 200 недостаточно: посторонний сервер, отвечающий 200
   // на любой адрес, обманул прошлую версию этой проверки (замерено живьём).
   // Сравнивается СОДЕРЖИМОЕ манифеста с файлом рабочего дерева.
   // На диске префикса _next нет: .next/static/<id>/_buildManifest.js.
   let localSha = null;
-  try { localSha = createHash("sha256").update(readFileSync(`${root}/.next/static/${expected}/_buildManifest.js`)).digest("hex"); }
+  try { localSha = createHash("sha256").update(readFileSync(`${root}/.next/static/${identifier}/_buildManifest.js`)).digest("hex"); }
   catch { return { expected, status: null, matches: null, reason: "local build manifest unreadable: UNMEASURED" }; }
   try {
     const response = await fetchImpl(url, { method: "GET" });
@@ -93,4 +118,53 @@ export async function waitForVerifiedServer(base, {
     await sleep(delayMs);
   }
   throw new Error(`Preview server never served a verified build: ${last.reason} (base ${base})`);
+}
+
+/**
+ * R81 / W54. Заявление о ревизии — не измерение.
+ *
+ * `visual-acceptance-audit.mjs` брал `VISUAL_MEASURED_REVISION` из окружения и
+ * записывал в отчёт как `measuredRevision`, ничего не сверяя. Визуальный аудит
+ * НАРОЧНО мерит чужую сборку (кандидат интеграции), поэтому требовать совпадения
+ * с рабочим деревом нельзя — это сломало бы его назначение. Честное решение:
+ * отделить заявление от наблюдения (D94).
+ *
+ * Что действительно наблюдаемо: содержимое отданного документа (хеш) и то,
+ * служит ли порт сборкой этого дерева. Отсюда:
+ *   — порт служит ЭТИМ деревом и заявление равно его HEAD  => verified true;
+ *   — порт служит ЭТИМ деревом, но заявление другое        => verified FALSE;
+ *   — порт служит другой сборкой (обычный случай)          => UNVERIFIED, null.
+ * Отсутствие показания никогда не выдаётся за подтверждение.
+ */
+export async function measureRevisionClaim({
+  base, route = "/", claimed = null, expected = null, root = process.cwd(),
+  headRevision = null, fetchImpl = globalThis.fetch,
+} = {}) {
+  const identity = await verifyServedBuild(base, expected, fetchImpl, root);
+  const clean = typeof claimed === "string" && claimed.trim().length > 0 ? claimed.trim() : null;
+  const origin = String(base).replace(/\/$/, "");
+  const document = { url: `${origin}${route}`, status: null, sha256: null, bytes: null, reason: "not fetched" };
+  try {
+    const response = await fetchImpl(document.url, { method: "GET" });
+    document.status = Number.isFinite(Number(response?.status)) ? Number(response.status) : null;
+    const body = typeof response?.text === "function" ? await response.text() : null;
+    if (typeof body === "string") {
+      const buffer = Buffer.from(body, "utf8");
+      document.bytes = buffer.length;
+      document.sha256 = createHash("sha256").update(buffer).digest("hex");
+      document.reason = "served document hashed as measured";
+    } else document.reason = "served document unreadable: UNMEASURED";
+  } catch (error) {
+    document.reason = `document request failed: ${String((error && error.message) || error)}: UNMEASURED`;
+  }
+  let verified = null;
+  let reason;
+  if (clean === null) reason = "no revision claimed: UNVERIFIED";
+  else if (identity.matches === true && typeof headRevision === "string" && headRevision.length > 0) {
+    verified = clean === headRevision;
+    reason = verified
+      ? "the port serves this working tree and the claim equals its HEAD"
+      : "FALSE CLAIM: the port serves this working tree but the claimed revision is not its HEAD";
+  } else reason = "the served build is not this working tree: the claim cannot be checked from here (UNVERIFIED)";
+  return { claimed: clean, verified, reason, servedIdentity: identity, document };
 }

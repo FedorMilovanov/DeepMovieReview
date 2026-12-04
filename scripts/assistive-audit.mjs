@@ -11,6 +11,7 @@ import { firstTableCellSpoken, firstTableHeaderSpoken, libraryDetectionRowSpeech
 import { safariDesktop } from "./lib/safari-desktop.mjs";
 import { workflowError } from "./lib/audit-report.mjs";
 import { budgetWindow, deadlineDigest, recordPhase } from "./lib/scenario-budget.mjs";
+import { localBuildId, waitForVerifiedServer } from "./lib/build-identity.mjs";
 
 assert.ok(["darwin", "win32"].includes(platform()), "Real AT requires macOS or Windows");
 const mac = platform() === "darwin";
@@ -73,6 +74,8 @@ const speechOptions = { capture: "initial", timeout: 20000, retries: 1 };
 const navigationOptions = mac ? { ...speechOptions, capture: "all" } : speechOptions;
 const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "0.0.0.0", "-p", "3213"], { stdio: "inherit" });
 const base = "http://127.0.0.1:3213";
+let serverError;
+server.on("error", error => { serverError = error; });
 const execute = async expression => page.evaluate(expression);
 const go = async route => {
   if (mac) return safari.goto(base + route);
@@ -203,12 +206,16 @@ async function geometry() {
   return mac ? safari.geometry() : execute("({width:innerWidth,outer:outerWidth,dpr:devicePixelRatio,scroll:document.documentElement.scrollWidth})");
 }
 try {
-  let ready = false;
-  for (let i = 0; i < 60; i++) {
-    try { if ((await fetch(base)).ok) { ready = true; break; } } catch { /* server starting */ }
-    await delay(250);
-  }
-  assert.ok(ready, "Production server did not start");
+  // R81 / W54. Здесь был тот же дефект, что в аудите контраста: «любой 200 на
+  // порту» считался готовностью. Замерено живьём (round80): посторонний сервер
+  // отвечал на первой попытке за 29–54 мс, раньше чем наш next start узнавал
+  // про занятый порт. AT-аудит мог читать чужую сборку своим синтезатором речи.
+  const identity = await waitForVerifiedServer(base, {
+    server: { get error() { return serverError; }, get exitCode() { return server.exitCode; } },
+    expected: localBuildId(),
+  });
+  assert.equal(identity.matches, true, "Assistive-technology preview must serve this working tree's build");
+  report.buildIdentity = identity;
   if (mac) {
     checkpoint("opening native Safari Apple Events window", true);
     safari = await safariDesktop();

@@ -27,6 +27,7 @@ import {
   EDGE_INK, edgeVerdict, captionVerdict, coverageVerdict, REQUIRED_CELLS, FRAME_PLAN, cellVerdict,
   REEL_STATUS_SELECTOR, firstRasterRowOutside,
 } from "./lib/visual-acceptance.mjs";
+import { localBuildId, measureRevisionClaim } from "./lib/build-identity.mjs";
 
 const require = createRequire(import.meta.url);
 const base = (process.env.BASE_URL ?? "http://127.0.0.1:3919").replace(/\/$/, "");
@@ -43,12 +44,31 @@ const videoReadyTimeout = 20000;
 const report = {
   browser: engineName, baseUrl: base, route, out,
   revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
+  // R81 / W54. Раньше это поле просто переписывало переменную окружения:
+  // заявление выдавалось за измерение. Само заявление сохранено как `claimed`,
+  // а рядом лежит наблюдение — хеш отданного документа и то, чья сборка на порту.
   measuredRevision: process.env.VISUAL_MEASURED_REVISION ?? null,
+  revisionClaim: null,
   playwright: require("playwright-core/package.json").version,
   model: { EDGE_INK, REQUIRED_CELLS, FRAME_PLAN },
   captures: [], captions: [], controls: [], reviews: [], capabilities: [], failures: [], completed: false,
 };
 const fail = (message) => { report.failures.push(message); console.error(message); };
+
+// R81 / W54. Наблюдение отделяется от заявления (D94). Визуальный аудит нарочно
+// мерит сборку кандидата интеграции, поэтому несовпадение с этим деревом — не
+// ошибка. Ошибка — заявление, противоречащее наблюдаемому: если порт служит
+// ЭТИМ деревом, а названа другая ревизия, это FALSE CLAIM и провал прогона.
+report.revisionClaim = await measureRevisionClaim({
+  base, route, claimed: report.measuredRevision, expected: localBuildId(),
+  headRevision: report.revision,
+});
+if (report.revisionClaim.verified === false) {
+  fail(`measuredRevision is a false claim: ${report.revisionClaim.reason}`);
+}
+if (report.revisionClaim.document.sha256 === null) {
+  fail(`the measured document could not be hashed: ${report.revisionClaim.document.reason}`);
+}
 
 /** Page-side facts for the caption contract; no product mutation. */
 const captionFacts = (statusSelector) => {

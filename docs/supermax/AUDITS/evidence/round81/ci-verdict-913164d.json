@@ -1,0 +1,95 @@
+{
+  "sha": "913164d",
+  "run": 47259371049,
+  "measuredAt": "2026-12-04T04:50:00.052033+00:00",
+  "runStatus": "completed",
+  "runConclusion": "failure",
+  "note": "run-level status reads 'queued' while jobs are already running; job-level state is the truth",
+  "jobs": [
+    {
+      "id": 144796538263,
+      "name": "Swift CodeQL (native test harness)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144796538580,
+      "name": "Rendered contrast (webkit)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144796538603,
+      "name": "Actual AT (macos-15)",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144796538720,
+      "name": "app-shell",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 144796538766,
+      "name": "Full CodeQL (actions)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144796538807,
+      "name": "Rendered contrast (firefox)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144796538847,
+      "name": "Native iOS Safari",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144796538942,
+      "name": "Actual AT (windows-2022)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144796538967,
+      "name": "Full CodeQL (javascript)",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144796539012,
+      "name": "Full CodeQL (python)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144796539061,
+      "name": "Rendered contrast (chromium)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "completed": 11,
+  "failed": [
+    "Actual AT (macos-15)",
+    "Full CodeQL (javascript)"
+  ],
+  "succeeded": [
+    "Swift CodeQL (native test harness)",
+    "Rendered contrast (webkit)",
+    "Full CodeQL (actions)",
+    "Rendered contrast (firefox)",
+    "Native iOS Safari",
+    "Actual AT (windows-2022)",
+    "Full CodeQL (python)",
+    "Rendered contrast (chromium)"
+  ],
+  "unfinished": [],
+  "cancelled": [
+    "app-shell"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "sha": "913164d",
+  "run": 47259371049,
+  "job": 144796538967,
+  "source": "Security evidence (javascript-codeql) check-run 144819387650, gzip+base64 chunks reassembled",
+  "failures": [
+    "AssertionError [ERR_ASSERTION]: CodeQL reported findings: js/file-access-to-http, js/http-to-file-access\n\n2 !== 0\n"
+  ],
+  "findings": [
+    {
+      "rule": "js/file-access-to-http",
+      "file": "scripts/lib/build-identity.mjs",
+      "line": 47,
+      "message": "Outbound network request depends on [file data](1)."
+    },
+    {
+      "rule": "js/http-to-file-access",
+      "file": "docs/supermax/AUDITS/evidence/round80/readiness-race.mjs",
+      "line": 87,
+      "message": "Write to file system depends on [Untrusted data](1)."
+    }
+  ]
+}
