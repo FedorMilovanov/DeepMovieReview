@@ -29,6 +29,9 @@ import "../styles/film-article.css";
 import "../styles/film-modules.css";
 import "../styles/film-verdict.css";
 import "../styles/experience.css";
+// A standalone action link must own the rectangle it paints: the press area of
+// a wrapped link, without moving a glyph (РЕД.105).
+import "../styles/shell/press-targets.css";
 // Paper last: a print rule has to outlive the cascade of every screen sheet
 // above it. Scoped inside to pages without the article shell (РЕД.98).
 import "../styles/shell/paper.css";

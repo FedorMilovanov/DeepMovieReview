@@ -9176,3 +9176,81 @@ test("paper: the film-choice reel prints whole, not as a cut-off scroller", () =
     assert.ok(!/coverReelTrack|coverReelCard/.test(text), `${path}: ${heading} is not edited`);
   }
 });
+
+test("screen: a standalone action link owns the rectangle it paints", () => {
+  // РЕД.105. A press lands on a point. An inline link that wraps onto two lines
+  // does not own the gap between its fragments: on the making-of register twelve
+  // source links measured 29.6–48.6 % of their own box dead to a press, all twelve
+  // dead at the centre, and the 5 px band between their two text lines was
+  // 87.5–96.9 % dead. Vertical padding on a non-replaced inline box is not part of
+  // the line box, so six pixels close the band with one pixel of overlap and lift
+  // a one-line action link from a 14 px press height to 26 px. After: 0 dead
+  // centres across 14 routes x 3 widths, 60/60 screen pairs at 0 px, print census
+  // identical on 14/14.
+  const path = "src/styles/shell/press-targets.css";
+  const source = readFileSync(path, "utf8");
+  const code = source.replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.ok(!/!important/.test(code), `${path}: the cascade is not resolved by force`);
+
+  const at = code.indexOf("@media screen {");
+  assert.ok(at > 0, `${path}: the sheet is a screen sheet`);
+  assert.equal(code.slice(0, at).trim(), "", `${path}: nothing lives outside the screen block`);
+  assert.ok(!/@media\s+print/.test(code), `${path}: paper has no pointer`);
+  const inner = code.slice(at + "@media screen {".length);
+  assert.ok(!/:has\(/.test(inner), `${path}: the scope must not depend on a state`);
+
+  // Exactly two families, and the article header row is excluded by name: it
+  // already carries its own deliberate 44 px treatment.
+  const groups = [...inner.matchAll(/(?:^|\})\s*([^{}]+)\{/g)].map((m) => m[1].trim()).filter(Boolean);
+  assert.equal(groups.length, 1, `${path}: one rule, so the two families cannot drift apart`);
+  const selectors = groups[0].split(",").map((s) => s.trim()).sort();
+  assert.deepEqual(selectors, [
+    "html body .appShell :where(.productionSourceEntry) > a",
+    "html body .appShell a:where(.microLabel):not(:where(.articleHeaderLinks a))",
+  ].sort(), `${path}: the press area belongs to standalone action links only`);
+
+  const body = inner.slice(inner.indexOf("{") + 1);
+  assert.match(body, /(?:^|[\s;{])padding-block:\s*6px/,
+    `${path}: six pixels close the measured 5 px band with one pixel of overlap`);
+  assert.ok(!/padding-block:\s*(0|1|2|3|4|5)px/.test(body),
+    `${path}: five pixels leave a one-pixel seam at the fragment boundary`);
+
+  // The lever is padding on an inline box. Anything that changes the box the
+  // layout sees, or the ring the shell paints, is a different change.
+  for (const banned of [
+    /(?:^|[\s;{])padding-inline/, /(?:^|[\s;{])padding:/, /(?:^|[\s;{])margin/,
+    /(?:^|[\s;{])display/, /(?:^|[\s;{])position/, /(?:^|[\s;{])min-height/,
+    /(?:^|[\s;{])height/, /(?:^|[\s;{])line-height/, /(?:^|[\s;{])outline/,
+    /(?:^|[\s;{])content/, /(?:^|[\s;{])inset/, /::after/, /::before/,
+  ]) {
+    assert.ok(!banned.test(body), `${path}: ${banned} is not the lever — it moves pixels or the focus contour`);
+  }
+
+  // A screen sheet may not follow a paper sheet: the print grammars must outlive
+  // the cascade of every screen sheet above them.
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  const imports = [...layout.matchAll(/import "\.\.\/styles\/([^"]+)";/g)].map((m) => m[1]);
+  const mine = imports.indexOf("shell/press-targets.css");
+  assert.ok(mine > 0, `${path}: the sheet is imported`);
+  const paperStart = imports.findIndex((p) => /(^|\/)paper(-[a-z-]+)?\.css$/.test(p));
+  if (paperStart >= 0) {
+    assert.ok(mine < paperStart, `${path}: a screen sheet may not follow the paper tail`);
+    assert.ok(imports.slice(paperStart).every((p) => /(^|\/)paper(-[a-z-]+)?\.css$/.test(p)),
+      `${path}: no screen sheet follows any paper sheet`);
+  }
+
+  // The two screen carriers are not edited: the fix is additive.
+  const production = "src/styles/article/production.css";
+  if (existsSync(production)) {
+    const text = readFileSync(production, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const entry = /\.productionSourceEntry a\s*\{([^}]*)\}/.exec(text);
+    assert.ok(entry, `${production}: the source link keeps its own rule`);
+    assert.ok(!/padding/.test(entry[1]), `${production}: the source link's screen rule is not edited`);
+    const header = /\.articleHeaderLinks a\s*\{([^}]*)\}/.exec(text);
+    assert.ok(header, `${production}: the article header row keeps its own rule`);
+    assert.match(header[1], /min-height:\s*2\.75rem/,
+      `${production}: the header row's deliberate 44 px target is not weakened`);
+    assert.match(header[1], /padding-block:\s*var\(--space-2\)/,
+      `${production}: the header row keeps its own padding`);
+  }
+});
