@@ -1,0 +1,30 @@
+{
+ "head": "eb61e93095a36b6714cd79a09db319b79dd41232",
+ "previousHead": "0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+ "pr": 160,
+ "headMovedDuringWave": true,
+ "headDelta": "three files: .github/workflows/ci.yml, docs/supermax/ACCEPTANCE-MATRIX.md, scripts/canonical-reader-audit.mjs; no carrier of this wave changed",
+ "patches": {
+  "C45-press-targets.patch": 59,
+  "C45b-press-targets-test.patch": 86
+ },
+ "cleanApply": true,
+ "cssByteIdentical": true,
+ "guardByteIdentical": true,
+ "gates": {
+  "regression": [
+   266,
+   0
+  ],
+  "styleContract": [
+   101,
+   0
+  ],
+  "nodeSuite": [
+   165,
+   0
+  ],
+  "build": 0
+ },
+ "environment": "the head pins minimatch 11.0.10; the shared sandbox tree carried 11.0.3, so the head worktree was given its own pinned copy"
+}

@@ -1,0 +1,316 @@
+[
+ {
+  "mutation": "M1 sheet emptied",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M2 screen wrapper removed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M3 print instead of screen",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M4 five pixels (the seam)",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M5 four pixels",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M6 zero padding",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M7 padding removed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M8 padding shorthand",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M9 horizontal padding added",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M10 inline-block",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M11 relative positioning",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M12 the rejected overlay",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M13 ring compensation",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M14 ring suppressed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M15 min-height instead",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M16 line-height changed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M17 negative margin",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M18 header exclusion lost",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M19 nav family lost",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M20 source family lost",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M21 prose selector added",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M22 blanket anchor selector",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M23 forced cascade",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M24 state-dependent scope",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M25 split into two rules",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M26 import removed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M27 import after the paper tail",
+  "failCount": 7,
+  "caught": true,
+  "failed": [
+   "paper reaches the rest of the journal without touching the article",
+   "the essay's citations resolve on paper, and the apparatus stays off the screen",
+   "the film's art prints with its caption below it, not on top of it",
+   "the specification instrument prints as a list, not as a panel of cards"
+  ]
+ },
+ {
+  "mutation": "M28 screen carrier edited",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M29 header target weakened",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M30 header padding changed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M31 content property",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M32 inset property",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M33 fixed height",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "mutation": "M34 one-sided padding",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "screen: a standalone action link owns the rectangle it paints",
+   "screen: a standalone action link owns the rectangle it paints"
+  ]
+ },
+ {
+  "restored": {
+   "fail": 0,
+   "failed": []
+  }
+ }
+]

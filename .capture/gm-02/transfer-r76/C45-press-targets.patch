@@ -1,0 +1,59 @@
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index e330d71..24b6c33 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -35,6 +35,9 @@ import "../styles/film-article.css";
+ import "../styles/film-modules.css";
+ import "../styles/film-verdict.css";
+ import "../styles/experience.css";
++// A standalone action link must own the rectangle it paints: the press area of
++// a wrapped link, without moving a glyph (РЕД.105).
++import "../styles/shell/press-targets.css";
+ 
+ const homepageFilmPackage = requireFilmPackageBySlug(homepageFeaturedFilmSlug);
+ const previewContentEnabled = isPreviewContentEnabled();
+diff --git a/src/styles/shell/press-targets.css b/src/styles/shell/press-targets.css
+new file mode 100644
+index 0000000..a5c2a3d
+--- /dev/null
++++ b/src/styles/shell/press-targets.css
+@@ -0,0 +1,39 @@
++/* РЕД.105 — the press area of a standalone action link.
++ *
++ * A press lands on a point, and an inline link that wraps onto two lines does not
++ * own the whole rectangle it paints: the gap between its two line fragments
++ * belongs to the parent. On the making-of register twelve source links measured
++ * 29.6–48.6 % of their own box dead to a press, and every one of them was dead at
++ * its centre — a reader aiming at the middle of «Открыть источник: …» reached the
++ * entry, not the link. The band between the two text lines is 5 px tall and was
++ * 87.5–96.9 % dead.
++ *
++ * Vertical padding on a non-replaced inline box is not part of the line box: it
++ * widens the hit region of every fragment without moving a single glyph. Six
++ * pixels close the 5 px band with one pixel of overlap — five would leave a
++ * one-pixel seam at the fragment boundary in the empty tail beside the shorter
++ * line. A one-line action link goes from a 14 px press height to 26 px, past the
++ * WCAG 2.5.8 target of 24, reached by the target itself rather than by the
++ * spacing exception.
++ *
++ * The focus contour is deliberately left to the shell: the ring keeps its own
++ * width, colour and offset and therefore grows with the target, exactly as it
++ * already does around the article header row, whose links carry a 44 px box
++ * around 14 px of text. An outline-offset compensation was tried and rejected:
++ * the offset is one value for four sides, so pulling the ring back over the
++ * vertical padding dragged it 6 px inside the text on the left and right.
++ *
++ * Screen only. Paper has no pointer, and the print grammars keep their own rhythm.
++ * Prose links are deliberately untouched: inside a sentence the same padding
++ * would make neighbouring lines steal each other's presses. The article header
++ * row is untouched too — it already carries its own deliberate treatment
++ * (inline-flex, 44 px min height, its own padding), and a blanket rule would
++ * shrink it instead of helping it.
++ */
++
++@media screen {
++  html body .appShell :where(.productionSourceEntry) > a,
++  html body .appShell a:where(.microLabel):not(:where(.articleHeaderLinks a)) {
++    padding-block: 6px;
++  }
++}

@@ -1,0 +1,290 @@
+[
+ {
+  "chain": "a",
+  "parent": "li",
+  "text": "Фильмы",
+  "display": "block",
+  "inSentence": false,
+  "press": [
+   52,
+   16
+  ],
+  "nearest": 651.5,
+  "nearestIs": "a.brand CAUSTICS Beyond the ",
+  "route": "truman",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "li",
+  "text": "Фильмы",
+  "display": "block",
+  "inSentence": false,
+  "press": [
+   52,
+   15
+  ],
+  "nearest": 55.8,
+  "nearestIs": "a.microLabel ← Разбор фильма",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "li",
+  "text": "Шоу Трумана",
+  "display": "block",
+  "inSentence": false,
+  "press": [
+   95,
+   15
+  ],
+  "nearest": 68.9,
+  "nearestIs": "a.microLabel ← Разбор фильма",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "li",
+  "text": "Фильмы",
+  "display": "block",
+  "inSentence": false,
+  "press": [
+   52,
+   15
+  ],
+  "nearest": 132,
+  "nearestIs": "a.brand CAUSTICS Beyond the ",
+  "route": "fast",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Ночной захват фуры",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   121,
+   17
+  ],
+  "nearest": 299.3,
+  "nearestIs": "a Легенда по имени Спи",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Легенда по имени Спилнер",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   121,
+   17
+  ],
+  "nearest": 258.8,
+  "nearestIs": "a Легенда по имени Спи",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Легенда по имени Спилнер",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   121,
+   17
+  ],
+  "nearest": 199.8,
+  "nearestIs": "a Легенда по имени Спи",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Легенда по имени Спилнер",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   121,
+   17
+  ],
+  "nearest": 199.8,
+  "nearestIs": "a Легенда по имени Спи",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Легенда по имени Спилнер",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   121,
+   17
+  ],
+  "nearest": 219.5,
+  "nearestIs": "a Легенда по имени Спи",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Первая гонка",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   88,
+   17
+  ],
+  "nearest": 243.9,
+  "nearestIs": "a Легенда по имени Спи",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Первая гонка",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   88,
+   17
+  ],
+  "nearest": 258.8,
+  "nearestIs": "a Первая гонка",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Первая гонка",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   88,
+   17
+  ],
+  "nearest": 258.8,
+  "nearestIs": "a Первая гонка",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Первая гонка",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   88,
+   17
+  ],
+  "nearest": 239.2,
+  "nearestIs": "a Первая гонка",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Первая гонка",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   88,
+   17
+  ],
+  "nearest": 239.2,
+  "nearestIs": "a Первая гонка",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "li",
+  "text": "Фильмы",
+  "display": "block",
+  "inSentence": false,
+  "press": [
+   52,
+   15
+  ],
+  "nearest": 132,
+  "nearestIs": "a.brand CAUSTICS Beyond the ",
+  "route": "pilot",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "li",
+  "text": "Фильмы",
+  "display": "block",
+  "inSentence": false,
+  "press": [
+   52,
+   15
+  ],
+  "nearest": 132,
+  "nearestIs": "a.brand CAUSTICS Beyond the ",
+  "route": "second",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a.sixLensesLink",
+  "parent": "p.sixLensesApply",
+  "text": "«Шоу Трумана»",
+  "display": "flex",
+  "inSentence": false,
+  "press": [
+   121,
+   19
+  ],
+  "nearest": 581.4,
+  "nearestIs": "a.methodChainLink Вся методология",
+  "route": "home",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a.methodChainLink",
+  "parent": "div.methodChain",
+  "text": "Вся методология",
+  "display": "flex",
+  "inSentence": false,
+  "press": [
+   121,
+   19
+  ],
+  "nearest": 285.2,
+  "nearestIs": "a Фильмы",
+  "route": "home",
+  "width": 390,
+  "verdict": "spacing exception"
+ }
+]

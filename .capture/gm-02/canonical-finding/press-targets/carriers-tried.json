@@ -1,0 +1,109 @@
+{
+ "question": "how does a standalone action link own the rectangle it paints, without moving a pixel?",
+ "measured": [
+  {
+   "carrier": "padding-block: 3px",
+   "deadCentre": 6,
+   "worstDeadPct": 40.0,
+   "docHeight": [
+    90172,
+    90172
+   ],
+   "screenPx": 0,
+   "verdict": "rejected: half the links still dead at the centre"
+  },
+  {
+   "carrier": "padding-block: 5px",
+   "deadCentre": 0,
+   "worstDeadPct": 35.4,
+   "bandDeadPct": [
+    0,
+    17.5
+   ],
+   "docHeight": [
+    90172,
+    90172
+   ],
+   "screenPx": 0,
+   "verdict": "rejected: a one-pixel seam remains at the fragment boundary in the empty tail"
+  },
+  {
+   "carrier": "padding-block: 6px",
+   "deadCentre": 0,
+   "worstDeadPct": 33.8,
+   "bandDeadPct": [
+    0,
+    1.5
+   ],
+   "docHeight": [
+    90172,
+    90172
+   ],
+   "screenPx": 0,
+   "verdict": "CHOSEN: the band closes with one pixel of overlap, press height 14 -> 26 px"
+  },
+  {
+   "carrier": "display: inline-block",
+   "deadCentre": 0,
+   "worstDeadPct": 0,
+   "registerHeight": [
+    32138,
+    32030
+   ],
+   "docHeight": [
+    90172,
+    90064
+   ],
+   "verdict": "rejected: kills every dead point but shortens the register by 108 px, one pixel per entry"
+  },
+  {
+   "carrier": "display: inline-block; vertical-align: top",
+   "deadCentre": 0,
+   "worstDeadPct": 0,
+   "registerHeight": [
+    32138,
+    32018
+   ],
+   "docHeight": [
+    90172,
+    90052
+   ],
+   "verdict": "rejected: same, 120 px shorter"
+  },
+  {
+   "carrier": "position: relative + ::after overlay (inset-block: -6px)",
+   "deadCentre": 10,
+   "bandDeadPct": [
+    37.3,
+    84.7
+   ],
+   "screenPx": 0,
+   "focusPx": 0,
+   "verdict": "rejected: keeps the focus ring untouched but barely fixes the press area — the containing block of an absolutely positioned child of a wrapped inline is not the union of its fragments"
+  },
+  {
+   "carrier": "padding-block: 6px + outline-offset: calc(var(--focus-offset) - 6px)",
+   "deadCentre": 0,
+   "screenPx": 0,
+   "focusPx": [
+    110,
+    112,
+    844
+   ],
+   "verdict": "rejected: outline-offset is one value for four sides, so compensating vertically dragged the ring 6 px inside the text horizontally"
+  },
+  {
+   "carrier": "blanket a.microLabel without excluding .articleHeaderLinks",
+   "padding": [
+    "9.6px",
+    "6px"
+   ],
+   "outlineOffset": [
+    "0px",
+    "-2px"
+   ],
+   "verdict": "rejected: it shrank the article header row's own deliberate 44 px treatment instead of helping it"
+  }
+ ],
+ "note": "the first round was measured by injecting each candidate into the live document and photographing the same scroll offset; the layout numbers come from the same session"
+}

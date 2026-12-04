@@ -1,0 +1,59 @@
+[
+ {
+  "name": "making",
+  "fv": true,
+  "active": true,
+  "outline": "3px solid rgb(203, 197, 186)",
+  "offset": "0px",
+  "pad": "0px",
+  "box": [
+   130,
+   14
+  ],
+  "top": 58369,
+  "text": "Открыть источник: BFI ↗",
+  "settled": {
+   "outline": "1px solid rgb(242, 238, 230)",
+   "offset": "4px",
+   "transition": "all 1e-05s"
+  }
+ },
+ {
+  "name": "lab",
+  "fv": true,
+  "active": true,
+  "outline": "3px solid rgb(176, 171, 162)",
+  "offset": "0px",
+  "pad": "0px",
+  "box": [
+   127,
+   14
+  ],
+  "top": 152,
+  "text": "← Глубокие воды",
+  "settled": {
+   "outline": "1px solid rgb(242, 238, 230)",
+   "offset": "4px",
+   "transition": "all 1e-05s"
+  }
+ },
+ {
+  "name": "truman",
+  "fv": true,
+  "active": true,
+  "outline": "3px solid rgb(176, 171, 162)",
+  "offset": "0px",
+  "pad": "9.6px",
+  "box": [
+   162,
+   44
+  ],
+  "top": 1371,
+  "text": "Исследовать сцену →",
+  "settled": {
+   "outline": "1px solid rgb(242, 238, 230)",
+   "offset": "4px",
+   "transition": "all 1e-05s"
+  }
+ }
+]

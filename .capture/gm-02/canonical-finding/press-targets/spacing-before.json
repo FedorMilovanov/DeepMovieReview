@@ -1,0 +1,2114 @@
+[
+ {
+  "chain": "a",
+  "parent": "li",
+  "text": "Фильмы",
+  "display": "block",
+  "inSentence": false,
+  "press": [
+   52,
+   16
+  ],
+  "nearest": 651.5,
+  "nearestIs": "a.brand CAUSTICS Beyond the ",
+  "route": "truman",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "li",
+  "text": "Фильмы",
+  "display": "block",
+  "inSentence": false,
+  "press": [
+   52,
+   15
+  ],
+  "nearest": 55.8,
+  "nearestIs": "a.microLabel ← Разбор фильма",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "li",
+  "text": "Шоу Трумана",
+  "display": "block",
+  "inSentence": false,
+  "press": [
+   95,
+   15
+  ],
+  "nearest": 68.9,
+  "nearestIs": "a.microLabel ← Разбор фильма",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: BFI ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 346.7,
+  "nearestIs": "a Открыть источник: Am",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: American Cinematograph",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 312.7,
+  "nearestIs": "a Открыть источник: Th",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: The Oklahoman (press j",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 306.3,
+  "nearestIs": "a Открыть источник: No",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Northwest Florida Dail",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 306.3,
+  "nearestIs": "a Открыть источник: Th",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Hanover College, Histo",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 313,
+  "nearestIs": "a Открыть источник: No",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: SPLICEDwire ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   14
+  ],
+  "nearest": 287.5,
+  "nearestIs": "a Открыть источник: Th",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: The Baltimore Sun ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 287.5,
+  "nearestIs": "a Открыть источник: SP",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: AFCinema (Association ",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   0,
+   0
+  ],
+  "nearest": 274.5,
+  "nearestIs": "a Открыть источник: Li",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Library of Congress ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 274.5,
+  "nearestIs": "a Открыть источник: AF",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: The Hugo Awards (офици",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 340.9,
+  "nearestIs": "a Открыть источник: Li",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Academy of Motion Pict",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   0,
+   0
+  ],
+  "nearest": 283,
+  "nearestIs": "a Открыть источник: SP",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: SPLICEDwire ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 264.5,
+  "nearestIs": "a Открыть источник: Di",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Directors Guild of Ame",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 264.5,
+  "nearestIs": "a Открыть источник: SP",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Index Magazine ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 269.7,
+  "nearestIs": "a Открыть источник: Di",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Philip Glass / Milan R",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 273.8,
+  "nearestIs": "a Открыть источник: BA",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: BAFTA ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   14
+  ],
+  "nearest": 268.3,
+  "nearestIs": "a Открыть источник: AC",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: ACMI ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 268.3,
+  "nearestIs": "a Открыть источник: BA",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Project Gutenberg ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 319.7,
+  "nearestIs": "a Открыть источник: Va",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Variety ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 218.3,
+  "nearestIs": "a Открыть источник: BF",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: BFI ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 218.3,
+  "nearestIs": "a Открыть источник: Va",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Turner Classic Movies ",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 237,
+  "nearestIs": "a Открыть источник: Go",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Golden Globes (HFPA) ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 237,
+  "nearestIs": "a Открыть источник: Tu",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Box Office Mojo ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 243.3,
+  "nearestIs": "a Открыть источник: Sa",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Saturation.io ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 243.3,
+  "nearestIs": "a Открыть источник: Bo",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: The New York Times (Ja",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 264,
+  "nearestIs": "a Открыть источник: So",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: SoWal (Walton County) ",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 264,
+  "nearestIs": "a Открыть источник: Th",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: SoWal (Walton County) ",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 280.1,
+  "nearestIs": "a Открыть источник: So",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Industria Movies ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 305.4,
+  "nearestIs": "a Открыть источник: Ya",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Yahoo Entertainment ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 237.1,
+  "nearestIs": "a Открыть источник: I ",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: I Love Libraries (ALA)",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 219.3,
+  "nearestIs": "a Открыть источник: Ci",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: City Life Org ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 219.3,
+  "nearestIs": "a Открыть источник: I ",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: The Guardian ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 237.5,
+  "nearestIs": "a Открыть источник: Ps",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Psychology Today ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 237.5,
+  "nearestIs": "a Открыть источник: Th",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Unspooled / Paul Schee",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   14
+  ],
+  "nearest": 288.7,
+  "nearestIs": "a Открыть источник: Ji",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Jim Carrey Online (арх",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 288.7,
+  "nearestIs": "a Открыть источник: Un",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: AI & Society (Springer",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   0,
+   0
+  ],
+  "nearest": 298.6,
+  "nearestIs": "a Открыть источник: SA",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: SAGE Advance ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 298.6,
+  "nearestIs": "a Открыть источник: AI",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: The Psychologist (Brit",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   0,
+   0
+  ],
+  "nearest": 321,
+  "nearestIs": "a Открыть источник: SA",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: IntechOpen (глава, Бау",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   0,
+   0
+  ],
+  "nearest": 331.3,
+  "nearestIs": "a Открыть источник: Ph",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Philosophy Chatter — п",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   0,
+   0
+  ],
+  "nearest": 308,
+  "nearestIs": "a Открыть источник: Su",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Summitborn ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 308,
+  "nearestIs": "a Открыть источник: Ph",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Patheos / Filmchat (Pe",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 343.4,
+  "nearestIs": "a Открыть источник: Lo",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Lozier Institute ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 342.7,
+  "nearestIs": "a Открыть источник: Ro",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: RogerEbert.com (Chicag",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 342.7,
+  "nearestIs": "a Открыть источник: Lo",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Chicago Reader (Jonath",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 362.5,
+  "nearestIs": "a Открыть источник: Ro",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Film Criticism, vol. 3",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   0,
+   0
+  ],
+  "nearest": 372.3,
+  "nearestIs": "a Открыть источник: Ch",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Journal of Communicati",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   0,
+   0
+  ],
+  "nearest": 347.3,
+  "nearestIs": "a Открыть источник: Th",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: The Guardian (David Th",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 287.6,
+  "nearestIs": "a Открыть источник: Di",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Diggit Magazine (Tilbu",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 287.6,
+  "nearestIs": "a Открыть источник: Th",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Gold Derby (Brian Rowe",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 338.8,
+  "nearestIs": "a Открыть источник: Di",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: OpenSIUC (Southern Ill",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   0,
+   0
+  ],
+  "nearest": 360,
+  "nearestIs": "a Открыть источник: Go",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Cinephilia & Beyond ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 487.1,
+  "nearestIs": "a Открыть источник: Op",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: The Gainesville Sun / ",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 325.5,
+  "nearestIs": "a Открыть источник: Me",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Mental Floss ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 325.5,
+  "nearestIs": "a Открыть источник: Th",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: The British Journal of",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   0,
+   0
+  ],
+  "nearest": 331.6,
+  "nearestIs": "a Открыть источник: Co",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Cognitive Neuropsychia",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   0,
+   0
+  ],
+  "nearest": 285.8,
+  "nearestIs": "a Открыть источник: In",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: IndieWire ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 268.3,
+  "nearestIs": "a Открыть источник: Qo",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Qobuz ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 268.3,
+  "nearestIs": "a Открыть источник: In",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Congress for the New U",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 319.2,
+  "nearestIs": "a Открыть источник: Qo",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Locus Online ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 287.7,
+  "nearestIs": "a Открыть источник: Lo",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Los Angeles Times ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 243.8,
+  "nearestIs": "a Открыть источник: De",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Den of Geek ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 243.8,
+  "nearestIs": "a Открыть источник: Lo",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: BFI / Philip Glass ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 262.4,
+  "nearestIs": "a Открыть источник: De",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Film Fest Gent ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 268.3,
+  "nearestIs": "a Открыть источник: BF",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Truman-Show.com (текущ",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   0,
+   0
+  ],
+  "nearest": 350.5,
+  "nearestIs": "a Открыть источник: Wi",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Wikipedia (English) ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 287.2,
+  "nearestIs": "a Открыть источник: Wi",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Wikipedia (English) ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 287.2,
+  "nearestIs": "a Открыть источник: Wi",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Wikipedia (English) ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 262.1,
+  "nearestIs": "a Открыть источник: Wi",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Wikipedia (English) ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 262.1,
+  "nearestIs": "a Открыть источник: Wi",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Wikipedia (English) ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 244.4,
+  "nearestIs": "a Открыть источник: Fi",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Film Daze ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 244.4,
+  "nearestIs": "a Открыть источник: Wi",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Thinking Sociologicall",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 244.4,
+  "nearestIs": "a Открыть источник: Hi",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: High On Films ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 243.2,
+  "nearestIs": "a Открыть источник: Gr",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: GradeSaver ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 243.2,
+  "nearestIs": "a Открыть источник: Hi",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Moviefone ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 268.2,
+  "nearestIs": "a Открыть источник: Gr",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Mark P. Shea (личный с",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 287.8,
+  "nearestIs": "a Открыть источник: Tr",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Transparency (media-st",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 231.4,
+  "nearestIs": "a Открыть источник: CB",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: CBR ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 218.5,
+  "nearestIs": "a Открыть источник: Al",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Alchetron ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 218.1,
+  "nearestIs": "a Открыть источник: Ba",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Baidu Baike ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 218.1,
+  "nearestIs": "a Открыть источник: Al",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: GradeSaver ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 243.2,
+  "nearestIs": "a Открыть источник: Fl",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Florida Scout ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 218,
+  "nearestIs": "a Открыть источник: Gr",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: GrahmsGuide ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 218,
+  "nearestIs": "a Открыть источник: Fl",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: IMDb ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 243.1,
+  "nearestIs": "a Открыть источник: IM",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: IMDb ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 242.7,
+  "nearestIs": "a Открыть источник: IM",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: IMDb (сводка Metacriti",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 242.7,
+  "nearestIs": "a Открыть источник: IM",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Wikipedia (Simple Engl",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 221.7,
+  "nearestIs": "a Открыть источник: Fi",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: FilmAffinity ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 221.7,
+  "nearestIs": "a Открыть источник: Wi",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: The Take ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 268.3,
+  "nearestIs": "a Открыть источник: Fi",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Awake in the Dark ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 262.2,
+  "nearestIs": "a Открыть источник: Lu",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Lunatics Project ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 218.5,
+  "nearestIs": "a Открыть источник: Mo",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: MovieWeb ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 193,
+  "nearestIs": "a Открыть источник: Tu",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Tunefind ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 193,
+  "nearestIs": "a Открыть источник: Mo",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Rational Psychiatry (S",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 240.9,
+  "nearestIs": "a Открыть источник: Th",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: The Daily Illini ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 193.1,
+  "nearestIs": "a Открыть источник: Ja",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Jaced.com ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 193.1,
+  "nearestIs": "a Открыть источник: Th",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Culture Wikia (Fandom)",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 237,
+  "nearestIs": "a Открыть источник: Mo",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Movies Wikia (Fandom) ",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 237,
+  "nearestIs": "a Открыть источник: Cu",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Total Movies Wikia (Fa",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 212,
+  "nearestIs": "a Открыть источник: So",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Soundeffects Wikia (Fa",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 212,
+  "nearestIs": "a Открыть источник: To",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Spoiler Town ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 243.5,
+  "nearestIs": "a Открыть источник: Me",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Medium ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 242.4,
+  "nearestIs": "a Открыть источник: Mo",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Movie Burner Entertain",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 242.4,
+  "nearestIs": "a Открыть источник: Me",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Letterboxd ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 246.9,
+  "nearestIs": "a Открыть источник: Mo",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Neatorama ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 268.2,
+  "nearestIs": "a Открыть источник: Le",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Wikipedia ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 318.4,
+  "nearestIs": "a Открыть источник: Wi",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Wikipedia ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 293.3,
+  "nearestIs": "a Открыть источник: Wi",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "div.productionSourceEntry",
+  "text": "Открыть источник: Wikipedia ↗",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   15
+  ],
+  "nearest": 293.3,
+  "nearestIs": "a Открыть источник: Wi",
+  "route": "making",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "li",
+  "text": "Фильмы",
+  "display": "block",
+  "inSentence": false,
+  "press": [
+   52,
+   15
+  ],
+  "nearest": 132,
+  "nearestIs": "a.brand CAUSTICS Beyond the ",
+  "route": "fast",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Ночной захват фуры",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   121,
+   17
+  ],
+  "nearest": 299.3,
+  "nearestIs": "a Легенда по имени Спи",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Легенда по имени Спилнер",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   121,
+   17
+  ],
+  "nearest": 258.8,
+  "nearestIs": "a Легенда по имени Спи",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Легенда по имени Спилнер",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   121,
+   17
+  ],
+  "nearest": 199.8,
+  "nearestIs": "a Легенда по имени Спи",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Легенда по имени Спилнер",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   121,
+   17
+  ],
+  "nearest": 199.8,
+  "nearestIs": "a Легенда по имени Спи",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Легенда по имени Спилнер",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   121,
+   17
+  ],
+  "nearest": 219.5,
+  "nearestIs": "a Легенда по имени Спи",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Первая гонка",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   88,
+   17
+  ],
+  "nearest": 243.9,
+  "nearestIs": "a Легенда по имени Спи",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Первая гонка",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   88,
+   17
+  ],
+  "nearest": 258.8,
+  "nearestIs": "a Первая гонка",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Первая гонка",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   88,
+   17
+  ],
+  "nearest": 258.8,
+  "nearestIs": "a Первая гонка",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Первая гонка",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   88,
+   17
+  ],
+  "nearest": 239.2,
+  "nearestIs": "a Первая гонка",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "span",
+  "text": "Первая гонка",
+  "display": "inline",
+  "inSentence": true,
+  "press": [
+   88,
+   17
+  ],
+  "nearest": 239.2,
+  "nearestIs": "a Первая гонка",
+  "route": "fast",
+  "width": 390,
+  "verdict": "inline exception"
+ },
+ {
+  "chain": "a",
+  "parent": "li",
+  "text": "Фильмы",
+  "display": "block",
+  "inSentence": false,
+  "press": [
+   52,
+   15
+  ],
+  "nearest": 132,
+  "nearestIs": "a.brand CAUSTICS Beyond the ",
+  "route": "pilot",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a",
+  "parent": "li",
+  "text": "Фильмы",
+  "display": "block",
+  "inSentence": false,
+  "press": [
+   52,
+   15
+  ],
+  "nearest": 132,
+  "nearestIs": "a.brand CAUSTICS Beyond the ",
+  "route": "second",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a.sixLensesLink",
+  "parent": "p.sixLensesApply",
+  "text": "«Шоу Трумана»",
+  "display": "flex",
+  "inSentence": false,
+  "press": [
+   121,
+   19
+  ],
+  "nearest": 581.4,
+  "nearestIs": "a.methodChainLink Вся методология",
+  "route": "home",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a.methodChainLink",
+  "parent": "div.methodChain",
+  "text": "Вся методология",
+  "display": "flex",
+  "inSentence": false,
+  "press": [
+   121,
+   19
+  ],
+  "nearest": 285.2,
+  "nearestIs": "a Фильмы",
+  "route": "home",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a.microLabel",
+  "parent": "div.sectionShell",
+  "text": "← Глубокие воды",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   14
+  ],
+  "nearest": 127.7,
+  "nearestIs": "a.brand CAUSTICS Beyond the ",
+  "route": "living-frame",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a.microLabel",
+  "parent": "div.sectionShell",
+  "text": "← Глубокие воды",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   14
+  ],
+  "nearest": 127.7,
+  "nearestIs": "a.brand CAUSTICS Beyond the ",
+  "route": "six-lenses",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a.microLabel",
+  "parent": "div.sectionShell",
+  "text": "← Глубокие воды",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   14
+  ],
+  "nearest": 127.7,
+  "nearestIs": "a.brand CAUSTICS Beyond the ",
+  "route": "moral-lens",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a.microLabel",
+  "parent": "div.sectionShell",
+  "text": "← Глубокие воды",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   14
+  ],
+  "nearest": 127.7,
+  "nearestIs": "a.brand CAUSTICS Beyond the ",
+  "route": "scene-autopsy",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a.microLabel",
+  "parent": "div.sectionShell",
+  "text": "← Глубокие воды",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   14
+  ],
+  "nearest": 127.7,
+  "nearestIs": "a.brand CAUSTICS Beyond the ",
+  "route": "narrative",
+  "width": 390,
+  "verdict": "spacing exception"
+ },
+ {
+  "chain": "a.microLabel",
+  "parent": "div.sectionShell",
+  "text": "← Глубокие воды",
+  "display": "inline",
+  "inSentence": false,
+  "press": [
+   121,
+   14
+  ],
+  "nearest": 127.7,
+  "nearestIs": "a.brand CAUSTICS Beyond the ",
+  "route": "observatory",
+  "width": 390,
+  "verdict": "spacing exception"
+ }
+]
