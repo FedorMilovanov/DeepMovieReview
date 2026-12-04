@@ -57,5 +57,13 @@
   "hubTiles": 39,
   "hubHrefs": 392,
   "hubBroken": 0
+ },
+ "published": {
+  "pr": 160,
+  "comment": 7408801298,
+  "url": "https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7408801298",
+  "productCommit": "00391c9",
+  "archiveCommit": "c92165c",
+  "reportBytes": 11405
  }
 }
