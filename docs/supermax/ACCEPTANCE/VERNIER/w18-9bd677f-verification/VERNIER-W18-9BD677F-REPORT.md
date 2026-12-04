@@ -444,3 +444,14 @@ The PR/API readback ties completed run `47254583316` (run 999, attempt 1) to exa
 - The successful `native-historical` receipt attached to this head names source revision `0ce1e`; it is excluded from the W35 Native iOS verdict. Actions metadata lists 11 non-expired artifacts, including `actual-ios` and `browser-audit`; their ZIP contents were not downloaded. The current exact-head evidence record is `5765eed-w35-exact-head-ci-evidence.json`.
 
 W35 remains separate from W33 (`0ce1e`) and W34 (`eb61e`). No merge, deployment, dispatch, product-source or workflow change was made by this review.
+
+### 19.11 Later API snapshot: run attempt 2 is queued; no new final verdict
+
+A subsequent direct PR read still reports `#160` OPEN at exact head `5765eed02da7dc0ac59bc3e085b227a1e7bdeded`. The Actions run endpoint now reports run `47254583316` as **attempt 2**, root status `queued`, with no conclusion (`run_started_at: 2026-12-04T04:31:19Z`, `updated_at: 2026-12-04T04:31:20Z`). This is a later attempt on the same SHA, not a replacement for attempt 1's completed result.
+
+- The run-scoped Jobs API returns 12 entries marked `run_attempt: 2`: 9 `success`, 1 `failure` (Native iOS Safari, job `144820588759`), 1 `cancelled` (Rendered contrast WebKit, job `144820554653`), and 1 `queued` (Accessibility axe, job `144820552142`). This is the API's current job-list snapshot; the root run still has no final conclusion.
+- The job records show `created_at` around `04:31Z`, but their `started_at` / `completed_at` values for the 11 completed jobs are earlier (`02:51Z`–`03:53Z`) than attempt 2's `run_started_at` (`04:31:19Z`). Preserve those returned fields as-is; they do **not** establish from timestamps alone that the completed jobs re-executed during attempt 2. The API chronology is anomalous, so do not promote this partial readback into a final attempt-2 verdict.
+- `gh pr checks 160` at the same review still listed axe as pending and Native iOS / WebKit as failed, but it does not provide a completed attempt-2 run conclusion. The earlier attempt-1 result remains exactly **cancelled: 9 success, 1 failure, 2 cancelled**, pinned to the same W35 head. Do not merge the attempt records or transfer the attempt-1 conclusion to attempt 2.
+- The Actions artifacts endpoint still listed 11 non-expired archives; their names/creation times were from the earlier run output. No ZIP was downloaded or inspected for this later snapshot, and no additional result is inferred from artifact metadata.
+
+No attempt-2 dispatch, PR-head update, product/workflow change, merge, or deployment was made by this review. The attempt-2 state above is a time-bound API readback only.

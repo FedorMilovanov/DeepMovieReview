@@ -348,5 +348,159 @@
     "overallCiPass": false,
     "doNotTransferW33W34": true,
     "noPrSourceOrWorkflowChangeByThisReview": true
+  },
+  "laterAttemptSnapshot": {
+    "source": "Direct PR, Actions run and Jobs API readbacks; separate from target.runAttempt 1 above.",
+    "target": {
+      "pr": 160,
+      "prState": "OPEN",
+      "prHead": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+      "prUpdatedAt": "2026-12-04T04:35:15Z",
+      "runId": 47254583316,
+      "runNumber": 999,
+      "runAttempt": 2,
+      "head": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+      "runUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47254583316"
+    },
+    "runApi": {
+      "status": "queued",
+      "conclusion": null,
+      "runStartedAt": "2026-12-04T04:31:19Z",
+      "updatedAt": "2026-12-04T04:31:20Z"
+    },
+    "jobsApi": {
+      "totalCount": 12,
+      "observedCounts": {
+        "success": 9,
+        "failure": 1,
+        "cancelled": 1,
+        "queued": 1
+      },
+      "jobs": [
+        {
+          "id": 144820552142,
+          "name": "Accessibility axe (three engines)",
+          "status": "queued",
+          "conclusion": null,
+          "createdAt": "2026-12-04T04:31:21Z",
+          "startedAt": "2026-12-04T04:31:21Z",
+          "completedAt": null
+        },
+        {
+          "id": 144820553345,
+          "name": "app-shell",
+          "status": "completed",
+          "conclusion": "success",
+          "createdAt": "2026-12-04T04:31:21Z",
+          "startedAt": "2026-12-04T03:09:57Z",
+          "completedAt": "2026-12-04T03:38:20Z"
+        },
+        {
+          "id": 144820554285,
+          "name": "Full CodeQL (python)",
+          "status": "completed",
+          "conclusion": "success",
+          "createdAt": "2026-12-04T04:31:21Z",
+          "startedAt": "2026-12-04T03:51:46Z",
+          "completedAt": "2026-12-04T03:52:43Z"
+        },
+        {
+          "id": 144820554339,
+          "name": "Swift CodeQL (native test harness)",
+          "status": "completed",
+          "conclusion": "success",
+          "createdAt": "2026-12-04T04:31:21Z",
+          "startedAt": "2026-12-04T03:16:02Z",
+          "completedAt": "2026-12-04T03:31:46Z"
+        },
+        {
+          "id": 144820554488,
+          "name": "Full CodeQL (actions)",
+          "status": "completed",
+          "conclusion": "success",
+          "createdAt": "2026-12-04T04:31:21Z",
+          "startedAt": "2026-12-04T03:52:45Z",
+          "completedAt": "2026-12-04T03:53:38Z"
+        },
+        {
+          "id": 144820554653,
+          "name": "Rendered contrast (webkit)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "createdAt": "2026-12-04T04:31:21Z",
+          "startedAt": "2026-12-04T03:09:37Z",
+          "completedAt": "2026-12-04T03:39:52Z"
+        },
+        {
+          "id": 144820554842,
+          "name": "Actual AT (windows-2022)",
+          "status": "completed",
+          "conclusion": "success",
+          "createdAt": "2026-12-04T04:31:21Z",
+          "startedAt": "2026-12-04T03:34:40Z",
+          "completedAt": "2026-12-04T03:36:47Z"
+        },
+        {
+          "id": 144820588759,
+          "name": "Native iOS Safari",
+          "status": "completed",
+          "conclusion": "failure",
+          "createdAt": "2026-12-04T04:31:26Z",
+          "startedAt": "2026-12-04T03:20:17Z",
+          "completedAt": "2026-12-04T03:47:03Z"
+        },
+        {
+          "id": 144820590023,
+          "name": "Rendered contrast (chromium)",
+          "status": "completed",
+          "conclusion": "success",
+          "createdAt": "2026-12-04T04:31:26Z",
+          "startedAt": "2026-12-04T03:01:06Z",
+          "completedAt": "2026-12-04T03:11:29Z"
+        },
+        {
+          "id": 144820595106,
+          "name": "Actual AT (macos-15)",
+          "status": "completed",
+          "conclusion": "success",
+          "createdAt": "2026-12-04T04:31:27Z",
+          "startedAt": "2026-12-04T02:51:54Z",
+          "completedAt": "2026-12-04T03:00:49Z"
+        },
+        {
+          "id": 144820611387,
+          "name": "Rendered contrast (firefox)",
+          "status": "completed",
+          "conclusion": "success",
+          "createdAt": "2026-12-04T04:31:30Z",
+          "startedAt": "2026-12-04T03:23:07Z",
+          "completedAt": "2026-12-04T03:33:37Z"
+        },
+        {
+          "id": 144820617341,
+          "name": "Full CodeQL (javascript)",
+          "status": "completed",
+          "conclusion": "success",
+          "createdAt": "2026-12-04T04:31:30Z",
+          "startedAt": "2026-12-04T03:40:36Z",
+          "completedAt": "2026-12-04T03:41:57Z"
+        }
+      ],
+      "chronologyWarning": "The job records have createdAt values around 04:31Z but completed-job startedAt/completedAt values around 02:51Z–03:53Z, earlier than runStartedAt 04:31:19Z. Preserve the API fields as returned; timestamps alone do not establish that those jobs re-executed in attempt 2."
+    },
+    "prChecksSnapshot": {
+      "nativeIosSafari": "fail",
+      "renderedContrastWebkit": "fail",
+      "accessibilityAxe": "pending",
+      "note": "gh pr checks does not supply a completed run-level conclusion for attempt 2."
+    },
+    "artifactMetadata": {
+      "listedCount": 11,
+      "listedAsNonExpired": true,
+      "createdAtRange": "2026-12-04T03:00:38Z through 2026-12-04T03:53:34Z",
+      "zipContentsDownloaded": false,
+      "interpretation": "Metadata only; no artifact payload or new attempt-2 evidence was inferred."
+    },
+    "interpretation": "Time-bound API snapshot only. Attempt 1 remains recorded separately above as completed cancelled (9 success, 1 failure, 2 cancelled). Attempt 2 has no final run conclusion in this readback; do not merge the attempt verdicts."
   }
 }
