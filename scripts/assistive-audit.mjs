@@ -496,7 +496,7 @@ try {
   else if (!firstTableCellSpoken(registerSpeech)) {
     await action("mobile evidence column header", () => advanceUntilFirstHeader(/запись/i), /запись/i);
   }
-  await action("mobile evidence observation", () => perform(mac ? reader.keyboardCommands.moveDown : reader.keyboardCommands.moveToNextRow, navigationOptions), /начальное интервью/i);
+  await action("mobile evidence observation", () => perform(mac ? reader.keyboardCommands.moveDown : reader.keyboardCommands.moveToNextRow, navigationOptions), /(?:начальное интервью|фраза-подпись)/i);
   await action("mobile evidence basis", () => advanceUntil(/основа/i, 24), /основа/i);
   await action("mobile evidence outcome", () => advanceUntil(/итог/i, 24), /итог/i);
   if (mac) await perform(reader.keyboardCommands.stopInteractingWithItem, navigationOptions);

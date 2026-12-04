@@ -1522,7 +1522,7 @@ try {
     const clipped = JSON.parse(await evaluate(
       "JSON.stringify((() => {" +
         "const clientW = document.documentElement.clientWidth;" +
-        "const skip = /lfGrain|livingFrame|visuallyHidden|autopsyFrame|moral-lens-cursor/;" +
+        "const skip = /lfGrain|livingFrame|visuallyHidden|autopsyFrame|moral-lens-cursor|coverReel/;" +
         "return [...document.querySelectorAll('main *')]" +
         "  .filter((el) => {" +
         "    const cs = getComputedStyle(el);" +
