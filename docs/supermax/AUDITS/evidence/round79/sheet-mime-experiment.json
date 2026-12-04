@@ -1,0 +1,79 @@
+{
+  "base": "http://127.0.0.1:3919",
+  "route": "/films/the-truman-show/article?spoilers=major",
+  "engine": "chromium",
+  "rows": [
+    {
+      "name": "no-injection-baseline",
+      "mime": null,
+      "intercepted": 0,
+      "threw": false,
+      "readyState": "complete",
+      "loadEventStart": 1165,
+      "links": 5,
+      "styleElements": 0,
+      "applied": 5,
+      "ours": [
+        {
+          "responseEnd": 1144,
+          "size": 0
+        }
+      ],
+      "disabled": 0
+    },
+    {
+      "name": "correct-css",
+      "mime": "text/css",
+      "intercepted": 1,
+      "threw": false,
+      "readyState": "complete",
+      "loadEventStart": 1017,
+      "links": 5,
+      "styleElements": 0,
+      "applied": 5,
+      "ours": [
+        {
+          "responseEnd": 1004,
+          "size": 329
+        }
+      ],
+      "disabled": 0
+    },
+    {
+      "name": "wrong-mime-text-plain",
+      "mime": "text/plain",
+      "intercepted": 1,
+      "threw": false,
+      "readyState": "complete",
+      "loadEventStart": 1143,
+      "links": 5,
+      "styleElements": 0,
+      "applied": 5,
+      "ours": [
+        {
+          "responseEnd": 1122,
+          "size": 329
+        }
+      ],
+      "disabled": 0
+    },
+    {
+      "name": "wrong-mime-html",
+      "mime": "text/html",
+      "intercepted": 1,
+      "threw": false,
+      "readyState": "complete",
+      "loadEventStart": 1039,
+      "links": 5,
+      "styleElements": 0,
+      "applied": 5,
+      "ours": [
+        {
+          "responseEnd": 1009,
+          "size": 314
+        }
+      ],
+      "disabled": 0
+    }
+  ]
+}

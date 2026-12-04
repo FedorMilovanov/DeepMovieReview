@@ -1,0 +1,67 @@
+{
+  "head": "7ca8c9f",
+  "round": "R78 verdict, read after push; belongs to R79 work",
+  "run": 47248425611,
+  "status": "completed",
+  "conclusion": "failure",
+  "jobs": {
+    "failure": ["app-shell", "Native iOS Safari"],
+    "success": [
+      "Actual AT (macos-15)", "Actual AT (windows-2022)", "Full CodeQL (actions)", "Full CodeQL (javascript)",
+      "Full CodeQL (python)", "Rendered contrast (chromium)", "Rendered contrast (firefox)",
+      "Rendered contrast (webkit)", "Swift CodeQL (native test harness)"
+    ]
+  },
+  "atMacosNote": "Actual AT (macos-15) PASSED on this head for the first time since R74. One green run proves nothing (GAUGE section BN); it is recorded as an outcome, not as a fix. No product change was made, and the Apple Events transport cannot install the recorder, so W50 cannot be credited with it.",
+  "iosHistory": [
+    { "head": "312c023", "conclusion": "success" },
+    { "head": "725691f", "conclusion": "failure" },
+    { "head": "015aeae", "conclusion": "cancelled" },
+    { "head": "fa94c5b", "conclusion": "failure" },
+    { "head": "1fd38b6", "conclusion": "success" },
+    { "head": "7ca8c9f", "conclusion": "failure" }
+  ],
+  "w50HostedPayoff": {
+    "checkId": 144757551504,
+    "source": "annotations, visible prefix; nothing past the cut reconstructed",
+    "loadEvents": [
+      { "type": "installed", "state": "loading", "t": 192 },
+      { "type": "readystatechange", "state": "interactive", "t": 205 },
+      { "type": "DOMContentLoaded", "state": null, "t": 205 }
+    ],
+    "documentAge": 29984,
+    "prerendering": null,
+    "navigations": 2,
+    "frames": [{ "url": "/127.0.0.1:3212/films/the-truman-show/article?spoilers=major", "detached": false }],
+    "network": { "pending": [], "failed": [], "nonOk": [], "pendingAll": [], "pendingAllCount": 0, "pendingByType": {} },
+    "loadFired": false,
+    "readyState": "interactive",
+    "suspected": [],
+    "countSuspected": [],
+    "otherBlocking": {},
+    "sameOriginEntryCount": 32,
+    "zeroResponseCount": 14,
+    "sizeReportingByKind": {
+      "styles": { "entries": 3, "nonZero": 0, "zero": 3 },
+      "scripts": { "entries": 13, "nonZero": 3, "zero": 10 },
+      "unattributed": { "entries": 16, "nonZero": 15, "zero": 1 }
+    }
+  },
+  "whatThisProves": {
+    "statement": "The recorder ran on the host and turned the inference into a direct observation: the document reached readyState 'interactive' at 205 ms, DOMContentLoaded fired at 205 ms, and then NO further event was recorded for the remaining 29.8 seconds of the document's 29984 ms life. No load, no pageshow.",
+    "andYet": "zero outstanding requests of any type, one non-detached frame, no frames or media elements, nothing suspected by any counter",
+    "conclusion": "The load event is withheld on a document that finished parsing in 205 ms and has had nothing in flight ever since. This is now measured, not inferred.",
+    "prerendering": "null on this transport - UNMEASURED, so prerendering is neither confirmed nor excluded here",
+    "navigations": "2, equal to the local baseline, so no extra navigation occurred on the host"
+  },
+  "nextMeasure": {
+    "id": "W51 proposal",
+    "idea": "Compare the transport's TOTAL observed request count against the page's Resource Timing entry count. Every request Playwright saw has finished (pendingAllCount 0), so the two counts should agree. A mismatch names a request that finished on the wire but never produced a timing entry and never released its load blocker.",
+    "why": "It is the only remaining discrepancy that can be counted from both sides at once, and it needs no new population guess.",
+    "alsoWorthPublishing": [
+      "per-script execution state: an async script that downloaded but never executed still delays load",
+      "document.styleSheets length versus link[rel=stylesheet] count, plus disabled and media, because a stylesheet that is blocking scripts holds an async script back"
+    ],
+    "status": "PROPOSED, not implemented. Each measure needs a live positive control before it may name anything."
+  }
+}

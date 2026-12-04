@@ -1,0 +1,37 @@
+{
+  "file": "scripts/lib/load-diagnostics.mjs",
+  "sha256": "8c89c8500f7bac87807141053011ecdefb4bb109700d4a4bea73006f679aa2b6",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M135 same-document split dropped",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M136 document starts fabricated when marks absent",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M137 every navigation counted as a document",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M138 request census counts only outstanding",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M139 request census dropped",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M141 duplicated timing counter reintroduced",
+      "killed": true,
+      "failingTests": 1
+    }
+  ]
+}

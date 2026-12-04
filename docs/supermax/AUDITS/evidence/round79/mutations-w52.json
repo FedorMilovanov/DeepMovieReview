@@ -1,0 +1,42 @@
+{
+  "file": "scripts/lib/build-identity.mjs",
+  "sha256": "7ed665290038cf2f98fd95618ccc703095481eab3a3163bc2cb57978394331f9",
+  "restoredByteIdentical": true,
+  "rows": [
+    {
+      "mutation": "M142 foreign build read as a match",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M143 unexpected status read as a match",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M144 request failure read as a match",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M145 missing build id read as a match",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M146 build id not trimmed",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M147 empty build id accepted",
+      "killed": true,
+      "failingTests": 1
+    },
+    {
+      "mutation": "M148 wrong path probed",
+      "killed": true,
+      "failingTests": 1
+    }
+  ]
+}

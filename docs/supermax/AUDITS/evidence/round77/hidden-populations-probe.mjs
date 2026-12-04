@@ -14,6 +14,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright-core";
 import { LOAD_PROBE_EXPRESSION } from "../../../../../scripts/lib/load-diagnostics.mjs";
+import { localBuildId, verifyServedBuild } from "../../../../../scripts/lib/build-identity.mjs";
 
 const base = (process.env.BASE_URL ?? "http://127.0.0.1:3919").replace(/\/$/, "");
 const out = process.env.R77_OUT_DIR ?? mkdtempSync(join(tmpdir(), "dmr-r77-hidden-"));
@@ -96,8 +97,13 @@ const verdict = name => {
   if (!row || row.intercepted === 0) return "UNMEASURED";
   return row.loadFired === false ? "HOLDS_LOAD" : "DOES_NOT_HOLD_LOAD";
 };
+// R79 / W52: контроль обязан доказать, какую сборку он мерил. Чужая сборка
+// делает вывод о продукте неизмеренным, а не «подтверждённым».
+const buildIdentity = await verifyServedBuild(base, localBuildId());
 const report = {
   base, route, engine: "chromium", webkit: "NOT RUN locally",
+  buildIdentity,
+  productClaimsValid: buildIdentity.matches === true,
   question: "Which populations invisible to the DOM probe actually delay the load event?",
   rows,
   verdicts: {

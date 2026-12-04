@@ -4484,3 +4484,149 @@ test("W50: the load event is observed directly, not inferred from populations", 
   const noApi = build({ withFrames: false });
   assert.equal((await read(noApi.page)).frames, null, "no API is UNMEASURED, not an empty tree");
 });
+
+test("W51: a same-document navigation is not a second document, and the request census is complete", async () => {
+  const { gotoWithLoadDiagnostics, LOAD_PROBE_EXPRESSION } = await import("../scripts/lib/load-diagnostics.mjs");
+  const { runInNewContext } = await import("node:vm");
+  const { readFileSync } = await import("node:fs");
+
+  // Замерено: две framenavigated с ОДНИМ адресом, одна метка installed.
+  // Объяснение R78 («переадресация маршрута») было ошибочным.
+  const kind = JSON.parse(readFileSync(
+    new URL("../docs/supermax/AUDITS/evidence/round79/navigation-kind.json", import.meta.url), "utf8"));
+  assert.equal(kind.verdict, "SECOND_NAVIGATION_IS_SAME_DOCUMENT");
+  assert.equal(kind.installedMarks, 1);
+  assert.equal(kind.observedNavigations, 2);
+  assert.equal(kind.sameUrl, true);
+  assert.equal(kind.sameDocumentNavigations, 1);
+
+  // Гипотеза «лист не применился из-за MIME» опровергнута до постановки.
+  const mime = JSON.parse(readFileSync(
+    new URL("../docs/supermax/AUDITS/evidence/round79/sheet-mime-experiment.json", import.meta.url), "utf8"));
+  for (const row of mime.rows) {
+    assert.equal(row.threw, false, `${row.name}: load fired even with a refused stylesheet`);
+    assert.equal(row.applied, row.links, "styleSheets counts refused sheets too, so it is not an applied signal");
+  }
+
+  const build = ({ marks, requests = 0, navs = 2, requestType = "script" } = {}) => {
+    const seen = new Map();
+    const main = { url: () => "http://x/main", isDetached: () => false };
+    return {
+      page: {
+        addInitScript: async () => {},
+        mainFrame: () => main,
+        frames: () => [main],
+        on: (n, fn) => seen.set(n, fn),
+        off: n => seen.delete(n),
+        goto: async () => {
+          for (let i = 0; i < navs; i++) seen.get("framenavigated")(main);
+          for (let i = 0; i < requests; i++) {
+            const request = { resourceType: () => requestType, url: () => `http://x/s${i}.js`, failure: () => null };
+            seen.get("request")(request);
+            seen.get("requestfinished")(request);
+          }
+          throw new Error("Timeout 6000ms exceeded");
+        },
+        evaluate: async () => ({ loadFired: false, suspected: [], countSuspected: [], loadEvents: marks }),
+      },
+    };
+  };
+  const read = async page => {
+    let payload = null;
+    await assert.rejects(gotoWithLoadDiagnostics(page, "http://x/page", { waitUntil: "load" }), error => {
+      const at = error.message.indexOf("Navigation diagnostics (awaited load): ");
+      const body = error.message.slice(at + 39);
+      payload = JSON.parse(body.slice(0, body.lastIndexOf("}") + 1));
+      return true;
+    });
+    return payload;
+  };
+
+  const one = await read(build({ marks: [{ type: "installed", state: "loading", t: 1 }] }).page);
+  assert.equal(one.network.navigations, 2);
+  assert.equal(one.network.documentStarts, 1);
+  assert.equal(one.network.sameDocumentNavigations, 1, "hydration replaceState is not a second document");
+
+  // Метки смешанные: считать надо документы, а не все метки подряд (M137).
+  const mixed = await read(build({ marks: [
+    { type: "installed", state: "loading", t: 1 },
+    { type: "readystatechange", state: "interactive", t: 2 },
+    { type: "DOMContentLoaded", t: 3 },
+  ] }).page);
+  assert.equal(mixed.network.documentStarts, 1);
+  assert.equal(mixed.network.sameDocumentNavigations, 1);
+
+  const two = await read(build({ marks: [{ type: "installed" }, { type: "installed" }] }).page);
+  assert.equal(two.network.documentStarts, 2);
+  assert.equal(two.network.sameDocumentNavigations, 0);
+
+  // Нет меток — null, а не выдуманный ноль и не «все переходы однодокументные».
+  const absent = await read(build({ marks: null }).page);
+  assert.equal(absent.network.documentStarts, null);
+  assert.equal(absent.network.sameDocumentNavigations, null);
+  const empty = await read(build({ marks: [] }).page);
+  assert.equal(empty.network.documentStarts, 0);
+  assert.equal(empty.network.sameDocumentNavigations, 2);
+
+  // Перепись запросов включает завершённые, а не только висящие.
+  const counted = await read(build({ marks: [], requests: 3 }).page);
+  assert.equal(counted.network.requestCount, 3);
+  assert.equal(counted.network.pendingAllCount, 0, "finished requests are counted but not outstanding");
+  // Неблокирующий тип тоже входит в перепись: иначе она снова стала бы
+  // моей догадкой о том, что важно (M138).
+  const fetches = await read(build({ marks: [], requests: 2, requestType: "fetch" }).page);
+  assert.equal(fetches.network.requestCount, 2);
+  assert.deepEqual(fetches.network.pending, []);
+
+  // Число записей тайминга уже публиковалось как resourceCount — дубль снят.
+  const probe = JSON.parse(JSON.stringify(runInNewContext(LOAD_PROBE_EXPRESSION, {
+    location: { href: "http://x/page", origin: "http://x" }, URL,
+    HTMLScriptElement: { prototype: { noModule: false } },
+    performance: { getEntriesByType: kind => (kind === "resource" ? [{ name: "http://x/a.js", responseEnd: 1, initiatorType: "script" }] : [{ type: "navigate", responseEnd: 1, domContentLoadedEventEnd: 1, loadEventStart: 0, loadEventEnd: 0 }]) },
+    document: { readyState: "interactive", images: [], querySelectorAll: () => [] },
+  })));
+  assert.equal(probe.resourceCount, 1);
+  assert.equal("resourceEntryCount" in probe, false, "no duplicated counter");
+  assert.equal("documentStarts" in probe, false, "one source of truth: the marks themselves");
+});
+
+test("W52: a live control must prove which build it measured", async () => {
+  const { verifyServedBuild, localBuildId } = await import("../scripts/lib/build-identity.mjs");
+  const { mkdtempSync, writeFileSync, mkdirSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+
+  const id = "J17vqiEMFZ32kNzcQr_NU";
+  const asked = [];
+  const fetchStatus = status => async url => { asked.push(url); return { status }; };
+
+  const same = await verifyServedBuild("http://x:3920/", id, fetchStatus(200));
+  assert.deepEqual(same, { expected: id, status: 200, matches: true, reason: "served build matches the working tree" });
+  assert.equal(asked[0], `http://x:3920/_next/static/${id}/_buildManifest.js`);
+
+  // Замерено живьём: чужая сборка отвечает 404 на этот адрес.
+  const foreign = await verifyServedBuild("http://x:3919", id, fetchStatus(404));
+  assert.equal(foreign.matches, false);
+  assert.match(foreign.reason, /FOREIGN BUILD/);
+
+  // Всё прочее — UNMEASURED, никогда не совпадение.
+  for (const status of [500, 302, 403]) {
+    const row = await verifyServedBuild("http://x", id, fetchStatus(status));
+    assert.equal(row.matches, null, `status ${status} must not be read as a match`);
+  }
+  const threw = await verifyServedBuild("http://x", id, async () => { throw new Error("ECONNREFUSED"); });
+  assert.equal(threw.matches, null);
+  assert.match(threw.reason, /ECONNREFUSED/);
+  assert.equal((await verifyServedBuild("http://x", null, fetchStatus(200))).matches, null);
+  assert.equal((await verifyServedBuild("http://x", "", fetchStatus(200))).matches, null);
+  assert.equal((await verifyServedBuild("http://x", id, undefined)).matches, null);
+
+  // Идентификатор читается из дерева; отсутствие сборки — null, не пустая строка.
+  const root = mkdtempSync(join(tmpdir(), "dmr-build-id-"));
+  assert.equal(localBuildId(root), null);
+  mkdirSync(join(root, ".next"));
+  writeFileSync(join(root, ".next/BUILD_ID"), "  abc123\n");
+  assert.equal(localBuildId(root), "abc123");
+  writeFileSync(join(root, ".next/BUILD_ID"), "   \n");
+  assert.equal(localBuildId(root), null);
+});

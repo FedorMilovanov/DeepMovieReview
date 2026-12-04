@@ -484,8 +484,12 @@ export async function gotoWithLoadDiagnostics(page, url, options = {}) {
   // Теперь незавершённые запросы публикуются целиком, с типом; право называть
   // держателя по-прежнему есть только у проверенных типов.
   const outstanding = new Map();
+  // R79 / W51. Полная перепись запросов, включая завершённые: сравнивается с
+  // числом записей Resource Timing на странице. Наблюдение, а не притязание.
+  let requestCount = 0;
   const onRequest = request => {
     const detail = describeRequest(request);
+    requestCount += 1;
     outstanding.set(request, detail);
     if (loadBlocking.has(detail.type)) pending.set(request, detail);
   };
@@ -528,7 +532,8 @@ export async function gotoWithLoadDiagnostics(page, url, options = {}) {
     const pendingByType = {};
     for (const detail of all) pendingByType[detail.type] = (pendingByType[detail.type] ?? 0) + 1;
     const network = { pending: [...pending.values()].slice(0, 4), failed: failed.slice(0, 4), nonOk: nonOk.slice(0, 4),
-      pendingAll: all.slice(0, 8), pendingAllCount: all.length, pendingByType, navigations };
+      pendingAll: all.slice(0, 8), pendingAllCount: all.length, pendingByType, navigations,
+      requestCount };
     // Дерево фреймов собирается отдельно: сбой чтения не должен рушить
     // диагностику, но и не должен выглядеть как «фреймов нет».
     let frames = null;
@@ -540,6 +545,12 @@ export async function gotoWithLoadDiagnostics(page, url, options = {}) {
         }));
       }
     } catch (error) { frames = { error: String((error && error.message) || error) }; }
+    // Однодокументные переходы отделяются от документов арифметикой двух
+    // прямых наблюдений; при отсутствии меток — null, а не выдуманный ноль.
+    const marks = diagnostics && typeof diagnostics === "object" ? diagnostics.loadEvents : null;
+    const starts = Array.isArray(marks) ? marks.filter(mark => mark && mark.type === "installed").length : null;
+    network.documentStarts = starts;
+    network.sameDocumentNavigations = starts === null ? null : navigations - starts;
     const payload = nameLoadHolders(diagnostics && typeof diagnostics === "object" ? { network, frames, ...diagnostics } : { network, frames, diagnostics });
     const message = `${original.message}\nNavigation diagnostics (awaited ${options.waitUntil ?? "load"}): ${formatLoadDiagnostics(payload)}`;
     const stackTail = original.stack ? original.stack.split("\n").slice(1).join("\n") : "";
