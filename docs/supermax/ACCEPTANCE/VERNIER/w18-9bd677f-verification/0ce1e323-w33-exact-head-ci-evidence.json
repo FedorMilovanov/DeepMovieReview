@@ -1,0 +1,430 @@
+{
+  "target": {
+    "pr": 160,
+    "head": "0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+    "runId": 47224988002,
+    "runUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47224988002",
+    "state": "OPEN",
+    "runConclusion": "failure"
+  },
+  "exactHeadRelation": {
+    "previousHead": "92f971bc856e37aff2e4188b3f54cd1f9ff7a5f5",
+    "compare": {
+      "status": "ahead",
+      "aheadBy": 1,
+      "files": [
+        {
+          "path": "scripts/reading-quality-audit.mjs",
+          "additions": 14,
+          "deletions": 6
+        }
+      ],
+      "commit": "0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac"
+    },
+    "nativeHarnessChanged": false,
+    "workflowChanged": false,
+    "productUiOrContentChanged": false
+  },
+  "ci": {
+    "jobCount": 12,
+    "success": 10,
+    "failure": 2,
+    "failedJobs": [
+      {
+        "name": "Native iOS Safari",
+        "id": 144676821267,
+        "runner": "macos-26",
+        "runnerName": "GitHub Actions 1000330674",
+        "startedAt": "2026-12-03T23:11:37Z",
+        "completedAt": "2026-12-03T23:39:46Z",
+        "failedStep": {
+          "name": "Native iOS Safari on installed iPhone Simulator",
+          "startedAt": "2026-12-03T23:12:18Z",
+          "completedAt": "2026-12-03T23:38:53Z"
+        }
+      },
+      {
+        "name": "app-shell",
+        "id": 144676821268,
+        "runner": "ubuntu-24.04",
+        "runnerName": "GitHub Actions 1000330678",
+        "startedAt": "2026-12-03T23:11:37Z",
+        "completedAt": "2026-12-03T23:17:03Z",
+        "failedStep": {
+          "name": "Investigation and canonical-reader production evidence",
+          "startedAt": "2026-12-03T23:14:35Z",
+          "completedAt": "2026-12-03T23:16:42Z"
+        }
+      }
+    ],
+    "passedJobs": [
+      "Accessibility axe (three engines)",
+      "Actual AT (macos-15)",
+      "Actual AT (windows-2022)",
+      "Rendered contrast (chromium)",
+      "Rendered contrast (firefox)",
+      "Rendered contrast (webkit)",
+      "Full CodeQL (actions)",
+      "Full CodeQL (javascript)",
+      "Full CodeQL (python)",
+      "Swift CodeQL (native test harness)"
+    ]
+  },
+  "verifiedChecksEvidence": {
+    "method": "Checks API annotations paginated and decoded with scripts/lib/evidence-transfer.mjs; manifest, canonical base64, byte length, SHA-256, gzip and revision verified.",
+    "nativeSafari": {
+      "revision": "0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+      "sha256": "675697c1666d827240552b9be84054656d7855dd7fb29b97b728cbc1bca417c4",
+      "encoding": "gzip+base64",
+      "chunks": 702,
+      "bytes": 2104806,
+      "checkId": 144691652658,
+      "name": "Accessibility evidence (ios-safari)",
+      "headSha": "0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+      "conclusion": "success",
+      "phase": "native iOS route /",
+      "failures": [
+        "Error: SafariDriver POST /session/8C94E8CB-4DE5-4260-8988-2CF24B24D09C/url: The operation was aborted due to timeout\n    at request (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/native-safari.mjs:99:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:286:5 {\n  [cause]: [DOMException [TimeoutError]: The operation was aborted due to timeout]\n}",
+        "Independent native gesture after driver failure: AssertionError [ERR_ASSERTION]: XCUITest failed or timed out: {\"code\":null,\"signal\":\"SIGTERM\",\"timedOut\":true}\n\nnull !== 0\n\n    at runNativeGestureXCTest (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/ios-xctest-gesture.mjs:298:12)\n    at async runAndRecordNativeGesture (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:52:5)\n    at async runNativeGestureWithOneIsolatedRetry (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:84:9)\n    at async file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:148:5\n    at async withFreshGestureSimulator (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/ios-fresh-simulator.mjs:60:14)\n    at async runNativeGestureOnIndependentSimulator (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:141:3)\n    at async file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:420:7 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: null,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}"
+      ],
+      "device": {
+        "name": "iPhone 17 Pro",
+        "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+        "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+        "finalState": "Shutdown",
+        "physicalDevice": false
+      },
+      "bootTiming": {
+        "timeoutMs": 480000,
+        "elapsedMs": 87266
+      },
+      "safariLaunchTiming": {
+        "timeoutMs": 120000,
+        "elapsedMs": 1128
+      },
+      "failedPageState": {
+        "button": {
+          "x": 303.46875,
+          "height": 44,
+          "bottom": 52.5,
+          "y": 8.5,
+          "width": 78.4375,
+          "left": 303.46875,
+          "top": 8.5,
+          "right": 381.90625
+        },
+        "scrollY": 0,
+        "width": 402,
+        "url": "http://127.0.0.1:3213/",
+        "expanded": "false"
+      },
+      "failedActiveSimulatorDiagnostic": "spawnSync xcrun ETIMEDOUT",
+      "hostProcessDiagnosticsCaptured": true,
+      "screenshotTransport": {
+        "command": "simctl io screenshot",
+        "count": 1,
+        "attempts": 1,
+        "recoveredFromTimeout": true
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "actions": 0,
+      "screenshots": [
+        {
+          "route": "failed native state",
+          "bytes": 2104097,
+          "width": 1206,
+          "height": 2622,
+          "sha256": "347c3ade5b3c148e43dc18c76015cfe86b038f9bc4cf19500848a110e267ecc5",
+          "visuallyReviewed": false
+        }
+      ]
+    },
+    "nativeGesture": {
+      "revision": "0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+      "sha256": "69749e7844aa9ef55e39d010e8b4f9c2e0ad6cac502aa913a64f9082d2c47aaa",
+      "encoding": "gzip+base64",
+      "chunks": 1,
+      "bytes": 1979,
+      "checkId": 144691839810,
+      "name": "Accessibility evidence (ios-gesture)",
+      "headSha": "0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+      "conclusion": "success",
+      "phase": "XCUITest four native menus, swipe, scene and spoiler input",
+      "attempted": true,
+      "device": {
+        "name": "DMR isolated native retry",
+        "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+        "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+        "physicalDevice": false
+      },
+      "initialNavigation": {
+        "attempts": [
+          {
+            "status": "completed"
+          }
+        ],
+        "status": "completed"
+      },
+      "proxyEvents": [
+        {
+          "kind": "menu-ready",
+          "time": 6549,
+          "targetMenu": false,
+          "targetSupport": false,
+          "targetEvidence": false,
+          "targetSpoiler": false
+        }
+      ],
+      "menuNavigations": [],
+      "xcodebuild": {
+        "timeoutMs": 660000,
+        "code": null,
+        "signal": "SIGTERM",
+        "timedOut": true,
+        "capturedTailLines": 2,
+        "tail": [
+          "Command line invocation:",
+          "    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project /Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-native-ui/NativeGesture.xcodeproj -scheme NativeGesture -destination \"platform=iOS Simulator,id=2301627A-76C0-4D89-B1D1-1F62650E2677\" -parallel-testing-enabled NO -derivedDataPath /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/dmr-ios-xctest-6xDsk0 -resultBundlePath /Users/runner/work/DeepMovieReview/DeepMovieReview/at-report/ios-gesture/independent-device/native-gesture.xcresult"
+        ],
+        "testExecutionMarkersInTail": []
+      },
+      "failures": [
+        "AssertionError [ERR_ASSERTION]: XCUITest failed or timed out: {\"code\":null,\"signal\":\"SIGTERM\",\"timedOut\":true}\n\nnull !== 0\n\n    at runNativeGestureXCTest (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/ios-xctest-gesture.mjs:298:12)\n    at async runAndRecordNativeGesture (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:52:5)\n    at async runNativeGestureWithOneIsolatedRetry (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:84:9)\n    at async file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:148:5\n    at async withFreshGestureSimulator (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/ios-fresh-simulator.mjs:60:14)\n    at async runNativeGestureOnIndependentSimulator (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:141:3)\n    at async file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:420:7 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: null,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}"
+      ],
+      "actions": 0,
+      "screenshots": 0
+    },
+    "actualMacosVoiceOver": {
+      "revision": "0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+      "sha256": "682f13220cf404c68d72ee08802b5ce527ab0c183da3cdc0f3cdcbfaa9952639",
+      "encoding": "gzip+base64",
+      "chunks": 130,
+      "bytes": 388062,
+      "checkId": 144681904763,
+      "name": "Accessibility evidence (safari-voiceover)",
+      "headSha": "0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+      "conclusion": "success",
+      "phase": "reflow320-film-tables: screenshot recorded",
+      "elapsedMs": 468238,
+      "failures": [],
+      "route": "/films/the-truman-show?spoilers=full",
+      "actions": 57,
+      "lastAction": {
+        "label": "mobile evidence outcome",
+        "speech": [
+          "Итог: подтверждено по тексту субтитров. You are currently on a text element, inside of a cell."
+        ],
+        "startedElapsedMs": 454897,
+        "durationMs": 9028
+      },
+      "violations": 0,
+      "incomplete": 0,
+      "screenshots": [
+        {
+          "label": "table-reading",
+          "bytes": 127005,
+          "width": 960,
+          "height": 681,
+          "sha256": "084e0c9be4ba28f4f503ae1290cbbc6d13a9e8ba18732634aabcdc72d89351d7",
+          "visuallyReviewed": false
+        },
+        {
+          "label": "corrections-table-reading",
+          "bytes": 120576,
+          "width": 960,
+          "height": 681,
+          "sha256": "ebf18efa4fc573a523dac4db0495ab8e26bf87a2d3c3923405d4f5048781ecc7",
+          "visuallyReviewed": false
+        },
+        {
+          "label": "zoom200",
+          "bytes": 73937,
+          "width": 960,
+          "height": 681,
+          "sha256": "0fa4ec07ea55ce335069f7ac367e447d559261dfbbdf5b9dc4d29572ef023886",
+          "visuallyReviewed": false
+        },
+        {
+          "label": "reflow320-film-tables",
+          "bytes": 81572,
+          "width": 960,
+          "height": 681,
+          "sha256": "b710df605b577da7fe0958d1fe6b56290451632e80378e716c756917bd61bd24",
+          "visuallyReviewed": false
+        }
+      ]
+    },
+    "renderedWebkit": {
+      "revision": "0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+      "sha256": "12d1febb26456ae9bca4e7de6bc234ce3a05e2278cd5ed294b15242de78e74cd",
+      "encoding": "gzip+base64",
+      "chunks": 96,
+      "bytes": 285573,
+      "checkId": 144685172706,
+      "name": "Accessibility evidence (contrast-webkit)",
+      "headSha": "0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+      "conclusion": "success",
+      "scanRecords": 55,
+      "failures": [],
+      "stateCounts": {
+        "390px:rendered-calibration": 1,
+        "1440px:page": 5,
+        "1440px:page-rendered-contrast": 5,
+        "1440px:journal-selection": 1,
+        "1440px:journal-selection-rendered-contrast": 1,
+        "1440px:appendix-open": 1,
+        "1440px:reading-paths": 1,
+        "1440px:scene-links-open": 1,
+        "1440px:outline-open": 1,
+        "1440px:outline-open-rendered-contrast": 1,
+        "1440px:measurements-open": 1,
+        "1440px:spoilers-none": 1,
+        "1440px:spoilers-none-rendered-contrast": 1,
+        "1440px:production-claim-open": 1,
+        "1440px:production-claim-open-rendered-contrast": 1,
+        "390px:page": 5,
+        "390px:page-rendered-contrast": 5,
+        "390px:journal-selection": 1,
+        "390px:journal-selection-rendered-contrast": 1,
+        "390px:menu-open": 5,
+        "390px:menu-open-rendered-contrast": 5,
+        "390px:appendix-open": 1,
+        "390px:reading-paths": 1,
+        "390px:scene-links-open": 1,
+        "390px:outline-open": 1,
+        "390px:outline-open-rendered-contrast": 1,
+        "390px:measurements-open": 1,
+        "390px:spoilers-none": 1,
+        "390px:spoilers-none-rendered-contrast": 1,
+        "390px:production-claim-open": 1,
+        "390px:production-claim-open-rendered-contrast": 1
+      },
+      "needsReviewCount": 0
+    }
+  },
+  "appShell": {
+    "jobId": 144676821268,
+    "conclusion": "failure",
+    "failedStep": "Investigation and canonical-reader production evidence",
+    "passedEarlierSteps": [
+      "Set up job",
+      "Checkout exact revision",
+      "Verify exact checkout",
+      "Setup Node",
+      "Verify npm policy",
+      "Install locked dependencies",
+      "Audit all locked dependencies",
+      "Audit production dependencies",
+      "Typecheck",
+      "Install and verify FFmpeg for evidence regressions",
+      "Domain regression tests",
+      "Lint",
+      "Build",
+      "Production route smoke test",
+      "Install portable accessibility browsers",
+      "Install PDF text and raster inspection tools",
+      "Retain investigation evidence even on failure",
+      "Recover previous successful accessibility evidence",
+      "Recover retained native evidence from a completed prior head",
+      "Upload browser audit evidence",
+      "Post Checkout exact revision",
+      "Complete job"
+    ],
+    "laterSteps": {
+      "retainInvestigationEvidence": "success",
+      "recoverPreviousSuccessfulAccessibilityEvidence": "success",
+      "recoverRetainedNativeEvidenceFromCompletedPriorHead": "success",
+      "uploadBrowserAuditEvidence": "success",
+      "browserVisualAndReaderAudit": "skipped"
+    },
+    "directAnnotations": [
+      {
+        "path": ".github",
+        "start_line": 427,
+        "end_line": 427,
+        "title": "",
+        "message": "Process completed with exit code 1."
+      }
+    ],
+    "underlyingAssertion": "Not present in direct annotations; the investigation and browser-audit artifact ZIPs were not downloaded/unpacked.",
+    "artifacts": [
+      {
+        "id": 15783621701,
+        "name": "investigation-0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+        "sizeBytes": 5016329,
+        "expired": false
+      },
+      {
+        "id": 15784066429,
+        "name": "browser-audit-0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+        "sizeBytes": 5017309,
+        "expired": false
+      }
+    ]
+  },
+  "nativeAnnotations": [
+    {
+      "path": ".github",
+      "start_line": 95,
+      "end_line": 95,
+      "title": "",
+      "message": "Process completed with exit code 1."
+    },
+    {
+      "path": ".github",
+      "start_line": 84,
+      "end_line": 84,
+      "title": "Browser audit",
+      "message": "Independent iOS XCUITest after driver failure: AssertionError [ERR_ASSERTION]: XCUITest failed or timed out: {\"code\":null,\"signal\":\"SIGTERM\",\"timedOut\":true}\n\nnull !== 0\n\n    at runNativeGestureXCTest (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/ios-xctest-gesture.mjs:298:12)\n    at async runAndRecordNativeGesture (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:52:5)\n    at async runNativeGestureWithOneIsolatedRetry (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:84:9)\n    at async file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:148:5\n    at async withFreshGestureSimulator (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/ios-fresh-simulator.mjs:60:14)\n    at async runNativeGestureOnIndependentSimulator (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:141:3)\n    at async file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:420:7"
+    },
+    {
+      "path": ".github",
+      "start_line": 75,
+      "end_line": 75,
+      "title": "Browser audit",
+      "message": "iOS Safari Simulator: Error: SafariDriver POST /session/8C94E8CB-4DE5-4260-8988-2CF24B24D09C/url: The operation was aborted due to timeout\n    at request (file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/native-safari.mjs:99:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-safari-audit.mjs:286:5"
+    }
+  ],
+  "artifactMetadataOnly": {
+    "rawZipDownloaded": false,
+    "artifacts": [
+      {
+        "id": 15784114398,
+        "name": "actual-ios-0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+        "sizeBytes": 4199297,
+        "expired": false
+      },
+      {
+        "id": 15782664674,
+        "name": "actual-at-safari-voiceover-0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+        "sizeBytes": 766011,
+        "expired": false
+      },
+      {
+        "id": 15783493878,
+        "name": "contrast-webkit-0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+        "sizeBytes": 152092979,
+        "expired": false
+      }
+    ]
+  },
+  "separateHistoricalReceipt": {
+    "checkId": 144679769678,
+    "checkName": "Accessibility evidence (native-historical)",
+    "checkHead": "0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+    "payloadRevision": "9849234ce5dbec9ea2ac6621ef15cb7008c23dd3",
+    "chunks": 130,
+    "bytes": 387785,
+    "sha256": "e922997bf037c05a2be4f5d9854b6f19f5adfeb4e3a78a6e4feb0d84a1c8a618",
+    "disposition": "Historical payload for 9849234 only; not part of the 0ce1e W33 result."
+  },
+  "disposition": {
+    "native": "SafariDriver POST /url timed out during the route `/`; a page-state snapshot and one screenshot were recovered, but no route action was recorded. The fresh independent gesture run invoked xcodebuild test, then timed out at 660000 ms (code=null, SIGTERM); its retained tail contains only the invocation. No XCTest PASS or actual test-case/gesture execution is evidenced. Root cause unproven.",
+    "appShell": "The application shell gate failed in its investigation/canonical-reader evidence step after earlier typecheck, domain regression, lint, build and route-smoke steps passed. The annotation is only Process exit 1; exact failing assertion and product impact are unknown because the artifact was not unpacked.",
+    "productDefectProven": false,
+    "rootCauseProven": false,
+    "requiredNativeGateRemainsFailed": true,
+    "previousHeadsDistinct": "W32 92f971bc had three failed jobs including macOS Actual AT and WebKit; those two pass on 0ce1e, while Native iOS remains failed and app-shell now fails. Do not move outcomes across heads or infer causality from this run alone."
+  }
+}

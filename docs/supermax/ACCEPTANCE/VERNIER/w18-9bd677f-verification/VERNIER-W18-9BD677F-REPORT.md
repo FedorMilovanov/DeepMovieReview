@@ -358,4 +358,41 @@ This is the exact-head readback for [CI run `47201430544`](https://github.com/Fe
 
 ### 18.6 Subsequent `#160` movement
 
-At a later API readback, `#160` remained open but advanced one commit to `0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac`, parent `92f971bc`. The only changed file in that delta is `scripts/reading-quality-audit.mjs` (14 additions, 6 deletions); its commit message says the SIRIUS palette settle check now reports when the sample surface continues moving. This is an audit-script change, not the Native iOS harness. CI run `47224988002` on `0ce1e` was **in progress**; the Native iOS Safari job (`144676821267`) was also `in_progress` at readback. Therefore §18 is a completed, historical exact-head verdict for `92f971bc`; it does not resolve the new head or its running CI.
+At a later API readback, `#160` remained open but advanced one commit to `0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac`, parent `92f971bc`. The only changed file in that delta is `scripts/reading-quality-audit.mjs` (14 additions, 6 deletions); its commit message says the SIRIUS palette settle check now reports when the sample surface continues moving. This is an audit-script change, not the Native iOS harness. CI run `47224988002` on `0ce1e` was **in progress**; the Native iOS Safari job (`144676821267`) was also `in_progress` at that readback. The run has since completed with two failures and is documented in §19. Therefore §18 remains the exact-head verdict for `92f971bc`; do not carry its failures or passes to `0ce1e`.
+
+---
+
+## 19. `W33` Exact-Head Review on `#160` (`0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac`): Native iOS and App-Shell Failed; Other CI Jobs Passed
+
+This section records [CI run `47224988002`](https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47224988002) on exact head `0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac`. `#160` remained open at the readback. Compared with W32's `92f971bc`, this head adds only the audit-script commit `scripts/reading-quality-audit.mjs` (+14/−6); the Native iOS harness and workflow are unchanged. Keep each run's result attached to its own head.
+
+### 19.1 Run summary
+
+- The CI run has **12 jobs: 10 success, 2 failure**. The failures are `Native iOS Safari` (`144676821267`) and `app-shell` (`144676821268`). Axe, macOS and Windows Actual AT, Chromium/Firefox/WebKit rendered contrast, all three full CodeQL jobs, and Swift CodeQL passed.
+- In particular, `Actual AT (macos-15)` and `Rendered contrast (webkit)` passed on `0ce1e`; their failures on W32's `92f971bc` are not carried forward. Conversely, W33's app-shell failure is not a verdict on W32.
+- The `ios-safari`, `ios-gesture`, `safari-voiceover`, and WebKit contrast receipts were read from the Checks API and decoded with `scripts/lib/evidence-transfer.mjs`; all manifest/chunk/base64/byte-count/SHA-256/gzip/revision checks passed. The screenshots noted below were decoded as PNGs and hashed, but not visually reviewed. Actions artifacts are listed in the API; their ZIPs were not downloaded or unpacked.
+
+### 19.2 Native iOS: timed-out Safari navigation, one recovered screenshot, and a separate bounded XCTest timeout
+
+- The regular iPhone 17 Pro / iOS 26.5 Simulator booted in `87,266 ms`; MobileSafari launched in `1,128 ms`. SafariDriver's `POST /session/…/url` to `/` then aborted with a timeout (`native-safari.mjs:99`, called at `ios-safari-audit.mjs:286`). The retained page-state diagnostic nevertheless shows the local home URL at width `402`, scroll position `0`, and the menu still closed.
+- `simctl io screenshot` recovered after a timeout and retained one image (labelled `failed native state`): a valid `1206×2622` PNG, 2,104,097 bytes, SHA-256 `347c3ade…e267ecc5`. The payload contains **zero route actions**; this one image and page-state diagnostic do not make `/` a passed route. The report does not make a visual judgment from the PNG.
+- After the SafariDriver failure, the workflow provisioned a distinct iPhone 17 Pro / iOS 26.5 Simulator for the independent gesture run. Baseline fetch and initial navigation completed; the passive proxy recorded a single `menu-ready` event, but no native menu navigation, gesture action, or gesture screenshot.
+- The isolated `xcodebuild test` process was given its existing `660,000 ms` bound and ended `code: null`, `signal: SIGTERM`, `timedOut: true`. The retained tail contains only the command invocation—no `Test Case`, `Test Suite`, `Testing started`, or `** TEST` marker. Thus XCTest PASS and actual test-case/gesture execution are **not established**. The `ios-gesture` payload (`144691839810`, one chunk, 1,979 bytes, SHA-256 `69749e78…d2c47aaa`) contains zero actions/screenshots and the same timeout. Do not call the device label “DMR isolated native retry” proof of another attempt.
+- The Checks API payload also reports `xcrun ETIMEDOUT` for a simulator diagnostic; a host process snapshot was captured. These observations identify symptoms, not why SafariDriver and the bounded XCTest command timed out. The generic macOS runner-capacity notice is not a cause finding.
+
+### 19.3 App-shell: investigation evidence step failed, assertion unavailable in direct API readback
+
+- The job passed exact checkout, locked dependency installation/audits, typecheck, FFmpeg verification, domain regressions, lint, build, and production route smoke. It then failed at **`Investigation and canonical-reader production evidence`** (`23:14:35Z`–`23:16:42Z`). “Browser visual and reader audit” was skipped after that failure. The job annotation exposed only `Process completed with exit code 1`; it did not include the underlying assertion or diagnostic.
+- GitHub lists non-expired artifacts `investigation-0ce1e…` (5,016,329 bytes) and `browser-audit-0ce1e…` (5,017,309 bytes). Their ZIPs were not fetched, so do not fill the diagnostic gap with an inferred SIRIUS palette verdict.
+- The only PR delta since W32 is in `scripts/reading-quality-audit.mjs`, which adds a settle-status field and annotates drift if the SIRIUS surface set stays in motion. The failed app-shell step runs investigation evidence, but the direct annotation does not identify the failing assertion or establish that the change caused it. **App-shell remains a failed gate; product impact and root cause are unproven.**
+
+### 19.4 Passing Actual AT and WebKit evidence on this head
+
+- The `safari-voiceover` receipt (`144681904763`, 130 chunks, 388,062 bytes, SHA-256 `682f1322…a9952639`) is pinned to `0ce1e`. It records **57 actions**, including the completed mobile `evidence outcome`, and four valid `960×681` PNGs; `failures`, `violations`, and `incomplete` are all empty. This aligns with the exact-head `Actual AT (macos-15)` job passing.
+- The `contrast-webkit` receipt (`144685172706`, 96 chunks, 285,573 bytes, SHA-256 `12d1febb…e78e74cd`) decodes on `0ce1e` with 55 scan records and no reported failures; the exact-head WebKit rendered-contrast job passed. This is a separate result from W32's alpha-254 assertion failure on `92f971bc`.
+
+### 19.5 Historical readback and disposition
+
+- The successful check `Accessibility evidence (native-historical)` (`144679769678`) is attached to the `0ce1e` head, but its manifest names source revision `9849234` (130 chunks, SHA-256 `e922997b…a1c8a618`). It is historical evidence and is **not** a W33 iOS pass.
+- W33 leaves Native iOS Safari **failed**, with one recovered layout screenshot but no route action or native gesture/test verdict. App-shell is also failed, with the exact failing assertion still unavailable through the direct job annotations. No product defect or common root cause is established by these records.
+- The verified manifests, annotations, PNG dimensions/hashes, artifact metadata, and W32-to-W33 source comparison are preserved in `0ce1e323-w33-exact-head-ci-evidence.json`. No product UI source, Native iOS harness, CI workflow, timeout, or retry policy was changed by this VERNIER review; `#160` remains open.
