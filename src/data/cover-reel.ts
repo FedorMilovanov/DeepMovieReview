@@ -1,4 +1,5 @@
 import { getFilmPackageBySlug } from "@/data/film-registry";
+import { isPreviewContentEnabled } from "@/data/site-config";
 
 /** One animated cover on the first-screen reel. Media are the owner's own
  * generated loops (Seedance / MiniMax); the registry stays the only source of
@@ -33,11 +34,12 @@ const reelMedia = [
   },
 ] as const;
 
-export function getCoverReel(): CoverReelEntry[] {
+export function getCoverReel(previewContentEnabled = isPreviewContentEnabled()): CoverReelEntry[] {
   return reelMedia.flatMap((media) => {
     const filmPackage = getFilmPackageBySlug(media.slug);
     if (!filmPackage) return [];
     const published = filmPackage.film.status === "published";
+    if (!published && !previewContentEnabled) return [];
     return [{
       slug: media.slug,
       title: filmPackage.film.title,

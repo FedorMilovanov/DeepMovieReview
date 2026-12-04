@@ -42,14 +42,16 @@ export function generateStaticParams() {
     .map((filmPackage) => ({ slug: filmPackage.film.slug }));
 }
 
-export async function generateMetadata({ params }: FilmPageProps): Promise<Metadata> {
-  const { slug } = await params;
+export async function generateMetadata({ params, searchParams }: FilmPageProps): Promise<Metadata> {
+  const [{ slug }, query] = await Promise.all([params, searchParams]);
   const filmPackage = getFilmPackageBySlug(slug);
   if (!filmPackage || (filmPackage.film.status !== "published" && !isPreviewContentEnabled())) return {};
   const { film } = filmPackage;
   const shareAsset = getFilmShareAsset(film.slug);
   const share = shareAsset ? shareImageFromAsset(shareAsset) : undefined;
   const page = articlePageMetadata(filmPackage, share) ?? filmPageMetadata(filmPackage, share);
+  const hasSpoilerQuery = query?.spoilers !== undefined;
+  const isPublicPublished = film.status === "published" && siteIndexingEnabled();
   return {
     title: page.title,
     description: page.description,
@@ -58,9 +60,12 @@ export async function generateMetadata({ params }: FilmPageProps): Promise<Metad
     alternates: film.status === "published" ? { canonical: `/films/${film.slug}` } : undefined,
     // A published page is indexable only when the build itself is: on a preview
     // deployment the layout's noindex must not be dropped by this route.
+    // Query-driven spoiler views are non-canonical alternate states and must be noindex, follow.
     robots:
-      film.status === "published" && siteIndexingEnabled()
-        ? undefined
+      isPublicPublished
+        ? hasSpoilerQuery
+          ? { index: false, follow: true }
+          : undefined
         : { index: false, follow: false },
   };
 }
