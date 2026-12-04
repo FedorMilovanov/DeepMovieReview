@@ -21,7 +21,7 @@
 
 ## 1. W59 — база загрузки на успех записывается по выбору
 
-До этого раунда `mobile-path-audit.mjs` читал диагностику загрузки только в блоке `catch` — на succès пути молчал. **W59** добавляет opt-in запись базы на успешной навигации:
+До этого раунда `mobile-path-audit.mjs` читал диагностику загрузки только в блоке `catch` — на успешном пути молчал. **W59** добавляет opt-in запись базы на успешной навигации:
 
 - `scripts/lib/load-diagnostics.mjs`: `LOAD_BASELINE_LIMIT = 12` (жёсткая граница — не более 12 записей), `loadBaselines`, `resetLoadBaselines`, `loadBaselineSnapshot`, `compactLoadBaseline`, `recordLoadBaseline`; счётчики только, без тел ответов. `LOAD_DIAGNOSTIC_LIMIT` не трогал (остался 1200).
 - `gotoWithLoadDiagnostics` снимает флаг `baseline` копированием + удалением (`delete gotoOptions.baseline`) **перед** `page.goto`, чтобы флаг не попал в Playwright.
