@@ -1,0 +1,92 @@
+[
+ {
+  "route": "truman",
+  "pages": 18,
+  "contentIdentical": true,
+  "lines": 562
+ },
+ {
+  "route": "making",
+  "pages": 73,
+  "contentIdentical": true,
+  "lines": 2209
+ },
+ {
+  "route": "article",
+  "pages": 18,
+  "contentIdentical": true,
+  "lines": 562
+ },
+ {
+  "route": "fast",
+  "pages": 20,
+  "contentIdentical": true,
+  "lines": 799
+ },
+ {
+  "route": "pilot",
+  "pages": 14,
+  "contentIdentical": true,
+  "lines": 353
+ },
+ {
+  "route": "second",
+  "pages": 4,
+  "contentIdentical": true,
+  "lines": 84
+ },
+ {
+  "route": "methodology",
+  "pages": 6,
+  "contentIdentical": true,
+  "lines": 139
+ },
+ {
+  "route": "home",
+  "pages": 4,
+  "contentIdentical": true,
+  "lines": 86
+ },
+ {
+  "route": "films",
+  "pages": 1,
+  "contentIdentical": true,
+  "lines": 25
+ },
+ {
+  "route": "living-frame",
+  "pages": 4,
+  "contentIdentical": true,
+  "lines": 106
+ },
+ {
+  "route": "six-lenses",
+  "pages": 3,
+  "contentIdentical": true,
+  "lines": 54
+ },
+ {
+  "route": "moral-lens",
+  "pages": 2,
+  "contentIdentical": true,
+  "lines": 39
+ },
+ {
+  "route": "scene-autopsy",
+  "pages": 4,
+  "contentIdentical": true,
+  "lines": 83
+ },
+ {
+  "route": "narrative",
+  "pages": 3,
+  "contentIdentical": true,
+  "lines": 78
+ },
+ {
+  "route": "observatory",
+  "pages": 3,
+  "contentIdentical": true,
+  "lines": 80
+ }
+]

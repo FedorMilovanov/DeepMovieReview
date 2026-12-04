@@ -1,0 +1,382 @@
+[
+ {
+  "pair": "fast-1440-0",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "fast-1440-1",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "fast-1440-2",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "fast-1440-3",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "fast-1440-focus",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "fast-390-0",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "fast-390-1",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "fast-390-2",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "fast-390-3",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "fast-390-focus",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "fast-768-0",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "fast-768-1",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "fast-768-2",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "fast-768-3",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "fast-768-focus",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "home-1440-0",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "home-1440-1",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "home-1440-2",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "home-1440-3",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "home-1440-focus",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "home-390-0",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "home-390-1",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "home-390-2",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "home-390-3",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "home-390-focus",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "home-768-0",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "home-768-1",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "home-768-2",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "home-768-3",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "home-768-focus",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "living-frame-1440-0",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "living-frame-1440-1",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "living-frame-1440-2",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "living-frame-1440-3",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "living-frame-1440-focus",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "living-frame-390-0",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "living-frame-390-1",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "living-frame-390-2",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "living-frame-390-3",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "living-frame-390-focus",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "living-frame-768-0",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "living-frame-768-1",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "living-frame-768-2",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "living-frame-768-3",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "living-frame-768-focus",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "making-1440-0",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "making-1440-1",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "making-1440-2",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "making-1440-3",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "making-1440-focus",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "making-390-0",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "making-390-1",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "making-390-2",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "making-390-3",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "making-390-focus",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "making-768-0",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "making-768-1",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "making-768-2",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "making-768-3",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "making-768-focus",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "truman-1440-0",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "truman-1440-1",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "truman-1440-2",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "truman-1440-3",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "truman-1440-focus",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "truman-390-0",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "truman-390-1",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "truman-390-2",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "truman-390-3",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "truman-390-focus",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "truman-768-0",
+  "diffPx": 6,
+  "bbox": [
+   614,
+   15,
+   744,
+   57
+  ]
+ },
+ {
+  "pair": "truman-768-1",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "truman-768-2",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "truman-768-3",
+  "diffPx": 0,
+  "bbox": null
+ },
+ {
+  "pair": "truman-768-focus",
+  "diffPx": 0,
+  "bbox": null
+ }
+]

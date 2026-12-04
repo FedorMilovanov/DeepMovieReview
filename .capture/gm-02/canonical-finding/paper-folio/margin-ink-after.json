@@ -1,0 +1,242 @@
+[
+ {
+  "route": "truman",
+  "sheets": 18,
+  "withFolio": 18,
+  "withTitle": 0,
+  "wrongNumber": [],
+  "outsideMargin": 0,
+  "minGapTop": null,
+  "minGapBottom": 21.1,
+  "minContrast": 10.37,
+  "sizes": [
+   7.99
+  ],
+  "titleSample": null,
+  "otherMarginInk": 0
+ },
+ {
+  "route": "making",
+  "sheets": 73,
+  "withFolio": 73,
+  "withTitle": 0,
+  "wrongNumber": [],
+  "outsideMargin": 0,
+  "minGapTop": null,
+  "minGapBottom": 16.6,
+  "minContrast": 10.37,
+  "sizes": [
+   7.99
+  ],
+  "titleSample": null,
+  "otherMarginInk": 0
+ },
+ {
+  "route": "article",
+  "sheets": 18,
+  "withFolio": 18,
+  "withTitle": 0,
+  "wrongNumber": [],
+  "outsideMargin": 0,
+  "minGapTop": null,
+  "minGapBottom": 21.1,
+  "minContrast": 10.37,
+  "sizes": [
+   7.99
+  ],
+  "titleSample": null,
+  "otherMarginInk": 0
+ },
+ {
+  "route": "fast",
+  "sheets": 20,
+  "withFolio": 20,
+  "withTitle": 0,
+  "wrongNumber": [],
+  "outsideMargin": 0,
+  "minGapTop": null,
+  "minGapBottom": 25.9,
+  "minContrast": 10.37,
+  "sizes": [
+   7.99
+  ],
+  "titleSample": null,
+  "otherMarginInk": 0
+ },
+ {
+  "route": "pilot",
+  "sheets": 14,
+  "withFolio": 14,
+  "withTitle": 0,
+  "wrongNumber": [],
+  "outsideMargin": 0,
+  "minGapTop": null,
+  "minGapBottom": 37.1,
+  "minContrast": 10.37,
+  "sizes": [
+   7.99
+  ],
+  "titleSample": null,
+  "otherMarginInk": 0
+ },
+ {
+  "route": "second",
+  "sheets": 4,
+  "withFolio": 4,
+  "withTitle": 0,
+  "wrongNumber": [],
+  "outsideMargin": 0,
+  "minGapTop": null,
+  "minGapBottom": 37.2,
+  "minContrast": 10.37,
+  "sizes": [
+   7.99
+  ],
+  "titleSample": null,
+  "otherMarginInk": 0
+ },
+ {
+  "route": "methodology",
+  "sheets": 6,
+  "withFolio": 6,
+  "withTitle": 0,
+  "wrongNumber": [],
+  "outsideMargin": 0,
+  "minGapTop": null,
+  "minGapBottom": 30.1,
+  "minContrast": 10.37,
+  "sizes": [
+   7.99
+  ],
+  "titleSample": null,
+  "otherMarginInk": 0
+ },
+ {
+  "route": "home",
+  "sheets": 4,
+  "withFolio": 4,
+  "withTitle": 0,
+  "wrongNumber": [],
+  "outsideMargin": 0,
+  "minGapTop": null,
+  "minGapBottom": 115.8,
+  "minContrast": 10.37,
+  "sizes": [
+   7.99
+  ],
+  "titleSample": null,
+  "otherMarginInk": 0
+ },
+ {
+  "route": "films",
+  "sheets": 1,
+  "withFolio": 1,
+  "withTitle": 0,
+  "wrongNumber": [],
+  "outsideMargin": 0,
+  "minGapTop": null,
+  "minGapBottom": 249.4,
+  "minContrast": 10.37,
+  "sizes": [
+   7.99
+  ],
+  "titleSample": null,
+  "otherMarginInk": 0
+ },
+ {
+  "route": "living-frame",
+  "sheets": 4,
+  "withFolio": 4,
+  "withTitle": 0,
+  "wrongNumber": [],
+  "outsideMargin": 0,
+  "minGapTop": null,
+  "minGapBottom": 107.4,
+  "minContrast": 10.37,
+  "sizes": [
+   7.99
+  ],
+  "titleSample": null,
+  "otherMarginInk": 0
+ },
+ {
+  "route": "six-lenses",
+  "sheets": 3,
+  "withFolio": 3,
+  "withTitle": 0,
+  "wrongNumber": [],
+  "outsideMargin": 0,
+  "minGapTop": null,
+  "minGapBottom": 119.3,
+  "minContrast": 10.37,
+  "sizes": [
+   7.99
+  ],
+  "titleSample": null,
+  "otherMarginInk": 0
+ },
+ {
+  "route": "moral-lens",
+  "sheets": 2,
+  "withFolio": 2,
+  "withTitle": 0,
+  "wrongNumber": [],
+  "outsideMargin": 0,
+  "minGapTop": null,
+  "minGapBottom": 238.5,
+  "minContrast": 10.37,
+  "sizes": [
+   7.99
+  ],
+  "titleSample": null,
+  "otherMarginInk": 0
+ },
+ {
+  "route": "scene-autopsy",
+  "sheets": 4,
+  "withFolio": 4,
+  "withTitle": 0,
+  "wrongNumber": [],
+  "outsideMargin": 0,
+  "minGapTop": null,
+  "minGapBottom": 48.8,
+  "minContrast": 10.37,
+  "sizes": [
+   7.99
+  ],
+  "titleSample": null,
+  "otherMarginInk": 0
+ },
+ {
+  "route": "narrative",
+  "sheets": 3,
+  "withFolio": 3,
+  "withTitle": 0,
+  "wrongNumber": [],
+  "outsideMargin": 0,
+  "minGapTop": null,
+  "minGapBottom": 17.6,
+  "minContrast": 10.37,
+  "sizes": [
+   7.99
+  ],
+  "titleSample": null,
+  "otherMarginInk": 0
+ },
+ {
+  "route": "observatory",
+  "sheets": 3,
+  "withFolio": 3,
+  "withTitle": 0,
+  "wrongNumber": [],
+  "outsideMargin": 0,
+  "minGapTop": null,
+  "minGapBottom": 69.8,
+  "minContrast": 10.37,
+  "sizes": [
+   7.99
+  ],
+  "titleSample": null,
+  "otherMarginInk": 0
+ }
+]

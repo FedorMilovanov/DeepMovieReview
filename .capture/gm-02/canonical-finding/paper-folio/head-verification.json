@@ -1,0 +1,39 @@
+{
+ "head": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+ "previousHead": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+ "pr": 160,
+ "headMovedDuringWave": false,
+ "patches": {
+  "C47-paper-folio.patch": 55,
+  "C47b-paper-folio-test.patch": 93
+ },
+ "cleanApply": true,
+ "cssByteIdentical": true,
+ "guardByteIdentical": true,
+ "guardBytes": 5358,
+ "gates": {
+  "regression": [
+   266,
+   0
+  ],
+  "regressionBase": [
+   265,
+   0
+  ],
+  "styleContract": [
+   101,
+   0
+  ],
+  "nodeSuite": [
+   165,
+   0
+  ],
+  "build": 0
+ },
+ "sheets": {
+  "branch": 83,
+  "head": 75
+ },
+ "adaptation": "the head has no shell/paper.css, so the guard skips that file by existsSync; article/reading.css exists there with the same @page margin 14mm 15mm, so the margin check runs. C47 puts the import after experience.css and the paper-tail check is satisfied by the sheet itself.",
+ "environment": "the head pins minimatch 11.0.10; the shared sandbox tree carried 11.0.3, so the head worktree was given its own pinned copy"
+}

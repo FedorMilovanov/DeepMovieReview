@@ -1,0 +1,93 @@
+diff --git a/tests/regression.test.ts b/tests/regression.test.ts
+index 7f8829d..67d0274 100644
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -8421,3 +8421,88 @@ test("a session invitation prints the clock of the session it opens, not one typ
+   // not being printed twice by accident.
+   assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
+ });
++
++test("print: a sheet carries its own number and the size of the document", () => {
++  // РЕД.107. The journal prints as an offprint a reader keeps and cites. Measured
++  // on A4, printBackground:false, 680 px, reduced motion: 177 sheets over fifteen
++  // addresses (159 on the fourteen census routes) and not one carried a number.
++  // A dropped stack could not be reordered, a claim could not be cited by sheet,
++  // and a printout that stopped early looked complete. After: 177/177 sheets
++  // numbered, every content line identical in text and position on 15/15 routes.
++  const path = "src/styles/shell/paper-folio.css";
++  const source = readFileSync(path, "utf8");
++  const code = source.replace(/\/\*[\s\S]*?\*\//g, "");
++  assert.ok(!/!important/.test(code), `${path}: the cascade is not resolved by force`);
++
++  const at = code.indexOf("@media print {");
++  assert.ok(at > 0, `${path}: the folio is a paper construct`);
++  assert.equal(code.slice(0, at).trim(), "", `${path}: nothing lives outside the print block`);
++  assert.ok(!/@media\s+screen/.test(code), `${path}: a screen has no pages to number`);
++  const inner = code.slice(at + "@media print {".length).replace(/\}\s*$/, "");
++
++  // The folio is a page-margin box, not an element. An element in the flow would
++  // re-paginate the document; a fixed-position one would overprint the text.
++  const pageAt = inner.indexOf("@page");
++  assert.ok(pageAt >= 0, `${path}: the number belongs to the page, not to the DOM`);
++  const open = inner.indexOf("{", pageAt);
++  let depth = 0, end = -1;
++  for (let i = open; i < inner.length; i++) {
++    if (inner[i] === "{") depth++;
++    else if (inner[i] === "}") { depth--; if (depth === 0) { end = i; break; } }
++  }
++  assert.ok(end > open, `${path}: the page rule is closed`);
++  const pageBlock = inner.slice(open + 1, end);
++  assert.equal((inner.slice(0, pageAt) + inner.slice(end + 1)).trim(), "",
++    `${path}: nothing but the page rule — no element, pseudo-element or fixed box is added to the document`);
++  const boxes = [...pageBlock.matchAll(/@(top|bottom)-(left|center|right)\s*\{/g)].map((m) => `${m[1]}-${m[2]}`);
++  assert.deepEqual(boxes, ["bottom-right"],
++    `${path}: one folio in one corner — two numbers cannot both be the sheet's number`);
++  for (const banned of [
++    /(?:^|[\s;{])position/, /(?:^|[\s;{])display/, /(?:^|[\s;{])content-visibility/,
++    /(?:^|[\s;{])visibility/, /string\(/, /string-set/, /@top-left/, /@top-center/, /@top-right/,
++  ]) {
++    assert.ok(!banned.test(inner), `${path}: ${banned} is not the carrier — the running title was measured and resolves to nothing here`);
++  }
++
++  const box = /@bottom-right\s*\{([^}]*)\}/.exec(inner);
++  assert.ok(box, `${path}: the folio sits at the foot of the sheet, aligned with the measure`);
++  const folio = box[1];
++  assert.match(folio, /content:\s*counter\(page\)\s*"\s*\/\s*"\s*counter\(pages\)/,
++    `${path}: position and total — the total is what makes a truncated printout detectable`);
++  assert.ok(!/counter\(page\)(?![\s\S]*counter\(pages\))/.test(folio),
++    `${path}: a position without the total cannot reveal a missing last sheet`);
++  assert.match(folio, /(?:^|[\s;{])font-size:\s*8pt/, `${path}: a folio is metadata, not a heading`);
++  assert.match(folio, /(?:^|[\s;{])color:\s*#404040/, `${path}: 10.37:1 on the stock, the paper reset's secondary ink`);
++  assert.match(folio, /(?:^|[\s;{])font-variant-numeric:\s*tabular-nums/,
++    `${path}: the number must not shift as the digits change`);
++
++  // The page area is not touched. Measured: raising the margin from 14mm to 20mm
++  // turns 18 sheets into 19 — a folio that moves the text is a different change.
++  for (const banned of [/(?:^|[\s;{])margin/, /(?:^|[\s;{])size\s*:/, /(?:^|[\s;{])padding/]) {
++    assert.ok(!banned.test(inner), `${path}: ${banned} would re-paginate the document`);
++  }
++  // The margin the folio lives in must survive in both paper grammars.
++  for (const file of ["src/styles/shell/paper.css", "src/styles/article/reading.css"]) {
++    if (!existsSync(file)) continue;
++    const text = readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++    const page = /@page\s*\{([^}]*)\}/.exec(text);
++    assert.ok(page, `${file}: the paper grammar keeps its @page`);
++    assert.match(page[1], /margin:\s*14mm\s+15mm/,
++      `${file}: the 14mm foot is the room the folio prints in`);
++  }
++
++  // Paper tail, after the citation addresses: the folio is the last thing said
++  // about a sheet.
++  const layout = readFileSync("src/app/layout.tsx", "utf8");
++  const imports = [...layout.matchAll(/import "\.\.\/styles\/([^"]+)";/g)].map((m) => m[1]);
++  const mine = imports.indexOf("shell/paper-folio.css");
++  const paperStart = imports.findIndex((p) => /(^|\/)paper(-[a-z-]+)?\.css$/.test(p));
++  assert.ok(mine > 0, `${path}: the sheet is imported`);
++  assert.ok(paperStart >= 0 && mine >= paperStart, `${path}: imported inside the paper tail`);
++  assert.ok(imports.slice(paperStart).every((p) => /(^|\/)paper(-[a-z-]+)?\.css$/.test(p)),
++    `${path}: no screen sheet follows any paper sheet`);
++  const sources = imports.indexOf("shell/paper-sources.css");
++  if (sources >= 0) assert.ok(sources < mine, `${path}: the addresses keep their place`);
++  assert.equal(imports.filter((p) => p === "shell/paper-folio.css").length, 1,
++    `${path}: one folio, so two numbers cannot fight over the same corner`);
++});

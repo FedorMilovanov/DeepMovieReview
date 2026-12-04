@@ -1,0 +1,38 @@
+[
+ {
+  "width": 390,
+  "route": "truman",
+  "folioLikeText": 0,
+  "pageRulesWithFolio": true
+ },
+ {
+  "width": 390,
+  "route": "making",
+  "folioLikeText": 0,
+  "pageRulesWithFolio": true
+ },
+ {
+  "width": 390,
+  "route": "home",
+  "folioLikeText": 0,
+  "pageRulesWithFolio": true
+ },
+ {
+  "width": 1440,
+  "route": "truman",
+  "folioLikeText": 0,
+  "pageRulesWithFolio": true
+ },
+ {
+  "width": 1440,
+  "route": "making",
+  "folioLikeText": 0,
+  "pageRulesWithFolio": true
+ },
+ {
+  "width": 1440,
+  "route": "home",
+  "folioLikeText": 0,
+  "pageRulesWithFolio": true
+ }
+]

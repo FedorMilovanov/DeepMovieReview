@@ -1,0 +1,305 @@
+[
+ {
+  "mutation": "M1 sheet emptied",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M2 print wrapper removed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M3 screen instead of print",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M4 @page wrapper removed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M5 folio moved to the head",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M6 folio centred",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M7 position without total",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M8 total without position",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M9 hand-written number",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M10 running title carrier",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M11 string-set added",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M12 six points",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M13 fourteen points",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M14 size removed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M15 pale ink",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M16 ink removed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M17 proportional figures",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M18 forced cascade",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M19 page margin raised",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M20 paper size changed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M21 padding in the box",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M22 fixed-position carrier",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M23 folio as generated content",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M24 box made a block",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M25 hidden ink",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M26 content-visibility",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M27 import removed",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M28 import before the paper tail",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M29 import before the addresses",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M30 duplicate import",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M31 paper margin shrunk",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M32 article margin shrunk",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "mutation": "M33 a second number",
+  "failCount": 1,
+  "caught": true,
+  "failed": [
+   "print: a sheet carries its own number and the size of the document",
+   "print: a sheet carries its own number and the size of the document"
+  ]
+ },
+ {
+  "restored": {
+   "fail": 0,
+   "failed": []
+  }
+ }
+]

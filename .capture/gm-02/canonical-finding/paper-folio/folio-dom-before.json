@@ -1,0 +1,257 @@
+[
+ {
+  "route": "truman",
+  "path": "/films/the-truman-show",
+  "status": 200,
+  "title": "Шоу Трумана: человек, который заметил камеру · Глубокие воды",
+  "h1": [
+   {
+    "text": "Шоу Трумана: человек, который заметил камеру",
+    "visible": true,
+    "stringSet": null
+   }
+  ],
+  "pageRules": [
+   "@page { size: a4; margin: 14mm 15mm; }",
+   "@page { size: a4; margin: 14mm 15mm; }"
+  ]
+ },
+ {
+  "route": "making",
+  "path": "/films/the-truman-show/making",
+  "status": 200,
+  "title": "Как снимали «Шоу Трумана»: история создания · Глубокие воды",
+  "h1": [
+   {
+    "text": "Как снимали «Шоу Трумана»: поиск режиссёра и город, который уже был декорацией",
+    "visible": true,
+    "stringSet": null
+   }
+  ],
+  "pageRules": [
+   "@page { size: a4; margin: 14mm 15mm; }",
+   "@page { size: a4; margin: 14mm 15mm; }"
+  ]
+ },
+ {
+  "route": "article",
+  "path": "/films/the-truman-show/article",
+  "status": 200,
+  "title": "Шоу Трумана: человек, который заметил камеру · Глубокие воды",
+  "h1": [
+   {
+    "text": "Шоу Трумана: человек, который заметил камеру",
+    "visible": true,
+    "stringSet": null
+   }
+  ],
+  "pageRules": [
+   "@page { size: a4; margin: 14mm 15mm; }",
+   "@page { size: a4; margin: 14mm 15mm; }"
+  ]
+ },
+ {
+  "route": "fast",
+  "path": "/films/the-fast-and-the-furious",
+  "status": 200,
+  "title": "Форсаж · Глубокие воды",
+  "h1": [
+   {
+    "text": "Форсаж",
+    "visible": true,
+    "stringSet": null
+   }
+  ],
+  "pageRules": [
+   "@page { size: a4; margin: 14mm 15mm; }",
+   "@page { size: a4; margin: 14mm 15mm; }"
+  ]
+ },
+ {
+  "route": "pilot",
+  "path": "/films/pilot-film",
+  "status": 200,
+  "title": "Pilot Film · Глубокие воды",
+  "h1": [
+   {
+    "text": "Pilot Film",
+    "visible": true,
+    "stringSet": null
+   }
+  ],
+  "pageRules": [
+   "@page { size: a4; margin: 14mm 15mm; }",
+   "@page { size: a4; margin: 14mm 15mm; }"
+  ]
+ },
+ {
+  "route": "second",
+  "path": "/films/second-fixture",
+  "status": 200,
+  "title": "Second Fixture · Глубокие воды",
+  "h1": [
+   {
+    "text": "Second Fixture",
+    "visible": true,
+    "stringSet": null
+   }
+  ],
+  "pageRules": [
+   "@page { size: a4; margin: 14mm 15mm; }",
+   "@page { size: a4; margin: 14mm 15mm; }"
+  ]
+ },
+ {
+  "route": "methodology",
+  "path": "/methodology",
+  "status": 200,
+  "title": "Методология · Глубокие воды",
+  "h1": [
+   {
+    "text": "Сначала понять фильм. Потом судить по доказательствам.",
+    "visible": true,
+    "stringSet": null
+   }
+  ],
+  "pageRules": [
+   "@page { size: a4; margin: 14mm 15mm; }",
+   "@page { size: a4; margin: 14mm 15mm; }"
+  ]
+ },
+ {
+  "route": "home",
+  "path": "/",
+  "status": 200,
+  "title": "Глубокие воды — исследование кино через библейскую картину мира",
+  "h1": [
+   {
+    "text": "Look beyond the frame",
+    "visible": true,
+    "stringSet": null
+   }
+  ],
+  "pageRules": [
+   "@page { size: a4; margin: 14mm 15mm; }",
+   "@page { size: a4; margin: 14mm 15mm; }"
+  ]
+ },
+ {
+  "route": "films",
+  "path": "/films",
+  "status": 200,
+  "title": "Фильмы · Глубокие воды",
+  "h1": [
+   {
+    "text": "Фильмы",
+    "visible": true,
+    "stringSet": null
+   }
+  ],
+  "pageRules": [
+   "@page { size: a4; margin: 14mm 15mm; }",
+   "@page { size: a4; margin: 14mm 15mm; }"
+  ]
+ },
+ {
+  "route": "living-frame",
+  "path": "/labs/living-frame",
+  "status": 200,
+  "title": "Living Frame R&D Lab · Глубокие воды",
+  "h1": [
+   {
+    "text": "Depth must earn its cost.",
+    "visible": true,
+    "stringSet": null
+   }
+  ],
+  "pageRules": [
+   "@page { size: a4; margin: 14mm 15mm; }",
+   "@page { size: a4; margin: 14mm 15mm; }"
+  ]
+ },
+ {
+  "route": "six-lenses",
+  "path": "/labs/six-lenses",
+  "status": 200,
+  "title": "Six Lenses R&D Lab · Глубокие воды",
+  "h1": [
+   {
+    "text": "One frame. Six different analytical questions.",
+    "visible": true,
+    "stringSet": null
+   }
+  ],
+  "pageRules": [
+   "@page { size: a4; margin: 14mm 15mm; }",
+   "@page { size: a4; margin: 14mm 15mm; }"
+  ]
+ },
+ {
+  "route": "moral-lens",
+  "path": "/labs/moral-lens",
+  "status": 200,
+  "title": "Moral Lens R&D Lab · Глубокие воды",
+  "h1": [
+   {
+    "text": "Cursor as an instrument, not decoration.",
+    "visible": true,
+    "stringSet": null
+   }
+  ],
+  "pageRules": [
+   "@page { size: a4; margin: 14mm 15mm; }",
+   "@page { size: a4; margin: 14mm 15mm; }"
+  ]
+ },
+ {
+  "route": "scene-autopsy",
+  "path": "/labs/scene-autopsy",
+  "status": 200,
+  "title": "Scene Autopsy R&D Lab · Глубокие воды",
+  "h1": [
+   {
+    "text": "Evidence should be inspectable before a verdict is persuasive.",
+    "visible": true,
+    "stringSet": null
+   }
+  ],
+  "pageRules": [
+   "@page { size: a4; margin: 14mm 15mm; }",
+   "@page { size: a4; margin: 14mm 15mm; }"
+  ]
+ },
+ {
+  "route": "narrative",
+  "path": "/labs/narrative-permission",
+  "status": 200,
+  "title": "Narrative Permission R&D Lab · Глубокие воды",
+  "h1": [
+   {
+    "text": "What the film permits is not one good-to-bad scale.",
+    "visible": true,
+    "stringSet": null
+   }
+  ],
+  "pageRules": [
+   "@page { size: a4; margin: 14mm 15mm; }",
+   "@page { size: a4; margin: 14mm 15mm; }"
+  ]
+ },
+ {
+  "route": "observatory",
+  "path": "/labs/relationship-observatory",
+  "status": 200,
+  "title": "Relationship Observatory R&D Lab · Глубокие воды",
+  "h1": [
+   {
+    "text": "Relationships change through choices, not labels.",
+    "visible": true,
+    "stringSet": null
+   }
+  ],
+  "pageRules": [
+   "@page { size: a4; margin: 14mm 15mm; }",
+   "@page { size: a4; margin: 14mm 15mm; }"
+  ]
+ }
+]

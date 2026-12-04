@@ -1,0 +1,93 @@
+{
+ "measured": "A4, 680 px, printBackground:false, reducedMotion:reduce; making 73 sheets, truman 18, home 4",
+ "carriers": [
+  {
+   "name": "v0 none (defect)",
+   "css": "",
+   "folio": false,
+   "title": false,
+   "sheets": {
+    "making": 73,
+    "truman": 18,
+    "home": 4
+   }
+  },
+  {
+   "name": "v1 folio bottom-right",
+   "folio": true,
+   "title": false,
+   "sheets": {
+    "making": 73,
+    "truman": 18,
+    "home": 4
+   },
+   "accepted": true
+  },
+  {
+   "name": "v2 folio + running title via string()",
+   "folio": true,
+   "title": false,
+   "sheets": {
+    "making": 73,
+    "truman": 18,
+    "home": 4
+   },
+   "note": "string() resolved to nothing on every route"
+  },
+  {
+   "name": "v3 title clipped with ellipsis",
+   "folio": true,
+   "title": false,
+   "sheets": {
+    "making": 73,
+    "truman": 18,
+    "home": 4
+   },
+   "note": "same: nothing to clip"
+  },
+  {
+   "name": "v4 folio bottom-center",
+   "folio": true,
+   "title": false,
+   "sheets": {
+    "making": 73,
+    "truman": 18,
+    "home": 4
+   },
+   "note": "works; right edge aligns with the measure, so bottom-right was kept"
+  },
+  {
+   "name": "v5 folio + section via string()",
+   "folio": true,
+   "title": false,
+   "sheets": {
+    "making": 73,
+    "truman": 18,
+    "home": 4
+   },
+   "note": "same engine limitation"
+  }
+ ],
+ "rejected": [
+  {
+   "lever": "running title from string-set/string()",
+   "why": "Chromium 158 accepts string-set on a bare page but resolves string() to nothing on every route of this journal — from a stylesheet present at document start as well as an injected one, with content(), content(text), content(first), a literal and attr() alike. A static string in the same margin box does print, and var() prints, so the box itself works."
+  },
+  {
+   "lever": "a fixed-position element repeated per sheet",
+   "why": "it prints over the content instead of in the margin, and it cannot know counter(pages)"
+  },
+  {
+   "lever": "generated content on an element",
+   "why": "counter(page) outside a margin box is not the sheet number, and the element enters the flow"
+  },
+  {
+   "lever": "raising the page margin to make room",
+   "why": "measured: 20mm instead of 14mm turns the article from 18 sheets into 19 — the folio would move the text it is meant to label"
+  },
+  {
+   "lever": "a hand-written number",
+   "why": "it cannot follow the document; the guard forbids a literal"
+  }
+ ]
+}

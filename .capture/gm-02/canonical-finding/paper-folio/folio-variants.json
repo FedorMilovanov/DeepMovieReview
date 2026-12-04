@@ -1,0 +1,74 @@
+{
+ "v0none": {
+  "css": "",
+  "making": {
+   "written": true
+  },
+  "truman": {
+   "written": true
+  },
+  "home": {
+   "written": true
+  }
+ },
+ "v1folio": {
+  "css": "@page{@bottom-right{content:counter(page) \" / \" counter(pages);font-size:8pt;color:#404040;font-variant-numeric:tabular-nums}}",
+  "making": {
+   "written": true
+  },
+  "truman": {
+   "written": true
+  },
+  "home": {
+   "written": true
+  }
+ },
+ "v2title": {
+  "css": "@page{@bottom-right{content:counter(page) \" / \" counter(pages);font-size:8pt;color:#404040;font-variant-numeric:tabular-nums}@top-left{content:string(paperTitle);font-size:8pt;color:#404040;}}html body .appShell h1{string-set:paperTitle content()}",
+  "making": {
+   "written": true
+  },
+  "truman": {
+   "written": true
+  },
+  "home": {
+   "written": true
+  }
+ },
+ "v3clip": {
+  "css": "@page{@bottom-right{content:counter(page) \" / \" counter(pages);font-size:8pt;color:#404040;font-variant-numeric:tabular-nums}@top-left{content:string(paperTitle);font-size:8pt;color:#404040;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150mm}}html body .appShell h1{string-set:paperTitle content()}",
+  "making": {
+   "written": true
+  },
+  "truman": {
+   "written": true
+  },
+  "home": {
+   "written": true
+  }
+ },
+ "v4center": {
+  "css": "@page{@bottom-center{content:counter(page) \" / \" counter(pages);font-size:8pt;color:#404040}@top-left{content:string(paperTitle);font-size:8pt;color:#404040;}}html body .appShell h1{string-set:paperTitle content()}",
+  "making": {
+   "written": true
+  },
+  "truman": {
+   "written": true
+  },
+  "home": {
+   "written": true
+  }
+ },
+ "v5section": {
+  "css": "@page{@bottom-right{content:counter(page) \" / \" counter(pages);font-size:8pt;color:#404040;font-variant-numeric:tabular-nums}@top-left{content:string(paperTitle);font-size:8pt;color:#404040;}@top-right{content:string(paperSection);font-size:8pt;color:#404040;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60mm}}html body .appShell h1{string-set:paperTitle content()}html body .appShell h2{string-set:paperSection content()}",
+  "making": {
+   "written": true
+  },
+  "truman": {
+   "written": true
+  },
+  "home": {
+   "written": true
+  }
+ }
+}

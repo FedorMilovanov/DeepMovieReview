@@ -1,0 +1,153 @@
+[
+ {
+  "route": "fast",
+  "chain": "table < div.filmSceneTableWrap < section.sectionShell.sectionRule < main < div.appShell",
+  "rowCount": 3,
+  "headDisplay": "table-header-group",
+  "headText": "Сцена и опоры | # | Начало | Состояние",
+  "sheets": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   18
+  ],
+  "sheetsWithHeader": [
+   3,
+   4
+  ],
+  "sheetsWithoutHeader": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   18
+  ],
+  "spans": true
+ },
+ {
+  "route": "fast",
+  "chain": "table < div.evidenceRegisterWrap < div.evidenceRegister < section.sectionShell.sectionRule",
+  "rowCount": 10,
+  "headDisplay": "table-header-group",
+  "headText": "Запись | Таймкод | Сцена | Основа | Итог",
+  "sheets": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "sheetsWithHeader": [
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "sheetsWithoutHeader": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "spans": true
+ },
+ {
+  "route": "pilot",
+  "chain": "table < div.evidenceRegisterWrap < div.evidenceRegister < section.sectionShell.sectionRule",
+  "rowCount": 2,
+  "headDisplay": "table-header-group",
+  "headText": "Запись | Таймкод | Сцена | Основа | Итог",
+  "sheets": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheetsWithHeader": [
+   6
+  ],
+  "sheetsWithoutHeader": [
+   3,
+   4,
+   5
+  ],
+  "spans": true
+ },
+ {
+  "route": "truman",
+  "chain": "table < div.filmSceneTableWrap < section.sectionShell.sectionRule < details.sectionShell.f",
+  "rowCount": 6,
+  "headDisplay": "table-header-group",
+  "headText": "Сцена и опоры | # | Начало | Состояние",
+  "sheets": [
+   4,
+   8,
+   9,
+   11,
+   12,
+   13,
+   14,
+   17
+  ],
+  "sheetsWithHeader": [
+   8,
+   9
+  ],
+  "sheetsWithoutHeader": [
+   4,
+   11,
+   12,
+   13,
+   14,
+   17
+  ],
+  "spans": true
+ },
+ {
+  "route": "truman",
+  "chain": "table < div.evidenceRegisterWrap < div.evidenceRegister < section.sectionShell.sectionRule",
+  "rowCount": 7,
+  "headDisplay": "none",
+  "headText": "Запись | Таймкод | Сцена | Основа | Итог",
+  "sheets": [
+   2,
+   4,
+   11,
+   12,
+   13
+  ],
+  "sheetsWithHeader": [],
+  "sheetsWithoutHeader": [
+   2,
+   4,
+   11,
+   12,
+   13
+  ],
+  "spans": true
+ }
+]

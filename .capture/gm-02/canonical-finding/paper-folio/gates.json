@@ -1,0 +1,52 @@
+{
+ "branch": {
+  "commit": "d8f8a27",
+  "regression": [
+   223,
+   0
+  ],
+  "styleContract": [
+   97,
+   0
+  ],
+  "nodeSuite": [
+   159,
+   0
+  ],
+  "eslint": 0,
+  "build": 0,
+  "sheets": 83,
+  "mutationProof": {
+   "mutants": 33,
+   "caught": 33,
+   "noops": 0,
+   "restoredFail": 0
+  }
+ },
+ "head": {
+  "commit": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+  "regressionBase": [
+   265,
+   0
+  ],
+  "regression": [
+   266,
+   0
+  ],
+  "styleContract": [
+   101,
+   0
+  ],
+  "nodeSuite": [
+   165,
+   0
+  ],
+  "build": 0,
+  "sheets": 75
+ },
+ "commands": {
+  "regression": "node --experimental-strip-types scripts/run-regression-tests.mjs",
+  "nodeSuite": "node --test tests/{style-contract,lint-toolchain,bundle-tools,ios-gesture,evidence-transfer,full-codeql,truman-source-link}.test.mjs",
+  "build": "DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test npm run build"
+ }
+}

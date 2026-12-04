@@ -1,0 +1,137 @@
+[
+ {
+  "route": "truman",
+  "pagesBefore": 18,
+  "pagesAfter": 18,
+  "contentIdentical": true,
+  "differingPages": [],
+  "linesBefore": 562,
+  "linesAfter": 562
+ },
+ {
+  "route": "making",
+  "pagesBefore": 73,
+  "pagesAfter": 73,
+  "contentIdentical": true,
+  "differingPages": [],
+  "linesBefore": 2209,
+  "linesAfter": 2209
+ },
+ {
+  "route": "article",
+  "pagesBefore": 18,
+  "pagesAfter": 18,
+  "contentIdentical": true,
+  "differingPages": [],
+  "linesBefore": 562,
+  "linesAfter": 562
+ },
+ {
+  "route": "fast",
+  "pagesBefore": 20,
+  "pagesAfter": 20,
+  "contentIdentical": true,
+  "differingPages": [],
+  "linesBefore": 799,
+  "linesAfter": 799
+ },
+ {
+  "route": "pilot",
+  "pagesBefore": 14,
+  "pagesAfter": 14,
+  "contentIdentical": true,
+  "differingPages": [],
+  "linesBefore": 353,
+  "linesAfter": 353
+ },
+ {
+  "route": "second",
+  "pagesBefore": 4,
+  "pagesAfter": 4,
+  "contentIdentical": true,
+  "differingPages": [],
+  "linesBefore": 84,
+  "linesAfter": 84
+ },
+ {
+  "route": "methodology",
+  "pagesBefore": 6,
+  "pagesAfter": 6,
+  "contentIdentical": true,
+  "differingPages": [],
+  "linesBefore": 139,
+  "linesAfter": 139
+ },
+ {
+  "route": "home",
+  "pagesBefore": 4,
+  "pagesAfter": 4,
+  "contentIdentical": true,
+  "differingPages": [],
+  "linesBefore": 86,
+  "linesAfter": 86
+ },
+ {
+  "route": "films",
+  "pagesBefore": 1,
+  "pagesAfter": 1,
+  "contentIdentical": true,
+  "differingPages": [],
+  "linesBefore": 25,
+  "linesAfter": 25
+ },
+ {
+  "route": "living-frame",
+  "pagesBefore": 4,
+  "pagesAfter": 4,
+  "contentIdentical": true,
+  "differingPages": [],
+  "linesBefore": 106,
+  "linesAfter": 106
+ },
+ {
+  "route": "six-lenses",
+  "pagesBefore": 3,
+  "pagesAfter": 3,
+  "contentIdentical": true,
+  "differingPages": [],
+  "linesBefore": 54,
+  "linesAfter": 54
+ },
+ {
+  "route": "moral-lens",
+  "pagesBefore": 2,
+  "pagesAfter": 2,
+  "contentIdentical": true,
+  "differingPages": [],
+  "linesBefore": 39,
+  "linesAfter": 39
+ },
+ {
+  "route": "scene-autopsy",
+  "pagesBefore": 4,
+  "pagesAfter": 4,
+  "contentIdentical": true,
+  "differingPages": [],
+  "linesBefore": 83,
+  "linesAfter": 83
+ },
+ {
+  "route": "narrative",
+  "pagesBefore": 3,
+  "pagesAfter": 3,
+  "contentIdentical": true,
+  "differingPages": [],
+  "linesBefore": 78,
+  "linesAfter": 78
+ },
+ {
+  "route": "observatory",
+  "pagesBefore": 3,
+  "pagesAfter": 3,
+  "contentIdentical": true,
+  "differingPages": [],
+  "linesBefore": 80,
+  "linesAfter": 80
+ }
+]

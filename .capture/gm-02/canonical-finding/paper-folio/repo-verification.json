@@ -1,0 +1,66 @@
+{
+ "commit": "d8f8a27",
+ "branch": "arena/dcd061ab-deepmoviereview",
+ "port": 3225,
+ "build": "npm run build in the repository checkout, then next start with the runtime flags",
+ "addresses": 15,
+ "documents": 14,
+ "aliasNote": "/films/the-truman-show/article answers 308 and lands on /films/the-truman-show; it is measured as an address, not as a second document",
+ "sheets": 177,
+ "censusSheets": 159,
+ "withFolio": 177,
+ "wrongNumber": 0,
+ "outsideMargin": 0,
+ "minGapToContent": 16.6,
+ "minContrast": 10.37,
+ "sizePt": 8.0,
+ "ink": "#404040",
+ "contentIdenticalRoutes": 15,
+ "contentLines": 5259,
+ "marginAwareCensusIdentical": true,
+ "stranded": 0,
+ "lost": 0,
+ "clipped": 0,
+ "pastEdge": 0,
+ "screen": {
+  "pairs": 75,
+  "nonZero": 1,
+  "nonZeroPixels": 6,
+  "bbox": [
+   614,
+   15,
+   744,
+   57
+  ],
+  "maxChannelDelta": 1,
+  "aaFloor": {
+   "pairs": 75,
+   "nonZero": 0
+  },
+  "isolated": {
+   "ab": [
+    6,
+    0,
+    6
+   ],
+   "aa": [
+    0,
+    0,
+    6
+   ]
+  }
+ },
+ "forcedColors": {
+  "screenFolioLikeText": 0,
+  "printMeasurements": 6,
+  "printFolioPresent": 6,
+  "ink": "#404040"
+ },
+ "matchesWorktree": true,
+ "correction": {
+  "field": "number of content lines compared",
+  "commitMessage": 5257,
+  "measured": 5259,
+  "why": "the total was summed by hand for the commit message; the archived per-route counts sum to 5259. The panel and every archive text carry the measured number."
+ }
+}
