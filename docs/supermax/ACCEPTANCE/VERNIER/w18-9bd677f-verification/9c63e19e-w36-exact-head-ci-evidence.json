@@ -1,0 +1,634 @@
+{
+  "target": {
+    "pr": 160,
+    "state": "OPEN",
+    "head": "9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+    "parent": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+    "baseBranch": "main",
+    "headBranch": "arena/79915da1-deepmoviereview",
+    "prUpdatedAt": "2026-12-04T08:19:30Z",
+    "runId": 47271750656,
+    "runNumber": 1006,
+    "runAttempt": 1,
+    "event": "pull_request",
+    "runUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47271750656",
+    "runStartedAt": "2026-12-04T05:09:25Z",
+    "runUpdatedAt": "2026-12-04T06:29:13Z",
+    "runStatus": "completed",
+    "runConclusion": "failure"
+  },
+  "exactHeadRelation": {
+    "previousHead": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+    "aheadBy": 1,
+    "behindBy": 0,
+    "changedFiles": [
+      {
+        "path": "docs/supermax/ACCEPTANCE-MATRIX.md",
+        "additions": 14,
+        "deletions": 0
+      }
+    ],
+    "productSourceChanged": false,
+    "workflowChanged": false,
+    "note": "The exact-head delta is documentation-only. W35 receipts remain pinned to 5765eed; W36 is separately pinned to 9c63e19."
+  },
+  "ci": {
+    "jobCount": 12,
+    "success": 11,
+    "failure": 1,
+    "cancelled": 0,
+    "jobs": [
+      {
+        "id": 144835761102,
+        "name": "Accessibility axe (three engines)",
+        "conclusion": "success",
+        "startedAt": "2026-12-04T05:26:01Z",
+        "completedAt": "2026-12-04T05:32:44Z"
+      },
+      {
+        "id": 144835761354,
+        "name": "app-shell",
+        "conclusion": "success",
+        "startedAt": "2026-12-04T05:29:32Z",
+        "completedAt": "2026-12-04T05:53:34Z"
+      },
+      {
+        "id": 144835761359,
+        "name": "Native iOS Safari",
+        "conclusion": "failure",
+        "startedAt": "2026-12-04T05:41:27Z",
+        "completedAt": "2026-12-04T06:11:05Z"
+      },
+      {
+        "id": 144835761413,
+        "name": "Swift CodeQL (native test harness)",
+        "conclusion": "success",
+        "startedAt": "2026-12-04T05:54:03Z",
+        "completedAt": "2026-12-04T06:10:01Z"
+      },
+      {
+        "id": 144835761418,
+        "name": "Actual AT (macos-15)",
+        "conclusion": "success",
+        "startedAt": "2026-12-04T05:09:40Z",
+        "completedAt": "2026-12-04T05:18:53Z"
+      },
+      {
+        "id": 144835761425,
+        "name": "Actual AT (windows-2022)",
+        "conclusion": "success",
+        "startedAt": "2026-12-04T05:09:46Z",
+        "completedAt": "2026-12-04T05:11:47Z"
+      },
+      {
+        "id": 144835761456,
+        "name": "Full CodeQL (python)",
+        "conclusion": "success",
+        "startedAt": "2026-12-04T05:58:46Z",
+        "completedAt": "2026-12-04T05:59:40Z"
+      },
+      {
+        "id": 144835761475,
+        "name": "Full CodeQL (javascript)",
+        "conclusion": "success",
+        "startedAt": "2026-12-04T06:11:12Z",
+        "completedAt": "2026-12-04T06:12:55Z"
+      },
+      {
+        "id": 144835761517,
+        "name": "Rendered contrast (webkit)",
+        "conclusion": "success",
+        "startedAt": "2026-12-04T06:10:15Z",
+        "completedAt": "2026-12-04T06:29:12Z"
+      },
+      {
+        "id": 144835761556,
+        "name": "Full CodeQL (actions)",
+        "conclusion": "success",
+        "startedAt": "2026-12-04T06:11:53Z",
+        "completedAt": "2026-12-04T06:12:43Z"
+      },
+      {
+        "id": 144835761596,
+        "name": "Rendered contrast (chromium)",
+        "conclusion": "success",
+        "startedAt": "2026-12-04T06:02:29Z",
+        "completedAt": "2026-12-04T06:12:32Z"
+      },
+      {
+        "id": 144835761647,
+        "name": "Rendered contrast (firefox)",
+        "conclusion": "success",
+        "startedAt": "2026-12-04T06:12:08Z",
+        "completedAt": "2026-12-04T06:22:41Z"
+      }
+    ],
+    "failedJob": {
+      "id": 144835761359,
+      "name": "Native iOS Safari",
+      "stepNumber": 9,
+      "failedStep": "Native iOS Safari on installed iPhone Simulator",
+      "checkAnnotation": "XCUITest failed or timed out: code null, signal SIGTERM, timedOut true.",
+      "interpretation": "The required native test gate failed; no product/root cause is established."
+    }
+  },
+  "verifiedChecksEvidence": {
+    "method": "Checks API check-run manifests and annotation chunks were decoded with scripts/lib/evidence-transfer.mjs; chunk ordering, base64, compressed bytes, SHA-256, gzip and payload revision were checked. Embedded PNGs were decoded with PNG.sync.read and independently hashed. These are Checks API payloads, not downloaded Actions ZIP contents.",
+    "nativeSafari": {
+      "jobId": 144835761359,
+      "receiptCheckId": 144860193301,
+      "revision": "9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+      "sha256": "5526e7e049da471e46592986d621fdf9cb7ce994362396fdcfe23a225867b5f4",
+      "encoding": "gzip+base64",
+      "chunks": 2478,
+      "compressedBytes": 7433960,
+      "multipartParts": [
+        {
+          "id": 144860193301,
+          "first": 1,
+          "chunks": 1000
+        },
+        {
+          "id": 144860196710,
+          "first": 1001,
+          "chunks": 1000
+        },
+        {
+          "id": 144860199710,
+          "first": 2001,
+          "chunks": 478
+        }
+      ],
+      "device": {
+        "name": "iPhone 17 Pro",
+        "runtime": "iOS 26.5",
+        "physicalDevice": false
+      },
+      "passiveSafariChecks": {
+        "viewport": {
+          "width": 402,
+          "height": 714,
+          "documentScrollWidth": 402,
+          "lang": "ru",
+          "mainH1Count": 1
+        },
+        "menu": {
+          "expanded": "false",
+          "inert": true,
+          "visible": false
+        },
+        "routes": [
+          {
+            "route": "/",
+            "ready": true,
+            "documentComplete": true,
+            "fontsLoaded": true,
+            "hitContained": true
+          },
+          {
+            "route": "/films",
+            "ready": true,
+            "documentComplete": true,
+            "fontsLoaded": true,
+            "hitContained": true
+          },
+          {
+            "route": "/films/the-truman-show/article?spoilers=full",
+            "ready": true,
+            "documentComplete": true,
+            "fontsLoaded": true,
+            "hitContained": true
+          },
+          {
+            "route": "/films/the-truman-show/making",
+            "ready": true,
+            "documentComplete": true,
+            "fontsLoaded": true,
+            "hitContained": true
+          }
+        ],
+        "spoilerTargetBeforeInput": {
+          "route": "/films/the-truman-show/article?spoilers=full",
+          "scrollY": 0,
+          "rectTop": 58559.21875,
+          "rectBottom": 58603.21875,
+          "hitContained": false,
+          "note": "Captured before independent XCUITest, with no scroll. The exact-head source records this value; it does not assert it at this stage."
+        },
+        "sceneSupportBeforeInput": {
+          "route": "/films/the-truman-show?spoilers=none#scene-truman-sc-day-10909",
+          "ready": true,
+          "hitContained": true,
+          "scrollLeft": 0
+        }
+      },
+      "screenshotCount": 6,
+      "screenshotPngsDecoded": true,
+      "screenshotPngsVisuallyReviewed": false,
+      "screenshots": [
+        {
+          "route": "/",
+          "bytes": 2075418,
+          "width": 1206,
+          "height": 2622,
+          "sha256": "47b5cd3ac12baff732c8858a366dae3eef85536f027ef786e287e4cdcbae5662"
+        },
+        {
+          "route": "/films",
+          "bytes": 397848,
+          "width": 1206,
+          "height": 2622,
+          "sha256": "262d00238256906c91f74aaa4aa98b211563277ecee848660a891937871c6864"
+        },
+        {
+          "route": "/films/the-truman-show/article?spoilers=full",
+          "bytes": 1817093,
+          "width": 1206,
+          "height": 2622,
+          "sha256": "3c7ad039b21cca64339d6105e945ef9dc194b0c7c3092fde26cd2d320dba3397"
+        },
+        {
+          "route": "/films/the-truman-show/article?spoilers=full — FULL spoiler target before XCUITest",
+          "bytes": 1816275,
+          "width": 1206,
+          "height": 2622,
+          "sha256": "ebe21a4736a9d1e60aef86c94b6331f1ef1a84a2584187df0992a289a91b916b"
+        },
+        {
+          "route": "/films/the-truman-show/making",
+          "bytes": 921182,
+          "width": 1206,
+          "height": 2622,
+          "sha256": "bf48298673bb9d869a50f5bb69f4c78e4f83d3c271acadf5bf72e7a9997d24ef"
+        },
+        {
+          "route": "/films/the-truman-show?spoilers=none#scene-truman-sc-day-10909 — support before input",
+          "bytes": 506049,
+          "width": 1206,
+          "height": 2622,
+          "sha256": "db510b29ef77e242629bd61bd40dbdd9f799d6990d11fc203f6a100b824e4303"
+        }
+      ],
+      "gestureReceipt": {
+        "checkId": 144860658703,
+        "revision": "9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+        "sha256": "03a28ec016c67bf78d6ac779767837811437386bef6f5004c07e7e5443ebf1ab",
+        "chunks": 2,
+        "compressedBytes": 3371,
+        "attempted": true,
+        "initialNavigation": "completed",
+        "passiveEvents": [
+          {
+            "kind": "menu-ready",
+            "trusted": null
+          }
+        ],
+        "menuNavigations": 0,
+        "recordedActions": 0,
+        "screenshots": 0,
+        "xcodebuildTimeoutMs": 660000,
+        "xcodebuildCode": null,
+        "xcodebuildSignal": "SIGTERM",
+        "xcodebuildTimedOut": true,
+        "xcodebuildTailEnd": "** BUILD INTERRUPTED **",
+        "xctestMarkers": {
+          "Test Case": false,
+          "Test Suite": false,
+          "Testing started": false,
+          "** TEST": false,
+          "Executed ": false,
+          "Test session results": false,
+          "Test Runner": false
+        },
+        "xcresulttoolSummary": "Failed: Info.plist absent from native-gesture.xcresult.",
+        "xcresulttoolAttachmentExport": "Failed: Info.plist absent from native-gesture.xcresult.",
+        "systemTouchDiagnostics": "no-observed-complete-cancellation-window",
+        "observerCancellations": [
+          {
+            "method": "GET",
+            "path": "/covers/kling-hypnotic-motion.mp4",
+            "reason": "client-aborted",
+            "errorCode": null
+          }
+        ]
+      },
+      "separateDiagnostic": {
+        "safariTerminate": "spawnSync xcrun ETIMEDOUT",
+        "note": "Payload field preserved as a separate diagnostic; it is not the failed-step annotation."
+      },
+      "interpretation": "The SafariDriver layout/geometry observations and six decoded screenshots are partial, non-input evidence. The independent XCTest timed out and has no testcase or gesture result; Native iOS remains failed. No product failure or runner root cause is established."
+    },
+    "actualAtMacos": {
+      "jobId": 144835761418,
+      "receiptCheckId": 144839621692,
+      "sha256": "be8333564555c00f9d479e297943e51fc6a9d6eb6c6334d9c8a332d192a15742",
+      "chunks": 131,
+      "compressedBytes": 391169,
+      "elapsedMs": 460494,
+      "actions": 57,
+      "failures": 0,
+      "violations": 0,
+      "incomplete": 0,
+      "screenshots": [
+        {
+          "label": "table-reading",
+          "bytes": 126488,
+          "width": 960,
+          "height": 681,
+          "sha256": "421523f64360992d8707a1d4d749b246593635416a01a7823278b71fcd227d36"
+        },
+        {
+          "label": "corrections-table-reading",
+          "bytes": 120446,
+          "width": 960,
+          "height": 681,
+          "sha256": "4393d083296de3bdd9670a42242f6bf74d731f200fa4dc1bf9a130ebcd2ddd86"
+        },
+        {
+          "label": "zoom200",
+          "bytes": 74061,
+          "width": 960,
+          "height": 681,
+          "sha256": "92758fa25ab9a4426ebf4e5db09c577ab007030952af8524b2dd7bada5b08d40"
+        },
+        {
+          "label": "reflow320-film-tables",
+          "bytes": 86612,
+          "width": 960,
+          "height": 681,
+          "sha256": "6e0725b4cc77ec3ccc8d3566793aeec648fa93300d7c27f48a26550652b2b267"
+        }
+      ],
+      "screenshotsVisuallyReviewed": false
+    },
+    "actualAtWindows": {
+      "jobId": 144835761425,
+      "receiptCheckId": 144836706092,
+      "sha256": "549d1c53ae16880113d0076fa654c2bbd5ae153809f78cb878a61820eb901f31",
+      "chunks": 72,
+      "compressedBytes": 213701,
+      "elapsedMs": 39332,
+      "actions": 31,
+      "failures": 0,
+      "violations": 0,
+      "incomplete": 0,
+      "screenshots": [
+        {
+          "label": "table-reading",
+          "bytes": 89749,
+          "width": 960,
+          "height": 693,
+          "sha256": "dc39a760a782385084bd86ebdb51e1709dcb66e7dee955c1a4033c9df2718dda"
+        },
+        {
+          "label": "corrections-table-reading",
+          "bytes": 106990,
+          "width": 960,
+          "height": 693,
+          "sha256": "be13ad812e3e2056ce1e39f599507040f6e6a8ef48038285d6eb65151526b709"
+        },
+        {
+          "label": "zoom200",
+          "bytes": 18963,
+          "width": 480,
+          "height": 346,
+          "sha256": "c703e8ba0fdd88a7cfb2a9f5e28254a1f902f2f4715d4339c8c291eb3e6767c0"
+        },
+        {
+          "label": "reflow320-film-tables",
+          "bytes": 737,
+          "width": 320,
+          "height": 231,
+          "sha256": "ab176714b2463e24ed1b762fbf52e0fc68d2fe01ace3c006d912dcaeb7a73e99"
+        }
+      ],
+      "screenshotsVisuallyReviewed": false
+    },
+    "axe": {
+      "jobId": 144835761102,
+      "receiptCheckId": 144845261764,
+      "sha256": "2facd0a955ed59c878fcd957e89d3f8a4a6bb3a1948f0a8a32e22d0566b6e3fc",
+      "chunks": 112,
+      "compressedBytes": 335202,
+      "records": 93,
+      "recordsPerBrowser": {
+        "chromium": 31,
+        "firefox": 31,
+        "webkit": 31
+      },
+      "violations": 0,
+      "reviewRecords": 75,
+      "reviewItems": 87,
+      "summaryFailures": 0
+    },
+    "contrast": {
+      "chromium": {
+        "jobId": 144835761596,
+        "receiptCheckId": 144861387755,
+        "sha256": "65364bfa1d4a74b961d9345a7f63d3dad9febec9f37bc4e9a8cdc89025797a84",
+        "chunks": 95,
+        "compressedBytes": 283785,
+        "records": 55,
+        "summaryFailures": 0,
+        "violations": 0,
+        "incomplete": 29
+      },
+      "firefox": {
+        "jobId": 144835761647,
+        "receiptCheckId": 144865661079,
+        "sha256": "d194a6034b62a9f0cff1544b0859363b8d56d8ace0b451241a6e18d36b3e8027",
+        "chunks": 101,
+        "compressedBytes": 300043,
+        "records": 55,
+        "summaryFailures": 0,
+        "violations": 0,
+        "incomplete": 29
+      },
+      "webkit": {
+        "jobId": 144835761517,
+        "receiptCheckId": 144868456755,
+        "sha256": "c438b6410f85dc802a424181ccfde77ff1c9075eb1e5375ded41579f69131973",
+        "chunks": 96,
+        "compressedBytes": 285830,
+        "records": 55,
+        "summaryFailures": 0,
+        "violations": 0,
+        "incomplete": 29
+      }
+    },
+    "codeqlEvidence": {
+      "actions": {
+        "checkId": 144861495957,
+        "sha256": "a03a690dc8ee9e84598a3e9001becc767700299c642dcb4675c8fa8f47a31e86",
+        "chunks": 21,
+        "compressedBytes": 62340,
+        "rules": 23,
+        "extracted": 4,
+        "findings": 0,
+        "problematicNotifications": 0
+      },
+      "javascript": {
+        "checkId": 144861558556,
+        "sha256": "f81016431bb178da24d0a0bd805441c8895c3a5bc02cb2e7ee19eab74ffe09f5",
+        "chunks": 68,
+        "compressedBytes": 201608,
+        "rules": 101,
+        "extracted": 268,
+        "findings": 0,
+        "problematicNotifications": 0
+      },
+      "python": {
+        "checkId": 144855985691,
+        "sha256": "20c20a640616f1900e15df5437cd64b340c971b09b6e953533736aa0a3d3f461",
+        "chunks": 35,
+        "compressedBytes": 104652,
+        "rules": 48,
+        "extracted": 4,
+        "findings": 0,
+        "problematicNotifications": 0
+      },
+      "swift": {
+        "checkId": 144860226335,
+        "sha256": "1c0ea32605a755849397fc3161810c8d78da276361091e33c3c81ceb774b0980",
+        "chunks": 16,
+        "compressedBytes": 47402,
+        "rules": 25,
+        "extracted": [
+          "scripts/ios-native-ui/Package.swift",
+          "scripts/ios-native-ui/Tests/NativeGestureTests.swift"
+        ],
+        "findings": 0,
+        "problematicNotifications": 0
+      }
+    },
+    "appShell": {
+      "jobId": 144835761354,
+      "conclusion": "success",
+      "step18": "success",
+      "step20": "success",
+      "configuredException": "DMR_COLD_ANCHOR_DEFECT=#167",
+      "browserAuditArtifactId": 15813746763,
+      "browserAuditZipDownloaded": false,
+      "knownDefectsRecordVerified": false,
+      "interpretation": "Gate passed under the configured exception. Whether its exception branch populated the browser-audit knownDefects output is unknown."
+    },
+    "historicalNativeExcluded": {
+      "checkId": 144853479555,
+      "name": "Accessibility evidence (native-historical)",
+      "checkHead": "9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+      "sourceRevision": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+      "sha256": "c9b528a3714f15931fc9076bd228dd25f7e825332e48d5ef3f9d52371453141e",
+      "chunks": 133,
+      "compressedBytes": 397854,
+      "reason": "Prior-head evidence; excluded from exact-head 9c63e19 Native iOS verdict."
+    }
+  },
+  "artifactMetadata": {
+    "count": 13,
+    "allNonExpired": true,
+    "zipContentsDownloaded": false,
+    "items": [
+      {
+        "id": 15815895598,
+        "name": "contrast-firefox-9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+        "sizeBytes": 164688773
+      },
+      {
+        "id": 15815472542,
+        "name": "contrast-webkit-9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+        "sizeBytes": 152048560
+      },
+      {
+        "id": 15814752845,
+        "name": "full-actions-codeql-9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+        "sizeBytes": 27025
+      },
+      {
+        "id": 15814657570,
+        "name": "swift-codeql-9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+        "sizeBytes": 20488
+      },
+      {
+        "id": 15814510432,
+        "name": "full-python-codeql-9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+        "sizeBytes": 50336
+      },
+      {
+        "id": 15814498455,
+        "name": "full-javascript-codeql-9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+        "sizeBytes": 93314
+      },
+      {
+        "id": 15814464386,
+        "name": "actual-ios-9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+        "sizeBytes": 14843684
+      },
+      {
+        "id": 15814368723,
+        "name": "contrast-chromium-9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+        "sizeBytes": 134529252
+      },
+      {
+        "id": 15813746763,
+        "name": "browser-audit-9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+        "sizeBytes": 90853097
+      },
+      {
+        "id": 15812173093,
+        "name": "axe-9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+        "sizeBytes": 19374879
+      },
+      {
+        "id": 15812073754,
+        "name": "investigation-9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+        "sizeBytes": 5017866
+      },
+      {
+        "id": 15811424358,
+        "name": "actual-at-chrome-nvda-9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+        "sizeBytes": 421781
+      },
+      {
+        "id": 15811168669,
+        "name": "actual-at-safari-voiceover-9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+        "sizeBytes": 774354
+      }
+    ]
+  },
+  "separateRuns": {
+    "dynamicAnalysis": {
+      "id": 47271744816,
+      "head": "9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+      "conclusion": "success"
+    },
+    "gitleaks": {
+      "id": 47271750643,
+      "head": "9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+      "conclusion": "success"
+    }
+  },
+  "laterPrDocumentationClaims": [
+    {
+      "source": "ACCEPTANCE-MATRIX.md 2b, introduced by commit 9c63e19",
+      "claim": "A WebKit pass after an earlier 254!==255 failure means tool-path instability rather than a WCAG issue.",
+      "directEvidence": "W35 attempt 3 and W36 both report WebKit pass with zero violations and 29 incomplete/review records.",
+      "limit": "The pass does not identify why the earlier alpha assertion occurred or establish a root cause."
+    },
+    {
+      "source": "ACCEPTANCE-MATRIX.md 2b, introduced by commit 9c63e",
+      "claim": "Two different Native iOS signatures on unchanged code make the job a non-measurer.",
+      "directEvidence": "W35 attempt 3 records SafariDriver waitForStableNativeTarget timeout and a separate local baseline ECONNRESET before xcodebuild; W36 records an xcodebuild timeout after successful passive route evidence.",
+      "limit": "These distinct failure symptoms do not establish an infrastructure root cause or invalidate the failed Native iOS gate; no Native iOS PASS is present."
+    }
+  ],
+  "interpretation": {
+    "overallCiPass": false,
+    "exactHeadRunConclusion": "failure",
+    "failedGate": "Native iOS Safari",
+    "productRootCause": "Not established.",
+    "doNotTransferW35Attempt3": true,
+    "doNotTransferHistoricalNative": true,
+    "noPrProductOrWorkflowChangeFrom5765": true,
+    "zipContentsFetched": false
+  }
+}

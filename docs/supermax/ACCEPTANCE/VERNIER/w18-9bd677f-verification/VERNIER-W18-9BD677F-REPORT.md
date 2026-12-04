@@ -455,3 +455,44 @@ A subsequent direct PR read still reports `#160` OPEN at exact head `5765eed02da
 - The Actions artifacts endpoint still listed 11 non-expired archives; their names/creation times were from the earlier run output. No ZIP was downloaded or inspected for this later snapshot, and no additional result is inferred from artifact metadata.
 
 No attempt-2 dispatch, PR-head update, product/workflow change, merge, or deployment was made by this review. The attempt-2 state above is a time-bound API readback only.
+
+### 19.12 W35 run attempt 3 on the same `5765eed` head: 11 success, Native iOS failure
+
+A later Actions API readback for run `47254583316` (run 999, **attempt 3**) still pins it to `5765eed02da7dc0ac59bc3e085b227a1e7bdeded`. This attempt is **completed failure**, with **12 job entries: 11 success, 1 failure, 0 cancelled**. The failed job is Native iOS Safari (`144826363348`, step 9); WebKit contrast (`144826363762`) and axe (`144826405680`) now report success. Keep this outcome separate from attempt 1's `cancelled` result and attempt 2's earlier queued snapshot.
+
+- The Jobs API marks all 12 rows `run_attempt: 3`, but timestamps are not consistent with a fresh 12-job execution: nine successful jobs have `started_at`/`completed_at` before the run's `04:45:34Z` start; the axe row starts at `04:38:24Z`, also before it; Native iOS and WebKit have later timestamps. The run/job conclusions are direct API fields, but they do not establish that all 12 jobs reran in attempt 3.
+- The exact-head `ios-safari` receipt (`144833400298`) decodes on `5765eed` and reports a SafariDriver timeout in `waitForStableNativeTarget()` during `/`. The preserved page state is width `402`, scrollY `0`, menu collapsed. One failed-state screenshot is embedded in the Checks API payload; it decodes as a valid `1206×2622` PNG (SHA-256 `a38f59be…502ac87a`). It was not visually reviewed and is not a route pass.
+- The separate `ios-gesture` receipt (`144833555556`) fails while fetching the native menu route-marker baseline for `http://127.0.0.1:3213/films`, with `ECONNRESET`. Its phase is still baseline fetching; no `xcodebuild` field, gesture action, menu navigation, or screenshot is present. XCTest execution is therefore not established for this attempt. These are two observed transport symptoms, not a demonstrated product defect or proven runner root cause.
+- Checks API receipts were decoded and integrity-checked for axe (`144826104502`: 93 records, 0 violations, 87 incomplete/review items) and WebKit (`144835288596`: 55 records, 0 summary failures/violations, 29 incomplete). Their jobs passed in attempt 3; incomplete/review records remain distinct from violations. This later WebKit pass does not explain the earlier `254 !== 255` assertion or establish its cause.
+- Artifact metadata lists 14 non-expired archives, including new axe, actual-iOS and WebKit artifacts. No ZIP was downloaded or inspected. The full attempt-3 fields, receipt hashes, image metadata and chronology warning are in `5765eed-w35-exact-head-ci-evidence.json` under `attempt3Readback`.
+
+W35 attempt 3 remains a **failed run** on `5765eed`; do not recast it as green because axe and WebKit completed successfully. No product source, workflow, or PR-head change is part of this attempt.
+
+---
+
+## 20. W36 exact-head review on current `#160` HEAD `9c63e19e9ae6032e2510c762e6d74f5d97593f78`
+
+The PR remains OPEN at `9c63e19e9ae6032e2510c762e6d74f5d97593f78`. GitHub's compare API shows one commit after `5765eed`, changing only `docs/supermax/ACCEPTANCE-MATRIX.md` (+14 lines); no product source or CI workflow changed. W36 is a new exact-head readback, not a transfer of W35's attempt-3 result.
+
+### 20.1 Run result
+
+CI run `47271750656` (run 1006, attempt 1) is pinned to exact head `9c63e19` and completed **failure: 12 jobs, 11 success, 1 failure**. Native iOS Safari (`144835761359`, step 9) is the sole failed job. Axe, app-shell, macOS/Windows Actual AT, Chromium/Firefox/WebKit rendered contrast, Swift CodeQL and Full CodeQL Actions/JavaScript/Python passed. Separate dynamic analysis (`47271744816`) and Gitleaks (`47271750643`) also passed; they are not part of the 12-job run.
+
+### 20.2 Native iOS: six passive route/screenshot observations; independent XCUITest timed out
+
+- The direct `ios-safari` Checks API receipt (`144860193301`, plus two continuation checks) is pinned to `9c63e19`. Its manifest/chunks/base64/byte count/SHA-256/gzip/revision were verified. It reports an iPhone 17 Pro / iOS 26.5 Simulator, not physical hardware.
+- The payload contains four passive Safari layout/menu-hit-test records (`/`, `/films`, the FULL article route and `/making`). Each records `ready`, document/font readiness, and menu hit containment as true; viewport `402×714`, scroll width `402`, `lang="ru"`, one `main h1`, and a collapsed, inert, hidden menu. The scene-support summary is also ready/hittable at `scrollLeft=0`.
+- Six PNGs are embedded in that Checks API payload and were independently decoded and hashed (`1206×2622` each). They are partial, no-input observations; their pixel contents were not visually reviewed. The pre-input FULL spoiler-target record has `scrollY=0`, `rect.top=58559.21875`, and `hitContained=false`; the checked-in flow records this before the independent XCUITest and does not assert it at that stage. This raw off-screen observation is not promoted into a product finding or a native pass.
+- The separate gesture receipt (`144860658703`) records initial navigation complete and one passive `menu-ready` event, but **zero menu navigations/actions/screenshots**. The bounded `xcodebuild test` ended at `660,000 ms` with `code:null`, `SIGTERM`, `timedOut:true`; the tail reaches `Running tests…` then `** BUILD INTERRUPTED **`, with none of the searched XCTest case/session markers. `xcresulttool` could not read/export the result because `Info.plist` was absent. Thus the native test case and gestures have no completed verdict.
+- The failed-step annotation is the XCUITest timeout. The same payload separately records `spawnSync xcrun ETIMEDOUT` in `safariTerminate`; this is preserved as a distinct diagnostic, not asserted as the cause of the failed test. Native iOS remains **failed**, and no product or runner root cause is established.
+
+### 20.3 Other exact-head receipts and gate caveats
+
+- The decoded macOS VoiceOver receipt (`144839621692`) records 57 actions, 460,494 ms, and zero failures/violations/incomplete; four embedded PNGs were decoded (`960×681`). Windows NVDA (`144836706092`) records 31 actions, 39,332 ms, and zero failures/violations/incomplete; its four PNGs were also decoded and hashed. Screenshot metadata and hashes are in `9c63e19e-w36-exact-head-ci-evidence.json`; images were not visually reviewed.
+- Axe passed with 93 records across Chromium/Firefox/WebKit, zero violations and 87 incomplete/review items. Each rendered-contrast engine passed with 55 records, zero summary failures/violations and 29 incomplete records. Incomplete/review results are not recast as violations or as evidence of a root cause.
+- All four full CodeQL receipts were decoded on `9c63e19`; their summaries report zero findings and zero problematic notifications. `app-shell` passed steps 18 and 20, but `DMR_COLD_ANCHOR_DEFECT="#167"` remains configured. The `browser-audit` artifact is listed but its ZIP was not read, so whether `knownDefects` records an exercised exception remains unknown; the gate is not evidence that the cold-anchor behavior was fixed.
+- The successful `native-historical` check on this head names source revision `5765eed`, so it is excluded from W36's Native iOS verdict. Actions metadata lists 13 non-expired artifacts; none of their ZIPs was downloaded. The PNGs described above were decoded from Checks API payloads; no artifact archive was inspected.
+
+The PR's new `ACCEPTANCE-MATRIX.md` prose interprets a WebKit pass as evidence of tool-path instability rather than a WCAG issue, and the two W35 Native iOS symptoms as making that job a “non-measurer.” The direct records establish the pass and the observed error signatures, but **do not establish either causal conclusion**. Keep the exact job verdicts and the evidence-source distinction; do not replace the failed Native iOS result with a claim of infrastructure root cause or product clearance.
+
+The W36 readback and receipts are preserved in `9c63e19e-w36-exact-head-ci-evidence.json`. No product-source, workflow, dispatch, merge, or deployment change was made by this VERNIER review.

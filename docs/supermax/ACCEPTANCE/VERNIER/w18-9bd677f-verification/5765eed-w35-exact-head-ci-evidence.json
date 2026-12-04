@@ -502,5 +502,224 @@
       "interpretation": "Metadata only; no artifact payload or new attempt-2 evidence was inferred."
     },
     "interpretation": "Time-bound API snapshot only. Attempt 1 remains recorded separately above as completed cancelled (9 success, 1 failure, 2 cancelled). Attempt 2 has no final run conclusion in this readback; do not merge the attempt verdicts."
+  },
+  "attempt3Readback": {
+    "source": "Direct Actions run/jobs API plus Checks API receipts decoded with scripts/lib/evidence-transfer.mjs; separate from attempts 1 and 2 above.",
+    "target": {
+      "pr": 160,
+      "head": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+      "runId": 47254583316,
+      "runNumber": 999,
+      "runAttempt": 3,
+      "runUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47254583316"
+    },
+    "runApi": {
+      "status": "completed",
+      "conclusion": "failure",
+      "runStartedAt": "2026-12-04T04:45:34Z",
+      "updatedAt": "2026-12-04T05:08:26Z"
+    },
+    "ci": {
+      "jobCount": 12,
+      "success": 11,
+      "failure": 1,
+      "cancelled": 0,
+      "jobs": [
+        {
+          "id": 144826363348,
+          "name": "Native iOS Safari",
+          "conclusion": "failure",
+          "startedAt": "2026-12-04T04:52:35Z",
+          "completedAt": "2026-12-04T05:04:18Z"
+        },
+        {
+          "id": 144826363762,
+          "name": "Rendered contrast (webkit)",
+          "conclusion": "success",
+          "startedAt": "2026-12-04T04:52:37Z",
+          "completedAt": "2026-12-04T05:08:25Z"
+        },
+        {
+          "id": 144826365157,
+          "name": "Full CodeQL (python)",
+          "conclusion": "success",
+          "startedAt": "2026-12-04T03:51:46Z",
+          "completedAt": "2026-12-04T03:52:43Z"
+        },
+        {
+          "id": 144826365773,
+          "name": "Swift CodeQL (native test harness)",
+          "conclusion": "success",
+          "startedAt": "2026-12-04T03:16:02Z",
+          "completedAt": "2026-12-04T03:31:46Z"
+        },
+        {
+          "id": 144826365857,
+          "name": "Rendered contrast (chromium)",
+          "conclusion": "success",
+          "startedAt": "2026-12-04T03:01:06Z",
+          "completedAt": "2026-12-04T03:11:29Z"
+        },
+        {
+          "id": 144826366180,
+          "name": "Full CodeQL (actions)",
+          "conclusion": "success",
+          "startedAt": "2026-12-04T03:52:45Z",
+          "completedAt": "2026-12-04T03:53:38Z"
+        },
+        {
+          "id": 144826399440,
+          "name": "app-shell",
+          "conclusion": "success",
+          "startedAt": "2026-12-04T03:09:57Z",
+          "completedAt": "2026-12-04T03:38:20Z"
+        },
+        {
+          "id": 144826405289,
+          "name": "Actual AT (macos-15)",
+          "conclusion": "success",
+          "startedAt": "2026-12-04T02:51:54Z",
+          "completedAt": "2026-12-04T03:00:49Z"
+        },
+        {
+          "id": 144826405680,
+          "name": "Accessibility axe (three engines)",
+          "conclusion": "success",
+          "startedAt": "2026-12-04T04:38:24Z",
+          "completedAt": "2026-12-04T04:45:07Z"
+        },
+        {
+          "id": 144826418502,
+          "name": "Actual AT (windows-2022)",
+          "conclusion": "success",
+          "startedAt": "2026-12-04T03:34:40Z",
+          "completedAt": "2026-12-04T03:36:47Z"
+        },
+        {
+          "id": 144826427175,
+          "name": "Rendered contrast (firefox)",
+          "conclusion": "success",
+          "startedAt": "2026-12-04T03:23:07Z",
+          "completedAt": "2026-12-04T03:33:37Z"
+        },
+        {
+          "id": 144826427922,
+          "name": "Full CodeQL (javascript)",
+          "conclusion": "success",
+          "startedAt": "2026-12-04T03:40:36Z",
+          "completedAt": "2026-12-04T03:41:57Z"
+        }
+      ],
+      "chronologyWarning": "The root run started at 04:45:34Z. Nine successful-job started/completed timestamps are earlier than that; the axe job started at 04:38:24Z, also earlier, while Native iOS and WebKit have later times. The API reports 12 attempt-3 job entries and the listed conclusions, but these timestamps do not establish that all jobs executed again in attempt 3."
+    },
+    "nativeIos": {
+      "jobId": 144826363348,
+      "failedStep": {
+        "number": 9,
+        "name": "Native iOS Safari on installed iPhone Simulator"
+      },
+      "checkAnnotations": [
+        "SafariDriver POST /session/.../execute/sync aborted by timeout in waitForStableNativeTarget during route /.",
+        "Independent native gesture: Native HTML baseline fetch for http://127.0.0.1:3213/films failed with ECONNRESET."
+      ],
+      "iosSafariReceipt": {
+        "checkId": 144833400298,
+        "revision": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+        "sha256": "897dfcbf45a9968009330cc163a65341d678a3b0e2837c9304ce50557980d257",
+        "chunks": 858,
+        "compressedBytes": 2571459,
+        "decodedPayloadFailures": 2,
+        "device": "iPhone 17 Pro / iOS 26.5 Simulator; not physical",
+        "bootElapsedMs": 93279,
+        "safariLaunchElapsedMs": 23874,
+        "failedPageState": {
+          "url": "http://127.0.0.1:3213/",
+          "width": 402,
+          "scrollY": 0,
+          "menuExpanded": "false"
+        },
+        "nativeScreenshotTransport": {
+          "count": 1,
+          "attempts": 1,
+          "recoveredFromTimeout": false
+        },
+        "assistiveEvidenceActions": 0,
+        "verifiedScreenshot": {
+          "route": "failed native state",
+          "pngBytes": 2568072,
+          "width": 1206,
+          "height": 2622,
+          "sha256": "a38f59be4e188bcb7d70921261fc63723ee21e6162e9944b15787ced502ac87a",
+          "visuallyReviewed": false
+        }
+      },
+      "gestureReceipt": {
+        "checkId": 144833555556,
+        "revision": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+        "sha256": "24632ffb90044bbc344361a3914bcb5d68b404dd24489eb1853117fb4648ca51",
+        "chunks": 1,
+        "compressedBytes": 1087,
+        "phase": "fetching native menu route marker baselines",
+        "attempted": true,
+        "baselineUrl": "http://127.0.0.1:3213/films",
+        "baselineError": "ECONNRESET",
+        "menuNavigations": 0,
+        "actions": 0,
+        "screenshots": 0,
+        "xcodebuildFieldPresent": false,
+        "interpretation": "The baseline fetch failed before xcodebuild; XCTest/test-case execution is not established."
+      },
+      "interpretation": "Native iOS job failed. These are direct SafariDriver and local-baseline transport symptoms; they do not establish a product defect, an infrastructure root cause, or a native PASS."
+    },
+    "verifiedOtherReceipts": {
+      "axe": {
+        "checkId": 144826104502,
+        "revision": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+        "sha256": "1ead19dc2a6a620815fa5e94681e871c6421d60b79cafaed2c78e646f395537e",
+        "chunks": 112,
+        "compressedBytes": 334878,
+        "records": 93,
+        "violations": 0,
+        "reviewRecords": 75,
+        "reviewItems": 87
+      },
+      "contrastWebkit": {
+        "checkId": 144835288596,
+        "revision": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+        "sha256": "159dc2fbd3f788d3ec6f5b2c680b80fcbbca7884566d076dfaa768e82bcb9420",
+        "chunks": 96,
+        "compressedBytes": 285320,
+        "records": 55,
+        "summaryFailures": 0,
+        "violations": 0,
+        "incomplete": 29
+      }
+    },
+    "artifactMetadata": {
+      "listedCount": 14,
+      "allNonExpired": true,
+      "zipContentsDownloaded": false,
+      "newlyObserved": [
+        {
+          "id": 15810670731,
+          "name": "axe-5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+          "sizeBytes": 19451059,
+          "createdAt": "2026-12-04T04:45:03Z"
+        },
+        {
+          "id": 15811166546,
+          "name": "actual-ios-5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+          "sizeBytes": 5131247,
+          "createdAt": "2026-12-04T05:04:00Z"
+        },
+        {
+          "id": 15811212162,
+          "name": "contrast-webkit-5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+          "sizeBytes": 152084325,
+          "createdAt": "2026-12-04T05:08:23Z"
+        }
+      ]
+    },
+    "interpretation": "Attempt 3 is a separate completed failure on the same exact SHA. It changes attempt 1’s axe/WebKit cancellations to API-reported passes but leaves Native iOS failed. A successful receipt publication is transport integrity, not a native test pass. Do not transfer this result to the later PR head 9c63e19."
   }
 }
