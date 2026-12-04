@@ -1,0 +1,459 @@
+{
+  "target": {
+    "pr": 160,
+    "head": "eb61e93095a36b6714cd79a09db319b79dd41232",
+    "parent": "0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+    "headBranch": "arena/79915da1-deepmoviereview",
+    "runId": 47247175131,
+    "runNumber": 996,
+    "runAttempt": 1,
+    "runUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47247175131",
+    "event": "pull_request",
+    "runStatus": "completed",
+    "runConclusion": "failure",
+    "runStartedAt": "2026-12-04T01:52:40Z",
+    "runUpdatedAt": "2026-12-04T02:42:36Z",
+    "prStateAtLaterReadback": "OPEN"
+  },
+  "exactHeadDelta": {
+    "previousHead": "0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+    "aheadBy": 1,
+    "files": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "additions": 5,
+        "deletions": 0
+      },
+      {
+        "path": "scripts/canonical-reader-audit.mjs",
+        "additions": 23,
+        "deletions": 3
+      },
+      {
+        "path": "docs/supermax/ACCEPTANCE-MATRIX.md",
+        "additions": 10,
+        "deletions": 0
+      }
+    ],
+    "productUiOrContentChanged": false,
+    "nativeIosHarnessChanged": false,
+    "gatePolicyChange": {
+      "workflowStep": "Investigation and canonical-reader production evidence",
+      "environmentVariable": "DMR_COLD_ANCHOR_DEFECT",
+      "configuredValue": "#167",
+      "auditBehaviorFromSourceDiff": "When the variable is set, the canonical-reader audit may record and continue after a cold-anchor drift greater than 3 px only when the drift is negative; other drift still asserts. The record is written to knownDefects.",
+      "reviewInterpretation": "This explicitly changes the audit acceptance policy. A green step under this configuration is not evidence that the reader behavior was fixed. The run artifact containing report.json could not be retrieved, so whether the quarantine branch was exercised on this run is unverified."
+    },
+    "commitMessageDiagnosis": "The commit message asserts a cold-font reader defect and gives measured drift figures; those assertions are not treated here as independent evidence because the investigation artifact was inaccessible."
+  },
+  "ci": {
+    "jobCount": 12,
+    "success": 8,
+    "failure": 3,
+    "cancelled": 1,
+    "jobs": [
+      {
+        "id": 144753293181,
+        "name": "Swift CodeQL (native test harness)",
+        "conclusion": "success"
+      },
+      {
+        "id": 144753293543,
+        "name": "Accessibility axe (three engines)",
+        "conclusion": "success"
+      },
+      {
+        "id": 144753293619,
+        "name": "app-shell",
+        "conclusion": "success"
+      },
+      {
+        "id": 144753293627,
+        "name": "Rendered contrast (firefox)",
+        "conclusion": "success"
+      },
+      {
+        "id": 144753293656,
+        "name": "Rendered contrast (chromium)",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 144753293658,
+        "name": "Full CodeQL (javascript)",
+        "conclusion": "success"
+      },
+      {
+        "id": 144753293672,
+        "name": "Actual AT (windows-2022)",
+        "conclusion": "success"
+      },
+      {
+        "id": 144753293705,
+        "name": "Native iOS Safari",
+        "conclusion": "failure"
+      },
+      {
+        "id": 144753293714,
+        "name": "Rendered contrast (webkit)",
+        "conclusion": "failure"
+      },
+      {
+        "id": 144753293784,
+        "name": "Actual AT (macos-15)",
+        "conclusion": "failure"
+      },
+      {
+        "id": 144753293804,
+        "name": "Full CodeQL (python)",
+        "conclusion": "success"
+      },
+      {
+        "id": 144753293987,
+        "name": "Full CodeQL (actions)",
+        "conclusion": "success"
+      }
+    ],
+    "failedJobs": [
+      {
+        "id": 144753293705,
+        "name": "Native iOS Safari",
+        "failedStep": "Native iOS Safari on installed iPhone Simulator",
+        "stepNumber": 9,
+        "runner": "GitHub Actions 1000330776",
+        "checkAnnotations": [
+          "iOS Safari Simulator: Error: spawnSync xcrun ETIMEDOUT during simulator screenshot capture.",
+          "Independent iOS XCUITest after driver failure: code null, SIGTERM, timedOut true (660000 ms bounded xcodebuild run)."
+        ],
+        "receipt": {
+          "checkId": 144771976425,
+          "name": "Accessibility evidence (ios-safari)",
+          "revision": "eb61e93095a36b6714cd79a09db319b79dd41232",
+          "sha256": "774bf48ff803610eb4661ae7e10f12cd285fd940a0a2d82b7b8af0458e2e1ef6",
+          "encoding": "gzip+base64",
+          "chunks": 696,
+          "compressedBytes": 2085716,
+          "result": "native iOS Simulator on iOS 26.5; not physical hardware",
+          "bootTimeoutMs": 480000,
+          "bootElapsedMs": 336961,
+          "safariLaunchTimeoutMs": 120000,
+          "safariLaunchElapsedMs": 3613,
+          "failedPageState": {
+            "url": "http://127.0.0.1:3213/",
+            "width": 402,
+            "scrollY": 0,
+            "menuExpanded": "false"
+          },
+          "recordedActions": 0,
+          "receiptScreenshots": 0,
+          "screenshotTransport": {
+            "command": "simctl io screenshot",
+            "count": 2,
+            "attempts": 1,
+            "recoveredFromTimeout": false
+          },
+          "independentGesture": {
+            "checkId": 144772110779,
+            "device": "DMR isolated native retry, iPhone 17 Pro / iOS 26.5 Simulator",
+            "bootElapsedMs": 125579,
+            "initialNavigation": "completed",
+            "menuNavigations": 0,
+            "recordedActions": 0,
+            "screenshots": 0,
+            "xcodebuildTimeoutMs": 660000,
+            "xcodebuildCode": null,
+            "xcodebuildSignal": "SIGTERM",
+            "xcodebuildTimedOut": true,
+            "retainedTail": "Command line invocation only; XCTest pass and test-case/gesture execution are not established."
+          }
+        },
+        "interpretation": "The job failed. Simulator timeouts and an empty action record do not establish a product defect, a passing native route, or a root cause."
+      },
+      {
+        "id": 144753293784,
+        "name": "Actual AT (macos-15)",
+        "failedStep": "Actual AT and native zoom scenarios",
+        "stepNumber": 7,
+        "runner": "GitHub Actions 1000330763",
+        "checkAnnotations": [
+          "safari-voiceover: eight-minute scenario deadline at mobile evidence basis"
+        ],
+        "receipt": {
+          "checkId": 144758583632,
+          "name": "Accessibility evidence (safari-voiceover)",
+          "revision": "eb61e93095a36b6714cd79a09db319b79dd41232",
+          "sha256": "aef6930cd7eefa6e284fa4a67e38de5ada070403bf08ad0d55ed07cd7e830c46",
+          "encoding": "gzip+base64",
+          "chunks": 104,
+          "compressedBytes": 310126,
+          "route": "/films/the-truman-show?spoilers=full",
+          "browserVersion": "Safari 27.2",
+          "state": "timeout",
+          "phase": "mobile evidence basis",
+          "elapsedMs": 480005,
+          "recordedActions": 55,
+          "violations": 0,
+          "incomplete": 0,
+          "failures": [
+            "safari-voiceover: eight-minute scenario deadline at mobile evidence basis"
+          ]
+        },
+        "interpretation": "The evidence publisher succeeded, but the actual-AT scenario timed out; this is not an AT PASS and does not establish why the deadline was reached."
+      },
+      {
+        "id": 144753293714,
+        "name": "Rendered contrast (webkit)",
+        "failedStep": "Assess configured contrast states (film page comparison and scoped navigation)",
+        "stepNumber": 7,
+        "runner": "GitHub Actions 1000330777",
+        "checkAnnotations": [
+          "webkit-390-0 /: AssertionError [ERR_ASSERTION]: Background PNG must be opaque; 254 !== 255; stack enters rectangleContrast in scripts/lib/contrast-pixels.mjs:33 and renderedContrast in scripts/lib/rendered-contrast.mjs:496."
+        ],
+        "receipt": {
+          "checkId": 144768582216,
+          "name": "Accessibility evidence (contrast-webkit)",
+          "revision": "eb61e93095a36b6714cd79a09db319b79dd41232",
+          "sha256": "80e992b4739ba7b9af97edc1d68e62c4d54b08117e1c4c06e16be7fe31d7b261",
+          "encoding": "gzip+base64",
+          "chunks": 95,
+          "compressedBytes": 282367,
+          "records": 50,
+          "summaryFailures": 1,
+          "incompleteRecords": 26,
+          "recordedViolations": 0
+        },
+        "interpretation": "The exact gate failure is a PNG-opacity assertion in the contrast pixel-analysis path. It does not by itself establish a product contrast violation or identify why the pixel was 254."
+      }
+    ],
+    "cancelledJobs": [
+      {
+        "id": 144753293656,
+        "name": "Rendered contrast (chromium)",
+        "conclusion": "cancelled",
+        "annotations": [
+          "The job has exceeded the maximum execution time of 30m0s.",
+          "Install the actual engine under assessment was cancelled.",
+          "No files were found with the provided path: a11y-report/. No artifacts will be uploaded.",
+          "Evidence transport failed because a11y-report/summary.json was absent after cancellation."
+        ],
+        "interpretation": "No completed Chromium contrast verdict is available."
+      }
+    ],
+    "appShell": {
+      "id": 144753293619,
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000330777",
+      "steps": [
+        {
+          "number": 18,
+          "name": "Investigation and canonical-reader production evidence",
+          "conclusion": "success",
+          "startedAt": "2026-12-04T02:02:58Z",
+          "completedAt": "2026-12-04T02:06:00Z"
+        },
+        {
+          "number": 20,
+          "name": "Browser visual and reader audit",
+          "conclusion": "success",
+          "startedAt": "2026-12-04T02:06:02Z",
+          "completedAt": "2026-12-04T02:22:32Z"
+        }
+      ],
+      "configuredException": "DMR_COLD_ANCHOR_DEFECT=#167",
+      "checkAnnotationsMentionColdAnchorResult": false,
+      "reportJsonKnownDefectsReadback": false,
+      "interpretation": "The app-shell gate passed on this head while the negative-drift exception was configured. Because the investigation/browser-audit ZIPs could not be read, it is unknown whether the exception branch triggered or whether report.json contained knownDefects. Do not treat this as proof that cold-anchor behavior was fixed."
+    },
+    "passingEvidence": {
+      "axe": {
+        "jobId": 144753293543,
+        "conclusion": "success",
+        "checkId": 144758880176,
+        "revision": "eb61e93095a36b6714cd79a09db319b79dd41232",
+        "sha256": "b29a6333134a637d36f82fd644e9ccfe0ee62608281add7704551434e24605fe",
+        "chunks": 112,
+        "compressedBytes": 335291,
+        "records": 93,
+        "summaryFailures": 0,
+        "recordedViolations": 0,
+        "incompleteRecords": 87,
+        "interpretation": "The CI job passed. Incomplete/review records are not violations or independent gate failures."
+      },
+      "actualAtWindows": {
+        "jobId": 144753293672,
+        "conclusion": "success",
+        "checkId": 144754617464,
+        "revision": "eb61e93095a36b6714cd79a09db319b79dd41232",
+        "sha256": "b98949b3220249b080e2f7a55e01cdecc2d23551c65542673cc869dcbc22e967",
+        "chunks": 72,
+        "compressedBytes": 213716,
+        "scenarioElapsedMs": 42388,
+        "summaryFailures": 0
+      },
+      "contrastFirefox": {
+        "jobId": 144753293627,
+        "conclusion": "success",
+        "checkId": 144764982390,
+        "revision": "eb61e93095a36b6714cd79a09db319b79dd41232",
+        "sha256": "6c4a4993bb87ddd4d4af5451e62a31363804c65222379c69d84c87878a1e7815",
+        "chunks": 101,
+        "compressedBytes": 300180,
+        "records": 55,
+        "summaryFailures": 0,
+        "recordedViolations": 0,
+        "incompleteRecords": 29,
+        "interpretation": "The CI job passed; incomplete records are not converted into PASS or gate failures."
+      },
+      "codeqlJobs": [
+        "Full CodeQL (actions)",
+        "Full CodeQL (javascript)",
+        "Full CodeQL (python)",
+        "Swift CodeQL (native test harness)"
+      ]
+    },
+    "historicalEvidenceExcluded": {
+      "checkId": 144766703645,
+      "name": "Accessibility evidence (native-historical)",
+      "revision": "0ce1e3236e0266f76dc2b8f3e0b47c7d380b4eac",
+      "conclusion": "success",
+      "reason": "The source revision is the prior head, not eb61e; it is not a W34 native iOS pass."
+    }
+  },
+  "artifactInventory": {
+    "metadataSource": "Actions run-scoped artifacts API",
+    "count": 12,
+    "allNonExpiredAtReadback": true,
+    "items": [
+      {
+        "id": 15803381505,
+        "name": "actual-ios-eb61e93095a36b6714cd79a09db319b79dd41232",
+        "sizeBytes": 4160778
+      },
+      {
+        "id": 15803235642,
+        "name": "contrast-webkit-eb61e93095a36b6714cd79a09db319b79dd41232",
+        "sizeBytes": 148757125
+      },
+      {
+        "id": 15802555338,
+        "name": "browser-audit-eb61e93095a36b6714cd79a09db319b79dd41232",
+        "sizeBytes": 90810315
+      },
+      {
+        "id": 15800510616,
+        "name": "contrast-firefox-eb61e93095a36b6714cd79a09db319b79dd41232",
+        "sizeBytes": 164689968
+      },
+      {
+        "id": 15800000084,
+        "name": "full-javascript-codeql-eb61e93095a36b6714cd79a09db319b79dd41232",
+        "sizeBytes": 92751
+      },
+      {
+        "id": 15799300652,
+        "name": "full-actions-codeql-eb61e93095a36b6714cd79a09db319b79dd41232",
+        "sizeBytes": 27027
+      },
+      {
+        "id": 15798670172,
+        "name": "investigation-eb61e93095a36b6714cd79a09db319b79dd41232",
+        "sizeBytes": 5017996
+      },
+      {
+        "id": 15798215118,
+        "name": "axe-eb61e93095a36b6714cd79a09db319b79dd41232",
+        "sizeBytes": 19367130
+      },
+      {
+        "id": 15797610567,
+        "name": "swift-codeql-eb61e93095a36b6714cd79a09db319b79dd41232",
+        "sizeBytes": 20488
+      },
+      {
+        "id": 15797421144,
+        "name": "full-python-codeql-eb61e93095a36b6714cd79a09db319b79dd41232",
+        "sizeBytes": 49833
+      },
+      {
+        "id": 15797305075,
+        "name": "actual-at-safari-voiceover-eb61e93095a36b6714cd79a09db319b79dd41232",
+        "sizeBytes": 613069
+      },
+      {
+        "id": 15795280615,
+        "name": "actual-at-chrome-nvda-eb61e93095a36b6714cd79a09db319b79dd41232",
+        "sizeBytes": 421920
+      }
+    ],
+    "downloadAttempts": [
+      {
+        "name": "investigation-eb61e93095a36b6714cd79a09db319b79dd41232",
+        "artifactId": 15798670172,
+        "result": "failed",
+        "error": "GitHub CLI download returned EOF from the Actions artifact blob host; archive was not retrieved or extracted."
+      },
+      {
+        "name": "browser-audit-eb61e93095a36b6714cd79a09db319b79dd41232",
+        "artifactId": 15802555338,
+        "result": "failed",
+        "error": "GitHub CLI download returned EOF from the Actions artifact blob host; archive was not retrieved or extracted."
+      },
+      {
+        "name": "actual-ios-eb61e93095a36b6714cd79a09db319b79dd41232",
+        "artifactId": 15803381505,
+        "result": "failed",
+        "error": "GitHub CLI download returned EOF from the Actions artifact blob host; archive was not retrieved or extracted."
+      }
+    ],
+    "logRetrieval": "gh run view --log for app-shell, Native iOS Safari, and Actual AT failed with EOF from the Actions log receiver host. Direct check-run annotations and Checks API evidence receipts were readable; raw job logs and ZIP contents were not."
+  },
+  "laterPrState": {
+    "head": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+    "parent": "eb61e93095a36b6714cd79a09db319b79dd41232",
+    "state": "OPEN",
+    "compareAheadBy": 1,
+    "deltaFromW34": [
+      {
+        "path": "docs/supermax/ACCEPTANCE-MATRIX.md",
+        "additions": 1,
+        "deletions": 1
+      },
+      {
+        "path": "docs/supermax/INTEGRATION-CANDIDATE.md",
+        "additions": 1,
+        "deletions": 1
+      }
+    ],
+    "latestCiAtReadback": {
+      "id": 47254583316,
+      "head": "5765eed02da7dc0ac59bc3e085b227a1e7bdeded",
+      "status": "queued",
+      "conclusion": null,
+      "startedAt": "2026-12-04T02:49:46Z",
+      "jobsTotal": 12,
+      "jobsCompletedSuccess": [
+        {
+          "id": 144778537913,
+          "name": "Actual AT (macos-15)",
+          "completedAt": "2026-12-04T03:00:49Z"
+        }
+      ],
+      "jobsQueued": 10,
+      "jobsInProgress": [
+        {
+          "id": 144778537809,
+          "name": "Rendered contrast (chromium)"
+        }
+      ]
+    },
+    "secretScan": {
+      "id": 47254583244,
+      "conclusion": "success"
+    },
+    "dynamicRun": {
+      "id": 47254579101,
+      "status": "queued",
+      "conclusion": null
+    },
+    "note": "The 5765eed run is newer-head evidence and has no final verdict. It must not be combined with or substituted for run 47247175131."
+  }
+}
