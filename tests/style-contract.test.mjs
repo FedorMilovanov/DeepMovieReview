@@ -4598,27 +4598,36 @@ test("W52: a live control must prove which build it measured", async () => {
 
   const id = "J17vqiEMFZ32kNzcQr_NU";
   const asked = [];
-  const fetchStatus = status => async url => { asked.push(url); return { status }; };
+  const { mkdtempSync: mkdtemp, writeFileSync: writeFile, mkdirSync: mkdir } = await import("node:fs");
+  const { tmpdir: tmp } = await import("node:os");
+  const { join: joinPath } = await import("node:path");
+  const tree = mkdtemp(joinPath(tmp(), "dmr-w53-tree-"));
+  mkdir(joinPath(tree, ".next", "static", id), { recursive: true });
+  const manifestBody = "self.__BUILD_MANIFEST = {};";
+  writeFile(joinPath(tree, ".next", "static", id, "_buildManifest.js"), manifestBody);
+  // R80: посторонний сервер отвечает 200 на любой адрес — код сам по себе
+  // ничего не удостоверяет, сравнивается содержимое.
+  const fetchStatus = (status, body = manifestBody) => async url => { asked.push(url); return { status, text: async () => body }; };
 
-  const same = await verifyServedBuild("http://x:3920/", id, fetchStatus(200));
-  assert.deepEqual(same, { expected: id, status: 200, matches: true, reason: "served build matches the working tree" });
+  const same = await verifyServedBuild("http://x:3920/", id, fetchStatus(200), tree);
+  assert.deepEqual(same, { expected: id, status: 200, matches: true, reason: "served build manifest is byte-identical to the working tree" });
   assert.equal(asked[0], `http://x:3920/_next/static/${id}/_buildManifest.js`);
 
   // Замерено живьём: чужая сборка отвечает 404 на этот адрес.
-  const foreign = await verifyServedBuild("http://x:3919", id, fetchStatus(404));
+  const foreign = await verifyServedBuild("http://x:3919", id, fetchStatus(404), tree);
   assert.equal(foreign.matches, false);
   assert.match(foreign.reason, /FOREIGN BUILD/);
 
   // Всё прочее — UNMEASURED, никогда не совпадение.
   for (const status of [500, 302, 403]) {
-    const row = await verifyServedBuild("http://x", id, fetchStatus(status));
+    const row = await verifyServedBuild("http://x", id, fetchStatus(status), tree);
     assert.equal(row.matches, null, `status ${status} must not be read as a match`);
   }
-  const threw = await verifyServedBuild("http://x", id, async () => { throw new Error("ECONNREFUSED"); });
+  const threw = await verifyServedBuild("http://x", id, async () => { throw new Error("ECONNREFUSED"); }, tree);
   assert.equal(threw.matches, null);
   assert.match(threw.reason, /ECONNREFUSED/);
-  assert.equal((await verifyServedBuild("http://x", null, fetchStatus(200))).matches, null);
-  assert.equal((await verifyServedBuild("http://x", "", fetchStatus(200))).matches, null);
+  assert.equal((await verifyServedBuild("http://x", null, fetchStatus(200), tree)).matches, null);
+  assert.equal((await verifyServedBuild("http://x", "", fetchStatus(200), tree)).matches, null);
   assert.equal((await verifyServedBuild("http://x", id, undefined)).matches, null);
 
   // Идентификатор читается из дерева; отсутствие сборки — null, не пустая строка.
@@ -4629,4 +4638,81 @@ test("W52: a live control must prove which build it measured", async () => {
   assert.equal(localBuildId(root), "abc123");
   writeFileSync(join(root, ".next/BUILD_ID"), "   \n");
   assert.equal(localBuildId(root), null);
+});
+
+test("W53: readiness means a verified build, not any server answering 200", async () => {
+  const { verifyServedBuild, waitForVerifiedServer } = await import("../scripts/lib/build-identity.mjs");
+  const { mkdtempSync, writeFileSync, mkdirSync, readFileSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { createHash } = await import("node:crypto");
+
+  // Замерено живьём: посторонний сервер ответил на первой попытке за 54 мс,
+  // и прежний цикл готовности принял его за свой.
+  const race = JSON.parse(readFileSync(
+    new URL("../docs/supermax/AUDITS/evidence/round80/readiness-race.json", import.meta.url), "utf8"));
+  assert.equal(race.verdict, "FOREIGN_SERVER_ACCEPTED_AS_READY");
+  assert.equal(race.oldPredicateReady, true);
+  assert.equal(race.answeredBy, "FOREIGN SERVER");
+  assert.equal(race.attempts, 1);
+  assert.equal(race.servedBuildIdentity.matches, false);
+  assert.match(race.servedBuildIdentity.reason, /content differs/);
+  // Отрицательный контроль живьём: своя сборка на свободном порту принимается.
+  assert.equal(race.newReadiness.accepted, false);
+  assert.match(race.newReadiness.error, /FOREIGN BUILD/);
+  assert.equal(race.ownBuildAccepted, true, "a gate that only rejects is useless");
+  assert.equal(race.ownReadiness.matches, true);
+
+  const id = "buildid80";
+  const tree = mkdtempSync(join(tmpdir(), "dmr-w53-"));
+  mkdirSync(join(tree, ".next", "static", id), { recursive: true });
+  const body = "self.__BUILD_MANIFEST = {\"pages\":{}};";
+  writeFileSync(join(tree, ".next", "static", id, "_buildManifest.js"), body);
+  const manifestUrl = `/_next/static/${id}/_buildManifest.js`;
+
+  // Посторонний сервер: 200 на всё, включая манифест, но содержимое другое.
+  const impostor = async () => ({ ok: true, status: 200, text: async () => "FOREIGN SERVER" });
+  const honest = async url => ({ ok: true, status: url.endsWith(manifestUrl) ? 200 : 200, text: async () => body });
+
+  // Прошлая проверка (только код) обманывалась; новая — нет.
+  const fooled = await verifyServedBuild("http://x", id, async () => ({ status: 200, text: async () => "FOREIGN SERVER" }), tree);
+  assert.equal(fooled.matches, false);
+  assert.match(fooled.reason, /200 was returned but the manifest content differs/);
+  const real = await verifyServedBuild("http://x", id, honest, tree);
+  assert.equal(real.matches, true);
+  assert.equal(createHash("sha256").update(Buffer.from(body, "utf8")).digest("hex"),
+    createHash("sha256").update(readFileSync(join(tree, ".next", "static", id, "_buildManifest.js"))).digest("hex"));
+
+  // Готовность: чужой сервер отвергается сразу, а не после бюджета.
+  let calls = 0;
+  const counting = async url => { calls++; return impostor(url); };
+  await assert.rejects(waitForVerifiedServer("http://x", {
+    server: { exitCode: null }, expected: id, root: tree, attempts: 5, delayMs: 0, fetchImpl: counting, sleep: async () => {},
+  }), /FOREIGN BUILD/);
+  assert.ok(calls <= 2, "a foreign build must fail on the first answer, not after the whole budget");
+
+  // Свой сервер принимается.
+  const okIdentity = await waitForVerifiedServer("http://x", {
+    server: { exitCode: null }, expected: id, root: tree, attempts: 3, delayMs: 0, fetchImpl: honest, sleep: async () => {},
+  });
+  assert.equal(okIdentity.matches, true);
+
+  // Умерший свой процесс — ошибка, а не «ждём дальше».
+  await assert.rejects(waitForVerifiedServer("http://x", {
+    server: { exitCode: 1 }, expected: id, root: tree, attempts: 3, delayMs: 0, fetchImpl: honest, sleep: async () => {},
+  }), /exited with code 1/);
+  const boom = new Error("spawn failed");
+  await assert.rejects(waitForVerifiedServer("http://x", {
+    server: { exitCode: null, error: boom }, expected: id, root: tree, attempts: 3, delayMs: 0, fetchImpl: honest, sleep: async () => {},
+  }), /spawn failed/);
+
+  // Несовпадение показаний к концу бюджета — UNMEASURED и падение, не проход.
+  await assert.rejects(waitForVerifiedServer("http://x", {
+    server: { exitCode: null }, expected: id, root: tree, attempts: 2, delayMs: 0,
+    fetchImpl: async () => ({ ok: true, status: 500, text: async () => "" }), sleep: async () => {},
+  }), /never served a verified build/);
+  // Нет идентификатора сборки — тоже падение, а не молчаливый проход.
+  await assert.rejects(waitForVerifiedServer("http://x", {
+    server: { exitCode: null }, expected: null, root: tree, attempts: 2, delayMs: 0, fetchImpl: honest, sleep: async () => {},
+  }), /never served a verified build/);
 });

@@ -1,0 +1,26 @@
+{
+  "port": 3299,
+  "elapsedMs": 55,
+  "attempts": 1,
+  "oldPredicateReady": true,
+  "answeredBy": "FOREIGN SERVER",
+  "servedBuildIdentity": {
+    "expected": "z3cYl9HWJC297wKKq69mE",
+    "status": 200,
+    "matches": false,
+    "reason": "FOREIGN BUILD: a 200 was returned but the manifest content differs from the working tree"
+  },
+  "ourServerExitCodeAtDecision": null,
+  "ourServerStderrHead": "",
+  "newReadiness": {
+    "accepted": false,
+    "error": "FOREIGN BUILD: a 200 was returned but the manifest content differs from the working tree (base http://127.0.0.1:3299)"
+  },
+  "ownReadiness": {
+    "accepted": true,
+    "matches": true,
+    "reason": "served build manifest is byte-identical to the working tree"
+  },
+  "ownBuildAccepted": true,
+  "verdict": "FOREIGN_SERVER_ACCEPTED_AS_READY"
+}
