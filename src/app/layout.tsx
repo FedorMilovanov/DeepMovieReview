@@ -48,6 +48,8 @@ import "../styles/shell/paper-instruments.css";
 import "../styles/shell/paper-breaks.css";
 // The film-choice reel prints as a list, not as a cut-off scroller (РЕД.104).
 import "../styles/shell/paper-reel.css";
+// A cited source prints its address: the sheet has no click (РЕД.106).
+import "../styles/shell/paper-sources.css";
 
 
 /* Canonical origin for metadata URLs (og:image etc.). Without an explicit
