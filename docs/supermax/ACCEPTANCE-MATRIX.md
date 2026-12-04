@@ -98,7 +98,7 @@ Production; поведение после мержа на `main`.
 | Rendered contrast (chromium) | **success** | после переноса R29; локально 23 замера, 5 872 диапазона, 0 ниже порога, 0 missing |
 | Rendered contrast (firefox) | **success** | тот же фикс; локально Firefox нет, конклюжен без чисел |
 | Rendered contrast (webkit) | **success** на `520534f`, **failure** на `3d259e3`, `cancelled` на `b73c8f6` | падение — тот же `254 !== 255` в `leaked()` (`webkit-390-0 /`) на неизменном фикстуре фона; на `b73c8f6` вердикта нет (job отменён). Нестабильный путь инструмента, не WCAG |
-| app-shell | failure на `3d259e3` и `b73c8f6` | упавший шаг назван: **`Domain regression tests`** (11-й), то есть домен; воспроизведён по шагам, единственный кандидат-зависимый красный — тест 34 |
+| app-shell | **success** на `ef1a578`, `9849234`, `92f971b`, **`eb61e93`**; failure на `0ce1e32` и на `3d259e3`/`b73c8f6` | на `0ce1e32` упал шаг 18 `Investigation and canonical-reader production evidence` — разобран до механизма и вынесен в #167 (см. §2a), на `eb61e93` этот шаг зелёный при узком карантине, остальные шаги тоже; на `3d259e3`/`b73c8f6` падал другой шаг — **`Domain regression tests`** (11-й), то есть домен (тест 34) | упавший шаг назван: **`Domain regression tests`** (11-й), то есть домен; воспроизведён по шагам, единственный кандидат-зависимый красный — тест 34 |
 | Native iOS Safari | **failure на `b73c8f6`**, `cancelled` на `3d259e3` | аннотация: `Independent iOS XCUITest after driver failure: XCUITest failed or timed out: {"code":null,"signal":"SIGTERM","timedOut":true}` — обрыв драйвера, не утверждение о продукте. На `main` workflow не запускается, поэтому «унаследован» — не доказательство, а осторожность. Swift CodeQL: success |
 
 ## 2a. Известные дефекты под карантином
