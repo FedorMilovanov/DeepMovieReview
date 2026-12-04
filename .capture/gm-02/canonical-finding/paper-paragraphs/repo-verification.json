@@ -1,0 +1,55 @@
+{
+ "commit": "e66b79c",
+ "branch": "arena/dcd061ab-deepmoviereview",
+ "paragraphs": 794,
+ "crossing": {
+  "before": 5,
+  "after": 0
+ },
+ "violations": {
+  "before": 3,
+  "after": 0
+ },
+ "sheets": {
+  "before": 161,
+  "after": 162
+ },
+ "sheetDeltas": {
+  "making": [
+   74,
+   75
+  ]
+ },
+ "contentLineSequenceChanged": "0 / 14 routes",
+ "folios": "162 / 162",
+ "strandedHeadings": 0,
+ "overprintingPairs": 0,
+ "screen": {
+  "pairs": 15,
+  "aaFailures": 0,
+  "abFailures": 0,
+  "printMediaQueryMatches": false
+ },
+ "mutations": {
+  "total": 29,
+  "caught": 29,
+  "survived": 0,
+  "noOps": 0
+ },
+ "tallestParagraphPx": 183,
+ "sheetContentPx": 1009,
+ "paragraphsTallerThanSheet": 0,
+ "promiseInForce": {
+  "covered": 1105,
+  "uncovered": 1,
+  "note": "the first census reported 576 uncovered; that was a probe artifact measured before the print stylesheet settled (orphans reads 2 at +0ms and 3 from +100ms)"
+ },
+ "archive": {
+  "files": 33,
+  "tarBytes": 1000290,
+  "tarEntries": 89,
+  "hubTiles": 42,
+  "hubHrefs": 395,
+  "hubBroken": 0
+ }
+}

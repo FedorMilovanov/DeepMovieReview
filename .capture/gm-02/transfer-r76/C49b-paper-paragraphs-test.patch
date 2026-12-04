@@ -1,0 +1,105 @@
+diff --git a/tests/regression.test.ts b/tests/regression.test.ts
+index 0f4a7f0..4058f13 100644
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -8536,3 +8536,100 @@ test("print: a record is never cut in two by the sheet boundary", () => {
+   const paperStart = imports.findIndex((p) => /(^|\/)paper(-[a-z-]+)?\.css$/.test(p));
+   assert.ok(paperStart >= 0 && mine >= paperStart, `${path}: imported inside the paper tail`);
+ });
++
++test("print: a paragraph never leaves a two-line widow on the next sheet", () => {
++  // РЕД.109. Both paper grammars declare `orphans: 3; widows: 3`. The declaration
++  // is in force — computed 3 on 1105 of 1106 blocks — and the sheet still breaks
++  // it: 794 paragraphs, 5 crossing a boundary, 3 leaving only TWO lines on the
++  // arriving sheet (making-of p15→16, p22→23, p48→49).
++  //
++  // The cause is arithmetic. All three are FIVE lines; 3 + 3 = 6 > 5, so no legal
++  // split exists and the paragraph must move whole. Chromium keeps orphans and
++  // breaks anyway. A controlled sweep of 3..8-line paragraphs confirms it:
++  // 4→3|1, 5→3|2, 6→3|3, 7→3|4. Six and up are honoured exactly.
++  //
++  // After: 5 crossing → 0, 3 violations → 0, one sheet of cost (161 → 162).
++  const path = "src/styles/shell/paper-breaks.css";
++  const source = readFileSync(path, "utf8");
++  const code = source.replace(/\/\*[\s\S]*?\*\//g, "");
++  const at = code.indexOf("@media print {");
++  assert.ok(at > 0, `${path}: the sheet owns a paper block`);
++  const inner = code.slice(at + "@media print {".length);
++
++  // Split a selector list on TOP-LEVEL commas only. `:where(p, li, dd, …)` has
++  // commas of its own; a naive split cuts it into fragments and a guard written
++  // against the fragments silently matches nothing. A mutant that extended the
++  // rule to the whole promise set survived the first version of this guard for
++  // exactly that reason.
++  const splitSelectors = (list: string) => {
++    const out: string[] = [];
++    let depth = 0, cur = "";
++    for (const ch of list) {
++      if (ch === "(") depth++;
++      else if (ch === ")") depth--;
++      if (ch === "," && depth === 0) { out.push(cur.trim()); cur = ""; continue; }
++      cur += ch;
++    }
++    if (cur.trim()) out.push(cur.trim());
++    return out;
++  };
++  const rules = [...inner.matchAll(/([^{}]+)\{([^}]*)\}/g)]
++    .map((m) => ({ sels: splitSelectors(m[1]), body: m[2] }));
++  const bodiesOf = (selector: string) => {
++    const hits = rules.filter((r) => r.sels.includes(selector)).map((r) => r.body);
++    assert.ok(hits.length > 0, `${path}: missing rule for ${selector}`);
++    return hits.join("\n");
++  };
++
++  const para = bodiesOf("html body .appShell p");
++  assert.match(para, /(?:^|[\s;{])break-inside:\s*avoid/,
++    `${path}: a paragraph is one unit on paper — the orphans/widows promise is unsatisfiable below six lines`);
++  assert.match(para, /page-break-inside:\s*avoid/, `${path}: the legacy property is kept`);
++
++  // The two rejected carriers. Raising the promise leaves the same three
++  // violations and makes MORE paragraphs unsatisfiable; lowering it to 2/2
++  // reports 8 violations against the published 3-line standard, which is
++  // weakening a guarantee to pass a test. Neither may come back.
++  assert.ok(!/(?:^|[\s;{])(orphans|widows)\s*:\s*[0-9]/.test(inner),
++    `${path}: the fix is not a different number — 4/4 keeps the defects and 2/2 abandons the promise`);
++
++  // Scope is `p` alone. Extending the rule to the whole promise set also clears
++  // the violations but moves a table row and reprints the table header on the
++  // next sheet: added ink, and the line sequence changes on truman.
++  for (const sel of ["html body .appShell :where(p, li, dd, td, th, figcaption)",
++                     "html body .appShell td", "html body .appShell th",
++                     "html body .appShell li", "html body .appShell dd"]) {
++    for (const r of rules.filter((r) => r.sels.includes(sel))) {
++      assert.ok(!/break-inside:\s*avoid/.test(r.body),
++        `${path}: «${sel}» must not carry the paragraph rule — it reprints table headers`);
++    }
++  }
++  // And no rule may reach a table cell through a list that merely contains it.
++  for (const r of rules) {
++    if (!/break-inside:\s*avoid/.test(r.body)) continue;
++    for (const s of r.sels) {
++      assert.ok(!/\b(td|th)\b/.test(s),
++        `${path}: «${s}» reaches a table cell — the paragraph rule must not reprint table headers`);
++    }
++  }
++
++  // A paragraph is kept whole, not resized or hidden to make it fit.
++  assert.ok(!/(?:^|[\s;{])(display|height|font-size|overflow|contain|float|position)\s*:/.test(para),
++    `${path}: the paragraph keeps its layout and its measure`);
++  assert.ok(!/!important/.test(para), `${path}: the cascade is not resolved by force`);
++
++  // The promise itself must survive in both grammars: this sheet makes it
++  // achievable, it does not replace it.
++  const reading = "src/styles/article/reading.css";
++  if (existsSync(reading)) {
++    const text = readFileSync(reading, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++    assert.match(text, /\.articleShell :where\(p, li, dd, td, th, figcaption\)\s*\{[^}]*orphans:\s*3[^}]*widows:\s*3/,
++      `${reading}: the essay keeps its three-line promise`);
++  }
++  const paperPath = "src/styles/shell/paper.css";
++  if (existsSync(paperPath)) {
++    const text = readFileSync(paperPath, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++    assert.match(text, /:where\(p, li, dd, td, th\)\s*\{[^}]*orphans:\s*3[^}]*widows:\s*3/,
++      `${paperPath}: the shell keeps its three-line promise`);
++  }
++});

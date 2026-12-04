@@ -1,0 +1,308 @@
+[
+ {
+  "head": "Уир искал натуру во Флориде",
+  "text": "Уир искал натуру во Флориде, но остался недоволен пейзажами. Павильоны Universal уже были ",
+  "chain": [
+   {
+    "tag": "P",
+    "cls": "articleParagraph",
+    "display": "block",
+    "orphans": "3",
+    "widows": "3",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 101
+   },
+   {
+    "tag": "DIV",
+    "cls": "productionParagraph",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 336
+   },
+   {
+    "tag": "DIV",
+    "cls": "articleBody",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 4346
+   },
+   {
+    "tag": "SECTION",
+    "cls": "sectionShell sectionRule articleSection",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 4505
+   },
+   {
+    "tag": "ARTICLE",
+    "cls": "articleShell productionShell",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 69956
+   },
+   {
+    "tag": "MAIN",
+    "cls": "",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 69956
+   },
+   {
+    "tag": "DIV",
+    "cls": "appShell",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 69956
+   },
+   {
+    "tag": "BODY",
+    "cls": "",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 69956
+   }
+  ]
+ },
+ {
+  "head": "Отдельная инженерная задача",
+  "text": "Отдельная инженерная задача — показать, что снимают не операторы фильма, а камеры шоу. Апп",
+  "chain": [
+   {
+    "tag": "P",
+    "cls": "articleParagraph",
+    "display": "block",
+    "orphans": "3",
+    "widows": "3",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 101
+   },
+   {
+    "tag": "DIV",
+    "cls": "productionParagraph",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 366
+   },
+   {
+    "tag": "DIV",
+    "cls": "articleBody",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 2852
+   },
+   {
+    "tag": "SECTION",
+    "cls": "sectionShell sectionRule articleSection",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 3012
+   },
+   {
+    "tag": "ARTICLE",
+    "cls": "articleShell productionShell",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 69956
+   },
+   {
+    "tag": "MAIN",
+    "cls": "",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 69956
+   },
+   {
+    "tag": "DIV",
+    "cls": "appShell",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 69956
+   },
+   {
+    "tag": "BODY",
+    "cls": "",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 69956
+   }
+  ]
+ },
+ {
+  "head": "Производственный факт сам по себе",
+  "text": "Производственный факт сам по себе не доказывает, что происходит в кадре. Опоры на фильм со",
+  "chain": [
+   {
+    "tag": "P",
+    "cls": "articleParagraph",
+    "display": "block",
+    "orphans": "3",
+    "widows": "3",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 101
+   },
+   {
+    "tag": "DIV",
+    "cls": "productionParagraph",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 101
+   },
+   {
+    "tag": "DIV",
+    "cls": "articleBody",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 573
+   },
+   {
+    "tag": "SECTION",
+    "cls": "sectionShell sectionRule articleSection",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 733
+   },
+   {
+    "tag": "ARTICLE",
+    "cls": "articleShell productionShell",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 69956
+   },
+   {
+    "tag": "MAIN",
+    "cls": "",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 69956
+   },
+   {
+    "tag": "DIV",
+    "cls": "appShell",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 69956
+   },
+   {
+    "tag": "BODY",
+    "cls": "",
+    "display": "block",
+    "orphans": "2",
+    "widows": "2",
+    "breakInside": "auto",
+    "breakAfter": "auto",
+    "breakBefore": "auto",
+    "cols": "",
+    "h": 69956
+   }
+  ]
+ }
+]

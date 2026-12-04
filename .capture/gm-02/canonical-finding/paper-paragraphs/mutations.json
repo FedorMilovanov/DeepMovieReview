@@ -1,0 +1,9 @@
+{
+ "total": 29,
+ "caught": 29,
+ "survived": 0,
+ "noOps": 0,
+ "restoredBaseline": "225/225",
+ "guardHoleFound": "the first guard split selector lists on every comma, so :where(p, li, dd, td, th, figcaption) was cut into fragments and the scope-creep check matched nothing; the mutant that extended the rule to the whole promise set survived. The splitter now respects parenthesis depth, and a second check bans any rule reaching td/th.",
+ "suites": "node --experimental-strip-types scripts/run-regression-tests.mjs"
+}

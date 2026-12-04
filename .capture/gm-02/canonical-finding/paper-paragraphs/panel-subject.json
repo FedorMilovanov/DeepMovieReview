@@ -1,0 +1,15 @@
+{
+ "paragraph": "Уир искал натуру во Флориде, но остался недоволен пейзажами. Павильоны Universal уже были ",
+ "before": [
+  15,
+  16
+ ],
+ "after": [
+  16
+ ],
+ "linesBefore": 3,
+ "linesAfter": 2,
+ "totalLines": 5,
+ "promise": "orphans:3; widows:3",
+ "arithmetic": "3+3=6 > 5"
+}

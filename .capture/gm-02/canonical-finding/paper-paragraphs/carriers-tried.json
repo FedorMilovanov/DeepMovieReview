@@ -1,0 +1,8 @@
+{
+ "v0none": "",
+ "v1allP": "@media print{html body .appShell p{break-inside:avoid;page-break-inside:avoid}}",
+ "v2body": "@media print{html body .appShell :where(.articleParagraph){break-inside:avoid;page-break-inside:avoid}}",
+ "v3four": "@media print{html body .appShell :where(p,li,dd,td,th,figcaption){orphans:4;widows:4}}",
+ "v4two": "@media print{html body .appShell :where(p,li,dd,td,th,figcaption){orphans:2;widows:2}}",
+ "v5bodyPlusIntro": "@media print{html body .appShell :where(.articleParagraph, .sectionIntro, .articleStandfirst){break-inside:avoid;page-break-inside:avoid}}"
+}

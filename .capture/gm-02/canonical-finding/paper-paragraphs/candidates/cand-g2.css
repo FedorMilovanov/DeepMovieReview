@@ -1,0 +1,1 @@
+@media print{html body .appShell :where(.articleParagraph){break-inside:avoid;page-break-inside:avoid}}

@@ -1,0 +1,32 @@
+{
+ "head": "9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+ "pr": 160,
+ "headMovedDuringWave": false,
+ "patches": {
+  "C49-paper-paragraphs.patch": 56,
+  "C49b-paper-paragraphs-test.patch": 105
+ },
+ "prerequisite": "C43 creates the sheet, C48 adds the record rules; apply C43 -> C48 -> C48b -> C49 -> C49b",
+ "cleanApply": true,
+ "cssByteIdentical": true,
+ "guardByteIdentical": true,
+ "guardBytes": 5129,
+ "gates": {
+  "regression": [
+   267,
+   0
+  ],
+  "styleContract": [
+   101,
+   0
+  ],
+  "nodeSuite": [
+   165,
+   0
+  ],
+  "build": 0
+ },
+ "adaptation": "the head has neither shell/paper.css nor article/reading.css at the same paths, so both upstream promise checks run under existsSync; the paragraph rule, the rejected-number ban and the table-cell ban are unconditional",
+ "environment": "the head pins minimatch 11.0.10; the shared tree carried 11.0.3, so the head worktree was given its own pinned copy",
+ "patchHygiene": "the first C49b was generated with git diff against the committed head and so swallowed C48b's guard as well; it was rebuilt as a diff of the test file before and after appending only the new guard"
+}

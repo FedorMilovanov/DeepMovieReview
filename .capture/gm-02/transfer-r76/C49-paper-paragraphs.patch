@@ -1,0 +1,56 @@
+diff --git a/src/styles/shell/paper-breaks.css b/src/styles/shell/paper-breaks.css
+index 2edd957..9e53eae 100644
+--- a/src/styles/shell/paper-breaks.css
++++ b/src/styles/shell/paper-breaks.css
+@@ -185,4 +185,51 @@
+     break-inside: avoid;
+     page-break-inside: avoid;
+   }
++
++  /* ── РЕД.109: a promise the engine cannot keep ───────────────────────────────
++     Both paper grammars declare `orphans: 3; widows: 3` — at least three lines of
++     a paragraph on either side of a sheet boundary. The declaration is in force
++     (computed 3 on 1105 of 1106 blocks) and the sheet still breaks it.
++
++     Measured on A4, printBackground:false, over fourteen routes: 794 paragraphs,
++     5 cross a boundary, and 3 of those leave only TWO lines on the arriving
++     sheet — making-of p15→16, p22→23, p48→49.
++
++     The cause is arithmetic, not a bug to work around. All three paragraphs are
++     FIVE lines long. orphans 3 + widows 3 = 6 > 5, so no legal split exists: the
++     paragraph must move whole. Chromium keeps orphans and breaks anyway,
++     sacrificing widows. A controlled sweep proves it — paragraphs of 3..8 lines
++     against a filler, `orphans:3;widows:3` alone:
++
++       4 lines → 3|1      5 lines → 3|2      6 lines → 3|3      7 → 3|4
++
++     Six lines and up are honoured exactly. Below six the promise is
++     unsatisfiable and the engine silently picks which half to break.
++
++     So the rule is not «raise the number» — raising it to 4/4 leaves the same
++     three violations and makes more paragraphs unsatisfiable. Nor is it «lower
++     the promise to 2/2»: that reports 8 violations against the 3-line standard
++     the journal publishes, which is weakening a guarantee to pass a test.
++
++     The carrier is to say what the arithmetic already implies: a paragraph is
++     one unit on paper. Every paragraph in this journal is shorter than a sheet
++     (tallest 183px against a 1009px content box), so nothing is forced to
++     overflow; a paragraph taller than a sheet would ignore the rule and break
++     normally, which is the safe fallback.
++
++     Scope is `p` alone, deliberately. Extending the same rule to the whole
++     promise set (p, li, dd, td, th, figcaption) also clears the violations but
++     moves a table row and reprints the table header on the next sheet — added
++     ink, and the ordered line sequence changes on truman. With `p` only:
++     0 violations, 0 of 14 routes with any line-sequence change.
++
++     Verified: 5 crossing → 0, 3 violations → 0, cost one sheet (161 → 162,
++     making-of 74 → 75). A spacer of 0/4/8/12/16/20mm moves every paragraph to a
++     different offset: 3 violations at all six offsets without the rule, 0 at all
++     six with it.
++     ──────────────────────────────────────────────────────────────────────── */
++  html body .appShell p {
++    break-inside: avoid;
++    page-break-inside: avoid;
++  }
+ }

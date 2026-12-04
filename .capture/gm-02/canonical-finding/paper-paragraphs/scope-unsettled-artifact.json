@@ -1,0 +1,194 @@
+[
+ {
+  "route": "truman",
+  "articleShells": 1,
+  "bodyNotHasApplies": false,
+  "buckets": {
+   "3/3": 136
+  },
+  "uncovered": 0,
+  "covered": 136,
+  "samples": []
+ },
+ {
+  "route": "making",
+  "articleShells": 1,
+  "bodyNotHasApplies": false,
+  "buckets": {
+   "2/2": 575
+  },
+  "uncovered": 575,
+  "covered": 0,
+  "samples": [
+   {
+    "tag": "FIGCAPTION",
+    "cls": "microLabel",
+    "inShell": true,
+    "parent": "productionHero",
+    "text": "Оригинальная иллюстрация «Глубоких вод» · не кадр из фи"
+   },
+   {
+    "tag": "P",
+    "cls": "articleStandfirst",
+    "inShell": true,
+    "parent": "sectionShell articleHeader",
+    "text": "Paramount заключила сделку на полтора миллиона долларов"
+   },
+   {
+    "tag": "P",
+    "cls": "productionSpoilerNote",
+    "inShell": true,
+    "parent": "sectionShell articleHeader",
+    "text": "Материал о производстве обсуждает сюжет, отдельные сцен"
+   },
+   {
+    "tag": "P",
+    "cls": "sectionIntro",
+    "inShell": true,
+    "parent": "articleSectionHead",
+    "text": "Всё начинается не с идеи о телевидении, а с человека, к"
+   }
+  ]
+ },
+ {
+  "route": "fast",
+  "articleShells": 0,
+  "bodyNotHasApplies": true,
+  "buckets": {
+   "3/3": 135
+  },
+  "uncovered": 0,
+  "covered": 135,
+  "samples": []
+ },
+ {
+  "route": "pilot",
+  "articleShells": 0,
+  "bodyNotHasApplies": true,
+  "buckets": {
+   "3/3": 82
+  },
+  "uncovered": 0,
+  "covered": 82,
+  "samples": []
+ },
+ {
+  "route": "second",
+  "articleShells": 0,
+  "bodyNotHasApplies": true,
+  "buckets": {
+   "3/3": 12
+  },
+  "uncovered": 0,
+  "covered": 12,
+  "samples": []
+ },
+ {
+  "route": "methodology",
+  "articleShells": 0,
+  "bodyNotHasApplies": true,
+  "buckets": {
+   "3/3": 37,
+   "2/2": 1
+  },
+  "uncovered": 1,
+  "covered": 37,
+  "samples": [
+   {
+    "tag": "FIGCAPTION",
+    "cls": "",
+    "inShell": false,
+    "parent": "methodologyArchPlate",
+    "text": "Арка — вход в метод. Рисунок: свет проходит сквозь форм"
+   }
+  ]
+ },
+ {
+  "route": "home",
+  "articleShells": 0,
+  "bodyNotHasApplies": true,
+  "buckets": {
+   "3/3": 37
+  },
+  "uncovered": 0,
+  "covered": 37,
+  "samples": []
+ },
+ {
+  "route": "films",
+  "articleShells": 0,
+  "bodyNotHasApplies": true,
+  "buckets": {
+   "3/3": 1
+  },
+  "uncovered": 0,
+  "covered": 1,
+  "samples": []
+ },
+ {
+  "route": "living-frame",
+  "articleShells": 0,
+  "bodyNotHasApplies": true,
+  "buckets": {
+   "3/3": 32
+  },
+  "uncovered": 0,
+  "covered": 32,
+  "samples": []
+ },
+ {
+  "route": "six-lenses",
+  "articleShells": 0,
+  "bodyNotHasApplies": true,
+  "buckets": {
+   "3/3": 10
+  },
+  "uncovered": 0,
+  "covered": 10,
+  "samples": []
+ },
+ {
+  "route": "moral-lens",
+  "articleShells": 0,
+  "bodyNotHasApplies": true,
+  "buckets": {
+   "3/3": 7
+  },
+  "uncovered": 0,
+  "covered": 7,
+  "samples": []
+ },
+ {
+  "route": "scene-autopsy",
+  "articleShells": 0,
+  "bodyNotHasApplies": true,
+  "buckets": {
+   "3/3": 13
+  },
+  "uncovered": 0,
+  "covered": 13,
+  "samples": []
+ },
+ {
+  "route": "narrative",
+  "articleShells": 0,
+  "bodyNotHasApplies": true,
+  "buckets": {
+   "3/3": 14
+  },
+  "uncovered": 0,
+  "covered": 14,
+  "samples": []
+ },
+ {
+  "route": "observatory",
+  "articleShells": 0,
+  "bodyNotHasApplies": true,
+  "buckets": {
+   "3/3": 14
+  },
+  "uncovered": 0,
+  "covered": 14,
+  "samples": []
+ }
+]
