@@ -1,0 +1,36 @@
+/* РЕД.107 — a printed sheet must know its own number.
+ *
+ * The journal prints as an offprint a reader is meant to keep and cite. Measured
+ * on A4, printBackground:false, 680 px, reduced motion: 177 sheets across fifteen
+ * routes, 73 of them the making-of dossier alone, and **not one** carries a
+ * number. The title is on the first sheet only. A dropped stack cannot be put
+ * back in order, a claim cannot be cited by sheet, and a missing last sheet is
+ * invisible — the reader has no way to know the document ended early.
+ *
+ * The folio goes into the page margin, not into the flow. Margin boxes are drawn
+ * outside the page area, so they cannot move a line: the census stays at 159
+ * sheets on the fourteen census routes and every content box keeps its place.
+ * `counter(pages)` prints the total as well as the position, which is what makes
+ * a truncated printout detectable.
+ *
+ * The running title was measured and rejected: Chromium 158 accepts `string-set`
+ * on a bare page but resolves `string()` to nothing on every route of this
+ * journal, from a stylesheet present at document start as well as from an
+ * injected one, with `content()`, `content(text)` and a literal alike. A title
+ * that appears on no sheet is worse than no title, so the folio ships alone.
+ *
+ * 8pt at #404040 is 9.74:1 on the stock — the same ink the paper reset gives
+ * secondary text, and legible without becoming a heading. Tabular figures keep
+ * the number from shifting as the digits change.
+ */
+
+@media print {
+  @page {
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-size: 8pt;
+      font-variant-numeric: tabular-nums;
+      color: #404040;
+    }
+  }
+}

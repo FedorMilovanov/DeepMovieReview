@@ -50,6 +50,8 @@ import "../styles/shell/paper-breaks.css";
 import "../styles/shell/paper-reel.css";
 // A cited source prints its address: the sheet has no click (РЕД.106).
 import "../styles/shell/paper-sources.css";
+// A printed sheet carries its own number and the size of the document (РЕД.107).
+import "../styles/shell/paper-folio.css";
 
 
 /* Canonical origin for metadata URLs (og:image etc.). Without an explicit
