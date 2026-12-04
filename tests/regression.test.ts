@@ -9455,3 +9455,118 @@ test("print: a sheet carries its own number and the size of the document", () =>
   assert.equal(imports.filter((p) => p === "shell/paper-folio.css").length, 1,
     `${path}: one folio, so two numbers cannot fight over the same corner`);
 });
+
+test("print: a record is never cut in two by the sheet boundary", () => {
+  // РЕД.108. РЕД.103 kept headings, labels and citations whole; the records under
+  // them were never covered. Measured on A4, printBackground:false, 680px, over
+  // fourteen routes: 337 records located, 12 cut by a page boundary, 11 of them
+  // shorter than a sheet. After: 0 fixable cuts, the ordered (x,text) line
+  // sequence identical on 14/14 routes, 159 -> 161 sheets. The twelfth cut is the
+  // methodology lens list, taller than a sheet, whose nine lens articles already
+  // print whole — it is deliberately not wrapped.
+  const path = "src/styles/shell/paper-breaks.css";
+  const source = readFileSync(path, "utf8");
+  const code = source.replace(/\/\*[\s\S]*?\*\//g, "");
+  const at = code.indexOf("@media print {");
+  assert.ok(at > 0, `${path}: the sheet owns a paper block`);
+  const inner = code.slice(at + "@media print {".length);
+
+  const bodies = (selector: string) => {
+    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const hits = [...inner.matchAll(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`, "g"))].map((m) => m[1]);
+    assert.ok(hits.length > 0, `${path}: missing rule for ${selector}`);
+    return hits.join("\n");
+  };
+
+  // The five record families. Each is one assertion: a claim, a dated event, a
+  // myth and its verdict, a lens note, a source row. Losing any one of them
+  // re-opens a measured cut, so the list is asserted member by member rather
+  // than by a substring that a shorter list would still satisfy.
+  const families = [
+    ".productionParagraphClaims) li",
+    ".productionTimeline) li",
+    ".productionMyth)",
+    ".sceneLensDetails) li",
+    ".filmSourceList) > li",
+  ];
+  const recordRule = /([^{}]+)\{[^}]*break-inside:\s*avoid[^}]*\}/g;
+  const covered = new Set<string>();
+  for (const m of inner.matchAll(recordRule)) {
+    for (const sel of m[1].split(",")) {
+      const t = sel.trim();
+      for (const f of families) if (t === `html body .appShell :where(${f}`) covered.add(f);
+    }
+  }
+  assert.deepEqual([...covered].sort(), [...families].sort(),
+    `${path}: every record family keeps its own lines on one sheet`);
+
+  // The container rule alone was measured insufficient for a source row: it is
+  // a single grid row, so `break-inside` on the container has no inter-row break
+  // to prevent and the cut falls inside the tall cell. With the container alone
+  // the split moved to the editorial note (175px, p18->19). The cells must carry
+  // the rule too, and this is the declaration that closes the last cut.
+  const cells = bodies("html body .appShell :where(.filmSourceList) > li > *");
+  assert.match(cells, /(?:^|[\s;{])break-inside:\s*avoid/,
+    `${path}: a source row's cells stay whole — the container rule alone leaves one cut`);
+  assert.match(cells, /page-break-inside:\s*avoid/, `${path}: the legacy property is kept`);
+
+  // The record rules may not be bought with layout. Blockifying a source row
+  // stacks its two columns on paper (label and body both at x0=42.8pt instead of
+  // 42.8/174.5); blockifying a myth moves its SourceRefs 574.41 -> 422.89px.
+  // Print evaluates media queries at the paper width (~794px), so the 720px
+  // single-column rule does NOT apply and the columns are real on the sheet.
+  // These selectors are members of a comma list, so the body is found by
+  // membership in the list, not by adjacency to the brace.
+  const bodiesOf = (selector: string) => {
+    const hits = [...inner.matchAll(/([^{}]+)\{([^}]*)\}/g)]
+      .filter((m) => m[1].split(",").some((s) => s.trim() === selector))
+      .map((m) => m[2]);
+    assert.ok(hits.length > 0, `${path}: missing rule for ${selector}`);
+    return hits.join("\n");
+  };
+  for (const sel of families) {
+    const body = bodiesOf(`html body .appShell :where(${sel}`);
+    assert.ok(!/(?:^|[\s;{])display\s*:/.test(body),
+      `${path}: ${sel} keeps its layout — only where the sheet may break changes`);
+    assert.ok(!/(?:^|[\s;{])(float|position|overflow|contain|font-size)\s*:/.test(body),
+      `${path}: ${sel} is not carried by a layout hack`);
+  }
+  assert.ok(!/(?:^|[\s;{])display\s*:/.test(cells), `${path}: the cells keep their layout too`);
+
+  // Nothing is hidden to make a record fit, and no record is resized.
+  for (const banned of [/visibility\s*:\s*hidden/, /content-visibility/, /(?:^|[\s;{])height\s*:/, /!important/]) {
+    assert.ok(!banned.test(inner), `${path}: ${banned} is not how a record is kept whole`);
+  }
+
+  // The methodology lens list is a container of nine articles that already carry
+  // `avoid` in paper.css. Wrapping the list costs a sheet and fixes nothing.
+  assert.ok(!/methodologyLensList/.test(inner),
+    `${path}: the lens list is left alone — its nine articles already print whole`);
+  // The nine articles get `avoid` from paper.css's generic card rule, which is
+  // scoped `body:not(:has(.articleShell))` and so applies on the methodology
+  // route. That same scope is why the records above were unprotected: the essay
+  // routes DO carry `.articleShell`, so the generic rule never reached them.
+  const paperPath = "src/styles/shell/paper.css";
+  if (existsSync(paperPath)) {
+    const paper = readFileSync(paperPath, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    assert.match(paper, /:where\(article, li, \.filmRow, \.sixLensCard\)\s*\{[^}]*break-inside:\s*avoid/,
+      `${path}: the lens articles keep the rule that makes wrapping the list unnecessary`);
+    assert.match(paper, /body:not\(:has\(\.articleShell\)\)[^{}]*:where\(article, li,/,
+      `${path}: that rule is scoped away from the essay, which is why РЕД.108 is needed`);
+  }
+
+  // The label rule from РЕД.103 stays as it is. Resetting `break-after` on the
+  // source label also closes the cut, but it would undo a shipped guarantee;
+  // the cells are the additive fix.
+  assert.ok(!/break-after:\s*auto/.test(inner), `${path}: РЕД.103's label rule is not undone`);
+
+  // Paper tail, and the sheet is imported exactly once.
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  const imports = [...layout.matchAll(/import "\.\.\/styles\/([^"]+)";/g)].map((m) => m[1]);
+  const mine = imports.indexOf("shell/paper-breaks.css");
+  assert.ok(mine > 0, `${path}: the sheet is imported`);
+  assert.equal(imports.filter((p) => p === "shell/paper-breaks.css").length, 1,
+    `${path}: one carrier, so the rules cannot be duplicated`);
+  const paperStart = imports.findIndex((p) => /(^|\/)paper(-[a-z-]+)?\.css$/.test(p));
+  assert.ok(paperStart >= 0 && mine >= paperStart, `${path}: imported inside the paper tail`);
+});

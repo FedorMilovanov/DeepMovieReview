@@ -122,4 +122,67 @@
     break-inside: avoid;
     page-break-inside: avoid;
   }
+
+  /* ── РЕД.108: a record is the unit, not the line ─────────────────────────────
+     РЕД.103 kept headings, labels and citations whole. The records underneath
+     them were never covered, and the sheet cuts them in half. Measured on A4,
+     printBackground:false, over fourteen routes: 337 records located, 12 cut by
+     a page boundary, 11 of them shorter than a sheet and therefore fixable.
+
+       making-of  6 × a paragraph's evidence claim (128px each)
+                  1 × a timeline entry (186px) — date on one sheet, event on the next
+                  2 × a myth card (331/306px) — claim on one sheet, verdict on the next
+       truman     1 × a scene-lens note (153px)
+                  1 × a source row (105px) — provenance split from its own address
+
+     A claim, a dated event, a myth and its verdict, a lens note and a source row
+     are each one assertion. Cut in two, the first half reads as a complete
+     statement and the reader has no signal that the qualification, the verdict
+     or the citation is on the next sheet. That is the same defect РЕД.103 fixed
+     for headings, one level down.
+
+     One cut was worse than separated: it overprinted. On the making-of dossier
+     the Oscar myth's verdict was severed mid-sentence — «…«Влюблённый Шекспир»
+     в тот» ends sheet 42, «вечер взял семь статуэток…» opens 43 — and on 43 the
+     continuation and the card's own citation were drawn 9.6pt apart, two lines
+     of ink in one line box, neither readable. A census of line boxes whose
+     vertical overlap exceeds half the smaller line and that share horizontal
+     extent found exactly 1 such pair before and 0 after, over all fourteen
+     routes. So this is not only a pagination nicety.
+
+     The twelfth cut is the methodology lens list (1059px, taller than a sheet).
+     It is a container of nine lens articles that already carry `avoid` from
+     paper.css, and all nine print whole before and after this sheet. It is left
+     alone: wrapping the whole list costs a sheet and fixes nothing.
+
+     Nothing is hidden, moved or resized. Verified: every record whole, the
+     ordered (x, text) line sequence identical on 14 of 14 routes, and the two
+     source columns still side by side (body x0 = 174.5pt). Cost is pagination
+     only — 159 → 161 sheets, making-of 73 → 74 and truman 18 → 19.
+     ──────────────────────────────────────────────────────────────────────── */
+  html body .appShell :where(.productionParagraphClaims) li,
+  html body .appShell :where(.productionTimeline) li,
+  html body .appShell :where(.productionMyth),
+  html body .appShell :where(.sceneLensDetails) li,
+  html body .appShell :where(.filmSourceList) > li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* The container rule alone is not enough for a source row, and the reason is
+     specific. A row is a single grid row of two cells — label and provenance.
+     `break-inside` on the container governs breaks BETWEEN rows, and there is
+     only one; the break falls inside the tall cell, which is still `auto`. With
+     the container rule alone the cut simply moved to the next row (the editorial
+     note, 175px, p18→19). Giving the cells the rule closes it.
+
+     Measured, not assumed: a spacer of 0/4/8/12/16/20mm was prepended to shift
+     every record to a different offset on the sheet. Without these rules 11
+     records split at all six offsets; with the container rule alone 1 split at
+     all six; with the cells included, 0 at all six. The rule holds by construction,
+     not by a lucky page layout. */
+  html body .appShell :where(.filmSourceList) > li > * {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
