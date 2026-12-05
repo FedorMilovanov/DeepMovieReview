@@ -1,0 +1,4 @@
+.filmMethodMeta > div,
+.filmSourceList li > div {
+  overflow-wrap: anywhere;
+}

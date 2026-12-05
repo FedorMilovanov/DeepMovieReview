@@ -1,0 +1,33 @@
+{
+ "hash": "E8543F612DA5063D94A11DBC5D434489B8C24718932A30FDD21E78B124B3B575",
+ "characters": 64,
+ "before": {
+  "sheet": 17,
+  "printed": "E8543F612DA5063D94A11DBC5D434489B8C24718932A30FDD21E78B124",
+  "printedChars": 58,
+  "inkRight": 553.98,
+  "measureEdge": 553.4,
+  "lostTail": "B3B575"
+ },
+ "after": {
+  "sheet": 17,
+  "lines": [
+   "E8543F612DA5063D94A11DBC5D434489B8C24718932A30FDD21E78B12",
+   "4B3B575. В последующей проверке 2026-11-04 английская дорожка"
+  ],
+  "inkRight": 546.85
+ },
+ "editionCell": {
+  "before": {
+   "sheet": 16,
+   "inkRight": 477.45
+  },
+  "after": {
+   "sheet": 16,
+   "inkRight": 280.5
+  }
+ },
+ "printMediaQueryWidth": 794,
+ "printContentBoxPx": 680,
+ "contentBoxPt": 510.75
+}

@@ -1,0 +1,129 @@
+commit e71e1261c134086f68bf2bfbee772b584200a911
+Author: FedorMilovanov <258225528+FedorMilovanov@users.noreply.github.com>
+Date:   Sat Dec 5 04:27:44 2026 +0000
+
+    fix(provenance): a checksum prints every character it owes (РЕД.110)
+    
+    The edition record carries a SHA-256: 64 hex characters, no space, no break
+    opportunity. It exists to be compared character by character against a file on
+    disk. Measured on A4 with printBackground:false, the Truman source locator
+    printed 58 of 64 characters; the tail B3B575 appeared nowhere on that sheet and
+    the line's ink ended at 553.98pt against a measure edge of 553.4pt.
+    
+    A guard already existed and is why this survived. responsive.css granted
+    overflow-wrap:anywhere to both provenance cells, but inside max-width:720px.
+    Marker rules printed on the sheet prove A4 evaluates media queries at the FULL
+    page width (794px) while the content box between the 15mm margins is 680px — a
+    drawn ruler measures 510.75pt. Paper gets the wide-screen cascade in a narrow
+    box, a combination no viewport reproduces: at 680 the guard fires, at 794 the
+    column is wide enough, and only the printer truncates.
+    
+    The screen was not innocent either: between 721px and ~900px the token renders
+    618px wide in a 479-603px column and .appShell{overflow-x:clip} cuts it with no
+    scrollbar.
+    
+    The grant is now unconditional and lives in its own owner, provenance.css, so
+    analysis.css stays within its size budget. The edition cell is included for a
+    second measured reason: its checksum line runs through the neighbouring column's
+    x-range and survives only because that neighbour is short. One realistic extra
+    line beside it produces 164.56pt of shared ink; with the rule, 0.
+    
+    Verified: 2 owed occurrences, 1 truncated -> 0; lines past the measure 1 -> 0;
+    162 sheets -> 162; ordered (x,text) sequence changes on 1 of 14 routes, 0
+    elsewhere; folios 162/162; РЕД.109 widows still 0 crossing / 0 violations;
+    overprint 0 -> 0. Perturbation 0/4/8/12/16/20mm: truncated at all six offsets
+    before, whole at all six after. Screen 140 route×width cases: 0 geometry
+    changes, while the same instrument detects a 1px padding change in 10 of 10.
+    
+    Gates: regression 226/226, style 97, node 159, eslint 0 errors, build 0.
+    Mutations: 31/31 caught, 0 survived, 0 no-ops.
+    
+    Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+
+diff --git a/src/styles/film-modules.css b/src/styles/film-modules.css
+index 0df879f..bf59921 100644
+--- a/src/styles/film-modules.css
++++ b/src/styles/film-modules.css
+@@ -1,6 +1,7 @@
+ /* Ordered shared styles: edit the responsible owner, not this entry. */
+ @import "./modules/analysis.css";
+ @import "./modules/responsive.css";
++@import "./modules/provenance.css";
+ @import "./modules/evidence.css";
+ @import "./modules/surfaces.css";
+ @import "./modules/comparison.css";
+diff --git a/src/styles/modules/analysis.css b/src/styles/modules/analysis.css
+index 6835f77..5e0a85f 100644
+--- a/src/styles/modules/analysis.css
++++ b/src/styles/modules/analysis.css
+@@ -379,7 +379,6 @@ article.filmKnowledgeFog {
+   text-decoration-color: var(--ink-1);
+ }
+ 
+-
+ .relationshipDimensions {
+   display: grid;
+   gap: 0.75rem;
+diff --git a/src/styles/modules/provenance.css b/src/styles/modules/provenance.css
+new file mode 100644
+index 0000000..0316812
+--- /dev/null
++++ b/src/styles/modules/provenance.css
+@@ -0,0 +1,57 @@
++/* РЕД.110 — the provenance cells: an unbreakable identifier must stay readable.
++   Split out of analysis.css, which owns the surrounding layout, so the wrap
++   guarantee has one responsible owner and the sheet stays under its budget. */
++
++/* ── РЕД.110: a checksum is not a word the reader can guess ────────────────────
++   The edition record carries a SHA-256: 64 hex characters with no space, no
++   hyphen and no break opportunity. It is the one string in the journal whose
++   whole purpose is to be compared character by character against a file on
++   disk. A reader who cannot see the last six characters cannot verify anything.
++
++   Measured on A4, printBackground:false: the source locator on sheet 17 of the
++   Truman dossier printed `E8543F612DA5063D94A11DBC5D434489B8C24718932A30FDD21E78B124`
++   — 58 of 64 characters. The tail `B3B575` appears nowhere on that sheet. The
++   line's ink ends at x=553.98pt against a measure edge of 553.4pt: the glyphs
++   run off the stock and are gone.
++
++   A guard already existed, and it is the reason this survived so long.
++   responsive.css grants `overflow-wrap:anywhere` to both of these cells — but
++   inside `@media (max-width:720px)`. On paper that query is FALSE. Marker rules
++   printed on the sheet report which band the printer actually uses: A4 evaluates
++   media queries at the FULL page width, 794px, while the content box between the
++   15mm side margins is only 680px (a drawn ruler measures 510.75pt). So paper
++   gets the wide-screen cascade in a narrow box — the one combination no viewport
++   reproduces. At viewport 680 the guard fires and nothing overflows; at viewport
++   794 the column is 592px and the token fits. Both probes report a clean sheet.
++   Only the printer truncates.
++
++   The screen is not innocent either. Between 721px and ~900px the same cell
++   computes `overflow-wrap:normal`, the token renders 618px wide in a 479–603px
++   column, and `.appShell{overflow-x:clip}` cuts it with no scrollbar: at 768px
++   the token's right edge is 829.9px against a 768px clip. Unreachable ink.
++
++   So the grant is unconditional. It is not a responsive tweak — a long token
++   needs a break opportunity at EVERY width, and `anywhere` only breaks when the
++   token would otherwise overflow, so short prose is untouched.
++
++   The edition cell (`.filmMethodMeta`) is included for a second, measured
++   reason. On paper it is two 338.5px columns and its checksum line runs from
++   x=57.9pt to 477.4pt — straight through the neighbouring column's x-range. It
++   survives today only because the revision-date cell beside it is short. Give
++   that neighbour one realistic extra line of prose and the two inks overprint:
++   164.56pt of shared horizontal extent, 5.7pt and 3.45pt of shared vertical
++   extent. With this rule the checksum wraps inside its own column and the
++   collision is gone (2 pairs → 0).
++
++   Verified: 2 owed occurrences, 1 truncated → 0; lines past the measure 1 → 0;
++   162 sheets → 162; the ordered (x, text) line sequence changes on 1 of 14 routes
++   (Truman, the two sheets that carry the token) and 0 elsewhere; overprinting
++   pairs 0 → 0. A spacer of 0/4/8/12/16/20mm moves every record to a different
++   offset: the locator is truncated at all six offsets without the rule, whole at
++   all six with it. On screen, 140 route×width cases show 0 geometry changes,
++   while the same instrument detects a 1px padding change in 10 of 10.
++   ──────────────────────────────────────────────────────────────────────────── */
++.filmMethodMeta > div,
++.filmSourceList li > div {
++  overflow-wrap: anywhere;
++}

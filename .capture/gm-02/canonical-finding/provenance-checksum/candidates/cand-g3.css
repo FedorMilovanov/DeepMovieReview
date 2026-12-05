@@ -1,0 +1,5 @@
+@media print {
+  html body .appShell :where(p, li, dd, dt, td, th, figcaption, strong, span, div, a, blockquote) {
+    overflow-wrap: anywhere;
+  }
+}

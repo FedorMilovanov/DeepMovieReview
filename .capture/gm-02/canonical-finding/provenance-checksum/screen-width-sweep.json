@@ -1,0 +1,314 @@
+[
+ {
+  "width": 360,
+  "docScrollW": 360,
+  "docClientW": 360,
+  "pageSpill": 0,
+  "bodySpill": 0,
+  "shellOverflowX": "clip",
+  "wrap": "anywhere",
+  "pClientW": 301,
+  "pScrollW": 301,
+  "liCols": "301.219px",
+  "tokenLines": 3,
+  "tokenRight": 327.4,
+  "viewportRight": 360,
+  "clippers": [
+   {
+    "tag": "DIV",
+    "cls": "appShell",
+    "overflowX": "clip",
+    "clientW": 360,
+    "scrollW": 360
+   }
+  ]
+ },
+ {
+  "width": 390,
+  "docScrollW": 390,
+  "docClientW": 390,
+  "pageSpill": 0,
+  "bodySpill": 0,
+  "shellOverflowX": "clip",
+  "wrap": "anywhere",
+  "pClientW": 328,
+  "pScrollW": 328,
+  "liCols": "328.219px",
+  "tokenLines": 2,
+  "tokenRight": 358.9,
+  "viewportRight": 390,
+  "clippers": [
+   {
+    "tag": "DIV",
+    "cls": "appShell",
+    "overflowX": "clip",
+    "clientW": 390,
+    "scrollW": 390
+   }
+  ]
+ },
+ {
+  "width": 600,
+  "docScrollW": 600,
+  "docClientW": 600,
+  "pageSpill": 0,
+  "bodySpill": 0,
+  "shellOverflowX": "clip",
+  "wrap": "anywhere",
+  "pClientW": 529,
+  "pScrollW": 529,
+  "liCols": "529.188px",
+  "tokenLines": 2,
+  "tokenRight": 555.4,
+  "viewportRight": 600,
+  "clippers": [
+   {
+    "tag": "DIV",
+    "cls": "appShell",
+    "overflowX": "clip",
+    "clientW": 600,
+    "scrollW": 600
+   }
+  ]
+ },
+ {
+  "width": 720,
+  "docScrollW": 720,
+  "docClientW": 720,
+  "pageSpill": 0,
+  "bodySpill": 0,
+  "shellOverflowX": "clip",
+  "wrap": "anywhere",
+  "pClientW": 644,
+  "pScrollW": 644,
+  "liCols": "644.406px",
+  "tokenLines": 1,
+  "tokenRight": 650.8,
+  "viewportRight": 720,
+  "clippers": [
+   {
+    "tag": "DIV",
+    "cls": "appShell",
+    "overflowX": "clip",
+    "clientW": 720,
+    "scrollW": 720
+   }
+  ]
+ },
+ {
+  "width": 721,
+  "docScrollW": 721,
+  "docClientW": 721,
+  "pageSpill": 0,
+  "bodySpill": 0,
+  "shellOverflowX": "clip",
+  "wrap": "normal",
+  "pClientW": 479,
+  "pScrollW": 618,
+  "liCols": "143.75px 479.172px",
+  "tokenLines": 1,
+  "tokenRight": 817.8,
+  "viewportRight": 721,
+  "clippers": [
+   {
+    "tag": "DIV",
+    "cls": "appShell",
+    "overflowX": "clip",
+    "clientW": 721,
+    "scrollW": 823
+   }
+  ]
+ },
+ {
+  "width": 768,
+  "docScrollW": 768,
+  "docClientW": 768,
+  "pageSpill": 0,
+  "bodySpill": 0,
+  "shellOverflowX": "clip",
+  "wrap": "normal",
+  "pClientW": 512,
+  "pScrollW": 618,
+  "liCols": "153.5px 511.688px",
+  "tokenLines": 1,
+  "tokenRight": 829.9,
+  "viewportRight": 768,
+  "clippers": [
+   {
+    "tag": "DIV",
+    "cls": "appShell",
+    "overflowX": "clip",
+    "clientW": 768,
+    "scrollW": 835
+   }
+  ]
+ },
+ {
+  "width": 820,
+  "docScrollW": 820,
+  "docClientW": 820,
+  "pageSpill": 0,
+  "bodySpill": 0,
+  "shellOverflowX": "clip",
+  "wrap": "normal",
+  "pClientW": 548,
+  "pScrollW": 618,
+  "liCols": "164.297px 547.719px",
+  "tokenLines": 1,
+  "tokenRight": 843.3,
+  "viewportRight": 820,
+  "clippers": [
+   {
+    "tag": "DIV",
+    "cls": "appShell",
+    "overflowX": "clip",
+    "clientW": 820,
+    "scrollW": 848
+   }
+  ]
+ },
+ {
+  "width": 900,
+  "docScrollW": 900,
+  "docClientW": 900,
+  "pageSpill": 0,
+  "bodySpill": 0,
+  "shellOverflowX": "clip",
+  "wrap": "normal",
+  "pClientW": 603,
+  "pScrollW": 618,
+  "liCols": "180.922px 603.078px",
+  "tokenLines": 1,
+  "tokenRight": 863.9,
+  "viewportRight": 900,
+  "clippers": [
+   {
+    "tag": "DIV",
+    "cls": "appShell",
+    "overflowX": "clip",
+    "clientW": 900,
+    "scrollW": 900
+   }
+  ]
+ },
+ {
+  "width": 1000,
+  "docScrollW": 1000,
+  "docClientW": 1000,
+  "pageSpill": 0,
+  "bodySpill": 0,
+  "shellOverflowX": "clip",
+  "wrap": "normal",
+  "pClientW": 672,
+  "pScrollW": 672,
+  "liCols": "201.688px 672.312px",
+  "tokenLines": 1,
+  "tokenRight": 889.7,
+  "viewportRight": 1000,
+  "clippers": [
+   {
+    "tag": "DIV",
+    "cls": "appShell",
+    "overflowX": "clip",
+    "clientW": 1000,
+    "scrollW": 1000
+   }
+  ]
+ },
+ {
+  "width": 1024,
+  "docScrollW": 1024,
+  "docClientW": 1024,
+  "pageSpill": 0,
+  "bodySpill": 0,
+  "shellOverflowX": "clip",
+  "wrap": "normal",
+  "pClientW": 690,
+  "pScrollW": 690,
+  "liCols": "206.891px 689.656px",
+  "tokenLines": 1,
+  "tokenRight": 895.6,
+  "viewportRight": 1024,
+  "clippers": [
+   {
+    "tag": "DIV",
+    "cls": "appShell",
+    "overflowX": "clip",
+    "clientW": 1024,
+    "scrollW": 1024
+   }
+  ]
+ },
+ {
+  "width": 1100,
+  "docScrollW": 1100,
+  "docClientW": 1100,
+  "pageSpill": 0,
+  "bodySpill": 0,
+  "shellOverflowX": "clip",
+  "wrap": "normal",
+  "pClientW": 745,
+  "pScrollW": 745,
+  "liCols": "223.375px 744.625px",
+  "tokenLines": 1,
+  "tokenRight": 914.4,
+  "viewportRight": 1100,
+  "clippers": [
+   {
+    "tag": "DIV",
+    "cls": "appShell",
+    "overflowX": "clip",
+    "clientW": 1100,
+    "scrollW": 1100
+   }
+  ]
+ },
+ {
+  "width": 1280,
+  "docScrollW": 1280,
+  "docClientW": 1280,
+  "pageSpill": 0,
+  "bodySpill": 0,
+  "shellOverflowX": "clip",
+  "wrap": "normal",
+  "pClientW": 875,
+  "pScrollW": 875,
+  "liCols": "262.422px 874.766px",
+  "tokenLines": 1,
+  "tokenRight": 958.8,
+  "viewportRight": 1280,
+  "clippers": [
+   {
+    "tag": "DIV",
+    "cls": "appShell",
+    "overflowX": "clip",
+    "clientW": 1280,
+    "scrollW": 1280
+   }
+  ]
+ },
+ {
+  "width": 1440,
+  "docScrollW": 1440,
+  "docClientW": 1440,
+  "pageSpill": 0,
+  "bodySpill": 0,
+  "shellOverflowX": "clip",
+  "wrap": "normal",
+  "pClientW": 990,
+  "pScrollW": 990,
+  "liCols": "297.125px 990.469px",
+  "tokenLines": 1,
+  "tokenRight": 998.3,
+  "viewportRight": 1440,
+  "clippers": [
+   {
+    "tag": "DIV",
+    "cls": "appShell",
+    "overflowX": "clip",
+    "clientW": 1440,
+    "scrollW": 1440
+   }
+  ]
+ }
+]

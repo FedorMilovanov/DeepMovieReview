@@ -1,0 +1,18 @@
+{
+ "question": "which words a reader sees on screen never reach the sheet?",
+ "screenLeafBlocks": 1397,
+ "absentByDesign": 53,
+ "unexplained": 15,
+ "explainedByIntentionalPrintHiding": 14,
+ "realLosses": 1,
+ "realLoss": {
+  "route": "truman",
+  "sheet": 17,
+  "element": "p < div < li < ol.filmSourceList",
+  "token": "SHA-256",
+  "printedChars": 58,
+  "owedChars": 64,
+  "lostTail": "B3B575"
+ },
+ "note": "absence is only a defect if no ancestor explains it: walk ancestors UNDER PRINT MEDIA for display:none / visibility:hidden / content-visibility:hidden"
+}

@@ -1,0 +1,39 @@
+{
+ "mq720": false,
+ "mq900": true,
+ "rootW": 680,
+ "elements": [
+  {
+   "tag": "STRONG",
+   "inList": false,
+   "overflowWrap": "normal",
+   "wordBreak": "normal",
+   "clientW": 300,
+   "scrollW": 559,
+   "over": 259,
+   "cellW": 338.5,
+   "cols": "338.5px 338.5px",
+   "token": {
+    "lines": 1,
+    "width": 555,
+    "right": 575.2
+   }
+  },
+  {
+   "tag": "P",
+   "inList": true,
+   "overflowWrap": "normal",
+   "wordBreak": "normal",
+   "clientW": 505,
+   "scrollW": 561,
+   "over": 56,
+   "cellW": 504.6,
+   "cols": "151.375px 504.625px",
+   "token": {
+    "lines": 1,
+    "width": 557,
+    "right": 732.4
+   }
+  }
+ ]
+}

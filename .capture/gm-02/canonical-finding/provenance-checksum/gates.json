@@ -1,0 +1,17 @@
+{
+ "branch": {
+  "commit": "e71e126",
+  "regression": {"tests": 226, "pass": 226, "fail": 0, "base": 225},
+  "styleContract": {"tests": 97, "pass": 97, "fail": 0},
+  "nodeSuites": {"tests": 159, "pass": 159, "fail": 0},
+  "eslint": {"errors": 0, "warnings": 2, "note": "both warnings are 'File ignored because no matching configuration was supplied' for the two CSS paths — not a failure"},
+  "build": {"exit": 0}
+ },
+ "mutations": {"total": 31, "caught": 31, "survived": 0, "noops": 0},
+ "commands": {
+  "regression": "node --experimental-strip-types scripts/run-regression-tests.mjs",
+  "style": "node --test tests/style-contract.test.mjs",
+  "node": "node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs",
+  "build": "DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test npm run build"
+ }
+}

@@ -1,0 +1,223 @@
+{
+ "base": {
+  "truman": {
+   "sheets": 19,
+   "occurrences": [
+    {
+     "route": "truman",
+     "token": "E8543F612DA5063D94A11DBC5D434489B8C24718932A30FDD21E78B124B3B575;",
+     "len": 65,
+     "anchor": "ip.mkv;Matroska;13,099,008,485bytes;SHA-256",
+     "tag": "STRONG",
+     "chain": "strong < div < div.filmMethodMeta < section.sectionShell",
+     "overflowWrap": "anywhere",
+     "wordBreak": "normal",
+     "clientW": 640,
+     "scrollW": 640,
+     "context": "По предоставленной записи об издании: The Truman Show (1998) BDRip.mkv",
+     "anchorFound": true,
+     "printed": "E8543F612DA5063D94A11DBC5D434489B8C24718932A30FDD21E78B124B3B575;",
+     "status": "OK",
+     "printedLen": 65
+    },
+    {
+     "route": "truman",
+     "token": "E8543F612DA5063D94A11DBC5D434489B8C24718932A30FDD21E78B124B3B575.",
+     "len": 65,
+     "anchor": "OriginalDTS5.1ианглийскиесубтитры;SHA-256",
+     "tag": "P",
+     "chain": "p < div < li < ol.filmSourceList",
+     "overflowWrap": "anywhere",
+     "wordBreak": "normal",
+     "clientW": 680,
+     "scrollW": 680,
+     "context": "По предоставленным метаданным: Matroska; 13,099,008,485 bytes; 1920×10",
+     "anchorFound": true,
+     "printed": "E8543F612DA5063D94A11DBC5D434489B8C24718932A30FDD21E78B124Впослед",
+     "status": "ALTERED",
+     "printedLen": 65
+    }
+   ],
+   "spill": [
+    {
+     "sheet": 17,
+     "x1": 553.98,
+     "over": 0.58,
+     "text": "E8543F612DA5063D94A11DBC5D434489B8C24718932A30FDD21E78B124"
+    }
+   ]
+  },
+  "making": {
+   "sheets": 75,
+   "occurrences": [],
+   "spill": []
+  },
+  "fast": {
+   "sheets": 20,
+   "occurrences": [],
+   "spill": []
+  },
+  "pilot": {
+   "sheets": 14,
+   "occurrences": [],
+   "spill": []
+  },
+  "second": {
+   "sheets": 4,
+   "occurrences": [],
+   "spill": []
+  },
+  "methodology": {
+   "sheets": 6,
+   "occurrences": [],
+   "spill": []
+  },
+  "home": {
+   "sheets": 4,
+   "occurrences": [],
+   "spill": []
+  },
+  "films": {
+   "sheets": 1,
+   "occurrences": [],
+   "spill": []
+  },
+  "living-frame": {
+   "sheets": 4,
+   "occurrences": [],
+   "spill": []
+  },
+  "six-lenses": {
+   "sheets": 3,
+   "occurrences": [],
+   "spill": []
+  },
+  "moral-lens": {
+   "sheets": 2,
+   "occurrences": [],
+   "spill": []
+  },
+  "scene-autopsy": {
+   "sheets": 4,
+   "occurrences": [],
+   "spill": []
+  },
+  "narrative": {
+   "sheets": 3,
+   "occurrences": [],
+   "spill": []
+  },
+  "observatory": {
+   "sheets": 3,
+   "occurrences": [],
+   "spill": []
+  }
+ },
+ "final": {
+  "truman": {
+   "sheets": 19,
+   "occurrences": [
+    {
+     "route": "truman",
+     "token": "E8543F612DA5063D94A11DBC5D434489B8C24718932A30FDD21E78B124B3B575;",
+     "len": 65,
+     "anchor": "ip.mkv;Matroska;13,099,008,485bytes;SHA-256",
+     "tag": "STRONG",
+     "chain": "strong < div < div.filmMethodMeta < section.sectionShell",
+     "overflowWrap": "anywhere",
+     "wordBreak": "normal",
+     "clientW": 640,
+     "scrollW": 640,
+     "context": "По предоставленной записи об издании: The Truman Show (1998) BDRip.mkv",
+     "anchorFound": true,
+     "printed": "E8543F612DA5063D94A11DBC5D434489B8C24718932A30FDD21E78B124B3B575;",
+     "status": "OK",
+     "printedLen": 65
+    },
+    {
+     "route": "truman",
+     "token": "E8543F612DA5063D94A11DBC5D434489B8C24718932A30FDD21E78B124B3B575.",
+     "len": 65,
+     "anchor": "OriginalDTS5.1ианглийскиесубтитры;SHA-256",
+     "tag": "P",
+     "chain": "p < div < li < ol.filmSourceList",
+     "overflowWrap": "anywhere",
+     "wordBreak": "normal",
+     "clientW": 680,
+     "scrollW": 680,
+     "context": "По предоставленным метаданным: Matroska; 13,099,008,485 bytes; 1920×10",
+     "anchorFound": true,
+     "printed": "E8543F612DA5063D94A11DBC5D434489B8C24718932A30FDD21E78B124B3B575.",
+     "status": "OK",
+     "printedLen": 65
+    }
+   ],
+   "spill": []
+  },
+  "making": {
+   "sheets": 75,
+   "occurrences": [],
+   "spill": []
+  },
+  "fast": {
+   "sheets": 20,
+   "occurrences": [],
+   "spill": []
+  },
+  "pilot": {
+   "sheets": 14,
+   "occurrences": [],
+   "spill": []
+  },
+  "second": {
+   "sheets": 4,
+   "occurrences": [],
+   "spill": []
+  },
+  "methodology": {
+   "sheets": 6,
+   "occurrences": [],
+   "spill": []
+  },
+  "home": {
+   "sheets": 4,
+   "occurrences": [],
+   "spill": []
+  },
+  "films": {
+   "sheets": 1,
+   "occurrences": [],
+   "spill": []
+  },
+  "living-frame": {
+   "sheets": 4,
+   "occurrences": [],
+   "spill": []
+  },
+  "six-lenses": {
+   "sheets": 3,
+   "occurrences": [],
+   "spill": []
+  },
+  "moral-lens": {
+   "sheets": 2,
+   "occurrences": [],
+   "spill": []
+  },
+  "scene-autopsy": {
+   "sheets": 4,
+   "occurrences": [],
+   "spill": []
+  },
+  "narrative": {
+   "sheets": 3,
+   "occurrences": [],
+   "spill": []
+  },
+  "observatory": {
+   "sheets": 3,
+   "occurrences": [],
+   "spill": []
+  }
+ }
+}

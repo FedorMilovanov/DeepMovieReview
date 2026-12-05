@@ -1,0 +1,188 @@
+[
+ {
+  "mutant": "grant-deleted",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.666241ms)"
+ },
+ {
+  "mutant": "grant-commented-out",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.569694ms)"
+ },
+ {
+  "mutant": "wrap-normal",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.744942ms)"
+ },
+ {
+  "mutant": "wrap-break-word",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.782969ms)"
+ },
+ {
+  "mutant": "wrap-removed-decl",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.753605ms)"
+ },
+ {
+  "mutant": "only-source-list",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.773964ms)"
+ },
+ {
+  "mutant": "only-method-meta",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.66545ms)"
+ },
+ {
+  "mutant": "back-inside-720",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.812956ms)"
+ },
+ {
+  "mutant": "inside-print-only",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.849637ms)"
+ },
+ {
+  "mutant": "inside-screen-only",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.799257ms)"
+ },
+ {
+  "mutant": "inside-min-width",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.806831ms)"
+ },
+ {
+  "mutant": "inside-900",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.851683ms)"
+ },
+ {
+  "mutant": "nested-breakpoint",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.821654ms)"
+ },
+ {
+  "mutant": "selector-typo-source",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.694118ms)"
+ },
+ {
+  "mutant": "selector-typo-meta",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (1.165576ms)"
+ },
+ {
+  "mutant": "selector-too-wide",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.685883ms)"
+ },
+ {
+  "mutant": "hidden-instead",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.981498ms)"
+ },
+ {
+  "mutant": "display-none",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (1.002443ms)"
+ },
+ {
+  "mutant": "content-visibility",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (1.037688ms)"
+ },
+ {
+  "mutant": "font-shrink",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.971787ms)"
+ },
+ {
+  "mutant": "ellipsis",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.99903ms)"
+ },
+ {
+  "mutant": "nowrap",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (1.09311ms)"
+ },
+ {
+  "mutant": "important",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.99791ms)"
+ },
+ {
+  "mutant": "break-all",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.758947ms)"
+ },
+ {
+  "mutant": "break-all-plus-wrap",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (1.092732ms)"
+ },
+ {
+  "mutant": "grant-in-comment-lookalike",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.711706ms)"
+ },
+ {
+  "mutant": "resp-widened-794",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.732678ms)"
+ },
+ {
+  "mutant": "resp-widened-800",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.714653ms)"
+ },
+ {
+  "mutant": "resp-widened-768",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.724061ms)"
+ },
+ {
+  "mutant": "entry-import-removed",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.723098ms)"
+ },
+ {
+  "mutant": "entry-import-before-responsive",
+  "noop": false,
+  "caught": true,
+  "line": "✖ a checksum prints every character it owes, on paper and on screen (0.638303ms)"
+ }
+]

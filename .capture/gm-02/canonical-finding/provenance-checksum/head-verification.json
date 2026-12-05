@@ -1,0 +1,25 @@
+{
+ "pr": 160,
+ "head": "9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+ "headBranch": "arena/79915da1-deepmoviereview",
+ "worktree": "/tmp/dmr-c50 (detached, removed after rehearsal)",
+ "toolchain": "node_modules hardlinked from the branch, then minimatch replaced with the head-pinned 11.0.10 (the branch carries 11.0.3, which throws RangeError in lint-toolchain.test.mjs:106)",
+ "chain": ["C43-paper-breaks", "C48-paper-records", "C48b-paper-records-test", "C49-paper-paragraphs", "C49b-paper-paragraphs-test", "C50-provenance-checksum", "C50b-provenance-checksum-test"],
+ "applied": "all clean",
+ "notInChain": {
+  "C44 C45 C46 C47": "alternative head patches on src/app/layout.tsx:35, not a stack — C46/C47 fail after C43 for that reason",
+  "C48c": "needs C47 (paper-folio.css does not exist without it)"
+ },
+ "byteIdentity": {
+  "src/styles/modules/provenance.css": "identical",
+  "src/styles/film-modules.css": "identical",
+  "guard": "identical, 5422 bytes",
+  "src/styles/modules/analysis.css": "differs only by pre-existing head content (the ledger block); the region this patch touches is identical"
+ },
+ "gates": {
+  "regression": {"tests": 268, "pass": 268, "fail": 0, "base": 267},
+  "styleContract": {"tests": 101, "pass": 101, "fail": 0},
+  "nodeSuites": {"tests": 165, "pass": 165, "fail": 0},
+  "build": {"exit": 0}
+ }
+}

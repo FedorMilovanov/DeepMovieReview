@@ -1,0 +1,250 @@
+[
+ {
+  "route": "truman",
+  "res": [
+   {
+    "text": "DIVE / Погружение 01",
+    "culprit": {
+     "tag": "ASIDE",
+     "cls": "diveEntry",
+     "display": "none",
+     "visibility": "visible",
+     "contentVisibility": "visible"
+    },
+    "chain": [
+     "P.diveEyebrow:block",
+     "DIV.diveEntryCopy:grid",
+     "ASIDE.diveEntry:none"
+    ],
+    "visible": false
+   },
+   {
+    "text": "Кому верить?",
+    "culprit": {
+     "tag": "ASIDE",
+     "cls": "diveEntry",
+     "display": "none",
+     "visibility": "visible",
+     "contentVisibility": "visible"
+    },
+    "chain": [
+     "H3:block",
+     "DIV.diveEntryCopy:grid",
+     "ASIDE.diveEntry:none"
+    ],
+    "visible": false
+   },
+   {
+    "text": "Один странный предмет. Несколько объяснений. Попробуйте самостоятельно",
+    "culprit": {
+     "tag": "ASIDE",
+     "cls": "diveEntry",
+     "display": "none",
+     "visibility": "visible",
+     "contentVisibility": "visible"
+    },
+    "chain": [
+     "P:block",
+     "DIV.diveEntryCopy:grid",
+     "ASIDE.diveEntry:none"
+    ],
+    "visible": false
+   },
+   {
+    "text": "Источники и издание — Шоу Трумана →",
+    "culprit": {
+     "tag": "DIV",
+     "cls": "articleModuleLinks",
+     "display": "none",
+     "visibility": "visible",
+     "contentVisibility": "visible"
+    },
+    "chain": [
+     "A.articleModuleLink:inline-flex",
+     "DIV.articleModuleLinks:none"
+    ],
+    "visible": false
+   },
+   {
+    "text": "Продолжить чтение?",
+    "culprit": {
+     "tag": "SECTION",
+     "cls": "sectionShell sectionRule articleReveal",
+     "display": "none",
+     "visibility": "visible",
+     "contentVisibility": "visible"
+    },
+    "chain": [
+     "H2:block",
+     "DIV.articleSectionHead:block",
+     "SECTION.sectionShell:none"
+    ],
+    "visible": false
+   },
+   {
+    "text": "Дальше разбираем несколько ранних событий фильма.",
+    "culprit": {
+     "tag": "SECTION",
+     "cls": "sectionShell sectionRule articleReveal",
+     "display": "none",
+     "visibility": "visible",
+     "contentVisibility": "visible"
+    },
+    "chain": [
+     "P.sectionIntro:block",
+     "DIV.articleSectionHead:block",
+     "SECTION.sectionShell:none"
+    ],
+    "visible": false
+   },
+   {
+    "text": "Открыть следующую часть",
+    "culprit": {
+     "tag": "SECTION",
+     "cls": "sectionShell sectionRule articleReveal",
+     "display": "none",
+     "visibility": "visible",
+     "contentVisibility": "visible"
+    },
+    "chain": [
+     "A.buttonPrimary:inline-flex",
+     "DIV.articleSectionHead:block",
+     "SECTION.sectionShell:none"
+    ],
+    "visible": false
+   },
+   {
+    "text": "Приложение: сцены, источники и аналитическое досье",
+    "culprit": {
+     "tag": "SUMMARY",
+     "cls": "",
+     "display": "none",
+     "visibility": "visible",
+     "contentVisibility": "visible"
+    },
+    "chain": [
+     "SUMMARY:none"
+    ],
+    "visible": false
+   },
+   {
+    "text": "Как устроена история: общий тезис",
+    "culprit": {
+     "tag": "DIV",
+     "cls": "evidenceMapList",
+     "display": "none",
+     "visibility": "visible",
+     "contentVisibility": "visible"
+    },
+    "chain": [
+     "STRONG:block",
+     "SUMMARY:grid",
+     "DETAILS.evidenceMapClaim:block",
+     "DIV.evidenceMapList:none"
+    ],
+    "visible": false
+   },
+   {
+    "text": "Доказательство",
+    "culprit": {
+     "tag": "DIV",
+     "cls": "evidenceMapList",
+     "display": "none",
+     "visibility": "visible",
+     "contentVisibility": "visible"
+    },
+    "chain": [
+     "SPAN:block",
+     "DIV.evidenceMapTopline:flex",
+     "ARTICLE.evidenceMapCard:block",
+     "DIV.evidenceMapCards:grid",
+     "DETAILS.evidenceMapClaim:block",
+     "DIV.evidenceMapList:none"
+    ],
+    "visible": false
+   },
+   {
+    "text": "Сцена проверена",
+    "culprit": {
+     "tag": "DIV",
+     "cls": "evidenceMapList",
+     "display": "none",
+     "visibility": "visible",
+     "contentVisibility": "visible"
+    },
+    "chain": [
+     "SPAN:block",
+     "DIV.evidenceMapTopline:flex",
+     "ARTICLE.evidenceMapCard:block",
+     "DIV.evidenceMapCards:grid",
+     "DETAILS.evidenceMapClaim:block",
+     "DIV.evidenceMapList:none"
+    ],
+    "visible": false
+   },
+   {
+    "text": "Труман Бёрбанк: профиль",
+    "culprit": {
+     "tag": "DIV",
+     "cls": "evidenceMapList",
+     "display": "none",
+     "visibility": "visible",
+     "contentVisibility": "visible"
+    },
+    "chain": [
+     "STRONG:block",
+     "SUMMARY:grid",
+     "DETAILS.evidenceMapClaim:block",
+     "DIV.evidenceMapList:none"
+    ],
+    "visible": false
+   },
+   {
+    "text": "На узком экране запись и её основа собраны вместе.",
+    "culprit": {
+     "tag": "P",
+     "cls": "microLabel",
+     "display": "none",
+     "visibility": "visible",
+     "contentVisibility": "visible"
+    },
+    "chain": [
+     "P.microLabel:none"
+    ],
+    "visible": false
+   },
+   {
+    "text": "По предоставленным метаданным: Matroska; 13,099,008,485 bytes; 1920×10",
+    "culprit": null,
+    "chain": [
+     "P:block",
+     "DIV:block",
+     "LI:grid",
+     "OL.filmSourceList:block",
+     "SECTION.sectionShell:block",
+     "DETAILS.sectionShell:block"
+    ],
+    "visible": true
+   }
+  ]
+ },
+ {
+  "route": "films",
+  "res": [
+   {
+    "text": "Показано 4 из 4",
+    "culprit": {
+     "tag": "P",
+     "cls": "filmFilterCount",
+     "display": "none",
+     "visibility": "visible",
+     "contentVisibility": "visible"
+    },
+    "chain": [
+     "P.filmFilterCount:none"
+    ],
+    "visible": false
+   }
+  ]
+ }
+]

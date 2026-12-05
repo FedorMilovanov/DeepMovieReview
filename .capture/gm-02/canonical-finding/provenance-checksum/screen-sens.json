@@ -1,0 +1,1452 @@
+[
+ {
+  "route": "truman",
+  "width": 360,
+  "spill": 0,
+  "token": {
+   "lines": 3,
+   "right": 328.4,
+   "wrap": "anywhere",
+   "over": 0
+  },
+  "clipRight": 360,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 496
+ },
+ {
+  "route": "truman",
+  "width": 390,
+  "spill": 0,
+  "token": {
+   "lines": 2,
+   "right": 349.9,
+   "wrap": "anywhere",
+   "over": 0
+  },
+  "clipRight": 390,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 496
+ },
+ {
+  "route": "truman",
+  "width": 600,
+  "spill": 0,
+  "token": {
+   "lines": 2,
+   "right": 556.4,
+   "wrap": "anywhere",
+   "over": 0
+  },
+  "clipRight": 600,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 496
+ },
+ {
+  "route": "truman",
+  "width": 720,
+  "spill": 0,
+  "token": {
+   "lines": 1,
+   "right": 651.8,
+   "wrap": "anywhere",
+   "over": 0
+  },
+  "clipRight": 720,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 496
+ },
+ {
+  "route": "truman",
+  "width": 721,
+  "spill": 8,
+  "token": {
+   "lines": 1,
+   "right": 818.8,
+   "wrap": "normal",
+   "over": 140
+  },
+  "clipRight": 721,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 516
+ },
+ {
+  "route": "truman",
+  "width": 768,
+  "spill": 0,
+  "token": {
+   "lines": 1,
+   "right": 830.9,
+   "wrap": "normal",
+   "over": 107
+  },
+  "clipRight": 768,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 516
+ },
+ {
+  "route": "truman",
+  "width": 820,
+  "spill": 0,
+  "token": {
+   "lines": 1,
+   "right": 844.3,
+   "wrap": "normal",
+   "over": 71
+  },
+  "clipRight": 820,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 516
+ },
+ {
+  "route": "truman",
+  "width": 900,
+  "spill": 0,
+  "token": {
+   "lines": 1,
+   "right": 864.9,
+   "wrap": "normal",
+   "over": 16
+  },
+  "clipRight": 900,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 516
+ },
+ {
+  "route": "truman",
+  "width": 1024,
+  "spill": 0,
+  "token": {
+   "lines": 1,
+   "right": 896.6,
+   "wrap": "normal",
+   "over": 0
+  },
+  "clipRight": 1024,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 516
+ },
+ {
+  "route": "truman",
+  "width": 1440,
+  "spill": 0,
+  "token": {
+   "lines": 1,
+   "right": 999.3,
+   "wrap": "normal",
+   "over": 0
+  },
+  "clipRight": 1440,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 516
+ },
+ {
+  "route": "making",
+  "width": 360,
+  "spill": 0,
+  "token": null,
+  "clipRight": 360,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 1396
+ },
+ {
+  "route": "making",
+  "width": 390,
+  "spill": 0,
+  "token": null,
+  "clipRight": 390,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 1396
+ },
+ {
+  "route": "making",
+  "width": 600,
+  "spill": 0,
+  "token": null,
+  "clipRight": 600,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 1396
+ },
+ {
+  "route": "making",
+  "width": 720,
+  "spill": 0,
+  "token": null,
+  "clipRight": 720,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 1396
+ },
+ {
+  "route": "making",
+  "width": 721,
+  "spill": 0,
+  "token": null,
+  "clipRight": 721,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 1397
+ },
+ {
+  "route": "making",
+  "width": 768,
+  "spill": 0,
+  "token": null,
+  "clipRight": 768,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 1397
+ },
+ {
+  "route": "making",
+  "width": 820,
+  "spill": 0,
+  "token": null,
+  "clipRight": 820,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 1397
+ },
+ {
+  "route": "making",
+  "width": 900,
+  "spill": 0,
+  "token": null,
+  "clipRight": 900,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 1397
+ },
+ {
+  "route": "making",
+  "width": 1024,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1024,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 1397
+ },
+ {
+  "route": "making",
+  "width": 1440,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1440,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 1397
+ },
+ {
+  "route": "fast",
+  "width": 360,
+  "spill": 0,
+  "token": null,
+  "clipRight": 360,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 414
+ },
+ {
+  "route": "fast",
+  "width": 390,
+  "spill": 0,
+  "token": null,
+  "clipRight": 390,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 414
+ },
+ {
+  "route": "fast",
+  "width": 600,
+  "spill": 0,
+  "token": null,
+  "clipRight": 600,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 414
+ },
+ {
+  "route": "fast",
+  "width": 720,
+  "spill": 0,
+  "token": null,
+  "clipRight": 720,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 414
+ },
+ {
+  "route": "fast",
+  "width": 721,
+  "spill": 0,
+  "token": null,
+  "clipRight": 721,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 428
+ },
+ {
+  "route": "fast",
+  "width": 768,
+  "spill": 0,
+  "token": null,
+  "clipRight": 768,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 428
+ },
+ {
+  "route": "fast",
+  "width": 820,
+  "spill": 0,
+  "token": null,
+  "clipRight": 820,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 428
+ },
+ {
+  "route": "fast",
+  "width": 900,
+  "spill": 0,
+  "token": null,
+  "clipRight": 900,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 428
+ },
+ {
+  "route": "fast",
+  "width": 1024,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1024,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 428
+ },
+ {
+  "route": "fast",
+  "width": 1440,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1440,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 428
+ },
+ {
+  "route": "pilot",
+  "width": 360,
+  "spill": 0,
+  "token": null,
+  "clipRight": 360,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 290
+ },
+ {
+  "route": "pilot",
+  "width": 390,
+  "spill": 0,
+  "token": null,
+  "clipRight": 390,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 290
+ },
+ {
+  "route": "pilot",
+  "width": 600,
+  "spill": 0,
+  "token": null,
+  "clipRight": 600,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 290
+ },
+ {
+  "route": "pilot",
+  "width": 720,
+  "spill": 0,
+  "token": null,
+  "clipRight": 720,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 290
+ },
+ {
+  "route": "pilot",
+  "width": 721,
+  "spill": 0,
+  "token": null,
+  "clipRight": 721,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 295
+ },
+ {
+  "route": "pilot",
+  "width": 768,
+  "spill": 0,
+  "token": null,
+  "clipRight": 768,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 295
+ },
+ {
+  "route": "pilot",
+  "width": 820,
+  "spill": 0,
+  "token": null,
+  "clipRight": 820,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 295
+ },
+ {
+  "route": "pilot",
+  "width": 900,
+  "spill": 0,
+  "token": null,
+  "clipRight": 900,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 295
+ },
+ {
+  "route": "pilot",
+  "width": 1024,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1024,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 295
+ },
+ {
+  "route": "pilot",
+  "width": 1440,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1440,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 295
+ },
+ {
+  "route": "second",
+  "width": 360,
+  "spill": 0,
+  "token": null,
+  "clipRight": 360,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 90
+ },
+ {
+  "route": "second",
+  "width": 390,
+  "spill": 0,
+  "token": null,
+  "clipRight": 390,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 90
+ },
+ {
+  "route": "second",
+  "width": 600,
+  "spill": 0,
+  "token": null,
+  "clipRight": 600,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 90
+ },
+ {
+  "route": "second",
+  "width": 720,
+  "spill": 0,
+  "token": null,
+  "clipRight": 720,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 90
+ },
+ {
+  "route": "second",
+  "width": 721,
+  "spill": 0,
+  "token": null,
+  "clipRight": 721,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 91
+ },
+ {
+  "route": "second",
+  "width": 768,
+  "spill": 0,
+  "token": null,
+  "clipRight": 768,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 91
+ },
+ {
+  "route": "second",
+  "width": 820,
+  "spill": 0,
+  "token": null,
+  "clipRight": 820,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 91
+ },
+ {
+  "route": "second",
+  "width": 900,
+  "spill": 0,
+  "token": null,
+  "clipRight": 900,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 91
+ },
+ {
+  "route": "second",
+  "width": 1024,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1024,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 91
+ },
+ {
+  "route": "second",
+  "width": 1440,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1440,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 91
+ },
+ {
+  "route": "methodology",
+  "width": 360,
+  "spill": 0,
+  "token": null,
+  "clipRight": 360,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 113
+ },
+ {
+  "route": "methodology",
+  "width": 390,
+  "spill": 0,
+  "token": null,
+  "clipRight": 390,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 113
+ },
+ {
+  "route": "methodology",
+  "width": 600,
+  "spill": 0,
+  "token": null,
+  "clipRight": 600,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 113
+ },
+ {
+  "route": "methodology",
+  "width": 720,
+  "spill": 0,
+  "token": null,
+  "clipRight": 720,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 113
+ },
+ {
+  "route": "methodology",
+  "width": 721,
+  "spill": 0,
+  "token": null,
+  "clipRight": 721,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 114
+ },
+ {
+  "route": "methodology",
+  "width": 768,
+  "spill": 0,
+  "token": null,
+  "clipRight": 768,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 114
+ },
+ {
+  "route": "methodology",
+  "width": 820,
+  "spill": 0,
+  "token": null,
+  "clipRight": 820,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 114
+ },
+ {
+  "route": "methodology",
+  "width": 900,
+  "spill": 0,
+  "token": null,
+  "clipRight": 900,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 114
+ },
+ {
+  "route": "methodology",
+  "width": 1024,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1024,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 114
+ },
+ {
+  "route": "methodology",
+  "width": 1440,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1440,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 114
+ },
+ {
+  "route": "home",
+  "width": 360,
+  "spill": 3,
+  "token": null,
+  "clipRight": 360,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 88
+ },
+ {
+  "route": "home",
+  "width": 390,
+  "spill": 2,
+  "token": null,
+  "clipRight": 390,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 88
+ },
+ {
+  "route": "home",
+  "width": 600,
+  "spill": 1,
+  "token": null,
+  "clipRight": 600,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 88
+ },
+ {
+  "route": "home",
+  "width": 720,
+  "spill": 1,
+  "token": null,
+  "clipRight": 720,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 88
+ },
+ {
+  "route": "home",
+  "width": 721,
+  "spill": 1,
+  "token": null,
+  "clipRight": 721,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 89
+ },
+ {
+  "route": "home",
+  "width": 768,
+  "spill": 1,
+  "token": null,
+  "clipRight": 768,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 89
+ },
+ {
+  "route": "home",
+  "width": 820,
+  "spill": 1,
+  "token": null,
+  "clipRight": 820,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 89
+ },
+ {
+  "route": "home",
+  "width": 900,
+  "spill": 1,
+  "token": null,
+  "clipRight": 900,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 89
+ },
+ {
+  "route": "home",
+  "width": 1024,
+  "spill": 1,
+  "token": null,
+  "clipRight": 1024,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 89
+ },
+ {
+  "route": "home",
+  "width": 1440,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1440,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 89
+ },
+ {
+  "route": "films",
+  "width": 360,
+  "spill": 0,
+  "token": null,
+  "clipRight": 360,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 46
+ },
+ {
+  "route": "films",
+  "width": 390,
+  "spill": 0,
+  "token": null,
+  "clipRight": 390,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 46
+ },
+ {
+  "route": "films",
+  "width": 600,
+  "spill": 0,
+  "token": null,
+  "clipRight": 600,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 46
+ },
+ {
+  "route": "films",
+  "width": 720,
+  "spill": 0,
+  "token": null,
+  "clipRight": 720,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 46
+ },
+ {
+  "route": "films",
+  "width": 721,
+  "spill": 0,
+  "token": null,
+  "clipRight": 721,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 47
+ },
+ {
+  "route": "films",
+  "width": 768,
+  "spill": 0,
+  "token": null,
+  "clipRight": 768,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 47
+ },
+ {
+  "route": "films",
+  "width": 820,
+  "spill": 0,
+  "token": null,
+  "clipRight": 820,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 47
+ },
+ {
+  "route": "films",
+  "width": 900,
+  "spill": 0,
+  "token": null,
+  "clipRight": 900,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 47
+ },
+ {
+  "route": "films",
+  "width": 1024,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1024,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 47
+ },
+ {
+  "route": "films",
+  "width": 1440,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1440,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 47
+ },
+ {
+  "route": "living-frame",
+  "width": 360,
+  "spill": 1,
+  "token": null,
+  "clipRight": 360,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 102
+ },
+ {
+  "route": "living-frame",
+  "width": 390,
+  "spill": 0,
+  "token": null,
+  "clipRight": 390,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 102
+ },
+ {
+  "route": "living-frame",
+  "width": 600,
+  "spill": 0,
+  "token": null,
+  "clipRight": 600,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 102
+ },
+ {
+  "route": "living-frame",
+  "width": 720,
+  "spill": 0,
+  "token": null,
+  "clipRight": 720,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 102
+ },
+ {
+  "route": "living-frame",
+  "width": 721,
+  "spill": 2,
+  "token": null,
+  "clipRight": 721,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 103
+ },
+ {
+  "route": "living-frame",
+  "width": 768,
+  "spill": 0,
+  "token": null,
+  "clipRight": 768,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 103
+ },
+ {
+  "route": "living-frame",
+  "width": 820,
+  "spill": 0,
+  "token": null,
+  "clipRight": 820,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 103
+ },
+ {
+  "route": "living-frame",
+  "width": 900,
+  "spill": 0,
+  "token": null,
+  "clipRight": 900,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 103
+ },
+ {
+  "route": "living-frame",
+  "width": 1024,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1024,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 103
+ },
+ {
+  "route": "living-frame",
+  "width": 1440,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1440,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 103
+ },
+ {
+  "route": "six-lenses",
+  "width": 360,
+  "spill": 8,
+  "token": null,
+  "clipRight": 360,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 62
+ },
+ {
+  "route": "six-lenses",
+  "width": 390,
+  "spill": 8,
+  "token": null,
+  "clipRight": 390,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 62
+ },
+ {
+  "route": "six-lenses",
+  "width": 600,
+  "spill": 6,
+  "token": null,
+  "clipRight": 600,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 62
+ },
+ {
+  "route": "six-lenses",
+  "width": 720,
+  "spill": 0,
+  "token": null,
+  "clipRight": 720,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 66
+ },
+ {
+  "route": "six-lenses",
+  "width": 721,
+  "spill": 0,
+  "token": null,
+  "clipRight": 721,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 67
+ },
+ {
+  "route": "six-lenses",
+  "width": 768,
+  "spill": 0,
+  "token": null,
+  "clipRight": 768,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 67
+ },
+ {
+  "route": "six-lenses",
+  "width": 820,
+  "spill": 0,
+  "token": null,
+  "clipRight": 820,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 67
+ },
+ {
+  "route": "six-lenses",
+  "width": 900,
+  "spill": 0,
+  "token": null,
+  "clipRight": 900,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 67
+ },
+ {
+  "route": "six-lenses",
+  "width": 1024,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1024,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 67
+ },
+ {
+  "route": "six-lenses",
+  "width": 1440,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1440,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 67
+ },
+ {
+  "route": "moral-lens",
+  "width": 360,
+  "spill": 0,
+  "token": null,
+  "clipRight": 360,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 53
+ },
+ {
+  "route": "moral-lens",
+  "width": 390,
+  "spill": 0,
+  "token": null,
+  "clipRight": 390,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 53
+ },
+ {
+  "route": "moral-lens",
+  "width": 600,
+  "spill": 0,
+  "token": null,
+  "clipRight": 600,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 53
+ },
+ {
+  "route": "moral-lens",
+  "width": 720,
+  "spill": 0,
+  "token": null,
+  "clipRight": 720,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 53
+ },
+ {
+  "route": "moral-lens",
+  "width": 721,
+  "spill": 0,
+  "token": null,
+  "clipRight": 721,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 54
+ },
+ {
+  "route": "moral-lens",
+  "width": 768,
+  "spill": 0,
+  "token": null,
+  "clipRight": 768,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 54
+ },
+ {
+  "route": "moral-lens",
+  "width": 820,
+  "spill": 0,
+  "token": null,
+  "clipRight": 820,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 54
+ },
+ {
+  "route": "moral-lens",
+  "width": 900,
+  "spill": 0,
+  "token": null,
+  "clipRight": 900,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 54
+ },
+ {
+  "route": "moral-lens",
+  "width": 1024,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1024,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 54
+ },
+ {
+  "route": "moral-lens",
+  "width": 1440,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1440,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 54
+ },
+ {
+  "route": "scene-autopsy",
+  "width": 360,
+  "spill": 0,
+  "token": null,
+  "clipRight": 360,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 85
+ },
+ {
+  "route": "scene-autopsy",
+  "width": 390,
+  "spill": 0,
+  "token": null,
+  "clipRight": 390,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 85
+ },
+ {
+  "route": "scene-autopsy",
+  "width": 600,
+  "spill": 0,
+  "token": null,
+  "clipRight": 600,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 85
+ },
+ {
+  "route": "scene-autopsy",
+  "width": 720,
+  "spill": 0,
+  "token": null,
+  "clipRight": 720,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 85
+ },
+ {
+  "route": "scene-autopsy",
+  "width": 721,
+  "spill": 0,
+  "token": null,
+  "clipRight": 721,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 86
+ },
+ {
+  "route": "scene-autopsy",
+  "width": 768,
+  "spill": 0,
+  "token": null,
+  "clipRight": 768,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 86
+ },
+ {
+  "route": "scene-autopsy",
+  "width": 820,
+  "spill": 0,
+  "token": null,
+  "clipRight": 820,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 86
+ },
+ {
+  "route": "scene-autopsy",
+  "width": 900,
+  "spill": 0,
+  "token": null,
+  "clipRight": 900,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 86
+ },
+ {
+  "route": "scene-autopsy",
+  "width": 1024,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1024,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 86
+ },
+ {
+  "route": "scene-autopsy",
+  "width": 1440,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1440,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 86
+ },
+ {
+  "route": "narrative",
+  "width": 360,
+  "spill": 0,
+  "token": null,
+  "clipRight": 360,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 78
+ },
+ {
+  "route": "narrative",
+  "width": 390,
+  "spill": 0,
+  "token": null,
+  "clipRight": 390,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 78
+ },
+ {
+  "route": "narrative",
+  "width": 600,
+  "spill": 0,
+  "token": null,
+  "clipRight": 600,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 78
+ },
+ {
+  "route": "narrative",
+  "width": 720,
+  "spill": 0,
+  "token": null,
+  "clipRight": 720,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 78
+ },
+ {
+  "route": "narrative",
+  "width": 721,
+  "spill": 0,
+  "token": null,
+  "clipRight": 721,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 79
+ },
+ {
+  "route": "narrative",
+  "width": 768,
+  "spill": 0,
+  "token": null,
+  "clipRight": 768,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 79
+ },
+ {
+  "route": "narrative",
+  "width": 820,
+  "spill": 0,
+  "token": null,
+  "clipRight": 820,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 79
+ },
+ {
+  "route": "narrative",
+  "width": 900,
+  "spill": 0,
+  "token": null,
+  "clipRight": 900,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 79
+ },
+ {
+  "route": "narrative",
+  "width": 1024,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1024,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 79
+ },
+ {
+  "route": "narrative",
+  "width": 1440,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1440,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 79
+ },
+ {
+  "route": "observatory",
+  "width": 360,
+  "spill": 0,
+  "token": null,
+  "clipRight": 360,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 80
+ },
+ {
+  "route": "observatory",
+  "width": 390,
+  "spill": 0,
+  "token": null,
+  "clipRight": 390,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 80
+ },
+ {
+  "route": "observatory",
+  "width": 600,
+  "spill": 0,
+  "token": null,
+  "clipRight": 600,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 80
+ },
+ {
+  "route": "observatory",
+  "width": 720,
+  "spill": 0,
+  "token": null,
+  "clipRight": 720,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 83
+ },
+ {
+  "route": "observatory",
+  "width": 721,
+  "spill": 0,
+  "token": null,
+  "clipRight": 721,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 84
+ },
+ {
+  "route": "observatory",
+  "width": 768,
+  "spill": 0,
+  "token": null,
+  "clipRight": 768,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 84
+ },
+ {
+  "route": "observatory",
+  "width": 820,
+  "spill": 0,
+  "token": null,
+  "clipRight": 820,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 84
+ },
+ {
+  "route": "observatory",
+  "width": 900,
+  "spill": 0,
+  "token": null,
+  "clipRight": 900,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 84
+ },
+ {
+  "route": "observatory",
+  "width": 1024,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1024,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 84
+ },
+ {
+  "route": "observatory",
+  "width": 1440,
+  "spill": 0,
+  "token": null,
+  "clipRight": 1440,
+  "docSpill": 0,
+  "printMQ": false,
+  "geoCount": 84
+ }
+]

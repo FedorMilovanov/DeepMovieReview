@@ -1,0 +1,79 @@
+{
+ "question": "did every earlier wave's `details.open=true` intervention mask content loss?",
+ "method": "print each route twice — untouched and with every <details> forced open — then compare sheet count and normalised character count",
+ "routes": 14,
+ "identical": 14,
+ "verdict": "no masking: both paper grammars force ::details-content, so the intervention changed nothing",
+ "perRoute": [
+  {
+   "route": "truman",
+   "details": 31,
+   "closed": 28
+  },
+  {
+   "route": "making",
+   "details": 87,
+   "closed": 87
+  },
+  {
+   "route": "fast",
+   "details": 16,
+   "closed": 14
+  },
+  {
+   "route": "pilot",
+   "details": 13,
+   "closed": 10
+  },
+  {
+   "route": "second",
+   "details": 1,
+   "closed": 1
+  },
+  {
+   "route": "methodology",
+   "details": 1,
+   "closed": 1
+  },
+  {
+   "route": "home",
+   "details": 1,
+   "closed": 1
+  },
+  {
+   "route": "films",
+   "details": 1,
+   "closed": 1
+  },
+  {
+   "route": "living-frame",
+   "details": 1,
+   "closed": 1
+  },
+  {
+   "route": "six-lenses",
+   "details": 1,
+   "closed": 1
+  },
+  {
+   "route": "moral-lens",
+   "details": 1,
+   "closed": 1
+  },
+  {
+   "route": "scene-autopsy",
+   "details": 1,
+   "closed": 1
+  },
+  {
+   "route": "narrative",
+   "details": 1,
+   "closed": 1
+  },
+  {
+   "route": "observatory",
+   "details": 1,
+   "closed": 1
+  }
+ ]
+}

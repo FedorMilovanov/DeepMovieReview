@@ -1,0 +1,37 @@
+[
+ {
+  "id": "g1",
+  "css": "@media print { .filmSourceList > li > div {overflow-wrap:anywhere} }",
+  "result": "fixes the print truncation, 162 sheets, sequence change on truman p17 only",
+  "rejected": "print-only: leaves the screen clip at 721-900px and the edition-cell spill"
+ },
+ {
+  "id": "g2",
+  "css": "g1 + .filmMethodMeta > div, print only",
+  "result": "fixes print truncation + edition spill",
+  "rejected": "print-only: leaves the screen clip"
+ },
+ {
+  "id": "g3",
+  "css": "@media print { p,li,dd,dt,td,th,figcaption,strong,span,div,a,blockquote {overflow-wrap:anywhere} }",
+  "result": "fixes print truncation",
+  "rejected": "far wider than the defect; touches every prose element on paper"
+ },
+ {
+  "id": "g4",
+  "css": ".filmSourceList li > div {overflow-wrap:anywhere} (unconditional)",
+  "result": "fixes print truncation AND screen clip; 0 screen geometry change; 162 sheets",
+  "rejected": "leaves the edition cell spilling 259px past its column — proven to overprint a realistic neighbour"
+ },
+ {
+  "id": "g5",
+  "css": ".filmMethodMeta > div, .filmSourceList li > div {overflow-wrap:anywhere} (unconditional)",
+  "result": "fixes all three: print truncation, screen clip, edition-cell overprint. 162 sheets, 0 screen geometry change, stress collisions 2 -> 0",
+  "chosen": true
+ },
+ {
+  "id": "sensitivity",
+  "css": ".filmSourceList li > div {padding-left:1px}",
+  "result": "detected in 10 of 10 truman widths — proves the geometry fingerprint is sensitive, so g5's 0 changes is a real result"
+ }
+]

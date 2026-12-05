@@ -1,0 +1,3 @@
+.filmSourceList li > div {
+  overflow-wrap: anywhere;
+}

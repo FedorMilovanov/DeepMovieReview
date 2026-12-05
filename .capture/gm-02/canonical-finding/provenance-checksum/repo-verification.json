@@ -1,0 +1,40 @@
+{
+ "commit": "e71e126",
+ "build": "next start on 0.0.0.0:3225 with DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test",
+ "print": {
+  "sheets": {"before": 162, "after": 162},
+  "owedOccurrences": 2,
+  "truncated": {"before": 1, "after": 0},
+  "linesPastMeasure": {"before": 1, "after": 0},
+  "routesWithLineSequenceChange": {"count": 1, "of": 14, "routes": ["truman"], "sheets": [16, 17]},
+  "folios": "162/162",
+  "red109Widows": {"crossing": 0, "violations": 0},
+  "overprintPairs": {"before": 0, "after": 0}
+ },
+ "perturbation": {
+  "offsetsMm": [0, 4, 8, 12, 16, 20],
+  "locatorWholeBefore": "0/6",
+  "locatorWholeAfter": "6/6",
+  "linesPastMeasureBefore": 6,
+  "linesPastMeasureAfter": 0,
+  "sheets": "19 at every offset, before and after"
+ },
+ "stress": {
+  "method": "give the edition cell's column partner one realistic extra line of prose",
+  "collisionsBefore": 2,
+  "collisionsAfter": 0,
+  "sharedHorizontalExtentPt": 164.56,
+  "sharedVerticalExtentPt": [5.7, 3.45],
+  "note": "a 50%-of-line-height threshold misses this: two 11.7pt lines sharing 5.7pt still draw glyphs on top of each other"
+ },
+ "screen": {
+  "cases": 140,
+  "routes": 14,
+  "widths": [360, 390, 600, 720, 721, 768, 820, 900, 1024, 1440],
+  "geometryChanges": 0,
+  "printMQLeaks": 0,
+  "tokenPastClipBefore": [721, 768, 820],
+  "tokenPastClipAfter": [],
+  "instrumentSensitivity": "a 1px padding change is detected in 10 of 10 truman widths"
+ }
+}

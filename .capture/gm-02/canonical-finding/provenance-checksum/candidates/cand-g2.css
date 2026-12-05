@@ -1,0 +1,6 @@
+@media print {
+  html body .appShell :where(.filmSourceList) > li > div,
+  html body .appShell :where(.filmMethodMeta) > div {
+    overflow-wrap: anywhere;
+  }
+}
