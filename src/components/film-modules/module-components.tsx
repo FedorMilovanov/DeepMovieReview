@@ -531,17 +531,25 @@ export function SourcesMethodModuleView({ module }: { module: SourcesMethodModul
         <p className="sectionIntro">Ещё {module.hiddenSourceCount} источников скрыто до полного уровня спойлеров: заголовки и описания могут раскрывать сюжет.</p>
       ) : null}
       <p className="sectionIntro">Внешние страницы могут содержать спойлеры, даже если название ссылки их не раскрывает.</p>
-      <ol className="filmSourceList">
-        {module.sources.map((source) => (
-          <li key={source.id}>
-            <span className="microLabel">{sourceKindLabels[source.kind]}{source.researchRole ? ` · ${researchSourceRoleLabels[source.researchRole]}` : ""}</span>
-            <div>
-              {source.href ? <a href={source.href}>{source.label}</a> : <strong>{source.label}</strong>}
-              {source.locator ? <p>{source.locator}</p> : null}
-            </div>
-          </li>
-        ))}
-      </ol>
+      {/* РЕД.111. The sources-method projection fails closed: at a low spoiler
+          level it can hide every source. An empty list still paints its
+          border-top separator and opens clamp(2rem,5vw,4rem) of margin, so the
+          reader gets a full-width rule with nothing under it — on paper it
+          lands alone on a trailing sheet. Render the list only when it has
+          items, as the other collections in this file already do. */}
+      {module.sources.length > 0 ? (
+        <ol className="filmSourceList">
+          {module.sources.map((source) => (
+            <li key={source.id}>
+              <span className="microLabel">{sourceKindLabels[source.kind]}{source.researchRole ? ` · ${researchSourceRoleLabels[source.researchRole]}` : ""}</span>
+              <div>
+                {source.href ? <a href={source.href}>{source.label}</a> : <strong>{source.label}</strong>}
+                {source.locator ? <p>{source.locator}</p> : null}
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : null}
     </section>
   );
 }

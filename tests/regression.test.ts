@@ -9766,3 +9766,66 @@ test("a checksum prints every character it owes, on paper and on screen", () => 
       `${responsive}: the paper fix belongs in the unconditional grant, not in a widened breakpoint`);
   }
 });
+
+test("a source list that hides every source prints no separator", () => {
+  // РЕД.111. The sources-method projection fails closed on purpose: titles,
+  // locators and even URLs can disclose a twist, so at a low spoiler level it
+  // can filter out every source (film-module-projection.ts, case "sources-method").
+  // The view rendered <ol className="filmSourceList"> unconditionally, and that
+  // list owns `border-top:1px solid` plus `margin:clamp(2rem,5vw,4rem) 0 0`.
+  // With zero items it therefore painted a full-width rule over an empty box.
+  //
+  // Measured at the default level NONE: fast/pilot/second each drew a 680px rule
+  // on paper and a 746.36px rule on screen with 0 items under it. On A4 the rule
+  // was the last ink on a trailing sheet that carried 85 characters — fast p20
+  // and second p4 filled 4.9% of the measure. 12 of 20 route x level cases
+  // dangled. An empty <ol> is also a list landmark with no list items for AT.
+  //
+  // The fix is the convention the rest of this file already follows
+  // (`anchors.length === 0`, `pressureAssessments.length > 0`): render the
+  // collection only when it has members. Guard the conditional itself, not a
+  // CSS patch — hiding the rule with `:empty{display:none}` would leave the
+  // empty landmark in the accessibility tree and the margin in the flow.
+  const viewPath = "src/components/film-modules/module-components.tsx";
+  const view = readFileSync(viewPath, "utf8");
+
+  const start = view.indexOf("export function SourcesMethodModuleView");
+  assert.ok(start > 0, `${viewPath}: SourcesMethodModuleView must exist`);
+  const next = view.indexOf("\nexport function ", start + 1);
+  const body = view.slice(start, next > 0 ? next : undefined);
+
+  const olAt = body.indexOf('<ol className="filmSourceList">');
+  assert.ok(olAt > 0, `${viewPath}: the source list must still be an ordered list`);
+
+  // The guard must dominate the <ol>, and must test the same collection the
+  // list maps over. A length check on some other array would pass a naive
+  // "is there a .length nearby" assertion while leaving the defect alive.
+  const before = body.slice(0, olAt);
+  const guard = /\{\s*module\.sources\.length\s*>\s*0\s*\?\s*\(\s*$/;
+  assert.match(before, guard,
+    `${viewPath}: the source list must be rendered only when module.sources.length > 0`);
+
+  // The ternary must close with a null branch, not an empty fragment that
+  // would still mount a wrapper.
+  const after = body.slice(olAt);
+  const closeAt = after.indexOf("</ol>");
+  assert.ok(closeAt > 0, `${viewPath}: the source list must be closed`);
+  assert.match(after.slice(closeAt), /^<\/ol>\s*\)\s*:\s*null\s*\}/,
+    `${viewPath}: the empty branch must render null`);
+
+  // The list must still map the very collection that was tested.
+  const inner = after.slice(0, closeAt);
+  assert.match(inner, /module\.sources\.map\(/,
+    `${viewPath}: the list must map module.sources`);
+
+  // The separator stays on the list, so a populated list is unchanged. This is
+  // what makes the fix a render condition and not a restyle.
+  const stylesPath = "src/styles/modules/analysis.css";
+  const styles = readFileSync(stylesPath, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const rule = styles.match(/\.filmSourceList\s*\{[^}]*\}/);
+  assert.ok(rule, `${stylesPath}: .filmSourceList must keep its own rule`);
+  assert.match(rule[0], /border-top:\s*1px solid/,
+    `${stylesPath}: a populated source list keeps its separator`);
+  assert.ok(!/\.filmSourceList:empty/.test(styles),
+    `${stylesPath}: do not paper over an empty list with :empty — remove it at the owner`);
+});
