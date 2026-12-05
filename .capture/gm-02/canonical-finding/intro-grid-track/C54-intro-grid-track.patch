@@ -1,0 +1,202 @@
+From aeec97cea8397427de6ca020244052afe1c55db5 Mon Sep 17 00:00:00 2001
+From: FedorMilovanov <258225528+FedorMilovanov@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 22:45:41 +0000
+Subject: [PATCH] fix(labs): pin the intro grid track to its container, not to
+ the longest word
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+РЕД.114. Every lab `.intro` is a single-column grid, so its implicit column is
+`auto`. A grid item's automatic minimum is its min-content contribution, and
+for the H1 that is its longest unbreakable segment. The track therefore refuses
+to shrink below that word and the container's own definite width
+(`min(100%, var(--container-max))`) is ignored. Every item overflows right and
+`.appShell{overflow:clip}` cuts it, so scrollWidth == clientWidth and page-level
+spill checks stay clean.
+
+Text-only zoom (WCAG 1.4.4) squeezes from both sides: the word grows with the
+root font size while the container SHRINKS, because --gutter is
+clamp(1rem, 5vw, 1.4rem) and its rem floor grows too. Observatory at 320px:
+track 288.0 in 288 at zoom 1, 331.9 in 280 at 1.25, 523.8 in 256 at 2,
+790.8 in 224 at 3.
+
+Fix, on all six lab modules: `grid-template-columns: minmax(0, 1fr)` plus
+`overflow-wrap: break-word`. Both halves are necessary — a bare `1fr` keeps the
+min-content floor (6/6 still lose), and pinning without wrap just moves the
+overflow from the track into the item (6/6 still lose).
+
+Measured per character against the viewport, 6 labs x 8 widths x 6 zooms = 288
+cases: 69 losing, 3545 characters -> 0 and 0. All 48 zoom-1 cases identical in
+both track and intro width. Screen 70/70 byte-identical over 33,091 elements;
+paper 164/164 text-identical with a +-0 hairline inventory and a clean A/A.
+Perturbation 6/6 on all five checks including the mechanism identity
+(auto track == widest unbreakable segment); mutation 14/14 killed.
+
+This is the grid analogue of РЕД.112: there an aspect-ratio transferred a height
+floor into the width, here an auto track transfers a word's min-content into
+the track. Both are cured by removing the auto minimum.
+
+The same mechanism exists outside the labs (article header, home hero, inner
+lab grids) and is recorded with its census for the integrator; it is not
+addressed here.
+
+Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+---
+ .../labs/living-frame-lab.module.css          |  8 ++++++
+ src/components/labs/moral-lens-lab.module.css |  8 ++++++
+ .../labs/narrative-permission-lab.module.css  |  8 ++++++
+ .../relationship-observatory-lab.module.css   |  8 ++++++
+ .../labs/scene-autopsy-lab.module.css         |  8 ++++++
+ src/components/labs/six-lenses-lab.module.css | 28 +++++++++++++++++++
+ 6 files changed, 68 insertions(+)
+
+diff --git a/src/components/labs/living-frame-lab.module.css b/src/components/labs/living-frame-lab.module.css
+index 454d7ff0..89ba6d68 100644
+--- a/src/components/labs/living-frame-lab.module.css
++++ b/src/components/labs/living-frame-lab.module.css
+@@ -14,8 +14,16 @@
+   margin-inline: auto;
+ }
+ 
++/* РЕД.114 — pin the single-column track to the container and let an over-long
++   word break. An `auto` track cannot shrink below the H1's longest word (grid
++   items carry min-width:auto), so it overrode the container's definite width and
++   .appShell clipped the overflow with pageSpill == 0. Under text-only zoom the
++   word grows while the rem-based gutter shrinks the container. Full measurement
++   and the zoom table live with the same rule in six-lenses-lab.module.css. */
+ .intro {
+   display: grid;
++  grid-template-columns: minmax(0, 1fr);
++  overflow-wrap: break-word;
+   gap: 1.25rem;
+   padding-bottom: clamp(3rem, 7vw, 6rem);
+ }
+diff --git a/src/components/labs/moral-lens-lab.module.css b/src/components/labs/moral-lens-lab.module.css
+index 91a43ea7..7c5b2ccc 100644
+--- a/src/components/labs/moral-lens-lab.module.css
++++ b/src/components/labs/moral-lens-lab.module.css
+@@ -14,8 +14,16 @@
+   margin-inline: auto;
+ }
+ 
++/* РЕД.114 — pin the single-column track to the container and let an over-long
++   word break. An `auto` track cannot shrink below the H1's longest word (grid
++   items carry min-width:auto), so it overrode the container's definite width and
++   .appShell clipped the overflow with pageSpill == 0. Under text-only zoom the
++   word grows while the rem-based gutter shrinks the container. Full measurement
++   and the zoom table live with the same rule in six-lenses-lab.module.css. */
+ .intro {
+   display: grid;
++  grid-template-columns: minmax(0, 1fr);
++  overflow-wrap: break-word;
+   gap: 1.25rem;
+   padding-bottom: clamp(3rem, 7vw, 6rem);
+ }
+diff --git a/src/components/labs/narrative-permission-lab.module.css b/src/components/labs/narrative-permission-lab.module.css
+index 57d957c2..7effa27a 100644
+--- a/src/components/labs/narrative-permission-lab.module.css
++++ b/src/components/labs/narrative-permission-lab.module.css
+@@ -15,8 +15,16 @@
+   margin-inline: auto;
+ }
+ 
++/* РЕД.114 — pin the single-column track to the container and let an over-long
++   word break. An `auto` track cannot shrink below the H1's longest word (grid
++   items carry min-width:auto), so it overrode the container's definite width and
++   .appShell clipped the overflow with pageSpill == 0. Under text-only zoom the
++   word grows while the rem-based gutter shrinks the container. Full measurement
++   and the zoom table live with the same rule in six-lenses-lab.module.css. */
+ .intro {
+   display: grid;
++  grid-template-columns: minmax(0, 1fr);
++  overflow-wrap: break-word;
+   gap: 1.25rem;
+   padding-bottom: clamp(3.5rem, 8vw, 7rem);
+ }
+diff --git a/src/components/labs/relationship-observatory-lab.module.css b/src/components/labs/relationship-observatory-lab.module.css
+index 309ea4cc..887a6759 100644
+--- a/src/components/labs/relationship-observatory-lab.module.css
++++ b/src/components/labs/relationship-observatory-lab.module.css
+@@ -15,8 +15,16 @@
+   margin-inline: auto;
+ }
+ 
++/* РЕД.114 — pin the single-column track to the container and let an over-long
++   word break. An `auto` track cannot shrink below the H1's longest word (grid
++   items carry min-width:auto), so it overrode the container's definite width and
++   .appShell clipped the overflow with pageSpill == 0. Under text-only zoom the
++   word grows while the rem-based gutter shrinks the container. Full measurement
++   and the zoom table live with the same rule in six-lenses-lab.module.css. */
+ .intro {
+   display: grid;
++  grid-template-columns: minmax(0, 1fr);
++  overflow-wrap: break-word;
+   gap: 1.25rem;
+   padding-bottom: clamp(3.5rem, 8vw, 7rem);
+ }
+diff --git a/src/components/labs/scene-autopsy-lab.module.css b/src/components/labs/scene-autopsy-lab.module.css
+index cdeee992..ed34053d 100644
+--- a/src/components/labs/scene-autopsy-lab.module.css
++++ b/src/components/labs/scene-autopsy-lab.module.css
+@@ -14,8 +14,16 @@
+   margin-inline: auto;
+ }
+ 
++/* РЕД.114 — pin the single-column track to the container and let an over-long
++   word break. An `auto` track cannot shrink below the H1's longest word (grid
++   items carry min-width:auto), so it overrode the container's definite width and
++   .appShell clipped the overflow with pageSpill == 0. Under text-only zoom the
++   word grows while the rem-based gutter shrinks the container. Full measurement
++   and the zoom table live with the same rule in six-lenses-lab.module.css. */
+ .intro {
+   display: grid;
++  grid-template-columns: minmax(0, 1fr);
++  overflow-wrap: break-word;
+   gap: 1.25rem;
+   padding-bottom: clamp(3.5rem, 8vw, 7rem);
+ }
+diff --git a/src/components/labs/six-lenses-lab.module.css b/src/components/labs/six-lenses-lab.module.css
+index 0387257a..f2984162 100644
+--- a/src/components/labs/six-lenses-lab.module.css
++++ b/src/components/labs/six-lenses-lab.module.css
+@@ -14,8 +14,36 @@
+   margin-inline: auto;
+ }
+ 
++/* РЕД.114 — the track must come from the container, not from the longest word.
++   `.intro` is a single-column grid, so its implicit column is `auto`. Grid items
++   carry `min-width:auto`, whose automatic minimum is their min-content size —
++   for the H1 that is its longest unbreakable word. The track therefore refuses
++   to shrink below that word and the container's own definite width
++   (`min(100%, var(--container-max))`) is simply ignored. Every item then
++   overflows to the right and `.appShell{overflow:clip}` cuts it, so
++   `document.scrollWidth == clientWidth` and page-level spill checks stay clean.
++
++   Text-only zoom (WCAG 1.4.4) squeezes from both sides: the word grows with the
++   root font size while the container SHRINKS, because --gutter is
++   `clamp(1rem, 5vw, 1.4rem)` and its rem floor grows too. Measured on the
++   observatory intro at a 320px viewport:
++
++     zoom 1     track 288.0px  in 288px  -> fits
++     zoom 1.25  track 331.9px  in 280px  -> 11 chars cut
++     zoom 1.5   track 396.9px  in 272px  -> 44
++     zoom 2     track 523.8px  in 256px  -> 88
++     zoom 3     track 790.8px  in 224px  -> 154
++
++   `minmax(0, 1fr)` pins the track to the container so the heading wraps instead
++   of widening the grid. `overflow-wrap: break-word` then lets a single word that
++   still does not fit break, without changing min-content sizing anywhere else
++   (`anywhere` would). Across the six labs: 69 of 288 width x zoom cases lost
++   text, 3545 characters -> 0 and 0. All 48 zoom-1 cases keep both the track and
++   the intro width to the pixel. */
+ .intro {
+   display: grid;
++  grid-template-columns: minmax(0, 1fr);
++  overflow-wrap: break-word;
+   gap: 1.25rem;
+   padding-bottom: clamp(3.5rem, 8vw, 7rem);
+ }
+-- 
+2.39.5
+

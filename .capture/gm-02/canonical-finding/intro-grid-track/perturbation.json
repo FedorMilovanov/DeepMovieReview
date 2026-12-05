@@ -1,0 +1,224 @@
+[
+ {
+  "route": "living-frame",
+  "width": 320,
+  "zoom": 3,
+  "longestWord": "Depth",
+  "longestWordPx": 331.61,
+  "autoTrack": 331.61,
+  "introW": 224,
+  "mechanismIdentity": true,
+  "steps": {
+   "auto": {
+    "track": 331.61,
+    "introW": 224,
+    "lost": 13
+   },
+   "bare1fr": {
+    "track": 331.61,
+    "introW": 224,
+    "lost": 13
+   },
+   "pinnedNoWrap": {
+    "track": 224,
+    "introW": 224,
+    "lost": 4
+   },
+   "pinnedBreakWord": {
+    "track": 224,
+    "introW": 224,
+    "lost": 0
+   },
+   "pinnedAnywhere": {
+    "track": 224,
+    "introW": 224,
+    "lost": 0
+   }
+  }
+ },
+ {
+  "route": "six-lenses",
+  "width": 320,
+  "zoom": 2,
+  "longestWord": "analytical",
+  "longestWordPx": 396.81,
+  "autoTrack": 396.8,
+  "introW": 256,
+  "mechanismIdentity": true,
+  "steps": {
+   "auto": {
+    "track": 396.8,
+    "introW": 256,
+    "lost": 35
+   },
+   "bare1fr": {
+    "track": 396.8,
+    "introW": 256,
+    "lost": 35
+   },
+   "pinnedNoWrap": {
+    "track": 256,
+    "introW": 256,
+    "lost": 8
+   },
+   "pinnedBreakWord": {
+    "track": 256,
+    "introW": 256,
+    "lost": 0
+   },
+   "pinnedAnywhere": {
+    "track": 256,
+    "introW": 256,
+    "lost": 0
+   }
+  }
+ },
+ {
+  "route": "moral-lens",
+  "width": 320,
+  "zoom": 2,
+  "longestWord": "decoration.",
+  "longestWordPx": 446.48,
+  "autoTrack": 446.47,
+  "introW": 256,
+  "mechanismIdentity": true,
+  "steps": {
+   "auto": {
+    "track": 446.47,
+    "introW": 256,
+    "lost": 44
+   },
+   "bare1fr": {
+    "track": 446.47,
+    "introW": 256,
+    "lost": 44
+   },
+   "pinnedNoWrap": {
+    "track": 256,
+    "introW": 256,
+    "lost": 11
+   },
+   "pinnedBreakWord": {
+    "track": 256,
+    "introW": 256,
+    "lost": 0
+   },
+   "pinnedAnywhere": {
+    "track": 256,
+    "introW": 256,
+    "lost": 0
+   }
+  }
+ },
+ {
+  "route": "scene-autopsy",
+  "width": 320,
+  "zoom": 2,
+  "longestWord": "inspectable",
+  "longestWordPx": 442.48,
+  "autoTrack": 442.48,
+  "introW": 256,
+  "mechanismIdentity": true,
+  "steps": {
+   "auto": {
+    "track": 442.48,
+    "introW": 256,
+    "lost": 67
+   },
+   "bare1fr": {
+    "track": 442.48,
+    "introW": 256,
+    "lost": 67
+   },
+   "pinnedNoWrap": {
+    "track": 256,
+    "introW": 256,
+    "lost": 10
+   },
+   "pinnedBreakWord": {
+    "track": 256,
+    "introW": 256,
+    "lost": 0
+   },
+   "pinnedAnywhere": {
+    "track": 256,
+    "introW": 256,
+    "lost": 0
+   }
+  }
+ },
+ {
+  "route": "narrative",
+  "width": 320,
+  "zoom": 2,
+  "longestWord": "permits",
+  "longestWordPx": 295.77,
+  "autoTrack": 295.75,
+  "introW": 256,
+  "mechanismIdentity": true,
+  "steps": {
+   "auto": {
+    "track": 295.75,
+    "introW": 256,
+    "lost": 1
+   },
+   "bare1fr": {
+    "track": 295.75,
+    "introW": 256,
+    "lost": 1
+   },
+   "pinnedNoWrap": {
+    "track": 256,
+    "introW": 256,
+    "lost": 1
+   },
+   "pinnedBreakWord": {
+    "track": 256,
+    "introW": 256,
+    "lost": 0
+   },
+   "pinnedAnywhere": {
+    "track": 256,
+    "introW": 256,
+    "lost": 0
+   }
+  }
+ },
+ {
+  "route": "observatory",
+  "width": 320,
+  "zoom": 1.5,
+  "longestWord": "Relationships",
+  "longestWordPx": 396.89,
+  "autoTrack": 396.89,
+  "introW": 272,
+  "mechanismIdentity": true,
+  "steps": {
+   "auto": {
+    "track": 396.89,
+    "introW": 272,
+    "lost": 44
+   },
+   "bare1fr": {
+    "track": 396.89,
+    "introW": 272,
+    "lost": 44
+   },
+   "pinnedNoWrap": {
+    "track": 272,
+    "introW": 272,
+    "lost": 4
+   },
+   "pinnedBreakWord": {
+    "track": 272,
+    "introW": 272,
+    "lost": 0
+   },
+   "pinnedAnywhere": {
+    "track": 272,
+    "introW": 272,
+    "lost": 0
+   }
+  }
+ }
+]

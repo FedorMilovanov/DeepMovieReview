@@ -1,0 +1,33 @@
+{
+ "wave": 42,
+ "finding": "РЕД.114",
+ "branch": "arena/dcd061ab-deepmoviereview",
+ "base": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+ "productCommit": "aeec97c",
+ "productParent": "28f75728",
+ "productDiffstat": "7 files changed, 141 insertions(+)",
+ "carriers": [
+  "src/components/labs/living-frame-lab.module.css",
+  "src/components/labs/moral-lens-lab.module.css",
+  "src/components/labs/narrative-permission-lab.module.css",
+  "src/components/labs/relationship-observatory-lab.module.css",
+  "src/components/labs/scene-autopsy-lab.module.css",
+  "src/components/labs/six-lenses-lab.module.css"
+ ],
+ "guard": "tests/regression.test.ts :: \"a lab intro grid takes its track from the container, not from the longest word\"",
+ "guardBytes": 4045,
+ "transfer": {
+  "pair": [
+   "C54-intro-grid-track.patch",
+   "C54b-intro-grid-track-test.patch"
+  ],
+  "pr": 160,
+  "rehearsedOn": "662d28783396b4506db522091ea442ba844a01f5"
+ },
+ "archiveFiles": 43,
+ "recipeSection": "§46",
+ "analysisSection": "§58",
+ "published": false,
+ "prCommentId": null,
+ "pushed": false
+}

@@ -1,0 +1,14 @@
+{
+ "pages": 164,
+ "aa": {
+  "textDifferingPages": 0,
+  "rulesAdded": 0,
+  "rulesRemoved": 0
+ },
+ "ab": {
+  "textDifferingPages": 0,
+  "rulesAdded": 0,
+  "rulesRemoved": 0
+ },
+ "method": "per-page ordered span-text equality plus a hairline inventory keyed (page,y,x,w); folio band excluded (14mm); same probe and geometry both sides; A/A run first"
+}

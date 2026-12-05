@@ -1,0 +1,61 @@
+{
+ "pr": 160,
+ "head": "662d28783396b4506db522091ea442ba844a01f5",
+ "worktree": "/tmp/dmr-c54",
+ "chain": [
+  "C43",
+  "C43b",
+  "C48",
+  "C48b",
+  "C49",
+  "C49b",
+  "C50",
+  "C50b",
+  "C51",
+  "C51b",
+  "C52",
+  "C52b",
+  "C53",
+  "C53b",
+  "C54",
+  "C54b"
+ ],
+ "applyMode": {
+  "C48b": "append_patch.py",
+  "others": "git apply"
+ },
+ "carrierEquivalence": {
+  "introRulesIdenticalInAllSixModules": true,
+  "guardBlockBytes": 4045,
+  "guardBlockIdentical": true
+ },
+ "blocked": {
+  "patch": "C40-lab-entries-on-paper.patch",
+  "reason": "relationship-observatory hunk needs an absent forced-color-adjust rule; git apply is all-or-nothing.",
+  "consequence": "the head still lacks the \u0420\u0415\u0414.100 @media print blocks in the lab modules. \u0420\u0415\u0414.114 does not depend on them."
+ },
+ "liveAB": {
+  "withC54": {
+   "port": 3240,
+   "cases": 288,
+   "losing": 0,
+   "charsLost": 0
+  },
+  "withoutC54": {
+   "port": 3241,
+   "cases": 288,
+   "losing": 69,
+   "charsLost": 3545
+  },
+  "guardWithoutCarrier": {
+   "tests": 273,
+   "pass": 272,
+   "fail": 1
+  },
+  "guardAfterRestore": {
+   "tests": 273,
+   "pass": 273,
+   "fail": 0
+  }
+ }
+}

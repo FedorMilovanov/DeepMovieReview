@@ -1,0 +1,60 @@
+{
+ "branch": {
+  "commit": "aeec97c",
+  "parent": "28f75728",
+  "styleContract": {
+   "passed": true,
+   "cssFiles": 84
+  },
+  "regressionRunner": {
+   "tests": 230,
+   "pass": 230,
+   "fail": 0,
+   "parentTests": 229,
+   "added": 1
+  },
+  "nodeTestSuites": {
+   "tests": 159,
+   "pass": 159,
+   "fail": 0
+  },
+  "tscNoEmit": 0,
+  "eslintSrcTestsMaxWarnings0": 0,
+  "oxlint": {
+   "warnings": 0,
+   "errors": 0,
+   "files": 156
+  },
+  "nextBuild": "ok"
+ },
+ "head": {
+  "pr": 160,
+  "commit": "662d28783396b4506db522091ea442ba844a01f5",
+  "previousKnownHead": "14e21cfcfba90504874504aa4b35b3670e851bba",
+  "newCommitsSincePrevious": [
+   "02ae285d docs(supermax): measured comparison of the two candidate lines and their conflict surface",
+   "662d2878 fix(reading-audit): a delivered static asset is not a request still in flight"
+  ],
+  "styleContract": {
+   "passed": true,
+   "cssFiles": 76
+  },
+  "regressionRunnerPristine": {
+   "tests": 265,
+   "pass": 265,
+   "fail": 0
+  },
+  "regressionRunnerChained": {
+   "tests": 273,
+   "pass": 273,
+   "fail": 0,
+   "added": 8
+  },
+  "nodeTestSuites": {
+   "tests": 169,
+   "pass": 169,
+   "fail": 0
+  },
+  "nextBuild": "ok"
+ }
+}

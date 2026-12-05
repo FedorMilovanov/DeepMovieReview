@@ -1,0 +1,13 @@
+{
+ "scope": "whole page, 14 routes x 5 widths x 4 zooms = 280 cases; characters past the viewport that no scroller reaches",
+ "base": {
+  "casesWithLoss": 95,
+  "charsLost": 15605
+ },
+ "afterC54": {
+  "casesWithLoss": 92,
+  "charsLost": 14200
+ },
+ "note": "C54 governs the six lab intro headers only. The residual belongs to other owners of the same mechanism and is recorded, not fixed.",
+ "pageSpillZeroInEveryCase": true
+}

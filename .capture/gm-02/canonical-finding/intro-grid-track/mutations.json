@@ -1,0 +1,68 @@
+{
+ "killed": 14,
+ "total": 14,
+ "criterion": "the РЕД.114 guard itself must appear in the runner's failing-tests section",
+ "pristine": {
+  "exit": 0,
+  "guardFailing": false
+ },
+ "carriersRestored": true,
+ "mutants": [
+  {
+   "name": "six-lenses: bare 1fr keeps the min-content floor",
+   "result": "KILLED"
+  },
+  {
+   "name": "six-lenses: track declaration dropped",
+   "result": "KILLED"
+  },
+  {
+   "name": "six-lenses: back to an auto track",
+   "result": "KILLED"
+  },
+  {
+   "name": "six-lenses: minmax(min-content, 1fr)",
+   "result": "KILLED"
+  },
+  {
+   "name": "six-lenses: minmax(auto, 1fr)",
+   "result": "KILLED"
+  },
+  {
+   "name": "six-lenses: overflow-wrap dropped",
+   "result": "KILLED"
+  },
+  {
+   "name": "six-lenses: overflow-wrap normal",
+   "result": "KILLED"
+  },
+  {
+   "name": "six-lenses: container loses its definite width",
+   "result": "KILLED"
+  },
+  {
+   "name": "six-lenses: intro stops being a grid",
+   "result": "KILLED"
+  },
+  {
+   "name": "moral-lens: bare 1fr (other carrier)",
+   "result": "KILLED"
+  },
+  {
+   "name": "observatory: overflow-wrap dropped (other carrier)",
+   "result": "KILLED"
+  },
+  {
+   "name": "living-frame: track dropped (other carrier)",
+   "result": "KILLED"
+  },
+  {
+   "name": "narrative: heading forced nowrap",
+   "result": "KILLED"
+  },
+  {
+   "name": "scene-autopsy: whole .intro rule removed (family shrinks)",
+   "result": "KILLED"
+  }
+ ]
+}
