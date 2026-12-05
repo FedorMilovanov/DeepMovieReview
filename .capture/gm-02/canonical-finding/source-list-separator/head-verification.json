@@ -1,0 +1,72 @@
+{
+ "pr": 160,
+ "state": "OPEN",
+ "head": "1f32b3fcdf70f419a283d51f7914b21e79c5890b",
+ "headMovedFrom": "9c63e19e9ae6032e2510c762e6d74f5d97593f78",
+ "headCommitSubject": "fix(reader): land deep links on their target and retire the quarantine (#167)",
+ "rehearsalWorktree": "/tmp/dmr-c51 (detached, removed after the run)",
+ "chain": [
+  "C43-paper-breaks",
+  "C43b-paper-breaks-test",
+  "C48-paper-records",
+  "C48b-paper-records-test",
+  "C49-paper-paragraphs",
+  "C49b-paper-paragraphs-test",
+  "C50-provenance-checksum",
+  "C50b-provenance-checksum-test",
+  "C51-source-list-separator",
+  "C51b-source-list-separator-test"
+ ],
+ "applyMethod": {
+  "product": "git apply (clean for C43, C48, C49, C50, C51)",
+  "tests": "append-only payload via append-patch.py; the C-series test hunks are single-hunk pure appends whose context is the previous EOF, so a head that appended its own tests fails git apply on context while the addition remains valid. Verified: one hunk, zero removed content lines, payload not already present.",
+  "note": "C48b/C49b/C50b needed the append path on this head; they applied cleanly with git apply on 9c63e19."
+ },
+ "byteIdentity": {
+  "SourcesMethodModuleView": {
+   "bytes": 2363,
+   "identicalToBranch": true
+  },
+  "guard": {
+   "bytes": 3623,
+   "identicalToBranch": true
+  },
+  "provenance.css": {
+   "identicalToBranch": true
+  },
+  "wholeCarrierFile": {
+   "identical": false,
+   "reason": "PR head carries other agents' work in the same file (ClaimLedgerNote, accessibleImageAlt, context props). The transfer touches only SourcesMethodModuleView; all other differences are the head's own and are preserved."
+  }
+ },
+ "liveAbOnHead": {
+  "probe": "probe-levels.mjs, 4 routes x 5 spoiler levels, faithful paper box",
+  "withoutC51": {
+   "dangling": 12,
+   "cases": 20,
+   "port": 3229
+  },
+  "withC51": {
+   "dangling": 0,
+   "cases": 20,
+   "port": 3228
+  },
+  "guardWithoutC51": {
+   "tests": 1,
+   "pass": 0,
+   "fail": 1,
+   "message": "src/components/film-modules/module-components.tsx: the source list must be rendered only when module.sources.length > 0"
+  },
+  "guardWithC51": {
+   "tests": 1,
+   "pass": 1,
+   "fail": 0
+  }
+ },
+ "notDone": [
+  "no merge",
+  "no deploy",
+  "no branch movement",
+  "no CI cancellation"
+ ]
+}

@@ -1,0 +1,238 @@
+[
+ {
+  "route": "fast",
+  "section": {
+   "x": 0,
+   "y": 15952.4,
+   "w": 680,
+   "h": 724.8
+  },
+  "notes": [
+   {
+    "box": {
+     "x": 0,
+     "y": 16500.4,
+     "w": 680,
+     "h": 52.1
+    },
+    "text": "Ещё 39 источников скрыто до полного уровня спойлеров: заголовки и опис",
+    "marginTop": "16.8px",
+    "marginBottom": "16.8px",
+    "fontSize": "16.8px",
+    "lineHeight": "26.04px",
+    "breakBefore": "auto",
+    "breakAfter": "auto",
+    "breakInside": "avoid",
+    "lines": 1
+   },
+   {
+    "box": {
+     "x": 0,
+     "y": 16569.3,
+     "w": 680,
+     "h": 52.1
+    },
+    "text": "Внешние страницы могут содержать спойлеры, даже если название ссылки и",
+    "marginTop": "16.8px",
+    "marginBottom": "16.8px",
+    "fontSize": "16.8px",
+    "lineHeight": "26.04px",
+    "breakBefore": "auto",
+    "breakAfter": "auto",
+    "breakInside": "avoid",
+    "lines": 1
+   }
+  ],
+  "sectionBreakInside": "auto",
+  "list": {
+   "box": {
+    "x": 0,
+    "y": 16661,
+    "w": 680,
+    "h": 1
+   },
+   "children": 0,
+   "marginTop": "39.7px",
+   "borderTop": "1px",
+   "display": "block",
+   "height": "1px"
+  }
+ },
+ {
+  "route": "second",
+  "section": {
+   "x": 0,
+   "y": 2245.6,
+   "w": 680,
+   "h": 633.2
+  },
+  "notes": [
+   {
+    "box": {
+     "x": 0,
+     "y": 2702,
+     "w": 680,
+     "h": 52.1
+    },
+    "text": "Ещё 1 источников скрыто до полного уровня спойлеров: заголовки и описа",
+    "marginTop": "16.8px",
+    "marginBottom": "16.8px",
+    "fontSize": "16.8px",
+    "lineHeight": "26.04px",
+    "breakBefore": "auto",
+    "breakAfter": "auto",
+    "breakInside": "avoid",
+    "lines": 1
+   },
+   {
+    "box": {
+     "x": 0,
+     "y": 2770.9,
+     "w": 680,
+     "h": 52.1
+    },
+    "text": "Внешние страницы могут содержать спойлеры, даже если название ссылки и",
+    "marginTop": "16.8px",
+    "marginBottom": "16.8px",
+    "fontSize": "16.8px",
+    "lineHeight": "26.04px",
+    "breakBefore": "auto",
+    "breakAfter": "auto",
+    "breakInside": "avoid",
+    "lines": 1
+   }
+  ],
+  "sectionBreakInside": "auto",
+  "list": {
+   "box": {
+    "x": 0,
+    "y": 2862.7,
+    "w": 680,
+    "h": 1
+   },
+   "children": 0,
+   "marginTop": "39.7px",
+   "borderTop": "1px",
+   "display": "block",
+   "height": "1px"
+  }
+ },
+ {
+  "route": "truman",
+  "section": {
+   "x": 0,
+   "y": 12886.2,
+   "w": 680,
+   "h": 2951.2
+  },
+  "notes": [
+   {
+    "box": {
+     "x": 0,
+     "y": 13646.9,
+     "w": 680,
+     "h": 52.1
+    },
+    "text": "Ещё 21 источников скрыто до полного уровня спойлеров: заголовки и опис",
+    "marginTop": "16.8px",
+    "marginBottom": "16.8px",
+    "fontSize": "16.8px",
+    "lineHeight": "26.04px",
+    "breakBefore": "auto",
+    "breakAfter": "auto",
+    "breakInside": "avoid",
+    "lines": 1
+   },
+   {
+    "box": {
+     "x": 0,
+     "y": 13715.8,
+     "w": 680,
+     "h": 52.1
+    },
+    "text": "Внешние страницы могут содержать спойлеры, даже если название ссылки и",
+    "marginTop": "16.8px",
+    "marginBottom": "16.8px",
+    "fontSize": "16.8px",
+    "lineHeight": "26.04px",
+    "breakBefore": "auto",
+    "breakAfter": "auto",
+    "breakInside": "avoid",
+    "lines": 1
+   }
+  ],
+  "sectionBreakInside": "auto",
+  "list": {
+   "box": {
+    "x": 0,
+    "y": 13807.5,
+    "w": 680,
+    "h": 2029.9
+   },
+   "children": 15,
+   "marginTop": "39.7px",
+   "borderTop": "1px",
+   "display": "block",
+   "height": "2029.86px"
+  }
+ },
+ {
+  "route": "pilot",
+  "section": {
+   "x": 0,
+   "y": 10689.9,
+   "w": 680,
+   "h": 633.2
+  },
+  "notes": [
+   {
+    "box": {
+     "x": 0,
+     "y": 11146.3,
+     "w": 680,
+     "h": 52.1
+    },
+    "text": "Ещё 1 источников скрыто до полного уровня спойлеров: заголовки и описа",
+    "marginTop": "16.8px",
+    "marginBottom": "16.8px",
+    "fontSize": "16.8px",
+    "lineHeight": "26.04px",
+    "breakBefore": "auto",
+    "breakAfter": "auto",
+    "breakInside": "avoid",
+    "lines": 1
+   },
+   {
+    "box": {
+     "x": 0,
+     "y": 11215.2,
+     "w": 680,
+     "h": 52.1
+    },
+    "text": "Внешние страницы могут содержать спойлеры, даже если название ссылки и",
+    "marginTop": "16.8px",
+    "marginBottom": "16.8px",
+    "fontSize": "16.8px",
+    "lineHeight": "26.04px",
+    "breakBefore": "auto",
+    "breakAfter": "auto",
+    "breakInside": "avoid",
+    "lines": 1
+   }
+  ],
+  "sectionBreakInside": "auto",
+  "list": {
+   "box": {
+    "x": 0,
+    "y": 11307,
+    "w": 680,
+    "h": 1
+   },
+   "children": 0,
+   "marginTop": "39.7px",
+   "borderTop": "1px",
+   "display": "block",
+   "height": "1px"
+  }
+ }
+]

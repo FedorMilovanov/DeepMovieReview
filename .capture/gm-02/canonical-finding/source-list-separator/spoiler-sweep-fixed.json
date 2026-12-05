@@ -1,0 +1,221 @@
+{
+ "tag": "fixed",
+ "rows": [
+  {
+   "route": "truman",
+   "level": "NONE",
+   "present": true,
+   "listRendered": true,
+   "items": 15,
+   "h": 2029.86,
+   "w": 680,
+   "y": 13807.52,
+   "borderTopWidth": "1px",
+   "marginTop": "39.7px",
+   "sectionH": 2951.22,
+   "sectionBottom": 15837.38,
+   "danglingRule": false
+  },
+  {
+   "route": "truman",
+   "level": "MINOR",
+   "present": true,
+   "listRendered": true,
+   "items": 15,
+   "h": 2029.86,
+   "w": 680,
+   "y": 32767.63,
+   "borderTopWidth": "1px",
+   "marginTop": "39.7px",
+   "sectionH": 2951.22,
+   "sectionBottom": 34797.48,
+   "danglingRule": false
+  },
+  {
+   "route": "truman",
+   "level": "MAJOR",
+   "present": true,
+   "listRendered": true,
+   "items": 15,
+   "h": 2029.86,
+   "w": 680,
+   "y": 67521.19,
+   "borderTopWidth": "1px",
+   "marginTop": "39.7px",
+   "sectionH": 2951.22,
+   "sectionBottom": 69551.05,
+   "danglingRule": false
+  },
+  {
+   "route": "truman",
+   "level": "ENDING",
+   "present": true,
+   "listRendered": true,
+   "items": 15,
+   "h": 2029.86,
+   "w": 680,
+   "y": 126341.23,
+   "borderTopWidth": "1px",
+   "marginTop": "39.7px",
+   "sectionH": 2951.22,
+   "sectionBottom": 128371.09,
+   "danglingRule": false
+  },
+  {
+   "route": "truman",
+   "level": "FULL",
+   "present": true,
+   "listRendered": true,
+   "items": 36,
+   "h": 4721.47,
+   "w": 680,
+   "y": 135082.86,
+   "borderTopWidth": "1px",
+   "marginTop": "39.7px",
+   "sectionH": 5573.97,
+   "sectionBottom": 139804.33,
+   "danglingRule": false
+  },
+  {
+   "route": "fast",
+   "level": "NONE",
+   "present": true,
+   "listRendered": false,
+   "sectionH": 700.91,
+   "sectionBottom": 16653.27
+  },
+  {
+   "route": "fast",
+   "level": "MINOR",
+   "present": true,
+   "listRendered": false,
+   "sectionH": 700.91,
+   "sectionBottom": 35216.41
+  },
+  {
+   "route": "fast",
+   "level": "MAJOR",
+   "present": true,
+   "listRendered": false,
+   "sectionH": 700.91,
+   "sectionBottom": 55059.27
+  },
+  {
+   "route": "fast",
+   "level": "ENDING",
+   "present": true,
+   "listRendered": false,
+   "sectionH": 700.91,
+   "sectionBottom": 101079.86
+  },
+  {
+   "route": "fast",
+   "level": "FULL",
+   "present": true,
+   "listRendered": true,
+   "items": 39,
+   "h": 4728.53,
+   "w": 680,
+   "y": 126949.84,
+   "borderTopWidth": "1px",
+   "marginTop": "39.7px",
+   "sectionH": 5383.47,
+   "sectionBottom": 131693.48,
+   "danglingRule": false
+  },
+  {
+   "route": "pilot",
+   "level": "NONE",
+   "present": true,
+   "listRendered": false,
+   "sectionH": 609.28,
+   "sectionBottom": 11299.17
+  },
+  {
+   "route": "pilot",
+   "level": "MINOR",
+   "present": true,
+   "listRendered": false,
+   "sectionH": 609.28,
+   "sectionBottom": 19122.19
+  },
+  {
+   "route": "pilot",
+   "level": "MAJOR",
+   "present": true,
+   "listRendered": false,
+   "sectionH": 609.28,
+   "sectionBottom": 26898.58
+  },
+  {
+   "route": "pilot",
+   "level": "ENDING",
+   "present": true,
+   "listRendered": false,
+   "sectionH": 609.28,
+   "sectionBottom": 26898.58
+  },
+  {
+   "route": "pilot",
+   "level": "FULL",
+   "present": true,
+   "listRendered": true,
+   "items": 1,
+   "h": 82.61,
+   "w": 680,
+   "y": 34137.97,
+   "borderTopWidth": "1px",
+   "marginTop": "39.7px",
+   "sectionH": 645.92,
+   "sectionBottom": 34235.69,
+   "danglingRule": false
+  },
+  {
+   "route": "second",
+   "level": "NONE",
+   "present": true,
+   "listRendered": false,
+   "sectionH": 609.28,
+   "sectionBottom": 2854.88
+  },
+  {
+   "route": "second",
+   "level": "MINOR",
+   "present": true,
+   "listRendered": false,
+   "sectionH": 609.28,
+   "sectionBottom": 2854.88
+  },
+  {
+   "route": "second",
+   "level": "MAJOR",
+   "present": true,
+   "listRendered": false,
+   "sectionH": 609.28,
+   "sectionBottom": 2854.88
+  },
+  {
+   "route": "second",
+   "level": "ENDING",
+   "present": true,
+   "listRendered": false,
+   "sectionH": 609.28,
+   "sectionBottom": 2943.75
+  },
+  {
+   "route": "second",
+   "level": "FULL",
+   "present": true,
+   "listRendered": true,
+   "items": 1,
+   "h": 82.61,
+   "w": 680,
+   "y": 2882.67,
+   "borderTopWidth": "1px",
+   "marginTop": "39.7px",
+   "sectionH": 645.92,
+   "sectionBottom": 2980.39,
+   "danglingRule": false
+  }
+ ]
+}

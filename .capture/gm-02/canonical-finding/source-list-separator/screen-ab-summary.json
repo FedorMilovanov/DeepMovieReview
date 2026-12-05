@@ -1,0 +1,68 @@
+{
+ "cases": 70,
+ "changed": [
+  [
+   "fast",
+   320
+  ],
+  [
+   "fast",
+   390
+  ],
+  [
+   "fast",
+   768
+  ],
+  [
+   "fast",
+   1024
+  ],
+  [
+   "fast",
+   1440
+  ],
+  [
+   "pilot",
+   320
+  ],
+  [
+   "pilot",
+   390
+  ],
+  [
+   "pilot",
+   768
+  ],
+  [
+   "pilot",
+   1024
+  ],
+  [
+   "pilot",
+   1440
+  ],
+  [
+   "second",
+   320
+  ],
+  [
+   "second",
+   390
+  ],
+  [
+   "second",
+   768
+  ],
+  [
+   "second",
+   1024
+  ],
+  [
+   "second",
+   1440
+  ]
+ ],
+ "leaks": [],
+ "danglingBase": 15,
+ "danglingFixed": 0
+}

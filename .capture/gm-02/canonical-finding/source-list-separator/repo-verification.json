@@ -1,0 +1,17 @@
+{
+ "branch": "arena/dcd061ab-deepmoviereview",
+ "productCommit": "db9caeb626682f794d097f48471168b29abbf2f9",
+ "parent": "4aa794dc7126f79cdad2aae7b73be93d4a66fea5",
+ "main": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+ "pr160Head": "1f32b3fcdf70f419a283d51f7914b21e79c5890b",
+ "carrier": "src/components/film-modules/module-components.tsx",
+ "carrierSha256": "7d0629ec6b626c71b80f09b0097e8211ca4c1f04b48155bcc9e3990d1d0469fa",
+ "guard": "tests/regression.test.ts",
+ "guardName": "a source list that hides every source prints no separator",
+ "guardSha256": "a50ccfab35c43104a7ff11855568b6541f7926b5a5a505ece1d59517e91a2dcc",
+ "changedFiles": [
+  "src/components/film-modules/module-components.tsx",
+  "tests/regression.test.ts"
+ ],
+ "diffstat": "db9caeb fix(w39): a source list that hides every source prints no separator (РЕД.111)\n src/components/film-modules/module-components.tsx | 30 +++++++----\n tests/regression.test.ts                          | 63 +++++++++++++++++++++++\n 2 files changed, 82 insertions(+), 11 deletions(-)"
+}

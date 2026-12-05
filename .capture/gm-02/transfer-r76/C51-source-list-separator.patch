@@ -1,0 +1,73 @@
+commit db9caeb626682f794d097f48471168b29abbf2f9
+Author: FedorMilovanov <258225528+FedorMilovanov@users.noreply.github.com>
+Date:   Sat Dec 5 06:56:16 2026 +0000
+
+    fix(w39): a source list that hides every source prints no separator (РЕД.111)
+    
+    The sources-method projection fails closed on purpose: a title, a locator or
+    even a URL can disclose a twist, so at a low spoiler level it can filter out
+    every source. SourcesMethodModuleView rendered <ol className="filmSourceList">
+    unconditionally, and that list owns border-top:1px solid plus
+    margin:clamp(2rem,5vw,4rem) 0 0. With zero items it painted a full-width rule
+    over an empty box and opened the margin above it.
+    
+    Measured at the default level NONE, on A4 with printBackground:false: fast,
+    pilot and second each printed a 510.75pt rule with nothing under it — on fast
+    p21, pilot p14 and second p4 it was the last ink on the sheet. On screen the
+    same rule measured 746.36px at 1440. 12 of 20 route x spoiler-level cases
+    dangled, and an empty <ol> is also a list landmark with no items for AT.
+    
+    Render the collection only when it has members, the convention the rest of this
+    file already follows (anchors.length === 0, pressureAssessments.length > 0).
+    The separator stays on the list, so a populated list is untouched.
+    
+    Evidence: 164 sheets before and after, every page's text identical, hairline
+    inventory -3 +0; A/A control -0 +0. Screen A/B over 70 cases: 15 changed, each
+    removing exactly the empty <ol>, horizontal geometry otherwise identical, 55
+    untouched. Spoiler sweep 12 -> 0 dangling. Perturbation 16/16, mutation 12/12.
+    Gates: regression 217/217 (+1), style contract 84 files, node 159/159,
+    typecheck clean, eslint/oxlint clean on src and tests, build ok.
+    
+    Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+
+diff --git a/src/components/film-modules/module-components.tsx b/src/components/film-modules/module-components.tsx
+index 33b4cbc..1026b4b 100644
+--- a/src/components/film-modules/module-components.tsx
++++ b/src/components/film-modules/module-components.tsx
+@@ -531,17 +531,25 @@ export function SourcesMethodModuleView({ module }: { module: SourcesMethodModul
+         <p className="sectionIntro">Ещё {module.hiddenSourceCount} источников скрыто до полного уровня спойлеров: заголовки и описания могут раскрывать сюжет.</p>
+       ) : null}
+       <p className="sectionIntro">Внешние страницы могут содержать спойлеры, даже если название ссылки их не раскрывает.</p>
+-      <ol className="filmSourceList">
+-        {module.sources.map((source) => (
+-          <li key={source.id}>
+-            <span className="microLabel">{sourceKindLabels[source.kind]}{source.researchRole ? ` · ${researchSourceRoleLabels[source.researchRole]}` : ""}</span>
+-            <div>
+-              {source.href ? <a href={source.href}>{source.label}</a> : <strong>{source.label}</strong>}
+-              {source.locator ? <p>{source.locator}</p> : null}
+-            </div>
+-          </li>
+-        ))}
+-      </ol>
++      {/* РЕД.111. The sources-method projection fails closed: at a low spoiler
++          level it can hide every source. An empty list still paints its
++          border-top separator and opens clamp(2rem,5vw,4rem) of margin, so the
++          reader gets a full-width rule with nothing under it — on paper it
++          lands alone on a trailing sheet. Render the list only when it has
++          items, as the other collections in this file already do. */}
++      {module.sources.length > 0 ? (
++        <ol className="filmSourceList">
++          {module.sources.map((source) => (
++            <li key={source.id}>
++              <span className="microLabel">{sourceKindLabels[source.kind]}{source.researchRole ? ` · ${researchSourceRoleLabels[source.researchRole]}` : ""}</span>
++              <div>
++                {source.href ? <a href={source.href}>{source.label}</a> : <strong>{source.label}</strong>}
++                {source.locator ? <p>{source.locator}</p> : null}
++              </div>
++            </li>
++          ))}
++        </ol>
++      ) : null}
+     </section>
+   );
+ }

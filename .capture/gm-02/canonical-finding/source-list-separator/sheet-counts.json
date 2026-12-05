@@ -1,0 +1,55 @@
+{
+ "b2": {
+  "truman": 19,
+  "making": 75,
+  "fast": 21,
+  "pilot": 14,
+  "second": 4,
+  "methodology": 6,
+  "home": 4,
+  "films": 1,
+  "living-frame": 5,
+  "six-lenses": 3,
+  "moral-lens": 2,
+  "scene-autopsy": 4,
+  "narrative": 3,
+  "observatory": 3
+ },
+ "fixed": {
+  "truman": 19,
+  "making": 75,
+  "fast": 21,
+  "pilot": 14,
+  "second": 4,
+  "methodology": 6,
+  "home": 4,
+  "films": 1,
+  "living-frame": 5,
+  "six-lenses": 3,
+  "moral-lens": 2,
+  "scene-autopsy": 4,
+  "narrative": 3,
+  "observatory": 3
+ },
+ "aa": {
+  "truman": 19,
+  "making": 75,
+  "fast": 21,
+  "pilot": 14,
+  "second": 4,
+  "methodology": 6,
+  "home": 4,
+  "films": 1,
+  "living-frame": 5,
+  "six-lenses": 3,
+  "moral-lens": 2,
+  "scene-autopsy": 4,
+  "narrative": 3,
+  "observatory": 3
+ },
+ "totals": {
+  "b2": 164,
+  "fixed": 164,
+  "aa": 164
+ }
+}

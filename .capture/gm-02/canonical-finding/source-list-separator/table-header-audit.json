@@ -1,0 +1,270 @@
+{
+ "base": {
+  "truman": [
+   {
+    "table": "filmSceneTableWrap",
+    "chain": "table < div.filmSceneTableWrap < section.sectionShell < details.sectionShell",
+    "theadDisplay": "table-header-group",
+    "headerText": "Сцена и опоры | # | Начало | Состояние",
+    "bodyRowCount": 6,
+    "height": 1058,
+    "sheets": [
+     {
+      "sheet": 1,
+      "headerCellsFound": 1,
+      "headerCells": 4,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 8,
+      "headerCellsFound": 4,
+      "headerCells": 4,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 9,
+      "headerCellsFound": 4,
+      "headerCells": 4,
+      "firstBodyRow": false
+     }
+    ]
+   },
+   {
+    "table": "evidenceRegisterWrap",
+    "chain": "table < div.evidenceRegisterWrap < div.evidenceRegister < section.sectionShell",
+    "theadDisplay": "none",
+    "headerText": "Запись | Таймкод | Сцена | Основа | Итог",
+    "bodyRowCount": 7,
+    "height": 1994,
+    "sheets": [
+     {
+      "sheet": 2,
+      "headerCellsFound": 2,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 3,
+      "headerCellsFound": 2,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 4,
+      "headerCellsFound": 2,
+      "headerCells": 5,
+      "firstBodyRow": true
+     },
+     {
+      "sheet": 6,
+      "headerCellsFound": 1,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 7,
+      "headerCellsFound": 1,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 8,
+      "headerCellsFound": 2,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 9,
+      "headerCellsFound": 1,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 11,
+      "headerCellsFound": 5,
+      "headerCells": 5,
+      "firstBodyRow": true
+     },
+     {
+      "sheet": 12,
+      "headerCellsFound": 4,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 13,
+      "headerCellsFound": 4,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 16,
+      "headerCellsFound": 1,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 18,
+      "headerCellsFound": 1,
+      "headerCells": 5,
+      "firstBodyRow": false
+     }
+    ]
+   }
+  ],
+  "fast": [
+   {
+    "table": "filmSceneTableWrap",
+    "chain": "table < div.filmSceneTableWrap < section.sectionShell < main",
+    "theadDisplay": "table-header-group",
+    "headerText": "Сцена и опоры | # | Начало | Состояние",
+    "bodyRowCount": 3,
+    "height": 873,
+    "sheets": [
+     {
+      "sheet": 3,
+      "headerCellsFound": 4,
+      "headerCells": 4,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 4,
+      "headerCellsFound": 4,
+      "headerCells": 4,
+      "firstBodyRow": false
+     }
+    ]
+   },
+   {
+    "table": "evidenceRegisterWrap",
+    "chain": "table < div.evidenceRegisterWrap < div.evidenceRegister < section.sectionShell",
+    "theadDisplay": "table-header-group",
+    "headerText": "Запись | Таймкод | Сцена | Основа | Итог",
+    "bodyRowCount": 10,
+    "height": 1954,
+    "sheets": [
+     {
+      "sheet": 1,
+      "headerCellsFound": 2,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 3,
+      "headerCellsFound": 2,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 4,
+      "headerCellsFound": 4,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 5,
+      "headerCellsFound": 4,
+      "headerCells": 5,
+      "firstBodyRow": true
+     },
+     {
+      "sheet": 6,
+      "headerCellsFound": 3,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 7,
+      "headerCellsFound": 3,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 8,
+      "headerCellsFound": 3,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 9,
+      "headerCellsFound": 3,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 10,
+      "headerCellsFound": 5,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 11,
+      "headerCellsFound": 5,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 12,
+      "headerCellsFound": 5,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 13,
+      "headerCellsFound": 5,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 14,
+      "headerCellsFound": 5,
+      "headerCells": 5,
+      "firstBodyRow": false
+     },
+     {
+      "sheet": 19,
+      "headerCellsFound": 1,
+      "headerCells": 5,
+      "firstBodyRow": false
+     }
+    ]
+   }
+  ],
+  "pilot": [
+   {
+    "table": "evidenceRegisterWrap",
+    "chain": "table < div.evidenceRegisterWrap < div.evidenceRegister < section.sectionShell",
+    "theadDisplay": "table-header-group",
+    "headerText": "Запись | Таймкод | Сцена | Основа | Итог",
+    "bodyRowCount": 2,
+    "height": 350,
+    "sheets": [
+     {
+      "sheet": 3,
+      "headerCellsFound": 3,
+      "headerCells": 5,
+      "firstBodyRow": true
+     },
+     {
+      "sheet": 4,
+      "headerCellsFound": 2,
+      "headerCells": 5,
+      "firstBodyRow": true
+     },
+     {
+      "sheet": 5,
+      "headerCellsFound": 2,
+      "headerCells": 5,
+      "firstBodyRow": true
+     },
+     {
+      "sheet": 6,
+      "headerCellsFound": 5,
+      "headerCells": 5,
+      "firstBodyRow": false
+     }
+    ]
+   }
+  ]
+ }
+}

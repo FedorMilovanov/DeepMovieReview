@@ -1,0 +1,88 @@
+{
+ "wave": "W39",
+ "finding": "РЕД.111",
+ "branch": {
+  "commit": "db9caeb626682f794d097f48471168b29abbf2f9",
+  "name": "arena/dcd061ab-deepmoviereview",
+  "regression": {
+   "runner": "node scripts/run-regression-tests.mjs",
+   "tests": 227,
+   "pass": 227,
+   "fail": 0,
+   "baselineAtParent": 226,
+   "added": 1
+  },
+  "regressionDirect": {
+   "runner": "npx tsx --test tests/regression.test.ts",
+   "tests": 217,
+   "pass": 217,
+   "fail": 0,
+   "baselineAtParent": 216
+  },
+  "styleContract": {
+   "runner": "node scripts/style-contract.mjs",
+   "cssFiles": 84,
+   "pass": true
+  },
+  "nodeSuites": {
+   "tests": 159,
+   "pass": 159,
+   "fail": 0
+  },
+  "typecheck": {
+   "runner": "npx tsc --noEmit",
+   "exit": 0
+  },
+  "eslint": {
+   "scope": "src tests",
+   "errors": 0,
+   "warnings": 0
+  },
+  "oxlint": {
+   "scope": "src tests",
+   "errors": 0,
+   "warnings": 0
+  },
+  "eslintRepoWide": {
+   "errors": 0,
+   "warnings": 8,
+   "note": "All 8 warnings pre-exist at the parent commit in archived probe scripts under .capture/ (W36-W38). Verified identical on a pristine HEAD worktree. Not introduced by this wave; archived evidence was not edited."
+  },
+  "build": {
+   "exit": 0,
+   "prerenderedRoutes": 25
+  }
+ },
+ "head": {
+  "commit": "1f32b3fcdf70f419a283d51f7914b21e79c5890b",
+  "pr": 160,
+  "regression": {
+   "runner": "node scripts/run-regression-tests.mjs",
+   "tests": 270,
+   "pass": 270,
+   "fail": 0,
+   "pristineHead": 265,
+   "addedByChain": 5
+  },
+  "styleContract": {
+   "cssFiles": 76,
+   "pass": true
+  },
+  "nodeSuites": {
+   "tests": 165,
+   "pass": 165,
+   "fail": 0
+  },
+  "build": {
+   "exit": 0
+  }
+ },
+ "mutation": {
+  "killed": 12,
+  "total": 12
+ },
+ "perturbation": {
+  "correct": 16,
+  "total": 16
+ }
+}

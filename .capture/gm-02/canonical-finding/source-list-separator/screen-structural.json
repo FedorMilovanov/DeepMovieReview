@@ -1,0 +1,1262 @@
+{
+ "cases": 70,
+ "changed": 15,
+ "allOk": true,
+ "detail": [
+  {
+   "case": [
+    "truman",
+    320
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "truman",
+    390
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "truman",
+    768
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "truman",
+    1024
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "truman",
+    1440
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "making",
+    320
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "making",
+    390
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "making",
+    768
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "making",
+    1024
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "making",
+    1440
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "fast",
+    320
+   ],
+   "changed": true,
+   "removed": 1,
+   "added": 0,
+   "onlyEmptyOlRemoved": true,
+   "heightChangesOnlyContainers": true,
+   "docHDelta": 16,
+   "heightRemoved": [
+    [
+     "DIV",
+     "appShell",
+     "27758",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "27241",
+     "\u0424\u0438\u043b\u044c\u043c\u044b\u0424\u043e\u0440\u0441\u0430\u0436\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430\u0446\u0438\u044f\u043f"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "1216",
+     "14 / \u041c\u0435\u0442\u043e\u0434 \u0438 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438\u0418\u0441"
+    ],
+    [
+     "OL",
+     "filmSourceList",
+     "1",
+     ""
+    ]
+   ],
+   "heightAdded": [
+    [
+     "DIV",
+     "appShell",
+     "27742",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "27225",
+     "\u0424\u0438\u043b\u044c\u043c\u044b\u0424\u043e\u0440\u0441\u0430\u0436\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430\u0446\u0438\u044f\u043f"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "1200",
+     "14 / \u041c\u0435\u0442\u043e\u0434 \u0438 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438\u0418\u0441"
+    ]
+   ]
+  },
+  {
+   "case": [
+    "fast",
+    390
+   ],
+   "changed": true,
+   "removed": 1,
+   "added": 0,
+   "onlyEmptyOlRemoved": true,
+   "heightChangesOnlyContainers": true,
+   "docHDelta": 16,
+   "heightRemoved": [
+    [
+     "DIV",
+     "appShell",
+     "24710",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "24193",
+     "\u0424\u0438\u043b\u044c\u043c\u044b\u0424\u043e\u0440\u0441\u0430\u0436\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430\u0446\u0438\u044f\u043f"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "1110",
+     "14 / \u041c\u0435\u0442\u043e\u0434 \u0438 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438\u0418\u0441"
+    ],
+    [
+     "OL",
+     "filmSourceList",
+     "1",
+     ""
+    ]
+   ],
+   "heightAdded": [
+    [
+     "DIV",
+     "appShell",
+     "24694",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "24177",
+     "\u0424\u0438\u043b\u044c\u043c\u044b\u0424\u043e\u0440\u0441\u0430\u0436\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430\u0446\u0438\u044f\u043f"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "1093",
+     "14 / \u041c\u0435\u0442\u043e\u0434 \u0438 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438\u0418\u0441"
+    ]
+   ]
+  },
+  {
+   "case": [
+    "fast",
+    768
+   ],
+   "changed": true,
+   "removed": 1,
+   "added": 0,
+   "onlyEmptyOlRemoved": true,
+   "heightChangesOnlyContainers": true,
+   "docHDelta": 23,
+   "heightRemoved": [
+    [
+     "DIV",
+     "appShell",
+     "18175",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "17833",
+     "\u0424\u0438\u043b\u044c\u043c\u044b\u0424\u043e\u0440\u0441\u0430\u0436\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430\u0446\u0438\u044f\u043f"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "874",
+     "14 / \u041c\u0435\u0442\u043e\u0434 \u0438 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438\u0418\u0441"
+    ],
+    [
+     "OL",
+     "filmSourceList",
+     "1",
+     ""
+    ]
+   ],
+   "heightAdded": [
+    [
+     "DIV",
+     "appShell",
+     "18152",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "17810",
+     "\u0424\u0438\u043b\u044c\u043c\u044b\u0424\u043e\u0440\u0441\u0430\u0436\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430\u0446\u0438\u044f\u043f"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "852",
+     "14 / \u041c\u0435\u0442\u043e\u0434 \u0438 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438\u0418\u0441"
+    ]
+   ]
+  },
+  {
+   "case": [
+    "fast",
+    1024
+   ],
+   "changed": true,
+   "removed": 1,
+   "added": 0,
+   "onlyEmptyOlRemoved": true,
+   "heightChangesOnlyContainers": true,
+   "docHDelta": 36,
+   "heightRemoved": [
+    [
+     "DIV",
+     "appShell",
+     "17571",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "17299",
+     "\u0424\u0438\u043b\u044c\u043c\u044b\u0424\u043e\u0440\u0441\u0430\u0436\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430\u0446\u0438\u044f\u043f"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "1018",
+     "14 / \u041c\u0435\u0442\u043e\u0434 \u0438 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438\u0418\u0441"
+    ],
+    [
+     "OL",
+     "filmSourceList",
+     "1",
+     ""
+    ]
+   ],
+   "heightAdded": [
+    [
+     "DIV",
+     "appShell",
+     "17535",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "17264",
+     "\u0424\u0438\u043b\u044c\u043c\u044b\u0424\u043e\u0440\u0441\u0430\u0436\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430\u0446\u0438\u044f\u043f"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "982",
+     "14 / \u041c\u0435\u0442\u043e\u0434 \u0438 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438\u0418\u0441"
+    ]
+   ]
+  },
+  {
+   "case": [
+    "fast",
+    1440
+   ],
+   "changed": true,
+   "removed": 1,
+   "added": 0,
+   "onlyEmptyOlRemoved": true,
+   "heightChangesOnlyContainers": true,
+   "docHDelta": 43,
+   "heightRemoved": [
+    [
+     "DIV",
+     "appShell",
+     "18778",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "18541",
+     "\u0424\u0438\u043b\u044c\u043c\u044b\u0424\u043e\u0440\u0441\u0430\u0436\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430\u0446\u0438\u044f\u043f"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "1068",
+     "14 / \u041c\u0435\u0442\u043e\u0434 \u0438 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438\u0418\u0441"
+    ],
+    [
+     "OL",
+     "filmSourceList",
+     "1",
+     ""
+    ]
+   ],
+   "heightAdded": [
+    [
+     "DIV",
+     "appShell",
+     "18735",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "18498",
+     "\u0424\u0438\u043b\u044c\u043c\u044b\u0424\u043e\u0440\u0441\u0430\u0436\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430\u0446\u0438\u044f\u043f"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "1024",
+     "14 / \u041c\u0435\u0442\u043e\u0434 \u0438 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438\u0418\u0441"
+    ]
+   ]
+  },
+  {
+   "case": [
+    "pilot",
+    320
+   ],
+   "changed": true,
+   "removed": 1,
+   "added": 0,
+   "onlyEmptyOlRemoved": true,
+   "heightChangesOnlyContainers": true,
+   "docHDelta": 16,
+   "heightRemoved": [
+    [
+     "DIV",
+     "appShell",
+     "17790",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "17273",
+     "\u0424\u0438\u043b\u044c\u043c\u044bPilot Film\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "996",
+     "TRANSPARENCYSources, edi"
+    ],
+    [
+     "OL",
+     "filmSourceList",
+     "1",
+     ""
+    ]
+   ],
+   "heightAdded": [
+    [
+     "DIV",
+     "appShell",
+     "17774",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "17257",
+     "\u0424\u0438\u043b\u044c\u043c\u044bPilot Film\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "980",
+     "TRANSPARENCYSources, edi"
+    ]
+   ]
+  },
+  {
+   "case": [
+    "pilot",
+    390
+   ],
+   "changed": true,
+   "removed": 1,
+   "added": 0,
+   "onlyEmptyOlRemoved": true,
+   "heightChangesOnlyContainers": true,
+   "docHDelta": 16,
+   "heightRemoved": [
+    [
+     "DIV",
+     "appShell",
+     "16946",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "16429",
+     "\u0424\u0438\u043b\u044c\u043c\u044bPilot Film\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "956",
+     "TRANSPARENCYSources, edi"
+    ],
+    [
+     "OL",
+     "filmSourceList",
+     "1",
+     ""
+    ]
+   ],
+   "heightAdded": [
+    [
+     "DIV",
+     "appShell",
+     "16930",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "16413",
+     "\u0424\u0438\u043b\u044c\u043c\u044bPilot Film\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "940",
+     "TRANSPARENCYSources, edi"
+    ]
+   ]
+  },
+  {
+   "case": [
+    "pilot",
+    768
+   ],
+   "changed": true,
+   "removed": 1,
+   "added": 0,
+   "onlyEmptyOlRemoved": true,
+   "heightChangesOnlyContainers": true,
+   "docHDelta": 22,
+   "heightRemoved": [
+    [
+     "DIV",
+     "appShell",
+     "14109",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "13767",
+     "\u0424\u0438\u043b\u044c\u043c\u044bPilot Film\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "721",
+     "TRANSPARENCYSources, edi"
+    ],
+    [
+     "OL",
+     "filmSourceList",
+     "1",
+     ""
+    ]
+   ],
+   "heightAdded": [
+    [
+     "DIV",
+     "appShell",
+     "14087",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "13745",
+     "\u0424\u0438\u043b\u044c\u043c\u044bPilot Film\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "698",
+     "TRANSPARENCYSources, edi"
+    ]
+   ]
+  },
+  {
+   "case": [
+    "pilot",
+    1024
+   ],
+   "changed": true,
+   "removed": 1,
+   "added": 0,
+   "onlyEmptyOlRemoved": true,
+   "heightChangesOnlyContainers": true,
+   "docHDelta": 35,
+   "heightRemoved": [
+    [
+     "DIV",
+     "appShell",
+     "13692",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "13421",
+     "\u0424\u0438\u043b\u044c\u043c\u044bPilot Film\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "732",
+     "TRANSPARENCYSources, edi"
+    ],
+    [
+     "OL",
+     "filmSourceList",
+     "1",
+     ""
+    ]
+   ],
+   "heightAdded": [
+    [
+     "DIV",
+     "appShell",
+     "13657",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "13385",
+     "\u0424\u0438\u043b\u044c\u043c\u044bPilot Film\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "697",
+     "TRANSPARENCYSources, edi"
+    ]
+   ]
+  },
+  {
+   "case": [
+    "pilot",
+    1440
+   ],
+   "changed": true,
+   "removed": 1,
+   "added": 0,
+   "onlyEmptyOlRemoved": true,
+   "heightChangesOnlyContainers": true,
+   "docHDelta": 43,
+   "heightRemoved": [
+    [
+     "DIV",
+     "appShell",
+     "15903",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "15666",
+     "\u0424\u0438\u043b\u044c\u043c\u044bPilot Film\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "914",
+     "TRANSPARENCYSources, edi"
+    ],
+    [
+     "OL",
+     "filmSourceList",
+     "1",
+     ""
+    ]
+   ],
+   "heightAdded": [
+    [
+     "DIV",
+     "appShell",
+     "15860",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "15622",
+     "\u0424\u0438\u043b\u044c\u043c\u044bPilot Film\u0418\u043b\u043b\u044e\u0441\u0442\u0440\u0430"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "871",
+     "TRANSPARENCYSources, edi"
+    ]
+   ]
+  },
+  {
+   "case": [
+    "second",
+    320
+   ],
+   "changed": true,
+   "removed": 1,
+   "added": 0,
+   "onlyEmptyOlRemoved": true,
+   "heightChangesOnlyContainers": true,
+   "docHDelta": 17,
+   "heightRemoved": [
+    [
+     "DIV",
+     "appShell",
+     "5605",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "5088",
+     "\u0424\u0438\u043b\u044c\u043c\u044bSecond Fixture\u0418\u043b\u043b\u044e"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "974",
+     "TRANSPARENCYSources, edi"
+    ],
+    [
+     "OL",
+     "filmSourceList",
+     "1",
+     ""
+    ]
+   ],
+   "heightAdded": [
+    [
+     "DIV",
+     "appShell",
+     "5588",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "5071",
+     "\u0424\u0438\u043b\u044c\u043c\u044bSecond Fixture\u0418\u043b\u043b\u044e"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "958",
+     "TRANSPARENCYSources, edi"
+    ]
+   ]
+  },
+  {
+   "case": [
+    "second",
+    390
+   ],
+   "changed": true,
+   "removed": 1,
+   "added": 0,
+   "onlyEmptyOlRemoved": true,
+   "heightChangesOnlyContainers": true,
+   "docHDelta": 16,
+   "heightRemoved": [
+    [
+     "DIV",
+     "appShell",
+     "5531",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "5014",
+     "\u0424\u0438\u043b\u044c\u043c\u044bSecond Fixture\u0418\u043b\u043b\u044e"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "934",
+     "TRANSPARENCYSources, edi"
+    ],
+    [
+     "OL",
+     "filmSourceList",
+     "1",
+     ""
+    ]
+   ],
+   "heightAdded": [
+    [
+     "DIV",
+     "appShell",
+     "5515",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "4998",
+     "\u0424\u0438\u043b\u044c\u043c\u044bSecond Fixture\u0418\u043b\u043b\u044e"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "918",
+     "TRANSPARENCYSources, edi"
+    ]
+   ]
+  },
+  {
+   "case": [
+    "second",
+    768
+   ],
+   "changed": true,
+   "removed": 1,
+   "added": 0,
+   "onlyEmptyOlRemoved": true,
+   "heightChangesOnlyContainers": true,
+   "docHDelta": 23,
+   "heightRemoved": [
+    [
+     "DIV",
+     "appShell",
+     "4813",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "4471",
+     "\u0424\u0438\u043b\u044c\u043c\u044bSecond Fixture\u0418\u043b\u043b\u044e"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "699",
+     "TRANSPARENCYSources, edi"
+    ],
+    [
+     "OL",
+     "filmSourceList",
+     "1",
+     ""
+    ]
+   ],
+   "heightAdded": [
+    [
+     "DIV",
+     "appShell",
+     "4790",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "4448",
+     "\u0424\u0438\u043b\u044c\u043c\u044bSecond Fixture\u0418\u043b\u043b\u044e"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "676",
+     "TRANSPARENCYSources, edi"
+    ]
+   ]
+  },
+  {
+   "case": [
+    "second",
+    1024
+   ],
+   "changed": true,
+   "removed": 1,
+   "added": 0,
+   "onlyEmptyOlRemoved": true,
+   "heightChangesOnlyContainers": true,
+   "docHDelta": 35,
+   "heightRemoved": [
+    [
+     "DIV",
+     "appShell",
+     "4403",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "4132",
+     "\u0424\u0438\u043b\u044c\u043c\u044bSecond Fixture\u0418\u043b\u043b\u044e"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "701",
+     "TRANSPARENCYSources, edi"
+    ],
+    [
+     "OL",
+     "filmSourceList",
+     "1",
+     ""
+    ]
+   ],
+   "heightAdded": [
+    [
+     "DIV",
+     "appShell",
+     "4368",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "4096",
+     "\u0424\u0438\u043b\u044c\u043c\u044bSecond Fixture\u0418\u043b\u043b\u044e"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "666",
+     "TRANSPARENCYSources, edi"
+    ]
+   ]
+  },
+  {
+   "case": [
+    "second",
+    1440
+   ],
+   "changed": true,
+   "removed": 1,
+   "added": 0,
+   "onlyEmptyOlRemoved": true,
+   "heightChangesOnlyContainers": true,
+   "docHDelta": 44,
+   "heightRemoved": [
+    [
+     "DIV",
+     "appShell",
+     "5518",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "5280",
+     "\u0424\u0438\u043b\u044c\u043c\u044bSecond Fixture\u0418\u043b\u043b\u044e"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "892",
+     "TRANSPARENCYSources, edi"
+    ],
+    [
+     "OL",
+     "filmSourceList",
+     "1",
+     ""
+    ]
+   ],
+   "heightAdded": [
+    [
+     "DIV",
+     "appShell",
+     "5474",
+     "CAUSTICS Beyond the fram"
+    ],
+    [
+     "MAIN",
+     "",
+     "5237",
+     "\u0424\u0438\u043b\u044c\u043c\u044bSecond Fixture\u0418\u043b\u043b\u044e"
+    ],
+    [
+     "SECTION",
+     "sectionShell sectionRule filmModule film",
+     "849",
+     "TRANSPARENCYSources, edi"
+    ]
+   ]
+  },
+  {
+   "case": [
+    "methodology",
+    320
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "methodology",
+    390
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "methodology",
+    768
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "methodology",
+    1024
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "methodology",
+    1440
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "home",
+    320
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "home",
+    390
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "home",
+    768
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "home",
+    1024
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "home",
+    1440
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "films",
+    320
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "films",
+    390
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "films",
+    768
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "films",
+    1024
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "films",
+    1440
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "living-frame",
+    320
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "living-frame",
+    390
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "living-frame",
+    768
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "living-frame",
+    1024
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "living-frame",
+    1440
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "six-lenses",
+    320
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "six-lenses",
+    390
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "six-lenses",
+    768
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "six-lenses",
+    1024
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "six-lenses",
+    1440
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "moral-lens",
+    320
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "moral-lens",
+    390
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "moral-lens",
+    768
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "moral-lens",
+    1024
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "moral-lens",
+    1440
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "scene-autopsy",
+    320
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "scene-autopsy",
+    390
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "scene-autopsy",
+    768
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "scene-autopsy",
+    1024
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "scene-autopsy",
+    1440
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "narrative",
+    320
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "narrative",
+    390
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "narrative",
+    768
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "narrative",
+    1024
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "narrative",
+    1440
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "observatory",
+    320
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "observatory",
+    390
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "observatory",
+    768
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "observatory",
+    1024
+   ],
+   "changed": false
+  },
+  {
+   "case": [
+    "observatory",
+    1440
+   ],
+   "changed": false
+  }
+ ]
+}

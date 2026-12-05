@@ -1,0 +1,91 @@
+{
+ "baseline": "pass",
+ "killed": 12,
+ "total": 12,
+ "results": [
+  {
+   "mutant": "M01 guard removed entirely (the original defect)",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "reason": "at TestContext.<anonymous> (/home/user/DeepMovieReview/tests/regression.test.ts:9805:10)"
+  },
+  {
+   "mutant": "M02 guard inverted: >= 0 is always true",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "reason": "at TestContext.<anonymous> (/home/user/DeepMovieReview/tests/regression.test.ts:9805:10)"
+  },
+  {
+   "mutant": "M03 guard tests the wrong collection (hiddenSourceCount)",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "reason": "at TestContext.<anonymous> (/home/user/DeepMovieReview/tests/regression.test.ts:9805:10)"
+  },
+  {
+   "mutant": "M04 off-by-one: > -1 always true",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "reason": "at TestContext.<anonymous> (/home/user/DeepMovieReview/tests/regression.test.ts:9805:10)"
+  },
+  {
+   "mutant": "M05 empty branch renders an empty fragment instead of null",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "reason": "at TestContext.<anonymous> (/home/user/DeepMovieReview/tests/regression.test.ts:9813:10)"
+  },
+  {
+   "mutant": "M06 empty branch renders an empty ol (landmark survives)",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "reason": "at TestContext.<anonymous> (/home/user/DeepMovieReview/tests/regression.test.ts:9813:10)"
+  },
+  {
+   "mutant": "M07 guard dropped but list kept (ternary head removed)",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "reason": "at TestContext.<anonymous> (/home/user/DeepMovieReview/tests/regression.test.ts:9805:10)"
+  },
+  {
+   "mutant": "M08 list maps a different array than the one tested",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "reason": "at TestContext.<anonymous> (/home/user/DeepMovieReview/tests/regression.test.ts:9818:10)"
+  },
+  {
+   "mutant": "M09 CSS :empty patch instead of removing the element",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "reason": "at TestContext.<anonymous> (/home/user/DeepMovieReview/tests/regression.test.ts:9805:10)"
+  },
+  {
+   "mutant": "M10 separator stripped from the list (populated lists lose their rule)",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "reason": "at TestContext.<anonymous> (/home/user/DeepMovieReview/tests/regression.test.ts:9827:10)"
+  },
+  {
+   "mutant": "M11 guard present but ol className renamed (rule escapes the owner)",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "reason": "at TestContext.<anonymous> (/home/user/DeepMovieReview/tests/regression.test.ts:9798:10)"
+  },
+  {
+   "mutant": "M12 guard uses a truthy object check that is always true",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "reason": "at TestContext.<anonymous> (/home/user/DeepMovieReview/tests/regression.test.ts:9805:10)"
+  }
+ ]
+}
