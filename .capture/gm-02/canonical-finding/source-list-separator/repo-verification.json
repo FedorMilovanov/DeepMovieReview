@@ -13,5 +13,35 @@
   "src/components/film-modules/module-components.tsx",
   "tests/regression.test.ts"
  ],
- "diffstat": "db9caeb fix(w39): a source list that hides every source prints no separator (РЕД.111)\n src/components/film-modules/module-components.tsx | 30 +++++++----\n tests/regression.test.ts                          | 63 +++++++++++++++++++++++\n 2 files changed, 82 insertions(+), 11 deletions(-)"
+ "diffstat": "db9caeb fix(w39): a source list that hides every source prints no separator (РЕД.111)\n src/components/film-modules/module-components.tsx | 30 +++++++----\n tests/regression.test.ts                          | 63 +++++++++++++++++++++++\n 2 files changed, 82 insertions(+), 11 deletions(-)",
+ "published": {
+  "pr": 160,
+  "commentId": 7433952263,
+  "url": "https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7433952263",
+  "reportBytes": 13438,
+  "reportCopy": "pr-160-report.md"
+ },
+ "archive": {
+  "directory": ".capture/gm-02/canonical-finding/source-list-separator",
+  "files": 41,
+  "recipeSection": "§43",
+  "analysisSection": "§55",
+  "series": [
+   "C51",
+   "C51b"
+  ],
+  "hub": {
+   "tiles": 48,
+   "hrefs": 494,
+   "broken": 0
+  },
+  "tar": {
+   "name": "gm-02-transfer-r76.tar.gz",
+   "bytes": 534831,
+   "entries": 92,
+   "containsItself": false
+  }
+ },
+ "archiveCommit": "eafe588",
+ "pushed": "4aa794d..eafe588"
 }
