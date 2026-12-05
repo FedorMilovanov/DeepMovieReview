@@ -1,0 +1,61 @@
+{
+ "branch": {
+  "commit": "263435d",
+  "parent": "147749b",
+  "styleContract": {
+   "passed": true,
+   "cssFiles": 84
+  },
+  "regressionRunner": {
+   "tests": 229,
+   "pass": 229,
+   "fail": 0,
+   "parentTests": 228,
+   "added": 1
+  },
+  "nodeTestSuites": {
+   "tests": 159,
+   "pass": 159,
+   "fail": 0
+  },
+  "tscNoEmit": 0,
+  "eslintSrcTestsMaxWarnings0": 0,
+  "oxlint": {
+   "warnings": 0,
+   "errors": 0,
+   "files": 156
+  },
+  "nextBuild": "ok"
+ },
+ "head": {
+  "pr": 160,
+  "commit": "14e21cfcfba90504874504aa4b35b3670e851bba",
+  "previousKnownHead": "1aff70f26a1b1b0310aee8e30e23719aa593c600",
+  "newCommitsSincePrevious": [
+   "911a99d revert(fonts): self-hosting plus preload broke WebKit load; keep the landing fix",
+   "14e21cf revert(fonts): withdraw self-hosting plus preload, keep the measured record"
+  ],
+  "styleContract": {
+   "passed": true,
+   "cssFiles": 76
+  },
+  "regressionRunnerPristine": {
+   "tests": 265,
+   "pass": 265,
+   "fail": 0
+  },
+  "regressionRunnerChained": {
+   "tests": 272,
+   "pass": 272,
+   "fail": 0,
+   "added": 7
+  },
+  "nodeTestSuites": {
+   "tests": 169,
+   "pass": 169,
+   "fail": 0
+  },
+  "nextBuild": "ok",
+  "toolchainNote": "node_modules/minimatch must be copied from /tmp/mm10/node_modules/minimatch (11.0.10), not /tmp/mm10 itself; the wrapper directory has no index.js and lint-toolchain.test.mjs fails to load eslint-plugin-jsx-a11y-x without it."
+ }
+}

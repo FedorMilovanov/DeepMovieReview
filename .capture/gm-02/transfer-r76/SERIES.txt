@@ -56,3 +56,6 @@ C51b-source-list-separator-test.patch
 
 C52-frame-width.patch
 C52b-frame-width-test.patch
+
+C53-frame-floor.patch
+C53b-frame-floor-test.patch

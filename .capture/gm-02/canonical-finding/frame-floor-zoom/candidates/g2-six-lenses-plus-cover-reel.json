@@ -1,0 +1,1 @@
+{"six-lenses": "div[class$=\"_frame\"] { min-height: 38.75rem; }\n@media (max-width: 1080px) { div[class$=\"_frame\"] { min-height: 35rem; } }\n@media (max-width: 680px) { div[class$=\"_frame\"] { min-height: 470px; } }\n@media print { div[class$=\"_frame\"] { min-height: 0; overflow: visible; } }", "home": ".coverReelLink { min-height: 6rem; }"}

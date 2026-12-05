@@ -1,0 +1,70 @@
+{
+ "pr": 160,
+ "head": "14e21cfcfba90504874504aa4b35b3670e851bba",
+ "worktree": "/tmp/dmr-c53",
+ "chain": [
+  "C43",
+  "C43b",
+  "C48",
+  "C48b",
+  "C49",
+  "C49b",
+  "C50",
+  "C50b",
+  "C51",
+  "C51b",
+  "C52",
+  "C52b",
+  "C53",
+  "C53b"
+ ],
+ "applyMode": {
+  "C48b": "append_patch.py",
+  "others": "git apply"
+ },
+ "blocked": {
+  "patch": "C40-lab-entries-on-paper.patch",
+  "reason": "relationship-observatory hunk needs `.selectedEvent, .dimensionTable { forced-color-adjust: auto; }`, absent on this head; git apply is all-or-nothing so the living-frame hunk cannot land alone.",
+  "consequence": "the head's six-lenses-lab.module.css lacks the \u0420\u0415\u0414.100 @media print block, including `.frame { min-height: 0; overflow: visible; }`."
+ },
+ "carrierEquivalence": {
+  "fileBytesAbovePaperBlock": 9354,
+  "identicalAbovePaperBlock": true,
+  "frameRulesOnBranch": 4,
+  "frameRulesOnHead": 3,
+  "headRulesVerbatimSubsetOfBranch": true,
+  "missingRule": ".frame { min-height: 0; overflow: visible; }",
+  "guardBlockBytes": 4330,
+  "guardBlockIdentical": true
+ },
+ "liveAB": {
+  "withC53": {
+   "port": 3236,
+   "cases": 330,
+   "losing": 0,
+   "charsLost": 0
+  },
+  "withoutC53": {
+   "port": 3237,
+   "cases": 330,
+   "losing": 87,
+   "charsLost": 3622,
+   "byZoom": {
+    "1.5": 6,
+    "2": 24,
+    "2.5": 27,
+    "3": 30
+   }
+  },
+  "guardWithoutCarrier": {
+   "tests": 272,
+   "pass": 271,
+   "fail": 1
+  },
+  "guardAfterRestore": {
+   "tests": 272,
+   "pass": 272,
+   "fail": 0
+  }
+ }
+}

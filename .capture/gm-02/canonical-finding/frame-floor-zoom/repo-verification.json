@@ -1,0 +1,36 @@
+{
+ "wave": 41,
+ "finding": "РЕД.113",
+ "branch": "arena/dcd061ab-deepmoviereview",
+ "base": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+ "productCommit": "263435d",
+ "productParent": "147749b",
+ "productDiffstat": "2 files changed, 97 insertions(+), 2 deletions(-)",
+ "carrier": "src/components/labs/six-lenses-lab.module.css",
+ "guard": "tests/regression.test.ts :: \"the six-lenses diagram scales its height floor with the type it carries\"",
+ "guardBytes": 4330,
+ "transfer": {
+  "pair": [
+   "C53-frame-floor.patch",
+   "C53b-frame-floor-test.patch"
+  ],
+  "pr": 160,
+  "rehearsedOn": "14e21cfcfba90504874504aa4b35b3670e851bba"
+ },
+ "archiveFiles": 59,
+ "recipeSection": "§45",
+ "analysisSection": "§57",
+ "hub": {
+  "tiles": 54,
+  "hrefs": 601,
+  "broken": 0
+ },
+ "tar": {
+  "name": "gm-02-transfer-r76.tar.gz",
+  "entries": 96,
+  "selfInclusion": 0
+ },
+ "published": false,
+ "prCommentId": null,
+ "pushed": false
+}

@@ -1,0 +1,4 @@
+div[class$="_frame"] { min-height: 38.75rem; }
+@media (max-width: 1080px) { div[class$="_frame"] { min-height: 35rem; } }
+@media (max-width: 680px) { div[class$="_frame"] { min-height: 470px; } }
+@media print { div[class$="_frame"] { min-height: 0; overflow: visible; } }

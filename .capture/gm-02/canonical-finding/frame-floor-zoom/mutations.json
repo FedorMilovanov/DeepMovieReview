@@ -1,0 +1,96 @@
+{
+ "killed": 14,
+ "total": 14,
+ "criterion": "the РЕД.113 guard itself must appear in the runner's failing-tests section; a build break or another test failing does not count",
+ "pristine": {
+  "exit": 0,
+  "guardFailing": false
+ },
+ "carrierRestored": true,
+ "mutants": [
+  {
+   "name": "base floor back to px",
+   "from": "min-height: 38.75rem;",
+   "to": "min-height: 620px;",
+   "result": "KILLED"
+  },
+  {
+   "name": "base floor wrong rem value",
+   "from": "min-height: 38.75rem;",
+   "to": "min-height: 30rem;",
+   "result": "KILLED"
+  },
+  {
+   "name": "base floor right number, px",
+   "from": "min-height: 38.75rem;",
+   "to": "min-height: 38.75px;",
+   "result": "KILLED"
+  },
+  {
+   "name": "base floor dropped",
+   "from": "min-height: 38.75rem;",
+   "to": "",
+   "result": "KILLED"
+  },
+  {
+   "name": "base floor 40rem (not 620px)",
+   "from": "min-height: 38.75rem;",
+   "to": "min-height: 40rem;",
+   "result": "KILLED"
+  },
+  {
+   "name": "base clip removed",
+   "from": "overflow: hidden",
+   "to": "overflow: visible",
+   "result": "KILLED"
+  },
+  {
+   "name": "base isolation removed",
+   "from": "isolation: isolate",
+   "to": "",
+   "result": "KILLED"
+  },
+  {
+   "name": "narrow floor back to px",
+   "from": ".frame { min-height: 35rem; }",
+   "to": ".frame { min-height: 560px; }",
+   "result": "KILLED"
+  },
+  {
+   "name": "narrow floor too small",
+   "from": ".frame { min-height: 35rem; }",
+   "to": ".frame { min-height: 25rem; }",
+   "result": "KILLED"
+  },
+  {
+   "name": "narrow floor dropped",
+   "from": ".frame { min-height: 35rem; }",
+   "to": ".frame { }",
+   "result": "KILLED"
+  },
+  {
+   "name": "narrow floor equals base",
+   "from": ".frame { min-height: 35rem; }",
+   "to": ".frame { min-height: 38.75rem; }",
+   "result": "KILLED"
+  },
+  {
+   "name": "phone floor becomes diseased",
+   "from": ".frame { min-height: 470px; }",
+   "to": ".frame { min-height: 560px; }",
+   "result": "KILLED"
+  },
+  {
+   "name": "phone text unhidden",
+   "from": ".annotation > div { display: none }",
+   "to": ".annotation > div { display: block }",
+   "result": "KILLED"
+  },
+  {
+   "name": "annotation back in flow",
+   "from": ".annotation { position: absolute",
+   "to": ".annotation { position: static",
+   "result": "KILLED"
+  }
+ ]
+}

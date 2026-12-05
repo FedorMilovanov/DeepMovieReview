@@ -1,0 +1,7 @@
+{
+ "cases": 70,
+ "changed": 0,
+ "changedCases": [],
+ "elementsCompared": 33091,
+ "note": "els is the full per-element identity+geometry corpus (tag|class|x|y|w|h|text); equality is byte equality of that corpus"
+}
