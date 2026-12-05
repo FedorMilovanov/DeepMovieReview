@@ -1,0 +1,1536 @@
+{
+  "baseline": "http://127.0.0.1:4166",
+  "candidate": "http://127.0.0.1:4165",
+  "rounds": 10,
+  "fontDelayMs": 700,
+  "cpuRate": 1,
+  "widths": [
+    768,
+    1280
+  ],
+  "tolerancePx": 3,
+  "completed": true,
+  "results": [
+    {
+      "round": 1,
+      "width": 768,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 1,
+      "width": 768,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 1,
+      "width": 1280,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 1,
+      "width": 1280,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 2,
+      "width": 768,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 2,
+      "width": 768,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 2,
+      "width": 1280,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 2,
+      "width": 1280,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 3,
+      "width": 768,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 3,
+      "width": 768,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 194.25,
+        "scrollY": 17111,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 194.25,
+          "scrollY": 17111,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 194.25,
+          "scrollY": 17111,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 194.25,
+          "scrollY": 17111,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 3,
+      "width": 1280,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 3,
+      "width": 1280,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 4,
+      "width": 768,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 4,
+      "width": 768,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 4,
+      "width": 1280,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.734375,
+        "scrollY": 18555,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.734375,
+          "scrollY": 18555,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.734375,
+          "scrollY": 18555,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.734375,
+          "scrollY": 18555,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 4,
+      "width": 1280,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 5,
+      "width": 768,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 5,
+      "width": 768,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 5,
+      "width": 1280,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 5,
+      "width": 1280,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 6,
+      "width": 768,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 6,
+      "width": 768,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 6,
+      "width": 1280,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 6,
+      "width": 1280,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 7,
+      "width": 768,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 7,
+      "width": 768,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 7,
+      "width": 1280,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 7,
+      "width": 1280,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 8,
+      "width": 768,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 8,
+      "width": 768,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 8,
+      "width": 1280,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 8,
+      "width": 1280,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 9,
+      "width": 768,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 9,
+      "width": 768,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 9,
+      "width": 1280,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 9,
+      "width": 1280,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 10,
+      "width": 768,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 10,
+      "width": 768,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.59375,
+        "scrollY": 16456,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.59375,
+          "scrollY": 16456,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 10,
+      "width": 1280,
+      "variant": "candidate",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    },
+    {
+      "round": 10,
+      "width": 1280,
+      "variant": "baseline",
+      "delayedFonts": 6,
+      "beforeFontWait": {
+        "top": 193.953125,
+        "scrollY": 17635,
+        "fonts": "loaded"
+      },
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": 193.953125,
+          "scrollY": 17635,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ],
+      "initialPass": true,
+      "geometryPass": true,
+      "fontsLoaded": true,
+      "pass": true
+    }
+  ],
+  "errors": []
+}
