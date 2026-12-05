@@ -14,5 +14,35 @@
   "tests/regression.test.ts"
  ],
  "diffstat": "0aca522 fix(w40): the living frame fills its track instead of inventing a width (РЕД.112)\n src/components/labs/living-frame-lab.module.css | 13 +++++\n tests/regression.test.ts                        | 73 +++++++++++++++++++++++++\n 2 files changed, 86 insertions(+)",
- "conventionSource": "src/styles/home/hero.css:87 — the same mechanism and cure, already documented for .livingFrame"
+ "conventionSource": "src/styles/home/hero.css:87 — the same mechanism and cure, already documented for .livingFrame",
+ "published": {
+  "pr": 160,
+  "commentId": 7435235219,
+  "url": "https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7435235219",
+  "reportBytes": 12135,
+  "reportCopy": "pr-160-report.md"
+ },
+ "archive": {
+  "directory": ".capture/gm-02/canonical-finding/frame-width-transfer",
+  "files": 42,
+  "recipeSection": "§44",
+  "analysisSection": "§56",
+  "series": [
+   "C52",
+   "C52b"
+  ],
+  "hub": {
+   "tiles": 51,
+   "hrefs": 540,
+   "broken": 0
+  },
+  "tar": {
+   "name": "gm-02-transfer-r76.tar.gz",
+   "bytes": 539554,
+   "entries": 94,
+   "containsItself": false
+  }
+ },
+ "archiveCommit": "c916441",
+ "pushed": "2e3803f..c916441"
 }
