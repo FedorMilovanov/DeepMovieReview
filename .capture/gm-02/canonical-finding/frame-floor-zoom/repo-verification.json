@@ -17,7 +17,7 @@
   "pr": 160,
   "rehearsedOn": "14e21cfcfba90504874504aa4b35b3670e851bba"
  },
- "archiveFiles": 59,
+ "archiveFiles": 60,
  "recipeSection": "§45",
  "analysisSection": "§57",
  "hub": {
@@ -30,7 +30,11 @@
   "entries": 96,
   "selfInclusion": 0
  },
- "published": false,
- "prCommentId": null,
- "pushed": false
+ "published": true,
+ "prCommentId": 7442240471,
+ "pushed": true,
+ "archiveCommit": "d0f8020",
+ "prCommentUrl": "https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7442240471",
+ "prCommentBytes": 14546,
+ "pushedRange": "147749b..d0f8020"
 }
