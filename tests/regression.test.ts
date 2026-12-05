@@ -9829,3 +9829,76 @@ test("a source list that hides every source prints no separator", () => {
   assert.ok(!/\.filmSourceList:empty/.test(styles),
     `${stylesPath}: do not paper over an empty list with :empty — remove it at the owner`);
 });
+
+test("the living frame fills its track instead of inventing a width from its height floor", () => {
+  // РЕД.112. `.frame` pairs `aspect-ratio` with a definite `min-height`. With
+  // `width:auto` the ratio is free to transfer that height back into the WIDTH
+  // once the track is too narrow to reach the height at the ratio:
+  //   below 720px: 390px * 4/3   = 520px
+  //   above 720px: 310px * 2.39  = 740.9px
+  // The frame then overflows its own section — measured 232px at a 320px
+  // viewport — and `.appShell{overflow:clip}` cuts it with no scrollbar, so
+  // document.scrollWidth equals clientWidth and every page-level spill check
+  // reports clean. Measured character loss against the viewport edge:
+  //   320px  caption lost "hority" (…AUTHORITY)
+  //   360px  caption lost "ty"
+  //   721px  caption lost "rity", meta line lost "TION"
+  //   740px  caption lost "y",    meta line lost "N"
+  // 721px is a breakpoint cliff: at 720 the frame fits exactly (675.2 in 675.2),
+  // at 721 it jumps to 740.9 inside 677.8.
+  //
+  // home/hero.css already documents this exact mechanism and its cure for
+  // .livingFrame. The lab's own frame was missed. The invariant is the one the
+  // hero states: a frame that keeps a height floor must declare a definite
+  // inline size, so the ratio can only ever derive the height.
+  const path = "src/components/labs/living-frame-lab.module.css";
+  const raw = readFileSync(path, "utf8");
+  const css = raw.replace(/\/\*[\s\S]*?\*\//g, "");
+
+  // Every rule whose selector is exactly `.frame` (the base and any media
+  // override), collected with its body. A selector list or a descendant
+  // selector is not the frame itself.
+  const rules = [];
+  for (const m of css.matchAll(/(^|[}\s,])\.frame\s*\{([^}]*)\}/g)) {
+    rules.push(m[2]);
+  }
+  assert.ok(rules.length > 0, `${path}: the .frame rule must exist`);
+
+  const base = rules.find((body) => /aspect-ratio:\s*2\.39\s*\/\s*1/.test(body));
+  assert.ok(base, `${path}: the base .frame rule keeps the owner's 2.39:1 crop`);
+
+  // The definite inline size must be on the base rule, so every breakpoint
+  // override inherits it. Putting width:100% only inside the narrow media query
+  // would leave the 721-787px band transferring.
+  assert.match(base, /(?:^|[;\s])width:\s*100%/,
+    `${path}: .frame must pin its used width to the track (width:100%)`);
+  assert.match(base, /(?:^|[;\s])min-width:\s*0/,
+    `${path}: .frame must not carry an auto minimum that reopens the transfer`);
+
+  // The height floor is deliberate art direction and must survive; the fix is
+  // not "delete min-height".
+  assert.match(base, /min-height:\s*310px/,
+    `${path}: the base height floor is preserved`);
+  const narrow = rules.find((body) => /aspect-ratio:\s*4\s*\/\s*3/.test(body));
+  assert.ok(narrow, `${path}: the narrow crop override must still exist`);
+  assert.match(narrow, /min-height:\s*390px/,
+    `${path}: the narrow height floor is preserved`);
+
+  // No .frame rule may reintroduce an auto inline size, which would hand the
+  // ratio back the freedom to set the width.
+  for (const body of rules) {
+    assert.ok(!/(?:^|[;\s])(?:width|inline-size):\s*auto/.test(body),
+      `${path}: .frame must never return to width:auto — the ratio would set the width again`);
+    assert.ok(!/(?:^|[;\s])(?:max-width|inline-size):\s*none/.test(body),
+      `${path}: .frame must not be left unbounded`);
+  }
+
+  // The sibling that established the convention must still honour it, so the
+  // two frames cannot drift apart.
+  const heroPath = "src/styles/home/hero.css";
+  const hero = readFileSync(heroPath, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const heroRule = hero.match(/\.livingFrame\s*\{[^}]*\}/);
+  assert.ok(heroRule, `${heroPath}: .livingFrame must exist`);
+  assert.match(heroRule[0], /(?:^|[;\s{])width:\s*100%/,
+    `${heroPath}: the shared cinematic frame keeps the same pinned width`);
+});

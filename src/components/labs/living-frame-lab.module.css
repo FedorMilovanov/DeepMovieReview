@@ -111,6 +111,19 @@
   overflow: hidden;
   aspect-ratio: 2.39 / 1;
   min-height: 310px;
+  /* РЕД.112. Pin the used width to the containing block, exactly as
+     home/hero.css does for .livingFrame. With `width:auto` the ratio is free to
+     transfer the definite min-height back into the WIDTH once the track is too
+     narrow to reach that height at the ratio: 390px * 4/3 = 520px below 720px,
+     and 310px * 2.39 = 740.9px above it. The frame then overflows its own
+     section by up to 232px and `.appShell{overflow:clip}` cuts it with no
+     scrollbar, so document.scrollWidth never reports a spill. Measured losses:
+     at 320px the caption lost "hority" from AUTHORITY, at 360px "ty"; at 721px
+     the caption lost "rity" and the meta line "TION". With width:100% the frame
+     fills its track and honours the ratio whenever the track allows, falling
+     back to the min-height floor when it does not. */
+  width: 100%;
+  min-width: 0;
   border: 1px solid var(--stroke-strong);
   background: #050505;
   box-shadow: 0 55px 140px rgba(0, 0, 0, 0.56);
