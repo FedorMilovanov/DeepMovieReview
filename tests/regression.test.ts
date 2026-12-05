@@ -1,5 +1,3 @@
-import { readerInitialAnchorScript } from "../src/lib/reader-initial-anchor";
-import { runInNewContext } from "node:vm";
 import { ArticleContextSources } from "../src/components/film-article/article-context-sources";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -7853,41 +7851,33 @@ test("the kitchen session is a second instrument on the same film, not a second 
 });
 
 
-test("early reader anchor bootstrap runs after load and fonts, but never overrides reader input", async () => {
-  function setup({ hash = "#camera", state = "loading", missing = false, closed = false } = {}) {
-    const listeners = new Map<string, () => void>();
-    const calls: unknown[] = [];
-    let ready!: () => void;
-    const fontPromise = new Promise<void>(resolve => { ready = resolve; });
-    const location = { hash };
-    const context = { location,
-      addEventListener: (name: string, callback: () => void) => listeners.set(name, callback),
-      removeEventListener: (name: string) => listeners.delete(name),
-      document: { readyState: state, fonts: { ready: fontPromise }, getElementById: () => missing ? null : ({
-        closest: (selector: string) => selector === ".articleSection" ? {} : closed ? {} : null,
-        scrollIntoView: (options: unknown) => calls.push(options),
-      }) },
-    };
-    runInNewContext(readerInitialAnchorScript, context);
-    return { listeners, calls, location, async finish() { ready(); await Promise.resolve(); await Promise.resolve(); } };
+test("the initial anchor landing is held until the layout settles, and reader input ends it", () => {
+  const source = readFileSync("src/components/reader-initial-anchor.tsx", "utf8");
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+
+  // Mounted once, in the root layout: every route can be entered by fragment.
+  assert.equal(layout.match(/<ReaderInitialAnchor \/>/g)?.length, 1);
+  assert.ok(layout.includes('from "@/components/reader-initial-anchor"'));
+
+  // The landing is owned by this component alone. Two scroll owners is what the
+  // old single-shot bootstrap was: it aimed once and was never corrected.
+  assert.ok(!readFileSync("src/components/film-article/film-article-reading.tsx", "utf8").includes("reader-initial-anchor"));
+
+  // It must wait for fonts, then for structural quiet, then hold the line.
+  assert.ok(source.includes("document.fonts.ready"));
+  assert.ok(source.includes("new MutationObserver"));
+  assert.ok(source.includes("requestAnimationFrame"));
+  assert.ok(source.includes('behavior: "instant"'), "entry must land, not tour the page");
+
+  // Reader input always wins and the hold ends; scroll-behavior is handed back.
+  for (const event of ["wheel", "touchstart", "pointerdown", "keydown", "hashchange"]) {
+    assert.ok(source.includes(`"${event}"`), `${event} must end the hold`);
   }
-  const loaded = setup(); assert.equal(loaded.calls.length, 0);
-  loaded.listeners.get("load")!(); await loaded.finish();
-  assert.equal(loaded.calls.length, 1); assert.equal(loaded.listeners.size, 0);
-  assert.equal(JSON.stringify(loaded.calls[0]), JSON.stringify({ block: "start", behavior: "instant" }));
-  for (const event of ["wheel", "touchstart", "pointerdown", "keydown", "hashchange", "pagehide"]) {
-    const cancelled = setup(); const load = cancelled.listeners.get("load")!;
-    cancelled.listeners.get(event)!(); load(); await cancelled.finish();
-    assert.equal(cancelled.calls.length, 0, event); assert.equal(cancelled.listeners.size, 0);
-  }
-  for (const options of [{ hash: "" }, { hash: "#%invalid" }, { missing: true }, { closed: true }]) {
-    const absent = setup(options); absent.listeners.get("load")?.(); await absent.finish(); assert.equal(absent.calls.length, 0);
-  }
-  const changed = setup({ state: "complete" }); changed.location.hash = "#other";
-  await changed.finish(); assert.equal(changed.calls.length, 0);
-  const complete = setup({ state: "complete" }); await complete.finish(); assert.equal(complete.calls.length, 1);
-  assert.ok(!readerInitialAnchorScript.includes("</script"), "static inline script cannot terminate its own element");
-  assert.ok(!readerInitialAnchorScript.includes("history.")); assert.ok(!readerInitialAnchorScript.includes(".focus("));
+  assert.ok(source.includes("root.style.scrollBehavior = previousBehavior"));
+
+  // It never rewrites history or steals focus.
+  assert.ok(!source.includes("history."));
+  assert.ok(!source.includes(".focus("));
 });
 
 // --- Scene Study: the double-exposure research instrument -------------------

@@ -5,6 +5,7 @@ import "@fontsource-variable/jetbrains-mono";
 import { ExperienceDiagnostics } from "@/components/experience/experience-diagnostics";
 import { ExperienceQualityProvider } from "@/components/experience/experience-quality-provider";
 import { MoralLensCursor } from "@/components/moral-lens-cursor";
+import { ReaderInitialAnchor } from "@/components/reader-initial-anchor";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { requireFilmPackageBySlug } from "@/data/film-registry";
@@ -99,6 +100,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ru">
       <body>
+        {/* A deep link must finish on its target on every route, not near it. */}
+        <ReaderInitialAnchor />
         {/* Without scripting the streamed route never swaps its fallback, and
             the entrance choreography never runs — both leave the reader on a
             skeleton or on invisible text. `noscript` is the only place a page

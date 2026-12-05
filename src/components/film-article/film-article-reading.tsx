@@ -1,4 +1,3 @@
-import { readerInitialAnchorScript } from "@/lib/reader-initial-anchor";
 import { readingOutlineHandoverScript } from "@/lib/reading-outline-handover";
 import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/film-article/article-view";
@@ -46,9 +45,9 @@ export function FilmArticleReading({ filmPackage, spoilerLevel, sessionInvite, b
 
   return (
     <>
-      {/* Both bootstraps run while parsing, before the contents list and the
-          article body below them exist, so neither can flash-then-vanish. */}
-      <script id="reader-initial-anchor" dangerouslySetInnerHTML={{ __html: readerInitialAnchorScript }} />
+      {/* Runs while parsing, before the contents list and the article body below
+          it exist, so it cannot flash-then-vanish. The initial deep-link landing
+          is owned by <ReaderInitialAnchor /> in the root layout. */}
       <script id="reading-outline-handover" dangerouslySetInnerHTML={{ __html: readingOutlineHandoverScript }} />
       <script
         type="application/ld+json"

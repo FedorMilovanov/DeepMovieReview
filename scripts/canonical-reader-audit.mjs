@@ -102,7 +102,25 @@ try {
       const targetId = "truman-article-camera-film";
       await page.goto(`${base}/films/the-truman-show?spoilers=full#${targetId}`, { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
-      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      // The landing is a held line, not a single scroll: the product waits for the
+      // document to stop being rebuilt and keeps re-aiming for up to 2.5 s. Measure
+      // the settled end state, not a frame in the middle of the approach — a frame
+      // sampled mid-approach says nothing about where the reader ends up.
+      await page.evaluate(() => new Promise(resolve => {
+        const anchor = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (!anchor) return resolve();
+        const deadline = performance.now() + 4000;
+        let previous = "";
+        let stable = 0;
+        const sample = () => {
+          const now = `${Math.round(anchor.getBoundingClientRect().top)}:${Math.round(window.scrollY)}`;
+          stable = now === previous ? stable + 1 : 0;
+          previous = now;
+          if (stable >= 4 || performance.now() > deadline) return resolve();
+          setTimeout(sample, 80);
+        };
+        sample();
+      }));
       const geometry = await page.locator(`#${targetId}`).evaluate(element => ({
         top: element.getBoundingClientRect().top,
         expected: parseFloat(getComputedStyle(element).scrollMarginBlockStart) + parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop),

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /** Transfer focus to an arrived-at fragment without owning scroll position.
- * Native fragment navigation and readerInitialAnchorScript own scrolling.
+ * Native fragment navigation and <ReaderInitialAnchor /> own scrolling.
  * No delayed corrections may pull a reader back after they start reading.
  */
 export function HashTarget() {

@@ -342,11 +342,6 @@ jobs:
 
       - name: Investigation and canonical-reader production evidence
         shell: bash
-        env:
-          # Quarantine for #167: a cold deep link can land above its paragraph because
-          # the reader bootstrap scrolls before the delayed font swap reaches layout.
-          # Only that negative-drift signature is excused; delete this with #167.
-          DMR_COLD_ANCHOR_DEFECT: "#167"
         run: |
           set -euo pipefail
           npm run start -- -p 3219 > /tmp/dmr-investigation-next.log 2>&1 &
