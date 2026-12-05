@@ -115,6 +115,15 @@ Production; поведение после мержа на `main`.
 | CodeQL (Swift / actions / javascript / python) | **success** | |
 | Native iOS Safari | **failure** | не продуктовое утверждение: на одном коммите два разных подписи — `XCUITest failed or timed out: {signal:"SIGTERM",timedOut:true}` и `Native HTML baseline failed: http://127.0.0.1:3213/films` + `SafariDriver POST …/execute/sync: aborted due to timeout`. Две подписи на неизменном коде ⇒ job не измеритель |
 
+### Шаг 20 `Browser visual and reader audit`: два разных красных
+
+За время работы шаг падал по двум несвязанным причинам, и их нельзя смешивать.
+
+| причина | подпись | вердикт |
+|---|---|---|
+| реальная | на голове со шрифтовым preload: `page.goto … waitUntil:"load"` не наступает 30 с в webkit на article-маршрутах; chromium и firefox в том же прогоне 93/93 | **продукт**, перенос откачен (см. ниже, #168) |
+| флейк инструмента | `requests did not settle: …/_next/static/chunks/<hash>.js` из `reading-quality-audit.mjs` — на **docs-only** коммите, где код идентичен зелёной голове | гейт: ответ на чанк уже пришёл, а `requestfinished` потерялся. Исправлено: доставленный `script`/`stylesheet` не считается «в полёте»; чанк **без** ответа по-прежнему валит проверку |
+
 ## 2a. Снятый карантин: холодный deep-link (бывший #167)
 
 Дефект был реальным и измеренным: `scrollIntoView` считался в той же задаче, где разрешился `document.fonts.ready`, раскладка сжималась на 2,2 тыс. px через 0–10 мс, прокрутка не исправлялась — `top −738` вместо `182` (1280 px), `−449` вместо `206` (768 px), 4 провала из 5 прогонов аудита.

@@ -119,7 +119,14 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
     else if (aborted) kind = "cancelled-navigation";
     report.requests.push({ kind, url: request.url(), error, prefetch });
   });
+  // A response that arrived is not a request still in flight. On a cold runner
+  // Playwright can lose the "requestfinished" bookkeeping for a static chunk
+  // whose response was already delivered, and the quiet gate used to report
+  // that as "requests did not settle" while the page was complete. The URL is
+  // still recorded below, so a chunk whose response never arrives still fails.
+  const responded = new Set();
   page.on("response", response => {
+    responded.add(response.url());
     if (response.status() >= 400 && new URL(response.url()).origin === new URL(base).origin) {
       report.httpErrors.push({ status: response.status(), url: response.url() });
     }
@@ -150,8 +157,11 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
       return /^\/(?:favicon\.ico|icon\.svg|icon\.png|apple-icon\.png|icon)$/.test(new URL(request.url()).pathname);
     } catch { return false; }
   };
+  const isDeliveredStatic = request =>
+    (request.resourceType() === "script" || request.resourceType() === "stylesheet") && responded.has(request.url());
   const stillLoading = () => [...pending].filter(request =>
-    !isPrefetch(request) && !isDocumentIcon(request) && request.resourceType() !== "image");
+    !isPrefetch(request) && !isDocumentIcon(request) && request.resourceType() !== "image" &&
+    !isDeliveredStatic(request));
   return () => new Promise((resolveQuiet, rejectQuiet) => {
     let quietTimer;
     const deadline = setTimeout(() => finish(new Error(`${label}: requests did not settle: ${stillLoading().map(request => request.url()).join(", ")}`)), 10000);
