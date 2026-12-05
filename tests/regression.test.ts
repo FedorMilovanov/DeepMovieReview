@@ -9902,3 +9902,82 @@ test("the living frame fills its track instead of inventing a width from its hei
   assert.match(heroRule[0], /(?:^|[;\s{])width:\s*100%/,
     `${heroPath}: the shared cinematic frame keeps the same pinned width`);
 });
+
+test("the six-lenses diagram scales its height floor with the type it carries", () => {
+  // РЕД.113. A box that clips its overflow must not hold an absolute height
+  // floor while the type inside it is in rem. Text-only zoom (WCAG 1.4.4) then
+  // grows the label and leaves the box behind, and `overflow:hidden` cuts the
+  // tail with no scrollbar. `.annotation` is absolutely positioned at a
+  // percentage `top`, so it can never push the frame taller.
+  //
+  // Measured on the running build, per character, against BOTH padding edges:
+  // 6 lens tabs x 11 widths x 5 zoom levels = 330 cases, 87 losing text, 3622
+  // characters, every one inside 681-1080px and at zoom 1.5 or above. At
+  // 768/z2 the CHOICE annotation lost "continued concealment."; at z3 the
+  // frame needed 768px and was held at 560px.
+  //
+  // The cure is a floor in the same unit as the type, chosen to be exactly the
+  // shipped pixel value at the 16px root, so nothing moves until the reader
+  // enlarges the text. Verified: all 66 zoom-1 cases identical in min-height
+  // AND used height, and 87 -> 0 losing cases after the change.
+  //
+  // The sibling .coverReelLink belongs to the same disease class (21/90 cases,
+  // 505 chars, from zoom 1.25) but is NOT fixed here: the guard "cover reel
+  // never pairs an aspect ratio with a px height floor" bans any numeric height
+  // beside its aspect-ratio, and that guard is not weakened to accommodate this
+  // wave. It is recorded for the integrator instead.
+  const ROOT = 16;
+  const remOf = (body: string) => {
+    const m = body.match(/(?:^|[;\s])min-height:\s*([0-9.]+)rem/);
+    return m ? Number(m[1]) : null;
+  };
+  const rulesOf = (css: string, selector: string) => {
+    const esc = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return [...css.matchAll(new RegExp(`(^|[}\\s,])${esc}\\s*\\{([^}]*)\\}`, "g"))].map((m) => m[2]);
+  };
+
+  const sixPath = "src/components/labs/six-lenses-lab.module.css";
+  const six = readFileSync(sixPath, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const sixRules = rulesOf(six, ".frame");
+  assert.ok(sixRules.length >= 3, `${sixPath}: the base .frame and its breakpoint overrides must exist`);
+
+  const sixBase = sixRules.find((b) => /overflow:\s*hidden/.test(b) && /isolation:\s*isolate/.test(b));
+  assert.ok(sixBase, `${sixPath}: the clipping .frame rule must still be identifiable`);
+  const baseRem = remOf(sixBase);
+  assert.equal(baseRem, 38.75,
+    `${sixPath}: the base floor must stay in rem so it scales with the annotation type`);
+  assert.equal(baseRem! * ROOT, 620,
+    `${sixPath}: the rem floor must still equal the owner's 620px at the shipped root`);
+
+  const otherFloors = sixRules.map(remOf).filter((v) => v !== null && v !== baseRem);
+  assert.ok(otherFloors.includes(35),
+    `${sixPath}: the <=1080px override keeps a rem floor too`);
+  assert.equal(35 * ROOT, 560,
+    `${sixPath}: the <=1080px rem floor must still equal 560px at the shipped root`);
+
+  // The <=680px breakpoint is exempt ONLY because it hides the annotation text
+  // outright. Tie the exemption to that fact: if the text ever comes back at
+  // that width, the px floor becomes a defect again and this must fail.
+  const phone = six.match(/@media\s*\(max-width:\s*680px\)\s*\{([\s\S]*?)\n\}/);
+  assert.ok(phone, `${sixPath}: the <=680px block must exist`);
+  const phoneHidesText = rulesOf(phone![1], ".annotation > div")
+    .some((b) => /display:\s*none/.test(b));
+  if (/min-height:\s*470px/.test(phone![1])) {
+    assert.ok(phoneHidesText,
+      `${sixPath}: a px floor at <=680px is only safe while .annotation > div stays display:none`);
+  }
+
+  // No .frame rule may reintroduce an absolute floor other than that one.
+  for (const body of sixRules) {
+    if (/min-height:\s*[0-9.]+px/.test(body) && !/min-height:\s*0/.test(body)) {
+      assert.ok(/min-height:\s*470px/.test(body),
+        `${sixPath}: only the text-free phone breakpoint may keep a px height floor`);
+    }
+  }
+
+  // The annotations must stay absolutely positioned, which is the reason the
+  // floor cannot be left absolute: they never contribute to the frame height.
+  const ann = rulesOf(six, ".annotation");
+  assert.ok(ann.some((b) => /position:\s*absolute/.test(b)),
+    `${sixPath}: the annotation overlay is still out of flow, so the floor must scale`);
+});

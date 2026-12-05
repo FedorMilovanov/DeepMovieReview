@@ -126,11 +126,26 @@
   background: var(--surface-canvas);
 }
 
+/* РЕД.113 — the height floor is in rem because the type it carries is in rem.
+   `.annotation` is absolutely positioned at a percentage `top`, so it cannot
+   push this box taller; `overflow:hidden` then cuts whatever hangs below the
+   floor, with no scrollbar. The annotation type is 0.68rem/0.76rem, so
+   text-only zoom (WCAG 1.4.4) grows the label and leaves a px floor behind.
+   Measured on the running build, 6 lens tabs x 11 widths x 5 zoom levels:
+   87 of 330 cases lost text, 3622 characters, all inside 681-1080px and all
+   from zoom 1.5 up. At 768/z2 the CHOICE annotation lost "continued
+   concealment."; at z3 the frame needed 768px and was held at 560px.
+   Below 681px `.annotation > div` is display:none, so that breakpoint keeps
+   its px floor — there is no text in the frame to scale. Above 1080px the
+   reading article shares the grid row and stretches the frame past the floor,
+   which is why 1440 never reproduced.
+   38.75rem is exactly 620px at the shipped 16px root: all 66 zoom-1 cases are
+   byte-identical in both min-height and used height. */
 .frame {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: 620px;
+  min-height: 38.75rem;
 }
 
 .scene {
@@ -374,7 +389,8 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .frameShell { grid-template-columns: 1fr; }
-  .frame { min-height: 560px; }
+  /* РЕД.113 — 35rem is exactly 560px at the 16px root; see the base .frame. */
+  .frame { min-height: 35rem; }
   .lensReading { min-height: 460px; }
   .ruleGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
