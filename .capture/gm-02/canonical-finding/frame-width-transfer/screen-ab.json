@@ -1,0 +1,56 @@
+{
+ "cases": 70,
+ "changed": [
+  [
+   "living-frame",
+   320
+  ],
+  [
+   "living-frame",
+   390
+  ],
+  [
+   "living-frame",
+   768
+  ]
+ ],
+ "detail": [
+  {
+   "case": [
+    "living-frame",
+    320
+   ],
+   "removedIdentities": 0,
+   "addedIdentities": 0,
+   "docHDelta": 0,
+   "removed": [],
+   "added": []
+  },
+  {
+   "case": [
+    "living-frame",
+    390
+   ],
+   "removedIdentities": 0,
+   "addedIdentities": 0,
+   "docHDelta": 0,
+   "removed": [],
+   "added": []
+  },
+  {
+   "case": [
+    "living-frame",
+    768
+   ],
+   "removedIdentities": 0,
+   "addedIdentities": 0,
+   "docHDelta": 0,
+   "removed": [],
+   "added": []
+  }
+ ],
+ "clippedBase": 77,
+ "clippedFixed": 75,
+ "spillBase": 142,
+ "spillFixed": 121
+}

@@ -53,3 +53,6 @@ C50b-provenance-checksum-test.patch
 
 C51-source-list-separator.patch
 C51b-source-list-separator-test.patch
+
+C52-frame-width.patch
+C52b-frame-width-test.patch

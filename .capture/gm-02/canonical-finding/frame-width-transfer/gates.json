@@ -1,0 +1,95 @@
+{
+ "wave": "W40",
+ "finding": "РЕД.112",
+ "branch": {
+  "commit": "0aca5226c4ebb948f3caf68d3ad2bade2a3d4d5c",
+  "name": "arena/dcd061ab-deepmoviereview",
+  "regression": {
+   "runner": "node scripts/run-regression-tests.mjs",
+   "tests": 228,
+   "pass": 228,
+   "fail": 0,
+   "baselineAtParent": 227,
+   "added": 1
+  },
+  "styleContract": {
+   "cssFiles": 84,
+   "pass": true
+  },
+  "nodeSuites": {
+   "tests": 159,
+   "pass": 159,
+   "fail": 0
+  },
+  "typecheck": {
+   "exit": 0
+  },
+  "eslint": {
+   "scope": "src tests",
+   "errors": 0,
+   "warnings": 0
+  },
+  "oxlint": {
+   "scope": "src tests",
+   "errors": 0,
+   "warnings": 0
+  },
+  "build": {
+   "exit": 0
+  }
+ },
+ "head": {
+  "commit": "1aff70f26a1b1b0310aee8e30e23719aa593c600",
+  "pr": 160,
+  "regression": {
+   "tests": 271,
+   "pass": 271,
+   "fail": 0,
+   "pristineHead": 265,
+   "addedByChain": 6
+  },
+  "styleContract": {
+   "cssFiles": 77,
+   "pass": true
+  },
+  "nodeSuites": {
+   "tests": 165,
+   "pass": 165,
+   "fail": 0
+  },
+  "build": {
+   "exit": 0
+  }
+ },
+ "mutation": {
+  "killed": 14,
+  "total": 14
+ },
+ "perturbation": {
+  "correct": 28,
+  "total": 28
+ },
+ "familyCensus": {
+  "framesMeasured": 40,
+  "transferringBase": 7,
+  "transferringFixed": 0
+ },
+ "widthSweep": {
+  "widths": 18,
+  "withCutTextBase": 4,
+  "withCutTextFixed": 0
+ },
+ "screenAb": {
+  "cases": 70,
+  "changed": 3,
+  "pastViewportBase": 142,
+  "pastViewportFixed": 121,
+  "clippedBase": 77,
+  "clippedFixed": 75
+ },
+ "paperAb": {
+  "sheetsBase": 164,
+  "sheetsFixed": 164,
+  "textIdentical": true
+ }
+}

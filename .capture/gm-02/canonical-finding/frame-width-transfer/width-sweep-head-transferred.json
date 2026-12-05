@@ -1,0 +1,545 @@
+{
+ "tag": "head",
+ "rows": [
+  {
+   "width": 320,
+   "docW": 320,
+   "frame": {
+    "x": 16,
+    "right": 304,
+    "w": 288,
+    "h": 390,
+    "aspectRatio": "4 / 3",
+    "minHeight": "390px",
+    "cssWidth": "288px"
+   },
+   "parent": {
+    "w": 288,
+    "right": 304
+   },
+   "overflowParent": 0,
+   "overflowViewport": -16,
+   "caption": {
+    "kept": 65,
+    "lost": 0,
+    "lostText": ""
+   },
+   "meta": {
+    "kept": 25,
+    "lost": 0,
+    "lostText": ""
+   },
+   "pageSpill": 0
+  },
+  {
+   "width": 360,
+   "docW": 360,
+   "frame": {
+    "x": 18,
+    "right": 342,
+    "w": 324,
+    "h": 390,
+    "aspectRatio": "4 / 3",
+    "minHeight": "390px",
+    "cssWidth": "324px"
+   },
+   "parent": {
+    "w": 324,
+    "right": 342
+   },
+   "overflowParent": 0,
+   "overflowViewport": -18,
+   "caption": {
+    "kept": 65,
+    "lost": 0,
+    "lostText": ""
+   },
+   "meta": {
+    "kept": 25,
+    "lost": 0,
+    "lostText": ""
+   },
+   "pageSpill": 0
+  },
+  {
+   "width": 390,
+   "docW": 390,
+   "frame": {
+    "x": 19.5,
+    "right": 370.5,
+    "w": 351,
+    "h": 390,
+    "aspectRatio": "4 / 3",
+    "minHeight": "390px",
+    "cssWidth": "351px"
+   },
+   "parent": {
+    "w": 351,
+    "right": 370.5
+   },
+   "overflowParent": 0,
+   "overflowViewport": -19.5,
+   "caption": {
+    "kept": 65,
+    "lost": 0,
+    "lostText": ""
+   },
+   "meta": {
+    "kept": 25,
+    "lost": 0,
+    "lostText": ""
+   },
+   "pageSpill": 0
+  },
+  {
+   "width": 414,
+   "docW": 414,
+   "frame": {
+    "x": 20.7,
+    "right": 393.3,
+    "w": 372.6,
+    "h": 390,
+    "aspectRatio": "4 / 3",
+    "minHeight": "390px",
+    "cssWidth": "372.625px"
+   },
+   "parent": {
+    "w": 372.6,
+    "right": 393.3
+   },
+   "overflowParent": 0,
+   "overflowViewport": -20.7,
+   "caption": {
+    "kept": 65,
+    "lost": 0,
+    "lostText": ""
+   },
+   "meta": {
+    "kept": 25,
+    "lost": 0,
+    "lostText": ""
+   },
+   "pageSpill": 0
+  },
+  {
+   "width": 480,
+   "docW": 480,
+   "frame": {
+    "x": 22.4,
+    "right": 457.6,
+    "w": 435.2,
+    "h": 390,
+    "aspectRatio": "4 / 3",
+    "minHeight": "390px",
+    "cssWidth": "435.219px"
+   },
+   "parent": {
+    "w": 435.2,
+    "right": 457.6
+   },
+   "overflowParent": 0,
+   "overflowViewport": -22.4,
+   "caption": {
+    "kept": 65,
+    "lost": 0,
+    "lostText": ""
+   },
+   "meta": {
+    "kept": 25,
+    "lost": 0,
+    "lostText": ""
+   },
+   "pageSpill": 0
+  },
+  {
+   "width": 520,
+   "docW": 520,
+   "frame": {
+    "x": 22.4,
+    "right": 497.6,
+    "w": 475.2,
+    "h": 390,
+    "aspectRatio": "4 / 3",
+    "minHeight": "390px",
+    "cssWidth": "475.219px"
+   },
+   "parent": {
+    "w": 475.2,
+    "right": 497.6
+   },
+   "overflowParent": 0,
+   "overflowViewport": -22.4,
+   "caption": {
+    "kept": 65,
+    "lost": 0,
+    "lostText": ""
+   },
+   "meta": {
+    "kept": 25,
+    "lost": 0,
+    "lostText": ""
+   },
+   "pageSpill": 0
+  },
+  {
+   "width": 560,
+   "docW": 560,
+   "frame": {
+    "x": 22.4,
+    "right": 537.6,
+    "w": 515.2,
+    "h": 390,
+    "aspectRatio": "4 / 3",
+    "minHeight": "390px",
+    "cssWidth": "515.219px"
+   },
+   "parent": {
+    "w": 515.2,
+    "right": 537.6
+   },
+   "overflowParent": 0,
+   "overflowViewport": -22.4,
+   "caption": {
+    "kept": 65,
+    "lost": 0,
+    "lostText": ""
+   },
+   "meta": {
+    "kept": 25,
+    "lost": 0,
+    "lostText": ""
+   },
+   "pageSpill": 0
+  },
+  {
+   "width": 600,
+   "docW": 600,
+   "frame": {
+    "x": 22.4,
+    "right": 577.6,
+    "w": 555.2,
+    "h": 416.4,
+    "aspectRatio": "4 / 3",
+    "minHeight": "390px",
+    "cssWidth": "555.219px"
+   },
+   "parent": {
+    "w": 555.2,
+    "right": 577.6
+   },
+   "overflowParent": 0,
+   "overflowViewport": -22.4,
+   "caption": {
+    "kept": 65,
+    "lost": 0,
+    "lostText": ""
+   },
+   "meta": {
+    "kept": 25,
+    "lost": 0,
+    "lostText": ""
+   },
+   "pageSpill": 0
+  },
+  {
+   "width": 680,
+   "docW": 680,
+   "frame": {
+    "x": 22.4,
+    "right": 657.6,
+    "w": 635.2,
+    "h": 476.4,
+    "aspectRatio": "4 / 3",
+    "minHeight": "390px",
+    "cssWidth": "635.219px"
+   },
+   "parent": {
+    "w": 635.2,
+    "right": 657.6
+   },
+   "overflowParent": 0,
+   "overflowViewport": -22.4,
+   "caption": {
+    "kept": 65,
+    "lost": 0,
+    "lostText": ""
+   },
+   "meta": {
+    "kept": 25,
+    "lost": 0,
+    "lostText": ""
+   },
+   "pageSpill": 0
+  },
+  {
+   "width": 720,
+   "docW": 720,
+   "frame": {
+    "x": 22.4,
+    "right": 697.6,
+    "w": 675.2,
+    "h": 506.4,
+    "aspectRatio": "4 / 3",
+    "minHeight": "390px",
+    "cssWidth": "675.219px"
+   },
+   "parent": {
+    "w": 675.2,
+    "right": 697.6
+   },
+   "overflowParent": 0,
+   "overflowViewport": -22.4,
+   "caption": {
+    "kept": 65,
+    "lost": 0,
+    "lostText": ""
+   },
+   "meta": {
+    "kept": 25,
+    "lost": 0,
+    "lostText": ""
+   },
+   "pageSpill": 0
+  },
+  {
+   "width": 721,
+   "docW": 721,
+   "frame": {
+    "x": 21.6,
+    "right": 699.4,
+    "w": 677.8,
+    "h": 310,
+    "aspectRatio": "2.39 / 1",
+    "minHeight": "310px",
+    "cssWidth": "677.75px"
+   },
+   "parent": {
+    "w": 677.8,
+    "right": 699.4
+   },
+   "overflowParent": 0,
+   "overflowViewport": -21.6,
+   "caption": {
+    "kept": 65,
+    "lost": 0,
+    "lostText": ""
+   },
+   "meta": {
+    "kept": 25,
+    "lost": 0,
+    "lostText": ""
+   },
+   "pageSpill": 0
+  },
+  {
+   "width": 740,
+   "docW": 740,
+   "frame": {
+    "x": 22.2,
+    "right": 717.8,
+    "w": 695.6,
+    "h": 310,
+    "aspectRatio": "2.39 / 1",
+    "minHeight": "310px",
+    "cssWidth": "695.625px"
+   },
+   "parent": {
+    "w": 695.6,
+    "right": 717.8
+   },
+   "overflowParent": 0,
+   "overflowViewport": -22.2,
+   "caption": {
+    "kept": 65,
+    "lost": 0,
+    "lostText": ""
+   },
+   "meta": {
+    "kept": 25,
+    "lost": 0,
+    "lostText": ""
+   },
+   "pageSpill": 0
+  },
+  {
+   "width": 768,
+   "docW": 768,
+   "frame": {
+    "x": 23,
+    "right": 745,
+    "w": 721.9,
+    "h": 310,
+    "aspectRatio": "2.39 / 1",
+    "minHeight": "310px",
+    "cssWidth": "721.938px"
+   },
+   "parent": {
+    "w": 721.9,
+    "right": 745
+   },
+   "overflowParent": 0,
+   "overflowViewport": -23,
+   "caption": {
+    "kept": 65,
+    "lost": 0,
+    "lostText": ""
+   },
+   "meta": {
+    "kept": 25,
+    "lost": 0,
+    "lostText": ""
+   },
+   "pageSpill": 0
+  },
+  {
+   "width": 787,
+   "docW": 787,
+   "frame": {
+    "x": 23.6,
+    "right": 763.4,
+    "w": 739.8,
+    "h": 310,
+    "aspectRatio": "2.39 / 1",
+    "minHeight": "310px",
+    "cssWidth": "739.781px"
+   },
+   "parent": {
+    "w": 739.8,
+    "right": 763.4
+   },
+   "overflowParent": 0,
+   "overflowViewport": -23.6,
+   "caption": {
+    "kept": 65,
+    "lost": 0,
+    "lostText": ""
+   },
+   "meta": {
+    "kept": 25,
+    "lost": 0,
+    "lostText": ""
+   },
+   "pageSpill": 0
+  },
+  {
+   "width": 800,
+   "docW": 800,
+   "frame": {
+    "x": 24,
+    "right": 776,
+    "w": 752,
+    "h": 314.6,
+    "aspectRatio": "2.39 / 1",
+    "minHeight": "310px",
+    "cssWidth": "752px"
+   },
+   "parent": {
+    "w": 752,
+    "right": 776
+   },
+   "overflowParent": 0,
+   "overflowViewport": -24,
+   "caption": {
+    "kept": 65,
+    "lost": 0,
+    "lostText": ""
+   },
+   "meta": {
+    "kept": 25,
+    "lost": 0,
+    "lostText": ""
+   },
+   "pageSpill": 0
+  },
+  {
+   "width": 900,
+   "docW": 900,
+   "frame": {
+    "x": 27,
+    "right": 873,
+    "w": 846,
+    "h": 354,
+    "aspectRatio": "2.39 / 1",
+    "minHeight": "310px",
+    "cssWidth": "846px"
+   },
+   "parent": {
+    "w": 846,
+    "right": 873
+   },
+   "overflowParent": 0,
+   "overflowViewport": -27,
+   "caption": {
+    "kept": 65,
+    "lost": 0,
+    "lostText": ""
+   },
+   "meta": {
+    "kept": 25,
+    "lost": 0,
+    "lostText": ""
+   },
+   "pageSpill": 0
+  },
+  {
+   "width": 1024,
+   "docW": 1024,
+   "frame": {
+    "x": 30.7,
+    "right": 993.3,
+    "w": 962.6,
+    "h": 402.7,
+    "aspectRatio": "2.39 / 1",
+    "minHeight": "310px",
+    "cssWidth": "962.562px"
+   },
+   "parent": {
+    "w": 962.6,
+    "right": 993.3
+   },
+   "overflowParent": 0,
+   "overflowViewport": -30.7,
+   "caption": {
+    "kept": 65,
+    "lost": 0,
+    "lostText": ""
+   },
+   "meta": {
+    "kept": 25,
+    "lost": 0,
+    "lostText": ""
+   },
+   "pageSpill": 0
+  },
+  {
+   "width": 1440,
+   "docW": 1440,
+   "frame": {
+    "x": 43.2,
+    "right": 1396.8,
+    "w": 1353.6,
+    "h": 566.4,
+    "aspectRatio": "2.39 / 1",
+    "minHeight": "310px",
+    "cssWidth": "1353.62px"
+   },
+   "parent": {
+    "w": 1353.6,
+    "right": 1396.8
+   },
+   "overflowParent": 0,
+   "overflowViewport": -43.2,
+   "caption": {
+    "kept": 65,
+    "lost": 0,
+    "lostText": ""
+   },
+   "meta": {
+    "kept": 25,
+    "lost": 0,
+    "lostText": ""
+   },
+   "pageSpill": 0
+  }
+ ]
+}

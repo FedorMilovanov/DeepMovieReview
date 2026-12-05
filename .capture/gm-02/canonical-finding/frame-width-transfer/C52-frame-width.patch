@@ -1,0 +1,60 @@
+commit 0aca5226c4ebb948f3caf68d3ad2bade2a3d4d5c
+Author: FedorMilovanov <258225528+FedorMilovanov@users.noreply.github.com>
+Date:   Sat Dec 5 08:45:03 2026 +0000
+
+    fix(w40): the living frame fills its track instead of inventing a width (РЕД.112)
+    
+    `.frame` in the living-frame lab pairs `aspect-ratio` with a definite
+    `min-height` and left `width:auto`. Once the track is too narrow to reach that
+    height at the ratio, the ratio transfers the height back into the WIDTH:
+    390px * 4/3 = 520px below 720px, 310px * 2.39 = 740.9px above it. The frame then
+    overflows its own section by up to 232px, and `.appShell{overflow:clip}` cuts it
+    with no scrollbar — document.scrollWidth equals clientWidth at every width, so
+    page-level spill checks reported clean through 39 waves.
+    
+    Measured character loss against the viewport edge: 320px caption lost "hority"
+    from AUTHORITY, 360px "ty", 721px caption "rity" and meta "TION", 740px "y"/"N".
+    721px is a breakpoint cliff: at 720 the frame fits exactly (675.2 in 675.2), at
+    721 it jumps to 740.9 inside 677.8. The artwork was cut too — at 320px the moon
+    and the second subject were entirely off-screen.
+    
+    home/hero.css already documents this exact mechanism and its cure for
+    .livingFrame; the lab's own frame was missed. Pin the used width the same way:
+    width:100% with min-width:0, keeping both height floors and both crops.
+    
+    Evidence: a family census of every aspect-ratio + min-height box on 14 routes x
+    11 widths found 7 transferring, all this one rule; after the fix 0 of 40.
+    18-width loss sweep 4 -> 0. Screen A/B over 70 cases: 3 changed, all living-frame,
+    16 elements each, every one the frame or its own art; no element added or
+    removed, document height unchanged; past-viewport elements 142 -> 121, clipped
+    containers 77 -> 75. Paper 164 -> 164 sheets, all text identical. Perturbation
+    28/28 against max(inner, min-height x ratio); mutation 14/14.
+    Gates: regression 228/228 (+1), style 84 files, node 159/159, typecheck 0,
+    eslint/oxlint clean on src and tests, build ok.
+    
+    Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+
+diff --git a/src/components/labs/living-frame-lab.module.css b/src/components/labs/living-frame-lab.module.css
+index 4399bc2..454d7ff 100644
+--- a/src/components/labs/living-frame-lab.module.css
++++ b/src/components/labs/living-frame-lab.module.css
+@@ -111,6 +111,19 @@
+   overflow: hidden;
+   aspect-ratio: 2.39 / 1;
+   min-height: 310px;
++  /* РЕД.112. Pin the used width to the containing block, exactly as
++     home/hero.css does for .livingFrame. With `width:auto` the ratio is free to
++     transfer the definite min-height back into the WIDTH once the track is too
++     narrow to reach that height at the ratio: 390px * 4/3 = 520px below 720px,
++     and 310px * 2.39 = 740.9px above it. The frame then overflows its own
++     section by up to 232px and `.appShell{overflow:clip}` cuts it with no
++     scrollbar, so document.scrollWidth never reports a spill. Measured losses:
++     at 320px the caption lost "hority" from AUTHORITY, at 360px "ty"; at 721px
++     the caption lost "rity" and the meta line "TION". With width:100% the frame
++     fills its track and honours the ratio whenever the track allows, falling
++     back to the min-height floor when it does not. */
++  width: 100%;
++  min-width: 0;
+   border: 1px solid var(--stroke-strong);
+   background: #050505;
+   box-shadow: 0 55px 140px rgba(0, 0, 0, 0.56);

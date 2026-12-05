@@ -1,0 +1,671 @@
+{
+ "tag": "base",
+ "rows": [
+  {
+   "width": 320,
+   "docW": 320,
+   "frame": {
+    "x": 29.8,
+    "right": 522.2,
+    "w": 492.4,
+    "overflow": "visible"
+   },
+   "caption": {
+    "x": 29.8,
+    "right": 522.2,
+    "w": 492.4,
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "nowrap",
+    "scrollW": 492,
+    "clientW": 492
+   },
+   "meta": {
+    "scrollW": 492,
+    "clientW": 492,
+    "items": [
+     {
+      "w": 139.8,
+      "right": 169.6,
+      "text": "2.39:1 / STATIC LITE"
+     },
+     {
+      "w": 78.7,
+      "right": 108.5,
+      "text": "NO MOTION"
+     }
+    ]
+   },
+   "items": [
+    {
+     "tag": "STRONG",
+     "text": "Protection becomes possession.",
+     "x": 29.8,
+     "right": 191.8,
+     "w": 162,
+     "minWidth": "auto",
+     "flexShrink": "1",
+     "flexBasis": "auto",
+     "maxWidth": "162px",
+     "whiteSpace": "normal",
+     "letterSpacing": "-0.48px",
+     "fontSize": "16px",
+     "lines": 1,
+     "kept": 30,
+     "lost": 0,
+     "lostText": ""
+    },
+    {
+     "tag": "SPAN",
+     "text": "Fixture statement / no editorial authority",
+     "x": 29.8,
+     "right": 368.9,
+     "w": 339.1,
+     "minWidth": "auto",
+     "flexShrink": "1",
+     "flexBasis": "auto",
+     "maxWidth": "none",
+     "whiteSpace": "normal",
+     "letterSpacing": "1.7408px",
+     "fontSize": "10.88px",
+     "lines": 1,
+     "kept": 42,
+     "lost": 0,
+     "lostText": ""
+    }
+   ]
+  },
+  {
+   "width": 360,
+   "docW": 360,
+   "frame": {
+    "x": 31.8,
+    "right": 524.2,
+    "w": 492.4,
+    "overflow": "visible"
+   },
+   "caption": {
+    "x": 31.8,
+    "right": 524.2,
+    "w": 492.4,
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "nowrap",
+    "scrollW": 492,
+    "clientW": 492
+   },
+   "meta": {
+    "scrollW": 492,
+    "clientW": 492,
+    "items": [
+     {
+      "w": 139.8,
+      "right": 171.6,
+      "text": "2.39:1 / STATIC LITE"
+     },
+     {
+      "w": 78.7,
+      "right": 110.5,
+      "text": "NO MOTION"
+     }
+    ]
+   },
+   "items": [
+    {
+     "tag": "STRONG",
+     "text": "Protection becomes possession.",
+     "x": 31.8,
+     "right": 193.8,
+     "w": 162,
+     "minWidth": "auto",
+     "flexShrink": "1",
+     "flexBasis": "auto",
+     "maxWidth": "162px",
+     "whiteSpace": "normal",
+     "letterSpacing": "-0.48px",
+     "fontSize": "16px",
+     "lines": 1,
+     "kept": 30,
+     "lost": 0,
+     "lostText": ""
+    },
+    {
+     "tag": "SPAN",
+     "text": "Fixture statement / no editorial authority",
+     "x": 31.8,
+     "right": 370.9,
+     "w": 339.1,
+     "minWidth": "auto",
+     "flexShrink": "1",
+     "flexBasis": "auto",
+     "maxWidth": "none",
+     "whiteSpace": "normal",
+     "letterSpacing": "1.7408px",
+     "fontSize": "10.88px",
+     "lines": 1,
+     "kept": 42,
+     "lost": 0,
+     "lostText": ""
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "docW": 390,
+   "frame": {
+    "x": 33.3,
+    "right": 525.7,
+    "w": 492.4,
+    "overflow": "visible"
+   },
+   "caption": {
+    "x": 33.3,
+    "right": 525.7,
+    "w": 492.4,
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "nowrap",
+    "scrollW": 492,
+    "clientW": 492
+   },
+   "meta": {
+    "scrollW": 492,
+    "clientW": 492,
+    "items": [
+     {
+      "w": 139.8,
+      "right": 173.1,
+      "text": "2.39:1 / STATIC LITE"
+     },
+     {
+      "w": 78.7,
+      "right": 112,
+      "text": "NO MOTION"
+     }
+    ]
+   },
+   "items": [
+    {
+     "tag": "STRONG",
+     "text": "Protection becomes possession.",
+     "x": 33.3,
+     "right": 195.3,
+     "w": 162,
+     "minWidth": "auto",
+     "flexShrink": "1",
+     "flexBasis": "auto",
+     "maxWidth": "162px",
+     "whiteSpace": "normal",
+     "letterSpacing": "-0.48px",
+     "fontSize": "16px",
+     "lines": 1,
+     "kept": 30,
+     "lost": 0,
+     "lostText": ""
+    },
+    {
+     "tag": "SPAN",
+     "text": "Fixture statement / no editorial authority",
+     "x": 33.3,
+     "right": 372.4,
+     "w": 339.1,
+     "minWidth": "auto",
+     "flexShrink": "1",
+     "flexBasis": "auto",
+     "maxWidth": "none",
+     "whiteSpace": "normal",
+     "letterSpacing": "1.7408px",
+     "fontSize": "10.88px",
+     "lines": 1,
+     "kept": 42,
+     "lost": 0,
+     "lostText": ""
+    }
+   ]
+  },
+  {
+   "width": 414,
+   "docW": 414,
+   "frame": {
+    "x": 34.5,
+    "right": 526.9,
+    "w": 492.4,
+    "overflow": "visible"
+   },
+   "caption": {
+    "x": 34.5,
+    "right": 526.9,
+    "w": 492.4,
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "nowrap",
+    "scrollW": 492,
+    "clientW": 492
+   },
+   "meta": {
+    "scrollW": 492,
+    "clientW": 492,
+    "items": [
+     {
+      "w": 139.8,
+      "right": 174.3,
+      "text": "2.39:1 / STATIC LITE"
+     },
+     {
+      "w": 78.7,
+      "right": 113.2,
+      "text": "NO MOTION"
+     }
+    ]
+   },
+   "items": [
+    {
+     "tag": "STRONG",
+     "text": "Protection becomes possession.",
+     "x": 34.5,
+     "right": 196.5,
+     "w": 162,
+     "minWidth": "auto",
+     "flexShrink": "1",
+     "flexBasis": "auto",
+     "maxWidth": "162px",
+     "whiteSpace": "normal",
+     "letterSpacing": "-0.48px",
+     "fontSize": "16px",
+     "lines": 1,
+     "kept": 30,
+     "lost": 0,
+     "lostText": ""
+    },
+    {
+     "tag": "SPAN",
+     "text": "Fixture statement / no editorial authority",
+     "x": 34.5,
+     "right": 373.6,
+     "w": 339.1,
+     "minWidth": "auto",
+     "flexShrink": "1",
+     "flexBasis": "auto",
+     "maxWidth": "none",
+     "whiteSpace": "normal",
+     "letterSpacing": "1.7408px",
+     "fontSize": "10.88px",
+     "lines": 1,
+     "kept": 42,
+     "lost": 0,
+     "lostText": ""
+    }
+   ]
+  },
+  {
+   "width": 480,
+   "docW": 480,
+   "frame": {
+    "x": 36.2,
+    "right": 528.6,
+    "w": 492.4,
+    "overflow": "visible"
+   },
+   "caption": {
+    "x": 36.2,
+    "right": 528.6,
+    "w": 492.4,
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "nowrap",
+    "scrollW": 492,
+    "clientW": 492
+   },
+   "meta": {
+    "scrollW": 492,
+    "clientW": 492,
+    "items": [
+     {
+      "w": 139.8,
+      "right": 176,
+      "text": "2.39:1 / STATIC LITE"
+     },
+     {
+      "w": 78.7,
+      "right": 114.9,
+      "text": "NO MOTION"
+     }
+    ]
+   },
+   "items": [
+    {
+     "tag": "STRONG",
+     "text": "Protection becomes possession.",
+     "x": 36.2,
+     "right": 198.2,
+     "w": 162,
+     "minWidth": "auto",
+     "flexShrink": "1",
+     "flexBasis": "auto",
+     "maxWidth": "162px",
+     "whiteSpace": "normal",
+     "letterSpacing": "-0.48px",
+     "fontSize": "16px",
+     "lines": 1,
+     "kept": 30,
+     "lost": 0,
+     "lostText": ""
+    },
+    {
+     "tag": "SPAN",
+     "text": "Fixture statement / no editorial authority",
+     "x": 36.2,
+     "right": 375.3,
+     "w": 339.1,
+     "minWidth": "auto",
+     "flexShrink": "1",
+     "flexBasis": "auto",
+     "maxWidth": "none",
+     "whiteSpace": "normal",
+     "letterSpacing": "1.7408px",
+     "fontSize": "10.88px",
+     "lines": 1,
+     "kept": 42,
+     "lost": 0,
+     "lostText": ""
+    }
+   ]
+  },
+  {
+   "width": 600,
+   "docW": 600,
+   "frame": {
+    "x": 36.2,
+    "right": 563.8,
+    "w": 527.6,
+    "overflow": "visible"
+   },
+   "caption": {
+    "x": 36.2,
+    "right": 563.8,
+    "w": 527.6,
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "nowrap",
+    "scrollW": 528,
+    "clientW": 528
+   },
+   "meta": {
+    "scrollW": 528,
+    "clientW": 528,
+    "items": [
+     {
+      "w": 139.8,
+      "right": 176,
+      "text": "2.39:1 / STATIC LITE"
+     },
+     {
+      "w": 78.7,
+      "right": 114.9,
+      "text": "NO MOTION"
+     }
+    ]
+   },
+   "items": [
+    {
+     "tag": "STRONG",
+     "text": "Protection becomes possession.",
+     "x": 36.2,
+     "right": 198.2,
+     "w": 162,
+     "minWidth": "auto",
+     "flexShrink": "1",
+     "flexBasis": "auto",
+     "maxWidth": "162px",
+     "whiteSpace": "normal",
+     "letterSpacing": "-0.48px",
+     "fontSize": "16px",
+     "lines": 1,
+     "kept": 30,
+     "lost": 0,
+     "lostText": ""
+    },
+    {
+     "tag": "SPAN",
+     "text": "Fixture statement / no editorial authority",
+     "x": 36.2,
+     "right": 375.3,
+     "w": 339.1,
+     "minWidth": "auto",
+     "flexShrink": "1",
+     "flexBasis": "auto",
+     "maxWidth": "none",
+     "whiteSpace": "normal",
+     "letterSpacing": "1.7408px",
+     "fontSize": "10.88px",
+     "lines": 1,
+     "kept": 42,
+     "lost": 0,
+     "lostText": ""
+    }
+   ]
+  },
+  {
+   "width": 768,
+   "docW": 768,
+   "frame": {
+    "x": 39.4,
+    "right": 747.6,
+    "w": 708.2,
+    "overflow": "visible"
+   },
+   "caption": {
+    "x": 39.4,
+    "right": 747.6,
+    "w": 708.2,
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "nowrap",
+    "scrollW": 708,
+    "clientW": 708
+   },
+   "meta": {
+    "scrollW": 708,
+    "clientW": 708,
+    "items": [
+     {
+      "w": 139.8,
+      "right": 179.2,
+      "text": "2.39:1 / STATIC LITE"
+     },
+     {
+      "w": 78.7,
+      "right": 747.6,
+      "text": "NO MOTION"
+     }
+    ]
+   },
+   "items": [
+    {
+     "tag": "STRONG",
+     "text": "Protection becomes possession.",
+     "x": 39.4,
+     "right": 201.4,
+     "w": 162,
+     "minWidth": "auto",
+     "flexShrink": "1",
+     "flexBasis": "auto",
+     "maxWidth": "162px",
+     "whiteSpace": "normal",
+     "letterSpacing": "-0.48px",
+     "fontSize": "16px",
+     "lines": 1,
+     "kept": 30,
+     "lost": 0,
+     "lostText": ""
+    },
+    {
+     "tag": "SPAN",
+     "text": "Fixture statement / no editorial authority",
+     "x": 408.4,
+     "right": 747.6,
+     "w": 339.1,
+     "minWidth": "auto",
+     "flexShrink": "1",
+     "flexBasis": "auto",
+     "maxWidth": "none",
+     "whiteSpace": "normal",
+     "letterSpacing": "1.7408px",
+     "fontSize": "10.88px",
+     "lines": 1,
+     "kept": 42,
+     "lost": 0,
+     "lostText": ""
+    }
+   ]
+  },
+  {
+   "width": 1024,
+   "docW": 1024,
+   "frame": {
+    "x": 52.2,
+    "right": 971.8,
+    "w": 919.6,
+    "overflow": "visible"
+   },
+   "caption": {
+    "x": 52.2,
+    "right": 971.8,
+    "w": 919.6,
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "nowrap",
+    "scrollW": 920,
+    "clientW": 920
+   },
+   "meta": {
+    "scrollW": 920,
+    "clientW": 920,
+    "items": [
+     {
+      "w": 139.8,
+      "right": 192,
+      "text": "2.39:1 / STATIC LITE"
+     },
+     {
+      "w": 78.7,
+      "right": 971.8,
+      "text": "NO MOTION"
+     }
+    ]
+   },
+   "items": [
+    {
+     "tag": "STRONG",
+     "text": "Protection becomes possession.",
+     "x": 52.2,
+     "right": 250.2,
+     "w": 198,
+     "minWidth": "auto",
+     "flexShrink": "1",
+     "flexBasis": "auto",
+     "maxWidth": "198px",
+     "whiteSpace": "normal",
+     "letterSpacing": "-0.6144px",
+     "fontSize": "20.48px",
+     "lines": 1,
+     "kept": 30,
+     "lost": 0,
+     "lostText": ""
+    },
+    {
+     "tag": "SPAN",
+     "text": "Fixture statement / no editorial authority",
+     "x": 632.7,
+     "right": 971.8,
+     "w": 339.1,
+     "minWidth": "auto",
+     "flexShrink": "1",
+     "flexBasis": "auto",
+     "maxWidth": "none",
+     "whiteSpace": "normal",
+     "letterSpacing": "1.7408px",
+     "fontSize": "10.88px",
+     "lines": 1,
+     "kept": 42,
+     "lost": 0,
+     "lostText": ""
+    }
+   ]
+  },
+  {
+   "width": 1440,
+   "docW": 1440,
+   "frame": {
+    "x": 66.6,
+    "right": 1373.4,
+    "w": 1306.8,
+    "overflow": "visible"
+   },
+   "caption": {
+    "x": 66.6,
+    "right": 1373.4,
+    "w": 1306.8,
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "nowrap",
+    "scrollW": 1307,
+    "clientW": 1307
+   },
+   "meta": {
+    "scrollW": 1307,
+    "clientW": 1307,
+    "items": [
+     {
+      "w": 139.8,
+      "right": 206.4,
+      "text": "2.39:1 / STATIC LITE"
+     },
+     {
+      "w": 78.7,
+      "right": 1373.4,
+      "text": "NO MOTION"
+     }
+    ]
+   },
+   "items": [
+    {
+     "tag": "STRONG",
+     "text": "Protection becomes possession.",
+     "x": 66.6,
+     "right": 336.6,
+     "w": 270,
+     "minWidth": "auto",
+     "flexShrink": "1",
+     "flexBasis": "auto",
+     "maxWidth": "270px",
+     "whiteSpace": "normal",
+     "letterSpacing": "-0.864px",
+     "fontSize": "28.8px",
+     "lines": 1,
+     "kept": 30,
+     "lost": 0,
+     "lostText": ""
+    },
+    {
+     "tag": "SPAN",
+     "text": "Fixture statement / no editorial authority",
+     "x": 1034.3,
+     "right": 1373.4,
+     "w": 339.1,
+     "minWidth": "auto",
+     "flexShrink": "1",
+     "flexBasis": "auto",
+     "maxWidth": "none",
+     "whiteSpace": "normal",
+     "letterSpacing": "1.7408px",
+     "fontSize": "10.88px",
+     "lines": 1,
+     "kept": 42,
+     "lost": 0,
+     "lostText": ""
+    }
+   ]
+  }
+ ]
+}

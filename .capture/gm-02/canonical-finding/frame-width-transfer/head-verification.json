@@ -1,0 +1,85 @@
+{
+ "pr": 160,
+ "state": "OPEN",
+ "head": "1aff70f26a1b1b0310aee8e30e23719aa593c600",
+ "headCommitSubject": "perf(fonts): self-host and preload the critical subsets (CLS 0.031 -> 0)",
+ "headHistory": [
+  "9c63e19 (W38)",
+  "1f32b3f (W39)",
+  "1aff70f (W40)"
+ ],
+ "chain": [
+  "C43",
+  "C43b",
+  "C48",
+  "C48b",
+  "C49",
+  "C49b",
+  "C50",
+  "C50b",
+  "C51",
+  "C51b",
+  "C52",
+  "C52b"
+ ],
+ "applyMethod": {
+  "product": "git apply, clean for every carrier including C52",
+  "tests": "git apply where context matched; C48b needed the verified append path (single hunk, zero removed content lines, payload absent)"
+ },
+ "byteIdentity": {
+  "frameBaseRule": {
+   "bytes": 393,
+   "identicalToBranch": true
+  },
+  "C52guard": {
+   "bytes": 3918,
+   "identicalToBranch": true
+  },
+  "C51guard": {
+   "identicalToBranch": true
+  },
+  "wholeLabFile": {
+   "identical": false,
+   "reason": "The head lacks the РЕД.100 lab paper block, which ships in C40 — a different wave's transfer, not in this chain."
+  }
+ },
+ "integratorNote": {
+  "patch": "C40-lab-entries-on-paper.patch",
+  "status": "DOES NOT APPLY on 1aff70f",
+  "detail": "C40 spans four lab modules. Its living-frame hunk succeeds at offset +13, but the relationship-observatory hunk fails: the expected `.selectedEvent, .dimensionTable { forced-color-adjust: auto; }` context is not present on this head. The patch is therefore all-or-nothing blocked.",
+  "consequence": "Without C40 the four labs print without their РЕД.100 paper re-admission, and C40b's guard would fail if appended alone. C40b was deliberately NOT left in the rehearsed chain.",
+  "owner": "integrator — needs a per-file split of C40 or a re-cut against the current head. Not resolved in this wave."
+ },
+ "liveAbOnHead": {
+  "probe": "probe-loss.mjs, 18 widths, character survival against the viewport edge",
+  "withoutC52": {
+   "widthsWithCutText": 4,
+   "losses": {
+    "320": "hority",
+    "360": "ty",
+    "721": "rity + TION",
+    "740": "y + N"
+   }
+  },
+  "withC52": {
+   "widthsWithCutText": 0
+  },
+  "guardWithoutC52": {
+   "tests": 1,
+   "pass": 0,
+   "fail": 1
+  },
+  "guardWithC52": {
+   "tests": 1,
+   "pass": 1,
+   "fail": 0
+  }
+ },
+ "notDone": [
+  "no merge",
+  "no deploy",
+  "no branch movement",
+  "no CI cancellation",
+  "C40 conflict left to the integrator"
+ ]
+}

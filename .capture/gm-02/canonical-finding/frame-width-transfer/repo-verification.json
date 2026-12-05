@@ -1,0 +1,18 @@
+{
+ "branch": "arena/dcd061ab-deepmoviereview",
+ "productCommit": "0aca5226c4ebb948f3caf68d3ad2bade2a3d4d5c",
+ "parent": "2e3803f1d1e1fcdabadbdd90cb79447fca2638ca",
+ "main": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+ "pr160Head": "1aff70f26a1b1b0310aee8e30e23719aa593c600",
+ "carrier": "src/components/labs/living-frame-lab.module.css",
+ "carrierSha256": "b5edee36584194e7cecc5d183236d8c5b301e8805b8db18f9d209f2e2d5657bf",
+ "guard": "tests/regression.test.ts",
+ "guardName": "the living frame fills its track instead of inventing a width from its height floor",
+ "guardSha256": "c4aa1a8eff03145b0097e1e8f4284db04c419bbf3520bfd91dda40523cc86fe7",
+ "changedFiles": [
+  "src/components/labs/living-frame-lab.module.css",
+  "tests/regression.test.ts"
+ ],
+ "diffstat": "0aca522 fix(w40): the living frame fills its track instead of inventing a width (РЕД.112)\n src/components/labs/living-frame-lab.module.css | 13 +++++\n tests/regression.test.ts                        | 73 +++++++++++++++++++++++++\n 2 files changed, 86 insertions(+)",
+ "conventionSource": "src/styles/home/hero.css:87 — the same mechanism and cure, already documented for .livingFrame"
+}

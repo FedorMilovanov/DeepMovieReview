@@ -1,0 +1,105 @@
+{
+ "baseline": "pass",
+ "killed": 14,
+ "total": 14,
+ "results": [
+  {
+   "mutant": "M01 width declaration removed (the original defect)",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "message": "src/components/labs/living-frame-lab.module.css: .frame must pin its used width to the track (width:100%)"
+  },
+  {
+   "mutant": "M02 width:auto restored explicitly",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "message": "src/components/labs/living-frame-lab.module.css: .frame must pin its used width to the track (width:100%)"
+  },
+  {
+   "mutant": "M03 min-width:auto reopens the automatic minimum",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "message": "src/components/labs/living-frame-lab.module.css: .frame must not carry an auto minimum that reopens the transfer"
+  },
+  {
+   "mutant": "M04 min-width removed",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "message": "src/components/labs/living-frame-lab.module.css: .frame must not carry an auto minimum that reopens the transfer"
+  },
+  {
+   "mutant": "M05 width moved into the narrow breakpoint only (721-787 band left transferring)",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "message": "src/components/labs/living-frame-lab.module.css: .frame must pin its used width to the track (width:100%)"
+  },
+  {
+   "mutant": "M06 height floor deleted instead of pinning the width",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "message": "src/components/labs/living-frame-lab.module.css: the base height floor is preserved"
+  },
+  {
+   "mutant": "M07 narrow height floor deleted",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "message": "src/components/labs/living-frame-lab.module.css: the narrow height floor is preserved"
+  },
+  {
+   "mutant": "M08 base crop changed (owner's 2.39:1 lost)",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "message": "src/components/labs/living-frame-lab.module.css: the base .frame rule keeps the owner's 2.39:1 crop"
+  },
+  {
+   "mutant": "M09 width pinned but as a fixed px size, not the track",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "message": "src/components/labs/living-frame-lab.module.css: .frame must pin its used width to the track (width:100%)"
+  },
+  {
+   "mutant": "M10 max-width:none leaves the box unbounded",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "message": "src/components/labs/living-frame-lab.module.css: .frame must not be left unbounded"
+  },
+  {
+   "mutant": "M11 inline-size:auto reintroduced in a later rule",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "message": "src/components/labs/living-frame-lab.module.css: .frame must never return to width:auto — the ratio would set the width again"
+  },
+  {
+   "mutant": "M12 the sibling convention in hero.css is dropped (frames drift apart)",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "message": "src/styles/home/hero.css: the shared cinematic frame keeps the same pinned width"
+  },
+  {
+   "mutant": "M13 narrow crop override removed entirely",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "message": "src/components/labs/living-frame-lab.module.css: the narrow crop override must still exist"
+  },
+  {
+   "mutant": "M14 width declaration hidden inside a comment (assert declarations, not text)",
+   "killed": true,
+   "exit": 1,
+   "fails": 1,
+   "message": "src/components/labs/living-frame-lab.module.css: .frame must pin its used width to the track (width:100%)"
+  }
+ ]
+}
