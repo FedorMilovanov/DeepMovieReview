@@ -1,0 +1,1763 @@
+/* Research session: one instrument, three movements, no dashboard.
+   Obsidian plate, brass hairlines, mono readouts. Colour appears only where the
+   film's own light does. */
+
+.session,
+.gate {
+  --session-ink: var(--ink-1);
+  --session-soft: var(--ink-2);
+  --session-mute: var(--ink-3);
+  --session-line: rgba(242, 238, 230, 0.11);
+  --session-line-strong: rgba(242, 238, 230, 0.24);
+  --session-brass: var(--instrument-gold);
+  --session-brass-dim: rgba(216, 192, 157, 0.34);
+  --session-panel: var(--surface-1);
+  --session-panel-raised: var(--surface-2);
+  --session-light: rgba(96, 160, 176, 0.1);
+  --session-measure: 62ch;
+}
+
+.session {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 60% at 78% -8%, var(--session-light), transparent 62%),
+    var(--surface-canvas);
+  color: var(--session-ink);
+  padding-block: 0 clamp(4rem, 9vw, 8rem);
+  overflow-x: clip;
+}
+
+.session::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--session-brass-dim) 22%, transparent 74%);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- top bar */
+
+.topBar {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 1rem var(--gutter) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-meta);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--session-mute);
+  min-height: 44px;
+}
+
+.crumb a {
+  color: var(--session-soft);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.crumb a:hover,
+.crumb a:focus-visible {
+  color: var(--session-brass);
+  border-bottom-color: var(--session-brass-dim);
+}
+
+.exitLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding-inline: 0.35rem;
+  color: var(--session-soft);
+  text-decoration: none;
+}
+
+.exitLink:hover,
+.exitLink:focus-visible {
+  color: var(--session-brass);
+}
+
+/* ---------------------------------------------------------------- masthead */
+
+.masthead {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: clamp(2.2rem, 6vw, 4.6rem) var(--gutter) clamp(2rem, 4vw, 3.2rem);
+  display: grid;
+  gap: 1.15rem;
+}
+
+.instrumentStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 0;
+  font-family: var(--font-meta);
+  font-size: 0.66rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--session-mute);
+}
+
+.instrumentStrip span:first-child {
+  color: var(--session-brass);
+}
+
+.title {
+  margin: 0;
+  max-width: 20ch;
+  font-family: Georgia, "Times New Roman", "Noto Serif", serif;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 6.2vw, 5.1rem);
+  line-height: 1.02;
+  letter-spacing: 0.012em;
+  text-wrap: balance;
+}
+
+.standfirst {
+  margin: 0;
+  max-width: var(--session-measure);
+  font-size: clamp(1.02rem, 1.5vw, 1.22rem);
+  line-height: 1.62;
+  color: var(--session-soft);
+}
+
+.openingLine {
+  display: grid;
+  gap: 0.35rem;
+  max-width: var(--session-measure);
+  padding: 1rem 0 1rem 1.1rem;
+  border-left: 1px solid var(--session-brass-dim);
+}
+
+.openingLine span {
+  font-family: var(--font-meta);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--session-mute);
+}
+
+.openingLine strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  line-height: 1.2;
+  color: var(--session-ink);
+}
+
+.movements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.5rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--session-line);
+  font-family: var(--font-meta);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.movements a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--session-mute);
+  text-decoration: none;
+}
+
+.movements a:hover,
+.movements a:focus-visible {
+  color: var(--session-brass);
+}
+
+.skipLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-height: 44px;
+  align-content: center;
+  color: var(--session-mute);
+  font-family: var(--font-meta);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid var(--session-line);
+}
+
+.skipLink::before {
+  content: "↳";
+  color: var(--instrument-gold);
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+
+.skipLink:hover,
+.skipLink:focus-visible {
+  color: var(--ink-1);
+  border-bottom-color: var(--instrument-gold);
+}
+
+.durationLine {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--session-mute);
+}
+
+/* ---------------------------------------------------------------- movement */
+
+.movement {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: clamp(2.6rem, 6vw, 5rem) var(--gutter) 0;
+  scroll-margin-top: 5rem;
+}
+
+.movement + .movement {
+  margin-top: clamp(1rem, 2vw, 2rem);
+}
+
+.movementHead {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 62rem;
+  margin-bottom: clamp(1.4rem, 3vw, 2.4rem);
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-meta);
+  font-size: 0.68rem;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--session-brass);
+}
+
+.movementHead h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.9rem, 4vw, 3.1rem);
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+
+.movementIntro {
+  margin: 0;
+  max-width: 68ch;
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--session-soft);
+}
+
+/* ---------------------------------------------------------------- plate */
+
+.plateGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(1.4rem, 3vw, 2.8rem);
+  align-items: start;
+}
+
+.plateFigure {
+  margin: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.plateFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #050505;
+  border: 1px solid var(--session-line-strong);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.plateFrame picture,
+.plateFrame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.plateFrame img {
+  object-fit: cover;
+  filter: saturate(0.92) contrast(1.03);
+}
+
+.plateFrame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(3, 3, 3, 0.32), transparent 22%, transparent 74%, rgba(3, 3, 3, 0.42)),
+    radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(3, 3, 3, 0.5));
+}
+
+.plateCorner {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(242, 238, 230, 0.14);
+  pointer-events: none;
+  background:
+    linear-gradient(var(--session-brass-dim), var(--session-brass-dim)) 0 0 / 18px 1px no-repeat,
+    linear-gradient(var(--session-brass-dim), var(--session-brass-dim)) 0 0 / 1px 18px no-repeat,
+    linear-gradient(var(--session-brass-dim), var(--session-brass-dim)) 100% 0 / 18px 1px no-repeat,
+    linear-gradient(var(--session-brass-dim), var(--session-brass-dim)) 100% 0 / 1px 18px no-repeat,
+    linear-gradient(var(--session-brass-dim), var(--session-brass-dim)) 0 100% / 18px 1px no-repeat,
+    linear-gradient(var(--session-brass-dim), var(--session-brass-dim)) 0 100% / 1px 18px no-repeat,
+    linear-gradient(var(--session-brass-dim), var(--session-brass-dim)) 100% 100% / 18px 1px no-repeat,
+    linear-gradient(var(--session-brass-dim), var(--session-brass-dim)) 100% 100% / 1px 18px no-repeat;
+  border: 0;
+}
+
+.plateCode {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 0.8rem;
+  font-family: var(--font-meta);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  color: rgba(242, 238, 230, 0.78);
+  background: linear-gradient(180deg, rgba(3, 3, 3, 0.62), transparent);
+  pointer-events: none;
+}
+
+.marker {
+  position: absolute;
+  z-index: 3;
+  /* The record sits at a fraction of the frame, but its hit area is a fixed
+     44 px so a thumb can reach it. Left unclamped, a record near the edge of
+     the still pokes out of a 16:9 frame and is cut off by its own border —
+     at 200 % text the cut reaches several pixels. Half a hit area is the
+     limit: the box is then flush with the frame instead of outside it. */
+  left: clamp(22px, var(--marker-x, 50%), calc(100% - 22px));
+  top: clamp(22px, var(--marker-y, 50%), calc(100% - 22px));
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--ink-1);
+}
+
+@media (max-width: 360px) {
+  .marker > span {
+    width: 24px;
+    height: 24px;
+    font-size: 0.58rem;
+  }
+}
+
+.marker > span {
+  display: grid;
+  place-items: center;
+  /* The number is set in rem, so at 200 % text it grows past a fixed disc and
+     spills over its own ring. The disc follows the text up to the point where
+     it still fits the 44 px hit area. */
+  width: clamp(28px, 1.75rem, 40px);
+  height: clamp(28px, 1.75rem, 40px);
+  border-radius: 999px;
+  border: 1px solid rgba(232, 203, 161, 0.78);
+  background: rgba(3, 3, 3, 0.62);
+  font-family: var(--font-meta);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.marker:hover > span,
+.marker:focus-visible > span {
+  background: var(--session-brass);
+  color: var(--ink-inverse);
+  transform: scale(1.1);
+}
+
+.marker[aria-pressed="true"] > span {
+  background: var(--session-brass);
+  border-color: var(--session-brass);
+  color: var(--ink-inverse);
+  box-shadow: 0 0 0 6px rgba(216, 192, 157, 0.16);
+}
+
+.marker[data-active="true"] > span {
+  box-shadow:
+    0 0 0 2px rgba(3, 3, 3, 0.9),
+    0 0 0 4px rgba(232, 203, 161, 0.7);
+}
+
+.marker:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+.plateFallback {
+  height: 100%;
+  display: grid;
+  align-content: center;
+  gap: 0.7rem;
+  padding: 1.4rem;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 39px, rgba(242, 238, 230, 0.04) 39px 40px),
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(242, 238, 230, 0.04) 39px 40px),
+    var(--surface-1);
+}
+
+.plateFallback span {
+  font-family: var(--font-meta);
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  color: var(--session-brass);
+}
+
+.plateFallback p {
+  margin: 0;
+  max-width: 42ch;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--session-mute);
+}
+
+.plateCaption {
+  display: grid;
+  gap: 0.25rem;
+  font-family: var(--font-meta);
+  font-size: 0.66rem;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  color: var(--session-mute);
+}
+
+.captionSource {
+  color: var(--session-soft);
+}
+
+.captionCredit {
+  opacity: 0.8;
+}
+
+.platePanel {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding-left: clamp(0rem, 2vw, 1.4rem);
+  border-left: 1px solid var(--session-line);
+}
+
+.panelLead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--session-ink);
+}
+
+.markerList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--session-line);
+}
+
+.markerList li {
+  border-bottom: 1px solid var(--session-line);
+}
+
+.markerRow {
+  width: 100%;
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.2rem;
+  background: none;
+  border: 0;
+  text-align: left;
+  color: var(--session-soft);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.markerRow:hover,
+.markerRow:focus-visible {
+  color: var(--session-ink);
+  background: rgba(242, 238, 230, 0.03);
+}
+
+.markerRow[aria-pressed="true"] {
+  color: var(--session-ink);
+}
+
+.markerRow[aria-pressed="true"] .markerNumber {
+  border-color: var(--session-brass);
+  background: var(--session-brass);
+  color: var(--ink-inverse);
+}
+
+.markerNumber {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid var(--session-line-strong);
+  border-radius: 999px;
+  font-family: var(--font-meta);
+  font-size: 0.6rem;
+}
+
+.registerTag {
+  font-family: var(--font-meta);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--session-mute);
+  white-space: nowrap;
+}
+
+.subtitleHint {
+  display: none;
+  font-family: var(--font-meta);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--session-mute);
+}
+
+@media (max-width: 640px) {
+  .subtitleHint {
+    display: inline;
+  }
+}
+
+.registerTag[data-register="text"] {
+  color: var(--session-mute);
+  border-color: var(--session-line);
+}
+
+.registerTag[data-register="apparatus"] {
+  color: var(--session-brass);
+}
+
+.registerTag[data-register="seam"] {
+  color: var(--ink-2);
+}
+
+.progressLine {
+  margin: 0;
+  font-family: var(--font-meta);
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--session-mute);
+}
+
+.readout {
+  min-height: 11rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--session-line);
+}
+
+.readout h3,
+.finding h3,
+.synthesis h3,
+.thresholdAnswer h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.3rem;
+  letter-spacing: 0.01em;
+}
+
+.readout p,
+.finding p,
+.synthesis p,
+.thresholdAnswer p {
+  margin: 0 0 0.7rem;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--session-soft);
+}
+
+.readoutIdle {
+  color: var(--session-mute);
+}
+
+.readoutFields div,
+.protocolFields div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.15rem;
+}
+
+.readoutFields dt,
+.protocolFields dt,
+.questionCopy span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.readoutFields {
+  margin: 0 0 0.8rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.readoutFields dt,
+.readoutLabel {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: var(--font-meta);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--session-brass);
+}
+
+.readoutFields dd {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--session-soft);
+}
+
+.evidenceList,
+.evidenceRecords {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.evidenceList li,
+.evidenceRecords div {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--session-brass-dim);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--session-mute);
+}
+
+.evidenceRecords dt {
+  font-family: var(--font-meta);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--session-soft);
+}
+
+.evidenceRecords dd {
+  margin: 0.1rem 0 0;
+}
+
+.evidenceLabel {
+  display: block;
+  font-family: var(--font-meta);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--session-soft);
+}
+
+.finding {
+  padding: 1.1rem 0 0 1rem;
+  border-left: 1px solid var(--session-brass);
+  background: linear-gradient(90deg, rgba(216, 192, 157, 0.06), transparent 70%);
+}
+
+p.caveat {
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--session-mute);
+}
+
+/* ---------------------------------------------------------------- evidence rail */
+
+.evidenceRail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.6vw, 1.4rem);
+  margin-bottom: clamp(2rem, 4vw, 3.4rem);
+}
+
+.evidencePlate {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--session-panel);
+  border: 1px solid var(--session-line);
+}
+
+.evidenceVisual {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #060606;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--session-line);
+}
+
+.evidenceVisual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.9) contrast(1.03);
+}
+
+.evidenceTime {
+  font-family: var(--font-meta);
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  letter-spacing: 0.18em;
+  color: var(--session-brass);
+}
+
+.evidenceBody {
+  padding: 0.9rem 1rem 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+}
+
+.evidenceKicker {
+  margin: 0;
+  font-family: var(--font-meta);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--session-brass);
+}
+
+.evidenceLine {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--session-ink);
+}
+
+.evidenceNote {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--session-soft);
+}
+
+/* ---------------------------------------------------------------- witnesses */
+
+.witnessGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.8rem);
+}
+
+.witness {
+  margin: 0;
+  padding: 1rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--session-line-strong);
+  min-width: 0;
+}
+
+.witness legend {
+  padding: 0;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.witnessName {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.01em;
+}
+
+.witnessQuestion {
+  font-size: 0.78rem;
+  color: var(--session-mute);
+}
+
+.zoneRow {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+
+.zoneButton {
+  display: grid;
+  gap: 0.1rem;
+  min-height: 44px;
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  background: var(--session-panel);
+  border: 1px solid var(--session-line);
+  color: var(--session-soft);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.zoneButton small {
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: var(--session-mute);
+}
+
+.zoneButton:hover,
+.zoneButton:focus-visible {
+  border-color: var(--session-line-strong);
+  color: var(--session-ink);
+}
+
+.zoneButton[aria-pressed="true"] {
+  border-color: var(--session-brass);
+  background: var(--instrument-selected);
+  color: var(--session-ink);
+}
+
+.zoneButton[aria-pressed="true"] small {
+  color: var(--session-soft);
+}
+
+.witnessReadout {
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--session-line);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.witnessReadout p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--session-soft);
+}
+
+p.witnessVerdict {
+  font-family: var(--font-meta);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--session-mute);
+}
+
+p.witnessVerdict[data-aligned="true"] {
+  color: var(--session-brass);
+}
+
+.clearButton,
+.secondaryAction {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  background: none;
+  border: 1px solid var(--session-line-strong);
+  color: var(--session-soft);
+  font-family: var(--font-meta);
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.clearButton:hover,
+.clearButton:focus-visible,
+.secondaryAction:hover,
+.secondaryAction:focus-visible {
+  border-color: var(--session-brass);
+  color: var(--session-ink);
+}
+
+.synthesis {
+  margin-top: clamp(2rem, 4vw, 3.4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(1.2rem, 3vw, 2.6rem);
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--session-brass-dim);
+}
+
+.diagramWide {
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* A drawing scaled to 320 px becomes unreadable: below 720 px the same model
+   is rebuilt as text, not shrunk. */
+.diagramNarrow {
+  display: none;
+  margin: 0;
+  gap: 0.5rem;
+}
+
+.diagramNarrowCaption {
+  margin: 0;
+  font-family: var(--font-meta);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--instrument-gold);
+}
+
+.diagramNarrowField {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--session-line);
+  background: var(--surface-1);
+}
+
+.diagramNarrowLabel {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-meta);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.diagramNarrowItem {
+  margin: 0 0 0.25rem;
+  font-size: 0.88rem;
+  color: var(--ink-1);
+}
+
+.diagramNarrowItem span {
+  color: var(--instrument-gold);
+  font-size: 0.6rem;
+  margin-right: 0.25rem;
+}
+
+.diagramNarrowNote {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.diagramWide svg {
+  width: 100%;
+  height: auto;
+  background: var(--surface-1);
+  border: 1px solid var(--session-line);
+}
+
+.diagramLabel {
+  fill: var(--ink-2);
+  font-family: var(--font-meta);
+  font-size: 10px;
+  letter-spacing: 1.4px;
+}
+
+.diagramMicro {
+  fill: var(--ink-3);
+  font-family: var(--font-meta);
+  font-size: 10px;
+  letter-spacing: 0.8px;
+}
+
+.diagramWide figcaption,
+.diagramNarrow figcaption {
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--session-mute);
+}
+
+/* ---------------------------------------------------------------- threshold */
+
+.questionList {
+  display: grid;
+  border-top: 1px solid var(--session-line);
+}
+
+.questionRow {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  padding: 1.05rem 0.4rem;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--session-line);
+  text-align: left;
+  color: var(--session-soft);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+
+.questionRow:hover,
+.questionRow:focus-visible {
+  background: rgba(242, 238, 230, 0.03);
+}
+
+.questionRow[aria-pressed="true"] {
+  background: linear-gradient(90deg, rgba(216, 192, 157, 0.09), transparent 68%);
+  color: var(--session-ink);
+}
+
+.questionRow[aria-pressed="true"] .questionNumber {
+  color: var(--session-brass);
+}
+
+.questionNumber {
+  font-family: var(--font-meta);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--session-mute);
+  padding-top: 0.25rem;
+}
+
+.questionCopy {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.questionCopy strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+  letter-spacing: 0.01em;
+}
+
+.questionCopy span {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--session-mute);
+}
+
+.thresholdAnswer {
+  max-width: 74ch;
+  margin-top: clamp(1.4rem, 3vw, 2.2rem);
+  padding: 1.4rem 0 0 1.3rem;
+  border-left: 1px solid var(--session-brass);
+}
+
+p.thresholdQuestion {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.28;
+  color: var(--session-ink);
+}
+
+.aside {
+  margin: 1rem 0;
+  padding: 0.9rem 1rem;
+  background: var(--surface-warm);
+  border: 1px solid var(--session-line);
+}
+
+.aside strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-meta);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--session-brass);
+}
+
+.aside p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--session-soft);
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--session-brass);
+  font-family: var(--font-meta);
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  text-decoration: none;
+  border-bottom: 1px solid var(--session-brass-dim);
+}
+
+.textLink:hover,
+.textLink:focus-visible {
+  color: var(--session-ink);
+  border-bottom-color: var(--session-ink);
+}
+
+.thresholdClosing {
+  max-width: 74ch;
+  margin: clamp(1.6rem, 3vw, 2.4rem) 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--session-line);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--session-soft);
+}
+
+/* ---------------------------------------------------------------- protocol */
+
+.protocolSheet {
+  display: grid;
+  gap: 1.3rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 43px, rgba(242, 238, 230, 0.035) 43px 44px),
+    var(--session-panel);
+  border: 1px solid var(--session-line-strong);
+}
+
+.protocolFields {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.protocolFields dt {
+  font-family: var(--font-meta);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--session-mute);
+}
+
+.protocolFields dd {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--session-ink);
+}
+
+.protocolZones {
+  margin: 0;
+  padding: 0.9rem 0 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  border-top: 1px solid var(--session-line);
+}
+
+.protocolZones li {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.78rem;
+  color: var(--session-mute);
+}
+
+.protocolZones strong {
+  font-family: var(--font-meta);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--session-soft);
+}
+
+.protocolActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.primaryAction {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.6rem 1.1rem;
+  background: var(--session-brass);
+  color: var(--ink-inverse);
+  font-family: var(--font-meta);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--session-brass);
+}
+
+.primaryAction:hover,
+.primaryAction:focus-visible {
+  background: var(--ink-1);
+  border-color: var(--ink-1);
+}
+
+.nextSession {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--session-line);
+  display: grid;
+  gap: 0.3rem;
+}
+
+.nextSession span {
+  font-family: var(--font-meta);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--session-brass);
+}
+
+.nextSession a {
+  color: var(--instrument-gold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.nextSession a:hover,
+.nextSession a:focus-visible {
+  color: var(--ink-1);
+}
+
+.nextSession p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--session-mute);
+}
+
+/* ---------------------------------------------------------------- article invitation */
+
+.invitation {
+  margin: clamp(1.6rem, 4vw, 2.6rem) 0;
+  padding: 1.1rem 0 1.2rem 1.2rem;
+  border-left: 1px solid var(--instrument-gold);
+  background: linear-gradient(90deg, rgba(216, 192, 157, 0.06), transparent 72%);
+}
+
+.invitationKicker {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-meta);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--instrument-gold);
+}
+
+.invitationBody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.invitationBody h3 {
+  margin: 0 0 0.3rem;
+  font-family: Georgia, "Times New Roman", "Noto Serif", serif;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  line-height: 1.12;
+  letter-spacing: 0.012em;
+  text-transform: none;
+}
+
+.invitationBody p {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.invitationAction {
+  display: grid;
+  gap: 0.3rem;
+  justify-items: start;
+}
+
+.crumb a,
+.nextSession a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.printAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: 1px solid var(--session-line-strong);
+  color: inherit;
+  padding: 0.65rem 0.9rem;
+  min-height: 44px;
+  font: inherit;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.printAction:hover,
+.printAction:focus-visible {
+  border-color: #fff;
+}
+
+.nextSessionNote {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--session-mute);
+}
+
+.invitationLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  color: var(--instrument-gold);
+  font-family: var(--font-meta);
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(216, 192, 157, 0.4);
+}
+
+.invitationLink:hover,
+.invitationLink:focus-visible {
+  color: var(--ink-1);
+  border-bottom-color: var(--ink-1);
+}
+
+.invitationAction small {
+  font-size: 0.68rem;
+  color: var(--ink-4);
+}
+
+@media (max-width: 720px) {
+  .invitation {
+    padding-left: 0.9rem;
+  }
+
+  .invitationBody {
+    display: grid;
+    gap: 0.8rem;
+  }
+}
+
+/* ---------------------------------------------------------------- gate */
+
+.gate {
+  min-height: calc(100svh - 78px);
+  display: grid;
+  align-items: center;
+  background:
+    radial-gradient(110% 70% at 70% 0%, var(--session-light, rgba(96, 160, 176, 0.1)), transparent 60%),
+    var(--surface-canvas);
+  color: var(--ink-1);
+  padding: clamp(2.5rem, 8vw, 6rem) var(--gutter);
+}
+
+.gateInner {
+  width: min(100%, 46rem);
+  margin-inline: auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.gateTitle {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", "Noto Serif", serif;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  line-height: 1.04;
+  letter-spacing: 0.012em;
+}
+
+.gateStandfirst {
+  margin: 0;
+  max-width: 60ch;
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.gateRule {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(216, 192, 157, 0.5), transparent);
+  margin-block: 0.4rem;
+}
+
+.gateNotice {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+.gatePlan {
+  margin: 0.4rem 0 0;
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+}
+
+.gatePlan div {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: baseline;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--stroke-subtle);
+}
+
+.gatePlan dt {
+  font-family: var(--font-meta);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--instrument-gold);
+}
+
+.gatePlan dd {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
+.gateActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.6rem;
+}
+
+.gateFootnote {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--ink-4);
+}
+
+/* ---------------------------------------------------------------- responsive */
+
+@media (max-width: 1020px) {
+  .plateGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .platePanel {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--session-line);
+    padding-top: 1.1rem;
+  }
+
+  .evidenceRail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .evidenceRail > :last-child {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: auto;
+  }
+
+  .witnessGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .synthesis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .session {
+    padding-bottom: 3.4rem;
+  }
+
+  .topBar {
+    padding-top: 0.75rem;
+    font-size: 0.64rem;
+  }
+
+  .masthead {
+    padding-block: 1.8rem 1.6rem;
+    gap: 0.9rem;
+  }
+
+  .title {
+    font-size: clamp(2.35rem, 11vw, 3.6rem);
+    max-width: 15ch;
+  }
+
+  .instrumentStrip {
+    gap: 0.35rem 0.9rem;
+    font-size: 0.58rem;
+  }
+
+  .standfirst {
+    font-size: 0.98rem;
+    line-height: 1.58;
+  }
+
+  .openingLine {
+    padding-left: 0.85rem;
+  }
+
+  .movements {
+    gap: 0.15rem 1.1rem;
+    font-size: 0.6rem;
+  }
+
+  .durationLine {
+    font-size: 0.74rem;
+  }
+
+  .movement {
+    padding-top: 2.4rem;
+  }
+
+  .movementHead h2 {
+    font-size: clamp(1.65rem, 8.4vw, 2.4rem);
+  }
+
+  .movementIntro {
+    font-size: 0.94rem;
+  }
+
+  .evidenceRail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .evidenceRail > :last-child {
+    grid-column: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .evidenceVisual {
+    aspect-ratio: 16 / 9;
+  }
+
+  .questionRow {
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    gap: 0.6rem;
+    padding: 0.9rem 0.2rem;
+  }
+
+  .thresholdAnswer {
+    padding-left: 1rem;
+  }
+
+  .protocolFields,
+  .protocolZones {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+
+  .protocolFields div,
+  .protocolZones li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--stroke-subtle);
+  }
+
+  .protocolFields dd {
+    margin: 0;
+    font-size: 1.05rem;
+    text-align: right;
+  }
+
+  .protocolZones strong {
+    text-align: right;
+  }
+
+  .gate {
+    min-height: calc(100svh - 62px);
+    padding-block: 2.4rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .marker > span {
+    width: clamp(26px, 1.62rem, 40px);
+    height: clamp(26px, 1.62rem, 40px);
+    font-size: 0.62rem;
+  }
+
+  .registerTag {
+    display: none;
+  }
+
+  .markerRow {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 360px) {
+  .marker > span {
+    width: clamp(24px, 1.5rem, 40px);
+    height: clamp(24px, 1.5rem, 40px);
+    font-size: 0.58rem;
+  }
+}
+
+/* The plate stays within reach while the readout scrolls, but only when the
+   screen is tall enough to leave room for the text beneath it. */
+@media (min-width: 401px) and (max-width: 720px) and (min-height: 620px) {
+  .plateFigure {
+    position: sticky;
+    top: 62px;
+    z-index: 2;
+    background: var(--surface-canvas);
+    padding-bottom: 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker > span,
+  .zoneButton,
+  .questionRow {
+    transition: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .diagramWide {
+    display: none;
+  }
+
+  .diagramNarrow {
+    display: grid;
+  }
+}
+
+@media (forced-colors: active) {
+  .session,
+  .gate {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .marker > span,
+  .zoneButton,
+  .primaryAction,
+  .secondaryAction,
+  .protocolSheet,
+  .evidencePlate,
+  .diagramWide svg {
+    forced-color-adjust: none;
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+
+  .marker[aria-pressed="true"] > span,
+  .zoneButton[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}
+
+@media print {
+  /* Paper is not a second screen: the instrument does not print, the reader's
+     own protocol does. The frame stays off the page on purpose — the right to
+     publish a still is checked separately from the right to read it. */
+  :global(html),
+  :global(body) {
+    background: #fff !important;
+  }
+
+  :global(.siteHeader),
+  :global(.siteFooter),
+  :global(.siteMenu),
+  :global(.skipLink),
+  .topBar,
+  .movements,
+  .durationLine,
+  .marker,
+  .clearButton,
+  .secondaryAction,
+  .printAction,
+  .protocolActions,
+  .nextSession,
+  .instrumentStrip,
+  .exitLink,
+  .crumb,
+  /* Ids live in the page, not in this module: without :global() the bundler
+     hashes them into selectors that match nothing. */
+  :global(#plate),
+  :global(#vantage),
+  :global(#threshold) {
+    display: none;
+  }
+
+  .session,
+  .gate {
+    background: #fff;
+    color: #000;
+    padding: 0;
+  }
+
+  /* The reading surface is light-on-dark by design; paper has no dark mode, so
+     every inherited colour has to be forced rather than trusted. */
+  .session,
+  .session * {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .session {
+    background: #fff !important;
+  }
+
+  .plateFrame {
+    border-color: #000;
+  }
+
+  .movement {
+    break-inside: avoid;
+    padding-inline: 0;
+  }
+
+  .protocolSheet {
+    border-color: #000;
+    background: #fff;
+    box-shadow: none;
+    padding: 8mm 9mm;
+  }
+
+  /* Paper sets its own margins instead of trusting the browser default, so the
+     sheet never starts flush with the edge of the page. */
+  .session {
+    padding: 0 8mm;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+}

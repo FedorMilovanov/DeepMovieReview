@@ -1,6 +1,7 @@
 import { filmPackages } from "@/data/film-registry";
 import { filmShareAssets, getFilmShareAsset } from "@/data/film-share-assets";
 import { filmHomeAssets, getFilmHomeAsset } from "@/data/film-home-assets";
+import { observatoryDesktopAsset, observatoryMobileAsset } from "@/data/observatory-manifests";
 import { assertValidVisualAssetRegistry } from "@/lib/visual-asset-integrity";
 import type { VisualAssetManifest } from "@/lib/visual-assets";
 
@@ -10,7 +11,7 @@ export const fixtureHeroAsset: VisualAssetManifest = {
   filmSlug: "pilot-film",
   role: "hero",
   title: "Pilot Film hero fixture",
-  alt: "Abstract cinematic fixture used to test the Deep Waters visual asset pipeline.",
+  alt: "Abstract cinematic fixture used to test the Caustics visual asset pipeline.",
   aspectRatio: 2.39,
   focalPoint: { x: 0.58, y: 0.46 },
   mobileFocalPoint: { x: 0.54, y: 0.43 },
@@ -95,7 +96,7 @@ export const fixtureHeroAsset: VisualAssetManifest = {
   ],
   provenance: {
     sourceKind: "fixture",
-    generator: "Deep Waters shell fixture",
+    generator: "Caustics shell fixture",
     promptVersion: "fixture-v1",
     editorialNotes: "Placeholder manifest only; referenced files do not represent final art.",
   },
@@ -112,7 +113,7 @@ export const heroMasterAsset: VisualAssetManifest = {
   id: "platform-hero-master",
   role: "hero",
   title: "Platform hero master",
-  alt: "Пустой кинозал: луч проектора режет темноту, две фигуры в проходе",
+  alt: "Иллюстрация ИИ, не кадр из фильма. Пустой кинозал: луч проектора режет темноту, две фигуры в проходе",
   aspectRatio: 2.381,
   focalPoint: { x: 0.55, y: 0.5 },
   mobileFocalPoint: { x: 0.5, y: 0.6 },
@@ -130,7 +131,7 @@ export const lensMasterAsset: VisualAssetManifest = {
   id: "platform-lens-master",
   role: "background",
   title: "Platform six-lenses master",
-  alt: "Фигура спиной перед светящимся дверным проёмом в тёмном коридоре",
+  alt: "Иллюстрация ИИ, не кадр из фильма. Фигура спиной перед светящимся дверным проёмом в тёмном коридоре",
   decorative: false,
   aspectRatio: 2.381,
   focalPoint: { x: 0.5, y: 0.5 },
@@ -147,7 +148,7 @@ export const relationshipMasterAsset: VisualAssetManifest = {
   id: "platform-relationship-master",
   role: "relationship",
   title: "Platform relationship master",
-  alt: "Две фигуры друг против друга, узкая полоса света из приоткрытой двери между ними",
+  alt: "Иллюстрация ИИ, не кадр из фильма. Две фигуры друг против друга, узкая полоса света из приоткрытой двери между ними",
   aspectRatio: 2.381,
   focalPoint: { x: 0.5, y: 0.5 },
   subjectSafeZone: { x: 0.15, y: 0.2, width: 0.7, height: 0.7 },
@@ -162,7 +163,7 @@ export const autopsyMasterAsset: VisualAssetManifest = {
   id: "platform-autopsy-master",
   role: "scene-autopsy",
   title: "Platform scene-autopsy master",
-  alt: "Тёмный кабинет: стол с лампой и конвертом, сидящая фигура спиной, приоткрытая дверь",
+  alt: "Иллюстрация ИИ, не кадр из фильма. Тёмный кабинет: стол с лампой и конвертом, сидящая фигура спиной, приоткрытая дверь",
   aspectRatio: 2.381,
   focalPoint: { x: 0.55, y: 0.55 },
   mobileFocalPoint: { x: 0.6, y: 0.55 },
@@ -183,7 +184,7 @@ export const decisionMasterAsset: VisualAssetManifest = {
   id: "platform-decision-master",
   role: "decision",
   title: "Platform decision master",
-  alt: "Тёмный коридор с развилкой: холодная дверь слева, тёплая справа, фигура на распутье",
+  alt: "Иллюстрация ИИ, не кадр из фильма. Тёмный коридор с развилкой: холодная дверь слева, тёплая справа, фигура на распутье",
   aspectRatio: 2.381,
   focalPoint: { x: 0.55, y: 0.55 },
   subjectSafeZone: { x: 0.3, y: 0.25, width: 0.45, height: 0.65 },
@@ -198,7 +199,7 @@ export const craftMasterAsset: VisualAssetManifest = {
   id: "platform-craft-master",
   role: "character",
   title: "Platform craft master",
-  alt: "Крупный план лица в тёплом контровом свете на чёрном фоне",
+  alt: "Иллюстрация ИИ, не кадр из фильма. Крупный план лица в тёплом контровом свете на чёрном фоне",
   aspectRatio: 2.381,
   focalPoint: { x: 0.35, y: 0.5 },
   mobileFocalPoint: { x: 0.35, y: 0.5 },
@@ -214,7 +215,7 @@ export const discoveryMasterAsset: VisualAssetManifest = {
   id: "platform-discovery-master",
   role: "topic",
   title: "Platform discovery master",
-  alt: "Светящаяся стена контакт-листов с кинокадрами, рука с лупой",
+  alt: "Иллюстрация ИИ, не кадр из фильма. Светящаяся стена контакт-листов с кинокадрами, рука с лупой",
   aspectRatio: 2.381,
   focalPoint: { x: 0.35, y: 0.45 },
   mobileFocalPoint: { x: 0.35, y: 0.45 },
@@ -225,7 +226,7 @@ export const discoveryMasterAsset: VisualAssetManifest = {
   provenance: { sourceKind: "generated", generator: "Arena image generation", promptVersion: "phase-a-v1", createdAt: "2026-09-14", editorialNotes: "Original platform art generated for the Phase A homepage; the source session did not record an exact model identifier; not a film still." },
 };
 
-const rawVisualAssetManifests: VisualAssetManifest[] = [fixtureHeroAsset, heroMasterAsset, lensMasterAsset, relationshipMasterAsset, autopsyMasterAsset, decisionMasterAsset, craftMasterAsset, discoveryMasterAsset, ...filmShareAssets, ...filmHomeAssets];
+const rawVisualAssetManifests: VisualAssetManifest[] = [fixtureHeroAsset, heroMasterAsset, lensMasterAsset, relationshipMasterAsset, autopsyMasterAsset, decisionMasterAsset, craftMasterAsset, discoveryMasterAsset, observatoryDesktopAsset, observatoryMobileAsset, ...filmShareAssets, ...filmHomeAssets];
 const knownFilmSlugs = filmPackages.map((filmPackage) => filmPackage.film.slug);
 
 assertValidVisualAssetRegistry(rawVisualAssetManifests, knownFilmSlugs);

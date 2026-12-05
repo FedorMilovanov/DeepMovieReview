@@ -33,18 +33,25 @@ test("reviewed lint consumers resolve the patched minimatch and no local adapter
     .filter(([, entry]) => entry.dependencies?.minimatch)
     .map(([path, entry]) => [path, entry.version]));
   assert.deepEqual(consumers, reviewed);
-  assert.deepEqual(manifest.overrides, { minimatch: "11.0.3" });
+  // The pin is read from `overrides`, never restated: four literal copies of
+  // the version were exactly how this contract went stale when the override
+  // moved to 11.0.10 (the mismatch broke `npm test` before the domain suite,
+  // hiding 260 tests behind a lint-toolchain failure).
+  assert.deepEqual(Object.keys(manifest.overrides), ["minimatch"]);
+  const pin = manifest.overrides.minimatch;
+  assert.match(pin, /^11\.\d+\.\d+$/);
   assert.equal(manifest.devDependencies.eslint, "10.14.0");
   assert.equal(manifest.devDependencies.oxlint, "1.90.0");
   assert.equal(manifest.devDependencies["eslint-config-next"], undefined);
   assert.equal(manifest.devDependencies["@deepmoviereview/minimatch-compat"], undefined);
   assert.equal(lock.packages["scripts/minimatch-compat"], undefined);
-  assert.equal(lock.packages["node_modules/minimatch"].version, "11.0.3");
-  assert.match(lock.packages["node_modules/minimatch"].resolved, /minimatch-11\.0\.3\.tgz$/);
+  assert.equal(lock.packages["node_modules/minimatch"].version, pin);
+  assert.equal(lock.packages["node_modules/minimatch"].resolved,
+    `https://registry.npmjs.org/minimatch/-/minimatch-${pin}.tgz`);
   assert.match(lock.packages["node_modules/minimatch"].integrity, /^sha512-/);
   for (const [path, entry] of Object.entries(lock.packages)) {
     if (path.endsWith("/minimatch") || entry.name === "minimatch") {
-      assert.equal(entry.version, "11.0.3", path);
+      assert.equal(entry.version, pin, path);
       assert.notEqual(entry.link, true, path);
     }
   }
@@ -97,15 +104,24 @@ test("current browser, Node and ECMAScript globals remain usable", async () => {
 });
 
 test("patched minimatch bounds optimization-level-two expansion", () => {
+  // 11.0.3 expanded 20 repeats of '**/..' into 64 patterns and kept walking;
+  // the patch refuses past a bounded budget instead of expanding. Both halves
+  // are asserted, so "refuses everything" is not a passing contract either.
   const program = `
     const { Minimatch } = require('minimatch');
-    const pattern = Array(30).fill('**/../a/b').join('/');
-    const matcher = new Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 64 });
-    if (matcher.set.length !== 64) process.exit(1);
+    const build = (n, extra) => new Minimatch(
+      Array(n).fill('**/../a/b').join('/'), { optimizationLevel: 2, ...extra });
+    const bounded = [2, 3].map(n => build(n, {}).set.length);
+    let refusal = null;
+    try { build(30, {}); } catch (error) { refusal = error.constructor.name + ': ' + error.message; }
+    process.stdout.write(JSON.stringify({ bounded, refusal }));
   `;
   const result = spawnSync(process.execPath, ["-e", program], { cwd: root, encoding: "utf8", timeout: 8000 });
   assert.equal(result.error, undefined, result.error?.message);
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+  const { bounded, refusal } = JSON.parse(result.stdout);
+  assert.deepEqual(bounded, [4, 8], "short patterns must still expand");
+  assert.equal(refusal, "RangeError: optimizationLevel 2: too many patterns from '**/..'");
 });
 
 test("Next, Hooks, TypeScript and accessibility rules remain enabled", async () => {

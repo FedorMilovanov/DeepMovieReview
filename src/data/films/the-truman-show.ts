@@ -1699,7 +1699,7 @@ export const theTrumanShowDraftPackage: FilmPackage = {
       eyebrow: "14 / Метод и источники",
       heading: "Источники и издание — Шоу Трумана",
       spoilerLevel: "NONE",
-      methodologyVersion: "deepwaters-method-v1",
+      methodologyVersion: "editorial-method-v1",
       editorialRevision: "research-draft-2-master-intake",
       analyzedEdition:
         "Viewing master identified 2026-09-15: The Truman Show (1998) BDRip.mkv; Matroska; 13,099,008,485 bytes; SHA-256 E8543F612DA5063D94A11DBC5D434489B8C24718932A30FDD21E78B124B3B575; 1920×1080 H.264; 24000/1001 fps; measured runtime 01:42:57.792. Dialogue basis: English Original DTS 5.1 + embedded English SubRip. Package remains MASTER_IDENTIFIED + SECONDARY_SOURCES until canonical scene/evidence re-anchor; see docs/38-FILM-001-VIEWING-MASTER-INTAKE.md.",

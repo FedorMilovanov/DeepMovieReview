@@ -1,5 +1,6 @@
 "use client";
 
+import { autopsyMasterAsset } from "@/data/visual-assets";
 import { useState } from "react";
 import { LivingFrame } from "@/components/living-frame";
 import autopsyMaster from "../../../public/art/autopsy-master.jpg";
@@ -56,7 +57,7 @@ export function AutopsyExamine() {
     <div className="examineWrap" data-examined={examined || undefined}>
       <LivingFrame
         art={autopsyMaster}
-        alt="Тёмный кабинет: стол с лампой и конвертом, сидящая фигура спиной, приоткрытая дверь"
+        alt={autopsyMasterAsset.alt}
         metaLeft="Сцена 014 · Акт II"
         metaRight={examined ? "TC 00:47:12 · ВСКРЫТИЕ" : "TC 00:47:12"}
         captionTitle={examined ? "Режим вскрытия" : "Обычный кинокадр"}

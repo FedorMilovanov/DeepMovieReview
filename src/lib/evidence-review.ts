@@ -92,6 +92,17 @@ export type ReviewTally = {
   unrecorded: number;
   /** Records whose original formulation a check refused before it was rewritten. */
   rewritten: number;
+  /**
+   * Records whose basis exists but names no reviewer or no date.
+   *
+   * Not a bucket: it crosses the outcome counts above, and a record counted
+   * here is also counted as seen, subtitle, refused or pending. The per-record
+   * line already says «не записано: кто проверял, когда», but it says it inside
+   * a collapsed disclosure, once per record. A reader deciding how much the
+   * register is worth should not have to open it 53 times to learn that the
+   * ledger signs nothing.
+   */
+  unsigned: number;
 };
 
 export function tallyReviewBasis(records: { basis?: EvidenceReviewBasis }[]): ReviewTally {
@@ -103,12 +114,14 @@ export function tallyReviewBasis(records: { basis?: EvidenceReviewBasis }[]): Re
     pending: 0,
     unrecorded: 0,
     rewritten: 0,
+    unsigned: 0,
   };
   for (const record of records) {
     if (!record.basis) tally.unrecorded += 1;
     else {
       tally[record.basis.outcome] += 1;
       if (record.basis.refusedAncestor) tally.rewritten += 1;
+      if (record.basis.unrecorded?.length) tally.unsigned += 1;
     }
   }
   return tally;
