@@ -208,16 +208,16 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
     // match their respective baseline exactly.
     report.phase = "fetching independent FULL and NONE HTML baselines";
     const base = `http://127.0.0.1:3213${nativeArticlePath}`;
-    const [fullSectionIds, expectedSectionIds] = await Promise.all([
-      articleSectionBaseline(`${base}?spoilers=full`), articleSectionBaseline(base),
-    ]);
+    const fullSectionIds = await articleSectionBaseline(`${base}?spoilers=full`);
+    const expectedSectionIds = await articleSectionBaseline(base);
     assert.ok(fullSectionIds.length > expectedSectionIds.length &&
       expectedSectionIds.every((id, index) => id === fullSectionIds[index]) && !expectedSectionIds.includes(fullSectionIds.at(-1)),
     "NONE SSR must be a proper prefix of FULL SSR");
     report.spoilerBaseline = { fullSectionIds, expectedSectionIds, lastSectionId: fullSectionIds.at(-1) };
     report.phase = "fetching native menu route marker baselines";
-    await Promise.all(Object.entries(nativeRouteMarkers).map(([route, marker]) =>
-      routeMarkerBaseline("http://127.0.0.1:3213", route, marker)));
+    for (const [route, marker] of Object.entries(nativeRouteMarkers)) {
+      await routeMarkerBaseline("http://127.0.0.1:3213", route, marker);
+    }
     report.routeMarkerBaselines = nativeRouteMarkers;
     proxy = await startNativeObservationProxy({ spoilerLastSectionId: fullSectionIds.at(-1),
       onBarrier: stage => nativeMenuStages.includes(stage)
