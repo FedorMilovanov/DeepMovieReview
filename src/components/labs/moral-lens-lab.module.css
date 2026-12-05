@@ -14,8 +14,16 @@
   margin-inline: auto;
 }
 
+/* РЕД.114 — pin the single-column track to the container and let an over-long
+   word break. An `auto` track cannot shrink below the H1's longest word (grid
+   items carry min-width:auto), so it overrode the container's definite width and
+   .appShell clipped the overflow with pageSpill == 0. Under text-only zoom the
+   word grows while the rem-based gutter shrinks the container. Full measurement
+   and the zoom table live with the same rule in six-lenses-lab.module.css. */
 .intro {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: break-word;
   gap: 1.25rem;
   padding-bottom: clamp(3rem, 7vw, 6rem);
 }

@@ -9981,3 +9981,76 @@ test("the six-lenses diagram scales its height floor with the type it carries", 
   assert.ok(ann.some((b) => /position:\s*absolute/.test(b)),
     `${sixPath}: the annotation overlay is still out of flow, so the floor must scale`);
 });
+
+test("a lab intro grid takes its track from the container, not from the longest word", () => {
+  // РЕД.114. `.intro` is a single-column grid, so its implicit column is `auto`.
+  // A grid item's automatic minimum size is its min-content contribution, and
+  // for the H1 that is its longest unbreakable word. The track therefore cannot
+  // shrink below that word, and the container's own definite width
+  // (`min(100%, var(--container-max))`) is ignored. Every item overflows right;
+  // `.appShell{overflow:clip}` cuts it, so scrollWidth == clientWidth and every
+  // page-level spill check reports clean.
+  //
+  // Text-only zoom (WCAG 1.4.4) squeezes from both sides: the word grows with the
+  // root font size while the container SHRINKS, because --gutter is
+  // `clamp(1rem, 5vw, 1.4rem)` and its rem floor grows too. Observatory at 320px:
+  //   zoom 1     track 288.0 in 288  -> fits
+  //   zoom 1.25  track 331.9 in 280  -> 11 characters cut
+  //   zoom 2     track 523.8 in 256  -> 88
+  //   zoom 3     track 790.8 in 224  -> 154
+  // Measured across all six labs, 8 widths x 6 zooms = 288 cases: 69 lost text,
+  // 3545 characters. After pinning the track: 0 and 0, with all 48 zoom-1 cases
+  // identical in both track and intro width.
+  //
+  // This is the grid analogue of РЕД.112: there an aspect-ratio transferred a
+  // height floor into the width, here an auto track transfers a word's
+  // min-content into the track. Both are cured by removing the auto minimum.
+  const dir = "src/components/labs";
+  const modules = readdirSync(dir).filter((f) => f.endsWith(".module.css"));
+  const withIntro: string[] = [];
+
+  for (const file of modules) {
+    const path = `${dir}/${file}`;
+    const css = readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const rules = [...css.matchAll(/(^|[}\s,])\.intro\s*\{([^}]*)\}/g)].map((m) => m[2]);
+    if (rules.length === 0) continue;
+    withIntro.push(file);
+
+    const grid = rules.find((b) => /display:\s*(inline-)?grid/.test(b));
+    assert.ok(grid, `${path}: .intro is a grid; the track rule must be on that same rule`);
+
+    // The track must be pinned to the container. `1fr` alone is NOT enough:
+    // a bare 1fr still has an automatic minimum of min-content.
+    const track = grid!.match(/grid-template-columns:\s*([^;]+)/);
+    assert.ok(track, `${path}: .intro must declare grid-template-columns explicitly`);
+    assert.match(track![1], /minmax\(\s*0\s*,\s*1fr\s*\)/,
+      `${path}: the track must be minmax(0, 1fr) — a bare 1fr keeps the min-content floor`);
+    assert.ok(!/grid-template-columns:\s*auto/.test(grid!),
+      `${path}: .intro must never return to an auto track`);
+
+    // Pinning the track stops the grid widening; a single word longer than the
+    // track still has to break, or it overflows the item instead.
+    assert.match(grid!, /overflow-wrap:\s*(break-word|anywhere)/,
+      `${path}: an over-long word must be allowed to break inside the pinned track`);
+
+    // The container must keep a definite inline size, or there is nothing for
+    // the track to be pinned to.
+    const widthRule = rules.find((b) => /width:\s*min\(/.test(b)) ??
+      [...css.matchAll(/(^|[}\s,])\.intro\s*,[\s\S]{0,120}?\{([^}]*)\}/g)]
+        .map((m) => m[2]).find((b) => /width:\s*min\(/.test(b));
+    assert.ok(widthRule, `${path}: .intro must keep width: min(100%, var(--container-max))`);
+
+    // nowrap on the heading would defeat both declarations.
+    const h1 = [...css.matchAll(/(^|[}\s,])\.intro h1\s*\{([^}]*)\}/g)].map((m) => m[2]);
+    for (const b of h1) {
+      assert.ok(!/white-space:\s*nowrap/.test(b),
+        `${path}: the intro heading must stay wrappable`);
+    }
+  }
+
+  // Every lab that has an intro is covered, and the family cannot silently
+  // shrink: a new lab module with an unpinned .intro fails above, and removing
+  // the rule from an existing one fails here.
+  assert.ok(withIntro.length >= 6,
+    `${dir}: expected the six lab intros to be governed, found ${withIntro.length}: ${withIntro.join(", ")}`);
+});

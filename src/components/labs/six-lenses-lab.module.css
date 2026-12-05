@@ -14,8 +14,36 @@
   margin-inline: auto;
 }
 
+/* РЕД.114 — the track must come from the container, not from the longest word.
+   `.intro` is a single-column grid, so its implicit column is `auto`. Grid items
+   carry `min-width:auto`, whose automatic minimum is their min-content size —
+   for the H1 that is its longest unbreakable word. The track therefore refuses
+   to shrink below that word and the container's own definite width
+   (`min(100%, var(--container-max))`) is simply ignored. Every item then
+   overflows to the right and `.appShell{overflow:clip}` cuts it, so
+   `document.scrollWidth == clientWidth` and page-level spill checks stay clean.
+
+   Text-only zoom (WCAG 1.4.4) squeezes from both sides: the word grows with the
+   root font size while the container SHRINKS, because --gutter is
+   `clamp(1rem, 5vw, 1.4rem)` and its rem floor grows too. Measured on the
+   observatory intro at a 320px viewport:
+
+     zoom 1     track 288.0px  in 288px  -> fits
+     zoom 1.25  track 331.9px  in 280px  -> 11 chars cut
+     zoom 1.5   track 396.9px  in 272px  -> 44
+     zoom 2     track 523.8px  in 256px  -> 88
+     zoom 3     track 790.8px  in 224px  -> 154
+
+   `minmax(0, 1fr)` pins the track to the container so the heading wraps instead
+   of widening the grid. `overflow-wrap: break-word` then lets a single word that
+   still does not fit break, without changing min-content sizing anywhere else
+   (`anywhere` would). Across the six labs: 69 of 288 width x zoom cases lost
+   text, 3545 characters -> 0 and 0. All 48 zoom-1 cases keep both the track and
+   the intro width to the pixel. */
 .intro {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: break-word;
   gap: 1.25rem;
   padding-bottom: clamp(3.5rem, 8vw, 7rem);
 }
