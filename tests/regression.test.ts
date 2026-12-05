@@ -9667,3 +9667,102 @@ test("print: a paragraph never leaves a two-line widow on the next sheet", () =>
       `${paperPath}: the shell keeps its three-line promise`);
   }
 });
+
+test("a checksum prints every character it owes, on paper and on screen", () => {
+  // РЕД.110. The edition record carries a SHA-256 — 64 hex characters, no space,
+  // no hyphen, no break opportunity. It exists to be compared character by
+  // character against a file on disk. Measured on A4, printBackground:false, the
+  // Truman source locator printed 58 of 64 characters; the tail `B3B575` appeared
+  // nowhere on that sheet, and the line's ink ended at 553.98pt against a measure
+  // edge of 553.4pt.
+  //
+  // A guard already existed and is why this survived: responsive.css granted
+  // `overflow-wrap:anywhere` to both cells, but inside `@media (max-width:720px)`.
+  // Marker rules printed on the sheet prove A4 evaluates media queries at the
+  // FULL page width (794px) while the content box is 680px. Paper therefore gets
+  // the wide-screen cascade in a narrow box — a combination no viewport
+  // reproduces, which is why every earlier probe reported a clean sheet.
+  //
+  // The grant must be UNCONDITIONAL. This guard reads the declaration, not a
+  // rendered page, so it holds on any machine.
+  const path = "src/styles/modules/provenance.css";
+  const source = readFileSync(path, "utf8");
+  const code = source.replace(/\/\*[\s\S]*?\*\//g, "");
+
+  // Collect every rule with the media context it sits in, so a grant that only
+  // exists inside a breakpoint cannot satisfy this guard.
+  const rules: { sels: string[]; body: string; media: string }[] = [];
+  const walk = (text: string, media: string) => {
+    let i = 0;
+    while (i < text.length) {
+      const open = text.indexOf("{", i);
+      if (open < 0) break;
+      const head = text.slice(i, open).trim();
+      let depth = 1, j = open + 1;
+      while (j < text.length && depth > 0) {
+        if (text[j] === "{") depth++;
+        else if (text[j] === "}") depth--;
+        j++;
+      }
+      const body = text.slice(open + 1, j - 1);
+      if (/^@media/.test(head)) walk(body, `${media}${head} `);
+      else if (/^@/.test(head)) walk(body, media);
+      else if (head) {
+        rules.push({ sels: head.split(",").map((s) => s.trim()).filter(Boolean), body, media: media.trim() });
+      }
+      i = j;
+    }
+  };
+  walk(code, "");
+
+  // Both cells that carry the edition string must break a long token at any width.
+  for (const selector of [".filmSourceList li > div", ".filmMethodMeta > div"]) {
+    const grants = rules.filter((r) =>
+      r.sels.includes(selector) && /(?:^|[\s;{])overflow-wrap:\s*anywhere/.test(r.body));
+    assert.ok(grants.length > 0,
+      `${path}: «${selector}» must let an unbreakable token wrap — a clipped checksum cannot be verified`);
+    assert.ok(grants.some((r) => r.media === ""),
+      `${path}: «${selector}» wraps only inside «${grants.map((r) => r.media).join(" / ")}». ` +
+      `A4 evaluates media queries at 794px, so a max-width:720px grant is inert on paper`);
+  }
+
+  // The token must be wrapped, not hidden, shrunk or scrolled out of reach.
+  // Scope this to the GRANTING rules: the cells' own layout rule legitimately
+  // declares `display:flex`, and a guard that banned `display` on every rule
+  // touching these selectors would fail on the authored layout, not on the fix.
+  const granting = rules.filter((r) =>
+    r.sels.some((s) => /^\.film(SourceList li|MethodMeta) > div$/.test(s)) &&
+    /(?:^|[\s;{])overflow-wrap:/.test(r.body));
+  assert.ok(granting.length > 0, `${path}: the wrap grant is missing`);
+  for (const r of granting) {
+    assert.ok(!/(?:^|[\s;{])(display|visibility|content-visibility|font-size|text-overflow|white-space)\s*:/.test(r.body),
+      `${path}: «${r.sels.join(", ")}» keeps its text visible and at its authored size`);
+    assert.ok(!/!important/.test(r.body), `${path}: the cascade is not resolved by force`);
+    // `word-break:break-all` would break EVERY word in the cell, including
+    // ordinary Russian prose. `anywhere` breaks only a token that would overflow.
+    assert.ok(!/word-break:\s*break-all/.test(r.body),
+      `${path}: the cell holds prose too — break-all would shatter ordinary words`);
+  }
+
+  // The breakpoint-scoped grants may stay (they are harmless), but they must not
+  // be the ONLY grant. Assert the responsive sheet still scopes its own copy to
+  // the breakpoint, so nobody "fixes" this by widening that query to 794px and
+  // silently changing every other narrow-screen rule in the file.
+  // The owner must actually be loaded, and AFTER responsive.css so the
+  // unconditional grant is not shadowed by the breakpoint-scoped copy.
+  const entry = "src/styles/film-modules.css";
+  const imports = readFileSync(entry, "utf8");
+  const own = imports.indexOf('./modules/provenance.css');
+  const resp = imports.indexOf('./modules/responsive.css');
+  assert.ok(own > 0, `${entry}: the provenance owner must be imported`);
+  assert.ok(resp > 0 && own > resp,
+    `${entry}: provenance.css must follow responsive.css so the unconditional grant wins`);
+
+  const responsive = "src/styles/modules/responsive.css";
+  if (existsSync(responsive)) {
+    const text = readFileSync(responsive, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const wide = [...text.matchAll(/@media[^{]*\{/g)].map((m) => m[0]);
+    assert.ok(wide.every((q) => !/max-width:\s*(7[3-9][0-9]|8[0-9][0-9])px/.test(q)),
+      `${responsive}: the paper fix belongs in the unconditional grant, not in a widened breakpoint`);
+  }
+});
