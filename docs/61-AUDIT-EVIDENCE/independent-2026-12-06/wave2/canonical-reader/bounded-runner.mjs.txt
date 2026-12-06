@@ -1,0 +1,17 @@
+import {spawn} from 'node:child_process';
+import {writeFileSync, mkdirSync} from 'node:fs';
+const output = '/home/user/DeepMovieReview/.audit-local/canonical-reader';
+mkdirSync(output, {recursive:true});
+const env={...process.env, NODE_ENV:'production', DMR_PREVIEW_CONTENT_ENABLED:'true', DMR_SITE_INDEXING_ENABLED:'true', DMR_SITE_URL:'https://deepwaters.example.test', CHROME_BIN:'/tmp/chromium', LD_LIBRARY_PATH:'/tmp/dmr-chrome-libs/lib:/tmp', CANONICAL_READER_AUDIT_DIR:output};
+delete env.DMR_COLD_ANCHOR_DEFECT;
+const server=spawn(process.execPath,['node_modules/next/dist/bin/next','start','-H','0.0.0.0','-p','3219'],{cwd:'/tmp/dmr-candidate',env,detached:true,stdio:['ignore','pipe','pipe']});
+let serverLog='', auditLog='', audit;
+const stop = child => {if(child && child.exitCode === null && child.signalCode===null)try{process.kill(-child.pid,'SIGKILL');}catch(error){if(error.code!=='ESRCH')throw error;}};
+const timeout=setTimeout(()=>{stop(audit);stop(server);process.exitCode=1;},360000);
+try {
+ await new Promise((resolve,reject)=>{server.stdout.on('data',c=>{serverLog+=c;if(serverLog.includes('Ready in'))resolve();});server.stderr.on('data',c=>serverLog+=c);server.once('exit',code=>reject(new Error(`server exit ${code}: ${serverLog}`)));});
+ audit=spawn(process.execPath,['scripts/canonical-reader-audit.mjs','http://127.0.0.1:3219'],{cwd:'/tmp/dmr-candidate',env,detached:true,stdio:['ignore','pipe','pipe']});
+ audit.stdout.on('data',c=>auditLog+=c);audit.stderr.on('data',c=>auditLog+=c);
+ const code=await new Promise((resolve,reject)=>{audit.once('error',reject);audit.once('exit',(code,signal)=>resolve(code??(signal?1:0)));});
+ console.log(auditLog);console.log('canonical reader exit:',code);process.exitCode=code;
+} finally {stop(audit);stop(server);clearTimeout(timeout);writeFileSync(output+'/server.txt',serverLog);writeFileSync(output+'/run.txt',auditLog);}

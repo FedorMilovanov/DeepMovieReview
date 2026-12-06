@@ -1,0 +1,18 @@
+{
+  "baseCandidate": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "personalCodeCommit": "6c75a0bfb808173f1f3d010bda1db066818b8feb",
+  "candidatePatch": "../candidate-34daf42-cumulative.patch",
+  "candidatePatchSha256": "be87a3447a34775f8fd3c3f569ab5b159a53aaa36df7518359dd73ecb3365396",
+  "auditScriptSha256": "ce357c9d2484fa9e17c74d06fe78291d35915dc34ad9f2f942af8cdc75fe4245",
+  "browser": "Chromium 158.0.8127.0",
+  "quarantineEnvironment": "DMR_COLD_ANCHOR_DEFECT removed",
+  "renderMode": "production preview",
+  "nativeAT": "NOT TESTED",
+  "visualScreenshotReview": "NOT PERFORMED",
+  "modes": {
+    "cold-anchor": 14,
+    "no-js": 35,
+    "hydrated-history": 7,
+    "scripts-blocked": 35
+  }
+}

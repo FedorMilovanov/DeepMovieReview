@@ -1,0 +1,1345 @@
+{
+  "base": "http://127.0.0.1:3219",
+  "completed": true,
+  "results": [
+    {
+      "mode": "hydrated-history",
+      "width": 320,
+      "height": 568,
+      "keyboardFocus": "passed",
+      "backForwardAndReentry": "passed"
+    },
+    {
+      "mode": "hydrated-history",
+      "width": 390,
+      "height": 844,
+      "keyboardFocus": "passed",
+      "backForwardAndReentry": "passed"
+    },
+    {
+      "mode": "hydrated-history",
+      "width": 430,
+      "height": 932,
+      "keyboardFocus": "passed",
+      "backForwardAndReentry": "passed"
+    },
+    {
+      "mode": "hydrated-history",
+      "width": 768,
+      "height": 1024,
+      "keyboardFocus": "passed",
+      "backForwardAndReentry": "passed"
+    },
+    {
+      "mode": "hydrated-history",
+      "width": 1280,
+      "height": 800,
+      "keyboardFocus": "passed",
+      "backForwardAndReentry": "passed"
+    },
+    {
+      "mode": "hydrated-history",
+      "width": 1440,
+      "height": 900,
+      "keyboardFocus": "passed",
+      "backForwardAndReentry": "passed"
+    },
+    {
+      "mode": "hydrated-history",
+      "width": 1920,
+      "height": 1080,
+      "keyboardFocus": "passed",
+      "backForwardAndReentry": "passed"
+    },
+    {
+      "mode": "cold-anchor",
+      "width": 320,
+      "height": 568,
+      "targetId": "truman-article-camera-film",
+      "fontDelayMs": 300,
+      "delayedFonts": 6,
+      "geometry": {
+        "top": 144.046875,
+        "expected": 144
+      }
+    },
+    {
+      "mode": "cold-anchor",
+      "width": 390,
+      "height": 844,
+      "targetId": "truman-article-camera-film",
+      "fontDelayMs": 300,
+      "delayedFonts": 6,
+      "geometry": {
+        "top": 173.21875,
+        "expected": 173.28
+      }
+    },
+    {
+      "mode": "cold-anchor",
+      "width": 430,
+      "height": 932,
+      "targetId": "truman-article-camera-film",
+      "fontDelayMs": 300,
+      "delayedFonts": 6,
+      "geometry": {
+        "top": 184.125,
+        "expected": 183.84
+      }
+    },
+    {
+      "mode": "cold-anchor",
+      "width": 768,
+      "height": 1024,
+      "targetId": "truman-article-camera-film",
+      "fontDelayMs": 300,
+      "delayedFonts": 6,
+      "geometry": {
+        "top": 205.59375,
+        "expected": 206
+      }
+    },
+    {
+      "mode": "cold-anchor",
+      "width": 1280,
+      "height": 800,
+      "targetId": "truman-article-camera-film",
+      "fontDelayMs": 300,
+      "delayedFonts": 6,
+      "geometry": {
+        "top": 181.953125,
+        "expected": 182
+      }
+    },
+    {
+      "mode": "cold-anchor",
+      "width": 1440,
+      "height": 900,
+      "targetId": "truman-article-camera-film",
+      "fontDelayMs": 300,
+      "delayedFonts": 6,
+      "geometry": {
+        "top": 194.421875,
+        "expected": 194
+      }
+    },
+    {
+      "mode": "cold-anchor",
+      "width": 1920,
+      "height": 1080,
+      "targetId": "truman-article-camera-film",
+      "fontDelayMs": 300,
+      "delayedFonts": 6,
+      "geometry": {
+        "top": 205.890625,
+        "expected": 206
+      }
+    },
+    {
+      "mode": "cold-anchor",
+      "width": 320,
+      "height": 568,
+      "targetId": "truman-article-camera-film",
+      "fontDelayMs": 700,
+      "delayedFonts": 6,
+      "geometry": {
+        "top": 144.046875,
+        "expected": 144
+      }
+    },
+    {
+      "mode": "cold-anchor",
+      "width": 390,
+      "height": 844,
+      "targetId": "truman-article-camera-film",
+      "fontDelayMs": 700,
+      "delayedFonts": 6,
+      "geometry": {
+        "top": 173.21875,
+        "expected": 173.28
+      }
+    },
+    {
+      "mode": "cold-anchor",
+      "width": 430,
+      "height": 932,
+      "targetId": "truman-article-camera-film",
+      "fontDelayMs": 700,
+      "delayedFonts": 6,
+      "geometry": {
+        "top": 184.125,
+        "expected": 183.84
+      }
+    },
+    {
+      "mode": "cold-anchor",
+      "width": 768,
+      "height": 1024,
+      "targetId": "truman-article-camera-film",
+      "fontDelayMs": 700,
+      "delayedFonts": 6,
+      "geometry": {
+        "top": 205.59375,
+        "expected": 206
+      }
+    },
+    {
+      "mode": "cold-anchor",
+      "width": 1280,
+      "height": 800,
+      "targetId": "truman-article-camera-film",
+      "fontDelayMs": 700,
+      "delayedFonts": 6,
+      "geometry": {
+        "top": 181.953125,
+        "expected": 182
+      }
+    },
+    {
+      "mode": "cold-anchor",
+      "width": 1440,
+      "height": 900,
+      "targetId": "truman-article-camera-film",
+      "fontDelayMs": 700,
+      "delayedFonts": 6,
+      "geometry": {
+        "top": 194.421875,
+        "expected": 194
+      }
+    },
+    {
+      "mode": "cold-anchor",
+      "width": 1920,
+      "height": 1080,
+      "targetId": "truman-article-camera-film",
+      "fontDelayMs": 700,
+      "delayedFonts": 6,
+      "geometry": {
+        "top": 205.890625,
+        "expected": 206
+      }
+    },
+    {
+      "mode": "no-js",
+      "width": 320,
+      "height": 568,
+      "level": "NONE",
+      "sections": 1,
+      "readingTime": {
+        "level": "NONE",
+        "sections": 1,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 2 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 320,
+      "height": 568,
+      "level": "MINOR",
+      "sections": 2,
+      "readingTime": {
+        "level": "MINOR",
+        "sections": 2,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 5 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 320,
+      "height": 568,
+      "level": "MAJOR",
+      "sections": 4,
+      "readingTime": {
+        "level": "MAJOR",
+        "sections": 4,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 15 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 320,
+      "height": 568,
+      "level": "ENDING",
+      "sections": 9,
+      "readingTime": {
+        "level": "ENDING",
+        "sections": 9,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 32 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 320,
+      "height": 568,
+      "level": "FULL",
+      "sections": 11,
+      "readingTime": {
+        "level": "FULL",
+        "sections": 11,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 36 МИН ЧТЕНИЯ",
+        "readingNote": "Открыт весь текст, включая финал."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 390,
+      "height": 844,
+      "level": "NONE",
+      "sections": 1,
+      "readingTime": {
+        "level": "NONE",
+        "sections": 1,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 2 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 390,
+      "height": 844,
+      "level": "MINOR",
+      "sections": 2,
+      "readingTime": {
+        "level": "MINOR",
+        "sections": 2,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 5 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 390,
+      "height": 844,
+      "level": "MAJOR",
+      "sections": 4,
+      "readingTime": {
+        "level": "MAJOR",
+        "sections": 4,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 15 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 390,
+      "height": 844,
+      "level": "ENDING",
+      "sections": 9,
+      "readingTime": {
+        "level": "ENDING",
+        "sections": 9,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 32 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 390,
+      "height": 844,
+      "level": "FULL",
+      "sections": 11,
+      "readingTime": {
+        "level": "FULL",
+        "sections": 11,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 36 МИН ЧТЕНИЯ",
+        "readingNote": "Открыт весь текст, включая финал."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 430,
+      "height": 932,
+      "level": "NONE",
+      "sections": 1,
+      "readingTime": {
+        "level": "NONE",
+        "sections": 1,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 2 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 430,
+      "height": 932,
+      "level": "MINOR",
+      "sections": 2,
+      "readingTime": {
+        "level": "MINOR",
+        "sections": 2,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 5 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 430,
+      "height": 932,
+      "level": "MAJOR",
+      "sections": 4,
+      "readingTime": {
+        "level": "MAJOR",
+        "sections": 4,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 15 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 430,
+      "height": 932,
+      "level": "ENDING",
+      "sections": 9,
+      "readingTime": {
+        "level": "ENDING",
+        "sections": 9,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 32 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 430,
+      "height": 932,
+      "level": "FULL",
+      "sections": 11,
+      "readingTime": {
+        "level": "FULL",
+        "sections": 11,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 36 МИН ЧТЕНИЯ",
+        "readingNote": "Открыт весь текст, включая финал."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 768,
+      "height": 1024,
+      "level": "NONE",
+      "sections": 1,
+      "readingTime": {
+        "level": "NONE",
+        "sections": 1,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 2 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 768,
+      "height": 1024,
+      "level": "MINOR",
+      "sections": 2,
+      "readingTime": {
+        "level": "MINOR",
+        "sections": 2,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 5 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 768,
+      "height": 1024,
+      "level": "MAJOR",
+      "sections": 4,
+      "readingTime": {
+        "level": "MAJOR",
+        "sections": 4,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 15 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 768,
+      "height": 1024,
+      "level": "ENDING",
+      "sections": 9,
+      "readingTime": {
+        "level": "ENDING",
+        "sections": 9,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 32 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 768,
+      "height": 1024,
+      "level": "FULL",
+      "sections": 11,
+      "readingTime": {
+        "level": "FULL",
+        "sections": 11,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 36 МИН ЧТЕНИЯ",
+        "readingNote": "Открыт весь текст, включая финал."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 1280,
+      "height": 800,
+      "level": "NONE",
+      "sections": 1,
+      "readingTime": {
+        "level": "NONE",
+        "sections": 1,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 2 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 1280,
+      "height": 800,
+      "level": "MINOR",
+      "sections": 2,
+      "readingTime": {
+        "level": "MINOR",
+        "sections": 2,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 5 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 1280,
+      "height": 800,
+      "level": "MAJOR",
+      "sections": 4,
+      "readingTime": {
+        "level": "MAJOR",
+        "sections": 4,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 15 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 1280,
+      "height": 800,
+      "level": "ENDING",
+      "sections": 9,
+      "readingTime": {
+        "level": "ENDING",
+        "sections": 9,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 32 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 1280,
+      "height": 800,
+      "level": "FULL",
+      "sections": 11,
+      "readingTime": {
+        "level": "FULL",
+        "sections": 11,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 36 МИН ЧТЕНИЯ",
+        "readingNote": "Открыт весь текст, включая финал."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 1440,
+      "height": 900,
+      "level": "NONE",
+      "sections": 1,
+      "readingTime": {
+        "level": "NONE",
+        "sections": 1,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 2 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 1440,
+      "height": 900,
+      "level": "MINOR",
+      "sections": 2,
+      "readingTime": {
+        "level": "MINOR",
+        "sections": 2,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 5 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 1440,
+      "height": 900,
+      "level": "MAJOR",
+      "sections": 4,
+      "readingTime": {
+        "level": "MAJOR",
+        "sections": 4,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 15 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 1440,
+      "height": 900,
+      "level": "ENDING",
+      "sections": 9,
+      "readingTime": {
+        "level": "ENDING",
+        "sections": 9,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 32 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 1440,
+      "height": 900,
+      "level": "FULL",
+      "sections": 11,
+      "readingTime": {
+        "level": "FULL",
+        "sections": 11,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 36 МИН ЧТЕНИЯ",
+        "readingNote": "Открыт весь текст, включая финал."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 1920,
+      "height": 1080,
+      "level": "NONE",
+      "sections": 1,
+      "readingTime": {
+        "level": "NONE",
+        "sections": 1,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 2 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 1920,
+      "height": 1080,
+      "level": "MINOR",
+      "sections": 2,
+      "readingTime": {
+        "level": "MINOR",
+        "sections": 2,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 5 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 1920,
+      "height": 1080,
+      "level": "MAJOR",
+      "sections": 4,
+      "readingTime": {
+        "level": "MAJOR",
+        "sections": 4,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 15 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 1920,
+      "height": 1080,
+      "level": "ENDING",
+      "sections": 9,
+      "readingTime": {
+        "level": "ENDING",
+        "sections": 9,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 32 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "no-js",
+      "width": 1920,
+      "height": 1080,
+      "level": "FULL",
+      "sections": 11,
+      "readingTime": {
+        "level": "FULL",
+        "sections": 11,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 36 МИН ЧТЕНИЯ",
+        "readingNote": "Открыт весь текст, включая финал."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 320,
+      "height": 568,
+      "level": "NONE",
+      "sections": 1,
+      "readingTime": {
+        "level": "NONE",
+        "sections": 1,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 2 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 320,
+      "height": 568,
+      "level": "MINOR",
+      "sections": 2,
+      "readingTime": {
+        "level": "MINOR",
+        "sections": 2,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 5 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 320,
+      "height": 568,
+      "level": "MAJOR",
+      "sections": 4,
+      "readingTime": {
+        "level": "MAJOR",
+        "sections": 4,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 15 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 320,
+      "height": 568,
+      "level": "ENDING",
+      "sections": 9,
+      "readingTime": {
+        "level": "ENDING",
+        "sections": 9,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 32 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 320,
+      "height": 568,
+      "level": "FULL",
+      "sections": 11,
+      "readingTime": {
+        "level": "FULL",
+        "sections": 11,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 36 МИН ЧТЕНИЯ",
+        "readingNote": "Открыт весь текст, включая финал."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 390,
+      "height": 844,
+      "level": "NONE",
+      "sections": 1,
+      "readingTime": {
+        "level": "NONE",
+        "sections": 1,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 2 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 390,
+      "height": 844,
+      "level": "MINOR",
+      "sections": 2,
+      "readingTime": {
+        "level": "MINOR",
+        "sections": 2,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 5 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 390,
+      "height": 844,
+      "level": "MAJOR",
+      "sections": 4,
+      "readingTime": {
+        "level": "MAJOR",
+        "sections": 4,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 15 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 390,
+      "height": 844,
+      "level": "ENDING",
+      "sections": 9,
+      "readingTime": {
+        "level": "ENDING",
+        "sections": 9,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 32 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 390,
+      "height": 844,
+      "level": "FULL",
+      "sections": 11,
+      "readingTime": {
+        "level": "FULL",
+        "sections": 11,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 36 МИН ЧТЕНИЯ",
+        "readingNote": "Открыт весь текст, включая финал."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 430,
+      "height": 932,
+      "level": "NONE",
+      "sections": 1,
+      "readingTime": {
+        "level": "NONE",
+        "sections": 1,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 2 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 430,
+      "height": 932,
+      "level": "MINOR",
+      "sections": 2,
+      "readingTime": {
+        "level": "MINOR",
+        "sections": 2,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 5 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 430,
+      "height": 932,
+      "level": "MAJOR",
+      "sections": 4,
+      "readingTime": {
+        "level": "MAJOR",
+        "sections": 4,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 15 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 430,
+      "height": 932,
+      "level": "ENDING",
+      "sections": 9,
+      "readingTime": {
+        "level": "ENDING",
+        "sections": 9,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 32 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 430,
+      "height": 932,
+      "level": "FULL",
+      "sections": 11,
+      "readingTime": {
+        "level": "FULL",
+        "sections": 11,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 36 МИН ЧТЕНИЯ",
+        "readingNote": "Открыт весь текст, включая финал."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 768,
+      "height": 1024,
+      "level": "NONE",
+      "sections": 1,
+      "readingTime": {
+        "level": "NONE",
+        "sections": 1,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 2 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 768,
+      "height": 1024,
+      "level": "MINOR",
+      "sections": 2,
+      "readingTime": {
+        "level": "MINOR",
+        "sections": 2,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 5 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 768,
+      "height": 1024,
+      "level": "MAJOR",
+      "sections": 4,
+      "readingTime": {
+        "level": "MAJOR",
+        "sections": 4,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 15 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 768,
+      "height": 1024,
+      "level": "ENDING",
+      "sections": 9,
+      "readingTime": {
+        "level": "ENDING",
+        "sections": 9,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 32 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 768,
+      "height": 1024,
+      "level": "FULL",
+      "sections": 11,
+      "readingTime": {
+        "level": "FULL",
+        "sections": 11,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 36 МИН ЧТЕНИЯ",
+        "readingNote": "Открыт весь текст, включая финал."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 1280,
+      "height": 800,
+      "level": "NONE",
+      "sections": 1,
+      "readingTime": {
+        "level": "NONE",
+        "sections": 1,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 2 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 1280,
+      "height": 800,
+      "level": "MINOR",
+      "sections": 2,
+      "readingTime": {
+        "level": "MINOR",
+        "sections": 2,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 5 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 1280,
+      "height": 800,
+      "level": "MAJOR",
+      "sections": 4,
+      "readingTime": {
+        "level": "MAJOR",
+        "sections": 4,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 15 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 1280,
+      "height": 800,
+      "level": "ENDING",
+      "sections": 9,
+      "readingTime": {
+        "level": "ENDING",
+        "sections": 9,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 32 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 1280,
+      "height": 800,
+      "level": "FULL",
+      "sections": 11,
+      "readingTime": {
+        "level": "FULL",
+        "sections": 11,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 36 МИН ЧТЕНИЯ",
+        "readingNote": "Открыт весь текст, включая финал."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 1440,
+      "height": 900,
+      "level": "NONE",
+      "sections": 1,
+      "readingTime": {
+        "level": "NONE",
+        "sections": 1,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 2 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 1440,
+      "height": 900,
+      "level": "MINOR",
+      "sections": 2,
+      "readingTime": {
+        "level": "MINOR",
+        "sections": 2,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 5 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 1440,
+      "height": 900,
+      "level": "MAJOR",
+      "sections": 4,
+      "readingTime": {
+        "level": "MAJOR",
+        "sections": 4,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 15 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 1440,
+      "height": 900,
+      "level": "ENDING",
+      "sections": 9,
+      "readingTime": {
+        "level": "ENDING",
+        "sections": 9,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 32 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 1440,
+      "height": 900,
+      "level": "FULL",
+      "sections": 11,
+      "readingTime": {
+        "level": "FULL",
+        "sections": 11,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 36 МИН ЧТЕНИЯ",
+        "readingNote": "Открыт весь текст, включая финал."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 1920,
+      "height": 1080,
+      "level": "NONE",
+      "sections": 1,
+      "readingTime": {
+        "level": "NONE",
+        "sections": 1,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 2 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 1920,
+      "height": 1080,
+      "level": "MINOR",
+      "sections": 2,
+      "readingTime": {
+        "level": "MINOR",
+        "sections": 2,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 5 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 1920,
+      "height": 1080,
+      "level": "MAJOR",
+      "sections": 4,
+      "readingTime": {
+        "level": "MAJOR",
+        "sections": 4,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 15 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 1920,
+      "height": 1080,
+      "level": "ENDING",
+      "sections": 9,
+      "readingTime": {
+        "level": "ENDING",
+        "sections": 9,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 32 МИН ОТКРЫТОГО ТЕКСТА",
+        "readingNote": "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    },
+    {
+      "mode": "scripts-blocked",
+      "width": 1920,
+      "height": 1080,
+      "level": "FULL",
+      "sections": 11,
+      "readingTime": {
+        "level": "FULL",
+        "sections": 11,
+        "byline": "РЕДАКЦИЯ CAUSTICS\n≈ 36 МИН ЧТЕНИЯ",
+        "readingNote": "Открыт весь текст, включая финал."
+      },
+      "legacyRedirect": "passed",
+      "appendix": "passed",
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "knownDefects": []
+}

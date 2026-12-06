@@ -1,0 +1,5 @@
+▲ Next.js 16.4.5
+- Local:         http://localhost:3219
+- Network:       http://0.0.0.0:3219
+✓ Ready in 111ms
+✓ Running next.config.ts took 44ms

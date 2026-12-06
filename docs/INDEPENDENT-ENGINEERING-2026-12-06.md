@@ -213,3 +213,39 @@ not a substitute for invoking the runtime/build validator.
 The initial broad coverage limitations, SELF-VERIFIED status and release HOLD
 still apply. In particular this continuation does not resolve raw WebKit/native
 iOS failures, editorial/rights review, owner product acceptance, or deployment.
+
+
+### Second publication receipt and subsequent reader regression
+
+Second code commit: `6c75a0bfb808173f1f3d010bda1db066818b8feb`.
+GitHub: https://github.com/FedorMilovanov/DeepMovieReview/commit/6c75a0bfb808173f1f3d010bda1db066818b8feb
+
+Local HEAD, `git ls-remote` and GitHub ref API agreed after push. No associated PR
+existed. The continuation then ran the candidate's **unchanged canonical-reader
+audit** against its production-preview build with the cumulative patch, using
+Chromium 158.0.8127.0 and no cold-anchor quarantine environment variable.
+
+**91/91 journeys PASS, completed=true, errors=[], knownDefects=[]:**
+
+- 7 hydrated-history journeys;
+- 14 cold-anchor landings (300/700 ms font delays across seven viewport sizes);
+- 35 no-JS journeys;
+- 35 scripts-blocked journeys.
+
+The audit itself states that it supplements rather than replaces reader-regression
+and native AT gates. Its existing reader fixes belong to previous contributors;
+this run independently confirms their compatibility with this patch. It does not
+establish Firefox/WebKit/native AT acceptance, visual-art review, or all of #160's
+required release gates. Screenshots were captured by the existing audit but not
+visually reviewed or used as proof of appearance; they remain local, not in Git.
+
+Report, bounded orchestration source, script/patch identities, server log and
+exit-output are preserved in the
+[canonical-reader evidence](61-AUDIT-EVIDENCE/independent-2026-12-06/wave2/canonical-reader/).
+The orchestration had a six-minute deadline and process-group cleanup; the audit
+finished in approximately 76 seconds. Browser and test server were stopped.
+All retained text logs have only terminal line endings/trailing whitespace
+normalized where necessary; failed assertions and substantive output are retained.
+
+Current delivery remains local/self-verified code **published only to the assigned
+personal branch**, not a merged or released product. No release HOLD was removed.
