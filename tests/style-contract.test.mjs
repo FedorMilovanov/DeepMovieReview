@@ -604,9 +604,26 @@ test("VoiceOver chooser may name its selected skip link but not generic page hel
   assert.match("You are currently in a VoiceOver Menu", voiceOverChooserSpeech);
   assert.doesNotMatch("Page Menu, Translation Available", voiceOverChooserSpeech);
   assert.doesNotMatch("On item Другая ссылка. Page Menu", voiceOverChooserSpeech);
+  // The bare item name without the page-menu suffix was actually spoken on
+  // 662d287 (run 47576042975). It stays NOT sufficient: the audit dismisses,
+  // re-opens the chooser once and still requires the full phrase.
+  assert.doesNotMatch("On item Перейти к содержимому", voiceOverChooserSpeech);
   // Recognising the setup phrase does not replace actual link speech/focus.
   assert.throws(() => validateVoiceOverSkipLink(["web content"], ["generic help"],
     { tag: "A", href: "#main", text: "Перейти к содержимому" }), /must speak the link name/);
+});
+
+test("a typed keystroke echo is not a heading announcement", async () => {
+  const { isBareKeystrokeEcho } = await import("../scripts/lib/assistive-commands.mjs");
+  // NVDA in focus mode typed the navigation key instead of moving by headings
+  // on 662d287 (run 47576042975): the log held the bare letter, no heading name.
+  assert.equal(isBareKeystrokeEcho("h"), true);
+  assert.equal(isBareKeystrokeEcho(["h"]), true);
+  assert.equal(isBareKeystrokeEcho([" h. "]), true);
+  assert.equal(isBareKeystrokeEcho("Шоу Трумана: человек, который заметил камеру heading level 1"), false);
+  assert.equal(isBareKeystrokeEcho("Заголовок 1, Шоу Трумана heading"), false);
+  assert.equal(isBareKeystrokeEcho("Google Chrome window"), false);
+  assert.equal(isBareKeystrokeEcho(""), false);
 });
 
 test("VoiceOver table help is not a named table announcement", async () => {
