@@ -32,8 +32,15 @@ function checkpoint(next, announce = false) {
   writeFileSync(`${directory}/summary.json`, JSON.stringify(report, null, 2));
   if (announce) console.log(`::notice title=Actual AT phase::${name}: ${phase}`);
 }
+// The deadline only stops a scenario that never finishes; it is not an
+// assertion. On this repository the VoiceOver scenario needs almost all of the
+// old eight minutes — 423 s in a passing run (47626315928) against a 480 s
+// deadline — so a slightly slower runner failed at "mobile evidence outcome",
+// the last phase, with a real 481 s (47663388562). Twelve minutes keeps a hard
+// stop and stops charging the job for the runner's variance; every spoken
+// assertion below is unchanged, and the job timeout rises with it.
 const deadline = setTimeout(() => {
-  const message = `${name}: eight-minute scenario deadline at ${phase}`;
+  const message = `${name}: twelve-minute scenario deadline at ${phase}`;
   report.failures.push(message);
   report.results = [{ browser: name, version: report.browser?.version ?? "not-started", width: 0,
     route: "/films/the-truman-show?spoilers=full", state: "timeout", scope: "actual desktop OS", file: "actual-at.json" }];
@@ -41,7 +48,7 @@ const deadline = setTimeout(() => {
   console.error(workflowError(message));
   server.kill();
   process.exit(1);
-}, 480000);
+}, 720000);
 // Guidepup counts total attempts here: 0 never invokes the macOS delegate.
 // One attempt avoids replaying mutating navigation while actually issuing it.
 const speechOptions = { capture: "initial", timeout: 20000, retries: 1 };
