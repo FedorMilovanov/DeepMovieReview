@@ -31,7 +31,7 @@ export function getVisibleFilmModules(modules: FilmModule[], spoilerLevel: Spoil
 /** Presentation only: spoiler policy has already been resolved by projectFilmModules. */
 export function FilmModuleRenderer({ module, context }: FilmModuleRendererProps) {
   switch (module.kind) {
-    case "story": return <StoryModuleView module={module} />;
+    case "story": return <StoryModuleView context={context} module={module} />;
     case "characters": return <CharactersModuleView module={module} context={context} />;
     case "relationship": return <RelationshipModuleView module={module} context={context} />;
     case "family-youth": return <FamilyYouthModuleView context={context} module={module} />;
@@ -39,10 +39,10 @@ export function FilmModuleRenderer({ module, context }: FilmModuleRendererProps)
     case "teaching-signals": return <TeachingSignalsModuleView context={context} module={module} />;
     case "permission": return <PermissionModuleView module={module} />;
     case "craft": return <CraftModuleView module={module} context={context} />;
-    case "autopsy": return <AutopsyModuleView module={module} />;
+    case "autopsy": return <AutopsyModuleView context={context} module={module} />;
     case "decision": return <DecisionModuleView context={context} module={module} />;
     case "moral-analysis": return <MoralAnalysisModuleView context={context} module={module} />;
-    case "biblical-synthesis": return <BiblicalSynthesisModuleView module={module} />;
+    case "biblical-synthesis": return <BiblicalSynthesisModuleView context={context} module={module} />;
     case "final-synthesis": return <FinalSynthesisModuleView context={context} module={module} />;
     case "sources-method": return <SourcesMethodModuleView module={module} />;
     default: return assertNever(module);

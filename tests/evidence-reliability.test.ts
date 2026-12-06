@@ -1752,3 +1752,40 @@ test("the line the stylesheet pays for is a line the box can actually take", () 
     "the reading no longer claims a line of its own — neither margin, nor measure, nor display",
   );
 });
+
+test("a supported module prints its reading, and the modules that held support without one are closed", () => {
+  // The gap: `checkSupport` in the publish gate has demanded canonical support
+  // for a real-film Story summary, every story beat, a relationship summary and
+  // an autopsy since the contracts were written, and the renderers that received
+  // that support printed none of it. A claim whose qualification the reader
+  // cannot see is the asymmetry ruling 7256944353 forbids, whatever the data says.
+  const pkg = requireFilmPackageBySlug("the-truman-show");
+  const evidenceById = new Map((pkg.evidence ?? []).map((record) => [record.id, record]));
+  const context: FilmModuleRenderContext = { evidenceById };
+  const notes = (html: string) => [...html.matchAll(/<p class="claimLedger"[\s\S]*?<\/p>/g)].map((m) => m[0]);
+
+  const story = pkg.modules?.find((module) => module.kind === "story");
+  assert.ok(story && story.kind === "story", "the published package carries a story module");
+  const storyHtml = renderToStaticMarkup(createElement(StoryModuleView, { module: story, context }));
+  const supportedBeats = story.beats.filter((beat) => beat.support?.evidenceIds.length).length;
+  assert.ok(supportedBeats > 0, "sanity: the story module cites evidence at beat level");
+  assert.equal(notes(storyHtml).length, supportedBeats + (story.summarySupport?.evidenceIds.length ? 1 : 0),
+    "every supported story beat and the summary print their reading");
+  assert.match(storyHtml, /class="claimLedgerScope"/,
+    "a note beside a list of beats names the beat it measures");
+
+  const autopsy = pkg.modules?.find((module) => module.kind === "autopsy");
+  assert.ok(autopsy && autopsy.kind === "autopsy", "the published package carries an autopsy module");
+  const autopsyHtml = renderToStaticMarkup(createElement(AutopsyModuleView, { module: autopsy, context }));
+  const autopsyNotes = notes(autopsyHtml);
+  assert.equal(autopsyNotes.length, 1, "the autopsy prints exactly one reading");
+  // The schema routes an autopsy's evidence through `anchors[].evidenceId`, so a
+  // renderer that consults only `support` reads nothing and stays silent.
+  assert.ok(autopsy.anchors && autopsy.anchors.length > 0, "sanity: the autopsy anchors its evidence");
+  assert.match(autopsyNotes[0]!, /data-derived="(LOW|MEDIUM|unrecorded)"/,
+    "the reading is derived from the anchors, not absent");
+  // A derived grade printed beside the stated one would be the dashboard the
+  // ruling refuses; `confidenceLabels` is what prints a stated grade.
+  assert.doesNotMatch(autopsyHtml, /Достоверность/,
+    "the autopsy does not print a stated grade the anchoring reading contradicts");
+});

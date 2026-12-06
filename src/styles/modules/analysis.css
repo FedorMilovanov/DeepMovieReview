@@ -178,6 +178,19 @@
   text-transform: uppercase;
 }
 
+/* When one module holds several comparable claims, the reading names its own
+   claim before grading it. Same line, same size, no new colour: the label is
+   part of the sentence, not a heading over it, so the note still reads as one
+   address to the reader rather than a second block of chrome. */
+.claimLedgerScope {
+  color: var(--ink-2);
+}
+
+.claimLedgerScope::after {
+  content: " — ";
+  color: var(--ink-3);
+}
+
 .filmCounterevidence {
   margin-top: 1.25rem;
   padding-top: 1rem;

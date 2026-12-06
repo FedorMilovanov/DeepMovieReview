@@ -113,16 +113,27 @@ function ModuleHeader({ eyebrow, heading }: { eyebrow?: string; heading: string 
   );
 }
 
-export function StoryModuleView({ module }: { module: StoryModule }) {
+export function StoryModuleView({
+  module,
+  context,
+}: {
+  module: StoryModule;
+  context?: FilmModuleRenderContext;
+}) {
   return (
     <section id={module.id} className="sectionShell sectionRule filmModule filmModuleStory">
       <ModuleHeader eyebrow={module.eyebrow} heading={module.heading} />
       <p className="sectionIntro">{module.summary}</p>
+      <ClaimLedgerNote support={module.summarySupport} evidenceById={context?.evidenceById} claim="Весь сюжет" />
       <ol className="storyTrack">
         {module.beats.map((beat, index) => (
           <li key={beat.id}>
             <span>{String(index + 1).padStart(2, "0")}</span>
-            <div><strong>{beat.label}</strong><p>{beat.summary}</p></div>
+            <div>
+              <strong>{beat.label}</strong>
+              <p>{beat.summary}</p>
+              <ClaimLedgerNote support={beat.support} evidenceById={context?.evidenceById} claim={beat.label} />
+            </div>
           </li>
         ))}
       </ol>
@@ -225,6 +236,7 @@ export function RelationshipModuleView({ module, context }: { module: Relationsh
         <div>
           <span className="microLabel">{module.label}</span>
           <p>{module.summary}</p>
+          <ClaimLedgerNote support={module.summarySupport} evidenceById={context?.evidenceById} claim={module.label} />
         </div>
         <ol className="relationshipTrace">
           {module.events.map((event) => (
@@ -391,7 +403,20 @@ export function CraftModuleView({ module, context }: { module: CraftModule; cont
   );
 }
 
-export function AutopsyModuleView({ module }: { module: AutopsyModule }) {
+/** The autopsy's evidence voice: its anchors, each of which the schema already
+ *  proves belongs to the autopsy scene and stays inside its spoiler level. */
+function autopsySupport(module: AutopsyModule): ClaimSupport | undefined {
+  const ids = (module.anchors ?? []).map((anchor) => anchor.evidenceId);
+  return ids.length > 0 ? { evidenceIds: ids } : undefined;
+}
+
+export function AutopsyModuleView({
+  module,
+  context,
+}: {
+  module: AutopsyModule;
+  context?: FilmModuleRenderContext;
+}) {
   return (
     <section id={module.id} className="sectionShell sectionRule filmModule autopsySection">
       <div className="sectionIndex">{module.eyebrow ?? "Вскрытие сцены"}</div>
@@ -409,6 +434,18 @@ export function AutopsyModuleView({ module }: { module: AutopsyModule }) {
           <div><dt>Последствие</dt><dd>{module.consequence}</dd></div>
         </dl>
         <p><strong>Тезис:</strong> {module.claim}</p>
+        {/* The anchors ARE the claim's support — the schema routes an autopsy's
+            evidence through `anchors[].evidenceId`, not through `support` — so the
+            reading is derived from them rather than from a second hand-written
+            citation list. The stored `confidence` stays in the schema (the publish
+            gate requires it) but is not printed here: it disagrees with its own
+            register, and the ruling in 7256944353 is that a derived grade is still
+            a grade, not the address the reader is given. */}
+        <ClaimLedgerNote
+          support={autopsySupport(module)}
+          evidenceById={context?.evidenceById}
+          claim={module.sceneLabel}
+        />
         {module.counterevidence ? <p className="sectionIntro">Контрдоказательство: {module.counterevidence}</p> : null}
       </div>
     </section>
@@ -513,7 +550,13 @@ export function MoralAnalysisModuleView({ module, context }: { module: MoralAnal
   );
 }
 
-export function BiblicalSynthesisModuleView({ module }: { module: BiblicalSynthesisModule }) {
+export function BiblicalSynthesisModuleView({
+  module,
+  context,
+}: {
+  module: BiblicalSynthesisModule;
+  context?: FilmModuleRenderContext;
+}) {
   return (
     <section id={module.id} className="sectionShell sectionRule filmModule biblicalSection">
       <ModuleHeader eyebrow={module.eyebrow} heading={module.heading} />
@@ -524,6 +567,9 @@ export function BiblicalSynthesisModuleView({ module }: { module: BiblicalSynthe
         <li><span>Применение</span><p>{module.application}</p></li>
         <li><span>Оговорка</span><p>{module.qualification}</p></li>
       </ol>
+      {/* The film observation above is the claim; the Scripture is the norm it
+          is measured against and is not a film-evidence reading. */}
+      <ClaimLedgerNote support={module.support} evidenceById={context?.evidenceById} claim="Наблюдение по фильму" />
     </section>
   );
 }

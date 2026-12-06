@@ -45,15 +45,24 @@ import { pluralRu } from "@/lib/plural-ru";
  * falling silent or saying only how many records exist — a line that reads
  * the same for a register of frames and a register of second-hand mentions
  * tells the reader how many supports there are, not how strong they are.
+ *
+ * `claim` names the sentence this reading belongs to when the claim is one cell
+ * of a module that holds several (a story beat, a relationship event, a
+ * character's profile). Without it the note would sit beside a grid of four
+ * similar paragraphs and the reader would have to guess which one it measures —
+ * the same defect as leaving it out, one step later. Omitted where the module
+ * carries a single claim and the position already identifies it.
  */
 export function ClaimLedgerNote({
   stated,
   support,
   evidenceById,
+  claim,
 }: {
   stated?: Confidence;
   support?: ClaimSupport;
   evidenceById?: ReadonlyMap<string, { basis?: EvidenceReviewBasis }>;
+  claim?: string;
 }) {
   // A claim that cites nothing is not measured against the register, and a
   // renderer without the register is not entitled to guess.
@@ -64,6 +73,7 @@ export function ClaimLedgerNote({
 
   return (
     <p className="claimLedger" data-derived={derived ?? "unrecorded"}>
+      {claim ? <span className="claimLedgerScope">{claim}</span> : null}
       {derived === null
         ? unreadableSentence(support.evidenceIds, evidenceById)
         : stated !== undefined && derived === stated
