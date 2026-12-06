@@ -407,3 +407,10 @@ article.filmKnowledgeFog {
  .filmSourceList a { color:var(--instrument-ice); }
  .relationshipDimensions > div { background:var(--instrument-panel); border-color:var(--instrument-line-strong); }
 }
+
+@media (max-width: 720px) {
+  .relationshipDimensions {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: break-word;
+  }
+}

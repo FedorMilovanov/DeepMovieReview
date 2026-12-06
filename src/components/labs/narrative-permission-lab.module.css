@@ -305,9 +305,9 @@
 }
 
 @media (max-width: 980px) {
-  .stateGroups { grid-template-columns: 1fr; }
+  .stateGroups { grid-template-columns: minmax(0, 1fr); overflow-wrap: break-word; }
   .stateGroup { min-height: 0; }
-  .assessmentGrid { grid-template-columns: 1fr; }
+  .assessmentGrid { grid-template-columns: minmax(0, 1fr); overflow-wrap: break-word; }
   .inspector { min-height: 560px; }
   .ruleGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -318,8 +318,8 @@
   .subjectList button { grid-template-columns: 34px 1fr; }
   .subjectList button > small { grid-column: 2; }
   .inspectorTopline { flex-direction: column; }
-  .signalGrid { grid-template-columns: 1fr; }
-  .ruleGrid { grid-template-columns: 1fr; }
+  .signalGrid { grid-template-columns: minmax(0, 1fr); overflow-wrap: break-word; }
+  .ruleGrid { grid-template-columns: minmax(0, 1fr); overflow-wrap: break-word; }
 }
 
 @media (prefers-reduced-motion: reduce) {

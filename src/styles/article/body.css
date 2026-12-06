@@ -424,3 +424,10 @@
   .articleHeader > * { position:relative; z-index:1; }
 }
 @media (forced-colors:active) { .articleHeader::after { display:none; } }
+
+@media (max-width: 900px) {
+  .articleHeader {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: break-word;
+  }
+}

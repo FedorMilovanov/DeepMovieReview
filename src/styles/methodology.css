@@ -154,7 +154,8 @@
 
 @media (max-width: 900px) {
   .methodologyEvidence {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: break-word;
   }
 
   .permissionScale {
@@ -207,6 +208,7 @@
 @media (max-width:720px) {
  .methodologyLensList article { grid-template-columns:2rem minmax(0,1fr); gap:.45rem .8rem; }
  .methodologyEvidence li { grid-template-columns:minmax(0,1fr); gap:.4rem; }
+ .methodologyBiblicalQuestions { grid-template-columns:minmax(0,1fr); overflow-wrap:break-word; }
 }
 @media (max-width:360px) { .permissionScale span { font-size:.76rem; } }
 

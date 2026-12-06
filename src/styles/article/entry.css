@@ -38,3 +38,9 @@
   max-width: 62ch;
 }
 
+@media (max-width: 720px) {
+  .articleEntryLink {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: break-word;
+  }
+}

@@ -307,10 +307,15 @@
   .stageHeader,
   .stageFooter { position: static; padding: 1rem; }
   .targetGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: break-word;
     padding: 1rem;
   }
-  .target { min-height: 220px; }
+  .target {
+    min-height: 220px;
+    overflow-wrap: anywhere;
+  }
+  .target > * { overflow-wrap: anywhere; }
   .noteGrid { grid-template-columns: 1fr; }
 }
 

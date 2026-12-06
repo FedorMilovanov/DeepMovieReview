@@ -448,7 +448,7 @@
   }
   .frameTopline { flex-direction: column; }
   .readingTopline { flex-direction: column; }
-  .ruleGrid { grid-template-columns: 1fr; }
+  .ruleGrid { grid-template-columns: minmax(0, 1fr);overflow-wrap: break-word; }
 }
 
 @media (prefers-reduced-motion: reduce) {

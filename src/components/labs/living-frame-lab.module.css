@@ -345,7 +345,7 @@
   .frame { aspect-ratio: 4 / 3; min-height: 390px; }
   .subjectA { left: 23%; width: 20%; }
   .subjectB { right: 19%; width: 19%; }
-  .ruleGrid { grid-template-columns: 1fr; }
+  .ruleGrid { grid-template-columns: minmax(0, 1fr);overflow-wrap: break-word; }
 }
 
 @media (prefers-reduced-motion: reduce) {

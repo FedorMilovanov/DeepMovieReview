@@ -10054,3 +10054,78 @@ test("a lab intro grid takes its track from the container, not from the longest 
   assert.ok(withIntro.length >= 6,
     `${dir}: expected the six lab intros to be governed, found ${withIntro.length}: ${withIntro.join(", ")}`);
 });
+
+test("residual article and lab grids pin collapsed tracks and keep their text wrappable", () => {
+  // РЕД.115/W43. The last whole-page census found the same automatic minimum
+  // outside the lab intros: article owners and lab grids that collapse to a
+  // single column. `1fr` retains that automatic minimum, so the track can grow
+  // to a long token and `.appShell{overflow:clip}` hides the overhang without
+  // increasing page scrollWidth. Guard each owner rule where it is defined.
+  const rules = (source: string, selector: string) => {
+    const css = source.replace(/\/\*[\s\S]*?\*\//g, "");
+    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return [...css.matchAll(new RegExp(`(?:^|[}\\s,])${escaped}\\s*\\{([^}]*)\\}`, "g"))]
+      .map((match) => match[1]);
+  };
+  const assertPinned = (file: string, selector: string) => {
+    const css = readStylesheet(file);
+    const bodies = rules(css, selector);
+    assert.ok(bodies.length, `${file}: ${selector} must keep an owner rule`);
+    assert.ok(
+      bodies.some((body) => /grid-template-columns:\s*minmax\(\s*0\s*,\s*1fr\s*\)\s*;/.test(body)),
+      `${file}: ${selector} must pin its single column to minmax(0, 1fr), not 1fr`,
+    );
+    assert.ok(
+      !bodies.some((body) => /grid-template-columns:\s*1fr\s*;/.test(body)),
+      `${file}: ${selector} must not restore a bare 1fr track`,
+    );
+    assert.ok(
+      bodies.some((body) => /overflow-wrap:\s*(break-word|anywhere)/.test(body)),
+      `${file}: ${selector} must let an overlong token wrap inside the pinned track`,
+    );
+  };
+
+  for (const [file, selector] of [
+    ["src/styles/article/body.css", ".articleHeader"],
+    ["src/styles/article/entry.css", ".articleEntryLink"],
+    ["src/styles/modules/analysis.css", ".relationshipDimensions"],
+    ["src/styles/modules/evidence.css", ".evidenceMapMeta"],
+    ["src/styles/spoilers.css", ".spoilerHeading"],
+    ["src/styles/modules/responsive.css", ".filmOutlineSection"],
+    ["src/styles/methodology.css", ".methodologyEvidence"],
+    ["src/styles/methodology.css", ".methodologyBiblicalQuestions"],
+  ] as const) {
+    assertPinned(file, selector);
+  }
+
+  const moral = readStylesheet("src/components/labs/moral-lens-lab.module.css");
+  const targetRules = rules(moral, ".target");
+  assert.ok(
+    targetRules.some((body) => /overflow-wrap:\s*anywhere/.test(body)),
+    "moral-lens target cards must break long labels when the viewport is extremely narrow",
+  );
+  const targetChildren = rules(moral, ".target > *");
+  assert.ok(targetChildren.some((body) => /overflow-wrap:\s*anywhere/.test(body)),
+    "moral-lens target grid items must let long text wrap inside their automatic minimum");
+
+  const labDir = "src/components/labs";
+  const modules = readdirSync(labDir).filter((file) => file.endsWith(".module.css"));
+  const carriers = { ruleGrid: 0, targetGrid: 0, detailGrid: 0, assessmentGrid: 0 };
+  for (const file of modules) {
+    const path = `${labDir}/${file}`;
+    const css = readStylesheet(path);
+    for (const key of Object.keys(carriers) as (keyof typeof carriers)[]) {
+      const selector = `.${key}`;
+      if (!rules(css, selector).length) continue;
+      assertPinned(path, selector);
+      carriers[key] += 1;
+    }
+  }
+  assert.ok(carriers.ruleGrid >= 5, `all lab rule grids must be covered: ${carriers.ruleGrid}`);
+  assert.ok(carriers.targetGrid >= 1, "the moral-lens target grid must be covered");
+  assert.ok(carriers.detailGrid >= 1, "the observatory detail grid must be covered");
+  assert.ok(carriers.assessmentGrid >= 1, "the narrative assessment grid must be covered");
+  const narrativePath = `${labDir}/narrative-permission-lab.module.css`;
+  assertPinned(narrativePath, ".stateGroups");
+  assertPinned(narrativePath, ".signalGrid");
+});

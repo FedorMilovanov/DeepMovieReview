@@ -445,7 +445,7 @@
   .anchor { width: 44px; height: 44px; }
   .evidenceList { grid-template-columns: 1fr; }
   .forensicRows > div { grid-template-columns: 1fr; }
-  .ruleGrid { grid-template-columns: 1fr; }
+  .ruleGrid { grid-template-columns: minmax(0, 1fr);overflow-wrap: break-word; }
 }
 
 @media (prefers-reduced-motion: reduce) {
