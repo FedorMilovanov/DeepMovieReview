@@ -52,7 +52,7 @@ const { filmPackages } = await import("../.audit-build/src/data/film-registry.js
 const { auditEvidenceBasis, auditFilmEvidence, formatEvidenceAudit } = await import(
   "../.audit-build/src/lib/evidence-audit.js"
 );
-const { articleCitingRegionIds, articleReadingPressure, articleRegionIds, articleSurfaceReach, diffRegionInventory, mountsBehindClosedDisclosure, overstatementsAreHiddenFromReaders, silentModuleKindsFrom, statedConfidenceReach } = await import(
+const { articleCitingRegionIds, articleReadingsPrinted, articleReadingPressure, articleRegionIds, articleSurfaceReach, diffRegionInventory, mountsBehindClosedDisclosure, overstatementsAreHiddenFromReaders, silentModuleKindsFrom, statedConfidenceReach } = await import(
   "../.audit-build/src/lib/stated-confidence-reach.js"
 );
 
@@ -147,9 +147,11 @@ if (asJson) {
       // rendered measurement of 0 readings on that surface — see
       // `tests/evidence-reliability.test.ts`, which fails if that stops being
       // true.
-      const articleReadingsRendered = 0;
+      // Measured from the article the views render, not assumed. This was `0`,
+      // which reported every citing region as unaccompanied while the page had
+      // been printing readings beside them since the reach change landed.
       const article = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"].map((level) =>
-        articleSurfaceReach(pkg, level, articleReadingsRendered),
+        articleSurfaceReach(pkg, level, articleReadingsPrinted(pkg, level)),
       );
       if (article[4].supported > 0) {
         console.log(

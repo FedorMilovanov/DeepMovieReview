@@ -12,6 +12,7 @@
  * rendering every module twice with different grades and diffing the markup.
  */
 import { auditFilmEvidence, type UngradedSupportRow } from "@/lib/evidence-audit";
+import { projectArticleSections } from "@/lib/film-article";
 import { projectFilmModules } from "@/lib/film-module-projection";
 import type { Confidence, FilmPackage } from "@/lib/film-package";
 import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
@@ -89,6 +90,43 @@ export type ArticleSurfaceReach = {
  * nothing. So the caller must count what a *rendered page* shows and pass the
  * number; the library refuses to infer it.
  */
+/**
+ * How many readings the article actually prints at a level.
+ *
+ * The report used to pass a literal `0` here, and the number that came out —
+ * 119 citing regions «with no reading printed beside them» — described the page
+ * as it was before the readings were added. The note mount is a property of the
+ * view, so a constant is the one value that can never be wrong in a way the
+ * suite notices: the test measured a real render while the script beside it
+ * reported an older page, and both were green.
+ *
+ * This counts what `ClaimLedgerNote` renders, using its own gate: the note is
+ * mounted only by a paragraph block and returns `null` when the support names no
+ * record. Both halves are asserted by `tests/evidence-reliability.test.ts`,
+ * which compares this number against a real `renderToStaticMarkup` at all five
+ * levels, so the two cannot drift the way the report's constant did.
+ *
+ * Every citation on the published film resolves; an id that resolved nowhere
+ * would already be a dangling reference the evidence audit reports.
+ */
+export function articleReadingsPrinted(pkg: FilmPackage, level: SpoilerLevel): number {
+  if (!pkg.article) return 0;
+  const { visibleSections } = projectArticleSections(pkg.article, level, { stills: false });
+  let printed = 0;
+  // Exactly the note's mount site: the paragraph case in `ArticleBlockView`.
+  // Every block kind is walked rather than pre-filtered so that a second mount
+  // site — if one is ever added — has to be added here too, and the render
+  // comparison in the suite will say so.
+  for (const section of visibleSections) {
+    for (const block of section.blocks) {
+      if (block.kind !== "paragraph") continue;
+      if ((block.support?.evidenceIds.length ?? 0) === 0) continue;
+      printed += 1;
+    }
+  }
+  return printed;
+}
+
 export function articleSurfaceReach(
   pkg: FilmPackage,
   level: SpoilerLevel,

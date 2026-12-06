@@ -40,6 +40,7 @@ import {
   mountsBehindClosedDisclosure,
   silentModuleKindsFrom,
   articleReadingPressureOf,
+  articleReadingsPrinted,
   articleSurfaceReach,
   overstatementsAreHiddenFromReaders,
   statedConfidenceReach,
@@ -1138,21 +1139,36 @@ const articleReadingCapableMounts = (): string[] => {
 test("a claim published in the article is counted against the reading the article prints", () => {
   const pkg = requireFilmPackageBySlug("the-truman-show");
   // Counted where the notes are printed, not assumed. `next start` on this
-  // candidate returns 4 / 20 / 44 / 92 / 99 elements with class `claimLedger`
-  // across NONE…FULL (measured in the browser); the walk below renders the note
-  // for every paragraph block the article shows and returns 3 / 13 / 27 / 59 /
-  // 62 — a floor, because the final synthesis and the evidence map mount the
-  // same note on surfaces this walk does not enter. The constant 0 it replaces
+  // candidate returns 7 / 26 / 54 / 106 / 113 elements with class `claimLedger`
+  // across NONE…FULL, measured on the rendered page; `articleReadingsPrinted`
+  // answers the article surface alone, 3 / 8 / 26 / 48 / 57, and the walk below
+  // re-renders every paragraph to confirm that number rather than restate it.
+  // The rest of the 113 is module surface — story and relationship summaries,
+  // beats, the autopsy — which this test does not enter. The `0` this replaced
   // was a stale measurement of a page that no longer exists.
   const evidenceById = new Map((pkg.evidence ?? []).map((record) => [record.id, record]));
   const printedAt = (level: SpoilerLevel) =>
     projectArticleSections(pkg.article!, level, { stills: false }).visibleSections
       .flatMap((section) => section.blocks)
       .filter((block) => block.kind === "paragraph")
+      // Every paragraph and its support, not only the ones that already cite
+      // something: the count under test is a statement about the note's gate,
+      // so the walk must not assume the answer the gate gives.
       .map((block) => (renderToStaticMarkup(createElement(ClaimLedgerNote, { support: block.support, evidenceById })).match(/class="claimLedger"/g) ?? []).length)
       .reduce((total, count) => total + count, 0);
+  // Two implementations of one question is how the report and this test came to
+  // disagree: the script passed a literal 0 and reported 119 unaccompanied
+  // regions while the note had been printing beside them for weeks. The library
+  // now answers, this render confirms it, and neither can move alone.
+  for (const level of ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"] as const) {
+    assert.equal(
+      articleReadingsPrinted(pkg, level),
+      printedAt(level),
+      `the library count and the rendered article disagree at ${level}`,
+    );
+  }
   const byLevel = (["NONE", "MINOR", "MAJOR", "ENDING", "FULL"] as const).map((level) =>
-    articleSurfaceReach(pkg, level, printedAt(level)),
+    articleSurfaceReach(pkg, level, articleReadingsPrinted(pkg, level)),
   );
 
   // This used to be five absolute ceilings — 4 / 18 / 49 / 103 / 115, measured
