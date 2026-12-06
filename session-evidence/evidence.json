@@ -1,0 +1,730 @@
+{
+ "320": {
+  "gate": {
+   "leaks": [],
+   "chars": 633
+  },
+  "plate": {
+   "markers": 5,
+   "progress": "ОТМЕЧЕНО 5 ИЗ 5."
+  },
+  "vantage": {
+   "diagram": 1
+  },
+  "threshold": {
+   "objection": true,
+   "raises": true
+  },
+  "skipHeight": 44,
+  "return": {
+   "hash": "truman-article-machine",
+   "top": 148,
+   "headerBottom": 64,
+   "focused": true,
+   "overflow": 0
+  },
+  "errors": []
+ },
+ "1440": {
+  "gate": {
+   "leaks": [],
+   "chars": 633
+  },
+  "plate": {
+   "markers": 5,
+   "progress": "ОТМЕЧЕНО 5 ИЗ 5."
+  },
+  "vantage": {
+   "diagram": 1
+  },
+  "threshold": {
+   "objection": true,
+   "raises": true
+  },
+  "skipHeight": 44,
+  "return": {
+   "hash": "truman-article-machine",
+   "top": 194,
+   "headerBottom": 78,
+   "focused": true,
+   "overflow": 0
+  },
+  "errors": []
+ },
+ "asides": {
+  "01": {
+   "label": "Следующий сеанс",
+   "href": "/films/the-truman-show/session/truman-session-02?spoilers=major"
+  },
+  "02": {
+   "label": "Предыдущий сеанс",
+   "href": "/films/the-truman-show/session/truman-session-01?spoilers=major"
+  }
+ },
+ "gate": {
+  "gate": {
+   "text": "СЕАНС 02 · ГЛАВА 04 · ОТНОШЕНИЯ СЕАНС 02 Сеанс работает с материалом главы: Глава 04 · Отношения. На уровне «ранние пово",
+   "links": [
+    [
+     "/films/the-truman-show/session/truman-session-02?spoilers=major",
+     "ОТКРЫТЬ ГЛАВУ И СЕАНС"
+    ],
+    [
+     "/films/the-truman-show?spoilers=minor",
+     "ВЕРНУТЬСЯ К РАЗБОРУ НА УРОВНЕ «РАННИЕ ПОВОРОТЫ»"
+    ]
+   ],
+   "leaks": []
+  },
+  "opened": {
+   "gate": 0,
+   "plate": 1,
+   "title": "УПАКОВКА"
+  },
+  "errors": []
+ },
+ "roundTrip": {
+  "minor": {
+   "door": "/films/the-truman-show/session?spoilers=minor",
+   "gated": false,
+   "url": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+   "anchorTop": 173,
+   "headerHeight": 64,
+   "focusId": "truman-article-machine",
+   "focusMatches": true
+  },
+  "major": {
+   "door": "/films/the-truman-show/session/truman-session-02?spoilers=major",
+   "gated": false,
+   "url": "/films/the-truman-show?spoilers=major#truman-article-bonds",
+   "anchorTop": 174,
+   "headerHeight": 64,
+   "focusId": "truman-article-bonds",
+   "focusMatches": true
+  },
+  "full": {
+   "door": "/films/the-truman-show/session/truman-session-02?spoilers=full",
+   "gated": false,
+   "url": "/films/the-truman-show?spoilers=full#truman-article-bonds",
+   "anchorTop": 174,
+   "headerHeight": 64,
+   "focusId": "truman-article-bonds",
+   "focusMatches": true
+  }
+ },
+ "doors": {
+  "minor": {
+   "top": "/films/the-truman-show/session?spoilers=minor",
+   "bonds": "",
+   "bondsNote": ""
+  },
+  "major": {
+   "top": "/films/the-truman-show/session?spoilers=major",
+   "bonds": "/films/the-truman-show/session/truman-session-02?spoilers=major",
+   "bondsNote": ""
+  },
+  "ending": {
+   "top": "/films/the-truman-show/session?spoilers=ending",
+   "bonds": "/films/the-truman-show/session/truman-session-02?spoilers=ending",
+   "bondsNote": ""
+  },
+  "full": {
+   "top": "/films/the-truman-show/session?spoilers=full",
+   "bonds": "/films/the-truman-show/session/truman-session-02?spoilers=full",
+   "bondsNote": ""
+  }
+ },
+ "paperSecond": {
+  "instrument": false,
+  "protocol": true,
+  "height": 1123
+ },
+ "paper": {
+  "background": "rgb(255, 255, 255)",
+  "instrument": false,
+  "protocol": true,
+  "chrome": false,
+  "counts": true,
+  "height": 1123,
+  "textColor": "rgb(0, 0, 0)",
+  "button": 44,
+  "pdfBytes": 69354
+ },
+ "titles": {
+  "s01-major": {
+   "title": "Сеанс 01 · Дверь, которой нет · CAUSTICS",
+   "canonical": "http://localhost:3000/films/the-truman-show",
+   "robots": "noindex, follow",
+   "gated": false,
+   "status": 200
+  },
+  "s01-none": {
+   "title": "Сеанс 01 · сеанс наблюдения · CAUSTICS",
+   "canonical": "http://localhost:3000/films/the-truman-show",
+   "robots": "noindex, follow",
+   "gated": true,
+   "status": 200
+  },
+  "s02-major": {
+   "title": "Сеанс 02 · Упаковка · CAUSTICS",
+   "canonical": "http://localhost:3000/films/the-truman-show",
+   "robots": "noindex, follow",
+   "gated": false,
+   "status": 200
+  },
+  "s02-minor": {
+   "title": "Сеанс 02 · сеанс наблюдения · CAUSTICS",
+   "canonical": "http://localhost:3000/films/the-truman-show",
+   "robots": "noindex, follow",
+   "gated": true,
+   "status": 200
+  },
+  "nonsense": {
+   "title": "Сеанс 01 · сеанс наблюдения · CAUSTICS",
+   "canonical": "http://localhost:3000/films/the-truman-show",
+   "robots": "noindex, follow",
+   "gated": true,
+   "status": 200
+  }
+ },
+ "noJs": {
+  "session": {
+   "notice": {
+    "top": 645,
+    "href": "/films/the-truman-show?spoilers=major#truman-article-machine"
+   },
+   "buttons": 24,
+   "links": 20
+  },
+  "gate": {
+   "notice": null,
+   "buttons": 0,
+   "links": 12
+  }
+ },
+ "identity": [
+  "ШОУ ТРУМАНА / СЕАНС 01 К ЧТЕНИЮ → ОБСЕРВАТОРИЯ СЕАНС 01 ГЛАВА 02 · ИСТОРИЯ 00:35:10 ДВЕРЬ,",
+  "СЕАНС 02 · ГЛАВА 04 · ОТНОШЕНИЯ СЕАНС 02 Сеанс работает с материалом главы: Глава 04 · Отн"
+ ],
+ "structure": {
+  "headings": [
+   1,
+   2,
+   3,
+   2,
+   2,
+   2
+  ],
+  "navs": [
+   "Основная навигация",
+   "Меню",
+   "Навигация по сеансу",
+   "Ходы сеанса",
+   "Карта сайта"
+  ],
+  "skips": 0,
+  "sized": {
+   "sideways": false,
+   "smallest": 44
+  }
+ },
+ "keyboard": [
+  {
+   "name": "Перейти к содержимому",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "CAUSTICS BEYOND THE FRAME",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "МЕНЮ",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "ШОУ ТРУМАНА",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "К ЧТЕНИЮ →",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "01 · НАБЛЮДЕНИЕ",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "02 · ПОЛЕ ЗРЕНИЯ",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "03 · ЦЕНА",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "ПРОТОКОЛ",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "ПРОПУСТИТЬ ИССЛЕДОВАНИЕ — СРАЗ",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "1 Лицо Трумана",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "2 Служебное помещение за проём",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "3 Человек в служебной рубашке",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "4 Разъём в руке",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "5 Кабели внизу",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "Внутри мира Видит город как ми",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "Внутри мира Видит город как ми",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "Внутри мира Видит город как ми",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "01 Жизнь как материал Можно ли",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "ЧИТАТЬ ГЛАВУ 02 ЦЕЛИКОМ",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "НАЧАТЬ СЕАНС ЗАНОВО",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "Распечатать протокол",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "Перейти к сеансу →",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "ФИЛЬМЫ",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "О ЖУРНАЛЕ",
+   "ring": true,
+   "onScreen": true
+  },
+  {
+   "name": "Качество Авто",
+   "ring": true,
+   "onScreen": true
+  }
+ ],
+ "vantage": {
+  "names": [
+   "Откуда смотрит он?",
+   "Откуда смотрит она?",
+   "Откуда смотрите вы?"
+  ],
+  "stops": [
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   -1
+  ],
+  "checked": [
+   "true",
+   "false",
+   "false"
+  ],
+  "verdict": "Ваш выбор: Внутри мира. Опора ведёт сюда: Внутри мира.",
+  "errors": []
+ },
+ "answers": {
+  "0": {
+   "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+   "label": "Глава 02 · Когда привычный мир начинает противоречить себе →"
+  },
+  "1": {
+   "href": "/films/the-truman-show?spoilers=major#truman-article-bonds",
+   "label": "Глава 04 · Любовь и дружба, в которых нельзя сказать правду — открыть «середина фильма» →"
+  },
+  "2": {
+   "href": "/films/the-truman-show?spoilers=ending#truman-article-craft",
+   "label": "Глава 06 · Как кино заставляет нас смотреть иначе — открыть «финал» →"
+  }
+ },
+ "questions": {
+  "group": 1,
+  "count": 3,
+  "stops": [
+   0,
+   -1,
+   -1
+  ],
+  "checked": [
+   "false",
+   "true",
+   "false"
+  ],
+  "answer": "Глава 04 · Любовь и дружба, в которых не",
+  "errors": []
+ },
+ "plateLastClick": [
+  "false",
+  "false",
+  "false",
+  "false",
+  "true"
+ ],
+ "plateEdges": [
+  {
+   "zoom": "100%",
+   "width": 390,
+   "clipped": 0,
+   "sideways": 0,
+   "markers": [
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 26
+    },
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 26
+    },
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 26
+    },
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 26
+    },
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 26
+    }
+   ]
+  },
+  {
+   "zoom": "100%",
+   "width": 320,
+   "clipped": 0,
+   "sideways": 0,
+   "markers": [
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 24
+    },
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 24
+    },
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 24
+    },
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 24
+    },
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 24
+    }
+   ]
+  },
+  {
+   "zoom": "200%",
+   "width": 390,
+   "clipped": 0,
+   "sideways": 0,
+   "markers": [
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 40
+    },
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 40
+    },
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 40
+    },
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 40
+    },
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 40
+    }
+   ]
+  },
+  {
+   "zoom": "200%",
+   "width": 320,
+   "clipped": 0,
+   "sideways": 0,
+   "markers": [
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 40
+    },
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 40
+    },
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 40
+    },
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 40
+    },
+    {
+     "inside": true,
+     "fits": true,
+     "disc": 40
+    }
+   ]
+  }
+ ],
+ "levelIsolation": {
+  "atMajor": "ОТМЕЧЕНО 2 ИЗ 5.",
+  "atEnding": "ОТМЕЧЕНО 0 ИЗ 5.",
+  "backAtMajor": "ОТМЕЧЕНО 2 ИЗ 5.",
+  "keys": [
+   "dmr:session:truman-session-01:MAJOR"
+  ]
+ },
+ "narrow": {
+  "s01-full": {
+   "sideways": false,
+   "widest": 320
+  },
+  "s02-major": {
+   "sideways": false,
+   "widest": 320
+  },
+  "gate": {
+   "sideways": false,
+   "widest": 320
+  }
+ },
+ "playthrough": {
+  "done": "ПРОТОКОЛ ПРОТОКОЛ СЕАНСА ОТМЕЧЕНО В КАДРЕ 5 из 5 РАССТАВЛЕНО СВИДЕТЕЛЕЙ 3 из 3 ВЫБРАННЫЙ ВОПРОС Наше сочувствие Труман Внутри мира Аудитория",
+  "answerHref": "/films/the-truman-show?spoilers=major#truman-article-machine",
+  "cleared": "ПРОТОКОЛ ПРОТОКОЛ СЕАНСА ОТМЕЧЕНО В КАДРЕ 0 из 5 РАССТАВЛЕНО СВИДЕТЕЛЕЙ 0 из 3 ВЫБРАННЫЙ ВОПРОС не выбран Труман — Аудит",
+  "stored": "dmr:session:truman-session-01:MAJOR={\"marked\":[],\"zones\":{},\"question\":null}",
+  "errors": []
+ },
+ "contrast": {
+  "s01": {
+   "checked": 131,
+   "failures": 0,
+   "worst": 8.82
+  },
+  "gate": {
+   "checked": 13,
+   "failures": 0,
+   "worst": 7.09
+  },
+  "s02": {
+   "checked": 133,
+   "failures": 0,
+   "worst": 8.82
+  }
+ },
+ "labelInName": {
+  "/session?spoilers=major": {
+   "total": 42,
+   "violations": [],
+   "nameless": 0
+  },
+  "/session/truman-session-02?spoilers=minor": {
+   "total": 11,
+   "violations": [],
+   "nameless": 0
+  },
+  "/session/truman-session-02?spoilers=major": {
+   "total": 40,
+   "violations": [],
+   "nameless": 0
+  }
+ },
+ "frozenStorage": {
+  "counted": "ОТМЕЧЕНО 1 ИЗ 5.",
+  "choseQuestion": true,
+  "errors": []
+ },
+ "storage": {
+  "store": {
+   "keys": [
+    "dmr:session:truman-session-01:MINOR"
+   ],
+   "local": 0,
+   "cookies": 0
+  },
+  "kept": "ОТМЕЧЕНО 2 ИЗ 5.",
+  "other": "ОТМЕЧЕНО 0 ИЗ 5.",
+  "errors": []
+ },
+ "jumps": {
+  "plate": {
+   "top": 152,
+   "focused": "plate"
+  },
+  "vantage": {
+   "top": 152,
+   "focused": "vantage"
+  },
+  "threshold": {
+   "top": 152,
+   "focused": "threshold"
+  },
+  "protocol": {
+   "top": 152,
+   "focused": "protocol"
+  }
+ },
+ "nextControl": {
+  "major": {
+   "href": "/films/the-truman-show/session/truman-session-02?spoilers=major",
+   "text": "СЕАНС 02 · УПАКОВКА Отношения под наблюдением: Мэрил, Марлон и цена близости. Материал и порог спойлеров — в главе 04. Перейти к сеансу →"
+  },
+  "full": {
+   "href": "/films/the-truman-show/session/truman-session-02?spoilers=full",
+   "text": "СЕАНС 02 · УПАКОВКА Отношения под наблюдением: Мэрил, Марлон и цена близости. Материал и порог спойлеров — в главе 04. Перейти к сеансу →"
+  }
+ },
+ "levels": {
+  "sweep": {
+   "session-01@minor": {
+    "plate": 1,
+    "gate": 0
+   },
+   "session-01@major": {
+    "plate": 1,
+    "gate": 0
+   },
+   "session-01@ending": {
+    "plate": 1,
+    "gate": 0
+   },
+   "session-01@full": {
+    "plate": 1,
+    "gate": 0
+   },
+   "session-02@major": {
+    "plate": 1,
+    "gate": 0
+   },
+   "session-02@ending": {
+    "plate": 1,
+    "gate": 0
+   },
+   "session-02@full": {
+    "plate": 1,
+    "gate": 0
+   }
+  },
+  "marked": "ОТМЕЧЕНО 1 ИЗ 5.",
+  "cleared": "ОТМЕЧЕНО 0 ИЗ 5.",
+  "nextSession": "/films/the-truman-show/session/truman-session-02?spoilers=major",
+  "asideText": "СЕАНС 02 · УПАКОВКА — ОТКРОЕТСЯ НА УРОВНЕ «СЕРЕДИНА ФИЛЬМА» Отношения под наблюдением: Мэрил, Марлон и цена близости. Материал и порог спойлеров — в главе 04. Перейти к сеансу → Ссылка поднимает уровень до «середина фильма» — это ваш выбор, а не переход в пустоту.",
+  "errors": []
+ },
+ "zoom": {
+  "session": {
+   "overflow": 0,
+   "clipped": 0,
+   "smallTargets": 0
+  },
+  "kitchen": {
+   "overflow": 0,
+   "clipped": 0,
+   "smallTargets": 0
+  },
+  "errors": []
+ },
+ "kitchen": {
+  "gateLeaks": [],
+  "pins": 3,
+  "rows": 5,
+  "subtitleRows": 2,
+  "protocolHref": "/films/the-truman-show?spoilers=major#truman-article-bonds",
+  "back": {
+   "hash": "truman-article-bonds",
+   "top": 174,
+   "overflow": 0
+  },
+  "errors": []
+ }
+}

@@ -4,7 +4,7 @@ import { SixLensesLab } from "@/components/labs/six-lenses-lab";
 
 export const metadata: Metadata = {
   title: "Six Lenses R&D Lab",
-  description: "Internal one-frame prototype for the six Deep Waters analysis lenses.",
+  description: "Internal one-frame prototype for the six Caustics analysis lenses.",
   robots: {
     index: false,
     follow: false,
@@ -15,7 +15,7 @@ export default function SixLensesLabPage() {
   return (
     <>
       <div className="sectionShell" style={{ paddingBottom: 0 }}>
-        <Link className="microLabel" href="/">← Глубокие воды</Link>
+        <Link className="microLabel" href="/">← Caustics</Link>
       </div>
       <SixLensesLab />
     </>

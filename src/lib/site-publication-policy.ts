@@ -1,22 +1,31 @@
-export type HomepagePublicationStatus = "fixture" | "draft" | "published";
+export type FeaturedPublicationStatus = "fixture" | "draft" | "published";
 
 export type SiteIndexingPolicyInput = {
   siteIndexingRequested: boolean;
   previewContentEnabled: boolean;
-  homepageStatus: HomepagePublicationStatus;
+  /**
+   * Status of the work the homepage actually presents.
+   *
+   * Named for the entry surface, not for a count of packages: "at least one
+   * published package exists" is a different question with a different answer,
+   * and conflating the two let a build claim to be public while `/` was still
+   * the prelaunch stand.
+   */
+  featuredStatus: FeaturedPublicationStatus;
 };
 
 /**
  * Search indexing is a public-production capability, never a preview capability.
  * A published homepage feature is necessary but not sufficient: preview content
- * must also be disabled so draft/fixture surfaces can never share an indexable build.
+ * must also be disabled so draft/fixture surfaces can never share an indexable
+ * build.
  */
 export function canIndexSite({
   siteIndexingRequested,
   previewContentEnabled,
-  homepageStatus,
+  featuredStatus,
 }: SiteIndexingPolicyInput): boolean {
-  return siteIndexingRequested && !previewContentEnabled && homepageStatus === "published";
+  return siteIndexingRequested && !previewContentEnabled && featuredStatus === "published";
 }
 
 

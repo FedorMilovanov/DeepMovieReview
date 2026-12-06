@@ -27,6 +27,13 @@ try {
       resolve("scripts", "test-path-alias.cjs"),
       "--test",
       buildDir + "/tests/regression.test.js",
+      buildDir + "/tests/investigation-contract.test.js",
+      buildDir + "/tests/spoiler-contract.test.js",
+      // A TypeScript test that compiles but is never executed is a silent pass.
+      // Every new tests/*.test.ts belongs in this list.
+      buildDir + "/tests/evidence-reliability.test.js",
+      buildDir + "/tests/evidence-audit.test.js",
+      buildDir + "/tests/docs-numbering.test.js",
     ]);
   }
 } finally {

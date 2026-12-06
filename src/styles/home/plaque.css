@@ -1,0 +1,13 @@
+/* РЕД.52/54 — the biblical view is a plain side note in the same black-and-white
+   voice as the method board: Oswald display title over body paragraphs. The
+   owner dropped the verse for now (nothing fits yet) and the bronze plaque before
+   it, so there is no cell, quote, reference or rivet here — just the heading and
+   the note. Monochrome, sharp, quiet; it reads as part of the board, not a
+   foreign object. РЕД.54 anchors it with the board's own hairline-prefixed meta
+   index («Журнал / Позиция», sibling of the board's «Журнал / Метод»). */
+.proverbsAside { display:grid; gap:1.1rem; align-content:start; min-width:0; }
+.proverbsAsideHead { display:grid; gap:.55rem; }
+.proverbsAsideIndex { color:#8f969e; }
+.proverbsAsideTitle { margin:0; font:600 1.18rem/1.2 var(--font-display); letter-spacing:.06em; text-transform:uppercase; color:#f4f0e9; }
+.proverbsAsideWhy { margin:0; font:400 .9rem/1.65 var(--font-body); color:#b9bfc7; }
+@media (forced-colors:active) { .proverbsAsideIndex,.proverbsAsideTitle,.proverbsAsideWhy { color:CanvasText; } }

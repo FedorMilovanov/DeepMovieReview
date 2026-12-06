@@ -36,3 +36,27 @@ test("full-history scan runs on main PRs, pushes, schedule and manual dispatch",
   assert.match(workflow, /--redact/);
   assert.match(workflow, /--network none/);
 });
+
+test("a red scan names its findings instead of dying silently", () => {
+  // 662d287..f75b2f7: five consecutive runs failed with exit code 2 and no
+  // finding was visible, because the SARIF went to the container's own /tmp.
+  assert.match(workflow, /id: gitleaks/);
+  assert.match(workflow, /-v "\$\{RUNNER_TEMP\}\/gitleaks:\/out"/);
+  assert.match(workflow, /--report-path=\/out\/gitleaks-full-history\.sarif/);
+  assert.doesNotMatch(workflow, /--report-path=\/tmp\//);
+  assert.match(workflow, /if: always\(\) && steps\.gitleaks\.outcome == 'failure'/);
+  assert.match(workflow, /::error title=Gitleaks/);
+  assert.match(workflow, /--redact/);
+});
+
+test("the scan reads a config that extends, never replaces, the default rules", () => {
+  // One measured false positive is documented instead of the ruleset being
+  // weakened: .capture/gm-02 provenance digests are SHA-256 hashes of the film
+  // assets, stored under a field literally named "token" (commit 6b48fea).
+  assert.match(workflow, /--config=\/repo\/\.gitleaks\.toml/);
+  const config = readFileSync(resolve(root, ".gitleaks.toml"), "utf8");
+  assert.match(config, /\[extend\]\s*\n\s*useDefault = true/);
+  assert.match(config, /targetRules = \["generic-api-key"\]/);
+  assert.match(config, /occurrence-audit\\.json\$/);
+  assert.equal((config.match(/\[\[allowlists\]\]/g) ?? []).length, 1);
+});

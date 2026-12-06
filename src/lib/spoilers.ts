@@ -2,6 +2,35 @@ export const SPOILER_LEVELS = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"] as co
 
 export type SpoilerLevel = (typeof SPOILER_LEVELS)[number];
 
+/**
+ * How a level is said to a reader. One map, because a level that is named
+ * differently in the gate and in the article is two different promises.
+ */
+export const SPOILER_LEVEL_NAMES: Record<SpoilerLevel, string> = {
+  NONE: "без спойлеров",
+  MINOR: "ранние повороты",
+  MAJOR: "середина фильма",
+  ENDING: "финал",
+  FULL: "весь фильм",
+};
+
+export function spoilerLevelName(level: SpoilerLevel): string {
+  return SPOILER_LEVEL_NAMES[level];
+}
+
+/**
+ * Compatibility alias, kept so a reader of the control still finds a name.
+ *
+ * There used to be a second map here with different words — «Небольшие»,
+ * «Значительные», «Полный разбор» against «ранние повороты», «середина
+ * фильма», «весь фильм» — so the same page offered an option and, a line
+ * later, explained that option by a name that appears nowhere in the control.
+ * A reader could not match them. There is one vocabulary now; the control is
+ * uppercase by CSS (`.spoilerOption { text-transform: uppercase }`), so the
+ * capitalisation that the alias used to carry is not lost.
+ */
+export const SPOILER_LEVEL_CONTROL_LABELS: Record<SpoilerLevel, string> = SPOILER_LEVEL_NAMES;
+
 const SPOILER_RANK: Record<SpoilerLevel, number> = {
   NONE: 0,
   MINOR: 1,
