@@ -617,6 +617,17 @@ test("rendered contrast bounds use every background pixel, not averages or round
   assert.throws(() => rectangleContrast(image, { x: 0, y: 0, width: 2, height: 1 }, [255, 255, 255, 0]));
 });
 
+test("rendered contrast conservatively composites near-opaque pixels and rejects transparent ones", async () => {
+  const { rectangleContrast } = await import("../scripts/lib/contrast-pixels.mjs");
+  const opaque = { width: 1, height: 1, data: Buffer.from([12, 12, 12, 255]) };
+  const nearOpaque = { width: 1, height: 1, data: Buffer.from([12, 12, 12, 254]) };
+  const transparent = { width: 1, height: 1, data: Buffer.from([12, 12, 12, 0]) };
+  const opaqueMin = rectangleContrast(opaque, { x: 0, y: 0, width: 1, height: 1 }, [245, 245, 245, 1]).minimum;
+  const nearOpaqueMin = rectangleContrast(nearOpaque, { x: 0, y: 0, width: 1, height: 1 }, [245, 245, 245, 1]).minimum;
+  assert.ok(nearOpaqueMin > 1 && nearOpaqueMin < opaqueMin);
+  assert.throws(() => rectangleContrast(transparent, { x: 0, y: 0, width: 1, height: 1 }, [245, 245, 245, 1]), /transparent/);
+});
+
 test("contrast background isolation preserves color/currentColor paint and restores inline style", async () => {
   const { maskTextPaint, restoreTextPaint } = await import("../scripts/lib/rendered-contrast.mjs");
   const values = new Map([["color", "rgb(200, 200, 200)"], ["background-color", "currentColor"], ["-webkit-text-fill-color", "rgb(200, 200, 200)"]]);

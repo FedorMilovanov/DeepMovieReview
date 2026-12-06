@@ -30,12 +30,32 @@ export function rectangleContrast(image, rectangle, foreground) {
   const colors = new Map();
   for (let y = top; y < bottom; y++) for (let x = left; x < right; x++) {
     const offset = (y * image.width + x) * 4;
-    assert.equal(image.data[offset + 3], 255, "Background PNG must be opaque");
-    const rgb = [...image.data.subarray(offset, offset + 3)];
-    const key = rgb[0] * 65536 + rgb[1] * 256 + rgb[2];
-    let ratio = colors.get(key);
-    if (ratio === undefined) { ratio = contrast(foreground, rgb); colors.set(key, ratio); }
-    if (ratio < minimum) { minimum = ratio; worstBackground = { rgb, x, y }; }
+    const alpha = image.data[offset + 3];
+    assert.ok(alpha > 0, "Background PNG must not be transparent");
+    const r = image.data[offset], g = image.data[offset + 1], b = image.data[offset + 2];
+    let ratio;
+    let worstRgb = [r, g, b];
+    if (alpha === 255) {
+      const key = r * 65536 + g * 256 + b;
+      ratio = colors.get(key);
+      if (ratio === undefined) { ratio = contrast(foreground, worstRgb); colors.set(key, ratio); }
+    } else {
+      // Non-opaque background pixel (e.g. WebKit 254/255): conservatively composite
+      // against both black and white extremes and take the lower contrast bound.
+      const a = alpha / 255;
+      const onBlack = [r * a, g * a, b * a];
+      const onWhite = [r * a + 255 * (1 - a), g * a + 255 * (1 - a), b * a + 255 * (1 - a)];
+      const ratioBlack = contrast(foreground, onBlack);
+      const ratioWhite = contrast(foreground, onWhite);
+      if (ratioBlack <= ratioWhite) {
+        ratio = ratioBlack;
+        worstRgb = onBlack;
+      } else {
+        ratio = ratioWhite;
+        worstRgb = onWhite;
+      }
+    }
+    if (ratio < minimum) { minimum = ratio; worstBackground = { rgb: worstRgb, x, y }; }
     pixels++;
   }
   return { minimum: pixels ? minimum : null, worstBackground, pixels };
