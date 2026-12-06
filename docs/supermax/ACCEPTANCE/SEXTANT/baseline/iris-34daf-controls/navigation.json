@@ -1,0 +1,2285 @@
+{
+  "results": [
+    {
+      "variant": "baseline",
+      "js": true,
+      "width": 768,
+      "round": 1,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 16456,
+        "max": 44094,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 44456,
+        "max": 131068,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.125,
+          "bottom": 87200.125,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 16456,
+        "max": 131068,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 44456,
+        "max": 131068,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.125,
+          "bottom": 87200.125,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "js": true,
+      "width": 768,
+      "round": 2,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 16456,
+        "max": 44094,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 44456,
+        "max": 131068,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.125,
+          "bottom": 87200.125,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 16456,
+        "max": 131068,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 44456,
+        "max": 131068,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.125,
+          "bottom": 87200.125,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "js": true,
+      "width": 768,
+      "round": 3,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 16456,
+        "max": 44094,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 44456,
+        "max": 131068,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.125,
+          "bottom": 87200.125,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 16456,
+        "max": 131068,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 44456,
+        "max": 131068,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.125,
+          "bottom": 87200.125,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "js": true,
+      "width": 1280,
+      "round": 1,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 17635,
+        "max": 46637,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.953125,
+          "bottom": 277.71875,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 47099,
+        "max": 122824,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.015625,
+          "bottom": 76413.0625,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 17635,
+        "max": 122824,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.953125,
+          "bottom": 277.71875,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 47099,
+        "max": 122824,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.015625,
+          "bottom": 76413.0625,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "js": true,
+      "width": 1280,
+      "round": 2,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 17635,
+        "max": 46637,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.953125,
+          "bottom": 277.71875,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 47099,
+        "max": 122824,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.015625,
+          "bottom": 76413.0625,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 17635,
+        "max": 122824,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.953125,
+          "bottom": 277.71875,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 47099,
+        "max": 122824,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.015625,
+          "bottom": 76413.0625,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "js": true,
+      "width": 1280,
+      "round": 3,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 17635,
+        "max": 46637,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.953125,
+          "bottom": 277.71875,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 47099,
+        "max": 122824,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.015625,
+          "bottom": 76413.0625,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 17635,
+        "max": 122824,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.953125,
+          "bottom": 277.71875,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 47099,
+        "max": 122824,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.015625,
+          "bottom": 76413.0625,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "js": false,
+      "width": 768,
+      "round": 1,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 17211,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 126.59375,
+          "bottom": 210.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 44782,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 538.125,
+          "bottom": 587.71875,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 17144,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 44782,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 538.125,
+          "bottom": 587.71875,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "js": false,
+      "width": 768,
+      "round": 2,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 17144,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 44782,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 538.125,
+          "bottom": 587.71875,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 17144,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 44782,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 538.125,
+          "bottom": 587.71875,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "js": false,
+      "width": 768,
+      "round": 3,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 17144,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 44782,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 538.125,
+          "bottom": 587.71875,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 17144,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 44782,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 538.125,
+          "bottom": 587.71875,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "js": false,
+      "width": 1280,
+      "round": 1,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 18461,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 126.328125,
+          "bottom": 210.09375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 47395,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 638.390625,
+          "bottom": 687.984375,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 18393,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 194.328125,
+          "bottom": 278.09375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 47395,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 638.390625,
+          "bottom": 687.984375,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "js": false,
+      "width": 1280,
+      "round": 2,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 18461,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 126.328125,
+          "bottom": 210.09375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 47395,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 638.390625,
+          "bottom": 687.984375,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 18393,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 194.328125,
+          "bottom": 278.09375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 47395,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 638.390625,
+          "bottom": 687.984375,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "js": false,
+      "width": 1280,
+      "round": 3,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 18393,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 194.328125,
+          "bottom": 278.09375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 47395,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 638.390625,
+          "bottom": 687.984375,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 18393,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 194.328125,
+          "bottom": 278.09375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 47395,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 638.390625,
+          "bottom": 687.984375,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "js": true,
+      "width": 768,
+      "round": 1,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 16456,
+        "max": 44094,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 44456,
+        "max": 131068,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.125,
+          "bottom": 87200.125,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 16456,
+        "max": 131068,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 44456,
+        "max": 131068,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.125,
+          "bottom": 87200.125,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "js": true,
+      "width": 768,
+      "round": 2,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 16456,
+        "max": 44094,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 44456,
+        "max": 131068,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.125,
+          "bottom": 87200.125,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 16456,
+        "max": 131068,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 44456,
+        "max": 131068,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.125,
+          "bottom": 87200.125,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "js": true,
+      "width": 768,
+      "round": 3,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 16456,
+        "max": 44094,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 44456,
+        "max": 131068,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.125,
+          "bottom": 87200.125,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 16456,
+        "max": 131068,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 44456,
+        "max": 131068,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.125,
+          "bottom": 87200.125,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "js": true,
+      "width": 1280,
+      "round": 1,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 17635,
+        "max": 46637,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.953125,
+          "bottom": 277.71875,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 47099,
+        "max": 122824,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.015625,
+          "bottom": 76413.0625,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 17635,
+        "max": 122824,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.953125,
+          "bottom": 277.71875,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 47099,
+        "max": 122824,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.015625,
+          "bottom": 76413.0625,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "js": true,
+      "width": 1280,
+      "round": 2,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 17635,
+        "max": 46637,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.953125,
+          "bottom": 277.71875,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 47099,
+        "max": 122824,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.015625,
+          "bottom": 76413.0625,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 17635,
+        "max": 122824,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.953125,
+          "bottom": 277.71875,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 47099,
+        "max": 122824,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.015625,
+          "bottom": 76413.0625,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "js": true,
+      "width": 1280,
+      "round": 3,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 17635,
+        "max": 46637,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.953125,
+          "bottom": 277.71875,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 47099,
+        "max": 122824,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.015625,
+          "bottom": 76413.0625,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 17635,
+        "max": 122824,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.953125,
+          "bottom": 277.71875,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держи"
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 47099,
+        "max": 122824,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 176.015625,
+          "bottom": 76413.0625,
+          "expected": 176,
+          "open": true
+        },
+        "focus": {
+          "tag": "DETAILS",
+          "id": "film-evidence-appendix",
+          "text": "Приложение: сцены, источники и аналитическое досьеИллюстраци"
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "js": false,
+      "width": 768,
+      "round": 1,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 17144,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 44782,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 538.125,
+          "bottom": 587.71875,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 17144,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 44782,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 538.125,
+          "bottom": 587.71875,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "js": false,
+      "width": 768,
+      "round": 2,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 17211,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 126.59375,
+          "bottom": 210.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 44782,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 538.125,
+          "bottom": 587.71875,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 17144,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 44782,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 538.125,
+          "bottom": 587.71875,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "js": false,
+      "width": 768,
+      "round": 3,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 17144,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 44782,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 538.125,
+          "bottom": 587.71875,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 17144,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 193.59375,
+          "bottom": 277.359375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 44782,
+        "max": 44782,
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 538.125,
+          "bottom": 587.71875,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "js": false,
+      "width": 1280,
+      "round": 1,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 18393,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 194.328125,
+          "bottom": 278.09375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 47395,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 638.390625,
+          "bottom": 687.984375,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 18393,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 194.328125,
+          "bottom": 278.09375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 47395,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 638.390625,
+          "bottom": 687.984375,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "js": false,
+      "width": 1280,
+      "round": 2,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 18393,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 194.328125,
+          "bottom": 278.09375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 47395,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 638.390625,
+          "bottom": 687.984375,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 18393,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 194.328125,
+          "bottom": 278.09375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 47395,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 638.390625,
+          "bottom": 687.984375,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "js": false,
+      "width": 1280,
+      "round": 3,
+      "landing": {
+        "hash": "#truman-article-camera-film",
+        "y": 18461,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 126.328125,
+          "bottom": 210.09375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "click": {
+        "hash": "#film-evidence-appendix",
+        "y": 47395,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 638.390625,
+          "bottom": 687.984375,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "back": {
+        "hash": "#truman-article-camera-film",
+        "y": 18393,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "P",
+          "top": 194.328125,
+          "bottom": 278.09375,
+          "expected": 194,
+          "open": null
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "forward": {
+        "hash": "#film-evidence-appendix",
+        "y": 47395,
+        "max": 47395,
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "target": {
+          "tag": "DETAILS",
+          "top": 638.390625,
+          "bottom": 687.984375,
+          "expected": 176,
+          "open": false
+        },
+        "focus": {
+          "tag": "BODY",
+          "id": "",
+          "text": ".heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n "
+        },
+        "fonts": "loaded"
+      },
+      "pageErrors": []
+    }
+  ],
+  "errors": []
+}

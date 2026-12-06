@@ -1,0 +1,66 @@
+{
+  "completed": true,
+  "cases": 40,
+  "failures": [
+    {
+      "round": 5,
+      "width": 768,
+      "variant": "baseline",
+      "geometryPass": false,
+      "fontsLoaded": true,
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": -461.40625,
+          "scrollY": 17111,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": -461.40625,
+          "scrollY": 17111,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": -461.40625,
+          "scrollY": 17111,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "width": 1280,
+      "variant": "baseline",
+      "geometryPass": false,
+      "fontsLoaded": true,
+      "samples": [
+        {
+          "delayMs": 0,
+          "top": -726.046875,
+          "scrollY": 18555,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 250,
+          "top": -726.046875,
+          "scrollY": 18555,
+          "expected": 194,
+          "fonts": "loaded"
+        },
+        {
+          "delayMs": 750,
+          "top": -726.046875,
+          "scrollY": 18555,
+          "expected": 194,
+          "fonts": "loaded"
+        }
+      ]
+    }
+  ]
+}

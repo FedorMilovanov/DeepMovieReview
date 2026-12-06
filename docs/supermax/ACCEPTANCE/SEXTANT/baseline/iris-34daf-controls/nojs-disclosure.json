@@ -1,0 +1,329 @@
+{
+  "results": [
+    {
+      "variant": "baseline",
+      "width": 768,
+      "round": 1,
+      "before": {
+        "hash": "#film-evidence-appendix",
+        "open": false,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 538.125,
+        "height": 49.59375,
+        "y": 44782,
+        "max": 44782
+      },
+      "after": {
+        "hash": "#film-evidence-appendix",
+        "open": true,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 538.125,
+        "height": 87063.515625,
+        "y": 44782,
+        "max": 131796
+      }
+    },
+    {
+      "variant": "baseline",
+      "width": 768,
+      "round": 2,
+      "before": {
+        "hash": "#film-evidence-appendix",
+        "open": false,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 538.125,
+        "height": 49.59375,
+        "y": 44782,
+        "max": 44782
+      },
+      "after": {
+        "hash": "#film-evidence-appendix",
+        "open": true,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 538.125,
+        "height": 87063.515625,
+        "y": 44782,
+        "max": 131796
+      }
+    },
+    {
+      "variant": "baseline",
+      "width": 768,
+      "round": 3,
+      "before": {
+        "hash": "#film-evidence-appendix",
+        "open": false,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 538.125,
+        "height": 49.59375,
+        "y": 44782,
+        "max": 44782
+      },
+      "after": {
+        "hash": "#film-evidence-appendix",
+        "open": true,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 538.125,
+        "height": 87063.515625,
+        "y": 44782,
+        "max": 131796
+      }
+    },
+    {
+      "variant": "baseline",
+      "width": 1280,
+      "round": 1,
+      "before": {
+        "hash": "#film-evidence-appendix",
+        "open": false,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 638.390625,
+        "height": 49.59375,
+        "y": 47395,
+        "max": 47395
+      },
+      "after": {
+        "hash": "#film-evidence-appendix",
+        "open": true,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 638.390625,
+        "height": 76276.5625,
+        "y": 47395,
+        "max": 123622
+      }
+    },
+    {
+      "variant": "baseline",
+      "width": 1280,
+      "round": 2,
+      "before": {
+        "hash": "#film-evidence-appendix",
+        "open": false,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 638.390625,
+        "height": 49.59375,
+        "y": 47395,
+        "max": 47395
+      },
+      "after": {
+        "hash": "#film-evidence-appendix",
+        "open": true,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 638.390625,
+        "height": 76276.5625,
+        "y": 47395,
+        "max": 123622
+      }
+    },
+    {
+      "variant": "baseline",
+      "width": 1280,
+      "round": 3,
+      "before": {
+        "hash": "#film-evidence-appendix",
+        "open": false,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 638.390625,
+        "height": 49.59375,
+        "y": 47395,
+        "max": 47395
+      },
+      "after": {
+        "hash": "#film-evidence-appendix",
+        "open": true,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 638.390625,
+        "height": 76276.5625,
+        "y": 47395,
+        "max": 123622
+      }
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "round": 1,
+      "before": {
+        "hash": "#film-evidence-appendix",
+        "open": false,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 538.125,
+        "height": 49.59375,
+        "y": 44782,
+        "max": 44782
+      },
+      "after": {
+        "hash": "#film-evidence-appendix",
+        "open": true,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 538.125,
+        "height": 87063.515625,
+        "y": 44782,
+        "max": 131796
+      }
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "round": 2,
+      "before": {
+        "hash": "#film-evidence-appendix",
+        "open": false,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 538.125,
+        "height": 49.59375,
+        "y": 44782,
+        "max": 44782
+      },
+      "after": {
+        "hash": "#film-evidence-appendix",
+        "open": true,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 538.125,
+        "height": 87063.515625,
+        "y": 44782,
+        "max": 131796
+      }
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "round": 3,
+      "before": {
+        "hash": "#film-evidence-appendix",
+        "open": false,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 538.125,
+        "height": 49.59375,
+        "y": 44782,
+        "max": 44782
+      },
+      "after": {
+        "hash": "#film-evidence-appendix",
+        "open": true,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 538.125,
+        "height": 87063.515625,
+        "y": 44782,
+        "max": 131796
+      }
+    },
+    {
+      "variant": "candidate",
+      "width": 1280,
+      "round": 1,
+      "before": {
+        "hash": "#film-evidence-appendix",
+        "open": false,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 638.390625,
+        "height": 49.59375,
+        "y": 47395,
+        "max": 47395
+      },
+      "after": {
+        "hash": "#film-evidence-appendix",
+        "open": true,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 638.390625,
+        "height": 76276.5625,
+        "y": 47395,
+        "max": 123622
+      }
+    },
+    {
+      "variant": "candidate",
+      "width": 1280,
+      "round": 2,
+      "before": {
+        "hash": "#film-evidence-appendix",
+        "open": false,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 638.390625,
+        "height": 49.59375,
+        "y": 47395,
+        "max": 47395
+      },
+      "after": {
+        "hash": "#film-evidence-appendix",
+        "open": true,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 638.390625,
+        "height": 76276.5625,
+        "y": 47395,
+        "max": 123622
+      }
+    },
+    {
+      "variant": "candidate",
+      "width": 1280,
+      "round": 3,
+      "before": {
+        "hash": "#film-evidence-appendix",
+        "open": false,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 638.390625,
+        "height": 49.59375,
+        "y": 47395,
+        "max": 47395
+      },
+      "after": {
+        "hash": "#film-evidence-appendix",
+        "open": true,
+        "summary": "Приложение: сцены, источники и аналитическое досье",
+        "links": 359,
+        "firstHref": "/films/the-truman-show?spoilers=full#article-top",
+        "top": 638.390625,
+        "height": 76276.5625,
+        "y": 47395,
+        "max": 123622
+      }
+    }
+  ],
+  "errors": []
+}
