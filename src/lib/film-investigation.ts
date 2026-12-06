@@ -762,7 +762,12 @@ export function buildInvestigationContextNavigation(
     articleHref: withSpoilerQuery(articleBase, spoilerLevel),
     diveHref: withInvestigationQuery(diveBase, spoilerLevel, actSlug),
     dossierHref: withSpoilerQuery(`${articleBase}#film-evidence-appendix`, spoilerLevel),
-    makingHref: options.hasProductionDossier ? `/films/${filmSlug}/making` : undefined,
+    // Every sibling href on this object keeps the reader's level; the dossier
+    // link used to be the one exception, so opening production context from a
+    // FULL reading silently returned the reader to a re-gated article.
+    makingHref: options.hasProductionDossier
+      ? withSpoilerQuery(`/films/${filmSlug}/making`, spoilerLevel)
+      : undefined,
     catalogueHref: "/#films",
     spoilerLevelLinks,
   };
@@ -1265,7 +1270,10 @@ export function projectFilmInvestigation(
               publisher: source.publisher,
               tier: source.tier,
               url: source.url,
-              makingAnchorHref: `/films/${filmSlug}/making#source-${source.id}`,
+              makingAnchorHref: withSpoilerQuery(
+                `/films/${filmSlug}/making#source-${source.id}`,
+                spoilerLevel,
+              ),
             },
           ];
         });
@@ -1276,7 +1284,7 @@ export function projectFilmInvestigation(
             status: claim.status,
             contextNote: item.contextNote,
             sources,
-            makingHref: `/films/${filmSlug}/making`,
+            makingHref: withSpoilerQuery(`/films/${filmSlug}/making`, spoilerLevel),
           },
         ];
       },

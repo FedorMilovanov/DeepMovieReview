@@ -158,7 +158,7 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
         {getProductionDossier(film.slug) ? (
           <Link
             className="articleEntryLink"
-            href={`/films/${film.slug}/making`}
+            href={withSpoilerQuery(`/films/${film.slug}/making`, spoilerLevel)}
           >
             <span>История создания</span>
             <strong>{getProductionDossier(film.slug)!.title}</strong>

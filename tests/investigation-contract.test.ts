@@ -180,6 +180,29 @@ test("Film 001 full 6-act investigation validates through the canonical registry
     projected.contextNavigation.spoilerLevelLinks.MAJOR,
     "/films/the-truman-show/dive?act=sirius&spoilers=major",
   );
+
+  // Every cross-layer link carries the reader's level. Asserting only the NONE
+  // case is what let `makingHref` drift: at NONE a dropped level and a kept one
+  // are the same string, so the leak was invisible to this test until a reader
+  // opened the dossier from a FULL reading and was returned to a re-gated one.
+  for (const level of ["MINOR", "MAJOR", "ENDING", "FULL"] as const) {
+    const at = projectFilmInvestigation(pkg, level, trumanProjectionOptions());
+    assert.ok(at, `the film did not project at ${level}`);
+    const suffix = `spoilers=${level.toLowerCase()}`;
+    const filmLayers = [
+      at.contextNavigation.articleHref,
+      at.contextNavigation.dossierHref,
+      at.contextNavigation.makingHref,
+      at.contextNavigation.diveHref,
+    ];
+    for (const href of filmLayers) {
+      // `catalogueHref` is a way out of the film, so it carries no level.
+      assert.ok(href?.includes(suffix), `a film layer at ${level} dropped the level: ${href}`);
+    }
+    for (const href of Object.values(at.contextNavigation.spoilerLevelLinks)) {
+      assert.ok(href.startsWith(`/films/${pkg.film.slug}/`), `a level link left the film: ${href}`);
+    }
+  }
 });
 
 test("monotonic spoiler progression unlocks Wave 2 mechanics cleanly with zero cross-tier leaks", () => {

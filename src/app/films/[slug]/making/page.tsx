@@ -6,6 +6,7 @@ import { getProductionDossier } from "@/data/films/production-dossiers";
 import { getProductionCoverAsset } from "@/data/film-share-assets";
 import { isPreviewContentEnabled } from "@/data/site-config";
 import { siteIndexingEnabled } from "@/lib/site-indexing";
+import { parseSpoilerLevel } from "@/lib/spoilers";
 import {
   heroImageFromAsset,
   productionPageMetadata,
@@ -21,7 +22,10 @@ import {
  * the ending and explicitly warns readers before the content.
  */
 
-type MakingPageProps = { params: Promise<{ slug: string }> };
+type MakingPageProps = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ spoilers?: string | string[] }>;
+};
 
 export const dynamicParams = false;
 
@@ -61,8 +65,8 @@ export async function generateMetadata({ params }: MakingPageProps): Promise<Met
   };
 }
 
-export default async function FilmMakingPage({ params }: MakingPageProps) {
-  const { slug } = await params;
+export default async function FilmMakingPage({ params, searchParams }: MakingPageProps) {
+  const [{ slug }, query] = await Promise.all([params, searchParams]);
   const filmPackage = getFilmPackageBySlug(slug);
   if (!filmPackage) notFound();
   if (filmPackage.film.status !== "published" && !isPreviewContentEnabled()) notFound();
@@ -76,6 +80,7 @@ export default async function FilmMakingPage({ params }: MakingPageProps) {
       filmSlug={filmPackage.film.slug}
       filmTitle={filmPackage.film.title}
       cover={coverAsset ? heroImageFromAsset(coverAsset) : undefined}
+      spoilerLevel={parseSpoilerLevel(query.spoilers)}
     />
   );
 }

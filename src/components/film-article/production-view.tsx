@@ -8,6 +8,7 @@ import type {
   ProductionSourceTier,
 } from "@/lib/production-dossier";
 import type { PageHeroImage } from "@/lib/page-metadata";
+import { withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
 
 const tierLabels: Record<ProductionSourceTier, string> = {
   PRIMARY: "первичный",
@@ -147,6 +148,7 @@ export function ProductionDossierView({
   filmSlug,
   filmTitle,
   cover,
+  spoilerLevel,
 }: {
   dossier: ProductionDossier;
   filmSlug: string;
@@ -154,6 +156,12 @@ export function ProductionDossierView({
   filmTitle: string;
   /** The page's own cover. Absent only if the edition has no art at all. */
   cover?: PageHeroImage;
+  /**
+   * The level the reader arrived with. The dossier itself has one level, but
+   * the way back must not silently drop a choice the reader already made —
+   * the returned article would re-gate every passage behind MINOR.
+   */
+  spoilerLevel?: SpoilerLevel;
 }) {
   const byTier = (tier: ProductionSourceTier) =>
     dossier.sources.filter((source) => source.tier === tier);
@@ -174,8 +182,18 @@ export function ProductionDossierView({
           ]}
         />
         <div className="articleHeaderLinks">
-          <Link className="microLabel" href={`/films/${filmSlug}`}>← Разбор фильма</Link>
-          <Link className="microLabel" href={`/films/${filmSlug}/article`}>Читать разбор →</Link>
+          <Link
+            className="microLabel"
+            href={withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel ?? "NONE")}
+          >
+            ← Разбор фильма
+          </Link>
+          <Link
+            className="microLabel"
+            href={withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel ?? "NONE")}
+          >
+            Читать разбор →
+          </Link>
         </div>
         <div className="sectionIndex">{dossier.kicker}</div>
         <h1 className="articleTitle">{dossier.title}</h1>

@@ -5860,7 +5860,10 @@ test("one film reading route preserves the spoiler query on old article addresse
   assert.match(route, /parseSpoilerLevel\(query.spoilers\)/);
   assert.doesNotMatch(route, /ArticleView/);
   const source = readFileSync("src/components/film-article/article-view.tsx", "utf8");
-  assert.ok(source.includes('href={`/films/${filmSlug}/making`}>Как это снимали'));
+  // The dossier link now carries the reader's level, so the pin checks the
+  // behaviour (a level-preserving href) rather than one exact string.
+  assert.ok(source.includes('withSpoilerQuery(`/films/${filmSlug}/making`, spoilerLevel)'));
+  assert.doesNotMatch(source, /href=\{`\/films\/\$\{filmSlug\}\/making`\}/);
   assert.ok(source.includes('fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")}'));
 });
 
