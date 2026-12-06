@@ -203,6 +203,31 @@ test("a page's own robots tag never contradicts robots.txt", () => {
   }
 });
 
+test("the indexing switch is read at one evaluation time, not two", () => {
+  // `siteIndexingEnabled()` reads process.env. `/films/[slug]` calls it per
+  // request, but robots.txt, sitemap.xml and the layout's root robots tag used to
+  // read it once at module scope / build time. A self-hosted `next start` could
+  // therefore bake `Allow: /` and a five-URL sitemap while the film pages served
+  // `noindex` (or the reverse) — robots.txt and a page tag contradicting each
+  // other, which is the failure docs/33 records as already fixed.
+  //
+  // Pinned structurally, because it is a rendering-model property: both
+  // crawlable-site endpoints must be per-request, and the root tag must not be
+  // captured in a module-scope constant.
+  for (const route of ["src/app/robots.ts", "src/app/sitemap.ts"]) {
+    const source = readFileSync(route, "utf8");
+    assert.match(source, /export const dynamic = "force-dynamic"/, `${route} is baked at build time`);
+    assert.match(source, /siteIndexingEnabled\(\)/, `${route} lost the shared switch`);
+  }
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  assert.doesNotMatch(
+    layout,
+    /^const indexingEnabled = siteIndexingEnabled\(\);/m,
+    "layout.tsx captured the indexing switch at module scope",
+  );
+  assert.match(layout, /robots: siteIndexingEnabled\(\)/);
+});
+
 test("a deployment indexes itself without anyone setting a variable", () => {
   // Zero-config: a real host means a public site; a Vercel preview deployment never
   // competes with the production host in an index; and an explicit flag still wins.

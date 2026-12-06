@@ -52,7 +52,6 @@ if (homepageFilmPackage.film.status === "draft" && !previewContentEnabled) {
   );
 }
 
-const indexingEnabled = siteIndexingEnabled();
 
 export const viewport = {
   themeColor: "#030303",
@@ -87,7 +86,12 @@ export const metadata: Metadata = {
     description: `${SITE_SUMMARY} ${SITE_CREDO}`,
     images: ["/og-home.png"],
   },
-  robots: indexingEnabled
+  // Read at render time, not at module scope. `siteIndexingEnabled()` depends on
+  // process.env, and this module is evaluated once when the build starts, while
+  // `/films/[slug]` calls it per request. That split is how robots.txt (baked)
+  // and a film page's own robots tag (live) could contradict each other — the
+  // exact failure docs/33 says was fixed. One call per render keeps them aligned.
+  robots: siteIndexingEnabled()
     ? { index: true, follow: true }
     : {
         index: false,
