@@ -1,0 +1,140 @@
+# Independent engineering handoff — 2026-12-06
+
+## Identity, scope and verdict
+
+- Session branch: `arena/19bc778b-deepmoviereview` (reliably established; no separate Arena session ID established).
+- Checkout/base: `4fc661bfb564318bee37c0df771a5e32c9069dd6`.
+- Integration #160: `34daf42a174e0e5bccaf9e90be41262a026207b6`, independently fetched and re-read from GitHub at the end of this pass. It **has not moved beyond the assigned checkpoint**. Its historical predecessor `9c63e19…` is not the tested baseline here.
+- Canonical core read from AuditRepo main; final observed AuditRepo main: `9ac5110d8c525382d8100fcec819f5090391e227`. Operating model and resource protocol read; AuditRepo has no root `AGENTS.md` (API 404), and its projects listing has no DeepMovieReview directory. Product `AGENTS.md` and project contracts therefore supplied subject authority.
+- Initial verification snapshot: all changes were local. The owner subsequently authorized publication to this personal branch only; see delivery receipt below. No competing PR, comment, merge, deployment, coordination role or MAX assignment.
+- **FIX STATUS: SELF-VERIFIED local patch. NOT INDEPENDENTLY VERIFIED.**
+- **AUDIT COVERAGE: substantial targeted source/domain/build/runtime audit, NOT completed FULL acceptance.** No claim that every source, historical PR, editorial passage or required browser/platform inventory has been reviewed.
+- **PRODUCT RELEASE STATUS: HOLD / not released by this work.** The checked-out main and #160 remain separate trees. The integration candidate was not imported wholesale into the session branch.
+
+## Own findings and implemented fixes
+
+These are contract/guard defects demonstrated using isolated invalid inputs. They are **not a finding that the current film data contains the fabricated mutations**. Both original domain suites passed before the new tests (main: 169; candidate: 265).
+
+### 1. A canonical evidence reference could carry a contradictory review scope
+
+**Object:** `src/lib/film-package-integrity.ts`, both baselines. Its evidence loop validated canonical scene/source/timestamp references but never validated `EvidenceReviewBasis`.
+
+**Reproduction:** clone the registered Truman package and mutate the basis of `truman-ev-daycount` to `observations = -1`, a reversed window, `anchorRelation = "outside"`, or `material = "subtitle-track"` while keeping `outcome = "seen"`. Previously no basis-specific error resulted. The article/context resolvers are deliberately not supplied in this mutation test: unrelated validation errors cannot satisfy the assertion, which requires the exact `evidence/truman-ev-daycount/basis:` prefix.
+
+**Impact:** the publication contract did not protect the review-scope metadata from impossible counts, contradictory material/outcome, or a visual success at an unobserved second. This metadata feeds reader-facing explanations and, in #160, reliability calculation. This is an editorial-integrity risk, not a demonstrated production exploit.
+
+**Fix:** new pure `src/lib/evidence-review-integrity.ts`, called from the canonical FilmPackage validator. It checks positive safe-integer counts, finite/nonnegative/ordered windows and observation times, count consistency, measured-runtime ceilings, material/outcome compatibility, and the actual relation of the cited second to discrete observations. An enclosing interval cannot stand in for an observed frame. No content, confidence, review signature or rights clearance is invented; an absent basis remains absent. Optional metadata is not made universally mandatory, and this structural check cannot prove the truth of a film claim.
+
+### 2. Basis derivation silently discarded invalid times and retained a successful result
+
+**Object:** `reviewBasis()` in `src/lib/evidence-review.ts`, identical derivation on both baselines.
+
+**Reproduction:** `VISUAL_CONFIRMED` with one NaN frame previously produced a `seen` basis with one observation and no valid timed window. Mixed finite/NaN frames inflated the observation count relative to the retained times. An invalid anchor skipped relation checking; duplicate times counted as separate observations.
+
+**Fix:** reject nonfinite/negative times and anchors, and duplicate nominal observation times. Preserve sorting, empty-ledger-as-unrecorded behavior, and the existing pending result for an anchor between samples. The original ledger and film records are unchanged.
+
+### 3. Production provenance validation existed only when explicitly invoked
+
+**Object:** `src/data/films/production-dossiers.ts`, both baselines. Neither registry initialization nor lookup invoked `validateProductionDossierRegistry()`; making-page rendering and article source resolution consumed the unchecked register.
+
+**Reproduction:** in a fresh child process, load the authoring module, change a claim source to `nonexistent-source`, then load the real registry. Previously the registry loaded successfully. This mutation edits memory only; it never rewrites a source file.
+
+**Fix:** validate the whole register at initialization and throw before a route/context resolver can read an invalid dossier. The regression checks the real registry entrypoint, not a separate test-only validator call.
+
+### 4. Production fragment and URL checks did not enforce their rendered contracts
+
+**Object:** `validateProductionDossier()` / `ProductionDossierView`.
+
+**Reproduction:** duplicate a section ID, use another section's generated `-title` ID, or collide with `production-sources` / `source-<id>`; the old validator accepted these. The HTTPS regex also accepted `https://%`, credential-bearing URLs, backslash URL normalization and a trailing newline.
+
+**Fix:** validate the actual rendered section/heading/source/static target namespace, require route-safe section IDs, and parse source URLs with `URL`, rejecting whitespace, backslashes, missing hosts and credentials. Existing source/provenance requirements remain intact.
+
+### 5. Compiling a new TypeScript test did not imply executing it
+
+**Object:** `scripts/run-regression-tests.mjs`. Main hardcoded one file; #160 hardcoded six and asked future contributors to remember the list.
+
+**Fix:** after successful clean compilation, recursively discover every emitted test file under the compiled tests directory (recursive `.test.js` suffix), sort the inventory, reject an empty inventory, execute all entries, and retain existing failure propagation and `finally` cleanup.
+
+**Witness:** a temporary isolated fixture substitutes only compilation, creates an already-known passing suite and an unlisted nested failing suite, then runs the actual runner. The sentinel failure must reach its caller and the owned build directory must be removed. The fixture clears inherited `NODE_TEST_CONTEXT` because it represents a fresh top-level gate, not recursive node:test execution. This is regression-test inventory coverage, **not the project's full route/platform acceptance inventory**.
+
+## Previous work confirmed and preserved
+
+- The #160 domain baseline independently passed **265/265**. Its achievements were not replaced by a fresh implementation or a main-only test result.
+- Its checkpoint, raw app-shell PASS and raw WebKit contrast / native iOS FAIL agree with the PR description. Read-only GitHub check results are preserved in `pr160-checks.tsv`; separately named evidence checks marked success do not erase those failing workflow jobs. Those platforms were not rerun here, and their root causes were not independently established by this pass.
+- #160 already contains Next 16.4.5, minimatch 11.0.10 and cross-spawn 7.1.2. Main's older lock independently reported **12 npm audit records including propagated effects**, not 12 distinct demonstrated exploits. Main was brought to those existing candidate versions; this is reused work, not a novel dependency repair in #160.
+- `tests/lint-toolchain.test.mjs` is copied from exact #160. Its positive small-pattern checks and bounded-expansion refusal test are retained, not weakened to make the newer minimatch pass. Credit for that test correction belongs to previous implementers.
+- The first npm 10 lock regeneration dropped native-package `libc` metadata. The diff review caught this; the metadata was restored, its original key ordering retained, and the final locked install was run with npm 12.2.3. No known libc constraint was removed.
+- A fresh `npm audit` showed **0 known vulnerabilities** after synchronization (all and production-only). That confirms the registry advisory result at execution time; it does not certify application security or prove that Windows command injection was exploitable through this app.
+
+## Experimental verification
+
+Evidence directory: [`61-AUDIT-EVIDENCE/independent-2026-12-06/`](61-AUDIT-EVIDENCE/independent-2026-12-06/).
+
+| Check | Tree / result |
+|---|---|
+| New tests on original #160, before product patch | Four regressions FAIL as expected; `candidate-negative.txt`. The pure new validator itself was present to compile its direct test, but not wired into the old gate. |
+| Locked install, no lifecycle bypass | Session tree; Node **24.23.0**, npm **12.2.3**; `npm ci --no-audit --no-fund` PASS with existing fail-closed policy. |
+| Full `npm test` | Session tree; style contract PASS, **143/143** JS tests, **175/175** domain tests; no skipped tests in those two test runs. |
+| `npm run typecheck`, `npm run lint` | Session tree PASS; lint 0 errors / 0 warnings. |
+| Candidate plus portable patch | **271/271** domain tests, typecheck PASS; candidate preview production build PASS. Its full CI/browser suite was not rerun. |
+| Preview production build | Session tree PASS; explicit preview content enabled and configured site origin. |
+| Clean public production build | Session tree PASS after removal of owned `.next`; preview content disabled. |
+| Chromium **158.0.8127.0**, 390×900 and 1440×900, reduced motion | Session preview/public builds; homepage, index, article NONE/FULL, making, methodology: HTTP 200, one main h1, no horizontal document overflow, no page errors. |
+| Making-page source links | **287** links per viewport; every target resolves. Axe: 0 violations at both widths; `color-contrast` remains incomplete/manual review, NOT an accessibility acceptance PASS. |
+| Public access/security smoke | Pilot fixture and Fast/Furious draft render semantic not-found at both widths; noindex labs; sitemap excludes fixture/draft/labs; public homepage not noindex; CSP `frame-ancestors 'none'` and `X-Frame-Options: DENY` preserved. |
+| Patch applicability | Portable candidate patch `git apply --check` against original affected files PASS. |
+
+No screenshot was visually reviewed in this pass; DOM geometry and axe results are not an ART/VISUAL PASS. The runtime test initially compared browser `innerText` to mixed-case not-found wording; CSS uppercasing made that scratch assertion fail. It was corrected to check semantic `textContent` and rerun successfully. No product change was justified by that instrumentation error.
+
+### Reproduce
+
+Use Node 24.23.0 and npm 12.2.3. Current exact source-file digests are in `source-sha256.json` (excludes this report and generated outputs).
+
+```sh
+npm ci --no-audit --no-fund
+npm run typecheck
+npm test
+npm run lint
+npm audit --audit-level=info
+npm audit --omit=dev --audit-level=info
+DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_INDEXING_ENABLED=true \
+  DMR_SITE_URL=https://deepwaters.example.test npm run build
+# Separate clean build, only remove the generated directory owned by this run:
+rm -rf .next
+DMR_PREVIEW_CONTENT_ENABLED=false DMR_SITE_INDEXING_ENABLED=true \
+  DMR_SITE_URL=https://deepwaters.example.test npm run build
+```
+
+FFmpeg/ffprobe were absent, not declared impossible. Temporary tools were obtained from allowed package registries: imageio-ffmpeg 0.8.2 supplied FFmpeg **9.0.2**; `@ffprobe-installer/linux-x64` supplied the 2023 `N-66595-gc2b38619c0` binary. The older npm FFmpeg installer binary failed the PTS bundle contract; using the modern FFmpeg made the unchanged contract pass. Add those binaries to PATH or use a suitable system installation. No tools or media were added to the product dependencies.
+
+Chromium came from `@sparticuz/chromium@158.0.0`; its bundled al2023 libraries were extracted to an isolated temporary directory because libnspr4 was missing. Runtime harness source is preserved as `runtime-smoke.mjs.txt`: execute it as `.mjs` from the repo root, with its documented temporary tool paths adjusted to your installation. It starts a bounded test server, closes browser/server in `finally`, and accepts `preview` / `public`. Its output is `runtime-{mode}.json` in `.audit-local/`. It is a narrow regression witness, not the canonical browser acceptance suite.
+
+## Integration handoff
+
+- Main-compatible working-tree changes are the session deliverable; they do not contain #160's 290-file aggregate.
+- [`candidate-34daf42.patch`](61-AUDIT-EVIDENCE/independent-2026-12-06/candidate-34daf42.patch) contains only the new domain/provenance/runner changes and tests, based on exact #160. Dependency and lint-test backports are deliberately excluded because #160 already owns them.
+- The portable patch includes the new file and preserves #160-specific validator integrations, reliability functionality, UI, branding, article, and reader code. Patch check was performed against pristine affected files; the same resulting changed files were used in the isolated candidate domain/build checks.
+- Do not merge main's whole tree into the candidate or overwrite its expanded validator with main's smaller version. Recheck the patch if the candidate moves.
+- An independent reviewer should examine the new review-scope policy, particularly discrete-frame semantics and historical optional metadata, before integration. No human/editorial authority is inferred from structural PASS.
+
+## Coverage limits and remaining work
+
+Loaded/reviewed: repository entrypoint/ownership/security/readme and relevant architecture/homepage/ingest/evidence contracts; registry, promotion, article/module projection and validators; production rendering and routes; spoiler/indexing/access boundaries; package/lock/scripts/tests; workflow and current PR/issue inventories; #160 description and selected integration diff/acceptance history. Source inspection was risk-directed, not exhaustive. Historical ingest documents contain older states; code/locked-edition records were not inferred from those historical states.
+
+Not completed: every open/closed PR delta (including the full residuals of #157/#162), all editorial prose/source truth, actual master viewing/audio, external source/live readback, rights clearance, all browser interactions, forced-colors/manual contrast, no-script/zoom/touch matrix, Firefox/WebKit, NVDA/VoiceOver, native iOS, GPU performance/Lighthouse, and final canonical inventory-driven route/platform gate on a released exact SHA. Private Drive artifacts were not searched or downloaded: they were not needed for this bounded structural fix, and no film re-verification is claimed.
+
+Consequently **the requested FULL audit and “impeccable finished product” are not certified by this handoff**. The reusable code changes and experiments materially improve the publication gates, but #160's raw failing WebKit/native iOS jobs, owner product issues #152/#161/#154, independent acceptance and real production release/readback remain outstanding or unverified here. Existing assignments and HOLDs are unchanged. Resolve those on the actual final integration head; do not substitute this local report, test count or a synthetic evidence check for release acceptance.
+
+## Delivery authorization and identity
+
+Agent label: **PROVENANCE**, independent Arena coding agent (not MAX). The known
+branch identifier is `19bc778b`; a separate platform Arena session ID was not exposed
+and is not asserted. BASE SHA remains `4fc661bfb564318bee37c0df771a5e32c9069dd6`.
+
+On the owner's follow-up assignment, publication is authorized **only** to
+`arena/19bc778b-deepmoviereview`. Before initial publication: exact repository origin
+confirmed; checkout/base confirmed; personal remote ref absent; no associated PR
+returned for all states; remote main still equals BASE. Changes staged by explicit
+owned paths, not a blanket add. The first publication packages this report, code,
+portable candidate patch and reproducible evidence. Exact push/readback receipt is
+reported separately after the server confirms its SHA; no release status changes.

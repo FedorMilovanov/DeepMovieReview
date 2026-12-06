@@ -158,6 +158,16 @@ function isPartialDate(value: string): boolean {
   return isIsoDate(value);
 }
 
+function isHttpsSourceUrl(value: string): boolean {
+  if (!/^https:\/\//.test(value) || /[\s\\]/.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && Boolean(url.hostname) && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+
 function duplicates(values: string[]): string[] {
   const seen = new Set<string>();
   const found = new Set<string>();
@@ -274,8 +284,8 @@ export function validateProductionDossier(dossier: ProductionDossier): string[] 
     if (isBlank(source.label)) errors.push(`${sourcePath}: label is required.`);
     if (isBlank(source.publisher)) errors.push(`${sourcePath}: publisher is required.`);
     if (isBlank(source.supports)) errors.push(`${sourcePath}: supports is required — say what it backs.`);
-    if (!/^https:\/\/[^\s]+$/.test(source.url)) {
-      errors.push(`${sourcePath}: url must be an absolute https URL without spaces.`);
+    if (!isHttpsSourceUrl(source.url)) {
+      errors.push(`${sourcePath}: url must be an absolute https URL without whitespace, backslashes or credentials.`);
     }
     if (urls.has(source.url)) {
       errors.push(`${sourcePath}: duplicate url, already listed as "${urls.get(source.url)}".`);
@@ -354,6 +364,14 @@ export function validateProductionDossier(dossier: ProductionDossier): string[] 
     errors.push(`${path}/claim/${duplicate}: duplicate claim id.`);
   }
 
+  // IDs own both table-of-contents links and heading/source fragment targets.
+  // Check the rendered namespace, not only duplicate section names: a section
+  // can also collide with another section's generated title or a source anchor.
+  const targetIds = ["production-top", "production-sources", "production-sources-title",
+    ...dossier.sources.map((source) => `source-${source.id}`),
+    ...dossier.sections.flatMap((section) => [section.id, `${section.id}-title`])];
+  for (const id of duplicates(targetIds)) errors.push(`${path}: duplicate rendered target id "${id}".`);
+
   // Sections.
   if (dossier.sections.length < PRODUCTION_SECTION_MINIMUM) {
     errors.push(
@@ -367,6 +385,9 @@ export function validateProductionDossier(dossier: ProductionDossier): string[] 
   dossier.sections.forEach((section, index) => {
     const sectionPath = `${path}/${section.id || "(blank)"}`;
     if (isBlank(section.id)) errors.push(`${path}: section ${index + 1} has no id.`);
+    else if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(section.id)) {
+      errors.push(`${sectionPath}: section id must be route-safe kebab-case.`);
+    }
     if (isBlank(section.eyebrow)) errors.push(`${sectionPath}: eyebrow is required.`);
     if (isBlank(section.heading)) errors.push(`${sectionPath}: heading is required.`);
     if (section.number !== index + 1) {

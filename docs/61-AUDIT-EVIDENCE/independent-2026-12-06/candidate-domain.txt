@@ -1,0 +1,1636 @@
+TAP version 13
+# Subtest: a document number addresses exactly one document
+ok 1 - a document number addresses exactly one document
+  ---
+  duration_ms: 1.272452
+  type: 'test'
+  ...
+# Subtest: the audit reports the distance between a stated and a supported grade
+ok 2 - the audit reports the distance between a stated and a supported grade
+  ---
+  duration_ms: 2.384843
+  type: 'test'
+  ...
+# Subtest: counter-evidence counts as a citation but never as a grade
+ok 3 - counter-evidence counts as a citation but never as a grade
+  ---
+  duration_ms: 0.367749
+  type: 'test'
+  ...
+# Subtest: a module kind nobody listed here is audited anyway
+ok 4 - a module kind nobody listed here is audited anyway
+  ---
+  duration_ms: 0.198531
+  type: 'test'
+  ...
+# Subtest: a shared object is audited once, not once per reference
+ok 5 - a shared object is audited once, not once per reference
+  ---
+  duration_ms: 0.142588
+  type: 'test'
+  ...
+# Subtest: the published film's stated confidence is measured against its own register
+ok 6 - the published film's stated confidence is measured against its own register
+  ---
+  duration_ms: 5.268893
+  type: 'test'
+  ...
+# Subtest: a film may not be published while the records behind its claims are unexamined
+ok 7 - a film may not be published while the records behind its claims are unexamined
+  ---
+  duration_ms: 8.742742
+  type: 'test'
+  ...
+# Subtest: the report line a human reads is produced by the audited numbers
+ok 8 - the report line a human reads is produced by the audited numbers
+  ---
+  duration_ms: 2.683853
+  type: 'test'
+  ...
+# Subtest: a basis that contradicts itself is reported before anything is graded
+ok 9 - a basis that contradicts itself is reported before anything is graded
+  ---
+  duration_ms: 0.459696
+  type: 'test'
+  ...
+# Subtest: a declared anchor relation must agree with the times that were recorded
+ok 10 - a declared anchor relation must agree with the times that were recorded
+  ---
+  duration_ms: 0.457161
+  type: 'test'
+  ...
+# Subtest: the published register is coherent
+ok 11 - the published register is coherent
+  ---
+  duration_ms: 0.638398
+  type: 'test'
+  ...
+# Subtest: every approximate time in the published register says why it is approximate
+ok 12 - every approximate time in the published register says why it is approximate
+  ---
+  duration_ms: 0.196109
+  type: 'test'
+  ...
+# Subtest: every shape a citation is written in is read
+ok 13 - every shape a citation is written in is read
+  ---
+  duration_ms: 0.252315
+  type: 'test'
+  ...
+# Subtest: a dangling id is caught in any shape, not only under support
+ok 14 - a dangling id is caught in any shape, not only under support
+  ---
+  duration_ms: 0.138589
+  type: 'test'
+  ...
+# Subtest: a reported module kind is a module that exists
+ok 15 - a reported module kind is a module that exists
+  ---
+  duration_ms: 3.672265
+  type: 'test'
+  ...
+# Subtest: a nested kind does not rename the module it sits in
+ok 16 - a nested kind does not rename the module it sits in
+  ---
+  duration_ms: 0.211301
+  type: 'test'
+  ...
+# Subtest: the audit sees every claim the last spoiler level reveals, and fewer at every stop before it
+ok 17 - the audit sees every claim the last spoiler level reveals, and fewer at every stop before it
+  ---
+  duration_ms: 13.436214
+  type: 'test'
+  ...
+# Subtest: a subtitle check can never read as the strongest confidence
+ok 18 - a subtitle check can never read as the strongest confidence
+  ---
+  duration_ms: 1.012089
+  type: 'test'
+  ...
+# Subtest: an unrecorded reviewer or date costs exactly one step, never the floor
+ok 19 - an unrecorded reviewer or date costs exactly one step, never the floor
+  ---
+  duration_ms: 0.567453
+  type: 'test'
+  ...
+# Subtest: a seen check with no signature reads as MEDIUM — neither HIGH nor LOW
+ok 20 - a seen check with no signature reads as MEDIUM — neither HIGH nor LOW
+  ---
+  duration_ms: 0.153285
+  type: 'test'
+  ...
+# Subtest: a record with no basis has no reliability and no confidence
+ok 21 - a record with no basis has no reliability and no confidence
+  ---
+  duration_ms: 0.178857
+  type: 'test'
+  ...
+# Subtest: the source axis follows the material, never the outcome
+ok 22 - the source axis follows the material, never the outcome
+  ---
+  duration_ms: 0.707467
+  type: 'test'
+  ...
+# Subtest: every material by outcome combination resolves without an exception
+ok 23 - every material by outcome combination resolves without an exception
+  ---
+  duration_ms: 0.367657
+  type: 'test'
+  ...
+# Subtest: the register states in the open that no check is signed
+ok 24 - the register states in the open that no check is signed
+  ---
+  duration_ms: 17.531897
+  type: 'test'
+  ...
+# Subtest: a claim is only as strong as the weakest record it cites
+ok 25 - a claim is only as strong as the weakest record it cites
+  ---
+  duration_ms: 0.502819
+  type: 'test'
+  ...
+# Subtest: the reader sees what the records give, beside what the claim states
+ok 26 - the reader sees what the records give, beside what the claim states
+  ---
+  duration_ms: 2.530271
+  type: 'test'
+  ...
+# Subtest: the reading tells the reader how strong the records are, not how many
+ok 27 - the reading tells the reader how strong the records are, not how many
+  ---
+  duration_ms: 31.307419
+  type: 'test'
+  ...
+# Subtest: every stated confidence on the published film carries its ledger reading
+ok 28 - every stated confidence on the published film carries its ledger reading
+  ---
+  duration_ms: 50.265207
+  type: 'test'
+  ...
+# Subtest: the list of views that never print a stated grade is proven by rendering, not by reading
+ok 29 - the list of views that never print a stated grade is proven by rendering, not by reading
+  ---
+  duration_ms: 27.850493
+  type: 'test'
+  ...
+# Subtest: what a reader reaches is counted from the page, not from the package
+ok 30 - what a reader reaches is counted from the page, not from the package
+  ---
+  duration_ms: 9.841272
+  type: 'test'
+  ...
+# Subtest: when the page stops printing grades, the gap becomes a defect instead of a disclosure
+ok 31 - when the page stops printing grades, the gap becomes a defect instead of a disclosure
+  ---
+  duration_ms: 13.896743
+  type: 'test'
+  ...
+# Subtest: the ledger's reading is not filed in a closed appendix
+ok 32 - the ledger's reading is not filed in a closed appendix
+  ---
+  duration_ms: 33.175889
+  type: 'test'
+  ...
+# Subtest: a stored identifier the page prints does not carry the publication's name
+ok 33 - a stored identifier the page prints does not carry the publication's name
+  ---
+  duration_ms: 1.0967
+  type: 'test'
+  ...
+# Subtest: a claim published in the article is counted against the reading the article prints
+ok 34 - a claim published in the article is counted against the reading the article prints
+  ---
+  duration_ms: 30.359525
+  type: 'test'
+  ...
+# Subtest: every cut line for the article caveat is counted, and the sets really nest
+ok 35 - every cut line for the article caveat is counted, and the sets really nest
+  ---
+  duration_ms: 4.821
+  type: 'test'
+  ...
+# Subtest: a published sentence does not quietly stop showing the record behind it
+ok 36 - a published sentence does not quietly stop showing the record behind it
+  ---
+  duration_ms: 4.049962
+  type: 'test'
+  ...
+# Subtest: a one-line citation never shows a record about the film as though it were the film
+ok 37 - a one-line citation never shows a record about the film as though it were the film
+  ---
+  duration_ms: 4.957963
+  type: 'test'
+  ...
+# Subtest: a drawing says it is a drawing to a reader who cannot see the plate
+ok 38 - a drawing says it is a drawing to a reader who cannot see the plate
+  ---
+  duration_ms: 5.895801
+  type: 'test'
+  ...
+# Subtest: a claim with no stated grade still says how strong its records are
+ok 39 - a claim with no stated grade still says how strong its records are
+  ---
+  duration_ms: 0.590817
+  type: 'test'
+  ...
+# Subtest: the text of a rendering is read, not cleaned
+ok 40 - the text of a rendering is read, not cleaned
+  ---
+  duration_ms: 0.100979
+  type: 'test'
+  ...
+# Subtest: the materials a check can be made of are not narrowed to make a stale table compile
+ok 41 - the materials a check can be made of are not narrowed to make a stale table compile
+  ---
+  duration_ms: 0.168213
+  type: 'test'
+  ...
+# Subtest: the line the stylesheet pays for is a line the box can actually take
+ok 42 - the line the stylesheet pays for is a line the box can actually take
+  ---
+  duration_ms: 7.840747
+  type: 'test'
+  ...
+# Subtest: Film 001 full 6-act investigation validates through the canonical registry and keeps SIRIUS NONE contract intact
+ok 43 - Film 001 full 6-act investigation validates through the canonical registry and keeps SIRIUS NONE contract intact
+  ---
+  duration_ms: 12.901117
+  type: 'test'
+  ...
+# Subtest: monotonic spoiler progression unlocks Wave 2 mechanics cleanly with zero cross-tier leaks
+ok 44 - monotonic spoiler progression unlocks Wave 2 mechanics cleanly with zero cross-tier leaks
+  ---
+  duration_ms: 7.838552
+  type: 'test'
+  ...
+# Subtest: server projection strips stills cleanly when stills are disabled (Decision \#43)
+ok 45 - server projection strips stills cleanly when stills are disabled (Decision \#43)
+  ---
+  duration_ms: 2.258996
+  type: 'test'
+  ...
+# Subtest: direct URL requests to locked and unknown acts behave safely without leaking protected content
+ok 46 - direct URL requests to locked and unknown acts behave safely without leaking protected content
+  ---
+  duration_ms: 1.552893
+  type: 'test'
+  ...
+# Subtest: investigation integrity validator fails closed on Wave 1 & Wave 2 contract violations
+ok 47 - investigation integrity validator fails closed on Wave 1 & Wave 2 contract violations
+  ---
+  duration_ms: 32.09494
+  type: 'test'
+  ...
+# Subtest: local research state keeps Wave 1 backward compatibility, persists Wave 2 fields and respects spoiler downgrade
+ok 48 - local research state keeps Wave 1 backward compatibility, persists Wave 2 fields and respects spoiler downgrade
+  ---
+  duration_ms: 1.648348
+  type: 'test'
+  ...
+# Subtest: Wave 1 & Wave 2 mechanics scale to Film 002 (the-fast-and-the-furious) with zero film-specific hardcoding
+ok 49 - Wave 1 & Wave 2 mechanics scale to Film 002 (the-fast-and-the-furious) with zero film-specific hardcoding
+  ---
+  duration_ms: 2.669376
+  type: 'test'
+  ...
+# Subtest: Wave 3: Truman Acts 01-04 each project six bounded scene lens readings without spoiler leakage
+ok 50 - Wave 3: Truman Acts 01-04 each project six bounded scene lens readings without spoiler leakage
+  ---
+  duration_ms: 4.104153
+  type: 'test'
+  ...
+# Subtest: Wave 3: investigation-registry provides zero-hardcode route projection and enforces preview visibility on Film 002
+ok 51 - Wave 3: investigation-registry provides zero-hardcode route projection and enforces preview visibility on Film 002
+  ---
+  duration_ms: 1.426219
+  type: 'test'
+  ...
+# Subtest: Wave 3: projectFilmInvestigationEntry builds spoiler-safe bidirectional article sectionAnchors and localized spoiler labels
+ok 52 - Wave 3: projectFilmInvestigationEntry builds spoiler-safe bidirectional article sectionAnchors and localized spoiler labels
+  ---
+  duration_ms: 1.214774
+  type: 'test'
+  ...
+# Subtest: site indexing is allowed only for a published non-preview public build
+ok 53 - site indexing is allowed only for a published non-preview public build
+  ---
+  duration_ms: 2.128504
+  type: 'test'
+  ...
+# Subtest: the frozen research draft is not a second source of truth
+ok 54 - the frozen research draft is not a second source of truth
+  ---
+  duration_ms: 5.924452
+  type: 'test'
+  ...
+# Subtest: a page's own robots tag never contradicts robots.txt
+ok 55 - a page's own robots tag never contradicts robots.txt
+  ---
+  duration_ms: 0.432302
+  type: 'test'
+  ...
+# Subtest: a deployment indexes itself without anyone setting a variable
+ok 56 - a deployment indexes itself without anyone setting a variable
+  ---
+  duration_ms: 0.326429
+  type: 'test'
+  ...
+# Subtest: site origin normalization keeps only a safe http(s) origin
+ok 57 - site origin normalization keeps only a safe http(s) origin
+  ---
+  duration_ms: 0.438401
+  type: 'test'
+  ...
+# Subtest: film slugs must be route-safe lowercase kebab-case
+ok 58 - film slugs must be route-safe lowercase kebab-case
+  ---
+  duration_ms: 0.171657
+  type: 'test'
+  ...
+# Subtest: ambiguous backslash source URLs are rejected before URL normalization
+ok 59 - ambiguous backslash source URLs are rejected before URL normalization
+  ---
+  duration_ms: 0.329144
+  type: 'test'
+  ...
+# Subtest: character profile spoiler level removes protected wants/fears/contradiction before render
+ok 60 - character profile spoiler level removes protected wants/fears/contradiction before render
+  ---
+  duration_ms: 0.28651
+  type: 'test'
+  ...
+# Subtest: homepage omits optional sections when NONE projection leaves them with no usable content
+ok 61 - homepage omits optional sections when NONE projection leaves them with no usable content
+  ---
+  duration_ms: 0.807625
+  type: 'test'
+  ...
+# Subtest: visual asset paths stay app-rooted and protocol-relative paths are rejected
+ok 62 - visual asset paths stay app-rooted and protocol-relative paths are rejected
+  ---
+  duration_ms: 0.754631
+  type: 'test'
+  ...
+# Subtest: generated visual assets require reproducible provenance metadata
+ok 63 - generated visual assets require reproducible provenance metadata
+  ---
+  duration_ms: 1.030132
+  type: 'test'
+  ...
+# Subtest: experience quality selection is deterministic across fallback scenarios
+ok 64 - experience quality selection is deterministic across fallback scenarios
+  ---
+  duration_ms: 0.152712
+  type: 'test'
+  ...
+# Subtest: quality downgrade helpers never raise an already-lower tier
+ok 65 - quality downgrade helpers never raise an already-lower tier
+  ---
+  duration_ms: 0.086238
+  type: 'test'
+  ...
+# Subtest: spoiler helpers normalize URL state and preserve monotonic reveal permissions
+ok 66 - spoiler helpers normalize URL state and preserve monotonic reveal permissions
+  ---
+  duration_ms: 0.784709
+  type: 'test'
+  ...
+# Subtest: provenance verification and review dates require valid calendar dates
+ok 67 - provenance verification and review dates require valid calendar dates
+  ---
+  duration_ms: 0.310751
+  type: 'test'
+  ...
+# Subtest: published character profiles require canonical evidence support
+ok 68 - published character profiles require canonical evidence support
+  ---
+  duration_ms: 0.443951
+  type: 'test'
+  ...
+# Subtest: character profile and interpretation support obey independent spoiler ceilings
+ok 69 - character profile and interpretation support obey independent spoiler ceilings
+  ---
+  duration_ms: 0.372229
+  type: 'test'
+  ...
+# Subtest: published character deep fields require interpretive support separately from profile support
+ok 70 - published character deep fields require interpretive support separately from profile support
+  ---
+  duration_ms: 0.397816
+  type: 'test'
+  ...
+# Subtest: LOCKED real-film Story summary and beats require canonical evidence support
+ok 71 - LOCKED real-film Story summary and beats require canonical evidence support
+  ---
+  duration_ms: 0.155699
+  type: 'test'
+  ...
+# Subtest: LOCKED real-film Story module requires at least one plot beat
+ok 72 - LOCKED real-film Story module requires at least one plot beat
+  ---
+  duration_ms: 0.113205
+  type: 'test'
+  ...
+# Subtest: LOCKED real-film Decision context records require canonical support
+ok 73 - LOCKED real-film Decision context records require canonical support
+  ---
+  duration_ms: 0.274004
+  type: 'test'
+  ...
+# Subtest: decision modules disappear when the current spoiler level removes every usable nested item
+ok 74 - decision modules disappear when the current spoiler level removes every usable nested item
+  ---
+  duration_ms: 0.177287
+  type: 'test'
+  ...
+# Subtest: real-film drafts require methodology revision and analyzed-edition metadata
+ok 75 - real-film drafts require methodology revision and analyzed-edition metadata
+  ---
+  duration_ms: 0.150403
+  type: 'test'
+  ...
+# Subtest: real-film drafts require machine-readable edition ingest state
+ok 76 - real-film drafts require machine-readable edition ingest state
+  ---
+  duration_ms: 0.08351
+  type: 'test'
+  ...
+# Subtest: TARGET_ONLY real-film edition blocks canonical evidence
+ok 77 - TARGET_ONLY real-film edition blocks canonical evidence
+  ---
+  duration_ms: 0.107569
+  type: 'test'
+  ...
+# Subtest: SECONDARY_SOURCES research tier admits draft scenes, secondary evidence and analysis modules
+ok 78 - SECONDARY_SOURCES research tier admits draft scenes, secondary evidence and analysis modules
+  ---
+  duration_ms: 0.400942
+  type: 'test'
+  ...
+# Subtest: MASTER_IDENTIFIED keeps the research tier fail-closed while recording measured master identity
+ok 79 - MASTER_IDENTIFIED keeps the research tier fail-closed while recording measured master identity
+  ---
+  duration_ms: 0.170142
+  type: 'test'
+  ...
+# Subtest: MASTER_IDENTIFIED requires complete measured identity metadata
+ok 80 - MASTER_IDENTIFIED requires complete measured identity metadata
+  ---
+  duration_ms: 0.26262
+  type: 'test'
+  ...
+# Subtest: MASTER_IDENTIFIED measured runtime constrains research scene and evidence timestamps
+ok 81 - MASTER_IDENTIFIED measured runtime constrains research scene and evidence timestamps
+  ---
+  duration_ms: 0.181917
+  type: 'test'
+  ...
+# Subtest: MASTER_IDENTIFIED still blocks canonical evidence outside the research tier
+ok 82 - MASTER_IDENTIFIED still blocks canonical evidence outside the research tier
+  ---
+  duration_ms: 0.114713
+  type: 'test'
+  ...
+# Subtest: research tier cannot stay in place once the package is published
+ok 83 - research tier cannot stay in place once the package is published
+  ---
+  duration_ms: 0.095915
+  type: 'test'
+  ...
+# Subtest: research tier is rejected once the edition is LOCKED
+ok 84 - research tier is rejected once the edition is LOCKED
+  ---
+  duration_ms: 0.104218
+  type: 'test'
+  ...
+# Subtest: research-tier scenes must stay DRAFT until the master is locked
+ok 85 - research-tier scenes must stay DRAFT until the master is locked
+  ---
+  duration_ms: 0.266431
+  type: 'test'
+  ...
+# Subtest: research-tier evidence must not cite the active pre-lock film-edition source
+ok 86 - research-tier evidence must not cite the active pre-lock film-edition source
+  ---
+  duration_ms: 0.165158
+  type: 'test'
+  ...
+# Subtest: research-tier evidence rejects any film-edition source before master lock
+ok 87 - research-tier evidence rejects any film-edition source before master lock
+  ---
+  duration_ms: 0.130754
+  type: 'test'
+  ...
+# Subtest: research-tier evidence requires secondary source references
+ok 88 - research-tier evidence requires secondary source references
+  ---
+  duration_ms: 0.111942
+  type: 'test'
+  ...
+# Subtest: SECONDARY_SOURCES references require an explicit research role
+ok 89 - SECONDARY_SOURCES references require an explicit research role
+  ---
+  duration_ms: 0.119168
+  type: 'test'
+  ...
+# Subtest: researchRole is rejected on non-reference sources
+ok 90 - researchRole is rejected on non-reference sources
+  ---
+  duration_ms: 0.106969
+  type: 'test'
+  ...
+# Subtest: research tier without a note or valid assembledAt date is rejected
+ok 91 - research tier without a note or valid assembledAt date is rejected
+  ---
+  duration_ms: 0.139635
+  type: 'test'
+  ...
+# Subtest: LOCKED real-film evidence must cite the locked film-edition source
+ok 92 - LOCKED real-film evidence must cite the locked film-edition source
+  ---
+  duration_ms: 0.228699
+  type: 'test'
+  ...
+# Subtest: LOCKED real-film draft interpretive claims require canonical support
+ok 93 - LOCKED real-film draft interpretive claims require canonical support
+  ---
+  duration_ms: 0.127426
+  type: 'test'
+  ...
+# Subtest: LOCKED real-film analytical summaries require canonical support
+ok 94 - LOCKED real-film analytical summaries require canonical support
+  ---
+  duration_ms: 0.142492
+  type: 'test'
+  ...
+# Subtest: LOCKED real-film draft evidence requires verified scene and numeric timestamp locators
+ok 95 - LOCKED real-film draft evidence requires verified scene and numeric timestamp locators
+  ---
+  duration_ms: 0.113666
+  type: 'test'
+  ...
+# Subtest: LOCKED edition source must resolve to a film-edition source
+ok 96 - LOCKED edition source must resolve to a film-edition source
+  ---
+  duration_ms: 0.173954
+  type: 'test'
+  ...
+# Subtest: TARGET_ONLY real-film edition blocks canonical scene registry
+ok 97 - TARGET_ONLY real-film edition blocks canonical scene registry
+  ---
+  duration_ms: 0.209103
+  type: 'test'
+  ...
+# Subtest: TARGET_ONLY real-film packages reject analytical modules before master lock
+ok 98 - TARGET_ONLY real-film packages reject analytical modules before master lock
+  ---
+  duration_ms: 0.114765
+  type: 'test'
+  ...
+# Subtest: scene registry validates ids, sequence indexes and verified time ranges
+ok 99 - scene registry validates ids, sequence indexes and verified time ranges
+  ---
+  duration_ms: 0.137345
+  type: 'test'
+  ...
+# Subtest: real-film evidence scene references must resolve to verified canonical scenes
+ok 100 - real-film evidence scene references must resolve to verified canonical scenes
+  ---
+  duration_ms: 0.120953
+  type: 'test'
+  ...
+# Subtest: real-film evidence timestampSeconds must fall inside its verified scene
+ok 101 - real-film evidence timestampSeconds must fall inside its verified scene
+  ---
+  duration_ms: 0.205994
+  type: 'test'
+  ...
+# Subtest: valid locked real-film scene and evidence chain passes scene/time integrity
+ok 102 - valid locked real-film scene and evidence chain passes scene/time integrity
+  ---
+  duration_ms: 0.114616
+  type: 'test'
+  ...
+# Subtest: canonical scene sequence cannot move backward or overlap
+ok 103 - canonical scene sequence cannot move backward or overlap
+  ---
+  duration_ms: 0.203771
+  type: 'test'
+  ...
+# Subtest: scene autopsy anchors cannot point to evidence from another scene
+ok 104 - scene autopsy anchors cannot point to evidence from another scene
+  ---
+  duration_ms: 0.155542
+  type: 'test'
+  ...
+# Subtest: real-film evidence cannot downgrade the spoiler level of its canonical scene
+ok 105 - real-film evidence cannot downgrade the spoiler level of its canonical scene
+  ---
+  duration_ms: 0.152502
+  type: 'test'
+  ...
+# Subtest: scene autopsy cannot downgrade the spoiler level of its canonical scene
+ok 106 - scene autopsy cannot downgrade the spoiler level of its canonical scene
+  ---
+  duration_ms: 0.118985
+  type: 'test'
+  ...
+# Subtest: published real-film packages reject draft scenes and unlocated evidence
+ok 107 - published real-film packages reject draft scenes and unlocated evidence
+  ---
+  duration_ms: 0.236027
+  type: 'test'
+  ...
+# Subtest: real-film claim support cannot depend on more revealing evidence
+ok 108 - real-film claim support cannot depend on more revealing evidence
+  ---
+  duration_ms: 0.324411
+  type: 'test'
+  ...
+# Subtest: documentation preserves the SECONDARY_SOURCES pre-lock exception
+ok 109 - documentation preserves the SECONDARY_SOURCES pre-lock exception
+  ---
+  duration_ms: 0.208775
+  type: 'test'
+  ...
+# Subtest: documentation concrete repository file references resolve
+ok 110 - documentation concrete repository file references resolve
+  ---
+  duration_ms: 7.995964
+  type: 'test'
+  ...
+# Subtest: russian pluralization follows the one/few/many rule with the 11-14 exception
+ok 111 - russian pluralization follows the one/few/many rule with the 11-14 exception
+  ---
+  duration_ms: 0.260483
+  type: 'test'
+  ...
+# Subtest: film index filter matches localized/original title, year and status and keeps the full list on empty query
+ok 112 - film index filter matches localized/original title, year and status and keeps the full list on empty query
+  ---
+  duration_ms: 0.558384
+  type: 'test'
+  ...
+# Subtest: Film 001 re-anchor ledger exactly covers the research evidence inventory
+ok 113 - Film 001 re-anchor ledger exactly covers the research evidence inventory
+  ---
+  duration_ms: 0.237316
+  type: 'test'
+  ...
+# Subtest: Film 001 embedded master chapters form one exact continuous timeline
+ok 114 - Film 001 embedded master chapters form one exact continuous timeline
+  ---
+  duration_ms: 0.242868
+  type: 'test'
+  ...
+# Subtest: Film 001 re-anchor timestamps stay inside their declared master chapters
+ok 115 - Film 001 re-anchor timestamps stay inside their declared master chapters
+  ---
+  duration_ms: 0.438133
+  type: 'test'
+  ...
+# Subtest: Film 001 evidence migration wave 1 is dependency-safe
+ok 116 - Film 001 evidence migration wave 1 is dependency-safe
+  ---
+  duration_ms: 1.744736
+  type: 'test'
+  ...
+# Subtest: Film 001 master-derived metrics reconcile to the measured scan
+ok 117 - Film 001 master-derived metrics reconcile to the measured scan
+  ---
+  duration_ms: 0.241795
+  type: 'test'
+  ...
+# Subtest: Film 001 derived chapter rates stay reproducible and bounded
+ok 118 - Film 001 derived chapter rates stay reproducible and bounded
+  ---
+  duration_ms: 0.341909
+  type: 'test'
+  ...
+# Subtest: Film 001 evidence migration wave 2 is dependency-safe
+ok 119 - Film 001 evidence migration wave 2 is dependency-safe
+  ---
+  duration_ms: 1.387662
+  type: 'test'
+  ...
+# Subtest: Film 001 evidence migration wave 3 guards high-fan-out and direct consumers
+ok 120 - Film 001 evidence migration wave 3 guards high-fan-out and direct consumers
+  ---
+  duration_ms: 2.009732
+  type: 'test'
+  ...
+# Subtest: Film 001 factual rewrite candidates preserve stable IDs and provenance boundaries
+ok 121 - Film 001 factual rewrite candidates preserve stable IDs and provenance boundaries
+  ---
+  duration_ms: 2.378124
+  type: 'test'
+  ...
+# Subtest: Film 001 factual rewrite contract keeps visual-only prose fail-closed
+ok 122 - Film 001 factual rewrite contract keeps visual-only prose fail-closed
+  ---
+  duration_ms: 0.128376
+  type: 'test'
+  ...
+# Subtest: master segmentation requires a measured edition and complete contiguous coverage
+ok 123 - master segmentation requires a measured edition and complete contiguous coverage
+  ---
+  duration_ms: 0.456956
+  type: 'test'
+  ...
+# Subtest: Film 001 ingest exposes the exact master segmentation without promoting scenes
+ok 124 - Film 001 ingest exposes the exact master segmentation without promoting scenes
+  ---
+  duration_ms: 0.82132
+  type: 'test'
+  ...
+# Subtest: Film 001 promotion readiness exhaustively covers the live research evidence graph
+ok 125 - Film 001 promotion readiness exhaustively covers the live research evidence graph
+  ---
+  duration_ms: 2.641394
+  type: 'test'
+  ...
+# Subtest: Film 001 promotion readiness visual blockers derive from source contracts
+ok 126 - Film 001 promotion readiness visual blockers derive from source contracts
+  ---
+  duration_ms: 0.380636
+  type: 'test'
+  ...
+# Subtest: Film 001 canonical scene inventory is contiguous and master-bounded
+ok 127 - Film 001 canonical scene inventory is contiguous and master-bounded
+  ---
+  duration_ms: 0.264887
+  type: 'test'
+  ...
+# Subtest: Film 001 visual verification covers the live evidence graph exactly once
+ok 128 - Film 001 visual verification covers the live evidence graph exactly once
+  ---
+  duration_ms: 0.151852
+  type: 'test'
+  ...
+# Subtest: Film 001 visual verification frames sit inside their scene and the master
+ok 129 - Film 001 visual verification frames sit inside their scene and the master
+  ---
+  duration_ms: 0.431837
+  type: 'test'
+  ...
+# Subtest: Film 001 contradicted research records stay fail-closed
+ok 130 - Film 001 contradicted research records stay fail-closed
+  ---
+  duration_ms: 0.134645
+  type: 'test'
+  ...
+# Subtest: Film 001 research scene rewire bridges the old registry to the canonical inventory
+ok 131 - Film 001 research scene rewire bridges the old registry to the canonical inventory
+  ---
+  duration_ms: 0.224662
+  type: 'test'
+  ...
+# Subtest: Film 001 canonical package satisfies the full integrity graph
+ok 132 - Film 001 canonical package satisfies the full integrity graph
+  ---
+  duration_ms: 10.490036
+  type: 'test'
+  ...
+# Subtest: Film 001 canonical package is LOCKED, published, and free of the research tier
+ok 133 - Film 001 canonical package is LOCKED, published, and free of the research tier
+  ---
+  duration_ms: 0.258102
+  type: 'test'
+  ...
+# Subtest: Film 001 canonical evidence retires, splits and adds exactly as declared
+ok 134 - Film 001 canonical evidence retires, splits and adds exactly as declared
+  ---
+  duration_ms: 0.236876
+  type: 'test'
+  ...
+# Subtest: Film 001 article metrics agree with the recorded master measurements
+ok 135 - Film 001 article metrics agree with the recorded master measurements
+  ---
+  duration_ms: 0.12211
+  type: 'test'
+  ...
+# Subtest: Film 001 article is bound to the exact locked edition it names
+ok 136 - Film 001 article is bound to the exact locked edition it names
+  ---
+  duration_ms: 12.637073
+  type: 'test'
+  ...
+# Subtest: Film 001 article prose may not carry a clock reading or a measured number
+ok 137 - Film 001 article prose may not carry a clock reading or a measured number
+  ---
+  duration_ms: 10.597064
+  type: 'test'
+  ...
+# Subtest: Film 001 article cannot quote a timestamp its evidence does not support
+ok 138 - Film 001 article cannot quote a timestamp its evidence does not support
+  ---
+  duration_ms: 5.345744
+  type: 'test'
+  ...
+# Subtest: Film 001 article measurement references must resolve against the dataset
+ok 139 - Film 001 article measurement references must resolve against the dataset
+  ---
+  duration_ms: 5.346001
+  type: 'test'
+  ...
+# Subtest: Film 001 article is signed, and the publish gate still needs a signature
+ok 140 - Film 001 article is signed, and the publish gate still needs a signature
+  ---
+  duration_ms: 10.626024
+  type: 'test'
+  ...
+# Subtest: Film 001 article spoiler gating hides a suffix, never a hole
+ok 141 - Film 001 article spoiler gating hides a suffix, never a hole
+  ---
+  duration_ms: 1.466278
+  type: 'test'
+  ...
+# Subtest: article reading estimate measures only projected main prose
+ok 142 - article reading estimate measures only projected main prose
+  ---
+  duration_ms: 3.459157
+  type: 'test'
+  ...
+# Subtest: Film 001 article prose carries no claim the module audit refuted
+ok 143 - Film 001 article prose carries no claim the module audit refuted
+  ---
+  duration_ms: 1.016448
+  type: 'test'
+  ...
+# Subtest: Film 001 article keeps the five disputed topics inside the corrections table
+ok 144 - Film 001 article keeps the five disputed topics inside the corrections table
+  ---
+  duration_ms: 0.614031
+  type: 'test'
+  ...
+# Subtest: Film 001 measured timing dataset is internally consistent
+ok 145 - Film 001 measured timing dataset is internally consistent
+  ---
+  duration_ms: 0.85086
+  type: 'test'
+  ...
+# Subtest: a measured window is described by what was measured, not by the chapter it sits in
+ok 146 - a measured window is described by what was measured, not by the chapter it sits in
+  ---
+  duration_ms: 1.025931
+  type: 'test'
+  ...
+# Subtest: Film 001 measurement figures add up: end minus start equals the printed length
+ok 147 - Film 001 measurement figures add up: end minus start equals the printed length
+  ---
+  duration_ms: 0.498405
+  type: 'test'
+  ...
+# Subtest: Film 001 module prose carries no research-era garbling
+ok 148 - Film 001 module prose carries no research-era garbling
+  ---
+  duration_ms: 3.966431
+  type: 'test'
+  ...
+# Subtest: Film 001 modules attribute disputed details without claiming global absence
+ok 149 - Film 001 modules attribute disputed details without claiming global absence
+  ---
+  duration_ms: 2.955349
+  type: 'test'
+  ...
+# Subtest: Film 001 modules attribute the lapel button and the grater to the right people
+ok 150 - Film 001 modules attribute the lapel button and the grater to the right people
+  ---
+  duration_ms: 1.37535
+  type: 'test'
+  ...
+# Subtest: Film 001 post-lock evidence additions are ledgered and counted
+ok 151 - Film 001 post-lock evidence additions are ledgered and counted
+  ---
+  duration_ms: 0.282323
+  type: 'test'
+  ...
+# Subtest: Film 001 characters answer every docs/03 §5 question for a locked edition
+ok 152 - Film 001 characters answer every docs/03 §5 question for a locked edition
+  ---
+  duration_ms: 0.179502
+  type: 'test'
+  ...
+# Subtest: Film 001 spoiler projection keeps the profile measurements and drops the interpretation
+ok 153 - Film 001 spoiler projection keeps the profile measurements and drops the interpretation
+  ---
+  duration_ms: 0.114661
+  type: 'test'
+  ...
+# Subtest: Film 001 module order follows the analytical order of docs/03 §3
+ok 154 - Film 001 module order follows the analytical order of docs/03 §3
+  ---
+  duration_ms: 0.327402
+  type: 'test'
+  ...
+# Subtest: Film 001 article sections link only to modules the reader can open
+ok 155 - Film 001 article sections link only to modules the reader can open
+  ---
+  duration_ms: 13.928263
+  type: 'test'
+  ...
+# Subtest: Film 001 page metadata describes the page, not the site, and cannot spoil the ending
+ok 156 - Film 001 page metadata describes the page, not the site, and cannot spoil the ending
+  ---
+  duration_ms: 0.678691
+  type: 'test'
+  ...
+# Subtest: dark palette keeps every text token above WCAG AA contrast
+ok 157 - dark palette keeps every text token above WCAG AA contrast
+  ---
+  duration_ms: 2.46423
+  type: 'test'
+  ...
+# Subtest: Film 001 share art is declared, validated and shaped like a card
+ok 158 - Film 001 share art is declared, validated and shaped like a card
+  ---
+  duration_ms: 0.258412
+  type: 'test'
+  ...
+# Subtest: Film 001 source tiers and confirmed claims use independent research
+ok 159 - Film 001 source tiers and confirmed claims use independent research
+  ---
+  duration_ms: 0.744775
+  type: 'test'
+  ...
+# Subtest: Film 001 production dossier holds its own register
+ok 160 - Film 001 production dossier holds its own register
+  ---
+  duration_ms: 1.640968
+  type: 'test'
+  ...
+# Subtest: Film 001 production dossier never borrows the film's authority
+ok 161 - Film 001 production dossier never borrows the film's authority
+  ---
+  duration_ms: 1.388189
+  type: 'test'
+  ...
+# Subtest: Film 001 production dossier shows every claim it could not settle
+ok 162 - Film 001 production dossier shows every claim it could not settle
+  ---
+  duration_ms: 0.368258
+  type: 'test'
+  ...
+# Subtest: Film 001 production dossier fails closed on the mistakes that matter
+ok 163 - Film 001 production dossier fails closed on the mistakes that matter
+  ---
+  duration_ms: 17.018666
+  type: 'test'
+  ...
+# Subtest: the production registry and its page metadata agree with the data
+ok 164 - the production registry and its page metadata agree with the data
+  ---
+  duration_ms: 1.244231
+  type: 'test'
+  ...
+# Subtest: Film 001 production cover is a 16:9 hero that shares as the dossier
+ok 165 - Film 001 production cover is a 16:9 hero that shares as the dossier
+  ---
+  duration_ms: 0.769282
+  type: 'test'
+  ...
+# Subtest: Film 001 production dossier records the arguments about the film, not just its facts
+ok 166 - Film 001 production dossier records the arguments about the film, not just its facts
+  ---
+  duration_ms: 0.590916
+  type: 'test'
+  ...
+# Subtest: Metadata fits the places it is shown: tabs truncate at 60, snippets at 160
+ok 167 - Metadata fits the places it is shown: tabs truncate at 60, snippets at 160
+  ---
+  duration_ms: 3.243159
+  type: 'test'
+  ...
+# Subtest: An aside may speak for the site's conviction, but never as a reading of the film
+ok 168 - An aside may speak for the site's conviction, but never as a reading of the film
+  ---
+  duration_ms: 0.663453
+  type: 'test'
+  ...
+# Subtest: Moral judgement is grounded in Scripture inside the argument, not only in the aside
+ok 169 - Moral judgement is grounded in Scripture inside the argument, not only in the aside
+  ---
+  duration_ms: 0.581923
+  type: 'test'
+  ...
+# Subtest: An in-article illustration must be a generated drawing, captioned as not a frame
+ok 170 - An in-article illustration must be a generated drawing, captioned as not a frame
+  ---
+  duration_ms: 16.845114
+  type: 'test'
+  ...
+# Subtest: Every registered illustration is placed, and a vignette stays a vignette
+ok 171 - Every registered illustration is placed, and a vignette stays a vignette
+  ---
+  duration_ms: 0.269759
+  type: 'test'
+  ...
+# Subtest: The moral account names the grey zones and the complicity of watching
+ok 172 - The moral account names the grey zones and the complicity of watching
+  ---
+  duration_ms: 0.423369
+  type: 'test'
+  ...
+# Subtest: a breadcrumb names the film, never the edition's state
+ok 173 - a breadcrumb names the film, never the edition's state
+  ---
+  duration_ms: 0.303542
+  type: 'test'
+  ...
+# Subtest: one film reading route preserves the spoiler query on old article addresses
+ok 174 - one film reading route preserves the spoiler query on old article addresses
+  ---
+  duration_ms: 0.278916
+  type: 'test'
+  ...
+# Subtest: tilt never keeps a position the pointer no longer holds
+ok 175 - tilt never keeps a position the pointer no longer holds
+  ---
+  duration_ms: 0.181107
+  type: 'test'
+  ...
+# Subtest: the page survives paper, anchors and the sticky header
+ok 176 - the page survives paper, anchors and the sticky header
+  ---
+  duration_ms: 5.249818
+  type: 'test'
+  ...
+# Subtest: the homepage is complete without scripting
+ok 177 - the homepage is complete without scripting
+  ---
+  duration_ms: 0.39123
+  type: 'test'
+  ...
+# Subtest: film index distinguishes an existing article from secondary-source research
+ok 178 - film index distinguishes an existing article from secondary-source research
+  ---
+  duration_ms: 0.15759
+  type: 'test'
+  ...
+# Subtest: article tables share an escaped caption with their native table and keyboard viewport
+ok 179 - article tables share an escaped caption with their native table and keyboard viewport
+  ---
+  duration_ms: 7.335414
+  type: 'test'
+  ...
+# Subtest: browser failures retain measured details in escaped workflow annotations
+ok 180 - browser failures retain measured details in escaped workflow annotations
+  ---
+  duration_ms: 0.669877
+  type: 'test'
+  ...
+# Subtest: scene quotations disclose grid, clip or direct-master provenance without exact PTS claims
+ok 181 - scene quotations disclose grid, clip or direct-master provenance without exact PTS claims
+  ---
+  duration_ms: 64.4056
+  type: 'test'
+  ...
+# Subtest: Film 001 comparison panels refuse a verdict, an unsupported side and a clock reading
+ok 182 - Film 001 comparison panels refuse a verdict, an unsupported side and a clock reading
+  ---
+  duration_ms: 10.011945
+  type: 'test'
+  ...
+# Subtest: Film 001 every evidence anchor on the film page resolves
+ok 183 - Film 001 every evidence anchor on the film page resolves
+  ---
+  duration_ms: 131.784522
+  type: 'test'
+  ...
+# Subtest: a level-NONE reader is not told how the film ends
+ok 184 - a level-NONE reader is not told how the film ends
+  ---
+  duration_ms: 0.435302
+  type: 'test'
+  ...
+# Subtest: Film 001 spoilers=NONE renders no scene from the last act
+ok 185 - Film 001 spoilers=NONE renders no scene from the last act
+  ---
+  duration_ms: 10.772406
+  type: 'test'
+  ...
+# Subtest: scene navigation counts only visible evidence and always reaches a register
+ok 186 - scene navigation counts only visible evidence and always reaches a register
+  ---
+  duration_ms: 2.422031
+  type: 'test'
+  ...
+# Subtest: visible control labels remain in contextual accessible names
+ok 187 - visible control labels remain in contextual accessible names
+  ---
+  duration_ms: 49.72111
+  type: 'test'
+  ...
+# Subtest: Homepage projection keeps the spoiler budget instead of filling the page
+ok 188 - Homepage projection keeps the spoiler budget instead of filling the page
+  ---
+  duration_ms: 0.573281
+  type: 'test'
+  ...
+# Subtest: the stills off switch cannot be bypassed by preview content
+ok 189 - the stills off switch cannot be bypassed by preview content
+  ---
+  duration_ms: 16.731348
+  type: 'test'
+  ...
+# Subtest: Film 001 is published, and the stills carry their provenance
+ok 190 - Film 001 is published, and the stills carry their provenance
+  ---
+  duration_ms: 0.848704
+  type: 'test'
+  ...
+# Subtest: Homepage never presents a generated illustration as a film frame
+ok 191 - Homepage never presents a generated illustration as a film frame
+  ---
+  duration_ms: 0.199806
+  type: 'test'
+  ...
+# Subtest: Film 001 every evidence card states the basis of its own verification
+ok 192 - Film 001 every evidence card states the basis of its own verification
+  ---
+  duration_ms: 0.870234
+  type: 'test'
+  ...
+# Subtest: review basis never upgrades a record the ledger did not confirm
+ok 193 - review basis never upgrades a record the ledger did not confirm
+  ---
+  duration_ms: 0.2175
+  type: 'test'
+  ...
+# Subtest: the phone timeline keeps its basis, stills and captions in the one column
+ok 194 - the phone timeline keeps its basis, stills and captions in the one column
+  ---
+  duration_ms: 0.172264
+  type: 'test'
+  ...
+# Subtest: comparison is source-bound, symmetric, static without scripts and server-projected
+ok 195 - comparison is source-bound, symmetric, static without scripts and server-projected
+  ---
+  duration_ms: 9.476221
+  type: 'test'
+  ...
+# Subtest: article context sources resolve separately from film evidence
+ok 196 - article context sources resolve separately from film evidence
+  ---
+  duration_ms: 2.972474
+  type: 'test'
+  ...
+# Subtest: character art and counter-readings remain registered and spoiler-scoped
+ok 197 - character art and counter-readings remain registered and spoiler-scoped
+  ---
+  duration_ms: 0.343902
+  type: 'test'
+  ...
+# Subtest: dossier deal and pending reunion do not overclaim the available records
+ok 198 - dossier deal and pending reunion do not overclaim the available records
+  ---
+  duration_ms: 0.295401
+  type: 'test'
+  ...
+# Subtest: scene clip findings distinguish sampled evidence from the original master
+ok 199 - scene clip findings distinguish sampled evidence from the original master
+  ---
+  duration_ms: 0.747986
+  type: 'test'
+  ...
+# Subtest: light, subtitles and friendship keep observations separate from interpretation
+ok 200 - light, subtitles and friendship keep observations separate from interpretation
+  ---
+  duration_ms: 0.504255
+  type: 'test'
+  ...
+# Subtest: published methodology does not turn supplied metadata into a viewing or audio claim
+ok 201 - published methodology does not turn supplied metadata into a viewing or audio claim
+  ---
+  duration_ms: 0.927588
+  type: 'test'
+  ...
+# Subtest: Film 001 reader distinguishes local master verification from detector reruns and sampled dialogue from voice attribution
+ok 202 - Film 001 reader distinguishes local master verification from detector reruns and sampled dialogue from voice attribution
+  ---
+  duration_ms: 0.43974
+  type: 'test'
+  ...
+# Subtest: NONE character profile does not reveal the later Sylvia, Fiji or father plot
+ok 203 - NONE character profile does not reveal the later Sylvia, Fiji or father plot
+  ---
+  duration_ms: 0.399654
+  type: 'test'
+  ...
+# Subtest: scene-specific lens readings stay spoiler-scoped and use the gated article still
+ok 204 - scene-specific lens readings stay spoiler-scoped and use the gated article still
+  ---
+  duration_ms: 10.562227
+  type: 'test'
+  ...
+# Subtest: scene lens integrity rejects duplicates, unsupported or cross-scene claims and spoiler inversions
+ok 205 - scene lens integrity rejects duplicates, unsupported or cross-scene claims and spoiler inversions
+  ---
+  duration_ms: 5.457061
+  type: 'test'
+  ...
+# Subtest: film-specific home art is registered as generated illustration, never evidence
+ok 206 - film-specific home art is registered as generated illustration, never evidence
+  ---
+  duration_ms: 0.399012
+  type: 'test'
+  ...
+# Subtest: corrections reject every excessive evidence level and expose all permitted citations
+ok 207 - corrections reject every excessive evidence level and expose all permitted citations
+  ---
+  duration_ms: 11.016633
+  type: 'test'
+  ...
+# Subtest: measurement, table and correction validate authored and dataset display ceilings
+ok 208 - measurement, table and correction validate authored and dataset display ceilings
+  ---
+  duration_ms: 25.435861
+  type: 'test'
+  ...
+# Subtest: measurement span metadata checks intermediate scenes, not only its endpoints
+ok 209 - measurement span metadata checks intermediate scenes, not only its endpoints
+  ---
+  duration_ms: 2.284241
+  type: 'test'
+  ...
+# Subtest: ranked subtitle gaps have a neutral title and complete spoiler context
+ok 210 - ranked subtitle gaps have a neutral title and complete spoiler context
+  ---
+  duration_ms: 0.182183
+  type: 'test'
+  ...
+# Subtest: kitchen and rain claims preserve separate visual and subtitle grounds
+ok 211 - kitchen and rain claims preserve separate visual and subtitle grounds
+  ---
+  duration_ms: 0.312089
+  type: 'test'
+  ...
+# Subtest: radio subtitle cue is not a verified radio frequency, speaker or audio
+ok 212 - radio subtitle cue is not a verified radio frequency, speaker or audio
+  ---
+  duration_ms: 0.325417
+  type: 'test'
+  ...
+# Subtest: craft context sources are linked, scoped and distinct from screen evidence
+ok 213 - craft context sources are linked, scoped and distinct from screen evidence
+  ---
+  duration_ms: 4.627327
+  type: 'test'
+  ...
+# Subtest: living-frame benchmarks retain slow intervals and do not invent zero samples
+ok 214 - living-frame benchmarks retain slow intervals and do not invent zero samples
+  ---
+  duration_ms: 0.239478
+  type: 'test'
+  ...
+# Subtest: split claims have their own matching material, or an explicitly pending shared basis
+ok 215 - split claims have their own matching material, or an explicitly pending shared basis
+  ---
+  duration_ms: 1.701627
+  type: 'test'
+  ...
+# Subtest: corrected sources and absence claims stay within the public registry and spoiler boundary
+ok 216 - corrected sources and absence claims stay within the public registry and spoiler boundary
+  ---
+  duration_ms: 4.086954
+  type: 'test'
+  ...
+# Subtest: confirmed sail number and stern name do not prove authorial Psalm intent or subtitle speakers
+ok 217 - confirmed sail number and stern name do not prove authorial Psalm intent or subtitle speakers
+  ---
+  duration_ms: 0.895588
+  type: 'test'
+  ...
+# Subtest: atomic FilmPackage promotion validates a complete LOCKED candidate without mutating research
+ok 218 - atomic FilmPackage promotion validates a complete LOCKED candidate without mutating research
+  ---
+  duration_ms: 0.754561
+  type: 'test'
+  ...
+# Subtest: atomic FilmPackage promotion fails closed on DRAFT scenes and secondary-source evidence
+ok 219 - atomic FilmPackage promotion fails closed on DRAFT scenes and secondary-source evidence
+  ---
+  duration_ms: 0.400276
+  type: 'test'
+  ...
+# Subtest: atomic FilmPackage promotion accepts only MASTER_IDENTIFIED as its source transition state
+ok 220 - atomic FilmPackage promotion accepts only MASTER_IDENTIFIED as its source transition state
+  ---
+  duration_ms: 0.261694
+  type: 'test'
+  ...
+# Subtest: atomic FilmPackage promotion delegates verifiedAt validity to the canonical validator
+ok 221 - atomic FilmPackage promotion delegates verifiedAt validity to the canonical validator
+  ---
+  duration_ms: 0.308132
+  type: 'test'
+  ...
+# Subtest: journal catalogue projects zero, one and two published entries without leaking analysis
+ok 222 - journal catalogue projects zero, one and two published entries without leaking analysis
+  ---
+  duration_ms: 0.274206
+  type: 'test'
+  ...
+# Subtest: article contextual bibliography is visible, resolved and not scene-proof disclosure content
+ok 223 - article contextual bibliography is visible, resolved and not scene-proof disclosure content
+  ---
+  duration_ms: 0.49358
+  type: 'test'
+  ...
+# Subtest: the shipped session projects onto the published package
+ok 224 - the shipped session projects onto the published package
+  ---
+  duration_ms: 0.482885
+  type: 'test'
+  ...
+# Subtest: every marker carries resolvable evidence and sits inside the frame
+ok 225 - every marker carries resolvable evidence and sits inside the frame
+  ---
+  duration_ms: 0.141635
+  type: 'test'
+  ...
+# Subtest: every question points at a section that exists in the article
+ok 226 - every question points at a section that exists in the article
+  ---
+  duration_ms: 0.164027
+  type: 'test'
+  ...
+# Subtest: every session question points at a real chapter and admits when it is closed
+ok 227 - every session question points at a real chapter and admits when it is closed
+  ---
+  duration_ms: 0.241691
+  type: 'test'
+  ...
+# Subtest: the kitchen session is not a copy of the first one
+ok 228 - the kitchen session is not a copy of the first one
+  ---
+  duration_ms: 0.272975
+  type: 'test'
+  ...
+# Subtest: two sessions on one film stand at different moments and ask different questions
+ok 229 - two sessions on one film stand at different moments and ask different questions
+  ---
+  duration_ms: 0.31444
+  type: 'test'
+  ...
+# Subtest: every witness stands in one of the offered zones, and no two stand together
+ok 230 - every witness stands in one of the offered zones, and no two stand together
+  ---
+  duration_ms: 0.106484
+  type: 'test'
+  ...
+# Subtest: below its own level a session refuses to project instead of thinning out
+ok 231 - below its own level a session refuses to project instead of thinning out
+  ---
+  duration_ms: 0.4939
+  type: 'test'
+  ...
+# Subtest: a session fails closed instead of rendering an unsupported claim
+ok 232 - a session fails closed instead of rendering an unsupported claim
+  ---
+  duration_ms: 0.451999
+  type: 'test'
+  ...
+# Subtest: a session below its spoiler threshold cannot resolve its own records
+ok 233 - a session below its spoiler threshold cannot resolve its own records
+  ---
+  duration_ms: 0.124833
+  type: 'test'
+  ...
+# Subtest: with stills disabled the instrument degrades to text, not to nothing
+ok 234 - with stills disabled the instrument degrades to text, not to nothing
+  ---
+  duration_ms: 0.074611
+  type: 'test'
+  ...
+# Subtest: the kitchen session is a second instrument on the same film, not a second engine
+ok 235 - the kitchen session is a second instrument on the same film, not a second engine
+  ---
+  duration_ms: 0.247922
+  type: 'test'
+  ...
+# Subtest: the initial anchor landing is held until the layout settles, and reader input ends it
+ok 236 - the initial anchor landing is held until the layout settles, and reader input ends it
+  ---
+  duration_ms: 0.211626
+  type: 'test'
+  ...
+# Subtest: scene study resolves every beat from canonical evidence at its ceiling
+ok 237 - scene study resolves every beat from canonical evidence at its ceiling
+  ---
+  duration_ms: 0.526283
+  type: 'test'
+  ...
+# Subtest: cover reel states the draft status once, in the right slot
+ok 238 - cover reel states the draft status once, in the right slot
+  ---
+  duration_ms: 1.573641
+  type: 'test'
+  ...
+# Subtest: cover reel gives the focus ring room without exposing neighbours at rest
+ok 239 - cover reel gives the focus ring room without exposing neighbours at rest
+  ---
+  duration_ms: 0.204514
+  type: 'test'
+  ...
+# Subtest: cover reel does not promote the card layer permanently
+ok 240 - cover reel does not promote the card layer permanently
+  ---
+  duration_ms: 0.24917
+  type: 'test'
+  ...
+# Subtest: cover reel never pairs an aspect ratio with a px height floor
+ok 241 - cover reel never pairs an aspect ratio with a px height floor
+  ---
+  duration_ms: 0.267653
+  type: 'test'
+  ...
+# Subtest: scene study gates below its ceiling and never sends protected beats
+ok 242 - scene study gates below its ceiling and never sends protected beats
+  ---
+  duration_ms: 0.306164
+  type: 'test'
+  ...
+# Subtest: scene study fails closed on broken references and spoiler downgrades
+ok 243 - scene study fails closed on broken references and spoiler downgrades
+  ---
+  duration_ms: 0.266753
+  type: 'test'
+  ...
+# Subtest: scene study respects the stills rights switch and the discovery rule
+ok 244 - scene study respects the stills rights switch and the discovery rule
+  ---
+  duration_ms: 0.286119
+  type: 'test'
+  ...
+# Subtest: scene study configuration stays anchored to the signed article
+ok 245 - scene study configuration stays anchored to the signed article
+  ---
+  duration_ms: 0.116185
+  type: 'test'
+  ...
+# Subtest: scene study projection fails closed on dead article anchors
+ok 246 - scene study projection fails closed on dead article anchors
+  ---
+  duration_ms: 0.148648
+  type: 'test'
+  ...
+# Subtest: observatory journal CTA routes through Next Link so back/forward restoration survives
+ok 247 - observatory journal CTA routes through Next Link so back/forward restoration survives
+  ---
+  duration_ms: 0.140248
+  type: 'test'
+  ...
+# Subtest: scene study decisive gesture carries the strongest counter-argument and source limit
+ok 248 - scene study decisive gesture carries the strongest counter-argument and source limit
+  ---
+  duration_ms: 0.111647
+  type: 'test'
+  ...
+# Subtest: scene study projection fails closed on an unknown decisive gesture
+ok 249 - scene study projection fails closed on an unknown decisive gesture
+  ---
+  duration_ms: 0.067589
+  type: 'test'
+  ...
+# Subtest: NONE kitchen study contains no MAJOR text (case-insensitive leak guard)
+ok 250 - NONE kitchen study contains no MAJOR text (case-insensitive leak guard)
+  ---
+  duration_ms: 0.445972
+  type: 'test'
+  ...
+# Subtest: scene study declares the analyst frame distinct from the in-scene positions
+ok 251 - scene study declares the analyst frame distinct from the in-scene positions
+  ---
+  duration_ms: 0.252677
+  type: 'test'
+  ...
+# Subtest: scene study marks a manifest-offset timecode approximate and leaves a measured one exact
+ok 252 - scene study marks a manifest-offset timecode approximate and leaves a measured one exact
+  ---
+  duration_ms: 0.299272
+  type: 'test'
+  ...
+# Subtest: scene study addresses an unrecorded or pending check beside the claim, not as a grade
+ok 253 - scene study addresses an unrecorded or pending check beside the claim, not as a grade
+  ---
+  duration_ms: 0.456292
+  type: 'test'
+  ...
+# Subtest: scene study announces the whole statement, not only the prose, when the beat changes
+ok 254 - scene study announces the whole statement, not only the prose, when the beat changes
+  ---
+  duration_ms: 0.149532
+  type: 'test'
+  ...
+# Subtest: a claim id that encodes a quantity agrees with its own text
+ok 255 - a claim id that encodes a quantity agrees with its own text
+  ---
+  duration_ms: 0.497124
+  type: 'test'
+  ...
+# Subtest: an institution named as the authority is a declared source, not a mention inside another one
+ok 256 - an institution named as the authority is a declared source, not a mention inside another one
+  ---
+  duration_ms: 0.507759
+  type: 'test'
+  ...
+# Subtest: a session's anchor label names the article section it points to
+ok 257 - a session's anchor label names the article section it points to
+  ---
+  duration_ms: 0.197042
+  type: 'test'
+  ...
+# Subtest: a session's printed timecode agrees with the seconds it stores
+ok 258 - a session's printed timecode agrees with the seconds it stores
+  ---
+  duration_ms: 0.356447
+  type: 'test'
+  ...
+# Subtest: a session invitation prints the clock of the session it opens, not one typed into the page
+ok 259 - a session invitation prints the clock of the session it opens, not one typed into the page
+  ---
+  duration_ms: 0.238904
+  type: 'test'
+  ...
+# Subtest: review basis rejects malformed ledger times rather than inventing a successful check
+ok 260 - review basis rejects malformed ledger times rather than inventing a successful check
+  ---
+  duration_ms: 0.210422
+  type: 'test'
+  ...
+# Subtest: review scope validator distinguishes sampled observations from continuous coverage
+ok 261 - review scope validator distinguishes sampled observations from continuous coverage
+  ---
+  duration_ms: 0.312854
+  type: 'test'
+  ...
+# Subtest: FilmPackage build gate rejects forged review scope on a registered canonical record
+ok 262 - FilmPackage build gate rejects forged review scope on a registered canonical record
+  ---
+  duration_ms: 9.722655
+  type: 'test'
+  ...
+# Subtest: production dossier validates actual fragment namespace and parsed source URLs
+ok 263 - production dossier validates actual fragment namespace and parsed source URLs
+  ---
+  duration_ms: 17.450098
+  type: 'test'
+  ...
+# Subtest: production registry rejects corrupt provenance before a route can read it
+ok 264 - production registry rejects corrupt provenance before a route can read it
+  ---
+  duration_ms: 35.419552
+  type: 'test'
+  ...
+# Subtest: domain runner executes an unlisted nested suite and preserves its failure
+ok 265 - domain runner executes an unlisted nested suite and preserves its failure
+  ---
+  duration_ms: 154.574968
+  type: 'test'
+  ...
+# Subtest: spoiler contract: NONE projection hides suffix, never a hole
+ok 266 - spoiler contract: NONE projection hides suffix, never a hole
+  ---
+  duration_ms: 1.376898
+  type: 'test'
+  ...
+# Subtest: spoiler contract: no MAJOR prose, eyebrow, standfirst or timeline label leaks into NONE payload
+ok 267 - spoiler contract: no MAJOR prose, eyebrow, standfirst or timeline label leaks into NONE payload
+  ---
+  duration_ms: 1.195596
+  type: 'test'
+  ...
+# Subtest: spoiler contract: article-view gate exists — renders only projection.visibleSections
+ok 268 - spoiler contract: article-view gate exists — renders only projection.visibleSections
+  ---
+  duration_ms: 0.544223
+  type: 'test'
+  ...
+# Subtest: spoiler contract: evidence with MAJOR level does not leak into NONE visibleEvidence
+ok 269 - spoiler contract: evidence with MAJOR level does not leak into NONE visibleEvidence
+  ---
+  duration_ms: 0.25734
+  type: 'test'
+  ...
+# Subtest: spoiler contract: removing gate would be caught — simulated broken projection leaks
+ok 270 - spoiler contract: removing gate would be caught — simulated broken projection leaks
+  ---
+  duration_ms: 0.633082
+  type: 'test'
+  ...
+# Subtest: spoiler contract: film-article-reading correctly derives projection from spoilerLevel
+ok 271 - spoiler contract: film-article-reading correctly derives projection from spoilerLevel
+  ---
+  duration_ms: 0.226816
+  type: 'test'
+  ...
+1..271
+# tests 271
+# suites 0
+# pass 271
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1911.67053

@@ -21,7 +21,9 @@ const { readStylesheet } = createRequire(`${process.cwd()}/package.json`)(
 ) as { readStylesheet: (path: string) => string };
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { existsSync, readFileSync, readdirSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { projectFilmComparison, projectFilmModule } from "../src/lib/film-module-projection";
 import { filmStillsServable, publishedFilmStillsEnabled } from "../src/data/site-config";
 import { trumanArticleStills } from "../src/data/films/the-truman-show-stills";
@@ -7496,4 +7498,116 @@ test("atomic FilmPackage promotion delegates verifiedAt validity to the canonica
     ),
   );
   assert.equal(source.ingest?.edition.state, "MASTER_IDENTIFIED");
+});
+
+// Review-scope integrity is a build contract, not just a data-specific snapshot.
+import { validateEvidenceReviewBasis } from "../src/lib/evidence-review-integrity";
+
+test("review basis rejects malformed ledger times rather than inventing a successful check", () => {
+  for (const times of [[NaN], [Infinity], [-1], [10, 10], [10, NaN]]) {
+    assert.throws(() => reviewBasis({
+      status: "VISUAL_CONFIRMED", frames: times.map((frameTimeSeconds) => ({ frameTimeSeconds })),
+    }, 10), /Review basis:/);
+  }
+  for (const anchor of [NaN, Infinity, -1]) {
+    assert.throws(() => reviewBasis({ status: "VISUAL_CONFIRMED", frames: [{ frameTimeSeconds: 10 }] }, anchor), /anchor/);
+  }
+  assert.equal(reviewBasis({ status: "VISUAL_CONFIRMED", frames: [] }), undefined);
+  assert.equal(reviewBasis({ status: "VISUAL_CONFIRMED", frames: [{ frameTimeSeconds: 20 }, { frameTimeSeconds: 10 }] }, 15)?.outcome, "pending");
+});
+
+test("review scope validator distinguishes sampled observations from continuous coverage", () => {
+  const basis = reviewBasis({ status: "VISUAL_CONFIRMED", frames: [{ frameTimeSeconds: 10 }, { frameTimeSeconds: 20 }] }, 10)!;
+  assert.deepEqual(validateEvidenceReviewBasis(basis, 10, 30), []);
+  assert.deepEqual(validateEvidenceReviewBasis(undefined, 10, 30), []);
+  for (const observations of [0, -1, NaN, Infinity, 1.5]) {
+    assert.ok(validateEvidenceReviewBasis({ ...basis, observations }, 10, 30).some((error) => /observations/.test(error)));
+  }
+  for (const window of [{ from: NaN, to: 20 }, { from: 20, to: 10 }, { from: -1, to: 20 }, { from: 10, to: Infinity }]) {
+    assert.ok(validateEvidenceReviewBasis({ ...basis, window }, 10, 30).some((error) => /window/.test(error)));
+  }
+  assert.ok(validateEvidenceReviewBasis({ ...basis, observations: 3 }, 10, 30).some((error) => /count/.test(error)));
+  assert.ok(validateEvidenceReviewBasis({ ...basis, window: { from: 10, to: 40 } }, 10, 30).some((error) => /runtime/.test(error)));
+  assert.ok(validateEvidenceReviewBasis(basis, 15, 30).some((error) => /seen outcome/.test(error)));
+  assert.ok(validateEvidenceReviewBasis(basis, 15, 30).some((error) => /anchorRelation/.test(error)));
+  assert.ok(validateEvidenceReviewBasis({ ...basis, material: "subtitle-track" }, 10, 30).some((error) => /visually seen/.test(error)));
+  assert.ok(validateEvidenceReviewBasis({ ...basis, outcome: "subtitle" }, 10, 30).some((error) => /frame material/.test(error)));
+  assert.ok(validateEvidenceReviewBasis({ ...basis, observationTimes: undefined }, 10, 30).some((error) => /requires observationTimes/.test(error)));
+  assert.deepEqual(validateEvidenceReviewBasis({ ...basis, outcome: "pending", anchorRelation: "between" }, 15, 30), []);
+});
+
+test("FilmPackage build gate rejects forged review scope on a registered canonical record", () => {
+  const original = requireFilmPackageBySlug("the-truman-show");
+  for (const mutate of [
+    (basis: NonNullable<EvidenceRecord["basis"]>) => { basis.observations = -1; },
+    (basis: NonNullable<EvidenceRecord["basis"]>) => { basis.window = { from: 30, to: 10 }; },
+    (basis: NonNullable<EvidenceRecord["basis"]>) => { basis.anchorRelation = "outside"; },
+    (basis: NonNullable<EvidenceRecord["basis"]>) => { basis.material = "subtitle-track"; },
+  ]) {
+    const candidate = structuredClone(original);
+    const record = candidate.evidence!.find((entry) => entry.id === "truman-ev-daycount")!;
+    mutate(record.basis!);
+    const errors = validateFilmPackage(candidate);
+    assert.ok(errors.some((error) => error.startsWith("evidence/truman-ev-daycount/basis:")), errors.join("\n"));
+  }
+});
+
+test("production dossier validates actual fragment namespace and parsed source URLs", () => {
+  const original = theTrumanShowProductionDossier;
+  assert.deepEqual(validateProductionDossier(original), []);
+  for (const id of [original.sections[0]!.id, `${original.sections[0]!.id}-title`, "production-sources", `source-${original.sources[0]!.id}`]) {
+    const candidate = structuredClone(original);
+    candidate.sections[1]!.id = id;
+    assert.ok(validateProductionDossier(candidate).some((error) => /duplicate rendered target/.test(error)), id);
+  }
+  for (const url of ["https://%", "https://user:password@example.test/path", "https://example.test\\@other.test", "https://example.test\n", "javascript:alert(1)"]) {
+    const candidate = structuredClone(original);
+    candidate.sources[0]!.url = url;
+    assert.ok(validateProductionDossier(candidate).some((error) => /absolute https URL/.test(error)), url);
+  }
+  const candidate = structuredClone(original);
+  candidate.sections[0]!.id = "contains space";
+  assert.ok(validateProductionDossier(candidate).some((error) => /route-safe/.test(error)));
+});
+
+test("production registry rejects corrupt provenance before a route can read it", () => {
+  // Mutate only the child process's loaded authoring module, before the registry
+  // imports it. This proves the actual publication entrypoint, not a second
+  // test-only call to the validator. No source file is edited by the mutation.
+  const result = spawnSync(process.execPath, ["-e", `
+    const { theTrumanShowProductionDossier: dossier } = require('./.test-build/src/data/films/the-truman-show-production.js');
+    dossier.claims[0].sourceIds = ['nonexistent-source'];
+    require('./.test-build/src/data/films/production-dossiers.js');
+  `], { encoding: "utf8", timeout: 15000 });
+  assert.notEqual(result.status, 0, "an invalid production register must not load successfully");
+  assert.match(result.stderr, /Invalid production dossier registry/);
+  assert.match(result.stderr, /unknown source id "nonexistent-source"/);
+});
+
+
+test("domain runner executes an unlisted nested suite and preserves its failure", () => {
+  const directory = mkdtempSync(join(tmpdir(), "dmr-runner-"));
+  try {
+    mkdirSync(`${directory}/node_modules/@typescript/native/bin`, { recursive: true });
+    mkdirSync(`${directory}/scripts`, { recursive: true });
+    writeFileSync(`${directory}/scripts/test-path-alias.cjs`, "");
+    // Fake only compilation. The real runner and Node test harness must discover
+    // and execute an unexpected compiled test, then propagate its exit code.
+    writeFileSync(`${directory}/node_modules/@typescript/native/bin/tsc`, `
+      const fs = require('node:fs');
+      fs.mkdirSync('.test-build/tests/nested', { recursive: true });
+      fs.writeFileSync('.test-build/tests/regression.test.js', "require('node:test')('known suite', () => {});");
+      fs.writeFileSync('.test-build/tests/nested/unlisted.test.js', "require('node:test')('UNLISTED_SENTINEL', () => { throw new Error('UNLISTED_FAILURE'); });");
+    `);
+    const result = spawnSync(process.execPath, [`${process.cwd()}/scripts/run-regression-tests.mjs`], {
+      cwd: directory, encoding: "utf8", timeout: 15000,
+      // The fixture is a new top-level gate, not a recursive node:test child.
+      env: { ...process.env, NODE_TEST_CONTEXT: undefined },
+    });
+    assert.notEqual(result.status, 0, "an unlisted failing test must fail the domain gate");
+    assert.match(result.stdout + result.stderr, /UNLISTED_FAILURE/);
+    assert.equal(existsSync(`${directory}/.test-build`), false, "the runner cleans its owned build after failure");
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });

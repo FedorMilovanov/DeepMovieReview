@@ -1,0 +1,363 @@
+--- a/scripts/run-regression-tests.mjs
++++ b/scripts/run-regression-tests.mjs
+@@ -1,5 +1,5 @@
+ import { spawnSync } from "node:child_process";
+-import { rmSync } from "node:fs";
++import { readdirSync, rmSync } from "node:fs";
+ import { resolve } from "node:path";
+
+ const buildDir = ".test-build";
+@@ -22,18 +22,19 @@
+   if (compileStatus !== 0) {
+     status = compileStatus;
+   } else {
++    // Match the compiler's tests/**/*.test.ts inventory, including future
++    // nested suites. A compiled test omitted from a hand-maintained list must
++    // not silently become a green gate.
++    const tests = readdirSync(resolve(buildDir, "tests"), { recursive: true })
++      .filter((name) => name.endsWith(".test.js"))
++      .sort()
++      .map((name) => resolve(buildDir, "tests", name));
++    if (tests.length === 0) throw new Error("No compiled regression tests found.");
+     status = run(process.execPath, [
+       "--require",
+       resolve("scripts", "test-path-alias.cjs"),
+       "--test",
+-      buildDir + "/tests/regression.test.js",
+-      buildDir + "/tests/investigation-contract.test.js",
+-      buildDir + "/tests/spoiler-contract.test.js",
+-      // A TypeScript test that compiles but is never executed is a silent pass.
+-      // Every new tests/*.test.ts belongs in this list.
+-      buildDir + "/tests/evidence-reliability.test.js",
+-      buildDir + "/tests/evidence-audit.test.js",
+-      buildDir + "/tests/docs-numbering.test.js",
++      ...tests,
+     ]);
+   }
+ } finally {
+--- a/src/data/films/production-dossiers.ts
++++ b/src/data/films/production-dossiers.ts
+@@ -1,4 +1,4 @@
+-import type { ProductionDossier } from "../../lib/production-dossier";
++import { validateProductionDossierRegistry, type ProductionDossier } from "../../lib/production-dossier";
+ import { theTrumanShowProductionDossier } from "./the-truman-show-production";
+
+ /**
+@@ -12,6 +12,11 @@
+   { slug: "the-truman-show", dossier: theTrumanShowProductionDossier },
+ ];
+
++// A test-only validator is not a publication gate. Validate before any route or
++// article context resolver can consume the register, just like FilmPackage.
++const errors = validateProductionDossierRegistry(productionDossiers);
++if (errors.length > 0) throw new Error(`Invalid production dossier registry:\n${errors.join("\n")}`);
++
+ export function getProductionDossier(slug: string): ProductionDossier | undefined {
+   return productionDossiers.find((entry) => entry.slug === slug)?.dossier;
+ }
+--- a/src/lib/evidence-review.ts
++++ b/src/lib/evidence-review.ts
+@@ -41,10 +41,18 @@
+ export function reviewBasis(entry: LedgerEntryLike | undefined, anchorSeconds?: number): EvidenceReviewBasis | undefined {
+   if (!entry || entry.frames.length === 0) return undefined;
+
++  if (anchorSeconds !== undefined && (!Number.isFinite(anchorSeconds) || anchorSeconds < 0)) {
++    throw new Error("Review basis: anchor must be finite and nonnegative.");
++  }
++  if (entry.frames.some((frame) => !Number.isFinite(frame.frameTimeSeconds) || frame.frameTimeSeconds < 0)) {
++    throw new Error("Review basis: observation times must be finite and nonnegative.");
++  }
+   const times = entry.frames
+     .map((frame) => frame.frameTimeSeconds)
+-    .filter((seconds) => Number.isFinite(seconds))
+     .sort((a, b) => a - b);
++  if (new Set(times).size !== times.length) {
++    throw new Error("Review basis: duplicate observation times do not represent separate checks.");
++  }
+   const material = MATERIAL[entry.status];
+
+   const basis: EvidenceReviewBasis = {
+--- /dev/null
++++ b/src/lib/evidence-review-integrity.ts
+@@ -0,0 +1,74 @@
++import type { EvidenceReviewBasis } from "./film-package";
++
++const EPSILON = 0.000001;
++const validTime = (value: number) => Number.isFinite(value) && value >= 0;
++
++/**
++ * Validate the recorded scope of a check, not whether its film claim is true.
++ * Missing bases remain explicitly unrecorded; an existing basis must not turn
++ * an invalid count, a subtitle, or an unobserved second into a visual success.
++ */
++export function validateEvidenceReviewBasis(
++  basis: EvidenceReviewBasis | undefined,
++  anchorSeconds?: number,
++  runtimeSeconds?: number,
++): string[] {
++  if (!basis) return [];
++  const errors: string[] = [];
++  if (!Number.isSafeInteger(basis.observations) || basis.observations < 1) {
++    errors.push("observations must be a positive safe integer.");
++  }
++  if (!["seen", "subtitle", "refused", "pending"].includes(basis.outcome)) {
++    errors.push("outcome must name a recorded review result.");
++  }
++  if (basis.material === "subtitle-track" && basis.outcome === "seen") {
++    errors.push("subtitle-track cannot establish a visually seen outcome.");
++  }
++  const visual = basis.material === "frames" || basis.material === "clip-frames";
++  if (visual && basis.outcome === "subtitle") {
++    errors.push("frame material cannot establish a subtitle outcome.");
++  }
++  const window = basis.window;
++  if (window) {
++    if (!validTime(window.from) || !validTime(window.to) || window.to < window.from) {
++      errors.push("window must have finite, nonnegative, nondecreasing bounds.");
++    }
++    if (visual && basis.outcome === "seen" && anchorSeconds !== undefined &&
++        (anchorSeconds < window.from || anchorSeconds > window.to)) {
++      errors.push("seen outcome cannot cite a second outside the recorded window.");
++    }
++    if (runtimeSeconds !== undefined && window.to > runtimeSeconds) {
++      errors.push("window exceeds the measured edition runtime.");
++    }
++  }
++  const times = basis.observationTimes;
++  if (times) {
++    if (!visual) errors.push("observationTimes describe frames, not nonvisual material.");
++    if (times.length !== basis.observations) errors.push("observationTimes must match observations count.");
++    if (times.length === 0 || times.some((time) => !validTime(time)) ||
++        times.some((time, index) => index > 0 && time <= times[index - 1]!)) {
++      errors.push("observationTimes must be nonempty, finite, nonnegative and strictly increasing.");
++    }
++    if (window && (Math.abs(times[0]! - window.from) > EPSILON ||
++        Math.abs(times[times.length - 1]! - window.to) > EPSILON)) {
++      errors.push("window must span the first and last observationTimes.");
++    }
++    if (runtimeSeconds !== undefined && times.some((time) => time > runtimeSeconds)) {
++      errors.push("observationTimes exceed the measured edition runtime.");
++    }
++    if (anchorSeconds !== undefined && validTime(anchorSeconds) && times.length > 0) {
++      const relation = times.some((time) => Math.abs(time - anchorSeconds) < EPSILON)
++        ? "listed"
++        : anchorSeconds > times[0]! && anchorSeconds < times[times.length - 1]! ? "between" : "outside";
++      if (basis.anchorRelation !== undefined && basis.anchorRelation !== relation) {
++        errors.push("anchorRelation disagrees with observationTimes and the evidence timestamp.");
++      }
++      if (visual && basis.outcome === "seen" && relation !== "listed") {
++        errors.push("seen outcome requires the cited second in observationTimes, not merely between them.");
++      }
++    }
++  } else if (basis.anchorRelation !== undefined) {
++    errors.push("anchorRelation requires observationTimes.");
++  }
++  return errors;
++}
+--- a/src/lib/film-package-integrity.ts
++++ b/src/lib/film-package-integrity.ts
+@@ -8,6 +8,7 @@
+   FinalSynthesisFacetKey,
+   SourcesMethodModule,
+ } from "@/lib/film-package";
++import { validateEvidenceReviewBasis } from "./evidence-review-integrity";
+ import { validateFilmArticle } from "./film-article-integrity";
+ import {
+   validateFilmInvestigation,
+@@ -502,6 +503,12 @@
+   }
+
+   for (const item of evidence) {
++    const edition = filmPackage.ingest?.edition;
++    for (const error of validateEvidenceReviewBasis(
++      item.basis,
++      item.timestampSeconds,
++      edition && edition.state !== "TARGET_ONLY" ? edition.measuredRuntimeSeconds : undefined,
++    )) errors.push(`evidence/${item.id}/basis: ${error}`);
+     if (isBlank(item.id)) errors.push("evidence: id is required.");
+     if (isBlank(item.label)) errors.push(`evidence/${item.id}: label is required.`);
+     if (isBlank(item.observation)) errors.push(`evidence/${item.id}: observation is required.`);
+--- a/src/lib/production-dossier.ts
++++ b/src/lib/production-dossier.ts
+@@ -158,6 +158,16 @@
+   return isIsoDate(value);
+ }
+
++function isHttpsSourceUrl(value: string): boolean {
++  if (!/^https:\/\//.test(value) || /[\s\\]/.test(value)) return false;
++  try {
++    const url = new URL(value);
++    return url.protocol === "https:" && Boolean(url.hostname) && !url.username && !url.password;
++  } catch {
++    return false;
++  }
++}
++
+ function duplicates(values: string[]): string[] {
+   const seen = new Set<string>();
+   const found = new Set<string>();
+@@ -274,8 +284,8 @@
+     if (isBlank(source.label)) errors.push(`${sourcePath}: label is required.`);
+     if (isBlank(source.publisher)) errors.push(`${sourcePath}: publisher is required.`);
+     if (isBlank(source.supports)) errors.push(`${sourcePath}: supports is required — say what it backs.`);
+-    if (!/^https:\/\/[^\s]+$/.test(source.url)) {
+-      errors.push(`${sourcePath}: url must be an absolute https URL without spaces.`);
++    if (!isHttpsSourceUrl(source.url)) {
++      errors.push(`${sourcePath}: url must be an absolute https URL without whitespace, backslashes or credentials.`);
+     }
+     if (urls.has(source.url)) {
+       errors.push(`${sourcePath}: duplicate url, already listed as "${urls.get(source.url)}".`);
+@@ -354,6 +364,14 @@
+     errors.push(`${path}/claim/${duplicate}: duplicate claim id.`);
+   }
+
++  // IDs own both table-of-contents links and heading/source fragment targets.
++  // Check the rendered namespace, not only duplicate section names: a section
++  // can also collide with another section's generated title or a source anchor.
++  const targetIds = ["production-top", "production-sources", "production-sources-title",
++    ...dossier.sources.map((source) => `source-${source.id}`),
++    ...dossier.sections.flatMap((section) => [section.id, `${section.id}-title`])];
++  for (const id of duplicates(targetIds)) errors.push(`${path}: duplicate rendered target id "${id}".`);
++
+   // Sections.
+   if (dossier.sections.length < PRODUCTION_SECTION_MINIMUM) {
+     errors.push(
+@@ -367,6 +385,9 @@
+   dossier.sections.forEach((section, index) => {
+     const sectionPath = `${path}/${section.id || "(blank)"}`;
+     if (isBlank(section.id)) errors.push(`${path}: section ${index + 1} has no id.`);
++    else if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(section.id)) {
++      errors.push(`${sectionPath}: section id must be route-safe kebab-case.`);
++    }
+     if (isBlank(section.eyebrow)) errors.push(`${sectionPath}: eyebrow is required.`);
+     if (isBlank(section.heading)) errors.push(`${sectionPath}: heading is required.`);
+     if (section.number !== index + 1) {
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -25,7 +25,9 @@
+ ) as { readStylesheet: (path: string) => string };
+ import assert from "node:assert/strict";
+ import { spawnSync } from "node:child_process";
+-import { existsSync, readFileSync, readdirSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { existsSync, readFileSync, readdirSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+ import { projectFilmComparison, projectFilmModule } from "../src/lib/film-module-projection";
+ import { filmStillsServable, publishedFilmStillsEnabled } from "../src/data/site-config";
+ import { trumanArticleStills } from "../src/data/films/the-truman-show-stills";
+@@ -8411,3 +8413,115 @@
+   // not being printed twice by accident.
+   assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
+ });
++
++// Review-scope integrity is a build contract, not just a data-specific snapshot.
++import { validateEvidenceReviewBasis } from "../src/lib/evidence-review-integrity";
++
++test("review basis rejects malformed ledger times rather than inventing a successful check", () => {
++  for (const times of [[NaN], [Infinity], [-1], [10, 10], [10, NaN]]) {
++    assert.throws(() => reviewBasis({
++      status: "VISUAL_CONFIRMED", frames: times.map((frameTimeSeconds) => ({ frameTimeSeconds })),
++    }, 10), /Review basis:/);
++  }
++  for (const anchor of [NaN, Infinity, -1]) {
++    assert.throws(() => reviewBasis({ status: "VISUAL_CONFIRMED", frames: [{ frameTimeSeconds: 10 }] }, anchor), /anchor/);
++  }
++  assert.equal(reviewBasis({ status: "VISUAL_CONFIRMED", frames: [] }), undefined);
++  assert.equal(reviewBasis({ status: "VISUAL_CONFIRMED", frames: [{ frameTimeSeconds: 20 }, { frameTimeSeconds: 10 }] }, 15)?.outcome, "pending");
++});
++
++test("review scope validator distinguishes sampled observations from continuous coverage", () => {
++  const basis = reviewBasis({ status: "VISUAL_CONFIRMED", frames: [{ frameTimeSeconds: 10 }, { frameTimeSeconds: 20 }] }, 10)!;
++  assert.deepEqual(validateEvidenceReviewBasis(basis, 10, 30), []);
++  assert.deepEqual(validateEvidenceReviewBasis(undefined, 10, 30), []);
++  for (const observations of [0, -1, NaN, Infinity, 1.5]) {
++    assert.ok(validateEvidenceReviewBasis({ ...basis, observations }, 10, 30).some((error) => /observations/.test(error)));
++  }
++  for (const window of [{ from: NaN, to: 20 }, { from: 20, to: 10 }, { from: -1, to: 20 }, { from: 10, to: Infinity }]) {
++    assert.ok(validateEvidenceReviewBasis({ ...basis, window }, 10, 30).some((error) => /window/.test(error)));
++  }
++  assert.ok(validateEvidenceReviewBasis({ ...basis, observations: 3 }, 10, 30).some((error) => /count/.test(error)));
++  assert.ok(validateEvidenceReviewBasis({ ...basis, window: { from: 10, to: 40 } }, 10, 30).some((error) => /runtime/.test(error)));
++  assert.ok(validateEvidenceReviewBasis(basis, 15, 30).some((error) => /seen outcome/.test(error)));
++  assert.ok(validateEvidenceReviewBasis(basis, 15, 30).some((error) => /anchorRelation/.test(error)));
++  assert.ok(validateEvidenceReviewBasis({ ...basis, material: "subtitle-track" }, 10, 30).some((error) => /visually seen/.test(error)));
++  assert.ok(validateEvidenceReviewBasis({ ...basis, outcome: "subtitle" }, 10, 30).some((error) => /frame material/.test(error)));
++  assert.ok(validateEvidenceReviewBasis({ ...basis, observationTimes: undefined }, 10, 30).some((error) => /requires observationTimes/.test(error)));
++  assert.deepEqual(validateEvidenceReviewBasis({ ...basis, outcome: "pending", anchorRelation: "between" }, 15, 30), []);
++});
++
++test("FilmPackage build gate rejects forged review scope on a registered canonical record", () => {
++  const original = requireFilmPackageBySlug("the-truman-show");
++  for (const mutate of [
++    (basis: NonNullable<EvidenceRecord["basis"]>) => { basis.observations = -1; },
++    (basis: NonNullable<EvidenceRecord["basis"]>) => { basis.window = { from: 30, to: 10 }; },
++    (basis: NonNullable<EvidenceRecord["basis"]>) => { basis.anchorRelation = "outside"; },
++    (basis: NonNullable<EvidenceRecord["basis"]>) => { basis.material = "subtitle-track"; },
++  ]) {
++    const candidate = structuredClone(original);
++    const record = candidate.evidence!.find((entry) => entry.id === "truman-ev-daycount")!;
++    mutate(record.basis!);
++    const errors = validateFilmPackage(candidate);
++    assert.ok(errors.some((error) => error.startsWith("evidence/truman-ev-daycount/basis:")), errors.join("\n"));
++  }
++});
++
++test("production dossier validates actual fragment namespace and parsed source URLs", () => {
++  const original = theTrumanShowProductionDossier;
++  assert.deepEqual(validateProductionDossier(original), []);
++  for (const id of [original.sections[0]!.id, `${original.sections[0]!.id}-title`, "production-sources", `source-${original.sources[0]!.id}`]) {
++    const candidate = structuredClone(original);
++    candidate.sections[1]!.id = id;
++    assert.ok(validateProductionDossier(candidate).some((error) => /duplicate rendered target/.test(error)), id);
++  }
++  for (const url of ["https://%", "https://user:password@example.test/path", "https://example.test\\@other.test", "https://example.test\n", "javascript:alert(1)"]) {
++    const candidate = structuredClone(original);
++    candidate.sources[0]!.url = url;
++    assert.ok(validateProductionDossier(candidate).some((error) => /absolute https URL/.test(error)), url);
++  }
++  const candidate = structuredClone(original);
++  candidate.sections[0]!.id = "contains space";
++  assert.ok(validateProductionDossier(candidate).some((error) => /route-safe/.test(error)));
++});
++
++test("production registry rejects corrupt provenance before a route can read it", () => {
++  // Mutate only the child process's loaded authoring module, before the registry
++  // imports it. This proves the actual publication entrypoint, not a second
++  // test-only call to the validator. No source file is edited by the mutation.
++  const result = spawnSync(process.execPath, ["-e", `
++    const { theTrumanShowProductionDossier: dossier } = require('./.test-build/src/data/films/the-truman-show-production.js');
++    dossier.claims[0].sourceIds = ['nonexistent-source'];
++    require('./.test-build/src/data/films/production-dossiers.js');
++  `], { encoding: "utf8", timeout: 15000 });
++  assert.notEqual(result.status, 0, "an invalid production register must not load successfully");
++  assert.match(result.stderr, /Invalid production dossier registry/);
++  assert.match(result.stderr, /unknown source id "nonexistent-source"/);
++});
++
++
++test("domain runner executes an unlisted nested suite and preserves its failure", () => {
++  const directory = mkdtempSync(join(tmpdir(), "dmr-runner-"));
++  try {
++    mkdirSync(`${directory}/node_modules/@typescript/native/bin`, { recursive: true });
++    mkdirSync(`${directory}/scripts`, { recursive: true });
++    writeFileSync(`${directory}/scripts/test-path-alias.cjs`, "");
++    // Fake only compilation. The real runner and Node test harness must discover
++    // and execute an unexpected compiled test, then propagate its exit code.
++    writeFileSync(`${directory}/node_modules/@typescript/native/bin/tsc`, `
++      const fs = require('node:fs');
++      fs.mkdirSync('.test-build/tests/nested', { recursive: true });
++      fs.writeFileSync('.test-build/tests/regression.test.js', "require('node:test')('known suite', () => {});");
++      fs.writeFileSync('.test-build/tests/nested/unlisted.test.js', "require('node:test')('UNLISTED_SENTINEL', () => { throw new Error('UNLISTED_FAILURE'); });");
++    `);
++    const result = spawnSync(process.execPath, [`${process.cwd()}/scripts/run-regression-tests.mjs`], {
++      cwd: directory, encoding: "utf8", timeout: 15000,
++      // The fixture is a new top-level gate, not a recursive node:test child.
++      env: { ...process.env, NODE_TEST_CONTEXT: undefined },
++    });
++    assert.notEqual(result.status, 0, "an unlisted failing test must fail the domain gate");
++    assert.match(result.stdout + result.stderr, /UNLISTED_FAILURE/);
++    assert.equal(existsSync(`${directory}/.test-build`), false, "the runner cleans its owned build after failure");
++  } finally {
++    rmSync(directory, { recursive: true, force: true });
++  }
++});

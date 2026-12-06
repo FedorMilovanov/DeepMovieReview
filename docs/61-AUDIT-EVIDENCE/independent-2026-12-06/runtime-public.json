@@ -1,0 +1,150 @@
+{
+  "mode": "public",
+  "rows": [
+    {
+      "route": "/",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "scroll": 390
+      },
+      "sections": 0
+    },
+    {
+      "route": "/films",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "scroll": 390
+      },
+      "sections": 0
+    },
+    {
+      "route": "/films/the-truman-show/article",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "scroll": 390
+      },
+      "sections": 1
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=full",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "scroll": 390
+      },
+      "sections": 11
+    },
+    {
+      "route": "/films/the-truman-show/making",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "scroll": 390
+      },
+      "sourceLinks": 287,
+      "axeViolations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "route": "/methodology",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "scroll": 390
+      },
+      "sections": 0
+    },
+    {
+      "route": "/films/pilot-film",
+      "width": 390,
+      "semantic404": true
+    },
+    {
+      "route": "/films/the-fast-and-the-furious",
+      "width": 390,
+      "semantic404": true
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "sections": 0
+    },
+    {
+      "route": "/films",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "sections": 0
+    },
+    {
+      "route": "/films/the-truman-show/article",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "sections": 1
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=full",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "sections": 11
+    },
+    {
+      "route": "/films/the-truman-show/making",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "sourceLinks": 287,
+      "axeViolations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "route": "/methodology",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "sections": 0
+    },
+    {
+      "route": "/films/pilot-film",
+      "width": 1440,
+      "semantic404": true
+    },
+    {
+      "route": "/films/the-fast-and-the-furious",
+      "width": 1440,
+      "semantic404": true
+    }
+  ],
+  "errors": [],
+  "browser": "158.0.8127.0",
+  "security": {
+    "framePolicy": "DENY",
+    "cspFrameAncestorsNone": true,
+    "homepageNoindex": false,
+    "sitemapExcludesPreview": true,
+    "labsNoindex": true
+  }
+}

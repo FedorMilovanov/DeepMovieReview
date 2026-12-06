@@ -1,0 +1,32 @@
+Security evidence (javascript-codeql)	success	https://github.com/FedorMilovanov/DeepMovieReview/runs/146239028387
+Security evidence (swift-codeql)	success	https://github.com/FedorMilovanov/DeepMovieReview/runs/146237669400
+Accessibility evidence (native-historical)	success	https://github.com/FedorMilovanov/DeepMovieReview/runs/146237166464
+Accessibility evidence (chrome-nvda)	success	https://github.com/FedorMilovanov/DeepMovieReview/runs/146235106974
+Security evidence (actions-codeql)	success	https://github.com/FedorMilovanov/DeepMovieReview/runs/146234832285
+Accessibility evidence (contrast-webkit)	success	https://github.com/FedorMilovanov/DeepMovieReview/runs/146234324529
+Accessibility evidence (ios-gesture)	success	https://github.com/FedorMilovanov/DeepMovieReview/runs/146233631219
+Accessibility evidence (ios-safari)	success	https://github.com/FedorMilovanov/DeepMovieReview/runs/146233621369
+Security evidence (python-codeql)	success	https://github.com/FedorMilovanov/DeepMovieReview/runs/146233111761
+Accessibility evidence (safari-voiceover)	success	https://github.com/FedorMilovanov/DeepMovieReview/runs/146233024974
+Accessibility evidence (contrast-chromium)	success	https://github.com/FedorMilovanov/DeepMovieReview/runs/146232983424
+Accessibility evidence (contrast-firefox)	success	https://github.com/FedorMilovanov/DeepMovieReview/runs/146232746038
+Accessibility evidence (axe)	success	https://github.com/FedorMilovanov/DeepMovieReview/runs/146231714164
+Prior iOS forensic (historical only)	neutral	https://github.com/FedorMilovanov/DeepMovieReview/runs/146229953872
+CodeQL	success	https://github.com/FedorMilovanov/DeepMovieReview/runs/146229560013
+Vercel Preview Comments	success	https://github.com/FedorMilovanov/DeepMovieReview/runs/146229555596
+Actual AT (windows-2022)	success	https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416983
+Swift CodeQL (native test harness)	success	https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416961
+Full CodeQL (python)	success	https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416942
+Full CodeQL (javascript)	success	https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416937
+Gitleaks full-history scan	success	https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132834/job/146229416930
+Native iOS Safari	failure	https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416925
+Full CodeQL (actions)	success	https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416912
+Rendered contrast (chromium)	success	https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416893
+Accessibility axe (three engines)	success	https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416876
+Actual AT (macos-15)	success	https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416868
+Rendered contrast (firefox)	success	https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416862
+Rendered contrast (webkit)	failure	https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416807
+app-shell	success	https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416646
+Analyze (javascript-typescript)	success	https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696129007/job/146229408156
+Analyze (actions)	success	https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696129007/job/146229408142
+Analyze (python)	success	https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696129007/job/146229407736

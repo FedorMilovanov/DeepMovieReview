@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { rmSync } from "node:fs";
+import { readdirSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
 
 const buildDir = ".test-build";
@@ -22,11 +22,19 @@ try {
   if (compileStatus !== 0) {
     status = compileStatus;
   } else {
+    // Match the compiler's tests/**/*.test.ts inventory, including future
+    // nested suites. A compiled test omitted from a hand-maintained list must
+    // not silently become a green gate.
+    const tests = readdirSync(resolve(buildDir, "tests"), { recursive: true })
+      .filter((name) => name.endsWith(".test.js"))
+      .sort()
+      .map((name) => resolve(buildDir, "tests", name));
+    if (tests.length === 0) throw new Error("No compiled regression tests found.");
     status = run(process.execPath, [
       "--require",
       resolve("scripts", "test-path-alias.cjs"),
       "--test",
-      buildDir + "/tests/regression.test.js",
+      ...tests,
     ]);
   }
 } finally {

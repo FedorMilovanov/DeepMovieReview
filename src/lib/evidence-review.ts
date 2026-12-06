@@ -41,10 +41,18 @@ const TIMED = new Set<EvidenceReviewBasis["material"]>(["frames", "clip-frames",
 export function reviewBasis(entry: LedgerEntryLike | undefined, anchorSeconds?: number): EvidenceReviewBasis | undefined {
   if (!entry || entry.frames.length === 0) return undefined;
 
+  if (anchorSeconds !== undefined && (!Number.isFinite(anchorSeconds) || anchorSeconds < 0)) {
+    throw new Error("Review basis: anchor must be finite and nonnegative.");
+  }
+  if (entry.frames.some((frame) => !Number.isFinite(frame.frameTimeSeconds) || frame.frameTimeSeconds < 0)) {
+    throw new Error("Review basis: observation times must be finite and nonnegative.");
+  }
   const times = entry.frames
     .map((frame) => frame.frameTimeSeconds)
-    .filter((seconds) => Number.isFinite(seconds))
     .sort((a, b) => a - b);
+  if (new Set(times).size !== times.length) {
+    throw new Error("Review basis: duplicate observation times do not represent separate checks.");
+  }
   const material = MATERIAL[entry.status];
 
   const basis: EvidenceReviewBasis = {

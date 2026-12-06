@@ -8,6 +8,7 @@ import type {
   FinalSynthesisFacetKey,
   SourcesMethodModule,
 } from "@/lib/film-package";
+import { validateEvidenceReviewBasis } from "./evidence-review-integrity";
 import { validateFilmArticle } from "./film-article-integrity";
 import { COMPARISON_DIMENSIONS } from "./film-package";
 import { canRevealSpoiler, type SpoilerLevel } from "./spoilers";
@@ -490,6 +491,12 @@ export function validateFilmPackage(
   }
 
   for (const item of evidence) {
+    const edition = filmPackage.ingest?.edition;
+    for (const error of validateEvidenceReviewBasis(
+      item.basis,
+      item.timestampSeconds,
+      edition && edition.state !== "TARGET_ONLY" ? edition.measuredRuntimeSeconds : undefined,
+    )) errors.push(`evidence/${item.id}/basis: ${error}`);
     if (isBlank(item.id)) errors.push("evidence: id is required.");
     if (isBlank(item.label)) errors.push(`evidence/${item.id}: label is required.`);
     if (isBlank(item.observation)) errors.push(`evidence/${item.id}: observation is required.`);
