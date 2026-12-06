@@ -36,3 +36,15 @@ test("full-history scan runs on main PRs, pushes, schedule and manual dispatch",
   assert.match(workflow, /--redact/);
   assert.match(workflow, /--network none/);
 });
+
+test("a red scan names its findings instead of dying silently", () => {
+  // 662d287..f75b2f7: five consecutive runs failed with exit code 2 and no
+  // finding was visible, because the SARIF went to the container's own /tmp.
+  assert.match(workflow, /id: gitleaks/);
+  assert.match(workflow, /-v "\$\{RUNNER_TEMP\}\/gitleaks:\/out"/);
+  assert.match(workflow, /--report-path=\/out\/gitleaks-full-history\.sarif/);
+  assert.doesNotMatch(workflow, /--report-path=\/tmp\//);
+  assert.match(workflow, /if: always\(\) && steps\.gitleaks\.outcome == 'failure'/);
+  assert.match(workflow, /::error title=Gitleaks/);
+  assert.match(workflow, /--redact/);
+});
