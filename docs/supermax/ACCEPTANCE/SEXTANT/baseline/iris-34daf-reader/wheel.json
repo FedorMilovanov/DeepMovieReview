@@ -1,0 +1,281 @@
+{
+  "results": [
+    {
+      "variant": "candidate",
+      "width": 768,
+      "round": 1,
+      "held": 13,
+      "before": {
+        "y": 16456,
+        "behavior": "",
+        "ready": "interactive",
+        "top": 193.59375,
+        "calls": []
+      },
+      "wheel": {
+        "y": 17056,
+        "top": -406.40625,
+        "events": [
+          {
+            "now": 2163.6999999999825,
+            "trusted": true,
+            "dy": 600
+          }
+        ],
+        "calls": []
+      },
+      "final": {
+        "y": 16456,
+        "behavior": "",
+        "top": 193.59375,
+        "expected": 194,
+        "calls": [
+          {
+            "id": "truman-article-camera-film",
+            "now": 3593.5,
+            "top": -406.40625
+          }
+        ]
+      },
+      "postWheel": [
+        {
+          "id": "truman-article-camera-film",
+          "now": 3593.5,
+          "top": -406.40625
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "round": 2,
+      "held": 13,
+      "before": {
+        "y": 16456,
+        "behavior": "",
+        "ready": "interactive",
+        "top": 193.59375,
+        "calls": []
+      },
+      "wheel": {
+        "y": 17056,
+        "top": -406.40625,
+        "events": [
+          {
+            "now": 1871.7999999999884,
+            "trusted": true,
+            "dy": 600
+          }
+        ],
+        "calls": []
+      },
+      "final": {
+        "y": 16456,
+        "behavior": "",
+        "top": 193.59375,
+        "expected": 194,
+        "calls": [
+          {
+            "id": "truman-article-camera-film",
+            "now": 2971.5,
+            "top": -406.40625
+          }
+        ]
+      },
+      "postWheel": [
+        {
+          "id": "truman-article-camera-film",
+          "now": 2971.5,
+          "top": -406.40625
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "round": 3,
+      "held": 13,
+      "before": {
+        "y": 16456,
+        "behavior": "",
+        "ready": "interactive",
+        "top": 193.59375,
+        "calls": []
+      },
+      "wheel": {
+        "y": 17056,
+        "top": -406.40625,
+        "events": [
+          {
+            "now": 1615.8000000000175,
+            "trusted": true,
+            "dy": 600
+          }
+        ],
+        "calls": []
+      },
+      "final": {
+        "y": 16456,
+        "behavior": "",
+        "top": 193.59375,
+        "expected": 194,
+        "calls": [
+          {
+            "id": "truman-article-camera-film",
+            "now": 2582.100000000006,
+            "top": -406.40625
+          }
+        ]
+      },
+      "postWheel": [
+        {
+          "id": "truman-article-camera-film",
+          "now": 2582.100000000006,
+          "top": -406.40625
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 1280,
+      "round": 1,
+      "held": 13,
+      "before": {
+        "y": 17635,
+        "behavior": "",
+        "ready": "interactive",
+        "top": 193.953125,
+        "calls": []
+      },
+      "wheel": {
+        "y": 18235,
+        "top": -406.046875,
+        "events": [
+          {
+            "now": 1520.5,
+            "trusted": true,
+            "dy": 600
+          }
+        ],
+        "calls": []
+      },
+      "final": {
+        "y": 17635,
+        "behavior": "",
+        "top": 193.953125,
+        "expected": 194,
+        "calls": [
+          {
+            "id": "truman-article-camera-film",
+            "now": 2552.899999999994,
+            "top": -406.046875
+          }
+        ]
+      },
+      "postWheel": [
+        {
+          "id": "truman-article-camera-film",
+          "now": 2552.899999999994,
+          "top": -406.046875
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 1280,
+      "round": 2,
+      "held": 13,
+      "before": {
+        "y": 17635,
+        "behavior": "",
+        "ready": "interactive",
+        "top": 193.953125,
+        "calls": []
+      },
+      "wheel": {
+        "y": 18235,
+        "top": -406.046875,
+        "events": [
+          {
+            "now": 1432.2000000000116,
+            "trusted": true,
+            "dy": 600
+          }
+        ],
+        "calls": []
+      },
+      "final": {
+        "y": 17635,
+        "behavior": "",
+        "top": 193.953125,
+        "expected": 194,
+        "calls": [
+          {
+            "id": "truman-article-camera-film",
+            "now": 2364.3000000000175,
+            "top": -406.046875
+          }
+        ]
+      },
+      "postWheel": [
+        {
+          "id": "truman-article-camera-film",
+          "now": 2364.3000000000175,
+          "top": -406.046875
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 1280,
+      "round": 3,
+      "held": 13,
+      "before": {
+        "y": 17635,
+        "behavior": "",
+        "ready": "interactive",
+        "top": 193.953125,
+        "calls": []
+      },
+      "wheel": {
+        "y": 18235,
+        "top": -406.046875,
+        "events": [
+          {
+            "now": 1687.2999999999884,
+            "trusted": true,
+            "dy": 600
+          }
+        ],
+        "calls": []
+      },
+      "final": {
+        "y": 17635,
+        "behavior": "",
+        "top": 193.953125,
+        "expected": 194,
+        "calls": [
+          {
+            "id": "truman-article-camera-film",
+            "now": 2653.2000000000116,
+            "top": -406.046875
+          }
+        ]
+      },
+      "postWheel": [
+        {
+          "id": "truman-article-camera-film",
+          "now": 2653.2000000000116,
+          "top": -406.046875
+        }
+      ],
+      "pageErrors": []
+    }
+  ],
+  "errors": []
+}

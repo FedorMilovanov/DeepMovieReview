@@ -1,0 +1,1535 @@
+{
+  "results": [
+    {
+      "width": 390,
+      "mode": "timer",
+      "round": 1,
+      "before": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 819.1999999999825,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 925.3999999999942,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 938.5,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 1066.8999999999942,
+                "sentinel": false,
+                "records": 3
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": []
+      },
+      "after": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 819.1999999999825,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 925.3999999999942,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 938.5,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 1066.8999999999942,
+                "sentinel": false,
+                "records": 3
+              },
+              {
+                "t": 3724.399999999994,
+                "sentinel": true,
+                "records": 2
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": []
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "mode": "timer",
+      "round": 2,
+      "before": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 600.3000000000175,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 712.5,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 725.1000000000058,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 874.3999999999942,
+                "sentinel": false,
+                "records": 3
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": []
+      },
+      "after": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 600.3000000000175,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 712.5,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 725.1000000000058,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 874.3999999999942,
+                "sentinel": false,
+                "records": 3
+              },
+              {
+                "t": 3525.600000000006,
+                "sentinel": true,
+                "records": 2
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": []
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "mode": "timer",
+      "round": 3,
+      "before": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 562.9000000000233,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 671.9000000000233,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 685.5,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 823.1000000000058,
+                "sentinel": false,
+                "records": 3
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": []
+      },
+      "after": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 562.9000000000233,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 671.9000000000233,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 685.5,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 823.1000000000058,
+                "sentinel": false,
+                "records": 3
+              },
+              {
+                "t": 3478.100000000006,
+                "sentinel": true,
+                "records": 2
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": []
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "mode": "wheel",
+      "round": 1,
+      "before": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 477.79999999998836,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 612.5,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 636.1999999999825,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 762.6999999999825,
+                "sentinel": false,
+                "records": 3
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": [
+          {
+            "t": 818.6999999999825,
+            "trusted": true,
+            "deltaY": 450
+          }
+        ]
+      },
+      "after": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 477.79999999998836,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 612.5,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 636.1999999999825,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 762.6999999999825,
+                "sentinel": false,
+                "records": 3
+              },
+              {
+                "t": 837.6999999999825,
+                "sentinel": true,
+                "records": 2
+              },
+              {
+                "t": 929.6999999999825,
+                "sentinel": false,
+                "records": 2
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": [
+          {
+            "t": 818.6999999999825,
+            "trusted": true,
+            "deltaY": 450
+          }
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "mode": "wheel",
+      "round": 2,
+      "before": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 488.80000000001746,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 598.2000000000116,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 611,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 734.3000000000175,
+                "sentinel": false,
+                "records": 3
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": [
+          {
+            "t": 772.5,
+            "trusted": true,
+            "deltaY": 450
+          }
+        ]
+      },
+      "after": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 488.80000000001746,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 598.2000000000116,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 611,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 734.3000000000175,
+                "sentinel": false,
+                "records": 3
+              },
+              {
+                "t": 778,
+                "sentinel": true,
+                "records": 2
+              },
+              {
+                "t": 874.3000000000175,
+                "sentinel": false,
+                "records": 2
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": [
+          {
+            "t": 772.5,
+            "trusted": true,
+            "deltaY": 450
+          }
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "mode": "wheel",
+      "round": 3,
+      "before": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 492.5,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 602.2999999999884,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 616,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 750,
+                "sentinel": false,
+                "records": 3
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": [
+          {
+            "t": 792,
+            "trusted": true,
+            "deltaY": 450
+          }
+        ]
+      },
+      "after": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 492.5,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 602.2999999999884,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 616,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 750,
+                "sentinel": false,
+                "records": 3
+              },
+              {
+                "t": 800.5,
+                "sentinel": true,
+                "records": 2
+              },
+              {
+                "t": 894.1000000000058,
+                "sentinel": false,
+                "records": 2
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": [
+          {
+            "t": 792,
+            "trusted": true,
+            "deltaY": 450
+          }
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "mode": "no-hash",
+      "round": 1,
+      "before": {
+        "behavior": "",
+        "observers": [],
+        "wheel": []
+      },
+      "after": {
+        "behavior": "",
+        "observers": [],
+        "wheel": []
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "mode": "no-hash",
+      "round": 2,
+      "before": {
+        "behavior": "",
+        "observers": [],
+        "wheel": []
+      },
+      "after": {
+        "behavior": "",
+        "observers": [],
+        "wheel": []
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "mode": "no-hash",
+      "round": 3,
+      "before": {
+        "behavior": "",
+        "observers": [],
+        "wheel": []
+      },
+      "after": {
+        "behavior": "",
+        "observers": [],
+        "wheel": []
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "mode": "timer",
+      "round": 1,
+      "before": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 521.8999999999942,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 641.8999999999942,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 654.6999999999825,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 804.5999999999767,
+                "sentinel": false,
+                "records": 3
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": []
+      },
+      "after": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 521.8999999999942,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 641.8999999999942,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 654.6999999999825,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 804.5999999999767,
+                "sentinel": false,
+                "records": 3
+              },
+              {
+                "t": 3434.899999999994,
+                "sentinel": true,
+                "records": 2
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": []
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "mode": "timer",
+      "round": 2,
+      "before": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 567.5,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 700.7999999999884,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 714.1000000000058,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 854.1000000000058,
+                "sentinel": false,
+                "records": 3
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": []
+      },
+      "after": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 567.5,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 700.7999999999884,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 714.1000000000058,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 854.1000000000058,
+                "sentinel": false,
+                "records": 3
+              },
+              {
+                "t": 3508.2999999999884,
+                "sentinel": true,
+                "records": 2
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": []
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "mode": "timer",
+      "round": 3,
+      "before": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 567.3999999999942,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 694,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 708.5,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 848.6000000000058,
+                "sentinel": false,
+                "records": 3
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": []
+      },
+      "after": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 567.3999999999942,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 694,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 708.5,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 848.6000000000058,
+                "sentinel": false,
+                "records": 3
+              },
+              {
+                "t": 3494.600000000006,
+                "sentinel": true,
+                "records": 2
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": []
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "mode": "wheel",
+      "round": 1,
+      "before": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 535.1000000000058,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 682.7000000000116,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 695.8000000000175,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 835.6000000000058,
+                "sentinel": false,
+                "records": 3
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": [
+          {
+            "t": 895.7000000000116,
+            "trusted": true,
+            "deltaY": 450
+          }
+        ]
+      },
+      "after": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 535.1000000000058,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 682.7000000000116,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 695.8000000000175,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 835.6000000000058,
+                "sentinel": false,
+                "records": 3
+              },
+              {
+                "t": 922.3999999999942,
+                "sentinel": true,
+                "records": 2
+              },
+              {
+                "t": 1016.7000000000116,
+                "sentinel": false,
+                "records": 2
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": [
+          {
+            "t": 895.7000000000116,
+            "trusted": true,
+            "deltaY": 450
+          }
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "mode": "wheel",
+      "round": 2,
+      "before": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 547.6999999999825,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 700.6999999999825,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 714.7999999999884,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 845.1999999999825,
+                "sentinel": false,
+                "records": 3
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": [
+          {
+            "t": 914.0999999999767,
+            "trusted": true,
+            "deltaY": 450
+          }
+        ]
+      },
+      "after": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 547.6999999999825,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 700.6999999999825,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 714.7999999999884,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 845.1999999999825,
+                "sentinel": false,
+                "records": 3
+              },
+              {
+                "t": 929.2999999999884,
+                "sentinel": true,
+                "records": 2
+              },
+              {
+                "t": 1023.6999999999825,
+                "sentinel": false,
+                "records": 2
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": [
+          {
+            "t": 914.0999999999767,
+            "trusted": true,
+            "deltaY": 450
+          }
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "mode": "wheel",
+      "round": 3,
+      "before": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 455.3999999999942,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 596.2000000000116,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 608.6000000000058,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 744.8999999999942,
+                "sentinel": false,
+                "records": 3
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": [
+          {
+            "t": 805,
+            "trusted": true,
+            "deltaY": 450
+          }
+        ]
+      },
+      "after": {
+        "behavior": "",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n        return;\n      seenEvent = false;\n      this.window.dispatchEvent(new CustomEvent(customEventName));\n      if (seenEven",
+            "observes": [
+              {
+                "t": 455.3999999999942,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [],
+            "active": true
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(d=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(d=performance.now())}}",
+            "observes": [
+              {
+                "t": 596.2000000000116,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 608.6000000000058,
+                "sentinel": false,
+                "records": 8
+              },
+              {
+                "t": 744.8999999999942,
+                "sentinel": false,
+                "records": 3
+              },
+              {
+                "t": 820.2000000000116,
+                "sentinel": true,
+                "records": 2
+              },
+              {
+                "t": 901.7000000000116,
+                "sentinel": false,
+                "records": 2
+              }
+            ],
+            "active": true
+          }
+        ],
+        "wheel": [
+          {
+            "t": 805,
+            "trusted": true,
+            "deltaY": 450
+          }
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "mode": "no-hash",
+      "round": 1,
+      "before": {
+        "behavior": "",
+        "observers": [],
+        "wheel": []
+      },
+      "after": {
+        "behavior": "",
+        "observers": [],
+        "wheel": []
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "mode": "no-hash",
+      "round": 2,
+      "before": {
+        "behavior": "",
+        "observers": [],
+        "wheel": []
+      },
+      "after": {
+        "behavior": "",
+        "observers": [],
+        "wheel": []
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "mode": "no-hash",
+      "round": 3,
+      "before": {
+        "behavior": "",
+        "observers": [],
+        "wheel": []
+      },
+      "after": {
+        "behavior": "",
+        "observers": [],
+        "wheel": []
+      },
+      "pageErrors": []
+    }
+  ],
+  "errors": []
+}

@@ -1,12 +1,13 @@
 // Cold deep link with real wheel BEFORE hydration. Browser scripts are temporarily
 // delayed by Playwright routing (an explicitly synthetic network condition).
-import { chromium } from '/tmp/sextant60/site/node_modules/playwright-core/index.mjs';
+import { pathToFileURL } from 'node:url';
+const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE || '/tmp/sextant60/site/node_modules/playwright-core/index.mjs'));
 import { writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/tmp/chromium',args:['--no-sandbox']});
 const results=[],errors=[];
 try {
- for(const variant of ['baseline','candidate']) for(const width of [768,1280]) for(let round=1;round<=3;round++){
+ for(const variant of (process.env.VARIANTS||'baseline,candidate').split(',')) for(const width of [768,1280]) for(let round=1;round<=3;round++){
   const base=variant==='baseline'?(process.env.BASELINE_URL||'http://127.0.0.1:4166'):(process.env.CANDIDATE_URL||'http://127.0.0.1:4165');
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
   let release;const gate=new Promise(r=>release=r);let held=0;

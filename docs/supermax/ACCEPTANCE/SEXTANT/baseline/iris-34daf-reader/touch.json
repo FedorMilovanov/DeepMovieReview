@@ -1,0 +1,1829 @@
+{
+  "results": [
+    {
+      "variant": "candidate",
+      "width": 390,
+      "height": 844,
+      "phase": "before-hydration",
+      "round": 1,
+      "held": 13,
+      "before": {
+        "y": 19643,
+        "top": 173.21875,
+        "behavior": "",
+        "calls": [],
+        "touch": []
+      },
+      "swipe": {
+        "y": 19991,
+        "top": -174.78125,
+        "behavior": "",
+        "calls": [],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1769,
+            "y": 19643
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1769.1999999999825,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1834.2999999999884,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1886.5999999999767,
+            "y": 19719
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1986.7999999999884,
+            "y": 19764
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2119.0999999999767,
+            "y": 19855
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2168.6999999999825,
+            "y": 19900
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2251.2999999999884,
+            "y": 19991
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 2251.399999999994,
+            "y": 19991
+          }
+        ]
+      },
+      "final": {
+        "y": 19643,
+        "top": 173.21875,
+        "behavior": "",
+        "calls": [
+          {
+            "id": "truman-article-camera-film",
+            "t": 3767.6999999999825,
+            "top": -174.78125
+          }
+        ],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1769,
+            "y": 19643
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1769.1999999999825,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1834.2999999999884,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1886.5999999999767,
+            "y": 19719
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1986.7999999999884,
+            "y": 19764
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2119.0999999999767,
+            "y": 19855
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2168.6999999999825,
+            "y": 19900
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2251.2999999999884,
+            "y": 19991
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 2251.399999999994,
+            "y": 19991
+          }
+        ]
+      },
+      "postInputScrollCalls": [
+        {
+          "id": "truman-article-camera-film",
+          "t": 3767.6999999999825,
+          "top": -174.78125
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 390,
+      "height": 844,
+      "phase": "before-hydration",
+      "round": 2,
+      "held": 13,
+      "before": {
+        "y": 19643,
+        "top": 173.21875,
+        "behavior": "",
+        "calls": [],
+        "touch": []
+      },
+      "swipe": {
+        "y": 19991,
+        "top": -174.78125,
+        "behavior": "",
+        "calls": [],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1259.6999999999825,
+            "y": 19643
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1260,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1324.5,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1376,
+            "y": 19719
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1475.7999999999884,
+            "y": 19764
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1576.3999999999942,
+            "y": 19855
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1626,
+            "y": 19946
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1710.1999999999825,
+            "y": 19991
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 1710.1999999999825,
+            "y": 19991
+          }
+        ]
+      },
+      "final": {
+        "y": 19643,
+        "top": 173.21875,
+        "behavior": "",
+        "calls": [
+          {
+            "id": "truman-article-camera-film",
+            "t": 3124.6999999999825,
+            "top": -174.78125
+          }
+        ],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1259.6999999999825,
+            "y": 19643
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1260,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1324.5,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1376,
+            "y": 19719
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1475.7999999999884,
+            "y": 19764
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1576.3999999999942,
+            "y": 19855
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1626,
+            "y": 19946
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1710.1999999999825,
+            "y": 19991
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 1710.1999999999825,
+            "y": 19991
+          }
+        ]
+      },
+      "postInputScrollCalls": [
+        {
+          "id": "truman-article-camera-film",
+          "t": 3124.6999999999825,
+          "top": -174.78125
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 390,
+      "height": 844,
+      "phase": "before-hydration",
+      "round": 3,
+      "held": 13,
+      "before": {
+        "y": 19643,
+        "top": 173.21875,
+        "behavior": "",
+        "calls": [],
+        "touch": []
+      },
+      "swipe": {
+        "y": 19991,
+        "top": -174.78125,
+        "behavior": "",
+        "calls": [],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1286.3999999999942,
+            "y": 19643
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1286.8999999999942,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1352,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1403.2999999999884,
+            "y": 19719
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1504.6000000000058,
+            "y": 19764
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1602.5,
+            "y": 19855
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1652.6999999999825,
+            "y": 19946
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1735.6999999999825,
+            "y": 19991
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 1735.7999999999884,
+            "y": 19991
+          }
+        ]
+      },
+      "final": {
+        "y": 19643,
+        "top": 173.21875,
+        "behavior": "",
+        "calls": [
+          {
+            "id": "truman-article-camera-film",
+            "t": 2985.7999999999884,
+            "top": -174.78125
+          }
+        ],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1286.3999999999942,
+            "y": 19643
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1286.8999999999942,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1352,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1403.2999999999884,
+            "y": 19719
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1504.6000000000058,
+            "y": 19764
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1602.5,
+            "y": 19855
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1652.6999999999825,
+            "y": 19946
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1735.6999999999825,
+            "y": 19991
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 1735.7999999999884,
+            "y": 19991
+          }
+        ]
+      },
+      "postInputScrollCalls": [
+        {
+          "id": "truman-article-camera-film",
+          "t": 2985.7999999999884,
+          "top": -174.78125
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 390,
+      "height": 844,
+      "phase": "after-hydration",
+      "round": 1,
+      "held": 13,
+      "before": {
+        "y": 19643,
+        "top": 173.21875,
+        "behavior": "auto",
+        "calls": [],
+        "touch": []
+      },
+      "swipe": {
+        "y": 19991,
+        "top": -174.78125,
+        "behavior": "",
+        "calls": [],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1837.5999999999767,
+            "y": 19643
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1838,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1910.3999999999942,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1962.2999999999884,
+            "y": 19719
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2128.0999999999767,
+            "y": 19764
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2181.1999999999825,
+            "y": 19809
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2228.0999999999767,
+            "y": 19900
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2327.399999999994,
+            "y": 19946
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2360.5999999999767,
+            "y": 19991
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 2360.7999999999884,
+            "y": 19991
+          }
+        ]
+      },
+      "final": {
+        "y": 19991,
+        "top": -174.78125,
+        "behavior": "",
+        "calls": [],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1837.5999999999767,
+            "y": 19643
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1838,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1910.3999999999942,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1962.2999999999884,
+            "y": 19719
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2128.0999999999767,
+            "y": 19764
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2181.1999999999825,
+            "y": 19809
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2228.0999999999767,
+            "y": 19900
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2327.399999999994,
+            "y": 19946
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2360.5999999999767,
+            "y": 19991
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 2360.7999999999884,
+            "y": 19991
+          }
+        ]
+      },
+      "postInputScrollCalls": [],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 390,
+      "height": 844,
+      "phase": "after-hydration",
+      "round": 2,
+      "held": 13,
+      "before": {
+        "y": 19643,
+        "top": 173.21875,
+        "behavior": "auto",
+        "calls": [],
+        "touch": []
+      },
+      "swipe": {
+        "y": 19991,
+        "top": -174.78125,
+        "behavior": "",
+        "calls": [],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1660.2000000000116,
+            "y": 19643
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1660.6000000000058,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1725.5,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1776.9000000000233,
+            "y": 19719
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1876.7000000000116,
+            "y": 19764
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1943.2000000000116,
+            "y": 19809
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1993.1000000000058,
+            "y": 19855
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2043.5,
+            "y": 19946
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2126.2000000000116,
+            "y": 19991
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 2126.3000000000175,
+            "y": 19991
+          }
+        ]
+      },
+      "final": {
+        "y": 19991,
+        "top": -174.78125,
+        "behavior": "",
+        "calls": [],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1660.2000000000116,
+            "y": 19643
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1660.6000000000058,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1725.5,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1776.9000000000233,
+            "y": 19719
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1876.7000000000116,
+            "y": 19764
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1943.2000000000116,
+            "y": 19809
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1993.1000000000058,
+            "y": 19855
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2043.5,
+            "y": 19946
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2126.2000000000116,
+            "y": 19991
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 2126.3000000000175,
+            "y": 19991
+          }
+        ]
+      },
+      "postInputScrollCalls": [],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 390,
+      "height": 844,
+      "phase": "after-hydration",
+      "round": 3,
+      "held": 13,
+      "before": {
+        "y": 19643,
+        "top": 173.21875,
+        "behavior": "auto",
+        "calls": [],
+        "touch": []
+      },
+      "swipe": {
+        "y": 19991,
+        "top": -174.78125,
+        "behavior": "",
+        "calls": [],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1572.6000000000058,
+            "y": 19643
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1572.8000000000175,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1637.8999999999942,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1691.1000000000058,
+            "y": 19719
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1788.1999999999825,
+            "y": 19764
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1905.499999999971,
+            "y": 19855
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1961.6999999999825,
+            "y": 19946
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2056.399999999994,
+            "y": 19991
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 2056.499999999971,
+            "y": 19991
+          }
+        ]
+      },
+      "final": {
+        "y": 19991,
+        "top": -174.78125,
+        "behavior": "",
+        "calls": [],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1572.6000000000058,
+            "y": 19643
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1572.8000000000175,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1637.8999999999942,
+            "y": 19643
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1691.1000000000058,
+            "y": 19719
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1788.1999999999825,
+            "y": 19764
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1905.499999999971,
+            "y": 19855
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1961.6999999999825,
+            "y": 19946
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2056.399999999994,
+            "y": 19991
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 2056.499999999971,
+            "y": 19991
+          }
+        ]
+      },
+      "postInputScrollCalls": [],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "height": 1024,
+      "phase": "before-hydration",
+      "round": 1,
+      "held": 13,
+      "before": {
+        "y": 16444,
+        "top": 205.59375,
+        "behavior": "",
+        "calls": [],
+        "touch": []
+      },
+      "swipe": {
+        "y": 16869,
+        "top": -219.40625,
+        "behavior": "",
+        "calls": [],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1106.7999999999884,
+            "y": 16444
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1107,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1172.5,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1224.899999999965,
+            "y": 16539
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1323,
+            "y": 16594
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1377.2000000000116,
+            "y": 16649
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1455.899999999965,
+            "y": 16759
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1524.5,
+            "y": 16814
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 1557,
+            "y": 16869
+          }
+        ]
+      },
+      "final": {
+        "y": 16444,
+        "top": 205.59375,
+        "behavior": "",
+        "calls": [
+          {
+            "id": "truman-article-camera-film",
+            "t": 2822.0999999999767,
+            "top": -219.40625
+          }
+        ],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1106.7999999999884,
+            "y": 16444
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1107,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1172.5,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1224.899999999965,
+            "y": 16539
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1323,
+            "y": 16594
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1377.2000000000116,
+            "y": 16649
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1455.899999999965,
+            "y": 16759
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1524.5,
+            "y": 16814
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 1557,
+            "y": 16869
+          }
+        ]
+      },
+      "postInputScrollCalls": [
+        {
+          "id": "truman-article-camera-film",
+          "t": 2822.0999999999767,
+          "top": -219.40625
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "height": 1024,
+      "phase": "before-hydration",
+      "round": 2,
+      "held": 13,
+      "before": {
+        "y": 16444,
+        "top": 205.59375,
+        "behavior": "",
+        "calls": [],
+        "touch": []
+      },
+      "swipe": {
+        "y": 16869,
+        "top": -219.40625,
+        "behavior": "",
+        "calls": [],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1151.2999999999884,
+            "y": 16444
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1151.5999999999767,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1216.6999999999534,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1269.399999999965,
+            "y": 16539
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1367.6999999999534,
+            "y": 16594
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1417,
+            "y": 16649
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1467.399999999965,
+            "y": 16704
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1538.899999999965,
+            "y": 16814
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1617.0999999999767,
+            "y": 16869
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 1617.0999999999767,
+            "y": 16869
+          }
+        ]
+      },
+      "final": {
+        "y": 16444,
+        "top": 205.59375,
+        "behavior": "",
+        "calls": [
+          {
+            "id": "truman-article-camera-film",
+            "t": 2867,
+            "top": -219.40625
+          }
+        ],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1151.2999999999884,
+            "y": 16444
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1151.5999999999767,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1216.6999999999534,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1269.399999999965,
+            "y": 16539
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1367.6999999999534,
+            "y": 16594
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1417,
+            "y": 16649
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1467.399999999965,
+            "y": 16704
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1538.899999999965,
+            "y": 16814
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1617.0999999999767,
+            "y": 16869
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 1617.0999999999767,
+            "y": 16869
+          }
+        ]
+      },
+      "postInputScrollCalls": [
+        {
+          "id": "truman-article-camera-film",
+          "t": 2867,
+          "top": -219.40625
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "height": 1024,
+      "phase": "before-hydration",
+      "round": 3,
+      "held": 13,
+      "before": {
+        "y": 16444,
+        "top": 205.59375,
+        "behavior": "",
+        "calls": [],
+        "touch": []
+      },
+      "swipe": {
+        "y": 16869,
+        "top": -219.40625,
+        "behavior": "",
+        "calls": [],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1088.5999999999767,
+            "y": 16444
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1088.9000000000233,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1154.0999999999767,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1205.0999999999767,
+            "y": 16539
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1305,
+            "y": 16594
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1405,
+            "y": 16704
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1454.7000000000116,
+            "y": 16814
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1537.9000000000233,
+            "y": 16869
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 1538.0999999999767,
+            "y": 16869
+          }
+        ]
+      },
+      "final": {
+        "y": 16444,
+        "top": 205.59375,
+        "behavior": "",
+        "calls": [
+          {
+            "id": "truman-article-camera-film",
+            "t": 2887.5999999999767,
+            "top": -219.40625
+          }
+        ],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1088.5999999999767,
+            "y": 16444
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1088.9000000000233,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1154.0999999999767,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1205.0999999999767,
+            "y": 16539
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1305,
+            "y": 16594
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1405,
+            "y": 16704
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1454.7000000000116,
+            "y": 16814
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1537.9000000000233,
+            "y": 16869
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 1538.0999999999767,
+            "y": 16869
+          }
+        ]
+      },
+      "postInputScrollCalls": [
+        {
+          "id": "truman-article-camera-film",
+          "t": 2887.5999999999767,
+          "top": -219.40625
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "height": 1024,
+      "phase": "after-hydration",
+      "round": 1,
+      "held": 13,
+      "before": {
+        "y": 16444,
+        "top": 205.59375,
+        "behavior": "auto",
+        "calls": [],
+        "touch": []
+      },
+      "swipe": {
+        "y": 16869,
+        "top": -219.40625,
+        "behavior": "",
+        "calls": [],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1645.899999999965,
+            "y": 16444
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1646.1999999999534,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1710.6999999999534,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1762,
+            "y": 16539
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1861.7999999999884,
+            "y": 16594
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1928.2999999999884,
+            "y": 16649
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1978,
+            "y": 16704
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2028.2999999999884,
+            "y": 16814
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2095.6999999999534,
+            "y": 16869
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 2095.7999999999884,
+            "y": 16869
+          }
+        ]
+      },
+      "final": {
+        "y": 16869,
+        "top": -219.40625,
+        "behavior": "",
+        "calls": [],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1645.899999999965,
+            "y": 16444
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1646.1999999999534,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1710.6999999999534,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1762,
+            "y": 16539
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1861.7999999999884,
+            "y": 16594
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1928.2999999999884,
+            "y": 16649
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1978,
+            "y": 16704
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2028.2999999999884,
+            "y": 16814
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2095.6999999999534,
+            "y": 16869
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 2095.7999999999884,
+            "y": 16869
+          }
+        ]
+      },
+      "postInputScrollCalls": [],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "height": 1024,
+      "phase": "after-hydration",
+      "round": 2,
+      "held": 13,
+      "before": {
+        "y": 16444,
+        "top": 205.59375,
+        "behavior": "auto",
+        "calls": [],
+        "touch": []
+      },
+      "swipe": {
+        "y": 16869,
+        "top": -219.40625,
+        "behavior": "",
+        "calls": [],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1628.7000000000116,
+            "y": 16444
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1628.9000000000233,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1699.7000000000116,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1750.7999999999884,
+            "y": 16539
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1850.5999999999767,
+            "y": 16594
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1967.5,
+            "y": 16704
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2016.7999999999884,
+            "y": 16814
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2100.0999999999767,
+            "y": 16869
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 2100.2000000000116,
+            "y": 16869
+          }
+        ]
+      },
+      "final": {
+        "y": 16869,
+        "top": -219.40625,
+        "behavior": "",
+        "calls": [],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1628.7000000000116,
+            "y": 16444
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1628.9000000000233,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1699.7000000000116,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1750.7999999999884,
+            "y": 16539
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1850.5999999999767,
+            "y": 16594
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1967.5,
+            "y": 16704
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2016.7999999999884,
+            "y": 16814
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2100.0999999999767,
+            "y": 16869
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 2100.2000000000116,
+            "y": 16869
+          }
+        ]
+      },
+      "postInputScrollCalls": [],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "height": 1024,
+      "phase": "after-hydration",
+      "round": 3,
+      "held": 13,
+      "before": {
+        "y": 16444,
+        "top": 205.59375,
+        "behavior": "auto",
+        "calls": [],
+        "touch": []
+      },
+      "swipe": {
+        "y": 16869,
+        "top": -219.40625,
+        "behavior": "",
+        "calls": [],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1555,
+            "y": 16444
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1555.2999999999884,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1620.600000000035,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1671.5,
+            "y": 16539
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1771.4000000000233,
+            "y": 16594
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1837.9000000000233,
+            "y": 16649
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1888.7000000000116,
+            "y": 16759
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1988,
+            "y": 16814
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2021,
+            "y": 16869
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 2021.100000000035,
+            "y": 16869
+          }
+        ]
+      },
+      "final": {
+        "y": 16869,
+        "top": -219.40625,
+        "behavior": "",
+        "calls": [],
+        "touch": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "t": 1555,
+            "y": 16444
+          },
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "t": 1555.2999999999884,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1620.600000000035,
+            "y": 16444
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1671.5,
+            "y": 16539
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1771.4000000000233,
+            "y": 16594
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1837.9000000000233,
+            "y": 16649
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1888.7000000000116,
+            "y": 16759
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 1988,
+            "y": 16814
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "t": 2021,
+            "y": 16869
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "t": 2021.100000000035,
+            "y": 16869
+          }
+        ]
+      },
+      "postInputScrollCalls": [],
+      "pageErrors": []
+    }
+  ],
+  "errors": []
+}
