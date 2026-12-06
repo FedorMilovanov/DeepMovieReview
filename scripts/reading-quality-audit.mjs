@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium, firefox, webkit } from "playwright-core";
+import { isDeliveredStatic } from "./lib/settled-requests.mjs";
 
 const base = (process.env.BASE_URL ?? "http://127.0.0.1:3212").replace(/\/$/, "");
 const name = process.env.READING_BROWSER ?? "chromium";
@@ -157,11 +158,9 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
       return /^\/(?:favicon\.ico|icon\.svg|icon\.png|apple-icon\.png|icon)$/.test(new URL(request.url()).pathname);
     } catch { return false; }
   };
-  const isDeliveredStatic = request =>
-    (request.resourceType() === "script" || request.resourceType() === "stylesheet") && responded.has(request.url());
   const stillLoading = () => [...pending].filter(request =>
     !isPrefetch(request) && !isDocumentIcon(request) && request.resourceType() !== "image" &&
-    !isDeliveredStatic(request));
+    !isDeliveredStatic(request, responded));
   return () => new Promise((resolveQuiet, rejectQuiet) => {
     let quietTimer;
     const deadline = setTimeout(() => finish(new Error(`${label}: requests did not settle: ${stillLoading().map(request => request.url()).join(", ")}`)), 10000);

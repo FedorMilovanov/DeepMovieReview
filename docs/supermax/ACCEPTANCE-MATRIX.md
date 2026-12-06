@@ -122,7 +122,7 @@ Production; поведение после мержа на `main`.
 | причина | подпись | вердикт |
 |---|---|---|
 | реальная | на голове со шрифтовым preload: `page.goto … waitUntil:"load"` не наступает 30 с в webkit на article-маршрутах; chromium и firefox в том же прогоне 93/93 | **продукт**, перенос откачен (см. ниже, #168) |
-| флейк инструмента | `requests did not settle: …/_next/static/chunks/<hash>.js` из `reading-quality-audit.mjs` — на **docs-only** коммите, где код идентичен зелёной голове | гейт: ответ на чанк уже пришёл, а `requestfinished` потерялся. Исправлено: доставленный `script`/`stylesheet` не считается «в полёте»; чанк **без** ответа по-прежнему валит проверку |
+| флейк инструмента | `requests did not settle: …/_next/static/chunks/<hash>.js` из `reading-quality-audit.mjs` — на **docs-only** коммите, где код идентичен зелёной голове | гейт: ответ на чанк уже пришёл, а `requestfinished` потерялся. Исправлено: доставленный `script`/`stylesheet` не считается «в полёте»; чанк **без** ответа по-прежнему валит проверку. Правило вынесено в `scripts/lib/settled-requests.mjs` и закреплено тестом (delivered→excused, no response→pending, fetch/document/image→never excused) |
 
 ### Actual AT: ещё два красных того же класса (сетап, не продукт)
 

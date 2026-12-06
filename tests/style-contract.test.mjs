@@ -1463,3 +1463,21 @@ test("the contents list leaves the flow before paint, and only for a scripting r
   assert.ok(reading.indexOf("readingOutlineHandoverScript }}") > 0);
   assert.ok(reading.indexOf("readingOutlineHandoverScript }}") < reading.indexOf("<ArticleView"));
 });
+
+test("a delivered static asset is excused, a missing response is not", async () => {
+  const { isDeliveredStatic } = await import("../scripts/lib/settled-requests.mjs");
+  const request = (type, url) => ({ resourceType: () => type, url: () => url });
+  const chunk = "/_next/static/chunks/148e-abc.js";
+  // 02ae285: the chunk had arrived, Playwright only lost its requestfinished.
+  assert.equal(isDeliveredStatic(request("script", chunk), new Set([chunk])), true);
+  assert.equal(isDeliveredStatic(request("stylesheet", "/_next/static/css/a.css"),
+    new Set(["/_next/static/css/a.css"])), true);
+  // The same chunk WITHOUT a response is a request still in flight.
+  assert.equal(isDeliveredStatic(request("script", chunk), new Set()), false);
+  // Only scripts and stylesheets are excused; a stuck fetch still fails.
+  assert.equal(isDeliveredStatic(request("fetch", "/api/article"), new Set(["/api/article"])), false);
+  assert.equal(isDeliveredStatic(request("document", "/films"), new Set(["/films"])), false);
+  assert.equal(isDeliveredStatic(request("image", "/cover.png"), new Set(["/cover.png"])), false);
+  // A response for a DIFFERENT url excuses nothing.
+  assert.equal(isDeliveredStatic(request("script", chunk), new Set(["/_next/static/chunks/other.js"])), false);
+});
