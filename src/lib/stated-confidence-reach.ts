@@ -18,16 +18,19 @@ import type { Confidence, FilmPackage } from "@/lib/film-package";
 import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
 
 /**
- * Module kinds whose claims state a confidence their view never prints.
+ * Module kinds whose claims state a confidence their view never prints — as a
+ * fact about today's views, for readers of this file. It is not an input: every
+ * caller derives the set with `silentModuleKindsFrom`, because a list that is
+ * only checked is a list that can be believed after it stops being true.
  *
- * `permission` prints the narrative state of a scene and `autopsy` its
- * anchors; neither surfaces the grade stored beside them. Seven claims on the
- * published film are silent this way, which is why an inventory counted from
- * the data overstates what the reader is shown.
- *
- * Proven by `tests/evidence-reliability.test.ts`, not by inspection.
+ * On the published film this is `permission` (six claims) and `autopsy` (one):
+ * `permission` prints the narrative state of a scene, `autopsy` its anchors,
+ * and neither surfaces the grade stored beside them. Seven claims are silent
+ * this way, which is why an inventory counted from the data overstates what the
+ * reader is shown. Both directions are proven against a real render in
+ * `tests/evidence-reliability.test.ts`.
  */
-export const moduleKindsWithoutPrintedConfidence: ReadonlySet<string> = new Set(["permission", "autopsy"]);
+export const documentedSilentModuleKinds: readonly string[] = ["permission", "autopsy"];
 
 /**
  * The same question, answered from the views instead of from a list.
@@ -339,7 +342,11 @@ export type StatedConfidenceReach = {
  */
 export function overstatementsAreHiddenFromReaders(
   pkg: FilmPackage,
-  silentKinds: ReadonlySet<string> = moduleKindsWithoutPrintedConfidence,
+  // Required, not defaulted. The default used to be a hand-written set, which
+  // meant a caller who forgot the argument got a stale answer instead of a
+  // compile error — the report passed the derived set, the test did not, and
+  // the two could answer differently about the same tree.
+  silentKinds: ReadonlySet<string>,
 ): boolean {
   return statedConfidenceReach(pkg, "FULL", silentKinds).printed === 0;
 }
@@ -347,7 +354,8 @@ export function overstatementsAreHiddenFromReaders(
 export function statedConfidenceReach(
   pkg: FilmPackage,
   level: SpoilerLevel,
-  silentKinds: ReadonlySet<string> = moduleKindsWithoutPrintedConfidence,
+  // Required for the same reason: see `overstatementsAreHiddenFromReaders`.
+  silentKinds: ReadonlySet<string>,
 ): StatedConfidenceReach {
   const modules = projectFilmModules(pkg.modules ?? [], level);
   const claims = auditFilmEvidence({ ...pkg, modules }).claims;

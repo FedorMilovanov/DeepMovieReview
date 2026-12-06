@@ -708,6 +708,48 @@ test("every stated confidence on the published film carries its ledger reading",
   assert.doesNotMatch(bare, /claimLedger/);
 });
 
+/**
+ * Per-view source, extracted by function body: every module view but four lives
+ * in one file, so a file-level grep cannot answer «does *this* view print a
+ * grade». Module scope because two tests need the same answer, and the second
+ * one must consume the derivation the first one proved rather than restate it.
+ */
+const viewSourcesByKind = (kinds: ReadonlySet<string>): Map<string, string> => {
+  const files = [
+    "src/components/film-modules/module-components.tsx",
+    ...globSync("src/components/film-modules/*-view.tsx"),
+  ];
+  const bodies = new Map<string, string>();
+  for (const file of files) {
+    const text = readFileSync(file, "utf8");
+    const starts = [...text.matchAll(/export function (\w+ModuleView)\b/g)];
+    starts.forEach((match, index) => {
+      const from = match.index!;
+      const to = index + 1 < starts.length ? starts[index + 1].index! : text.length;
+      bodies.set(match[1], text.slice(from, to));
+    });
+  }
+  const named = (kind: string) =>
+    `${kind.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join("")}ModuleView`;
+  const sources = new Map<string, string>();
+  for (const kind of kinds) {
+    const body = bodies.get(named(kind));
+    assert.ok(body, `no view source found for ${kind} (expected ${named(kind)})`);
+    sources.set(kind, body!);
+  }
+  return sources;
+};
+
+/**
+ * Every module kind the registry actually uses, read from the packages rather
+ * than typed here: the mechanical `XModuleView` name does not hold for all of
+ * them (`moral-analysis`, `sources-method`), and a hand-written list would go
+ * stale the first time a film adds a kind.
+ */
+const ALL_MODULE_KINDS: ReadonlySet<string> = new Set(
+  filmPackages.flatMap((pkg) => (pkg.modules ?? []).map((module) => module.kind)),
+);
+
 test("the list of views that never print a stated grade is proven by rendering, not by reading", () => {
   // Review has now twice counted grades the reader cannot see: a claim is
   // reachable only if its view prints it. Rather than trust a list, render
@@ -722,34 +764,6 @@ test("the list of views that never print a stated grade is proven by rendering, 
 
   const measuredSilent = new Set<string>();
 
-  // Per-view source, extracted by function body: every module view but four
-  // lives in one file, so a file-level grep cannot answer «does *this* view
-  // print a grade».
-  const viewSourcesByKind = (kinds: ReadonlySet<string>): Map<string, string> => {
-    const files = [
-      "src/components/film-modules/module-components.tsx",
-      ...globSync("src/components/film-modules/*-view.tsx"),
-    ];
-    const bodies = new Map<string, string>();
-    for (const file of files) {
-      const text = readFileSync(file, "utf8");
-      const starts = [...text.matchAll(/export function (\w+ModuleView)\b/g)];
-      starts.forEach((match, index) => {
-        const from = match.index!;
-        const to = index + 1 < starts.length ? starts[index + 1].index! : text.length;
-        bodies.set(match[1], text.slice(from, to));
-      });
-    }
-    const named = (kind: string) =>
-      `${kind.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join("")}ModuleView`;
-    const sources = new Map<string, string>();
-    for (const kind of kinds) {
-      const body = bodies.get(named(kind));
-      assert.ok(body, `no view source found for ${kind} (expected ${named(kind)})`);
-      sources.set(kind, body!);
-    }
-    return sources;
-  };
 
   const renderAnyKind = (module: FilmModule): string | null => {
     const props = { module: module as never, context };
@@ -827,8 +841,12 @@ test("the list of views that never print a stated grade is proven by rendering, 
 
 test("what a reader reaches is counted from the page, not from the package", () => {
   const pkg = requireFilmPackageBySlug("the-truman-show");
-  const opening = statedConfidenceReach(pkg, "NONE");
-  const whole = statedConfidenceReach(pkg, "FULL");
+  // The silent kinds are derived from the views, never assumed. The render
+  // comparison above is what makes the derivation trustworthy, so this test
+  // consumes its answer rather than restating a list.
+  const silentKinds = silentModuleKindsFrom(viewSourcesByKind(ALL_MODULE_KINDS));
+  const opening = statedConfidenceReach(pkg, "NONE", silentKinds);
+  const whole = statedConfidenceReach(pkg, "FULL", silentKinds);
 
   assert.equal(whole.claims, auditFilmEvidence(pkg).claims.length, "the last stop reveals every claim");
   assert.equal(
@@ -852,14 +870,23 @@ test("when the page stops printing grades, the gap becomes a defect instead of a
   // being true, so the gate has to notice. This is the hinge between the two
   // readings of the ruling that are live on two branches at once.
   const pkg = requireFilmPackageBySlug("the-truman-show");
-  assert.equal(overstatementsAreHiddenFromReaders(pkg), false, "today every stated grade is printed beside its claim");
+  const silentKinds = silentModuleKindsFrom(viewSourcesByKind(ALL_MODULE_KINDS));
+  assert.equal(
+    overstatementsAreHiddenFromReaders(pkg, silentKinds),
+    false,
+    "today every stated grade is printed beside its claim",
+  );
 
   // A package whose only graded module is one no view prints: the same rows,
   // no reader.
   const silent = { ...pkg, modules: (pkg.modules ?? []).filter((item) => item.kind === "permission") };
-  assert.ok(statedConfidenceReach(silent, "FULL").claims > 0, "the fixture still states grades");
-  assert.equal(statedConfidenceReach(silent, "FULL").printed, 0);
-  assert.equal(overstatementsAreHiddenFromReaders(silent), true, "nothing reaches the reader, so nothing is published");
+  assert.ok(statedConfidenceReach(silent, "FULL", silentKinds).claims > 0, "the fixture still states grades");
+  assert.equal(statedConfidenceReach(silent, "FULL", silentKinds).printed, 0);
+  assert.equal(
+    overstatementsAreHiddenFromReaders(silent, silentKinds),
+    true,
+    "nothing reaches the reader, so nothing is published",
+  );
 });
 
 test("the ledger's reading is not filed in a closed appendix", () => {
