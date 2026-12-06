@@ -173,13 +173,26 @@ async function articleSectionBaseline(url) {
 
 async function runXcodebuild(args, logFile, deadlineMs = 660000, testEnvironment = {}) {
   const output = createWriteStream(logFile, { flags: "wx" });
-  const child = spawn("xcodebuild", args, { stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, ...testEnvironment } });
+  const child = spawn("xcodebuild", args, {
+    stdio: ["ignore", "pipe", "pipe"],
+    detached: process.platform !== "win32",
+    env: { ...process.env, ...testEnvironment },
+  });
   let tail = "", timedOut = false;
   for (const stream of [child.stdout, child.stderr]) stream.on("data", chunk => {
     output.write(chunk); process.stdout.write(chunk); tail = (tail + chunk.toString()).slice(-16000);
   });
-  const timer = setTimeout(() => { timedOut = true; child.kill("SIGTERM"); }, deadlineMs);
-  const killer = setTimeout(() => { if (timedOut) child.kill("SIGKILL"); }, deadlineMs + 5000);
+  function killProcessGroup(signal) {
+    try {
+      if (process.platform !== "win32" && child.pid) {
+        process.kill(-child.pid, signal);
+      } else {
+        child.kill(signal);
+      }
+    } catch {}
+  }
+  const timer = setTimeout(() => { timedOut = true; killProcessGroup("SIGTERM"); }, deadlineMs);
+  const killer = setTimeout(() => { if (timedOut) killProcessGroup("SIGKILL"); }, deadlineMs + 5000);
   try {
     const result = await new Promise((resolveRun, reject) => {
       child.once("error", reject);

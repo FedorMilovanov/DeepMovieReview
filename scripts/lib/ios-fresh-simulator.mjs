@@ -17,6 +17,7 @@ export async function withFreshGestureSimulator({ original, simulatorApp, ci, di
   assert.equal(typeof diagnostic, "function");
   // Stop the first device only after its automation preference has been restored
   // by the caller, so the two Simulators cannot compete for CPU/display input.
+  try { run("killall", ["-9", "Simulator"], { encoding: "utf8", timeout: 10000 }); } catch {}
   run("xcrun", ["simctl", "shutdown", original.udid], { encoding: "utf8", timeout: 120000 });
   diagnostic({ phase: "original-shutdown", originalUdid: original.udid });
   let udid, primaryError, result;
@@ -61,6 +62,7 @@ export async function withFreshGestureSimulator({ original, simulatorApp, ci, di
   } catch (error) { primaryError = error; }
   let cleanupError;
   if (udid) {
+    try { run("killall", ["-9", "Simulator"], { encoding: "utf8", timeout: 10000 }); } catch {}
     try { run("xcrun", ["simctl", "shutdown", udid], { encoding: "utf8", timeout: 120000 }); }
     catch (error) { diagnostic({ phase: "retry-shutdown-error", error: String(error.message ?? error) }); }
     for (let attempt = 0; attempt < 3; attempt++) {
