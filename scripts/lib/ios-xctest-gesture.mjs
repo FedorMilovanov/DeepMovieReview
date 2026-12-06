@@ -27,7 +27,10 @@ export function validateNativeRouteMarker(html, marker) {
 export const NATIVE_BASELINE_TIMEOUT_MS = 60000;
 export async function nativeBaselineHtml(url, { request = fetch } = {}) {
   try {
-    const response = await request(url, { signal: AbortSignal.timeout(NATIVE_BASELINE_TIMEOUT_MS) });
+    const response = await request(url, {
+      signal: AbortSignal.timeout(NATIVE_BASELINE_TIMEOUT_MS),
+      headers: { Connection: "close" },
+    });
     assert.equal(response.status, 200, `Native baseline must be a real response: ${url}`);
     assert.match(response.headers.get("content-type") ?? "", /text\/html/i);
     return await response.text();

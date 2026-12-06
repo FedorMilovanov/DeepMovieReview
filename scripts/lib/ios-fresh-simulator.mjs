@@ -63,10 +63,14 @@ export async function withFreshGestureSimulator({ original, simulatorApp, ci, di
   if (udid) {
     try { run("xcrun", ["simctl", "shutdown", udid], { encoding: "utf8", timeout: 120000 }); }
     catch (error) { diagnostic({ phase: "retry-shutdown-error", error: String(error.message ?? error) }); }
-    try {
-      run("xcrun", ["simctl", "delete", udid], { encoding: "utf8", timeout: 120000 });
-      diagnostic({ phase: "deleted", udid });
-    } catch (error) { cleanupError = error; }
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        run("xcrun", ["simctl", "delete", udid], { encoding: "utf8", timeout: 120000 });
+        diagnostic({ phase: "deleted", udid });
+        cleanupError = undefined;
+        break;
+      } catch (error) { cleanupError = error; }
+    }
   }
   if (primaryError && cleanupError) throw new AggregateError([primaryError, cleanupError], "Fresh Simulator test and cleanup both failed");
   if (primaryError) throw primaryError;
