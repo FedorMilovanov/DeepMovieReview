@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { globSync } from "node:fs";
 import { theTrumanShowArticle } from "../src/data/films/the-truman-show-article";
 import { projectArticleSections } from "../src/lib/film-article";
 import { canRevealSpoiler, SPOILER_LEVEL_CONTROL_LABELS, SPOILER_LEVEL_NAMES, SPOILER_LEVELS } from "../src/lib/spoilers";
@@ -238,4 +240,95 @@ test("spoiler contract: one control, one spoken vocabulary for the same rung", (
   const control = readFileSync("src/components/spoiler-level-control.tsx", "utf8");
   assert.doesNotMatch(control, /^(const|let)\s+LABELS\b/m, "the control must not keep a private label map");
   assert.match(control, /SPOILER_LEVEL_CONTROL_LABELS\[level\]/);
+});
+
+test("spoiler contract: every surface that names a rung reads the one map", () => {
+  // The same defect as the control, one component further in. The session gate
+  // kept its own five-entry table (`levelNames`), so a single session response
+  // could print «открыть «середина фильма»» in the gate while the header
+  // control beside it offered «Значительные», and the article's invitation to
+  // the same session said «Откроется на уровне «середина фильма»». A reader
+  // comparing the two could not tell whether they were the same rung, and a
+  // wording change to the shared map would silently skip this surface.
+  //
+  // The rule is mechanical: a source file may not declare a `Record<SpoilerLevel,
+  // string>` of its own. Only `src/lib/spoilers.ts` is allowed to own that type,
+  // because `SPOILER_LEVEL_NAMES` is the name every other surface imports.
+  const sources = readdirSync("src", { recursive: true, encoding: "utf8" })
+    .filter((file) => /\.(tsx?|mdx?)$/.test(file))
+    .filter((file) => !file.startsWith("lib/spoilers."))
+    .map((file) => [file, readFileSync(join("src", file), "utf8")] as const);
+  // A declaration *with a literal body* is a private table, whatever it is
+  // called. An alias of the shared map (`= SPOILER_LEVEL_NAMES`) is the
+  // opposite: it is the same object, so it cannot drift.
+  const offenders = sources
+    .filter(([, source]) => /Record<SpoilerLevel,\s*string>\s*=\s*\{/.test(source))
+    .map(([file]) => file);
+  assert.deepEqual(offenders, [], "level names must come from src/lib/spoilers.ts, not a private copy");
+
+  const aliases = sources
+    .map(([file, source]) => [file, /Record<SpoilerLevel,\s*string>\s*=\s*(\w+)/.exec(source)?.[1]] as const)
+    .filter(([, value]) => value !== undefined && value !== "SPOILER_LEVEL_NAMES");
+  assert.deepEqual(
+    aliases.map(([file, value]) => `${file}: ${value}`),
+    [],
+    "a typed level map must alias SPOILER_LEVEL_NAMES, not borrow another name",
+  );
+
+  // A copy can also be made without restating the type: `{ ...SOME_MAP }` or
+  // `Object.fromEntries(SPOILER_LEVELS.map(...))` would hold five fresh strings
+  // and pass a type-shaped check. The only legitimate declaration is the shared
+  // one, so no other file may construct a full SpoilerLevel -> string map.
+  // `buildInvestigationContextNavigation` legitimately derives a level -> *href*
+  // map from the same list, so the check looks for label construction only: a
+  // map whose values are string literals or read out of another label map.
+  const shadows = sources
+    .filter(([, source]) =>
+      /Object\.fromEntries\(\s*SPOILER_LEVELS\.map\([^)]*\)\s*\.map/.test(source) ||
+      /SPOILER_LEVELS\.map\(\s*\(?\s*\w+\s*\)?\s*=>\s*\[\s*\w+\s*,\s*["'`]/.test(source));
+  assert.deepEqual(
+    shadows.map(([file]) => file),
+    [],
+    "a surface must not build its own SpoilerLevel -> label map",
+  );
+
+  const threshold = readFileSync("src/components/film-session/session-threshold.tsx", "utf8");
+  assert.match(threshold, /spoilerLevelName\(required\)/, "the session gate must name the rung from the shared map");
+  assert.doesNotMatch(threshold, /const\s+levelNames\b/, "the session gate must not keep a private label map");
+
+  // Every sentence that names a rung to the reader goes through the function,
+  // so a rung is never spelled by index, letter or a literal in a template.
+  for (const route of globSync("src/app/films/[slug]/**/*.tsx")) {
+    const source = readFileSync(route, "utf8");
+    assert.doesNotMatch(
+      source,
+      /(?:откры|уровн|уровне)[^`"']{0,40}«(?:без спойлеров|ранние повороты|середина фильма|финал|весь фильм)»/i,
+      `${route}: a rung must be named by spoilerLevelName(), not typed as a literal`,
+    );
+  }
+});
+
+test("spoiler contract: a rung name is quoted, never declined", () => {
+  // `SPOILER_LEVEL_NAMES` holds the nominative form of each rung («финал»), and
+  // the sentence around it has to fit that form. The session gate printed
+  // «Ссылка поднимает его до «финал»» because the label was dropped into a
+  // genitive slot, and the sibling note had the same defect. The fix is to
+  // write the sentence so the quoted name stands in the nominative — «на уровне
+  // «финал»» — not to keep a second, declined table, which is exactly how the
+  // five-rung vocabulary drifted in the first place.
+  // Both spellings matter: a template literal (`«${x}»`) and JSX interpolation
+  // (`«{x}»`). The session gate used the second one, and a guard that knew only
+  // the first reported the file clean while the defect was on screen.
+  const governing = /(?:до|от|с|без|для|после|вместо|около|выше|ниже)\s+«(?:\$\{|\{)/g;
+  const sources = readdirSync("src", { recursive: true, encoding: "utf8" })
+    .filter((file) => /\.tsx?$/.test(file))
+    .map((file) => [file, readFileSync(join("src", file), "utf8")] as const);
+  const offenders = sources.flatMap(([file, source]) =>
+    [...source.matchAll(governing)].map((match) => `${file}: ${match[0]}`),
+  );
+  assert.deepEqual(
+    offenders,
+    [],
+    "a rung name is a quoted nominative label; do not put it in a case-governing slot",
+  );
 });

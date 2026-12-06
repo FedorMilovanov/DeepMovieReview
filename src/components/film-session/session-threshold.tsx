@@ -2,17 +2,9 @@
 
 import Link from "next/link";
 import type { FilmSessionProjection } from "@/lib/film-session";
-import { canRevealSpoiler, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
+import { canRevealSpoiler, spoilerLevelName, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
 import styles from "./session.module.css";
 import { stepChoiceIndex } from "./step-choice";
-
-const levelNames: Record<SpoilerLevel, string> = {
-  NONE: "без спойлеров",
-  MINOR: "ранние повороты",
-  MAJOR: "середина фильма",
-  ENDING: "финал",
-  FULL: "весь фильм",
-};
 
 export function SessionThreshold({
   threshold,
@@ -108,6 +100,11 @@ export function SessionThreshold({
           {(() => {
             const required = sectionLevels[active.articleAnchor];
             const raised = required ? !canRevealSpoiler(spoilerLevel, required) : false;
+            // One vocabulary for the five levels: the control in the same
+            // header, the article invite and this gate all name a level with
+            // `spoilerLevelName`, so a reader is never told that «ранние
+            // повороты» and «Небольшие» are two different states.
+            const requiredLabel = required ? spoilerLevelName(required) : "";
             const href = withSpoilerQuery(
               `/films/${filmSlug}#${active.articleAnchor}`,
               raised && required ? required : spoilerLevel,
@@ -116,12 +113,12 @@ export function SessionThreshold({
               <>
                 <Link className={styles.textLink} href={href}>
                   {raised && required
-                    ? `${active.articleAnchorLabel} — открыть «${levelNames[required]}» →`
+                    ? `${active.articleAnchorLabel} — открыть «${requiredLabel}» →`
                     : `${active.articleAnchorLabel} →`}
                 </Link>
                 {raised && required ? (
                   <p className={styles.thresholdClosing}>
-                    Эта глава закрыта на вашем уровне. Ссылка поднимает его до «{levelNames[required]}» —
+                    Эта глава закрыта на вашем уровне. Ссылка откроет статью на уровне «{requiredLabel}» —
                     это видимый выбор, а не переход в пустоту.
                   </p>
                 ) : null}

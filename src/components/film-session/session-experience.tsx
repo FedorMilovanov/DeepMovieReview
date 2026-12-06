@@ -297,7 +297,7 @@ export function SessionExperience({
           {nextSession ? <Link href={nextSession.href}>Перейти к сеансу →</Link> : null}
           {nextSession?.raisesTo ? (
             <small className={styles.nextSessionNote}>
-              Ссылка поднимает уровень до «{nextSession.raisesTo}» — это ваш выбор, а не переход в пустоту.
+              Ссылка открывает сеанс на уровне «{nextSession.raisesTo}» — это ваш выбор, а не переход в пустоту.
             </small>
           ) : null}
         </aside>

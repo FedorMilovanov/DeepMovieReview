@@ -32,6 +32,7 @@ import type {
 } from "@/lib/production-dossier";
 import {
   canRevealSpoiler,
+  SPOILER_LEVEL_NAMES,
   SPOILER_LEVELS,
   withSpoilerQuery,
   type SpoilerLevel,
@@ -52,14 +53,20 @@ import { formatTimecode } from "@/lib/timecode";
 
 export const INVESTIGATION_ACT_QUERY_KEY = "act";
 
-/** Canonical Russian labels for spoiler tiers so UI never surfaces raw enum names. */
-export const INVESTIGATION_SPOILER_LABELS_RU: Record<SpoilerLevel, string> = {
-  NONE: "Без спойлеров",
-  MINOR: "Ранние",
-  MAJOR: "Сюжетные",
-  ENDING: "Финал",
-  FULL: "Полный разбор",
-};
+/**
+ * Canonical Russian labels for spoiler tiers, so UI never surfaces raw enum
+ * names — the same five words every other surface uses.
+ *
+ * This used to be a private five-entry table: «Ранние», «Сюжетные», «Полный
+ * разбор». On `/films/[slug]/dive` that made the level menu name three of the
+ * five rungs differently from the article that links here, the session gate
+ * and the control in the header of the page a reader came from. The dive is
+ * reached *from* the article, so a reader could be told in one click that
+ * «середина фильма» (the link's words) was now «Сюжетные» (the menu's). The
+ * words live in `SPOILER_LEVEL_NAMES`; this export is the name that the
+ * investigation surface already imports, kept so nothing else has to move.
+ */
+export const INVESTIGATION_SPOILER_LABELS_RU: Record<SpoilerLevel, string> = SPOILER_LEVEL_NAMES;
 
 export type InvestigationEpistemicKind = "OBSERVATION" | "REPORT" | "HYPOTHESIS";
 export type InvestigationChannelKind = "OBSERVATION" | "REPORT" | "INDEPENDENCE_TEST";

@@ -103,8 +103,8 @@ export default async function FilmStudyPage({ params, searchParams }: StudyPageP
             exactly one top-level heading — its own, not "one per page state". */}
         <p className="studyGateEyebrow" id="study-gate-title">Исследование сцены · {pkg.film.title}</p>
         <p className="sectionIntro">
-          Это исследование разбирает сцену, которая раскрывает сюжетный поворот «{pkg.film.title}».
-          Оно открывается на уровне «{requiredLabel}»; до него инструмент не показывает ни кадр, ни опоры.
+          Это исследование разбирает сцену из фильма «{pkg.film.title}».
+          Оно открывается на уровне «{requiredLabel}»; ниже этого уровня инструмент не показывает ни кадр, ни опоры.
         </p>
         <div className="studyGateActions">
           <Link className="buttonPrimary" href={withSpoilerQuery(pathname, projection.requiredLevel)}>Открыть исследование · {requiredLabel} →</Link>
