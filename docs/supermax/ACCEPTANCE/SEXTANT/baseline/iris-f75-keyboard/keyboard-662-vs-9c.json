@@ -1,0 +1,2189 @@
+{
+  "results": [
+    {
+      "variant": "baseline",
+      "width": 768,
+      "mode": "PageDown",
+      "round": 1,
+      "held": 12,
+      "before": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 17168,
+        "top": -518.40625,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1997.8999999999942
+          }
+        ],
+        "focus": []
+      },
+      "final": {
+        "y": 17168,
+        "top": -518.40625,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1997.8999999999942
+          }
+        ],
+        "focus": [
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2883.7999999999884,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [],
+      "postKeyFocus": [
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2883.7999999999884,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "width": 768,
+      "mode": "PageDown",
+      "round": 2,
+      "held": 12,
+      "before": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 17168,
+        "top": -518.40625,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1562.5
+          }
+        ],
+        "focus": []
+      },
+      "final": {
+        "y": 17168,
+        "top": -518.40625,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1562.5
+          }
+        ],
+        "focus": [
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2387.2000000000116,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [],
+      "postKeyFocus": [
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2387.2000000000116,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "width": 768,
+      "mode": "PageDown",
+      "round": 3,
+      "held": 12,
+      "before": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 17168,
+        "top": -518.40625,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1586.8000000000175
+          }
+        ],
+        "focus": []
+      },
+      "final": {
+        "y": 17168,
+        "top": -518.40625,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1586.8000000000175
+          }
+        ],
+        "focus": [
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2410.3000000000175,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [],
+      "postKeyFocus": [
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2410.3000000000175,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "width": 768,
+      "mode": "Tab",
+      "round": 1,
+      "held": 12,
+      "before": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "SUMMARY",
+          "id": "",
+          "href": null,
+          "text": "Сцена и источники"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1558.6000000000058
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1559.8000000000175,
+            "trusted": true
+          }
+        ]
+      },
+      "final": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1558.6000000000058
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1559.8000000000175,
+            "trusted": true
+          },
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2371.3000000000175,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [],
+      "postKeyFocus": [
+        {
+          "id": "",
+          "tag": "SUMMARY",
+          "href": null,
+          "t": 1559.8000000000175,
+          "trusted": true
+        },
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2371.3000000000175,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "width": 768,
+      "mode": "Tab",
+      "round": 2,
+      "held": 12,
+      "before": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "SUMMARY",
+          "id": "",
+          "href": null,
+          "text": "Сцена и источники"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1551.8999999999942
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1552.7999999999884,
+            "trusted": true
+          }
+        ]
+      },
+      "final": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1551.8999999999942
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1552.7999999999884,
+            "trusted": true
+          },
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2362.2000000000116,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [],
+      "postKeyFocus": [
+        {
+          "id": "",
+          "tag": "SUMMARY",
+          "href": null,
+          "t": 1552.7999999999884,
+          "trusted": true
+        },
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2362.2000000000116,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "width": 768,
+      "mode": "Tab",
+      "round": 3,
+      "held": 12,
+      "before": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "SUMMARY",
+          "id": "",
+          "href": null,
+          "text": "Сцена и источники"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1558.2999999999884
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1559.2999999999884,
+            "trusted": true
+          }
+        ]
+      },
+      "final": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1558.2999999999884
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1559.2999999999884,
+            "trusted": true
+          },
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2368.899999999994,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [],
+      "postKeyFocus": [
+        {
+          "id": "",
+          "tag": "SUMMARY",
+          "href": null,
+          "t": 1559.2999999999884,
+          "trusted": true
+        },
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2368.899999999994,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "width": 1280,
+      "mode": "PageDown",
+      "round": 1,
+      "held": 12,
+      "before": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 18347,
+        "top": -518.046875,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1558.8999999999942
+          }
+        ],
+        "focus": []
+      },
+      "final": {
+        "y": 18347,
+        "top": -518.046875,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1558.8999999999942
+          }
+        ],
+        "focus": [
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2369.5,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [],
+      "postKeyFocus": [
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2369.5,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "width": 1280,
+      "mode": "PageDown",
+      "round": 2,
+      "held": 12,
+      "before": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 18347,
+        "top": -518.046875,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1724.7999999999884
+          }
+        ],
+        "focus": []
+      },
+      "final": {
+        "y": 18347,
+        "top": -518.046875,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1724.7999999999884
+          }
+        ],
+        "focus": [
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2573.5999999999767,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [],
+      "postKeyFocus": [
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2573.5999999999767,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "width": 1280,
+      "mode": "PageDown",
+      "round": 3,
+      "held": 12,
+      "before": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 18347,
+        "top": -518.046875,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1662.1999999999825
+          }
+        ],
+        "focus": []
+      },
+      "final": {
+        "y": 18347,
+        "top": -518.046875,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1662.1999999999825
+          }
+        ],
+        "focus": [
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2470.2999999999884,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [],
+      "postKeyFocus": [
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2470.2999999999884,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "width": 1280,
+      "mode": "Tab",
+      "round": 1,
+      "held": 12,
+      "before": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "SUMMARY",
+          "id": "",
+          "href": null,
+          "text": "Сцена и источники"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1537.5
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1538.3999999999942,
+            "trusted": true
+          }
+        ]
+      },
+      "final": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1537.5
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1538.3999999999942,
+            "trusted": true
+          },
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2349.1999999999825,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [],
+      "postKeyFocus": [
+        {
+          "id": "",
+          "tag": "SUMMARY",
+          "href": null,
+          "t": 1538.3999999999942,
+          "trusted": true
+        },
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2349.1999999999825,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "width": 1280,
+      "mode": "Tab",
+      "round": 2,
+      "held": 12,
+      "before": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "SUMMARY",
+          "id": "",
+          "href": null,
+          "text": "Сцена и источники"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1531.5
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1532.3999999999942,
+            "trusted": true
+          }
+        ]
+      },
+      "final": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1531.5
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1532.3999999999942,
+            "trusted": true
+          },
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2334.5,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [],
+      "postKeyFocus": [
+        {
+          "id": "",
+          "tag": "SUMMARY",
+          "href": null,
+          "t": 1532.3999999999942,
+          "trusted": true
+        },
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2334.5,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "width": 1280,
+      "mode": "Tab",
+      "round": 3,
+      "held": 12,
+      "before": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "SUMMARY",
+          "id": "",
+          "href": null,
+          "text": "Сцена и источники"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1581.2000000000116
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1582.1000000000058,
+            "trusted": true
+          }
+        ]
+      },
+      "final": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1581.2000000000116
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1582.1000000000058,
+            "trusted": true
+          },
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2380.2000000000116,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [],
+      "postKeyFocus": [
+        {
+          "id": "",
+          "tag": "SUMMARY",
+          "href": null,
+          "t": 1582.1000000000058,
+          "trusted": true
+        },
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2380.2000000000116,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "mode": "PageDown",
+      "round": 1,
+      "held": 13,
+      "before": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 17168,
+        "top": -518.40625,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1976.2999999999884
+          }
+        ],
+        "focus": []
+      },
+      "final": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [
+          {
+            "id": "truman-article-camera-film",
+            "t": 3187.100000000006,
+            "top": -518.40625
+          }
+        ],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1976.2999999999884
+          }
+        ],
+        "focus": [
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2800.7999999999884,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [
+        {
+          "id": "truman-article-camera-film",
+          "t": 3187.100000000006,
+          "top": -518.40625
+        }
+      ],
+      "postKeyFocus": [
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2800.7999999999884,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "mode": "PageDown",
+      "round": 2,
+      "held": 13,
+      "before": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 17168,
+        "top": -518.40625,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1658.5
+          }
+        ],
+        "focus": []
+      },
+      "final": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [
+          {
+            "id": "truman-article-camera-film",
+            "t": 2835.0999999999767,
+            "top": -518.40625
+          }
+        ],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1658.5
+          }
+        ],
+        "focus": [
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2469,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [
+        {
+          "id": "truman-article-camera-film",
+          "t": 2835.0999999999767,
+          "top": -518.40625
+        }
+      ],
+      "postKeyFocus": [
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2469,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "mode": "PageDown",
+      "round": 3,
+      "held": 13,
+      "before": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 17168,
+        "top": -518.40625,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1831.2000000000116
+          }
+        ],
+        "focus": []
+      },
+      "final": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [
+          {
+            "id": "truman-article-camera-film",
+            "t": 3045.2000000000116,
+            "top": -518.40625
+          }
+        ],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1831.2000000000116
+          }
+        ],
+        "focus": [
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2664.2000000000116,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [
+        {
+          "id": "truman-article-camera-film",
+          "t": 3045.2000000000116,
+          "top": -518.40625
+        }
+      ],
+      "postKeyFocus": [
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2664.2000000000116,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "mode": "Tab",
+      "round": 1,
+      "held": 13,
+      "before": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "SUMMARY",
+          "id": "",
+          "href": null,
+          "text": "Сцена и источники"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1563.2000000000116
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1564,
+            "trusted": true
+          }
+        ]
+      },
+      "final": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1563.2000000000116
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1564,
+            "trusted": true
+          },
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2377.100000000006,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [],
+      "postKeyFocus": [
+        {
+          "id": "",
+          "tag": "SUMMARY",
+          "href": null,
+          "t": 1564,
+          "trusted": true
+        },
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2377.100000000006,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "mode": "Tab",
+      "round": 2,
+      "held": 13,
+      "before": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "SUMMARY",
+          "id": "",
+          "href": null,
+          "text": "Сцена и источники"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1521.3000000000466
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1522.100000000035,
+            "trusted": true
+          }
+        ]
+      },
+      "final": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1521.3000000000466
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1522.100000000035,
+            "trusted": true
+          },
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2350.3000000000466,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [],
+      "postKeyFocus": [
+        {
+          "id": "",
+          "tag": "SUMMARY",
+          "href": null,
+          "t": 1522.100000000035,
+          "trusted": true
+        },
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2350.3000000000466,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "mode": "Tab",
+      "round": 3,
+      "held": 13,
+      "before": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "SUMMARY",
+          "id": "",
+          "href": null,
+          "text": "Сцена и источники"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1682.899999999965
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1684.0999999999767,
+            "trusted": true
+          }
+        ]
+      },
+      "final": {
+        "y": 16456,
+        "top": 193.59375,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1682.899999999965
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1684.0999999999767,
+            "trusted": true
+          },
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2487.5999999999767,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [],
+      "postKeyFocus": [
+        {
+          "id": "",
+          "tag": "SUMMARY",
+          "href": null,
+          "t": 1684.0999999999767,
+          "trusted": true
+        },
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2487.5999999999767,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 1280,
+      "mode": "PageDown",
+      "round": 1,
+      "held": 13,
+      "before": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 18347,
+        "top": -518.046875,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1535
+          }
+        ],
+        "focus": []
+      },
+      "final": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [
+          {
+            "id": "truman-article-camera-film",
+            "t": 2702,
+            "top": -518.046875
+          }
+        ],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1535
+          }
+        ],
+        "focus": [
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2345.9000000000233,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [
+        {
+          "id": "truman-article-camera-film",
+          "t": 2702,
+          "top": -518.046875
+        }
+      ],
+      "postKeyFocus": [
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2345.9000000000233,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 1280,
+      "mode": "PageDown",
+      "round": 2,
+      "held": 13,
+      "before": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 18347,
+        "top": -518.046875,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1570
+          }
+        ],
+        "focus": []
+      },
+      "final": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [
+          {
+            "id": "truman-article-camera-film",
+            "t": 2740.3000000000466,
+            "top": -518.046875
+          }
+        ],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1570
+          }
+        ],
+        "focus": [
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2378.3000000000466,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [
+        {
+          "id": "truman-article-camera-film",
+          "t": 2740.3000000000466,
+          "top": -518.046875
+        }
+      ],
+      "postKeyFocus": [
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2378.3000000000466,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 1280,
+      "mode": "PageDown",
+      "round": 3,
+      "held": 13,
+      "before": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 18347,
+        "top": -518.046875,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1642.600000000035
+          }
+        ],
+        "focus": []
+      },
+      "final": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [
+          {
+            "id": "truman-article-camera-film",
+            "t": 2825.3000000000466,
+            "top": -518.046875
+          }
+        ],
+        "keys": [
+          {
+            "key": "PageDown",
+            "trusted": true,
+            "t": 1642.600000000035
+          }
+        ],
+        "focus": [
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2481.7000000000116,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [
+        {
+          "id": "truman-article-camera-film",
+          "t": 2825.3000000000466,
+          "top": -518.046875
+        }
+      ],
+      "postKeyFocus": [
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2481.7000000000116,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 1280,
+      "mode": "Tab",
+      "round": 1,
+      "held": 13,
+      "before": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "SUMMARY",
+          "id": "",
+          "href": null,
+          "text": "Сцена и источники"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1566.6999999999534
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1567.5999999999767,
+            "trusted": true
+          }
+        ]
+      },
+      "final": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1566.6999999999534
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1567.5999999999767,
+            "trusted": true
+          },
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2365.399999999965,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [],
+      "postKeyFocus": [
+        {
+          "id": "",
+          "tag": "SUMMARY",
+          "href": null,
+          "t": 1567.5999999999767,
+          "trusted": true
+        },
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2365.399999999965,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 1280,
+      "mode": "Tab",
+      "round": 2,
+      "held": 13,
+      "before": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "SUMMARY",
+          "id": "",
+          "href": null,
+          "text": "Сцена и источники"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1566.4000000000233
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1567.2000000000116,
+            "trusted": true
+          }
+        ]
+      },
+      "final": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1566.4000000000233
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1567.2000000000116,
+            "trusted": true
+          },
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2374.8000000000466,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [],
+      "postKeyFocus": [
+        {
+          "id": "",
+          "tag": "SUMMARY",
+          "href": null,
+          "t": 1567.2000000000116,
+          "trusted": true
+        },
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2374.8000000000466,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 1280,
+      "mode": "Tab",
+      "round": 3,
+      "held": 13,
+      "before": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "href": null,
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n            .heroEnte"
+        },
+        "calls": [],
+        "keys": [],
+        "focus": []
+      },
+      "key": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "SUMMARY",
+          "id": "",
+          "href": null,
+          "text": "Сцена и источники"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1529
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1529.7999999999884,
+            "trusted": true
+          }
+        ]
+      },
+      "final": {
+        "y": 17635,
+        "top": 193.953125,
+        "active": {
+          "tag": "P",
+          "id": "truman-article-camera-film",
+          "href": null,
+          "text": "Кадр фильма. На одном из проверенных изображений Мэрил держит перед собой кухонные инструменты. По э"
+        },
+        "calls": [],
+        "keys": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "t": 1529
+          }
+        ],
+        "focus": [
+          {
+            "id": "",
+            "tag": "SUMMARY",
+            "href": null,
+            "t": 1529.7999999999884,
+            "trusted": true
+          },
+          {
+            "id": "truman-article-camera-film",
+            "tag": "P",
+            "href": null,
+            "t": 2362,
+            "trusted": true
+          }
+        ]
+      },
+      "postKeyScrollCalls": [],
+      "postKeyFocus": [
+        {
+          "id": "",
+          "tag": "SUMMARY",
+          "href": null,
+          "t": 1529.7999999999884,
+          "trusted": true
+        },
+        {
+          "id": "truman-article-camera-film",
+          "tag": "P",
+          "href": null,
+          "t": 2362,
+          "trusted": true
+        }
+      ],
+      "pageErrors": []
+    }
+  ],
+  "errors": []
+}
