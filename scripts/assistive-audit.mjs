@@ -454,8 +454,14 @@ try {
     await action("mobile scene column header", () => advanceUntilFirstHeader(/сцена и опоры/i), /сцена и опоры/i);
   }
   await action("mobile first scene row", () => perform(mac ? reader.keyboardCommands.moveDown : reader.keyboardCommands.moveToNextRow, navigationOptions), /пролог/i);
-  await action("mobile scene supports row", () => perform(mac ? reader.keyboardCommands.moveDown : reader.keyboardCommands.moveToNextRow, navigationOptions),
-    /день\s*10\s*909/i, { observeDuring: mac });
+  const sceneRowPattern = /день\s*10\s*909/i;
+  const sceneSpeech = await action("mobile scene supports row", () => perform(mac ? reader.keyboardCommands.moveDown : reader.keyboardCommands.moveToNextRow, navigationOptions),
+    sceneRowPattern, { required: !mac, observeDuring: mac });
+  if (mac && !sceneRowPattern.test(sceneSpeech.join(" "))) {
+    await action("mobile scene supports row on demand",
+      () => perform(reader.keyboardCommands.readTableRow, navigationOptions),
+      sceneRowPattern, { required: true, observeDuring: true });
+  }
   await action("mobile scene supports control", () => advanceUntil(sceneSupportDisclosureSpeech, 24,
     [sceneSupportDisclosureRole, sceneSupportDisclosureCollapsed]),
     [sceneSupportDisclosureSpeech, sceneSupportDisclosureRole, sceneSupportDisclosureCollapsed]);

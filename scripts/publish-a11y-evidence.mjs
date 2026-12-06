@@ -36,10 +36,15 @@ async function main() {
   const head = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
   const root = `https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/check-runs`;
   async function api(path, method = "GET", body) {
-    const response = await fetch(root + path, { method, headers: {
-      Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: "application/vnd.github+json",
-      "Content-Type": "application/json", "X-GitHub-Api-Version": "2022-11-28",
-    }, ...(body ? { body: JSON.stringify(body) } : {}) });
+    const response = await fetch(root + path, {
+      method,
+      signal: AbortSignal.timeout(60000),
+      headers: {
+        Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: "application/vnd.github+json",
+        "Content-Type": "application/json", "X-GitHub-Api-Version": "2022-11-28",
+      },
+      ...(body ? { body: JSON.stringify(body) } : {}),
+    });
     const text = await response.text();
     if (!response.ok) {
       const error = new Error(`Checks API ${method}: HTTP ${response.status}; response excerpt (${text.length} chars): ${text.slice(0, 4000)}`);
