@@ -490,8 +490,32 @@ try {
   assert.equal(supportState, true, "The real screen reader must open the named scene disclosure");
   // Navigate by the real link command: VoiceOver can otherwise read the
   // summary name one word at a time and falsely stop on its day number.
-  await action("mobile evidence link in scene", () => perform(mac ? reader.keyboardCommands.findNextLink : reader.keyboardCommands.moveToNextLink, navigationOptions),
-    [/день\s*10\s*909/i, /link|ссылк/i]);
+  const evidenceLinkSpeech = [/день\s*10\s*909/i, /link|ссылк/i];
+  if (mac) {
+    // The product assertion comes first and is never retried: the opened scene
+    // disclosure must publish real evidence links.
+    const hrefs = await safari.sceneEvidenceLinks();
+    evidence.actions.push({ label: "mobile evidence links present in the product", hrefs });
+    assert.ok(hrefs.length > 0, "The scene disclosure must expose real evidence links");
+    // VoiceOver standing on the summary inside a table cell may answer
+    // "Link not found" before the revealed list is in its navigation scope
+    // (427298f, d5726fa4). Only with the links proven present may the same
+    // read-only command be repeated once; the final assertion still requires the
+    // real day and the link role, and any other first answer fails as it did.
+    const first = await action("mobile evidence link in scene",
+      () => perform(reader.keyboardCommands.findNextLink, navigationOptions), null);
+    if (!evidenceLinkSpeech.every(pattern => pattern.test(first.join(" ")))) {
+      assert.match(first.join(" "), /link not found|ссылка не найдена/i,
+        `mobile evidence link in scene: unexpected answer ${JSON.stringify(first.join(" "))}`);
+      checkpoint("mobile evidence link in scene: repeating after Link not found");
+      await delay(800);
+      await action("mobile evidence link in scene (repeat)",
+        () => perform(reader.keyboardCommands.findNextLink, navigationOptions), evidenceLinkSpeech);
+    }
+  } else {
+    await action("mobile evidence link in scene",
+      () => perform(reader.keyboardCommands.moveToNextLink, navigationOptions), evidenceLinkSpeech);
+  }
   if (mac) {
     // The evidence link sits inside a disclosure list inside a scene table.
     // One VO-Shift-Up may exit only the inner group, leaving the table as the

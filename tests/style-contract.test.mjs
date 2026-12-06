@@ -1481,3 +1481,23 @@ test("a delivered static asset is excused, a missing response is not", async () 
   // A response for a DIFFERENT url excuses nothing.
   assert.equal(isDeliveredStatic(request("script", chunk), new Set(["/_next/static/chunks/other.js"])), false);
 });
+
+test("scene evidence links are read from the product, and the retry needs them", async () => {
+  const { safariProbe } = await import("../scripts/lib/safari-desktop.mjs");
+  const { runInNewContext } = await import("node:vm");
+  // d5726fa4: VoiceOver answered "Link not found" while the disclosure held the
+  // links. The product check must be able to prove that, read-only.
+  const anchors = [{ getAttribute: () => "#evidence-a" }, { getAttribute: () => "#evidence-b" }];
+  const document = { querySelectorAll: selector => {
+    assert.equal(selector, '#scene-truman-sc-day-10909 .filmSceneSupports a[href^="#evidence-"]');
+    return anchors;
+  } };
+  assert.deepEqual(JSON.parse(runInNewContext(safariProbe("sceneEvidenceLinks"), { document })), ["#evidence-a", "#evidence-b"]);
+  const audit = readFileSync("scripts/assistive-audit.mjs", "utf8");
+  assert.ok(audit.includes("The scene disclosure must expose real evidence links"),
+    "a disclosure without links must fail as a product finding");
+  assert.ok(audit.includes("[/день\\s*10\\s*909/i, /link|ссылк/i]"),
+    "native spoken-link assertion remains as strict as before");
+  assert.ok(audit.includes('"mobile evidence link in scene (repeat)"'),
+    "the repeat is recorded as its own action, not silently merged");
+});
