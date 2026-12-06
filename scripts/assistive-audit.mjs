@@ -318,9 +318,16 @@ try {
         evidence.actions.push({ label: "heading navigation needed refocus", reason, speech });
         checkpoint(`heading navigation: refocus after ${reason}`);
         await page.bringToFront();
-        await perform(reader.keyboardCommands.exitFocusMode, { capture: false });
+        // `exitFocusMode` is only Escape — a soft "leave automatic focus mode".
+        // A bare keystroke echo means NVDA really believes it is typing, i.e. it
+        // has no browse document at all (47665857406: two presses, "h   h").
+        // Reload the buffer, then use the real NVDA+Space toggle: a bare echo
+        // cannot come from browse mode, where h navigates headings.
+        await perform(reader.keyboardCommands.refreshBrowseDocument, { capture: false });
+        await delay(150);
+        await perform(reader.keyboardCommands.toggleBetweenBrowseAndFocusMode, { capture: false });
         await reader.press("Control+Home");
-        await delay(250);
+        await delay(400);
       }
     }
     // VoiceOver rotor speech is cumulative. In particular, "No items in
