@@ -379,6 +379,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # 47670942466 failed this step after 240 s of a green-worth 1072 s and
+          # named nothing: every sub-audit is a bare command with set -e, so the
+          # annotation was just "exit code 1". Name the command that failed.
+          trap 'status=$?; printf "::error title=App-shell audit::Failed command (exit %s): %s\n" "$status" "$BASH_COMMAND"' ERR
           rm -rf browser-audit
           PORT=3212 npm run start -- -p 3212 > /tmp/deep-movie-review-browser-next.log 2>&1 &
           server_pid=$!
