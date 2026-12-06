@@ -1,3 +1,5 @@
+import { findClockReading } from "./clock-reading";
+
 /**
  * The production dossier: the readable layer over the *making* of a film.
  *
@@ -130,7 +132,8 @@ export const PRODUCTION_TERTIARY_MAX_SHARE = 0.6;
 export const PRODUCTION_SECONDARY_MINIMUM = 20;
 
 /** A production document may not borrow the article's measurement vocabulary. */
-const TIMECODE = /(?<![\d:.])(\d{3,4}\.\d{3})(?![\d])/;
+const MASTER_SECONDS = /(?<![\d:.])(\d{3,4}\.\d{3})(?![\d])/;
+const containsTimecode = (text: string) => Boolean(findClockReading(text)) || MASTER_SECONDS.test(text);
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 function isBlank(value: string | undefined): boolean {
@@ -344,7 +347,7 @@ export function validateProductionDossier(dossier: ProductionDossier): string[] 
     for (const sourceId of claim.sourceIds) {
       if (!sourceIds.has(sourceId)) errors.push(`${claimPath}: unknown source id "${sourceId}".`);
     }
-    if (TIMECODE.test(claim.text)) {
+    if (containsTimecode(claim.text)) {
       errors.push(
         `${claimPath}: production claims may not carry a timecode — measured film facts belong to the evidence graph.`,
       );
@@ -401,7 +404,7 @@ export function validateProductionDossier(dossier: ProductionDossier): string[] 
       blockIds.push(block.id);
       const prose = blockText(block);
       if (isBlank(prose)) errors.push(`${blockPath}: block text is required.`);
-      if (TIMECODE.test(prose)) {
+      if (containsTimecode(prose)) {
         errors.push(`${blockPath}: prose may not contain a timecode; link to the analysis instead.`);
       }
       for (const claimId of citedClaims(block)) {

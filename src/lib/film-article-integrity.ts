@@ -11,6 +11,7 @@ import type {
   FilmArticle,
 } from "@/lib/film-package";
 import { canRevealSpoiler, isSpoilerLevel, type SpoilerLevel } from "./spoilers";
+import { findClockReading } from "./clock-reading";
 
 /**
  * Article integrity.
@@ -43,8 +44,6 @@ const BLOCK_MIN = 1;
 const BLOCK_MAX = 30;
 
 const ISO_CALENDAR_DATE = /^\d{4}-\d{2}-\d{2}$/;
-/** "12:34" / "123:45" — a clock reading, which belongs to a timeline block. */
-const CLOCK_READING = /(?<![\d:])\d{1,3}:\d{2}(?![\d:])/;
 
 const proseKinds = new Set(["paragraph", "subhead", "pullquote", "aside"]);
 
@@ -249,10 +248,10 @@ function checkProse(
     }
     withoutScripture = withoutScripture.split(ref).join(" ");
   }
-  const clock = withoutScripture.match(CLOCK_READING);
+  const clock = findClockReading(withoutScripture);
   if (clock) {
     errors.push(
-      `${path}: prose contains the clock reading "${clock[0]}"; timecodes belong to a timeline block that cites evidence.`,
+      `${path}: prose contains the clock reading "${clock}"; timecodes belong to a timeline block that cites evidence.`,
     );
   }
   for (const value of context.measuredValues ?? []) {

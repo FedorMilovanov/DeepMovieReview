@@ -1,0 +1,15 @@
+{
+  "scripts/run-regression-tests.mjs": "af4d8dd3cd8c975736b71e45d35b1317dfebb916923f79e189715268df789e09",
+  "src/data/films/production-dossiers.ts": "9b4bea1b6576a3c61bb94b79b4f6bb0e07175612d094844ca068c007a294b8f2",
+  "src/lib/evidence-review.ts": "b21fbff2a157d8ebc371a8effe1b541e1774290e294fe41dcb7a08a37bd30c79",
+  "src/lib/evidence-review-integrity.ts": "64a79a2dac279ae63415ee0419f801570cb0e391ab43217f4f5e3fff3633731f",
+  "src/lib/film-package-integrity.ts": "81159ef1891769aeb4e8e20841400f950782ce9ddc62cad1e95a2927118474b9",
+  "src/lib/production-dossier.ts": "727477d2ab641b3266135b55a89cc69d5a3e882089b40d1f0e7bd5977be6825e",
+  "src/lib/film-article-integrity.ts": "96f27f1294c22810ad441bf60388476738f9f73eeaf5265420bb0e17cadace5a",
+  "src/lib/clock-reading.ts": "fe4239f1769bc496088add60912ee1e615ceb891c3cf6d38bc8fc09ed01f1582",
+  "tests/regression.test.ts": "075dad0e4cc129cb48512367e9373e3ce3eb264b0ff822cde7ff68297560ced1",
+  "tests/timecode-contract.test.ts": "2c0c84ef0fc5396cb4b6e8e04239df1d0eef091f9aad5f15aa9f9537a9a61dc5",
+  "package.json": "72f8ff52712539c0e5dd051e60fb7ef18dda959a14dd1c51a16933e0ef826d8a",
+  "package-lock.json": "65e5fe90ba82e9f1abcc477f244358897a5924d9598483b4a92ec9e9dfd02579",
+  "tests/lint-toolchain.test.mjs": "4d1ccbba126184358c727e3bb1d1d2db9eb0904c3615dd2ba03e17b4671fda1a"
+}

@@ -66,7 +66,7 @@ These are contract/guard defects demonstrated using isolated invalid inputs. The
 - The first npm 10 lock regeneration dropped native-package `libc` metadata. The diff review caught this; the metadata was restored, its original key ordering retained, and the final locked install was run with npm 12.2.3. No known libc constraint was removed.
 - A fresh `npm audit` showed **0 known vulnerabilities** after synchronization (all and production-only). That confirms the registry advisory result at execution time; it does not certify application security or prove that Windows command injection was exploitable through this app.
 
-## Experimental verification
+## Experimental verification — first delivered block (`d568b1d`)
 
 Evidence directory: [`61-AUDIT-EVIDENCE/independent-2026-12-06/`](61-AUDIT-EVIDENCE/independent-2026-12-06/).
 
@@ -88,7 +88,7 @@ No screenshot was visually reviewed in this pass; DOM geometry and axe results a
 
 ### Reproduce
 
-Use Node 24.23.0 and npm 12.2.3. Current exact source-file digests are in `source-sha256.json` (excludes this report and generated outputs).
+Use Node 24.23.0 and npm 12.2.3. The first block's exact source-file digests are in `source-sha256.json` (at `d568b1d`; excludes this report and generated outputs). The follow-up has its own current manifest in the wave2 evidence directory.
 
 ```sh
 npm ci --no-audit --no-fund
@@ -138,3 +138,78 @@ returned for all states; remote main still equals BASE. Changes staged by explic
 owned paths, not a blanket add. The first publication packages this report, code,
 portable candidate patch and reproducible evidence. Exact push/readback receipt is
 reported separately after the server confirms its SHA; no release status changes.
+
+
+## Delivered continuation — clock-locator gate (second block)
+
+### First publication receipt
+
+First commit: `d568b1dd0a7b2e491815ad623724355221922ea0`.
+GitHub: https://github.com/FedorMilovanov/DeepMovieReview/commit/d568b1dd0a7b2e491815ad623724355221922ea0
+
+The push created only the assigned personal remote branch. Both `git ls-remote`
+and GitHub `git/ref/heads/arena/19bc778b-deepmoviereview` returned the exact local
+commit afterward. No PR was created. GitHub's push banner about vulnerabilities
+on the **default branch** is not the npm audit result of this personal branch.
+
+### New own finding and root cause
+
+`src/lib/film-article-integrity.ts` used a two-field clock regex with colon
+boundaries. Those boundaries prevent it from matching either pair inside a
+three-field clock. Consequently **the app's own `formatTimecode(1234)` result,
+00:20:34, bypassed the authored-prose gate**. This was reproduced on the first
+published commit, not inferred from a comment. Production-dossier validation had
+a related but distinct gap: it recognized only decimal master seconds and
+accepted both two- and three-field clocks in paragraphs and claim text.
+
+Expected: prose timecodes must use linked evidence/timeline records, not an
+unlinked number that looks measured. Actual: changing notation bypassed that
+requirement. This is a latent editorial-integrity contract defect (medium
+priority), **not evidence of a wrong existing production timestamp**.
+
+Added the shared lexical helper `src/lib/clock-reading.ts`, used by both
+validators. It recognizes complete two-/three-field clocks and optional decimal
+fractions before applying boundaries. This is not a timecode parser, master
+measurement or evidence verifier. The existing decimal-master-second rule in
+production remains active. Explicit article Scripture references are stripped
+before clock checking as before, but an adjacent unlinked film clock is rejected.
+No editorial content or presentation was changed.
+
+### Independent experiments on the follow-up
+
+New `tests/timecode-contract.test.ts` was discovered by the inventory-driven
+runner without editing its list. It exercises current canonical baselines,
+rendered HH:MM:SS, one-/three-digit hour fields, MM:SS, fractional clocks, the
+Scripture exception and the existing decimal-seconds prohibition.
+
+- Before the fix: **11 expected FAIL**, 179 PASS, 190 total. Raw negative evidence
+  is preserved; no criteria were relaxed after seeing it.
+- After: full `npm test` **143/143 JS + 190/190 domain**, typecheck PASS,
+  lint 0 errors/warnings.
+- Isolated #160 plus cumulative patches: **286/286 domain**, preview production
+  build PASS. This is local compatibility evidence, not its full CI acceptance.
+- Session tree: clean public production rebuild PASS; bounded Chromium
+  390/1440 smoke repeated successfully (including semantic access gating, source
+  targets, frame policy and indexing checks). Making-page axe still has
+  `color-contrast` incomplete; no manual contrast or ART PASS is claimed.
+
+Evidence: [wave2](61-AUDIT-EVIDENCE/independent-2026-12-06/wave2/).
+The `source-sha256.json` there is the follow-up product/test manifest.
+The `candidate-34daf42-cumulative.patch` there is a **cumulative replacement for,
+not an addition to**, the first candidate patch. It includes both blocks against
+original #160; dependency backports remain excluded. Pristine-file application
+and equality with the tested candidate files were checked. The earlier patch and
+logs remain historical evidence rather than being silently overwritten.
+
+### Previous work and remaining boundaries
+
+The continuation also inspected #160's `auditEvidenceBasis()` diagnostic auditor.
+Previous agents already implemented several review-scope consistency diagnostics
+there. That work is preserved. The first block's contribution is a publication
+gate and stronger finite/integer/discrete-anchor checks, not authorship of all
+ideas behind those existing diagnostics. The auditor is a diagnostic surface,
+not a substitute for invoking the runtime/build validator.
+
+The initial broad coverage limitations, SELF-VERIFIED status and release HOLD
+still apply. In particular this continuation does not resolve raw WebKit/native
+iOS failures, editorial/rights review, owner product acceptance, or deployment.
