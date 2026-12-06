@@ -27,6 +27,6 @@ The candidate reduced the counted overflow by **5,251 characters (21.3%)**. Impr
 
 Passed: style contract (84 CSS files), regression suite (**231/231**), TypeScript, ESLint (zero warnings/errors), Oxlint, and `git diff --check`.
 
-`npm test` ran 159 tests: **158 passed, 1 failed** because `ffmpeg` is absent in the environment (`spawnSync ffmpeg ENOENT`, `tests/bundle-tools.test.mjs`).
+`npm test` ran 159 tests: **158 passed, 1 failed**. Initially the environment had no `ffmpeg` (`spawnSync ffmpeg ENOENT`, `tests/bundle-tools.test.mjs`). A follow-up attempt used temporary npm-distributed FFmpeg binaries outside the repository; the bundled FFmpeg was an old static build and the bundle-tools test still failed because its generated manifest reported `frame_timestamp_status: incomplete`. This does not count as a passing full suite; no binaries or dependency changes were added to the repository.
 
 Candidate and clean baseline were built with matching preview-content configuration. The change leaves ordinary screen fingerprints and print output unchanged in the tested matrix; the stress result is a bounded, diagnostic improvement, not a claim that all overflow is fixed.
