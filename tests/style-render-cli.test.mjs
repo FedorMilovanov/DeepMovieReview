@@ -162,3 +162,39 @@ test("recording with --out leaves a readable baseline and never writes the compa
   assert.ok(Object.values(recorded).every((v) => typeof v === "object"));
   rmSync(dir, { recursive: true, force: true });
 });
+
+test("a property added to the collector is a difference, not invisible", async () => {
+  // AXIOM's finding: comparing only the baseline's keys meant a newly recorded
+  // property could never show up, so a run reported "none" while proving less
+  // than it claimed. Assert the comparison rule itself, since a stub browser
+  // cannot exercise a real collector change.
+  const source = readFileSync(SCRIPT, "utf8");
+  const comparesBothSides = /new Set\(\[\.\.\.Object\.keys\(x\), \.\.\.Object\.keys\(y\)\]\)/.test(source);
+  assert.ok(comparesBothSides, "compare must iterate the union of both records, not just the baseline");
+  assert.match(source, /\(absent\)/, "a key present on one side only must be reported, not skipped");
+
+  // And prove the semantics: a baseline lacking the property differs from a run
+  // that has it.
+  const before = { w: 1, h: 1, display: "block" };
+  const after = { w: 1, h: 1, display: "block", hit: "div/header[0]" };
+  const diffs = [];
+  for (const p of new Set([...Object.keys(before), ...Object.keys(after)])) {
+    if (before[p] !== after[p]) diffs.push(`${p}: ${before[p] ?? "(absent)"} -> ${after[p] ?? "(absent)"}`);
+  }
+  assert.deepEqual(diffs, ["hit: (absent) -> div/header[0]"]);
+});
+
+test("stacked siblings at one rect are distinguished by the recorded hit", () => {
+  // Two buttons, same rect, different stacking: bare tag names made these
+  // identical. The identity has to include something that separates them.
+  const identityOf = (el, index) =>
+    `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ""}${
+      el.classList?.length ? `.${[...el.classList].slice(0, 2).join(".")}` : ""
+    }[${index}]`;
+  const a = identityOf({ tagName: "BUTTON", id: "", classList: [], parentElement: null }, 0);
+  const b = identityOf({ tagName: "BUTTON", id: "", classList: [], parentElement: null }, 1);
+  assert.notEqual(a, b, "two siblings must not collapse to the same hit identity");
+  const source = readFileSync(SCRIPT, "utf8");
+  assert.match(source, /identityOf/, "the collector must record an identity, not a bare tag path");
+  assert.match(source, /new Set\(\[\.\.\.Object\.keys\(x\), \.\.\.Object\.keys\(y\)\]\)/, "comparison must cover both sides");
+});

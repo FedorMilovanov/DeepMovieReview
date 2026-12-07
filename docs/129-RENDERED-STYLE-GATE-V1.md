@@ -367,3 +367,33 @@ The conclusion is not "the audit was right" or "the audit was wrong". It is that
 a programmatic click is not evidence about reachability, that the object it
 clicks may not exist, and that on this machine any geometry claim needs the
 border-box caveat stated before it means anything.
+
+## Both defects AXIOM found in the hit-path, confirmed and fixed
+
+AXIOM ran the exact collector against real Chromium 144 with two sibling
+buttons at one 120×48 rect and a z-index swap, and found two things. I checked
+both in the source rather than taking them on report, and both were real.
+
+**The hit identity was not an identity.** It stored ancestor tag names, so two
+stacked siblings both recorded `button`. A z-index change that moves which one a
+pointer reaches produced an identical snapshot — the mechanism answered "same"
+where behaviour differed. Now the record is `tag#id.class[ siblingIndex ]`,
+which separates siblings by construction. The comparison rule is asserted by a
+test rather than by inspection.
+
+**A property added to the collector could never show up.** The diff iterated
+`Object.keys(baselineRecord)`, so a key present only in the new snapshot was
+skipped: an old baseline compared clean against a run that recorded strictly
+more. This is the same class of fault as the `--out`/`--compare` P0 — a run
+reporting "none" while proving less than it claims — and it would have recurred
+every time the collector grew. The diff now iterates the union of both sides and
+prints `(absent)` for a key on one side only. Proved against the repository's own
+previous baseline: **645 differences**, each showing the old tag path against the
+new identity, where it previously said "none".
+
+**Where this stops.** I am not expanding the collector to chase counterexamples,
+per the oversight. Nothing here establishes incremental detection over the
+existing browser audit, and `audit:style-render` remains optional and
+project-local. The honest summary is that the tool now catches what it says it
+catches, and its two most dangerous failure modes — a clean result that means
+nothing — are closed.

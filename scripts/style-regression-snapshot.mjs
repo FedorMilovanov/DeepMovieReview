@@ -113,6 +113,17 @@ async function launchBrowser() {
 /** Stable identity for an element: tag + class list + DOM path, so the same
  *  node compares against itself across runs even if siblings change count. */
 const COLLECT = (props) => {
+  /* A hit recorded as bare tag names cannot tell two stacked siblings apart:
+     two <button>s at the same rect both read "button", so a z-index change that
+     moves which one a pointer reaches produced an identical snapshot. Include
+     the element's own identity and its position among siblings. */
+  const identityOf = (el) => {
+    const self = `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ""}${
+      el.classList?.length ? `.${[...el.classList].slice(0, 2).join(".")}` : ""
+    }`;
+    const index = el.parentElement ? [...el.parentElement.children].indexOf(el) : -1;
+    return `${self}[${index}]`;
+  };
   const path = (el) => {
     const parts = [];
     for (let n = el; n && n.nodeType === 1 && n !== document.documentElement; n = n.parentElement) {
@@ -139,13 +150,7 @@ const COLLECT = (props) => {
     // which is why this supplements geometry rather than replacing it.
     if (rect.width >= 8 && rect.height >= 8) {
       const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
-      if (hit) {
-        const hitPath = [];
-        for (let n = hit; n && n.nodeType === 1 && n !== document.body; n = n.parentElement) {
-          hitPath.unshift(n.tagName.toLowerCase());
-        }
-        rec.hit = hitPath.join("/");
-      }
+      if (hit) rec.hit = identityOf(hit);
     }
     for (const p of props) rec[p] = style[p];
     result[path(el)] = rec;
@@ -251,8 +256,12 @@ if (compare) {
       const y = b[node];
       if (!x) { diffs.push(`${key} ${node}: appeared`); continue; }
       if (!y) { diffs.push(`${key} ${node}: disappeared`); continue; }
-      for (const p of Object.keys(x)) {
-        if (x[p] !== y[p]) diffs.push(`${key} ${node} ${p}: ${x[p]} -> ${y[p]}`);
+      // Both sides, not just the baseline's keys: a property added to the
+      // collector is otherwise invisible to every comparison against an older
+      // baseline, so a run would report "none" while covering less than it
+      // claims. A missing key on either side is a difference.
+      for (const p of new Set([...Object.keys(x), ...Object.keys(y)])) {
+        if (x[p] !== y[p]) diffs.push(`${key} ${node} ${p}: ${x[p] ?? "(absent)"} -> ${y[p] ?? "(absent)"}`);
       }
     }
   }
