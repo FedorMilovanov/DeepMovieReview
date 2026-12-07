@@ -7,7 +7,7 @@
 // Chromium and no server.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, symlinkSync, writeFileSync, rmSync } from "node:fs";
+import { linkSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
@@ -197,4 +197,15 @@ test("stacked siblings at one rect are distinguished by the recorded hit", () =>
   const source = readFileSync(SCRIPT, "utf8");
   assert.match(source, /identityOf/, "the collector must record an identity, not a bare tag path");
   assert.match(source, /new Set\(\[\.\.\.Object\.keys\(x\), \.\.\.Object\.keys\(y\)\]\)/, "comparison must cover both sides");
+});
+
+test("rejects a baseline alias made with a hard link", () => {
+  // realpath collapses symlinks but not hard links: two names, one inode, so
+  // writing through one overwrites the other. Compare dev:ino instead.
+  const dir = sandbox();
+  writeFileSync(join(dir, "base.json"), "{}");
+  linkSync(join(dir, "base.json"), join(dir, "hard.json"));
+  const run = runCli(["--out", "hard.json", "--compare", "base.json", "--widths", "390"], { cwd: dir });
+  assert.equal(run.status, 2, run.stderr);
+  assert.match(run.stderr, /same file/);
 });

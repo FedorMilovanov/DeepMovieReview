@@ -397,3 +397,35 @@ existing browser audit, and `audit:style-render` remains optional and
 project-local. The honest summary is that the tool now catches what it says it
 catches, and its two most dangerous failure modes — a clean result that means
 nothing — are closed.
+
+## The hard-link alias, and a shadowing bug that hid itself
+
+AXIOM also reported that hard-link aliases were not rejected. Confirmed, and the
+cause is worth keeping because it is the kind of bug that makes a check look
+present while doing nothing:
+
+```js
+try {
+  const stat = await stat(resolvedPath);   // shadows the import in its own initialiser
+  if (tail.length === 0) return `${stat.dev}:${stat.ino}`;
+} catch { /* falls through to the path string */ }
+```
+
+`const stat` shadows the imported `stat` inside its own initialiser, which throws
+a TDZ error; the `catch` that exists for *"the file does not exist yet"* swallows
+it; the function returns the resolved path string instead of the inode. Every
+hard-link test therefore passed the guard by falling back to exactly the
+comparison the inode was meant to replace. The fix is one character — `st` — and
+the lesson is not. A fallback `catch` on a path that is also the happy path means
+a bug in the happy path is indistinguishable from the expected miss.
+
+Verified in isolation before trusting it again: same inode for `base.json` and a
+hard link, exit 2 with the browser never launched, and the symlink and
+same-path cases still rejected. 13 CLI tests, 188 assertions in `npm test`.
+
+Two adjacent conclusions, stated so they are not over-read:
+
+- distinguishing nodes by identity and comparing both sides of a diff are
+  correctness fixes to an optional tool, not a claim that it detects more than
+  the existing browser audit;
+- the collector is still not expanded to chase counterexamples, per the oversight.

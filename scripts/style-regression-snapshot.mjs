@@ -20,7 +20,7 @@
  *
  * `--compare` exits non-zero and prints the elements whose style moved.
  */
-import { mkdir, readFile, realpath, writeFile } from "node:fs/promises";
+import { mkdir, readFile, realpath, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
 import { chromium } from "playwright-core";
 
@@ -207,7 +207,21 @@ async function pathIdentity(target) {
   for (;;) {
     try {
       const real = await realpath(probe);
-      return join(real, ...tail.reverse());
+      const resolvedPath = join(real, ...tail.reverse());
+      // realpath collapses symlinks but not hard links: two names, one inode.
+      // Writing through one name would still overwrite the other, so compare the
+      // inode and device of the deepest existing path, then the remaining tail.
+      try {
+        // Named `st`, not `stat`: `const stat = await stat(...)` shadows the
+        // imported function inside its own initialiser, throws a TDZ error, and
+        // the catch below then silently falls back to the path string — which is
+        // exactly how hard-link aliases slipped past the first version of this.
+        const st = await stat(resolvedPath);
+        if (tail.length === 0) return `${st.dev}:${st.ino}`;
+      } catch {
+        // Target does not exist yet: its identity is the directory plus the name.
+      }
+      return resolvedPath;
     } catch {
       const parent = dirname(probe);
       if (parent === probe) return absolute;
