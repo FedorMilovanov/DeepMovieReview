@@ -23,6 +23,36 @@ function failure(message) {
   console.error(process.env.GITHUB_ACTIONS === "true" ? workflowError(message) : message);
 }
 
+/**
+ * Wait until the document has stopped scrolling.
+ *
+ * The shell sets `scroll-behavior: smooth`, so focusing a control far from the
+ * viewport starts a scroll animation that the compositor drives. An instant
+ * `scrollIntoView` issued while that animation runs does not always win: on
+ * the FULL film page at 1440 the jump to the verdict landed 165px short in 4 of
+ * 76 runs (scrollY 46443–46458 instead of 46611), which left the verdict
+ * below the outline's reading line and timed the audit out. In passing runs
+ * the document sometimes ended on the animation's own target instead of the
+ * jump's, so the two scrolls were competing. Aim only once nothing is moving.
+ */
+async function settleScroll(page, quietMs = 120, maxMs = 2000) {
+  await page.evaluate(({ quietMs, maxMs }) => new Promise(resolve => {
+    let quiet = window.setTimeout(finish, quietMs);
+    const deadline = window.setTimeout(finish, maxMs);
+    function finish() {
+      window.clearTimeout(quiet);
+      window.clearTimeout(deadline);
+      window.removeEventListener("scroll", onScroll);
+      resolve();
+    }
+    function onScroll() {
+      window.clearTimeout(quiet);
+      quiet = window.setTimeout(finish, quietMs);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }), { quietMs, maxMs });
+}
+
 for (const name of selected) {
   let browser;
   try {
@@ -184,6 +214,9 @@ for (const name of selected) {
               return Boolean(title && controls && (title.compareDocumentPosition(controls) & Node.DOCUMENT_POSITION_FOLLOWING));
             }), "reading opens with the title, not five spoiler buttons");
             // Check both directions across long sections, not a forced active state.
+            // At 390 the menu button was focused just above; let any scroll it
+            // started finish before the first jump.
+            await settleScroll(page);
             for (const index of [sectionCount - 1, 0]) {
               const section = page.locator('.articleSection').nth(index);
               const id = await section.getAttribute('id');
@@ -233,6 +266,7 @@ for (const name of selected) {
               await page.keyboard.press('Enter');
               assert.equal(await context.evaluate(el => el.open), false);
             }
+            await settleScroll(page);
             await page.locator('.articleSection').last().evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
             await page.waitForFunction(() => document.querySelector('.readingOutlinePanel a:last-child')?.getAttribute('aria-current') === 'location');
             const readingPosition = await page.evaluate(() => scrollY);
