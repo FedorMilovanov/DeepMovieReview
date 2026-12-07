@@ -1,0 +1,55 @@
+# print-citations, paper branch origin/arena/dcd061ab-deepmoviereview @ c842caaf, print media, A4, printBackground:false, 2026-12-07T00:53Z
+## built from git archive of the remote branch in /home/user/scratch/wt-paper (npm ci, preview build 25/25, next start -p 3213); nothing in this repository was changed to produce it
+## DOM (docs/115-AUDIT-EVIDENCE/print-citations.mjs, BASE_URL=http://127.0.0.1:3213)
+none: anchors 11 toAppendix 8 (6 distinct) toOther 2 (1) citationsFromArticle 6 (4 distinct, 6 into the appendix) bareHashAnchors 3 nodes 1150 appendixNodes 822 evidenceMapNodes 406 appendixOpen False appendixDisplayInPrint block
+minor: anchors 32 toAppendix 27 (15 distinct) toOther 4 (2) citationsFromArticle 24 (12 distinct, 24 into the appendix) bareHashAnchors 5 nodes 2490 appendixNodes 1929 evidenceMapNodes 1196 appendixOpen False appendixDisplayInPrint block
+full: anchors 188 toAppendix 166 (57 distinct) toOther 22 (11) citationsFromArticle 154 (45 distinct, 154 into the appendix) bareHashAnchors 23 nodes 10258 appendixNodes 8056 evidenceMapNodes 5529 appendixOpen False appendixDisplayInPrint block
+## PDF links (docs/115-AUDIT-EVIDENCE/print-citations-pdf.py)
+none: pages 19 namedDestLinks 26 resolved 26 uriLinks 60 unresolved {} dests ['/evidence-truman-ev-daycount', '/evidence-truman-ev-greeting', '/evidence-truman-ev-interviews', '/evidence-truman-ev-kaiser', '/evidence-truman-ev-light', '/evidence-truman-ev-light-explanation', '/evidence-truman-ev-routine', '/film-evidence-appendix', '/main', '/scene-lenses-truman-sc-day-10909', '/scene-truman-sc-da
+minor: pages 41 namedDestLinks 109 resolved 109 uriLinks 55 unresolved {} dests ['/article-top', '/evidence-register-title', '/evidence-truman-ev-album', '/evidence-truman-ev-beer', '/evidence-truman-ev-daycount', '/evidence-truman-ev-drowning', '/evidence-truman-ev-elevator', '/evidence-truman-ev-europe', '/evidence-truman-ev-ferry', '/evidence-truman-ev-fiji', '/evidence-truman-ev-ghost', '/evid
+full: pages 156 namedDestLinks 414 resolved 414 uriLinks 148 unresolved {} dests ['/article-top', '/article-verdict', '/evidence-register-title', '/evidence-truman-ev-album', '/evidence-truman-ev-beer', '/evidence-truman-ev-boat', '/evidence-truman-ev-born-live', '/evidence-truman-ev-bridge', '/evidence-truman-ev-camera-count', '/evidence-truman-ev-cocoa-subtitles', '/evidence-truman-ev-conception
+## PDF pages (docs/115-AUDIT-EVIDENCE/print-pages.py)
+print-paper-fixed/none.pdf: pages 19; digest on [16, 17, 19]
+    appendix title: 0 page(s) []
+    dossier title: 1 page(s) [6]
+    how to read: 1 page(s) [7]
+    scenes and timecodes: 1 page(s) [8]
+    path from claim to source: 1 page(s) [10]
+    one choice, different conditions: 0 page(s) []
+    scene ids: 0 page(s) []
+    evidence ids: 0 page(s) []
+print-paper-fixed/minor.pdf: pages 41; digest on [37, 39, 41]
+    appendix title: 0 page(s) []
+    dossier title: 1 page(s) [15]
+    how to read: 1 page(s) [16]
+    scenes and timecodes: 1 page(s) [17]
+    path from claim to source: 1 page(s) [23]
+    one choice, different conditions: 0 page(s) []
+    scene ids: 0 page(s) []
+    evidence ids: 0 page(s) []
+print-paper-fixed/full.pdf: pages 156; digest on [74, 150, 152, 156]
+    appendix title: 0 page(s) []
+    dossier title: 1 page(s) [75]
+    how to read: 1 page(s) [76]
+    scenes and timecodes: 1 page(s) [80]
+    path from claim to source: 1 page(s) [92]
+    one choice, different conditions: 2 page(s) [76, 77]
+    scene ids: 0 page(s) []
+    evidence ids: 0 page(s) []
+## scope of the variant (git diff 34daf42a..origin/arena/dcd061ab-deepmoviereview)
+files changed: 1211
+new CSS sheets (lines):
+  39 src/styles/shell/press-targets.css
+  236 src/styles/shell/paper.css
+  230 src/styles/article/paper-apparatus.css
+  203 src/styles/article/paper-plate.css
+  74 src/styles/shell/paper-instruments.css
+  235 src/styles/shell/paper-breaks.css
+  117 src/styles/shell/paper-reel.css
+  41 src/styles/shell/paper-sources.css
+  36 src/styles/shell/paper-folio.css
+  112 src/styles/fonts.css
+/bin/bash: line 35: bc: command not found
+  total 1323
+layout.tsx: 9 paper imports; the three @fontsource-variable/* imports are replaced by src/styles/fonts.css
+tests deleted on that branch: 7

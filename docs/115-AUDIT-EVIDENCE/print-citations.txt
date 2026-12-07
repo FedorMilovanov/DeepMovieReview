@@ -1,41 +1,37 @@
-{
- "none": {
-  "anchors": 3,
-  "toAppendix": 1,
-  "distinctAppendixTargets": 1,
-  "toOther": 2,
-  "distinctOtherTargets": 1,
-  "nodes": 1150,
-  "appendixNodes": 823,
-  "evidenceMapNodes": 406,
-  "appendixOpen": false,
-  "appendixDisplayInPrint": "none"
- },
- "minor": {
-  "anchors": 5,
-  "toAppendix": 1,
-  "distinctAppendixTargets": 1,
-  "toOther": 4,
-  "distinctOtherTargets": 2,
-  "nodes": 2516,
-  "appendixNodes": 1936,
-  "evidenceMapNodes": 1196,
-  "appendixOpen": false,
-  "appendixDisplayInPrint": "none"
- },
- "full": {
-  "anchors": 23,
-  "toAppendix": 1,
-  "distinctAppendixTargets": 1,
-  "toOther": 22,
-  "distinctOtherTargets": 11,
-  "nodes": 10386,
-  "appendixNodes": 8093,
-  "evidenceMapNodes": 5529,
-  "appendixOpen": false,
-  "appendixDisplayInPrint": "none"
- }
-}
-none: pages 5 namedDestLinks 5 resolved 5 uriLinks 11 unresolved {} dests ['/film-evidence-appendix', '/main', '/truman-article-method']
-minor: pages 10 namedDestLinks 10 resolved 10 uriLinks 12 unresolved {} dests ['/article-top', '/film-evidence-appendix', '/main', '/truman-article-machine', '/truman-article-method']
-full: pages 44 namedDestLinks 44 resolved 44 uriLinks 22 unresolved {} dests ['/article-top', '/article-verdict', '/film-evidence-appendix', '/main', '/truman-article-biblical', '/truman-article-bonds', '/truman-article-cast', '/truman-article-craft', '/truman-article-decision', '/truman-article-machine', '/truman-article-method', '/truman-article-morality', '/truman-article-props', '/truman-article-verdict']
+# print-citations, this branch (32934484 + fixes), print media, A4, printBackground:false, 2026-12-07T00:53Z
+## DOM (docs/115-AUDIT-EVIDENCE/print-citations.mjs, BASE_URL=http://127.0.0.1:3212)
+none: anchors 11 toAppendix 8 (6 distinct) toOther 2 (1) citationsFromArticle 6 (4 distinct, 6 into the appendix) bareHashAnchors 3 nodes 1150 appendixNodes 823 evidenceMapNodes 406 appendixOpen False appendixDisplayInPrint none
+minor: anchors 32 toAppendix 27 (15 distinct) toOther 4 (2) citationsFromArticle 24 (12 distinct, 24 into the appendix) bareHashAnchors 5 nodes 2516 appendixNodes 1936 evidenceMapNodes 1196 appendixOpen False appendixDisplayInPrint none
+full: anchors 188 toAppendix 166 (57 distinct) toOther 22 (11) citationsFromArticle 154 (45 distinct, 154 into the appendix) bareHashAnchors 23 nodes 10386 appendixNodes 8093 evidenceMapNodes 5529 appendixOpen False appendixDisplayInPrint none
+## PDF links (docs/115-AUDIT-EVIDENCE/print-citations-pdf.py)
+none: pages 5 namedDestLinks 0 resolved 0 uriLinks 6 unresolved {} dests ['/main', '/truman-article-method']
+minor: pages 15 namedDestLinks 24 resolved 0 uriLinks 5 unresolved {'/evidence-truman-ev-light': 3, '/evidence-truman-ev-interviews': 3, '/evidence-truman-ev-daycount': 1, '/evidence-truman-ev-light-explanation': 2, '/evidence-truman-ev-greeting': 1, '/evidence-truman-ev-routine': 1, '/evidence-truman-ev-rain': 5, '/evidence-truman-ev-radio': 1, '/evidence-truman-ev-ghost': 2, '/evidence-truman-ev-europe': 2, '/evidence-truman-ev-elevator': 2, '/evidence-truman-ev-poster': 1} dests ['/article-top', '/main', '/truman-article-machine', '/truman-article-method']
+full: pages 77 namedDestLinks 162 resolved 0 uriLinks 14 unresolved {'/evidence-truman-ev-light': 3, '/evidence-truman-ev-interviews': 7, '/evidence-truman-ev-daycount': 2, '/evidence-truman-ev-light-explanation': 2, '/evidence-truman-ev-greeting': 1, '/evidence-truman-ev-routine': 2, '/evidence-truman-ev-rain': 7, '/evidence-truman-ev-radio': 1, '/evidence-truman-ev-ghost': 2, '/evidence-truman-ev-europe': 4, '/evidence-truman-ev-elevator': 2, '/evidence-truman-ev-poster': 1, '/evidence-truman-ev-fiji': 1, '/evidence-truman-ev-drowning': 2, '/evidence-truman-ev-manufactured-limits': 5, '/evidence-truman-ev-seahaven-design': 5, '/evidence-truman-ev-cocoa-subtitles': 7, '/evidence-truman-ev-knife-call': 7, '/evidence-truman-ev-marlon-retake': 7, '/evidence-truman-ev-sylvia': 3, '/evidence-truman-ev-trutalk': 5, '/evidence-truman-ev-album': 3, '/evidence-truman-ev-knife-tools': 12, '/evidence-truman-ev-meryl-held': 7, '/evidence-truman-ev-mococoa': 3, '/evidence-truman-ev-beer': 2, '/evidence-truman-ev-marlon': 6, '/evidence-truman-ev-reunion': 3, '/evidence-truman-ev-knife': 5, '/evidence-truman-ev-fingers': 4, '/evidence-truman-ev-wall': 5, '/evidence-truman-ev-dialog': 4, '/evidence-truman-ev-storm': 4, '/evidence-truman-ev-setting-sail': 3, '/evidence-truman-ev-sail-139': 2, '/evidence-truman-ev-exit': 6, '/evidence-truman-ev-nocamera': 3, '/evidence-truman-ev-nothing-left': 2, '/evidence-truman-ev-born-live': 3, '/evidence-truman-ev-camera-count': 1, '/evidence-truman-ev-reunion-amnesia': 1, '/evidence-truman-ev-cuesun': 1, '/evidence-truman-ev-guards': 2, '/evidence-truman-ev-tools-subtitles': 2, '/evidence-truman-ev-escape': 2} dests ['/article-top', '/article-verdict', '/main', '/truman-article-biblical', '/truman-article-bonds', '/truman-article-cast', '/truman-article-craft', '/truman-article-decision', '/truman-article-machine', '/truman-article-method', '/truman-article-morality', '/truman-article-props', '/truman-article-verdict']
+## PDF pages (docs/115-AUDIT-EVIDENCE/print-pages.py)
+print-fixed/none.pdf: pages 5; digest on no page
+    appendix title: 0 page(s) []
+    dossier title: 0 page(s) []
+    how to read: 0 page(s) []
+    scenes and timecodes: 0 page(s) []
+    path from claim to source: 0 page(s) []
+    one choice, different conditions: 0 page(s) []
+    scene ids: 0 page(s) []
+    evidence ids: 0 page(s) []
+print-fixed/minor.pdf: pages 15; digest on no page
+    appendix title: 0 page(s) []
+    dossier title: 0 page(s) []
+    how to read: 0 page(s) []
+    scenes and timecodes: 0 page(s) []
+    path from claim to source: 0 page(s) []
+    one choice, different conditions: 0 page(s) []
+    scene ids: 0 page(s) []
+    evidence ids: 0 page(s) []
+print-fixed/full.pdf: pages 77; digest on [77]
+    appendix title: 0 page(s) []
+    dossier title: 0 page(s) []
+    how to read: 0 page(s) []
+    scenes and timecodes: 0 page(s) []
+    path from claim to source: 0 page(s) []
+    one choice, different conditions: 0 page(s) []
+    scene ids: 0 page(s) []
+    evidence ids: 0 page(s) []
