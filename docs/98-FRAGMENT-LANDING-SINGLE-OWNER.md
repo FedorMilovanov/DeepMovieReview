@@ -269,6 +269,30 @@ longer a defect in the product or in the audit. Its history on this PR, in order
    bounded readiness barrier was added — readiness only, the baseline is not
    retried, no timeout relaxed, a 5xx is not ready, and an absent server still
    fails.
+   The barrier as first written was wrong in two ways, both found after it was
+   pushed, and both fixed in `7fb74eb0`:
+   - **It sat after the failure it was meant to prevent.** The article and route
+     baselines ran before it, so a server 800 ms late still failed the *first*
+     fetch with zero readiness attempts spent. The comment above the call claimed
+     "before any baseline"; the code said otherwise. The witness's reproduction
+     — start the server booting, do not await it, then fetch — throws with `0`
+     requests recorded on the old order and succeeds on the new one. Ordering is
+     now pinned by a byte-offset guard, because "the helper works" never proved
+     "the helper is called in the right place"; removing the call site is caught
+     by the guard, and so is moving it back.
+   - **It could spend 210 s per attempt.** `40 × (250 ms + 5000 ms)` is 420 s
+     across the two attempts, in a job whose cap is 75 minutes and whose earlier
+     steps eat most of it — a budget that read as generous and was actually most
+     of the job. `timeoutMs` is now 500 ms: 30 s per attempt, 60 s total, with
+     the bound asserted by a test rather than left to arithmetic nobody rechecks.
+     Measured directly: a live server is reached in 5.3 s, an absent one is given
+     up on in 10.0 s.
+
+   The witness's full matrix is now committed as tests against the real helpers —
+   delayed start reached, 503 never ready, root 200 with a 503 route marker still
+   failing closed, root 200 with a 503 article route still failing closed. Its
+   caveat is adopted as this document's own limit: a 200 on `/` proves a socket
+   answered, not that the routes are ready or that the port is ours.
 2. **Run 2** got past that fetch and died inside XCTest with `SIGTERM`/`timedOut`
    on the isolated retry device. That job's logs and artifacts are not
    downloadable from this sandbox, so the cause of *that* run is not claimed.
