@@ -649,6 +649,8 @@ test("rendered contrast saves the exact PNG pair and pixel geometry for a failed
     assert.equal(manifest.original.sha256, files.originalSha256);
     assert.equal(manifest.background.sha256, files.backgroundSha256);
     const inspection = inspectContrastCapture(join(directory, files.capture));
+    assert.deepEqual(inspection.captureError, { name: "AssertionError", message: "Background PNG must be opaque" });
+    assert.equal(inspection.leakedBoxIds, null, "a failed capture does not claim completed isolation");
     assert.equal(inspection.background.alpha.nonOpaquePixels, 1);
     assert.deepEqual(inspection.background.alpha.firstNonOpaque, { x: 0, y: 0, alpha: 254 });
     assert.equal(inspection.sampledRanges[0].nonOpaquePixels, 1);
@@ -724,6 +726,14 @@ test("contrast capture CLI summarizes nested artifact directories and fails on a
       details("webkit-valid", "foreground-leak-check-complete"));
     writeContrastCapture(mixedPairs, "webkit-invalid", original, damaged,
       details("webkit-invalid", "background-validation-error", "Background PNG must be opaque"));
+    const incompleteFiles = writeContrastCapture(mixedPairs, "webkit-incomplete", original, opaque,
+      details("webkit-incomplete", "foreground-leak-check-complete"));
+    const incompletePath = join(mixedPairs, incompleteFiles.capture);
+    const incompleteManifest = JSON.parse(readFileSync(incompletePath, "utf8"));
+    delete incompleteManifest.leakedBoxIds;
+    writeFileSync(incompletePath, JSON.stringify(incompleteManifest));
+    writeContrastCapture(mixedPairs, "webkit-contradictory", original, opaque,
+      details("webkit-contradictory", "foreground-leak-check-complete", "Unexpected stored capture error"));
     writeFileSync(join(mixedPairs, "webkit-corrupt-capture.json"), "not JSON");
     writeFileSync(join(root, "mixed", "a11y-report", "summary.json"), "{}");
 
@@ -747,12 +757,21 @@ test("contrast capture CLI summarizes nested artifact directories and fails on a
     assert.equal(mixed.status, 1, mixed.stderr);
     const mixedReport = JSON.parse(mixed.stdout);
     assert.deepEqual(mixedReport.summary, {
-      total: 3, inspected: 2, passed: 1, failed: 2,
+      total: 5, inspected: 4, passed: 1, failed: 4,
       backgroundNonOpaquePixels: 1, sampledNonOpaquePixels: 1,
     });
     const invalid = mixedReport.captures.find(capture => capture.scan === "webkit-invalid");
     assert.equal(invalid.captureIntegrityPassed, false);
+    assert.deepEqual(invalid.captureError, { name: "AssertionError", message: "Background PNG must be opaque" });
     assert.equal(invalid.anomalousRanges[0].firstNonOpaque.alpha, 254);
+    const incomplete = mixedReport.captures.find(capture => capture.scan === "webkit-incomplete");
+    assert.equal(incomplete.captureIntegrityPassed, false);
+    assert.equal(incomplete.isolationPassed, false);
+    assert.equal(incomplete.leakedBoxIds, null);
+    const contradictory = mixedReport.captures.find(capture => capture.scan === "webkit-contradictory");
+    assert.equal(contradictory.captureIntegrityPassed, false);
+    assert.equal(contradictory.isolationPassed, false);
+    assert.deepEqual(contradictory.captureError, { name: "AssertionError", message: "Unexpected stored capture error" });
     const corrupt = mixedReport.captures.find(capture => capture.manifest.endsWith("webkit-corrupt-capture.json"));
     assert.equal(corrupt.captureIntegrityPassed, false);
     assert.match(corrupt.error, /JSON/);

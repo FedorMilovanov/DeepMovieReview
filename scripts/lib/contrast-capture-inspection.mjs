@@ -82,7 +82,9 @@ export function inspectContrastCapture(manifestPath) {
   const background = frameDescriptor(directory, "Background", manifest.background, viewport);
   const sampledRanges = manifest.boxes.map(box => summarizeSample(background.image, box));
   const sampledNonOpaquePixels = sampledRanges.reduce((sum, range) => sum + range.nonOpaquePixels, 0);
-  const isolationPassed = manifest.status === "foreground-leak-check-complete" && !(manifest.leakedBoxIds?.length);
+  const leakedBoxIds = Array.isArray(manifest.leakedBoxIds) ? manifest.leakedBoxIds : null;
+  const captureError = manifest.error ?? null;
+  const isolationPassed = manifest.status === "foreground-leak-check-complete" && leakedBoxIds?.length === 0 && captureError === null;
   const sampledPixelsOpaque = sampledRanges.every(range => range.nonOpaquePixels === 0);
   const summarizeFrame = ({ file, sha256, width, height, alpha }) => ({ file, sha256, width, height, alpha });
   return {
@@ -94,6 +96,8 @@ export function inspectContrastCapture(manifestPath) {
     tile: manifest.tile,
     phase: manifest.phase,
     status: manifest.status,
+    captureError,
+    leakedBoxIds,
     original: summarizeFrame(original),
     background: summarizeFrame(background),
     sampledRanges,

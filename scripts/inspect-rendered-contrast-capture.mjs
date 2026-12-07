@@ -33,6 +33,8 @@ function inspectDirectory(directory) {
         tile: report.tile,
         phase: report.phase,
         status: report.status,
+        captureError: report.captureError,
+        leakedBoxIds: report.leakedBoxIds,
         backgroundNonOpaquePixels: report.background.alpha.nonOpaquePixels,
         sampledRanges: report.sampledRanges.length,
         sampledNonOpaquePixels: report.sampledNonOpaquePixels,
