@@ -1,0 +1,57 @@
+{
+  "variant": "after",
+  "results": [
+    {
+      "label": "server-starts-later",
+      "phase": "fetching independent FULL and NONE HTML baselines",
+      "error": {
+        "message": "Native HTML baseline failed: http://127.0.0.1:3213/films/the-truman-show?spoilers=full",
+        "cause": "fetch failed"
+      },
+      "requests": [
+        "/films/the-truman-show?spoilers=full",
+        "/films/the-truman-show"
+      ]
+    },
+    {
+      "label": "barrier-positive-control",
+      "available": true,
+      "attempts": 17,
+      "eventualRootStatus": 200
+    },
+    {
+      "label": "article-ready-but-marker-503",
+      "phase": "fetching native menu route marker baselines",
+      "error": {
+        "message": "Native HTML baseline failed: http://127.0.0.1:3213/films",
+        "cause": "Native baseline must be a real response: http://127.0.0.1:3213/films\n\n503 !== 200\n"
+      },
+      "requests": [
+        "/films/the-truman-show?spoilers=full",
+        "/films/the-truman-show",
+        "/",
+        "/films",
+        "/films/the-truman-show/making"
+      ]
+    },
+    {
+      "label": "root-ready-but-article-503",
+      "phase": "fetching independent FULL and NONE HTML baselines",
+      "error": {
+        "message": "Native HTML baseline failed: http://127.0.0.1:3213/films/the-truman-show?spoilers=full",
+        "cause": "Native baseline must be a real response: http://127.0.0.1:3213/films/the-truman-show?spoilers=full\n\n503 !== 200\n"
+      },
+      "requests": [
+        "/films/the-truman-show?spoilers=full",
+        "/films/the-truman-show"
+      ]
+    },
+    {
+      "label": "standalone-503-control",
+      "attempts": 3,
+      "pauses": 3,
+      "error": "Native server never became ready at http://127.0.0.1:3213",
+      "cause": "Native server answered 503 for http://127.0.0.1:3213/"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+✔ initial Simulator navigation recovery never retries input and never masks other errors (4.60621ms)
+✖ Swift CodeQL gate rejects findings, extraction failures and vacuous reports (5.835759ms)
+✔ SafariDriver evidence retains only validated simulator identity (0.805052ms)
+✔ simctl diagnostics preserve failure without treating command completion as page arrival (0.688627ms)
+✔ menu readiness barrier waits for a fresh observed route without treating it as a passing tap (2.767779ms)
+✔ native readiness barrier rejects stale articles and requires a new FULL document at each stage (4.685746ms)
+✔ four native menus require distinct ordered documents and uninterrupted trusted open/close touches (7.871754ms)
+✔ menu navigation errors are never accepted without the subsequent distinct exact page (0.853363ms)
+✔ native gesture acceptance requires ordered trusted touch, real scroll and a visible rail activation (5.139159ms)
+✔ native spoiler trace requires one completed trusted touch and the exact independent NONE projection (3.936425ms)
+✔ Safari bootstrap observes host-launched foreground and closes only real native onboarding (0.292066ms)
+✔ native scene lookup retains the complete accessible name and emits failure diagnostics (0.347989ms)
+✔ native scene trace requires trusted touches, the real disclosure, visible evidence and NONE projection (5.765817ms)
+✔ native route markers match the XCTest source and must exist in rendered HTML, not scripts (0.630977ms)
+✔ only a narrow, correlated menu cancellation can trigger one independent Simulator rerun (2.905486ms)
+✔ fresh CI Simulator runs the complete callback once, uses another UDID and always deletes it (1.163031ms)
+✔ OS touch diagnostics are bounded, retain cancellation provenance and never infer a cause (0.825184ms)
+✔ touch forensics selects exactly the failed device archive and stays diagnostic-only (0.93251ms)
+✖ historical iOS recovery validates provenance and publishes only a neutral diagnostic (2.182492ms)
+✔ a failed driver allows only one independent gesture on an established booted simulator (0.161407ms)
+✔ XCTest evidence must contain exactly one passed, unskipped test on the chosen iOS Simulator (0.569544ms)
+✔ XCTest exports only the explicitly named screenshots, not arbitrary failure images (0.597914ms)
+✔ loopback observer is valid JavaScript, is passive and requires a fresh token (198.879937ms)
+✔ loopback proxy distinguishes client-aborted navigations from upstream resets (15.847472ms)
+✔ native Simulator screenshot retries only ETIMEDOUT and still requires a valid PNG (0.728305ms)
+✔ native baseline failures retain the URL and nested transport cause without retry (1.449468ms)
+✔ native gesture audit waits for the server it spawned before any baseline (0.423694ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 25
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 399.518301
+
+✖ failing tests:
+
+test at tests/ios-gesture.test.mjs:87:1
+✖ Swift CodeQL gate rejects findings, extraction failures and vacuous reports (5.835759ms)
+  Error: Command failed: git ls-files -- *.swift
+  fatal: not a git repository (or any of the parent directories): .git
+  
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at checkExecSyncError (node:child_process:1010:11)
+      at execFileSync (node:child_process:1046:15)
+      at trackedSwiftSources (file:///tmp/sextant71/after/scripts/check-swift-codeql.mjs:12:17)
+      at validateSwiftCodeQL (file:///tmp/sextant71/after/scripts/check-swift-codeql.mjs:17:65)
+      at TestContext.<anonymous> (file:///tmp/sextant71/after/tests/ios-gesture.test.mjs:100:20)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18) {
+    status: 128,
+    signal: null,
+    output: [ null, '', 'fatal: not a git repository (or any of the parent directories): .git\n' ],
+    pid: 1657,
+    stdout: '',
+    stderr: 'fatal: not a git repository (or any of the parent directories): .git\n'
+  }
+
+test at tests/ios-gesture.test.mjs:584:1
+✖ historical iOS recovery validates provenance and publishes only a neutral diagnostic (2.182492ms)
+  Error: Command failed: git rev-parse HEAD
+  fatal: not a git repository (or any of the parent directories): .git
+  
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at checkExecSyncError (node:child_process:1010:11)
+      at execFileSync (node:child_process:1046:15)
+      at TestContext.<anonymous> (file:///tmp/sextant71/after/tests/ios-gesture.test.mjs:603:21)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12) {
+    status: 128,
+    signal: null,
+    output: [ null, '', 'fatal: not a git repository (or any of the parent directories): .git\n' ],
+    pid: 1665,
+    stdout: '',
+    stderr: 'fatal: not a git repository (or any of the parent directories): .git\n'
+  }

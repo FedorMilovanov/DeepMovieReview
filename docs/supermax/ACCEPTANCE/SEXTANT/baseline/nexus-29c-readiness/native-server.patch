@@ -1,0 +1,110 @@
+diff --git a/scripts/lib/ios-xctest-gesture.mjs b/scripts/lib/ios-xctest-gesture.mjs
+index 90adaae..bc129ca 100644
+--- a/scripts/lib/ios-xctest-gesture.mjs
++++ b/scripts/lib/ios-xctest-gesture.mjs
+@@ -25,6 +25,38 @@ export function validateNativeRouteMarker(html, marker) {
+ // Preserve the exact failing baseline and nested fetch cause. Never retry or
+ // accept cached/synthetic HTML when an independent production response fails.
+ export const NATIVE_BASELINE_TIMEOUT_MS = 60000;
++
++/**
++ * Wait for the production server this audit spawned to answer at all.
++ *
++ * `ios-safari-audit.mjs` starts `next start` on :3213 and then spends minutes
++ * booting a Simulator before any request. Nothing waited for the port: on the
++ * first CI run of this branch the baseline fetch for /films failed before the
++ * server had answered, so the job died claiming the route was missing while the
++ * page was fine. This is a readiness barrier only — it does not retry the
++ * baseline, relax a timeout, or accept a cached response. If the server never
++ * answers, the original error is still what surfaces.
++ */
++export async function waitForNativeServer(base, {
++  request = fetch,
++  attempts = 40,
++  pause = () => delay(250),
++  timeoutMs = 5000,
++} = {}) {
++  let lastError;
++  for (let attempt = 0; attempt < attempts; attempt++) {
++    try {
++      const response = await request(`${base}/`, { signal: AbortSignal.timeout(timeoutMs) });
++      if (response.ok) return;
++      lastError = new Error(`Native server answered ${response.status} for ${base}/`);
++    } catch (error) {
++      lastError = error;
++    }
++    await pause();
++  }
++  throw new Error(`Native server never became ready at ${base}`, { cause: lastError });
++}
++
+ export async function nativeBaselineHtml(url, { request = fetch } = {}) {
+   try {
+     const response = await request(url, { signal: AbortSignal.timeout(NATIVE_BASELINE_TIMEOUT_MS) });
+@@ -215,6 +247,12 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
+       expectedSectionIds.every((id, index) => id === fullSectionIds[index]) && !expectedSectionIds.includes(fullSectionIds.at(-1)),
+     "NONE SSR must be a proper prefix of FULL SSR");
+     report.spoilerBaseline = { fullSectionIds, expectedSectionIds, lastSectionId: fullSectionIds.at(-1) };
++    report.phase = "waiting for the production server this audit spawned";
++    // Before any baseline: the audit starts `next start` itself and nothing else
++    // in the job waits for it. Measured cause on the first CI run of this branch:
++    // the /films baseline fetch failed before the server answered, and the job
++    // reported a missing route on a page that renders.
++    await waitForNativeServer("http://127.0.0.1:3213");
+     report.phase = "fetching native menu route marker baselines";
+     await Promise.all(Object.entries(nativeRouteMarkers).map(([route, marker]) =>
+       routeMarkerBaseline("http://127.0.0.1:3213", route, marker)));
+diff --git a/tests/ios-gesture.test.mjs b/tests/ios-gesture.test.mjs
+index 9993d83..38ebac4 100644
+--- a/tests/ios-gesture.test.mjs
++++ b/tests/ios-gesture.test.mjs
+@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
+ import { join } from "node:path";
+ import { nativeArticlePath, nativeMenuRoutes, nativeScenePath, nativeObservationScript, selectNativeGestureAttachments, startNativeObservationProxy,
+   validateNativeGestureTrace, validateNativeMenuSequence, validateNativeMenuTrace, validateNativeSceneTrace, validateNativeSpoilerTrace, validateXCTestSummary } from "../scripts/lib/ios-gesture-probe.mjs";
+-import { nativeMenuBarrierReady, nativePageBarrierReady, nativeRouteMarkers, openInitialNativePage, shouldRunGestureAfterDriverFailure, simctlCommandOutcome, validateMenuNavigationOutcome, validateNativeRouteMarker, validateSceneNavigationOutcome, validateSpoilerNavigationOutcome } from "../scripts/lib/ios-xctest-gesture.mjs";
++import { nativeMenuBarrierReady, nativePageBarrierReady, nativeRouteMarkers, openInitialNativePage, waitForNativeServer, shouldRunGestureAfterDriverFailure, simctlCommandOutcome, validateMenuNavigationOutcome, validateNativeRouteMarker, validateSceneNavigationOutcome, validateSpoilerNavigationOutcome } from "../scripts/lib/ios-xctest-gesture.mjs";
+ import { cancelledTouchWindow, collectTouchDiagnostics, touchLogExcerpt } from "../scripts/lib/ios-touch-diagnostics.mjs";
+ import { retryableSimulatorCancellation } from "../scripts/lib/ios-cancellation-retry.mjs";
+ import { withFreshGestureSimulator } from "../scripts/lib/ios-fresh-simulator.mjs";
+@@ -793,3 +793,40 @@ test("native baseline failures retain the URL and nested transport cause without
+     return new Response("<main>real baseline</main>", { headers: { "content-type": "text/html; charset=utf-8" } });
+   } }), "<main>real baseline</main>");
+ });
++
++
++test("native gesture audit waits for the server it spawned before any baseline", async () => {
++  // The first CI run of this branch died claiming /films had no route marker,
++  // because the audit starts `next start` itself and nothing waited for it. The
++  // barrier must resolve as soon as a real server answers, and must still fail
++  // when nothing does — a readiness wait that swallows that is worse than none.
++  const answers = { ok: true, status: 200 };
++  let calls = 0;
++  await waitForNativeServer("http://127.0.0.1:3213", {
++    request: async () => { calls++; return answers; },
++    pause: () => Promise.resolve(),
++  });
++  assert.equal(calls, 1, "one successful probe is enough");
++
++  let retried = 0;
++  await assert.rejects(
++    waitForNativeServer("http://127.0.0.1:3213", {
++      request: async () => { retried++; throw new Error("ECONNREFUSED"); },
++      attempts: 4,
++      pause: () => Promise.resolve(),
++    }),
++    /never became ready/,
++    "an absent server is still a failure",
++  );
++  assert.equal(retried, 4, "it retries, then gives up");
++
++  await assert.rejects(
++    waitForNativeServer("http://127.0.0.1:3213", {
++      request: async () => ({ ok: false, status: 500 }),
++      attempts: 2,
++      pause: () => Promise.resolve(),
++    }),
++    /never became ready/,
++    "a server answering with errors is not ready",
++  );
++});

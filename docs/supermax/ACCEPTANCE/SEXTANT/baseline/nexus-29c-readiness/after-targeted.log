@@ -1,0 +1,10 @@
+✔ native baseline failures retain the URL and nested transport cause without retry (6.99992ms)
+✔ native gesture audit waits for the server it spawned before any baseline (0.811836ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112.451166

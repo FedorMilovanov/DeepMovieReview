@@ -1,0 +1,18 @@
+--- a/scripts/lib/ios-xctest-gesture.mjs
++++ b/scripts/lib/ios-xctest-gesture.mjs
+@@ -238,6 +238,7 @@
+     // These are fresh responses from the same build, not hard-coded section
+     // counts. The native FULL document and the reached NONE document must each
+     // match their respective baseline exactly.
++    await waitForNativeServer("http://127.0.0.1:3213");
+     report.phase = "fetching independent FULL and NONE HTML baselines";
+     const base = `http://127.0.0.1:3213${nativeArticlePath}`;
+     const [fullSectionIds, expectedSectionIds] = await Promise.all([
+@@ -252,7 +253,6 @@
+     // in the job waits for it. Measured cause on the first CI run of this branch:
+     // the /films baseline fetch failed before the server answered, and the job
+     // reported a missing route on a page that renders.
+-    await waitForNativeServer("http://127.0.0.1:3213");
+     report.phase = "fetching native menu route marker baselines";
+     await Promise.all(Object.entries(nativeRouteMarkers).map(([route, marker]) =>
+       routeMarkerBaseline("http://127.0.0.1:3213", route, marker)));
