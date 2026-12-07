@@ -62,6 +62,80 @@
     "documentArticleCitingRegionsBySpoilerLevel": [4, 18, 49, 103, 115],
     "documentArticleReadingsAtFull": 0,
     "currentReportUncitedRecords": [],
-    "documentNamedUncitedRecord": "truman-ev-ferry"
+    "documentNamedUncitedRecord": "truman-ev-ferry",
+    "currentReportUngradedByPackageRoot": {
+      "article": 119,
+      "modules": 59,
+      "investigation": 32,
+      "scenes": 24,
+      "comparison": 14,
+      "total": 248
+    },
+    "documentedOlderCensus": {
+      "article": 115,
+      "moduleLevelRows": 59,
+      "sceneLensReadings": 6,
+      "investigation": 0,
+      "comparison": 14,
+      "total": 194
+    },
+    "reconciledDelta": {
+      "article": 4,
+      "sceneLensReadings": 18,
+      "investigation": 32,
+      "total": 54
+    },
+    "articleRegionsAdded": [
+      "truman-article-method-1",
+      "truman-article-method-2",
+      "truman-article-machine-5",
+      "truman-article-duel-promise-ethics"
+    ],
+    "sceneLensExpansion": {
+      "existingSceneLensReadings": 6,
+      "addedScenes": ["truman-sc-paranoia", "truman-sc-mococoa", "truman-sc-final-act"],
+      "readingsPerAddedScene": 6,
+      "addedLensReadings": 18,
+      "source": "src/data/films/the-truman-show-canonical.ts:140-225,263"
+    },
+    "investigationRows": {
+      "count": 32,
+      "packageFieldSource": "src/data/films/the-truman-show-canonical.ts:15,288",
+      "readerSurface": "/films/the-truman-show/dive"
+    },
+    "currentScopeInterpretation": "The 194 documented census matches the older projection. The candidate package adds four article regions, three six-lens scene readings, and 32 evidence-bearing investigation rows; 248 is reconciled by +4 +18 +32, so the 194 documentation is stale rather than the current total being an audit-count error."
+  },
+  "editorialContract": {
+    "source": "https://github.com/FedorMilovanov/DeepMovieReview/issues/152#issuecomment-7258619791",
+    "statedBoundary": "The article is the primary reader surface; do not choose to show the whole dossier or score the prose of every article paragraph without a MAX1/SUPER contract.",
+    "candidateBehavior": "ClaimLedgerNote prints derived confidence text after supported article paragraphs.",
+    "candidateTestStatus": "The candidate test comments still describe neutral notes as an open editorial question.",
+    "classification": "Confirmed behavior / documented contract conflict; owner decision remains open, so not an unconditional product-defect verdict."
+  },
+  "trumanEvFerrySurfaceCheck": {
+    "recordId": "truman-ev-ferry",
+    "route": "/films/the-truman-show/dive",
+    "routeIndexing": "noindex, but reachable from the article",
+    "articleEntryLabel": "Начать погружение →",
+    "projectedSpoilerLevel": "MINOR",
+    "actSlug": "craft-fear",
+    "actEvidenceIncludesRecord": true,
+    "factorId": "factor-water-fear",
+    "factorEvidenceIds": ["truman-ev-drowning", "truman-ev-ferry"],
+    "projectedCard": {
+      "label": "Трап парома",
+      "timecode": "00:07:39",
+      "sceneId": "truman-sc-aquaphobia",
+      "basisMaterial": "frames",
+      "basisOutcome": "seen",
+      "dossierAnchorHref": "/films/the-truman-show?spoilers=minor#evidence-truman-ev-ferry"
+    },
+    "renderingPath": [
+      "src/app/films/[slug]/dive/page.tsx",
+      "src/components/investigation/film-quest-engine.tsx",
+      "src/components/investigation/act-mechanic.tsx",
+      "src/components/investigation/evidence-panel.tsx"
+    ],
+    "conclusion": "A user-reachable DIVE act cites and displays this record at MINOR. The package-wide 0-uncited result is not a demonstrated false negative for truman-ev-ferry; docs/73 should distinguish canonical article/dossier citations from the DIVE surface."
   }
 }
