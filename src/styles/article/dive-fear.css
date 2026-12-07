@@ -17,6 +17,7 @@
 @keyframes fearWaterDrift { from { transform:translateX(-1%) scaleY(.985); } to { transform:translateX(1%) scaleY(1.015); } }
 @media (max-width:760px) {
   .diveRoomRail { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .diveRoomRail .diveRailFuture { grid-column:1/-1; }
   .fearStage { position:relative; top:auto; }
   .fearWaterField { height: min(45vh, 300px); }
   .fearStage > p { padding:.5rem .75rem; }

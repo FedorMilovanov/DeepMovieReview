@@ -93,8 +93,36 @@
   color: var(--ink-3);
 }
 
+/* The verdict section pairs the rendered core with the measured facets: the
+   panel is the same artifact the film page shows, not a second visual language. */
+.articleVerdictBody {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.6fr);
+  gap: clamp(1.4rem, 3vw, 2.6rem);
+  align-items: stretch;
+  margin-bottom: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.articleVerdictCore {
+  position: relative;
+  min-height: 16.25rem;
+  border: 1px solid var(--stroke-default);
+  background: radial-gradient(circle at 50% 45%, rgb(143 32 39 / 0.14), transparent 62%), var(--surface-1);
+  overflow: hidden;
+}
+
 .articleVerdictGrid {
   margin: 0;
+}
+
+@media (max-width: 720px) {
+  .articleVerdictBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .articleVerdictCore {
+    min-height: 12.5rem;
+  }
 }
 
 @media screen {
