@@ -46,7 +46,7 @@ test("observer classification distinguishes a post-input callback from cleanup",
   );
 });
 
-test("runtime contracts expose data and observer failures while accepting aligned focus", () => {
+test("runtime contracts flag data, observer and keyboard-focus failures while accepting direct hash landing", () => {
   const observed = {
     saveData: {
       connection: { saveData: true },
@@ -58,27 +58,34 @@ test("runtime contracts expose data and observer failures while accepting aligne
       classification: { remainsActiveAfterInput: true },
     },
     focusProbe: {
-      candidate: {
+      initialDeepLink: {
         afterHydration: {
           hash: "#truman-article-bonds",
           active: { id: "truman-article-bonds" },
           alignmentErrorPx: 1.5,
         },
       },
+      afterKeyboardInput: {
+        keyboardTabs: 3,
+        beforeHydration: { active: { focusKey: "SUMMARY|support", focusable: true } },
+        afterHydration: { active: { focusKey: "SECTION|truman-article-bonds", focusable: false } },
+      },
     },
   };
   assert.deepEqual(
     assessBrowserContracts(observed).map(({ status }) => status),
-    ["FAIL", "FAIL", "PASS"],
+    ["FAIL", "FAIL", "PASS", "FAIL"],
   );
 
   const compliant = structuredClone(observed);
   compliant.saveData.videoRequests = [];
   compliant.saveData.videoResponses = [];
   compliant.readerObserver.classification.remainsActiveAfterInput = false;
-  compliant.focusProbe.candidate.afterHydration.alignmentErrorPx = -1;
+  compliant.focusProbe.initialDeepLink.afterHydration.alignmentErrorPx = -1;
+  compliant.focusProbe.afterKeyboardInput.afterHydration.active.focusKey =
+    compliant.focusProbe.afterKeyboardInput.beforeHydration.active.focusKey;
   assert.deepEqual(
     assessBrowserContracts(compliant).map(({ status }) => status),
-    ["PASS", "PASS", "PASS"],
+    ["PASS", "PASS", "PASS", "PASS"],
   );
 });

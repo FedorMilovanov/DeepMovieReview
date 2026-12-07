@@ -46,20 +46,20 @@
         "contentLength": "1757847"
       },
       {
-        "url": "http://127.0.0.1:3243/covers/truman-show-motion.mp4",
-        "state": "finished",
-        "status": 206,
-        "bytes": 4547607,
-        "contentRange": "bytes 0-4547606/4547607",
-        "contentLength": "4547607"
-      },
-      {
         "url": "http://127.0.0.1:3243/covers/cinematic-nocturnal-light.mp4",
         "state": "finished",
         "status": 206,
         "bytes": 2901640,
         "contentRange": "bytes 0-2901639/2901640",
         "contentLength": "2901640"
+      },
+      {
+        "url": "http://127.0.0.1:3243/covers/truman-show-motion.mp4",
+        "state": "finished",
+        "status": 206,
+        "bytes": 4547607,
+        "contentRange": "bytes 0-4547606/4547607",
+        "contentLength": "4547607"
       }
     ],
     "totalResponseBodyBytes": 9207094,
@@ -153,10 +153,77 @@
   },
   "focusProbe": {
     "scriptDelayMs": 1200,
-    "candidate": {
-      "label": "candidate",
+    "initialDeepLink": {
+      "label": "initial-deep-link",
       "status": 200,
       "scriptsSeen": 13,
+      "keyboardTabs": 0,
+      "pre": {
+        "readyState": "interactive",
+        "hash": "#truman-article-bonds",
+        "scrollY": 71
+      },
+      "beforeHydration": {
+        "readyState": "interactive",
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "className": "",
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n ",
+          "href": null,
+          "focusKey": "[\"BODY\",\"\",\"\",\"<style>\\n            .heroEnter .eyebrow,\\n            .heroEnter .heroCopy > *,\\n \",null]",
+          "focusable": false,
+          "section": null,
+          "rect": {
+            "x": 0,
+            "y": -115,
+            "width": 390,
+            "height": 55824.625,
+            "top": -115,
+            "right": 390,
+            "bottom": 55709.625,
+            "left": 0
+          }
+        },
+        "hash": "#truman-article-bonds",
+        "scrollY": 115,
+        "targetTop": 15068.53125
+      },
+      "afterHydration": {
+        "readyState": "complete",
+        "experienceMode": "auto",
+        "active": {
+          "tag": "SECTION",
+          "id": "truman-article-bonds",
+          "className": "sectionShell sectionRule articleSection",
+          "text": "04 / СвязиЛюбовь и дружба, в которых нельзя сказать правдуУ брака есть спонсор, ",
+          "href": null,
+          "focusKey": "[\"SECTION\",\"truman-article-bonds\",\"sectionShell sectionRule articleSection\",\"04 / СвязиЛюбовь и дружба, в которых нельзя сказать правдуУ брака есть спонсор, \",null]",
+          "focusable": false,
+          "section": "truman-article-bonds",
+          "rect": {
+            "x": 19.5,
+            "y": 173.53125,
+            "width": 351,
+            "height": 9130.625,
+            "top": 173.53125,
+            "right": 370.5,
+            "bottom": 9304.15625,
+            "left": 19.5
+          }
+        },
+        "hash": "#truman-article-bonds",
+        "scrollY": 14976,
+        "targetTop": 173.53125,
+        "expectedTop": 173.28,
+        "alignmentErrorPx": 0.25124999999999886
+      }
+    },
+    "afterKeyboardInput": {
+      "label": "keyboard-interruption",
+      "status": 200,
+      "scriptsSeen": 13,
+      "keyboardTabs": 3,
       "pre": {
         "readyState": "interactive",
         "hash": "#truman-article-bonds",
@@ -170,21 +237,23 @@
           "className": "",
           "text": "Таймкод и основание",
           "href": null,
+          "focusKey": "[\"SUMMARY\",\"\",\"\",\"Таймкод и основание\",null]",
+          "focusable": true,
           "section": "truman-article-bonds",
           "rect": {
             "x": 34.09375,
-            "y": 17289.21875,
+            "y": 17361.21875,
             "width": 199.5625,
             "height": 44,
-            "top": 17289.21875,
+            "top": 17361.21875,
             "right": 233.65625,
-            "bottom": 17333.21875,
+            "bottom": 17405.21875,
             "left": 34.09375
           }
         },
         "hash": "#truman-article-bonds",
-        "scrollY": 243,
-        "targetTop": 14940.53125
+        "scrollY": 171,
+        "targetTop": 15012.53125
       },
       "afterHydration": {
         "readyState": "complete",
@@ -195,6 +264,8 @@
           "className": "sectionShell sectionRule articleSection",
           "text": "04 / СвязиЛюбовь и дружба, в которых нельзя сказать правдуУ брака есть спонсор, ",
           "href": null,
+          "focusKey": "[\"SECTION\",\"truman-article-bonds\",\"sectionShell sectionRule articleSection\",\"04 / СвязиЛюбовь и дружба, в которых нельзя сказать правдуУ брака есть спонсор, \",null]",
+          "focusable": false,
           "section": "truman-article-bonds",
           "rect": {
             "x": 19.5,
@@ -236,11 +307,19 @@
       "observerStillActive": true
     },
     {
-      "id": "deep-link-focus-and-scroll-land-on-target",
+      "id": "deep-link-initial-focus-and-scroll-land-on-target",
       "status": "PASS",
       "activeTargetId": "truman-article-bonds",
       "alignmentErrorPx": 0.25124999999999886,
       "tolerancePx": 2
+    },
+    {
+      "id": "pre-hydration-keyboard-focus-is-preserved",
+      "status": "FAIL",
+      "keyboardTabPresses": 3,
+      "beforeFocusKey": "[\"SUMMARY\",\"\",\"\",\"Таймкод и основание\",null]",
+      "afterFocusKey": "[\"SECTION\",\"truman-article-bonds\",\"sectionShell sectionRule articleSection\",\"04 / СвязиЛюбовь и дружба, в которых нельзя сказать правдуУ брака есть спонсор, \",null]",
+      "focusChanged": true
     }
   ]
 }

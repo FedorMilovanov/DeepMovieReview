@@ -45,15 +45,26 @@ export function assessBrowserContracts(evidence) {
   const observerStatus = !evidence.readerObserver.stopInvoked
     ? "INCONCLUSIVE"
     : evidence.readerObserver.classification.remainsActiveAfterInput ? "FAIL" : "PASS";
-  const focus = evidence.focusProbe.candidate;
-  const alignmentErrorPx = focus.afterHydration?.alignmentErrorPx;
-  const focusAligned = Boolean(
-    focus.afterHydration?.hash === "#truman-article-bonds" &&
-    focus.afterHydration?.active?.id === "truman-article-bonds" &&
-    Number.isFinite(alignmentErrorPx) &&
-    Math.abs(alignmentErrorPx) <= 2,
+  const initialFocus = evidence.focusProbe.initialDeepLink;
+  const initialAlignmentErrorPx = initialFocus.afterHydration?.alignmentErrorPx;
+  const initialFocusAligned = Boolean(
+    initialFocus.afterHydration?.hash === "#truman-article-bonds" &&
+    initialFocus.afterHydration?.active?.id === "truman-article-bonds" &&
+    Number.isFinite(initialAlignmentErrorPx) &&
+    Math.abs(initialAlignmentErrorPx) <= 2,
   );
-  const focusStatus = focus.error ? "FAIL" : focusAligned ? "PASS" : "FAIL";
+  const initialFocusStatus = initialFocus.error ? "FAIL" : initialFocusAligned ? "PASS" : "FAIL";
+  const keyboardProbe = evidence.focusProbe.afterKeyboardInput;
+  const beforeKeyboardFocus = keyboardProbe.beforeHydration?.active;
+  const afterKeyboardFocus = keyboardProbe.afterHydration?.active;
+  const keyboardFocusAvailable = Boolean(
+    keyboardProbe.keyboardTabs > 0 && beforeKeyboardFocus?.focusable &&
+    typeof beforeKeyboardFocus.focusKey === "string" && typeof afterKeyboardFocus?.focusKey === "string",
+  );
+  const keyboardFocusChanged = keyboardFocusAvailable && beforeKeyboardFocus.focusKey !== afterKeyboardFocus.focusKey;
+  const keyboardFocusStatus = keyboardProbe.error
+    ? "FAIL"
+    : !keyboardFocusAvailable ? "INCONCLUSIVE" : keyboardFocusChanged ? "FAIL" : "PASS";
   return [
     {
       id: "save-data-suppresses-homepage-video",
@@ -69,11 +80,19 @@ export function assessBrowserContracts(evidence) {
       observerStillActive: evidence.readerObserver.classification.remainsActiveAfterInput,
     },
     {
-      id: "deep-link-focus-and-scroll-land-on-target",
-      status: focusStatus,
-      activeTargetId: focus.afterHydration?.active?.id ?? null,
-      alignmentErrorPx: focus.afterHydration?.alignmentErrorPx ?? null,
+      id: "deep-link-initial-focus-and-scroll-land-on-target",
+      status: initialFocusStatus,
+      activeTargetId: initialFocus.afterHydration?.active?.id ?? null,
+      alignmentErrorPx: initialFocus.afterHydration?.alignmentErrorPx ?? null,
       tolerancePx: 2,
+    },
+    {
+      id: "pre-hydration-keyboard-focus-is-preserved",
+      status: keyboardFocusStatus,
+      keyboardTabPresses: keyboardProbe.keyboardTabs,
+      beforeFocusKey: beforeKeyboardFocus?.focusKey ?? null,
+      afterFocusKey: afterKeyboardFocus?.focusKey ?? null,
+      focusChanged: keyboardFocusChanged,
     },
   ];
 }
@@ -317,9 +336,30 @@ async function collectObserverEvidence(browser, candidateUrl) {
   }
 }
 
-async function focusRun(browser, label, baseUrl, route, delayMs) {
+async function focusRun(browser, label, baseUrl, route, delayMs, keyboardTabs) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
+  await page.addInitScript(() => {
+    window.__pr160FocusSnapshot = () => {
+      const active = document.activeElement;
+      const tag = active?.tagName ?? null;
+      const id = active?.id ?? "";
+      const className = typeof active?.className === "string" ? active.className : "";
+      const text = active?.textContent?.trim().slice(0, 80) ?? "";
+      const href = active?.getAttribute?.("href") ?? null;
+      return {
+        tag,
+        id,
+        className,
+        text,
+        href,
+        focusKey: JSON.stringify([tag, id, className, text, href]),
+        focusable: active instanceof HTMLElement && active.tabIndex >= 0,
+        section: active?.closest?.("section.articleSection")?.id ?? null,
+        rect: active?.getBoundingClientRect?.().toJSON?.() ?? null,
+      };
+    };
+  });
   const scripts = [];
   await page.route("**/_next/static/**/*.js", async (routeHandler) => {
     scripts.push(routeHandler.request().url());
@@ -337,30 +377,18 @@ async function focusRun(browser, label, baseUrl, route, delayMs) {
       hash: location.hash,
       scrollY,
     }));
-    for (let index = 0; index < 3; index += 1) await page.keyboard.press("Tab");
-    const beforeHydration = await page.evaluate(() => {
-      const active = document.activeElement;
-      return {
-        readyState: document.readyState,
-        experienceMode: document.documentElement.dataset.experienceMode,
-        active: {
-          tag: active?.tagName ?? null,
-          id: active?.id ?? "",
-          className: typeof active?.className === "string" ? active.className : "",
-          text: active?.textContent?.trim().slice(0, 80) ?? "",
-          href: active?.getAttribute?.("href") ?? null,
-          section: active?.closest?.("section.articleSection")?.id ?? null,
-          rect: active?.getBoundingClientRect?.().toJSON?.() ?? null,
-        },
-        hash: location.hash,
-        scrollY,
-        targetTop: document.querySelector("#truman-article-bonds")?.getBoundingClientRect().top ?? null,
-      };
-    });
+    for (let index = 0; index < keyboardTabs; index += 1) await page.keyboard.press("Tab");
+    const beforeHydration = await page.evaluate(() => ({
+      readyState: document.readyState,
+      experienceMode: document.documentElement.dataset.experienceMode,
+      active: window.__pr160FocusSnapshot(),
+      hash: location.hash,
+      scrollY,
+      targetTop: document.querySelector("#truman-article-bonds")?.getBoundingClientRect().top ?? null,
+    }));
     await page.waitForFunction(() => document.documentElement.dataset.experienceMode !== undefined, null, { timeout: 20000 });
     await page.waitForTimeout(3000);
     const afterHydration = await page.evaluate(() => {
-      const active = document.activeElement;
       const target = document.querySelector("#truman-article-bonds");
       const targetTop = target?.getBoundingClientRect().top ?? null;
       const expectedTop = target
@@ -370,15 +398,7 @@ async function focusRun(browser, label, baseUrl, route, delayMs) {
       return {
         readyState: document.readyState,
         experienceMode: document.documentElement.dataset.experienceMode,
-        active: {
-          tag: active?.tagName ?? null,
-          id: active?.id ?? "",
-          className: typeof active?.className === "string" ? active.className : "",
-          text: active?.textContent?.trim().slice(0, 80) ?? "",
-          href: active?.getAttribute?.("href") ?? null,
-          section: active?.closest?.("section.articleSection")?.id ?? null,
-          rect: active?.getBoundingClientRect?.().toJSON?.() ?? null,
-        },
+        active: window.__pr160FocusSnapshot(),
         hash: location.hash,
         scrollY,
         targetTop,
@@ -386,7 +406,7 @@ async function focusRun(browser, label, baseUrl, route, delayMs) {
         alignmentErrorPx: targetTop === null || expectedTop === null ? null : targetTop - expectedTop,
       };
     });
-    return { label, status: 200, scriptsSeen: scripts.length, pre, beforeHydration, afterHydration };
+    return { label, status: 200, scriptsSeen: scripts.length, keyboardTabs, pre, beforeHydration, afterHydration };
   } catch (error) {
     return { label, error: error.message, scriptsSeen: scripts.length };
   } finally {
@@ -417,7 +437,8 @@ async function collectBrowserEvidence() {
       readerObserver: await collectObserverEvidence(browser, candidateUrl),
       focusProbe: {
         scriptDelayMs: 1200,
-        candidate: await focusRun(browser, "candidate", candidateUrl, HASH_ROUTE, 1200),
+        initialDeepLink: await focusRun(browser, "initial-deep-link", candidateUrl, HASH_ROUTE, 1200, 0),
+        afterKeyboardInput: await focusRun(browser, "keyboard-interruption", candidateUrl, HASH_ROUTE, 1200, 3),
       },
       limitations: [
         "Save-Data is injected in Chromium's Network Information API; actual mobile carrier behavior was not tested.",
