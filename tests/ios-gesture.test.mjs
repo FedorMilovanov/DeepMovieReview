@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { nativeArticlePath, nativeMenuRoutes, nativeScenePath, nativeObservationScript, selectNativeGestureAttachments, startNativeObservationProxy,
   validateNativeGestureTrace, validateNativeMenuSequence, validateNativeMenuTrace, validateNativeSceneTrace, validateNativeSpoilerTrace, validateXCTestSummary } from "../scripts/lib/ios-gesture-probe.mjs";
-import { nativeMenuBarrierReady, nativePageBarrierReady, nativeRouteMarkers, openInitialNativePage, shouldRunGestureAfterDriverFailure, simctlCommandOutcome, validateMenuNavigationOutcome, validateNativeRouteMarker, validateSceneNavigationOutcome, validateSpoilerNavigationOutcome } from "../scripts/lib/ios-xctest-gesture.mjs";
+import { nativeMenuBarrierReady, nativePageBarrierReady, nativeRouteMarkers, openInitialNativePage, waitForNativeServer, shouldRunGestureAfterDriverFailure, simctlCommandOutcome, validateMenuNavigationOutcome, validateNativeRouteMarker, validateSceneNavigationOutcome, validateSpoilerNavigationOutcome } from "../scripts/lib/ios-xctest-gesture.mjs";
 import { cancelledTouchWindow, collectTouchDiagnostics, touchLogExcerpt } from "../scripts/lib/ios-touch-diagnostics.mjs";
 import { retryableSimulatorCancellation } from "../scripts/lib/ios-cancellation-retry.mjs";
 import { withFreshGestureSimulator } from "../scripts/lib/ios-fresh-simulator.mjs";
@@ -792,4 +792,41 @@ test("native baseline failures retain the URL and nested transport cause without
     assert.equal(_url, url); assert.ok(options.signal instanceof AbortSignal);
     return new Response("<main>real baseline</main>", { headers: { "content-type": "text/html; charset=utf-8" } });
   } }), "<main>real baseline</main>");
+});
+
+
+test("native gesture audit waits for the server it spawned before any baseline", async () => {
+  // The first CI run of this branch died claiming /films had no route marker,
+  // because the audit starts `next start` itself and nothing waited for it. The
+  // barrier must resolve as soon as a real server answers, and must still fail
+  // when nothing does — a readiness wait that swallows that is worse than none.
+  const answers = { ok: true, status: 200 };
+  let calls = 0;
+  await waitForNativeServer("http://127.0.0.1:3213", {
+    request: async () => { calls++; return answers; },
+    pause: () => Promise.resolve(),
+  });
+  assert.equal(calls, 1, "one successful probe is enough");
+
+  let retried = 0;
+  await assert.rejects(
+    waitForNativeServer("http://127.0.0.1:3213", {
+      request: async () => { retried++; throw new Error("ECONNREFUSED"); },
+      attempts: 4,
+      pause: () => Promise.resolve(),
+    }),
+    /never became ready/,
+    "an absent server is still a failure",
+  );
+  assert.equal(retried, 4, "it retries, then gives up");
+
+  await assert.rejects(
+    waitForNativeServer("http://127.0.0.1:3213", {
+      request: async () => ({ ok: false, status: 500 }),
+      attempts: 2,
+      pause: () => Promise.resolve(),
+    }),
+    /never became ready/,
+    "a server answering with errors is not ready",
+  );
 });

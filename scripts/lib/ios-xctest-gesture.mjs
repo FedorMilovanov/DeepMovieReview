@@ -25,6 +25,38 @@ export function validateNativeRouteMarker(html, marker) {
 // Preserve the exact failing baseline and nested fetch cause. Never retry or
 // accept cached/synthetic HTML when an independent production response fails.
 export const NATIVE_BASELINE_TIMEOUT_MS = 60000;
+
+/**
+ * Wait for the production server this audit spawned to answer at all.
+ *
+ * `ios-safari-audit.mjs` starts `next start` on :3213 and then spends minutes
+ * booting a Simulator before any request. Nothing waited for the port: on the
+ * first CI run of this branch the baseline fetch for /films failed before the
+ * server had answered, so the job died claiming the route was missing while the
+ * page was fine. This is a readiness barrier only — it does not retry the
+ * baseline, relax a timeout, or accept a cached response. If the server never
+ * answers, the original error is still what surfaces.
+ */
+export async function waitForNativeServer(base, {
+  request = fetch,
+  attempts = 40,
+  pause = () => delay(250),
+  timeoutMs = 5000,
+} = {}) {
+  let lastError;
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    try {
+      const response = await request(`${base}/`, { signal: AbortSignal.timeout(timeoutMs) });
+      if (response.ok) return;
+      lastError = new Error(`Native server answered ${response.status} for ${base}/`);
+    } catch (error) {
+      lastError = error;
+    }
+    await pause();
+  }
+  throw new Error(`Native server never became ready at ${base}`, { cause: lastError });
+}
+
 export async function nativeBaselineHtml(url, { request = fetch } = {}) {
   try {
     const response = await request(url, { signal: AbortSignal.timeout(NATIVE_BASELINE_TIMEOUT_MS) });
@@ -215,6 +247,12 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
       expectedSectionIds.every((id, index) => id === fullSectionIds[index]) && !expectedSectionIds.includes(fullSectionIds.at(-1)),
     "NONE SSR must be a proper prefix of FULL SSR");
     report.spoilerBaseline = { fullSectionIds, expectedSectionIds, lastSectionId: fullSectionIds.at(-1) };
+    report.phase = "waiting for the production server this audit spawned";
+    // Before any baseline: the audit starts `next start` itself and nothing else
+    // in the job waits for it. Measured cause on the first CI run of this branch:
+    // the /films baseline fetch failed before the server answered, and the job
+    // reported a missing route on a page that renders.
+    await waitForNativeServer("http://127.0.0.1:3213");
     report.phase = "fetching native menu route marker baselines";
     await Promise.all(Object.entries(nativeRouteMarkers).map(([route, marker]) =>
       routeMarkerBaseline("http://127.0.0.1:3213", route, marker)));
