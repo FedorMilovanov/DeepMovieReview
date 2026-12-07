@@ -1,3 +1,4 @@
+import { maskDeclaredScriptureReferences } from "./scripture-reference";
 import { validateEditorialReview } from "./editorial-review-integrity";
 import { validateDeclaredSpoilerLevels } from "./spoiler-integrity";
 import type {
@@ -232,14 +233,9 @@ function checkProse(
   if (text.length > PROSE_MAX_LENGTH) {
     errors.push(`${path}: prose exceeds ${PROSE_MAX_LENGTH} characters; split it into paragraphs.`);
   }
-  let withoutScripture = text;
-  for (const ref of scriptureRefs) {
-    if (!text.includes(ref)) {
-      errors.push(`${path}: declared Scripture reference "${ref}" does not appear in the text.`);
-      continue;
-    }
-    withoutScripture = withoutScripture.split(ref).join(" ");
-  }
+  const scripture = maskDeclaredScriptureReferences(text, scriptureRefs);
+  errors.push(...scripture.errors.map((error) => `${path}: ${error}`));
+  const withoutScripture = scripture.text;
   const clock = findClockReading(withoutScripture);
   if (clock) {
     errors.push(

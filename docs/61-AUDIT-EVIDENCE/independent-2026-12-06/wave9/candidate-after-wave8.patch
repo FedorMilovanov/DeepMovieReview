@@ -1,0 +1,182 @@
+--- a/src/lib/film-article-integrity.ts
++++ b/src/lib/film-article-integrity.ts
+@@ -1,3 +1,4 @@
++import { maskDeclaredScriptureReferences } from "./scripture-reference";
+ import { validateEditorialReview } from "./editorial-review-integrity";
+ import { validateDeclaredSpoilerLevels } from "./spoiler-integrity";
+ import type {
+@@ -232,14 +233,9 @@
+   if (text.length > PROSE_MAX_LENGTH) {
+     errors.push(`${path}: prose exceeds ${PROSE_MAX_LENGTH} characters; split it into paragraphs.`);
+   }
+-  let withoutScripture = text;
+-  for (const ref of scriptureRefs) {
+-    if (!text.includes(ref)) {
+-      errors.push(`${path}: declared Scripture reference "${ref}" does not appear in the text.`);
+-      continue;
+-    }
+-    withoutScripture = withoutScripture.split(ref).join(" ");
+-  }
++  const scripture = maskDeclaredScriptureReferences(text, scriptureRefs);
++  errors.push(...scripture.errors.map((error) => `${path}: ${error}`));
++  const withoutScripture = scripture.text;
+   const clock = findClockReading(withoutScripture);
+   if (clock) {
+     errors.push(
+--- a/src/lib/film-package.ts
++++ b/src/lib/film-package.ts
+@@ -712,7 +712,9 @@
+       /**
+        * Scripture references that appear verbatim in `text`. Declared so the
+        * validator can tell «Деяния 17:26» from a film timecode: prose may not
+-       * carry a clock reading unless it is a declared Scripture reference.
++       * carry a clock reading unless it is a declared, supported Russian
++       * book-and-verse locator at complete text boundaries. Arbitrary prose
++       * and prefixes of longer clocks cannot use this exception.
+        */
+       scriptureRefs?: string[];
+     }
+--- /dev/null
++++ b/src/lib/scripture-reference.ts
+@@ -0,0 +1,57 @@
++/**
++ * Recognized Russian book names/abbreviations for the article's lexical clock
++ * exception. This is NOT a verse-existence, translation or interpretation check.
++ * New languages/aliases must be added explicitly, never inferred from prose.
++ */
++const BOOK_ALIASES = [
++  "Бытие|Быт.", "Исход|Исх.", "Левит|Лев.", "Числа|Чис.", "Второзаконие|Втор.",
++  "Иисус Навин|Иисуса Навина|Нав.", "Судьи|Суд.", "Руфь|Руф.",
++  "1 Царств|1 Цар.", "2 Царств|2 Цар.", "3 Царств|3 Цар.", "4 Царств|4 Цар.",
++  "1 Паралипоменон|1 Пар.", "2 Паралипоменон|2 Пар.", "Ездра|Езд.", "Неемия|Неем.", "Есфирь|Есф.",
++  "Иов", "Псалом|Псалмы|Псалтирь|Пс.", "Притчи|Притч.", "Екклесиаст|Еккл.", "Песнь песней|Песн.",
++  "Исаия|Ис.", "Иеремия|Иер.", "Плач Иеремии|Плач.", "Иезекииль|Иез.", "Даниил|Дан.",
++  "Осия|Ос.", "Иоиль|Иоил.", "Амос|Ам.", "Авдий|Авд.", "Иона|Ион.", "Михей|Мих.",
++  "Наум|Наум.", "Аввакум|Авв.", "Софония|Соф.", "Аггей|Агг.", "Захария|Зах.", "Малахия|Мал.",
++  "Матфей|Матфея|Мф.", "Марк|Марка|Мк.", "Лука|Луки|Лк.", "Иоанн|Иоанна|Ин.", "Деяния|Деян.",
++  "Иаков|Иакова|Иак.", "1 Петра|1 Пет.", "2 Петра|2 Пет.",
++  "1 Иоанна|1 Ин.", "2 Иоанна|2 Ин.", "3 Иоанна|3 Ин.", "Иуда|Иуды|Иуд.",
++  "Римлянам|Рим.", "1 Коринфянам|1 Кор.", "2 Коринфянам|2 Кор.", "Галатам|Гал.", "Ефесянам|Еф.",
++  "Филиппийцам|Флп.", "Колоссянам|Кол.", "1 Фессалоникийцам|1 Фес.", "2 Фессалоникийцам|2 Фес.",
++  "1 Тимофею|1 Тим.", "2 Тимофею|2 Тим.", "Титу|Тит.", "Филимону|Флм.", "Евреям|Евр.",
++  "Откровение|Откр.",
++].flatMap((group) => group.split("|"));
++const normalizeBook = (book: string) => book.toLowerCase().replace(/ё/g, "е").replace(/ +/g, " ");
++const BOOKS = new Set(BOOK_ALIASES.map(normalizeBook));
++
++export function isScriptureReference(value: unknown): value is string {
++  if (typeof value !== "string" || value !== value.trim()) return false;
++  const match = /^([\p{L}\d. ]+?) ([1-9]\d{0,2}):([1-9]\d{0,2})(?:[–—-]([1-9]\d{0,2}))?$/u.exec(value);
++  return Boolean(match && BOOKS.has(normalizeBook(match[1]!)) &&
++    (match[4] === undefined || Number(match[4]) >= Number(match[3])));
++}
++
++/** Remove only complete declared locators, never arbitrary text or clock prefixes. */
++export function maskDeclaredScriptureReferences(text: string, refs: readonly string[]): { text: string; errors: string[] } {
++  let masked = text;
++  const errors: string[] = [];
++  for (const ref of refs) {
++    if (!isScriptureReference(ref)) {
++      errors.push(`declared Scripture reference "${String(ref)}" must be a supported book-and-verse locator.`);
++      continue;
++    }
++    if (!text.includes(ref)) {
++      errors.push(`declared Scripture reference "${ref}" does not appear in the text.`);
++      continue;
++    }
++    const escaped = ref.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
++    // A following colon, fraction or range is part of a longer locator. Do not
++    // let a valid-looking prefix hide it; leave it for the clock detector.
++    const occurrence = new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}:]|[.,]\\d|[–—-]\\d)`, "gu");
++    if (!occurrence.test(text)) {
++      errors.push(`declared Scripture reference "${ref}" must occur as a complete standalone locator.`);
++    }
++    occurrence.lastIndex = 0;
++    masked = masked.replace(occurrence, " ");
++  }
++  return { text: masked, errors };
++}
+--- /dev/null
++++ b/tests/scripture-exemption-contract.test.ts
+@@ -0,0 +1,81 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { requireFilmPackageBySlug } from "../src/data/film-registry";
++import { illustrationFacts } from "../src/data/film-illustrations";
++import { trumanMeasurementMetadata, trumanMeasuredDigitStrings } from "../src/data/films/the-truman-show-master-windows";
++import { theTrumanShowProductionDossier } from "../src/data/films/the-truman-show-production";
++import { validateFilmArticle, type ArticleIntegrityContext } from "../src/lib/film-article-integrity";
++
++const film = requireFilmPackageBySlug("the-truman-show");
++const context: ArticleIntegrityContext = {
++  evidenceById: new Map(film.evidence?.map((record) => [record.id, record])), sceneById: new Map(film.scenes?.map((scene) => [scene.id, scene])),
++  edition: film.ingest?.edition, realFilm: true, published: true, moduleLevels: new Map(film.modules.map((module) => [module.id, module.spoilerLevel])),
++  resolveMeasurement: trumanMeasurementMetadata, measuredValues: trumanMeasuredDigitStrings, resolveIllustration: illustrationFacts,
++  contextSourceIds: new Set(theTrumanShowProductionDossier.sources.map((source) => source.id)),
++};
++function check(text: string, scriptureRefs: string[]): string[] {
++  const article = structuredClone(film.article!);
++  const paragraph = article.sections[0]!.blocks.find((block) => block.kind === "paragraph")!;
++  assert.equal(paragraph.kind, "paragraph");
++  paragraph.text = text; paragraph.scriptureRefs = scriptureRefs;
++  return validateFilmArticle(article, context);
++}
++
++for (const ref of ["20:34", "Отметка 20:34", "На отметке 00:20:34 показана сцена."]) {
++  test(`Scripture metadata cannot exempt arbitrary prose or a film clock: ${ref}`, () => {
++    const errors = check(ref, [ref]);
++    assert.ok(errors.some((error) => error.includes("declared Scripture reference") && error.includes("supported book-and-verse locator")), errors.join("\n"));
++    assert.ok(errors.some((error) => error.includes("prose contains the clock reading")), errors.join("\n"));
++  });
++}
++
++for (const [text, ref] of [["Ин. 12:34:56", "Ин. 12:34"], ["Ин. 12:34.125", "Ин. 12:34"], ["Ин. 12:34,125", "Ин. 12:34"], ["Ин. 12:34–35:56", "Ин. 12:34–35"]]) {
++  test(`a declared Scripture prefix cannot mask a longer clock: ${text}`, () => {
++    const errors = check(`Текст указывает ${text}.`, [ref!]);
++    assert.ok(errors.some((error) => error.includes("prose contains the clock reading")), errors.join("\n"));
++  });
++}
++
++test("real declared references remain valid at punctuation boundaries and repeated occurrences", () => {
++  assert.deepEqual(check("Ссылка (Деяния 17:26–27); снова Деяния 17:26–27. Сопоставление с Ин. 12:34.", ["Деяния 17:26–27", "Ин. 12:34"]), []);
++});
++
++test("valid declared reference does not exempt adjacent undeclared film timecode", () => {
++  const errors = check("Ин. 12:34. Затем отметка 00:20:34.", ["Ин. 12:34"]);
++  assert.ok(errors.some((error) => error.includes('clock reading "00:20:34"')), errors.join("\n"));
++});
++
++test("a standalone occurrence cannot mask a second prefix occurrence of the same reference", () => {
++  const errors = check("Ин. 12:34; а затем Ин. 12:34:56.", ["Ин. 12:34"]);
++  assert.ok(errors.some((error) => error.includes("prose contains the clock reading")), errors.join("\n"));
++});
++
++test("canonical article baseline retains every committed Scripture declaration", () => {
++  assert.deepEqual(validateFilmArticle(film.article, context), []);
++});
++
++import { isScriptureReference, maskDeclaredScriptureReferences } from "../src/lib/scripture-reference";
++
++test("explicit Russian book aliases accept only complete positive chapter/verse locators", () => {
++  for (const ref of ["Бытие 1:27", "Марк 10:43–44", "Лука 10:31–32", "Ин. 12:34", "1 Кор. 13:12", "Песнь песней 2:10", "Псалом 138:9–10", "Деяния 17:26–27"]) assert.equal(isScriptureReference(ref), true, ref);
++  for (const ref of ["20:34", "Отметка 20:34", "Ин. 12:34:56", "Ин. 12:34.125", "Ин. 0:34", "Ин. 12:0", "Ин. 12:35–34", " Ин. 12:34", "Ин. 12:34 ", "Ин.\n12:34", null, 1234]) assert.equal(isScriptureReference(ref), false, String(ref));
++});
++
++test("missing declarations and embedded book substrings do not delete text", () => {
++  const text = "ТекстИн. 12:34 и другая отметка 20:34.";
++  const result = maskDeclaredScriptureReferences(text, ["Ин. 12:34", "Деяния 17:26"]);
++  assert.equal(result.text, text);
++  assert.ok(result.errors.some((error) => error.includes("complete standalone locator")));
++  assert.ok(result.errors.some((error) => error.includes("does not appear")));
++});
++
++test("masking changes only safe full occurrences and preserves longer occurrences verbatim", () => {
++  const text = "(Ин. 12:34), Ин. 12:34:56; Ин. 12:34.125; Ин. 12:34–35:56.";
++  const result = maskDeclaredScriptureReferences(text, ["Ин. 12:34", "Ин. 12:34–35"]);
++  assert.equal(result.text, "( ), Ин. 12:34:56; Ин. 12:34.125; Ин. 12:34–35:56.");
++});
++
++test("Scripture exceptions cannot hide independently prohibited measured values", () => {
++  const errors = check("Деяния 17:26–27. Число 6177.792 приведено без dataset.", ["Деяния 17:26–27"]);
++  assert.ok(errors.some((error) => error.includes('measured value "6177.792"')), errors.join("\n"));
++});

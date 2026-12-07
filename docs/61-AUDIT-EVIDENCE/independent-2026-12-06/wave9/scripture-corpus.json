@@ -1,0 +1,113 @@
+{
+  "film": "the-truman-show",
+  "blocks": 13,
+  "declarationCount": 15,
+  "declarations": [
+    {
+      "section": "truman-article-morality",
+      "block": "truman-article-morality-ownership",
+      "refs": [
+        "Бытие 1:27"
+      ],
+      "errors": []
+    },
+    {
+      "section": "truman-article-morality",
+      "block": "truman-article-morality-authority",
+      "refs": [
+        "Марк 10:43–44"
+      ],
+      "errors": []
+    },
+    {
+      "section": "truman-article-morality",
+      "block": "truman-article-morality-audience",
+      "refs": [
+        "Лука 10:31–32"
+      ],
+      "errors": []
+    },
+    {
+      "section": "truman-article-morality",
+      "block": "truman-article-morality-meryl",
+      "refs": [
+        "Иоанн 7:24"
+      ],
+      "errors": []
+    },
+    {
+      "section": "truman-article-morality",
+      "block": "truman-article-morality-marlon",
+      "refs": [
+        "Притчи 27:6"
+      ],
+      "errors": []
+    },
+    {
+      "section": "truman-article-morality",
+      "block": "truman-article-morality-audience-action",
+      "refs": [
+        "Иаков 2:15–16"
+      ],
+      "errors": []
+    },
+    {
+      "section": "truman-article-biblical",
+      "block": "truman-article-biblical-2",
+      "refs": [
+        "Псалом 138:1–12"
+      ],
+      "errors": []
+    },
+    {
+      "section": "truman-article-biblical",
+      "block": "truman-article-biblical-sail",
+      "refs": [
+        "Псалом 138:9–10"
+      ],
+      "errors": []
+    },
+    {
+      "section": "truman-article-biblical",
+      "block": "truman-article-biblical-3",
+      "refs": [
+        "Деяния 17:26–27"
+      ],
+      "errors": []
+    },
+    {
+      "section": "truman-article-biblical",
+      "block": "truman-article-biblical-4",
+      "refs": [
+        "Исход 20:16"
+      ],
+      "errors": []
+    },
+    {
+      "section": "truman-article-biblical",
+      "block": "truman-article-biblical-voice",
+      "refs": [
+        "Второзаконие 4:12"
+      ],
+      "errors": []
+    },
+    {
+      "section": "truman-article-biblical",
+      "block": "truman-article-biblical-days",
+      "refs": [
+        "Псалом 138:16"
+      ],
+      "errors": []
+    },
+    {
+      "section": "truman-article-biblical",
+      "block": "truman-article-biblical-aside",
+      "refs": [
+        "Иоанн 8:32",
+        "Иона 1:4",
+        "Иоанн 10:9"
+      ],
+      "errors": []
+    }
+  ]
+}

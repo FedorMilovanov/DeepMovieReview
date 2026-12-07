@@ -1,0 +1,53 @@
+{
+  "agent": "PROVENANCE",
+  "branch": "arena/19bc778b-deepmoviereview",
+  "base": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+  "startingHead": "596f176258fdd00bbabf95e091348cb405c3c72b",
+  "candidateBase": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "node": "24.23.0",
+  "before": {
+    "tests": 271,
+    "pass": 263,
+    "fail": 8
+  },
+  "targeted": "15/15 PASS",
+  "fullNpmTestSummary": [
+    "ℹ tests 143",
+    "ℹ pass 143",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ tests 275",
+    "ℹ pass 275",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0"
+  ],
+  "candidateDomainSummary": [
+    "# tests 371",
+    "# pass 371",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 0"
+  ],
+  "corpus": "15 declarations in 13 canonical article blocks; zero lexical/masking errors",
+  "typecheck": "PASS",
+  "lint": "PASS",
+  "publicBuild": "PASS",
+  "candidatePreviewBuild": "PASS",
+  "browser": "NOT RERUN in wave9; pure validator/contract comments; no browser/native/visual acceptance claimed",
+  "patch": "incremental AFTER wave2 cumulative and wave3..wave8; pristine selective chain check/application/ALL touched-file equality PASS",
+  "candidatePatchedFileCount": 27,
+  "recovery": "131 owned paths byte-equal to fetched own596f176; explicit staging, staged-tree equality, local fast-forward; no reset/force/remote rewrite",
+  "commands": {
+    "test": "PATH=/tmp/dmr-tools/bin:$PATH npm exec --yes --package=node@24 -- npm test",
+    "candidateDomain": "node scripts/run-regression-tests.mjs (cwd /tmp/dmr-candidate)",
+    "targeted": "compile tsconfig.tests.json; node --require ./scripts/test-path-alias.cjs --test .test-build/tests/scripture-exemption-contract.test.js",
+    "typecheck": "npm exec --yes --package=node@24 -- npm run typecheck",
+    "lint": "npm exec --yes --package=node@24 -- npm run lint",
+    "publicBuild": "DMR_PREVIEW_CONTENT_ENABLED=false DMR_SITE_INDEXING_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test NEXT_TELEMETRY_DISABLED=1 npm exec --yes --package=node@24 -- npm run build",
+    "candidateBuild": "same with preview=true; cwd /tmp/dmr-candidate"
+  },
+  "scope": "SELF-VERIFIED; explicit supported Russian book aliases and same-chapter verse ranges only; not a full Bible parser, verse-existence, translation or exegesis validator; full audit incomplete, release HOLD",
+  "finalFullSuiteAfterReport": "143 JS + 275 domain PASS"
+}

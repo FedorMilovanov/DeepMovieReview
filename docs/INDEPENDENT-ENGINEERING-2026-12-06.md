@@ -384,3 +384,27 @@ Verification: `docs/61-AUDIT-EVIDENCE/independent-2026-12-06/wave8/`.
 - `candidate-after-wave7.patch` is incremental after wave2 cumulative, then wave3..wave7 incrementals in order. Pristine selective chain check/application and exact equality of **all 24 cumulative touched files** to tested candidate PASS. Separate source manifests, before/after browser harness/results, targeted/negative TAP, runtime evidence and compact build/suite receipts preserved. Full tests repeated after this report was added.
 
 Identity **PROVENANCE**, branch `arena/19bc778b-deepmoviereview`, BASE `4fc661bfb564318bee37c0df771a5e32c9069dd6`, starting published HEAD `902801089e70e3a03f4e4fcae9ef0cde37967f34`; separate Arena session ID unknown. **SELF-VERIFIED; FULL AUDIT incomplete; release HOLD.** No main/#160 writes, competing PR, comments, merge or deployment.
+
+## Continuation: Scripture exemption cannot become an arbitrary clock allowlist (wave 9)
+
+**New independent gate bypass.** `checkProse()` removed every declared `scriptureRefs` string with split/join before looking for clocks. The only check was substring presence. A declaration could therefore be the raw film clock, an entire paragraph, or a valid-looking prefix of a longer locator. For example, declaring `Ин. 12:34` inside `Ин. 12:34:56` left only the trailing colon/seconds, hiding the clock from the lexical detector. A second safe occurrence did not protect against masking a longer occurrence elsewhere. This is an authoring-contract defect, not a claim that the existing article used the bypass.
+
+Actual fix:
+
+- New pure `src/lib/scripture-reference.ts` recognizes an explicit set of Russian book names/abbreviations plus positive chapter/verse and nondecreasing same-chapter verse range syntax. It accepts only full declared locators, not arbitrary prose or raw clocks.
+- Masking requires complete word/locator boundaries. A following colon, decimal fraction or numeric range continuation is not erased as though a shorter prefix were a complete reference. Invalid or non-standalone declarations produce an actionable diagnostic and leave the clock visible to the existing detector.
+- Article integrity uses the helper. The schema comment now explains the narrow exception. All unrelated measured-value checks still inspect the original prose.
+- This is intentionally **not** a full Bible parser, translation check, proof that a verse exists, or exegesis validation. Supported Russian aliases are explicit; new aliases/languages and multi-chapter locators require a reviewed grammar extension rather than an arbitrary exemption. No film text, Scripture text, source data or signatures changed.
+
+Evidence: `docs/61-AUDIT-EVIDENCE/independent-2026-12-06/wave9/`.
+
+- Before fix: **271 tests, 263 PASS / 8 FAIL**. Negative witnesses cover raw/whole-paragraph exemptions, three-field/fraction/range-prefix masking and repeated mixed-safe/unsafe occurrences. Filtered TAP preserves failure diagnostics and suite totals.
+- Added four further parser/masking/measurement boundary cases after the initial witness: targeted **15/15 PASS**. All **15 existing Scripture declarations in 13 article blocks** pass corpus validation without data changes; corpus IDs/references/errors preserved.
+- Full personal suite **143/143 JS + 275/275 domain PASS**, typecheck/lint PASS, public production build PASS. Final full suite repeated after report addition so the documentation path gate also sees the final report.
+- Isolated original candidate34daf42 with all cumulative changes: **371/371 domain PASS**, preview production build PASS. No predecessor tests or data were replaced.
+- `candidate-after-wave8.patch` is incremental after wave2 cumulative and then wave3..wave8 in order. Pristine selective-file chain check/application and exact equality of **all 27 cumulative touched files** to tested candidate PASS. Source manifests, compact suite/build receipts, full targeted TAP, negative witness and corpus results are preserved; expanded logs remain transient.
+- Browser/native/visual matrix **not rerun in wave9**. This block changes pure validation and contract comments; historical browser results are not relabelled as current-HEAD release acceptance. FULL audit/schema/native blockers remain open.
+
+Resume recovery: all **131** owned published paths matched fetched personal HEAD `596f176258fdd00bbabf95e091348cb405c3c72b` byte-for-byte; preserved local backups, explicitly staged that inventory, checked staged-tree equality and fast-forwarded restored BASE metadata. No reset, force-push or remote rewrite.
+
+Identity **PROVENANCE**, branch `arena/19bc778b-deepmoviereview`, BASE `4fc661bfb564318bee37c0df771a5e32c9069dd6`; separate Arena session ID unavailable. **SELF-VERIFIED; FULL AUDIT incomplete; release HOLD.** No main/#160 writes, competing PR, comments, merge or deployment.

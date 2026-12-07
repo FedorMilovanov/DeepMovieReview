@@ -680,7 +680,9 @@ export type ArticleBlock =
       /**
        * Scripture references that appear verbatim in `text`. Declared so the
        * validator can tell «Деяния 17:26» from a film timecode: prose may not
-       * carry a clock reading unless it is a declared Scripture reference.
+       * carry a clock reading unless it is a declared, supported Russian
+       * book-and-verse locator at complete text boundaries. Arbitrary prose
+       * and prefixes of longer clocks cannot use this exception.
        */
       scriptureRefs?: string[];
     }

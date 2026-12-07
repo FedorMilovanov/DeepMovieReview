@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: Scripture metadata cannot exempt arbitrary prose or a film clock: 20:34
+ok 1 - Scripture metadata cannot exempt arbitrary prose or a film clock: 20:34
+  ---
+  duration_ms: 5.121783
+  type: 'test'
+  ...
+# Subtest: Scripture metadata cannot exempt arbitrary prose or a film clock: Отметка 20:34
+ok 2 - Scripture metadata cannot exempt arbitrary prose or a film clock: Отметка 20:34
+  ---
+  duration_ms: 3.816018
+  type: 'test'
+  ...
+# Subtest: Scripture metadata cannot exempt arbitrary prose or a film clock: На отметке 00:20:34 показана сцена.
+ok 3 - Scripture metadata cannot exempt arbitrary prose or a film clock: На отметке 00:20:34 показана сцена.
+  ---
+  duration_ms: 4.110358
+  type: 'test'
+  ...
+# Subtest: a declared Scripture prefix cannot mask a longer clock: Ин. 12:34:56
+ok 4 - a declared Scripture prefix cannot mask a longer clock: Ин. 12:34:56
+  ---
+  duration_ms: 5.830571
+  type: 'test'
+  ...
+# Subtest: a declared Scripture prefix cannot mask a longer clock: Ин. 12:34.125
+ok 5 - a declared Scripture prefix cannot mask a longer clock: Ин. 12:34.125
+  ---
+  duration_ms: 3.961541
+  type: 'test'
+  ...
+# Subtest: a declared Scripture prefix cannot mask a longer clock: Ин. 12:34,125
+ok 6 - a declared Scripture prefix cannot mask a longer clock: Ин. 12:34,125
+  ---
+  duration_ms: 3.416205
+  type: 'test'
+  ...
+# Subtest: a declared Scripture prefix cannot mask a longer clock: Ин. 12:34–35:56
+ok 7 - a declared Scripture prefix cannot mask a longer clock: Ин. 12:34–35:56
+  ---
+  duration_ms: 5.581004
+  type: 'test'
+  ...
+# Subtest: real declared references remain valid at punctuation boundaries and repeated occurrences
+ok 8 - real declared references remain valid at punctuation boundaries and repeated occurrences
+  ---
+  duration_ms: 4.12539
+  type: 'test'
+  ...
+# Subtest: valid declared reference does not exempt adjacent undeclared film timecode
+ok 9 - valid declared reference does not exempt adjacent undeclared film timecode
+  ---
+  duration_ms: 4.267353
+  type: 'test'
+  ...
+# Subtest: a standalone occurrence cannot mask a second prefix occurrence of the same reference
+ok 10 - a standalone occurrence cannot mask a second prefix occurrence of the same reference
+  ---
+  duration_ms: 4.008719
+  type: 'test'
+  ...
+# Subtest: canonical article baseline retains every committed Scripture declaration
+ok 11 - canonical article baseline retains every committed Scripture declaration
+  ---
+  duration_ms: 3.030111
+  type: 'test'
+  ...
+# Subtest: explicit Russian book aliases accept only complete positive chapter/verse locators
+ok 12 - explicit Russian book aliases accept only complete positive chapter/verse locators
+  ---
+  duration_ms: 0.178557
+  type: 'test'
+  ...
+# Subtest: missing declarations and embedded book substrings do not delete text
+ok 13 - missing declarations and embedded book substrings do not delete text
+  ---
+  duration_ms: 0.118781
+  type: 'test'
+  ...
+# Subtest: masking changes only safe full occurrences and preserves longer occurrences verbatim
+ok 14 - masking changes only safe full occurrences and preserves longer occurrences verbatim
+  ---
+  duration_ms: 0.126749
+  type: 'test'
+  ...
+# Subtest: Scripture exceptions cannot hide independently prohibited measured values
+ok 15 - Scripture exceptions cannot hide independently prohibited measured values
+  ---
+  duration_ms: 3.693214
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 180.143443
