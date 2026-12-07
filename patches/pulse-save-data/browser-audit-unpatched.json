@@ -1,0 +1,70 @@
+{
+  "build": "unpatched",
+  "total": 569,
+  "passed": 565,
+  "failed": [
+    "home save-data: the provider reads the connection and reports data saver",
+    "home save-data: no video element carries a source",
+    "home save-data: the hero stays on its still plate",
+    "home save-data: zero .mp4 requests with the reel in view"
+  ],
+  "saveDataChecks": [
+    {
+      "name": "home save-data: the provider reads the connection and reports data saver",
+      "passed": false,
+      "details": {
+        "heroMotion": "on",
+        "videos": 7,
+        "videosWithSource": 6,
+        "posters": 3
+      }
+    },
+    {
+      "name": "home save-data: no video element carries a source",
+      "passed": false,
+      "details": {
+        "heroMotion": "on",
+        "videos": 7,
+        "videosWithSource": 6,
+        "posters": 3
+      }
+    },
+    {
+      "name": "home save-data: the hero stays on its still plate",
+      "passed": false,
+      "details": {
+        "heroMotion": "on",
+        "videos": 7,
+        "videosWithSource": 6,
+        "posters": 3
+      }
+    },
+    {
+      "name": "home save-data: zero .mp4 requests with the reel in view",
+      "passed": false,
+      "details": [
+        {
+          "url": "http://127.0.0.1:3263/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+          "scenario": "save-data"
+        },
+        {
+          "url": "http://127.0.0.1:3263/covers/truman-show-motion.mp4",
+          "scenario": "save-data"
+        },
+        {
+          "url": "http://127.0.0.1:3263/covers/cinematic-nocturnal-light.mp4",
+          "scenario": "save-data"
+        }
+      ]
+    },
+    {
+      "name": "home full data (control): the hero loop attaches its source and requests media",
+      "passed": true,
+      "details": {
+        "heroMotion": "on",
+        "heroWithSource": 2,
+        "requests": 1
+      }
+    }
+  ]
+}

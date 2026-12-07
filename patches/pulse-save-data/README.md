@@ -2,7 +2,7 @@
 
 **Позывной:** PULSE · **ветка:** `arena/137d576f-deepmoviereview` · **BASE:** exact #160 `34daf42a174e0e5bccaf9e90be41262a026207b6` (main `4fc661bfb564318bee37c0df771a5e32c9069dd6`).
 
-Эта ветка отведена от `main`, где нет `observatory-hero`/`cover-reel`/`seamless-loop`, поэтому продуктовая дельта доставлена **переносимым патчем** против точной головы #160, а не как изменение исходников этой ветки. Патч подготовлен и проверен на scratch-checkout `34daf42` (локальный коммит `e39af442779227f35ef05c5aa13ce406bc73b3e9`, никуда не пушился); `git apply --check` на чистом `34daf42` проходит.
+Эта ветка отведена от `main`, где нет `observatory-hero`/`cover-reel`/`seamless-loop`, поэтому продуктовая дельта доставлена **переносимым патчем** против точной головы #160, а не как изменение исходников этой ветки. Серия подготовлена и проверена на scratch-checkout `34daf42` (локальные коммиты `e39af442` → `0db4a4ea`, никуда не пушились); `git apply --check` всей серии на чистом `34daf42` проходит.
 
 ## Что меняет `0001-ambient-media-single-owner.patch` (6 файлов, +126/−12)
 
@@ -15,6 +15,21 @@
 | `seamless-loop.tsx` | При `playing=false` копии не только паузятся, но и снимают `src` (`removeAttribute` + `load()`): приостановленный элемент с источником продолжал бы заполнять буфер. |
 | `experience-diagnostics.tsx` (dev only) | Показ `save-data / full data / connection ?` и `ambient media / posters only`. |
 | `tests/regression.test.ts` | Новый тест: fail-closed до измерения, положительный контроль, приоритет Save-Data, независимость каждого прежнего ограничения, разбор Network Information API (3g **не** считается ограничением). |
+
+## `0002-browser-audit-save-data-gate.patch` — CI-гейт в существующем `scripts/browser-audit.mjs`
+
+Без нового фреймворка: в текущий app-shell browser audit добавлены слушатель `Network.requestWillBeSent` для `.mp4` и один сценарный блок после `home reduced motion`. `Page.addScriptToEvaluateOnNewDocument` внедряет `navigator.connection = { saveData: true }`, страница загружается, reel прокручивается в viewport, затем пять проверок:
+
+| Проверка | чистый `34daf42` | + серия 0001+0002 |
+|---|---|---|
+| `home save-data: the provider reads the connection and reports data saver` | FAIL | PASS |
+| `home save-data: no video element carries a source` | FAIL (6/7 видео с `src`) | PASS (0/7) |
+| `home save-data: the hero stays on its still plate` | FAIL (`data-motion=on`) | PASS |
+| `home save-data: zero .mp4 requests with the reel in view` | FAIL (3 запроса) | PASS (0) |
+| `home full data (control): the hero loop attaches its source and requests media` | PASS | PASS |
+| **Итого browser audit** | **565 PASS / 4 FAIL, exit 1** | **569 PASS / 0 FAIL, exit 0** |
+
+Оба прогона — production build + `next start` с CI-окружением (`DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test`, и в сборке, и в рантайме). Контроль намеренно не читает `data-data-saver`, поэтому на старой сборке падают ровно четыре Save-Data-проверки — отрицательный контроль чистый. Ожидания не ослаблялись; `waitForExpression` в этом блоке не бросает, чтобы старая сборка давала FAIL, а не прерванный аудит. Сырые результаты: `browser-audit-patched.json`, `browser-audit-unpatched.json`.
 
 ## Воспроизводимые проверки (Chromium 1280×800, production build, `DMR_PREVIEW_CONTENT_ENABLED=true` как у исходного прогона)
 

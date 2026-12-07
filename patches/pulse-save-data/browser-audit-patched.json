@@ -1,0 +1,56 @@
+{
+  "build": "patched",
+  "total": 569,
+  "passed": 569,
+  "failed": [],
+  "saveDataChecks": [
+    {
+      "name": "home save-data: the provider reads the connection and reports data saver",
+      "passed": true,
+      "details": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "videos": 7,
+        "videosWithSource": 0,
+        "posters": 3
+      }
+    },
+    {
+      "name": "home save-data: no video element carries a source",
+      "passed": true,
+      "details": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "videos": 7,
+        "videosWithSource": 0,
+        "posters": 3
+      }
+    },
+    {
+      "name": "home save-data: the hero stays on its still plate",
+      "passed": true,
+      "details": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "videos": 7,
+        "videosWithSource": 0,
+        "posters": 3
+      }
+    },
+    {
+      "name": "home save-data: zero .mp4 requests with the reel in view",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "home full data (control): the hero loop attaches its source and requests media",
+      "passed": true,
+      "details": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "heroWithSource": 2,
+        "requests": 1
+      }
+    }
+  ]
+}
