@@ -6363,6 +6363,42 @@ test("film-stills kill switch treats an explicit false value case-insensitively"
   }
 });
 
+test("film-stills route serves allowed image formats with private no-store headers", async () => {
+  const previousSwitch = process.env.DMR_FILM_STILLS_ENABLED;
+  try {
+    delete process.env.DMR_FILM_STILLS_ENABLED;
+    assert.equal(filmStillsServable(), true);
+
+    for (const [file, contentType] of [
+      ["truman-light-210.jpg", "image/jpeg"],
+      ["truman-light-210.avif", "image/avif"],
+    ] as const) {
+      const response = await getFilmStill(new Request(`https://example.test/film-stills/${file}`), {
+        params: Promise.resolve({ file }),
+      });
+      assert.equal(response.status, 200, `${file} should be served when the switch is enabled`);
+      assert.equal(response.headers.get("content-type"), contentType);
+      assert.equal(response.headers.get("cache-control"), "private, no-cache, no-store, must-revalidate");
+      assert.equal(response.headers.get("x-robots-tag"), "noindex, nofollow");
+      assert.deepEqual(
+        Buffer.from(await response.arrayBuffer()),
+        readFileSync(`assets/film-stills/${file}`),
+        `${file} response must match the local, validated asset`,
+      );
+    }
+
+    for (const file of ["truman-light-210.svg", "../private.jpg"]) {
+      const response = await getFilmStill(new Request(`https://example.test/film-stills/${file}`), {
+        params: Promise.resolve({ file }),
+      });
+      assert.equal(response.status, 404, `${file} must not be served`);
+    }
+  } finally {
+    if (previousSwitch === undefined) delete process.env.DMR_FILM_STILLS_ENABLED;
+    else process.env.DMR_FILM_STILLS_ENABLED = previousSwitch;
+  }
+});
+
 test("the stills off switch cannot be bypassed by preview content", async () => {
   const previousSwitch = process.env.DMR_FILM_STILLS_ENABLED;
   const previousPreview = process.env.DMR_PREVIEW_CONTENT_ENABLED;
