@@ -128,6 +128,39 @@
     "candidateTestStatus": "The candidate test comments still describe neutral notes as an open editorial question.",
     "classification": "Confirmed behavior / documented contract conflict; owner decision remains open, so not an unconditional product-defect verdict."
   },
+  "diveRegisterFallbackBrowserCheck": {
+    "browser": "Chromium (headless), production build of exact head",
+    "sourceRoute": "/films/the-truman-show/dive?spoilers=minor&act=craft-fear",
+    "linkHref": "/films/the-truman-show?spoilers=minor#evidence-truman-ev-routine",
+    "linkText": "Основание 1 в реестре →",
+    "linkInsideClosedDetails": true,
+    "result": {
+      "finalUrlHash": "#evidence-truman-ev-routine",
+      "appendixOpen": true,
+      "targetRow": "Жизнь по расписанию",
+      "activeElementId": "evidence-truman-ev-routine",
+      "targetTopPxAfter4s": 147.5
+    },
+    "mechanism": "native fragment → Next.js scrollIntoView on closed appendix → SpoilerDeepLinkGuard opens ancestor <details> and scrollIntoView({block:'start'})",
+    "scope": "one route, one level, one id; keyboard/AT not tested"
+  },
+  "projectedButUnrenderedDiveFields": {
+    "sceneContextEvidenceIds": {
+      "act": "sirius",
+      "projected": ["truman-ev-interviews", "truman-ev-daycount", "truman-ev-greeting", "truman-ev-routine", "truman-ev-kaiser"],
+      "allInActPool": true,
+      "renderCallSite": null,
+      "consequence": "truman-ev-daycount and truman-ev-greeting have no DIVE render path in SIRIUS; they remain cited by article/dossier"
+    },
+    "pressureAssessments": {
+      "act": "craft-fear",
+      "projectedByLevel": { "MINOR": [], "MAJOR": [], "ENDING": ["truman-craft-imitation"], "FULL": ["truman-craft-empathy", "truman-craft-imitation"] },
+      "renderCallSite": null,
+      "dossierRender": "src/components/film-modules/module-components.tsx:378-387",
+      "spoilerLeak": false
+    },
+    "classification": "projection/render scope mismatch; not an owner-confirmed product defect"
+  },
   "trumanEvFerrySurfaceCheck": {
     "recordId": "truman-ev-ferry",
     "route": "/films/the-truman-show/dive",
