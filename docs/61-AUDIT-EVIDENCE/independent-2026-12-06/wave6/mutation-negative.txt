@@ -1,0 +1,171 @@
+TAP version 13
+# Subtest: JSON-LD keeps HTML delimiters inside data: "</script><script>window.__jsonLdWitness=1</script>"
+not ok 1 - JSON-LD keeps HTML delimiters inside data: "</script><script>window.__jsonLdWitness=1</script>"
+  ---
+  duration_ms: 1.600392
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/structured-data.test.js:19:29'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    true !== false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/structured-data.test.js:22:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: JSON-LD keeps HTML delimiters inside data: "</ScRiPt ><img src=x onerror=\\"window.__jsonLdWitness=1\\">"
+not ok 2 - JSON-LD keeps HTML delimiters inside data: "</ScRiPt ><img src=x onerror=\\"window.__jsonLdWitness=1\\">"
+  ---
+  duration_ms: 0.329503
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/structured-data.test.js:19:29'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    true !== false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/structured-data.test.js:22:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: JSON-LD keeps HTML delimiters inside data: "<!--<script></script><script>window.__jsonLdWitness=1</script>"
+not ok 3 - JSON-LD keeps HTML delimiters inside data: "<!--<script></script><script>window.__jsonLdWitness=1</script>"
+  ---
+  duration_ms: 0.164385
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/structured-data.test.js:19:29'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    true !== false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/structured-data.test.js:22:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: JSON-LD keeps HTML delimiters inside data: "</script\\n><svg onload=\\"window.__jsonLdWitness=1\\">"
+not ok 4 - JSON-LD keeps HTML delimiters inside data: "</script\\n><svg onload=\\"window.__jsonLdWitness=1\\">"
+  ---
+  duration_ms: 0.126631
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/structured-data.test.js:19:29'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    true !== false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/structured-data.test.js:22:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: JSON-LD preserves Cyrillic, quotes, escapes, separators, ampersands and non-BMP text
+not ok 5 - JSON-LD preserves Cyrillic, quotes, escapes, separators, ampersands and non-BMP text
+  ---
+  duration_ms: 1.02781
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/structured-data.test.js:31:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input was expected to not match the regular expression /[<>&\u2028\u2029]/. Input:
+
+    '{"title":"Глубокие воды & \\"Кино\\" 🎬","nested":["a\\\\b","  ","<>&","\\\\u003c/script>",null,42,false]}'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: '{"title":"Глубокие воды & \\"Кино\\" 🎬","nested":["a\\\\b","  ","<>&","\\\\u003c/script>",null,42,false]}'
+  operator: 'doesNotMatch'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/structured-data.test.js:35:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: JSON-LD preserves existing JSON semantics without HTML entity encoding
+ok 6 - JSON-LD preserves existing JSON semantics without HTML entity encoding
+  ---
+  duration_ms: 0.299299
+  type: 'test'
+  ...
+# Subtest: unserializable structured data fails rather than emitting undefined or partial markup
+not ok 7 - unserializable structured data fails rather than emitting undefined or partial markup
+  ---
+  duration_ms: 0.300334
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/structured-data.test.js:45:25'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/structured-data.test.js:47:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: article rendering uses the HTML-context serializer at its actual JSON-LD sink
+ok 8 - article rendering uses the HTML-context serializer at its actual JSON-LD sink
+  ---
+  duration_ms: 0.383016
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 2
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 91.546463

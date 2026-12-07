@@ -1,0 +1,17 @@
+import { createRequire } from 'node:module';
+import { readFileSync, writeFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+const require = createRequire(process.cwd()+'/package.json');
+const { chromium } = require('playwright-core');
+const route=readFileSync('src/app/films/[slug]/article/page.tsx','utf8');
+assert.match(route,/__html: JSON\.stringify\(breadcrumbSchema\)/);
+const data={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{name:'</script><script>window.__jsonLdWitness=1</script><script type="application/ld+json">'}]};
+const browser=await chromium.launch({executablePath:'/tmp/chromium',args:['--no-sandbox','--disable-dev-shm-usage'],env:{...process.env,LD_LIBRARY_PATH:'/tmp/dmr-chrome-libs/lib:/tmp'}});
+const report={browser:browser.version(),routeSerializer:'JSON.stringify(breadcrumbSchema)',requests:[]};
+try {
+ const page=await browser.newPage();await page.route('**/*',route=>route.abort());page.on('request',request=>report.requests.push(request.url()));
+ await page.setContent('<script type="application/ld+json">'+JSON.stringify(data)+'</script><main>Isolated data witness</main>');
+ report.scriptCount=await page.locator('script').count();report.marker=await page.evaluate(()=>window.__jsonLdWitness??null);
+ assert.equal(report.marker,1);assert.deepEqual(report.requests,[]);
+ console.log(JSON.stringify(report,null,2));
+}finally{await browser.close();writeFileSync('.audit-local/jsonld-before.json',JSON.stringify(report,null,2)+'\n');}

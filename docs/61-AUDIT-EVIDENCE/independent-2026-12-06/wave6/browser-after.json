@@ -1,0 +1,82 @@
+{
+  "browser": "158.0.8127.0",
+  "requests": [],
+  "rows": [
+    {
+      "payload": "</script><script>window.__jsonLdWitness=1</script>",
+      "scriptCount": 1,
+      "injectedElements": 0,
+      "marker": null,
+      "roundTrip": {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "name": "</script><script>window.__jsonLdWitness=1</script>"
+          }
+        ]
+      }
+    },
+    {
+      "payload": "</ScRiPt ><img src=x onerror=\"window.__jsonLdWitness=1\">",
+      "scriptCount": 1,
+      "injectedElements": 0,
+      "marker": null,
+      "roundTrip": {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "name": "</ScRiPt ><img src=x onerror=\"window.__jsonLdWitness=1\">"
+          }
+        ]
+      }
+    },
+    {
+      "payload": "<!--<script></script><script>window.__jsonLdWitness=1</script>",
+      "scriptCount": 1,
+      "injectedElements": 0,
+      "marker": null,
+      "roundTrip": {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "name": "<!--<script></script><script>window.__jsonLdWitness=1</script>"
+          }
+        ]
+      }
+    },
+    {
+      "payload": "</script\n><svg onload=\"window.__jsonLdWitness=1\">",
+      "scriptCount": 1,
+      "injectedElements": 0,
+      "marker": null,
+      "roundTrip": {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "name": "</script\n><svg onload=\"window.__jsonLdWitness=1\">"
+          }
+        ]
+      }
+    },
+    {
+      "payload": "Глубокие воды & \"Кино\" 🎬   ",
+      "scriptCount": 1,
+      "injectedElements": 0,
+      "marker": null,
+      "roundTrip": {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "name": "Глубокие воды & \"Кино\" 🎬   "
+          }
+        ]
+      }
+    }
+  ],
+  "routeUsesSerializer": true
+}

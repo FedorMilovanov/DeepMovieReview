@@ -1,0 +1,56 @@
+{
+  "agent": "PROVENANCE",
+  "branch": "arena/19bc778b-deepmoviereview",
+  "base": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+  "startingHead": "5a80ca5184f9672764e36b17d5c1f92a64620807",
+  "candidateBase": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "node": "24.23.0",
+  "initialBrowserWitness": {
+    "browser": "158.0.8127.0",
+    "scriptElements": 3,
+    "executionMarker": 1,
+    "externalRequests": 0,
+    "context": "isolated HTML using exact serialization strategy confirmed from original route source; not a production exploit"
+  },
+  "afterBrowserWitness": "5/5 inert; one script, zero injected elements/marker, exact JSON roundtrip; no external requests",
+  "mutationNegative": "compiled helper temporarily replaced with raw JSON.stringify; 8 tests, 2 pass, 6 fail; restored before positive run; product source never weakened",
+  "targeted": "8/8 PASS",
+  "fullNpmTestSummary": [
+    "ℹ tests 143",
+    "ℹ pass 143",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ tests 236",
+    "ℹ pass 236",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0"
+  ],
+  "candidateDomainSummary": [
+    "# tests 332",
+    "# pass 332",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 0"
+  ],
+  "typecheck": "PASS (BigInt literal in initial test changed to BigInt(1) for project target, then rerun)",
+  "lint": "PASS",
+  "cleanPublicBuild": "PASS",
+  "candidatePreviewBuild": "PASS",
+  "publicBrowserRuntime": "PASS; actual article JSON-LD parse + prior public spoiler/source/security/reflow checks at 390/1440",
+  "patch": "incremental AFTER wave2 cumulative, wave3, wave4, wave5 in order; pristine selective-file check/application/ALL cumulative touched-file equality PASS",
+  "patchedCandidateFileCount": 20,
+  "candidateAdaptation": "legacy article route redirects; JSON-LD sink in film-article-reading.tsx patched instead; original legacy route and six spoiler tests byte-identical",
+  "commands": {
+    "test": "PATH=/tmp/dmr-tools/bin:$PATH npm exec --yes --package=node@24 -- npm test",
+    "domain": "node scripts/run-regression-tests.mjs (cwd /tmp/dmr-candidate)",
+    "typecheck": "npm exec --yes --package=node@24 -- npm run typecheck",
+    "lint": "npm exec --yes --package=node@24 -- npm run lint",
+    "publicBuild": "DMR_PREVIEW_CONTENT_ENABLED=false DMR_SITE_INDEXING_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test NEXT_TELEMETRY_DISABLED=1 npm exec --yes --package=node@24 -- npm run build",
+    "candidateBuild": "same with preview=true; cwd /tmp/dmr-candidate",
+    "isolatedBrowser": "npm exec --yes --package=node@24 -- node /tmp/dmr-wave6-browser.mjs (after test compilation)",
+    "runtime": "npm exec --yes --package=node@24 -- node /tmp/dmr-wave6-runtime.mjs public"
+  },
+  "scope": "SELF-VERIFIED; conditional authored-data breakout, no current-data compromise or native AT/WebKit release acceptance claimed; release HOLD"
+}

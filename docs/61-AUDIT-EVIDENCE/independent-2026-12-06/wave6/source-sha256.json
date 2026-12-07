@@ -1,0 +1,29 @@
+{
+  "personal": {
+    "src/app/films/[slug]/article/page.tsx": "0346165cc63099d58623d69d1f8081db67f5d53de11121f7a38317c5716e23db",
+    "src/lib/structured-data.ts": "98f03e18d440976eb760e12b2870833db98980f4002958de86d3c0c37496073b",
+    "tests/structured-data.test.ts": "937aa5df0f2cde98a242eb3fb0e7b45e93d8dfb32962ad598e58164d3b6883c2"
+  },
+  "candidateCumulativePatchedFiles": {
+    "scripts/run-regression-tests.mjs": "af4d8dd3cd8c975736b71e45d35b1317dfebb916923f79e189715268df789e09",
+    "src/components/film-article/film-article-reading.tsx": "3fab525949163d1fd58720d255ed1f793e28ae2118022fa34009b0ee385c7b55",
+    "src/data/films/production-dossiers.ts": "9b4bea1b6576a3c61bb94b79b4f6bb0e07175612d094844ca068c007a294b8f2",
+    "src/lib/clock-reading.ts": "fe4239f1769bc496088add60912ee1e615ceb891c3cf6d38bc8fc09ed01f1582",
+    "src/lib/evidence-review-integrity.ts": "a164c1e7bcadeeb479a3408fd5bef339b7913c2f7b2d117851656efe51303cf8",
+    "src/lib/evidence-review.ts": "4f78cd73b8c738558ae1a020ca8924595ecf3a558f7dc1fad4c4aed692b150ef",
+    "src/lib/film-article-integrity.ts": "89591a71b723a062711fb4f5a1e9dd18d7c59fd9303d59f859d14c895979665c",
+    "src/lib/film-package-integrity.ts": "2f1656bbe2ed54831b5caa8ffd2ac68fad580f7d1354d5ab2c1a9bab7ffc5912",
+    "src/lib/production-dossier.ts": "69fce6b64d3192687016a49bb1da497b88aa84f5b5b5f878b974c97a9cbbce43",
+    "src/lib/spoiler-integrity.ts": "147a720d2cc967f6c973192277605b4365744e4afe4d8eab43fb2fe84713a007",
+    "src/lib/spoilers.ts": "678a58c4f5f57c56925618f3dfe2468460d09b1e9fd9562c466a7bd843c5c633",
+    "src/lib/structured-data.ts": "98f03e18d440976eb760e12b2870833db98980f4002958de86d3c0c37496073b",
+    "src/lib/url-policy.ts": "b74d5affcd12898d6fda07f619a961d848a9303b640d79a3a845f6804b4a32fe",
+    "src/lib/visual-assets.ts": "7143cc56f317a789598e2f63c68719e917e78a5beab5fb7f7af1bd53a687e0a6",
+    "tests/evidence-discriminants.test.ts": "842cd1b277556421e4e7d44cafd2643aa59890bf82d4d1656cea4a1e3971ed7a",
+    "tests/regression.test.ts": "5c3314a9676494bbe8af6b60d69e6424bc9610a661cce47dfc2724890931644c",
+    "tests/spoiler-metadata-contract.test.ts": "357b69ebc70e35c3e66a013b0b638fe00a92071b13d7c5d41460aa8b828e3dee",
+    "tests/structured-data.test.ts": "937aa5df0f2cde98a242eb3fb0e7b45e93d8dfb32962ad598e58164d3b6883c2",
+    "tests/timecode-contract.test.ts": "2c0c84ef0fc5396cb4b6e8e04239df1d0eef091f9aad5f15aa9f9537a9a61dc5",
+    "tests/url-policy-contract.test.ts": "29c3a550790361e0679853538b35bd840691dd7d4d41c78dda7fa4267d62d4f9"
+  }
+}

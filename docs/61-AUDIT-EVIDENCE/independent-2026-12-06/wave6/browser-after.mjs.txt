@@ -1,0 +1,16 @@
+import {createRequire} from 'node:module';import {readFileSync,writeFileSync} from 'node:fs';import assert from 'node:assert/strict';
+const require=createRequire(process.cwd()+'/package.json');const {chromium}=require('playwright-core');
+const {serializeJsonForHtml}=require(process.cwd()+'/.test-build/src/lib/structured-data.js');
+const route=readFileSync('src/app/films/[slug]/article/page.tsx','utf8');assert.match(route,/__html: serializeJsonForHtml\(breadcrumbSchema\)/);
+const browser=await chromium.launch({executablePath:'/tmp/chromium',args:['--no-sandbox','--disable-dev-shm-usage'],env:{...process.env,LD_LIBRARY_PATH:'/tmp/dmr-chrome-libs/lib:/tmp'}});
+const report={browser:browser.version(),requests:[],rows:[],routeUsesSerializer:true};
+try{
+ for(const payload of ['</script><script>window.__jsonLdWitness=1</script>','</ScRiPt ><img src=x onerror="window.__jsonLdWitness=1">','<!--<script></script><script>window.__jsonLdWitness=1</script>','</script\n><svg onload="window.__jsonLdWitness=1">','Глубокие воды & "Кино" 🎬 \u2028\u2029']){
+  const page=await browser.newPage();await page.route('**/*',route=>route.abort());page.on('request',request=>report.requests.push(request.url()));
+  const data={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{name:payload}]};
+  await page.setContent('<script type="application/ld+json">'+serializeJsonForHtml(data)+'</script><main>Isolated data witness</main>');
+  const row={payload,scriptCount:await page.locator('script').count(),injectedElements:await page.locator('img,svg').count(),marker:await page.evaluate(()=>window.__jsonLdWitness??null),roundTrip:JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())};
+  assert.equal(row.scriptCount,1);assert.equal(row.injectedElements,0);assert.equal(row.marker,null);assert.deepEqual(row.roundTrip,data);report.rows.push(row);await page.close();
+ }
+ assert.deepEqual(report.requests,[]);console.log(JSON.stringify(report,null,2));
+}finally{await browser.close();writeFileSync('.audit-local/jsonld-after.json',JSON.stringify(report,null,2)+'\n');}

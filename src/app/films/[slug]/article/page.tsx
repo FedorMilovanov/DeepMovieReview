@@ -1,3 +1,4 @@
+import { serializeJsonForHtml } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/film-article/article-view";
@@ -118,8 +119,8 @@ export default async function FilmArticlePage({ params, searchParams }: ArticleP
     <>
       <script
         type="application/ld+json"
-        // The object is built from the film package, never from user input.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        // Authored strings are data, never HTML script-element delimiters.
+        dangerouslySetInnerHTML={{ __html: serializeJsonForHtml(breadcrumbSchema) }}
       />
       <SpoilerDeepLinkGuard spoilerLevel={spoilerLevel} />
       <ArticleView
