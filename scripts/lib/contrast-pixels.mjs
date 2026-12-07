@@ -30,7 +30,14 @@ export function rectangleContrast(image, rectangle, foreground) {
   const colors = new Map();
   for (let y = top; y < bottom; y++) for (let x = left; x < right; x++) {
     const offset = (y * image.width + x) * 4;
-    assert.equal(image.data[offset + 3], 255, "Background PNG must be opaque");
+    // The background capture must be a background, not a hole. WebKit's
+    // compositor reports alpha 254 rather than 255 for a pixel behind a
+    // transparent text fill — a 1/255 quantisation of the same colour, measured
+    // on the firefox/webkit contrast lane. Accepting exactly that, and nothing
+    // further, keeps the guard meaningful: anything a reader could actually see
+    // through still fails loudly instead of being measured as a colour.
+    const alpha = image.data[offset + 3];
+    assert.ok(alpha >= 254, `Background PNG must be opaque (alpha ${alpha} at ${x},${y})`);
     const rgb = [...image.data.subarray(offset, offset + 3)];
     const key = rgb[0] * 65536 + rgb[1] * 256 + rgb[2];
     let ratio = colors.get(key);

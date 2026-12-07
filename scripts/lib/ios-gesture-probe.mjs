@@ -112,8 +112,26 @@ export function nativeObservationScript(token, { spoilerLastSectionId = null } =
       lastScroll = scrollY;
       record('scroll', event);
     }, { passive: true });
-    window.addEventListener('hashchange', () => {
+    // Both fragment navigations are observed, because the product no longer has
+    // to use the browser's. An in-page citation is taken over by the landing
+    // owner: it calls preventDefault() and pushes the URL itself, deliberately,
+    // so the default smooth scroll cannot fight the landing after the disclosure
+    // opens. pushState fires no hashchange, so watching only hashchange meant this
+    // probe never saw a correctly-landed citation and the gate failed on a page
+    // that behaved. Watching the URL through both paths keeps the oracle honest —
+    // it still requires the hash to actually be the citation target.
+    const recordEvidenceArrival = () => {
       if (location.hash === '#evidence-truman-ev-daycount') setTimeout(() => record('scene-evidence-arrived'), 800);
+    };
+    window.addEventListener('hashchange', recordEvidenceArrival);
+    window.addEventListener('popstate', recordEvidenceArrival);
+    ['pushState', 'replaceState'].forEach(name => {
+      const original = history[name].bind(history);
+      history[name] = function patched(...args) {
+        const result = original(...args);
+        recordEvidenceArrival();
+        return result;
+      };
     });
     new MutationObserver(records => {
       if (records.some(item => item.target instanceof Element && item.target.matches('.menuButton'))) record('menu-state');
