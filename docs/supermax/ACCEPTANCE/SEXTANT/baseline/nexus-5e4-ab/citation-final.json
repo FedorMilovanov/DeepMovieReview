@@ -1,0 +1,245 @@
+{
+  "results": [
+    {
+      "kind": "keyboard-citation",
+      "variant": "baseline",
+      "width": 768,
+      "round": 1,
+      "before": {
+        "id": "",
+        "tag": "A",
+        "href": "#evidence-truman-ev-dialog",
+        "text": "К фильму: Финальный разговор: текст субтитров · 01:32:24"
+      },
+      "after": {
+        "hash": "#evidence-truman-ev-dialog",
+        "target": {
+          "id": "evidence-truman-ev-dialog",
+          "tag": "TR",
+          "top": 182.171875,
+          "containsActive": true,
+          "detailsOpen": true
+        },
+        "active": {
+          "id": "evidence-truman-ev-dialog",
+          "tag": "TR",
+          "href": null,
+          "text": "Финальный разговор: текст субтитровВ субтитрах записаны реплики «Я — создатель т"
+        },
+        "scrollY": 81423
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "keyboard-citation",
+      "variant": "baseline",
+      "width": 768,
+      "round": 2,
+      "before": {
+        "id": "",
+        "tag": "A",
+        "href": "#evidence-truman-ev-dialog",
+        "text": "К фильму: Финальный разговор: текст субтитров · 01:32:24"
+      },
+      "after": {
+        "hash": "#evidence-truman-ev-dialog",
+        "target": {
+          "id": "evidence-truman-ev-dialog",
+          "tag": "TR",
+          "top": 182.171875,
+          "containsActive": true,
+          "detailsOpen": true
+        },
+        "active": {
+          "id": "evidence-truman-ev-dialog",
+          "tag": "TR",
+          "href": null,
+          "text": "Финальный разговор: текст субтитровВ субтитрах записаны реплики «Я — создатель т"
+        },
+        "scrollY": 81423
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "keyboard-citation",
+      "variant": "baseline",
+      "width": 1280,
+      "round": 1,
+      "before": {
+        "id": "",
+        "tag": "A",
+        "href": "#evidence-truman-ev-dialog",
+        "text": "К фильму: Финальный разговор: текст субтитров · 01:32:24"
+      },
+      "after": {
+        "hash": "#evidence-truman-ev-dialog",
+        "target": {
+          "id": "evidence-truman-ev-dialog",
+          "tag": "TR",
+          "top": 181.953125,
+          "containsActive": true,
+          "detailsOpen": true
+        },
+        "active": {
+          "id": "evidence-truman-ev-dialog",
+          "tag": "TR",
+          "href": null,
+          "text": "Финальный разговор: текст субтитровВ субтитрах записаны реплики «Я — создатель т"
+        },
+        "scrollY": 76275
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "keyboard-citation",
+      "variant": "baseline",
+      "width": 1280,
+      "round": 2,
+      "before": {
+        "id": "",
+        "tag": "A",
+        "href": "#evidence-truman-ev-dialog",
+        "text": "К фильму: Финальный разговор: текст субтитров · 01:32:24"
+      },
+      "after": {
+        "hash": "#evidence-truman-ev-dialog",
+        "target": {
+          "id": "evidence-truman-ev-dialog",
+          "tag": "TR",
+          "top": 181.953125,
+          "containsActive": true,
+          "detailsOpen": true
+        },
+        "active": {
+          "id": "evidence-truman-ev-dialog",
+          "tag": "TR",
+          "href": null,
+          "text": "Финальный разговор: текст субтитровВ субтитрах записаны реплики «Я — создатель т"
+        },
+        "scrollY": 76275
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "keyboard-citation",
+      "variant": "candidate",
+      "width": 768,
+      "round": 1,
+      "before": {
+        "id": "",
+        "tag": "A",
+        "href": "#evidence-truman-ev-dialog",
+        "text": "К фильму: Финальный разговор: текст субтитров · 01:32:24"
+      },
+      "after": {
+        "hash": "#evidence-truman-ev-dialog",
+        "target": {
+          "id": "evidence-truman-ev-dialog",
+          "tag": "TR",
+          "top": 182.171875,
+          "containsActive": true,
+          "detailsOpen": true
+        },
+        "active": {
+          "id": "evidence-truman-ev-dialog",
+          "tag": "TR",
+          "href": null,
+          "text": "Финальный разговор: текст субтитровВ субтитрах записаны реплики «Я — создатель т"
+        },
+        "scrollY": 81423
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "keyboard-citation",
+      "variant": "candidate",
+      "width": 768,
+      "round": 2,
+      "before": {
+        "id": "",
+        "tag": "A",
+        "href": "#evidence-truman-ev-dialog",
+        "text": "К фильму: Финальный разговор: текст субтитров · 01:32:24"
+      },
+      "after": {
+        "hash": "#evidence-truman-ev-dialog",
+        "target": {
+          "id": "evidence-truman-ev-dialog",
+          "tag": "TR",
+          "top": 182.171875,
+          "containsActive": true,
+          "detailsOpen": true
+        },
+        "active": {
+          "id": "evidence-truman-ev-dialog",
+          "tag": "TR",
+          "href": null,
+          "text": "Финальный разговор: текст субтитровВ субтитрах записаны реплики «Я — создатель т"
+        },
+        "scrollY": 81423
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "keyboard-citation",
+      "variant": "candidate",
+      "width": 1280,
+      "round": 1,
+      "before": {
+        "id": "",
+        "tag": "A",
+        "href": "#evidence-truman-ev-dialog",
+        "text": "К фильму: Финальный разговор: текст субтитров · 01:32:24"
+      },
+      "after": {
+        "hash": "#evidence-truman-ev-dialog",
+        "target": {
+          "id": "evidence-truman-ev-dialog",
+          "tag": "TR",
+          "top": 181.953125,
+          "containsActive": true,
+          "detailsOpen": true
+        },
+        "active": {
+          "id": "evidence-truman-ev-dialog",
+          "tag": "TR",
+          "href": null,
+          "text": "Финальный разговор: текст субтитровВ субтитрах записаны реплики «Я — создатель т"
+        },
+        "scrollY": 76275
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "keyboard-citation",
+      "variant": "candidate",
+      "width": 1280,
+      "round": 2,
+      "before": {
+        "id": "",
+        "tag": "A",
+        "href": "#evidence-truman-ev-dialog",
+        "text": "К фильму: Финальный разговор: текст субтитров · 01:32:24"
+      },
+      "after": {
+        "hash": "#evidence-truman-ev-dialog",
+        "target": {
+          "id": "evidence-truman-ev-dialog",
+          "tag": "TR",
+          "top": 181.953125,
+          "containsActive": true,
+          "detailsOpen": true
+        },
+        "active": {
+          "id": "evidence-truman-ev-dialog",
+          "tag": "TR",
+          "href": null,
+          "text": "Финальный разговор: текст субтитровВ субтитрах записаны реплики «Я — создатель т"
+        },
+        "scrollY": 76275
+      },
+      "pageErrors": []
+    }
+  ],
+  "errors": []
+}

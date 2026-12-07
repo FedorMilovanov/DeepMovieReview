@@ -1,0 +1,773 @@
+{
+  "results": [
+    {
+      "kind": "detail",
+      "variant": "baseline",
+      "width": 768,
+      "target": "truman-article-craft-windows",
+      "js": true,
+      "round": 1,
+      "state": {
+        "hash": "#truman-article-craft-windows",
+        "tag": "DETAILS",
+        "open": true,
+        "top": 193.859375,
+        "bottom": 859.328125,
+        "scrollY": 25258,
+        "summaryVisible": true,
+        "tableCheckVisibility": true,
+        "active": {
+          "tag": "DETAILS",
+          "id": "truman-article-craft-windows"
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "baseline",
+      "width": 768,
+      "target": "truman-article-craft-windows",
+      "js": true,
+      "round": 2,
+      "state": {
+        "hash": "#truman-article-craft-windows",
+        "tag": "DETAILS",
+        "open": true,
+        "top": 193.859375,
+        "bottom": 859.328125,
+        "scrollY": 25258,
+        "summaryVisible": true,
+        "tableCheckVisibility": true,
+        "active": {
+          "tag": "DETAILS",
+          "id": "truman-article-craft-windows"
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "baseline",
+      "width": 768,
+      "target": "truman-article-craft-windows",
+      "js": false,
+      "round": 1,
+      "state": {
+        "hash": "#truman-article-craft-windows",
+        "tag": "DETAILS",
+        "open": false,
+        "top": 193.859375,
+        "bottom": 243.453125,
+        "scrollY": 25946,
+        "summaryVisible": true,
+        "tableCheckVisibility": false,
+        "active": {
+          "tag": "BODY",
+          "id": ""
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "baseline",
+      "width": 768,
+      "target": "truman-article-craft-windows",
+      "js": false,
+      "round": 2,
+      "state": {
+        "hash": "#truman-article-craft-windows",
+        "tag": "DETAILS",
+        "open": false,
+        "top": 193.859375,
+        "bottom": 243.453125,
+        "scrollY": 25946,
+        "summaryVisible": true,
+        "tableCheckVisibility": false,
+        "active": {
+          "tag": "BODY",
+          "id": ""
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "baseline",
+      "width": 768,
+      "target": "truman-article-corrections",
+      "js": true,
+      "round": 1,
+      "state": {
+        "hash": "#truman-article-corrections",
+        "tag": "DETAILS",
+        "open": true,
+        "top": 194.25,
+        "bottom": 1923.671875,
+        "scrollY": 43335,
+        "summaryVisible": true,
+        "tableCheckVisibility": true,
+        "active": {
+          "tag": "DETAILS",
+          "id": "truman-article-corrections"
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "baseline",
+      "width": 768,
+      "target": "truman-article-corrections",
+      "js": true,
+      "round": 2,
+      "state": {
+        "hash": "#truman-article-corrections",
+        "tag": "DETAILS",
+        "open": true,
+        "top": 194.25,
+        "bottom": 1923.671875,
+        "scrollY": 43335,
+        "summaryVisible": true,
+        "tableCheckVisibility": true,
+        "active": {
+          "tag": "DETAILS",
+          "id": "truman-article-corrections"
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "baseline",
+      "width": 768,
+      "target": "truman-article-corrections",
+      "js": false,
+      "round": 1,
+      "state": {
+        "hash": "#truman-article-corrections",
+        "tag": "DETAILS",
+        "open": false,
+        "top": 194.25,
+        "bottom": 243.84375,
+        "scrollY": 44023,
+        "summaryVisible": true,
+        "tableCheckVisibility": false,
+        "active": {
+          "tag": "BODY",
+          "id": ""
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "baseline",
+      "width": 768,
+      "target": "truman-article-corrections",
+      "js": false,
+      "round": 2,
+      "state": {
+        "hash": "#truman-article-corrections",
+        "tag": "DETAILS",
+        "open": false,
+        "top": 194.25,
+        "bottom": 243.84375,
+        "scrollY": 44023,
+        "summaryVisible": true,
+        "tableCheckVisibility": false,
+        "active": {
+          "tag": "BODY",
+          "id": ""
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "baseline",
+      "width": 1280,
+      "target": "truman-article-craft-windows",
+      "js": true,
+      "round": 1,
+      "state": {
+        "hash": "#truman-article-craft-windows",
+        "tag": "DETAILS",
+        "open": true,
+        "top": 194.1875,
+        "bottom": 867.296875,
+        "scrollY": 27047,
+        "summaryVisible": true,
+        "tableCheckVisibility": true,
+        "active": {
+          "tag": "DETAILS",
+          "id": "truman-article-craft-windows"
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "baseline",
+      "width": 1280,
+      "target": "truman-article-craft-windows",
+      "js": true,
+      "round": 2,
+      "state": {
+        "hash": "#truman-article-craft-windows",
+        "tag": "DETAILS",
+        "open": true,
+        "top": 194.1875,
+        "bottom": 867.296875,
+        "scrollY": 27047,
+        "summaryVisible": true,
+        "tableCheckVisibility": true,
+        "active": {
+          "tag": "DETAILS",
+          "id": "truman-article-craft-windows"
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "baseline",
+      "width": 1280,
+      "target": "truman-article-craft-windows",
+      "js": false,
+      "round": 1,
+      "state": {
+        "hash": "#truman-article-craft-windows",
+        "tag": "DETAILS",
+        "open": false,
+        "top": 193.5625,
+        "bottom": 243.15625,
+        "scrollY": 27806,
+        "summaryVisible": true,
+        "tableCheckVisibility": false,
+        "active": {
+          "tag": "BODY",
+          "id": ""
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "baseline",
+      "width": 1280,
+      "target": "truman-article-craft-windows",
+      "js": false,
+      "round": 2,
+      "state": {
+        "hash": "#truman-article-craft-windows",
+        "tag": "DETAILS",
+        "open": false,
+        "top": 32.5625,
+        "bottom": 82.15625,
+        "scrollY": 27967,
+        "summaryVisible": true,
+        "tableCheckVisibility": false,
+        "active": {
+          "tag": "BODY",
+          "id": ""
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "baseline",
+      "width": 1280,
+      "target": "truman-article-corrections",
+      "js": true,
+      "round": 1,
+      "state": {
+        "hash": "#truman-article-corrections",
+        "tag": "DETAILS",
+        "open": true,
+        "top": 194.15625,
+        "bottom": 2009.96875,
+        "scrollY": 45756,
+        "summaryVisible": true,
+        "tableCheckVisibility": true,
+        "active": {
+          "tag": "DETAILS",
+          "id": "truman-article-corrections"
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "baseline",
+      "width": 1280,
+      "target": "truman-article-corrections",
+      "js": true,
+      "round": 2,
+      "state": {
+        "hash": "#truman-article-corrections",
+        "tag": "DETAILS",
+        "open": true,
+        "top": 194.15625,
+        "bottom": 2009.96875,
+        "scrollY": 45756,
+        "summaryVisible": true,
+        "tableCheckVisibility": true,
+        "active": {
+          "tag": "DETAILS",
+          "id": "truman-article-corrections"
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "baseline",
+      "width": 1280,
+      "target": "truman-article-corrections",
+      "js": false,
+      "round": 1,
+      "state": {
+        "hash": "#truman-article-corrections",
+        "tag": "DETAILS",
+        "open": false,
+        "top": 23.53125,
+        "bottom": 73.125,
+        "scrollY": 46685,
+        "summaryVisible": true,
+        "tableCheckVisibility": false,
+        "active": {
+          "tag": "BODY",
+          "id": ""
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "baseline",
+      "width": 1280,
+      "target": "truman-article-corrections",
+      "js": false,
+      "round": 2,
+      "state": {
+        "hash": "#truman-article-corrections",
+        "tag": "DETAILS",
+        "open": false,
+        "top": 193.53125,
+        "bottom": 243.125,
+        "scrollY": 46515,
+        "summaryVisible": true,
+        "tableCheckVisibility": false,
+        "active": {
+          "tag": "BODY",
+          "id": ""
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "candidate",
+      "width": 768,
+      "target": "truman-article-craft-windows",
+      "js": true,
+      "round": 1,
+      "state": {
+        "hash": "#truman-article-craft-windows",
+        "tag": "DETAILS",
+        "open": true,
+        "top": 193.859375,
+        "bottom": 859.328125,
+        "scrollY": 25258,
+        "summaryVisible": true,
+        "tableCheckVisibility": true,
+        "active": {
+          "tag": "DETAILS",
+          "id": "truman-article-craft-windows"
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "candidate",
+      "width": 768,
+      "target": "truman-article-craft-windows",
+      "js": true,
+      "round": 2,
+      "state": {
+        "hash": "#truman-article-craft-windows",
+        "tag": "DETAILS",
+        "open": true,
+        "top": 193.859375,
+        "bottom": 859.328125,
+        "scrollY": 25258,
+        "summaryVisible": true,
+        "tableCheckVisibility": true,
+        "active": {
+          "tag": "DETAILS",
+          "id": "truman-article-craft-windows"
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "candidate",
+      "width": 768,
+      "target": "truman-article-craft-windows",
+      "js": false,
+      "round": 1,
+      "state": {
+        "hash": "#truman-article-craft-windows",
+        "tag": "DETAILS",
+        "open": false,
+        "top": 31.859375,
+        "bottom": 81.453125,
+        "scrollY": 26108,
+        "summaryVisible": true,
+        "tableCheckVisibility": false,
+        "active": {
+          "tag": "BODY",
+          "id": ""
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "candidate",
+      "width": 768,
+      "target": "truman-article-craft-windows",
+      "js": false,
+      "round": 2,
+      "state": {
+        "hash": "#truman-article-craft-windows",
+        "tag": "DETAILS",
+        "open": false,
+        "top": 193.859375,
+        "bottom": 243.453125,
+        "scrollY": 25946,
+        "summaryVisible": true,
+        "tableCheckVisibility": false,
+        "active": {
+          "tag": "BODY",
+          "id": ""
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "candidate",
+      "width": 768,
+      "target": "truman-article-corrections",
+      "js": true,
+      "round": 1,
+      "state": {
+        "hash": "#truman-article-corrections",
+        "tag": "DETAILS",
+        "open": true,
+        "top": 194.25,
+        "bottom": 1923.671875,
+        "scrollY": 43335,
+        "summaryVisible": true,
+        "tableCheckVisibility": true,
+        "active": {
+          "tag": "DETAILS",
+          "id": "truman-article-corrections"
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "candidate",
+      "width": 768,
+      "target": "truman-article-corrections",
+      "js": true,
+      "round": 2,
+      "state": {
+        "hash": "#truman-article-corrections",
+        "tag": "DETAILS",
+        "open": true,
+        "top": 194.25,
+        "bottom": 1923.671875,
+        "scrollY": 43335,
+        "summaryVisible": true,
+        "tableCheckVisibility": true,
+        "active": {
+          "tag": "DETAILS",
+          "id": "truman-article-corrections"
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "candidate",
+      "width": 768,
+      "target": "truman-article-corrections",
+      "js": false,
+      "round": 1,
+      "state": {
+        "hash": "#truman-article-corrections",
+        "tag": "DETAILS",
+        "open": false,
+        "top": 194.25,
+        "bottom": 243.84375,
+        "scrollY": 44023,
+        "summaryVisible": true,
+        "tableCheckVisibility": false,
+        "active": {
+          "tag": "BODY",
+          "id": ""
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "candidate",
+      "width": 768,
+      "target": "truman-article-corrections",
+      "js": false,
+      "round": 2,
+      "state": {
+        "hash": "#truman-article-corrections",
+        "tag": "DETAILS",
+        "open": false,
+        "top": 194.25,
+        "bottom": 243.84375,
+        "scrollY": 44023,
+        "summaryVisible": true,
+        "tableCheckVisibility": false,
+        "active": {
+          "tag": "BODY",
+          "id": ""
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "candidate",
+      "width": 1280,
+      "target": "truman-article-craft-windows",
+      "js": true,
+      "round": 1,
+      "state": {
+        "hash": "#truman-article-craft-windows",
+        "tag": "DETAILS",
+        "open": true,
+        "top": 194.1875,
+        "bottom": 867.296875,
+        "scrollY": 27047,
+        "summaryVisible": true,
+        "tableCheckVisibility": true,
+        "active": {
+          "tag": "DETAILS",
+          "id": "truman-article-craft-windows"
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "candidate",
+      "width": 1280,
+      "target": "truman-article-craft-windows",
+      "js": true,
+      "round": 2,
+      "state": {
+        "hash": "#truman-article-craft-windows",
+        "tag": "DETAILS",
+        "open": true,
+        "top": 194.1875,
+        "bottom": 867.296875,
+        "scrollY": 27047,
+        "summaryVisible": true,
+        "tableCheckVisibility": true,
+        "active": {
+          "tag": "DETAILS",
+          "id": "truman-article-craft-windows"
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "candidate",
+      "width": 1280,
+      "target": "truman-article-craft-windows",
+      "js": false,
+      "round": 1,
+      "state": {
+        "hash": "#truman-article-craft-windows",
+        "tag": "DETAILS",
+        "open": false,
+        "top": 193.5625,
+        "bottom": 243.15625,
+        "scrollY": 27806,
+        "summaryVisible": true,
+        "tableCheckVisibility": false,
+        "active": {
+          "tag": "BODY",
+          "id": ""
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "candidate",
+      "width": 1280,
+      "target": "truman-article-craft-windows",
+      "js": false,
+      "round": 2,
+      "state": {
+        "hash": "#truman-article-craft-windows",
+        "tag": "DETAILS",
+        "open": false,
+        "top": 193.5625,
+        "bottom": 243.15625,
+        "scrollY": 27806,
+        "summaryVisible": true,
+        "tableCheckVisibility": false,
+        "active": {
+          "tag": "BODY",
+          "id": ""
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "candidate",
+      "width": 1280,
+      "target": "truman-article-corrections",
+      "js": true,
+      "round": 1,
+      "state": {
+        "hash": "#truman-article-corrections",
+        "tag": "DETAILS",
+        "open": true,
+        "top": 194.15625,
+        "bottom": 2009.96875,
+        "scrollY": 45756,
+        "summaryVisible": true,
+        "tableCheckVisibility": true,
+        "active": {
+          "tag": "DETAILS",
+          "id": "truman-article-corrections"
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "candidate",
+      "width": 1280,
+      "target": "truman-article-corrections",
+      "js": true,
+      "round": 2,
+      "state": {
+        "hash": "#truman-article-corrections",
+        "tag": "DETAILS",
+        "open": true,
+        "top": 194.15625,
+        "bottom": 2009.96875,
+        "scrollY": 45756,
+        "summaryVisible": true,
+        "tableCheckVisibility": true,
+        "active": {
+          "tag": "DETAILS",
+          "id": "truman-article-corrections"
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "candidate",
+      "width": 1280,
+      "target": "truman-article-corrections",
+      "js": false,
+      "round": 1,
+      "state": {
+        "hash": "#truman-article-corrections",
+        "tag": "DETAILS",
+        "open": false,
+        "top": 193.53125,
+        "bottom": 243.125,
+        "scrollY": 46515,
+        "summaryVisible": true,
+        "tableCheckVisibility": false,
+        "active": {
+          "tag": "BODY",
+          "id": ""
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    },
+    {
+      "kind": "detail",
+      "variant": "candidate",
+      "width": 1280,
+      "target": "truman-article-corrections",
+      "js": false,
+      "round": 2,
+      "state": {
+        "hash": "#truman-article-corrections",
+        "tag": "DETAILS",
+        "open": false,
+        "top": 193.53125,
+        "bottom": 243.125,
+        "scrollY": 46515,
+        "summaryVisible": true,
+        "tableCheckVisibility": false,
+        "active": {
+          "tag": "BODY",
+          "id": ""
+        },
+        "scrollBehavior": "auto"
+      },
+      "pageErrors": []
+    }
+  ],
+  "errors": []
+}

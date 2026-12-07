@@ -1,0 +1,54 @@
+
+> deep-movie-review@0.1.0 build
+> next build
+
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 35ms
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 25.4s
+  Running TypeScript ...
+  Finished TypeScript in 20.0s ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/27) ...
+  Generating static pages using 1 worker (6/27) 
+  Generating static pages using 1 worker (13/27) 
+  Generating static pages using 1 worker (20/27) 
+✓ Generating static pages using 1 worker (27/27) in 956ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /apple-icon.png
+├ ƒ /film-stills/[file]
+├ ○ /films
+├ ƒ /films/[slug]
+├ ƒ /films/[slug]/article
+├ ƒ /films/[slug]/dive
+├   /films/[slug]/making
+│ └ ● /films/the-truman-show/making
+├ ƒ /films/[slug]/session
+├ ƒ /films/[slug]/session/[sessionId]
+├ ƒ /films/[slug]/study/[studyId]
+├ ○ /icon.svg
+├ ○ /labs/living-frame
+├ ○ /labs/moral-lens
+├ ○ /labs/narrative-permission
+├ ○ /labs/relationship-observatory
+├ ○ /labs/scene-autopsy
+├ ○ /labs/six-lenses
+├ ○ /methodology
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

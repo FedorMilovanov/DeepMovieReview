@@ -1,0 +1,33 @@
+{
+  "results": [],
+  "errors": [
+    {
+      "kind": "keyboard-citation",
+      "variant": "baseline",
+      "width": 768,
+      "round": 1,
+      "error": "locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('a[href^=\"#evidence-\"]:visible').first() to be visible\n\n    at /home/user/DeepMovieReview/docs/supermax/ACCEPTANCE/SEXTANT/harness/probes/nexus-fragment-specific-controls.mjs:19:80"
+    },
+    {
+      "kind": "keyboard-citation",
+      "variant": "baseline",
+      "width": 1280,
+      "round": 1,
+      "error": "locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('a[href^=\"#evidence-\"]:visible').first() to be visible\n\n    at /home/user/DeepMovieReview/docs/supermax/ACCEPTANCE/SEXTANT/harness/probes/nexus-fragment-specific-controls.mjs:19:80"
+    },
+    {
+      "kind": "keyboard-citation",
+      "variant": "candidate",
+      "width": 768,
+      "round": 1,
+      "error": "locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('a[href^=\"#evidence-\"]:visible').first() to be visible\n\n    at /home/user/DeepMovieReview/docs/supermax/ACCEPTANCE/SEXTANT/harness/probes/nexus-fragment-specific-controls.mjs:19:80"
+    },
+    {
+      "kind": "keyboard-citation",
+      "variant": "candidate",
+      "width": 1280,
+      "round": 1,
+      "error": "locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('a[href^=\"#evidence-\"]:visible').first() to be visible\n\n    at /home/user/DeepMovieReview/docs/supermax/ACCEPTANCE/SEXTANT/harness/probes/nexus-fragment-specific-controls.mjs:19:80"
+    }
+  ]
+}
