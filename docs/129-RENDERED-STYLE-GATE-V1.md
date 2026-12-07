@@ -312,11 +312,23 @@ controls — a matching baseline exits 0 and reports none, and `--out` records a
 readable baseline. All ten run against a stub browser, so they need no Chromium
 and no server.
 
-**What I could not settle, and will not claim.** While trying to prove the tool
-catches a real regression I mutated `.articleDuelSide`'s padding and the gate
-stayed green. The mutation never reached the served CSS — Turbopack served a
-cached transform twice even after a rebuild, which this branch has hit before.
-So the question "does the property list cover grid-item padding" is **open**, not
-answered: the observation was an artefact of the build, not evidence about the
-tool's coverage. That needs the mutation re-run against a verified-clean build
-before anyone relies on the list being complete.
+**The mutation control, finally run properly.** Two attempts failed for reasons
+that had nothing to do with the tool, and both are worth recording because they
+are the same trap twice:
+
+1. The mutation never reached the served CSS — Turbopack served a cached
+   transform even after a rebuild. Verification before measurement is not
+   optional.
+2. Once it *did* reach the CSS, `padding-top: 61px` on `.articleDuelSide`
+   computed to `8px`: the element renders closed, and
+   `.articleDuelSide:not([open]) { padding-block: .5rem }` overrides
+   `padding-top` on a closed `<details>`. The mutation was a no-op by cascade,
+   not a gap in the gate. A mutation that cannot take effect proves nothing
+   about coverage either way.
+
+The third attempt mutated `height: 120px` in the rule that actually wins, after
+confirming the value is present in the served stylesheet and after a clean
+`rm -rf .next` build. The gate reported **85 differences**. So the property list
+does detect a real layout regression, and the earlier green results were
+mutation artefacts rather than blindness — which is the outcome I wanted to be
+able to state, and could not until it was actually measured.
