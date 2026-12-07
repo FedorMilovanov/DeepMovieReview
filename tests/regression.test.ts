@@ -6399,6 +6399,40 @@ test("film-stills route serves allowed image formats with private no-store heade
   }
 });
 
+test("production preview content is available only after an exact opt-in", async () => {
+  const previousNodeEnv = process.env.NODE_ENV;
+  const previousPreview = process.env.DMR_PREVIEW_CONTENT_ENABLED;
+  const { isPreviewContentEnabled } = await import("../src/data/site-config.js");
+  const setNodeEnv = (value: string | undefined) => {
+    const updated = value === undefined
+      ? Reflect.deleteProperty(process.env, "NODE_ENV")
+      : Reflect.set(process.env, "NODE_ENV", value);
+    assert.equal(updated, true, "test must be able to set and restore NODE_ENV");
+  };
+  try {
+    setNodeEnv("production");
+    for (const value of [undefined, "", "false", "TRUE", " true "]) {
+      if (value === undefined) delete process.env.DMR_PREVIEW_CONTENT_ENABLED;
+      else process.env.DMR_PREVIEW_CONTENT_ENABLED = value;
+      assert.equal(
+        isPreviewContentEnabled(),
+        false,
+        `production preview override ${JSON.stringify(value)} must fail closed`,
+      );
+    }
+    process.env.DMR_PREVIEW_CONTENT_ENABLED = "true";
+    assert.equal(isPreviewContentEnabled(), true, "production preview requires an explicit true");
+
+    setNodeEnv("development");
+    process.env.DMR_PREVIEW_CONTENT_ENABLED = "false";
+    assert.equal(isPreviewContentEnabled(), true, "local development remains available without production opt-in");
+  } finally {
+    setNodeEnv(previousNodeEnv);
+    if (previousPreview === undefined) delete process.env.DMR_PREVIEW_CONTENT_ENABLED;
+    else process.env.DMR_PREVIEW_CONTENT_ENABLED = previousPreview;
+  }
+});
+
 test("the stills off switch cannot be bypassed by preview content", async () => {
   const previousSwitch = process.env.DMR_FILM_STILLS_ENABLED;
   const previousPreview = process.env.DMR_PREVIEW_CONTENT_ENABLED;
