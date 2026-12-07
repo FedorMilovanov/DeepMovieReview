@@ -1,0 +1,70 @@
+# scripts/accessibility-audit.mjs — the verdict jump raced a focus()-driven smooth scroll (2026-12-07)
+
+## 1. What failed at the published head 1e62fba1
+Final verification of the nine Chromium suites: eight passed, the rendered-contrast run failed once.
+
+    chromium-1440-3 /films/the-truman-show?spoilers=full: page.waitForFunction: Timeout 30000ms exceeded.
+        at /home/user/DeepMovieReview/scripts/accessibility-audit.mjs:237:24
+    axe: 28 scans; 21 separate rendered assessments; 1 failures.
+
+Line 237 was the wait for `.readingOutlinePanel a:last-child` to become `aria-current="location"` after
+`page.locator('.articleSection').last().evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }))`.
+The same step had passed on every earlier run of this branch and on `main`; the sequence itself is unchanged
+from 34daf42a (`git diff 34daf42a..HEAD -- scripts/accessibility-audit.mjs` was empty before this fix).
+
+## 2. The sequence, copied from the audit into a probe (no product change)
+docs/115-AUDIT-EVIDENCE/outline-scroll-race.mjs replays the FULL-page steps at 1440 and reports where the
+document ends. `BASE_URL=http://127.0.0.1:3212 node docs/115-AUDIT-EVIDENCE/outline-scroll-race.mjs <baseline|settle|no-smooth> <runs>`
+
+The last section is `#article-verdict`. Its target for the jump is scrollY 46611 = 46805 - (86 scroll-padding + 108
+scroll-margin); the outline's reading line is max(900 * 0.28, 86 + 108 + 1) = 252 px (reading-outline.tsx:31).
+
+## 3. Baseline: the jump lands 165 px short in 4 of 76 runs
+outline-last-probe.mjs 10      1/10   run 5  scrollY 46458  verdict top 313  current #truman-article-verdict
+outline-shift-probe2.mjs 40    2/11   run 1  scrollY 46446  verdict top 325  (stopped after two failures)
+                                      run 11 scrollY 46443  verdict top 328
+outline-shift-probe.mjs 25     0/25   (takes a layout snapshot before the jump, which changes the timing)
+outline-scroll-race.mjs baseline 30   1/30   run 1  scrollY 46443  verdict top 328
+
+Every failing run ends between 46443 and 46458, i.e. 153–168 px above the jump's target, with the verdict
+313–328 px from the viewport top: below the 252 px reading line, so the outline correctly keeps the previous
+section and the audit's wait runs into its 30 s timeout. The outline is not wrong about where the page is.
+
+## 4. What the jump is racing
+The shell sets `scroll-behavior: smooth` (src/styles/shell/base.css:9). Immediately before the jump the audit
+focuses the qualifications summary; the browser scrolls that summary into view with a smooth animation. Timing
+measured in the page (focusin / scrollIntoView wrappers, 40 runs): the jump is issued 32–102 ms after the focus,
+and the animation has barely started (839 -> 851 in 21 ms).
+
+The two scrolls compete. In passing runs the document often ends on the animation's own target instead of
+the jump's: of 40 timeline runs, 26 ended at 46611 and 14 at 46951 (x1), 46963 (x2), 47126 (x3), 47138 (x3)
+or 47282 (x5, the maximum scroll). In the failing runs it ends between the two, 153–168 px short of the jump's
+target and below the animation's.
+
+Controls:
+- An instant jump with no focus() before it never missed. The two earlier loops of the same audit
+  (0 -> 46611, 46611 -> 1381 at 1440; 1381 -> 43893, 43893 -> 24471, 24471 -> 1007 at 900x320) landed on their
+  targets in 40 of 40 runs and the `aria-current` wait succeeded each time.
+- outline-scroll-race.mjs settle 30 and settle 60: 0/90 failed; every run ends at scrollY 46577, verdict top 194.
+- outline-scroll-race.mjs no-smooth 30 (`html { scroll-behavior: auto }`): 0/30 failed; same landing.
+
+## 5. Fix (audit only)
+scripts/accessibility-audit.mjs now calls `settleScroll(page)` — resolve after 120 ms without a scroll event,
+2 s cap — before the first jump of the `?spoilers=full` block (at 390 the menu button was focused just above)
+and before the final jump to the verdict. Nothing in `src/` changed.
+
+Re-verification on the preview build of this tree:
+- axe (A11Y_BROWSERS=chromium) x3: 31 scans, 0 failures each.
+- rendered contrast (scripts/run-contrast-audit.mjs): 31 scans; 23 separate rendered assessments; 0 failures (exit 0).
+- outline-scroll-race.mjs settle 90: 0 failed.
+
+## 6. Open observations (not changed)
+- From the top of the article the verdict lands 34 px above its target (top 160, not 194) and from the bottom
+  it lands exactly (top 194). The verdict's document offset is 46805 near the top of the page and 46771 at the
+  bottom, while scrollHeight is 48182 in both states; a height-only diff of every element found nothing that
+  changes by 8 px or more, so this is a margin or transform effect that was not identified. 160 and 194 are
+  both above the 252 px reading line, so the outline marks the verdict in either case.
+- The product's own instant scrolls (src/components/reader-initial-anchor.tsx:94,
+  src/components/film-article/dive-experience.tsx:31) can meet the same race when a smooth scroll started by a
+  focus is still running. The outline's landing (reading-outline.tsx:86) uses the default behaviour, so it
+  replaces the running animation instead of racing it.
