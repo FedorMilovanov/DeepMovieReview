@@ -1,0 +1,137 @@
+[
+  {
+    "name": "na-only",
+    "exit": 1,
+    "errors": [
+      {
+        "code": "no-sampled-captures",
+        "message": "No capture in /tmp/sextant76/mixed-spectrum/na-only contains a non-empty sampled range"
+      }
+    ],
+    "summary": {
+      "total": 1,
+      "inspected": 1,
+      "passed": 0,
+      "notApplicable": 1,
+      "failed": 0,
+      "backgroundNonOpaquePixels": 1,
+      "sampledNonOpaquePixels": 0,
+      "captureAttempts": 0,
+      "attemptBackgroundNonOpaquePixels": 0,
+      "attemptSampledNonOpaquePixels": 0,
+      "verificationFrames": 0,
+      "verificationBackgroundNonOpaquePixels": 0,
+      "verificationSampledNonOpaquePixels": 0
+    },
+    "captures": [
+      {
+        "manifest": "empty-boxes/case-capture.json",
+        "status": "not-applicable",
+        "integrity": null,
+        "checkedPixels": 0
+      }
+    ]
+  },
+  {
+    "name": "na-and-measured",
+    "exit": 0,
+    "errors": [],
+    "summary": {
+      "total": 2,
+      "inspected": 2,
+      "passed": 1,
+      "notApplicable": 1,
+      "failed": 0,
+      "backgroundNonOpaquePixels": 2,
+      "sampledNonOpaquePixels": 0,
+      "captureAttempts": 0,
+      "attemptBackgroundNonOpaquePixels": 0,
+      "attemptSampledNonOpaquePixels": 0,
+      "verificationFrames": 0,
+      "verificationBackgroundNonOpaquePixels": 0,
+      "verificationSampledNonOpaquePixels": 0
+    },
+    "captures": [
+      {
+        "manifest": "empty-boxes/case-capture.json",
+        "status": "not-applicable",
+        "integrity": null,
+        "checkedPixels": 0
+      },
+      {
+        "manifest": "opaque-sample-alpha-outside/case-capture.json",
+        "status": "measured",
+        "integrity": true,
+        "checkedPixels": 1
+      }
+    ]
+  },
+  {
+    "name": "na-and-invalid",
+    "exit": 1,
+    "errors": [],
+    "summary": {
+      "total": 2,
+      "inspected": 2,
+      "passed": 0,
+      "notApplicable": 1,
+      "failed": 1,
+      "backgroundNonOpaquePixels": 2,
+      "sampledNonOpaquePixels": 0,
+      "captureAttempts": 0,
+      "attemptBackgroundNonOpaquePixels": 0,
+      "attemptSampledNonOpaquePixels": 0,
+      "verificationFrames": 0,
+      "verificationBackgroundNonOpaquePixels": 0,
+      "verificationSampledNonOpaquePixels": 0
+    },
+    "captures": [
+      {
+        "manifest": "empty-boxes/case-capture.json",
+        "status": "not-applicable",
+        "integrity": null,
+        "checkedPixels": 0
+      },
+      {
+        "manifest": "outside-frame/case-capture.json",
+        "status": "invalid",
+        "integrity": false,
+        "checkedPixels": 0
+      }
+    ]
+  },
+  {
+    "name": "measured-and-alpha",
+    "exit": 1,
+    "errors": [],
+    "summary": {
+      "total": 2,
+      "inspected": 2,
+      "passed": 1,
+      "notApplicable": 0,
+      "failed": 1,
+      "backgroundNonOpaquePixels": 2,
+      "sampledNonOpaquePixels": 1,
+      "captureAttempts": 0,
+      "attemptBackgroundNonOpaquePixels": 0,
+      "attemptSampledNonOpaquePixels": 0,
+      "verificationFrames": 0,
+      "verificationBackgroundNonOpaquePixels": 0,
+      "verificationSampledNonOpaquePixels": 0
+    },
+    "captures": [
+      {
+        "manifest": "opaque-sample-alpha-outside/case-capture.json",
+        "status": "measured",
+        "integrity": true,
+        "checkedPixels": 1
+      },
+      {
+        "manifest": "sample-alpha254/case-capture.json",
+        "status": "measured",
+        "integrity": false,
+        "checkedPixels": 1
+      }
+    ]
+  }
+]

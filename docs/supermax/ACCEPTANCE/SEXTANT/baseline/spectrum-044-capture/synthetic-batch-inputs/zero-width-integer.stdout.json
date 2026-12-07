@@ -1,0 +1,68 @@
+{
+  "schema": "dmr-rendered-contrast-batch-inspection/v3",
+  "directory": "/tmp/sextant76/results-spectrum/zero-width-integer",
+  "errors": [],
+  "captures": [
+    {
+      "manifest": "case-capture.json",
+      "scan": "synthetic",
+      "browser": "synthetic",
+      "browserVersion": "none",
+      "tile": 0,
+      "phase": "foreground-mask",
+      "status": "foreground-leak-check-complete",
+      "captureUnavailable": false,
+      "captureError": null,
+      "leakedBoxIds": [],
+      "backgroundNonOpaquePixels": 1,
+      "sampledRanges": 1,
+      "checkedPixels": 0,
+      "unmeasuredRanges": 1,
+      "samplingStatus": "invalid",
+      "samplingIssues": [
+        {
+          "id": 1,
+          "line": 0,
+          "sample": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 1
+          },
+          "reason": "zero-area"
+        }
+      ],
+      "sampledNonOpaquePixels": 0,
+      "sampledPixelsOpaque": false,
+      "isolationPassed": true,
+      "captureIntegrityPassed": false,
+      "anomalousRangeCount": 0,
+      "anomalousRanges": [],
+      "captureAttemptsPassed": true,
+      "captureAttemptCount": 0,
+      "attemptBackgroundNonOpaquePixels": 0,
+      "attemptSampledNonOpaquePixels": 0,
+      "captureAttempts": [],
+      "verificationFramesPassed": true,
+      "verificationFrameCount": 0,
+      "verificationBackgroundNonOpaquePixels": 0,
+      "verificationSampledNonOpaquePixels": 0,
+      "verificationFrames": []
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "inspected": 1,
+    "passed": 0,
+    "notApplicable": 0,
+    "failed": 1,
+    "backgroundNonOpaquePixels": 1,
+    "sampledNonOpaquePixels": 0,
+    "captureAttempts": 0,
+    "attemptBackgroundNonOpaquePixels": 0,
+    "attemptSampledNonOpaquePixels": 0,
+    "verificationFrames": 0,
+    "verificationBackgroundNonOpaquePixels": 0,
+    "verificationSampledNonOpaquePixels": 0
+  }
+}

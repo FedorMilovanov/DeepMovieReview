@@ -1,0 +1,26 @@
+{
+  "schema": "dmr-rendered-contrast-batch-inspection/v3",
+  "directory": "/tmp/sextant76/results-spectrum/empty-directory",
+  "errors": [
+    {
+      "code": "no-capture-manifests",
+      "message": "No *-capture.json manifests found in /tmp/sextant76/results-spectrum/empty-directory"
+    }
+  ],
+  "captures": [],
+  "summary": {
+    "total": 0,
+    "inspected": 0,
+    "passed": 0,
+    "notApplicable": 0,
+    "failed": 0,
+    "backgroundNonOpaquePixels": 0,
+    "sampledNonOpaquePixels": 0,
+    "captureAttempts": 0,
+    "attemptBackgroundNonOpaquePixels": 0,
+    "attemptSampledNonOpaquePixels": 0,
+    "verificationFrames": 0,
+    "verificationBackgroundNonOpaquePixels": 0,
+    "verificationSampledNonOpaquePixels": 0
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "dmr-rendered-contrast-batch-inspection/v1",
+  "directory": "/tmp/sextant76/repeat-previous/mixed-alpha-leak/artifact",
+  "errors": [],
+  "captures": [
+    {
+      "manifest": "trial-0-capture.json",
+      "scan": "trial",
+      "browser": "chromium",
+      "browserVersion": "158.0.8127.0",
+      "tile": 0,
+      "phase": "foreground-mask",
+      "status": "background-validation-error",
+      "captureError": {
+        "name": "AssertionError",
+        "message": "Background PNG must be opaque\n\n254 !== 255\n"
+      },
+      "leakedBoxIds": null,
+      "backgroundNonOpaquePixels": 1,
+      "sampledRanges": 2,
+      "sampledNonOpaquePixels": 1,
+      "isolationPassed": false,
+      "captureIntegrityPassed": false,
+      "anomalousRangeCount": 1,
+      "anomalousRanges": [
+        {
+          "id": 0,
+          "line": 0,
+          "sample": {
+            "x": 0,
+            "y": 3,
+            "width": 191.875,
+            "height": 24
+          },
+          "nonOpaquePixels": 1,
+          "minimumAlpha": 254,
+          "firstNonOpaque": {
+            "x": 95,
+            "y": 15,
+            "alpha": 254
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "inspected": 1,
+    "passed": 0,
+    "failed": 1,
+    "backgroundNonOpaquePixels": 1,
+    "sampledNonOpaquePixels": 1
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "dmr-rendered-contrast-batch-inspection/v1",
+  "directory": "/tmp/sextant76/repeat-previous/verification-unavailable/artifact",
+  "errors": [],
+  "captures": [
+    {
+      "manifest": "trial-0-capture.json",
+      "scan": "trial",
+      "browser": "chromium",
+      "browserVersion": "158.0.8127.0",
+      "tile": 0,
+      "phase": "foreground-mask",
+      "status": "foreground-leak-check-complete",
+      "captureError": null,
+      "leakedBoxIds": [],
+      "backgroundNonOpaquePixels": 0,
+      "sampledRanges": 1,
+      "sampledNonOpaquePixels": 0,
+      "isolationPassed": true,
+      "captureIntegrityPassed": true,
+      "anomalousRangeCount": 0,
+      "anomalousRanges": []
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "inspected": 1,
+    "passed": 1,
+    "failed": 0,
+    "backgroundNonOpaquePixels": 0,
+    "sampledNonOpaquePixels": 0
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "dmr-rendered-contrast-batch-inspection/v3",
+  "directory": "/tmp/sextant76/repeat-spectrum/alpha-first/artifact",
+  "errors": [],
+  "captures": [
+    {
+      "manifest": "trial-0-capture.json",
+      "scan": "trial",
+      "browser": "chromium",
+      "browserVersion": "158.0.8127.0",
+      "tile": 0,
+      "phase": "foreground-mask",
+      "status": "background-validation-error",
+      "captureUnavailable": false,
+      "captureError": {
+        "name": "AssertionError",
+        "message": "Background PNG must be opaque\n\n254 !== 255\n"
+      },
+      "leakedBoxIds": null,
+      "backgroundNonOpaquePixels": 1,
+      "sampledRanges": 1,
+      "checkedPixels": 4608,
+      "unmeasuredRanges": 0,
+      "samplingStatus": "measured",
+      "samplingIssues": [],
+      "sampledNonOpaquePixels": 1,
+      "sampledPixelsOpaque": false,
+      "isolationPassed": false,
+      "captureIntegrityPassed": false,
+      "anomalousRangeCount": 1,
+      "anomalousRanges": [
+        {
+          "id": 0,
+          "line": 0,
+          "sample": {
+            "x": 0,
+            "y": 3,
+            "width": 191.875,
+            "height": 24
+          },
+          "nonOpaquePixels": 1,
+          "minimumAlpha": 254,
+          "firstNonOpaque": {
+            "x": 95,
+            "y": 15,
+            "alpha": 254
+          }
+        }
+      ],
+      "captureAttemptsPassed": true,
+      "captureAttemptCount": 0,
+      "attemptBackgroundNonOpaquePixels": 0,
+      "attemptSampledNonOpaquePixels": 0,
+      "captureAttempts": [],
+      "verificationFramesPassed": true,
+      "verificationFrameCount": 0,
+      "verificationBackgroundNonOpaquePixels": 0,
+      "verificationSampledNonOpaquePixels": 0,
+      "verificationFrames": []
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "inspected": 1,
+    "passed": 0,
+    "notApplicable": 0,
+    "failed": 1,
+    "backgroundNonOpaquePixels": 1,
+    "sampledNonOpaquePixels": 1,
+    "captureAttempts": 0,
+    "attemptBackgroundNonOpaquePixels": 0,
+    "attemptSampledNonOpaquePixels": 0,
+    "verificationFrames": 0,
+    "verificationBackgroundNonOpaquePixels": 0,
+    "verificationSampledNonOpaquePixels": 0
+  }
+}

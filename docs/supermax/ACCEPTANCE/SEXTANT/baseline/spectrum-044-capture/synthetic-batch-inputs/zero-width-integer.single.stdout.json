@@ -1,0 +1,84 @@
+{
+  "schema": "dmr-rendered-contrast-inspection/v3",
+  "manifest": "case-capture.json",
+  "scan": "synthetic",
+  "browser": "synthetic",
+  "browserVersion": "none",
+  "tile": 0,
+  "phase": "foreground-mask",
+  "status": "foreground-leak-check-complete",
+  "captureUnavailable": false,
+  "captureError": null,
+  "leakedBoxIds": [],
+  "original": {
+    "file": "original.png",
+    "sha256": "9955c34363fc1d0385eb3ccd1ca7d66e6bf82beeb3bb0f389a2a3e888c951dfe",
+    "width": 2,
+    "height": 2,
+    "alpha": {
+      "pixels": 4,
+      "nonOpaquePixels": 0,
+      "minimumAlpha": null,
+      "firstNonOpaque": null
+    }
+  },
+  "background": {
+    "file": "background.png",
+    "sha256": "cd1b5f0fd0b31682460d0eeb8ec12b96b5b65977fd11a9a4bdd9fedbfea72af1",
+    "width": 2,
+    "height": 2,
+    "alpha": {
+      "pixels": 4,
+      "nonOpaquePixels": 1,
+      "minimumAlpha": 254,
+      "firstNonOpaque": {
+        "x": 0,
+        "y": 0,
+        "alpha": 254
+      }
+    }
+  },
+  "sampledRanges": [
+    {
+      "id": 1,
+      "line": 0,
+      "sample": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 1
+      },
+      "checkedPixels": 0,
+      "samplingIssue": "zero-area",
+      "nonOpaquePixels": 0,
+      "minimumAlpha": null,
+      "firstNonOpaque": null
+    }
+  ],
+  "samplingStatus": "invalid",
+  "samplingIssues": [
+    {
+      "id": 1,
+      "line": 0,
+      "sample": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 1
+      },
+      "reason": "zero-area"
+    }
+  ],
+  "sampledNonOpaquePixels": 0,
+  "sampledPixelsOpaque": false,
+  "isolationPassed": true,
+  "captureAttempts": [],
+  "captureAttemptsPassed": true,
+  "attemptBackgroundNonOpaquePixels": 0,
+  "attemptSampledNonOpaquePixels": 0,
+  "verificationFrames": [],
+  "verificationFramesPassed": true,
+  "verificationBackgroundNonOpaquePixels": 0,
+  "verificationSampledNonOpaquePixels": 0,
+  "captureIntegrityPassed": false
+}

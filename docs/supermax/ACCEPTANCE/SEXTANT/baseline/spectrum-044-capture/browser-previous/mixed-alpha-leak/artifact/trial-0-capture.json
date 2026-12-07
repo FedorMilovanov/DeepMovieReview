@@ -1,0 +1,86 @@
+{
+  "schema": "dmr-rendered-contrast-capture/v1",
+  "scan": "trial",
+  "browser": "chromium",
+  "browserVersion": "158.0.8127.0",
+  "tile": 0,
+  "phase": "foreground-mask",
+  "status": "background-validation-error",
+  "scroll": 0,
+  "viewport": {
+    "width": 390,
+    "height": 240
+  },
+  "boxes": [
+    {
+      "id": 0,
+      "line": 0,
+      "rect": {
+        "x": 0,
+        "y": 3,
+        "width": 191.875,
+        "height": 24,
+        "top": 3,
+        "right": 191.875,
+        "bottom": 27,
+        "left": 0
+      },
+      "sample": {
+        "x": 0,
+        "y": 3,
+        "width": 191.875,
+        "height": 24
+      },
+      "foreground": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "threshold": 4.5,
+      "issue": null,
+      "backgroundExplainable": false
+    },
+    {
+      "id": 1,
+      "line": 0,
+      "rect": {
+        "x": 0,
+        "y": 33,
+        "width": 224.125,
+        "height": 24,
+        "top": 33,
+        "right": 224.125,
+        "bottom": 57,
+        "left": 0
+      },
+      "sample": {
+        "x": 0,
+        "y": 33,
+        "width": 224.125,
+        "height": 24
+      },
+      "foreground": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "threshold": 4.5,
+      "issue": null,
+      "backgroundExplainable": false
+    }
+  ],
+  "error": {
+    "name": "AssertionError",
+    "message": "Background PNG must be opaque\n\n254 !== 255\n"
+  },
+  "original": {
+    "file": "trial-0-original.png",
+    "sha256": "86b112514ea73ba55831c8d146094ad280e026afb294a265ba5c45462afca717"
+  },
+  "background": {
+    "file": "trial-0-background.png",
+    "sha256": "6073c24a1b27afa97d81f65b22659f2e471eda6613896f5198efc6911fb7828f"
+  }
+}

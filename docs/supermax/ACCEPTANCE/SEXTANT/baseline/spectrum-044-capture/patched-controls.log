@@ -1,0 +1,14 @@
+{"name":"empty-directory","status":1,"json":true,"errors":[{"code":"no-capture-manifests","message":"No *-capture.json manifests found in /tmp/sextant76/results-patched/empty-directory"}],"stderr":""}
+{"name":"opaque-sample-alpha-outside","status":0,"json":true,"errors":[],"integrity":true,"sampledRanges":1,"sampledNonOpaque":0,"stderr":""}
+{"name":"sample-alpha254","status":1,"json":true,"errors":[],"integrity":false,"sampledRanges":1,"sampledNonOpaque":1,"stderr":""}
+{"name":"missing-leak-list","status":1,"json":true,"errors":[],"integrity":false,"sampledRanges":1,"sampledNonOpaque":0,"stderr":""}
+{"name":"malformed-leak-list","status":1,"json":true,"errors":[],"integrity":false,"sampledRanges":1,"sampledNonOpaque":0,"stderr":""}
+{"name":"completed-with-error","status":1,"json":true,"errors":[],"integrity":false,"sampledRanges":1,"sampledNonOpaque":0,"stderr":""}
+{"name":"bad-hash","status":1,"json":true,"errors":[],"integrity":false,"stderr":""}
+{"name":"outside-frame","status":1,"json":true,"errors":[],"integrity":false,"sampledRanges":1,"sampledNonOpaque":0,"stderr":""}
+{"name":"zero-width-integer","status":1,"json":true,"errors":[],"integrity":false,"sampledRanges":1,"sampledNonOpaque":0,"stderr":""}
+{"name":"zero-width-fractional","status":1,"json":true,"errors":[],"integrity":false,"sampledRanges":1,"sampledNonOpaque":0,"stderr":""}
+{"name":"empty-boxes","status":1,"json":true,"errors":[{"code":"no-sampled-captures","message":"No capture in /tmp/sextant76/results-patched/empty-boxes contains a non-empty sampled range"}],"integrity":null,"sampledRanges":0,"sampledNonOpaque":0,"stderr":""}
+{"name":"empty-directory-workflow-pipeline","status":1,"stderr":""}
+{"name":"opaque-sample-alpha-outside-workflow-pipeline","status":0,"stderr":""}
+{"name":"sample-alpha254-workflow-pipeline","status":1,"stderr":""}

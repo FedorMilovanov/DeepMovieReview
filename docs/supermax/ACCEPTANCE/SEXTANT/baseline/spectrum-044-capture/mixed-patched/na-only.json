@@ -1,0 +1,61 @@
+{
+  "schema": "dmr-rendered-contrast-batch-inspection/v3",
+  "directory": "/tmp/sextant76/mixed-patched/na-only",
+  "errors": [
+    {
+      "code": "no-sampled-captures",
+      "message": "No capture in /tmp/sextant76/mixed-patched/na-only contains a non-empty sampled range"
+    }
+  ],
+  "captures": [
+    {
+      "manifest": "empty-boxes/case-capture.json",
+      "scan": "synthetic",
+      "browser": "synthetic",
+      "browserVersion": "none",
+      "tile": 0,
+      "phase": "foreground-mask",
+      "status": "foreground-leak-check-complete",
+      "captureUnavailable": false,
+      "captureError": null,
+      "leakedBoxIds": [],
+      "backgroundNonOpaquePixels": 1,
+      "sampledRanges": 0,
+      "checkedPixels": 0,
+      "unmeasuredRanges": 0,
+      "samplingStatus": "not-applicable",
+      "samplingIssues": [],
+      "sampledNonOpaquePixels": 0,
+      "sampledPixelsOpaque": null,
+      "isolationPassed": true,
+      "captureIntegrityPassed": null,
+      "anomalousRangeCount": 0,
+      "anomalousRanges": [],
+      "captureAttemptsPassed": true,
+      "captureAttemptCount": 0,
+      "attemptBackgroundNonOpaquePixels": 0,
+      "attemptSampledNonOpaquePixels": 0,
+      "captureAttempts": [],
+      "verificationFramesPassed": true,
+      "verificationFrameCount": 0,
+      "verificationBackgroundNonOpaquePixels": 0,
+      "verificationSampledNonOpaquePixels": 0,
+      "verificationFrames": []
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "inspected": 1,
+    "passed": 0,
+    "notApplicable": 1,
+    "failed": 0,
+    "backgroundNonOpaquePixels": 1,
+    "sampledNonOpaquePixels": 0,
+    "captureAttempts": 0,
+    "attemptBackgroundNonOpaquePixels": 0,
+    "attemptSampledNonOpaquePixels": 0,
+    "verificationFrames": 0,
+    "verificationBackgroundNonOpaquePixels": 0,
+    "verificationSampledNonOpaquePixels": 0
+  }
+}

@@ -1,0 +1,7 @@
+Error: Background frame SHA-256 mismatch: expected 0000000000000000000000000000000000000000000000000000000000000000, got cd1b5f0fd0b31682460d0eeb8ec12b96b5b65977fd11a9a4bdd9fedbfea72af1
+    at frameDescriptor (file:///tmp/sextant76/spectrum/scripts/lib/contrast-capture-inspection.mjs:21:43)
+    at inspectContrastCapture (file:///tmp/sextant76/spectrum/scripts/lib/contrast-capture-inspection.mjs:158:22)
+    at file:///tmp/sextant76/spectrum/scripts/inspect-rendered-contrast-capture.mjs:110:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
