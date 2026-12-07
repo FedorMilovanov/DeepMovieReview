@@ -10,16 +10,18 @@ import { landingVerdict } from "../scripts/lib/fragment-landing.mjs";
 
 test("fragment landing: overshoot and undershoot are both misses, and signed", () => {
   // Measured values, so the fixture is the defect rather than a guess: before
-  // the fix a citation in the article body landed with the cited row 24 268 px
-  // above the viewport, and the readout reported the miss as a positive number.
-  const overshoot = { top: -24086, expected: 182 };
+  // the fix a citation in the article body left the cited row 34 px above its
+  // declared landing line at 1280×900 (56 px at 390 px). Sign is what the gate
+  // used to lose: an overshoot left the row ABOVE the viewport line and was
+  // reported as a positive miss.
+  const overshoot = { top: 148, expected: 182 };
   const exact = { top: 182, expected: 182 };
   const undershoot = { top: 260, expected: 182 };
   const missing = { missing: true };
 
   assert.deepEqual(landingVerdict(exact), { pass: true, missBy: 0, reason: null });
   assert.equal(landingVerdict(overshoot).pass, false);
-  assert.equal(landingVerdict(overshoot).missBy, -24268, "overshoot stays negative: the row is above the viewport");
+  assert.equal(landingVerdict(overshoot).missBy, -34, "overshoot stays negative: the row is above the landing line");
   assert.equal(landingVerdict(undershoot).pass, false);
   assert.equal(landingVerdict(undershoot).missBy, 78);
   assert.equal(landingVerdict(missing).pass, false);
@@ -43,7 +45,7 @@ test("fragment landing: the shell owns the offsets, and one component aims", () 
   assert.doesNotMatch(code, /\b(?:78|86|96)\b/, "offsets belong to the shell, not to this module");
 
   // One component calls scrollIntoView. Three used to, in different ways, and
-  // the disagreement is what put the reader 24 268 px past the row.
+  // the disagreement is what left the reader 34 px short of the row.
   const aiming = [
     "src/components/hash-landing.tsx",
     "src/components/spoiler-deep-link-guard.tsx",

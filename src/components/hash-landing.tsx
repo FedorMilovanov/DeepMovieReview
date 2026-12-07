@@ -14,19 +14,25 @@
 // the rule that the trunk must keep one; the measurement below is why it
 // matters.
 //
-// Measured on `/films/the-truman-show?spoilers=FULL` at 1280×900, production
-// build, clicking an evidence citation in the reading column:
-//   target row at document y = 52 032
-//   landed at scrollY = 76 309, target 24 268 px above the viewport
-//   with `prefers-reduced-motion: reduce` (auto scroll) the same click lands
-//   at scrollY = 76 275 and the row sits at +182 px = exactly its scroll
-//   padding (86) + scroll margin (96).
+// Measured on `/films/the-truman-show?spoilers=FULL`, production build, clicking
+// an evidence citation in the reading column:
+//   1280×900, default motion   cited row 34 px above the geometry the shell
+//                              declares (56.2 px at 390 px width)
+//   1280×900, reduced motion   exact, 0 px  — `scroll-behavior: auto`
+// The whole difference is `html { scroll-behavior: smooth }` racing a layout
+// that grows mid-animation: the row lives in
+// `<details id="film-evidence-appendix">`, which is closed by default, and
+// opening it adds 76 187 px to a 47 537 px document. A smooth scroll computes
+// its destination when it starts and rides a delta; the document then grows
+// 2.6× under it. (An earlier revision of this comment cited 24 268 px. That was
+// a measurement artifact: the target row's document position moves when the
+// appendix opens, so the pre-open scroll offset minus the post-open position
+// counts the disclosure's own growth as a miss. The gate compares `top` against
+// the declared offset once the layout is settled, which is why it reports 34 px
+// for the same defect.)
 //
-// The cause is not the widget, it is the *combination*: the row is inside
-// `<details id="film-evidence-appendix">`, closed by default. Opening it adds
-// 76 187 px to a 47 537 px document, and `html { scroll-behavior: smooth }`
-// had already aimed at the closed geometry. A delta-riding animation over a
-// document that then grows 2.6× cannot come out at the destination.
+// The cause is not the widget, it is the *combination*: a delta-riding scroll
+// animation over a document whose height changes underneath it.
 //
 // So the rule this module implements, in this order:
 //   1. the fragment names a target that exists after spoiler projection — if
@@ -104,18 +110,46 @@ export function HashLanding({ spoilerLevel }: { spoilerLevel?: SpoilerLevel }) {
       stopRef.current = null;
     };
 
+    let focusedFor: string | null = null;
+
     const land = (id: string) => {
       const target = fragmentTarget(document, id);
       if (!target) return false;
       for (const disclosure of closedDetailsAncestors(target)) disclosure.open = true;
       const expected = expectedLandingOffset(target);
-      if (Math.abs(target.getBoundingClientRect().top - expected) <= TOLERANCE_PX) return true;
+      if (Math.abs(target.getBoundingClientRect().top - expected) <= TOLERANCE_PX) {
+        handOverFocus(id, target);
+        return true;
+      }
       // `instant` is the point: a smooth landing computes its destination from
       // the geometry we have just finished repairing, and any growth during the
       // animation invalidates it again.
       target.scrollIntoView({ block: "start", inline: "nearest", behavior: "instant" });
+      handOverFocus(id, target);
       return true;
     };
+
+    /**
+     * The reader arrives *in* the cited row, not merely beside it.
+     *
+     * This used to be a separate component (`HashTarget`) whose
+     * `focus({ preventScroll: true })` was the third scroll owner: called while
+     * the target was still unrendered, focus falls back to a real scroll. Here
+     * it runs only after the disclosure is open and the landing has been
+     * computed, so it cannot move the page — measured: scrollY unchanged across
+     * the focus, and the cited row keeps focus.
+     *
+     * Once per navigation: re-focusing on every held frame would fight a reader
+     * who has already tabbed away from the row he asked for.
+     */
+    function handOverFocus(id: string, target: HTMLElement) {
+      if (focusedFor === id) return;
+      focusedFor = id;
+      const active = document.activeElement;
+      if (active && active !== document.body && active !== target) return;
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    }
 
     const hold = () => {
       if (stopped || landingId === null) return;
@@ -142,6 +176,7 @@ export function HashLanding({ spoilerLevel }: { spoilerLevel?: SpoilerLevel }) {
       stop();
       stopped = false;
       landingId = id;
+      focusedFor = null;
       for (const type of readerInput) window.addEventListener(type, stop, { passive: true });
 
       // Aiming at a document that is still being rebuilt is what the old

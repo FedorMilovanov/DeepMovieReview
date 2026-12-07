@@ -3,14 +3,20 @@
  *
  * This gate exists because every other browser audit in the repo runs with
  * `reducedMotion: "reduce"`, and the defect lives precisely in the difference.
- * Measured before the fix, `/films/the-truman-show?spoilers=FULL` at 1280×900,
- * clicking an evidence citation in the reading column:
+ * Measured before the fix, `/films/the-truman-show?spoilers=FULL`, clicking an
+ * evidence citation in the reading column:
  *
- *   reduced motion (scroll-behavior: auto)  → target at +182 px, exact
- *   default motion   (scroll-behavior: smooth) → target 24 268 px above the
- *                                                viewport, document grown
+ *   reduced motion (scroll-behavior: auto)     → exact, 0 px
+ *   default motion   (scroll-behavior: smooth) → cited row 34 px above the
+ *                                                declared landing line at 1280
+ *                                                (56 px at 390); the appendix
+ *                                                opens and the document grows
  *                                                47 537 → 123 724 px under a
  *                                                scroll that had already aimed
+ *
+ * The number is small and the mechanism is not: a smooth scroll rides a delta,
+ * and any growth during the animation is left behind. It was invisible to every
+ * existing audit because every existing audit suppresses that animation.
  *
  * So the default is the case under test, and reduced motion is kept as the
  * control that proves the harness measures the right thing.

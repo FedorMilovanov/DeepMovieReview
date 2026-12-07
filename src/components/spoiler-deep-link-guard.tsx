@@ -24,7 +24,7 @@ function currentHashId(): string | null {
  * It used to open every closed disclosure above the target and scroll to it,
  * while <ReaderInitialAnchor /> held the landing line and <HashTarget /> moved
  * focus — three observers of one fragment, which is how the evidence
- * citation landed 24 268 px past its row. Opening and aiming moved to
+ * citation landed 34 px above its row. Opening and aiming moved to
  * <HashLanding />, which must do both *before* the browser computes a
  * destination; removing a fragment the spoiler contract withholds stays here,
  * because it is the route that knows the contract.

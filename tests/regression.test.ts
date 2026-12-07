@@ -7861,8 +7861,9 @@ test("one component owns fragment landing, and it lands on final geometry", () =
   assert.ok(layout.includes('from "@/components/hash-landing"'));
 
   // The three partial owners are gone. Each one was right about one thing and
-  // wrong about the rest, and together they landed an evidence citation 24 268
-  // px past its row (measured, 1280x900, production build):
+  // wrong about the rest, and together they landed an evidence citation 34 px
+  // above its row at 1280 (56 px at 390; measured, production build, default
+  // motion — exact with reduced motion, which is why no audit saw it):
   //   ReaderInitialAnchor landed but only on entry;
   //   HashTarget moved focus and became a third scroll owner whenever the
   //   target was not rendered yet;
@@ -7903,10 +7904,21 @@ test("one component owns fragment landing, and it lands on final geometry", () =
   }
 
   // Two rules have exactly one owner each. Landing never deletes a fragment —
-  // the route that knows the spoiler contract does that — and landing never
-  // takes focus.
+  // the route that knows the spoiler contract does that.
   assert.ok(!landing.includes("replaceState"), "only SpoilerDeepLinkGuard may drop a fragment");
-  assert.ok(!landing.includes(".focus("), "focus must not become a scroll owner");
+
+  // Focus handover survives the consolidation. The retired <HashTarget /> gave
+  // the arrived-at row focus, and a reader who followed a citation must still
+  // end up in it — but focus may no longer *move the page*, which is why the
+  // old component was a third scroll owner. So: focus without scroll, and only
+  // after the disclosure is open and the landing has been measured.
+  assert.match(landing, /focus\(\{ preventScroll: true \}\)/);
+  const openAt2 = landing.indexOf("closedDetailsAncestors(target)");
+  const focusAt = landing.indexOf(".focus({ preventScroll: true })");
+  assert.ok(focusAt > openAt2, "focus the row only after its disclosure is open");
+  // And only once per navigation: a held landing must not steal focus back from
+  // a reader who has already tabbed away.
+  assert.match(landing, /focusedFor/);
 
   // The offsets are read from the shell, never hard-coded here.
   assert.ok(geometry.includes("scrollPaddingTop"));
