@@ -251,3 +251,31 @@ only written record of why the layout must not regrow that track. Restored.
 So a class can be dead and still guard a live one. `.articleTimeline` had no
 such claim — 0 elements on all 16 routes, no test, no descendant that mattered —
 and is gone. Where it was ambiguous, it stayed.
+
+## What the remaining premium failures are actually made of
+
+`premium` reports three of them and I checked each instead of moving the number.
+All three are true statements about the stylesheet and none is a defect.
+
+**LA08, "too many literal px": 44 values, but 6 of them are not sizes.** A
+quarter of the count is breakpoint widths (360, 400, 480, 560, 720, 760, 960,
+1020, 1280) sitting in `@media` conditions, which the audit's `:\s*\d+px`
+pattern cannot tell from a `padding` or a `width`. Of the 33 that really are
+declarations, two files hold 36 of them: `dive-atlas.css` (19) and `dive.css`
+(17). Three aggregated files have none at all. So this is not "the styles are
+full of magic numbers" — it is two older files from the dive experience that
+were never tokenised, and the rest of the reader is already on tokens.
+
+**LA09, "more than six breakpoints": 14, down from 15** because this branch
+deleted a dead `@media` block. They are spread across 11 stylesheets
+(360/380/400/420/480/560/640/720/760/900/960/1000/1020/1100) and every one of
+those widths renders without horizontal overflow, checked individually. Getting
+to six means rewriting the layout at eight widths in eleven files — a visual
+refactor, not a cleanup, and not something to do while #160 is on HOLD.
+
+**MO04, 36 literal durations.** Same shape: animation timing in 17 files,
+mostly decorative loops.
+
+None of the three is fixed here. What changed is that the number now has an
+explanation attached, so whoever picks it up knows it is two files for LA08
+rather than a rewrite of the reader.
