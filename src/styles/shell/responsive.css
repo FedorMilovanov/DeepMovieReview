@@ -56,13 +56,6 @@
     gap: 0.55rem;
   }
 
-  .filmRowIndex {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    align-self: start;
-    padding-top: 0.2rem;
-  }
-
   .filmMediaFrameIndex {
     grid-column: 2;
     grid-row: 1 / span 2;

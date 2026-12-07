@@ -64,7 +64,6 @@
   background: var(--surface-1);
 }
 
-.filmRowIndex,
 .filmRowMeta {
   color: var(--ink-3);
   font-size: 0.72rem;
@@ -108,7 +107,6 @@
 .filmList { display:grid; gap:.65rem; margin-top:1.6rem; border:0; }
 .filmRow { grid-template-columns:48px minmax(120px,190px) minmax(0,1fr) minmax(100px,160px); padding:1rem; border:1px solid var(--instrument-line); border-radius:7px; background:var(--instrument-base); text-decoration:none; }
 .filmRow:hover,.filmRow:focus-visible { background:var(--instrument-panel); border-color:var(--instrument-line-strong); }
-.filmRowIndex { font-family:var(--font-meta); color:var(--instrument-gold); font-variant-numeric:tabular-nums; }
 .filmRowTitle { display:grid; gap:.35rem; min-width:0; overflow-wrap:anywhere; }
 .filmRowTitle strong { font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:clamp(1.15rem,2.4vw,1.9rem); line-height:1.2; color:var(--instrument-text); }
 .filmRowTitle small { color:var(--instrument-muted); font-size:.8rem; line-height:1.35; }

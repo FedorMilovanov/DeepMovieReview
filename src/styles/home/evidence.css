@@ -1,12 +1,5 @@
 /* ── Evidence section ──────────────────────────────────────────────────────── */
 
-.evidenceSection {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(420px, 0.9fr);
-  gap: clamp(2rem, 7vw, 8rem);
-  align-items: start;
-}
-
 .evidenceBody {
   display: flex;
   flex-direction: column;
@@ -30,27 +23,6 @@
   display: grid;
   place-items: center;
   background: var(--surface-1);
-}
-
-.autopsyFrameTag,
-.autopsyFrameTc {
-  position: absolute;
-  z-index: 4;
-  top: 0.9rem;
-  color: var(--ink-2);
-  font-family: var(--font-meta);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.autopsyFrameTag {
-  left: 1rem;
-}
-
-.autopsyFrameTc {
-  right: 1rem;
-  color: var(--accent-restoration);
 }
 
 .autopsyFrame .autopsyCrosshair {
@@ -281,12 +253,6 @@
   pointer-events: none;
 }
 
-.evidenceChain {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
 .evidenceChain li {
   position: relative;
   display: grid;
@@ -294,13 +260,6 @@
   gap: 1rem;
   padding: 1.15rem 0;
   border-bottom: 1px solid var(--stroke-default);
-}
-
-.evidenceChainIndex {
-  color: var(--ink-3);
-  font-family: var(--font-meta);
-  font-size: 0.7rem;
-  padding-top: 0.2rem;
 }
 
 .evidenceChain strong {

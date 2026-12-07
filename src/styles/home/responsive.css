@@ -1,31 +1,5 @@
 /* ── Responsive ────────────────────────────────────────────────────────────── */
 
-@media (max-width: 1180px) {
-  .pipelineTrack {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-}
-
-@media (max-width: 1020px) {
-  .lensStageGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .evidenceSection {
-    grid-template-columns: 1fr;
-  }
-
-  .craftStage {
-    grid-template-columns: 1fr;
-  }
-
-  .craftFrame {
-    aspect-ratio: 2.39 / 1;
-    min-height: 250px;
-  }
-}
-
 @media (max-width: 900px) {
   /* Three equal columns of prose do not survive a narrow screen: they were the
      only grid on the page with no collapse rule, so the third column ran past
@@ -36,17 +10,8 @@
 
   /* minmax(0, 1fr), not 1fr: an auto minimum lets the widest child decide the
      track, and the shell then clips the result instead of wrapping it. */
-  .heroGrid,
-  .splitSection,
-  .relationshipPanel,
-  .autopsySection,
-  .discoverySection,
-  .missionGrid {
+  .heroGrid, .relationshipPanel, .autopsySection {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .heroSection {
-    min-height: auto;
   }
 
   /* Narrow hero: frame moves above the copy; ratio is already honored via
@@ -60,10 +25,6 @@
     min-height: 210px;
   }
 
-  .heroStatusStrip {
-    grid-template-columns: 1fr;
-  }
-
   .heroStatusStrip > div {
     padding: 1rem 0;
   }
@@ -73,9 +34,7 @@
     border-top: 1px solid var(--stroke-subtle);
   }
 
-  .characterGrid,
-  .meaningGrid,
-  .knowledgeGrid {
+  .characterGrid, .meaningGrid {
     grid-template-columns: 1fr;
   }
 
@@ -85,31 +44,12 @@
 }
 
 @media (max-width: 720px) {
-  .pipelineTrack,
-  .permissionExamples,
-  .spoilerLadder,
-  .permissionField,
-  .craftPressureGrid {
+  .spoilerLadder, .permissionField {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .permissionField article {
     min-height: 0;
-  }
-
-  .pipelineStep {
-    min-height: 0;
-  }
-
-  .permissionAxis {
-    grid-template-columns: 1fr;
-    border-top: 0;
-  }
-
-  .permissionAxisStop {
-    text-align: left;
-    padding: 0.7rem 0 0.7rem 1.2rem;
-    border-top: 1px solid var(--stroke-subtle);
   }
 
   .permissionAxisStop::before {
@@ -122,10 +62,6 @@
 
   /* Give metadata and lens chips separate, content-sized rows. They used to
      share the same absolute top edge and obscure each other's text. */
-  .lensFrame {
-    display: grid;
-    grid-template-rows: auto 1fr;
-  }
 
   .lensFrame .frameMeta {
     position: relative;
@@ -138,32 +74,11 @@
     inset: auto;
   }
 
-  .lensMarkGroup {
-    /* Retain normal flow while keeping the label stacking layer effective. */
-    position: relative;
-    inset: auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    padding: 0.8rem;
-  }
-
-  .lensMark {
-    position: static;
-    transform: none;
-  }
-
-  .lensSelector {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .frameCaption span {
     display: none;
   }
 
-  .craftChip,
-  .examineWrap .examineAnchor,
-  .examineWrap .examineReticle {
+  .examineWrap .examineAnchor, .examineWrap .examineReticle {
     display: none;
   }
 
@@ -196,72 +111,25 @@
   }
 }
 
-@media (max-width: 640px) {
-  .lensSelector {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ── Forced colors ─────────────────────────────────────────────────────────── */
 
 @media (forced-colors: active) {
-  .livingFrame,
-  .characterCard,
-  .relationshipPanel,
-  .permissionField article,
-  .knowledgeGrid article,
-  .autopsyFrame,
-  .craftPressureCard,
-  .discoveryCard,
-  .pipelineStep,
-  .permissionExample,
-  .lensMark {
+  .livingFrame, .characterCard, .relationshipPanel, .permissionField article, .knowledgeGrid article, .autopsyFrame {
     border-color: CanvasText;
   }
 
-  .heroStatusStrip,
-  .permissionAxis,
-  .permissionExamples {
-    border-color: CanvasText;
-  }
-
-  .lensMark {
+  .lfMedia, .autopsyFrame {
     background: Canvas;
   }
-
-  .lfMedia,
-  .portraitPlaceholder,
-  .fogPanel,
-  .autopsyFrame {
-    background: Canvas;
-  }
-}
-
-@media (max-width: 1020px) {
-  .lensStageGrid .lensPanel { order: -1; }
-}
-
-@media (max-width: 640px) {
-  .lensSelector { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lensTab { display: flex; align-items: center; min-height: 48px; padding: 0.7rem; }
-  .lensTabLabel { font-size: 0.82rem; gap: 0.4rem; }
 }
 
 @media (max-width: 900px) {
   .heroGrid .heroVisual { order: -1; }
   .heroFilmSection .heroGrid { gap: 1.5rem; }
 }
-
-@media (max-width: 900px) {
-  .homePathsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 420px) {
   .homePathsGrid a { min-height: 138px; padding: 1rem; }
   .homePathsGrid strong { font-size: 1rem; }
   .homePathsGrid span { font-size: 0.9rem; }
   .characterGridSingle .characterCard dl > div { grid-template-columns: 1fr; gap: 0.35rem; }
-}
-
-@media (max-width: 720px) {
-  .homeCharacterVisual { float: none; width: 100%; margin: 0 0 1.5rem; }
 }

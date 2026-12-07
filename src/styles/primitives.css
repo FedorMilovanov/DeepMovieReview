@@ -122,43 +122,8 @@ h3 {
   line-height: 1.55;
 }
 
-.readingMeasure {
-  max-width: var(--reading-max);
-}
-
-.shellGrid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--grid-gap);
-}
-
 .shellGrid > * {
   min-width: 0;
-}
-
-.surfaceQuiet {
-  background: var(--surface-1);
-  border: 1px solid var(--stroke-subtle);
-}
-
-.surfaceWarm {
-  /* Opaque first: a browser without `color-mix` keeps the warm surface. */
-  background: var(--surface-warm);
-  background:
-    radial-gradient(circle at 76% 18%, color-mix(in oklab, var(--accent-restoration) 6%, transparent), transparent 22rem),
-    var(--surface-warm);
-  border-color: var(--stroke-warm);
-}
-
-.ruleLabel {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  color: var(--ink-3);
-  font-family: var(--font-meta);
-  font-size: var(--type-meta);
-  letter-spacing: var(--tracking-meta);
-  text-transform: uppercase;
 }
 
 .ruleLabel::before {
@@ -265,9 +230,6 @@ h3 {
 }
 
 @media (max-width: 1020px) {
-  .shellGrid {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-  }
 
   .siteHeader {
     min-height: 70px;
@@ -277,10 +239,6 @@ h3 {
 @media (max-width: 720px) {
   html {
     scroll-padding-top: 72px;
-  }
-
-  .shellGrid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .sectionShell {

@@ -41,9 +41,6 @@
   }
 
   /* A streamed route prints its fallback if it is still in the document. */
-  .routeLoading {
-    display: none;
-  }
 }
 
 html[data-reduced-motion="true"] .sectionRule {

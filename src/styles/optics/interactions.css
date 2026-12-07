@@ -23,12 +23,6 @@
       box-shadow: inset 0 0 0 1px var(--instrument-gold);
     }
 
-    .permissionExample {
-      transition:
-        background var(--duration-standard) var(--ease-quiet),
-        opacity var(--duration-standard) var(--ease-quiet);
-    }
-
     .permissionExamples:has(.permissionExample:hover) .permissionExample:hover .permissionTrace i {
       box-shadow: 0 0 12px rgb(185 146 91 / 0.8);
     }

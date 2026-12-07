@@ -1,24 +1,5 @@
 /* ── Craft pressures ───────────────────────────────────────────────────────── */
 
-.craftPressureGrid {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-}
-
-.craftPressureCard {
-  min-height: 230px;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  border: 1px solid var(--stroke-default);
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.018), transparent 30%),
-    var(--surface-1);
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
 .craftPressureCard p {
   margin: 0;
   color: var(--ink-2);
@@ -27,50 +8,7 @@
   max-width: 30rem;
 }
 
-.craftNote {
-  margin: 2rem 0 0;
-  color: var(--ink-3);
-  font-size: 0.88rem;
-  border-left: 2px solid var(--accent-restoration);
-  padding-left: 1rem;
-  max-width: 40rem;
-}
-
 /* ── Craft stage: frame + pressure cards ───────────────────────────────────── */
-
-.craftStage {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  align-items: start;
-}
-
-.craftStage .craftPressureGrid {
-  margin-top: 0;
-  grid-template-columns: 1fr;
-}
-
-.craftStage .craftPressureCard {
-  min-height: 0;
-  transition:
-    background var(--duration-standard) var(--ease-quiet),
-    border-color var(--duration-standard) var(--ease-quiet);
-}
-
-.craftFrame {
-  aspect-ratio: 16 / 10;
-  min-height: 320px;
-}
-
-.craftGlow {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  opacity: 0;
-  transition: opacity var(--duration-slow) var(--ease-quiet);
-  pointer-events: none;
-}
 
 .craftGlow[data-pressure="empathy"] {
   background:
@@ -82,27 +20,6 @@
   background:
     radial-gradient(ellipse 55% 70% at 38% 42%, rgb(217 195 156 / 0.2), transparent 62%),
     linear-gradient(180deg, rgb(217 195 156 / 0.06), transparent 45%);
-}
-
-.craftChip {
-  position: absolute;
-  z-index: 6;
-  padding: 0.32rem 0.55rem;
-  border: 1px solid rgb(255 255 255 / 0.28);
-  background: var(--surface-canvas);
-  background: color-mix(in srgb, var(--surface-canvas) 78%, transparent);
-  color: var(--ink-1);
-  font-family: var(--font-meta);
-  font-size: 0.56rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(6px);
-  transition:
-    opacity var(--duration-standard) var(--ease-quiet),
-    transform var(--duration-standard) var(--ease-quiet);
-  pointer-events: none;
 }
 
 .craftChip[data-pressure="empathy"] {
@@ -265,17 +182,8 @@
   color: #c9c0b2;
 }
 
-.biblicalClosing {
-  margin: 3rem 0 0;
-  max-width: 40rem;
-  color: #d8cfbe;
-  font-size: clamp(1rem, 1.5vw, 1.2rem);
-  line-height: 1.6;
-}
-
 
 @media screen {
- .craftPressureCard { background:var(--instrument-base); border-color:var(--instrument-line); border-radius:6px; min-height:0; }
  .craftPressureCard p { color:var(--instrument-muted); }
  .spoilerLadder { gap:.45rem; background:none; border:0; grid-template-columns:repeat(5,minmax(0,1fr)); }
  .spoilerStep { background:var(--instrument-base); border:1px solid var(--instrument-line); border-radius:5px; padding:0; min-width:0; min-height:0; overflow:visible; }

@@ -5,16 +5,6 @@
 
 /* ── Hero ─────────────────────────────────────────────────────────────────── */
 
-.heroSection {
-  position: relative;
-  /* vh fallback for browsers without svh units (pre-2022 engines). */
-  min-height: calc(100vh - 78px);
-  min-height: calc(100svh - 78px);
-  display: grid;
-  align-content: center;
-  padding-block: clamp(4rem, 7vw, 7rem) clamp(2rem, 4vw, 4rem);
-}
-
 .heroGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(420px, 1.05fr);
@@ -40,15 +30,6 @@
   flex-wrap: wrap;
 }
 
-.heroPreviewNote {
-  margin: 1.6rem 0 0;
-  max-width: 34rem;
-  border-left: 2px solid var(--accent-restoration);
-  padding-left: 1rem;
-  color: var(--ink-3);
-  font-size: 0.8rem;
-}
-
 .heroPreviewNote a {
   color: var(--ink-2);
   text-decoration: underline;
@@ -66,14 +47,6 @@
   font-size: 0.6rem;
   letter-spacing: var(--tracking-meta);
   text-transform: uppercase;
-}
-
-.heroScrollLine {
-  width: clamp(3rem, 8vw, 7rem);
-  height: 1px;
-  background: linear-gradient(90deg, var(--stroke-strong), transparent);
-  position: relative;
-  overflow: hidden;
 }
 
 /* ── Living Frame (shared cinematic scene) ────────────────────────────────── */
@@ -138,15 +111,6 @@
 
 /* ── Hero status strip ─────────────────────────────────────────────────────── */
 
-.heroStatusStrip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--stroke-subtle);
-  border-block: 1px solid var(--stroke-subtle);
-  padding-block: 0;
-}
-
 .heroStatusStrip > div {
   display: grid;
   gap: 0.3rem;
@@ -156,14 +120,6 @@
 
 .heroStatusStrip > div + div {
   padding-left: 1.4rem;
-}
-
-.heroStatusIndex {
-  color: var(--accent-restoration);
-  font-family: var(--font-meta);
-  font-size: 0.58rem;
-  letter-spacing: var(--tracking-meta);
-  text-transform: uppercase;
 }
 
 .heroStatusStrip strong {
@@ -187,24 +143,11 @@
 /* The real edition, named on a homepage that still features the fixture. It sits
    between the platform hero and the structural stand, so it is the first thing a
    reader meets after the introduction. */
-.editionEntry {
-  display: grid;
-  gap: 1rem;
-  padding-block: 3rem;
-  border-bottom: 1px solid var(--stroke-subtle);
-}
 
 .editionEntry h2 {
   margin: 0;
   font-size: clamp(1.6rem, 3vw, 2.4rem);
   line-height: 1.1;
-}
-
-.editionEntryCounts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  margin: 0;
 }
 
 .editionEntryCounts div {
@@ -229,22 +172,12 @@
 .editionEntry .heroActions {
   margin: 0;
 }
-
-.heroFilmQuestion { margin: 1.1rem 0 0; max-width: 32rem; color: var(--ink-2); font-size: 0.95rem; line-height: 1.6; }
-.heroSceneLink { align-self: center; color: var(--ink-1); padding: 0.8rem 0.2rem; text-underline-offset: 4px; }
-.heroVisual { min-width: 0; }
 .heroGrid .heroFilmFrame { aspect-ratio: 16 / 9; }
-.heroArtCredit { margin: 0.7rem 0 0; color: var(--ink-2); font-size: 0.75rem; line-height: 1.45; }
-
-.homePaths { padding-block: clamp(3rem, 6vw, 5rem); }
 .homePaths h2 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.7rem); }
 .homePaths > div > p { max-width: 60ch; color: var(--ink-2); line-height: 1.6; }
-.homePathsGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: 2rem; border: 1px solid var(--stroke-default); background: var(--stroke-default); }
 .homePathsGrid a { min-width: 0; min-height: 150px; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.25rem; background: var(--surface-canvas); color: var(--ink-1); text-decoration: none; transition: background var(--duration-fast) var(--ease-standard); }
 .homePathsGrid a:hover, .homePathsGrid a:focus-visible { background: var(--surface-1); }
 .homePathsGrid strong { font-family: var(--font-display); font-size: 1.18rem; text-transform: uppercase; }
 .homePathsGrid span { color: var(--ink-2); line-height: 1.45; }
 .homePathsGrid small { margin-top: auto; color: var(--ink-1); font-size: 0.75rem; }
-
-.heroFilmSection { min-height: 0; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 6vw, 5rem); }
 .heroFilmSection .heroCopy { padding-top: 0; }

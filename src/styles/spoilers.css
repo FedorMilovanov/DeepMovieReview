@@ -51,15 +51,6 @@
   border-color: var(--ink-1);
 }
 
-.spoilerEvidence {
-  margin-top: clamp(2.5rem, 6vw, 5rem);
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--stroke-default);
-  border: 1px solid var(--stroke-default);
-}
-
 .spoilerEvidence article {
   min-height: 230px;
   padding: 1.25rem;
@@ -81,12 +72,6 @@
   font-size: 0.82rem;
 }
 
-@media (max-width: 1020px) {
-  .spoilerEvidence {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 900px) {
   .spoilerHeading {
     grid-template-columns: 1fr;
@@ -105,10 +90,6 @@
   }
 
   .spoilerOption:last-child:nth-child(odd) { grid-column: 1 / -1; }
-
-  .spoilerEvidence {
-    grid-template-columns: 1fr;
-  }
 
   .spoilerEvidence article {
     min-height: 0;

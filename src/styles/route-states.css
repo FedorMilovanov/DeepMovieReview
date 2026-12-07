@@ -1,4 +1,3 @@
-.routeLoading,
 .routeError {
   /* vh fallback for browsers without svh units (pre-2022 engines). */
   min-height: calc(100vh - 74px);
@@ -6,24 +5,6 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-}
-
-.routeLoadingLabel {
-  margin: 1.25rem 0 0;
-  color: var(--ink-3);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.routeSkeleton,
-.routeCardSkeleton,
-.routeFilmHeroSkeleton,
-.routeMetaCellSkeleton {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, #0d0d0d, var(--surface-1));
-  border: 1px solid var(--stroke-default);
 }
 
 .routeSkeleton::after,
@@ -36,53 +17,6 @@
   transform: translateX(-100%);
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.035), transparent);
   animation: routeStateSweep 1.6s ease-in-out infinite;
-}
-
-.routeSkeletonWide {
-  width: min(920px, 82vw);
-  height: clamp(3.2rem, 7vw, 7rem);
-}
-
-.routeSkeletonMedium {
-  width: min(640px, 68vw);
-  height: 1.25rem;
-  margin-top: 1.15rem;
-}
-
-.routeGridSkeleton {
-  margin-top: clamp(2.5rem, 5vw, 4.5rem);
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.routeCardSkeleton {
-  aspect-ratio: 4 / 5;
-}
-
-.routeLoadingFilm {
-  justify-content: flex-start;
-}
-
-.routeFilmHeroSkeleton {
-  width: 100%;
-  aspect-ratio: 2.39 / 1;
-  min-height: 240px;
-  margin-bottom: clamp(2rem, 4vw, 4rem);
-}
-
-.routeMetaSkeleton {
-  margin-top: clamp(2rem, 4vw, 3.5rem);
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--stroke-default);
-  border: 1px solid var(--stroke-default);
-}
-
-.routeMetaCellSkeleton {
-  min-height: 120px;
-  border: 0;
 }
 
 .routeError h1 {
@@ -103,27 +37,6 @@
 @keyframes routeStateSweep {
   0% { transform: translateX(-100%); }
   55%, 100% { transform: translateX(100%); }
-}
-
-@media (max-width: 900px) {
-  .routeGridSkeleton {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .routeMetaSkeleton {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .routeGridSkeleton {
-    grid-template-columns: 1fr;
-  }
-
-  .routeFilmHeroSkeleton {
-    aspect-ratio: 16 / 10;
-    min-height: 0;
-  }
 }
 
 
@@ -157,54 +70,6 @@
 
 .filmMediaFrame > img {
   object-fit: cover;
-}
-
-.filmMediaGlow,
-.filmMediaHorizon,
-.filmMediaFrameMark {
-  position: absolute;
-}
-
-.filmMediaGlow {
-  border-radius: 50%;
-  filter: blur(1px);
-}
-
-.filmMediaGlowPrimary {
-  width: 23%;
-  aspect-ratio: 1;
-  right: 19%;
-  top: 20%;
-  background: rgb(143 32 39 / 0.68);
-}
-
-.filmMediaGlowSecondary {
-  width: 18%;
-  aspect-ratio: 1;
-  left: 38%;
-  bottom: 18%;
-  background: rgb(185 146 91 / 0.2);
-}
-
-.filmMediaHorizon {
-  left: 0;
-  right: 0;
-  top: 63%;
-  border-top: 1px solid rgb(255 255 255 / 0.14);
-  transform: rotate(-2deg);
-}
-
-.filmMediaFrameMark {
-  left: 0.7rem;
-  bottom: 0.55rem;
-  z-index: 2;
-  max-width: calc(100% - 1.4rem);
-  overflow: hidden;
-  color: rgb(255 255 255 / 0.5);
-  font-size: 0.56rem;
-  letter-spacing: 0.1em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 html[data-route-transition="active"]::after {
@@ -245,20 +110,11 @@ html[data-route-transition="active"]::after {
     aspect-ratio: 16 / 10;
     min-height: 0;
   }
-
-  .filmMediaFrameMark {
-    font-size: 0.5rem;
-  }
 }
 
 /* Loading and failure use the same material as the completed reader. */
-.routeLoadingLabel { color:var(--instrument-muted); font-size:.84rem; text-transform:none; letter-spacing:.025em; }
-.routeSkeleton,.routeCardSkeleton,.routeFilmHeroSkeleton,.routeMetaCellSkeleton { background:var(--instrument-base); border-color:var(--instrument-line); border-radius:5px; }
-.routeMetaSkeleton { background:none; border:0; gap:.4rem; }
-.routeMetaCellSkeleton { border:1px solid var(--instrument-line); min-height:90px; }
 .routeError h1 { max-width:24ch; font:400 clamp(2rem,5vw,4rem)/1.15 Georgia,"Times New Roman",serif; text-transform:none; letter-spacing:-.025em; }
 .filmMediaFrameIndex { border-color:var(--instrument-line); border-radius:4px; }
-.filmMediaFrameMark { color:var(--instrument-text); background:var(--surface-media-caption); border-radius:2px; padding:.22rem .3rem; }
 @media (prefers-reduced-motion:reduce) {
  .routeSkeleton::after,.routeCardSkeleton::after,.routeFilmHeroSkeleton::after,.routeMetaCellSkeleton::after { animation:none; }
 }

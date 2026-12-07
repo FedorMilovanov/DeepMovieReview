@@ -1,29 +1,5 @@
 /* ── Discovery / status ────────────────────────────────────────────────────── */
 
-.discoverySection {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: clamp(2rem, 6vw, 5rem);
-  align-items: start;
-}
-
-.discoveryPanel {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.discoveryCard {
-  padding: clamp(1.4rem, 3vw, 2.2rem);
-  border: 1px solid var(--stroke-warm);
-  background: var(--surface-warm);
-  background:
-    radial-gradient(circle at 85% 0%, color-mix(in oklab, var(--accent-restoration) 6%, transparent), transparent 16rem),
-    var(--surface-warm);
-  display: grid;
-  gap: 0.7rem;
-}
-
 .discoveryCard strong {
   font-family: var(--font-display);
   font-weight: 500;
@@ -37,11 +13,6 @@
   color: var(--ink-3);
   font-size: 0.88rem;
   max-width: 34rem;
-}
-
-.discoveryLinks {
-  display: grid;
-  border-top: 1px solid var(--stroke-default);
 }
 
 .discoveryLinks a {
@@ -63,13 +34,6 @@
 
 .standShell .sectionIndex {
   color: var(--accent-restoration);
-}
-
-.splitSection {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(420px, 0.9fr);
-  gap: clamp(2rem, 7vw, 8rem);
-  align-items: start;
 }
 
 .storyTrack,
@@ -117,16 +81,6 @@
 .characterCard {
   padding: clamp(1.2rem, 3vw, 2.4rem);
   background: var(--surface-canvas);
-}
-
-.portraitPlaceholder {
-  aspect-ratio: 16 / 7;
-  margin-bottom: 2rem;
-  background: linear-gradient(135deg, #0f0f0f, var(--surface-1));
-  background: radial-gradient(circle at 35% 50%, #232323 0 12%, transparent 13%),
-    radial-gradient(circle at 70% 45%, color-mix(in oklab, var(--accent-fracture) 32%, #222) 0 11%, transparent 12%),
-    linear-gradient(135deg, #0f0f0f, var(--surface-1));
-  border: 1px solid var(--stroke-default);
 }
 
 .characterPresentation {
@@ -233,10 +187,6 @@
 .trace-repair .traceDot {
   border-color: var(--accent-restoration);
   box-shadow: 0 0 18px color-mix(in oklab, var(--accent-restoration) 10%, transparent);
-}
-
-.stackList {
-  border-top: 1px solid var(--stroke-default);
 }
 
 .stackList article {
@@ -362,13 +312,6 @@
   max-width: 24ch;
 }
 
-.knowledgeGrid {
-  margin-top: 3rem;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-}
-
 .knowledgeGrid article {
   border: 1px solid var(--stroke-default);
   min-height: 260px;
@@ -381,17 +324,9 @@
   font-size: 0.92rem;
 }
 
-.fogPanel {
-  background:
-    radial-gradient(circle at 62% 35%, rgb(255 255 255 / 0.055), transparent 36%),
-    linear-gradient(120deg, rgb(255 255 255 / 0.018), rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.012));
-}
-
 
 /* The archive and its character dossiers share the same quiet reading material. */
 @media screen {
- .discoverySection { grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); }
- .discoveryCard { background:var(--instrument-base); border-color:var(--instrument-line); border-radius:6px; }
  .discoveryCard strong,.characterCard h3,.relationshipPanel h3 { font-family:Georgia,"Times New Roman",serif; font-weight:400; text-transform:none; letter-spacing:normal; line-height:1.2; }
  .discoveryCard p,.discoveryLinks a { color:var(--instrument-muted); }
  .discoveryLinks a:hover { color:var(--instrument-ice); }
@@ -413,7 +348,7 @@
  .permissionState { margin-bottom:1.2rem; color:var(--instrument-gold); }
 }
 @media screen and (max-width:900px) {
- .discoverySection,.relationshipPanel,.characterGrid,.meaningGrid { grid-template-columns:minmax(0,1fr); }
+ .relationshipPanel, .characterGrid, .meaningGrid { grid-template-columns:minmax(0,1fr); }
  .permissionField { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media screen and (max-width:720px) { .permissionField { grid-template-columns:minmax(0,1fr); } }

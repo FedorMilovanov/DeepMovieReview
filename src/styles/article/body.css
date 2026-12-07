@@ -61,11 +61,6 @@
   color: var(--stroke-strong);
 }
 
-.articleSpoilerBar {
-  width: 100%;
-  padding-block: var(--space-3);
-}
-
 
 .articleOutline {
   display: grid;
@@ -369,7 +364,6 @@
  .articleAside > p:last-child { color:var(--instrument-muted); }
  .articlePullquote { border-color:var(--instrument-gold); }
  .articleTimecode { display:inline-flex; width:fit-content; padding:.28rem .4rem; border:1px solid var(--instrument-line); border-radius:3px; background:var(--instrument-base); color:var(--instrument-gold); letter-spacing:0; font-size:.76rem; }
- .articleTimeline { border-color:var(--instrument-line); }
  .articleTimeline li { grid-template-columns:minmax(5.4rem,auto) minmax(0,1fr); border-color:var(--instrument-line); }
  .articleTimelineBasisLabel { color:var(--instrument-ice); }
  .articleMeasurement { background:var(--instrument-base); border-color:var(--instrument-line); border-inline-start-color:var(--instrument-gold); border-radius:5px; }

@@ -110,7 +110,6 @@
 .articleVerdictContext summary:focus-visible { outline: 2px solid var(--focus-color); outline-offset: var(--focus-offset); }
 .articleVerdictContext ul { margin: 0; padding: 0 var(--space-5) var(--space-5); }
 .articleVerdictContext li { padding-block: var(--space-2); line-height: var(--leading-body); }
-.articleAnalysis { background: var(--surface-1); padding-inline: var(--space-4); }
 .articleAnalysis > section { width: 100%; padding-block: var(--space-5); border: 0; }
 
 /* Paragraph supports stay folded: the proof must be one click away, not in the
@@ -185,7 +184,6 @@
 .articleContextSources p { margin: 0.25rem 0 0; color: var(--ink-3); }
 
 /* A single source is a direct link, avoiding an unnecessary disclosure step. */
-.articleSupportSingle { margin: 0 0 var(--space-3); font-size: var(--type-meta); line-height: 1.45; }
 .articleSupportSingle a { display: inline-block; padding: 0.45rem 0; color: var(--ink-3); text-underline-offset: 0.2em; }
 .articleSupportSingle a:focus-visible { outline: 2px solid var(--focus-color); outline-offset: var(--focus-offset); }
 
