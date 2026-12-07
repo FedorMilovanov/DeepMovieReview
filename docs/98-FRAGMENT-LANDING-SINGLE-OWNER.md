@@ -310,5 +310,3 @@ list was not read and no per-alert claim is made.
 Consequence, and the only actionable part: the banner will keep appearing on
 every push from this branch until `main` takes the dependency updates, which is
 not this branch's decision to make. It is not evidence that this tree is unsafe.
-
-<!-- queue probe: temporary marker, removed in the next commit -->
