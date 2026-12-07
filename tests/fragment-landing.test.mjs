@@ -80,3 +80,35 @@ test("cover reel: a control that reveals clipped content is reachable by keyboar
     assert.ok(source.includes(`aria-label="${label}"`), `${label} keeps its accessible name`);
   }
 });
+
+test("client-side navigation re-runs the landing, and one vocabulary names the rungs", () => {
+  // Two regressions this branch caused and then fixed, each with a cheap check.
+
+  // 1. A singleton in the root layout is NOT remounted by a client-side
+  //    navigation, so a citation click that crosses routes
+  //    (`/films/[slug]/dive` → `/films/[slug]`, a Next <Link>) re-ran the effect
+  //    only when the route was in its dependency list. Without it the appendix
+  //    never opened and the cited row sat 96 428 px below the viewport, where
+  //    the candidate landed it at 168 px in 223 ms.
+  const landing = readFileSync("src/components/hash-landing.tsx", "utf8");
+  assert.match(landing, /usePathname\(\)/, "the landing must know when the route changed");
+  assert.match(landing, /\}, \[spoilerLevel, pathname\]\)/, "a route change must re-run the landing");
+
+  // 2. The five rungs have one vocabulary now, and the displayed capitalisation
+  //    comes from CSS (`text-transform: uppercase`), not from the string. So an
+  //    audit may not match a rung label with `exact: true`: the words are
+  //    lowercase in `SPOILER_LEVEL_NAMES`, and an exact matcher against a
+  //    capitalised literal fails at runtime while looking correct in review.
+  //    That is exactly how this branch first broke two audits.
+  const rungs = ["без спойлеров", "ранние повороты", "середина фильма", "финал", "весь фильм", "ранние", "сюжетные", "полный разбор"];
+  const files = ["scripts/investigation-audit.mjs", "scripts/investigation-acts-audit.mjs", "tests/regression.test.ts", "tests/investigation-contract.test.ts"];
+  for (const file of files) {
+    const source = readFileSync(file, "utf8");
+    const body = source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    for (const match of body.matchAll(/name:\s*"([^"]+)"([^)]*)/g)) {
+      const label = match[1].toLowerCase();
+      if (!rungs.includes(label)) continue;
+      assert.doesNotMatch(match[2] ?? "", /exact:\s*true/, `${file} matches the rung «${match[1]}» exactly; use a case-insensitive pattern`);
+    }
+  }
+});

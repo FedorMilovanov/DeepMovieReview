@@ -364,7 +364,8 @@ try {
   );
   await page.getByRole("textbox").fill("BONDS PRIVATE NOTE");
   await revealSpoilers(page);
-  await page.getByRole("link", { name: "Без спойлеров", exact: true }).click();
+  // One vocabulary for the five rungs; capitalisation comes from CSS.
+  await page.getByRole("link", { name: /^без спойлеров$/i }).click();
   await page
     .getByText(/Сохранённые исследования более глубоких уровней скрыты/)
     .waitFor();

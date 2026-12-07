@@ -101,13 +101,22 @@ try {
       "Локальная заметка: проверить независимость источника.",
     );
     await revealSpoilers(page);
-    await page.getByRole("link", { name: "Ранние", exact: true }).click();
+    // The five rungs have one vocabulary (`SPOILER_LEVEL_NAMES`). This audit
+    // used to find the MINOR link by a private label the dive owned — «Ранние» —
+    // while every other surface on the same page said «ранние повороты». The
+    // dive now reads the shared map, so the link is named the way a reader is
+    // told about it everywhere else.
+    await page
+      .getByRole("link", { name: /^(?:Ранние повороты|ранние повороты)$/i })
+      .click();
     await page.waitForURL(
       (url) => url.searchParams.get("spoilers") === "minor",
     );
     await revealSpoilers(page);
+    // Same shared vocabulary: `SPOILER_LEVEL_NAMES.NONE` is «без спойлеров»,
+    // and the option's capitalisation comes from CSS, not from the string.
     await page
-      .getByRole("link", { name: "Без спойлеров", exact: true })
+      .getByRole("link", { name: /^без спойлеров$/i })
       .click();
     await page.waitForURL((url) => !url.searchParams.has("spoilers"));
     await page.waitForFunction(

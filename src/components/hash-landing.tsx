@@ -47,6 +47,7 @@
 // section a reader reaches by scrolling, and the fragment asked for it.
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import type { SpoilerLevel } from "@/lib/spoilers";
 import {
   closedDetailsAncestors,
@@ -82,6 +83,7 @@ function currentHashId(): string | null {
 }
 
 export function HashLanding({ spoilerLevel }: { spoilerLevel?: SpoilerLevel }) {
+  const pathname = usePathname();
   // The hold is created per landing; a ref keeps the cleanup reachable from
   // event handlers without re-running the effect on every commit.
   const stopRef = useRef<(() => void) | null>(null);
@@ -284,7 +286,15 @@ export function HashLanding({ spoilerLevel }: { spoilerLevel?: SpoilerLevel }) {
       window.removeEventListener("popstate", onHashChange);
       stop();
     };
-  }, [spoilerLevel]);
+    // `pathname` is a dependency on purpose. A singleton in the root layout is
+    // not remounted by a client-side navigation, so a citation click that
+    // crosses routes (`/films/[slug]/dive` → `/films/[slug]`, a Next <Link>)
+    // re-ran this effect only if the route is in it. Without that, the landing
+    // never ran on the article at all: measured, the appendix stayed closed and
+    // the row sat 96 428 px below the viewport after a citation click from the
+    // dive, where the candidate — whose guard was mounted per article page —
+    // landed it at 168 px in 252 ms.
+  }, [spoilerLevel, pathname]);
 
   return null;
 }
