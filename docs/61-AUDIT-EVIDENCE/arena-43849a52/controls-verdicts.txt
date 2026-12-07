@@ -1,0 +1,356 @@
+{
+  "mode": "hash-stability",
+  "dirA": "docs/61-AUDIT-EVIDENCE/arena-43849a52/race-run-1",
+  "dirB": "docs/61-AUDIT-EVIDENCE/arena-43849a52/race-run-2",
+  "pairs": [
+    {
+      "name": "film-entry-1440.png",
+      "bytesEqual": true,
+      "hashA": "f432656243c84b4d",
+      "hashB": "f432656243c84b4d",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "film-entry-390.png",
+      "bytesEqual": true,
+      "hashA": "cab405a3d0ef4ef9",
+      "hashB": "cab405a3d0ef4ef9",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "home-1440.png",
+      "bytesEqual": true,
+      "hashA": "a979f800c0f77a6d",
+      "hashB": "a979f800c0f77a6d",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "home-390.png",
+      "bytesEqual": false,
+      "hashA": "664c64a7d42cfd0d",
+      "hashB": "b2b1895d94878502",
+      "pixelEqual": false,
+      "firstDiff": {
+        "x": 40,
+        "y": 241,
+        "channel": "r",
+        "a": 61,
+        "b": 62
+      },
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "study-after-1440.png",
+      "bytesEqual": true,
+      "hashA": "c7449b3d09fd7071",
+      "hashB": "c7449b3d09fd7071",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "study-after-390.png",
+      "bytesEqual": true,
+      "hashA": "ae730365d2524df3",
+      "hashB": "ae730365d2524df3",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "study-counter-1440.png",
+      "bytesEqual": true,
+      "hashA": "63853247f43be0e3",
+      "hashB": "63853247f43be0e3",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        1440,
+        900
+      ]
+    }
+  ]
+}
+VERDICT: pixel-difference (7 pairs)
+{
+  "mode": "compare",
+  "dirA": "docs/61-AUDIT-EVIDENCE/arena-43849a52/race-run-1",
+  "dirB": "docs/61-AUDIT-EVIDENCE/arena-43849a52/race-run-3",
+  "pairs": [
+    {
+      "name": "film-entry-1440.png",
+      "bytesEqual": true,
+      "hashA": "f432656243c84b4d",
+      "hashB": "f432656243c84b4d",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "film-entry-390.png",
+      "bytesEqual": true,
+      "hashA": "cab405a3d0ef4ef9",
+      "hashB": "cab405a3d0ef4ef9",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "home-1440.png",
+      "bytesEqual": true,
+      "hashA": "a979f800c0f77a6d",
+      "hashB": "a979f800c0f77a6d",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "home-390.png",
+      "bytesEqual": false,
+      "hashA": "664c64a7d42cfd0d",
+      "hashB": "b2b1895d94878502",
+      "pixelEqual": false,
+      "firstDiff": {
+        "x": 40,
+        "y": 241,
+        "channel": "r",
+        "a": 61,
+        "b": 62
+      },
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "study-after-1440.png",
+      "bytesEqual": true,
+      "hashA": "c7449b3d09fd7071",
+      "hashB": "c7449b3d09fd7071",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "study-after-390.png",
+      "bytesEqual": true,
+      "hashA": "ae730365d2524df3",
+      "hashB": "ae730365d2524df3",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "study-counter-1440.png",
+      "bytesEqual": true,
+      "hashA": "63853247f43be0e3",
+      "hashB": "63853247f43be0e3",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        1440,
+        900
+      ]
+    }
+  ]
+}
+VERDICT: pixel-difference (7 pairs)
+{
+  "mode": "race-check",
+  "dirA": "/tmp/raceA",
+  "dirB": "/tmp/raceB",
+  "pairs": [
+    {
+      "name": "film-entry-1440.png",
+      "bytesEqual": true,
+      "hashA": "f432656243c84b4d",
+      "hashB": "f432656243c84b4d",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "film-entry-390.png",
+      "bytesEqual": true,
+      "hashA": "cab405a3d0ef4ef9",
+      "hashB": "cab405a3d0ef4ef9",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "home-1440.png",
+      "bytesEqual": true,
+      "hashA": "a979f800c0f77a6d",
+      "hashB": "a979f800c0f77a6d",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "study-after-1440.png",
+      "bytesEqual": true,
+      "hashA": "c7449b3d09fd7071",
+      "hashB": "c7449b3d09fd7071",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "study-after-390.png",
+      "bytesEqual": true,
+      "hashA": "ae730365d2524df3",
+      "hashB": "ae730365d2524df3",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "study-counter-1440.png",
+      "bytesEqual": true,
+      "hashA": "63853247f43be0e3",
+      "hashB": "63853247f43be0e3",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        1440,
+        900
+      ]
+    }
+  ]
+}
+VERDICT: bytes-also-stable (6 pairs)
+{
+  "mode": "race-check",
+  "dirA": "/tmp/raceA",
+  "dirB": "/tmp/raceC",
+  "pairs": [
+    {
+      "name": "film-entry-1440.png",
+      "bytesEqual": true,
+      "hashA": "f432656243c84b4d",
+      "hashB": "f432656243c84b4d",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "film-entry-390.png",
+      "bytesEqual": true,
+      "hashA": "cab405a3d0ef4ef9",
+      "hashB": "cab405a3d0ef4ef9",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "home-1440.png",
+      "bytesEqual": true,
+      "hashA": "a979f800c0f77a6d",
+      "hashB": "a979f800c0f77a6d",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "study-after-1440.png",
+      "bytesEqual": true,
+      "hashA": "c7449b3d09fd7071",
+      "hashB": "c7449b3d09fd7071",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "study-after-390.png",
+      "bytesEqual": true,
+      "hashA": "ae730365d2524df3",
+      "hashB": "ae730365d2524df3",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "study-counter-1440.png",
+      "bytesEqual": true,
+      "hashA": "63853247f43be0e3",
+      "hashB": "63853247f43be0e3",
+      "pixelEqual": true,
+      "firstDiff": null,
+      "dimensions": [
+        1440,
+        900
+      ]
+    }
+  ]
+}
+VERDICT: bytes-also-stable (6 pairs)
