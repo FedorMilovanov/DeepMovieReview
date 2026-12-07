@@ -15,6 +15,9 @@ export function validateEvidenceReviewBasis(
 ): string[] {
   if (!basis) return [];
   const errors: string[] = [];
+  if (!["frames", "clip-frames", "subtitle-track"].includes(basis.material)) {
+    errors.push("material must name a recorded review medium (frames, clip-frames or subtitle-track).");
+  }
   if (!Number.isSafeInteger(basis.observations) || basis.observations < 1) {
     errors.push("observations must be a positive safe integer.");
   }

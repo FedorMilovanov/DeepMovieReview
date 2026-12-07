@@ -39,7 +39,13 @@ const TIMED = new Set<EvidenceReviewBasis["material"]>(["frames", "clip-frames",
  * reader who is told the second when the first is true is being misled.
  */
 export function reviewBasis(entry: LedgerEntryLike | undefined, anchorSeconds?: number): EvidenceReviewBasis | undefined {
-  if (!entry || entry.frames.length === 0) return undefined;
+  if (!entry) return undefined;
+  // A mapping lookup alone is not a discriminator check: inherited object keys
+  // and unknown statuses must never manufacture a material/outcome pair.
+  if (typeof entry.status !== "string" || !Object.hasOwn(MATERIAL, entry.status)) {
+    throw new Error("Review basis: status must name a recorded ledger result.");
+  }
+  if (entry.frames.length === 0) return undefined;
 
   if (anchorSeconds !== undefined && (!Number.isFinite(anchorSeconds) || anchorSeconds < 0)) {
     throw new Error("Review basis: anchor must be finite and nonnegative.");

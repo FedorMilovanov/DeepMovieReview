@@ -294,3 +294,27 @@ Verification and preserved evidence: `docs/61-AUDIT-EVIDENCE/independent-2026-12
 - `candidate-after-wave3.patch` is incremental after the wave2 cumulative patch **and then** wave3 incremental patch. Pristine selective-file check/application and exact equality to tested candidate files PASS. Personal and candidate SHA256 manifests are separate because the candidate retains valuable extra label/investigation code. Full targeted TAP and compact full-suite receipts are committed; expanded logs remain transient.
 
 Identity **PROVENANCE**, branch `arena/19bc778b-deepmoviereview`, BASE `4fc661bfb564318bee37c0df771a5e32c9069dd6`, starting published HEAD `0889ef2d0a8a614caf5b4d1df000b6f3b539b60b`. Separate Arena session ID unknown. **SELF-VERIFIED; FULL AUDIT incomplete; release HOLD.** No permission expansion, main/#160 writes, competing PR, comments, merge or deployment.
+
+## Continuation: evidence material/status discriminator gaps (wave 5)
+
+**Independent reproduction of a gap in my own first validator.** The initial review-basis gate checked outcome validity and compatibility for known materials, but omitted validation of the material discriminator itself. A copied registered record could use an unknown material, retain `outcome: "seen"` and put its anchor outside the recorded window: the visual-only window guard did not run, and no basis-specific error resulted. The UI would still label the outcome as seen while the unknown medium had no label. No claim that current committed film data used this bypass; it is an authoring/publication contract defect and a correction to my earlier coverage.
+
+A related input gap existed in `reviewBasis()`: unknown ledger statuses were indexed into ordinary material/outcome mapping objects. Unknown strings yielded undefined metadata; inherited names such as `constructor` could yield inherited non-string properties. Empty observation lists returned before validating status, silently hiding invalid status input.
+
+Actual changes, not proposals:
+
+- `validateEvidenceReviewBasis()` now explicitly accepts only `frames`, `clip-frames`, `subtitle-track`. Unknown/missing/non-string material makes the existing package gate reject the basis, irrespective of which compatibility branch would otherwise run.
+- `reviewBasis()` now requires a string status that is an **own** key of the supported status mapping, before deriving a result or returning for empty observations. It throws a specific diagnostic for unknown statuses. Truly absent entries and valid empty entries still mean no recorded basis; supported pending/refused/subtitle/seen outcomes stay distinct.
+- Twenty new tests in `tests/evidence-discriminants.test.ts` cover unknown material/status families, inherited/coercible keys, the registered-package bypass, valid empty/absent entries, all four supported ledger outcomes, and supported clip-frame/subtitle bases. No observations, review authority, content truth or viewing coverage are invented.
+
+Verification in `docs/61-AUDIT-EVIDENCE/independent-2026-12-06/wave5/`:
+
+- Before: **228 tests, 210 PASS / 18 FAIL**. Filtered TAP preserves failing diagnostics and suite totals; passing subtests omitted.
+- After: personal full `npm test` **143/143 JS + 228/228 domain PASS**; targeted new suite **20/20 PASS**. Node 24.23.0, locked install using npm 12.2.3, modern FFmpeg reprovisioned in this sandbox. Typecheck/lint PASS, clean public production build PASS.
+- Rebuilt original candidate `34daf42a174e0e5bccaf9e90be41262a026207b6` from archive and applied the existing wave2 → wave3 → wave4 chain, then this change: **324/324 domain PASS**, preview production build PASS. Candidate's additional `unsigned` review tally is preserved; the incremental patch does not replace the whole module. Its six pre-existing spoiler tests remain byte-identical to the original candidate.
+- `candidate-after-wave4.patch` is **incremental**, after wave2 cumulative, wave3 incremental and wave4 incremental, in that order. Pristine selective-file patch-chain check/application and exact equality of **all cumulative touched files** to tested candidate PASS. Separate personal/candidate source digests preserve their legitimate differences. Compact suite receipts, full targeted TAP, build/typecheck/lint output and negative witness are committed. Expanded logs remain transient.
+- Browser/native AT/visual matrix **not rerun for wave5**. This block changes pure validation/derivation, not valid-data rendering; production builds exercise the actual registries. Historical browser evidence is not relabelled as this HEAD's acceptance. FULL AUDIT/schema completeness/native release blockers remain open.
+
+On resume the sandbox again had BASE HEAD metadata with all published payloads present. All **74** owned paths were byte-equal to fetched personal HEAD `e1ab43167735aa7418525720dc39440d41746509`; saved local backups, staged only that verified inventory, verified the staged tree, and fast-forwarded. No reset, force-push, deletion of unknown work or remote rewrite.
+
+Identity **PROVENANCE**, personal branch `arena/19bc778b-deepmoviereview`, BASE `4fc661bfb564318bee37c0df771a5e32c9069dd6`; separate Arena session ID not exposed. **SELF-VERIFIED; FULL AUDIT incomplete; release HOLD.** No main/#160 edits, competing PR, comments, merge or deployment.

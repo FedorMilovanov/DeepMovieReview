@@ -1,0 +1,447 @@
+Filtered TAP: passing subtests omitted; failure diagnostics and suite totals retained.
+
+# Subtest: review basis rejects unknown material "audio"
+not ok 1 - review basis rejects unknown material "audio"
+  ---
+  duration_ms: 11.991191
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:16:29'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      ok((0, evidence_review_integrity_1.validateEvidenceReviewBasis)(basisWithMaterial(value), 20, 30).some((error) => error.includes("material must name")))
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:17:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+
+# Subtest: review basis rejects unknown material "FRAMES"
+not ok 2 - review basis rejects unknown material "FRAMES"
+  ---
+  duration_ms: 1.169469
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:16:29'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      ok((0, evidence_review_integrity_1.validateEvidenceReviewBasis)(basisWithMaterial(value), 20, 30).some((error) => error.includes("material must name")))
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:17:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+
+# Subtest: review basis rejects unknown material ""
+not ok 3 - review basis rejects unknown material ""
+  ---
+  duration_ms: 0.391585
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:16:29'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      ok((0, evidence_review_integrity_1.validateEvidenceReviewBasis)(basisWithMaterial(value), 20, 30).some((error) => error.includes("material must name")))
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:17:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: review basis rejects unknown material undefined
+not ok 4 - review basis rejects unknown material undefined
+  ---
+  duration_ms: 0.321031
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:16:29'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      ok((0, evidence_review_integrity_1.validateEvidenceReviewBasis)(basisWithMaterial(value), 20, 30).some((error) => error.includes("material must name")))
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:17:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: review basis rejects unknown material null
+not ok 5 - review basis rejects unknown material null
+  ---
+  duration_ms: 0.23367
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:16:29'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      ok((0, evidence_review_integrity_1.validateEvidenceReviewBasis)(basisWithMaterial(value), 20, 30).some((error) => error.includes("material must name")))
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:17:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: review basis rejects unknown material 1
+not ok 6 - review basis rejects unknown material 1
+  ---
+  duration_ms: 0.218141
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:16:29'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      ok((0, evidence_review_integrity_1.validateEvidenceReviewBasis)(basisWithMaterial(value), 20, 30).some((error) => error.includes("material must name")))
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:17:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: review basis rejects unknown material "constructor"
+not ok 7 - review basis rejects unknown material "constructor"
+  ---
+  duration_ms: 0.250158
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:16:29'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      ok((0, evidence_review_integrity_1.validateEvidenceReviewBasis)(basisWithMaterial(value), 20, 30).some((error) => error.includes("material must name")))
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:17:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: review basis rejects unknown material {}
+not ok 8 - review basis rejects unknown material {}
+  ---
+  duration_ms: 0.207549
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:16:29'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      ok((0, evidence_review_integrity_1.validateEvidenceReviewBasis)(basisWithMaterial(value), 20, 30).some((error) => error.includes("material must name")))
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:17:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: unknown material cannot disguise a seen result outside the recorded window at the package gate
+not ok 9 - unknown material cannot disguise a seen result outside the recorded window at the package gate
+  ---
+  duration_ms: 6.787179
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:20:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      ok((0, film_package_integrity_1.validateFilmPackage)(film).some((error) => error.startsWith(prefix) && error.includes("material must name")))
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:26:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: ledger derivation refuses unknown status "UNREVIEWED" before deriving a basis
+not ok 10 - ledger derivation refuses unknown status "UNREVIEWED" before deriving a basis
+  ---
+  duration_ms: 0.609608
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:29:29'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:31:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: ledger derivation refuses unknown status "visual_confirmed" before deriving a basis
+not ok 11 - ledger derivation refuses unknown status "visual_confirmed" before deriving a basis
+  ---
+  duration_ms: 0.270964
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:29:29'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:31:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: ledger derivation refuses unknown status "constructor" before deriving a basis
+not ok 12 - ledger derivation refuses unknown status "constructor" before deriving a basis
+  ---
+  duration_ms: 0.119681
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:29:29'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:31:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: ledger derivation refuses unknown status "__proto__" before deriving a basis
+not ok 13 - ledger derivation refuses unknown status "__proto__" before deriving a basis
+  ---
+  duration_ms: 0.102479
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:29:29'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:31:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: ledger derivation refuses unknown status "toString" before deriving a basis
+not ok 14 - ledger derivation refuses unknown status "toString" before deriving a basis
+  ---
+  duration_ms: 0.09103
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:29:29'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:31:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: ledger derivation refuses unknown status undefined before deriving a basis
+not ok 15 - ledger derivation refuses unknown status undefined before deriving a basis
+  ---
+  duration_ms: 0.098112
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:29:29'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:31:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: ledger derivation refuses unknown status null before deriving a basis
+not ok 16 - ledger derivation refuses unknown status null before deriving a basis
+  ---
+  duration_ms: 0.090434
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:29:29'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:31:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: ledger derivation refuses unknown status {} before deriving a basis
+not ok 17 - ledger derivation refuses unknown status {} before deriving a basis
+  ---
+  duration_ms: 0.207563
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:29:29'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:31:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: unknown ledger status is rejected even when its observation list is empty
+not ok 18 - unknown ledger status is rejected even when its observation list is empty
+  ---
+  duration_ms: 0.171636
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:34:25'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/evidence-discriminants.test.js:35:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# tests 228
+# pass 210
+# fail 18
+# cancelled 0
+# skipped 0
+# todo 0

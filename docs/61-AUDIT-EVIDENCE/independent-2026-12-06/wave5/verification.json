@@ -1,0 +1,53 @@
+{
+  "agent": "PROVENANCE",
+  "branch": "arena/19bc778b-deepmoviereview",
+  "base": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+  "startingHead": "e1ab43167735aa7418525720dc39440d41746509",
+  "candidateBase": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "node": "24.23.0",
+  "lockedInstallNpm": "12.2.3",
+  "before": {
+    "tests": 228,
+    "pass": 210,
+    "fail": 18
+  },
+  "fullNpmTestSummary": [
+    "ℹ tests 143",
+    "ℹ pass 143",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ tests 228",
+    "ℹ pass 228",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0"
+  ],
+  "candidateDomainSummary": [
+    "# tests 324",
+    "# pass 324",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 0"
+  ],
+  "targeted": "20/20 PASS",
+  "typecheck": "PASS",
+  "lint": "PASS",
+  "publicBuild": "PASS",
+  "candidatePreviewBuild": "PASS",
+  "browser": "NOT RERUN in wave5; no browser acceptance claimed",
+  "patch": "incremental AFTER wave2 cumulative, wave3, wave4 in that order; pristine selective-file check+application+ALL cumulative touched-file equality PASS",
+  "patchedCandidateFileCount": 17,
+  "candidateOriginalSpoilerTests": "unchanged byte-for-byte",
+  "recovery": "74 own published changed paths byte-identical to fetched e1ab431; explicit staging/tree equality then fast-forward from BASE; no reset or remote rewrite",
+  "commands": {
+    "install": "npm exec --yes --package=node@24 --package=npm@12.2.3 -- npm ci --no-audit --no-fund (personal and isolated candidate)",
+    "test": "PATH=/tmp/dmr-tools/bin:$PATH npm exec --yes --package=node@24 -- npm test",
+    "domain": "node scripts/run-regression-tests.mjs (cwd /tmp/dmr-candidate)",
+    "typecheck": "npm exec --yes --package=node@24 -- npm run typecheck",
+    "lint": "npm exec --yes --package=node@24 -- npm run lint",
+    "publicBuild": "DMR_PREVIEW_CONTENT_ENABLED=false DMR_SITE_INDEXING_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test NEXT_TELEMETRY_DISABLED=1 npm exec --yes --package=node@24 -- npm run build",
+    "candidateBuild": "same with preview=true; cwd /tmp/dmr-candidate"
+  },
+  "scope": "SELF-VERIFIED; discriminants only, not complete runtime-schema validation or truth of a film claim; release HOLD"
+}

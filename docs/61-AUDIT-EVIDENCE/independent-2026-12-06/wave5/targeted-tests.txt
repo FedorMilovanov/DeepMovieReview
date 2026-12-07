@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: review basis rejects unknown material "audio"
+ok 1 - review basis rejects unknown material "audio"
+  ---
+  duration_ms: 1.091442
+  type: 'test'
+  ...
+# Subtest: review basis rejects unknown material "FRAMES"
+ok 2 - review basis rejects unknown material "FRAMES"
+  ---
+  duration_ms: 0.192568
+  type: 'test'
+  ...
+# Subtest: review basis rejects unknown material ""
+ok 3 - review basis rejects unknown material ""
+  ---
+  duration_ms: 0.09268
+  type: 'test'
+  ...
+# Subtest: review basis rejects unknown material undefined
+ok 4 - review basis rejects unknown material undefined
+  ---
+  duration_ms: 0.080699
+  type: 'test'
+  ...
+# Subtest: review basis rejects unknown material null
+ok 5 - review basis rejects unknown material null
+  ---
+  duration_ms: 0.142209
+  type: 'test'
+  ...
+# Subtest: review basis rejects unknown material 1
+ok 6 - review basis rejects unknown material 1
+  ---
+  duration_ms: 0.076087
+  type: 'test'
+  ...
+# Subtest: review basis rejects unknown material "constructor"
+ok 7 - review basis rejects unknown material "constructor"
+  ---
+  duration_ms: 0.139745
+  type: 'test'
+  ...
+# Subtest: review basis rejects unknown material {}
+ok 8 - review basis rejects unknown material {}
+  ---
+  duration_ms: 0.118994
+  type: 'test'
+  ...
+# Subtest: unknown material cannot disguise a seen result outside the recorded window at the package gate
+ok 9 - unknown material cannot disguise a seen result outside the recorded window at the package gate
+  ---
+  duration_ms: 6.595017
+  type: 'test'
+  ...
+# Subtest: ledger derivation refuses unknown status "UNREVIEWED" before deriving a basis
+ok 10 - ledger derivation refuses unknown status "UNREVIEWED" before deriving a basis
+  ---
+  duration_ms: 0.778986
+  type: 'test'
+  ...
+# Subtest: ledger derivation refuses unknown status "visual_confirmed" before deriving a basis
+ok 11 - ledger derivation refuses unknown status "visual_confirmed" before deriving a basis
+  ---
+  duration_ms: 0.166119
+  type: 'test'
+  ...
+# Subtest: ledger derivation refuses unknown status "constructor" before deriving a basis
+ok 12 - ledger derivation refuses unknown status "constructor" before deriving a basis
+  ---
+  duration_ms: 0.083459
+  type: 'test'
+  ...
+# Subtest: ledger derivation refuses unknown status "__proto__" before deriving a basis
+ok 13 - ledger derivation refuses unknown status "__proto__" before deriving a basis
+  ---
+  duration_ms: 0.108353
+  type: 'test'
+  ...
+# Subtest: ledger derivation refuses unknown status "toString" before deriving a basis
+ok 14 - ledger derivation refuses unknown status "toString" before deriving a basis
+  ---
+  duration_ms: 0.069959
+  type: 'test'
+  ...
+# Subtest: ledger derivation refuses unknown status undefined before deriving a basis
+ok 15 - ledger derivation refuses unknown status undefined before deriving a basis
+  ---
+  duration_ms: 0.062947
+  type: 'test'
+  ...
+# Subtest: ledger derivation refuses unknown status null before deriving a basis
+ok 16 - ledger derivation refuses unknown status null before deriving a basis
+  ---
+  duration_ms: 0.064448
+  type: 'test'
+  ...
+# Subtest: ledger derivation refuses unknown status {} before deriving a basis
+ok 17 - ledger derivation refuses unknown status {} before deriving a basis
+  ---
+  duration_ms: 0.061448
+  type: 'test'
+  ...
+# Subtest: unknown ledger status is rejected even when its observation list is empty
+ok 18 - unknown ledger status is rejected even when its observation list is empty
+  ---
+  duration_ms: 0.114914
+  type: 'test'
+  ...
+# Subtest: all supported ledger statuses retain their distinct outcomes
+ok 19 - all supported ledger statuses retain their distinct outcomes
+  ---
+  duration_ms: 0.760174
+  type: 'test'
+  ...
+# Subtest: supported clip-frame and subtitle bases are not reclassified or promoted
+ok 20 - supported clip-frame and subtitle bases are not reclassified or promoted
+  ---
+  duration_ms: 0.202077
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 132.672885
