@@ -2,7 +2,7 @@
 import { PNG } from "pngjs";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { rectangleContrast } from "./contrast-pixels.mjs";
+import { assertOpaqueBackground, rectangleContrast, textPaintLeaked } from "./contrast-pixels.mjs";
 
 // Scoped axe scans only need tiles intersecting their own live text ranges.
 // Whole-document scans still traverse the document, except the explicitly
@@ -492,8 +492,13 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
           // band is (almost) exactly the text colour, the compositor kept the text
           // paint; hide the paint owner instead (visibility keeps every box in
           // place) and capture again. Both facts are recorded, never papered over.
-          const leaked = (image, boxes) => boxes.filter(box => !box.issue && !box.backgroundExplainable &&
-            rectangleContrast(image, box.sample, box.foreground).minimum < 1.05).map(box => box.id);
+          // R73 / W39: the opacity gate no longer lives inside this predicate.
+          // A non-opaque pixel used to throw from here and make the whole
+          // recovery ladder below unreachable. The predicate now only answers
+          // 'did the text paint survive'; opacity is judged after the ladder,
+          // on the final capture, with the failing PNG already on disk.
+          const alphaDefective = new Set();
+          const leaked = (image, boxes) => textPaintLeaked(image, boxes, alphaDefective);
           if (leaked(PNG.sync.read(background), snapshot.boxes).length) {
             await page.evaluate(hardMaskTextPaint, state);
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -514,7 +519,8 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
             for (const box of snapshot.boxes) if (still.includes(box.id)) box.issue = "Text paint survived both masks";
           }
           const movedAfterCapture = await page.evaluate(changedTextGeometry, state);
-          captureTrace.push({ tile, phase: "background", scroll: await page.evaluate(() => scrollY), moved: movedAfterCapture.length });
+          captureTrace.push({ tile, phase: "background", scroll: await page.evaluate(() => scrollY), moved: movedAfterCapture.length,
+            alphaDefectiveBoxes: [...alphaDefective] });
           if (movedAfterCapture.length) {
             maskValidation.push({ tile, phase: "after-background-capture", moved: movedAfterCapture });
             for (const box of snapshot.boxes) if (movedAfterCapture.some(record => record.id === box.id && record.line === box.line)) {
@@ -531,6 +537,15 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
         writeFileSync(`${directory}/${name}-background.png`, background);
         const hash = bytes => createHash("sha256").update(bytes).digest("hex");
         frames.push({ tile, scroll: snapshot.scroll, original: `${name}-original.png`, originalSha256: hash(original), background: `${name}-background.png`, backgroundSha256: hash(background) });
+        // R73 / W39: judge opacity HERE — after the recovery ladder has had its
+        // chance and after the failing capture is written. Strictness is
+        // unchanged; a compositor artefact the ladder can fix is now actually
+        // given that chance, and one it cannot fix fails with an address
+        // instead of a bare '254 !== 255'.
+        for (const box of snapshot.boxes) {
+          if (box.issue) continue;
+          assertOpaqueBackground(rectangleContrast(image, box.sample, box.foreground), `${id}-${tile} ${box.id}`);
+        }
         // Bounds are computed before they are recorded so that every below-threshold
         // box can be verified against a capture with only its own glyph paint
         // removed. A real failure keeps failing there; a compositor leak does not.
@@ -584,7 +599,10 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
             const png = PNG.sync.read(bytes);
             if (png.width !== snapshot.width || png.height !== snapshot.height) throw new Error("Pixel/viewport scale mismatch in a verification capture");
             writeFileSync(`${directory}/${name}-verified.png`, bytes);
-            return new Map(suspects.map(box => [box, rectangleContrast(png, box.sample, box.foreground)]));
+            const measured = new Map(suspects.map(box => [box, rectangleContrast(png, box.sample, box.foreground)]));
+            // Тот же гейт на проверочном снимке, и тоже после записи PNG.
+            for (const [box, value] of measured) assertOpaqueBackground(value, `${name} ${box.id}`);
+            return measured;
           };
           const passes = captures.map((bytes, index) => read(bytes, `${name}-${index}`));
           // Keep the highest of the two: a capture that still contains the glyphs can

@@ -1501,3 +1501,77 @@ test("scene evidence links are read from the product, and the retry needs them",
   assert.ok(audit.includes('"mobile evidence link in scene (repeat)"'),
     "the repeat is recorded as its own action, not silently merged");
 });
+test("W39: one non-opaque pixel no longer destroys the measurement, and the gate still fails", async () => {
+  const { rectangleContrast, assertOpaqueBackground } = await import("../scripts/lib/contrast-pixels.mjs");
+  const W = 200, H = 50;
+  const frame = badIndexes => {
+    const data = Buffer.alloc(W * H * 4);
+    for (let i = 0; i < W * H; i += 1) { data[i * 4] = 20; data[i * 4 + 1] = 20; data[i * 4 + 2] = 20; data[i * 4 + 3] = 255; }
+    for (const i of badIndexes) data[i * 4 + 3] = 254;
+    return { width: W, height: H, data };
+  };
+  const rect = { x: 0, y: 0, width: W, height: H };
+  const fg = [255, 255, 255, 1];
+
+  // Замерено до правки: 1000 попыток, 1000 брошено — 0,01 % площади давали
+  // 100 % потери замера, а сообщение не называло ни координат, ни количества.
+  const one = rectangleContrast(frame([9999]), rect, fg);
+  assert.equal(one.pixels, 9999, "the other 9999 pixels are still measured");
+  assert.equal(one.sampled, 10000);
+  assert.ok(one.minimum > 18, "the contrast bound survives");
+  assert.deepEqual(one.alphaDefects.values, [254]);
+  assert.equal(one.alphaDefects.pixels, 1);
+  assert.equal(one.alphaDefects.share, 0.0001);
+  assert.deepEqual(one.alphaDefects.first, { x: 199, y: 49, alpha: 254 });
+
+  // Гейт НЕ ослаблен: любой непрозрачный дефект остаётся провалом.
+  assert.throws(() => assertOpaqueBackground(one, "tile-3 box-7"), error => {
+    assert.match(error.message, /Background PNG must be opaque \[tile-3 box-7\]/);
+    assert.match(error.message, /1 of 10000 sampled pixel\(s\)/);
+    assert.match(error.message, /0\.0100%/);
+    assert.match(error.message, /alpha values 254/);
+    assert.match(error.message, /first at x=199, y=49, alpha=254/);
+    return true;
+  });
+
+  // Чистый кадр: гейт молчит, наблюдения нет.
+  const clean = rectangleContrast(frame([]), rect, fg);
+  assert.equal(clean.alphaDefects, null);
+  assert.equal(clean.pixels, 10000);
+  assert.doesNotThrow(() => assertOpaqueBackground(clean, "clean"));
+  assert.doesNotThrow(() => assertOpaqueBackground(undefined), "no measurement is not a defect claim");
+
+  // Много дефектов: количество и разброс значений видны, а не один символ.
+  const many = rectangleContrast(frame([0, 1, 2, 5000]), rect, fg);
+  assert.equal(many.alphaDefects.pixels, 4);
+  assert.deepEqual(many.alphaDefects.first, { x: 0, y: 0, alpha: 254 });
+  assert.throws(() => assertOpaqueBackground(many), /4 of 10000/);
+
+  // Полностью прозрачный кадр: контраст НЕ выдумывается.
+  const allBad = { width: 2, height: 1, data: Buffer.from([0, 0, 0, 0, 0, 0, 0, 254]) };
+  const none = rectangleContrast(allBad, { x: 0, y: 0, width: 2, height: 1 }, fg);
+  assert.equal(none.minimum, null, "no opaque pixel means no contrast bound");
+  assert.equal(none.pixels, 0);
+  assert.equal(none.alphaDefects.pixels, 2);
+  assert.deepEqual(none.alphaDefects.values, [0, 254]);
+  assert.throws(() => assertOpaqueBackground(none), /2 of 2/);
+
+  // Предикат больше не бросает: лестница восстановления достижима.
+  const boxes = [{ id: "a", sample: rect, foreground: fg }, { id: "b", sample: rect, foreground: fg }];
+  // Поставляемый предикат, а не его копия: копия позволила мутации выжить.
+  const { textPaintLeaked } = await import("../scripts/lib/contrast-pixels.mjs");
+  const alphaDefective = new Set();
+  const leaked = (image, list) => textPaintLeaked(image, list, alphaDefective);
+  assert.doesNotThrow(() => leaked(frame([9999]), boxes), "the predicate must not throw");
+  assert.deepEqual(alphaDefective, new Set(["a", "b"]), "the defect is recorded, not silently cleared");
+  // Полностью прозрачный кадр отсекается по дефекту альфы, а не по минимуму.
+  assert.deepEqual(leaked(allBad, [{ id: "c", sample: { x: 0, y: 0, width: 2, height: 1 }, foreground: fg }]), []);
+  // Пустая выборка: минимум null, дефектов альфы НЕТ. Без явной проверки
+  // null < 1.05 приводится к true и пустой прямоугольник объявляется утечкой.
+  const empty = rectangleContrast(frame([]), { x: 0, y: 0, width: 0, height: 0 }, fg);
+  assert.equal(empty.minimum, null);
+  assert.equal(empty.sampled, 0);
+  assert.equal(empty.alphaDefects, null);
+  assert.deepEqual(textPaintLeaked(frame([]), [{ id: "d", sample: { x: 0, y: 0, width: 0, height: 0 }, foreground: fg }]), [],
+    "an unsampled rectangle is not evidence of surviving text paint");
+});
