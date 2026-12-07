@@ -41,15 +41,18 @@
 | `production.css` | Производственное досье, факты, история, группы источников |
 | `reading.css` | Типографическая доводка, motion fallback, печать, breadcrumbs |
 
-`src/styles/homepage.css` — только ordered imports из `src/styles/home/`:
-`hero`, `analysis`, `evidence`, `craft`, `discovery`, `responsive`.
-Остальные import-only поверхности:
+`src/styles/homepage.css` — только ordered imports из `src/styles/home/`.
+Все import-only поверхности и их модули по порядку (порядок значим для каскада;
+список сверяется с файлами тестом «docs/55 lists every module of the import-only
+style entries» в `tests/style-contract.test.mjs`):
 
-| Entry | Владельцы |
+| Entry | Модули |
 |---|---|
-| `film-modules.css` → `modules/` | analysis, responsive, evidence |
+| `homepage.css` → `home/` | hero, analysis, evidence, craft, discovery, responsive, observatory, cover-reel, lenses, plaque |
+| `film-modules.css` → `modules/` | analysis, responsive, evidence, surfaces, comparison, provenance |
 | `film-verdict.css` → `verdict/` | composition, motion, responsive, accessibility |
 | `homepage-optics.css` → `optics/` | frame, lenses, interactions, ambient, entrance, accessibility |
+| `globals.css` → `shell/` | base, header, shared, footer, catalog, responsive |
 
 `src/app/globals.css` — import-only вход общего каркаса. Владельцы в
 `src/styles/shell/`: base (единственный исходный @layer base), header (навигация

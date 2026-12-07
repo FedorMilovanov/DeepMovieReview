@@ -1585,3 +1585,31 @@ test("a failed rendered-contrast assertion keeps the frame that failed", async (
     rmSync(directory, { recursive: true, force: true });
   }
 });
+
+test("docs/55 lists every module of the import-only style entries", () => {
+  const doc = readFileSync("docs/55-SHARED-STYLES-AND-AUTHORING.md", "utf8");
+  const entries = {
+    "homepage.css": "src/styles/homepage.css",
+    "film-modules.css": "src/styles/film-modules.css",
+    "film-verdict.css": "src/styles/film-verdict.css",
+    "homepage-optics.css": "src/styles/homepage-optics.css",
+    "globals.css": "src/app/globals.css",
+  };
+  const rows = doc.split("\n").filter(line => line.startsWith("| `") && line.includes("` → `"));
+  assert.equal(rows.length, Object.keys(entries).length, "every import-only entry has a row in docs/55");
+  for (const row of rows) {
+    const cells = row.split("|").map(cell => cell.trim());
+    const [, entry, modules] = cells;
+    const name = /^`([^`]+)` → `([^`]+)`$/.exec(entry);
+    assert.ok(name, `unparsable entry cell: ${entry}`);
+    const path = entries[name[1]];
+    assert.ok(path, `docs/55 documents an unknown entry: ${name[1]}`);
+    // `./modules/analysis` and `../styles/shell/base` both end in `<directory>/<module>`.
+    const imports = [...readFileSync(path, "utf8").matchAll(/^@import "([^"]+)\.css";$/gm)]
+      .map(match => match[1].split("/").slice(-2));
+    assert.ok(imports.length > 0, `${path} has no imports`);
+    for (const [directory] of imports) assert.equal(`${directory}/`, name[2], `${path} imports from ${directory}/`);
+    assert.deepEqual(modules.split(",").map(module => module.trim()), imports.map(([, module]) => module),
+      `docs/55 must list the modules of ${name[1]} in import order`);
+  }
+});
