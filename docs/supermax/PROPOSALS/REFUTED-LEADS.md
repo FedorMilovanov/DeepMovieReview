@@ -216,3 +216,40 @@ JS получает и объяснение, и путь к тексту. **Не
 «102 мин 58 с издания»), 103 — карточка Blu-ray.com («Технические данные
 целевого издания»), 104 — официальная карточка студии с прямой оговоркой, что
 округление не является хронометражем мастера. Каждое число несёт свой источник.
+
+## 13. `sources-method=39` — я прочитал чужую строку
+
+`canonical-inventory` печатает по строке на фильм. В моём выводе
+`sources-method=39` стояло на строке **the-fast-and-the-furious**, а выше —
+`the-truman-show` с его 36. Я отнёс число не тому фильму.
+
+Проверено через скомпилированный реестр:
+
+```
+pilot-film               | modules: 14 | sources-method sources: 1
+second-fixture           | modules:  3 | sources-method sources: 1
+the-truman-show          | modules: 16 | sources-method sources: 36
+the-fast-and-the-furious | modules: 16 | sources-method sources: 39
+```
+
+36 у Трумана = 15 `NONE` + 21 `FULL`; в HTML на `?spoilers=full` отрендерены
+все 36 уникальных `truman-src-*`. Расхождения нет. **Не дефект.**
+
+## 14. Инструменты, которые никто не вызывает, — но они работают
+
+Четыре скрипта в `scripts/` не упомянуты ни в `package.json`, ни в CI:
+
+| Скрипт | Запуск | Результат на `ddd5e24` |
+|---|---|---|
+| `reader-continuation-audit.mjs` | `node ... <base>` (позиционный аргумент) | **14 PASS; 56 real consent-link transitions** |
+| `canonical-inventory.mjs` | `node ...` | инвентарь реестра, 249 строк |
+| `reader-anchor-comparison.mjs` | `node ... BASE CANDIDATE` | нужен **baseline URL** — один аргумент не принимает |
+| `read-a11y-evidence.mjs` | мост для чтения артефактов Actions | не запускается здесь |
+
+Гейт `reader-continuation-audit` — содержательный (56 переходов по ссылкам
+согласия на 7 вьюпортах × JS on/off) и **проходит**. Он не входит в обязательный
+набор, поэтому его падение никто бы не заметил; это записано как наблюдение,
+а не как исправление: включение нового гейта в CI — решение владельца.
+
+`reader-anchor-comparison` требует **две** URL-базы, поэтому мой вызов с одной
+упал на `assert.ok(baseline && candidate)` — это не поломка скрипта.
