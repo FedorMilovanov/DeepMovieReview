@@ -1,0 +1,9 @@
+{
+  "settled": {
+    "configuredMs": 75000,
+    "readDurationMs": 30000,
+    "reads": 3,
+    "elapsedVirtualMs": 90000,
+    "result": "success"
+  }
+}

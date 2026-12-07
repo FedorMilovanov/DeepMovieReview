@@ -1,0 +1,40 @@
+{
+  "settled": {
+    "configuredMs": 75000,
+    "readDurationMs": 30000,
+    "reads": 3,
+    "elapsedVirtualMs": 90000,
+    "result": "success"
+  },
+  "warmup": {
+    "commands": [
+      {
+        "command": "xcrun",
+        "args": [
+          "simctl",
+          "list",
+          "devices",
+          "-j"
+        ],
+        "timeout": 15000
+      },
+      {
+        "command": "xcrun",
+        "args": [
+          "simctl",
+          "spawn",
+          "22222222-2222-4222-8222-222222222222",
+          "launchctl",
+          "list"
+        ],
+        "timeout": 15000
+      }
+    ],
+    "elapsedVirtualMs": 29800,
+    "probe": {
+      "deviceState": "Booted",
+      "safariRunning": null,
+      "probeError": "synthetic process timeout"
+    }
+  }
+}

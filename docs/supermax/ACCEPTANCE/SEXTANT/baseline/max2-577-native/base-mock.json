@@ -1,0 +1,575 @@
+{
+  "variant": "base",
+  "results": [
+    {
+      "scenario": "success",
+      "outcome": "action-ok",
+      "error": null,
+      "actions": 1,
+      "calls": [
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "shutdown",
+            "11111111-1111-4111-8111-111111111111"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "create",
+            "DMR isolated native retry",
+            "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+            "com.apple.CoreSimulator.SimRuntime.iOS-26-5"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "open",
+          "args": [
+            "-a",
+            "/Applications/Xcode.app/Simulator.app",
+            "--args",
+            "-CurrentDeviceUDID",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 30000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "boot",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "bootstatus",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 480000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "launch",
+            "22222222-2222-4222-8222-222222222222",
+            "com.apple.mobilesafari"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "shutdown",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "delete",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 120000
+        }
+      ],
+      "diagnostics": [
+        {
+          "phase": "original-shutdown",
+          "originalUdid": "11111111-1111-4111-8111-111111111111"
+        },
+        {
+          "phase": "created",
+          "device": {
+            "udid": "22222222-2222-4222-8222-222222222222",
+            "name": "DMR isolated native retry",
+            "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+            "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+            "state": "Booted",
+            "isAvailable": true,
+            "physicalDevice": false
+          }
+        },
+        {
+          "phase": "bootstatus",
+          "elapsedMs": 0,
+          "timeoutMs": 480000,
+          "bootLog": ""
+        },
+        {
+          "phase": "native-safari-warmup",
+          "elapsedMs": 0,
+          "timeoutMs": 120000,
+          "app": "com.apple.mobilesafari"
+        },
+        {
+          "phase": "running",
+          "device": {
+            "udid": "22222222-2222-4222-8222-222222222222",
+            "name": "DMR isolated native retry",
+            "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+            "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+            "state": "Booted",
+            "isAvailable": true,
+            "physicalDevice": false
+          },
+          "safariLaunch": ""
+        },
+        {
+          "phase": "deleted",
+          "udid": "22222222-2222-4222-8222-222222222222"
+        }
+      ]
+    },
+    {
+      "scenario": "already-shutdown",
+      "outcome": null,
+      "error": {
+        "name": "Error",
+        "message": "Unable to shutdown device in current state: Shutdown"
+      },
+      "actions": 0,
+      "calls": [
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "shutdown",
+            "11111111-1111-4111-8111-111111111111"
+          ],
+          "timeout": 120000
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "scenario": "shutdown-denied",
+      "outcome": null,
+      "error": {
+        "name": "Error",
+        "message": "synthetic permission denied"
+      },
+      "actions": 0,
+      "calls": [
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "shutdown",
+            "11111111-1111-4111-8111-111111111111"
+          ],
+          "timeout": 120000
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "scenario": "both-quit-commands-fail",
+      "outcome": "action-ok",
+      "error": null,
+      "actions": 1,
+      "calls": [
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "shutdown",
+            "11111111-1111-4111-8111-111111111111"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "create",
+            "DMR isolated native retry",
+            "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+            "com.apple.CoreSimulator.SimRuntime.iOS-26-5"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "open",
+          "args": [
+            "-a",
+            "/Applications/Xcode.app/Simulator.app",
+            "--args",
+            "-CurrentDeviceUDID",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 30000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "boot",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "bootstatus",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 480000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "launch",
+            "22222222-2222-4222-8222-222222222222",
+            "com.apple.mobilesafari"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "shutdown",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "delete",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 120000
+        }
+      ],
+      "diagnostics": [
+        {
+          "phase": "original-shutdown",
+          "originalUdid": "11111111-1111-4111-8111-111111111111"
+        },
+        {
+          "phase": "created",
+          "device": {
+            "udid": "22222222-2222-4222-8222-222222222222",
+            "name": "DMR isolated native retry",
+            "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+            "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+            "state": "Booted",
+            "isAvailable": true,
+            "physicalDevice": false
+          }
+        },
+        {
+          "phase": "bootstatus",
+          "elapsedMs": 0,
+          "timeoutMs": 480000,
+          "bootLog": ""
+        },
+        {
+          "phase": "native-safari-warmup",
+          "elapsedMs": 0,
+          "timeoutMs": 120000,
+          "app": "com.apple.mobilesafari"
+        },
+        {
+          "phase": "running",
+          "device": {
+            "udid": "22222222-2222-4222-8222-222222222222",
+            "name": "DMR isolated native retry",
+            "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+            "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+            "state": "Booted",
+            "isAvailable": true,
+            "physicalDevice": false
+          },
+          "safariLaunch": ""
+        },
+        {
+          "phase": "deleted",
+          "udid": "22222222-2222-4222-8222-222222222222"
+        }
+      ]
+    },
+    {
+      "scenario": "warmup-failure",
+      "outcome": null,
+      "error": {
+        "name": "Error",
+        "message": "synthetic warmup failure"
+      },
+      "actions": 0,
+      "calls": [
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "shutdown",
+            "11111111-1111-4111-8111-111111111111"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "create",
+            "DMR isolated native retry",
+            "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+            "com.apple.CoreSimulator.SimRuntime.iOS-26-5"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "open",
+          "args": [
+            "-a",
+            "/Applications/Xcode.app/Simulator.app",
+            "--args",
+            "-CurrentDeviceUDID",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 30000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "boot",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "bootstatus",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 480000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "launch",
+            "22222222-2222-4222-8222-222222222222",
+            "com.apple.mobilesafari"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "shutdown",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "delete",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 120000
+        }
+      ],
+      "diagnostics": [
+        {
+          "phase": "original-shutdown",
+          "originalUdid": "11111111-1111-4111-8111-111111111111"
+        },
+        {
+          "phase": "created",
+          "device": {
+            "udid": "22222222-2222-4222-8222-222222222222",
+            "name": "DMR isolated native retry",
+            "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+            "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+            "state": "Booted",
+            "isAvailable": true,
+            "physicalDevice": false
+          }
+        },
+        {
+          "phase": "bootstatus",
+          "elapsedMs": 0,
+          "timeoutMs": 480000,
+          "bootLog": ""
+        },
+        {
+          "phase": "native-safari-warmup",
+          "elapsedMs": 0,
+          "timeoutMs": 120000,
+          "app": "com.apple.mobilesafari"
+        },
+        {
+          "phase": "deleted",
+          "udid": "22222222-2222-4222-8222-222222222222"
+        }
+      ]
+    },
+    {
+      "scenario": "cleanup-delete-failure",
+      "outcome": null,
+      "error": {
+        "name": "Error",
+        "message": "synthetic delete failure"
+      },
+      "actions": 1,
+      "calls": [
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "shutdown",
+            "11111111-1111-4111-8111-111111111111"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "create",
+            "DMR isolated native retry",
+            "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+            "com.apple.CoreSimulator.SimRuntime.iOS-26-5"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "open",
+          "args": [
+            "-a",
+            "/Applications/Xcode.app/Simulator.app",
+            "--args",
+            "-CurrentDeviceUDID",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 30000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "boot",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "bootstatus",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 480000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "launch",
+            "22222222-2222-4222-8222-222222222222",
+            "com.apple.mobilesafari"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "shutdown",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 120000
+        },
+        {
+          "command": "xcrun",
+          "args": [
+            "simctl",
+            "delete",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "timeout": 120000
+        }
+      ],
+      "diagnostics": [
+        {
+          "phase": "original-shutdown",
+          "originalUdid": "11111111-1111-4111-8111-111111111111"
+        },
+        {
+          "phase": "created",
+          "device": {
+            "udid": "22222222-2222-4222-8222-222222222222",
+            "name": "DMR isolated native retry",
+            "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+            "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+            "state": "Booted",
+            "isAvailable": true,
+            "physicalDevice": false
+          }
+        },
+        {
+          "phase": "bootstatus",
+          "elapsedMs": 0,
+          "timeoutMs": 480000,
+          "bootLog": ""
+        },
+        {
+          "phase": "native-safari-warmup",
+          "elapsedMs": 0,
+          "timeoutMs": 120000,
+          "app": "com.apple.mobilesafari"
+        },
+        {
+          "phase": "running",
+          "device": {
+            "udid": "22222222-2222-4222-8222-222222222222",
+            "name": "DMR isolated native retry",
+            "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+            "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+            "state": "Booted",
+            "isAvailable": true,
+            "physicalDevice": false
+          },
+          "safariLaunch": ""
+        }
+      ]
+    },
+    {
+      "scenario": "not-ci",
+      "outcome": null,
+      "error": {
+        "name": "AssertionError",
+        "message": "A fresh retry Simulator may only be created on the disposable CI host\n\nfalse !== true\n"
+      },
+      "actions": 0,
+      "calls": [],
+      "diagnostics": []
+    }
+  ]
+}
