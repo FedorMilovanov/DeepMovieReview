@@ -1,5 +1,5 @@
 import type { FilmPackage } from "./film-package";
-import type { VisualAssetManifest } from "./visual-assets";
+import { variantAllowedForTier, type VisualAssetManifest } from "./visual-assets";
 
 /**
  * Machine-readable page identity.
@@ -68,7 +68,10 @@ const MIME: Record<string, string> = {
 };
 
 /**
- * Hero from the largest display variants.
+ * Static hero from universal LITE display variants only.
+ * A server-built picture has no quality-tier or media-query evaluator: do not
+ * erase those restrictions by emitting a gated asset as an unconditional URL.
+ * Pick the largest JPEG/PNG fallback, then negotiate formats at the same size.
  *
  * Preference order is by weight, not by novelty: AVIF is ~50 % smaller than JPEG
  * for the same pixels, but the `<img>` fallback is always a format every browser
@@ -78,14 +81,12 @@ const MIME: Record<string, string> = {
  */
 export function heroImageFromAsset(manifest: VisualAssetManifest): PageHeroImage | undefined {
   const display = manifest.variants
-    .filter((variant) => variant.purpose === "display")
+    .filter((variant) => variant.purpose === "display" &&
+      variantAllowedForTier(variant, "LITE") && variant.media === undefined)
     .sort((a, b) => b.width - a.width);
-  const widest = display[0]?.width ?? 0;
-  const atBestWidth = display.filter((variant) => variant.width === widest);
-  const fallback =
-    atBestWidth.find((variant) => variant.format === "jpg" || variant.format === "png") ??
-    atBestWidth[0];
+  const fallback = display.find((variant) => variant.format === "jpg" || variant.format === "png");
   if (!fallback || !manifest.alt.trim()) return undefined;
+  const atBestWidth = display.filter((variant) => variant.width === fallback.width);
   return {
     src: fallback.src,
     width: fallback.width,

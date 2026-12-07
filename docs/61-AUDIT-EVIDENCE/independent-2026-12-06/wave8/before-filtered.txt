@@ -1,0 +1,213 @@
+Filtered TAP: passing subtests omitted; failure diagnostics and suite totals retained.
+
+# Subtest: static hero must not promote a high-tier display into universal LITE markup
+not ok 223 - static hero must not promote a high-tier display into universal LITE markup
+  ---
+  duration_ms: 4.490013
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/static-hero-contract.test.js:20:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + '/art/ultra.jpg'
+    - '/art/lite.jpg'
+            ^
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '/art/lite.jpg'
+  actual: '/art/ultra.jpg'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/static-hero-contract.test.js:22:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+
+# Subtest: static hero must not erase a conditional media restriction
+not ok 224 - static hero must not erase a conditional media restriction
+  ---
+  duration_ms: 2.329294
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/static-hero-contract.test.js:24:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + '/art/conditional.jpg'
+    - '/art/unconditional.jpg'
+            ^
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '/art/unconditional.jpg'
+  actual: '/art/conditional.jpg'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/static-hero-contract.test.js:26:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+
+# Subtest: largest AVIF does not become the fallback when a smaller JPEG exists
+not ok 225 - largest AVIF does not become the fallback when a smaller JPEG exists
+  ---
+  duration_ms: 0.408359
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/static-hero-contract.test.js:28:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + '/art/avif.avif'
+    - '/art/jpeg.jpg'
+            ^
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '/art/jpeg.jpg'
+  actual: '/art/avif.avif'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/static-hero-contract.test.js:31:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: an AVIF-only declaration is not a universally decodable static hero
+not ok 226 - an AVIF-only declaration is not a universally decodable static hero
+  ---
+  duration_ms: 1.706863
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/static-hero-contract.test.js:35:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + {
+    +   alt: 'Стопка сценариев на тёмном столе под лампой; страницы стекают вниз и превращаются в макет идеального пригорода, перед которым выстроился ряд режиссёрских кресел; на верхней странице — камера-пресс-папье и пустая латунная табличка.',
+    +   height: 720,
+    +   sources: [
+    +     {
+    +       height: 720,
+    +       src: '/art/avif-only.avif',
+    +       type: 'image/avif',
+    +       width: 1280
+    +     }
+    +   ],
+    +   src: '/art/avif-only.avif',
+    +   width: 1280
+    + }
+    - undefined
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+    src: '/art/avif-only.avif'
+    width: 1280
+    height: 720
+    alt: 'Стопка сценариев на тёмном столе под лампой; страницы стекают вниз и превращаются в макет идеального пригорода, перед которым выстроился ряд режиссёрских кресел; на верхней странице — камера-пресс-папье и пустая латунная табличка.'
+    sources:
+      0:
+        src: '/art/avif-only.avif'
+        type: 'image/avif'
+        width: 1280
+        height: 720
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/static-hero-contract.test.js:37:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: picture sources obey the same universal tier and media boundary as img
+not ok 227 - picture sources obey the same universal tier and media boundary as img
+  ---
+  duration_ms: 0.946836
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/static-hero-contract.test.js:39:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      [
+        '/art/avif.avif',
+    +   '/art/high.webp',
+    +   '/art/mobile.avif'
+      ]
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '/art/avif.avif'
+  actual:
+    0: '/art/avif.avif'
+    1: '/art/high.webp'
+    2: '/art/mobile.avif'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/static-hero-contract.test.js:45:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: widest eligible JPEG or PNG wins independently of larger restricted variants
+not ok 228 - widest eligible JPEG or PNG wins independently of larger restricted variants
+  ---
+  duration_ms: 0.657967
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/static-hero-contract.test.js:47:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + '/art/huge.jpg'
+    - '/art/png.png'
+            ^
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '/art/png.png'
+  actual: '/art/huge.jpg'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/static-hero-contract.test.js:54:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# tests 260
+# pass 254
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0

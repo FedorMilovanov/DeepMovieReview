@@ -1,0 +1,103 @@
+import { spawn } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+const require = createRequire(process.cwd() + '/package.json');
+const {chromium} = require('playwright-core');
+const axe = require('axe-core');
+const mode = process.argv[2] ?? 'preview';
+const report = { mode, rows: [], errors: [] };
+const child = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '0.0.0.0', '-p', '3212'], {
+  env: {...process.env, NODE_ENV:'production', DMR_PREVIEW_CONTENT_ENABLED: String(mode === 'preview'), DMR_SITE_INDEXING_ENABLED:'true', DMR_SITE_URL:'https://deepwaters.example.test'}, stdio:['ignore','pipe','pipe']
+});
+let output = '';
+const deadline = setTimeout(() => {child.kill('SIGKILL'); process.exitCode=1;}, 120000);
+let browser;
+try {
+  await new Promise((resolve,reject) => {
+    child.stdout.on('data', c => { output += c; if(output.includes('Ready in')) resolve(); });
+    child.stderr.on('data', c => output += c);
+    child.once('exit', code => reject(new Error(`server exited ${code}: ${output}`)));
+  });
+  browser = await chromium.launch({executablePath:'/tmp/chromium', args:['--no-sandbox','--disable-dev-shm-usage'], env:{...process.env,LD_LIBRARY_PATH:'/tmp/dmr-chrome-libs/lib:/tmp'}});
+  report.browser = browser.version();
+  for (const width of [390,1440]) {
+    const context = await browser.newContext({viewport:{width,height:900}, reducedMotion:'reduce'});
+    const page = await context.newPage();
+    page.on('pageerror', error => report.errors.push(error.message));
+    for (const route of ['/','/films','/films/the-truman-show/article','/films/the-truman-show/article?spoilers=full','/films/the-truman-show/making','/methodology']) {
+      const response = await page.goto('http://127.0.0.1:3212'+route);
+      await page.evaluate(() => document.fonts.ready);
+      assert.equal(response.status(),200,route);
+      assert.equal(await page.locator('main h1').count(),1,route);
+      const geometry = await page.evaluate(() => ({width: innerWidth, scroll:document.documentElement.scrollWidth}));
+      assert.ok(geometry.scroll <= width+1,JSON.stringify({route,geometry}));
+      if (route.includes('/article')) {
+        const scripts = page.locator('script[type="application/ld+json"]');
+        assert.equal(await scripts.count(), 1);
+        const schema = JSON.parse(await scripts.textContent());
+        assert.equal(schema['@type'], 'BreadcrumbList');
+        assert.equal(schema.itemListElement[1].item, '/films/the-truman-show');
+        assert.ok(schema.itemListElement[1].name.length > 0);
+      }
+      if(route.endsWith('/making')) {
+        const cover = page.locator('.productionHero img');
+        assert.equal(await cover.getAttribute('src'), '/og/truman-making-wide.jpg');
+        const image = await cover.evaluate(node => ({currentSrc:node.currentSrc,naturalWidth:node.naturalWidth,naturalHeight:node.naturalHeight}));
+        assert.ok(image.currentSrc.endsWith('/og/truman-making-wide.avif'));
+        assert.equal(image.naturalWidth,1280);assert.equal(image.naturalHeight,720);
+        report.rows.push({test:'production cover baseline',width,image});
+        const targets = await page.evaluate(() => [...document.querySelectorAll('a[href^="#source-"]')].map(a=>({href:a.getAttribute('href'), exists:!!document.getElementById(a.hash.slice(1))})));
+        assert.ok(targets.length > 0); assert.ok(targets.every(t=>t.exists));
+        await page.addScriptTag({content:axe.source});
+        const results = await page.evaluate(async () => window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}}));
+        report.rows.push({route,width,geometry,sourceLinks:targets.length,axeViolations:results.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})),incomplete:results.incomplete.map(v=>v.id)});
+        assert.equal(results.violations.length,0);
+      } else report.rows.push({route,width,geometry,sections:await page.locator('.articleSection').count()});
+    }
+    for (const javaScriptEnabled of [true, false]) {
+      const boundary = await browser.newContext({viewport:{width,height:900},javaScriptEnabled});
+      const reader = await boundary.newPage();
+      const states = {};
+      for (const query of ['', '?spoilers=full', '?spoilers=FULL', '?spoilers=unknown', '?spoilers=minor', '?spoilers=MINOR']) {
+        await reader.goto('http://127.0.0.1:3212/films/the-truman-show/article'+query);
+        states[query] = await reader.locator('.articleSection').evaluateAll(sections => sections.map(section => section.id));
+      }
+      assert.ok(states[''].length > 0);
+      assert.ok(states['?spoilers=full'].length > states[''].length);
+      assert.deepEqual(states['?spoilers=full'],states['?spoilers=FULL']);
+      assert.deepEqual(states['?spoilers=minor'],states['?spoilers=MINOR']);
+      assert.deepEqual(states['?spoilers=unknown'],states['']);
+      assert.deepEqual(states['?spoilers=full'].slice(0,states[''].length),states['']);
+      report.rows.push({test:'spoiler article projection',width,javaScriptEnabled,states});
+      await boundary.close();
+    }
+    if(mode==='public') {
+      for(const route of ['/films/pilot-film','/films/the-fast-and-the-furious']) {
+        await page.goto('http://127.0.0.1:3212'+route);
+        await page.waitForTimeout(300); const body = await page.locator('body').textContent(); assert.ok(body.includes('404 / Не найдено'), JSON.stringify({route, body:body.slice(0,1800)}));
+        report.rows.push({route,width,semantic404:true});
+      }
+    }
+    await context.close();
+  }
+  const request = await browser.newContext();
+  const home = await request.request.get('http://127.0.0.1:3212/');
+  assert.equal(home.headers()['x-frame-options'], 'DENY');
+  assert.ok(home.headers()['content-security-policy'].includes("frame-ancestors 'none'"));
+  const html = await home.text();
+  assert.equal(/name="robots"[^>]*content="noindex/.test(html), mode === 'preview');
+  const sitemap = await (await request.request.get('http://127.0.0.1:3212/sitemap.xml')).text();
+  assert.ok(!sitemap.includes('pilot-film') && !sitemap.includes('the-fast-and-the-furious') && !sitemap.includes('/labs/'));
+  const lab = await (await request.request.get('http://127.0.0.1:3212/labs/scene-autopsy')).text();
+  assert.ok(/name="robots"[^>]*content="noindex/.test(lab));
+  report.security = { framePolicy:'DENY', cspFrameAncestorsNone:true, homepageNoindex: mode === 'preview', sitemapExcludesPreview:true, labsNoindex:true };
+  await request.close();
+  assert.deepEqual(report.errors,[]);
+} finally {
+  await browser?.close(); child.kill('SIGTERM');
+  await new Promise(resolve => child.exitCode !== null ? resolve() : child.once('exit',resolve));
+  clearTimeout(deadline);
+  writeFileSync(`.audit-local/runtime-hero-${mode}.json`,JSON.stringify(report,null,2));
+  console.log(JSON.stringify(report,null,2));
+}

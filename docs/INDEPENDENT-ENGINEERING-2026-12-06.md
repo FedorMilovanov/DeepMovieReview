@@ -362,3 +362,25 @@ Evidence in `docs/61-AUDIT-EVIDENCE/independent-2026-12-06/wave7/`:
 On resume, sandbox again restored BASE Git metadata with published file payloads. All **102** owned paths were byte-equal to fetched own `9335dd1`; preserved local backups, explicitly staged that inventory, checked staged-tree equality and fast-forwarded. No reset, force-push or remote rewrite.
 
 Identity **PROVENANCE**, branch `arena/19bc778b-deepmoviereview`, BASE `4fc661bfb564318bee37c0df771a5e32c9069dd6`; separate Arena session ID unavailable. **SELF-VERIFIED; FULL AUDIT incomplete; release HOLD.** No main/#160 writes, competing PR, comments, merge or deployment.
+
+## Continuation: universal static hero versus tier/media restrictions (wave 8)
+
+**New independent media-projection defect, reproduced on valid manifests.** `heroImageFromAsset()` chose the widest display variants without considering `minTier` or `media`. `ProductionDossierView` emits its output as unconditional picture/img URLs: it has no adaptive tier or media evaluator. A valid manifest could therefore supply a 2560px ULTRA-only variant that the static page loaded even for its universal/Lite view, or have a conditional image lose its media restriction. At the same time, choosing only the widest group made an AVIF become the fallback even when a smaller JPEG existed; an AVIF-only manifest also returned an allegedly universal hero.
+
+Actual fix:
+
+- Static hero candidates must be display variants available to **LITE**, with **no media condition**, using the existing `variantAllowedForTier()` policy rather than adding a second quality state machine.
+- Choose the largest eligible JPEG/PNG fallback. Negotiate AVIF/WebP only among eligible variants at that same width. If no universal JPEG/PNG exists, return no optional hero rather than claim an AVIF-only universal fallback.
+- This is a conservative static projection, not a new responsive-image builder; it does not erase conditional metadata or pretend to evaluate a browser media query on the server. General manifest validation is unchanged: other renderers may legitimately support AVIF-only or conditional assets.
+- Current production cover output stays exactly the existing JPEG fallback + matching AVIF1280×720. No image files, styling, GPU logic or content changed.
+
+Verification: `docs/61-AUDIT-EVIDENCE/independent-2026-12-06/wave8/`.
+
+- Before fix: **260 tests, 254 PASS / 6 FAIL**. Every synthetic manifest first passes the actual manifest validator, so these are supported-input witnesses, not malformed-data-only cases. Negative TAP preserved.
+- Seven new tests cover tier/media restrictions on fallback and picture sources, smaller-JPEG/larger-AVIF, AVIF-only refusal, explicit LITE/PNG, non-mutation and current cover compatibility. Targeted **7/7 PASS**; full personal **143/143 JS + 260/260 domain PASS**, typecheck/lint PASS.
+- Chromium **158.0.8127.0**, actual `ProductionDossierView` SSR: **8 before/after pairs PASS** (390/1440px × JS on/off × tier/media restriction). Old `currentSrc` loads the restricted asset, corrected output loads LITE. All image requests fulfilled locally with a 1px test image; this verifies resource selection, **not image fidelity or visual-art quality**. Old builder compiled from archive9335dd1; its source is byte-identical to starting HEAD9028010, with digest preserved.
+- Clean public build PASS; public runtime smoke PASS at390/1440, including real current-cover JPEG fallback, decoded AVIF1280×720, source/security/reflow/JSON-LD and spoiler query checks. Contrast remains incomplete where reported. No native AT/WebKit/iOS or full reader-matrix rerun claimed.
+- Original candidate34daf42 plus accumulated changes: **356/356 domain PASS**, preview production build PASS. Kept candidate-specific site identity imports; initial broad import-context patch correctly failed and was not counted as applied. Selective patch and final equality preserve that predecessor work.
+- `candidate-after-wave7.patch` is incremental after wave2 cumulative, then wave3..wave7 incrementals in order. Pristine selective chain check/application and exact equality of **all 24 cumulative touched files** to tested candidate PASS. Separate source manifests, before/after browser harness/results, targeted/negative TAP, runtime evidence and compact build/suite receipts preserved. Full tests repeated after this report was added.
+
+Identity **PROVENANCE**, branch `arena/19bc778b-deepmoviereview`, BASE `4fc661bfb564318bee37c0df771a5e32c9069dd6`, starting published HEAD `902801089e70e3a03f4e4fcae9ef0cde37967f34`; separate Arena session ID unknown. **SELF-VERIFIED; FULL AUDIT incomplete; release HOLD.** No main/#160 writes, competing PR, comments, merge or deployment.

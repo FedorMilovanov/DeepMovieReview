@@ -1,0 +1,57 @@
+{
+  "agent": "PROVENANCE",
+  "branch": "arena/19bc778b-deepmoviereview",
+  "base": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+  "startingHead": "902801089e70e3a03f4e4fcae9ef0cde37967f34",
+  "candidateBase": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "node": "24.23.0",
+  "before": {
+    "tests": 260,
+    "pass": 254,
+    "fail": 6
+  },
+  "targeted": "7/7 PASS",
+  "fullNpmTestSummary": [
+    "ℹ tests 143",
+    "ℹ pass 143",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ tests 260",
+    "ℹ pass 260",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0"
+  ],
+  "candidateDomainSummary": [
+    "# tests 356",
+    "# pass 356",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 0"
+  ],
+  "typecheck": "PASS",
+  "lint": "PASS",
+  "cleanPublicBuild": "PASS",
+  "candidatePreviewBuild": "PASS",
+  "browser": "Chromium 158.0.8127.0: 8 before/after pairs; 390/1440, JavaScript on/off, tier/media restriction; actual ProductionDossierView SSR; currentSrc old=restricted, new=lite",
+  "browserBaseline": "compiled archive 9335dd1 page-metadata.ts byte-equal to starting HEAD9028010; file digest preserved",
+  "browserImageData": "1px test image fulfilled locally for all image requests; asset-selection witness, NOT image fidelity/visual acceptance",
+  "publicRuntime": "PASS at390/1440; actual cover JPEG fallback and decoded AVIF1280x720 unchanged; source/security/reflow/JSON-LD/spoiler checks included",
+  "patch": "incremental AFTER wave2 cumulative and wave3..wave7; pristine selective chain check/application/ALL touched-file equality PASS",
+  "candidatePatchedFileCount": 24,
+  "candidateAdaptation": "retained candidate SITE_NAME/SITE_TITLE_LINE identity import; initial broad import-context patch failed and was not counted as applied",
+  "commands": {
+    "test": "PATH=/tmp/dmr-tools/bin:$PATH npm exec --yes --package=node@24 -- npm test",
+    "candidateDomain": "node scripts/run-regression-tests.mjs (cwd /tmp/dmr-candidate)",
+    "typecheck": "npm exec --yes --package=node@24 -- npm run typecheck",
+    "lint": "npm exec --yes --package=node@24 -- npm run lint",
+    "publicBuild": "DMR_PREVIEW_CONTENT_ENABLED=false DMR_SITE_INDEXING_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test NEXT_TELEMETRY_DISABLED=1 npm exec --yes --package=node@24 -- npm run build",
+    "candidateBuild": "same with preview=true; cwd /tmp/dmr-candidate",
+    "browser": "compile tests; node --require ./scripts/test-path-alias.cjs /tmp/dmr-wave8-browser.mjs",
+    "browserBaselineBuild": "archive9335dd1; install or link same locked dependencies; compile tsconfig.tests.json into its own .test-build",
+    "runtime": "npm exec --yes --package=node@24 -- node /tmp/dmr-wave8-runtime.mjs public"
+  },
+  "scope": "SELF-VERIFIED; static universal projection only, no new adaptive quality state; current cover unchanged; full audit/native release blockers unresolved",
+  "finalFullSuiteAfterReport": "143 JS + 260 domain PASS"
+}

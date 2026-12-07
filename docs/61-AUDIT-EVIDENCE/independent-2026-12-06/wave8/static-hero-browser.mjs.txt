@@ -1,0 +1,34 @@
+import {createRequire} from 'node:module';import {writeFileSync}from'node:fs';import assert from'node:assert/strict';
+const require=createRequire(process.cwd()+'/package.json');const {chromium}=require('playwright-core');
+const {createElement}=require('react');const {renderToStaticMarkup}=require('react-dom/server');
+const oldHero=require('/tmp/dmr-wave7-baseline/.test-build/src/lib/page-metadata.js').heroImageFromAsset;
+const {heroImageFromAsset}=require(process.cwd()+'/.test-build/src/lib/page-metadata.js');
+const {validateVisualAssetManifest}=require(process.cwd()+'/.test-build/src/lib/visual-assets.js');
+const {getProductionCoverAsset}=require(process.cwd()+'/.test-build/src/data/film-share-assets.js');
+const {ProductionDossierView}=require(process.cwd()+'/.test-build/src/components/film-article/production-view.js');
+const {theTrumanShowProductionDossier:dossier}=require(process.cwd()+'/.test-build/src/data/films/the-truman-show-production.js');
+const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lR8AAAAASUVORK5CYII=','base64');
+const browser=await chromium.launch({executablePath:'/tmp/chromium',args:['--no-sandbox','--disable-dev-shm-usage'],env:{...process.env,LD_LIBRARY_PATH:'/tmp/dmr-chrome-libs/lib:/tmp'}});
+const report={browser:browser.version(),rows:[],network:'All image requests intercepted and fulfilled locally with a 1px test image; no external network'};
+try{
+ for(const width of [390,1440])for(const javaScriptEnabled of [true,false])for(const restriction of ['tier','media']){
+  const cover=structuredClone(getProductionCoverAsset('the-truman-show'));
+  const lite={id:'lite',purpose:'display',src:'/art/lite.jpg',format:'jpg',width:640,height:360};
+  const gated={...lite,id:'restricted',src:'/art/restricted.jpg',width:2560,height:1440,...(restriction==='tier'?{minTier:'ULTRA'}:{media:'(min-width: 2000px)'})};
+  cover.variants=[lite,gated];assert.deepEqual(validateVisualAssetManifest(cover),[]);
+  const selected={};
+  for(const [version,builder]of[['before',oldHero],['after',heroImageFromAsset]]){
+   const context=await browser.newContext({viewport:{width,height:900},javaScriptEnabled});const page=await context.newPage();const requests=[];
+   await page.route('**/*',route=>{requests.push(new URL(route.request().url()).pathname);return route.fulfill({status:200,contentType:'image/png',body:png});});
+   const html=renderToStaticMarkup(createElement(ProductionDossierView,{dossier,filmSlug:'the-truman-show',filmTitle:'Witness',cover:builder(cover)}));
+   await page.setContent('<base href="https://local.example.test/">'+html);
+   const img=page.locator('.productionHero img');await img.waitFor();
+   const actual=await img.evaluate(node=>({src:node.getAttribute('src'),currentSrc:node.currentSrc}));
+   assert.equal(actual.src,version==='before'?'/art/restricted.jpg':'/art/lite.jpg');
+   assert.equal(new URL(actual.currentSrc).pathname,actual.src);
+   assert.ok(requests.includes(actual.src));selected[version]={...actual,requests};await context.close();
+  }
+  report.rows.push({width,javaScriptEnabled,restriction,selected});
+ }
+ console.log(JSON.stringify(report,null,2));
+}finally{await browser.close();writeFileSync('.audit-local/static-hero-browser.json',JSON.stringify(report,null,2)+'\n');}

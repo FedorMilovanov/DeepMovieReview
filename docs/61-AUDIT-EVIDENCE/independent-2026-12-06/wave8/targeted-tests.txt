@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: static hero must not promote a high-tier display into universal LITE markup
+ok 1 - static hero must not promote a high-tier display into universal LITE markup
+  ---
+  duration_ms: 2.075728
+  type: 'test'
+  ...
+# Subtest: static hero must not erase a conditional media restriction
+ok 2 - static hero must not erase a conditional media restriction
+  ---
+  duration_ms: 1.211241
+  type: 'test'
+  ...
+# Subtest: largest AVIF does not become the fallback when a smaller JPEG exists
+ok 3 - largest AVIF does not become the fallback when a smaller JPEG exists
+  ---
+  duration_ms: 0.319851
+  type: 'test'
+  ...
+# Subtest: an AVIF-only declaration is not a universally decodable static hero
+ok 4 - an AVIF-only declaration is not a universally decodable static hero
+  ---
+  duration_ms: 0.222147
+  type: 'test'
+  ...
+# Subtest: picture sources obey the same universal tier and media boundary as img
+ok 5 - picture sources obey the same universal tier and media boundary as img
+  ---
+  duration_ms: 0.607092
+  type: 'test'
+  ...
+# Subtest: widest eligible JPEG or PNG wins independently of larger restricted variants
+ok 6 - widest eligible JPEG or PNG wins independently of larger restricted variants
+  ---
+  duration_ms: 0.56396
+  type: 'test'
+  ...
+# Subtest: current production cover output and format negotiation remain unchanged
+ok 7 - current production cover output and format negotiation remain unchanged
+  ---
+  duration_ms: 0.230738
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 67.199276

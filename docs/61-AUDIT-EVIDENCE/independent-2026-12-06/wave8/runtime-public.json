@@ -1,0 +1,356 @@
+{
+  "mode": "public",
+  "rows": [
+    {
+      "route": "/",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "scroll": 390
+      },
+      "sections": 0
+    },
+    {
+      "route": "/films",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "scroll": 390
+      },
+      "sections": 0
+    },
+    {
+      "route": "/films/the-truman-show/article",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "scroll": 390
+      },
+      "sections": 1
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=full",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "scroll": 390
+      },
+      "sections": 11
+    },
+    {
+      "test": "production cover baseline",
+      "width": 390,
+      "image": {
+        "currentSrc": "http://127.0.0.1:3212/og/truman-making-wide.avif",
+        "naturalWidth": 1280,
+        "naturalHeight": 720
+      }
+    },
+    {
+      "route": "/films/the-truman-show/making",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "scroll": 390
+      },
+      "sourceLinks": 287,
+      "axeViolations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "route": "/methodology",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "scroll": 390
+      },
+      "sections": 0
+    },
+    {
+      "test": "spoiler article projection",
+      "width": 390,
+      "javaScriptEnabled": true,
+      "states": {
+        "": [
+          "truman-article-method"
+        ],
+        "?spoilers=full": [
+          "truman-article-method",
+          "truman-article-machine",
+          "truman-article-cast",
+          "truman-article-bonds",
+          "truman-article-props",
+          "truman-article-craft",
+          "truman-article-decision",
+          "truman-article-morality",
+          "truman-article-biblical",
+          "truman-article-verdict",
+          "article-verdict"
+        ],
+        "?spoilers=FULL": [
+          "truman-article-method",
+          "truman-article-machine",
+          "truman-article-cast",
+          "truman-article-bonds",
+          "truman-article-props",
+          "truman-article-craft",
+          "truman-article-decision",
+          "truman-article-morality",
+          "truman-article-biblical",
+          "truman-article-verdict",
+          "article-verdict"
+        ],
+        "?spoilers=unknown": [
+          "truman-article-method"
+        ],
+        "?spoilers=minor": [
+          "truman-article-method",
+          "truman-article-machine"
+        ],
+        "?spoilers=MINOR": [
+          "truman-article-method",
+          "truman-article-machine"
+        ]
+      }
+    },
+    {
+      "test": "spoiler article projection",
+      "width": 390,
+      "javaScriptEnabled": false,
+      "states": {
+        "": [
+          "truman-article-method"
+        ],
+        "?spoilers=full": [
+          "truman-article-method",
+          "truman-article-machine",
+          "truman-article-cast",
+          "truman-article-bonds",
+          "truman-article-props",
+          "truman-article-craft",
+          "truman-article-decision",
+          "truman-article-morality",
+          "truman-article-biblical",
+          "truman-article-verdict",
+          "article-verdict"
+        ],
+        "?spoilers=FULL": [
+          "truman-article-method",
+          "truman-article-machine",
+          "truman-article-cast",
+          "truman-article-bonds",
+          "truman-article-props",
+          "truman-article-craft",
+          "truman-article-decision",
+          "truman-article-morality",
+          "truman-article-biblical",
+          "truman-article-verdict",
+          "article-verdict"
+        ],
+        "?spoilers=unknown": [
+          "truman-article-method"
+        ],
+        "?spoilers=minor": [
+          "truman-article-method",
+          "truman-article-machine"
+        ],
+        "?spoilers=MINOR": [
+          "truman-article-method",
+          "truman-article-machine"
+        ]
+      }
+    },
+    {
+      "route": "/films/pilot-film",
+      "width": 390,
+      "semantic404": true
+    },
+    {
+      "route": "/films/the-fast-and-the-furious",
+      "width": 390,
+      "semantic404": true
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "sections": 0
+    },
+    {
+      "route": "/films",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "sections": 0
+    },
+    {
+      "route": "/films/the-truman-show/article",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "sections": 1
+    },
+    {
+      "route": "/films/the-truman-show/article?spoilers=full",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "sections": 11
+    },
+    {
+      "test": "production cover baseline",
+      "width": 1440,
+      "image": {
+        "currentSrc": "http://127.0.0.1:3212/og/truman-making-wide.avif",
+        "naturalWidth": 1280,
+        "naturalHeight": 720
+      }
+    },
+    {
+      "route": "/films/the-truman-show/making",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "sourceLinks": 287,
+      "axeViolations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "route": "/methodology",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "scroll": 1440
+      },
+      "sections": 0
+    },
+    {
+      "test": "spoiler article projection",
+      "width": 1440,
+      "javaScriptEnabled": true,
+      "states": {
+        "": [
+          "truman-article-method"
+        ],
+        "?spoilers=full": [
+          "truman-article-method",
+          "truman-article-machine",
+          "truman-article-cast",
+          "truman-article-bonds",
+          "truman-article-props",
+          "truman-article-craft",
+          "truman-article-decision",
+          "truman-article-morality",
+          "truman-article-biblical",
+          "truman-article-verdict",
+          "article-verdict"
+        ],
+        "?spoilers=FULL": [
+          "truman-article-method",
+          "truman-article-machine",
+          "truman-article-cast",
+          "truman-article-bonds",
+          "truman-article-props",
+          "truman-article-craft",
+          "truman-article-decision",
+          "truman-article-morality",
+          "truman-article-biblical",
+          "truman-article-verdict",
+          "article-verdict"
+        ],
+        "?spoilers=unknown": [
+          "truman-article-method"
+        ],
+        "?spoilers=minor": [
+          "truman-article-method",
+          "truman-article-machine"
+        ],
+        "?spoilers=MINOR": [
+          "truman-article-method",
+          "truman-article-machine"
+        ]
+      }
+    },
+    {
+      "test": "spoiler article projection",
+      "width": 1440,
+      "javaScriptEnabled": false,
+      "states": {
+        "": [
+          "truman-article-method"
+        ],
+        "?spoilers=full": [
+          "truman-article-method",
+          "truman-article-machine",
+          "truman-article-cast",
+          "truman-article-bonds",
+          "truman-article-props",
+          "truman-article-craft",
+          "truman-article-decision",
+          "truman-article-morality",
+          "truman-article-biblical",
+          "truman-article-verdict",
+          "article-verdict"
+        ],
+        "?spoilers=FULL": [
+          "truman-article-method",
+          "truman-article-machine",
+          "truman-article-cast",
+          "truman-article-bonds",
+          "truman-article-props",
+          "truman-article-craft",
+          "truman-article-decision",
+          "truman-article-morality",
+          "truman-article-biblical",
+          "truman-article-verdict",
+          "article-verdict"
+        ],
+        "?spoilers=unknown": [
+          "truman-article-method"
+        ],
+        "?spoilers=minor": [
+          "truman-article-method",
+          "truman-article-machine"
+        ],
+        "?spoilers=MINOR": [
+          "truman-article-method",
+          "truman-article-machine"
+        ]
+      }
+    },
+    {
+      "route": "/films/pilot-film",
+      "width": 1440,
+      "semantic404": true
+    },
+    {
+      "route": "/films/the-fast-and-the-furious",
+      "width": 1440,
+      "semantic404": true
+    }
+  ],
+  "errors": [],
+  "browser": "158.0.8127.0",
+  "security": {
+    "framePolicy": "DENY",
+    "cspFrameAncestorsNone": true,
+    "homepageNoindex": false,
+    "sitemapExcludesPreview": true,
+    "labsNoindex": true
+  }
+}

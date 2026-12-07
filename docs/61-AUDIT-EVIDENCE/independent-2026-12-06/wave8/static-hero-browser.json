@@ -1,0 +1,174 @@
+{
+  "browser": "158.0.8127.0",
+  "rows": [
+    {
+      "width": 390,
+      "javaScriptEnabled": true,
+      "restriction": "tier",
+      "selected": {
+        "before": {
+          "src": "/art/restricted.jpg",
+          "currentSrc": "https://local.example.test/art/restricted.jpg",
+          "requests": [
+            "/art/restricted.jpg"
+          ]
+        },
+        "after": {
+          "src": "/art/lite.jpg",
+          "currentSrc": "https://local.example.test/art/lite.jpg",
+          "requests": [
+            "/art/lite.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "width": 390,
+      "javaScriptEnabled": true,
+      "restriction": "media",
+      "selected": {
+        "before": {
+          "src": "/art/restricted.jpg",
+          "currentSrc": "https://local.example.test/art/restricted.jpg",
+          "requests": [
+            "/art/restricted.jpg"
+          ]
+        },
+        "after": {
+          "src": "/art/lite.jpg",
+          "currentSrc": "https://local.example.test/art/lite.jpg",
+          "requests": [
+            "/art/lite.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "width": 390,
+      "javaScriptEnabled": false,
+      "restriction": "tier",
+      "selected": {
+        "before": {
+          "src": "/art/restricted.jpg",
+          "currentSrc": "https://local.example.test/art/restricted.jpg",
+          "requests": [
+            "/art/restricted.jpg"
+          ]
+        },
+        "after": {
+          "src": "/art/lite.jpg",
+          "currentSrc": "https://local.example.test/art/lite.jpg",
+          "requests": [
+            "/art/lite.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "width": 390,
+      "javaScriptEnabled": false,
+      "restriction": "media",
+      "selected": {
+        "before": {
+          "src": "/art/restricted.jpg",
+          "currentSrc": "https://local.example.test/art/restricted.jpg",
+          "requests": [
+            "/art/restricted.jpg"
+          ]
+        },
+        "after": {
+          "src": "/art/lite.jpg",
+          "currentSrc": "https://local.example.test/art/lite.jpg",
+          "requests": [
+            "/art/lite.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "javaScriptEnabled": true,
+      "restriction": "tier",
+      "selected": {
+        "before": {
+          "src": "/art/restricted.jpg",
+          "currentSrc": "https://local.example.test/art/restricted.jpg",
+          "requests": [
+            "/art/restricted.jpg"
+          ]
+        },
+        "after": {
+          "src": "/art/lite.jpg",
+          "currentSrc": "https://local.example.test/art/lite.jpg",
+          "requests": [
+            "/art/lite.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "javaScriptEnabled": true,
+      "restriction": "media",
+      "selected": {
+        "before": {
+          "src": "/art/restricted.jpg",
+          "currentSrc": "https://local.example.test/art/restricted.jpg",
+          "requests": [
+            "/art/restricted.jpg"
+          ]
+        },
+        "after": {
+          "src": "/art/lite.jpg",
+          "currentSrc": "https://local.example.test/art/lite.jpg",
+          "requests": [
+            "/art/lite.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "javaScriptEnabled": false,
+      "restriction": "tier",
+      "selected": {
+        "before": {
+          "src": "/art/restricted.jpg",
+          "currentSrc": "https://local.example.test/art/restricted.jpg",
+          "requests": [
+            "/art/restricted.jpg"
+          ]
+        },
+        "after": {
+          "src": "/art/lite.jpg",
+          "currentSrc": "https://local.example.test/art/lite.jpg",
+          "requests": [
+            "/art/lite.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "javaScriptEnabled": false,
+      "restriction": "media",
+      "selected": {
+        "before": {
+          "src": "/art/restricted.jpg",
+          "currentSrc": "https://local.example.test/art/restricted.jpg",
+          "requests": [
+            "/art/restricted.jpg"
+          ]
+        },
+        "after": {
+          "src": "/art/lite.jpg",
+          "currentSrc": "https://local.example.test/art/lite.jpg",
+          "requests": [
+            "/art/lite.jpg"
+          ]
+        }
+      }
+    }
+  ],
+  "network": "All image requests intercepted and fulfilled locally with a 1px test image; no external network"
+}
