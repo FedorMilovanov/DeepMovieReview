@@ -1,3 +1,5 @@
+import { buildIllustrationView, type IllustrationView } from "../lib/static-image";
+export type { IllustrationView } from "../lib/static-image";
 import type { VisualAssetManifest } from "../lib/visual-assets";
 
 /**
@@ -959,61 +961,10 @@ export function getArticleIllustration(assetId: string): VisualAssetManifest | u
   return articleIllustrations.find((asset) => asset.id === assetId);
 }
 
-/** What the article renderer and the validator both need to know about a picture. */
-export type IllustrationView = {
-  src: string;
-  /** Width descriptors, so a wide screen gets the 1200 file instead of the 800 one. */
-  srcSet: string;
-  sizes: string;
-  width: number;
-  height: number;
-  alt: string;
-  sources: Array<{ srcSet: string; type: string }>;
-};
-
-/** The article column tops out near 760px; below that the picture is full-bleed. */
-const SIZES = "(max-width: 820px) 100vw, 760px";
-
-const MIME: Record<string, string> = {
-  avif: "image/avif",
-  webp: "image/webp",
-  jpg: "image/jpeg",
-  png: "image/png",
-};
-
-/**
- * Display variants for an in-article image.
- *
- * Same shape as the page hero (AVIF first, JPEG as the guaranteed fallback), but
- * the sizes are the article column, not the full viewport, so the largest display
- * variant is used rather than the master.
- */
+/** Registry lookup delegates to the shared, pure universal static projection. */
 export function illustrationView(assetId: string): IllustrationView | undefined {
   const asset = getArticleIllustration(assetId);
-  if (!asset || !asset.alt.trim()) return undefined;
-  const display = asset.variants
-    .filter((variant) => variant.purpose === "display")
-    .sort((a, b) => a.width - b.width);
-  const raster = display.filter((variant) => variant.format === "jpg" || variant.format === "png");
-  const fallback = raster[0] ?? display[0];
-  if (!fallback) return undefined;
-  const srcSetOf = (variants: typeof display) =>
-    variants.map((variant) => `${variant.src} ${variant.width}w`).join(", ");
-  // One <source> per format, each carrying every width: two separate AVIF
-  // entries would make the browser take the first and ignore the large file.
-  const sources = ["avif", "webp"].map((format) => {
-    const variants = display.filter((variant) => variant.format === format);
-    return variants.length ? { srcSet: srcSetOf(variants), type: MIME[format] } : undefined;
-  });
-  return {
-    src: fallback.src,
-    srcSet: srcSetOf(raster.length ? raster : display),
-    sizes: SIZES,
-    width: fallback.width,
-    height: fallback.height,
-    alt: asset.alt,
-    sources: sources.filter((source) => source !== undefined),
-  };
+  return asset ? buildIllustrationView(asset) : undefined;
 }
 
 /** What the integrity validator checks: existence, provenance, alternative text. */

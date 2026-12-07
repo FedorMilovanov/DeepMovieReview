@@ -1,5 +1,6 @@
 import type { FilmPackage } from "./film-package";
-import { variantAllowedForTier, type VisualAssetManifest } from "./visual-assets";
+import type { VisualAssetManifest } from "./visual-assets";
+import { universalDisplayVariants } from "./static-image";
 
 /**
  * Machine-readable page identity.
@@ -80,10 +81,7 @@ const MIME: Record<string, string> = {
  * good and cannot be embedded is not a share card.
  */
 export function heroImageFromAsset(manifest: VisualAssetManifest): PageHeroImage | undefined {
-  const display = manifest.variants
-    .filter((variant) => variant.purpose === "display" &&
-      variantAllowedForTier(variant, "LITE") && variant.media === undefined)
-    .sort((a, b) => b.width - a.width);
+  const display = universalDisplayVariants(manifest).sort((a, b) => b.width - a.width);
   const fallback = display.find((variant) => variant.format === "jpg" || variant.format === "png");
   if (!fallback || !manifest.alt.trim()) return undefined;
   const atBestWidth = display.filter((variant) => variant.width === fallback.width);

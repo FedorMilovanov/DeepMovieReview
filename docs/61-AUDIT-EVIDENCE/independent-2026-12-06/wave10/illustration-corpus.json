@@ -1,0 +1,188 @@
+{
+  "count": 13,
+  "allOutputsEqualToBefore": true,
+  "outputs": {
+    "illu-truman-shadows": {
+      "src": "/art/truman-illu-shadows-800.jpg",
+      "srcSet": "/art/truman-illu-shadows-800.jpg 800w, /art/truman-illu-shadows-1200.jpg 1200w",
+      "sizes": "(max-width: 820px) 100vw, 760px",
+      "width": 800,
+      "height": 533,
+      "alt": "Тёмная гостиная: женщина с продуктами, мужчина с поднятой в приветствии рукой и ребёнок у дивана стоят спиной к зрителю; их тени на стене огромны и изображают ценник, марионетку на крестовине и клетку с птицей; в окне — ночное небо со швом.",
+      "sources": [
+        {
+          "srcSet": "/art/truman-illu-shadows-800.avif 800w, /art/truman-illu-shadows-1200.avif 1200w",
+          "type": "image/avif"
+        }
+      ]
+    },
+    "illu-truman-watching": {
+      "src": "/art/truman-illu-watching-800.jpg",
+      "srcSet": "/art/truman-illu-watching-800.jpg 800w, /art/truman-illu-watching-1200.jpg 1200w",
+      "sizes": "(max-width: 820px) 100vw, 760px",
+      "width": 800,
+      "height": 533,
+      "alt": "Дом в разрезе ночью: в каждой комнате свой телевизор с одной и той же картинкой — рука человека, уходящего под воду; старуха за кухонным столом, пара в постели с попкорном, мужчина в ванне, дети на лестнице, двое подростков фотографируют экран телефонами; во дворе чемодан и человек, уходящий прочь.",
+      "sources": [
+        {
+          "srcSet": "/art/truman-illu-watching-800.avif 800w, /art/truman-illu-watching-1200.avif 1200w",
+          "type": "image/avif"
+        }
+      ]
+    },
+    "illu-truman-caric-tag": {
+      "src": "/art/truman-caric-tag-800.jpg",
+      "srcSet": "/art/truman-caric-tag-800.jpg 800w, /art/truman-caric-tag-1200.jpg 1200w",
+      "sizes": "(max-width: 820px) 100vw, 760px",
+      "width": 800,
+      "height": 533,
+      "alt": "Мужчина в сером костюме стоит на низкой деревянной аукционной подставке в пустой охристой комнате, руки опущены; на шее у него на бечёвке висит большая картонная бирка с единственной пиктограммой — домом. Крупная ухоженная рука в белой манжете входит справа и двумя пальцами придерживает бирку, поправляя её, как поправляют выставочный образец. Лицо мужчины спокойно и ничего не выражает.",
+      "sources": [
+        {
+          "srcSet": "/art/truman-caric-tag-800.avif 800w, /art/truman-caric-tag-1200.avif 1200w",
+          "type": "image/avif"
+        }
+      ]
+    },
+    "illu-truman-caric-born": {
+      "src": "/art/truman-caric-born-800.jpg",
+      "srcSet": "/art/truman-caric-born-800.jpg 800w, /art/truman-caric-born-1200.jpg 1200w",
+      "sizes": "(max-width: 820px) 100vw, 760px",
+      "width": 800,
+      "height": 533,
+      "alt": "Ночная родовая палата: детский кювез устроен как старый телевизор — выпуклое стекло, ручки настройки и решётка динамика на боку, под ним колёсики каталки; внутри тепло светится и спит новорождённый. У изголовья студийная камера на высоком штативе, объектив у самого стекла, горит красный глазок. Справа медсестра в форме и колпаке отводит рукой занавеску, отвернувшись. На стене круглые часы, у окна пустое кресло и лунный свет.",
+      "sources": [
+        {
+          "srcSet": "/art/truman-caric-born-800.avif 800w, /art/truman-caric-born-1200.avif 1200w",
+          "type": "image/avif"
+        }
+      ]
+    },
+    "illu-truman-caric-friend": {
+      "src": "/art/truman-caric-friend-800.jpg",
+      "srcSet": "/art/truman-caric-friend-800.jpg 800w, /art/truman-caric-friend-1200.jpg 1200w",
+      "sizes": "(max-width: 820px) 100vw, 760px",
+      "width": 800,
+      "height": 533,
+      "alt": "Ночной деревянный мостик над тёмной водой, двое мужчин у перил. Ближний, в плотном кардигане, с искренним обеспокоенным лицом положил руку на плечо другу, а вторая его рука за спиной держит маленькую карточку с тремя пустыми линейками; от карточки вдоль руки к уху тянется тонкий светлый проводок. Второй мужчина в тёмном пальто смотрит в воду, не поворачиваясь. Над ними один фонарь, отражение в воде, туман.",
+      "sources": [
+        {
+          "srcSet": "/art/truman-caric-friend-800.avif 800w, /art/truman-caric-friend-1200.avif 1200w",
+          "type": "image/avif"
+        }
+      ]
+    },
+    "illu-truman-caric-row": {
+      "src": "/art/truman-caric-row-800.jpg",
+      "srcSet": "/art/truman-caric-row-800.jpg 800w, /art/truman-caric-row-1200.jpg 1200w",
+      "sizes": "(max-width: 820px) 100vw, 760px",
+      "width": 800,
+      "height": 533,
+      "alt": "Небольшой старый кинозал: ряд из шести зрителей со спины, у каждого ведёрко попкорна; на экране простая чёрно-белая картинка — раскрытая ладонь над спокойной водой. Никто не поднимается. У прохода пустое откинутое кресло, через спинку перекинуто пальто. Луч проектора светится в пыли.",
+      "sources": [
+        {
+          "srcSet": "/art/truman-caric-row-800.avif 800w, /art/truman-caric-row-1200.avif 1200w",
+          "type": "image/avif"
+        }
+      ]
+    },
+    "illu-truman-caric-shift": {
+      "src": "/art/truman-caric-shift-800.jpg",
+      "srcSet": "/art/truman-caric-shift-800.jpg 800w, /art/truman-caric-shift-1200.jpg 1200w",
+      "sizes": "(max-width: 820px) 100vw, 760px",
+      "width": 800,
+      "height": 533,
+      "alt": "Техническая будка студии ночью: техник в наушниках сидит у пульта с тремя большими ползунками, помеченными только пиктограммами — солнце, облако, молния. Одной рукой он держит бутерброд, другой небрежно загоняет ползунок молнии до упора. За стеклом ночное море, крошечная лодка с одним человеком у мачты, дождь и молния. Будка тёплая и уютная, снаружи шторм.",
+      "sources": [
+        {
+          "srcSet": "/art/truman-caric-shift-800.avif 800w, /art/truman-caric-shift-1200.avif 1200w",
+          "type": "image/avif"
+        }
+      ]
+    },
+    "illu-truman-caric-sky": {
+      "src": "/art/truman-caric-sky-800.jpg",
+      "srcSet": "/art/truman-caric-sky-800.jpg 800w, /art/truman-caric-sky-1200.jpg 1200w",
+      "sizes": "(max-width: 820px) 100vw, 760px",
+      "width": 800,
+      "height": 533,
+      "alt": "Ночное небо: слева высокая деревянная стремянка, на её верхней ступени маляр в белом комбинезоне и кепке спокойно катает валиком синюю краску по небу, как по стене. Там, где валик прошёл, небо ровное и синее со швом на краю; сразу за швом — незакрашенная чернота с настоящими звёздами. Внизу справа крошечная лодка с одним человеком, который поднял голову и смотрит вверх на маляра. На стремянке висит ведро.",
+      "sources": [
+        {
+          "srcSet": "/art/truman-caric-sky-800.avif 800w, /art/truman-caric-sky-1200.avif 1200w",
+          "type": "image/avif"
+        }
+      ]
+    },
+    "illu-truman-caric-canvas": {
+      "src": "/art/truman-caric-canvas-800.jpg",
+      "srcSet": "/art/truman-caric-canvas-800.jpg 800w, /art/truman-caric-canvas-1200.jpg 1200w",
+      "sizes": "(max-width: 820px) 100vw, 760px",
+      "width": 800,
+      "height": 533,
+      "alt": "Маленькая парусная лодка с одним человеком изо всех сил упирается носом в огромный нарисованный холст, натянутый на весь кадр: на холсте — спокойный океан и ровный горизонт, и ткань морщится вокруг носа лодки, а от точки удара расходятся тонкие трещины. За холстом, в узком клине справа, где ткань отвернулась: тёмный сценический пол, складной стул с термосом и моток каната.",
+      "sources": [
+        {
+          "srcSet": "/art/truman-caric-canvas-800.avif 800w, /art/truman-caric-canvas-1200.avif 1200w",
+          "type": "image/avif"
+        }
+      ]
+    },
+    "illu-truman-caric-storm": {
+      "src": "/art/truman-caric-storm-800.jpg",
+      "srcSet": "/art/truman-caric-storm-800.jpg 800w, /art/truman-caric-storm-1200.jpg 1200w",
+      "sizes": "(max-width: 820px) 100vw, 760px",
+      "width": 800,
+      "height": 533,
+      "alt": "Съёмочный павильон ночью: на задней стене натянут задник с нарисованным штормовым морем; перед ним неглубокий бассейн с тёмной водой, в нём маленькая парусная лодка с одним человеком, вцепившимся в мачту. Слева на низкой стремянке рабочий в комбинезоне и резиновых сапогах направляет на лодку пожарный шланг — струя и есть шторм. Справа второй рабочий в наушниках крутит ручку большой ветродуйной машины. На полу сухой бетон, приклеенный скотчем кабель, за ветродувом складной стул с чашкой кофе.",
+      "sources": [
+        {
+          "srcSet": "/art/truman-caric-storm-800.avif 800w, /art/truman-caric-storm-1200.avif 1200w",
+          "type": "image/avif"
+        }
+      ]
+    },
+    "illu-truman-caric-window": {
+      "src": "/art/truman-caric-window-800.jpg",
+      "srcSet": "/art/truman-caric-window-800.jpg 800w, /art/truman-caric-window-1200.jpg 1200w",
+      "sizes": "(max-width: 820px) 100vw, 760px",
+      "width": 800,
+      "height": 533,
+      "alt": "Ночная витрина магазина, вся заставленная телевизорами: на каждом экране одна и та же крошечная фигура на пустой улице. Снаружи, на мокром тротуаре, плечом к плечу стоят восемь человек спиной к зрителю — головы наклонены под одним и тем же углом, дыхание туманит общее пятно стекла. В конце ряда сидит собака и смотрит вверх на людей, а не на экраны. В стекле отражается улица.",
+      "sources": [
+        {
+          "srcSet": "/art/truman-caric-window-800.avif 800w, /art/truman-caric-window-1200.avif 1200w",
+          "type": "image/avif"
+        }
+      ]
+    },
+    "illu-truman-caric-grater": {
+      "src": "/art/truman-caric-grater-800.jpg",
+      "srcSet": "/art/truman-caric-grater-800.jpg 800w, /art/truman-caric-grater-1200.jpg 1200w",
+      "sizes": "(max-width: 820px) 100vw, 760px",
+      "width": 800,
+      "height": 533,
+      "alt": "Ночная кухня: женщина у стола в белой блузе с красным узором держит перед собой металлическую тёрку и смотрит прямо на зрителя с безупречной рекламной улыбкой; за её спиной мужчина в клетчатом пиджаке и жёлтом жилете кричит и поднимает указательный палец, и она не оборачивается. На столе тарелка с едой, над ними одна лампа.",
+      "sources": [
+        {
+          "srcSet": "/art/truman-caric-grater-800.avif 800w, /art/truman-caric-grater-1200.avif 1200w",
+          "type": "image/avif"
+        }
+      ]
+    },
+    "illu-truman-caric-trophy": {
+      "src": "/art/truman-caric-trophy-800.jpg",
+      "srcSet": "/art/truman-caric-trophy-800.jpg 800w, /art/truman-caric-trophy-1200.jpg 1200w",
+      "sizes": "(max-width: 820px) 100vw, 760px",
+      "width": 800,
+      "height": 533,
+      "alt": "Тёмная комната: пожилой человек в круглых очках и кепке смотрит сверху вниз с холодной довольной улыбкой; рядом на деревянном постаменте стоит стеклянная колба-витрина, снизу подсвеченная тёплым светом, и внутри неё — сувенирная фигурка улыбающегося мужчины с тёмной чёлкой, в клетчатом пиджаке и жёлтом жилете, который приветственно машет рукой.",
+      "sources": [
+        {
+          "srcSet": "/art/truman-caric-trophy-800.avif 800w, /art/truman-caric-trophy-1200.avif 1200w",
+          "type": "image/avif"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: illustration wrapper does not expose higher-tier files in img srcset or picture sources
+ok 1 - illustration wrapper does not expose higher-tier files in img srcset or picture sources
+  ---
+  duration_ms: 2.189437
+  type: 'test'
+  ...
+# Subtest: illustration wrapper does not erase media conditions when building unconditional URLs
+ok 2 - illustration wrapper does not erase media conditions when building unconditional URLs
+  ---
+  duration_ms: 0.425125
+  type: 'test'
+  ...
+# Subtest: an illustration without a universal JPEG/PNG does not promise an AVIF-only fallback
+ok 3 - an illustration without a universal JPEG/PNG does not promise an AVIF-only fallback
+  ---
+  duration_ms: 0.202952
+  type: 'test'
+  ...
+# Subtest: a restricted JPEG cannot serve as the universal fallback beside a Lite AVIF
+ok 4 - a restricted JPEG cannot serve as the universal fallback beside a Lite AVIF
+  ---
+  duration_ms: 0.340534
+  type: 'test'
+  ...
+# Subtest: each srcset has unique width descriptors even with alternate rasters and repeated encodes
+ok 5 - each srcset has unique width descriptors even with alternate rasters and repeated encodes
+  ---
+  duration_ms: 0.887058
+  type: 'test'
+  ...
+# Subtest: eligible mixed-size JPEG/PNG and optimized formats retain responsive selection
+ok 6 - eligible mixed-size JPEG/PNG and optimized formats retain responsive selection
+  ---
+  duration_ms: 0.668444
+  type: 'test'
+  ...
+# Subtest: unknown illustration IDs remain absent and existing registry is unchanged by projection
+ok 7 - unknown illustration IDs remain absent and existing registry is unchanged by projection
+  ---
+  duration_ms: 1.922583
+  type: 'test'
+  ...
+# Subtest: hero and illustration builders share universal eligibility without mutating input
+ok 8 - hero and illustration builders share universal eligibility without mutating input
+  ---
+  duration_ms: 0.511636
+  type: 'test'
+  ...
+# Subtest: registry wrapper and pure builder agree for every current illustration
+ok 9 - registry wrapper and pure builder agree for every current illustration
+  ---
+  duration_ms: 0.503518
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 72.253236

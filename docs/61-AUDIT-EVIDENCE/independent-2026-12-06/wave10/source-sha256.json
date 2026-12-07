@@ -1,0 +1,40 @@
+{
+  "personal": {
+    "src/data/film-illustrations.ts": "991c1a0d230525dd30ebcff653bb4b9104c62c9ba34b5066e683692a03810adc",
+    "src/lib/page-metadata.ts": "bb7c69216e4b60058ec2252c8edc15968b574afa79b8d47295260df144b8007c",
+    "src/lib/static-image.ts": "de33fcd1125a1827aaa8cb1184fcc85623c53d6d48553ce54a6c45b62b932c75",
+    "tests/illustration-projection-contract.test.ts": "20057be0e39e1f196d424c78326b2d03e38cc3f93adc3dd1141a214f7a852960"
+  },
+  "candidateCumulativePatchedFiles": {
+    "scripts/run-regression-tests.mjs": "af4d8dd3cd8c975736b71e45d35b1317dfebb916923f79e189715268df789e09",
+    "src/components/film-article/film-article-reading.tsx": "3fab525949163d1fd58720d255ed1f793e28ae2118022fa34009b0ee385c7b55",
+    "src/data/film-illustrations.ts": "72e6d7d9d10c84515816d45879be9b09d58caa304fddb5f5b88c44cddcbcd353",
+    "src/data/films/production-dossiers.ts": "9b4bea1b6576a3c61bb94b79b4f6bb0e07175612d094844ca068c007a294b8f2",
+    "src/lib/clock-reading.ts": "fe4239f1769bc496088add60912ee1e615ceb891c3cf6d38bc8fc09ed01f1582",
+    "src/lib/editorial-review-integrity.ts": "61b211c41df3ac16e6bd1c64cc235ae1660014132ce0a5fb099f84db311d59e6",
+    "src/lib/evidence-review-integrity.ts": "a164c1e7bcadeeb479a3408fd5bef339b7913c2f7b2d117851656efe51303cf8",
+    "src/lib/evidence-review.ts": "4f78cd73b8c738558ae1a020ca8924595ecf3a558f7dc1fad4c4aed692b150ef",
+    "src/lib/film-article-integrity.ts": "a12beefcc5a4d4f7e3c332dc1927caf1dd01d7799e178060ebaa4ddad97b0449",
+    "src/lib/film-package-integrity.ts": "2f1656bbe2ed54831b5caa8ffd2ac68fad580f7d1354d5ab2c1a9bab7ffc5912",
+    "src/lib/film-package.ts": "8c484af4ba4eec29da74980fb65742f069569f362fccf390c4c3f7bb83d8e6ef",
+    "src/lib/page-metadata.ts": "8f40827ab06ac1face8ca048d9a2d2d6cfe80a5ed4fb69377c13c1f697d00f47",
+    "src/lib/production-dossier.ts": "18bb172077bc22a63a144641bd6a7adeb99ad4fb75e280865abfbc6174d08c28",
+    "src/lib/scripture-reference.ts": "af674ac5660d5f8d4e6e5472f1e7abef1b9737a1bc0f75195c4fdcf071d748c1",
+    "src/lib/spoiler-integrity.ts": "147a720d2cc967f6c973192277605b4365744e4afe4d8eab43fb2fe84713a007",
+    "src/lib/spoilers.ts": "678a58c4f5f57c56925618f3dfe2468460d09b1e9fd9562c466a7bd843c5c633",
+    "src/lib/static-image.ts": "de33fcd1125a1827aaa8cb1184fcc85623c53d6d48553ce54a6c45b62b932c75",
+    "src/lib/structured-data.ts": "98f03e18d440976eb760e12b2870833db98980f4002958de86d3c0c37496073b",
+    "src/lib/url-policy.ts": "b74d5affcd12898d6fda07f619a961d848a9303b640d79a3a845f6804b4a32fe",
+    "src/lib/visual-assets.ts": "7143cc56f317a789598e2f63c68719e917e78a5beab5fb7f7af1bd53a687e0a6",
+    "tests/editorial-review-contract.test.ts": "3ab225dd562af38b045232aaf4e5ea8a897273463ba424ec9afdbfcdc2c2a7c9",
+    "tests/evidence-discriminants.test.ts": "842cd1b277556421e4e7d44cafd2643aa59890bf82d4d1656cea4a1e3971ed7a",
+    "tests/illustration-projection-contract.test.ts": "20057be0e39e1f196d424c78326b2d03e38cc3f93adc3dd1141a214f7a852960",
+    "tests/regression.test.ts": "5c3314a9676494bbe8af6b60d69e6424bc9610a661cce47dfc2724890931644c",
+    "tests/scripture-exemption-contract.test.ts": "aaa8a66482ec14f3a348e0f0e79a5a35f441250b97b67bce268f01dd90cd8d2d",
+    "tests/spoiler-metadata-contract.test.ts": "357b69ebc70e35c3e66a013b0b638fe00a92071b13d7c5d41460aa8b828e3dee",
+    "tests/static-hero-contract.test.ts": "4222c40fb198d893c31e0f2ce0efe1fdf91325b3b4d9ca9290be5f39332f12a1",
+    "tests/structured-data.test.ts": "937aa5df0f2cde98a242eb3fb0e7b45e93d8dfb32962ad598e58164d3b6883c2",
+    "tests/timecode-contract.test.ts": "2c0c84ef0fc5396cb4b6e8e04239df1d0eef091f9aad5f15aa9f9537a9a61dc5",
+    "tests/url-policy-contract.test.ts": "29c3a550790361e0679853538b35bd840691dd7d4d41c78dda7fa4267d62d4f9"
+  }
+}

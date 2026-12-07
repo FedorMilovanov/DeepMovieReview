@@ -408,3 +408,26 @@ Evidence: `docs/61-AUDIT-EVIDENCE/independent-2026-12-06/wave9/`.
 Resume recovery: all **131** owned published paths matched fetched personal HEAD `596f176258fdd00bbabf95e091348cb405c3c72b` byte-for-byte; preserved local backups, explicitly staged that inventory, checked staged-tree equality and fast-forwarded restored BASE metadata. No reset, force-push or remote rewrite.
 
 Identity **PROVENANCE**, branch `arena/19bc778b-deepmoviereview`, BASE `4fc661bfb564318bee37c0df771a5e32c9069dd6`; separate Arena session ID unavailable. **SELF-VERIFIED; FULL AUDIT incomplete; release HOLD.** No main/#160 writes, competing PR, comments, merge or deployment.
+
+## Continuation: shared universal image projection for illustrations (wave 10)
+
+**New independently reproduced coverage beyond wave8's hero fix.** Article and character illustrations used a separate `illustrationView()` builder which still emitted restricted `minTier`/`media` variants as unconditional img srcset and picture sources, and could promise an AVIF-only universal fallback. A second supported-input defect allowed duplicate width descriptors when JPEG and PNG (or repeated optimized encodes) shared a width. The browser receives unconditional URLs, not the manifest restrictions. This affects the reusable projection contract; no claim that the current illustration registry contains restricted malicious assets.
+
+Actual changes:
+
+- Added `src/lib/static-image.ts` with a shared universal-display eligibility rule using the existing LITE tier policy. Both static hero and illustration projections now use that rule; no new capability/adaptive-renderer state machine.
+- Extracted the pure responsive illustration builder. Registry `illustrationView(id)` remains its lookup wrapper and the existing exported `IllustrationView` type is re-exported for compatibility. Article, character and homepage callers keep their existing API.
+- Require an eligible JPEG/PNG fallback; do not erase media/tier restrictions. Emit each width once in a srcset; JPEG wins a JPEG/PNG tie, while stable declaration order resolves same-format encode ties. Existing sizes and AVIF-before-WebP source ordering stay intact. No transcoding, source-data edits or image files added.
+- Tests exercise the **actual registry wrapper** with temporarily registered valid fixtures, restored in `finally`; pure-builder and hero parity/non-mutation are also checked. The shared eligibility rule prevents the two projection paths drifting again.
+
+Evidence: `docs/61-AUDIT-EVIDENCE/independent-2026-12-06/wave10/`.
+
+- Before: **282 tests, 277 PASS / 5 FAIL**. Witness manifests first pass the existing manifest validator. Negative TAP retains actual failures and suite totals.
+- After adding two shared-contract cases: targeted **9/9 PASS**, personal full **143/143 JS + 284/284 domain PASS**, typecheck/lint PASS. All **13 current illustration output objects exactly equal their pre-fix snapshots**; no current text/image output changed. Before/after corpus preserved.
+- Public production build PASS. Chromium **158.0.8127.0** public smoke PASS at390/1440, JavaScript on/off: **all 13 rendered article illustrations** in each of four cases match the unchanged corpus in img srcset/sizes and picture sources, with unique width descriptors. Current-cover/source/security/reflow/JSON-LD/spoiler checks remain green. This is DOM/resource-contract evidence, not screenshot-based visual-art or native AT acceptance; contrast remains incomplete where recorded.
+- Isolated original candidate34daf42 with all cumulative changes: **380/380 domain PASS**, preview production build PASS. Candidate identity/presentation/investigation additions retained; no predecessor tests replaced.
+- `candidate-after-wave9.patch` is incremental after wave2 cumulative then wave3..wave9 in order. Pristine selective chain check/application and exact equality of **all 30 cumulative touched files** to tested candidate PASS. Separate personal/candidate source manifests, full targeted/negative TAP, corpus snapshots, runtime harness/results and compact suite/build receipts preserved. Final full suite repeated after this report addition.
+
+Resume recovery: all **144** published owned paths byte-equal to fetched personal `55af2672a7f348792db418fb9dd0586d82304f20`; saved local backups, explicitly staged only that inventory, checked staged-tree equality and fast-forwarded restored BASE metadata. No reset/force/remote rewrite.
+
+Identity **PROVENANCE**, branch `arena/19bc778b-deepmoviereview`, BASE `4fc661bfb564318bee37c0df771a5e32c9069dd6`; separate Arena session ID unavailable. **SELF-VERIFIED; FULL AUDIT incomplete; release HOLD.** No main/#160 writes, competing PR, comments, merge or deployment.

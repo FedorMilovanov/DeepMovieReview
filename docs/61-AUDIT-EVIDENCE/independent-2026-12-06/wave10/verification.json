@@ -1,0 +1,84 @@
+{
+  "agent": "PROVENANCE",
+  "branch": "arena/19bc778b-deepmoviereview",
+  "base": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+  "startingHead": "55af2672a7f348792db418fb9dd0586d82304f20",
+  "candidateBase": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "node": "24.23.0",
+  "before": {
+    "tests": 282,
+    "pass": 277,
+    "fail": 5
+  },
+  "targeted": "9/9 PASS",
+  "fullNpmTestSummary": [
+    "ℹ tests 143",
+    "ℹ pass 143",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ tests 284",
+    "ℹ pass 284",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0"
+  ],
+  "candidateDomainSummary": [
+    "# tests 380",
+    "# pass 380",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 0"
+  ],
+  "corpus": "all 13 registry illustration outputs exactly equal to before; no data/image changes",
+  "typecheck": "PASS",
+  "lint": "PASS",
+  "publicBuild": "PASS",
+  "candidatePreviewBuild": "PASS",
+  "publicBrowser": {
+    "browser": "158.0.8127.0",
+    "illustrationRows": [
+      {
+        "test": "article illustration DOM matches unchanged corpus",
+        "width": 390,
+        "javaScriptEnabled": true,
+        "count": 13
+      },
+      {
+        "test": "article illustration DOM matches unchanged corpus",
+        "width": 390,
+        "javaScriptEnabled": false,
+        "count": 13
+      },
+      {
+        "test": "article illustration DOM matches unchanged corpus",
+        "width": 1440,
+        "javaScriptEnabled": true,
+        "count": 13
+      },
+      {
+        "test": "article illustration DOM matches unchanged corpus",
+        "width": 1440,
+        "javaScriptEnabled": false,
+        "count": 13
+      }
+    ],
+    "errors": [],
+    "coverage": "390/1440, JavaScript on/off; actual illustration DOM attributes equal unchanged corpus; existing cover/source/security/reflow/JSON-LD/spoiler smoke also passed"
+  },
+  "patch": "incremental AFTER wave2 cumulative and wave3..wave9; pristine selective chain check/application/ALL touched-file equality PASS",
+  "candidatePatchedFileCount": 30,
+  "recovery": "144 owned paths byte-equal to fetched own55af267; explicit staging/staged-tree check/local fast-forward; no reset/force/remote rewrite",
+  "commands": {
+    "test": "PATH=/tmp/dmr-tools/bin:$PATH npm exec --yes --package=node@24 -- npm test",
+    "candidateDomain": "node scripts/run-regression-tests.mjs (cwd /tmp/dmr-candidate)",
+    "targeted": "compile tsconfig.tests.json; node --require ./scripts/test-path-alias.cjs --test .test-build/tests/illustration-projection-contract.test.js",
+    "typecheck": "npm exec --yes --package=node@24 -- npm run typecheck",
+    "lint": "npm exec --yes --package=node@24 -- npm run lint",
+    "publicBuild": "DMR_PREVIEW_CONTENT_ENABLED=false DMR_SITE_INDEXING_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test NEXT_TELEMETRY_DISABLED=1 npm exec --yes --package=node@24 -- npm run build",
+    "candidateBuild": "same with preview=true; cwd /tmp/dmr-candidate",
+    "runtime": "npm exec --yes --package=node@24 -- node /tmp/dmr-wave10-runtime.mjs public"
+  },
+  "scope": "SELF-VERIFIED; shared universal static projection, no new adaptive renderer; no screenshot art/native AT/WebKit release acceptance; full audit incomplete, release HOLD",
+  "finalFullSuiteAfterReport": "143 JS + 284 domain PASS"
+}

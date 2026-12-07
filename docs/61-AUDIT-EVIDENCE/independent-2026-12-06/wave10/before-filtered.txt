@@ -1,0 +1,198 @@
+Filtered TAP: passing subtests omitted; failure diagnostics and suite totals retained.
+
+# Subtest: illustration wrapper does not expose higher-tier files in img srcset or picture sources
+not ok 38 - illustration wrapper does not expose higher-tier files in img srcset or picture sources
+  ---
+  duration_ms: 4.002571
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/illustration-projection-contract.test.js:25:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + '/art/lite.jpg 600w, /art/high-jpeg.jpg 2400w'
+    - '/art/lite.jpg 600w'
+                         ^
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '/art/lite.jpg 600w'
+  actual: '/art/lite.jpg 600w, /art/high-jpeg.jpg 2400w'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/illustration-projection-contract.test.js:27:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+
+# Subtest: illustration wrapper does not erase media conditions when building unconditional URLs
+not ok 39 - illustration wrapper does not erase media conditions when building unconditional URLs
+  ---
+  duration_ms: 0.502893
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/illustration-projection-contract.test.js:30:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + '/art/lite.jpg 600w, /art/conditional-jpeg.jpg 1200w'
+    - '/art/lite.jpg 600w'
+                         ^
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '/art/lite.jpg 600w'
+  actual: '/art/lite.jpg 600w, /art/conditional-jpeg.jpg 1200w'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/illustration-projection-contract.test.js:32:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+
+# Subtest: an illustration without a universal JPEG/PNG does not promise an AVIF-only fallback
+not ok 40 - an illustration without a universal JPEG/PNG does not promise an AVIF-only fallback
+  ---
+  duration_ms: 1.119042
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/illustration-projection-contract.test.js:35:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + {
+    +   alt: 'Тёмная гостиная: женщина с продуктами, мужчина с поднятой в приветствии рукой и ребёнок у дивана стоят спиной к зрителю; их тени на стене огромны и изображают ценник, марионетку на крестовине и клетку с птицей; в окне — ночное небо со швом.',
+    +   height: 800,
+    +   sizes: '(max-width: 820px) 100vw, 760px',
+    +   sources: [
+    +     {
+    +       srcSet: '/art/avif-only.avif 1200w',
+    +       type: 'image/avif'
+    +     }
+    +   ],
+    +   src: '/art/avif-only.avif',
+    +   srcSet: '/art/avif-only.avif 1200w',
+    +   width: 1200
+    + }
+    - undefined
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+    src: '/art/avif-only.avif'
+    srcSet: '/art/avif-only.avif 1200w'
+    sizes: '(max-width: 820px) 100vw, 760px'
+    width: 1200
+    height: 800
+    alt: 'Тёмная гостиная: женщина с продуктами, мужчина с поднятой в приветствии рукой и ребёнок у дивана стоят спиной к зрителю; их тени на стене огромны и изображают ценник, марионетку на крестовине и клетку с птицей; в окне — ночное небо со швом.'
+    sources:
+      0:
+        srcSet: '/art/avif-only.avif 1200w'
+        type: 'image/avif'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/illustration-projection-contract.test.js:36:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: a restricted JPEG cannot serve as the universal fallback beside a Lite AVIF
+not ok 41 - a restricted JPEG cannot serve as the universal fallback beside a Lite AVIF
+  ---
+  duration_ms: 0.605803
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/illustration-projection-contract.test.js:38:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + {
+    +   alt: 'Тёмная гостиная: женщина с продуктами, мужчина с поднятой в приветствии рукой и ребёнок у дивана стоят спиной к зрителю; их тени на стене огромны и изображают ценник, марионетку на крестовине и клетку с птицей; в окне — ночное небо со швом.',
+    +   height: 800,
+    +   sizes: '(max-width: 820px) 100vw, 760px',
+    +   sources: [
+    +     {
+    +       srcSet: '/art/lite-avif.avif 600w',
+    +       type: 'image/avif'
+    +     }
+    +   ],
+    +   src: '/art/ultra-jpeg.jpg',
+    +   srcSet: '/art/ultra-jpeg.jpg 1200w',
+    +   width: 1200
+    + }
+    - undefined
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+    src: '/art/ultra-jpeg.jpg'
+    srcSet: '/art/ultra-jpeg.jpg 1200w'
+    sizes: '(max-width: 820px) 100vw, 760px'
+    width: 1200
+    height: 800
+    alt: 'Тёмная гостиная: женщина с продуктами, мужчина с поднятой в приветствии рукой и ребёнок у дивана стоят спиной к зрителю; их тени на стене огромны и изображают ценник, марионетку на крестовине и клетку с птицей; в окне — ночное небо со швом.'
+    sources:
+      0:
+        srcSet: '/art/lite-avif.avif 600w'
+        type: 'image/avif'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/illustration-projection-contract.test.js:39:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: each srcset has unique width descriptors even with alternate rasters and repeated encodes
+not ok 42 - each srcset has unique width descriptors even with alternate rasters and repeated encodes
+  ---
+  duration_ms: 0.591671
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/illustration-projection-contract.test.js:41:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + '/art/png.png'
+    - '/art/jpeg.jpg'
+            ^
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '/art/jpeg.jpg'
+  actual: '/art/png.png'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/illustration-projection-contract.test.js:46:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# tests 282
+# pass 277
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
