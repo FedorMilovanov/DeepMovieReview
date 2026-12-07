@@ -76,3 +76,51 @@ test("native iOS job: a timeout is never treated as the retry trigger", () => {
   assert.match(retry, /build\.timedOut !== false/, "a timed-out xcodebuild must not be retryable");
   assert.match(retry, /build\?\.code !== 65/, "only a genuine test failure (code 65) is retryable");
 });
+
+test("native iOS gesture: readiness is asserted before every baseline fetch", () => {
+  // SEXTANT (#172) showed the ordering defect this pins: a controlled loopback
+  // server that started 800 ms late failed immediately on the FULL/NONE article
+  // baseline, because the barrier sat *after* them — no probe was ever made. The
+  // root probe reached that same server later, which is what made the mistake
+  // invisible to a test that only called the barrier directly.
+  const source = readFileSync("scripts/lib/ios-xctest-gesture.mjs", "utf8");
+  const body = source.slice(source.indexOf("export async function runNativeGestureXCTest"));
+  const barrier = body.indexOf("await waitForNativeServer(");
+  assert.ok(barrier > 0, "the gesture run must assert readiness at all");
+
+  const fetchers = [
+    ["articleSectionBaseline(", "the FULL/NONE article baselines"],
+    ["routeMarkerBaseline(", "the route-marker baselines"],
+    ["startNativeObservationProxy(", "the observing proxy"],
+  ];
+  for (const [call, what] of fetchers) {
+    const at = body.indexOf(call);
+    assert.ok(at > 0, `${what} must still exist`);
+    assert.ok(
+      barrier < at,
+      `${what} must be fetched after readiness is asserted; the barrier is at ${barrier}, the call at ${at}`,
+    );
+  }
+  // A readiness wait that only runs when something else already succeeded proves
+  // nothing, so it also has to be inside the same try block, before the phase
+  // that renames the fetch.
+  assert.ok(!/report\.phase = "fetching independent FULL and NONE HTML baselines";[\s\S]{0,200}?waitForNativeServer/.test(body),
+    "the barrier must not sit between the phase marker and the fetch it announces");
+});
+
+test("native iOS job: the readiness wait is inside the declared budget", () => {
+  // The barrier is bounded (40 probes x 250 ms + per-probe timeout), but the
+  // budget test above derives its total from the audit's own `timeout:` numbers
+  // and would miss a wait expressed in attempts. Pin both numbers so a later
+  // change cannot quietly make the worst case longer than the cap.
+  const source = readFileSync("scripts/lib/ios-xctest-gesture.mjs", "utf8");
+  const fn = source.slice(source.indexOf("export async function waitForNativeServer"));
+  const body = fn.slice(0, fn.indexOf("\n}\n"));
+  const attempts = Number(/attempts = (\d+)/.exec(body)[1]);
+  const pauseMs = Number(/delay\((\d+)\)/.exec(body)[1]);
+  const timeoutMs = Number(/timeoutMs = (\d+)/.exec(body)[1]);
+  const worstSeconds = (attempts * (pauseMs + timeoutMs)) / 1000;
+  // Two attempts exist (primary + isolated retry), and the job has to absorb both.
+  assert.ok(worstSeconds * 2 <= 300,
+    `two readiness waits must stay under five minutes of the job cap, got ${worstSeconds * 2} s`);
+});

@@ -41,7 +41,11 @@ export async function waitForNativeServer(base, {
   request = fetch,
   attempts = 40,
   pause = () => delay(250),
-  timeoutMs = 5000,
+  // A cold `next start` answers the root in well under a second once it is
+  // listening; a probe that needs longer than this is a hung server, not a slow
+  // one. Keeping the per-probe bound low is what keeps the whole wait bounded:
+  // 40 x (250 ms + 500 ms) is 30 s per attempt, and this runs on both attempts.
+  timeoutMs = 500,
 } = {}) {
   let lastError;
   for (let attempt = 0; attempt < attempts; attempt++) {
@@ -235,6 +239,16 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
   const completedMenus = [], menuPromises = [], menuErrors = [];
   report.menuNavigations = [];
   try {
+    // The server this audit spawned is the precondition for *every* baseline
+    // below, not just the route markers. Nothing else in the job waits for it.
+    // Order matters and was wrong: the first version of this barrier sat after
+    // the FULL/NONE article baselines, so a server that answered 800 ms late
+    // still failed on the very first fetch with no probe ever made. An
+    // independent witness (SEXTANT, #172) demonstrated exactly that against this
+    // code and against a full source tree. tests/ci-ios-budget.test.mjs pins the
+    // order so it cannot drift back.
+    report.phase = "waiting for the production server this audit spawned";
+    await waitForNativeServer("http://127.0.0.1:3213");
     // These are fresh responses from the same build, not hard-coded section
     // counts. The native FULL document and the reached NONE document must each
     // match their respective baseline exactly.
@@ -247,12 +261,6 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
       expectedSectionIds.every((id, index) => id === fullSectionIds[index]) && !expectedSectionIds.includes(fullSectionIds.at(-1)),
     "NONE SSR must be a proper prefix of FULL SSR");
     report.spoilerBaseline = { fullSectionIds, expectedSectionIds, lastSectionId: fullSectionIds.at(-1) };
-    report.phase = "waiting for the production server this audit spawned";
-    // Before any baseline: the audit starts `next start` itself and nothing else
-    // in the job waits for it. Measured cause on the first CI run of this branch:
-    // the /films baseline fetch failed before the server answered, and the job
-    // reported a missing route on a page that renders.
-    await waitForNativeServer("http://127.0.0.1:3213");
     report.phase = "fetching native menu route marker baselines";
     await Promise.all(Object.entries(nativeRouteMarkers).map(([route, marker]) =>
       routeMarkerBaseline("http://127.0.0.1:3213", route, marker)));
