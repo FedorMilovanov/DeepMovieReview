@@ -172,7 +172,7 @@ export function SiteHeader() {
         onPointerCancel={endEmblemHover}
       >
         <span className="brandMark" aria-hidden="true"><video ref={emblemVideoRef} className="brandEmblemVideo"
-          poster="/art/caustics-emblem.png" width={144} height={144} muted loop playsInline preload="none"
+          poster="/art/caustics-emblem.webp" width={144} height={144} muted loop playsInline preload="none"
           disablePictureInPicture disableRemotePlayback tabIndex={-1} aria-hidden="true"
           data-playing={emblemPlaying || undefined}
           onPlay={() => setEmblemPlaying(true)}

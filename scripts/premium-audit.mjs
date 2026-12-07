@@ -799,14 +799,40 @@ check("CR", "CR11", "нет мёртвых стилей: каждый класс
     read("src/components/site-footer.tsx"),
     read("src/components/experience/experience-diagnostics.tsx"),
     read("src/components/film-modules/module-components.tsx"),
+    // The ledger note is a top-level component, not one under `film-article/`,
+    // and it is the only thing that emits `.claimLedger` — 113 of them on the
+    // rendered reader. The check listed it as a dead class because it looked at
+    // one directory, which is the same blind spot that made I18 in film001 call
+    // the brand emblem an orphan.
+    read("src/components/claim-ledger-note.tsx"),
   ].join("\n");
+  // The stylesheet set is named "article", but several files under it style
+  // surfaces rendered by components the list above never named — the spoiler
+  // control, the scene study, the dive atlas. Comparing those selectors against
+  // a hand-picked file list reported live markup as dead, twice measured
+  // (`spoilerControl` is `class="spoilerControl"` on the rendered reader, 1 per
+  // page). So the reference side is the whole `src` tree: a class is dead only
+  // when nothing anywhere emits it.
+  const allSource = (function walk(dir) {
+    let out = "";
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) out += walk(path);
+      else if (/\.(ts|tsx)$/.test(entry.name)) out += read(path);
+    }
+    return out;
+  })("src");
   const classes = [...new Set([...articleCss.matchAll(/\.([a-zA-Z][a-zA-Z0-9]+)/g)].map((m) => m[1]))];
-  const orphans = classes.filter((name) => !components.includes(name));
+  const orphans = classes.filter((name) => !components.includes(name) && !allSource.includes(name));
   return orphans.length === 0 || `не найдено в разметке: ${orphans.slice(0, 6).join(",")}`;
 });
 
 check("CR", "CR12", "ассеты не сироты: каждый файл public/art упомянут в данных", () => {
-  const dataText = read("src/data/film-illustrations.ts") + read("src/data/visual-assets.ts") + read("src/data/film-share-assets.ts") + read("src/data/film-home-assets.ts");
+  // A component may load an asset directly — the emblem and its hover video are
+  // written into `site-header.tsx` rather than a data file — so the callers, not
+  // just the registries, have to count as references.
+  const dataText = read("src/data/film-illustrations.ts") + read("src/data/visual-assets.ts") + read("src/data/film-share-assets.ts") + read("src/data/film-home-assets.ts")
+    + read("src/components/site-header.tsx") + read("src/components/site-footer.tsx");
   const orphans = artFiles.filter((name) => !dataText.includes(name));
   return orphans.length === 0 || orphans.join(",");
 });

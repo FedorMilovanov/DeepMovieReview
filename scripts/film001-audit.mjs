@@ -351,18 +351,25 @@ check("I17", "только одна врезка открывает раздел
 });
 
 check("I18", "в public/art нет файлов, на которые никто не ссылается", () => {
+  // Scanned `src/data` only, and `.ts` only, so anything a *component* loads was
+  // reported as an orphan. The emblem and its hover video are referenced from
+  // `src/components/site-header.tsx` and were flagged for months; deleting them
+  // on that advice would have removed the brand mark from every page. A dead-
+  // asset check that cannot see the caller is worse than none: it teaches people
+  // to ignore it, and the day it is right nobody believes it.
   const referenced = new Set();
+  const roots = ["src/data", "src/components", "src/app", "src/lib"];
   const walk = (dir) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const path = `${dir}/${entry.name}`;
       if (entry.isDirectory()) walk(path);
-      else if (entry.name.endsWith(".ts")) {
+      else if (/\.(ts|tsx|mjs)$/.test(entry.name)) {
         const text = readFileSync(path, "utf8");
         for (const match of text.matchAll(/\/art\/([\w.-]+)/g)) referenced.add(match[1]);
       }
     }
   };
-  walk("src/data");
+  for (const root of roots) walk(root);
   const files = readdirSync("public/art");
   const orphans = files.filter((f) => !referenced.has(f));
   return orphans.length === 0 || orphans.join(",");

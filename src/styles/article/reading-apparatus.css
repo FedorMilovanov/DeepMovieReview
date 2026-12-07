@@ -110,9 +110,6 @@
 .articleVerdictContext summary:focus-visible { outline: 2px solid var(--focus-color); outline-offset: var(--focus-offset); }
 .articleVerdictContext ul { margin: 0; padding: 0 var(--space-5) var(--space-5); }
 .articleVerdictContext li { padding-block: var(--space-2); line-height: var(--leading-body); }
-.articleAnalysis { background: var(--surface-1); padding-inline: var(--space-4); }
-.articleAnalysis > section { width: 100%; padding-block: var(--space-5); border: 0; }
-
 /* Paragraph supports stay folded: the proof must be one click away, not in the
    reader's way. */
 .articleSupport {
@@ -183,11 +180,6 @@
 }
 .articleContextSources a { display: inline-block; max-width: 100%; margin-right: 0.75rem; padding-block: 0.2rem; overflow-wrap: anywhere; text-decoration: underline; }
 .articleContextSources p { margin: 0.25rem 0 0; color: var(--ink-3); }
-
-/* A single source is a direct link, avoiding an unnecessary disclosure step. */
-.articleSupportSingle { margin: 0 0 var(--space-3); font-size: var(--type-meta); line-height: 1.45; }
-.articleSupportSingle a { display: inline-block; padding: 0.45rem 0; color: var(--ink-3); text-underline-offset: 0.2em; }
-.articleSupportSingle a:focus-visible { outline: 2px solid var(--focus-color); outline-offset: var(--focus-offset); }
 
 /* Editorial reading: unobtrusive references, captions and the optional dossier. */
 .articleReadingNote { max-width: 62ch; color: var(--ink-3); line-height: 1.55; }
@@ -276,9 +268,8 @@
  .articleSupport li { padding-block:.7rem; border-color:var(--instrument-line); }
  .articleSupport li:first-child { border-top:0; }
  .articleSupport li > span { color:var(--instrument-gold); letter-spacing:.02em; }
- .articleSupport a,.articleSupportSingle a,.articleContextSources a { color:var(--instrument-ice); }
- .articleSupportSingle a { min-height:44px; display:inline-flex; align-items:center; }
- .articleVerdictContext,.filmReadingAppendix { border:1px solid var(--instrument-line); border-radius:6px; background:var(--instrument-base); }
+ .articleSupport a a,.articleContextSources a { color:var(--instrument-ice); }
+.articleVerdictContext,.filmReadingAppendix { border:1px solid var(--instrument-line); border-radius:6px; background:var(--instrument-base); }
  .articleVerdictContext > summary,.filmReadingAppendix > summary { padding:.85rem 1rem; }
  .articleVerdictContext[open] > summary,.filmReadingAppendix[open] > summary { border-bottom:1px solid var(--instrument-line); color:var(--instrument-gold); }
  .articleVerdictContext > :not(summary) { margin-inline:clamp(.65rem,2vw,1.25rem); }

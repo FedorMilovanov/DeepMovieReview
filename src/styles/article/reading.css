@@ -84,12 +84,7 @@
   }
 
   body:has(.articleShell) :is(.skipLink, .siteHeader, .siteFooter, .experienceDiagnostics),
-  .articleShell :is(.breadcrumbs, .articleHeaderLinks, .articleOutline, .readingOutline,
-    .articleSpoilerBar, .articleModuleLinks, .articleVerdictCore, .articleTableScrollHint) {
-    display: none;
-  }
-
-  .articleShell {
+.articleShell {
     --surface-canvas: #fff;
     --surface-1: #fff;
     --surface-2: #fff;
@@ -143,7 +138,7 @@
   }
   .articleShell .articleBody { display: block; width: 100%; max-width: none; margin: 0; }
   .articleShell .articleBody > * + * { margin-block-start: 4mm; }
-  .articleShell :is(.articleByline, .sectionIndex, .microLabel, .articleSupport, .articleSupportSingle) {
+  .articleShell :is(.articleByline, .sectionIndex, .microLabel, .articleSupport) {
     font-size: 9pt;
     line-height: 1.4;
   }
@@ -178,10 +173,7 @@
   .articleShell .articleDuelSide { padding: 3mm; }
 
   /* The screen verdict grid allocates space to a decorative WebGL core. On
-     paper the six editorial facets instead get the whole measure as text. */
-  .articleShell .articleVerdictBody,
-  .articleShell .articleVerdictGrid { display: block; margin: 3mm 0; }
-  .articleShell .articleVerdictGrid > div {
+.articleShell .articleVerdictGrid > div {
     display: grid;
     grid-template-columns: minmax(30mm, 0.35fr) 1fr;
     gap: 4mm;
@@ -205,10 +197,6 @@
     overflow-wrap: anywhere;
   }
 
-  /* Decision context is important evidence, but its screen cards have fixed
-     minimum heights and grids that waste or clip pages when fragmented. */
-  .articleShell .articleAnalysis { padding: 0; }
-  .articleShell .articleAnalysis > section { padding: 3mm 0; }
   .articleShell .filmModule :is(.filmDecisionOptions, .filmKnowledgeGrid, .filmDecisionContext) {
     display: block;
     margin: 3mm 0;

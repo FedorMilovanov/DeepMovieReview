@@ -6013,7 +6013,7 @@ test("the page survives paper, anchors and the sticky header", () => {
   assert.deepEqual(hidden, [], "the publication name must stay visible at every width");
   assert.match(
     header,
-    /className="brandMark" aria-hidden="true"><video[\s\S]*?poster="\/art\/caustics-emblem\.png"/,
+    /className="brandMark" aria-hidden="true"><video[\s\S]*?poster="\/art\/caustics-emblem\.webp"/,
     "the decorative video emblem must not enter the accessible link name",
   );
 
