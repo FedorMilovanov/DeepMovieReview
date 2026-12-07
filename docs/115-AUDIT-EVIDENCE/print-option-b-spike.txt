@@ -1,0 +1,25 @@
+# РЕД.99, option B spike: one print rule against the dead citation links
+# this branch, next start -p 3212, Chromium 158, A4, printBackground:false, 2026-12-07
+# The rule was injected with page.addStyleTag for the PDF run only; nothing in the product was changed.
+
+rule: @media print { .articleShell a[href*="#evidence-"] { display: contents; } }
+(control: the same selector with `display: inline` — links unchanged)
+
+level  rule             pages  namedDestLinks  uriLinks  dests  pages whose text differs from baseline
+none   baseline             5               0         6     2    —
+none   display:contents     5               0         0     2    0
+none   display:inline       5               0         6     2    0
+minor  baseline            15              24         5     4    —
+minor  display:contents    15               0         5     4    0
+minor  display:inline      15              24         5     4    0
+full   baseline            77             162        14    13    —
+full   display:contents    77               0        14    13    0
+full   display:inline      77             162        14    13    0
+
+Reading:
+- With the rule the printed sheet has no citation link left at any level, the page count is the same
+  and the text of every page is identical to the baseline.
+- At NONE the six citations are not internal links but URI actions (the href carries no `?spoilers=none`
+  query there), so the rule removes those six as well.
+- Not checked: Firefox and WebKit print engines, and what a PDF viewer does with a `display: contents`
+  anchor in a tagged PDF. The rule is not applied on this branch; the choice belongs to the owner.
