@@ -83,3 +83,25 @@ No remote branches other than `arena/43849a52-deepmoviereview` were written.
   mobile, session-evidence, outline, homepage) follows in the next block;
   reader-regression + domain + contract suites above already run on this exact
   tree.
+
+## Block 10 — assignment 7468327270: controls, battery, handoffs (2026-12-07)
+
+Published HEAD `d3bfbf59e030face9b12ca9d6793695b61e04ef6` (= remote = local).
+- Contrast port handed to SPECTRUM: issue #165 comment `7491224608`
+  (measure-first R73/W39, strict opaque invariant preserved; no second
+  measurer developed).
+- `5b679ed6` — reproducible controls: `tools/pixel-controls.mjs`
+  (compare / race-check / hash-stability over decoded RGBA) + live run:
+  6/7 pairs byte-stable across 4 captures and 2 comment-only rebuilds;
+  `home-390.png` cold-start motion-settle race quantified (+/-1 RGB at
+  40,241). NOTE-VISUAL-CONTROLS.md; evidence 2.4 MB.
+- `d3bfbf59` — browser battery finished on exact tree: browser-audit
+  564/564 exit 0 (canonical env: DMR_PREVIEW_CONTENT_ENABLED=true at BOTH
+  build and runtime; contract documented); `tools/responsive-motion-grid.mjs`
+  56/56 cells (4 pages x widths 320/360/390/719/720/768/1440 x default and
+  reduced motion, no overflow, reduced-motion state correct). Evidence 660 KB.
+- Asset provenance + unique visual decisions handed to PROVENANCE: issue #157
+  comment `7491838836` (pseudo-assets safe; media-registry display-variant
+  contract; art-activos/IM03/LA08 owner-gated; verification tools listed).
+- Constraints held: choreography / PNG retention / breakpoint budget untouched;
+  LA08/09/IM03 remain honestly blocked; no new PR/branch; own ref only.
