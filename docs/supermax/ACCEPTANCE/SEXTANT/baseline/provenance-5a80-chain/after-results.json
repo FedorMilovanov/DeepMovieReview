@@ -1,0 +1,191 @@
+{
+  "originalErrors": [],
+  "results": [
+    {
+      "name": "unsupported-material",
+      "errors": [
+        "evidence/truman-ev-daycount/basis: material must name a recorded review medium (frames, clip-frames or subtitle-track).",
+        "evidence/truman-ev-daycount/basis: observationTimes describe frames, not nonvisual material."
+      ]
+    },
+    {
+      "name": "seen-outside-recorded-observations",
+      "errors": [
+        "evidence/truman-ev-daycount/basis: seen outcome cannot cite a second outside the recorded window.",
+        "evidence/truman-ev-daycount/basis: seen outcome requires the cited second in observationTimes, not merely between them."
+      ]
+    },
+    {
+      "name": "listed-without-observation-times",
+      "errors": [
+        "evidence/truman-ev-daycount/basis: anchorRelation requires observationTimes."
+      ]
+    },
+    {
+      "name": "valid-approximate-clip-frame",
+      "errors": []
+    },
+    {
+      "name": "valid-subtitle-unrecorded-reviewer",
+      "errors": []
+    },
+    {
+      "name": "valid-pending-frame-outside-window",
+      "errors": []
+    },
+    {
+      "name": "source-control-char-authority",
+      "errors": [
+        "truman-mod-sources/truman-src-target: source href must be http(s) or an app-root path."
+      ]
+    },
+    {
+      "name": "source-valid-encoded-local",
+      "errors": []
+    },
+    {
+      "name": "lowercase-scene-spoiler",
+      "errors": [
+        "scenes/0/spoilerLevel: canonical spoiler level is required (NONE, MINOR, MAJOR, ENDING or FULL).",
+        "evidence/truman-ev-interviews: spoiler level \"NONE\" cannot be lower than scene \"truman-sc-prologue\" level \"none\".",
+        "investigation/truman-act-sirius: scene \"truman-sc-prologue\" spoiler level \"none\" exceeds act level \"NONE\"."
+      ]
+    },
+    {
+      "name": "canonical-scene-spoiler",
+      "errors": []
+    }
+  ],
+  "statuses": [
+    {
+      "status": "VISUAL_CONFIRMED",
+      "count": 0,
+      "result": null
+    },
+    {
+      "status": "VISUAL_CONFIRMED",
+      "count": 1,
+      "result": {
+        "material": "frames",
+        "observations": 1,
+        "outcome": "seen",
+        "window": {
+          "from": 163.9,
+          "to": 163.9
+        },
+        "observationTimes": [
+          163.9
+        ],
+        "anchorRelation": "listed",
+        "unrecorded": [
+          "reviewer",
+          "date"
+        ]
+      }
+    },
+    {
+      "status": "TRANSCRIPT_CONFIRMED",
+      "count": 0,
+      "result": null
+    },
+    {
+      "status": "TRANSCRIPT_CONFIRMED",
+      "count": 1,
+      "result": {
+        "material": "subtitle-track",
+        "observations": 1,
+        "outcome": "subtitle",
+        "window": {
+          "from": 163.9,
+          "to": 163.9
+        },
+        "unrecorded": [
+          "reviewer",
+          "date"
+        ]
+      }
+    },
+    {
+      "status": "PENDING_LOCAL_REVIEW",
+      "count": 0,
+      "result": null
+    },
+    {
+      "status": "PENDING_LOCAL_REVIEW",
+      "count": 1,
+      "result": {
+        "material": "frames",
+        "observations": 1,
+        "outcome": "pending",
+        "window": {
+          "from": 163.9,
+          "to": 163.9
+        },
+        "observationTimes": [
+          163.9
+        ],
+        "anchorRelation": "listed",
+        "unrecorded": [
+          "reviewer",
+          "date"
+        ]
+      }
+    },
+    {
+      "status": "CONTRADICTED",
+      "count": 0,
+      "result": null
+    },
+    {
+      "status": "CONTRADICTED",
+      "count": 1,
+      "result": {
+        "material": "frames",
+        "observations": 1,
+        "outcome": "refused",
+        "window": {
+          "from": 163.9,
+          "to": 163.9
+        },
+        "observationTimes": [
+          163.9
+        ],
+        "anchorRelation": "listed",
+        "unrecorded": [
+          "reviewer",
+          "date"
+        ]
+      }
+    },
+    {
+      "status": "UNREVIEWED",
+      "count": 0,
+      "error": "Review basis: status must name a recorded ledger result."
+    },
+    {
+      "status": "UNREVIEWED",
+      "count": 1,
+      "error": "Review basis: status must name a recorded ledger result."
+    },
+    {
+      "status": "constructor",
+      "count": 0,
+      "error": "Review basis: status must name a recorded ledger result."
+    },
+    {
+      "status": "constructor",
+      "count": 1,
+      "error": "Review basis: status must name a recorded ledger result."
+    }
+  ],
+  "spoilers": {
+    "canonical": true,
+    "lowercase": false,
+    "revealValid": true,
+    "revealBlocked": false
+  },
+  "normalizedSyntheticUrl": {
+    "origin": "https://attacker.invalid",
+    "href": "https://attacker.invalid/file"
+  }
+}
