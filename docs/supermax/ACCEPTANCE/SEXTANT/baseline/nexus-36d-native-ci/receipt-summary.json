@@ -1,0 +1,132 @@
+{
+  "gesture": {
+    "checkId": 146911703813,
+    "checkName": "Accessibility evidence (ios-gesture)",
+    "manifest": {
+      "revision": "36d9006da5c02f66fbe972bd86633a90e81f7a85",
+      "sha256": "bf403e44aef1d8644105aa335c3139b0693098c4872672f70bb1aa452397e019",
+      "encoding": "gzip+base64",
+      "chunks": 1,
+      "bytes": 2038
+    },
+    "uncompressedBytes": 5208,
+    "scans": 1,
+    "failures": 1,
+    "observed": {
+      "initialNavigation": {
+        "attempts": [
+          {
+            "status": "completed"
+          }
+        ],
+        "status": "completed"
+      },
+      "phase": "XCUITest four native menus, swipe, scene and spoiler input",
+      "xcodebuild": {
+        "args": [
+          "test",
+          "-project",
+          "/Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-native-ui/NativeGesture.xcodeproj",
+          "-scheme",
+          "NativeGesture",
+          "-destination",
+          "platform=iOS Simulator,id=F46266B2-E193-4B4C-BAA6-4606A762404D",
+          "-parallel-testing-enabled",
+          "NO",
+          "-derivedDataPath",
+          "/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/dmr-ios-xctest-7eJFql",
+          "-resultBundlePath",
+          "/Users/runner/work/DeepMovieReview/DeepMovieReview/at-report/ios-gesture/independent-device/native-gesture.xcresult"
+        ],
+        "timeoutMs": 660000,
+        "code": null,
+        "signal": "SIGTERM",
+        "timedOut": true,
+        "tail": "Command line invocation:\n    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project /Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-native-ui/NativeGesture.xcodeproj -scheme NativeGesture -destination \"platform=iOS Simulator,id=F46266B2-E193-4B4C-BAA6-4606A762404D\" -parallel-testing-enabled NO -derivedDataPath /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/dmr-ios-xctest-7eJFql -resultBundlePath /Users/runner/work/DeepMovieReview/DeepMovieReview/at-report/ios-gesture/independent-device/native-gesture.xcresult\n\n"
+      },
+      "eventKinds": [
+        "menu-ready"
+      ],
+      "actions": 0,
+      "screenshots": 0,
+      "menuNavigations": 0,
+      "baselinePresent": true,
+      "routeMarkerBaselines": {
+        "/films": "Индекс предпросмотра",
+        "/films/the-truman-show/making": "поиск режиссёра и город"
+      }
+    }
+  },
+  "safari": {
+    "checkId": 146911650942,
+    "checkName": "Accessibility evidence (ios-safari)",
+    "manifest": {
+      "revision": "36d9006da5c02f66fbe972bd86633a90e81f7a85",
+      "sha256": "26cd42b34ca90b85114f59f33f5c22c2d6f7c3c158b3ded3bf7d83535bb6b833",
+      "encoding": "gzip+base64",
+      "chunks": 698,
+      "bytes": 2093362
+    },
+    "uncompressedBytes": 2812435,
+    "scans": 1,
+    "failures": 2,
+    "observed": {
+      "failedPageState": {
+        "button": {
+          "x": 303.46875,
+          "height": 44,
+          "bottom": 52.5,
+          "y": 8.5,
+          "width": 78.4375,
+          "left": 303.46875,
+          "top": 8.5,
+          "right": 381.90625
+        },
+        "scrollY": 0,
+        "width": 402,
+        "url": "http://127.0.0.1:3213/",
+        "expanded": "false"
+      },
+      "nativeScreenshotTransport": {
+        "command": "simctl io screenshot",
+        "count": 2,
+        "attempts": 1,
+        "recoveredFromTimeout": true
+      },
+      "independentGestureAfterDriverFailure": {
+        "attempted": true,
+        "driverFailurePhase": "native iOS route /",
+        "result": "failed"
+      },
+      "lifecycle": [
+        {
+          "phase": "original-shutdown"
+        },
+        {
+          "phase": "created"
+        },
+        {
+          "phase": "bootstatus",
+          "elapsedMs": 127496
+        },
+        {
+          "phase": "native-safari-warmup",
+          "elapsedMs": 61987
+        },
+        {
+          "phase": "running"
+        },
+        {
+          "phase": "deleted"
+        }
+      ],
+      "actions": 0,
+      "screenshots": 1,
+      "screenshot0": {
+        "label": "failed native state",
+        "bytes": 2092582,
+        "sha256": "e7527fa6a6794613fd33c39d39b0c0fe839181e89331c233709379e0b5bbd3ca"
+      }
+    }
+  }
+}

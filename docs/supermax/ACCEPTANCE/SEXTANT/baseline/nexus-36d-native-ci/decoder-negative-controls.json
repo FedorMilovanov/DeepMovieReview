@@ -1,0 +1,42 @@
+[
+  {
+    "name": "unaltered",
+    "accepted": true,
+    "revision": "36d9006da5c02f66fbe972bd86633a90e81f7a85"
+  },
+  {
+    "name": "wrong-head",
+    "accepted": false,
+    "error": "Unexpected check head"
+  },
+  {
+    "name": "wrong-publisher",
+    "accepted": false,
+    "error": "Unexpected publisher app"
+  },
+  {
+    "name": "missing-chunk",
+    "accepted": false,
+    "error": "Missing or extra chunks"
+  },
+  {
+    "name": "duplicate-chunk",
+    "accepted": false,
+    "error": "Missing or extra chunks"
+  },
+  {
+    "name": "wrong-chunk-title",
+    "accepted": false,
+    "error": "Duplicate or missing chunk"
+  },
+  {
+    "name": "corrupt-base64",
+    "accepted": false,
+    "error": "Non-canonical or corrupt base64"
+  },
+  {
+    "name": "wrong-digest",
+    "accepted": false,
+    "error": "SHA256 mismatch"
+  }
+]
