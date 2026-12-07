@@ -369,7 +369,7 @@ jobs:
           # chat-card preview) receives is the rendered page plus its streamed
           # payload. Probes come from the registry, and every one must be present
           # at FULL before the matrix is allowed to call a lower level clean.
-          npx tsx scripts/spoiler-leak-probes.ts the-truman-show > /tmp/dmr-spoiler-probes.json
+          node scripts/spoiler-leak-probes.mjs the-truman-show > /tmp/dmr-spoiler-probes.json
           node scripts/spoiler-leak-matrix.mjs http://127.0.0.1:3219
 
       - name: Retain investigation evidence even on failure
