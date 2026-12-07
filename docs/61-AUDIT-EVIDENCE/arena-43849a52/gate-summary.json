@@ -1,22 +1,48 @@
 {
   "session": "arena/43849a52-deepmoviereview",
   "baseline": "34daf42a174e0e5bccaf9e90be41262a026207b6 (PR #160 head checkpoint, verified current 2026-12-06)",
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "node": "v24.23.0",
   "gates_on_final_tree": {
-    "npm test": {"exit": 0, "detail": "style-contract.mjs pass; contract tests 173/173; domain 265/265", "log": "npm-test-final.log"},
-    "node --test tests/*.test.mjs": {"exit": 0, "detail": "179/179"},
-    "run-regression-tests.mjs (domain)": {"exit": 0, "detail": "265/265", "log": "domain-final.log"},
-    "tsc --noEmit": {"exit": 0},
-    "next lint": {"exit": 0, "detail": "0 warnings 0 errors on 269 files"},
-    "premium-audit.mjs": {"exit": 1, "detail": "66/69, 96/100 (was 62/69 on raw checkpoint); remaining RED = LA08, LA09 (responsive redesign = design owner) + IM03 (PNG ban vs docs/59:97 no-delete = owner decision); exit 1 is the expected documented state", "log": "premium-final.log"},
-    "next build": {"exit": 0},
-    "reader-regression.mjs": {"exit": 0, "detail": "93/93 (was 91/93: probe coupled to data-gated search input)", "log": "reader-regression2.log"}
+    "npm test": {
+      "exit": 0,
+      "detail": "style-contract.mjs pass; contract tests 176/176 (incl. chromium-env 3/3); domain 266/266 (incl. reduced-motion grid, W39 family)",
+      "log": "npm-test-block3c.log"
+    },
+    "node --test tests/style-contract.test.mjs": {
+      "exit": 0,
+      "detail": "105/105 (W39 grid at :1504)"
+    },
+    "run-regression-tests.mjs (domain)": {
+      "exit": 0,
+      "detail": "266/266"
+    },
+    "tsc --noEmit": {
+      "exit": 0
+    },
+    "next lint": {
+      "exit": 0,
+      "detail": "0 errors 0 warnings (oxlint, 279 files)"
+    },
+    "mutation checks (block 3)": {
+      "exit": 0,
+      "detail": "reduced-motion grid: provider mutation -> exactly 1 red (265/266), revert 266/266; W39: in-predicate throw -> exactly 1 red (104/105), revert 105/105"
+    },
+    "live cross-name smoke": {
+      "exit": 0,
+      "detail": "CHROME_BIN-only on CHROMIUM_PATH script -> study-evidence 30/0; CHROMIUM_PATH-only on CHROME_BIN script -> outline-handover 8/8"
+    },
+    "reduced-motion browser probe": {
+      "exit": 0,
+      "detail": "manual toggle: 11 running animations (brandEmblem* + 6x lensReveal + proverbsAside + methodChain) -> 0 within 210ms; only in-flight transitions finish"
+    }
   },
   "attributions": {
     "CR07/CR11/CR12/MO04 premium fixes + site-media registry + reader probe fix": "this session (arena/43849a52)",
     "MO04 parser bug (leading-dot fractions misparsed; longest-of-line semantics)": "this session, own discovery",
     "capture-race proof (comment-only build flip)": "this session, own experiment",
     "contrast measure-first predicate (R73/W39 port)": "finding MAX §17 LVII/LVII-bis, implementation OCTANT R73 commit 312c02359120feac47493060beb56a8a5d42225e on arena/070bf537; SELECTIVELY PORTED here (libs + self-contained W39 test) with attribution; WebKit case remains UNMEASURED (no WebKit in sandbox)"
-  }
+  },
+  "final_head": "98db1f9794e651a714248f98ea724617a325a7f3",
+  "notes": "Battery at block-2 tree a3778fe6: canonical 91/91, axe 31/0 (chromium), contrast 23/0 (R73 measure-first), mobile 16/16, outline 8/8, homepage 42/42, reading-quality 33/0 x2, study-evidence 30/0 x2 flavors, session-evidence all-pass. Product unchanged since (block 3 = toolchain + tests + docs only): git diff a3778fe6..98db1f97 -- src public = 0 lines."
 }
