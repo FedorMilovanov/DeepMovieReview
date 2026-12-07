@@ -128,3 +128,48 @@ NONE            mod-autopsy=0 mod-final=0 mod-biblical=0
 свёрнутого `#film-evidence-appendix`. Поэтому все проверки «наведения на кадр»
 должны сначала открыть appendix, иначе мышь двигается по пустому месту
 (именно на это ушли три моих первых прогона).
+
+## 8. Прогресс исследования: закрыт по уровню, не удаляется, и это сказано
+
+Ключ `dmr:investigation:v1:<film>` **не** содержит уровня спойлеров — это выглядит
+как утечка, но ею не является: `projectSessionStateForSpoilerLevel`
+(`investigation-state.ts:506–535`) отбрасывает записи, чей `recordedSpoilerLevel`
+выше текущего, и **не** удаляет их из localStorage.
+
+Проверено сидом реального act-id (первая попытка использовала выдуманный
+`act-synthesis` вместо `truman-act-synthesis` — артефакт пробника):
+
+```
+statuses:
+  "Сохранённые исследования более глубоких уровней скрыты, но не удалены: 1."
+  "Можно оставить вопрос открытым — завершение не требует правильного ответа."
+disclosure: true
+stored: true
+synthesisTitleVisible: false
+```
+
+Читателю сказано и что прогресс скрыт, и что он не потерян — это `role="status"`,
+то есть ещё и объявляется. **Не дефект; сделано правильно.**
+
+## 9. Прогресс сеанса: изоляция по уровню работает, но ключ не был привязан к фильму
+
+Изоляция по сеансу и уровню — реальна и проверена:
+
+```
+ses01 MINOR -> dmr:session:truman-session-01:MINOR
+ses02 MAJOR -> dmr:session:truman-session-02:MAJOR   (ключ ses01 не тронут)
+ses02 ENDING-> dmr:session:truman-session-02:ENDING
+collisions: none
+```
+
+**Дефект был в третьем измерении.** Ключ
+`dmr:session:${session.id}:${session.spoilerLevel}` не содержал фильм. Сегодня
+`truman-session-01` уникален только потому, что сеансы есть ровно у одного
+фильма (`sessionDefinitions` = `[trumanDoorSession, trumanKitchenSession]`), и
+ничто в типе, загрузчике или проекции не требует глобальной уникальности id.
+Первый же второй фильм с `session-01` открылся бы с чужими отметками.
+
+**Исправлено** в `0785ab9`: ключ теперь
+`dmr:session:${session.filmSlug}:${session.id}:${session.spoilerLevel}`;
+`FilmSessionProjection.filmSlug` уже был, новых данных не потребовалось.
+Проверено на живой сборке, guard-тест mutation-checked.
