@@ -95,3 +95,45 @@ of them is a refactor whose risk is visual regressions across surfaces this
 sandbox can only partly render. The audit scores them; a reviewer can decide.
 Turning them green by editing the audit would be the exact behaviour the rest
 of this document is about.
+
+## Correction: the dead-rule sweep was withdrawn (`69d5163e`)
+
+The first version of this commit also removed the eight unused class rules it
+had identified. That was done with a regex over selector lists, and it broke
+the stylesheets silently:
+
+- `.articleSupport a, .articleSupportSingle a, …` became `.articleSupport a a`,
+  which matches nothing;
+- the head of a print selector list was dropped, leaving a `.articleShell {`
+  block glued onto the previous rule and the print `display:none` gone;
+- `.articleShell .articleVerdictGrid { display: block }` inside the print block
+  was deleted whole.
+
+`audit:styles` passed throughout — it checks composition, size, identity, data
+boundary and imports, not selector well-formedness. Typecheck, lint and all
+443 tests passed too. Nothing in the gate set can see this class of damage.
+
+It surfaced from a geometry probe: `.spoilerControl` measured 0×0 at 390 px.
+
+That final signal was itself a false alarm, and worth writing down so nobody
+re-chases it. The control lives inside `<details class="filmReadingAppendix">`,
+which ships closed. Closed, it is 0×0; opened, its five options measure 164×64
+and are clickable. The probe was wrong about cause, but it was right to make
+someone look, and looking found real breakage from the sweep.
+
+All seven touched stylesheets are restored to their pre-sweep state
+(`git checkout 1b8ea970~1 -- src/styles/`), rebuilt and re-probed: 0 horizontal
+overflow across 6 routes × 4 widths, the print rule present, no `a a`.
+
+What this does not do: the dead classes are still dead, and `audit:premium`
+still fails CR11 on them. That is the honest state. The audit is correct that
+`articleSpoilerBar, articleVerdictCore, articleVerdictBody, articleSupportSingle,
+articleAnalysis, diveArtMeta, diveHomeLegend, diveRailFuture` have no emitter in
+`src`; deleting them safely needs a person reading each rule in place, not a
+script. Premium is therefore 93/100 rather than 96/100, and the three-point
+difference is a known, documented cleanup rather than hidden debt.
+
+**Lesson for the next pass:** a cleanup whose failure mode is a selector that
+parses but matches nothing will pass every gate this repo has. Only rendered
+geometry catches it, and only if the geometry probe knows which `<details>` are
+closed by design. Prefer leaving dead declarations to deleting them wrongly.
