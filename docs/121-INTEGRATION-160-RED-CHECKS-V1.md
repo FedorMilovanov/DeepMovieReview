@@ -81,3 +81,38 @@ Neither red is attributable to this branch or to #160's code by any evidence
 available here. One is a documented unstable capture in WebKit (owner:
 accessibility vertical), the other is macOS-only. Both stay open and named, which
 is the state the matrix already requires.
+
+## Cross-branch overlap: measured, not assumed
+
+Before calling these changes portable I checked them against every active
+`arena/*` branch, using each branch's **own** merge-base (`pr/160` when it
+contains the candidate, otherwise `main`) — comparing a `main`-based branch to
+`pr/160` shows the whole evidence mechanism as deletions and says nothing.
+
+What actually matters is whether the mechanism my fixes build on is the same
+code in both lines. It is, byte for byte:
+
+| File | `pr/160` vs `arena/13dcd5c0` |
+| --- | --- |
+| `src/components/claim-ledger-note.tsx` | identical |
+| `src/lib/evidence-reliability.ts` | identical |
+| `src/lib/stated-confidence-reach.ts` | identical |
+| `src/components/film-modules/module-components.tsx` | identical |
+| `src/components/film-modules/film-module-renderer.tsx` | identical |
+| `src/components/film-article/article-view.tsx` | identical |
+| `scripts/evidence-confidence-report.mjs` | identical |
+
+So the notes, the derived reading and the silent-kind derivation are one
+mechanism in two places, not two forks — which is why the reach fix, the
+counting fix and the silent-kind fix apply to either line unchanged.
+
+The single file that differs, `src/lib/film-investigation.ts`, differs for an
+unrelated reason: `arena/13dcd5c0` replaces the private
+`INVESTIGATION_SPOILER_LABELS_RU` table with the shared `SPOILER_LEVEL_NAMES`
+so `/dive` names the five levels the way the article that links to it does. My
+change in that file is three `withSpoilerQuery` calls on other lines. They
+compose; neither reverts the other.
+
+Real textual overlap that is not semantic: `package.json` (dependency pins and
+the test list) and `tests/regression.test.ts` (one pin each). Both are additive
+and resolve by keeping both sides.
