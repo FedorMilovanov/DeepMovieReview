@@ -619,14 +619,15 @@ test("rendered contrast bounds use every background pixel, not averages or round
 
 test("rendered contrast saves the exact PNG pair and pixel geometry for a failed capture", async () => {
   const { PNG } = await import("pngjs");
+  const { inspectContrastCapture } = await import("../scripts/lib/contrast-capture-inspection.mjs");
   const { writeContrastCapture } = await import("../scripts/lib/rendered-contrast.mjs");
   const directory = mkdtempSync(join(tmpdir(), "dmr-contrast-capture-"));
-  const frame = alpha => {
-    const image = new PNG({ width: 1, height: 1 });
-    image.data.set([12, 34, 56, alpha]);
+  const frame = alphas => {
+    const image = new PNG({ width: 2, height: 1 });
+    image.data.set([12, 34, 56, alphas[0], 78, 90, 12, alphas[1]]);
     return PNG.sync.write(image);
   };
-  const original = frame(255), background = frame(254);
+  const original = frame([255, 255]), background = frame([254, 255]);
   try {
     const files = writeContrastCapture(directory, "webkit-390-0-page-0", original, background, {
       scan: "webkit-390-0-page",
@@ -635,8 +636,8 @@ test("rendered contrast saves the exact PNG pair and pixel geometry for a failed
       phase: "foreground-mask",
       status: "background-validation-error",
       error: { name: "AssertionError", message: "Background PNG must be opaque" },
-      viewport: { width: 390, height: 900 },
-      boxes: [{ id: 7, line: 1, sample: { x: 10, y: 20, width: 80, height: 18 }, foreground: [255, 255, 255, 1] }],
+      viewport: { width: 2, height: 1 },
+      boxes: [{ id: 7, line: 1, sample: { x: 0, y: 0, width: 2, height: 1 }, foreground: [255, 255, 255, 1] }],
     });
     assert.deepEqual(readFileSync(join(directory, files.original)), original);
     assert.equal(PNG.sync.read(readFileSync(join(directory, files.background))).data[3], 254);
@@ -644,9 +645,25 @@ test("rendered contrast saves the exact PNG pair and pixel geometry for a failed
     assert.equal(manifest.schema, "dmr-rendered-contrast-capture/v1");
     assert.equal(manifest.status, "background-validation-error");
     assert.deepEqual(manifest.error, { name: "AssertionError", message: "Background PNG must be opaque" });
-    assert.deepEqual(manifest.boxes[0].sample, { x: 10, y: 20, width: 80, height: 18 });
+    assert.deepEqual(manifest.boxes[0].sample, { x: 0, y: 0, width: 2, height: 1 });
     assert.equal(manifest.original.sha256, files.originalSha256);
     assert.equal(manifest.background.sha256, files.backgroundSha256);
+    const inspection = inspectContrastCapture(join(directory, files.capture));
+    assert.equal(inspection.background.alpha.nonOpaquePixels, 1);
+    assert.deepEqual(inspection.background.alpha.firstNonOpaque, { x: 0, y: 0, alpha: 254 });
+    assert.equal(inspection.sampledRanges[0].nonOpaquePixels, 1);
+    assert.deepEqual(inspection.sampledRanges[0].firstNonOpaque, { x: 0, y: 0, alpha: 254 });
+    assert.equal(inspection.captureIntegrityPassed, false, "an opacity error is not a contrast pass");
+    assert.throws(() => {
+      writeFileSync(join(directory, files.capture), JSON.stringify({ ...manifest,
+        background: { ...manifest.background, file: "../outside.png" } }));
+      inspectContrastCapture(join(directory, files.capture));
+    }, /plain file inside the manifest directory/);
+    assert.throws(() => {
+      writeFileSync(join(directory, files.capture), JSON.stringify(manifest));
+      writeFileSync(join(directory, files.background), original);
+      inspectContrastCapture(join(directory, files.capture));
+    }, /Background frame SHA-256 mismatch/);
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
 
