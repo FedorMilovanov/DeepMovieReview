@@ -1,4 +1,5 @@
 /** Supplemental real-link journeys; does not replace canonical/reader/native AT gates. */
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
@@ -8,7 +9,7 @@ const directory = process.env.CONTINUATION_AUDIT_DIR ?? "browser-audit/reader-co
 const report = { base, completed: false, results: [], errors: [] };
 mkdirSync(directory, { recursive: true });
 const save = () => writeFileSync(`${directory}/report.json`, JSON.stringify(report, null, 2));
-const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, args: ["--no-sandbox"] });
+const browser = await chromium.launch({ executablePath: chromiumExecutable(), args: ["--no-sandbox"] });
 save();
 try {
   for (const javaScriptEnabled of [false, true]) {

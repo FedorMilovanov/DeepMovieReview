@@ -1,3 +1,4 @@
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -28,7 +29,7 @@ for (const name of selected) {
   try {
     assert.ok(engines[name], `Unknown browser: ${name}`);
     browser = await engines[name].launch({
-      ...(name === "chromium" && process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}),
+      ...(name === "chromium" && chromiumExecutable() ? { executablePath: chromiumExecutable() } : {}),
     });
     if (process.env.A11Y_RENDERED_CONTRAST === "true") {
       report.results.push({ browser: name, version: browser.version(), width: 390, route: "synthetic harness only", state: "rendered-calibration",

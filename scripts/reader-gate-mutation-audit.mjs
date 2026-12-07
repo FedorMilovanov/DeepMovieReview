@@ -1,6 +1,7 @@
 /** Negative controls for shared reader gates against production SSR responses.
  * Mutates only intercepted HTML in isolated no-JS contexts, never product files.
  */
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -14,7 +15,7 @@ mkdirSync(directory, { recursive: true });
 const report = { revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
   scope: "intercepted production SSR, not a source-tree mutation or native AT", completed: false, results: [], failures: [] };
 const save = () => writeFileSync(`${directory}/report.json`, JSON.stringify(report, null, 2));
-const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, args: ["--no-sandbox"] });
+const browser = await chromium.launch({ executablePath: chromiumExecutable(), args: ["--no-sandbox"] });
 try {
   for (const mutant of ["baseline", "missing-native-disclosure", "hidden-journal-intro", "leaked-major-chapter", "missing-craft-disclosure", "hidden-context-source"]) {
     const context = await browser.newContext({ viewport: { width: 390, height: 850 }, javaScriptEnabled: false });

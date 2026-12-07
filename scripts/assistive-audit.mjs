@@ -1,4 +1,5 @@
 // Actual OS screen readers and installed Safari/Chrome. Never a virtual SR substitute.
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import assert from "node:assert/strict";
 import { inspect } from "node:util";
 import { spawn, execFileSync } from "node:child_process";
@@ -268,7 +269,13 @@ try {
   checkpoint("screen reader started", true);
   report.screenReader = { name: reader.name, version: reader.version };
   if (!mac) {
-    browser = await chromium.launch({ channel: "chrome", headless: false, args: ["--window-size=1280,1000"] });
+    // Real AT runs default to the installed Chrome channel; an explicit
+    // browser env (CHROME_BIN/CHROMIUM_PATH/DMR_CHROMIUM_BIN) overrides it.
+    const atExecutable = chromiumExecutable({ preferred: "CHROME_BIN" });
+    browser = await chromium.launch({
+      ...(atExecutable ? { executablePath: atExecutable } : { channel: "chrome" }),
+      headless: false, args: ["--window-size=1280,1000"],
+    });
     const context = await browser.newContext({ viewport: null });
     page = await context.newPage();
     // Resize the actual OS window; never emulate the page viewport for native zoom.

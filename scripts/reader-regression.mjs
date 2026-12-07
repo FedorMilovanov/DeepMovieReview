@@ -2,6 +2,7 @@
  * enhanced film routes. No device emulation is claimed to be a physical iOS
  * or assistive-technology test. Run against an already-started production app.
  */
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -180,7 +181,7 @@ async function check(name, page, action) {
 for (const engine of requested) {
   if (!engines[engine]) throw new Error(`Unknown reader browser: ${engine}`);
   const browser = await engines[engine].launch({
-    ...(engine === "chromium" && process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}),
+    ...(engine === "chromium" && chromiumExecutable() ? { executablePath: chromiumExecutable() } : {}),
     ...(engine === "chromium" ? { args: ["--no-sandbox", "--disable-dev-shm-usage"] } : {}),
   });
   try {

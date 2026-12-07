@@ -6,6 +6,7 @@
  *
  * Three reader classes, two widths — one failure mode per class, not a claim
  * about every way a script can fail. Run against a production server. */
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
@@ -16,7 +17,7 @@ mkdirSync(out, { recursive: true });
 const LIST = 'nav[aria-label="Разделы статьи без JavaScript"]';
 const results = [];
 const browser = await chromium.launch({
-  executablePath: process.env.CHROME_BIN,
+  executablePath: chromiumExecutable(),
   args: ["--no-sandbox"],
 });
 

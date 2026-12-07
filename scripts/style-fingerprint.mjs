@@ -23,6 +23,7 @@
  * Requires a Chrome/Chromium binary: `CHROME_BIN`, or one on PATH. In CI the
  * browser-audit step already provides one.
  */
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { gzipSync, gunzipSync } from "node:zlib";
@@ -110,7 +111,7 @@ function readFingerprint(path) {
 }
 
 function findChrome() {
-  const configured = process.env.CHROME_BIN?.trim();
+  const configured = chromiumExecutable({ preferred: "CHROME_BIN" });
   if (configured) return configured;
   const candidates = [
     "/tmp/chromium",

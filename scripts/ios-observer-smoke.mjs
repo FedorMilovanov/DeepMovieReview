@@ -1,5 +1,6 @@
 // Browser-level regression for the passive iOS observer. Chromium is only a
 // local calibration here: it is NOT an iOS Simulator or physical-device test.
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import assert from "node:assert/strict";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "playwright-core";
@@ -25,7 +26,7 @@ async function until(read, message) {
   throw new Error(message);
 }
 try {
-  const configured = process.env.DMR_CHROMIUM_BIN;
+  const configured = chromiumExecutable({ preferred: "DMR_CHROMIUM_BIN" });
   const args = process.env.DMR_CHROMIUM_ARGS ? JSON.parse(process.env.DMR_CHROMIUM_ARGS) : [];
   browser = await chromium.launch({ headless: true, ...(configured ? { executablePath: configured } : {}), args });
   const context = await browser.newContext({ viewport: { width: 390, height: 714 }, isMobile: true, hasTouch: true });

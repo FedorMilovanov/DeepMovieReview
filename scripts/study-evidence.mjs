@@ -1,7 +1,8 @@
 // GM-02 study evidence capture — runs in CI to publish auditor-accessible
 // artifacts (screenshots + browser asserts + manifest) instead of relying on
 // ephemeral sandbox URLs. Uses the playwright-core chromium installed by CI.
-// Local override: CHROMIUM_PATH=/path/to/chrome BASE_URL=http://127.0.0.1:3000
+// Local override: any of CHROME_BIN/CHROMIUM_PATH/DMR_CHROMIUM_BIN=/path/to/chrome BASE_URL=http://127.0.0.1:3000
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import { chromium } from "playwright-core";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -9,7 +10,7 @@ import { join } from "node:path";
 const BASE = process.env.BASE_URL || "http://127.0.0.1:3000";
 const OUT = process.env.EVIDENCE_DIR || "study-evidence";
 mkdirSync(OUT, { recursive: true });
-const exe = process.env.CHROMIUM_PATH || undefined;
+const exe = chromiumExecutable({ preferred: "CHROMIUM_PATH" });
 const browser = await chromium.launch({ executablePath: exe, headless: true, args: ["--no-sandbox"] });
 const results = [];
 const record = (name, ok, detail = "") => { results.push({ name, ok, detail }); console.log(`${ok ? "PASS" : "FAIL"} ${name}${detail ? " — " + detail : ""}`); };

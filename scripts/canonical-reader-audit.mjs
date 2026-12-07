@@ -1,5 +1,6 @@
 /** Unified reader smoke coverage. Supplements, never replaces, reader-regression
  * and native AT gates. Run against a production server. */
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
@@ -21,7 +22,7 @@ function checkpoint() {
 }
 checkpoint();
 const browser = await chromium.launch({
-  executablePath: process.env.CHROME_BIN,
+  executablePath: chromiumExecutable(),
   args: ["--no-sandbox"],
 });
 try {

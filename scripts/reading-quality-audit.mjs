@@ -3,6 +3,7 @@
  * Device emulation and axe do not stand in for a physical device or a screen
  * reader. Inspect the generated PDF pages with inspect-reading-pdf.py as well.
  */
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -59,7 +60,7 @@ function save() {
 save();
 
 const browser = await engine.launch({
-  ...(name === "chromium" && process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}),
+  ...(name === "chromium" && chromiumExecutable() ? { executablePath: chromiumExecutable() } : {}),
   ...(name === "chromium" ? { args: ["--no-sandbox", "--disable-dev-shm-usage"] } : {}),
 });
 report.version = browser.version();

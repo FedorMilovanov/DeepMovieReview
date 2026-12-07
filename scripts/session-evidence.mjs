@@ -10,12 +10,13 @@
  * scroll sideways. Failures exit non-zero; screenshots are always written so a
  * red run can still be inspected.
  */
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 
 const BASE = process.env.BASE_URL ?? "http://127.0.0.1:3210";
 const OUT = process.env.EVIDENCE_DIR ?? "session-evidence";
-const EXEC = process.env.CHROMIUM_PATH;
+const EXEC = chromiumExecutable({ preferred: "CHROMIUM_PATH" });
 mkdirSync(OUT, { recursive: true });
 
 const failures = [];

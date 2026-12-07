@@ -1,4 +1,5 @@
-/** Real-browser SIRIUS acceptance. Usage: CHROME_BIN=... node scripts/investigation-audit.mjs [base] */
+/** Real-browser SIRIUS acceptance. Usage: CHROME_BIN=... (or CHROMIUM_PATH/DMR_CHROMIUM_BIN) node scripts/investigation-audit.mjs [base] */
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
@@ -12,7 +13,7 @@ const base = process.argv[2] ?? "http://127.0.0.1:3000";
 const out = process.env.DMR_INVESTIGATION_AUDIT_OUT ?? "browser-audit/investigation";
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({
-  executablePath: process.env.CHROME_BIN,
+  executablePath: chromiumExecutable(),
   headless: true,
   args: ["--no-sandbox"],
 });

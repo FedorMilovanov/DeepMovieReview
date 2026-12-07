@@ -1,12 +1,13 @@
 // Production-browser regression: a fragment arrival must yield to manual reading.
 // BASE_URL points at an already-built running site. No timeout relaxation or
 // simulated scrollIntoView: wheel input and actual scrollY are observed.
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 
 const base = process.env.BASE_URL ?? "http://127.0.0.1:3227";
 const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || undefined,
+  executablePath: chromiumExecutable({ preferred: "CHROMIUM_PATH" }),
   args: ["--no-sandbox"],
 });
 try {

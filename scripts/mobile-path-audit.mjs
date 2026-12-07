@@ -3,6 +3,7 @@
  * is independently exercised by assistive-audit.mjs on the desktop OS.
  * Chromium's accessibility tree is inspected, not a substitute for a reader.
  */
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import assert from "node:assert/strict";
 import { chromium, firefox, webkit } from "playwright-core";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -19,7 +20,7 @@ const dir = resolve(process.env.MOBILE_AUDIT_DIR ?? `browser-audit/mobile-${engi
 mkdirSync(dir, { recursive: true });
 const report = { browser: engineName, results: [], failures: [], inProgress: null, completed: false };
 const browser = await engine.launch({
-  ...(engineName === "chromium" && process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}),
+  ...(engineName === "chromium" && chromiumExecutable() ? { executablePath: chromiumExecutable() } : {}),
   ...(engineName === "chromium" ? { args: ["--no-sandbox", "--disable-dev-shm-usage"] } : {}),
 });
 let page;

@@ -1,4 +1,5 @@
 /** Contract mechanics acceptance against a running build. No native AT claim. */
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -12,7 +13,7 @@ const path = "/films/the-truman-show/dive";
 const out = "browser-audit/investigation-acts";
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({
-  executablePath: process.env.CHROME_BIN,
+  executablePath: chromiumExecutable(),
   args: ["--no-sandbox"],
 });
 const results = [];

@@ -1,4 +1,5 @@
 /** Diagnostic, not a retry-to-green gate. Retains every cold-font observation. */
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
@@ -13,7 +14,7 @@ const directory = process.env.ANCHOR_COMPARISON_DIR ?? "browser-audit/anchor-com
 mkdirSync(directory, { recursive: true });
 const report = { baseline, candidate, ...settings, tolerancePx: 3, completed: false, results: [], errors: [] };
 const save = () => writeFileSync(`${directory}/report.json`, JSON.stringify(report, null, 2));
-const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, args: ["--no-sandbox"] });
+const browser = await chromium.launch({ executablePath: chromiumExecutable(), args: ["--no-sandbox"] });
 save();
 try {
   for (let round = 1; round <= rounds; round++) {

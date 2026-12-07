@@ -1,3 +1,4 @@
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import { assertOwnedDevToolsVersion, parseDevToolsActivePort } from "./lib/audit-devtools.mjs";
 import { hiddenInteractiveNodes } from "./lib/hidden-interactive.mjs";
 import { expectedDocument404Log } from "./lib/browser-audit-exceptions.mjs";
@@ -22,9 +23,9 @@ function sleep(ms) {
 }
 
 function findChrome() {
-  const configured = process.env.CHROME_BIN?.trim();
+  const configured = chromiumExecutable({ preferred: "CHROME_BIN" });
   if (configured) {
-    if (!existsSync(configured)) throw new Error("CHROME_BIN does not exist: " + configured);
+    if (!existsSync(configured)) throw new Error("Configured browser binary does not exist (CHROME_BIN/CHROMIUM_PATH/DMR_CHROMIUM_BIN): " + configured);
     return configured;
   }
 

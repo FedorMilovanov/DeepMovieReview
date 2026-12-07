@@ -14,6 +14,7 @@
  * verdict. Exit code 1 when any measured element misses its threshold, so it
  * can be a gate.
  */
+import { chromiumExecutable } from "../lib/chromium-exe.mjs";
 import { inflateSync } from "node:zlib";
 import { chromium } from "playwright-core";
 
@@ -108,7 +109,7 @@ const parseColor = (value) => {
 };
 
 const browser = await chromium.launch({
-  executablePath: process.env.CHROME_BIN ?? "/tmp/chromium",
+  executablePath: chromiumExecutable({ preferred: "CHROME_BIN", fallback: "/tmp/chromium" }),
   headless: true,
   args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"],
 });

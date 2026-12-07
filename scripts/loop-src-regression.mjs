@@ -20,7 +20,8 @@
 // not reachable), and browser pageerrors are captured into the failure detail.
 //
 // Run: node scripts/loop-src-regression.mjs
-// Local override: CHROMIUM_PATH=/path/to/chrome (same as study-evidence.mjs).
+// Local override: any of CHROME_BIN/CHROMIUM_PATH/DMR_CHROMIUM_BIN=/path/to/chrome (shared resolver).
+import { chromiumExecutable } from "./lib/chromium-exe.mjs";
 import { chromium } from "playwright-core";
 import { build } from "esbuild";
 import { createServer } from "node:http";
@@ -105,7 +106,7 @@ render();
   const port = server.address().port;
   const base = `http://127.0.0.1:${port}`;
 
-  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ["--no-sandbox", "--autoplay-policy=no-user-gesture-required"] });
+  browser = await chromium.launch({ executablePath: chromiumExecutable({ preferred: "CHROMIUM_PATH" }), headless: true, args: ["--no-sandbox", "--autoplay-policy=no-user-gesture-required"] });
   const page = await browser.newPage();
   page.on("pageerror", (e) => pageErrors.push(String(e && e.message ? e.message : e)));
   const set = (p) => page.evaluate((next) => window.__set(next), p);
