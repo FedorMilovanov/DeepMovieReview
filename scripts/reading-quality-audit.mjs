@@ -957,8 +957,22 @@ try {
       assert.ok(focus.top>=focus.header-1 && focus.top<900,"journal destination stays below header");
       assert.equal(focus.outline,"none");
       assert.ok(focus.keyboard && parseFloat(focus.marker)>=3,"keyboard destination remains visible");
-      await page.keyboard.press("Tab");
-      assert.ok(await page.evaluate(()=>document.activeElement?.matches("#films .filmRow")),"next Tab reaches the first film");
+      // Tab must continue into the journal rather than stranding focus, and a film
+      // row must be a few stops away. This used to assert that the *first* Tab
+      // reached a film row; that stopped being true when the cover reel's paging
+      // buttons became keyboard-reachable (#films contains the reel), which is a
+      // fix, not a regression. At 1440 the reel needs paging so its control is
+      // first; at 1920 it fits and the card is first. Both satisfy the guarantee.
+      const stops = [];
+      for (let i = 0; i < 5 && !stops.some(stop => stop.filmRow); i++) {
+        await page.keyboard.press("Tab");
+        stops.push(await page.evaluate(() => ({
+          inside: Boolean(document.activeElement?.closest("#films")),
+          filmRow: Boolean(document.activeElement?.matches("#films .filmRow")),
+        })));
+      }
+      assert.ok(stops[0]?.inside, "next Tab continues into the journal");
+      assert.ok(stops.some(stop => stop.filmRow), `a film row is reachable by Tab: ${JSON.stringify(stops)}`);
       return focus;
     }));
   await check("footer: settings panel is opaque over underlying text", () =>

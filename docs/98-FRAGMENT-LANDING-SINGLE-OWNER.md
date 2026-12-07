@@ -128,7 +128,7 @@ branch on `:3312`, Chromium:
 
 | audit | result | note |
 |---|---|---|
-| `browser-audit` | **564/564 PASS**, exit 0 | |
+| `browser-audit` | **564/564 PASS**, exit 0 | preview-mode build; 6 failures on production defaults, all from a filter that needs >1 film |
 | `reader-regression` | **93/93** | was 91/93 at baseline |
 | `canonical-reader-audit` | **91/91** journeys | |
 | `reading-quality-audit` | **33 cases, 0 failures** | was 9 failures at baseline; 60+ screenshots, PDFs |
@@ -165,6 +165,27 @@ Its own guard was wrong on the first try — the assertion matched the JSON repo
 line rather than the exit condition, so a mutation that removed `unreachable`
 from the verdict still passed. It is tightened and mutation-checked now, which is
 the same failure mode the fragment-landing vocabulary guard had.
+
+One methodological caveat, because it produced a false alarm in this very
+session: several of these audits are **list-length sensitive**, and the list is
+decided at build time. `DMR_PREVIEW_CONTENT_ENABLED=false` publishes one film, so
+`FilmIndexFilter` does not render at all (it needs more than one entry to be worth
+having) and `browser-audit`'s five filter assertions — plus the cover reel, which
+also needs a second film — measure a page that CI never serves. Run against the
+production-default build, `browser-audit` reported 6 failures; against the
+CI-equivalent build (`DMR_PREVIEW_CONTENT_ENABLED=true`, the value at
+`.github/workflows/ci.yml:31`) it is **564/564**. The audit was right about the
+build it was given and wrong about the build CI gives it. Every number in the
+table above is from the CI-equivalent build.
+
+Making the cover reel's paging buttons keyboard-reachable (earlier on this
+branch) had a second-order effect that only preview mode shows: `#films` now
+contains the reel, so tabbing from the journal heading hits «Следующая обложка»
+before the first film card at 1440, where the reel needs paging to reach the
+clipped second card. A `reading-quality-audit` assertion encoded "the next Tab is
+a film row", which is no longer the guarantee — it now asserts that Tab continues
+into `#films` and reaches a film row within five stops. That is the property that
+matters and it holds at both widths; the literal one did not.
 
 Three of those audits had been red *before* this branch and stayed red until the
 gates themselves were repaired: `reading-quality-audit` reported 9 failures,
