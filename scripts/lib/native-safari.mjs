@@ -25,10 +25,41 @@ export function safariRequestTimeout(path) {
 export async function waitForStableNativeTarget(read, { timeout = 45000, now = Date.now, pause = () => delay(100) } = {}) {
   const started = now(), deadline = started + timeout;
   const recent = [];
-  let previous, stable = 0, observations = 0;
+  let previous, stable = 0, observations = 0, expiredReads = 0;
+  const diagnostics = () => ({ timeoutMs: timeout, elapsedMs: Math.max(0, now() - started), observations, expiredReads, recent });
   while (now() < deadline) {
     const readStarted = now();
-    const target = await read();
+    // A read must not outlive the budget that is supposed to bound it. One
+    // /execute/sync is allowed 60 s while this whole loop is bounded to 45 s, so
+    // the deadline could not prevent the read it was guarding: the abort was
+    // raised inside the await, escaped the loop, and discarded every observation
+    // collected so far (measured on 47924552060 — a hosted cold Simulator lost
+    // the entire settle history and the audit failed with nothing to read).
+    // Clamp each read to the remaining budget and record an expired sample.
+    // Nothing is relaxed: an expired read is never counted as a sample, and
+    // running out of budget still throws.
+    const EXPIRED = Symbol("settle-read-expired");
+    let target;
+    try {
+      const readPromise = read();
+      // The race loser may settle later; never let that become an unhandled
+      // rejection (the aborting fetch rejects after this loop has moved on).
+      readPromise.catch(() => {});
+      const outcome = await Promise.race([readPromise, delay(Math.max(0, deadline - readStarted), EXPIRED, { ref: false })]);
+      if (outcome === EXPIRED) {
+        expiredReads++;
+        recent.push({ ready: false, stableMatches: 0, expired: true,
+          readMs: Math.max(0, now() - readStarted), elapsedMs: Math.max(0, now() - started) });
+        if (recent.length > 3) recent.shift();
+        break;
+      }
+      target = outcome;
+    } catch (error) {
+      // A read that fails on its own is a real failure: keep failing closed, but
+      // keep the evidence that explains it.
+      error.nativeTargetDiagnostics = { ...diagnostics(), lastReadError: error.message };
+      throw error;
+    }
     const key = target?.ready === true ? JSON.stringify(target) : undefined;
     stable = key && key === previous ? stable + 1 : 0;
     previous = key;
@@ -58,7 +89,7 @@ export async function waitForStableNativeTarget(read, { timeout = 45000, now = D
     await pause();
   }
   const error = new Error("Native target did not settle or remained occluded");
-  error.nativeTargetDiagnostics = { timeoutMs: timeout, elapsedMs: Math.max(0, now() - started), observations, recent };
+  error.nativeTargetDiagnostics = diagnostics();
   throw error;
 }
 
