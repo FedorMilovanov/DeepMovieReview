@@ -56,9 +56,29 @@ uncommitted work, revert mutations by inverse edit, never by checkout.)
 ## Gates on the delivered tree
 
 tsc 0 · lint 0/0 · `npm test` 176/176 contracts + **267/267 domain** · clean
-`next build` 0. Import paths only: `git diff --stat` touches 5 source files'
-import lines + 1 test + this note; no runtime behavior change, no pixel change
-possible (identical resolved modules).
+`next build` 0.
+
+## Behavioral verification (addendum, same day)
+
+The "pixels cannot change" line above was an ARGUMENT; this is the MEASUREMENT.
+Fresh `next start` on the clean build of this tree (import paths only):
+
+- `study-evidence.mjs` `REEL_FLAVOR=public` → **30/0** (captures home/film-entry/
+  study, scrolled-header full-bleed both widths, РЕД.49 six-lenses board,
+  РЕД.56 reel honesty);
+- `homepage-audit.mjs` → **42/42**;
+- the four changed surfaces: `/films/the-truman-show` 200, `…/making` 200,
+  `…/article` 308 (intended redirect, decision D7), `sitemap.xml` 200 with 0
+  `<loc>` — the deploy-gate contract for a build without `DMR_SITE_URL`
+  (empty urlset + robots Disallow), by design.
+
+**Infrastructure incident recorded so it is not misattributed later.** The FIRST
+smoke run showed 5 visual failures (homepage overflow, header gaps, lenses
+board). Cause: a zombie `next start` from the previous block still owned port
+3219; the new server died `EADDRINUSE` and the old process served a `.next` I
+had rebuilt underneath it. After killing the zombie and binding cleanly:
+30/0 and 42/42. Same class as the recorded `:3212` zombie trap — the diagnosis
+was made by checking the server log and port ownership BEFORE touching product.
 
 ## Contract-coverage map (rest of the boundaries)
 
