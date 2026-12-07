@@ -13,7 +13,7 @@ const SPOILER_RANK: Record<SpoilerLevel, number> = {
 export const SPOILER_QUERY_KEY = "spoilers";
 
 export function isSpoilerLevel(value: unknown): value is SpoilerLevel {
-  return typeof value === "string" && SPOILER_LEVELS.includes(value.toUpperCase() as SpoilerLevel);
+  return typeof value === "string" && SPOILER_LEVELS.includes(value as SpoilerLevel);
 }
 
 export function parseSpoilerLevel(value: string | string[] | undefined | null): SpoilerLevel {
@@ -24,7 +24,7 @@ export function parseSpoilerLevel(value: string | string[] | undefined | null): 
 }
 
 export function canRevealSpoiler(current: SpoilerLevel, required: SpoilerLevel): boolean {
-  return SPOILER_RANK[current] >= SPOILER_RANK[required];
+  return isSpoilerLevel(current) && isSpoilerLevel(required) && SPOILER_RANK[current] >= SPOILER_RANK[required];
 }
 
 export type SpoilerScoped = {

@@ -1,0 +1,45 @@
+{
+  "agent": "PROVENANCE",
+  "branch": "arena/19bc778b-deepmoviereview",
+  "base": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+  "startingHead": "0889ef2d0a8a614caf5b4d1df000b6f3b539b60b",
+  "candidateBase": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "node": "24.23.0",
+  "fullNpmTestSummary": [
+    "ℹ tests 143",
+    "ℹ pass 143",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ tests 208",
+    "ℹ pass 208",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0"
+  ],
+  "candidateDomainSummary": [
+    "# tests 304",
+    "# pass 304",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 0"
+  ],
+  "targeted": "10/10 PASS",
+  "typecheck": "PASS",
+  "lint": "PASS",
+  "publicBuild": "PASS",
+  "candidatePreviewBuild": "PASS",
+  "publicChromiumSmoke": "PASS; includes six query states x two viewports x JavaScript on/off",
+  "candidateExistingSpoilerSuite": "6 original tests byte-identical to candidate34daf42; restored after detected test filename collision; final inventory 304, not interim 298",
+  "patch": "incremental AFTER wave2 cumulative AND wave3 incremental; pristine selective-file check+application+tested-candidate equality PASS",
+  "commands": {
+    "test": "PATH=/tmp/dmr-tools/bin:$PATH npm exec --yes --package=node@24 -- npm test",
+    "domain": "node scripts/run-regression-tests.mjs (cwd /tmp/dmr-candidate)",
+    "typecheck": "npm exec --yes --package=node@24 -- npm run typecheck",
+    "lint": "npm exec --yes --package=node@24 -- npm run lint",
+    "publicBuild": "DMR_PREVIEW_CONTENT_ENABLED=false DMR_SITE_INDEXING_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test NEXT_TELEMETRY_DISABLED=1 npm exec --yes --package=node@24 -- npm run build",
+    "candidateBuild": "same with preview=true; cwd /tmp/dmr-candidate",
+    "browser": "npm exec --yes --package=node@24 -- node /tmp/dmr-wave4-runtime-smoke.mjs public"
+  },
+  "scope": "SELF-VERIFIED; declared metadata only, not complete runtime schema validation; no current static-data exploit claimed; release HOLD"
+}

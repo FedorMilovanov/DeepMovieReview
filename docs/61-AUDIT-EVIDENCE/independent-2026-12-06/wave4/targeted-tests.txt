@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: canonical spoiler guard never narrows lowercase or unknown data to an uppercase union
+ok 1 - canonical spoiler guard never narrows lowercase or unknown data to an uppercase union
+  ---
+  duration_ms: 0.945471
+  type: 'test'
+  ...
+# Subtest: query parsing remains case-insensitive and fail-closed, separately from authoring
+ok 2 - query parsing remains case-insensitive and fail-closed, separately from authoring
+  ---
+  duration_ms: 0.233505
+  type: 'test'
+  ...
+# Subtest: every canonical rank pair retains its reveal ordering
+ok 3 - every canonical rank pair retains its reveal ordering
+  ---
+  duration_ms: 0.305196
+  type: 'test'
+  ...
+# Subtest: invalid runtime ranks fail closed, including coercible objects
+ok 4 - invalid runtime ranks fail closed, including coercible objects
+  ---
+  duration_ms: 0.188098
+  type: 'test'
+  ...
+# Subtest: valid package and absent optional source levels retain the FULL-only default
+ok 5 - valid package and absent optional source levels retain the FULL-only default
+  ---
+  duration_ms: 1.010944
+  type: 'test'
+  ...
+# Subtest: package gate rejects malformed declared levels rather than silently losing FULL content
+ok 6 - package gate rejects malformed declared levels rather than silently losing FULL content
+  ---
+  duration_ms: 0.495713
+  type: 'test'
+  ...
+# Subtest: package gate covers nested beats and optional source levels without normalizing authored data
+ok 7 - package gate covers nested beats and optional source levels without normalizing authored data
+  ---
+  duration_ms: 0.398857
+  type: 'test'
+  ...
+# Subtest: declared metadata traversal covers character layers, visuals, scenes and comparisons
+ok 8 - declared metadata traversal covers character layers, visuals, scenes and comparisons
+  ---
+  duration_ms: 0.344113
+  type: 'test'
+  ...
+# Subtest: standalone article validation rejects uniformly invalid section levels
+ok 9 - standalone article validation rejects uniformly invalid section levels
+  ---
+  duration_ms: 5.200336
+  type: 'test'
+  ...
+# Subtest: malformed record is never revealed through property-key coercion
+ok 10 - malformed record is never revealed through property-key coercion
+  ---
+  duration_ms: 0.631074
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 125.371049

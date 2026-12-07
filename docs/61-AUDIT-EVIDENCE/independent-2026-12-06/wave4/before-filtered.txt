@@ -1,0 +1,123 @@
+Filtered TAP: passing subtests omitted; exact failure diagnostics and totals retained.
+
+# Subtest: canonical spoiler guard never narrows lowercase or unknown data to an uppercase union
+not ok 176 - canonical spoiler guard never narrows lowercase or unknown data to an uppercase union
+  ---
+  duration_ms: 1.542321
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/spoiler-contract.test.js:23:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    true !== false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/spoiler-contract.test.js:26:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+
+# Subtest: invalid runtime ranks fail closed, including coercible objects
+not ok 179 - invalid runtime ranks fail closed, including coercible objects
+  ---
+  duration_ms: 0.326204
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/spoiler-contract.test.js:44:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    true !== false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/spoiler-contract.test.js:47:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: package gate rejects malformed declared levels rather than silently losing FULL content
+not ok 181 - package gate rejects malformed declared levels rather than silently losing FULL content
+  ---
+  duration_ms: 2.587906
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/spoiler-contract.test.js:58:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+    + [
+    +   '"none"',
+    +   '"UNKNOWN"',
+    +   '""',
+    +   'null',
+    +   '17'
+    + ]
+    - []
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '"none"'
+    1: '"UNKNOWN"'
+    2: '""'
+    3: 'null'
+    4: '17'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/spoiler-contract.test.js:67:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: package gate covers nested beats and optional source levels without normalizing authored data
+not ok 182 - package gate covers nested beats and optional source levels without normalizing authored data
+  ---
+  duration_ms: 0.386655
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/spoiler-contract.test.js:69:25'
+  failureType: 'testCodeFailure'
+  error: ''
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/spoiler-contract.test.js:78:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# tests 205
+# pass 201
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0

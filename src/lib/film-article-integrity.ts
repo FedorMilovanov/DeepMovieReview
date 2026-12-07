@@ -1,3 +1,4 @@
+import { validateDeclaredSpoilerLevels } from "./spoiler-integrity";
 import type {
   ArticleBlock,
   ArticleCorrectionRow,
@@ -171,7 +172,7 @@ function checkSupport(
 
 /** Authored text and dataset labels have separate editorial ceilings. */
 function checkContentLevel(value: unknown, path: string, sectionLevel: SpoilerLevel, errors: string[]) {
-  if (!isSpoilerLevel(value) || value !== String(value).toUpperCase()) {
+  if (!isSpoilerLevel(value)) {
     errors.push(`${path}: valid content spoiler metadata is required.`);
   } else if (!canRevealSpoiler(sectionLevel, value)) {
     errors.push(`${path}: content spoiler level "${value}" exceeds section level "${sectionLevel}".`);
@@ -502,7 +503,7 @@ export function validateFilmArticle(
   context: ArticleIntegrityContext,
 ): string[] {
   if (!article) return [];
-  const errors: string[] = [];
+  const errors = validateDeclaredSpoilerLevels(article, "article");
   const path = "article";
 
   if (isBlank(article.id)) errors.push(`${path}: id is required.`);

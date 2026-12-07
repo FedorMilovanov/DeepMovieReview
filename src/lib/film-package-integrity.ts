@@ -1,3 +1,4 @@
+import { validateDeclaredSpoilerLevels } from "./spoiler-integrity";
 import { isSafeSourceHref } from "./url-policy";
 import type {
   ArticleMeasurementRef,
@@ -140,7 +141,7 @@ export function validateFilmPackage(
   filmPackage: FilmPackage,
   options: FilmPackageValidationOptions = {},
 ): string[] {
-  const errors: string[] = [];
+  const errors = validateDeclaredSpoilerLevels({ ...filmPackage, article: undefined });
   const published = filmPackage.film.status === "published";
   const realFilm = filmPackage.film.status !== "fixture";
   const research = filmPackage.research?.state === "SECONDARY_SOURCES";

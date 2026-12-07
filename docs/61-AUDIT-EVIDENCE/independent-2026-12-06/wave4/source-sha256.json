@@ -1,0 +1,16 @@
+{
+  "personal": {
+    "src/lib/spoilers.ts": "18584485070457f64dab07dc52448acfc7d3d99af3f27168edb2c930b048f331",
+    "src/lib/spoiler-integrity.ts": "147a720d2cc967f6c973192277605b4365744e4afe4d8eab43fb2fe84713a007",
+    "src/lib/film-package-integrity.ts": "5ad31302f129758ecc077840ce9cb05e92d8b5c1ff13326ee56a1534c36d1ddf",
+    "src/lib/film-article-integrity.ts": "89591a71b723a062711fb4f5a1e9dd18d7c59fd9303d59f859d14c895979665c",
+    "tests/spoiler-metadata-contract.test.ts": "357b69ebc70e35c3e66a013b0b638fe00a92071b13d7c5d41460aa8b828e3dee"
+  },
+  "candidate": {
+    "src/lib/spoilers.ts": "678a58c4f5f57c56925618f3dfe2468460d09b1e9fd9562c466a7bd843c5c633",
+    "src/lib/spoiler-integrity.ts": "147a720d2cc967f6c973192277605b4365744e4afe4d8eab43fb2fe84713a007",
+    "src/lib/film-package-integrity.ts": "2f1656bbe2ed54831b5caa8ffd2ac68fad580f7d1354d5ab2c1a9bab7ffc5912",
+    "src/lib/film-article-integrity.ts": "89591a71b723a062711fb4f5a1e9dd18d7c59fd9303d59f859d14c895979665c",
+    "tests/spoiler-metadata-contract.test.ts": "357b69ebc70e35c3e66a013b0b638fe00a92071b13d7c5d41460aa8b828e3dee"
+  }
+}
