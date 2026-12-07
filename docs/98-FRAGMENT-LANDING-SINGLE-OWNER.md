@@ -261,13 +261,38 @@ Three defects in the *checks themselves* came out of it, all fixed:
    Chromium), the job cap to 50m so the stepped budget fits, and the audit now
    records per-check milliseconds so an overrun names what was running.
 
-`Native iOS Safari` still fails, now further along: the first run died at a plain
-HTTP fetch on `/films`, which exposed a genuine race — the audit spawns
-`next start` itself and no step waits for that server. A bounded readiness
-barrier was added (readiness only: the baseline is not retried, no timeout
-relaxed, a 5xx is not ready). The next run got past that and died in XCTest with
-`SIGTERM`/`timedOut` on the isolated retry device. That job's logs and artifacts
-cannot be downloaded from this sandbox, so the cause is not claimed.
+`Native iOS Safari` still does not pass, and the reason is no longer a defect in
+the product or the audit. Its history on this PR, in order:
+
+1. **Run 1** died at a plain HTTP fetch on `/films`. That exposed a genuine race:
+   the audit spawns `next start` itself and no step waits for that server. A
+   bounded readiness barrier was added — readiness only, the baseline is not
+   retried, no timeout relaxed, a 5xx is not ready, and an absent server still
+   fails.
+2. **Run 2** got past that fetch and died inside XCTest with `SIGTERM`/`timedOut`
+   on the isolated retry device. That job's logs and artifacts are not
+   downloadable from this sandbox, so the cause of *that* run is not claimed.
+3. **Run 3** cancelled it with zero steps and no runner assigned, together with
+   `Swift CodeQL` — both are `runs-on: macos-26`. The probe below settled why.
+
+A one-line docs commit was pushed to test whether the cancellations were a
+job-start-delay effect: if the macOS jobs were simply starting too late to fit
+their budget, a run whose `app-shell` stayed short would let them execute. It was
+reverted immediately in the next commit (`6fbbab9c` → `b4b0247b`), and the answer
+was unambiguous:
+
+| job | runner | result |
+|---|---|---|
+| `Actual AT (macos-15)` | `macos-15` | **12 steps, success** |
+| `Native iOS Safari` | `macos-26` | **0 steps, cancelled** |
+| `Swift CodeQL` | `macos-26` | **0 steps, cancelled** |
+
+`macos-15` ran its real screen-reader pass in the same run that `macos-26` could
+not start in. The `macos-26` jobs never reach a runner, so nothing in this branch
+is exercised by them. That is a runner availability fact about this repository's
+Actions setup, not a pass and not a failure that the code can fix. The XCTest
+timeout in run 2 remains unexplained by this work — it needs that job's logs,
+which the sandbox cannot fetch.
 
 Not run here, and therefore not claimed: `assistive-audit` (needs native
 assistive technology), `ios-safari-audit` (needs macOS), CodeQL, and the Firefox
