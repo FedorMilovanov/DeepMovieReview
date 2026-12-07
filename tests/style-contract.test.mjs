@@ -736,6 +736,13 @@ test("contrast capture CLI summarizes nested artifact directories and fails on a
       backgroundNonOpaquePixels: 0, sampledNonOpaquePixels: 0,
     });
 
+    const emptyRoot = join(root, "empty");
+    mkdirSync(emptyRoot);
+    writeFileSync(join(emptyRoot, "summary.json"), "{}");
+    const empty = spawnSync(process.execPath, [cli, emptyRoot], { encoding: "utf8" });
+    assert.equal(empty.status, 1);
+    assert.ok(empty.stderr.includes("No *-capture.json manifests found"));
+
     const mixed = spawnSync(process.execPath, [cli, join(root, "mixed")], { encoding: "utf8" });
     assert.equal(mixed.status, 1, mixed.stderr);
     const mixedReport = JSON.parse(mixed.stdout);
