@@ -442,7 +442,20 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
         await page.evaluate(({ s, boxes }) => {
           s.currentBoxes = boxes; s.visibleIds = new Set(boxes.map(box => box.id));
         }, { s: state, boxes: snapshot.boxes });
+        const name = `${id}-${tile}`;
         const original = await page.screenshot();
+        // A capture is evidence the moment it exists. The analysis below can
+        // throw — a leaked-paint probe, the opacity assertion, a scale mismatch —
+        // and #165 lost the very frame that would have explained it, because
+        // the PNG was written only after every check had passed.
+        writeFileSync(`${directory}/${name}-original.png`, original);
+        // Every background capture lands on disk before anything is computed
+        // from it; an escalation overwrites the file with the newer frame.
+        const captureBackground = async () => {
+          const bytes = await page.screenshot();
+          writeFileSync(`${directory}/${name}-background.png`, bytes);
+          return bytes;
+        };
         const movedAfterOriginal = await page.evaluate(changedTextGeometry, state);
         captureTrace.push({ tile, phase: "original", scroll: await page.evaluate(() => scrollY), moved: movedAfterOriginal.length });
         if (movedAfterOriginal.length) {
@@ -487,7 +500,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
           // Let the masked paint commit before capture: a promoted layer can keep
           // the previous frame for one tick.
           await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-          background = await page.screenshot();
+          background = await captureBackground();
           // Prove the capture is a real background, not the glyphs. If a sampled
           // band is (almost) exactly the text colour, the compositor kept the text
           // paint; hide the paint owner instead (visibility keeps every box in
@@ -497,7 +510,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
           if (leaked(PNG.sync.read(background), snapshot.boxes).length) {
             await page.evaluate(hardMaskTextPaint, state);
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-            background = await page.screenshot();
+            background = await captureBackground();
             let still = leaked(PNG.sync.read(background), snapshot.boxes);
             if (still.length) {
               // WebKit can serve a cached composite of a fixed layer. Nudging the
@@ -506,7 +519,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
               await page.evaluate(() => { const y = scrollY; scrollTo({ top: y + 1, behavior: "instant" });
                 scrollTo({ top: y, behavior: "instant" }); });
               await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-              background = await page.screenshot();
+              background = await captureBackground();
               still = leaked(PNG.sync.read(background), snapshot.boxes);
             }
             const protectedIds = await page.evaluate(s => s.protectedMaskIds, state);
@@ -526,9 +539,6 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
         }
         const image = PNG.sync.read(background);
         if (image.width !== snapshot.width || image.height !== snapshot.height) throw new Error("Pixel/viewport scale mismatch; do not emulate DPR as contrast evidence");
-        const name = `${id}-${tile}`;
-        writeFileSync(`${directory}/${name}-original.png`, original);
-        writeFileSync(`${directory}/${name}-background.png`, background);
         const hash = bytes => createHash("sha256").update(bytes).digest("hex");
         frames.push({ tile, scroll: snapshot.scroll, original: `${name}-original.png`, originalSha256: hash(original), background: `${name}-background.png`, backgroundSha256: hash(background) });
         // Bounds are computed before they are recorded so that every below-threshold
@@ -563,7 +573,9 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
               if (pass === 1) await page.evaluate(() => { const y = scrollY; scrollTo({ top: y + 1, behavior: "instant" });
                 scrollTo({ top: y, behavior: "instant" }); });
               await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-              captures.push(await page.screenshot());
+              const verified = await page.screenshot();
+              writeFileSync(`${directory}/${name}-${captures.length}-verified.png`, verified);
+              captures.push(verified);
               const moved = await page.evaluate(changedTextGeometry, state);
               captureTrace.push({ tile, phase: `verification-${pass}`, scroll: await page.evaluate(() => scrollY), moved: moved.length });
               if (moved.length) {
@@ -580,13 +592,13 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
               delete s.beforeVerificationVisibleIds;
             }, state);
           }
-          const read = (bytes, name) => {
+          const read = bytes => {
             const png = PNG.sync.read(bytes);
             if (png.width !== snapshot.width || png.height !== snapshot.height) throw new Error("Pixel/viewport scale mismatch in a verification capture");
-            writeFileSync(`${directory}/${name}-verified.png`, bytes);
+            // `${name}-<pass>-verified.png` was written when the frame was captured.
             return new Map(suspects.map(box => [box, rectangleContrast(png, box.sample, box.foreground)]));
           };
-          const passes = captures.map((bytes, index) => read(bytes, `${name}-${index}`));
+          const passes = captures.map(bytes => read(bytes));
           // Keep the highest of the two: a capture that still contains the glyphs can
           // only measure lower than the same capture without them.
           const applied = [];

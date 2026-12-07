@@ -4,7 +4,7 @@ import tailwind from "@tailwindcss/postcss";
 import { hasUnprefixedDeclaration } from "../scripts/lib/style-compat.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -1508,4 +1508,80 @@ test("scene evidence links are read from the product, and the retry needs them",
     "native spoken-link assertion remains as strict as before");
   assert.ok(audit.includes('"mobile evidence link in scene (repeat)"'),
     "the repeat is recorded as its own action, not silently merged");
+});
+
+test("a failed rendered-contrast assertion keeps the frame that failed", async () => {
+  const { PNG } = await import("pngjs");
+  const lib = await import("../scripts/lib/rendered-contrast.mjs");
+  const { renderedContrast } = lib;
+  // One measured line on a white page: a 60x20 sample at (10,10) of a 100x50 frame.
+  const snapshot = {
+    scroll: 0, width: 100, height: 50, end: true,
+    boxes: [{ id: 0, version: 0, line: 0, rect: { x: 10, y: 10, width: 60, height: 20, right: 70, bottom: 30 },
+      rowOrigin: 10, occluded: Array.from({ length: 20 }, () => false), foreground: [17, 17, 17, 1],
+      color: "rgb(17, 17, 17)", threshold: 4.5, settling: false, backgroundExplainable: false }],
+  };
+  const frame = alpha => {
+    const png = new PNG({ width: 100, height: 50 });
+    png.data.fill(255);
+    png.data[(20 * 100 + 20) * 4 + 3] = alpha;
+    return PNG.sync.write(png);
+  };
+  const pixelsAt254 = bytes => {
+    const png = PNG.sync.read(Buffer.from(bytes));
+    let count = 0;
+    for (let offset = 3; offset < png.data.length; offset += 4) if (png.data[offset] === 254) count += 1;
+    return count;
+  };
+  // A page that answers the serialised probes by function identity. The first
+  // screenshot of the tile is the original frame, the second the background.
+  const page = backgroundAlpha => {
+    const named = new Map([
+      [lib.snapshotTextPaint, () => snapshot],
+      [lib.changedTextGeometry, () => []],
+      [lib.refreshTextRanges, () => undefined],
+      [lib.maskTextPaint, () => undefined],
+      [lib.restoreTextPaint, () => undefined],
+      [lib.hardMaskTextPaint, () => undefined],
+      [lib.revealVerticalScroll, () => []],
+      [lib.revealHorizontalScroll, () => []],
+    ]);
+    const state = { dispose: async () => {} };
+    let screenshots = 0;
+    return {
+      context: () => ({ browser: () => ({ browserType: () => ({ name: () => "chromium" }) }) }),
+      waitForTimeout: async () => {},
+      evaluateHandle: async () => state,
+      evaluate: async fn => {
+        if (named.has(fn)) return named.get(fn)();
+        const source = fn.toString();
+        if (source.includes("unmasked")) return { moved: [], unmasked: [] };
+        if (source.includes("measured.includes")) return null;
+        if (source.includes("s.owners")) return [{ target: ["p"], ids: [0] }];
+        if (source.includes("s.textChanges")) return [];
+        if (source.includes("s.records.map")) return [{ id: 0, version: 0, connected: true, lines: 1, emptyLines: [] }];
+        if (source.includes("scrollY")) return 0;
+        return undefined;
+      },
+      screenshot: async () => { screenshots += 1; return frame(screenshots === 2 ? backgroundAlpha : 255); },
+    };
+  };
+  const directory = mkdtempSync(join(tmpdir(), "rendered-contrast-evidence-"));
+  try {
+    // #165: WebKit handed back a background frame with one pixel at alpha 254.
+    // The gate must still fail, and the frame that failed must be on disk.
+    await assert.rejects(renderedContrast(page(254), [{ target: ["p"] }], directory, "evidence"),
+      /Background PNG must be opaque/);
+    assert.deepEqual(readdirSync(directory).sort(), ["evidence-0-background.png", "evidence-0-original.png"],
+      "the frame that failed the assertion must be on disk");
+    assert.equal(pixelsAt254(readFileSync(join(directory, "evidence-0-background.png"))), 1,
+      "the saved background is the failing frame, not a later one");
+    const result = await renderedContrast(page(255), [{ target: ["p"] }], directory, "clean");
+    assert.equal(result.pass, true);
+    assert.deepEqual(result.frames.map(entry => [entry.original, entry.background]),
+      [["clean-0-original.png", "clean-0-background.png"]]);
+    assert.equal(pixelsAt254(readFileSync(join(directory, "clean-0-background.png"))), 0);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });

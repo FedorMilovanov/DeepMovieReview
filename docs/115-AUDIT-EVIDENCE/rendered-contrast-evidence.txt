@@ -1,0 +1,11 @@
+# rendered-contrast evidence (#165), 2026-12-07T00:38Z, HEAD e0a049a6 + working tree
+## repro: docs/115-AUDIT-EVIDENCE/rendered-contrast-evidence.mjs (Chromium 158, page.screenshot #2 corrupted with alpha 254 at one pixel of the sampled line)
+## fixed module: exit 0, failing frame kept
+## module at e0a049a6 (before the fix): exit 1, files [] on the failing pass
+## real audit after the change: A11Y_BROWSERS=chromium node scripts/run-contrast-audit.mjs
+exit 0
+axe: 31 scans; 23 separate rendered assessments; 0 failures. Raw incomplete results retained; see a11y-report/summary.json.
+png files in a11y-report before/after: 1369 / 1369; verified names before: chromium-bounded-distant-gradient-0-0-verified.png chromium-bounded-distant-gradient-0-1-verified.png chromium-currentColor-background-0-0-verified.png ; after: chromium-bounded-distant-gradient-0-0-verified.png chromium-bounded-distant-gradient-0-1-verified.png chromium-currentColor-background-0-0-verified.png 
+non-opaque pixels in a11y-report (1369 PNGs, Chromium run before the change): 0 — the WebKit flake does not reproduce in this sandbox
+## in-repo regression test: tests/style-contract.test.mjs "a failed rendered-contrast assertion keeps the frame that failed"
+fixed module: pass; module at e0a049a6 (writes after the checks): fail, "the frame that failed the assertion must be on disk", actual []
