@@ -6345,6 +6345,24 @@ test("Homepage projection keeps the spoiler budget instead of filling the page",
   }
 });
 
+test("film-stills kill switch treats an explicit false value case-insensitively", async () => {
+  const previousSwitch = process.env.DMR_FILM_STILLS_ENABLED;
+  try {
+    for (const value of ["false", "FALSE", "False", " false ", "\tFaLsE\n"]) {
+      process.env.DMR_FILM_STILLS_ENABLED = value;
+      assert.equal(filmStillsServable(), false, `value=${JSON.stringify(value)} must disable stills`);
+      const response = await getFilmStill(new Request("https://example.test/film-stills/truman-light-210.jpg"), {
+        params: Promise.resolve({ file: "truman-light-210.jpg" }),
+      });
+      assert.equal(response.status, 404, `value=${JSON.stringify(value)} must not serve still bytes`);
+      assert.equal(await response.text(), "Not found");
+    }
+  } finally {
+    if (previousSwitch === undefined) delete process.env.DMR_FILM_STILLS_ENABLED;
+    else process.env.DMR_FILM_STILLS_ENABLED = previousSwitch;
+  }
+});
+
 test("the stills off switch cannot be bypassed by preview content", async () => {
   const previousSwitch = process.env.DMR_FILM_STILLS_ENABLED;
   const previousPreview = process.env.DMR_PREVIEW_CONTENT_ENABLED;
