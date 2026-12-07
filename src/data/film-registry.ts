@@ -32,6 +32,10 @@ assertValidFilmRegistry(rawFilmPackages, {
 /** Canonical validated read surface for application routes and projections. */
 export const filmPackages = rawFilmPackages;
 
+/** Production dossiers ride the same door: routes read film data through this
+ *  module only (AGENTS.md boundary), never through src/data/films/* directly. */
+export { getProductionDossier };
+
 /**
  * Research sessions are instruments layered over a validated package, not a
  * second edition. They are exposed here so routes never import film data

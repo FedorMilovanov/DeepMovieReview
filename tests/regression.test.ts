@@ -8449,3 +8449,36 @@ test("the manual reduced-motion switch reaches the same CSS gates as the system 
     "the reduced-motion kill block must keep disabling animations, not only transitions",
   );
 });
+
+test("routes and presentation read film data only through the registry, never raw sources", () => {
+  // AGENTS.md boundary: "Application routes and projections read film data only
+  // through src/data/film-registry.ts. … Do not import either raw source from
+  // routes or presentation components; application reads go through
+  // src/data/film-registry.ts." The boundary was unenforced: four importers
+  // (sitemap, film page, making page, film-article-reading) reached into
+  // src/data/films/production-dossiers directly. They now read the dossier
+  // through the registry door, and this grid keeps the door the only door.
+  // The data layer (src/data/*) and domain layer (src/lib/*) may touch raw
+  // sources — the contract speaks of routes and presentation components.
+  const roots = ["src/app", "src/components"];
+  const violations: string[] = [];
+  for (const root of roots) {
+    for (const entry of readdirSync(root, { recursive: true })) {
+      const file = root + "/" + entry;
+      if (!/\.(ts|tsx)$/.test(file) || !existsSync(file)) continue;
+      const source = readFileSync(file, "utf8");
+      for (const match of source.matchAll(/from\s+["']([^"']+)["']/g)) {
+        const spec = match[1];
+        const raw = /(^|\/)data\/film-fixtures$/.test(spec) ||
+          /(^|\/)data\/films\//.test(spec);
+        if (raw) violations.push(`${file} imports ${spec}`);
+      }
+    }
+  }
+  assert.deepEqual(violations, [],
+    "routes and presentation components must read film data through src/data/film-registry.ts, not raw sources");
+  // The sanctioned door must exist, or the boundary above is just a wall.
+  const registry = readFileSync("src/data/film-registry.ts", "utf8");
+  assert.ok(/export\s*\{\s*getProductionDossier\s*\}|export\s+function\s+getProductionDossier|export\s+const\s+getProductionDossier/.test(registry),
+    "film-registry.ts must expose getProductionDossier so routes have a sanctioned door to dossiers");
+});

@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-import { filmPackages } from "@/data/film-registry";
-import { getProductionDossier } from "@/data/films/production-dossiers";
+import { filmPackages, getProductionDossier } from "@/data/film-registry";
 import { resolveSiteOrigin } from "@/lib/site-publication-policy";
 import { siteIndexingEnabled } from "@/lib/site-indexing";
 

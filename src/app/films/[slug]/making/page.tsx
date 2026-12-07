@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductionDossierView } from "@/components/film-article/production-view";
-import { filmPackages, getFilmPackageBySlug } from "@/data/film-registry";
-import { getProductionDossier } from "@/data/films/production-dossiers";
+import { filmPackages, getFilmPackageBySlug, getProductionDossier } from "@/data/film-registry";
 import { getProductionCoverAsset } from "@/data/film-share-assets";
 import { isPreviewContentEnabled } from "@/data/site-config";
 import { siteIndexingEnabled } from "@/lib/site-indexing";

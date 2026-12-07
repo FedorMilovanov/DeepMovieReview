@@ -4,7 +4,7 @@ import { ArticleView } from "@/components/film-article/article-view";
 import { FilmEntryPlate } from "@/components/film-article/film-entry-plate";
 import { HashTarget } from "@/components/hash-target";
 import { getArticleMeasurementBundle } from "@/data/article-measurements";
-import { getProductionDossier } from "@/data/films/production-dossiers";
+import { getProductionDossier } from "@/data/film-registry";
 import { listSceneStudies } from "@/data/scene-studies";
 import { filmStillsServable } from "@/data/site-config";
 import { projectFilmModule } from "@/lib/film-module-projection";
