@@ -1,6 +1,6 @@
 # 115. Гейты читателя и provenance: что сломано в кандидате #160 и что исправлено
 
-> Статус: аудит и исправления в ветке `arena/9b33a47f-deepmoviereview` (BASE `4fc661bf`, кандидат `34daf42a`; коммиты `32934484` (исправления), `e0a049a6` (доказательства), `26cc5fbf` (кадр #165)). Всё ниже — локальные измерения в песочнице. Это не результат CI и не утверждение о production.
+> Статус: аудит и исправления в ветке `arena/9b33a47f-deepmoviereview` (BASE `4fc661bf`, кандидат `34daf42a`; коммиты `32934484` (исправления), `e0a049a6` (доказательства), `26cc5fbf` (кадр #165), `d8612ad0` (коррекция измерения печати)). Всё ниже — локальные измерения в песочнице. Это не результат CI и не утверждение о production.
 
 ## 0. Окружение и границы
 
@@ -104,13 +104,13 @@ Node 24.23.0, npm 11.21.3, ffmpeg 7.0.2-static (колесо PyPI `imageio-ffmpe
 ## 8. Прежние выводы
 
 - **Подтверждено:** обрезание контрольной суммы на экране (829.9 px при 768 — то же число, что в `e71e126`); тест-сирота; прощение по подстроке хоста; адресный `responded` и отсутствующий `update()`.
-- **Опровергнуто:** «print provenance guard не поглощён». На этой голове печатная половина `e71e126` защищать нечего: `src/styles/article/reading-apparatus.css` убирает приложение с бумаги, полный дайджест не попадает ни на одну из 77 страниц A4. Все именованные ссылки разрешаются (44/44 при FULL); пустой остаётся только ссылка на `#film-evidence-appendix` (`docs/115-AUDIT-EVIDENCE/print-citations.txt`).
+- **Ошибка в моём измерении, исправлена (`d8612ad0`):** «print provenance guard не поглощён; печатная половина `e71e126` защищать нечего; все именованные ссылки разрешаются (44/44)». Первый прогон снимал PDF после `emulateMedia({media:"screen"})` — `page.pdf()` печатает тот лист, который эмулируется в этот момент, — и считал цитаты по `a[href^="#"]`, пропуская ссылки вида `/films/<slug>?spoilers=<level>#evidence-<id>`. На настоящем печатном листе этого дерева 24 ссылки при MINOR и 162 при FULL ведут в скрытое приложение, и ни одна не разрешается. Вывод `e71e126` верен; неверна была моя проверка.
 - **Найдена причина:** «Canonical-reader: pass, но недетерминирован в песочнице… 1 падение / 1 проход на неизменном коде» (`docs/supermax/ACCEPTANCE-MATRIX.md`, строка 80) — причина в сэмплировании гейта, а не в продукте.
 - **Опровергнуто:** «`bundle-tools` локально не выполним (нет ffmpeg ≥ 5.1)» (там же, строки 60 и 85) — ffmpeg 7.0.2 берётся из колеса PyPI, набор проходит 8/8.
 
 ## 9. Открытые вопросы владельцу (не менялось)
 
-- **Досье на бумаге.** Печатать ли приложение — решение владельца. Таблица paper-apparatus (РЕД.99, `2b04d314`, 230 строк) есть только на ветке `origin/arena/dcd061ab-deepmoviereview`.
+- **Досье на бумаге (РЕД.99).** На этой голове печатный лист теряет все ссылки-цитаты: 24 при MINOR и 162 при FULL, ни одна не разрешается, потому что `src/styles/article/reading-apparatus.css:226` скрывает приложение. Вариант с бумажным аппаратом измерен на `origin/arena/dcd061ab-deepmoviereview` @ `c842caaf`: 19/41/156 страниц, 26/109/414 ссылок, все разрешаются; приложение и реестр источников доходят до бумаги. Это не один файл: 1 323 строки новых CSS (paper shell, аппарат, плашка, `fonts.css`) и 9 импортов в `layout.tsx`; ветка отличается от кандидата на 1 211 файл и удаляет 7 тестов. Решение владельца: печатать приложение (большой перенос) или убрать мёртвые ссылки с бумаги (маленькая правка). Ни то, ни другое на этой ветке не сделано.
 - **#161.** При FULL: 10 386 узлов, приложение 8 093, карта доказательств 5 529 — столько же, сколько VERNIER измерил на `9bd677f`.
 - **`src/lib/dive-opening.ts`.** Оставлено как есть (пункт 2 в §19 владельца). У `getDiveFear`/`getDiveMemory` нет прямых тестов и один вызов — `src/app/films/[slug]/dive/page.tsx`; `docs/77-INVESTIGATION-ARCHITECTURE-CONTRACT.md` уже предлагает заменить модуль.
 - **`docs/supermax/ACCEPTANCE-MATRIX.md`.** Два раздела `## 2a` и два `## 2b`; холодный deep-link записан и как снятый, и как «известный дефект под карантином», с устаревшим путём src/lib/reader-initial-anchor.ts. Документ общий, не редактировался.
@@ -129,6 +129,9 @@ node docs/115-AUDIT-EVIDENCE/provenance-tail.mjs
 node docs/115-AUDIT-EVIDENCE/cold-anchor-audit-timing.mjs 1920 1080 300 6
 for i in 1 2 3; do node -e "while(true){}" & done   # нагрузка
 node scripts/canonical-reader-audit.mjs http://127.0.0.1:3212
+PDF_DIR=/tmp/print node docs/115-AUDIT-EVIDENCE/print-citations.mjs   # print media stays on for the PDF
+python3 docs/115-AUDIT-EVIDENCE/print-citations-pdf.py /tmp/print
+python3 docs/115-AUDIT-EVIDENCE/print-pages.py /tmp/print/full.pdf
 ```
 
 ## 11. Файлы доказательств
@@ -137,6 +140,6 @@ node scripts/canonical-reader-audit.mjs http://127.0.0.1:3212
 
 - `provenance-wrap.mjs`, `provenance-tail.mjs` — измерение РЕД.110; выводы `provenance-wrap-34daf42a.txt`, `provenance-wrap-32934484.txt`, `provenance-tail-ab.txt`, снимки `provenance-768-before.png` и `provenance-768-after.png`;
 - `cold-anchor-audit-timing.mjs`, `cold-anchor-10x.mjs` — холодный deep-link; выводы `cold-anchor-timing-quiet.txt`, `cold-anchor-timing-load.txt`, `cold-anchor-timing-quiet-first-run.txt`, `cold-anchor-timing-load-first-run.txt`, `cold-anchor-10x-700ms.txt`;
-- `print-citations.mjs`, `print-citations-pdf.py` — бумага и DOM; вывод `print-citations.txt`;
+- `print-citations.mjs`, `print-citations-pdf.py`, `print-pages.py` — бумага и DOM; выводы `print-citations.txt` (это дерево) и `print-citations-paper-dcd061ab.txt` (вариант с бумажным аппаратом);
 - `rendered-contrast-evidence.mjs` — #165; вывод `rendered-contrast-evidence.txt`;
 - `gates-32934484.txt`, `audit-suites.txt` — гейты и три прогона аудитов.
