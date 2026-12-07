@@ -19,7 +19,10 @@ function findCaptureManifests(directory) {
 
 function inspectDirectory(directory) {
   const manifests = findCaptureManifests(directory);
-  if (!manifests.length) throw new Error(`No *-capture.json manifests found in ${directory}`);
+  const errors = manifests.length ? [] : [{
+    code: "no-capture-manifests",
+    message: `No *-capture.json manifests found in ${directory}`,
+  }];
   const captures = manifests.map(path => {
     const manifest = relative(directory, path);
     try {
@@ -53,6 +56,7 @@ function inspectDirectory(directory) {
   return {
     schema: "dmr-rendered-contrast-batch-inspection/v1",
     directory,
+    errors,
     captures,
     summary: {
       total: captures.length,
@@ -77,7 +81,9 @@ if (!inputPath || extra.length) {
       : inspectContrastCapture(path);
     console.log(JSON.stringify(report, null, 2));
     // Capture-integrity output is intentionally separate from a contrast verdict.
-    const passed = "summary" in report ? report.summary.failed === 0 : report.captureIntegrityPassed;
+    const passed = "summary" in report
+      ? report.summary.failed === 0 && report.errors.length === 0
+      : report.captureIntegrityPassed;
     if (!passed) process.exitCode = 1;
   } catch (error) {
     console.error(error.stack ?? error);
