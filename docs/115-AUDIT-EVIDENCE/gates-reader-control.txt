@@ -1,23 +1,27 @@
-# Gates on the reader-control tree (2026-12-07)
+# Gates on the reader-control tree (2026-12-07, second package)
 
-Tree: `arena/9b33a47f-deepmoviereview` at `ea1a73d` plus the uncommitted reader-control package
-(`src/components/reader-initial-anchor.tsx`, `scripts/canonical-reader-audit.mjs`,
-`scripts/reader-control-audit.mjs`, `scripts/run-regression-tests.mjs`, `tests/regression.test.ts`,
-`tests/test-inventory.test.mjs`, this directory's `reader-control.txt` and `reader-control-run.txt`).
-Sandbox measurement; not a CI result.
+Tree: `arena/9b33a47f-deepmoviereview` at `6a3437d` plus the uncommitted change to
+`scripts/reader-control-audit.mjs` (two hold vocabularies, `navigation-font-blocked`) and this
+directory's `reader-control.txt`, `reader-control-run.txt`, `reader-control-run-candidate.txt`,
+`reader-observer-font-stop.json`, `font-hold-drift.txt`. Sandbox measurement; not a CI result.
 
     npm run typecheck                 exit 0
     npm run lint                      exit 0   284 files, 16 rules, 0 warnings, 0 errors
     npm test                          exit 0   186/186 (.mjs) + 265/265 (.ts, directory-discovered runner)
-    npm run build (preview mode)      exit 0   27 pages, BUILD_ID IKflxuiyKh-uqolRjU5qI
-                                               (built after the last src change; 0 src files newer)
+    npm run build (preview mode)      exit 0   27 pages, BUILD_ID YTiyX1_z-JkUDqxhW9Gpc
+
     canonical-reader-audit.mjs        exit 0   91/91 journeys; cold pass asserts reason === "deadline"
-    reader-control-audit.mjs          exit 1   33 runs, 12 not as expected, 0 harness errors,
-                                               0 page errors — red by design while the product rolls
-                                               back early input (docs/115-AUDIT-EVIDENCE/reader-control.txt)
+    reader-control-audit.mjs          exit 1   36 runs, 12 not as expected, 0 harness errors,
+      this branch                              0 page errors — red by design (pre-hydration rollback)
+    reader-control-audit.mjs          exit 1   36 runs, 12 not as expected, 0 harness errors,
+      NEXUS 7fb74eb (read-only)                 0 page errors — the same pattern
+    SEXTANT reader-observer-font-stop.mjs
+      (unmodified, 3ea3f7f)           exit 0   16 cases, 0 errors, both builds
+    font-hold drift probe                      48 runs, target drift 0 px in every run
 
-Server for the two audits: `npm run start -- -p 3212`, preview-mode build, started after the build and
-not rebuilt while running.
+Candidate build: `arena/13dcd5c0-deepmoviereview` at `7fb74eb`, archived to `/tmp`, `npm ci`,
+preview-mode build `HIwVY3BBDn_sAJk1pWWkE`, 27 pages, served on :3213. Servers were started after
+their builds and not rebuilt while running.
 
-Inventory mutation check: removing `tests/lock-libc.test.mjs` from the `test` script makes
-`tests/test-inventory.test.mjs` fail with 1 failure naming the orphan; `package.json` restored.
+Inventory mutation check (unchanged from the first package): removing `tests/lock-libc.test.mjs` from
+the `test` script makes `tests/test-inventory.test.mjs` fail with 1 failure naming the orphan.

@@ -1,0 +1,66 @@
+no-input                     kept  (expected kept) 3/3 rounds as expected
+    this build publishes no release reason: the deadline cannot be read from its signal
+    landing 182.3px vs 182px, aims 0
+wheel-font-blocked           kept  (expected kept) 3/3 rounds as expected
+    settled 0ms after the input
+    scrollY 17990 -> 18590 -> 18433; target -418.3px -> 270.8px (line 182px)
+    signal settled/null, aims 0
+    inline vocabulary: root scroll-behavior is "" after the run
+navigation-font-blocked      kept  (expected kept) 3/3 rounds as expected
+    scrollY 18205 -> 18805 -> 18649; target -418.2px -> 269.9px (line 182px)
+    signal settled/null, aims 0
+    inline vocabulary: root scroll-behavior is "" after the run
+wheel-during-hold            kept  (expected kept) 3/3 rounds as expected
+    scrollY 18522 -> 19122 -> 19122; target -418.2px -> -418.2px (line 182px)
+    signal settled/null, aims 0
+    inline vocabulary: root scroll-behavior is "" after the run
+swipe-during-hold            kept  (expected kept) 3/3 rounds as expected
+    scrollY 19539 -> 20158 -> 20164; target -445.8px -> -451.8px (line 173.3px)
+    signal settled/null, aims 0
+    inline vocabulary: root scroll-behavior is "" after the run
+wheel-before-hydration       lost  (expected kept) 0/3 rounds as expected
+    scrollY 17612 -> 18212 -> 17612; target -417.7px -> 182.3px (line 182px)
+    signal settled/null, aims 0
+    inline vocabulary: root scroll-behavior is "" after the run
+    ! page script scrolled after the input: scrollIntoView(p#truman-article-camera-film)
+    ! the page ended back on the fragment line of truman-article-camera-film (182.3px) after the reader left it (600px away)
+pagedown-before-hydration    lost  (expected kept) 0/3 rounds as expected
+    scrollY 17612 -> 18236 -> 17612; target -441.7px -> 182.3px (line 182px)
+    signal settled/null, aims 0
+    inline vocabulary: root scroll-behavior is "" after the run
+    ! page script scrolled after the input: scrollIntoView(p#truman-article-camera-film)
+    ! the page ended back on the fragment line of truman-article-camera-film (182.3px) after the reader left it (624px away)
+tab-before-hydration         lost  (expected kept) 0/3 rounds as expected
+    focus stayed on summary. "Подробнее в аналитическом досье"
+    scrollY 17612 -> 20981 -> 17612; target -3186.7px -> 182.3px (line 182px)
+    signal settled/null, aims 0
+    inline vocabulary: root scroll-behavior is "" after the run
+    ! page script scrolled after the input: scrollIntoView(p#truman-article-camera-film)
+    ! the page ended back on the fragment line of truman-article-camera-film (182.3px) after the reader left it (3369px away)
+swipe-before-hydration       lost  (expected kept) 0/3 rounds as expected
+    scrollY 19539 -> 20158 -> 19539; target -445.8px -> 173.2px (line 173.3px)
+    signal settled/null, aims 0
+    inline vocabulary: root scroll-behavior is "" after the run
+    ! page script scrolled after the input: scrollIntoView(p#truman-article-camera-film)
+    ! the page ended back on the fragment line of truman-article-camera-film (173.2px) after the reader left it (619px away)
+control-no-fragment          kept  (expected kept) 3/3 rounds as expected
+    scrollY 0 -> 600 -> 600; target 17194.3px -> 17194.3px (line 182px)
+    signal null/null, aims 0
+    no vocabulary: root scroll-behavior is "auto" after the run
+control-hostile-rollback     lost  (expected lost) 3/3 rounds as expected
+    scrollY 17612 -> 18212 -> 17612; target -417.7px -> 182.3px (line 182px)
+    signal settled/null, aims 0
+    inline vocabulary: root scroll-behavior is "" after the run
+    ! page script scrolled after the input: scrollIntoView(p#truman-article-camera-film)
+    ! the page ended back on the fragment line of truman-article-camera-film (182.3px) after the reader left it (600px away)
+control-guards-neutralized   lost  (expected lost) 3/3 rounds as expected
+    settled 3266ms after the input
+    scrollY 17990 -> 18590 -> 18522; target -418.3px -> 181.8px (line 182px)
+    signal settled/null, aims 0
+    inline vocabulary: root scroll-behavior is "" after the run
+    guards dropped: wheel, touchstart, pointerdown, keydown, hashchange
+    ! page script scrolled after the input: scrollIntoView(p#truman-article-camera-film)
+    ! the page ended back on the fragment line of truman-article-camera-film (181.8px) after the reader left it (600px away)
+    ! the hold released 3266ms after the input, not with it
+
+Reader control: 36 runs, 12 not as expected, 0 harness errors, 0 runs with page errors. Report: /tmp/rc-nexus-full.json

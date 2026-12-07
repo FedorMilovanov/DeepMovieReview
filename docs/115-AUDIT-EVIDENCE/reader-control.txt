@@ -24,7 +24,7 @@ this harness it is already true after a plain navigation, even on a `data:` page
 ## 2. The gate
 `scripts/reader-control-audit.mjs` drives the reader's input itself. Chromium 158.0.8127.0,
 playwright-core 1.64.1, reduced motion, 1280x800 (390x844 for touch), 3 rounds per case, fresh context
-per run, 33 runs, 0 harness errors, 0 page errors.
+per run, 36 runs, 0 harness errors, 0 page errors.
 
 "Control kept" requires all three:
 
@@ -38,11 +38,23 @@ Pre-hydration cases hold the Next script requests, wait for the target and for f
 input, then release the scripts. Font-blocked and hold cases wait for `holding` and for
 `document.fonts.status === "loading"`.
 
-## 3. Results
+Two hold vocabularies are read and judged by the same rules. A build that publishes
+`data-reader-anchor` is held to the full contract (reason, input, aims). A build that publishes no
+dataset and owns the landing only through the smooth scrolling it suppresses is detected by that
+inline `scroll-behavior: auto`, and its release reason is reported as unavailable instead of being
+guessed. "No landing has been held yet" is a third state and is never read as a hold that has ended.
+
+`navigation-font-blocked` starts a second landing while the first font promise is still pending: a
+same-document navigation (`location.hash` — no in-page link is in view at the landing line), then the
+wheel, then the fonts. It is the scenario behind the HashLanding race hypothesis of section 6.
+
+## 3. Results on this branch (`6a3437d`)
 
     case                          phase / input                         verdict  expected  rounds
     no-input                      nothing held, no input               kept     kept      3/3
     wheel-font-blocked            hold mounted, fonts held, wheel +600  kept     kept      3/3
+    navigation-font-blocked       second landing, fonts held, wheel +600
+                                                                        kept     kept      3/3
     wheel-during-hold             hold running, wheel +600              kept     kept      3/3
     swipe-during-hold             hold running, CDP swipe 390x844       kept     kept      3/3
     wheel-before-hydration        scripts held, wheel +600              lost     kept      0/3
@@ -55,16 +67,19 @@ input, then release the scripts. Font-blocked and hold cases wait for `holding` 
     control-guards-neutralized    fonts held, guards dropped, wheel +600
                                                                         lost     lost      3/3
 
-After mount the reader is in control, 9 of 9 input runs:
+After mount the reader is in control, 12 of 12 input runs:
 
-    wheel-font-blocked   settled 1 ms after the input; signal settled/input/wheel, aims 0
-                         scrollY 17990 -> 18590 -> 18433; target -418.3px -> 270.8px (line 182px)
-    wheel-during-hold    settled 0 ms after the input; signal settled/input/wheel, aims 0
-                         scrollY 18522 -> 19122 -> 19122
-    swipe-during-hold    settled 0 ms after the input; signal settled/input/pointerdown, aims 0
-                         scrollY 19539 -> 20135 -> 20138
+    wheel-font-blocked      settled 0 ms after the input; signal settled/input/wheel, aims 0
+                            scrollY 17990 -> 18590 -> 18433; target -418.3px -> 270.8px (line 182px)
+    navigation-font-blocked no page scroll after the wheel; signal settled/hashchange, aims 0
+                            scrollY 18205 -> 18805 -> 18649 (the navigation ended the hold; the wheel
+                            came when no hold existed)
+    wheel-during-hold       settled 0 ms after the input; signal settled/input/wheel, aims 1
+                            scrollY 17612 -> 18212 -> 18212
+    swipe-during-hold       signal settled/input/pointerdown, aims 0
+                            scrollY 19539 -> 20168 -> 20176
 
-(The last `scrollY` step in `wheel-font-blocked` is the released font swap changing the layout above
+(The last `scrollY` step in the font-blocked cases is the released font swap changing the layout above
 the reader with scroll anchoring; no page script scrolled.)
 
 Before hydration the reader is rolled back, 12 of 12 input runs. The hold mounts after the input,
@@ -75,7 +90,7 @@ cannot see it, and aims again; the signal ends `settled/deadline` with `aims 1`:
     pagedown-before-hydration  scrollY 17612 -> 18236 -> 17612; 624px away, back on the line
     tab-before-hydration       scrollY 17612 -> 20981 -> 17612; 3369px away, back on the line
                                focus moved from summary to p#truman-article-camera-film.articleParagraph
-    swipe-before-hydration     scrollY 19539 -> 20064 -> 19539; target -351.8px -> 173.2px (line 173.3px)
+    swipe-before-hydration     scrollY 19539 -> 20163 -> 19539; target -450.8px -> 173.2px (line 173.3px)
 
 The focus move in the Tab case is not the anchor's: `src/components/hash-target.tsx:18` focuses the
 fragment target on mount. Two owners act on a cold deep link after hydration — `ReaderInitialAnchor`
@@ -87,7 +102,7 @@ fragment target on mount. Two owners act on a cold deep link after hydration —
   `settled` and the landing is perfect: the signal alone would have passed it.
 - **Guards neutralised.** The anchor's guards are passive, non-capturing window listeners; dropping
   them turns the passing `wheel-font-blocked` case into a rollback 3/3: the page ends on the fragment
-  line, the signal ends `deadline` with `aims 1` and releases 3.2 s after the input. The pass in
+  line, the signal ends `deadline` with `aims 1` and releases 3.1 s after the input. The pass in
   section 3 is therefore attributable to the guards, and the detector fires when they are absent.
 - **No fragment.** The same wheel on the URL without a hash moves the document by 600 px and nothing
   moves it afterwards; no signal is published.
@@ -106,3 +121,77 @@ fragment target on mount. Two owners act on a cold deep link after hydration —
   quarantined: it exits 1 while the product rolls back.
 - Canonical-reader audit on the same build: 91/91 journeys, exit 0, with the cold pass now asserting
   `reason="deadline"`.
+
+## 6. The same gate on the NEXUS HashLanding candidate
+Candidate: `arena/13dcd5c0-deepmoviereview` at `7fb74eb` (2026-12-07 21:17Z), `src/components/hash-landing.tsx`
+as of `d13c68e` (12:05Z); preview-mode build `HIwVY3BBDn_sAJk1pWWkE`, 27 pages. The branch shares
+ancestor `4fc661b` with #160 and is not a descendant of its head: this is a full-branch screen, not a
+minimal patch. Read-only — the tree was archived to `/tmp` and built there. Raw output:
+`reader-control-run-candidate.txt`.
+
+    36 runs, 12 not as expected, 0 harness errors, 0 page errors — the same pattern as this branch.
+
+    case                          verdict  expected  rounds   what differs
+    no-input                      kept     kept      3/3      landing 182.3px vs 182px; no reason published
+    wheel-font-blocked            kept     kept      3/3      settled 0 ms after the input
+    navigation-font-blocked       kept     kept      3/3      no page scroll after the wheel
+    wheel-during-hold             kept     kept      3/3      settled 0 ms after the input
+    swipe-during-hold             kept     kept      3/3      reader's offset kept, 19539 -> 20158 -> 20164
+    wheel-before-hydration        lost     kept      0/3      rollback, 600px
+    pagedown-before-hydration     lost     kept      0/3      rollback, 624px
+    tab-before-hydration          lost     kept      0/3      rollback, 3369px; focus stayed on the summary
+    swipe-before-hydration        lost     kept      0/3      rollback, 619px
+    control-no-fragment           kept     kept      3/3      root inline scroll-behavior left "auto"
+    control-hostile-rollback      lost     lost      3/3
+    control-guards-neutralized    lost     lost      3/3      guards dropped incl. hashchange; 3266 ms
+
+### The race hypothesis (SUPER MAX, 17:40:45Z)
+"`stop()` does not own an immediate disconnect of the local observer, and the deferred fonts callback
+writes the shared frame without a generation guard — a source-level hypothesis, not a proven runtime
+FAIL; close it with the already-assigned negative controls."
+
+Source, `hash-landing.tsx` at `7fb74eb`: `stop()` (105–113) cancels the frame, restores the behaviour
+and removes the listeners, but the `MutationObserver` created in `begin` (217–222) is disconnected
+only by the next `wait`/`startHolding` that notices `stopped`; the fonts callback (252–256) calls
+`requestAnimationFrame(wait)` unconditionally. Both are guarded one step later — `wait` (239–241),
+`startHolding` (225–227) and `hold` (180) return on `stopped` or on a changed `landingId`.
+
+Runtime, on that build:
+
+- `wheel-font-blocked` — one pending fonts callback, the wheel, then the fonts: kept 3/3, no page
+  scroll after the wheel, the inline behaviour restored with the wheel.
+- `navigation-font-blocked` — a second landing begins while the first fonts promise is pending, the
+  wheel, then the fonts: kept 3/3, no page scroll after the wheel.
+- The detector fires on the same build: hostile rollback 3/3, guards neutralised 3/3.
+
+**Verdict: the hypothesis is not a loss of reader control on this candidate.** What it leaves is a
+lifecycle gap — between `stop()` and font settlement the observer keeps receiving deliveries
+(section 7). On this branch the observer is never disconnected until unmount.
+
+What the candidate does not fix, measured here: input that precedes hydration is rolled back 12/12.
+The Tab case keeps the reader's focus on the summary (an improvement over this branch), and the
+no-fragment control shows the root's inline `scroll-behavior` left at `auto`.
+
+## 7. Observer lifecycle — SEXTANT's `reader-observer-font-stop.mjs`, unmodified
+Probe from `arena/f9156b61-deepmoviereview` at `3ea3f7f`, run against this branch (baseline) and the
+candidate: 16 cases, 0 errors. Raw output: `reader-observer-font-stop.json`.
+
+    build        mode      disconnects before the fonts resolve   after   deliveries before / after
+    this branch  wheel     0                                       0       4 / 5
+    this branch  no-input  0                                       0       3 / 5
+    candidate    wheel     0                                       1       4 / 4
+    candidate    no-input  0                                       1       3 / 3
+
+Before the fonts resolve neither build has disconnected the observer, in wheel mode after the wheel.
+After they resolve the candidate has disconnected it in 8 of 8 and the second sentinel is not
+delivered; this branch never disconnects (8 of 8) and the second sentinel is delivered. In wheel mode
+both builds keep the reader's offset once the fonts resolve — 286–293 px of the 450 px wheel at 768
+and 254–293 px at 1280, the difference being the font swap's scroll anchoring — and neither returns to
+the fragment line.
+
+**The probe's final `scrollY` in no-input mode is not a landing verdict.** It varies between identical
+loads on both builds (target document offset 17794 or 18704 at 1280x900; 16653 or 17282 at 768x900),
+and SEXTANT's own committed runs show the same variation on #160 and on both candidates
+(`baseline/nexus-c811-ab/observer.json`, `baseline/nexus-5e4-ab/observer.json`). Measured directly
+(`font-hold-drift.txt`): the target ends exactly on its line in 48 of 48 runs, the second layout
+included (8 runs). The cause of the layout variation was not established.

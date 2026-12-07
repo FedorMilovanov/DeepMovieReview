@@ -1,0 +1,2837 @@
+{
+  "results": [
+    {
+      "variant": "baseline",
+      "width": 768,
+      "mode": "wheel",
+      "round": 1,
+      "held": 6,
+      "initial": {
+        "y": 16781,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 703.9000000001397,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 906.7000000001863,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 925.3000000000466,
+                "ids": []
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "beforeRelease": {
+        "y": 17231,
+        "behavior": "",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 703.9000000001397,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 906.7000000001863,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 925.3000000000466,
+                "ids": []
+              },
+              {
+                "t": 1113.6000000000931,
+                "ids": []
+              },
+              {
+                "t": 1297.8000000000466,
+                "ids": []
+              },
+              {
+                "t": 1375.4000000001397,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": [
+          {
+            "t": 1165.4000000001397,
+            "trusted": true,
+            "dy": 450
+          }
+        ]
+      },
+      "final": {
+        "y": 17067,
+        "behavior": "",
+        "fonts": "loaded",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 703.9000000001397,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 906.7000000001863,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 925.3000000000466,
+                "ids": []
+              },
+              {
+                "t": 1113.6000000000931,
+                "ids": []
+              },
+              {
+                "t": 1297.8000000000466,
+                "ids": []
+              },
+              {
+                "t": 1375.4000000001397,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              },
+              {
+                "t": 5068.800000000047,
+                "ids": [
+                  "sextant-after-font-release",
+                  "sextant-after-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": [
+          {
+            "t": 1165.4000000001397,
+            "trusted": true,
+            "dy": 450
+          }
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "width": 768,
+      "mode": "wheel",
+      "round": 2,
+      "held": 6,
+      "initial": {
+        "y": 16781,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 576.5,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 914.8000000000466,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 932.5999999998603,
+                "ids": []
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "beforeRelease": {
+        "y": 17231,
+        "behavior": "",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 576.5,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 914.8000000000466,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 932.5999999998603,
+                "ids": []
+              },
+              {
+                "t": 1154.0999999998603,
+                "ids": []
+              },
+              {
+                "t": 1349.6999999999534,
+                "ids": []
+              },
+              {
+                "t": 1418.1999999999534,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": [
+          {
+            "t": 1212.8999999999069,
+            "trusted": true,
+            "dy": 450
+          }
+        ]
+      },
+      "final": {
+        "y": 17074,
+        "behavior": "",
+        "fonts": "loaded",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 576.5,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 914.8000000000466,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 932.5999999998603,
+                "ids": []
+              },
+              {
+                "t": 1154.0999999998603,
+                "ids": []
+              },
+              {
+                "t": 1349.6999999999534,
+                "ids": []
+              },
+              {
+                "t": 1418.1999999999534,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              },
+              {
+                "t": 5259,
+                "ids": [
+                  "sextant-after-font-release",
+                  "sextant-after-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": [
+          {
+            "t": 1212.8999999999069,
+            "trusted": true,
+            "dy": 450
+          }
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "width": 768,
+      "mode": "no-input",
+      "round": 1,
+      "held": 6,
+      "initial": {
+        "y": 16781,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 687.1000000000931,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 871.8000000000466,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 890.1000000000931,
+                "ids": []
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "beforeRelease": {
+        "y": 16781,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 687.1000000000931,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 871.8000000000466,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 890.1000000000931,
+                "ids": []
+              },
+              {
+                "t": 1089.2000000001863,
+                "ids": []
+              },
+              {
+                "t": 1092,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "final": {
+        "y": 16459,
+        "behavior": "",
+        "fonts": "loaded",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 687.1000000000931,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 871.8000000000466,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 890.1000000000931,
+                "ids": []
+              },
+              {
+                "t": 1089.2000000001863,
+                "ids": []
+              },
+              {
+                "t": 1092,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              },
+              {
+                "t": 1633.8000000000466,
+                "ids": []
+              },
+              {
+                "t": 4819.5,
+                "ids": [
+                  "sextant-after-font-release",
+                  "sextant-after-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "width": 768,
+      "mode": "no-input",
+      "round": 2,
+      "held": 6,
+      "initial": {
+        "y": 16781,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 629.6000000000931,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 862.8000000000466,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 883.7000000001863,
+                "ids": []
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "beforeRelease": {
+        "y": 16781,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 629.6000000000931,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 862.8000000000466,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 883.7000000001863,
+                "ids": []
+              },
+              {
+                "t": 1097.4000000001397,
+                "ids": []
+              },
+              {
+                "t": 1106,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "final": {
+        "y": 16459,
+        "behavior": "",
+        "fonts": "loaded",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 629.6000000000931,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 862.8000000000466,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 883.7000000001863,
+                "ids": []
+              },
+              {
+                "t": 1097.4000000001397,
+                "ids": []
+              },
+              {
+                "t": 1106,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              },
+              {
+                "t": 1587.4000000001397,
+                "ids": []
+              },
+              {
+                "t": 4808.700000000186,
+                "ids": [
+                  "sextant-after-font-release",
+                  "sextant-after-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "width": 1280,
+      "mode": "wheel",
+      "round": 1,
+      "held": 6,
+      "initial": {
+        "y": 17978,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 618.5,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 910.5,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 946.1999999999534,
+                "ids": []
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "beforeRelease": {
+        "y": 18428,
+        "behavior": "",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 618.5,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 910.5,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 946.1999999999534,
+                "ids": []
+              },
+              {
+                "t": 1155.6999999999534,
+                "ids": []
+              },
+              {
+                "t": 1368.1999999999534,
+                "ids": []
+              },
+              {
+                "t": 1428,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": [
+          {
+            "t": 1216.5,
+            "trusted": true,
+            "dy": 450
+          }
+        ]
+      },
+      "final": {
+        "y": 18271,
+        "behavior": "",
+        "fonts": "loaded",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 618.5,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 910.5,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 946.1999999999534,
+                "ids": []
+              },
+              {
+                "t": 1155.6999999999534,
+                "ids": []
+              },
+              {
+                "t": 1368.1999999999534,
+                "ids": []
+              },
+              {
+                "t": 1428,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              },
+              {
+                "t": 5203.800000000047,
+                "ids": [
+                  "sextant-after-font-release",
+                  "sextant-after-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": [
+          {
+            "t": 1216.5,
+            "trusted": true,
+            "dy": 450
+          }
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "width": 1280,
+      "mode": "wheel",
+      "round": 2,
+      "held": 6,
+      "initial": {
+        "y": 17978,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 566.8000000000466,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 884.2000000001863,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 903.9000000001397,
+                "ids": []
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "beforeRelease": {
+        "y": 18428,
+        "behavior": "",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 566.8000000000466,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 884.2000000001863,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 903.9000000001397,
+                "ids": []
+              },
+              {
+                "t": 1141.5,
+                "ids": []
+              },
+              {
+                "t": 1354.5,
+                "ids": []
+              },
+              {
+                "t": 1414.4000000001397,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": [
+          {
+            "t": 1197.2000000001863,
+            "trusted": true,
+            "dy": 450
+          }
+        ]
+      },
+      "final": {
+        "y": 18232,
+        "behavior": "",
+        "fonts": "loaded",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 566.8000000000466,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 884.2000000001863,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 903.9000000001397,
+                "ids": []
+              },
+              {
+                "t": 1141.5,
+                "ids": []
+              },
+              {
+                "t": 1354.5,
+                "ids": []
+              },
+              {
+                "t": 1414.4000000001397,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              },
+              {
+                "t": 5218.90000000014,
+                "ids": [
+                  "sextant-after-font-release",
+                  "sextant-after-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": [
+          {
+            "t": 1197.2000000001863,
+            "trusted": true,
+            "dy": 450
+          }
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "width": 1280,
+      "mode": "no-input",
+      "round": 1,
+      "held": 6,
+      "initial": {
+        "y": 17978,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 729.0999999998603,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 970.5999999998603,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 988.3999999999069,
+                "ids": []
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "beforeRelease": {
+        "y": 17978,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 729.0999999998603,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 970.5999999998603,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 988.3999999999069,
+                "ids": []
+              },
+              {
+                "t": 1194.0999999998603,
+                "ids": []
+              },
+              {
+                "t": 1201.5,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "final": {
+        "y": 17600,
+        "behavior": "",
+        "fonts": "loaded",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 729.0999999998603,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 970.5999999998603,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 988.3999999999069,
+                "ids": []
+              },
+              {
+                "t": 1194.0999999998603,
+                "ids": []
+              },
+              {
+                "t": 1201.5,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              },
+              {
+                "t": 1584.2999999998137,
+                "ids": []
+              },
+              {
+                "t": 4907.799999999814,
+                "ids": [
+                  "sextant-after-font-release",
+                  "sextant-after-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "baseline",
+      "width": 1280,
+      "mode": "no-input",
+      "round": 2,
+      "held": 6,
+      "initial": {
+        "y": 17978,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 656.0999999998603,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 923.5999999998603,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 944.2999999998137,
+                "ids": []
+              },
+              {
+                "t": 1142.5,
+                "ids": []
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "beforeRelease": {
+        "y": 17978,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 656.0999999998603,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 923.5999999998603,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 944.2999999998137,
+                "ids": []
+              },
+              {
+                "t": 1142.5,
+                "ids": []
+              },
+              {
+                "t": 1179.6999999999534,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "final": {
+        "y": 17600,
+        "behavior": "",
+        "fonts": "loaded",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 656.0999999998603,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(m=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(m=performance.now())}}",
+            "observes": [
+              {
+                "t": 923.5999999998603,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 944.2999999998137,
+                "ids": []
+              },
+              {
+                "t": 1142.5,
+                "ids": []
+              },
+              {
+                "t": 1179.6999999999534,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              },
+              {
+                "t": 1593.3999999999069,
+                "ids": []
+              },
+              {
+                "t": 4866.799999999814,
+                "ids": [
+                  "sextant-after-font-release",
+                  "sextant-after-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "mode": "wheel",
+      "round": 1,
+      "held": 6,
+      "initial": {
+        "y": 16781,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 629.5,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 807.3999999999069,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 824.3000000000466,
+                "ids": []
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "beforeRelease": {
+        "y": 17231,
+        "behavior": "",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 629.5,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 807.3999999999069,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 824.3000000000466,
+                "ids": []
+              },
+              {
+                "t": 1006.5,
+                "ids": []
+              },
+              {
+                "t": 1176.8000000000466,
+                "ids": []
+              },
+              {
+                "t": 1264.5,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": [
+          {
+            "t": 1057.6000000000931,
+            "trusted": true,
+            "dy": 450
+          }
+        ]
+      },
+      "final": {
+        "y": 17074,
+        "behavior": "",
+        "fonts": "loaded",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 629.5,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 807.3999999999069,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 1,
+            "deliveries": [
+              {
+                "t": 824.3000000000466,
+                "ids": []
+              },
+              {
+                "t": 1006.5,
+                "ids": []
+              },
+              {
+                "t": 1176.8000000000466,
+                "ids": []
+              },
+              {
+                "t": 1264.5,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": [
+          {
+            "t": 1057.6000000000931,
+            "trusted": true,
+            "dy": 450
+          }
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "mode": "wheel",
+      "round": 2,
+      "held": 6,
+      "initial": {
+        "y": 16781,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 583.6999999999534,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 771.1999999999534,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 787.3000000000466,
+                "ids": []
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "beforeRelease": {
+        "y": 17231,
+        "behavior": "",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 583.6999999999534,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 771.1999999999534,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 787.3000000000466,
+                "ids": []
+              },
+              {
+                "t": 967.1000000000931,
+                "ids": []
+              },
+              {
+                "t": 1121.8999999999069,
+                "ids": []
+              },
+              {
+                "t": 1220.8999999999069,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": [
+          {
+            "t": 1009.8999999999069,
+            "trusted": true,
+            "dy": 450
+          }
+        ]
+      },
+      "final": {
+        "y": 17074,
+        "behavior": "",
+        "fonts": "loaded",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 583.6999999999534,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 771.1999999999534,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 1,
+            "deliveries": [
+              {
+                "t": 787.3000000000466,
+                "ids": []
+              },
+              {
+                "t": 967.1000000000931,
+                "ids": []
+              },
+              {
+                "t": 1121.8999999999069,
+                "ids": []
+              },
+              {
+                "t": 1220.8999999999069,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": [
+          {
+            "t": 1009.8999999999069,
+            "trusted": true,
+            "dy": 450
+          }
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "mode": "no-input",
+      "round": 1,
+      "held": 6,
+      "initial": {
+        "y": 16781,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 563.1000000000931,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 766.4000000001397,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 784.8000000000466,
+                "ids": []
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "beforeRelease": {
+        "y": 16781,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 563.1000000000931,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 766.4000000001397,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 784.8000000000466,
+                "ids": []
+              },
+              {
+                "t": 965.6999999999534,
+                "ids": []
+              },
+              {
+                "t": 968.1999999999534,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "final": {
+        "y": 17088,
+        "behavior": "",
+        "fonts": "loaded",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 563.1000000000931,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 766.4000000001397,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 1,
+            "deliveries": [
+              {
+                "t": 784.8000000000466,
+                "ids": []
+              },
+              {
+                "t": 965.6999999999534,
+                "ids": []
+              },
+              {
+                "t": 968.1999999999534,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 768,
+      "mode": "no-input",
+      "round": 2,
+      "held": 6,
+      "initial": {
+        "y": 16781,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 610.5999999998603,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 811.7999999998137,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 828.6999999999534,
+                "ids": []
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "beforeRelease": {
+        "y": 16781,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 610.5999999998603,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 811.7999999998137,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 828.6999999999534,
+                "ids": []
+              },
+              {
+                "t": 1015.0999999998603,
+                "ids": []
+              },
+              {
+                "t": 1022.1999999999534,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "final": {
+        "y": 16459,
+        "behavior": "",
+        "fonts": "loaded",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 610.5999999998603,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 811.7999999998137,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 1,
+            "deliveries": [
+              {
+                "t": 828.6999999999534,
+                "ids": []
+              },
+              {
+                "t": 1015.0999999998603,
+                "ids": []
+              },
+              {
+                "t": 1022.1999999999534,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 1280,
+      "mode": "wheel",
+      "round": 1,
+      "held": 6,
+      "initial": {
+        "y": 17978,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 601,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 1003.1999999999534,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 1019.3000000000466,
+                "ids": []
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "beforeRelease": {
+        "y": 18428,
+        "behavior": "",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 601,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 1003.1999999999534,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 1019.3000000000466,
+                "ids": []
+              },
+              {
+                "t": 1218.9000000001397,
+                "ids": []
+              },
+              {
+                "t": 1412,
+                "ids": []
+              },
+              {
+                "t": 1488.5,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": [
+          {
+            "t": 1273.3000000000466,
+            "trusted": true,
+            "dy": 450
+          }
+        ]
+      },
+      "final": {
+        "y": 18232,
+        "behavior": "",
+        "fonts": "loaded",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 601,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 1003.1999999999534,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 1,
+            "deliveries": [
+              {
+                "t": 1019.3000000000466,
+                "ids": []
+              },
+              {
+                "t": 1218.9000000001397,
+                "ids": []
+              },
+              {
+                "t": 1412,
+                "ids": []
+              },
+              {
+                "t": 1488.5,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": [
+          {
+            "t": 1273.3000000000466,
+            "trusted": true,
+            "dy": 450
+          }
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 1280,
+      "mode": "wheel",
+      "round": 2,
+      "held": 6,
+      "initial": {
+        "y": 17978,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 679.1000000000931,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 912.3000000000466,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 928.1000000000931,
+                "ids": []
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "beforeRelease": {
+        "y": 18428,
+        "behavior": "",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 679.1000000000931,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 912.3000000000466,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 928.1000000000931,
+                "ids": []
+              },
+              {
+                "t": 1125.3999999999069,
+                "ids": []
+              },
+              {
+                "t": 1291.8000000000466,
+                "ids": []
+              },
+              {
+                "t": 1377.8000000000466,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": [
+          {
+            "t": 1173.6999999999534,
+            "trusted": true,
+            "dy": 450
+          }
+        ]
+      },
+      "final": {
+        "y": 18271,
+        "behavior": "",
+        "fonts": "loaded",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 679.1000000000931,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 912.3000000000466,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 1,
+            "deliveries": [
+              {
+                "t": 928.1000000000931,
+                "ids": []
+              },
+              {
+                "t": 1125.3999999999069,
+                "ids": []
+              },
+              {
+                "t": 1291.8000000000466,
+                "ids": []
+              },
+              {
+                "t": 1377.8000000000466,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": [
+          {
+            "t": 1173.6999999999534,
+            "trusted": true,
+            "dy": 450
+          }
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 1280,
+      "mode": "no-input",
+      "round": 1,
+      "held": 6,
+      "initial": {
+        "y": 17978,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 609.7999999998137,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 868.2999999998137,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 893.0999999998603,
+                "ids": []
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "beforeRelease": {
+        "y": 17978,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 609.7999999998137,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 868.2999999998137,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 893.0999999998603,
+                "ids": []
+              },
+              {
+                "t": 1120.2999999998137,
+                "ids": []
+              },
+              {
+                "t": 1122.7999999998137,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "final": {
+        "y": 18510,
+        "behavior": "",
+        "fonts": "loaded",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 609.7999999998137,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 868.2999999998137,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 1,
+            "deliveries": [
+              {
+                "t": 893.0999999998603,
+                "ids": []
+              },
+              {
+                "t": 1120.2999999998137,
+                "ids": []
+              },
+              {
+                "t": 1122.7999999998137,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "pageErrors": []
+    },
+    {
+      "variant": "candidate",
+      "width": 1280,
+      "mode": "no-input",
+      "round": 2,
+      "held": 6,
+      "initial": {
+        "y": 17978,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 550.9000000001397,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 812.5,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 830,
+                "ids": []
+              },
+              {
+                "t": 993.4000000001397,
+                "ids": []
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "beforeRelease": {
+        "y": 17978,
+        "behavior": "auto",
+        "fonts": "loading",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 550.9000000001397,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 812.5,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": [
+              {
+                "t": 830,
+                "ids": []
+              },
+              {
+                "t": 993.4000000001397,
+                "ids": []
+              },
+              {
+                "t": 1027.4000000001397,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "final": {
+        "y": 18510,
+        "behavior": "",
+        "fonts": "loaded",
+        "observers": [
+          {
+            "id": 0,
+            "callback": "(entries) => {\n      const newDocumentElement = entries.some((entry) => Array.from(entry.addedNodes).includes(this.document.documentElement));\n      if (!newDocumentElement)\n      ",
+            "observes": [
+              {
+                "t": 550.9000000001397,
+                "target": "#document",
+                "options": {
+                  "childList": true
+                }
+              }
+            ],
+            "disconnects": 0,
+            "deliveries": []
+          },
+          {
+            "id": 1,
+            "callback": "e=>{for(let t of e){for(let e of t.addedNodes)1===e.nodeType&&(o=performance.now());for(let e of t.removedNodes)1===e.nodeType&&(o=performance.now())}}",
+            "observes": [
+              {
+                "t": 812.5,
+                "target": "BODY",
+                "options": {
+                  "childList": true,
+                  "subtree": true
+                }
+              }
+            ],
+            "disconnects": 1,
+            "deliveries": [
+              {
+                "t": 830,
+                "ids": []
+              },
+              {
+                "t": 993.4000000001397,
+                "ids": []
+              },
+              {
+                "t": 1027.4000000001397,
+                "ids": [
+                  "sextant-before-font-release",
+                  "sextant-before-font-release"
+                ]
+              }
+            ]
+          }
+        ],
+        "wheel": []
+      },
+      "pageErrors": []
+    }
+  ],
+  "errors": []
+}

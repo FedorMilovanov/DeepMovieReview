@@ -1,0 +1,81 @@
+# Cold deep link with the fonts held until the hold has mounted: where does the target end? (2026-12-07)
+
+Scenario of SEXTANT's `reader-observer-font-stop.mjs` in its no-input mode, measured directly
+instead of through the probe's final `scrollY`: `/films/the-truman-show?spoilers=full#truman-article-camera-film`,
+Chromium 158.0.8127.0, reduced motion, height 900, `.woff2` requests held until the hold has mounted
+(`document.fonts.status === "loading"` and the root's inline `scroll-behavior: auto`), a sentinel
+element appended to `main` and removed, then the fonts released; 3.5 s of sampling; the target's
+viewport top against `scroll-padding-top + scroll-margin-block-start`.
+
+Builds: `this branch` = `arena/9b33a47f-deepmoviereview` at `6a3437d` (BUILD_ID `YTiyX1_z-JkUDqxhW9Gpc`);
+`candidate` = `arena/13dcd5c0-deepmoviereview` at `7fb74eb` (BUILD_ID `HIwVY3BBDn_sAJk1pWWkE`).
+
+## Result
+48 runs, target drift at the end: ['0'] px in every run. The two layouts that
+appear in the probe's final `scrollY` (target document offset 17794 or 18704 at 1280x900; 16653 or
+17282 at 768x900) both land exactly on the line: 8 of the 48 runs ended in the
+second layout, all with drift 0. The final `scrollY` of that probe is therefore not a landing verdict.
+
+The layout difference was not localised. Font routes and font-face states were identical in all 12
+runs of the third batch, the variant run included:
+  routes: inter-cyrillic-wght-no:ok,oswald-latin-wght-norm:ok,jetbrains-mono-latin-w:ok,jetbrains-mono-cyrilli:ok,inter-latin-wght-norma:ok,oswald-cyrillic-wght-n:ok
+  faces:  Inter Vari:unloaded Inter Vari:loaded Inter Vari:unloaded Inter Vari:unloaded Inter Vari:unloaded Inter Vari:unloaded Inter Vari:loaded Oswald Var:unloaded Oswald Var:loaded Oswald Var:unloaded Oswald Var:unloaded Oswald Var:loaded JetBrains :unloaded JetBrains :loaded JetBrains :unloaded JetBrains :unloaded JetBrains :unloaded JetBrains :loaded
+Two further probes without scroll instrumentation (28 + 20 runs) saw only the 17794 layout.
+
+Note: every run reports one page error, `Failed to execute 'observe' on 'MutationObserver': parameter
+1 is not of type 'Node'` — the probe's own init script observing `document.documentElement` before it
+exists. It is not a page error of either build; the gate's instrument and SEXTANT's probe report none.
+
+## Runs
+candidate 768 r1: before y=16781 top=194/194 -> last y=16459 top=194/194 drift=0 | off null..null | aims - | scrolls 598@16781,1099@16618,1197@16459 | page errors 1 (the probe's own init script, see note)
+candidate 768 r2: before y=16781 top=194/194 -> last y=16459 top=194/194 drift=0 | off null..null | aims - | scrolls 604@16781,1074@16618,1201@16459 | page errors 1 (the probe's own init script, see note)
+candidate 768 r3: before y=16781 top=194/194 -> last y=16459 top=194/194 drift=0 | off null..null | aims - | scrolls 611@16781,1101@16618,1225@16459 | page errors 1 (the probe's own init script, see note)
+candidate 768 r4: before y=16781 top=194/194 -> last y=17088 top=194/194 drift=0 | off null..null | aims - | scrolls 615@16781,1084@16619,1282@17088 | page errors 1 (the probe's own init script, see note)
+candidate 768 r5: before y=16781 top=194/194 -> last y=16459 top=194/194 drift=0 | off null..null | aims - | scrolls 654@16781,1196@16618,1311@16459 | page errors 1 (the probe's own init script, see note)
+candidate 768 r6: before y=16781 top=194/194 -> last y=16459 top=194/194 drift=0 | off null..null | aims - | scrolls 559@16781,1043@16618,1159@16459 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r1: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims 1335@17781 | scrolls 555@17978,1123@17781,1351@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r2: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 696@17978,1154@17781,1237@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r3: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 646@17978,1253@17781,1342@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r4: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 845@17978,1204@17781,1281@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r5: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 702@17978,1167@17781,1245@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r6: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 769@17978,1264@17600 | page errors 1 (the probe's own init script, see note)
+this branch 768 r1: before y=16781 top=194/194 -> last y=16459 top=194/194 drift=0 | off null..null | aims - | scrolls 695@16781,1179@16618,1294@16459 | page errors 1 (the probe's own init script, see note)
+this branch 768 r2: before y=16781 top=194/194 -> last y=16459 top=194/194 drift=0 | off null..null | aims - | scrolls 678@16781,1200@16618,1288@16459 | page errors 1 (the probe's own init script, see note)
+this branch 768 r3: before y=16781 top=194/194 -> last y=17088 top=194/194 drift=0 | off null..null | aims - | scrolls 666@16781,1229@16624,1399@17088 | page errors 1 (the probe's own init script, see note)
+this branch 768 r4: before y=16781 top=194/194 -> last y=16459 top=194/194 drift=0 | off null..null | aims - | scrolls 705@16781,1180@16618,1277@16459 | page errors 1 (the probe's own init script, see note)
+this branch 768 r5: before y=16781 top=194/194 -> last y=16459 top=194/194 drift=0 | off null..null | aims - | scrolls 718@16781,1232@16618,1310@16459 | page errors 1 (the probe's own init script, see note)
+this branch 768 r6: before y=16781 top=194/194 -> last y=16459 top=194/194 drift=0 | off null..null | aims - | scrolls 625@16781,1157@16618,1284@16459 | page errors 1 (the probe's own init script, see note)
+this branch 1280 r1: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 805@17978,1290@17781,1379@17600 | page errors 1 (the probe's own init script, see note)
+this branch 1280 r2: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 804@17978,1231@17781,1298@17600 | page errors 1 (the probe's own init script, see note)
+this branch 1280 r3: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 774@17978,1294@17781,1386@17600 | page errors 1 (the probe's own init script, see note)
+this branch 1280 r4: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 773@17978,1226@17781,1304@17600 | page errors 1 (the probe's own init script, see note)
+this branch 1280 r5: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 777@17978,1236@17781,1314@17600 | page errors 1 (the probe's own init script, see note)
+this branch 1280 r6: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 666@17978,1279@17781,1373@17600 | page errors 1 (the probe's own init script, see note)
+
+# 1280x900, candidate, MutationObserver wrapper (12 runs)
+candidate 1280 r1: before y=17978 top=194/194 -> last y=18510 top=194/194 drift=0 | off null..null | aims - | scrolls 867@17978,1485@17821,1590@18510 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r2: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 649@17978,1383@17781,1488@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r3: before y=17978 top=194/194 -> last y=18510 top=194/194 drift=0 | off null..null | aims - | scrolls 786@17978,1456@17821,1647@18510 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r4: before y=17978 top=194/194 -> last y=18510 top=194/194 drift=0 | off null..null | aims - | scrolls 645@17978,1263@17815,1391@18510 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r5: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 643@17978,1251@17781,1336@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r6: before y=17978 top=194/194 -> last y=18510 top=194/194 drift=0 | off null..null | aims - | scrolls 718@17978,1147@17815,1253@18510 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r7: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 579@17978,1139@17781,1217@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r8: before y=17978 top=194/194 -> last y=18510 top=194/194 drift=0 | off null..null | aims - | scrolls 658@17978,1073@17821,1183@18510 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r9: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 738@17978,1186@17781,1252@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r10: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 579@17978,1133@17781,1234@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r11: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 657@17978,1071@17781,1140@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r12: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 694@17978,1117@17781,1160@17600 | page errors 1 (the probe's own init script, see note)
+
+# 1280x900, candidate, with font states and route outcomes (12 runs)
+candidate 1280 r1: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 814@17978,1329@17781,1422@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r2: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 718@17978,1373@17781,1462@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r3: before y=17978 top=194/194 -> last y=18510 top=194/194 drift=0 | off null..null | aims - | scrolls 761@17978,1448@17821,1576@18510 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r4: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 705@17978,1191@17781,1269@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r5: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 839@17978,1386@17781,1471@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r6: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 844@17978,1345@17781,1431@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r7: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 783@17978,1262@17781,1353@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r8: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 733@17978,1257@17939,1392@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r9: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 973@17978,1401@17781,1506@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r10: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 900@17978,1484@17781,1621@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r11: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 748@17978,1495@17781,1616@17600 | page errors 1 (the probe's own init script, see note)
+candidate 1280 r12: before y=17978 top=194/194 -> last y=17600 top=194/194 drift=0 | off null..null | aims - | scrolls 972@17978,1394@17781,1474@17600 | page errors 1 (the probe's own init script, see note)
