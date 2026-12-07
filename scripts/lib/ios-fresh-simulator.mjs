@@ -51,7 +51,12 @@ export async function withFreshGestureSimulator({ original, simulatorApp, ci, di
   // Stop the first device only after its automation preference has been restored
   // by the caller, so the two Simulators cannot compete for CPU/display input.
   gracefullyQuitSimulator(run);
-  run("xcrun", ["simctl", "shutdown", original.udid], { encoding: "utf8", timeout: 120000 });
+  try {
+    run("xcrun", ["simctl", "shutdown", original.udid], { encoding: "utf8", timeout: 120000 });
+  } catch (error) {
+    const detail = `${error?.stdout ?? ""}${error?.stderr ?? ""}${error?.message ?? ""}`;
+    if (!/current state:\s*Shutdown/i.test(detail)) throw error;
+  }
   diagnostic({ phase: "original-shutdown", originalUdid: original.udid });
   let udid, primaryError, result;
   try {

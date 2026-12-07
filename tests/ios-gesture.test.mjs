@@ -523,6 +523,18 @@ test("fresh CI Simulator runs the complete callback once, uses another UDID and 
   fake = makeRunner();
   await assert.rejects(withFreshGestureSimulator(config, async () => { callbacks++; throw new Error("strict second run failed"); }, fake), /strict second run failed/);
   assert.equal(callbacks, 1); assert.ok(fake.calls.some(call => call[2] === "delete" && call[3] === created));
+  // An original device that was already shutdown by Simulator.app quit (SimError 405) is accepted.
+  fake = makeRunner();
+  const originalRun = fake.run;
+  fake.run = (command, args) => {
+    if (args[1] === "shutdown" && args[2] === original.udid) {
+      fake.calls.push([command, ...args]);
+      throw Object.assign(new Error("Unable to shutdown device in current state: Shutdown"), { stdout: "", stderr: "" });
+    }
+    return originalRun(command, args);
+  };
+  const alreadyShutdownResult = await withFreshGestureSimulator(config, async device => { assert.equal(device.udid, created); return "shutdown pass"; }, fake);
+  assert.equal(alreadyShutdownResult, "shutdown pass");
   fake = makeRunner((_command, args) => args[1] === "delete");
   await assert.rejects(withFreshGestureSimulator(config, async () => "pass", fake), /fake simctl failure/);
   fake = makeRunner();
