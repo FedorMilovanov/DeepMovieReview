@@ -1,0 +1,19 @@
+{
+  "base": {
+    "ref": "main",
+    "repo": "FedorMilovanov/DeepMovieReview",
+    "sha": "4fc661bfb564318bee37c0df771a5e32c9069dd6"
+  },
+  "head": {
+    "ref": "arena/79915da1-deepmoviereview",
+    "repo": "FedorMilovanov/DeepMovieReview",
+    "sha": "34daf42a174e0e5bccaf9e90be41262a026207b6"
+  },
+  "html_url": "https://github.com/FedorMilovanov/DeepMovieReview/pull/160",
+  "merged": false,
+  "merged_at": null,
+  "number": 160,
+  "state": "open",
+  "title": "Интеграционный кандидат: десять веток → один кандидат без потери фич",
+  "capturedDateUtc": "2026-12-06"
+}

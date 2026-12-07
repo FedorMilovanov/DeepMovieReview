@@ -1,0 +1,341 @@
+{
+  "baseRefName": "main",
+  "headRefName": "arena/79915da1-deepmoviereview",
+  "headRefOid": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "mergeStateStatus": "UNSTABLE",
+  "mergedAt": null,
+  "number": 160,
+  "state": "OPEN",
+  "statusCheckRollup": [
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:36:03Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416646",
+      "name": "app-shell",
+      "startedAt": "2026-12-06T20:12:10Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:12:44Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696129007/job/146229408142",
+      "name": "Analyze (actions)",
+      "startedAt": "2026-12-06T20:12:08Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:13:05Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132834/job/146229416930",
+      "name": "Gitleaks full-history scan",
+      "startedAt": "2026-12-06T20:12:32Z",
+      "status": "COMPLETED",
+      "workflowName": "Secret scanning"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:13:08Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696129007/job/146229408156",
+      "name": "Analyze (javascript-typescript)",
+      "startedAt": "2026-12-06T20:12:08Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:12:54Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696129007/job/146229407736",
+      "name": "Analyze (python)",
+      "startedAt": "2026-12-06T20:12:08Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:19:13Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416876",
+      "name": "Accessibility axe (three engines)",
+      "startedAt": "2026-12-06T20:12:46Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:23:09Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416868",
+      "name": "Actual AT (macos-15)",
+      "startedAt": "2026-12-06T20:12:10Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:29:26Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416983",
+      "name": "Actual AT (windows-2022)",
+      "startedAt": "2026-12-06T20:27:16Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:37:25Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416961",
+      "name": "Swift CodeQL (native test harness)",
+      "startedAt": "2026-12-06T20:22:18Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:41:23Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416937",
+      "name": "Full CodeQL (javascript)",
+      "startedAt": "2026-12-06T20:39:53Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:23:17Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416942",
+      "name": "Full CodeQL (python)",
+      "startedAt": "2026-12-06T20:22:19Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:28:33Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416912",
+      "name": "Full CodeQL (actions)",
+      "startedAt": "2026-12-06T20:27:40Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:25:53Z",
+      "conclusion": "FAILURE",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416925",
+      "name": "Native iOS Safari",
+      "startedAt": "2026-12-06T20:13:19Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:22:59Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416893",
+      "name": "Rendered contrast (chromium)",
+      "startedAt": "2026-12-06T20:12:46Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:22:18Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416862",
+      "name": "Rendered contrast (firefox)",
+      "startedAt": "2026-12-06T20:12:10Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:27:00Z",
+      "conclusion": "FAILURE",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47696132753/job/146229416807",
+      "name": "Rendered contrast (webkit)",
+      "startedAt": "2026-12-06T20:12:09Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:13:44Z",
+      "conclusion": "NEUTRAL",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/runs/146229953872",
+      "name": "Prior iOS forensic (historical only)",
+      "startedAt": "2026-12-06T20:13:44Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:12:38Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/runs/146229560013",
+      "name": "CodeQL",
+      "startedAt": "2026-12-06T20:12:34Z",
+      "status": "COMPLETED",
+      "workflowName": ""
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:19:07Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/runs/146231714164",
+      "name": "Accessibility evidence (axe)",
+      "startedAt": "2026-12-06T20:19:01Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:29:21Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/runs/146235106974",
+      "name": "Accessibility evidence (chrome-nvda)",
+      "startedAt": "2026-12-06T20:29:19Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:22:50Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/runs/146232983424",
+      "name": "Accessibility evidence (contrast-chromium)",
+      "startedAt": "2026-12-06T20:22:47Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:22:09Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/runs/146232746038",
+      "name": "Accessibility evidence (contrast-firefox)",
+      "startedAt": "2026-12-06T20:22:05Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:26:52Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/runs/146234324529",
+      "name": "Accessibility evidence (contrast-webkit)",
+      "startedAt": "2026-12-06T20:26:49Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:24:43Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/runs/146233631219",
+      "name": "Accessibility evidence (ios-gesture)",
+      "startedAt": "2026-12-06T20:24:42Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:24:41Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/runs/146233621369",
+      "name": "Accessibility evidence (ios-safari)",
+      "startedAt": "2026-12-06T20:24:40Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:35:37Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/runs/146237166464",
+      "name": "Accessibility evidence (native-historical)",
+      "startedAt": "2026-12-06T20:35:33Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:23:01Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/runs/146233024974",
+      "name": "Accessibility evidence (safari-voiceover)",
+      "startedAt": "2026-12-06T20:22:54Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:28:27Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/runs/146234832285",
+      "name": "Security evidence (actions-codeql)",
+      "startedAt": "2026-12-06T20:28:26Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:41:19Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/runs/146239028387",
+      "name": "Security evidence (javascript-codeql)",
+      "startedAt": "2026-12-06T20:41:17Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:23:11Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/runs/146233111761",
+      "name": "Security evidence (python-codeql)",
+      "startedAt": "2026-12-06T20:23:09Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:37:06Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/FedorMilovanov/DeepMovieReview/runs/146237669400",
+      "name": "Security evidence (swift-codeql)",
+      "startedAt": "2026-12-06T20:37:05Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "StatusContext",
+      "context": "Vercel",
+      "startedAt": "2026-12-06T20:12:33Z",
+      "state": "SUCCESS",
+      "targetUrl": "https://vercel.com/viktorcoy2012-4563/deepmoviereview-preview/Gwv8bBqt22pHdVEhRUq2iCuAR54m"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-06T20:12:33Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://vercel.com/github",
+      "name": "Vercel Preview Comments",
+      "startedAt": "2026-12-06T20:12:33Z",
+      "status": "COMPLETED",
+      "workflowName": ""
+    }
+  ],
+  "title": "Интеграционный кандидат: десять веток → один кандидат без потери фич",
+  "url": "https://github.com/FedorMilovanov/DeepMovieReview/pull/160",
+  "capturedDateUtc": "2026-12-06"
+}

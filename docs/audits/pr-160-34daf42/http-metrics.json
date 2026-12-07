@@ -1,0 +1,90 @@
+{
+  "probe": "http-payload",
+  "encodingNote": "fetch decompresses the HTTP response; gzipBytes is a local gzipSync estimate, not a wire-byte capture.",
+  "baselineUrl": "http://127.0.0.1:3240",
+  "candidateUrl": "http://127.0.0.1:3243",
+  "baselineRevision": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+  "candidateRevision": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "baseline": {
+    "/films/the-truman-show/article?spoilers=full": {
+      "requestedUrl": "http://127.0.0.1:3240/films/the-truman-show/article?spoilers=full",
+      "firstStatus": 200,
+      "location": null,
+      "finalStatus": 200,
+      "finalUrl": "http://127.0.0.1:3240/films/the-truman-show/article?spoilers=full",
+      "contentEncoding": "gzip",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show/article",
+      "utf16CodeUnits": 321309,
+      "utf8Bytes": 432945,
+      "gzipBytes": 83721,
+      "sha256": "082da5727d3f7e1b9a9664fc571a346cb1de7769286dc26addfe9dcb3b32d0a9"
+    },
+    "/films/the-truman-show?spoilers=full": {
+      "requestedUrl": "http://127.0.0.1:3240/films/the-truman-show?spoilers=full",
+      "firstStatus": 200,
+      "location": null,
+      "finalStatus": 200,
+      "finalUrl": "http://127.0.0.1:3240/films/the-truman-show?spoilers=full",
+      "contentEncoding": "gzip",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "utf16CodeUnits": 1219189,
+      "utf8Bytes": 1563641,
+      "gzipBytes": 175043,
+      "sha256": "25a2b4abd77ef52baa3d1122ba3b07424e4c5d0273f1d5d42a709f8dfa67da8b"
+    },
+    "/films/the-truman-show": {
+      "requestedUrl": "http://127.0.0.1:3240/films/the-truman-show",
+      "firstStatus": 200,
+      "location": null,
+      "finalStatus": 200,
+      "finalUrl": "http://127.0.0.1:3240/films/the-truman-show",
+      "contentEncoding": "gzip",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "utf16CodeUnits": 147082,
+      "utf8Bytes": 183966,
+      "gzipBytes": 29874,
+      "sha256": "0b496921a34a0274e9b09f2280fb944ff7ccb602a0ea0c7ac83983377f2566d5"
+    }
+  },
+  "candidate": {
+    "/films/the-truman-show/article?spoilers=full": {
+      "requestedUrl": "http://127.0.0.1:3243/films/the-truman-show/article?spoilers=full",
+      "firstStatus": 308,
+      "location": "/films/the-truman-show?spoilers=full",
+      "finalStatus": 200,
+      "finalUrl": "http://127.0.0.1:3243/films/the-truman-show?spoilers=full",
+      "contentEncoding": "gzip",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "utf16CodeUnits": 1788394,
+      "utf8Bytes": 2330726,
+      "gzipBytes": 292212,
+      "sha256": "edc0222a573fe7bcea1cc769d65adec40baef4447a7750cf33f853de5aa9cca6"
+    },
+    "/films/the-truman-show?spoilers=full": {
+      "requestedUrl": "http://127.0.0.1:3243/films/the-truman-show?spoilers=full",
+      "firstStatus": 200,
+      "location": null,
+      "finalStatus": 200,
+      "finalUrl": "http://127.0.0.1:3243/films/the-truman-show?spoilers=full",
+      "contentEncoding": "gzip",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "utf16CodeUnits": 1788394,
+      "utf8Bytes": 2330726,
+      "gzipBytes": 292212,
+      "sha256": "edc0222a573fe7bcea1cc769d65adec40baef4447a7750cf33f853de5aa9cca6"
+    },
+    "/films/the-truman-show": {
+      "requestedUrl": "http://127.0.0.1:3243/films/the-truman-show",
+      "firstStatus": 200,
+      "location": null,
+      "finalStatus": 200,
+      "finalUrl": "http://127.0.0.1:3243/films/the-truman-show",
+      "contentEncoding": "gzip",
+      "canonical": "https://deepwaters.example.test/films/the-truman-show",
+      "utf16CodeUnits": 194121,
+      "utf8Bytes": 241467,
+      "gzipBytes": 41406,
+      "sha256": "a037dfe57791066d9834f1da3855e67b3a47b9a447749278a0a4f308bda8930c"
+    }
+  }
+}

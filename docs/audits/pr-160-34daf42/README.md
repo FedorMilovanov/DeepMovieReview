@@ -1,0 +1,84 @@
+# PR #160 — точечный runtime-аудит точной головы
+
+**Репозиторий:** `FedorMilovanov/DeepMovieReview`
+
+**PR:** [#160](https://github.com/FedorMilovanov/DeepMovieReview/pull/160)
+
+**Base:** `main` / `4fc661bfb564318bee37c0df771a5e32c9069dd6`
+
+**Проверяемая голова:** [`34daf42a174e0e5bccaf9e90be41262a026207b6`](https://github.com/FedorMilovanov/DeepMovieReview/commit/34daf42a174e0e5bccaf9e90be41262a026207b6), ветка PR `arena/79915da1-deepmoviereview`
+
+**Дата снимка PR/CI:** 2026-12-06 UTC (`pr160-refs.json`, `pr160-checks.json`)
+
+**Рабочая ветка этого аудита:** `arena/137d576f-deepmoviereview`; PR #160 и его ветка не изменялись.
+
+## Вывод
+
+На точной голове PR воспроизводятся два отдельных runtime-дефекта:
+
+1. **Сигнал Save-Data игнорируется для видео первого экрана.** При `navigator.connection.saveData === true` и `effectiveType === "2g"` Chromium всё равно получил три полных MP4-ответа — **9 207 094 байта суммарно**. Это локальный Chromium-прогон с внедрённым Network Information API, не тест реального оператора/устройства.
+2. **Отмена начального якорного удержания не отключает `MutationObserver`.** Пробник подтвердил вызов `stop()` после пользовательского колеса, удаление всех пяти соответствующих window-listeners и callback того же observer после последующей DOM-мутации. Наблюдатель остаётся привязан к `body` до размонтирования компонента. Наличие лишнего callback доказано; пользовательское замедление или значимый расход CPU **не измерялись**.
+
+Контролируемая проверка focus/hash после 1,2-секундной задержки скриптов **прошла на кандидате**: после гидратации фокус на `#truman-article-bonds`, ошибка положения относительно CSS scroll offset — `0.25125 px` при допуске `2 px`. Это candidate-only проверка: базовая страница по каноническому URL не содержит этот article anchor, поэтому это не A/B-доказательство улучшения.
+
+У HTML маршрута `?spoilers=full` gzip-оценка локального повторного сжатия выросла с **175 043 B** на baseline до **292 212 B** на кандидате (`+117 169 B`, около `+67%`). Это **сигнал для бюджетного/performance follow-up, не доказанный дефект**: страницы содержат разный объём и набор контента, репозиторный предел для данного HTML-маршрута не найден, фактические wire bytes и LCP здесь не измерялись.
+
+**PR не готов к признанию merge-ready:** снимок exact-head CI показывает `Native iOS Safari` и `Rendered contrast (webkit)` как `FAILURE`; общий merge state — `UNSTABLE`. Причина падений по доступным локальным данным окончательно не установлена. Локальные расследования ограничены: `xcrun` завершился `ETIMEDOUT`, а WebKit pixel probe увидел opacity `254` вместо ожидаемого `255`; ни один факт сам по себе не устанавливает первопричину CI. Получить Actions logs/artifacts не удалось (EOF). Эти попытки не превращаются ни в PASS, ни в доказательство продуктового контраст-дефекта. Локальный Chromium-прогон не заменяет нативный iOS/WebKit.
+
+## Подтверждённые runtime-наблюдения
+
+### 1. Видео вопреки Save-Data
+
+Проба установила `saveData: true`, `effectiveType: "2g"`, затем зафиксировала такие ответы браузера:
+
+| Ресурс | Статус | Тело ответа | Content-Range |
+|---|---:|---:|---|
+| `kling-hypnotic-motion.mp4` | 206 | 1 757 847 B | `bytes 0-1757846/1757847` |
+| `truman-show-motion.mp4` | 206 | 4 547 607 B | `bytes 0-4547606/4547607` |
+| `cinematic-nocturnal-light.mp4` | 206 | 2 901 640 B | `bytes 0-2901639/2901640` |
+| **Итого** |  | **9 207 094 B** | полные диапазоны всех трёх файлов |
+
+В кандидатских `src/components/home/observatory-hero.tsx:24–27, 61–62` движение определяется гидратацией, reduced motion, Lite mode, forced colors и видимостью; `src/components/home/cover-reel.tsx:8–11, 28–29` заявляет, что Save-Data читатели остаются на постере, но условие передачи `playing` проверяет только motion и IntersectionObserver. В этих путях нет чтения Save-Data/effectiveType; положительный сигнал, внедрённый в Chromium, не препятствует прикреплению media source.
+
+**Рекомендуемое исправление для автора PR:** подать data-saver state в единый quality decision до включения обоих циклов и не прикреплять `src` видео при активном ограничении данных; оставить статические постеры. Регрессионное условие уже есть в harness: ноль MP4-запросов (и, следовательно, ноль response-body bytes) при активном Save-Data.
+
+### 2. Observer остаётся активным после пользовательской отмены
+
+В кандидатском `src/components/reader-initial-anchor.tsx:59–66` `stop()` отменяет RAF, восстанавливает scroll behavior и удаляет listeners; он не вызывает `mutations.disconnect()`. В `:137–140` отключение есть только в cleanup при размонтировании эффекта.
+
+Браузерная инструментализация установила, что `stop()` действительно был вызван (удалены `wheel`, `touchstart`, `pointerdown`, `keydown`, `hashchange`). После этого пробник добавил один DOM-узел в `body`; счётчики observer изменились `callbacks: 2 → 3`, `records: 10 → 11`, `disconnects: 0`. Это подтверждает lifecycle/cleanup gap, но не измеряет его долгосрочную стоимость.
+
+**Рекомендуемое исправление для автора PR:** сделать отключение observer частью идемпотентного пути `stop()`, сохранив безопасный cleanup при размонтировании; оставить проверку callback-after-stop.
+
+## Измерения, которые не следует переинтерпретировать
+
+- HTTP harness декодирует тело через `fetch`, отдельно фиксирует `Content-Encoding: gzip`, затем считает размер `gzipSync` локально. Поле `gzipBytes` — **оценка повторного сжатия**, не точный размер байтов на проводе.
+- Для одинакового канонического URL `...?spoilers=full`: baseline — `1 563 641 B` декодированного HTML / `175 043 B` локальной gzip-оценки; candidate — `2 330 726 B` / `292 212 B`. Само различие не доказывает регрессию: контент и шаблоны изменены; LCP и серверный wire-byte budget не исследовались.
+- На `/films/the-truman-show/article?spoilers=full` baseline отдаёт 200, а candidate — 308 на `/films/the-truman-show?spoilers=full`. Эти ответы и DOM неэквивалентны; сравнивать их размеры как одного маршрута нельзя. Редирект сам по себе не объявляется дефектом.
+- Медленная focus-проверка намеренно проводится только на candidate: baseline canonical route не отрисовывает целевой article anchor. Она подтверждает только зафиксированное конечное состояние кандидата, а не превосходство над baseline.
+- Save-Data API внедрён только в Chromium; это не Safari, не физическое iOS-устройство и не сотовая сеть. Полные локальные media response bodies — точное наблюдение данного прогона, а не оценка реального carrier transfer.
+
+## Повторение
+
+Сначала поднимите production servers для заданных ревизий: baseline на `127.0.0.1:3240`, candidate на `127.0.0.1:3243`. Затем:
+
+```bash
+BASELINE_SHA=4fc661bfb564318bee37c0df771a5e32c9069dd6 \
+CANDIDATE_SHA=34daf42a174e0e5bccaf9e90be41262a026207b6 \
+BASELINE_URL=http://127.0.0.1:3240 CANDIDATE_URL=http://127.0.0.1:3243 \
+node scripts/pr160-audit-repro.mjs --http
+```
+
+Для браузерной проверки задайте `PLAYWRIGHT_CORE_PATH` и при необходимости `CHROME_BIN`, `LD_LIBRARY_PATH`, `FONTCONFIG_PATH`, затем запустите `--browser-check`. Команда сохраняет JSON со всеми фактами и возвращает ненулевой код, пока хотя бы один проверяемый контракт не проходит. На опубликованном exact-head evidence этот код — **1**: два FAIL (Save-Data и observer cleanup), один PASS (candidate focus/hash landing).
+
+`browser-repro.json` и `http-metrics.json` — исходные результаты проб; `pr160-refs.json` и `pr160-checks.json` — GitHub snapshot ревизий и CI. В `tests/pr160-audit-repro.test.mjs` находятся четыре быстрых unit/regression-теста интерпретатора проб; они включены в `npm test`. Эти unit-тесты проходят и при этом корректно классифицируют два наблюдённых runtime-дефекта как FAIL — они не означают, что PR-кандидат исправлен.
+
+## Проверки этого аудиторского изменения
+
+- `node --test tests/pr160-audit-repro.test.mjs` — **4/4 PASS**.
+- ESLint на новом harness и тестах — **0 ошибок / 0 предупреждений**.
+- Oxlint на тех же файлах — **0 ошибок / 0 предупреждений**.
+- Node syntax check и `git diff --check` — PASS.
+- `--http` — завершился успешно для обоих серверов.
+- `--browser-check` — ожидаемо завершился кодом **1** на candidate: Save-Data **FAIL**, observer cleanup **FAIL**, deep-link focus **PASS**.
+- Это не полный повтор `npm test`, typecheck, build или всех браузерных/AT gates на персональной ветке. Полный merge readiness по `AGENTS.md` не заявляется.
