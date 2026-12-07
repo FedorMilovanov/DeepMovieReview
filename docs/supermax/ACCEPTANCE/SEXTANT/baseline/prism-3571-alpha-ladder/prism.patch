@@ -1,0 +1,232 @@
+diff --git a/scripts/lib/contrast-pixels.mjs b/scripts/lib/contrast-pixels.mjs
+index fcb4499..24b70b7 100644
+--- a/scripts/lib/contrast-pixels.mjs
++++ b/scripts/lib/contrast-pixels.mjs
+@@ -26,11 +26,32 @@ export function rectangleContrast(image, rectangle, foreground) {
+   const left = Math.max(0, Math.floor(rectangle.x)), top = Math.max(0, Math.floor(rectangle.y));
+   const right = Math.min(image.width, Math.ceil(rectangle.x + rectangle.width));
+   const bottom = Math.min(image.height, Math.ceil(rectangle.y + rectangle.height));
+-  let minimum = Infinity, worstBackground, pixels = 0;
++  let minimum = Infinity, worstBackground, pixels = 0, sampled = 0;
+   const colors = new Map();
++  // R73 / W39. This assertion used to sit INSIDE the pixel loop, and the caller
++  // runs rectangleContrast inside a .filter() predicate. One non-opaque pixel
++  // therefore threw out of the predicate and destroyed the WHOLE measurement:
++  // measured here, 200x50 with a single alpha-254 pixel threw 1000 times out of
++  // 1000 — 0.01% of the area caused 100% loss. The recovery ladder above the
++  // call (hard mask, scroll nudge, maskEscalations) was unreachable, and the
++  // message named neither coordinates nor a count. MAX measured the same on
++  // #160 and proposed returning the alphas as data; this implements that.
++  // The gate is NOT relaxed: assertOpaqueBackground below still fails on any
++  // non-opaque pixel. Only the ORDER changes — measure first, judge after.
++  const alphaValues = new Set();
++  let alphaDefectPixels = 0, firstAlphaDefect = null;
+   for (let y = top; y < bottom; y++) for (let x = left; x < right; x++) {
+     const offset = (y * image.width + x) * 4;
+-    assert.equal(image.data[offset + 3], 255, "Background PNG must be opaque");
++    sampled++;
++    const alpha = image.data[offset + 3];
++    if (alpha !== 255) {
++      alphaDefectPixels++;
++      alphaValues.add(alpha);
++      if (!firstAlphaDefect) firstAlphaDefect = { x, y, alpha };
++      // A transparent pixel is not a background colour; counting it would
++      // invent a contrast ratio for a surface that was never captured.
++      continue;
++    }
+     const rgb = [...image.data.subarray(offset, offset + 3)];
+     const key = rgb[0] * 65536 + rgb[1] * 256 + rgb[2];
+     let ratio = colors.get(key);
+@@ -38,5 +59,42 @@ export function rectangleContrast(image, rectangle, foreground) {
+     if (ratio < minimum) { minimum = ratio; worstBackground = { rgb, x, y }; }
+     pixels++;
+   }
+-  return { minimum: pixels ? minimum : null, worstBackground, pixels };
++  return { minimum: pixels ? minimum : null, worstBackground, pixels, sampled,
++    alphaDefects: alphaDefectPixels === 0 ? null : {
++      pixels: alphaDefectPixels, sampled,
++      share: Number((alphaDefectPixels / sampled).toFixed(6)),
++      values: [...alphaValues].sort((a, b) => a - b),
++      first: firstAlphaDefect,
++    } };
++}
++
++/** Judge the capture AFTER it was measured. Strictness is unchanged: any
++ * non-opaque pixel is still a failure. The difference is that the failure now
++ * says how many pixels, which alpha values, and where the first one is. */
++export function assertOpaqueBackground(measurement, context) {
++  const defects = measurement?.alphaDefects;
++  if (!defects) return;
++  const where = context ? ` [${context}]` : "";
++  assert.fail(`Background PNG must be opaque${where}: ${defects.pixels} of ${defects.sampled} sampled pixel(s) ` +
++    `(${(defects.share * 100).toFixed(4)}%) are not opaque; alpha values ${defects.values.join(", ")}; ` +
++    `first at x=${defects.first.x}, y=${defects.first.y}, alpha=${defects.first.alpha}`);
++}
++
++/** Which boxes still show the text paint in a background capture.
++ *
++ * R73 / W39: this lived as an inline .filter() predicate in rendered-contrast
++ * and the opacity assertion threw out of it, making the recovery ladder
++ * unreachable. It is exported so the contract test exercises the SHIPPED
++ * predicate, not a copy of it — a copy let a mutation survive.
++ * `alphaDefective` collects boxes whose capture is not opaque; they are neither
++ * cleared nor judged here, because opacity is judged after the ladder.
++ */
++export function textPaintLeaked(image, boxes, alphaDefective = new Set()) {
++  return boxes.filter(box => {
++    if (box.issue || box.backgroundExplainable) return false;
++    const measured = rectangleContrast(image, box.sample, box.foreground);
++    if (measured.alphaDefects) { alphaDefective.add(box.id); return false; }
++    return measured.minimum !== null &&
++      measured.minimum < 1.05;
++  }).map(box => box.id);
+ }
+diff --git a/scripts/lib/rendered-contrast.mjs b/scripts/lib/rendered-contrast.mjs
+index 328b50c..9330772 100644
+--- a/scripts/lib/rendered-contrast.mjs
++++ b/scripts/lib/rendered-contrast.mjs
+@@ -2,7 +2,7 @@
+ import { PNG } from "pngjs";
+ import { createHash } from "node:crypto";
+ import { mkdirSync, writeFileSync } from "node:fs";
+-import { rectangleContrast } from "./contrast-pixels.mjs";
++import { assertOpaqueBackground, rectangleContrast, textPaintLeaked } from "./contrast-pixels.mjs";
+ 
+ // Scoped axe scans only need tiles intersecting their own live text ranges.
+ // Whole-document scans still traverse the document, except the explicitly
+@@ -492,8 +492,13 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+           // band is (almost) exactly the text colour, the compositor kept the text
+           // paint; hide the paint owner instead (visibility keeps every box in
+           // place) and capture again. Both facts are recorded, never papered over.
+-          const leaked = (image, boxes) => boxes.filter(box => !box.issue && !box.backgroundExplainable &&
+-            rectangleContrast(image, box.sample, box.foreground).minimum < 1.05).map(box => box.id);
++          // R73 / W39: the opacity gate no longer lives inside this predicate.
++          // A non-opaque pixel used to throw from here and make the whole
++          // recovery ladder below unreachable. The predicate now only answers
++          // 'did the text paint survive'; opacity is judged after the ladder,
++          // on the final capture, with the failing PNG already on disk.
++          const alphaDefective = new Set();
++          const leaked = (image, boxes) => textPaintLeaked(image, boxes, alphaDefective);
+           if (leaked(PNG.sync.read(background), snapshot.boxes).length) {
+             await page.evaluate(hardMaskTextPaint, state);
+             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+@@ -514,7 +519,8 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+             for (const box of snapshot.boxes) if (still.includes(box.id)) box.issue = "Text paint survived both masks";
+           }
+           const movedAfterCapture = await page.evaluate(changedTextGeometry, state);
+-          captureTrace.push({ tile, phase: "background", scroll: await page.evaluate(() => scrollY), moved: movedAfterCapture.length });
++          captureTrace.push({ tile, phase: "background", scroll: await page.evaluate(() => scrollY), moved: movedAfterCapture.length,
++            alphaDefectiveBoxes: [...alphaDefective] });
+           if (movedAfterCapture.length) {
+             maskValidation.push({ tile, phase: "after-background-capture", moved: movedAfterCapture });
+             for (const box of snapshot.boxes) if (movedAfterCapture.some(record => record.id === box.id && record.line === box.line)) {
+@@ -531,6 +537,15 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+         writeFileSync(`${directory}/${name}-background.png`, background);
+         const hash = bytes => createHash("sha256").update(bytes).digest("hex");
+         frames.push({ tile, scroll: snapshot.scroll, original: `${name}-original.png`, originalSha256: hash(original), background: `${name}-background.png`, backgroundSha256: hash(background) });
++        // R73 / W39: judge opacity HERE — after the recovery ladder has had its
++        // chance and after the failing capture is written. Strictness is
++        // unchanged; a compositor artefact the ladder can fix is now actually
++        // given that chance, and one it cannot fix fails with an address
++        // instead of a bare '254 !== 255'.
++        for (const box of snapshot.boxes) {
++          if (box.issue) continue;
++          assertOpaqueBackground(rectangleContrast(image, box.sample, box.foreground), `${id}-${tile} ${box.id}`);
++        }
+         // Bounds are computed before they are recorded so that every below-threshold
+         // box can be verified against a capture with only its own glyph paint
+         // removed. A real failure keeps failing there; a compositor leak does not.
+@@ -584,7 +599,10 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+             const png = PNG.sync.read(bytes);
+             if (png.width !== snapshot.width || png.height !== snapshot.height) throw new Error("Pixel/viewport scale mismatch in a verification capture");
+             writeFileSync(`${directory}/${name}-verified.png`, bytes);
+-            return new Map(suspects.map(box => [box, rectangleContrast(png, box.sample, box.foreground)]));
++            const measured = new Map(suspects.map(box => [box, rectangleContrast(png, box.sample, box.foreground)]));
++            // Тот же гейт на проверочном снимке, и тоже после записи PNG.
++            for (const [box, value] of measured) assertOpaqueBackground(value, `${name} ${box.id}`);
++            return measured;
+           };
+           const passes = captures.map((bytes, index) => read(bytes, `${name}-${index}`));
+           // Keep the highest of the two: a capture that still contains the glyphs can
+diff --git a/tests/style-contract.test.mjs b/tests/style-contract.test.mjs
+index 5e488de..e61bdaf 100644
+--- a/tests/style-contract.test.mjs
++++ b/tests/style-contract.test.mjs
+@@ -1501,3 +1501,77 @@ test("scene evidence links are read from the product, and the retry needs them",
+   assert.ok(audit.includes('"mobile evidence link in scene (repeat)"'),
+     "the repeat is recorded as its own action, not silently merged");
+ });
++test("W39: one non-opaque pixel no longer destroys the measurement, and the gate still fails", async () => {
++  const { rectangleContrast, assertOpaqueBackground } = await import("../scripts/lib/contrast-pixels.mjs");
++  const W = 200, H = 50;
++  const frame = badIndexes => {
++    const data = Buffer.alloc(W * H * 4);
++    for (let i = 0; i < W * H; i += 1) { data[i * 4] = 20; data[i * 4 + 1] = 20; data[i * 4 + 2] = 20; data[i * 4 + 3] = 255; }
++    for (const i of badIndexes) data[i * 4 + 3] = 254;
++    return { width: W, height: H, data };
++  };
++  const rect = { x: 0, y: 0, width: W, height: H };
++  const fg = [255, 255, 255, 1];
++
++  // Замерено до правки: 1000 попыток, 1000 брошено — 0,01 % площади давали
++  // 100 % потери замера, а сообщение не называло ни координат, ни количества.
++  const one = rectangleContrast(frame([9999]), rect, fg);
++  assert.equal(one.pixels, 9999, "the other 9999 pixels are still measured");
++  assert.equal(one.sampled, 10000);
++  assert.ok(one.minimum > 18, "the contrast bound survives");
++  assert.deepEqual(one.alphaDefects.values, [254]);
++  assert.equal(one.alphaDefects.pixels, 1);
++  assert.equal(one.alphaDefects.share, 0.0001);
++  assert.deepEqual(one.alphaDefects.first, { x: 199, y: 49, alpha: 254 });
++
++  // Гейт НЕ ослаблен: любой непрозрачный дефект остаётся провалом.
++  assert.throws(() => assertOpaqueBackground(one, "tile-3 box-7"), error => {
++    assert.match(error.message, /Background PNG must be opaque \[tile-3 box-7\]/);
++    assert.match(error.message, /1 of 10000 sampled pixel\(s\)/);
++    assert.match(error.message, /0\.0100%/);
++    assert.match(error.message, /alpha values 254/);
++    assert.match(error.message, /first at x=199, y=49, alpha=254/);
++    return true;
++  });
++
++  // Чистый кадр: гейт молчит, наблюдения нет.
++  const clean = rectangleContrast(frame([]), rect, fg);
++  assert.equal(clean.alphaDefects, null);
++  assert.equal(clean.pixels, 10000);
++  assert.doesNotThrow(() => assertOpaqueBackground(clean, "clean"));
++  assert.doesNotThrow(() => assertOpaqueBackground(undefined), "no measurement is not a defect claim");
++
++  // Много дефектов: количество и разброс значений видны, а не один символ.
++  const many = rectangleContrast(frame([0, 1, 2, 5000]), rect, fg);
++  assert.equal(many.alphaDefects.pixels, 4);
++  assert.deepEqual(many.alphaDefects.first, { x: 0, y: 0, alpha: 254 });
++  assert.throws(() => assertOpaqueBackground(many), /4 of 10000/);
++
++  // Полностью прозрачный кадр: контраст НЕ выдумывается.
++  const allBad = { width: 2, height: 1, data: Buffer.from([0, 0, 0, 0, 0, 0, 0, 254]) };
++  const none = rectangleContrast(allBad, { x: 0, y: 0, width: 2, height: 1 }, fg);
++  assert.equal(none.minimum, null, "no opaque pixel means no contrast bound");
++  assert.equal(none.pixels, 0);
++  assert.equal(none.alphaDefects.pixels, 2);
++  assert.deepEqual(none.alphaDefects.values, [0, 254]);
++  assert.throws(() => assertOpaqueBackground(none), /2 of 2/);
++
++  // Предикат больше не бросает: лестница восстановления достижима.
++  const boxes = [{ id: "a", sample: rect, foreground: fg }, { id: "b", sample: rect, foreground: fg }];
++  // Поставляемый предикат, а не его копия: копия позволила мутации выжить.
++  const { textPaintLeaked } = await import("../scripts/lib/contrast-pixels.mjs");
++  const alphaDefective = new Set();
++  const leaked = (image, list) => textPaintLeaked(image, list, alphaDefective);
++  assert.doesNotThrow(() => leaked(frame([9999]), boxes), "the predicate must not throw");
++  assert.deepEqual(alphaDefective, new Set(["a", "b"]), "the defect is recorded, not silently cleared");
++  // Полностью прозрачный кадр отсекается по дефекту альфы, а не по минимуму.
++  assert.deepEqual(leaked(allBad, [{ id: "c", sample: { x: 0, y: 0, width: 2, height: 1 }, foreground: fg }]), []);
++  // Пустая выборка: минимум null, дефектов альфы НЕТ. Без явной проверки
++  // null < 1.05 приводится к true и пустой прямоугольник объявляется утечкой.
++  const empty = rectangleContrast(frame([]), { x: 0, y: 0, width: 0, height: 0 }, fg);
++  assert.equal(empty.minimum, null);
++  assert.equal(empty.sampled, 0);
++  assert.equal(empty.alphaDefects, null);
++  assert.deepEqual(textPaintLeaked(frame([]), [{ id: "d", sample: { x: 0, y: 0, width: 0, height: 0 }, foreground: fg }]), [],
++    "an unsampled rectangle is not evidence of surviving text paint");
++});
