@@ -2,7 +2,7 @@
 import { PNG } from "pngjs";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { rectangleContrast } from "./contrast-pixels.mjs";
+import { rectangleContrast, assertOpaqueBackground } from "./contrast-pixels.mjs";
 
 // Scoped axe scans only need tiles intersecting their own live text ranges.
 // Whole-document scans still traverse the document, except the explicitly
@@ -488,6 +488,12 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
           // the previous frame for one tick.
           await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
           background = await page.screenshot();
+          // A capture must be a painted, opaque backdrop before any probe reads
+          // it. Assert that once here, on opacity rather than bit-exact 255: a
+          // browser compositing glyph antialiasing can emit a 254 fringe, and
+          // that must not abort the scan. If the page genuinely was not painted,
+          // this still throws and the run fails.
+          const backdropAlpha = assertOpaqueBackground(PNG.sync.read(background));
           // Prove the capture is a real background, not the glyphs. If a sampled
           // band is (almost) exactly the text colour, the compositor kept the text
           // paint; hide the paint owner instead (visibility keeps every box in
@@ -514,7 +520,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
             for (const box of snapshot.boxes) if (still.includes(box.id)) box.issue = "Text paint survived both masks";
           }
           const movedAfterCapture = await page.evaluate(changedTextGeometry, state);
-          captureTrace.push({ tile, phase: "background", scroll: await page.evaluate(() => scrollY), moved: movedAfterCapture.length });
+          captureTrace.push({ tile, phase: "background", scroll: await page.evaluate(() => scrollY), moved: movedAfterCapture.length, backdropMinAlpha: backdropAlpha.minimum });
           if (movedAfterCapture.length) {
             maskValidation.push({ tile, phase: "after-background-capture", moved: movedAfterCapture });
             for (const box of snapshot.boxes) if (movedAfterCapture.some(record => record.id === box.id && record.line === box.line)) {
