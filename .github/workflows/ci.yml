@@ -89,7 +89,11 @@ jobs:
         shell: bash
         # Keep the log and turn it into annotations: the job log itself is not
         # always retrievable from outside, and "exit code 1" in a 20-line step
-        # does not say which of the nine suites inside `npm test` failed.
+        # does not say which suite inside `npm test` failed. The count is
+        # deliberately not written here: it read «nine» while ten suites
+        # existed, because one was added to disk but never to the script. The
+        # orphan guard in `tests/regression.test.ts` now fails on any test file
+        # the suite does not name, so a stale count cannot hide an unrouted one.
         run: |
           set -o pipefail
           npm test 2>&1 | tee "$RUNNER_TEMP/npm-test.log"

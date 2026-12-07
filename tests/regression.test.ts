@@ -8242,6 +8242,37 @@ test("session progress cannot leak between films, sessions or levels", () => {
   assert.equal(seen.size, 4, `four distinct progress records need four keys; got ${[...seen].join(", ")}`);
 });
 
+test("no test file can be silently orphaned from the suite", () => {
+  // Found 2026-12-07: `tests/workflow-security-contract.test.mjs` existed on
+  // disk, passed 6/6 when run by hand, and `npm test` never named it. It was
+  // only enforced because `.github/workflows/secret-scan.yml` happens to run it
+  // directly — so a local `npm test` was green while supply-chain pins went
+  // unchecked, and the CI comment claimed «nine suites» when ten existed.
+  //
+  // A guard that never runs is worse than no guard: the badge says covered.
+  // The rule: every `tests/*.test.{ts,mjs}` is named by either `npm test` or
+  // `scripts/run-regression-tests.mjs`.
+  const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+  const runner = readFileSync("scripts/run-regression-tests.mjs", "utf8");
+  const testScript: string = pkg.scripts.test;
+  const runners = `${testScript}\n${runner}`;
+
+  // The TypeScript runner names compiled output (`tests/x.test.js`), so the
+  // comparison is by basename, not by filename: comparing raw names made every
+  // .ts suite look orphaned, which is what this guard's first draft did.
+  const files = readdirSync("tests").filter((f: string) => /\.test\.(ts|mjs)$/.test(f));
+  assert.ok(files.length >= 16, `expected the suite's test files on disk, saw ${files.length}`);
+  const orphans = files.filter((f: string) => {
+    const stem = f.replace(/\.test\.(ts|mjs)$/, "");
+    return !new RegExp(`tests/${stem}\\.test\\.(js|mjs)\\b`).test(runners);
+  });
+  assert.deepEqual(orphans, [], `these test files are never executed: ${orphans.join(", ")}`);
+
+  // And the count the CI comment talks about must be the count that runs.
+  const named = [...testScript.matchAll(/tests\/([a-z0-9-]+\.test\.mjs)/g)].map((m) => m[1]);
+  assert.equal(new Set(named).size, named.length, "no .mjs suite may be listed twice");
+});
+
 test("scene study configuration stays anchored to the signed article", () => {
   const blockIds = new Set(theTrumanShowArticle.sections.flatMap(s => s.blocks.map(b => b.id)));
   const sectionIds = new Set(theTrumanShowArticle.sections.map(s => s.id));
