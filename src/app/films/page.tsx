@@ -6,7 +6,13 @@ import { isPreviewContentEnabled } from "@/data/site-config";
 
 export const metadata: Metadata = {
   title: "Фильмы",
-  description: "Разборы фильмов Caustics.",
+  // The catalogue is the only indexable way in, and its description used to be
+  // 25 characters — «Разборы фильмов Caustics.» — against 110-152 on every
+  // sibling page. It says what a reader gets and how each entry is argued
+  // rather than naming the films, so it stays true when the catalogue is empty
+  // and needs no rewrite when a review is added.
+  description:
+    "Каталог разборов Caustics: что фильм утверждает и на чём это держится — сюжет, люди, отношения, форма и библейский синтез.",
   alternates: { canonical: "/films" },
 };
 

@@ -184,6 +184,27 @@ test("the frozen research draft is not a second source of truth", () => {
   assert.match(draft, /the-truman-show-canonical\.ts/);
 });
 
+test("every indexable entry page describes itself like the others do", () => {
+  // `/films` is the only indexable way into the catalogue, and its description
+  // was 25 characters against 110-152 on `/`, `/methodology` and a film page.
+  // Short is not a style preference here: a description is what a search result
+  // shows a reader who has not opened the page yet, and a reader choosing
+  // between two Caustics results gets nothing from «Разборы фильмов Caustics.».
+  const pages = ["src/app/films/page.tsx", "src/app/methodology/page.tsx"];
+  const descriptions = pages.map((page) => {
+    const source = readFileSync(page, "utf8");
+    const match = /description:\s*\n?\s*"((?:[^"\\]|\\.)*)"/.exec(source);
+    assert.ok(match, `${page} declares no description`);
+    return { page, text: match[1] };
+  });
+  const home = readFileSync("src/app/layout.tsx", "utf8");
+  assert.match(home, /description: `\$\{SITE_NAME\}/, "the root description lost its composition");
+  for (const { page, text } of descriptions) {
+    assert.ok(text.length >= 60, `${page} describes itself in ${text.length} characters`);
+    assert.ok(text.length <= 160, `${page} description overruns the search snippet at ${text.length}`);
+  }
+});
+
 test("a page's own robots tag never contradicts robots.txt", () => {
   // The film routes wrote `robots: undefined` for any published film, which drops the
   // layout's noindex at the page level while robots.txt still says Disallow: /. On a
