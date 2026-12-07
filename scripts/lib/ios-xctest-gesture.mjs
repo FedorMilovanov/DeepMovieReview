@@ -294,9 +294,21 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
   try {
     report.initialNavigation = await openInitialNativePage({ events: proxy.events, baseUrl: proxy.baseUrl,
       open: () => exec("xcrun", ["simctl", "openurl", device.udid, url], { timeout: 60000 }) });
-    report.phase = "XCUITest four native menus, swipe, scene and spoiler input";
+    report.phase = "building native XCUITest runner";
     const project = resolve("scripts/ios-native-ui/NativeGesture.xcodeproj");
-    const args = ["test", "-project", project, "-scheme", "NativeGesture",
+    // Separate build and execution budgets (#166): compile the test bundle
+    // with its own bounded budget so compilation variance does not displace
+    // or truncate the native gesture execution window.
+    const buildArgs = ["build-for-testing", "-project", project, "-scheme", "NativeGesture",
+      "-destination", `platform=iOS Simulator,id=${device.udid}`, "-parallel-testing-enabled", "NO",
+      "-derivedDataPath", derivedData];
+    const buildTimeoutMs = 360000;
+    const buildRun = await runXcodebuild(buildArgs, join(root, "xcodebuild-build.log"), buildTimeoutMs);
+    report.xcodebuildBuild = { args: buildArgs, timeoutMs: buildTimeoutMs, ...buildRun };
+    assert.equal(buildRun.code, 0, `XCTest build-for-testing failed or timed out: ${JSON.stringify({ code: buildRun.code, signal: buildRun.signal, timedOut: buildRun.timedOut })}`);
+
+    report.phase = "XCUITest four native menus, swipe, scene and spoiler input";
+    const args = ["test-without-building", "-project", project, "-scheme", "NativeGesture",
       "-destination", `platform=iOS Simulator,id=${device.udid}`, "-parallel-testing-enabled", "NO",
       "-derivedDataPath", derivedData, "-resultBundlePath", bundle];
     // The hosted runner needed more than eight minutes to start XCTest,

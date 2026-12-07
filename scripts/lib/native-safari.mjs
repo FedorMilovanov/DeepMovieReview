@@ -22,7 +22,7 @@ export function safariRequestTimeout(path) {
 // budget must allow three observations rather than mistaking slow transport for
 // unstable layout. Readiness and three identical consecutive samples are still
 // mandatory; this does not replay a gesture or relax the hit-test.
-export async function waitForStableNativeTarget(read, { timeout = 45000, now = Date.now, pause = () => delay(100) } = {}) {
+export async function waitForStableNativeTarget(read, { timeout = 75000, now = Date.now, pause = () => delay(100) } = {}) {
   const started = now(), deadline = started + timeout;
   const recent = [];
   let previous, stable = 0, observations = 0;
