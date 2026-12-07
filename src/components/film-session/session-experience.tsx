@@ -94,7 +94,14 @@ export function SessionExperience({
   const masthead = useRef<HTMLHeadingElement>(null);
   // Progress belongs to this device and this spoiler level only: a different
   // level is a different instrument, so its answers are never transplanted.
-  const storageKey = `dmr:session:${session.id}:${session.spoilerLevel}`;
+  // The key carries the film, the session and the level. All three are needed:
+  // the level keeps two readings of one session apart (the page promises this
+  // in words — «прогресс остаётся на этом устройстве и не смешивается с другими
+  // уровнями спойлеров»), and the film is not redundant with the session id.
+  // Today `truman-session-01` happens to be unique across the whole registry,
+  // but nothing enforces that: a second film defining `session-01` would inherit
+  // the first film's marks, and the reader would open a session already finished.
+  const storageKey = `dmr:session:${session.filmSlug}:${session.id}:${session.spoilerLevel}`;
   const subscribe = useCallback((listener: () => void) => subscribeTo(storageKey, listener), [storageKey]);
   const snapshot = useCallback(() => getStore(storageKey).snapshot, [storageKey]);
   const serverSnapshot = useCallback(() => EMPTY, []);

@@ -8210,6 +8210,38 @@ test("a study never sends the reader back below the level they arrived with", ()
   );
 });
 
+test("session progress cannot leak between films, sessions or levels", () => {
+  // The session page tells the reader «прогресс остаётся на этом устройстве и не
+  // смешивается с другими уровнями спойлеров», so the storage key has to encode
+  // every dimension the promise covers. It encoded session id and level only, and
+  // the film was carried by accident: `truman-session-01` is unique in the
+  // registry *today* because exactly one film has sessions at all — nothing in
+  // the data or the loader forbids a second film from declaring `session-01`.
+  // On that day the second film would open with the first film's marks already
+  // set, which is a corruption the reader cannot see or clear.
+  const source = readFileSync("src/components/film-session/session-experience.tsx", "utf8");
+  const key = /const storageKey = `([^`]+)`/.exec(source)?.[1] ?? "";
+  assert.ok(key.length > 0, "the session store names its key in one place");
+  for (const part of ["filmSlug", "id", "spoilerLevel"]) {
+    assert.ok(
+      key.includes(`\${session.${part}}`) || key.includes(`\${session?.${part}}`),
+      `the storage key must include the session's ${part}; got ${key}`,
+    );
+  }
+  // Behavioural half: two sessions that differ only by film must not collide.
+  const mk = (filmSlug: string, id: string, spoilerLevel: string) =>
+    key.replace(/\$\{session\.filmSlug\}/g, filmSlug)
+       .replace(/\$\{session\.id\}/g, id)
+       .replace(/\$\{session\.spoilerLevel\}/g, spoilerLevel);
+  const seen = new Set([
+    mk("film-a", "session-01", "MINOR"),
+    mk("film-b", "session-01", "MINOR"),
+    mk("film-a", "session-02", "MINOR"),
+    mk("film-a", "session-01", "MAJOR"),
+  ]);
+  assert.equal(seen.size, 4, `four distinct progress records need four keys; got ${[...seen].join(", ")}`);
+});
+
 test("scene study configuration stays anchored to the signed article", () => {
   const blockIds = new Set(theTrumanShowArticle.sections.flatMap(s => s.blocks.map(b => b.id)));
   const sectionIds = new Set(theTrumanShowArticle.sections.map(s => s.id));
