@@ -1,3 +1,4 @@
+import { validateEditorialReview } from "./editorial-review-integrity";
 import { validateDeclaredSpoilerLevels } from "./spoiler-integrity";
 import type {
   ArticleBlock,
@@ -44,7 +45,7 @@ const SECTION_MAX = 14;
 const BLOCK_MIN = 1;
 const BLOCK_MAX = 30;
 
-const ISO_CALENDAR_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
 
 const proseKinds = new Set(["paragraph", "subhead", "pullquote", "aside"]);
 
@@ -52,17 +53,7 @@ function isBlank(value: string | undefined | null): boolean {
   return !value || value.trim().length === 0;
 }
 
-function isIsoCalendarDate(value: string | undefined): boolean {
-  const normalized = value?.trim();
-  if (!normalized || !ISO_CALENDAR_DATE.test(normalized)) return false;
-  const [year, month, day] = normalized.split("-").map(Number);
-  const parsed = new Date(Date.UTC(year, month - 1, day));
-  return (
-    parsed.getUTCFullYear() === year &&
-    parsed.getUTCMonth() === month - 1 &&
-    parsed.getUTCDate() === day
-  );
-}
+
 
 function duplicates(values: string[]): string[] {
   const seen = new Set<string>();
@@ -557,28 +548,7 @@ export function validateFilmArticle(
       `${path}/byline: editorialRevision "${article.byline.editorialRevision}" does not match the sources-method revision "${context.editorialRevision}".`,
     );
   }
-  if (!isIsoCalendarDate(article.byline.draftedAt)) {
-    errors.push(`${path}/byline: draftedAt must be a valid YYYY-MM-DD date.`);
-  }
-  if (article.byline.reviewedAt !== undefined) {
-    if (!isIsoCalendarDate(article.byline.reviewedAt)) {
-      errors.push(`${path}/byline: reviewedAt must be a valid YYYY-MM-DD date.`);
-    } else if (
-      isIsoCalendarDate(article.byline.draftedAt) &&
-      article.byline.reviewedAt < article.byline.draftedAt
-    ) {
-      errors.push(`${path}/byline: reviewedAt cannot precede draftedAt.`);
-    }
-  }
-  // A signature is a claim about an editorial act, so it has to say on whose
-  // authority it was issued. A date with no basis is an unsigned text wearing a
-  // date; a basis with no date is a promise.
-  if (article.byline.reviewedAt !== undefined && article.byline.signatureBasis === undefined) {
-    errors.push(`${path}/byline: reviewedAt requires signatureBasis ("HUMAN" or "DELEGATED").`);
-  }
-  if (article.byline.signatureBasis !== undefined && article.byline.reviewedAt === undefined) {
-    errors.push(`${path}/byline: signatureBasis is meaningless without reviewedAt.`);
-  }
+  errors.push(...validateEditorialReview(article.byline, `${path}/byline`));
   if (context.published && article.byline.reviewedAt === undefined) {
     errors.push(
       `${path}/byline: a published article requires an editorial signature (reviewedAt).`,

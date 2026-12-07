@@ -1,0 +1,240 @@
+--- /dev/null
++++ b/src/lib/editorial-review-integrity.ts
+@@ -0,0 +1,39 @@
++/** Shared article/production signature contract; validates metadata, not authority. */
++export type EditorialReviewMetadata = {
++  draftedAt: unknown;
++  reviewedAt?: unknown;
++  signatureBasis?: unknown;
++};
++
++function isCanonicalDate(value: unknown): value is string {
++  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
++  const [year, month, day] = value.split("-").map(Number);
++  const date = new Date(0);
++  date.setUTCFullYear(year, month - 1, day);
++  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
++}
++
++/**
++ * Do not trim dates before checking and then compare untrimmed strings: only
++ * canonical YYYY-MM-DD values have the lexical ordering used for chronology.
++ * An unknown/non-string signature basis is not a recorded authority. Optional
++ * unsigned drafts stay unsigned; this function cannot grant a human signature.
++ */
++export function validateEditorialReview(byline: EditorialReviewMetadata, path: string): string[] {
++  const errors: string[] = [];
++  if (!isCanonicalDate(byline.draftedAt)) errors.push(`${path}: draftedAt must be a valid YYYY-MM-DD date.`);
++  if (byline.reviewedAt !== undefined) {
++    if (!isCanonicalDate(byline.reviewedAt)) {
++      errors.push(`${path}: reviewedAt must be a valid YYYY-MM-DD date.`);
++    } else if (isCanonicalDate(byline.draftedAt) && byline.reviewedAt < byline.draftedAt) {
++      errors.push(`${path}: reviewedAt cannot precede draftedAt.`);
++    }
++    if (byline.signatureBasis === undefined) errors.push(`${path}: reviewedAt requires signatureBasis ("HUMAN" or "DELEGATED").`);
++  } else if (byline.signatureBasis !== undefined) {
++    errors.push(`${path}: signatureBasis is meaningless without reviewedAt.`);
++  }
++  if (byline.signatureBasis !== undefined && byline.signatureBasis !== "HUMAN" && byline.signatureBasis !== "DELEGATED") {
++    errors.push(`${path}: signatureBasis must be HUMAN or DELEGATED.`);
++  }
++  return errors;
++}
+--- a/src/lib/film-article-integrity.ts
++++ b/src/lib/film-article-integrity.ts
+@@ -1,3 +1,4 @@
++import { validateEditorialReview } from "./editorial-review-integrity";
+ import { validateDeclaredSpoilerLevels } from "./spoiler-integrity";
+ import type {
+   ArticleBlock,
+@@ -44,7 +45,7 @@
+ const BLOCK_MIN = 1;
+ const BLOCK_MAX = 30;
+
+-const ISO_CALENDAR_DATE = /^\d{4}-\d{2}-\d{2}$/;
++
+
+ const proseKinds = new Set(["paragraph", "subhead", "pullquote", "aside"]);
+
+@@ -52,17 +53,7 @@
+   return !value || value.trim().length === 0;
+ }
+
+-function isIsoCalendarDate(value: string | undefined): boolean {
+-  const normalized = value?.trim();
+-  if (!normalized || !ISO_CALENDAR_DATE.test(normalized)) return false;
+-  const [year, month, day] = normalized.split("-").map(Number);
+-  const parsed = new Date(Date.UTC(year, month - 1, day));
+-  return (
+-    parsed.getUTCFullYear() === year &&
+-    parsed.getUTCMonth() === month - 1 &&
+-    parsed.getUTCDate() === day
+-  );
+-}
++
+
+ function duplicates(values: string[]): string[] {
+   const seen = new Set<string>();
+@@ -557,28 +548,7 @@
+       `${path}/byline: editorialRevision "${article.byline.editorialRevision}" does not match the sources-method revision "${context.editorialRevision}".`,
+     );
+   }
+-  if (!isIsoCalendarDate(article.byline.draftedAt)) {
+-    errors.push(`${path}/byline: draftedAt must be a valid YYYY-MM-DD date.`);
+-  }
+-  if (article.byline.reviewedAt !== undefined) {
+-    if (!isIsoCalendarDate(article.byline.reviewedAt)) {
+-      errors.push(`${path}/byline: reviewedAt must be a valid YYYY-MM-DD date.`);
+-    } else if (
+-      isIsoCalendarDate(article.byline.draftedAt) &&
+-      article.byline.reviewedAt < article.byline.draftedAt
+-    ) {
+-      errors.push(`${path}/byline: reviewedAt cannot precede draftedAt.`);
+-    }
+-  }
+-  // A signature is a claim about an editorial act, so it has to say on whose
+-  // authority it was issued. A date with no basis is an unsigned text wearing a
+-  // date; a basis with no date is a promise.
+-  if (article.byline.reviewedAt !== undefined && article.byline.signatureBasis === undefined) {
+-    errors.push(`${path}/byline: reviewedAt requires signatureBasis ("HUMAN" or "DELEGATED").`);
+-  }
+-  if (article.byline.signatureBasis !== undefined && article.byline.reviewedAt === undefined) {
+-    errors.push(`${path}/byline: signatureBasis is meaningless without reviewedAt.`);
+-  }
++  errors.push(...validateEditorialReview(article.byline, `${path}/byline`));
+   if (context.published && article.byline.reviewedAt === undefined) {
+     errors.push(
+       `${path}/byline: a published article requires an editorial signature (reviewedAt).`,
+--- a/src/lib/production-dossier.ts
++++ b/src/lib/production-dossier.ts
+@@ -1,3 +1,4 @@
++import { validateEditorialReview } from "./editorial-review-integrity";
+ import { isAbsoluteHttpUrl } from "./url-policy";
+ import { findClockReading } from "./clock-reading";
+
+@@ -248,24 +249,7 @@
+   if (isBlank(dossier.byline.editorialRevision)) {
+     errors.push(`${path}/byline: editorialRevision is required.`);
+   }
+-  if (!isIsoDate(dossier.byline.draftedAt)) {
+-    errors.push(`${path}/byline: draftedAt must be a valid YYYY-MM-DD date.`);
+-  }
+-  if (dossier.byline.reviewedAt !== undefined) {
+-    if (!isIsoDate(dossier.byline.reviewedAt)) {
+-      errors.push(`${path}/byline: reviewedAt must be a valid YYYY-MM-DD date.`);
+-    } else if (
+-      isIsoDate(dossier.byline.draftedAt) &&
+-      dossier.byline.reviewedAt < dossier.byline.draftedAt
+-    ) {
+-      errors.push(`${path}/byline: reviewedAt cannot precede draftedAt.`);
+-    }
+-    if (dossier.byline.signatureBasis === undefined) {
+-      errors.push(`${path}/byline: reviewedAt requires signatureBasis ("HUMAN" or "DELEGATED").`);
+-    }
+-  } else if (dossier.byline.signatureBasis !== undefined) {
+-    errors.push(`${path}/byline: signatureBasis is meaningless without reviewedAt.`);
+-  }
++  errors.push(...validateEditorialReview(dossier.byline, `${path}/byline`));
+
+   // Sources.
+   const sourceIds = new Set<string>();
+--- /dev/null
++++ b/tests/editorial-review-contract.test.ts
+@@ -0,0 +1,97 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { requireFilmPackageBySlug } from "../src/data/film-registry";
++import { illustrationFacts } from "../src/data/film-illustrations";
++import { trumanMeasurementMetadata, trumanMeasuredDigitStrings } from "../src/data/films/the-truman-show-master-windows";
++import { theTrumanShowProductionDossier } from "../src/data/films/the-truman-show-production";
++import { validateFilmArticle, type ArticleIntegrityContext } from "../src/lib/film-article-integrity";
++import { validateProductionDossier } from "../src/lib/production-dossier";
++import type { FilmArticle } from "../src/lib/film-package";
++
++const film = requireFilmPackageBySlug("the-truman-show");
++const context: ArticleIntegrityContext = {
++  evidenceById: new Map(film.evidence?.map((record) => [record.id, record])),
++  sceneById: new Map(film.scenes?.map((scene) => [scene.id, scene])), edition: film.ingest?.edition,
++  realFilm: true, published: true, moduleLevels: new Map(film.modules.map((module) => [module.id, module.spoilerLevel])),
++  resolveMeasurement: trumanMeasurementMetadata, measuredValues: trumanMeasuredDigitStrings,
++  resolveIllustration: illustrationFacts, contextSourceIds: new Set(theTrumanShowProductionDossier.sources.map((source) => source.id)),
++};
++
++test("canonical signed article and production remain valid", () => {
++  assert.deepEqual(validateFilmArticle(film.article, context), []);
++  assert.deepEqual(validateProductionDossier(theTrumanShowProductionDossier), []);
++});
++
++for (const value of ["BOT", "human", "", null, false, 1, "constructor", { toString: () => "HUMAN" }]) {
++  test(`both editorial gates reject unsupported signature authority ${JSON.stringify(value)}`, () => {
++    const article = structuredClone(film.article!);
++    const dossier = structuredClone(theTrumanShowProductionDossier);
++    article.byline.signatureBasis = value as FilmArticle["byline"]["signatureBasis"];
++    dossier.byline.signatureBasis = value as FilmArticle["byline"]["signatureBasis"];
++    const articleErrors = validateFilmArticle(article, context);
++    const productionErrors = validateProductionDossier(dossier);
++    assert.ok(articleErrors.some((error) => error.includes("/byline: signatureBasis must be HUMAN or DELEGATED")), articleErrors.join("\n"));
++    assert.ok(productionErrors.some((error) => error.includes("/byline: signatureBasis must be HUMAN or DELEGATED")), productionErrors.join("\n"));
++  });
++}
++
++test("padded article dates cannot bypass review chronology through raw lexical comparison", () => {
++  const article = structuredClone(film.article!);
++  article.byline.draftedAt = " 2026-12-05 "; article.byline.reviewedAt = "2026-01-01";
++  assert.ok(validateFilmArticle(article, context).some((error) => error.includes("/byline: draftedAt must be a valid YYYY-MM-DD date")));
++});
++
++for (const basis of ["HUMAN", "DELEGATED"] as const) {
++  test(`both supported signature authorities retain their meaning: ${basis}`, () => {
++    const article = structuredClone(film.article!); article.byline.signatureBasis = basis;
++    const dossier = structuredClone(theTrumanShowProductionDossier); dossier.byline.signatureBasis = basis;
++    assert.deepEqual(validateFilmArticle(article, context), []);
++    assert.deepEqual(validateProductionDossier(dossier), []);
++  });
++}
++
++test("unsigned drafts are allowed but published articles still require a dated signature", () => {
++  const article = structuredClone(film.article!);
++  delete article.byline.reviewedAt; delete article.byline.signatureBasis;
++  assert.deepEqual(validateFilmArticle(article, { ...context, published: false }), []);
++  assert.ok(validateFilmArticle(article, context).some((error) => error.includes("published article requires an editorial signature")));
++  const dossier = structuredClone(theTrumanShowProductionDossier);
++  delete dossier.byline.reviewedAt; delete dossier.byline.signatureBasis;
++  assert.deepEqual(validateProductionDossier(dossier), []);
++});
++
++test("a review date without authority, and authority without date, still fail", () => {
++  const article = structuredClone(film.article!);
++  delete article.byline.signatureBasis;
++  assert.ok(validateFilmArticle(article, context).some((error) => error.includes("reviewedAt requires signatureBasis")));
++  article.byline.signatureBasis = "HUMAN"; delete article.byline.reviewedAt;
++  assert.ok(validateFilmArticle(article, { ...context, published: false }).some((error) => error.includes("signatureBasis is meaningless without reviewedAt")));
++  const dossier = structuredClone(theTrumanShowProductionDossier);
++  delete dossier.byline.signatureBasis;
++  assert.ok(validateProductionDossier(dossier).some((error) => error.includes("reviewedAt requires signatureBasis")));
++  dossier.byline.signatureBasis = "HUMAN"; delete dossier.byline.reviewedAt;
++  assert.ok(validateProductionDossier(dossier).some((error) => error.includes("signatureBasis is meaningless without reviewedAt")));
++});
++
++import { validateEditorialReview } from "../src/lib/editorial-review-integrity";
++
++test("shared review date validation rejects padded, impossible and non-string dates without repair", () => {
++  for (const value of [" 2026-01-01", "2026-01-01 ", "2026-02-29", "2026-13-01", "2026-04-31", "2026-1-01", "", null, 20260101, { toString: () => "2026-01-01" }]) {
++    assert.ok(validateEditorialReview({ draftedAt: value }, "test").some((error) => error.includes("draftedAt must be")), JSON.stringify(value));
++    assert.ok(validateEditorialReview({ draftedAt: "2026-01-01", reviewedAt: value, signatureBasis: "HUMAN" }, "test").some((error) => error.includes("reviewedAt must be")), JSON.stringify(value));
++  }
++});
++
++test("canonical dates support leap days and equal/later review dates, never a prior date", () => {
++  for (const reviewedAt of ["2024-02-29", "2024-03-01"]) {
++    assert.deepEqual(validateEditorialReview({ draftedAt: "2024-02-29", reviewedAt, signatureBasis: "HUMAN" }, "test"), []);
++  }
++  assert.ok(validateEditorialReview({ draftedAt: "2026-12-05", reviewedAt: "2026-01-01", signatureBasis: "DELEGATED" }, "test").some((error) => error.includes("cannot precede")));
++});
++
++test("review metadata validation reports invalid input without creating or rewriting authority", () => {
++  const byline = { draftedAt: " 2026-12-05 ", reviewedAt: "2026-01-01", signatureBasis: "human" };
++  const before = structuredClone(byline);
++  assert.equal(validateEditorialReview(byline, "test").length, 2);
++  assert.deepEqual(byline, before);
++});

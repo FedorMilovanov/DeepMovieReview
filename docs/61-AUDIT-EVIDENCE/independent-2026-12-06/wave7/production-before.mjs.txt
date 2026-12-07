@@ -1,0 +1,15 @@
+// Run from an archive of personal starting HEAD 9335dd1 after compiling its tests:
+// node node_modules/@typescript/native/bin/tsc -p tsconfig.tests.json
+// node --require ./scripts/test-path-alias.cjs /tmp/dmr-wave7-production-before.mjs
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+const require = createRequire(process.cwd() + '/package.json');
+const { validateProductionDossier } = require('./.test-build/src/lib/production-dossier.js');
+const { theTrumanShowProductionDossier } = require('./.test-build/src/data/films/the-truman-show-production.js');
+for (const value of ['BOT', 'human', '', null, false, 1, 'constructor']) {
+  const dossier = structuredClone(theTrumanShowProductionDossier);
+  dossier.byline.signatureBasis = value;
+  const errors = validateProductionDossier(dossier);
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ signatureBasis: value, accepted: true, errors }));
+}

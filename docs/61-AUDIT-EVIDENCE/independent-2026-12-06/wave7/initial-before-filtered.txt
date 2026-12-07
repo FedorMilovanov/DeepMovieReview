@@ -1,0 +1,251 @@
+Filtered TAP: passing subtests omitted; failure diagnostics and suite totals retained.
+
+# Subtest: both editorial gates reject unsupported signature authority "BOT"
+not ok 2 - both editorial gates reject unsupported signature authority "BOT"
+  ---
+  duration_ms: 9.796513
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/editorial-review-contract.test.js:27:29'
+  failureType: 'testCodeFailure'
+  error: ''
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/editorial-review-contract.test.js:34:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+
+# Subtest: both editorial gates reject unsupported signature authority "human"
+not ok 3 - both editorial gates reject unsupported signature authority "human"
+  ---
+  duration_ms: 6.184778
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/editorial-review-contract.test.js:27:29'
+  failureType: 'testCodeFailure'
+  error: ''
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/editorial-review-contract.test.js:34:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: both editorial gates reject unsupported signature authority ""
+not ok 4 - both editorial gates reject unsupported signature authority ""
+  ---
+  duration_ms: 6.73822
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/editorial-review-contract.test.js:27:29'
+  failureType: 'testCodeFailure'
+  error: ''
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/editorial-review-contract.test.js:34:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: both editorial gates reject unsupported signature authority null
+not ok 5 - both editorial gates reject unsupported signature authority null
+  ---
+  duration_ms: 7.105056
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/editorial-review-contract.test.js:27:29'
+  failureType: 'testCodeFailure'
+  error: ''
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/editorial-review-contract.test.js:34:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: both editorial gates reject unsupported signature authority false
+not ok 6 - both editorial gates reject unsupported signature authority false
+  ---
+  duration_ms: 5.281279
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/editorial-review-contract.test.js:27:29'
+  failureType: 'testCodeFailure'
+  error: ''
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/editorial-review-contract.test.js:34:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: both editorial gates reject unsupported signature authority 1
+not ok 7 - both editorial gates reject unsupported signature authority 1
+  ---
+  duration_ms: 6.283226
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/editorial-review-contract.test.js:27:29'
+  failureType: 'testCodeFailure'
+  error: ''
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/editorial-review-contract.test.js:34:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: both editorial gates reject unsupported signature authority "constructor"
+not ok 8 - both editorial gates reject unsupported signature authority "constructor"
+  ---
+  duration_ms: 5.372538
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/editorial-review-contract.test.js:27:29'
+  failureType: 'testCodeFailure'
+  error: ''
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/editorial-review-contract.test.js:34:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: both editorial gates reject unsupported signature authority {}
+not ok 9 - both editorial gates reject unsupported signature authority {}
+  ---
+  duration_ms: 5.978056
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/editorial-review-contract.test.js:27:29'
+  failureType: 'testCodeFailure'
+  error: ''
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/editorial-review-contract.test.js:34:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: padded article dates cannot bypass review chronology through raw lexical comparison
+not ok 10 - padded article dates cannot bypass review chronology through raw lexical comparison
+  ---
+  duration_ms: 13.067799
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/editorial-review-contract.test.js:38:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      ok((0, film_article_integrity_1.validateFilmArticle)(article, context).some((error) => error.includes("/byline: draftedAt must be a valid YYYY-MM-DD date")))
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/editorial-review-contract.test.js:42:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# Subtest: documentation concrete repository file references resolve
+not ok 92 - documentation concrete repository file references resolve
+  ---
+  duration_ms: 10.476781
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/regression.test.js:2735:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+    + [
+    +   'docs/INDEPENDENT-ENGINEERING-2026-12-06.md: src/components/film-article/film-article-reading.tsx'
+    + ]
+    - []
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'docs/INDEPENDENT-ENGINEERING-2026-12-06.md: src/components/film-article/film-article-reading.tsx'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/regression.test.js:2754:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# tests 250
+# pass 240
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0

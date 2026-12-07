@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: canonical signed article and production remain valid
+ok 1 - canonical signed article and production remain valid
+  ---
+  duration_ms: 6.289974
+  type: 'test'
+  ...
+# Subtest: both editorial gates reject unsupported signature authority "BOT"
+ok 2 - both editorial gates reject unsupported signature authority "BOT"
+  ---
+  duration_ms: 8.158861
+  type: 'test'
+  ...
+# Subtest: both editorial gates reject unsupported signature authority "human"
+ok 3 - both editorial gates reject unsupported signature authority "human"
+  ---
+  duration_ms: 5.935145
+  type: 'test'
+  ...
+# Subtest: both editorial gates reject unsupported signature authority ""
+ok 4 - both editorial gates reject unsupported signature authority ""
+  ---
+  duration_ms: 8.276568
+  type: 'test'
+  ...
+# Subtest: both editorial gates reject unsupported signature authority null
+ok 5 - both editorial gates reject unsupported signature authority null
+  ---
+  duration_ms: 6.670489
+  type: 'test'
+  ...
+# Subtest: both editorial gates reject unsupported signature authority false
+ok 6 - both editorial gates reject unsupported signature authority false
+  ---
+  duration_ms: 5.155044
+  type: 'test'
+  ...
+# Subtest: both editorial gates reject unsupported signature authority 1
+ok 7 - both editorial gates reject unsupported signature authority 1
+  ---
+  duration_ms: 8.055752
+  type: 'test'
+  ...
+# Subtest: both editorial gates reject unsupported signature authority "constructor"
+ok 8 - both editorial gates reject unsupported signature authority "constructor"
+  ---
+  duration_ms: 8.911137
+  type: 'test'
+  ...
+# Subtest: both editorial gates reject unsupported signature authority {}
+ok 9 - both editorial gates reject unsupported signature authority {}
+  ---
+  duration_ms: 6.052595
+  type: 'test'
+  ...
+# Subtest: padded article dates cannot bypass review chronology through raw lexical comparison
+ok 10 - padded article dates cannot bypass review chronology through raw lexical comparison
+  ---
+  duration_ms: 3.60611
+  type: 'test'
+  ...
+# Subtest: both supported signature authorities retain their meaning: HUMAN
+ok 11 - both supported signature authorities retain their meaning: HUMAN
+  ---
+  duration_ms: 6.076023
+  type: 'test'
+  ...
+# Subtest: both supported signature authorities retain their meaning: DELEGATED
+ok 12 - both supported signature authorities retain their meaning: DELEGATED
+  ---
+  duration_ms: 6.350016
+  type: 'test'
+  ...
+# Subtest: unsigned drafts are allowed but published articles still require a dated signature
+ok 13 - unsigned drafts are allowed but published articles still require a dated signature
+  ---
+  duration_ms: 8.378939
+  type: 'test'
+  ...
+# Subtest: a review date without authority, and authority without date, still fail
+ok 14 - a review date without authority, and authority without date, still fail
+  ---
+  duration_ms: 9.795316
+  type: 'test'
+  ...
+# Subtest: shared review date validation rejects padded, impossible and non-string dates without repair
+ok 15 - shared review date validation rejects padded, impossible and non-string dates without repair
+  ---
+  duration_ms: 0.339429
+  type: 'test'
+  ...
+# Subtest: canonical dates support leap days and equal/later review dates, never a prior date
+ok 16 - canonical dates support leap days and equal/later review dates, never a prior date
+  ---
+  duration_ms: 0.293206
+  type: 'test'
+  ...
+# Subtest: review metadata validation reports invalid input without creating or rewriting authority
+ok 17 - review metadata validation reports invalid input without creating or rewriting authority
+  ---
+  duration_ms: 0.31225
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 229.48843

@@ -1,0 +1,55 @@
+{
+  "agent": "PROVENANCE",
+  "branch": "arena/19bc778b-deepmoviereview",
+  "base": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+  "startingHead": "9335dd172983f24a5bddea9037784b14ed73b1e4",
+  "candidateBase": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "node": "24.23.0",
+  "lockedInstallNpm": "12.2.3",
+  "before": {
+    "tests": 250,
+    "pass": 241,
+    "fail": 9,
+    "note": "after repairing one historical report link; initial run had 10 failures (9 product witnesses + 1 documentation gate)"
+  },
+  "productionBaseline": "7 malformed authorities accepted with zero errors on archive of starting HEAD; separate direct probe avoids early article assertion masking production result",
+  "targeted": "17/17 PASS",
+  "fullNpmTestSummary": [
+    "ℹ tests 143",
+    "ℹ pass 143",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ tests 253",
+    "ℹ pass 253",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0"
+  ],
+  "candidateDomainSummary": [
+    "# tests 349",
+    "# pass 349",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 0"
+  ],
+  "typecheck": "PASS",
+  "lint": "PASS",
+  "publicBuild": "PASS",
+  "candidatePreviewBuild": "PASS",
+  "browser": "NOT RERUN in wave7; pure metadata validation; no browser/native acceptance claimed",
+  "patch": "incremental AFTER wave2 cumulative, wave3, wave4, wave5, wave6; pristine selective-file chain check/application/ALL touched-file equality PASS",
+  "candidatePatchedFileCount": 22,
+  "recovery": "102 paths byte-identical to fetched own 9335dd1; staged tree equality then local fast-forward; no reset/force/remote rewrite",
+  "commands": {
+    "test": "PATH=/tmp/dmr-tools/bin:$PATH npm exec --yes --package=node@24 -- npm test",
+    "candidateDomain": "node scripts/run-regression-tests.mjs (cwd /tmp/dmr-candidate)",
+    "typecheck": "npm exec --yes --package=node@24 -- npm run typecheck",
+    "lint": "npm exec --yes --package=node@24 -- npm run lint",
+    "publicBuild": "DMR_PREVIEW_CONTENT_ENABLED=false DMR_SITE_INDEXING_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test NEXT_TELEMETRY_DISABLED=1 npm exec --yes --package=node@24 -- npm run build",
+    "candidateBuild": "same with preview=true; cwd /tmp/dmr-candidate",
+    "productionBaseline": "archive starting HEAD; compile tsconfig.tests.json; node --require ./scripts/test-path-alias.cjs /tmp/dmr-wave7-production-before.mjs"
+  },
+  "scope": "SELF-VERIFIED; metadata integrity does not establish actual human/delegated review authority; FULL AUDIT incomplete, release HOLD",
+  "finalFullSuiteAfterReport": "143 JS + 253 domain PASS; documentation concrete-path gate included"
+}

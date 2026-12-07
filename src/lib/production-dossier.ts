@@ -1,3 +1,4 @@
+import { validateEditorialReview } from "./editorial-review-integrity";
 import { isAbsoluteHttpUrl } from "./url-policy";
 import { findClockReading } from "./clock-reading";
 
@@ -248,24 +249,7 @@ export function validateProductionDossier(dossier: ProductionDossier): string[] 
   if (isBlank(dossier.byline.editorialRevision)) {
     errors.push(`${path}/byline: editorialRevision is required.`);
   }
-  if (!isIsoDate(dossier.byline.draftedAt)) {
-    errors.push(`${path}/byline: draftedAt must be a valid YYYY-MM-DD date.`);
-  }
-  if (dossier.byline.reviewedAt !== undefined) {
-    if (!isIsoDate(dossier.byline.reviewedAt)) {
-      errors.push(`${path}/byline: reviewedAt must be a valid YYYY-MM-DD date.`);
-    } else if (
-      isIsoDate(dossier.byline.draftedAt) &&
-      dossier.byline.reviewedAt < dossier.byline.draftedAt
-    ) {
-      errors.push(`${path}/byline: reviewedAt cannot precede draftedAt.`);
-    }
-    if (dossier.byline.signatureBasis === undefined) {
-      errors.push(`${path}/byline: reviewedAt requires signatureBasis ("HUMAN" or "DELEGATED").`);
-    }
-  } else if (dossier.byline.signatureBasis !== undefined) {
-    errors.push(`${path}/byline: signatureBasis is meaningless without reviewedAt.`);
-  }
+  errors.push(...validateEditorialReview(dossier.byline, `${path}/byline`));
 
   // Sources.
   const sourceIds = new Set<string>();
