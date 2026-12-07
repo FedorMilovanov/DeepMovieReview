@@ -1,0 +1,4 @@
+error: patch failed: scripts/lib/rendered-contrast.mjs:2
+error: scripts/lib/rendered-contrast.mjs: patch does not apply
+error: patch failed: tests/style-contract.test.mjs:1501
+error: tests/style-contract.test.mjs: patch does not apply

@@ -1,0 +1,45 @@
+{
+  "gesture": {
+    "checkId": 147064654041,
+    "checkName": "Accessibility evidence (ios-gesture)",
+    "manifest": {
+      "revision": "ac6628f3c403e25f33bfd044093db6b0867dbc9e",
+      "sha256": "e9836747c373f5ed826f9e06c9660e44d26ac324874f450a298fbe2717cbdf8e",
+      "encoding": "gzip+base64",
+      "chunks": 1,
+      "bytes": 342
+    },
+    "uncompressedBytes": 730,
+    "scans": 1,
+    "failures": 1,
+    "observed": {
+      "phase": "not started",
+      "actions": 0,
+      "screenshots": 0,
+      "baselinePresent": false
+    }
+  },
+  "safari": {
+    "checkId": 147063808435,
+    "checkName": "Accessibility evidence (ios-safari)",
+    "manifest": {
+      "revision": "ac6628f3c403e25f33bfd044093db6b0867dbc9e",
+      "sha256": "3c21bb6cec6ac1a70f91b5d26a742045b4530dd39af38c81fd1baf9f9678790c",
+      "encoding": "gzip+base64",
+      "chunks": 1,
+      "bytes": 2070
+    },
+    "uncompressedBytes": 7144,
+    "scans": 1,
+    "failures": 4,
+    "observed": {
+      "independentGestureAfterDriverFailure": {
+        "attempted": true,
+        "driverFailurePhase": "native iOS route /",
+        "result": "failed"
+      },
+      "actions": 0,
+      "screenshots": 0
+    }
+  }
+}

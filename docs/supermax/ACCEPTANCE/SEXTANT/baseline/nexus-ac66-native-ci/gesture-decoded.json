@@ -1,0 +1,40 @@
+{
+  "summary": {
+    "revision": "ac6628f3c403e25f33bfd044093db6b0867dbc9e",
+    "phase": "not started",
+    "failures": [
+      "Native gesture test did not run"
+    ],
+    "results": [
+      {
+        "browser": "ios-safari-simulator",
+        "width": 0,
+        "route": "/films/the-truman-show/article?spoilers=full",
+        "state": "native-xctest-gesture",
+        "scope": "iPhone Simulator, not physical hardware",
+        "file": "actual-ios-gesture.json"
+      }
+    ]
+  },
+  "scans": [
+    {
+      "scan": {
+        "browser": "ios-safari-simulator",
+        "width": 0,
+        "route": "/films/the-truman-show/article?spoilers=full",
+        "state": "native-xctest-gesture",
+        "scope": "iPhone Simulator, not physical hardware",
+        "file": "actual-ios-gesture.json"
+      },
+      "violations": [],
+      "incomplete": [],
+      "assistiveEvidence": {
+        "violations": [],
+        "incomplete": [],
+        "actions": [],
+        "screenshots": []
+      }
+    }
+  ],
+  "screenshots": []
+}

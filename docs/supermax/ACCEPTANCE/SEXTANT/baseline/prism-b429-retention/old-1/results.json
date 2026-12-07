@@ -1,0 +1,535 @@
+{
+  "root": "/tmp/sextant77/old",
+  "node": "v24.23.0",
+  "results": [
+    {
+      "mode": "unmodified",
+      "browser": "158.0.8127.0",
+      "injectedPoint": {
+        "x": 95,
+        "y": 15
+      },
+      "range": {
+        "x": 0,
+        "y": 3,
+        "width": 191.875,
+        "height": 24,
+        "top": 3,
+        "right": 191.875,
+        "bottom": 27,
+        "left": 0
+      },
+      "events": [
+        {
+          "n": 1,
+          "file": "driver-capture-1.png",
+          "sha256": "56c1d26d3fdc49bf1a680f97cdcd3455acb0526e23484d7712528df096bebf63",
+          "synthetic": false,
+          "injectedAlpha": null
+        },
+        {
+          "n": 2,
+          "file": "driver-capture-2.png",
+          "sha256": "8250c615d1613db8caa5bd68b3a5828cfa35a6737322aa64210ad7e4aee4895a",
+          "synthetic": false,
+          "injectedAlpha": null
+        }
+      ],
+      "error": null,
+      "files": [
+        "trial-0-background.png",
+        "trial-0-original.png"
+      ],
+      "retainedBackground": {
+        "sha256": "8250c615d1613db8caa5bd68b3a5828cfa35a6737322aa64210ad7e4aee4895a",
+        "alphaAtInjectedPoint": 255,
+        "rgbAtInjectedPoint": [
+          0,
+          0,
+          0
+        ]
+      },
+      "assessment": {
+        "pass": true,
+        "ranges": [
+          {
+            "id": 0,
+            "version": 0,
+            "line": 0,
+            "threshold": 4.5,
+            "height": 24,
+            "minimum": 21,
+            "issues": [],
+            "worstBackground": {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "x": 0,
+              "y": 3
+            },
+            "foreground": [
+              255,
+              255,
+              255,
+              1
+            ],
+            "color": "rgb(255, 255, 255)",
+            "tile": 0,
+            "covered": true,
+            "pass": true
+          }
+        ],
+        "missing": [],
+        "maskEscalations": [],
+        "captureTrace": [
+          {
+            "tile": 0,
+            "phase": "original",
+            "scroll": 0,
+            "moved": 0
+          },
+          {
+            "tile": 0,
+            "phase": "background",
+            "scroll": 0,
+            "moved": 0,
+            "alphaDefectiveBoxes": []
+          }
+        ],
+        "frames": [
+          {
+            "tile": 0,
+            "scroll": 0,
+            "original": "trial-0-original.png",
+            "originalSha256": "56c1d26d3fdc49bf1a680f97cdcd3455acb0526e23484d7712528df096bebf63",
+            "background": "trial-0-background.png",
+            "backgroundSha256": "8250c615d1613db8caa5bd68b3a5828cfa35a6737322aa64210ad7e4aee4895a"
+          }
+        ]
+      }
+    },
+    {
+      "mode": "opaque-leak",
+      "browser": "158.0.8127.0",
+      "injectedPoint": {
+        "x": 95,
+        "y": 15
+      },
+      "range": {
+        "x": 0,
+        "y": 3,
+        "width": 191.875,
+        "height": 24,
+        "top": 3,
+        "right": 191.875,
+        "bottom": 27,
+        "left": 0
+      },
+      "events": [
+        {
+          "n": 1,
+          "file": "driver-capture-1.png",
+          "sha256": "56c1d26d3fdc49bf1a680f97cdcd3455acb0526e23484d7712528df096bebf63",
+          "synthetic": false,
+          "injectedAlpha": null
+        },
+        {
+          "n": 2,
+          "file": "driver-capture-2.png",
+          "sha256": "1bb64750b7f35aba1e69749bc246ec65e6990fae4e34f168ded7fc5fefc2821d",
+          "synthetic": true,
+          "injectedAlpha": null
+        },
+        {
+          "n": 3,
+          "file": "driver-capture-3.png",
+          "sha256": "8250c615d1613db8caa5bd68b3a5828cfa35a6737322aa64210ad7e4aee4895a",
+          "synthetic": false,
+          "injectedAlpha": null
+        }
+      ],
+      "error": null,
+      "files": [
+        "trial-0-background.png",
+        "trial-0-original.png"
+      ],
+      "retainedBackground": {
+        "sha256": "8250c615d1613db8caa5bd68b3a5828cfa35a6737322aa64210ad7e4aee4895a",
+        "alphaAtInjectedPoint": 255,
+        "rgbAtInjectedPoint": [
+          0,
+          0,
+          0
+        ]
+      },
+      "assessment": {
+        "pass": true,
+        "ranges": [
+          {
+            "id": 0,
+            "version": 0,
+            "line": 0,
+            "threshold": 4.5,
+            "height": 24,
+            "minimum": 21,
+            "issues": [],
+            "worstBackground": {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "x": 0,
+              "y": 3
+            },
+            "foreground": [
+              255,
+              255,
+              255,
+              1
+            ],
+            "color": "rgb(255, 255, 255)",
+            "tile": 0,
+            "covered": true,
+            "pass": true
+          }
+        ],
+        "missing": [],
+        "maskEscalations": [
+          {
+            "tile": 0,
+            "escalated": [
+              0
+            ],
+            "protectedIds": [],
+            "unresolved": []
+          }
+        ],
+        "captureTrace": [
+          {
+            "tile": 0,
+            "phase": "original",
+            "scroll": 0,
+            "moved": 0
+          },
+          {
+            "tile": 0,
+            "phase": "background",
+            "scroll": 0,
+            "moved": 0,
+            "alphaDefectiveBoxes": []
+          }
+        ],
+        "frames": [
+          {
+            "tile": 0,
+            "scroll": 0,
+            "original": "trial-0-original.png",
+            "originalSha256": "56c1d26d3fdc49bf1a680f97cdcd3455acb0526e23484d7712528df096bebf63",
+            "background": "trial-0-background.png",
+            "backgroundSha256": "8250c615d1613db8caa5bd68b3a5828cfa35a6737322aa64210ad7e4aee4895a"
+          }
+        ]
+      }
+    },
+    {
+      "mode": "defective-leak",
+      "browser": "158.0.8127.0",
+      "injectedPoint": {
+        "x": 95,
+        "y": 15
+      },
+      "range": {
+        "x": 0,
+        "y": 3,
+        "width": 191.875,
+        "height": 24,
+        "top": 3,
+        "right": 191.875,
+        "bottom": 27,
+        "left": 0
+      },
+      "events": [
+        {
+          "n": 1,
+          "file": "driver-capture-1.png",
+          "sha256": "56c1d26d3fdc49bf1a680f97cdcd3455acb0526e23484d7712528df096bebf63",
+          "synthetic": false,
+          "injectedAlpha": null
+        },
+        {
+          "n": 2,
+          "file": "driver-capture-2.png",
+          "sha256": "6073c24a1b27afa97d81f65b22659f2e471eda6613896f5198efc6911fb7828f",
+          "synthetic": true,
+          "injectedAlpha": 254
+        }
+      ],
+      "error": {
+        "name": "AssertionError",
+        "message": "Background PNG must be opaque [trial-0 0]: 1 of 4608 sampled pixel(s) (0.0217%) are not opaque; alpha values 254; first at x=95, y=15, alpha=254"
+      },
+      "files": [
+        "trial-0-background.png",
+        "trial-0-original.png"
+      ],
+      "retainedBackground": {
+        "sha256": "6073c24a1b27afa97d81f65b22659f2e471eda6613896f5198efc6911fb7828f",
+        "alphaAtInjectedPoint": 254,
+        "rgbAtInjectedPoint": [
+          255,
+          255,
+          255
+        ]
+      },
+      "assessment": null
+    },
+    {
+      "mode": "two-box-defect-and-leak",
+      "browser": "158.0.8127.0",
+      "injectedPoint": {
+        "x": 95,
+        "y": 15
+      },
+      "range": {
+        "x": 0,
+        "y": 3,
+        "width": 191.875,
+        "height": 24,
+        "top": 3,
+        "right": 191.875,
+        "bottom": 27,
+        "left": 0
+      },
+      "events": [
+        {
+          "n": 1,
+          "file": "driver-capture-1.png",
+          "sha256": "86b112514ea73ba55831c8d146094ad280e026afb294a265ba5c45462afca717",
+          "synthetic": false,
+          "injectedAlpha": null
+        },
+        {
+          "n": 2,
+          "file": "driver-capture-2.png",
+          "sha256": "6073c24a1b27afa97d81f65b22659f2e471eda6613896f5198efc6911fb7828f",
+          "synthetic": true,
+          "injectedAlpha": 254
+        },
+        {
+          "n": 3,
+          "file": "driver-capture-3.png",
+          "sha256": "8250c615d1613db8caa5bd68b3a5828cfa35a6737322aa64210ad7e4aee4895a",
+          "synthetic": false,
+          "injectedAlpha": null
+        }
+      ],
+      "error": null,
+      "files": [
+        "trial-0-background.png",
+        "trial-0-original.png"
+      ],
+      "retainedBackground": {
+        "sha256": "8250c615d1613db8caa5bd68b3a5828cfa35a6737322aa64210ad7e4aee4895a",
+        "alphaAtInjectedPoint": 255,
+        "rgbAtInjectedPoint": [
+          0,
+          0,
+          0
+        ]
+      },
+      "assessment": {
+        "pass": true,
+        "ranges": [
+          {
+            "id": 0,
+            "version": 0,
+            "line": 0,
+            "threshold": 4.5,
+            "height": 24,
+            "minimum": 21,
+            "issues": [],
+            "worstBackground": {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "x": 0,
+              "y": 3
+            },
+            "foreground": [
+              255,
+              255,
+              255,
+              1
+            ],
+            "color": "rgb(255, 255, 255)",
+            "tile": 0,
+            "covered": true,
+            "pass": true
+          },
+          {
+            "id": 1,
+            "version": 0,
+            "line": 0,
+            "threshold": 4.5,
+            "height": 24,
+            "minimum": 21,
+            "issues": [],
+            "worstBackground": {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "x": 0,
+              "y": 33
+            },
+            "foreground": [
+              255,
+              255,
+              255,
+              1
+            ],
+            "color": "rgb(255, 255, 255)",
+            "tile": 0,
+            "covered": true,
+            "pass": true
+          }
+        ],
+        "missing": [],
+        "maskEscalations": [
+          {
+            "tile": 0,
+            "escalated": [
+              0,
+              1
+            ],
+            "protectedIds": [],
+            "unresolved": []
+          }
+        ],
+        "captureTrace": [
+          {
+            "tile": 0,
+            "phase": "original",
+            "scroll": 0,
+            "moved": 0
+          },
+          {
+            "tile": 0,
+            "phase": "background",
+            "scroll": 0,
+            "moved": 0,
+            "alphaDefectiveBoxes": [
+              0
+            ]
+          }
+        ],
+        "frames": [
+          {
+            "tile": 0,
+            "scroll": 0,
+            "original": "trial-0-original.png",
+            "originalSha256": "86b112514ea73ba55831c8d146094ad280e026afb294a265ba5c45462afca717",
+            "background": "trial-0-background.png",
+            "backgroundSha256": "8250c615d1613db8caa5bd68b3a5828cfa35a6737322aa64210ad7e4aee4895a"
+          }
+        ]
+      }
+    },
+    {
+      "mode": "recovery-unavailable",
+      "browser": "158.0.8127.0",
+      "injectedPoint": {
+        "x": 95,
+        "y": 15
+      },
+      "range": {
+        "x": 0,
+        "y": 3,
+        "width": 191.875,
+        "height": 24,
+        "top": 3,
+        "right": 191.875,
+        "bottom": 27,
+        "left": 0
+      },
+      "events": [
+        {
+          "n": 1,
+          "file": "driver-capture-1.png",
+          "sha256": "56c1d26d3fdc49bf1a680f97cdcd3455acb0526e23484d7712528df096bebf63",
+          "synthetic": false,
+          "injectedAlpha": null
+        },
+        {
+          "n": 2,
+          "file": "driver-capture-2.png",
+          "sha256": "1bb64750b7f35aba1e69749bc246ec65e6990fae4e34f168ded7fc5fefc2821d",
+          "synthetic": true,
+          "injectedAlpha": null
+        },
+        {
+          "n": 3,
+          "error": "synthetic recovery screenshot failure"
+        }
+      ],
+      "error": {
+        "name": "Error",
+        "message": "synthetic recovery screenshot failure"
+      },
+      "files": [],
+      "retainedBackground": null,
+      "assessment": null
+    },
+    {
+      "mode": "mixed-recovery-unavailable",
+      "browser": "158.0.8127.0",
+      "injectedPoint": {
+        "x": 95,
+        "y": 15
+      },
+      "range": {
+        "x": 0,
+        "y": 3,
+        "width": 191.875,
+        "height": 24,
+        "top": 3,
+        "right": 191.875,
+        "bottom": 27,
+        "left": 0
+      },
+      "events": [
+        {
+          "n": 1,
+          "file": "driver-capture-1.png",
+          "sha256": "86b112514ea73ba55831c8d146094ad280e026afb294a265ba5c45462afca717",
+          "synthetic": false,
+          "injectedAlpha": null
+        },
+        {
+          "n": 2,
+          "file": "driver-capture-2.png",
+          "sha256": "6073c24a1b27afa97d81f65b22659f2e471eda6613896f5198efc6911fb7828f",
+          "synthetic": true,
+          "injectedAlpha": 254
+        },
+        {
+          "n": 3,
+          "error": "synthetic recovery screenshot failure"
+        }
+      ],
+      "error": {
+        "name": "Error",
+        "message": "synthetic recovery screenshot failure"
+      },
+      "files": [],
+      "retainedBackground": null,
+      "assessment": null
+    }
+  ]
+}
