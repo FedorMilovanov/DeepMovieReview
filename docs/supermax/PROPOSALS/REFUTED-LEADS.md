@@ -253,3 +253,43 @@ the-fast-and-the-furious | modules: 16 | sources-method sources: 39
 
 `reader-anchor-comparison` требует **две** URL-базы, поэтому мой вызов с одной
 упал на `assert.ok(baseline && candidate)` — это не поломка скрипта.
+
+## 15. Гейт `study-evidence.mjs` был не красным, а **непроходимым**
+
+`study-evidence.mjs` (30 браузерных проверок) не запускается ни на одном PR:
+`study-evidence.yml` привязан к чужой ветке `arena/dcd061ab-…`. Пока он не
+входил в обязательный набор, его состояние было неизвестно. Я запустил его на
+preview-сборке: **29 PASS / 1 FAIL**.
+
+Падала РЕД.56 — «reel states honest availability». Проверка искала элемент
+`{state:"draft", text:/В разработке/}` внутри `.coverReelAvailability`. Такого
+элемента не существует ни в одной сборке:
+
+- черновая карточка рендерит `<span className="coverReelStatus">` **без**
+  `data-state` (`src/components/home/cover-reel.tsx:48`), потому что у неё нет
+  `href` — вести некуда;
+- публичная сборка вообще вырезает черновик (`src/data/cover-reel.ts:48`)
+  именно потому, что публичный смоук `ci.yml` запрещает маркер «Форсаж» на `/`.
+
+То есть проверка требовала бейдж, которого компонент не печатает **никогда**, и
+не могла пройти ни на публичной, ни на preview-сборке. Хуже: она противоречила
+уже существующему unit-тесту `regression.test.ts:7924` («draft status once, in
+the right slot»), который прямо требует `data-state="draft"` **не** выводить
+(строка 7935: `assert.ok(!html.includes('data-state="draft"'))`).
+Два гейта на один контракт утверждали противоположное; красным был тот, который
+никто не запускал.
+
+Исправлено в селекторе, а не ослаблением: проверка читает `.coverReelCard` и
+требует, чтобы **каждая** карточка совпала ровно с одной легальной формой —
+published (бейдж `data-state="published"` + CTA, без строки статуса) или draft
+(строка `.coverReelStatus` + `role="group"` с меткой «в разработке», **без**
+бейджа). Правило тотальное и не зависит от режима сборки.
+
+| Сборка | Карточек | РЕД.56 |
+|---|---|---|
+| preview (`DMR_PREVIEW_CONTENT_ENABLED=true`) | 2 (published + draft) | PASS |
+| public (draft вырезан) | 1 (published) | PASS |
+| preview + мутация «draft печатает бейдж» | 2 | **FAIL** (пойман) |
+
+Мутация проверена в обе стороны, исходники восстановлены. Итог на честной
+сборке: **STUDY_EVIDENCE OK (30 checks)**.
