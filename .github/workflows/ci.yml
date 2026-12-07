@@ -360,6 +360,11 @@ jobs:
           node scripts/investigation-acts-audit.mjs http://127.0.0.1:3219
           node scripts/canonical-reader-audit.mjs http://127.0.0.1:3219
           node scripts/reader-gate-mutation-audit.mjs http://127.0.0.1:3219
+          # Every audit above runs with reduced motion, where the shell's smooth
+          # scrolling is off and fragment landing is trivially exact. This gate
+          # runs the default setting, which is where a citation inside the
+          # article body landed 24 268 px past its row.
+          node scripts/reader-fragment-landing-audit.mjs http://127.0.0.1:3219
 
       - name: Retain investigation evidence even on failure
         if: always()
@@ -371,6 +376,7 @@ jobs:
             browser-audit/investigation-acts/
             browser-audit/canonical-reader/
             browser-audit/reader-gate-mutations/
+            browser-audit/fragment-landing/
           if-no-files-found: warn
           retention-days: 14
 

@@ -2,7 +2,6 @@ import { readingOutlineHandoverScript } from "@/lib/reading-outline-handover";
 import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/film-article/article-view";
 import { FilmEntryPlate } from "@/components/film-article/film-entry-plate";
-import { HashTarget } from "@/components/hash-target";
 import { getArticleMeasurementBundle } from "@/data/article-measurements";
 import { getProductionDossier } from "@/data/films/production-dossiers";
 import { listSceneStudies } from "@/data/scene-studies";
@@ -46,15 +45,14 @@ export function FilmArticleReading({ filmPackage, spoilerLevel, sessionInvite, b
   return (
     <>
       {/* Runs while parsing, before the contents list and the article body below
-          it exist, so it cannot flash-then-vanish. The initial deep-link landing
-          is owned by <ReaderInitialAnchor /> in the root layout. */}
+          it exist, so it cannot flash-then-vanish. Fragment landing is owned
+          by <HashLanding /> in the root layout, for every route. */}
       <script id="reading-outline-handover" dangerouslySetInnerHTML={{ __html: readingOutlineHandoverScript }} />
       <script
         type="application/ld+json"
         // The object is built from the film package, never from user input.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <HashTarget />
       <ArticleView
         article={filmPackage.article}
         filmSlug={filmPackage.film.slug}

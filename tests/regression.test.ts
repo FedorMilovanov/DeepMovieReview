@@ -7851,33 +7851,67 @@ test("the kitchen session is a second instrument on the same film, not a second 
 });
 
 
-test("the initial anchor landing is held until the layout settles, and reader input ends it", () => {
-  const source = readFileSync("src/components/reader-initial-anchor.tsx", "utf8");
+test("one component owns fragment landing, and it lands on final geometry", () => {
+  const landing = readFileSync("src/components/hash-landing.tsx", "utf8");
   const layout = readFileSync("src/app/layout.tsx", "utf8");
+  const geometry = readFileSync("src/lib/fragment-landing.ts", "utf8");
 
   // Mounted once, in the root layout: every route can be entered by fragment.
-  assert.equal(layout.match(/<ReaderInitialAnchor \/>/g)?.length, 1);
-  assert.ok(layout.includes('from "@/components/reader-initial-anchor"'));
+  assert.equal(layout.match(/<HashLanding \/>/g)?.length, 1);
+  assert.ok(layout.includes('from "@/components/hash-landing"'));
 
-  // The landing is owned by this component alone. Two scroll owners is what the
-  // old single-shot bootstrap was: it aimed once and was never corrected.
-  assert.ok(!readFileSync("src/components/film-article/film-article-reading.tsx", "utf8").includes("reader-initial-anchor"));
-
-  // It must wait for fonts, then for structural quiet, then hold the line.
-  assert.ok(source.includes("document.fonts.ready"));
-  assert.ok(source.includes("new MutationObserver"));
-  assert.ok(source.includes("requestAnimationFrame"));
-  assert.ok(source.includes('behavior: "instant"'), "entry must land, not tour the page");
-
-  // Reader input always wins and the hold ends; scroll-behavior is handed back.
-  for (const event of ["wheel", "touchstart", "pointerdown", "keydown", "hashchange"]) {
-    assert.ok(source.includes(`"${event}"`), `${event} must end the hold`);
+  // The three partial owners are gone. Each one was right about one thing and
+  // wrong about the rest, and together they landed an evidence citation 24 268
+  // px past its row (measured, 1280x900, production build):
+  //   ReaderInitialAnchor landed but only on entry;
+  //   HashTarget moved focus and became a third scroll owner whenever the
+  //   target was not rendered yet;
+  //   SpoilerDeepLinkGuard opened disclosures after the browser had aimed.
+  for (const retired of ["hash-target", "reader-initial-anchor"]) {
+    assert.ok(!layout.includes(retired));
+    for (const route of ["src/components/film-article/film-article-reading.tsx", "src/components/film-session/session-experience.tsx"]) {
+      assert.ok(!readFileSync(route, "utf8").includes(retired), `${route} must not mount ${retired}`);
+    }
   }
-  assert.ok(source.includes("root.style.scrollBehavior = previousBehavior"));
 
-  // It never rewrites history or steals focus.
-  assert.ok(!source.includes("history."));
-  assert.ok(!source.includes(".focus("));
+  // The disclosure above the target is opened *before* the aim, not after: a
+  // closed <details> has no height, so its post-open position is the only one
+  // worth aiming at. The appendix is the case that matters — it is 76 187 px of
+  // document at FULL — but the rule is general.
+  const openAt = landing.indexOf("closedDetailsAncestors(target)");
+  const aimAt = landing.indexOf("scrollIntoView");
+  assert.ok(openAt > 0 && aimAt > openAt, "open disclosures before computing a destination");
+
+  // And the aim is instant. A smooth landing computes its destination once and
+  // rides a delta; a document that then grows invalidates it.
+  assert.ok(landing.includes('behavior: "instant"'), "land, do not tour the page");
+
+  // Landing is not smooth-scrolled behind the reader's back: the behaviour is
+  // suppressed for the landing and handed back afterwards.
+  assert.equal(landing.match(/root\.style\.scrollBehavior = previousBehavior/g)?.length, 1);
+  assert.ok(landing.includes('root.style.scrollBehavior = "auto"'));
+
+  // It must wait for fonts and for structural quiet before holding the line,
+  // because hydration replaces the server fallbacks the browser aimed at.
+  assert.ok(landing.includes("document.fonts.ready"));
+  assert.ok(landing.includes("new MutationObserver"));
+  assert.ok(landing.includes("requestAnimationFrame"));
+
+  // Reader input always wins and ends the hold.
+  for (const event of ["wheel", "touchstart", "pointerdown", "keydown", "hashchange"]) {
+    assert.ok(landing.includes(`"${event}"`), `${event} must end the hold`);
+  }
+
+  // Two rules have exactly one owner each. Landing never deletes a fragment —
+  // the route that knows the spoiler contract does that — and landing never
+  // takes focus.
+  assert.ok(!landing.includes("replaceState"), "only SpoilerDeepLinkGuard may drop a fragment");
+  assert.ok(!landing.includes(".focus("), "focus must not become a scroll owner");
+
+  // The offsets are read from the shell, never hard-coded here.
+  assert.ok(geometry.includes("scrollPaddingTop"));
+  assert.ok(geometry.includes("scrollMarginBlockStart"));
+  assert.ok(!/78/.test(geometry.replace(/\/\*[\s\S]*?\*\//g, "")), "the header height belongs to the shell");
 });
 
 // --- Scene Study: the double-exposure research instrument -------------------
