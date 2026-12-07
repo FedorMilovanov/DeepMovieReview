@@ -667,6 +667,67 @@ test("rendered contrast saves the exact PNG pair and pixel geometry for a failed
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
 
+test("contrast capture CLI summarizes nested artifact directories and fails on any invalid manifest", async () => {
+  const { PNG } = await import("pngjs");
+  const { writeContrastCapture } = await import("../scripts/lib/rendered-contrast.mjs");
+  const root = mkdtempSync(join(tmpdir(), "dmr-contrast-batch-"));
+  const goodPairs = join(root, "good", "a11y-report", "paint-pairs");
+  const mixedPairs = join(root, "mixed", "a11y-report", "paint-pairs");
+  mkdirSync(goodPairs, { recursive: true });
+  mkdirSync(mixedPairs, { recursive: true });
+  const frame = alpha => {
+    const image = new PNG({ width: 2, height: 1 });
+    image.data.set([12, 34, 56, 255, 78, 90, 12, alpha]);
+    return PNG.sync.write(image);
+  };
+  const original = frame(255), opaque = frame(255), damaged = frame(254);
+  const details = (scan, status, error) => ({
+    scan,
+    browser: "webkit",
+    browserVersion: "27.2",
+    tile: 0,
+    phase: "foreground-mask",
+    status,
+    ...(error ? { error: { name: "AssertionError", message: error } } : {}),
+    viewport: { width: 2, height: 1 },
+    boxes: [{ id: 7, line: 1, sample: { x: 0, y: 0, width: 2, height: 1 }, foreground: [255, 255, 255, 1] }],
+    leakedBoxIds: [],
+  });
+  try {
+    writeContrastCapture(goodPairs, "webkit-valid", original, opaque,
+      details("webkit-valid", "foreground-leak-check-complete"));
+    writeContrastCapture(mixedPairs, "webkit-valid", original, opaque,
+      details("webkit-valid", "foreground-leak-check-complete"));
+    writeContrastCapture(mixedPairs, "webkit-invalid", original, damaged,
+      details("webkit-invalid", "background-validation-error", "Background PNG must be opaque"));
+    writeFileSync(join(mixedPairs, "webkit-corrupt-capture.json"), "not JSON");
+    writeFileSync(join(root, "mixed", "a11y-report", "summary.json"), "{}");
+
+    const cli = resolve("scripts/inspect-rendered-contrast-capture.mjs");
+    const good = spawnSync(process.execPath, [cli, join(root, "good")], { encoding: "utf8" });
+    assert.equal(good.status, 0, good.stderr);
+    const goodReport = JSON.parse(good.stdout);
+    assert.deepEqual(goodReport.summary, {
+      total: 1, inspected: 1, passed: 1, failed: 0,
+      backgroundNonOpaquePixels: 0, sampledNonOpaquePixels: 0,
+    });
+
+    const mixed = spawnSync(process.execPath, [cli, join(root, "mixed")], { encoding: "utf8" });
+    assert.equal(mixed.status, 1, mixed.stderr);
+    const mixedReport = JSON.parse(mixed.stdout);
+    assert.deepEqual(mixedReport.summary, {
+      total: 3, inspected: 2, passed: 1, failed: 2,
+      backgroundNonOpaquePixels: 1, sampledNonOpaquePixels: 1,
+    });
+    const invalid = mixedReport.captures.find(capture => capture.scan === "webkit-invalid");
+    assert.equal(invalid.captureIntegrityPassed, false);
+    assert.equal(invalid.anomalousRanges[0].firstNonOpaque.alpha, 254);
+    const corrupt = mixedReport.captures.find(capture => capture.manifest.endsWith("webkit-corrupt-capture.json"));
+    assert.equal(corrupt.captureIntegrityPassed, false);
+    assert.match(corrupt.error, /JSON/);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
 test("contrast background isolation preserves color/currentColor paint and restores inline style", async () => {
   const { maskTextPaint, restoreTextPaint } = await import("../scripts/lib/rendered-contrast.mjs");
   const values = new Map([["color", "rgb(200, 200, 200)"], ["background-color", "currentColor"], ["-webkit-text-fill-color", "rgb(200, 200, 200)"]]);
