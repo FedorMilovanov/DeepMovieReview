@@ -8417,3 +8417,35 @@ test("a session invitation prints the clock of the session it opens, not one typ
   // not being printed twice by accident.
   assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
 });
+
+test("the manual reduced-motion switch reaches the same CSS gates as the system setting", () => {
+  // INTEGRATION-CANDIDATE §2.6 claimed the quality panel's "Уменьшенное" toggle
+  // only stops JS motion and leaves CSS animations (lensReveal) running.
+  // Measured on this tree (Chromium, homepage, named animations): the toggle
+  // writes data-reduced-motion="true" and every declarative animation stops
+  // within one frame — 11 running (brandEmblem*, 6× lensReveal@sixLensCard,
+  // lensReveal@proverbsAside, lensReveal@methodChain) → 0; only in-flight
+  // CSS transitions finish. The claim is refuted for this tree, and this grid
+  // keeps the wiring from regressing silently: the manual preference must feed
+  // the same data-reduced-motion attribute the stylesheets gate on, and the
+  // named animation surfaces must stay behind that gate.
+  const provider = readFileSync("src/components/experience/experience-quality-provider.tsx", "utf8");
+  assert.ok(
+    /readCapabilities\(\s*getEffectiveBackend\(\),\s*motionPreference === "reduced"\s*\)/.test(provider),
+    "the manual preference must feed readCapabilities as forceReducedMotion, or data-reduced-motion stops following the switch",
+  );
+  assert.ok(
+    provider.includes('root.dataset.reducedMotion = String(state.reducedMotion)'),
+    "the provider must publish reducedMotion to the root dataset the stylesheets gate on",
+  );
+  const lenses = readFileSync("src/styles/home/lenses.css", "utf8");
+  assert.ok(
+    lenses.includes('html:not([data-reduced-motion="true"])') && lenses.includes("animation:lensReveal"),
+    "the lensReveal scroll animation must stay behind the data-reduced-motion gate",
+  );
+  const experience = readFileSync("src/styles/experience.css", "utf8");
+  assert.ok(
+    /html\[data-reduced-motion="true"\][\s\S]{0,400}animation/.test(experience),
+    "the reduced-motion kill block must keep disabling animations, not only transitions",
+  );
+});
