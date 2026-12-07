@@ -332,3 +332,38 @@ confirming the value is present in the served stylesheet and after a clean
 does detect a real layout regression, and the earlier green results were
 mutation artefacts rather than blindness — which is the outcome I wanted to be
 able to state, and could not until it was actually measured.
+
+## The pointer-hit-test question, and a fourth engine artefact
+
+ASTRO's finding on the existing browser audit is correct and worth acting on:
+`browser-audit.mjs` opens the mobile menu with `evaluate("document.querySelector('.menuButton')?.click()")`,
+which dispatches the event regardless of what is on top of the button. A button
+covered by an overlay passes. It is a hypothesis about coverage, not a proven
+gap, and the oversight asked for a pointer-based check before anything is
+certified.
+
+Following that pointer led somewhere: `.menuButton` **does not exist in the
+server HTML at all** — it renders only when `hydrated` is true, with a
+`<details class="siteMenuFallback">` as the no-JS path. So on any engine without
+hydration, the audit's selector is null, the optional chaining swallows it, and
+the check reports against a button that was never there. That is a second reason
+the programmatic click cannot be trusted as evidence.
+
+Testing the path a reader actually has instead: at 390px the fallback summary is
+87×68 and `elementFromPoint` at its centre returns the `SUMMARY` itself — a real
+pointer reaches it, and clicking through opens the disclosure and navigates to
+`/#films`.
+
+Then the numbers looked wrong. The fallback's link measured **413px wide in a
+390px viewport**, 31px off-screen, at every width from 320 to 414. That is not
+the product: `.siteHeader` carries `width: 100%` plus `padding-inline`, and
+`box-sizing: border-box` lives in `@layer base`, which Chrome 92 does not
+support. With the modern reset emulated the header is 374px in a 390px viewport
+and the menu is 374 — no overflow, at both widths tested. **Fourth time this
+engine manufactured a defect that does not exist**, and the first time it
+presented as a plausible accessibility failure rather than a layout oddity.
+
+The conclusion is not "the audit was right" or "the audit was wrong". It is that
+a programmatic click is not evidence about reachability, that the object it
+clicks may not exist, and that on this machine any geometry claim needs the
+border-box caveat stated before it means anything.
