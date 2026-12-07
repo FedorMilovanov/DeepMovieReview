@@ -25,7 +25,7 @@
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
     "motion": "14.9.0",
-    "next": "16.4.3",
+    "next": "16.4.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "three": "0.187.0"
@@ -52,7 +52,7 @@
     "postcss": "8.5.32",
     "tailwindcss": "4.3.3",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "typescript-eslint": "8.72.1"
+    "typescript-eslint": "8.72.2"
   },
   "allowScripts": {
     "ffmpeg-static": false
@@ -61,6 +61,6 @@
     "node": "24.x"
   },
   "overrides": {
-    "minimatch": "11.0.3"
+    "minimatch": "11.0.10"
   }
 }
