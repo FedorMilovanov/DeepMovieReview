@@ -1,0 +1,67 @@
+{
+  "candidateHead": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "report": {
+    "script": "scripts/evidence-confidence-report.mjs",
+    "articleReadingsRenderedArgument": 0,
+    "strictExitCode": 0,
+    "trumanShow": {
+      "claims": 44,
+      "overstated": 43,
+      "overstatementMoves": {
+        "HIGH->LOW": 25,
+        "HIGH->MEDIUM": 15,
+        "MEDIUM->LOW": 3
+      },
+      "agrees": 1,
+      "ungradedSupportedStatements": 248,
+      "ungradedDerived": {
+        "LOW": 179,
+        "MEDIUM": 68,
+        "unreadable": 1
+      },
+      "register": {
+        "records": 53,
+        "withBasis": 53,
+        "uncited": 0,
+        "dangling": 0
+      },
+      "basisFindings": 0
+    },
+    "articleSurfaceReportedSupportedBySpoilerLevel": [6, 21, 53, 107, 119],
+    "articleSurfaceReportedUnaccompaniedBySpoilerLevel": [6, 21, 53, 107, 119]
+  },
+  "articleParagraphRender": {
+    "method": "Render the candidate's ClaimLedgerNote for each visible paragraph from projectArticleSections, with the package evidence map; same calculation used by tests/evidence-reliability.test.ts.",
+    "isFullPageCount": false,
+    "levels": [
+      { "level": "NONE", "supportedArticleRegions": 6, "paragraphReadings": 3, "unaccompaniedInParagraphWalk": 3 },
+      { "level": "MINOR", "supportedArticleRegions": 21, "paragraphReadings": 13, "unaccompaniedInParagraphWalk": 8 },
+      { "level": "MAJOR", "supportedArticleRegions": 53, "paragraphReadings": 27, "unaccompaniedInParagraphWalk": 26 },
+      { "level": "ENDING", "supportedArticleRegions": 107, "paragraphReadings": 59, "unaccompaniedInParagraphWalk": 48 },
+      { "level": "FULL", "supportedArticleRegions": 119, "paragraphReadings": 62, "unaccompaniedInParagraphWalk": 57 }
+    ],
+    "sampleRenderedMarkup": "<p class=\"claimLedger\" data-derived=\"LOW\">проверки дают: низкая · момент указан приблизительно, не отдельным кадром</p>",
+    "interpretation": "The candidate test describes the paragraph walk as a floor because other page components also render notes. Therefore 57 is the paragraph-walk result, not a separately measured total for every route surface. The report's zero is nevertheless disproven by 62 paragraph notes at FULL."
+  },
+  "candidateTest": {
+    "testFile": "tests/evidence-reliability.test.ts",
+    "testName": "a claim published in the article is counted against the reading the article prints",
+    "result": "PASS",
+    "suite": "evidence-reliability.test.ts",
+    "suitePassed": 25,
+    "suiteFailed": 0
+  },
+  "existingDocsComparison": {
+    "document": "docs/73-EVIDENCE-BASIS-AND-CONFIDENCE.md",
+    "documentUngradedSupportedStatements": 194,
+    "documentUngradedDerived": {
+      "LOW": 131,
+      "MEDIUM": 62,
+      "unreadable": 1
+    },
+    "documentArticleCitingRegionsBySpoilerLevel": [4, 18, 49, 103, 115],
+    "documentArticleReadingsAtFull": 0,
+    "currentReportUncitedRecords": [],
+    "documentNamedUncitedRecord": "truman-ev-ferry"
+  }
+}

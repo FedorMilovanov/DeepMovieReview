@@ -1,0 +1,4225 @@
+{
+  "audits": [
+    {
+      "slug": "pilot-film",
+      "status": "fixture",
+      "claims": [
+        {
+          "path": "modules[3].observations[0]",
+          "moduleKind": "family-youth",
+          "stored": "MEDIUM",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[3].observations[1]",
+          "moduleKind": "family-youth",
+          "stored": "MEDIUM",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[4]",
+          "moduleKind": "meaning",
+          "stored": "MEDIUM",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[5].signals[0]",
+          "moduleKind": "teaching-signals",
+          "stored": "MEDIUM",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[5].signals[1]",
+          "moduleKind": "teaching-signals",
+          "stored": "MEDIUM",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[5].signals[2]",
+          "moduleKind": "teaching-signals",
+          "stored": "LOW",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[6].assessments[0]",
+          "moduleKind": "permission",
+          "stored": "MEDIUM",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[6].assessments[1]",
+          "moduleKind": "permission",
+          "stored": "MEDIUM",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[6].assessments[2]",
+          "moduleKind": "permission",
+          "stored": "MEDIUM",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].observations[0]",
+          "moduleKind": "craft",
+          "stored": "MEDIUM",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].observations[1]",
+          "moduleKind": "craft",
+          "stored": "MEDIUM",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].pressureAssessments[0]",
+          "moduleKind": "craft",
+          "stored": "MEDIUM",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[8]",
+          "moduleKind": "autopsy",
+          "stored": "MEDIUM",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[9].editorialJudgment",
+          "moduleKind": "decision",
+          "stored": "LOW",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[10].events[0]",
+          "moduleKind": "moral-analysis",
+          "stored": "MEDIUM",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 3,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[10].events[1]",
+          "moduleKind": "moral-analysis",
+          "stored": "MEDIUM",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[12]",
+          "moduleKind": "final-synthesis",
+          "stored": "LOW",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 4,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        }
+      ],
+      "counts": {
+        "agrees": 0,
+        "overstated": 0,
+        "understated": 0,
+        "ungradable": 17
+      },
+      "ungraded": [
+        {
+          "path": "modules[1].characters[0].interpretiveSupport",
+          "id": "character-a.interpretiveSupport",
+          "moduleKind": "characters",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[1].interpretiveSupport",
+          "id": "character-b.interpretiveSupport",
+          "moduleKind": "characters",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[2].events[0]",
+          "id": "rel-1",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[2].events[1]",
+          "id": "rel-2",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[2].events[2]",
+          "id": "rel-3",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[2].events[3]",
+          "id": "rel-4",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[8].anchors[0]",
+          "id": "anchor-concealment",
+          "moduleKind": "autopsy",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[8].anchors[1]",
+          "id": "anchor-power",
+          "moduleKind": "autopsy",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[11]",
+          "id": "biblical-synthesis",
+          "moduleKind": "biblical-synthesis",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        }
+      ],
+      "register": {
+        "total": 6,
+        "withBasis": 0,
+        "uncited": [],
+        "dangling": []
+      },
+      "basisFindings": [],
+      "moves": {}
+    },
+    {
+      "slug": "second-fixture",
+      "status": "fixture",
+      "claims": [
+        {
+          "path": "modules[1]",
+          "moduleKind": "meaning",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 0,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        }
+      ],
+      "counts": {
+        "agrees": 0,
+        "overstated": 0,
+        "understated": 0,
+        "ungradable": 1
+      },
+      "ungraded": [],
+      "register": {
+        "total": 0,
+        "withBasis": 0,
+        "uncited": [],
+        "dangling": []
+      },
+      "basisFindings": [],
+      "moves": {}
+    },
+    {
+      "slug": "the-truman-show",
+      "status": "published",
+      "claims": [
+        {
+          "path": "modules[5].observations[0]",
+          "moduleKind": "family-youth",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 3,
+          "source": "mediated",
+          "approximate": true,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[5].observations[1]",
+          "moduleKind": "family-youth",
+          "stored": "HIGH",
+          "derived": "MEDIUM",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "direct",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[5].observations[2]",
+          "moduleKind": "family-youth",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 1,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[5].observations[3]",
+          "moduleKind": "family-youth",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[5].observations[4]",
+          "moduleKind": "family-youth",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 1,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[5].observations[5]",
+          "moduleKind": "family-youth",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[5].observations[6]",
+          "moduleKind": "family-youth",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 1,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[5].observations[7]",
+          "moduleKind": "family-youth",
+          "stored": "HIGH",
+          "derived": "MEDIUM",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "direct",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[6]",
+          "moduleKind": "meaning",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].signals[0]",
+          "moduleKind": "teaching-signals",
+          "stored": "HIGH",
+          "derived": "MEDIUM",
+          "verdict": "overstated",
+          "records": 3,
+          "source": "direct",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].signals[1]",
+          "moduleKind": "teaching-signals",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].signals[2]",
+          "moduleKind": "teaching-signals",
+          "stored": "HIGH",
+          "derived": "MEDIUM",
+          "verdict": "overstated",
+          "records": 1,
+          "source": "direct",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].signals[3]",
+          "moduleKind": "teaching-signals",
+          "stored": "MEDIUM",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "direct",
+          "approximate": true,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].signals[4]",
+          "moduleKind": "teaching-signals",
+          "stored": "MEDIUM",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 3,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].signals[5]",
+          "moduleKind": "teaching-signals",
+          "stored": "HIGH",
+          "derived": "MEDIUM",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "direct",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].signals[6]",
+          "moduleKind": "teaching-signals",
+          "stored": "MEDIUM",
+          "derived": "MEDIUM",
+          "verdict": "agrees",
+          "records": 1,
+          "source": "direct",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].signals[7]",
+          "moduleKind": "teaching-signals",
+          "stored": "HIGH",
+          "derived": "MEDIUM",
+          "verdict": "overstated",
+          "records": 1,
+          "source": "direct",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[8].observations[0]",
+          "moduleKind": "craft",
+          "stored": "HIGH",
+          "derived": "MEDIUM",
+          "verdict": "overstated",
+          "records": 1,
+          "source": "direct",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[8].observations[1]",
+          "moduleKind": "craft",
+          "stored": "HIGH",
+          "derived": "MEDIUM",
+          "verdict": "overstated",
+          "records": 1,
+          "source": "direct",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[8].observations[2]",
+          "moduleKind": "craft",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 3,
+          "source": "direct",
+          "approximate": true,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[8].observations[3]",
+          "moduleKind": "craft",
+          "stored": "HIGH",
+          "derived": "MEDIUM",
+          "verdict": "overstated",
+          "records": 1,
+          "source": "direct",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[8].observations[4]",
+          "moduleKind": "craft",
+          "stored": "MEDIUM",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 1,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[8].observations[5]",
+          "moduleKind": "craft",
+          "stored": "HIGH",
+          "derived": "MEDIUM",
+          "verdict": "overstated",
+          "records": 1,
+          "source": "direct",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[8].pressureAssessments[0]",
+          "moduleKind": "craft",
+          "stored": "HIGH",
+          "derived": "MEDIUM",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "direct",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[8].pressureAssessments[1]",
+          "moduleKind": "craft",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[9]",
+          "moduleKind": "autopsy",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 4,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[10].editorialJudgment",
+          "moduleKind": "decision",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 1
+        },
+        {
+          "path": "modules[11].events[0]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "mediated",
+          "approximate": true,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[11].events[1]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 1,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 1
+        },
+        {
+          "path": "modules[11].events[2]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 3,
+          "source": "direct",
+          "approximate": true,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[11].events[3]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 1,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[11].events[4]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 3,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[11].events[5]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 5,
+          "source": "mediated",
+          "approximate": true,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[11].events[6]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": "MEDIUM",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "direct",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[11].events[7]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": "MEDIUM",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "direct",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[11].events[8]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": "MEDIUM",
+          "verdict": "overstated",
+          "records": 1,
+          "source": "direct",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[11].events[9]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[12].assessments[0]",
+          "moduleKind": "permission",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[12].assessments[1]",
+          "moduleKind": "permission",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[12].assessments[2]",
+          "moduleKind": "permission",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "mediated",
+          "approximate": true,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[12].assessments[3]",
+          "moduleKind": "permission",
+          "stored": "HIGH",
+          "derived": "MEDIUM",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "direct",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[12].assessments[4]",
+          "moduleKind": "permission",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 2,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[12].assessments[5]",
+          "moduleKind": "permission",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 1,
+          "source": "mediated",
+          "approximate": false,
+          "counterevidence": 1
+        },
+        {
+          "path": "modules[14]",
+          "moduleKind": "final-synthesis",
+          "stored": "HIGH",
+          "derived": "LOW",
+          "verdict": "overstated",
+          "records": 6,
+          "source": "mediated",
+          "approximate": true,
+          "counterevidence": 0
+        }
+      ],
+      "counts": {
+        "agrees": 1,
+        "overstated": 43,
+        "understated": 0,
+        "ungradable": 0
+      },
+      "ungraded": [
+        {
+          "path": "comparison.sides[0].cells.knowledge",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "comparison.sides[0].cells.pressure",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "comparison.sides[0].cells.options",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "comparison.sides[0].cells.decision",
+          "id": null,
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "comparison.sides[0].cells.cost",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "comparison.sides[0].cells.consequences",
+          "id": null,
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "comparison.sides[0].cells.counterpoint",
+          "id": null,
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "comparison.sides[2].cells.knowledge",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "comparison.sides[2].cells.pressure",
+          "id": null,
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "comparison.sides[2].cells.options",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "comparison.sides[2].cells.decision",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "comparison.sides[2].cells.cost",
+          "id": null,
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "comparison.sides[2].cells.consequences",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "comparison.sides[2].cells.counterpoint",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "scenes[1].lensReadings[0]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "scenes[1].lensReadings[1]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "scenes[1].lensReadings[2]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "scenes[1].lensReadings[3]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "scenes[1].lensReadings[4]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "scenes[1].lensReadings[5]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "scenes[7].lensReadings[0]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "scenes[7].lensReadings[1]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "scenes[7].lensReadings[2]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "scenes[7].lensReadings[3]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "scenes[7].lensReadings[4]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "scenes[7].lensReadings[5]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "scenes[13].lensReadings[0]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 5,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "scenes[13].lensReadings[1]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "scenes[13].lensReadings[2]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "scenes[13].lensReadings[3]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "scenes[13].lensReadings[4]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 3,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "scenes[13].lensReadings[5]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 3,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "scenes[20].lensReadings[0]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 4,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "scenes[20].lensReadings[1]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "scenes[20].lensReadings[2]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "scenes[20].lensReadings[3]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "scenes[20].lensReadings[4]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "scenes[20].lensReadings[5]",
+          "id": null,
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[0].blocks[0]",
+          "id": "truman-article-method-1",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[0].blocks[1].items[0]",
+          "id": "truman-article-anchor-interviews",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[0].blocks[1].items[1]",
+          "id": "truman-article-anchor-daycount",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[0].blocks[1].items[2]",
+          "id": "truman-article-anchor-light",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[0].blocks[2]",
+          "id": "truman-article-method-2",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[0].blocks[3]",
+          "id": "truman-article-method-3",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[1].blocks[0]",
+          "id": "truman-article-machine-1",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[1].blocks[1]",
+          "id": "truman-article-machine-2",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[1].blocks[2]",
+          "id": "truman-article-machine-3",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[1].blocks[4]",
+          "id": "truman-article-machine-rain",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[1].blocks[5]",
+          "id": "truman-article-rain-form",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[1].blocks[6]",
+          "id": "truman-article-rain-meaning",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[1].blocks[7]",
+          "id": "truman-article-rain-limits",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[1].blocks[8].items[0]",
+          "id": "truman-article-anchor-rain",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[1].blocks[8].items[1]",
+          "id": "truman-article-anchor-ghost",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[1].blocks[8].items[2]",
+          "id": "truman-article-anchor-radio",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[1].blocks[8].items[3]",
+          "id": "truman-article-anchor-newspaper",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[1].blocks[8].items[4]",
+          "id": "truman-article-anchor-elevator",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[1].blocks[9]",
+          "id": "truman-article-machine-4",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[1].blocks[10]",
+          "id": "truman-article-machine-5",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[1].blocks[12]",
+          "id": "truman-article-machine-6",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[2].blocks[1]",
+          "id": "truman-article-cast-truman",
+          "moduleKind": "-",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[2].blocks[3]",
+          "id": "truman-article-cast-christof",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[2].blocks[4]",
+          "id": "truman-article-cast-meryl",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[2].blocks[5]",
+          "id": "truman-article-cast-marlon",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[2].blocks[6]",
+          "id": "truman-article-cast-sylvia",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[2].blocks[7]",
+          "id": "truman-article-cast-mother",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[2].blocks[9].items[0]",
+          "id": "truman-article-anchor-sylvia",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[2].blocks[9].items[1]",
+          "id": "truman-article-anchor-album",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[2].blocks[9].items[2]",
+          "id": "truman-article-anchor-marlon-retake",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[3].blocks[2]",
+          "id": "truman-article-bonds-marriage",
+          "moduleKind": "-",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[3].blocks[4]",
+          "id": "truman-article-bonds-marriage-2",
+          "moduleKind": "-",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[3].blocks[5]",
+          "id": "truman-article-bonds-marriage-3",
+          "moduleKind": "-",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[3].blocks[6].sides[0]",
+          "id": "truman-article-duel-kitchen-truman",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[3].blocks[6].sides[1]",
+          "id": "truman-article-duel-kitchen-camera",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[3].blocks[6].sides[2]",
+          "id": "truman-article-duel-kitchen-crew",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[3].blocks[8]",
+          "id": "truman-article-camera-film",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[3].blocks[9]",
+          "id": "truman-article-camera-show",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[3].blocks[11]",
+          "id": "truman-article-bonds-friendship",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[3].blocks[12]",
+          "id": "truman-article-bonds-friendship-2",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[3].blocks[13].sides[0]",
+          "id": "truman-article-duel-promise-hears",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[3].blocks[13].sides[1]",
+          "id": "truman-article-duel-promise-sees",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[3].blocks[13].sides[2]",
+          "id": "truman-article-duel-promise-ethics",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[3].blocks[14]",
+          "id": "truman-article-bonds-friendship-3",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[3].blocks[18].items[0]",
+          "id": "truman-article-bond-beer",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[3].blocks[18].items[1]",
+          "id": "truman-article-bond-mococoa",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[3].blocks[18].items[2]",
+          "id": "truman-article-bond-knife",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[3].blocks[18].items[3]",
+          "id": "truman-article-bond-tools",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[3].blocks[18].items[4]",
+          "id": "truman-article-bond-knife-call",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[3].blocks[18].items[5]",
+          "id": "truman-article-bond-held",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[3].blocks[18].items[6]",
+          "id": "truman-article-bond-retake",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[3].blocks[18].items[7]",
+          "id": "truman-article-bond-marlon",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[3].blocks[18].items[8]",
+          "id": "truman-article-bond-reunion",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[4].blocks[1]",
+          "id": "truman-article-props-button",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[4].blocks[4]",
+          "id": "truman-article-props-grater",
+          "moduleKind": "-",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[4].blocks[5]",
+          "id": "truman-article-props-grater-2",
+          "moduleKind": "-",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[4].blocks[7]",
+          "id": "truman-article-props-ladder",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[4].blocks[9].items[0]",
+          "id": "truman-article-anchor-fingers",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[4].blocks[9].items[1]",
+          "id": "truman-article-anchor-mococoa",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[4].blocks[9].items[2]",
+          "id": "truman-article-anchor-knife",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[4].blocks[9].items[3]",
+          "id": "truman-article-anchor-tools",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[4].blocks[9].items[4]",
+          "id": "truman-article-anchor-knife-call",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[4].blocks[9].items[5]",
+          "id": "truman-article-anchor-held",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[4].blocks[9].items[6]",
+          "id": "truman-article-anchor-wall",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[5].blocks[3]",
+          "id": "truman-article-craft-hold-library",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[5].blocks[5]",
+          "id": "truman-article-craft-silence",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[5].blocks[9]",
+          "id": "truman-article-craft-5",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[6].blocks[2]",
+          "id": "truman-article-decision-2",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[6].blocks[3]",
+          "id": "truman-article-decision-3",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[6].blocks[5]",
+          "id": "truman-article-decision-4",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[6].blocks[6]",
+          "id": "truman-article-decision-5",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[6].blocks[8]",
+          "id": "truman-article-decision-6",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[6].blocks[9].items[0]",
+          "id": "truman-article-anchor-setting-sail",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[6].blocks[9].items[1]",
+          "id": "truman-article-anchor-storm",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[6].blocks[9].items[2]",
+          "id": "truman-article-anchor-sail-number",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[6].blocks[9].items[3]",
+          "id": "truman-article-anchor-decision-exit",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[2]",
+          "id": "truman-article-morality-2",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[3]",
+          "id": "truman-article-morality-3",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[4]",
+          "id": "truman-article-morality-4",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[5]",
+          "id": "truman-article-morality-5",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[7]",
+          "id": "truman-article-morality-ownership",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[8]",
+          "id": "truman-article-morality-authority",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[9]",
+          "id": "truman-article-morality-audience",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[11]",
+          "id": "truman-article-morality-meryl",
+          "moduleKind": "-",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[7].blocks[12]",
+          "id": "truman-article-morality-marlon",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[15]",
+          "id": "truman-article-morality-christof",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[16]",
+          "id": "truman-article-morality-crew",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[20]",
+          "id": "truman-article-morality-audience-action",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[23].sides[0]",
+          "id": "truman-article-duel-freedom-truman",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[23].sides[1]",
+          "id": "truman-article-duel-freedom-christof",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[24]",
+          "id": "truman-article-morality-distance",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[26]",
+          "id": "truman-article-morality-stupidity",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[27]",
+          "id": "truman-article-morality-lie",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[29].items[0]",
+          "id": "truman-article-anchor-seahaven",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[29].items[1]",
+          "id": "truman-article-anchor-manufactured",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[29].items[2]",
+          "id": "truman-article-anchor-nothing-left",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[7].blocks[29].items[3]",
+          "id": "truman-article-anchor-born-live",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[8].blocks[1]",
+          "id": "truman-article-biblical-2",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[8].blocks[2]",
+          "id": "truman-article-biblical-sail",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[8].blocks[3]",
+          "id": "truman-article-biblical-3",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[8].blocks[4]",
+          "id": "truman-article-biblical-4",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[8].blocks[5]",
+          "id": "truman-article-biblical-voice",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[8].blocks[6]",
+          "id": "truman-article-biblical-days",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[8].blocks[7]",
+          "id": "truman-article-biblical-5",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[8].blocks[9].items[0]",
+          "id": "truman-article-anchor-cuesun",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[8].blocks[9].items[1]",
+          "id": "truman-article-anchor-dialog",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[8].blocks[9].items[2]",
+          "id": "truman-article-anchor-nocamera",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[9].blocks[0]",
+          "id": "truman-article-verdict-1",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[9].blocks[2]",
+          "id": "truman-article-verdict-craft",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[9].blocks[4]",
+          "id": "truman-article-verdict-3",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[9].blocks[5].items[0]",
+          "id": "truman-article-anchor-exit",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[9].blocks[5].items[1]",
+          "id": "truman-article-anchor-guards",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[9].blocks[7].rows[0]",
+          "id": "truman-article-correction-rain",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[9].blocks[7].rows[1]",
+          "id": "truman-article-correction-knife",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[9].blocks[7].rows[2]",
+          "id": "truman-article-correction-tools",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[9].blocks[7].rows[3]",
+          "id": "truman-article-correction-kitchen-text",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[9].blocks[7].rows[4]",
+          "id": "truman-article-correction-headline",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "article.sections[9].blocks[7].rows[5]",
+          "id": "truman-article-correction-fingers",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "article.sections[9].blocks[7].rows[6]",
+          "id": "truman-article-correction-tunnel",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[0]",
+          "id": "truman-act-sirius",
+          "moduleKind": "-",
+          "records": 7,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "investigation.acts[0].counterpoints[0]",
+          "id": "cp-single-frame-limit",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "investigation.acts[0].counterpoints[1]",
+          "id": "cp-viewer-complicity",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[0].mechanic.channels[0]",
+          "id": "channel-object",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "investigation.acts[0].mechanic.channels[1]",
+          "id": "channel-report",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[0].mechanic.classificationCards[0]",
+          "id": "card-sirius-label",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "investigation.acts[0].mechanic.classificationCards[1]",
+          "id": "card-kaiser-billboard",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[0].mechanic.classificationCards[2]",
+          "id": "card-plane-report",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[0].mechanic.classificationCards[3]",
+          "id": "card-staged-world",
+          "moduleKind": "-",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "investigation.acts[1]",
+          "id": "truman-act-craft-fear",
+          "moduleKind": "-",
+          "records": 11,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "investigation.acts[1].counterpoints[0]",
+          "id": "cp-detector-not-shotlog",
+          "moduleKind": "-",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[1].counterpoints[1]",
+          "id": "cp-seaside-irony",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "investigation.acts[1].mechanic.environmentFactors[0]",
+          "id": "factor-water-fear",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[1].mechanic.environmentFactors[1]",
+          "id": "factor-coordinated-warnings",
+          "moduleKind": "-",
+          "records": 4,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "investigation.acts[1].mechanic.environmentFactors[2]",
+          "id": "factor-rival-memory",
+          "moduleKind": "-",
+          "records": 4,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[2]",
+          "id": "truman-act-bonds",
+          "moduleKind": "-",
+          "records": 12,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "investigation.acts[2].counterpoints[0]",
+          "id": "cp-kitchen-audio-limit",
+          "moduleKind": "-",
+          "records": 4,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "investigation.acts[2].counterpoints[1]",
+          "id": "cp-marlon-repeat-limit",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[3]",
+          "id": "truman-act-decision-fog",
+          "moduleKind": "-",
+          "records": 9,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[3].counterpoints[0]",
+          "id": "cp-depiction-not-endorsement",
+          "moduleKind": "-",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[3].counterpoints[1]",
+          "id": "cp-unpromised-outside",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[3].mechanic.knowledgeLayers[0]",
+          "id": "fog-hero-perspective",
+          "moduleKind": "-",
+          "records": 4,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[3].mechanic.knowledgeLayers[1]",
+          "id": "fog-system-perspective",
+          "moduleKind": "-",
+          "records": 4,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[3].mechanic.knowledgeLayers[2]",
+          "id": "fog-viewer-perspective",
+          "moduleKind": "-",
+          "records": 3,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[4]",
+          "id": "truman-act-battle",
+          "moduleKind": "-",
+          "records": 6,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[4].counterpoints[0]",
+          "id": "cp-no-winner-in-battle",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[4].mechanic.analogyBoundaries[0]",
+          "id": "boundary-studio-vs-state",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[4].mechanic.analogyBoundaries[1]",
+          "id": "boundary-solo-vs-solidarity",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[4].mechanic.analogyBoundaries[2]",
+          "id": "boundary-motives-unscored",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[5]",
+          "id": "truman-act-synthesis",
+          "moduleKind": "-",
+          "records": 7,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[5].counterpoints[0]",
+          "id": "cp-moral-severity-not-film-quality",
+          "moduleKind": "-",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[5].counterpoints[1]",
+          "id": "cp-theology-without-flattening",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[0].summarySupport",
+          "id": "truman-mod-story.summarySupport",
+          "moduleKind": "story",
+          "records": 2,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[0].beats[0]",
+          "id": "truman-story-morning",
+          "moduleKind": "story",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[0].beats[1]",
+          "id": "truman-story-crack",
+          "moduleKind": "story",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "modules[0].beats[2]",
+          "id": "truman-story-interference",
+          "moduleKind": "story",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "modules[0].beats[3]",
+          "id": "truman-story-wound",
+          "moduleKind": "story",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[0].beats[4]",
+          "id": "truman-story-ghost",
+          "moduleKind": "story",
+          "records": 3,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "modules[0].beats[5]",
+          "id": "truman-story-locked",
+          "moduleKind": "story",
+          "records": 3,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[0].beats[6]",
+          "id": "truman-story-collapse",
+          "moduleKind": "story",
+          "records": 5,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "modules[0].beats[7]",
+          "id": "truman-story-exit",
+          "moduleKind": "story",
+          "records": 6,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[0].profileSupport",
+          "id": "truman-ch-truman.profileSupport",
+          "moduleKind": "characters",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[0].interpretiveSupport",
+          "id": "truman-ch-truman.interpretiveSupport",
+          "moduleKind": "characters",
+          "records": 5,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[1].profileSupport",
+          "id": "truman-ch-christof.profileSupport",
+          "moduleKind": "characters",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[1].interpretiveSupport",
+          "id": "truman-ch-christof.interpretiveSupport",
+          "moduleKind": "characters",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[2].profileSupport",
+          "id": "truman-ch-meryl.profileSupport",
+          "moduleKind": "characters",
+          "records": 2,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[2].interpretiveSupport",
+          "id": "truman-ch-meryl.interpretiveSupport",
+          "moduleKind": "characters",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "modules[1].characters[3].profileSupport",
+          "id": "truman-ch-marlon.profileSupport",
+          "moduleKind": "characters",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[3].interpretiveSupport",
+          "id": "truman-ch-marlon.interpretiveSupport",
+          "moduleKind": "characters",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "modules[1].characters[4].profileSupport",
+          "id": "truman-ch-sylvia.profileSupport",
+          "moduleKind": "characters",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[4].interpretiveSupport",
+          "id": "truman-ch-sylvia.interpretiveSupport",
+          "moduleKind": "characters",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[5].profileSupport",
+          "id": "truman-ch-mother.profileSupport",
+          "moduleKind": "characters",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[5].interpretiveSupport",
+          "id": "truman-ch-mother.interpretiveSupport",
+          "moduleKind": "characters",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[2].summarySupport",
+          "id": "truman-mod-relationship.summarySupport",
+          "moduleKind": "relationship",
+          "records": 2,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[2].events[0]",
+          "id": "truman-rel-ad-break",
+          "moduleKind": "relationship",
+          "records": 4,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "modules[2].events[1]",
+          "id": "truman-rel-ads",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[2].events[2]",
+          "id": "truman-rel-knife",
+          "moduleKind": "relationship",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "modules[2].events[3]",
+          "id": "truman-rel-end",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[3].summarySupport",
+          "id": "truman-mod-friendship.summarySupport",
+          "moduleKind": "relationship",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[3].events[0]",
+          "id": "truman-friend-beer",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[3].events[1]",
+          "id": "truman-friend-earpiece",
+          "moduleKind": "relationship",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[3].events[2]",
+          "id": "truman-friend-reunion",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": "LOW",
+          "source": "direct",
+          "approximate": true
+        },
+        {
+          "path": "modules[4].summarySupport",
+          "id": "truman-mod-creator.summarySupport",
+          "moduleKind": "relationship",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[4].events[0]",
+          "id": "truman-creator-nursery",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[4].events[1]",
+          "id": "truman-creator-cell",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[4].events[2]",
+          "id": "truman-creator-storm",
+          "moduleKind": "relationship",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[4].events[3]",
+          "id": "truman-creator-door",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[4].events[4]",
+          "id": "truman-creator-bow",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[5].summarySupport",
+          "id": "truman-mod-family.summarySupport",
+          "moduleKind": "family-youth",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[6].additionalReading",
+          "id": null,
+          "moduleKind": "meaning",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[9].anchors[0]",
+          "id": "truman-anchor-wall",
+          "moduleKind": "autopsy",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[9].anchors[1]",
+          "id": "truman-anchor-dialog",
+          "moduleKind": "autopsy",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[9].anchors[2]",
+          "id": "truman-anchor-nocamera",
+          "moduleKind": "autopsy",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[9].anchors[3]",
+          "id": "truman-anchor-bow",
+          "moduleKind": "autopsy",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[10].options[0]",
+          "id": "truman-opt-stay",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[10].options[1]",
+          "id": "truman-opt-leave",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[10].options[2]",
+          "id": "truman-opt-bargain",
+          "moduleKind": "decision",
+          "records": 2,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "modules[10].facts[0]",
+          "id": "truman-fact-wall",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[10].facts[1]",
+          "id": "truman-fact-weather",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[10].facts[2]",
+          "id": "truman-fact-sylvia",
+          "moduleKind": "decision",
+          "records": 2,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[10].facts[3]",
+          "id": "truman-fact-outside",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[10].pressures[0]",
+          "id": "truman-pr-threat",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[10].pressures[1]",
+          "id": "truman-pr-voice",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[10].pressures[2]",
+          "id": "truman-pr-audience",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[10].pressures[3]",
+          "id": "truman-pr-unknown",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[10].dutiesOrGoods[0]",
+          "id": "truman-duty-truth",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[10].dutiesOrGoods[1]",
+          "id": "truman-duty-freedom",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        },
+        {
+          "path": "modules[10].dutiesOrGoods[2]",
+          "id": "truman-duty-love",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[10].dutiesOrGoods[3]",
+          "id": "truman-duty-safety",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": "MEDIUM",
+          "source": "direct",
+          "approximate": false
+        },
+        {
+          "path": "modules[11].summarySupport",
+          "id": "truman-mod-moral.summarySupport",
+          "moduleKind": "moral-analysis",
+          "records": 3,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": true
+        },
+        {
+          "path": "modules[13]",
+          "id": "truman-mod-biblical",
+          "moduleKind": "biblical-synthesis",
+          "records": 5,
+          "derived": "LOW",
+          "source": "mediated",
+          "approximate": false
+        }
+      ],
+      "register": {
+        "total": 53,
+        "withBasis": 53,
+        "uncited": [],
+        "dangling": []
+      },
+      "basisFindings": [],
+      "moves": {
+        "HIGH->LOW": 25,
+        "HIGH->MEDIUM": 15,
+        "MEDIUM->LOW": 3
+      }
+    },
+    {
+      "slug": "the-fast-and-the-furious",
+      "status": "draft",
+      "claims": [
+        {
+          "path": "modules[5].observations[0]",
+          "moduleKind": "family-youth",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[5].observations[1]",
+          "moduleKind": "family-youth",
+          "stored": "MEDIUM",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[5].observations[2]",
+          "moduleKind": "family-youth",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[5].observations[3]",
+          "moduleKind": "family-youth",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[5].observations[4]",
+          "moduleKind": "family-youth",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[5].observations[5]",
+          "moduleKind": "family-youth",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[5].observations[6]",
+          "moduleKind": "family-youth",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[5].observations[7]",
+          "moduleKind": "family-youth",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[6]",
+          "moduleKind": "meaning",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].signals[0]",
+          "moduleKind": "teaching-signals",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].signals[1]",
+          "moduleKind": "teaching-signals",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].signals[2]",
+          "moduleKind": "teaching-signals",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].signals[3]",
+          "moduleKind": "teaching-signals",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].signals[4]",
+          "moduleKind": "teaching-signals",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].signals[5]",
+          "moduleKind": "teaching-signals",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].signals[6]",
+          "moduleKind": "teaching-signals",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[7].signals[7]",
+          "moduleKind": "teaching-signals",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[8].assessments[0]",
+          "moduleKind": "permission",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 3,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[8].assessments[1]",
+          "moduleKind": "permission",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[8].assessments[2]",
+          "moduleKind": "permission",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[8].assessments[3]",
+          "moduleKind": "permission",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[8].assessments[4]",
+          "moduleKind": "permission",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[9].observations[0]",
+          "moduleKind": "craft",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[9].observations[1]",
+          "moduleKind": "craft",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[9].observations[2]",
+          "moduleKind": "craft",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[9].observations[3]",
+          "moduleKind": "craft",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[9].observations[4]",
+          "moduleKind": "craft",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[9].observations[5]",
+          "moduleKind": "craft",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[9].observations[6]",
+          "moduleKind": "craft",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[9].observations[7]",
+          "moduleKind": "craft",
+          "stored": "MEDIUM",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[9].pressureAssessments[0]",
+          "moduleKind": "craft",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[9].pressureAssessments[1]",
+          "moduleKind": "craft",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[10]",
+          "moduleKind": "autopsy",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 3,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[11].editorialJudgment",
+          "moduleKind": "decision",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[12].events[0]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[12].events[1]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[12].events[2]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[12].events[3]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[12].events[4]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[12].events[5]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[12].events[6]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[12].events[7]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 1,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[12].events[8]",
+          "moduleKind": "moral-analysis",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 2,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        },
+        {
+          "path": "modules[14]",
+          "moduleKind": "final-synthesis",
+          "stored": "HIGH",
+          "derived": null,
+          "verdict": "ungradable",
+          "records": 4,
+          "source": null,
+          "approximate": false,
+          "counterevidence": 0
+        }
+      ],
+      "counts": {
+        "agrees": 0,
+        "overstated": 0,
+        "understated": 0,
+        "ungradable": 44
+      },
+      "ungraded": [
+        {
+          "path": "modules[0].summarySupport",
+          "id": "ff-mod-story.summarySupport",
+          "moduleKind": "story",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[0].beats[0]",
+          "id": "ff-story-hijack",
+          "moduleKind": "story",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[0].beats[1]",
+          "id": "ff-story-cover",
+          "moduleKind": "story",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[0].beats[2]",
+          "id": "ff-story-race",
+          "moduleKind": "story",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[0].beats[3]",
+          "id": "ff-story-rescue",
+          "moduleKind": "story",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[0].beats[4]",
+          "id": "ff-story-bbq",
+          "moduleKind": "story",
+          "records": 4,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[0].beats[5]",
+          "id": "ff-story-garage",
+          "moduleKind": "story",
+          "records": 3,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[0].beats[6]",
+          "id": "ff-story-blood",
+          "moduleKind": "story",
+          "records": 5,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[0].beats[7]",
+          "id": "ff-story-keys",
+          "moduleKind": "story",
+          "records": 4,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[0].profileSupport",
+          "id": "ff-ch-dom.profileSupport",
+          "moduleKind": "characters",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[0].interpretiveSupport",
+          "id": "ff-ch-dom.interpretiveSupport",
+          "moduleKind": "characters",
+          "records": 3,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[1].profileSupport",
+          "id": "ff-ch-brian.profileSupport",
+          "moduleKind": "characters",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[1].interpretiveSupport",
+          "id": "ff-ch-brian.interpretiveSupport",
+          "moduleKind": "characters",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[2].profileSupport",
+          "id": "ff-ch-mia.profileSupport",
+          "moduleKind": "characters",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[2].interpretiveSupport",
+          "id": "ff-ch-mia.interpretiveSupport",
+          "moduleKind": "characters",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[3].profileSupport",
+          "id": "ff-ch-letty.profileSupport",
+          "moduleKind": "characters",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[3].interpretiveSupport",
+          "id": "ff-ch-letty.interpretiveSupport",
+          "moduleKind": "characters",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[4].profileSupport",
+          "id": "ff-ch-jesse.profileSupport",
+          "moduleKind": "characters",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[1].characters[4].interpretiveSupport",
+          "id": "ff-ch-jesse.interpretiveSupport",
+          "moduleKind": "characters",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[2].summarySupport",
+          "id": "ff-mod-relationship.summarySupport",
+          "moduleKind": "relationship",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[2].events[0]",
+          "id": "ff-rel-entry",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[2].events[1]",
+          "id": "ff-rel-rescue",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[2].events[2]",
+          "id": "ff-rel-garage",
+          "moduleKind": "relationship",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[2].events[3]",
+          "id": "ff-rel-reveal",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[2].events[4]",
+          "id": "ff-rel-keys",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[3].summarySupport",
+          "id": "ff-mod-siblings.summarySupport",
+          "moduleKind": "relationship",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[3].events[0]",
+          "id": "ff-sib-orphan",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[3].events[1]",
+          "id": "ff-sib-warning",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[3].events[2]",
+          "id": "ff-sib-reveal",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[3].events[3]",
+          "id": "ff-sib-final",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[4].summarySupport",
+          "id": "ff-mod-love.summarySupport",
+          "moduleKind": "relationship",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[4].events[0]",
+          "id": "ff-love-sandwich",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[4].events[1]",
+          "id": "ff-love-date",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[4].events[2]",
+          "id": "ff-love-reveal",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[4].events[3]",
+          "id": "ff-love-choice",
+          "moduleKind": "relationship",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[5].summarySupport",
+          "id": "ff-mod-family.summarySupport",
+          "moduleKind": "family-youth",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[10].anchors[0]",
+          "id": "ff-anchor-charger",
+          "moduleKind": "autopsy",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[10].anchors[1]",
+          "id": "ff-anchor-quarter",
+          "moduleKind": "autopsy",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[10].anchors[2]",
+          "id": "ff-anchor-father",
+          "moduleKind": "autopsy",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[11].options[0]",
+          "id": "ff-opt-arrest",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[11].options[1]",
+          "id": "ff-opt-keys",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[11].options[2]",
+          "id": "ff-opt-leave",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[11].facts[0]",
+          "id": "ff-fact-guilt",
+          "moduleKind": "decision",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[11].facts[1]",
+          "id": "ff-fact-cop",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[11].facts[2]",
+          "id": "ff-fact-trust",
+          "moduleKind": "decision",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[11].facts[3]",
+          "id": "ff-fact-mia",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[11].pressures[0]",
+          "id": "ff-pr-time",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[11].pressures[1]",
+          "id": "ff-pr-threat",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[11].pressures[2]",
+          "id": "ff-pr-social",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[11].pressures[3]",
+          "id": "ff-pr-guilt",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[11].dutiesOrGoods[0]",
+          "id": "ff-duty-justice",
+          "moduleKind": "decision",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[11].dutiesOrGoods[1]",
+          "id": "ff-duty-loyalty",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[11].dutiesOrGoods[2]",
+          "id": "ff-duty-love",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[11].dutiesOrGoods[3]",
+          "id": "ff-duty-jesse",
+          "moduleKind": "decision",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[12].summarySupport",
+          "id": "ff-mod-moral.summarySupport",
+          "moduleKind": "moral-analysis",
+          "records": 3,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "modules[13]",
+          "id": "ff-mod-biblical",
+          "moduleKind": "biblical-synthesis",
+          "records": 4,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[0]",
+          "id": "ff-act-heist",
+          "moduleKind": "-",
+          "records": 7,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[0].counterpoints[0]",
+          "id": "ff-cp-subculture",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[0].mechanic.channels[0]",
+          "id": "ff-ch-hijack",
+          "moduleKind": "-",
+          "records": 3,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[0].mechanic.channels[1]",
+          "id": "ff-ch-code",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[0].mechanic.classificationCards[0]",
+          "id": "ff-card-cover",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[0].mechanic.classificationCards[1]",
+          "id": "ff-card-win",
+          "moduleKind": "-",
+          "records": 1,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[0].mechanic.classificationCards[2]",
+          "id": "ff-card-style",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[1]",
+          "id": "ff-act-trust",
+          "moduleKind": "-",
+          "records": 6,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[1].counterpoints[0]",
+          "id": "ff-cp-cover-cost",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[2]",
+          "id": "ff-act-keys",
+          "moduleKind": "-",
+          "records": 6,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[2].counterpoints[0]",
+          "id": "ff-cp-permission",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[2].mechanic.knowledgeLayers[0]",
+          "id": "ff-fog-brian",
+          "moduleKind": "-",
+          "records": 3,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[2].mechanic.knowledgeLayers[1]",
+          "id": "ff-fog-dom",
+          "moduleKind": "-",
+          "records": 3,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[2].mechanic.knowledgeLayers[2]",
+          "id": "ff-fog-viewer",
+          "moduleKind": "-",
+          "records": 3,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[3]",
+          "id": "ff-act-table",
+          "moduleKind": "-",
+          "records": 4,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        },
+        {
+          "path": "investigation.acts[3].counterpoints[0]",
+          "id": "ff-cp-not-sermon",
+          "moduleKind": "-",
+          "records": 2,
+          "derived": null,
+          "source": null,
+          "approximate": false
+        }
+      ],
+      "register": {
+        "total": 32,
+        "withBasis": 0,
+        "uncited": [
+          "ff-ev-letty",
+          "ff-ev-ferrari"
+        ],
+        "dangling": []
+      },
+      "basisFindings": [],
+      "moves": {}
+    }
+  ]
+}

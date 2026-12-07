@@ -67,6 +67,43 @@ Candidate-only проба задержала загрузку JS на `1 200 ms`
 - Focus-проверка проводится только на candidate: baseline canonical route не отрисовывает целевой article anchor. Внутри candidate отдельно проверены прямой вход без взаимодействия и keyboard interruption; это не A/B-сравнение с baseline.
 - Save-Data API внедрён только в Chromium; это не Safari, не физическое iOS-устройство и не сотовая сеть. Полные локальные media response bodies — точное наблюдение данного прогона, а не оценка реального carrier transfer.
 
+## Перепроверка отчёта о заявленной уверенности
+
+Повторено на detached checkout точного candidate `34daf42a174e0e5bccaf9e90be41262a026207b6`; его файлы не менялись. Команды: `node scripts/evidence-confidence-report.mjs`, `node scripts/evidence-confidence-report.mjs --json` и `node scripts/evidence-confidence-report.mjs --strict`. Сырые JSON-результаты сохранены в `evidence-confidence-report.json`, сверка вывода с рендером — в `evidence-confidence-surface.json`.
+
+| Package | Status | Claims | Результат | Реестр |
+|---|---|---:|---|---|
+| `the-truman-show` | published | 44 | 43 overstated, 1 agrees; 25 HIGH→LOW, 15 HIGH→MEDIUM, 3 MEDIUM→LOW | 53/53 с basis; 0 basis findings, 0 dangling, 0 uncited по обходу пакета |
+| `the-fast-and-the-furious` | draft | 44 | 44 ungradable | 0/32 с basis; 2 uncited |
+| `pilot-film` | fixture | 17 | 17 ungradable | 0/6 с basis |
+| `second-fixture` | fixture | 1 | 1 ungradable | нет реестра |
+
+Число 43 воспроизводится по **внутреннему правилу самого candidate** (минимальная опора, штраф за неподписанную проверку, LOW-ceiling для approximate anchor) и уже описано в `docs/73`; это не независимая проверка истинности кинокритических утверждений. Для опубликованного фильма новых противоречий review-basis скрипт не нашёл: `basisFindings=[]`, все 53 записи имеют basis. Fixture и draft-результаты не являются опубликованными дефектами.
+
+### Новый воспроизводимый дефект самого отчёта: нулевое число readings на статье
+
+Человеческий отчёт утверждает, что на article surface все **119/119** citing regions лишены reading, а на каждом spoiler level число `unaccompanied` равно числу поддержанных регионов. Это значение не измерено: в `scripts/evidence-confidence-report.mjs:150` захардкожено `articleReadingsRendered = 0`, хотя комментарий ссылается на тест, который якобы удерживает ноль.
+
+На точной голове кандидатский `ArticleBlockView` уже монтирует `<ClaimLedgerNote support={block.support} evidenceById={evidenceById} />` после абзаца (`src/components/film-article/article-view.tsx:201–202`), а `ClaimLedgerNote` выводит вычисленную оценку, например `проверки дают: низкая` (`src/components/claim-ledger-note.tsx:65–73`). Текущий `tests/evidence-reliability.test.ts:1138–1155` сам рендерит этот компонент по видимым paragraph-блокам. Его прогон на candidate прошёл: **25/25 PASS** (`node node_modules/@typescript/native/bin/tsc -p tsconfig.tests.json`, затем `node --require ./scripts/test-path-alias.cjs --test .test-build/tests/evidence-reliability.test.js`). Независимый SSR-повтор той же процедуры дал:
+
+| Уровень | Citing regions | Reading у paragraph-блоков | Unaccompanied в paragraph-only подсчёте | Что печатает отчёт как unaccompanied |
+|---|---:|---:|---:|---:|
+| NONE | 6 | 3 | 3 | 6 |
+| MINOR | 21 | 13 | 8 | 21 |
+| MAJOR | 53 | 27 | 26 | 53 |
+| ENDING | 107 | 59 | 48 | 107 |
+| FULL | 119 | 62 | 57 | 119 |
+
+Последний столбец ложен: на FULL уже воспроизводятся 62 readings рядом с абзацами. Кандидатский тест называет 62 нижней границей полного page render, поскольку дополнительные компоненты также печатают notes; поэтому 57 — результат именно paragraph-only подсчёта, а не заявление о каждом HTML-узле маршрута. Вывод «0 на статье» опровергнут в любом случае. `--strict` завершился кодом **0** и не проверяет это число.
+
+Это **дефект audit/report-кода**, не доказательство дефекта контента фильма. При этом видимое поведение candidate расходится с более ранним редакционным ответом в `docs/73` («статья не несёт grades» и 0 readings). Тесты теперь фиксируют положительное число notes, а их комментарии называют решение о neutral notes открытым вопросом. Поэтому сам факт вывода производной оценки подтверждён; считать его продуктовым дефектом без решения владельца editorial contract преждевременно.
+
+### Дополнительные расхождения с документацией candidate
+
+Текущий отчёт даёт 248 ungraded statements (179 LOW, 68 MEDIUM, 1 unreadable); `docs/73` всё ещё утверждает 194 (131 LOW, 62 MEDIUM, 1 unreadable) и старый article inventory 4/18/49/103/115. Тест candidate отдельно фиксирует, что четыре article regions добавлены (`115 → 119`). Та же документация говорит, что `truman-ev-ferry` uncited и `--strict` должен падать; свежий JSON считает 0 uncited, а `--strict` возвращает 0. Обход `auditFilmEvidence` смотрит весь пакет и принимает любые вложенные `evidenceIds` за references, включая research/investigation-узлы. Это различие области подсчёта — опубликованная поверхность против любой ссылки в пакете — пока не разрешено; ноль uncited не доказывает само по себе видимость ссылки читателю.
+
+**Классификация этой линии:** 43 overstatements — известная и воспроизводимая внутренняя сверка, не новый внешний фактчек; ноль `basisFindings` — ограниченный отрицательный результат; нулевая article-reading метрика — подтверждённая ошибка отчёта; наличие article notes и расхождение с редакционной документацией — подтверждённое поведение с открытым решением по контракту. Никаких изменений PR-кандидата не вносилось. Это не меняет ранее зафиксированные три runtime finding и два exact-head CI failure; PR не объявляется merge-ready.
+
 ## Повторение
 
 Сначала поднимите production servers для заданных ревизий: baseline на `127.0.0.1:3240`, candidate на `127.0.0.1:3243`. Затем:
