@@ -99,6 +99,50 @@ computed style — the shell keeps owning 78 px of header and 96 px of row margi
   there does not distinguish the builds; the distinguishing measurement is the
   citation click under default motion, which is what the new gate runs.
 
+## Two regressions this change caused, found by the repository's own audits
+
+Neither was visible to the new gate, which is why they matter: a gate that only
+tests the scenario you had in mind will pass over the scenarios you moved.
+
+**Cross-route citation clicks stopped landing.** `/films/[slug]/dive` →
+`/films/[slug]#evidence-…` is a Next `<Link>`, so it is a client-side navigation,
+and a singleton mounted in the root layout is not remounted by one. The effect
+never re-ran on the article: appendix closed, cited row 96 428 px below the
+viewport (`investigation-acts-audit`, 390 px). The candidate passed that step
+only because its guard was mounted per article page. `usePathname()` is now a
+dependency; measured after, 168 px in 244 ms against the candidate's 168 px in
+223 ms. This is the structural cost of moving a per-route observer into the
+layout, and it is exactly why the old guard lived per route.
+
+**Two audits matched a rung label with `exact: true`.** The five rungs share one
+vocabulary now, and the capitalisation a reader sees comes from CSS
+(`text-transform: uppercase`), so the strings are lowercase: `«Ранние»` and
+`«Без спойлеров»` no longer match, and the audits fail at runtime while looking
+correct in review. Both use a case-insensitive pattern, and a new check refuses
+`name: "<rung>", exact: true` in audit files — mutation-tested.
+
+### Full audit state of this build
+
+Every browser audit CI runs, executed against the production build of this
+branch on `:3312`, Chromium:
+
+| audit | result | note |
+|---|---|---|
+| `browser-audit` | **564/564 PASS**, exit 0 | |
+| `reader-regression` | **93/93** | |
+| `canonical-reader-audit` | **91/91** journeys | |
+| `reading-quality-audit` | **33 cases, 0 failures** | 60+ screenshots, PDFs |
+| `mobile-path-audit` | **16/16** | |
+| `homepage-audit` | **42/42** | |
+| `reader-gate-mutation-audit` | all negative controls PASS | |
+| `investigation-audit` | exit 0 | failed before, passed on candidate |
+| `investigation-acts-audit` | exit 0 | same |
+| `reader-fragment-landing-audit` (new) | **5/5 at 0 px** | candidate: 2/5 |
+
+Not run here, and therefore not claimed: `run-contrast-audit` (needs the
+rendered-contrast matrix), `assistive-audit` (needs native assistive
+technology), `ios-safari-audit` (needs macOS), CodeQL.
+
 ## What is not claimed
 
 - No native Safari, WebKit or Firefox result. All numbers are Chromium.
