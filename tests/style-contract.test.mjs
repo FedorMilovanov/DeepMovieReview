@@ -1468,18 +1468,26 @@ test("a delivered static asset is excused, a missing response is not", async () 
   const { isDeliveredStatic } = await import("../scripts/lib/settled-requests.mjs");
   const request = (type, url) => ({ resourceType: () => type, url: () => url });
   const chunk = "/_next/static/chunks/148e-abc.js";
+  const delivered = request("script", chunk);
   // 02ae285: the chunk had arrived, Playwright only lost its requestfinished.
-  assert.equal(isDeliveredStatic(request("script", chunk), new Set([chunk])), true);
-  assert.equal(isDeliveredStatic(request("stylesheet", "/_next/static/css/a.css"),
-    new Set(["/_next/static/css/a.css"])), true);
+  // Delivery is per request object (`response.request()`), never per address.
+  assert.equal(isDeliveredStatic(delivered, new Set([delivered])), true);
+  const sheet = request("stylesheet", "/_next/static/css/a.css");
+  assert.equal(isDeliveredStatic(sheet, new Set([sheet])), true);
   // The same chunk WITHOUT a response is a request still in flight.
   assert.equal(isDeliveredStatic(request("script", chunk), new Set()), false);
   // Only scripts and stylesheets are excused; a stuck fetch still fails.
-  assert.equal(isDeliveredStatic(request("fetch", "/api/article"), new Set(["/api/article"])), false);
-  assert.equal(isDeliveredStatic(request("document", "/films"), new Set(["/films"])), false);
-  assert.equal(isDeliveredStatic(request("image", "/cover.png"), new Set(["/cover.png"])), false);
-  // A response for a DIFFERENT url excuses nothing.
-  assert.equal(isDeliveredStatic(request("script", chunk), new Set(["/_next/static/chunks/other.js"])), false);
+  const fetch = request("fetch", "/api/article");
+  assert.equal(isDeliveredStatic(fetch, new Set([fetch])), false);
+  const document = request("document", "/films");
+  assert.equal(isDeliveredStatic(document, new Set([document])), false);
+  const image = request("image", "/cover.png");
+  assert.equal(isDeliveredStatic(image, new Set([image])), false);
+  // A response for a DIFFERENT request excuses nothing — not even a second
+  // request to the very same URL, which the address-keyed set used to forgive.
+  const other = request("script", chunk);
+  assert.equal(isDeliveredStatic(delivered, new Set([other])), false);
+  assert.equal(isDeliveredStatic(delivered, new Set([request("script", "/_next/static/chunks/other.js")])), false);
 });
 
 test("scene evidence links are read from the product, and the retry needs them", async () => {

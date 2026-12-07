@@ -8,6 +8,10 @@
 // script/stylesheet is excused, so a genuinely stuck fetch still fails.
 export const DELIVERED_STATIC_TYPES = new Set(["script", "stylesheet"]);
 
+// `responded` holds the Request objects Playwright reported a response for
+// (`response.request()` is the same object the "request" event emitted). Keying
+// by address instead would excuse a request that never got a response whenever
+// any other request to the same URL had one.
 export function isDeliveredStatic(request, responded) {
-  return DELIVERED_STATIC_TYPES.has(request.resourceType()) && responded.has(request.url());
+  return DELIVERED_STATIC_TYPES.has(request.resourceType()) && responded.has(request);
 }

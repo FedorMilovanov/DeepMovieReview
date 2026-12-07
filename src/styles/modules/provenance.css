@@ -1,0 +1,43 @@
+/* РЕД.110 — the provenance cells: an unbreakable identifier must stay readable.
+   Split out of analysis.css, which owns the surrounding layout, so the wrap
+   guarantee has one responsible owner and that sheet stays under its budget. */
+
+/* ── РЕД.110: a checksum is not a word the reader can guess ────────────────────
+   The edition record carries a SHA-256: 64 hex characters with no space, no
+   hyphen and no break opportunity. It is the one string in the journal whose
+   whole purpose is to be compared character by character against a file on
+   disk. A reader who cannot see the last six characters cannot verify anything.
+
+   Measured on 34daf42a (Chromium 158, the pilot article at FULL consent with
+   the appendix opened): the source cell `.filmSourceList li > div` computes
+   `overflow-wrap: normal` at every width above 720px. Both grants live inside
+   `@media (max-width:720px)` in responsive.css, and the `@media screen` rule in
+   analysis.css names `.filmMethodMeta > div` but not the source cell. The token
+   is 618px wide, so between 721px and 901px it does not fit. Where the last
+   six characters, `B3B575`, end (x in CSS px of the viewport):
+
+     721px  tail ends 817.8  viewport 721  off-screen
+     768px  tail ends 829.9  viewport 768  off-screen
+     820px  tail ends 843.3  viewport 820  off-screen
+     900px  tail ends 863.9  cell edge 854  9.9px past the cell's right border
+     901px  tail ends 864.2  cell edge 855  9.2px past the cell's right border
+     1024+  fits
+
+   `.appShell{overflow-x:clip}` removes the off-screen part with no scrollbar:
+   the tail is unreachable ink. With the grant the tail ends at 341.8 / 319.9 /
+   297.3 / 268.9 / 269.2 at those five widths, inside the cell, and no element
+   box changes at any of 390/680/720/721/768/820/900/901/1024/1280/1440 — the
+   tail simply shares the line the text after it already started.
+
+   So the grant is unconditional. It is not a responsive tweak — a long token
+   needs a break opportunity at EVERY width, and `anywhere` only breaks when the
+   token would otherwise overflow, so short prose is untouched.
+
+   This sheet makes no claim about paper: on this head `reading-apparatus.css`
+   removes `.filmReadingAppendix` from print, so the dossier does not reach the
+   sheet at all and there is nothing for a print rule here to protect.
+   ──────────────────────────────────────────────────────────────────────────── */
+.filmMethodMeta > div,
+.filmSourceList li > div {
+  overflow-wrap: anywhere;
+}

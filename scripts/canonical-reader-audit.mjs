@@ -103,9 +103,18 @@ try {
       await page.goto(`${base}/films/the-truman-show?spoilers=full#${targetId}`, { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
       // The landing is a held line, not a single scroll: the product waits for the
-      // document to stop being rebuilt and keeps re-aiming for up to 2.5 s. Measure
-      // the settled end state, not a frame in the middle of the approach — a frame
-      // sampled mid-approach says nothing about where the reader ends up.
+      // document to stop being rebuilt and keeps re-aiming for up to 2.5 s, and
+      // publishes the end of that hold as `data-reader-anchor="settled"` on the
+      // root element. Wait for that, never for a guess: "top and scrollY stopped
+      // changing for 320 ms" is equally true of the *wrong* landing while
+      // hydration is still running. Measured on this head with three busy loops
+      // on two cores, 1920x1080, 300 ms font delay: 2 of 6 runs were sampled
+      // 234 px short at ~1.56 s and corrected at ~1.95 s, and the audit failed
+      // although the reader ended exactly on the target.
+      await page.waitForFunction(() => document.documentElement.dataset.readerAnchor === "settled", null, { timeout: 15000 })
+        .catch(() => { throw new Error(`cold paragraph landing ${width}px: the initial anchor never published a settled landing (data-reader-anchor)`); });
+      // Measure the settled end state, not a frame in the middle of the approach —
+      // a frame sampled mid-approach says nothing about where the reader ends up.
       await page.evaluate(() => new Promise(resolve => {
         const anchor = document.getElementById(decodeURIComponent(location.hash.slice(1)));
         if (!anchor) return resolve();

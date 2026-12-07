@@ -49,6 +49,14 @@ export function ReaderInitialAnchor() {
     // Suppress the smooth animation while holding the line, then hand it back
     // for ordinary in-page navigation.
     root.style.scrollBehavior = "auto";
+    // The hold is published, not inferred. Anything that needs the settled end
+    // state — the canonical-reader audit — used to guess it from "top and
+    // scrollY stopped changing for 320 ms", which is also true of the wrong
+    // landing while hydration is still running: under CPU load 2 of 6 cold
+    // landings were measured 234 px short, and the product corrected 390 ms
+    // later. `holding` is set before the first aim, `settled` when the hold
+    // ends for any reason (deadline, reader input, a new fragment, unmount).
+    root.dataset.readerAnchor = "holding";
 
     let frame = 0;
     let startedAt = 0;
@@ -61,6 +69,7 @@ export function ReaderInitialAnchor() {
       stopped = true;
       cancelAnimationFrame(frame);
       root.style.scrollBehavior = previousBehavior;
+      root.dataset.readerAnchor = "settled";
       for (const type of inputEvents) window.removeEventListener(type, stop);
       window.removeEventListener("hashchange", stop);
     };

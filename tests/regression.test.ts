@@ -7875,6 +7875,12 @@ test("the initial anchor landing is held until the layout settles, and reader in
   }
   assert.ok(source.includes("root.style.scrollBehavior = previousBehavior"));
 
+  // The hold is published on the root element. A deep-link audit waits for
+  // `settled` instead of guessing the end state from a quiet interval, which
+  // the wrong landing satisfies too while hydration is still running.
+  assert.ok(source.includes('root.dataset.readerAnchor = "holding"'), "the hold must be announced before the first aim");
+  assert.ok(source.includes('root.dataset.readerAnchor = "settled"'), "the end of the hold must be published");
+
   // It never rewrites history or steals focus.
   assert.ok(!source.includes("history."));
   assert.ok(!source.includes(".focus("));

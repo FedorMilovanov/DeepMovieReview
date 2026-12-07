@@ -9,6 +9,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium, firefox, webkit } from "playwright-core";
 import { isDeliveredStatic } from "./lib/settled-requests.mjs";
+import { isExpectedRscPrefetchError } from "./lib/expected-page-errors.mjs";
 
 const base = (process.env.BASE_URL ?? "http://127.0.0.1:3212").replace(/\/$/, "");
 const name = process.env.READING_BROWSER ?? "chromium";
@@ -87,8 +88,8 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
     // access control checks" — same origin, no data the reader asked for, and the
     // link itself still works through a normal navigation. It is recorded, not
     // hidden, and only this shape is excused: anything else stays a page error.
-    if (/due to access control checks/i.test(message) && message.includes("_rsc=") &&
-      message.includes(new URL(base).host)) {
+    // "Same origin" is parsed and compared, never matched as a substring.
+    if (isExpectedRscPrefetchError(message, base)) {
       report.expectedPageErrors.push({ label, phase: lifecycle.phase, page: page.url(), message });
       return;
     }
@@ -123,11 +124,12 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
   // A response that arrived is not a request still in flight. On a cold runner
   // Playwright can lose the "requestfinished" bookkeeping for a static chunk
   // whose response was already delivered, and the quiet gate used to report
-  // that as "requests did not settle" while the page was complete. The URL is
-  // still recorded below, so a chunk whose response never arrives still fails.
+  // that as "requests did not settle" while the page was complete. Delivery is
+  // recorded per request object, not per address: a second request to the same
+  // URL that never got a response stays pending, and still fails.
   const responded = new Set();
   page.on("response", response => {
-    responded.add(response.url());
+    responded.add(response.request());
     if (response.status() >= 400 && new URL(response.url()).origin === new URL(base).origin) {
       report.httpErrors.push({ status: response.status(), url: response.url() });
     }
@@ -170,6 +172,7 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
       page.off("request", update);
       page.off("requestfinished", update);
       page.off("requestfailed", update);
+      page.off("response", update);
       if (error) rejectQuiet(error); else resolveQuiet();
     }
     function update() {
@@ -179,6 +182,11 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
     page.on("request", update);
     page.on("requestfinished", update);
     page.on("requestfailed", update);
+    // A delivered response can be what makes the page quiet: when its
+    // "requestfinished" is lost, the delivered-static rule is the only thing
+    // that clears the request — and nothing used to wake the waiter, so the
+    // gate sat until its deadline and then reported an empty pending list.
+    page.on("response", update);
     update();
   });
 }
