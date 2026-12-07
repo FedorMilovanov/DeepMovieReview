@@ -16,6 +16,7 @@ import { readStylesheet, listStyles } from "./lib/style-sources.mjs";
  *   node scripts/premium-audit.mjs --base http://127.0.0.1:3000   # + rendered HTML
  */
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { join } from "node:path";
 import { extractJsonLd, normaliseSpace, stripScripts, stripTags } from "./lib/html-scan.mjs";
 import { measureHtmlSize } from "./lib/html-size.mjs";
 import { checkPageCanonical, checkPageIndexability } from "./lib/page-indexability.mjs";
@@ -315,10 +316,14 @@ check("MO", "MO04", "длительности берутся из токенов
     for (const line of read(path).split("\n")) {
       if (!/(transition|animation):/.test(line)) continue;
       if (/delay/.test(line) || /infinite/.test(line) || /var\(--duration/.test(line)) continue;
-      const match = /\b(\d*\.?\d+)(m?s)\b/.exec(line);
-      if (!match) continue;
-      const ms = match[2] === "s" ? Number(match[1]) * 1000 : Number(match[1]);
-      if (ms >= 300) bespoke.push(`${path.split("/").pop()}:${match[0]}`);
+      // CSS times may carry a leading dot (".25s" is 250ms, not 25s) and one
+      // line may set several durations: parse the full number and judge the
+      // line by its longest time, so every duration on a bespoke line must
+      // clear the same bar — not just the first one the regex happens to see.
+      const times = [...line.matchAll(/(?:^|[^\w.])(\d*\.?\d+|\d+)(ms|s)(?![\w.])/g)]
+        .map((match) => (match[2] === "s" ? Number(match[1]) * 1000 : Number(match[1])));
+      const longest = Math.max(...times, 0);
+      if (longest >= 300) bespoke.push(`${path.split("/").pop()}:${longest}ms`);
     }
   }
   return bespoke.length <= 6 || bespoke.join(",");
@@ -781,32 +786,40 @@ check("CR", "CR10", "интерактив не меньше 44px по корот
 });
 
 check("CR", "CR11", "нет мёртвых стилей: каждый класс статьи используется", () => {
-  const components = [
-    ...readdirSync("src/components/film-article")
-      .filter((name) => name.endsWith(".tsx"))
-      .map((name) => read(`src/components/film-article/${name}`)),
-    read("src/app/films/[slug]/page.tsx"),
-    read("src/app/films/[slug]/article/page.tsx"),
-    read("src/app/films/[slug]/making/page.tsx"),
-    // Shared with the film page: the article renders the same basis line, so the
-    // classes it styles are article markup even though the file lives elsewhere.
-    read("src/components/evidence-basis.tsx"),
-    read("src/components/film-modules/evidence-map.tsx"),
-    // Print styles also hide the shared shell and reflow the decision module;
-    // these are real article ancestors/descendants, not dead article classes.
-    read("src/app/layout.tsx"),
-    read("src/components/site-header.tsx"),
-    read("src/components/site-footer.tsx"),
-    read("src/components/experience/experience-diagnostics.tsx"),
-    read("src/components/film-modules/module-components.tsx"),
-  ].join("\n");
+  // The markup surface is derived from the application source, not hand-listed:
+  // a curated list silently rots when a surface moves (it hid 77 live study and
+  // spoiler classes behind the first six orphans), and any source module can
+  // carry a class string into the DOM — pages, components and data blocks alike.
+  const markupSources = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) walk(path);
+      else if (/\.(ts|tsx)$/.test(entry.name)) markupSources.push(read(path));
+    }
+  };
+  for (const root of ["src/app", "src/components", "src/data"]) walk(root);
+  const components = markupSources.join("\n");
   const classes = [...new Set([...articleCss.matchAll(/\.([a-zA-Z][a-zA-Z0-9]+)/g)].map((m) => m[1]))];
   const orphans = classes.filter((name) => !components.includes(name));
-  return orphans.length === 0 || `не найдено в разметке: ${orphans.slice(0, 6).join(",")}`;
+  return orphans.length === 0 || `не найдено в разметке: ${orphans.join(",")}`;
 });
 
 check("CR", "CR12", "ассеты не сироты: каждый файл public/art упомянут в данных", () => {
-  const dataText = read("src/data/film-illustrations.ts") + read("src/data/visual-assets.ts") + read("src/data/film-share-assets.ts") + read("src/data/film-home-assets.ts");
+  // The data surface is the whole `src/data` layer, not a hand-picked file
+  // list: registries move between modules (observatory and site media live in
+  // their own), and an asset whose declaration rots out of a list is exactly
+  // the orphan this check exists to catch.
+  const dataModules = [];
+  const walkData = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) walkData(path);
+      else if (entry.name.endsWith(".ts")) dataModules.push(read(path));
+    }
+  };
+  walkData("src/data");
+  const dataText = dataModules.join("\n");
   const orphans = artFiles.filter((name) => !dataText.includes(name));
   return orphans.length === 0 || orphans.join(",");
 });

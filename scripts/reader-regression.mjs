@@ -690,8 +690,12 @@ for (const engine of requested) {
         await check(`${engine} slow client navigation (${motion})`, slowPage, async () => {
           await slowPage.goto(`${base}/films`, { waitUntil: "domcontentloaded" });
           await slowPage.waitForFunction(() => {
-            const input = document.querySelector('input[type="search"]');
-            return input && !input.disabled;
+            // Readiness = client hydration, proven by the experience provider's
+            // marker on <html>. Do NOT wait for the search field: it renders
+            // only when the registry holds more than one film, so a one-film
+            // production build never shows it and the probe would time out
+            // while the page itself is perfectly interactive.
+            return document.documentElement.dataset.qualityTier !== undefined;
           });
           const link = slowPage.locator('a.filmRow[href="/films/the-truman-show"]');
           await link.click({ noWaitAfter: true });
