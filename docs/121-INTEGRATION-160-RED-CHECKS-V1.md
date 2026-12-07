@@ -19,13 +19,33 @@ reproduced on `c9d651b` and again on `adb9b1d`, while `git diff e240f95 adb9b1d
 -- scripts src` is **empty**. A red that moves with nothing but documentation is
 an unstable capture path, not a regression.
 
-The proposal's own reasoning is right and I did not touch it: a box whose
-background capture came back at alpha 254 is a *fact about the capture*, and
-`leaked()` is a diagnostic that asks «did the screenshot keep the glyphs?». None
-of the three proposed fixes is a correctness change to the product, and option 3
-(composite over a known background) *does* weaken the invariant, which is why it
-needs the owner's decision. It belongs to the accessibility vertical and stays
-open — I am not the authorized writer for that invariant.
+The proposal's reasoning is right: a box whose capture came back at alpha 254 is
+a *fact about the capture*, and `leaked()` asks a diagnostic question («did the
+screenshot keep the glyphs?»).
+
+**Correction to the proposal's status.** It is no longer only a proposal. The
+accessibility vertical shipped it as commit `3571a715` — «fix(contrast): measure
+first, judge opacity after capture» — on `arena/43849a52`, ported from OCTANT
+R73 `312c0235`. I checked that it does **not** weaken the invariant:
+
+- `rectangleContrast` now returns `alphaDefects` (count, share, distinct alpha
+  values, first coordinate) instead of throwing inside a `.filter()` predicate.
+- `assertOpaqueBackground()` still fails on **any** non-opaque pixel, with the
+  255 requirement intact: the test asserts `assert.throws(…, /254|of 10000/)`.
+- The judge moved *after* the recovery ladder and after the failing frame is
+  written, so `maskEscalations` is reachable and a compositor artefact the ladder
+  can fix is actually fixed. That is the one behaviour change, and it is the
+  bug: R73 measured 1 defect pixel in 10 000 destroying 100 % of the measurement.
+
+So the mechanism is fixed. `34daf42a` (the #160 head) does **not** contain
+`3571a715`, which is why the check is still red there — the fix exists and is not
+in the candidate.
+
+What remains unknown, and stays with the accessibility vertical: whether WebKit's
+alpha-254 capture is a transient compositor artefact the ladder can now clear. I
+cannot answer it — no WebKit engine, downloads closed. What I can say precisely:
+before `3571a715` the check could only fail; after it, it can recover OR fail
+with coordinates.
 
 Chromium and Firefox already pass on this tree, so the merge adds exactly one
 inherited red, and it is this one.
