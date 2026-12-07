@@ -675,15 +675,20 @@ test("rendered-contrast CI inspects saved capture artifacts after the audit even
   const end = lines.findIndex((line, index) => index > start && /^  [a-z][a-z0-9-]*:$/.test(line));
   const job = lines.slice(start, end < 0 ? undefined : end);
   const audit = job.findIndex(line => line.trim() === "run: node scripts/run-contrast-audit.mjs");
+  assert.ok(job.slice(0, audit).some(line => line.trim() === "id: contrast_audit"));
   const inspection = job.findIndex(line => line.trim() === "- name: Inspect saved rendered-contrast captures");
   assert.ok(audit >= 0 && inspection > audit, "Inspect the captures produced by the audit");
   const nextStep = job.findIndex((line, index) => index > inspection && line.startsWith("      - "));
   const step = job.slice(inspection, nextStep < 0 ? undefined : nextStep).join(String.fromCharCode(10));
   assert.ok(step.includes("if: always()"), "Diagnostics must run even if the audit fails");
+  assert.ok(step.includes("CONTRAST_AUDIT_OUTCOME: ${{ steps.contrast_audit.outcome }}"));
   assert.ok(step.includes("shell: bash"));
   assert.ok(step.includes("node scripts/inspect-rendered-contrast-capture.mjs a11y-report/paint-pairs"));
   assert.ok(step.includes("[[ -d a11y-report/paint-pairs ]]"));
-  assert.ok(step.includes("No rendered-contrast capture directory was emitted"));
+  assert.ok(step.includes('elif [[ "$CONTRAST_AUDIT_OUTCOME" == "success" ]]'));
+  assert.ok(step.includes("Contrast audit succeeded without emitting capture artifacts."));
+  assert.ok(step.includes("No rendered-contrast capture directory was emitted."));
+  assert.ok(step.includes("exit 1"));
 });
 
 test("contrast capture CLI summarizes nested artifact directories and fails on any invalid manifest", async () => {

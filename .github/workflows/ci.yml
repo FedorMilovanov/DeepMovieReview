@@ -856,13 +856,19 @@ jobs:
         run: npx playwright-core install --with-deps ${{ matrix.browser }}
       - run: npm run build
       - name: Assess configured contrast states (film page comparison and scoped navigation)
+        id: contrast_audit
         run: node scripts/run-contrast-audit.mjs
       - name: Inspect saved rendered-contrast captures
         if: always()
+        env:
+          CONTRAST_AUDIT_OUTCOME: ${{ steps.contrast_audit.outcome }}
         shell: bash
         run: |
           if [[ -d a11y-report/paint-pairs ]]; then
             node scripts/inspect-rendered-contrast-capture.mjs a11y-report/paint-pairs
+          elif [[ "$CONTRAST_AUDIT_OUTCOME" == "success" ]]; then
+            echo "Contrast audit succeeded without emitting capture artifacts." >&2
+            exit 1
           else
             echo "No rendered-contrast capture directory was emitted."
           fi
