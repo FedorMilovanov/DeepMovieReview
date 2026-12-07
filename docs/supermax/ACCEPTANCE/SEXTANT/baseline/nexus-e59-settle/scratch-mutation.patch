@@ -1,0 +1,12 @@
+diff --git a/tmp/sextant78/new/scripts/lib/native-safari.mjs b/tmp/sextant78/mutation/scripts/lib/native-safari.mjs
+index eeeb9af..5231e13 100644
+--- a/tmp/sextant78/new/scripts/lib/native-safari.mjs
++++ b/tmp/sextant78/mutation/scripts/lib/native-safari.mjs
+@@ -54,6 +54,7 @@ export async function waitForStableNativeTarget(read, { timeout = 45000, now = D
+         break;
+       }
+       target = outcome;
++      if (now() >= deadline) throw new Error("scratch deadline sensitivity mutation");
+     } catch (error) {
+       // A read that fails on its own is a real failure: keep failing closed, but
+       // keep the evidence that explains it.

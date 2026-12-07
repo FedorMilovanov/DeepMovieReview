@@ -1,0 +1,99 @@
+{
+  "root": "/tmp/sextant78/old",
+  "node": "v24.23.0",
+  "tests": {
+    "virtualLateThird": {
+      "pass": true,
+      "value": {
+        "ready": true,
+        "width": 390,
+        "conditions": {
+          "fontsLoaded": true
+        }
+      },
+      "clock": 90,
+      "calls": 3
+    },
+    "blockingLateThird": {
+      "pass": true,
+      "value": {
+        "ready": true,
+        "width": 390,
+        "conditions": {
+          "fontsLoaded": true
+        }
+      },
+      "elapsedMs": 134,
+      "calls": 3
+    },
+    "asyncBlockedLateThird": {
+      "pass": true,
+      "value": {
+        "ready": true,
+        "width": 390,
+        "conditions": {
+          "fontsLoaded": true
+        }
+      },
+      "elapsedMs": 141,
+      "calls": 3
+    },
+    "asyncTimerLateThird": {
+      "pass": true,
+      "value": {
+        "ready": true,
+        "width": 390,
+        "conditions": {
+          "fontsLoaded": true
+        }
+      },
+      "elapsedMs": 161,
+      "calls": 3
+    },
+    "stalledHttp": {
+      "pass": false,
+      "message": "Native target did not settle or remained occluded",
+      "diagnostics": {
+        "timeoutMs": 90,
+        "elapsedMs": 314,
+        "observations": 1,
+        "recent": [
+          {
+            "ready": true,
+            "stableMatches": 0,
+            "conditions": {
+              "fontsLoaded": true
+            },
+            "geometry": {},
+            "readMs": 314,
+            "elapsedMs": 314
+          }
+        ]
+      },
+      "atReturn": {
+        "elapsedMs": 314,
+        "pending": 0,
+        "complete": 1,
+        "fetchFinished": true
+      },
+      "diagnostic": {
+        "pendingReads": 0
+      },
+      "after": {
+        "pending": 0,
+        "complete": 1,
+        "fetchFinished": true
+      }
+    },
+    "noRefProcess": {
+      "status": 13,
+      "signal": null,
+      "stdout": "",
+      "stderr": "Warning: Detected unsettled top-level await at file:///home/user/DeepMovieReview/[eval1]:2\ntry { await waitForStableNativeTarget(() => new Promise(() => {}), {timeout: 80}); console.log('CAUGHT: NO'); } catch(e) { console.log('CAUGHT: '+e.message); }\n      ^\n\n\n\n"
+    },
+    "readRejection": {
+      "pass": false,
+      "message": "synthetic read abort"
+    }
+  }
+}

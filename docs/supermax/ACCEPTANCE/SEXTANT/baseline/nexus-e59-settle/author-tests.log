@@ -1,0 +1,12 @@
+✔ a read that outlives the settle budget is bounded by it, not left to abort (152.75081ms)
+✔ a stalled read no longer escapes as a driver timeout with no diagnostics (170.623053ms)
+✔ a read that rejects on its own still fails closed, and keeps its evidence (0.744933ms)
+✔ a target that settles is still accepted, and readiness is not relaxed (505.092689ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 892.887455

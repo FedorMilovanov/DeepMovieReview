@@ -1,0 +1,134 @@
+{
+  "root": "/tmp/sextant78/new",
+  "node": "v24.23.0",
+  "tests": {
+    "virtualLateThird": {
+      "pass": true,
+      "value": {
+        "ready": true,
+        "width": 390,
+        "conditions": {
+          "fontsLoaded": true
+        }
+      },
+      "clock": 90,
+      "calls": 3
+    },
+    "blockingLateThird": {
+      "pass": true,
+      "value": {
+        "ready": true,
+        "width": 390,
+        "conditions": {
+          "fontsLoaded": true
+        }
+      },
+      "elapsedMs": 130,
+      "calls": 3
+    },
+    "asyncBlockedLateThird": {
+      "pass": true,
+      "value": {
+        "ready": true,
+        "width": 390,
+        "conditions": {
+          "fontsLoaded": true
+        }
+      },
+      "elapsedMs": 141,
+      "calls": 3
+    },
+    "asyncTimerLateThird": {
+      "pass": false,
+      "message": "Native target did not settle or remained occluded",
+      "diagnostics": {
+        "timeoutMs": 70,
+        "elapsedMs": 70,
+        "observations": 2,
+        "expiredReads": 1,
+        "recent": [
+          {
+            "ready": true,
+            "stableMatches": 0,
+            "conditions": {
+              "fontsLoaded": true
+            },
+            "geometry": {},
+            "readMs": 0,
+            "elapsedMs": 0
+          },
+          {
+            "ready": true,
+            "stableMatches": 1,
+            "conditions": {
+              "fontsLoaded": true
+            },
+            "geometry": {},
+            "readMs": 0,
+            "elapsedMs": 0
+          },
+          {
+            "ready": false,
+            "stableMatches": 0,
+            "expired": true,
+            "readMs": 70,
+            "elapsedMs": 70
+          }
+        ]
+      },
+      "elapsedMs": 71,
+      "calls": 3
+    },
+    "stalledHttp": {
+      "pass": false,
+      "message": "Native target did not settle or remained occluded",
+      "diagnostics": {
+        "timeoutMs": 90,
+        "elapsedMs": 96,
+        "observations": 0,
+        "expiredReads": 1,
+        "recent": [
+          {
+            "ready": false,
+            "stableMatches": 0,
+            "expired": true,
+            "readMs": 96,
+            "elapsedMs": 96
+          }
+        ]
+      },
+      "atReturn": {
+        "elapsedMs": 96,
+        "pending": 1,
+        "complete": 0,
+        "fetchFinished": false
+      },
+      "diagnostic": {
+        "pendingReads": 1
+      },
+      "after": {
+        "pending": 0,
+        "complete": 1,
+        "fetchFinished": true
+      }
+    },
+    "noRefProcess": {
+      "status": 13,
+      "signal": null,
+      "stdout": "",
+      "stderr": "Warning: Detected unsettled top-level await at file:///home/user/DeepMovieReview/[eval1]:2\ntry { await waitForStableNativeTarget(() => new Promise(() => {}), {timeout: 80}); console.log('CAUGHT: NO'); } catch(e) { console.log('CAUGHT: '+e.message); }\n      ^\n\n\n\n"
+    },
+    "readRejection": {
+      "pass": false,
+      "message": "synthetic read abort",
+      "diagnostics": {
+        "timeoutMs": 500,
+        "elapsedMs": 0,
+        "observations": 0,
+        "expiredReads": 0,
+        "recent": [],
+        "lastReadError": "synthetic read abort"
+      }
+    }
+  }
+}
