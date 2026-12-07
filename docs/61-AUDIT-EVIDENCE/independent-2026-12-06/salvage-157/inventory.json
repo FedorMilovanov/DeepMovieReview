@@ -1,0 +1,4437 @@
+{
+  "schema": 1,
+  "base": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+  "source": "577108c2418ad8088df4cb356b8bd130f9d48e6c",
+  "candidate": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "cutoff": "20b1cf85e4b8ab2f001e3188d40ec70d007e1e51",
+  "merge_base": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+  "exclusive_commits_candidate_source": [
+    356,
+    106
+  ],
+  "patch_id_equivalent_source_commits": [
+    "285c51b89633bcbddafcba5cfc51409cf2a0bb07",
+    "a86c6708b80800f38dfbf86011d76c34c6d01d17"
+  ],
+  "patch_id_non_equivalent_source_commit_count": 104,
+  "post_cutoff_commits_not_authorized_by_this_inventory": [
+    "8e690d52c717d6effa72944816c14cd5f7c59c15 fix(audit): resolve WebKit subpixel contrast (#165), harden AT/iOS simulator diagnostics, and restore libc/brand guards",
+    "9a5899ca2b81b6362cb9e7b815c9b9950940ab6d fix(ios): handle idempotent already-shutdown device on fresh simulator retry and raise screenshot timeout",
+    "577108c2418ad8088df4cb356b8bd130f9d48e6c fix(ios): split XCTest build and test budgets (#166) and accommodate slow observation in waitForStableNativeTarget"
+  ],
+  "post_cutoff_raw_rename_status": [
+    "M\t.github/workflows/secret-scan.yml",
+    "A\t.gitleaks.toml",
+    "M\tpackage-lock.json",
+    "M\tpackage.json",
+    "M\tscripts/assistive-audit.mjs",
+    "M\tscripts/ios-safari-audit.mjs",
+    "M\tscripts/lib/assistive-commands.mjs",
+    "M\tscripts/lib/contrast-pixels.mjs",
+    "M\tscripts/lib/ios-fresh-simulator.mjs",
+    "M\tscripts/lib/ios-xctest-gesture.mjs",
+    "M\tscripts/lib/native-safari.mjs",
+    "M\tscripts/lib/safari-desktop.mjs",
+    "A\tscripts/lib/settled-requests.mjs",
+    "M\tscripts/reading-quality-audit.mjs",
+    "A\ttests/brand-name.test.mjs",
+    "M\ttests/ios-gesture.test.mjs",
+    "A\ttests/lock-libc.test.mjs",
+    "M\ttests/style-contract.test.mjs"
+  ],
+  "candidate_source_raw_rename_status": [
+    "M\t.github/workflows/ci.yml",
+    "A\t.github/workflows/max2-evidence.yml",
+    "D\t.github/workflows/session-evidence.yml",
+    "D\t.github/workflows/study-evidence.yml",
+    "M\t.gitignore",
+    "M\tAGENTS.md",
+    "A\tbrand-explorations/01-caustic-window.png",
+    "A\tbrand-explorations/02-water-lens.png",
+    "A\tbrand-explorations/03-sirius-prism.png",
+    "A\tbrand-explorations/04-lacquer-mark.png",
+    "A\tbrand-explorations/g01-convergence.png",
+    "A\tbrand-explorations/g02-drop-lens.png",
+    "A\tbrand-explorations/g03-ripple-aperture.png",
+    "A\tbrand-explorations/g04-monogram-c.png",
+    "A\tbrand-explorations/g05-water-column.png",
+    "A\tbrand-explorations/g06-engraved-seal.png",
+    "A\tbrand-explorations/g07-high-key.png",
+    "A\tbrand-explorations/g08-vertical-wave.png",
+    "A\tbrand-explorations/g09-caustic-grid.png",
+    "A\tbrand-explorations/g10-arc-lamp.png",
+    "M\tdocs/01-VISUAL-CONSTITUTION.md",
+    "M\tdocs/03-RATING-METHODOLOGY.md",
+    "M\tdocs/09-AGENT-BUILD-RULES.md",
+    "M\tdocs/10-OPEN-QUESTIONS.md",
+    "A\tdocs/100-THE-GOLD-VAULT-AND-AGENT-AUDIT.md",
+    "D\tdocs/114-EVIDENCE-BRANCH-GOES-FIRST.md",
+    "M\tdocs/25-CINEMATIC-UI-PLATFORM-2026.md",
+    "M\tdocs/57-ACCESSIBILITY-CHECKS.md",
+    "M\tdocs/69-DEPENDENCY-SECURITY.md",
+    "D\tdocs/73-EVIDENCE-BASIS-AND-CONFIDENCE.md",
+    "D\tdocs/77-INVESTIGATION-ARCHITECTURE-CONTRACT.md",
+    "D\tdocs/78-OBSERVATORY-ENGINEERING-REVIEW.md",
+    "D\tdocs/79-SIRIUS-ENGINEERING-INTEGRATION.md",
+    "D\tdocs/80-CANONICAL-READER-TRIAGE.md",
+    "D\tdocs/81-TEAM-REVIEW-INTEGRATION.md",
+    "D\tdocs/82-NATIVE-AT-AND-COLD-ANCHOR-TRIAGE.md",
+    "D\tdocs/83-INDEPENDENT-AXE-GATE.md",
+    "D\tdocs/84-VOICEOVER-QUERY-CAPTURE.md",
+    "D\tdocs/85-IOS-FAILURE-TRIAGE-AND-CI-QUEUE.md",
+    "D\tdocs/86-READER-DISCLOSURE-REGRESSION.md",
+    "D\tdocs/87-NATIVE-VOICEOVER-PASS-AND-JOURNAL-JOURNEYS.md",
+    "D\tdocs/88-GATE-REVIEW-AND-NEGATIVE-CONTROLS.md",
+    "D\tdocs/89-PROJECTED-READING-TIME-GATE.md",
+    "D\tdocs/90-EXACT-CI-FAILURES-AND-PENDING-STATUS.md",
+    "D\tdocs/91-NATIVE-SCENE-LINK-FAILURE-CONTEXT.md",
+    "D\tdocs/92-READER-CRAFT-AND-ART-PRECONDITIONS.md",
+    "D\tdocs/93-CONTEXT-SOURCE-VISIBILITY-AND-AUDIT-REVIEW.md",
+    "D\tdocs/94-COLD-ANCHOR-CONTROLLED-COMPARISON.md",
+    "D\tdocs/95-ISOLATED-BROWSER-AUDIT-PROCESSES.md",
+    "D\tdocs/96-COLD-ANCHOR-REPRODUCTION-AND-REJECTED-FIXES.md",
+    "D\tdocs/97-EARLY-SSR-ANCHOR-REPAIR-CANDIDATE.md",
+    "A\tdocs/98-GOLD-FROM-EDITORIAL-BRIEF.md",
+    "A\tdocs/99-COMPASS-NOT-CAGE-RULES.md",
+    "D\tdocs/NATIVE-39FF63C-FAILURE-RECEIPT.md",
+    "D\tdocs/READER-CONTINUATION-VERIFICATION.md",
+    "D\tdocs/READER-VERTICAL-HANDOFF.md",
+    "D\tdocs/supermax/ACCEPTANCE-MATRIX.md",
+    "D\tdocs/supermax/CANDIDATES/IRIS.md",
+    "D\tdocs/supermax/CANDIDATES/RECONCILIATION.md",
+    "D\tdocs/supermax/INTEGRATION-CANDIDATE.md",
+    "D\tdocs/supermax/PR-BODY.md",
+    "D\tdocs/supermax/PROPOSALS/PLATE-TOP-SCRIM.md",
+    "D\tdocs/supermax/PROPOSALS/RENDERED-CONTRAST-REEL.md",
+    "D\tdocs/supermax/PROPOSALS/TEST-34-REGE.md",
+    "D\tdocs/supermax/PROPOSALS/WEBKIT-OPAQUE-CAPTURE.md",
+    "M\tnext.config.ts",
+    "M\tpackage.json",
+    "A\tpatches/README.md",
+    "A\tpatches/font-policy.test.mjs.txt",
+    "A\tpatches/fonts-optional.css",
+    "A\tpatches/homepage-audit-c07.patch",
+    "A\tpatches/layout-fonts.patch",
+    "A\tpublic/art/caustics-hero-master.jpg",
+    "D\tpublic/art/observatory-1600.webp",
+    "D\tpublic/art/observatory-960.webp",
+    "D\tpublic/art/observatory-mobile-540.webp",
+    "D\tpublic/art/observatory-mobile-720.webp",
+    "M\tpublic/covers/kling-hypnotic-mobile.webp",
+    "M\tpublic/covers/kling-hypnotic-motion.mp4",
+    "M\tpublic/covers/kling-hypnotic.webp",
+    "A\tpublic/og-home.jpg",
+    "D\tpublic/og-home.png",
+    "M\tscripts/accessibility-audit.mjs",
+    "M\tscripts/assistive-audit.mjs",
+    "M\tscripts/browser-audit.mjs",
+    "M\tscripts/canonical-reader-audit.mjs",
+    "D\tscripts/evidence-confidence-report.mjs",
+    "M\tscripts/film001-audit.mjs",
+    "M\tscripts/homepage-audit.mjs",
+    "M\tscripts/inspect-reading-pdf.py",
+    "M\tscripts/investigation-acts-audit.mjs",
+    "M\tscripts/investigation-audit.mjs",
+    "M\tscripts/ios-observer-smoke.mjs",
+    "M\tscripts/ios-safari-audit.mjs",
+    "M\tscripts/lib/assistive-commands.mjs",
+    "M\tscripts/lib/contrast-pixels.mjs",
+    "M\tscripts/lib/evidence-publisher.mjs",
+    "M\tscripts/lib/ios-fresh-simulator.mjs",
+    "M\tscripts/lib/ios-xctest-gesture.mjs",
+    "M\tscripts/lib/native-safari.mjs",
+    "M\tscripts/lib/rendered-contrast.mjs",
+    "M\tscripts/lib/simulator-screenshot.mjs",
+    "M\tscripts/loop-src-regression.mjs",
+    "M\tscripts/mobile-path-audit.mjs",
+    "M\tscripts/publish-a11y-evidence.mjs",
+    "M\tscripts/publish-full-codeql-evidence.mjs",
+    "M\tscripts/publish-swift-codeql-evidence.mjs",
+    "D\tscripts/reader-manual-scroll-regression.mjs",
+    "D\tscripts/reader-outline-handover-audit.mjs",
+    "M\tscripts/reader-regression.mjs",
+    "M\tscripts/reading-quality-audit.mjs",
+    "M\tscripts/report-interrupted-reader.mjs",
+    "M\tscripts/run-regression-tests.mjs",
+    "D\tscripts/session-evidence.mjs",
+    "M\tscripts/study-evidence.mjs",
+    "D\tscripts/supermax/contrast-probe.mjs",
+    "D\tsession-evidence/evidence.json",
+    "D\tsession-evidence/gate-none-1440.png",
+    "D\tsession-evidence/gate-none-320.png",
+    "D\tsession-evidence/kitchen-gate-390.png",
+    "D\tsession-evidence/kitchen-return-390.png",
+    "D\tsession-evidence/kitchen-session-390.png",
+    "D\tsession-evidence/return-1440.png",
+    "D\tsession-evidence/return-320.png",
+    "D\tsession-evidence/session-1440.png",
+    "D\tsession-evidence/session-320.png",
+    "D\tsession-evidence/zoom-640x2.png",
+    "M\tsrc/app/films/[slug]/dive/page.tsx",
+    "M\tsrc/app/films/[slug]/page.tsx",
+    "D\tsrc/app/films/[slug]/session/[sessionId]/page.tsx",
+    "D\tsrc/app/films/[slug]/session/page.tsx",
+    "D\tsrc/app/films/[slug]/session/session-screen.tsx",
+    "M\tsrc/app/films/[slug]/study/[studyId]/page.tsx",
+    "M\tsrc/app/global-error.tsx",
+    "M\tsrc/app/globals.css",
+    "M\tsrc/app/labs/living-frame/page.tsx",
+    "M\tsrc/app/labs/moral-lens/page.tsx",
+    "M\tsrc/app/labs/narrative-permission/page.tsx",
+    "M\tsrc/app/labs/relationship-observatory/page.tsx",
+    "M\tsrc/app/labs/scene-autopsy/page.tsx",
+    "M\tsrc/app/labs/six-lenses/page.tsx",
+    "M\tsrc/app/layout.tsx",
+    "M\tsrc/app/methodology/page.tsx",
+    "M\tsrc/app/page.tsx",
+    "M\tsrc/components/evidence-basis.tsx",
+    "M\tsrc/components/experience/experience-controls.tsx",
+    "M\tsrc/components/experience/verdict-core.tsx",
+    "M\tsrc/components/film-article/article-view.tsx",
+    "M\tsrc/components/film-article/film-article-reading.tsx",
+    "M\tsrc/components/film-article/film-entry-plate.tsx",
+    "M\tsrc/components/film-article/reading-outline.tsx",
+    "M\tsrc/components/film-comparison.tsx",
+    "M\tsrc/components/film-index-filter.tsx",
+    "M\tsrc/components/film-modules/evidence-map.tsx",
+    "A\tsrc/components/film-modules/film-appendix-hash-sync.tsx",
+    "M\tsrc/components/film-modules/film-module-renderer.tsx",
+    "M\tsrc/components/film-modules/final-synthesis-view.tsx",
+    "M\tsrc/components/film-modules/module-components.tsx",
+    "D\tsrc/components/film-session/session-experience.tsx",
+    "D\tsrc/components/film-session/session-gate.tsx",
+    "D\tsrc/components/film-session/session-invitation.tsx",
+    "D\tsrc/components/film-session/session-plate.tsx",
+    "D\tsrc/components/film-session/session-threshold.tsx",
+    "D\tsrc/components/film-session/session-vantage.tsx",
+    "D\tsrc/components/film-session/session.module.css",
+    "D\tsrc/components/film-session/step-choice.ts",
+    "M\tsrc/components/film-study/scene-study.tsx",
+    "M\tsrc/components/film-study/study-entry.tsx",
+    "D\tsrc/components/hash-target.tsx",
+    "M\tsrc/components/home/autopsy-examine.tsx",
+    "A\tsrc/components/home/caustics-cover-hero.tsx",
+    "M\tsrc/components/home/cover-reel.tsx",
+    "M\tsrc/components/home/proverbs-plaque.tsx",
+    "M\tsrc/components/home/six-lenses.tsx",
+    "M\tsrc/components/investigation/film-quest-engine.tsx",
+    "M\tsrc/components/investigation/investigation.module.css",
+    "M\tsrc/components/labs/living-frame-lab.tsx",
+    "M\tsrc/components/reader-initial-anchor.tsx",
+    "A\tsrc/components/scripture-plate.tsx",
+    "M\tsrc/components/spoiler-deep-link-guard.tsx",
+    "M\tsrc/components/spoiler-level-control.tsx",
+    "M\tsrc/data/cover-reel.ts",
+    "M\tsrc/data/film-home-assets.ts",
+    "M\tsrc/data/film-illustrations.ts",
+    "M\tsrc/data/film-registry.ts",
+    "M\tsrc/data/film-share-assets.ts",
+    "M\tsrc/data/films/the-fast-and-the-furious.ts",
+    "M\tsrc/data/films/the-truman-show-article.ts",
+    "M\tsrc/data/films/the-truman-show-canonical.ts",
+    "D\tsrc/data/films/the-truman-show-kitchen-session.ts",
+    "M\tsrc/data/films/the-truman-show-production-sources.ts",
+    "M\tsrc/data/films/the-truman-show-production.ts",
+    "D\tsrc/data/films/the-truman-show-session.ts",
+    "M\tsrc/data/observatory-artwork.ts",
+    "M\tsrc/data/observatory-manifests.ts",
+    "M\tsrc/data/visual-assets.ts",
+    "M\tsrc/lib/content.ts",
+    "D\tsrc/lib/evidence-audit.ts",
+    "M\tsrc/lib/evidence-reliability.ts",
+    "M\tsrc/lib/evidence-review.ts",
+    "M\tsrc/lib/film-package.ts",
+    "D\tsrc/lib/film-session.ts",
+    "A\tsrc/lib/hero-scene.ts",
+    "M\tsrc/lib/page-metadata.ts",
+    "M\tsrc/lib/presentation-labels.ts",
+    "D\tsrc/lib/reading-outline-handover.ts",
+    "M\tsrc/lib/site-indexing.ts",
+    "M\tsrc/lib/site-publication-policy.ts",
+    "M\tsrc/lib/spoilers.ts",
+    "D\tsrc/lib/stated-confidence-reach.ts",
+    "M\tsrc/lib/visual-assets.ts",
+    "M\tsrc/styles/article/entry-plate.css",
+    "M\tsrc/styles/article/outline.css",
+    "M\tsrc/styles/article/reading.css",
+    "A\tsrc/styles/article/spoiler-break.css",
+    "M\tsrc/styles/article/tables.css",
+    "M\tsrc/styles/home/cover-reel.css",
+    "M\tsrc/styles/home/lenses.css",
+    "M\tsrc/styles/home/observatory.css",
+    "M\tsrc/styles/home/plaque.css",
+    "M\tsrc/styles/methodology.css",
+    "M\tsrc/styles/modules/analysis.css",
+    "M\tsrc/styles/primitives.css",
+    "M\tsrc/styles/shell/header.css",
+    "A\tsrc/styles/shell/scripture.css",
+    "M\tsrc/styles/study/base.css",
+    "M\tsrc/styles/study/bench.css",
+    "M\tsrc/styles/study/timeline.css",
+    "D\ttests/docs-numbering.test.ts",
+    "D\ttests/evidence-audit.test.ts",
+    "D\ttests/evidence-reliability.test.ts",
+    "D\ttests/fixtures/article-evidence-regions.json",
+    "M\ttests/ios-gesture.test.mjs",
+    "M\ttests/lint-toolchain.test.mjs",
+    "M\ttests/regression.test.ts",
+    "D\ttests/spoiler-contract.test.ts",
+    "M\ttests/style-contract.test.mjs",
+    "M\ttests/workflow-security-contract.test.mjs",
+    "M\ttsconfig.tests.json"
+  ],
+  "counts": {
+    "unresolved-semantic-review": 136,
+    "already-integrated-exact-tree-entry": 95
+  },
+  "source_changed_entries": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "675a44141cd13318971875dd40a531ae04378ad5"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a7f0c8799ac7d7bd3516ab41ccc4a18ca314a6c9"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "513e85b5cc79948b4b5ffeea51ae6459045d72f4"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": ".github/workflows/max2-evidence.yml",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "db0b510c3ff4575753d3a389c79b8024bd85defa"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": ".github/workflows/secret-scan.yml",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "83324ecf7a0984ff1824b10048ae44e1c5464cfe"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "215e66d0d1190c7330e90c907404b7a8c0c6c9ff"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "215e66d0d1190c7330e90c907404b7a8c0c6c9ff"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": true
+    },
+    {
+      "path": ".gitleaks.toml",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ecb0516b6bbbdeafe1ac2dd805343ea7a0752cdc"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ecb0516b6bbbdeafe1ac2dd805343ea7a0752cdc"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": true
+    },
+    {
+      "path": "AGENTS.md",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ddaabe71229ba2ec11a170dede1cda88a8767a4e"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "80c8ccf8cd09a890f23b5d0f2f0cd45669443ab0"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "baff278d17ed12cda8e7483deb745cc41d07a272"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "brand-explorations/01-caustic-window.png",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1df51eb18974d39256758b22cb334a5b58023afb"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "brand-explorations/02-water-lens.png",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "21043cb7bf48bd212a184cf794678253b6ef973f"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "brand-explorations/03-sirius-prism.png",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d775f06358d0979615f14f56029484b746c8168a"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "brand-explorations/04-lacquer-mark.png",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "07fa69e36ab3fd31a5791034ef6a534390cba16c"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "brand-explorations/g01-convergence.png",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f5f590b9ce5ed7ee4fa86ea5512ab42b2be40d4a"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "brand-explorations/g02-drop-lens.png",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a5f2b36017cf50c5cca5f1f623938d9c752332f5"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "brand-explorations/g03-ripple-aperture.png",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c653aeadb30ee21a86d36a5c51d74e9cebeea19b"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "brand-explorations/g04-monogram-c.png",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "43e1eb4d2e6970a55c1914b8d1046fab04454266"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "brand-explorations/g05-water-column.png",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "aee2eda528e1e655d94642e538078800fe9cbfc5"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "brand-explorations/g06-engraved-seal.png",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b217b1c7b634ed1868205ee9c32ca03a13583a46"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "brand-explorations/g07-high-key.png",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "95b955dad74d739cf835be5ac35aea0ebd68b450"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "brand-explorations/g08-vertical-wave.png",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "039d283e3c7947c07298be61eba3430b8ef8f435"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "brand-explorations/g09-caustic-grid.png",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "516ea4e9ecf80af96bc9d63952ebb0144a279729"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "brand-explorations/g10-arc-lamp.png",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c17a062dd01db0bdd9befef3b24036ede719540f"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "docs/100-THE-GOLD-VAULT-AND-AGENT-AUDIT.md",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5044cd83fb5f275edcfdcffd81165cfcf92efda1"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "docs/25-CINEMATIC-UI-PLATFORM-2026.md",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "7e1c02bf10aa4ba051f46f5d43924a6b031de000"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "7131699b1636bf459f373d0f45d3c19b0838a780"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "7e1c02bf10aa4ba051f46f5d43924a6b031de000"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "docs/69-DEPENDENCY-SECURITY.md",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "338754986bebf194e51316678f88280774fe4663"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a9c39c0662fbebac05d7666c9587f9fe40504b2c"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "338754986bebf194e51316678f88280774fe4663"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "docs/98-GOLD-FROM-EDITORIAL-BRIEF.md",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4aa8055317fee3cb0d91ba01ed431c05084bc943"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "docs/99-COMPASS-NOT-CAGE-RULES.md",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ecd73ad96a3de6bf3f8744074bec0673dc7bf830"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "package-lock.json",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e45f07f2d5c914d20f333f647e5cb4eb2a94ffd4"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c7e00d10b09d9d1a97522cf4db318856fb2d9543"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c7e00d10b09d9d1a97522cf4db318856fb2d9543"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": true
+    },
+    {
+      "path": "package.json",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d59c3e804ef3c0f3369ede74beac0c365efa28ce"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "00cc54edd110fdd1f4a924c55c95647305e2ab5f"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b722f1ccb19a4305d71d22a7de4e36630bf2b97e"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": true,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "patches/README.md",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1bb5873e345266ee252bf973ef8a18cec22593fa"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "patches/font-policy.test.mjs.txt",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "bc7a9630130095f7ca8f74bc103720dc804b40ed"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "patches/fonts-optional.css",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5066dc3f92de27505f17507aae4735ac0b2dcb4c"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "patches/homepage-audit-c07.patch",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "02d91b9012119285febf285c3385b09ea1f4c288"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "patches/layout-fonts.patch",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "bb65454665b5e0f6b6c326d39f72d12daf8f3426"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "public/art/caustics-emblem.png",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "95b9466e699e881aecc23ef95c610f2db255592e"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "95b9466e699e881aecc23ef95c610f2db255592e"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "public/art/caustics-hero-master.jpg",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9eec0f4aad55393980447e5e8750fc5e27be9424"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "public/art/caustics-hover.mp4",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ea6fe5ce29e4841ed2596ab9dfe07df0be19ae19"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ea6fe5ce29e4841ed2596ab9dfe07df0be19ae19"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "public/covers/cinematic-nocturnal-light.mp4",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "7b0a8197d683f5b65201d28f89fd3a8f1fd74f71"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "7b0a8197d683f5b65201d28f89fd3a8f1fd74f71"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "public/covers/cinematic-nocturnal-poster.webp",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4579da87ee3c0136ce4fd5b85c52c3c5bdc2ae74"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4579da87ee3c0136ce4fd5b85c52c3c5bdc2ae74"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "public/covers/gemini-locked-off-motion.mp4",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "781d7d3eb97809309e5bf3f6f2065f0e0e207b3a"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "781d7d3eb97809309e5bf3f6f2065f0e0e207b3a"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "public/covers/gemini-locked-off-poster.webp",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "bcf8382eedb5cb8a38657641e39a645f7bb5b03d"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "bcf8382eedb5cb8a38657641e39a645f7bb5b03d"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "public/covers/kling-hypnotic-mobile.webp",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ef6a03ba69f8c98f7ba85d6e0912d9088691eec1"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "0333260c505c413a351285e0013ec57bd8dd2f5a"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "public/covers/kling-hypnotic-motion.mp4",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "aa30b6cbd81663c7082953c877b9e81bfb9d71b1"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "cc0ec09577daaaedb9d9d52963892e0ec7429dce"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "public/covers/kling-hypnotic.webp",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f36c0a1bc70d5d0a4e7f8dc6b42a3ca5e86cb7f8"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "33c40de3e76055e0e154545ac70988b9d30596c5"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "public/covers/truman-show-motion.mp4",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e58c4c66d834ca381b179c1d67c598385295a1b6"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e58c4c66d834ca381b179c1d67c598385295a1b6"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "public/covers/truman-show-poster.webp",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a6ed7ffd15945fbfe9709436df5cd8254ee8ca0d"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a6ed7ffd15945fbfe9709436df5cd8254ee8ca0d"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "public/og-home.jpg",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4beefb72579f1bea071b533e3e33caf6a4b4fb59"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "public/og-home.png",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6326e6da65638e2451257cfe13a18a2cb59940df"
+      },
+      "source": null,
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6326e6da65638e2451257cfe13a18a2cb59940df"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "scripts/accessibility-audit.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "0817e41c3dd2b6cb67e0e35f9a7c0689da06dfa8"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "91e11da67e9a81154cfae8f8e4053a3692fcea9f"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c82b79257f778a8457baecdb6ee01cd4167a031b"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/assistive-audit.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4c7d9af8c979ae3b1fa1e8743bced828fd395458"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "20310667df7a03328748109b7b01181357462042"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4733d9cb863978b3d7e2754e82be5ead4bc2d3cc"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": true,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/brand/rename-legacy-name.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a80b0f1bdf8488ebabc31e005ec12db9119c5cc3"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a80b0f1bdf8488ebabc31e005ec12db9119c5cc3"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "scripts/browser-audit.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "0ead4db8d9e4624ea63cd54da654b6b43978ca84"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "36729ee5cfe799cb8877028146274b4a7044946a"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "cc3134a2ba7e39753496ac656833f22cdb308453"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/canonical-inventory.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "fbd9fce8fca099791ae9b7f83e9624d34ece1ac8"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "fbd9fce8fca099791ae9b7f83e9624d34ece1ac8"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "scripts/canonical-reader-audit.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3c35e1cd127f9780e3fe3de353fdd4a3478cbfc7"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "54477ab1523b6bfc98dc805e12036472aaba42fa"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/film001-audit.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "60fe9b1f5f3b31926d6be37671d8c2c53f75bb38"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3c204e157b53d0929221d0f297ce3eae4943b80d"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "60fe9b1f5f3b31926d6be37671d8c2c53f75bb38"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/homepage-audit.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "362965b9dc80e8a6f7cd84653b1770f16f09785e"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "523fbf3684ce91d635ba61cd51cd32e53bdf12d7"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "cb49081139eca0ead7f3dc93f968707b64c910e6"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/investigation-acts-audit.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "84c1f4f3827080c75d81b10b096d50204d3150b8"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1b0ba06c4f0d81f90d7f1d6a59a6527d58b84275"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/investigation-audit.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5e7f54e92633d27985e5f1af3fa142de0333d19c"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "29706921a561483186a57dc386b164c11be39725"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/ios-observer-smoke.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "90126b46803c4fb36db5711a3f8b05e31e21ea75"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f17523aedf791d94e25956c0376c49b8d861a9c2"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3e895505030c97105735a6e006f769a911e1f3b4"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/ios-safari-audit.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "39eab64f3febfb825b6313e840f01a80ae8c3657"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "87b79cd4c84bf14631fec61e7aebf7b9e05df740"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e2848f387a1f4352c2b22386633759bf38c12132"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": true,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/lib/assistive-commands.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "51d7a87ff2e91c40b5c4d07a00b46b7057f86678"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e2fb7f1a92c16095c555bb3bbf405610edd24abd"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a0bdbaf4473634ed95f29c44e23f72f928385a33"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": true,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/lib/audit-devtools.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a4ce50566a7583452a45be5f94858f8dde9eb370"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a4ce50566a7583452a45be5f94858f8dde9eb370"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "scripts/lib/contrast-pixels.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "fcb44999e2b0dd07abc563495f88cc400fbc04eb"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c6e89c626831cbc1f27cb82d30f20abe2841042f"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "fcb44999e2b0dd07abc563495f88cc400fbc04eb"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": true,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/lib/evidence-publisher.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ce936260a8f9e4149bf00c0a5cd57e3d51a61269"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5a13d7b865727d1723f2057675e1bb654c77a2ba"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ce936260a8f9e4149bf00c0a5cd57e3d51a61269"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/lib/hidden-interactive.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c34d47c907cf7eada7e63be84ae45503237b78ef"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c34d47c907cf7eada7e63be84ae45503237b78ef"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "scripts/lib/ios-fresh-simulator.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4c69192ce843f037a6435d981f3a75ac1faea6f1"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3980e5527aa81dd9fa6106135962e07a05ef0e1d"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4c69192ce843f037a6435d981f3a75ac1faea6f1"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": true,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/lib/ios-gesture-probe.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "71c6200c639ded811b7e1245a10912dcb8d2e27c"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "65758906f13f4024ecc75b109ff9d18d3c7f7219"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "65758906f13f4024ecc75b109ff9d18d3c7f7219"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "scripts/lib/ios-xctest-gesture.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f51ccb9967807fa1f9a7a9fc5a0f0ecacd1981f9"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "fe9514d50cbf9c21b6a7462f7ec9efb707bc3dcb"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "90adaaec6de93d432f03a188f162d141d0afa129"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": true,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/lib/journal-audit.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "37e8d290e7e1a39395344363a9e645ae09a4a05f"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "37e8d290e7e1a39395344363a9e645ae09a4a05f"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "scripts/lib/native-safari.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "76a1f721de4e626c53773b9c3a1806d202399e44"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a365080b1b977ec47a64d20a35bcb377a1759655"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1171bc2def47ecad0b41290f21eee366428d370d"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": true,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/lib/reader-anchor-samples.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4bed05f803eb8aa6f8c3cd84f0eaac3f558f4283"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4bed05f803eb8aa6f8c3cd84f0eaac3f558f4283"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "scripts/lib/reader-disclosures.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d36714d297ce9b21d0e3628269daf302914dad09"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d36714d297ce9b21d0e3628269daf302914dad09"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "scripts/lib/reader-reading-time.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a0cbe237436281c4ef83227a3f01993cdca56d28"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a0cbe237436281c4ef83227a3f01993cdca56d28"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "scripts/lib/safari-desktop.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c356dab9ff2bcd41c3994a96ca2def0ae3b3bbf6"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ba4f944417518ee9006bb06e80f056e0876aeb74"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ba4f944417518ee9006bb06e80f056e0876aeb74"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": true
+    },
+    {
+      "path": "scripts/lib/scene-support-snapshot.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1f22d316877854768a44e8612ee1240b64736946"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1f22d316877854768a44e8612ee1240b64736946"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "scripts/lib/settled-requests.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "edde8e57e1befae0c98eb6213cbaf48a34d44b20"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "edde8e57e1befae0c98eb6213cbaf48a34d44b20"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": true
+    },
+    {
+      "path": "scripts/lib/simulator-screenshot.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8ad45b6b65b42538cf342657f3eee08f09b4ab9a"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "71d25d846561412a76614f038e94258afd855e91"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/loop-src-regression.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2fafcf8be60fe36e1a68fe6d2210f3a3186db3bf"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6e70508bcb6a6f8400a8eeef16c89a75ccadd761"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/mobile-path-audit.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "036aa063a2ecebb7a33c44b355feec297213e8e3"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6f8492b28b2ead3770380570a4956b96fc76fb17"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c0c6e539d900ff5bf533e703823a07b6dd67a7ad"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/publish-a11y-evidence.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6964c1bdf5ae56a19fba4c629367b81999fcb212"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5c8118105a068e815e984cc4f970aaeccaed00ed"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6964c1bdf5ae56a19fba4c629367b81999fcb212"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/publish-full-codeql-evidence.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a301e22c90a1ff3dbfe3bcbe7d492a222854fa68"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9817c591287d70e343f97a5e2f570893058d5edd"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a301e22c90a1ff3dbfe3bcbe7d492a222854fa68"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/publish-swift-codeql-evidence.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6e269980947d05834af484fdc12b39debbe852ae"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b393ce8b341f3de13ff486f47cf989e84e90c71d"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6e269980947d05834af484fdc12b39debbe852ae"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/reader-anchor-comparison.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ac04a204fafbc54e0417ba8d67affbdc755632cb"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ac04a204fafbc54e0417ba8d67affbdc755632cb"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "scripts/reader-continuation-audit.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8da3d6d04f3dbc318bf1b153aba8c7be6f819acd"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8da3d6d04f3dbc318bf1b153aba8c7be6f819acd"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "scripts/reader-gate-mutation-audit.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "aba388045d1e8f262bbd71aefe6cf4179f9c6d35"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "aba388045d1e8f262bbd71aefe6cf4179f9c6d35"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "scripts/reader-regression.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3e86298cfe9f0e423e31ed4fd3b6ea29df71fc71"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "57c6583c6d063ce8300bee3530c83af50a65d387"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "469fba224451b6271cfc3441351b03bfba6fc304"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/reading-quality-audit.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "870a9c3736cce7273551c10eda509382ee6ccd5a"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "40c08fce0ac492116a5c223925d2206c0b354444"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "78e80804281f4ffa865fe5b8802d7307bccd33a0"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": true,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/report-interrupted-reader.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e6e1452ff2a47b43844a48cdff632e3e12bd1899"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "cc2b47e64d138430a1098ce7f07c253d4c4e124d"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e6e1452ff2a47b43844a48cdff632e3e12bd1899"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/run-regression-tests.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c9d0c539aeca73922192027f59f2e8223f47a7ef"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "29f74c692ac5fcfa284aad175f9507138c357a74"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "cab6a7087aaf0f27fc7ea7264a84e0afb56b54bd"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/study-evidence.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2bfc5e485e84d8d8250764c8ee6b491069d6b38b"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d6c77adb95b76a4c1e30bb6f75f3cf8b15a18b55"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "scripts/style-contract.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2f458ca6b45e05b2a4f3cc7dba7c4c635157c0dd"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f1313f683c1859d3fc2e6fefe99516c9b40f0948"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f1313f683c1859d3fc2e6fefe99516c9b40f0948"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/app/films/[slug]/article/page.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8cebb924542a9b1170c3bf4f5862b56149bd2876"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "259c5a1a0b09b4e45752e6f4250cd101a65c51db"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "259c5a1a0b09b4e45752e6f4250cd101a65c51db"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/app/films/[slug]/dive/page.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2fab9e003df15d42303820ff0b7f551fa3240ebd"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "31dedace253bd69e9b4ded79345265946884177f"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/app/films/[slug]/page.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b44fe9e2334cce2446d06eaba9218b0bb218180e"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4062efcb5079eae9323cfc9a10b6fa2148324fed"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f5d2168fad31d82f4df421c18c0fc0593f2117df"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/app/films/[slug]/study/[studyId]/page.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "72e82941dc1701b03a9a7d4850cad9481c266d5f"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b468e83b7fd98e53ff89d19ba0b921f9dc0a48e6"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/app/films/page.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "cbaaf7bd8e8079d22c32119c156be0c5c96c09fb"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "332b17e43f78adeda59d16428d30fd261b4ce03e"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "332b17e43f78adeda59d16428d30fd261b4ce03e"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/app/global-error.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f5efba6eb7a7f40111bee43fd2e68e503cdfa1b4"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "df8f3d1412d344c2005597e962d7d7fe0a2dbdb1"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ac860ee9e1bf84f7297eb63b88dc1ae3c01c96b0"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/app/globals.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2339805fc679af4d3ccc3548306a95acb495afba"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "236e8d09df878689ed195d12c22c142841abd538"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2339805fc679af4d3ccc3548306a95acb495afba"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/app/labs/living-frame/page.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "21e7b41b45aea493ca2f58530003b3b1eedd295d"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "27b48ab6ca2ee3dfc8263c8677546eabe79a66de"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "58c0a45a1ae2377f61f2686715cc42872e87b31b"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/app/labs/moral-lens/page.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d8b54a5ddfd80d7df127fc0ab7dad14f94c676c5"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "87037de38a6af8867db4a4ac52a1dd0a7d9d88fc"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2cda20366b071b49a05fcf198c3cf501730fc5b2"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/app/labs/narrative-permission/page.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "590565d5079d9053950e1603e969f2148e031791"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "567fa3200fd50da5640c0f068030d334aee05261"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "39aa9b062057a59dcdd3a82a8402ed38bef6c85a"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/app/labs/relationship-observatory/page.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "dc72665c5994f199e90d4db5f216c5208546cf86"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e693b8d5b34e046cbb133e70b108032e008b21f2"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b495a7c34cb843acdc0a795a1064b4936ac2e6ba"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/app/labs/scene-autopsy/page.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "03b0d53856e21b963d6437c436b92b29696174be"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "63abf4cad8a690ddf92cf4e83bf0f7568647a9d2"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "35945ed15f3525afaf45a5fd9c5a986aa55598de"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/app/labs/six-lenses/page.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1ce6cb99dcd1dd1c70889f3aa93ef0aa84609d64"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "98919521fa918f47d0aff450c58ff66dbe9a90f5"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ee6879e98313d9e91ae9f0f3f5c35aa7871ed559"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "be119180ccc96ad84b90b649d9765bc96f325791"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "44d9035eccac1d54e392a4f73979f060fcad1d8d"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "07ecfbe7015231241087dce7693ac98a91c723ee"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/app/methodology/page.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4fbf479cad75d11e554de5f7b3836c3dbfb8a4e4"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c2d2252e41134c626bf25861d99f8530e6b29618"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "238921d34bd472a631e6bb98edbf45901ebfc72e"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/app/page.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "60f50b21e4e660cb903d56a20d381f8fba3cc981"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1eb8ec858ef3a82aa241c78abb21f0403bc49850"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e242a399f90808a727f47df01a09ffc09f38db6e"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/app/sitemap.ts",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "abc8ea93c22b54ad5a5a714ce3637f6ec2436eed"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "21709d032b2ba19d5ff7f9213e663de651abe2c3"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "21709d032b2ba19d5ff7f9213e663de651abe2c3"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/components/claim-ledger-note.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5e744f5f3b0c4724e7e4072b0cc5c36c718c4ee8"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5e744f5f3b0c4724e7e4072b0cc5c36c718c4ee8"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/components/experience/experience-controls.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ee1510166a8c4500f98b0540381fd50587a97f17"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "58c786a13de0a7c21ec4b8d0d6201b8adae753b2"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "95d46e3cad349ce9ffd375c9333f00597c24b98a"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/film-article/article-context-sources.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "599cb4a1caff4b19d98941551ac85d9c404ff589"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "599cb4a1caff4b19d98941551ac85d9c404ff589"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/components/film-article/article-correction-table.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3790ef5a2a3b2cf2d7b71726833644bcf5a1be59"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8731ca8f336438a7201ab5d3100ddc0f1754948f"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8731ca8f336438a7201ab5d3100ddc0f1754948f"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/components/film-article/article-view.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4d821afbfbc02468342d1aed95d8f58afa6967c6"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2fd834efeddee5d1a49cf68d0159968193c1e683"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "bba2bc52aaeb3cb988c2b16c4ff732acf0a2f77f"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/film-article/dive-atlas.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1207685357b982b5c576ba71e38ff2aa57ae69cb"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1207685357b982b5c576ba71e38ff2aa57ae69cb"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/components/film-article/dive-entry.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b55ce0014cbc4b36503c8a594a54b77e8553d635"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b55ce0014cbc4b36503c8a594a54b77e8553d635"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/components/film-article/dive-experience.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "aec496ca3c8727b13c587dc321e7230d1d57d343"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "aec496ca3c8727b13c587dc321e7230d1d57d343"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/components/film-article/fear-journey.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "40d5456cc52e6d20d934a339be513117655e5ced"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "40d5456cc52e6d20d934a339be513117655e5ced"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/components/film-article/film-article-reading.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8b2a4fa4e42734739bf143ae0d394e8fa51c2f4d"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1003a5cb2a5dd0d81fd08489dd225835eb53397c"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/film-article/film-entry-plate.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f9e92cecb0d33188dd577d10b34960afac54e4d8"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e96706896f62d34449789e1c49659ea5d5bc7aac"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/film-article/memory-journey.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a39a110f09e0129e035b8e4241a6da4264bd5f27"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a39a110f09e0129e035b8e4241a6da4264bd5f27"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/components/film-article/production-view.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5a8fdc75915ee555ada852ada28478387aee8ec9"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "520397b9205a5f2db6e696d0a07035c4af38b52e"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "520397b9205a5f2db6e696d0a07035c4af38b52e"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/components/film-article/reading-outline.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "89422364a3dba4b6bd07ce5413d9ffd52c1f28f6"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "7e946a0f3727bf580570900772049a5a5dc1afdf"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d61abd40df98c8adc3f9848ec11da1501a1e8e72"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/film-article/sirius-journey.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "de5506596c0e2a7144d0609fce04194422a07afa"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "de5506596c0e2a7144d0609fce04194422a07afa"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/components/film-comparison.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c285e5acd46409e64d3265cbca7aa0013c7d1a15"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "0c567208d89d6ee9f6af12d03b4fc5c2e4b971ae"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c285e5acd46409e64d3265cbca7aa0013c7d1a15"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/film-index-filter.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a0ba1dbe9cb66aaf7947f96cfbcf9c07cebb8545"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ef23ee46fdaa40415bbf1d9684cf4978f0db0541"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3660cc32ff8c5a8476842d0a9291838cebc862bc"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/film-modules/film-appendix-hash-sync.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2f8f0e2199b20b244a42c2b54eb885f34cbca170"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/film-modules/film-module-renderer.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9907f233c8efbbd4bf19f9c7261a6076711c0197"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "142c6cbe365091584949a7467c38f8948a233a2a"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2e6466629ebe912dd40f5d5aa821247c096b5587"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/film-modules/final-synthesis-view.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "661c84f78a0601fb5665aeda994865ca33bbab8f"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "0f2c1db3393b8760a69abeec2e6fca0dd1f57500"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8dc2138f222228663a3e626e86d3addf4533c988"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/film-modules/module-components.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "33b4cbc65898331875b57cd0d332fe7af2fcad61"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f123e89514196264abe8e48a332fd873cedb9673"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "da0728a5fa0f62d70ffe8ba63b4216408a1e9c24"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/film-study/scene-study.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "59412aeec69c480556eafb037a3e1d7414b72070"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3e9b336cfe918532c4c2976499bc55f12843622f"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/film-study/study-entry.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8beaaceb358f429af0fe38967ea665bc85c873eb"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6d8498f90e298bceb7b0953910771af2db92af90"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/film-transition-link.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "7158c0e4c436d31b620f8d6e1a36ca55d9c26554"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f3be5821ffdca59668fd286133a7812fbdca2988"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f3be5821ffdca59668fd286133a7812fbdca2988"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/components/home/caustics-cover-hero.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "61de00cc5dd1f67ddcf59c11e9539532516c1eb2"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/home/cover-reel.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f6bc83e4749a11f1df9c28b12d5494194bafde96"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "323aab02f67e6989605869a9e9cd8ce25a35ff51"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/home/observatory-hero.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "fb653ed6355e4162426e0ad394b78e7b3fa269c8"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "fb653ed6355e4162426e0ad394b78e7b3fa269c8"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/components/home/proverbs-plaque.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "db2054cdc35552cf3709003dd1c7210b7491039e"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3309a82d2dbb2f2a62e5ac8d1e2dec623352531c"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/home/seamless-loop.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "57db862231dfe607e206f3e819df124bb87879cd"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "57db862231dfe607e206f3e819df124bb87879cd"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/components/home/six-lenses.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8eb44c3b0e9ab09ab5f9a4bee3e16f067469d405"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9707c4915afaddd453b005bbaf7e7d7c5679df05"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/investigation/act-mechanic.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1511c51883021bb41ec7f11bb44d6d22477647e1"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1511c51883021bb41ec7f11bb44d6d22477647e1"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/components/investigation/evidence-panel.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d97c53063c3c6a5e6e5f099549b56f7759893fcd"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d97c53063c3c6a5e6e5f099549b56f7759893fcd"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/components/investigation/film-quest-engine.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "acfbf136af283a3e432c4826c5930bc8fe98f8f9"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c6bb738d8401f3344c04b32f7fd5aa75821dd548"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/investigation/investigation.module.css",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c3240c0bde81a3d60288aee6048c329431663f80"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "81ac6e68ef179bb468523ee8854836bcf484046e"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/reader-initial-anchor.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "fbaf5ebbda95e9ecbc07b560e22a5bc8e59b312a"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a73de6b1fc1c4e45996d28daad348559ab901054"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/scripture-plate.tsx",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "cb5a100682ddae0905925647dca0144fda3aa59c"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/site-footer.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "46cd506a3baf485ef0355b463e5670535df463ca"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "90ac78e00b8f9f035d24a036094ccd272971cc30"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "90ac78e00b8f9f035d24a036094ccd272971cc30"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/components/site-header.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c52fce3044c2e26485ba70a4a129bfa5399a087d"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f9a01f42691e4983927a7ad49b7581cf42bbb011"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f9a01f42691e4983927a7ad49b7581cf42bbb011"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/components/spoiler-deep-link-guard.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b84bd444b518ba6f2b1cf9918592fd40ba4b76fb"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ed08065d801bc20cf2e87dd3d36b8cbd911fb905"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1283becef213a9ca72e01c40f567455cd2badf77"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/components/spoiler-level-control.tsx",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "52c36799011a762e852b28115fc0206fb0e82430"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f1d545dfd8907ff1aa617cc16db6a97ec39d0fb4"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5ad2e62ef43ca8a817f590cac782b0b98cc2e154"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/data/cover-reel.ts",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f3efdf3e821dcb0b4b1a9c21390aa431068b2961"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8c3cd6d7db86393c8089cfce6ecbf0a6719f3688"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/data/film-registry.ts",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "582e47d2603a4784b29156df6f89b5a2e7e3b2e5"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f59c19f7940e00c39fd11df43279b699b6a3f7e1"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1ccd4dbd465e6723b0790f468b45164118281966"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/data/films/the-fast-and-the-furious-investigation.ts",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f6b067d61bbb16e514f04928e17960b3d51ff4f8"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f6b067d61bbb16e514f04928e17960b3d51ff4f8"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/data/films/the-fast-and-the-furious.ts",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "cfc731ac7516f4d29bec6c0a1dde70ef15f49eb8"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "995f458e100d436a9e0a08308ed08008f7275079"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c8a422675c81e0c099992ea6eb335c2368647f9d"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/data/films/the-truman-show-article.ts",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "10196ab47881e855a0c3eeffaf7939075ab39a5a"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ee0357552092c385c9968cc23ce8d2f41a828004"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "170e66c2757eb961165ff79be3eb6aa6549b0385"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/data/films/the-truman-show-canonical.ts",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6893f278416fb1c074a3fa5a4124c26329071e41"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9bcc074f7afe5d92689a92aac8e69667c33d283b"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f32a5a8053b702d31a7e2d20deeee09efb4642e3"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/data/films/the-truman-show-investigation.ts",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1e47bf5a9a472b8462f79014eca51103ad616d87"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1e47bf5a9a472b8462f79014eca51103ad616d87"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/data/films/the-truman-show-production.ts",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6c5d7c398f94237dd134e66325ab30cd97746992"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d20b07f793a917c5de9be590a2ab494d4817def6"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8723b1d83de42ea644157caef4f59f56ba898fe3"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/data/films/the-truman-show-scene-studies.ts",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a0b40d5ac93e0b48ff87ba444a29759f698d5ab4"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a0b40d5ac93e0b48ff87ba444a29759f698d5ab4"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/data/films/the-truman-show.ts",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "41ddbe533239c0bddf836ea59550109e372bf1a9"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e06b1cd1dcda9b159cd781b4b69eb8e5ed36f31d"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e06b1cd1dcda9b159cd781b4b69eb8e5ed36f31d"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/data/investigation-registry.ts",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "754f27f86f5d2b55fdcb760fb9ee1980393c7c22"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "754f27f86f5d2b55fdcb760fb9ee1980393c7c22"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/data/observatory-artwork.ts",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d1d5b2be0fc374e28e93d84c46459c705044dc13"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "228b26144aa72aec86f642a111fcea64d01d7b2a"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/data/observatory-manifests.ts",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e640022493f0a0aca30395d3e199fc6d28822b85"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "bb4ea1479486b47dee97219b221b9d132b47ae33"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/data/scene-studies.ts",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "70061227ff80d4aaaf212f05afd033e7395dfaab"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "70061227ff80d4aaaf212f05afd033e7395dfaab"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/data/site-identity.ts",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "33822bc12b0b6ff06cdf2dea60829d6b647ba3f2"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "33822bc12b0b6ff06cdf2dea60829d6b647ba3f2"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/data/six-lenses.ts",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d0727a0e542caf6fa1bc17da92e78464a9f63dd0"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d0727a0e542caf6fa1bc17da92e78464a9f63dd0"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/data/visual-assets.ts",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ae07aa590a187d064bbc8903dbb171d8be23f499"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5016a24cff98c277ef4420358c4d32be28f49b8c"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f14ab949362ce5f0c3c3b3d23e84c3e39483c6f6"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/lib/content.ts",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2ba8e6e434c19fdaca97737e548c67c6cb4352ab"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "cf37560a2b5b972c2f244e73a37afeec87b5066f"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "307cfef2204f32f65a71cb52d227aa047f0f7c4b"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/lib/dive-opening.ts",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "faf6bbb6b6b33f90a368c7d3d564fd62550bf899"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "faf6bbb6b6b33f90a368c7d3d564fd62550bf899"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/lib/evidence-reliability.ts",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "15fd732d34c8d7fd880a86a318db6d8f80a5b4e9"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b6e5b8c5d42ed1d86fb492ff99d3e62c94e35ab6"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/lib/film-index.ts",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "fc6783541fa5063a3da7286cc38fdbe37baae9c9"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c173d7e5036049117eabbe8067d6f434f61c3a8b"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c173d7e5036049117eabbe8067d6f434f61c3a8b"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/lib/film-investigation-integrity.ts",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c2f3d4145b840dad03ce4b99594e12721e952904"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c2f3d4145b840dad03ce4b99594e12721e952904"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/lib/film-investigation.ts",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "411142471e27cef032408c159f2811614740d5c8"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "411142471e27cef032408c159f2811614740d5c8"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/lib/film-package-integrity.ts",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3582e5681c1f7211eec9b35e1502905931b11ed8"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "03eb98e8ba8632143ace07ddd1d95e6dfd7760f0"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "03eb98e8ba8632143ace07ddd1d95e6dfd7760f0"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/lib/film-package.ts",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a487287756868722de8909a836fdc87808ab108e"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "eeb11fa05008364340c0bd8389d6e0518dd3223c"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "62a268c8c13eabe896ba603941cbad449e53eb0b"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/lib/hero-scene.ts",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "466a51849646ce1cab979d163814197df37aa33a"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/lib/investigation-state.ts",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "bbb55bd91cd9abbc95d66af4f26b5313a4a4a20a"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "bbb55bd91cd9abbc95d66af4f26b5313a4a4a20a"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/lib/page-metadata.ts",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "98a745ac5f24b63dea7d69d34317b5d928338f4b"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ffa267e436350790ff2066bdfd45467e67894f07"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e09ec61bdd1dc5fe05092a45cdffd780a77fad8a"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/lib/presentation-labels.ts",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "7570af0ac91f3621552432c59a51dfae9795989f"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8f0cfb80fc7ea4a5751c61030f7d69715125b67c"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8296103c1d08169930507c149d8ad57de0faf3b9"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/lib/scene-study.ts",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ee6323de26c23820abe0287deb29d7be226fa523"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ee6323de26c23820abe0287deb29d7be226fa523"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/lib/spoilers.ts",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b4e65063c5dee4d28e3af99f60f34e1aff0b3dc7"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ba4cfc5ab3038327013a84d8c755109eeef6bfb7"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "cb1e84b9811b07d89a216afb9ca5dac83cf20179"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/styles/article/body.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b67d73bcf1db6c914c5712c99b9f95636fa06889"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "27f379502f3a1b9837ceaea1adee6283859233c0"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "27f379502f3a1b9837ceaea1adee6283859233c0"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/article/dive-atlas.css",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1be94c3595855fe56f9f1e327b87cfd8272c9e85"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1be94c3595855fe56f9f1e327b87cfd8272c9e85"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/article/dive-fear.css",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4a9686d47739e390a36a8ac4cbf4502b131ac10f"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4a9686d47739e390a36a8ac4cbf4502b131ac10f"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/article/dive.css",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c0457faf5b1688210156e107ab88f6013f115bd6"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c0457faf5b1688210156e107ab88f6013f115bd6"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/article/duel.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "612ba48ead257a1e178f5802bf3b89cddd1df5b3"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "576fc47b85427e2d7ef7718cad8b3be90258ecca"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "576fc47b85427e2d7ef7718cad8b3be90258ecca"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/article/entry-plate.css",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c63a9652fc461141ee4c0ad7515e9910bad08237"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a8dc5c411a80b63722006a9e756a9d438bfe1209"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/styles/article/outline.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "dc7550df36b1872a367dfbf884ec1efaf363c45b"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "333703463c998629cad71ec287b8c2793f18e8c4"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d369d151522fcaf8a9afcaddf4a711a7f7bcf682"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/styles/article/production.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "289165e722e74be101476a353a19e31a097e1488"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5c987112ac534760be4b86d8ba71137440449b05"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5c987112ac534760be4b86d8ba71137440449b05"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/article/reading-apparatus.css",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "fc9660459329b3631fe9a5969fd730db556286cd"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "fc9660459329b3631fe9a5969fd730db556286cd"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/article/reading.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "771bdc59dc0efb8ee3ad044ab38aaf011943ec29"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9833000c107cf4842da68c5c9d8ed88931a8cdb0"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "21d6965414a10565d48a46e8dfadd7204ab0135b"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/styles/article/spoiler-break.css",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f35caae3434ac15fa735f185a11fc257968104c0"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/styles/article/tables.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4dbfc0c102af6c2d0cfe21b3c0e9e004bc350ae9"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "199e5d27513daf2e1b4ccd9574fa43815f509b4c"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "42fa89b5bad1921feb53a64089a1565184ca3423"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/styles/experience.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "02d72aed451803514ca3e9c3cee84f8fb40fe859"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ec2acc6cc2dfdb2c63d8d44663046260b9b00ea1"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ec2acc6cc2dfdb2c63d8d44663046260b9b00ea1"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/film-article.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c38679fc36c1fb1b5680a8417edf8c2b2f67a3a5"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9b1dcbf52fa33c4e0bb3e6bb5af64e92ccff252b"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9b1dcbf52fa33c4e0bb3e6bb5af64e92ccff252b"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/home/cover-reel.css",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "caed4f5860515f4718cb0b7c7594fd5fa30d82c5"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "0cf48486c9e9575a8012ccc5c943a421cadc3ce0"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/styles/home/craft.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ade123f553fe1c8a0a46d9501ec52c28792a1f37"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "91d5a500a997e7a618b29a13a56b46e93b789f7a"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "91d5a500a997e7a618b29a13a56b46e93b789f7a"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/home/discovery.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "052e7bf998f3f625aaa4383f4ea6ef7fcf863ef2"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "734d0cfabe406b81585ab1659a5d28a3ec09b64d"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "734d0cfabe406b81585ab1659a5d28a3ec09b64d"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/home/hero.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5f2e72a60a79540ad61297d175d1b64730782604"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a796f2256e5fd93490b8253af4258894c33396be"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a796f2256e5fd93490b8253af4258894c33396be"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/home/lenses.css",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2d4853867b5d9fbaf24efaed97071293983fd8bc"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2108ae78b8950e9eb517427e38e9f6c0b8f33263"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/styles/home/observatory.css",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4f67a2491743314e48c51a91ab3e4acebb1494e9"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2cd8701e94ac16851e6cab5e7b6ad78ee51211b9"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/styles/home/plaque.css",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6293e9a4188c7e1c27d9cf0760b3398dfba7e612"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8c050e4e076bafd90ee555c6abb5a5dcd74b3715"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/styles/homepage.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6ee48d3d5d7c96fed48d0333ce6ae6f45d59b83f"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8de7d355af895dbf03820cc4c252c198dafc0a3c"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8de7d355af895dbf03820cc4c252c198dafc0a3c"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/methodology.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8ca361e5b33ac031bf9db926dd50d7c4bbbf651f"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "40792751b0c81fa7ecf2ebe2b1b141bc884b87f7"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "35b508a97df438ab8464239a90ef3525541a7d1f"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/styles/modules/analysis.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d57cdda3fcaac7baa4036b6646180e1c94751e9a"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "36e2e942270e85896fe244c8482e54667d7c23d4"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8b85652a296d0038e2abae7bc9a32c8f9b4169f7"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/styles/modules/comparison.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "79add623e0cde36f6b381754624e8dd91b843cfb"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a1543515bfc81c61d27316e42f8f32808ec72ef5"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a1543515bfc81c61d27316e42f8f32808ec72ef5"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/modules/evidence.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "55cf67bcf5478085fd5e98a4614f2028f317f195"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "81944e7d0ff4cab810533692b6d3ccfd0dccdc11"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "81944e7d0ff4cab810533692b6d3ccfd0dccdc11"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/modules/surfaces.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8aac9fd393a1b32db472cca71a12fa294c5e32fa"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "85cef2bdcd3ed3eaddda800a1d18e0dc7df8952a"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "85cef2bdcd3ed3eaddda800a1d18e0dc7df8952a"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/optics/frame.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3c83576b2cefb9f0833ae2d5394e674601a3cce9"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "017362d593bc096637e2685ae7771d11f2c2cae9"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "017362d593bc096637e2685ae7771d11f2c2cae9"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/optics/interactions.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "433577db67883c1a35a865982ceccdda2fc93098"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5e81e9cd64e0f148f9798a26707d410352514730"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5e81e9cd64e0f148f9798a26707d410352514730"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/optics/lenses.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f94ad891bf09f1ec36cf6bd511921a921fd52563"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f1e9f0931d7f27cfeef485e560b3d1e31c2a98a2"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f1e9f0931d7f27cfeef485e560b3d1e31c2a98a2"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/primitives.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a2d321fcb5e1eebe85950a6a8ef76bb76c4c1bbc"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5c53f7c612eb3452b82e26cb9e9281e518642f21"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b8da5ad2788cf7878b4c7b1ed81f4e1735c60799"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/styles/route-states.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "11b30045c7c7d6bd9191c78a527a4fc5cb7fa6eb"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "34827983e294d665f7bc0daa60f28e827c3049bc"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "34827983e294d665f7bc0daa60f28e827c3049bc"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/shell/catalog.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ed8996146f313054cbf311aba951eef3f90bd40e"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c85d459d795a5e871b01659bf92dae7da0faba2d"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c85d459d795a5e871b01659bf92dae7da0faba2d"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/shell/footer.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6bfea2d74dec602ac8202ebe6fbde7e09f0bd341"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "aaeea4f6caa71760b08c8299a1dd1200c59f2471"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "aaeea4f6caa71760b08c8299a1dd1200c59f2471"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/shell/header.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "850c8a06b3f29626cd6c4e66d38b1c02b3a2ddfa"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "7fbd5d5575429166c12297706f342bf9afcf4c66"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "dda0ea030b2c424a303a6672b864619c89e89751"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/styles/shell/responsive.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "785bdb31ea4b4e0233e4b3e4f390110cd0133d44"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a17cc1f8fff0a804601978a734049e68382f402e"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a17cc1f8fff0a804601978a734049e68382f402e"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/shell/scripture.css",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b2b31fc8e658cdfa94c17e94966f476feb5ea645"
+      },
+      "candidate": null,
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/styles/spoilers.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f47fd887abce0004e7b676953259466829b54a96"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6d2e5aae3646076e6867d859a63d7eac38661a89"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6d2e5aae3646076e6867d859a63d7eac38661a89"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/study.css",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9181412fb5a9b8a6200eeba0db4d0b5a4b690f48"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9181412fb5a9b8a6200eeba0db4d0b5a4b690f48"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/study/base.css",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "59194d9bade3e96a0fb89100bd8698048eed5d18"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "86eec07ebaca5386bd42ea8f62772f4f08ab7ea5"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/styles/study/bench.css",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3b5878ce46d3397f2a77216ca4ce19b065b53a4d"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2a11f0ff52f9439e0a33a65725ecfb04856ed60c"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/styles/study/responsive.css",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "0eed2de56df8ee2176e67f47f7ea1988e7a35a8a"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "0eed2de56df8ee2176e67f47f7ea1988e7a35a8a"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/study/timeline.css",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e2160a42b15d355559e2f6764f57e2536c1fdc93"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d01ac339dac23e465af9f1f3d7123d5031501375"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "src/styles/tokens.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "7503948d59d3036e0d22ed8ebd108a2fc3ed411d"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8481ea6a3e1bf54b13179e4d8f81f32276312513"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8481ea6a3e1bf54b13179e4d8f81f32276312513"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/verdict/composition.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4bc386ae0641874a7a5755c220d4fe5a1524299e"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "0dd134b68ac4a6d3808def0fbd3dee8413c30390"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "0dd134b68ac4a6d3808def0fbd3dee8413c30390"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "src/styles/verdict/responsive.css",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d10f213f777b82befe55b29f0186a64ca97a28dd"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "08f3dccb552a44159f687947730732964c7b817f"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "08f3dccb552a44159f687947730732964c7b817f"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "tests/brand-name.test.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b7cbb7bbbb9fd13fb1b9f8e0260e972e16b9214f"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b7cbb7bbbb9fd13fb1b9f8e0260e972e16b9214f"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": true
+    },
+    {
+      "path": "tests/fixtures/loop-probe.webm",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "661a05e8b26ca930c33e77ab34200aebc989934e"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "661a05e8b26ca930c33e77ab34200aebc989934e"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "tests/investigation-contract.test.ts",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "cd32584adbdf9f0365d02728f7348eb5e18e3a9e"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "cd32584adbdf9f0365d02728f7348eb5e18e3a9e"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": false
+    },
+    {
+      "path": "tests/ios-gesture.test.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5e00d303de5209911733da921f885e4e09e00f89"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f5c545c2a3e4f3fc9a377df3027baa8459d2a448"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9993d83e7d8a5813c75b574ba8e38cfc2ca08703"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": true,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "tests/lint-toolchain.test.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2d1d97f19ff2c0c0e3dfc173baa643dede355b71"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b0c4a3a50f802a7bd42b2f8e36b3f81aa76119bf"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "7c70b6ae529f989805f897d6d407cb391b0395fb"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "tests/lock-libc.test.mjs",
+      "base": null,
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "41ef0fc95470ee516db3a51e978246c98773e9a2"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "41ef0fc95470ee516db3a51e978246c98773e9a2"
+      },
+      "decision": "already-integrated-exact-tree-entry",
+      "changed_after_cutoff": true
+    },
+    {
+      "path": "tests/regression.test.ts",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "7ec46ad54c87f532811f2fc2aed02fa512494c0f"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "72dc46bbed5dc04623f3cd3830a079858768274f"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b2322a013e473da2fc5207ea42986112649c6b46"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "tests/style-contract.test.mjs",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2bbb11555ced4183209c32c8e48b136b69ceef57"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "cd3a2cb66a45bc6c2a93da1ecefd6b9f43b3c3fb"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5e488debfd6ed730eb968ac630b23827d32a4ad2"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": true,
+      "same_entry_elsewhere_in_candidate": []
+    },
+    {
+      "path": "tsconfig.tests.json",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b4ba287e4eddb18c3a0ff9dfa57b85404d792201"
+      },
+      "source": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f2824c6185ccaec80d5448bca8ed148e7b1ece60"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "706f9ec7a5e00867885cbeeb9d936638a2b54e81"
+      },
+      "decision": "unresolved-semantic-review",
+      "changed_after_cutoff": false,
+      "same_entry_elsewhere_in_candidate": []
+    }
+  ],
+  "limits": "Exact tree equality only; unresolved is not rejected, patch-id is not runtime/visual approval. Binary object IDs preserve identity, not provenance or rights. Source deletions are inventoried, not applied."
+}

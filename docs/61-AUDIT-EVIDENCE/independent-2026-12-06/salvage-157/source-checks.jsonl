@@ -1,0 +1,34 @@
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/runs/146603318417","name":"Accessibility evidence (ios-gesture)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/runs/146601972315","name":"Accessibility evidence (ios-safari-part-2)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/runs/146601952766","name":"Accessibility evidence (ios-safari)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/runs/146591771290","name":"Accessibility evidence (native-historical)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/runs/146587930899","name":"Security evidence (swift-codeql)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/runs/146583626407","name":"Accessibility evidence (safari-voiceover)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/runs/146581757404","name":"Accessibility evidence (axe)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/runs/146581139887","name":"Accessibility evidence (contrast-webkit)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/runs/146580625150","name":"Accessibility evidence (contrast-firefox)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/runs/146580479649","name":"Accessibility evidence (contrast-chromium)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/runs/146579589420","name":"Accessibility evidence (chrome-nvda)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/runs/146579302120","name":"Security evidence (javascript-codeql)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/runs/146578904451","name":"Security evidence (actions-codeql)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/runs/146578811174","name":"Security evidence (python-codeql)","status":"completed"}
+{"conclusion":"neutral","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/runs/146578620621","name":"Prior iOS forensic (historical only)","status":"completed"}
+{"conclusion":"success","details_url":"https://vercel.com/github","name":"Vercel Preview Comments","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/runs/146578153972","name":"CodeQL","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804251272/job/146577928548","name":"Full CodeQL (actions)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804251272/job/146577928459","name":"Actual AT (windows-2022)","status":"completed"}
+{"conclusion":"cancelled","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804251272/job/146577928423","name":"Native iOS Safari","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804251272/job/146577928412","name":"Full CodeQL (javascript)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804251272/job/146577928405","name":"Accessibility axe (three engines)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804251272/job/146577928366","name":"app-shell","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804251272/job/146577928337","name":"Full CodeQL (python)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804251272/job/146577928332","name":"Rendered contrast (webkit)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804251272/job/146577928314","name":"Rendered contrast (firefox)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804251272/job/146577928308","name":"Rendered contrast (chromium)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804251272/job/146577928265","name":"Actual AT (macos-15)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804251272/job/146577927927","name":"Swift CodeQL (native test harness)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804251271/job/146577927421","name":"Gitleaks full-history scan","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804245066/job/146577912796","name":"Analyze (actions)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804245066/job/146577912442","name":"Analyze (python)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804245066/job/146577912048","name":"Analyze (javascript-typescript)","status":"completed"}
+{"conclusion":"success","details_url":"https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804241487/job/146577895957","name":"max2-evidence","status":"completed"}

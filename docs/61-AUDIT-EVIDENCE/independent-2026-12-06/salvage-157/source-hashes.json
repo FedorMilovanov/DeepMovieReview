@@ -1,0 +1,122 @@
+[
+  {
+    "ref": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+    "path": "package-lock.json",
+    "sha256": "a712e62b471472872b6f09d35b9380640b6e784b75d7d1855f11e4a4f4555c99"
+  },
+  {
+    "ref": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+    "path": ".gitleaks.toml",
+    "sha256": null
+  },
+  {
+    "ref": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+    "path": ".github/workflows/secret-scan.yml",
+    "sha256": "f6eaf93f6fed165e6f5d56e7af4ed7a1573660c525b19644257eccb2a3a7c801"
+  },
+  {
+    "ref": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+    "path": "scripts/lib/native-safari.mjs",
+    "sha256": "af84aaa145b1ee15b4430d1730e9b626c96704757cbcdfb78eac1602728cc1d3"
+  },
+  {
+    "ref": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+    "path": "scripts/lib/simulator-screenshot.mjs",
+    "sha256": null
+  },
+  {
+    "ref": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+    "path": "scripts/lib/ios-fresh-simulator.mjs",
+    "sha256": "069f4594f37c7b67260df0fb8c093e02728b6a9935b481e754037bc909149c46"
+  },
+  {
+    "ref": "20b1cf85e4b8ab2f001e3188d40ec70d007e1e51",
+    "path": "package-lock.json",
+    "sha256": "486294dcb3a45335e02d9159c0a7dc2ca481fd8fe49284ff06b44e0a039b0697"
+  },
+  {
+    "ref": "20b1cf85e4b8ab2f001e3188d40ec70d007e1e51",
+    "path": ".gitleaks.toml",
+    "sha256": null
+  },
+  {
+    "ref": "20b1cf85e4b8ab2f001e3188d40ec70d007e1e51",
+    "path": ".github/workflows/secret-scan.yml",
+    "sha256": "f6eaf93f6fed165e6f5d56e7af4ed7a1573660c525b19644257eccb2a3a7c801"
+  },
+  {
+    "ref": "20b1cf85e4b8ab2f001e3188d40ec70d007e1e51",
+    "path": "scripts/lib/native-safari.mjs",
+    "sha256": "4985e289debacae291b0d7147d14c8874ad193920d31ab8d68295f1b06efb0e2"
+  },
+  {
+    "ref": "20b1cf85e4b8ab2f001e3188d40ec70d007e1e51",
+    "path": "scripts/lib/simulator-screenshot.mjs",
+    "sha256": "01f410e43a629946c8473253d3480ea515c7c44b15794cbbfdd004cdf89aa25a"
+  },
+  {
+    "ref": "20b1cf85e4b8ab2f001e3188d40ec70d007e1e51",
+    "path": "scripts/lib/ios-fresh-simulator.mjs",
+    "sha256": "729360ccf29c7e948bfa1b446b5770e500663d8d58d19c9a9d9babb8e9e30764"
+  },
+  {
+    "ref": "577108c2418ad8088df4cb356b8bd130f9d48e6c",
+    "path": "package-lock.json",
+    "sha256": "8e256743d63a6045db8e1dd6dfd51bec905e01956d9410e0266075ff114e6ffc"
+  },
+  {
+    "ref": "577108c2418ad8088df4cb356b8bd130f9d48e6c",
+    "path": ".gitleaks.toml",
+    "sha256": "ce24e0ac38bf1bc3597bb27b46a19a082b963fdf067ce333309775627bdf0ed5"
+  },
+  {
+    "ref": "577108c2418ad8088df4cb356b8bd130f9d48e6c",
+    "path": ".github/workflows/secret-scan.yml",
+    "sha256": "d7a73dc5e73c5731a7a279efa4b62781eeae7386361ec29019ebec46586aebd1"
+  },
+  {
+    "ref": "577108c2418ad8088df4cb356b8bd130f9d48e6c",
+    "path": "scripts/lib/native-safari.mjs",
+    "sha256": "e5e5a0abe07eb5be349d591636c21c028f1fc2d424e935ccd834093ea2ea3089"
+  },
+  {
+    "ref": "577108c2418ad8088df4cb356b8bd130f9d48e6c",
+    "path": "scripts/lib/simulator-screenshot.mjs",
+    "sha256": "01f410e43a629946c8473253d3480ea515c7c44b15794cbbfdd004cdf89aa25a"
+  },
+  {
+    "ref": "577108c2418ad8088df4cb356b8bd130f9d48e6c",
+    "path": "scripts/lib/ios-fresh-simulator.mjs",
+    "sha256": "d93005091740a8a1794736948ef13b5e6fa96da73f6bf85a5c9656d0fdda0f53"
+  },
+  {
+    "ref": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+    "path": "package-lock.json",
+    "sha256": "8e256743d63a6045db8e1dd6dfd51bec905e01956d9410e0266075ff114e6ffc"
+  },
+  {
+    "ref": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+    "path": ".gitleaks.toml",
+    "sha256": "ce24e0ac38bf1bc3597bb27b46a19a082b963fdf067ce333309775627bdf0ed5"
+  },
+  {
+    "ref": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+    "path": ".github/workflows/secret-scan.yml",
+    "sha256": "d7a73dc5e73c5731a7a279efa4b62781eeae7386361ec29019ebec46586aebd1"
+  },
+  {
+    "ref": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+    "path": "scripts/lib/native-safari.mjs",
+    "sha256": "6925c7cb0852d8e86049bc54334bc73e600d2337306960f7ee27758a6ecfc4cb"
+  },
+  {
+    "ref": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+    "path": "scripts/lib/simulator-screenshot.mjs",
+    "sha256": "f39bba9342b7abe244ebfa68eb889ed78059bba62453ad282b20a6ae88f53dda"
+  },
+  {
+    "ref": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+    "path": "scripts/lib/ios-fresh-simulator.mjs",
+    "sha256": "069f4594f37c7b67260df0fb8c093e02728b6a9935b481e754037bc909149c46"
+  }
+]

@@ -1,5 +1,7 @@
 # Independent engineering handoff — 2026-12-06
 
+> **Current scope correction:** owner handoff #160/7480185602 and oversight 7490735057 assign PROVENANCE selective #157 salvage, not additional independent waves or a second integration lane. Current ongoing manifest, tested diagnostic-only transfer, rejected helpers and explicit review residue: [salvage-157/README.md](61-AUDIT-EVIDENCE/independent-2026-12-06/salvage-157/README.md). Waves below remain historical deliveries; salvage and full historical-comment review are not complete. MAX is sole integrator; #160 remains HOLD.
+
 ## Identity, scope and verdict
 
 - Session branch: `arena/19bc778b-deepmoviereview` (reliably established; no separate Arena session ID established).

@@ -1,0 +1,34 @@
+✔ initial Simulator navigation recovery never retries input and never masks other errors (3.223318ms)
+✔ Swift CodeQL gate rejects findings, extraction failures and vacuous reports (79.823271ms)
+✔ SafariDriver evidence retains only validated simulator identity (1.363811ms)
+✔ simctl diagnostics preserve failure without treating command completion as page arrival (0.718863ms)
+✔ menu readiness barrier waits for a fresh observed route without treating it as a passing tap (4.593216ms)
+✔ native readiness barrier rejects stale articles and requires a new FULL document at each stage (2.624935ms)
+✔ four native menus require distinct ordered documents and uninterrupted trusted open/close touches (4.714075ms)
+✔ menu navigation errors are never accepted without the subsequent distinct exact page (0.984092ms)
+✔ native gesture acceptance requires ordered trusted touch, real scroll and a visible rail activation (3.479409ms)
+✔ native spoiler trace requires one completed trusted touch and the exact independent NONE projection (5.214325ms)
+✔ Safari bootstrap observes host-launched foreground and closes only real native onboarding (0.393929ms)
+✔ native scene lookup retains the complete accessible name and emits failure diagnostics (0.509985ms)
+✔ native scene trace requires trusted touches, the real disclosure, visible evidence and NONE projection (3.9423ms)
+✔ native route markers match the XCTest source and must exist in rendered HTML, not scripts (0.831041ms)
+✔ only a narrow, correlated menu cancellation can trigger one independent Simulator rerun (5.562526ms)
+✔ fresh CI Simulator runs the complete callback once, uses another UDID and always deletes it (2.192852ms)
+✔ OS touch diagnostics are bounded, retain cancellation provenance and never infer a cause (1.661694ms)
+✔ touch forensics selects exactly the failed device archive and stays diagnostic-only (1.811126ms)
+✔ historical iOS recovery validates provenance and publishes only a neutral diagnostic (388.787483ms)
+✔ a failed driver allows only one independent gesture on an established booted simulator (0.317163ms)
+✔ XCTest evidence must contain exactly one passed, unskipped test on the chosen iOS Simulator (1.131883ms)
+✔ XCTest exports only the explicitly named screenshots, not arbitrary failure images (1.28939ms)
+✔ loopback observer is valid JavaScript, is passive and requires a fresh token (170.999997ms)
+✔ loopback proxy distinguishes client-aborted navigations from upstream resets (13.115978ms)
+✔ native Simulator screenshot retries only ETIMEDOUT and still requires a valid PNG (0.683987ms)
+✔ native baseline failures retain the URL and nested transport cause without retry (1.600463ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 833.264636

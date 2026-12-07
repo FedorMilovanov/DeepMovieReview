@@ -1,0 +1,354 @@
+{
+  "kind": "diagnostic-only-A/B",
+  "cases": [
+    {
+      "name": "stable",
+      "before": {
+        "value": {
+          "ready": true,
+          "conditions": {
+            "fontsLoaded": true
+          }
+        },
+        "reads": 3,
+        "time": 20
+      },
+      "after": {
+        "value": {
+          "ready": true,
+          "conditions": {
+            "fontsLoaded": true
+          }
+        },
+        "reads": 3,
+        "time": 20
+      }
+    },
+    {
+      "name": "unready",
+      "before": {
+        "diagnostics": {
+          "timeoutMs": 50,
+          "elapsedMs": 50,
+          "observations": 5,
+          "recent": [
+            {
+              "ready": false,
+              "stableMatches": 0,
+              "conditions": {
+                "fontsLoaded": false
+              },
+              "geometry": {},
+              "readMs": 0,
+              "elapsedMs": 20
+            },
+            {
+              "ready": false,
+              "stableMatches": 0,
+              "conditions": {
+                "fontsLoaded": false
+              },
+              "geometry": {},
+              "readMs": 0,
+              "elapsedMs": 30
+            },
+            {
+              "ready": false,
+              "stableMatches": 0,
+              "conditions": {
+                "fontsLoaded": false
+              },
+              "geometry": {},
+              "readMs": 0,
+              "elapsedMs": 40
+            }
+          ]
+        },
+        "reads": 5,
+        "time": 50,
+        "message": "Native target did not settle or remained occluded"
+      },
+      "after": {
+        "diagnostics": {
+          "timeoutMs": 50,
+          "elapsedMs": 50,
+          "observations": 5,
+          "recent": [
+            {
+              "ready": false,
+              "stableMatches": 0,
+              "conditions": {
+                "fontsLoaded": false
+              },
+              "geometry": {},
+              "readMs": 0,
+              "elapsedMs": 20
+            },
+            {
+              "ready": false,
+              "stableMatches": 0,
+              "conditions": {
+                "fontsLoaded": false
+              },
+              "geometry": {},
+              "readMs": 0,
+              "elapsedMs": 30
+            },
+            {
+              "ready": false,
+              "stableMatches": 0,
+              "conditions": {
+                "fontsLoaded": false
+              },
+              "geometry": {},
+              "readMs": 0,
+              "elapsedMs": 40
+            }
+          ]
+        },
+        "reads": 5,
+        "time": 50,
+        "message": "Native target did not settle or remained occluded (obs=5, ready=false, stable=0, conditions={\"fontsLoaded\":false})"
+      }
+    },
+    {
+      "name": "changing",
+      "before": {
+        "diagnostics": {
+          "timeoutMs": 50,
+          "elapsedMs": 50,
+          "observations": 5,
+          "recent": [
+            {
+              "ready": true,
+              "stableMatches": 0,
+              "conditions": {},
+              "geometry": {
+                "scrollY": 3
+              },
+              "readMs": 0,
+              "elapsedMs": 20
+            },
+            {
+              "ready": true,
+              "stableMatches": 0,
+              "conditions": {},
+              "geometry": {
+                "scrollY": 4
+              },
+              "readMs": 0,
+              "elapsedMs": 30
+            },
+            {
+              "ready": true,
+              "stableMatches": 0,
+              "conditions": {},
+              "geometry": {
+                "scrollY": 5
+              },
+              "readMs": 0,
+              "elapsedMs": 40
+            }
+          ]
+        },
+        "reads": 5,
+        "time": 50,
+        "message": "Native target did not settle or remained occluded"
+      },
+      "after": {
+        "diagnostics": {
+          "timeoutMs": 50,
+          "elapsedMs": 50,
+          "observations": 5,
+          "recent": [
+            {
+              "ready": true,
+              "stableMatches": 0,
+              "conditions": {},
+              "geometry": {
+                "scrollY": 3
+              },
+              "readMs": 0,
+              "elapsedMs": 20
+            },
+            {
+              "ready": true,
+              "stableMatches": 0,
+              "conditions": {},
+              "geometry": {
+                "scrollY": 4
+              },
+              "readMs": 0,
+              "elapsedMs": 30
+            },
+            {
+              "ready": true,
+              "stableMatches": 0,
+              "conditions": {},
+              "geometry": {
+                "scrollY": 5
+              },
+              "readMs": 0,
+              "elapsedMs": 40
+            }
+          ]
+        },
+        "reads": 5,
+        "time": 50,
+        "message": "Native target did not settle or remained occluded (obs=5, ready=true, stable=0, conditions={})"
+      }
+    },
+    {
+      "name": "alternating",
+      "before": {
+        "diagnostics": {
+          "timeoutMs": 50,
+          "elapsedMs": 50,
+          "observations": 5,
+          "recent": [
+            {
+              "ready": false,
+              "stableMatches": 0,
+              "conditions": {},
+              "geometry": {},
+              "readMs": 0,
+              "elapsedMs": 20
+            },
+            {
+              "ready": true,
+              "stableMatches": 0,
+              "conditions": {},
+              "geometry": {},
+              "readMs": 0,
+              "elapsedMs": 30
+            },
+            {
+              "ready": false,
+              "stableMatches": 0,
+              "conditions": {},
+              "geometry": {},
+              "readMs": 0,
+              "elapsedMs": 40
+            }
+          ]
+        },
+        "reads": 5,
+        "time": 50,
+        "message": "Native target did not settle or remained occluded"
+      },
+      "after": {
+        "diagnostics": {
+          "timeoutMs": 50,
+          "elapsedMs": 50,
+          "observations": 5,
+          "recent": [
+            {
+              "ready": false,
+              "stableMatches": 0,
+              "conditions": {},
+              "geometry": {},
+              "readMs": 0,
+              "elapsedMs": 20
+            },
+            {
+              "ready": true,
+              "stableMatches": 0,
+              "conditions": {},
+              "geometry": {},
+              "readMs": 0,
+              "elapsedMs": 30
+            },
+            {
+              "ready": false,
+              "stableMatches": 0,
+              "conditions": {},
+              "geometry": {},
+              "readMs": 0,
+              "elapsedMs": 40
+            }
+          ]
+        },
+        "reads": 5,
+        "time": 50,
+        "message": "Native target did not settle or remained occluded (obs=5, ready=false, stable=0, conditions={})"
+      }
+    },
+    {
+      "name": "malformed",
+      "before": {
+        "diagnostics": {
+          "timeoutMs": 50,
+          "elapsedMs": 50,
+          "observations": 5,
+          "recent": [
+            {
+              "ready": false,
+              "stableMatches": 0,
+              "conditions": {},
+              "geometry": {},
+              "readMs": 0,
+              "elapsedMs": 20
+            },
+            {
+              "ready": false,
+              "stableMatches": 0,
+              "conditions": {},
+              "geometry": {},
+              "readMs": 0,
+              "elapsedMs": 30
+            },
+            {
+              "ready": false,
+              "stableMatches": 0,
+              "conditions": {},
+              "geometry": {},
+              "readMs": 0,
+              "elapsedMs": 40
+            }
+          ]
+        },
+        "reads": 5,
+        "time": 50,
+        "message": "Native target did not settle or remained occluded"
+      },
+      "after": {
+        "diagnostics": {
+          "timeoutMs": 50,
+          "elapsedMs": 50,
+          "observations": 5,
+          "recent": [
+            {
+              "ready": false,
+              "stableMatches": 0,
+              "conditions": {},
+              "geometry": {},
+              "readMs": 0,
+              "elapsedMs": 20
+            },
+            {
+              "ready": false,
+              "stableMatches": 0,
+              "conditions": {},
+              "geometry": {},
+              "readMs": 0,
+              "elapsedMs": 30
+            },
+            {
+              "ready": false,
+              "stableMatches": 0,
+              "conditions": {},
+              "geometry": {},
+              "readMs": 0,
+              "elapsedMs": 40
+            }
+          ]
+        },
+        "reads": 5,
+        "time": 50,
+        "message": "Native target did not settle or remained occluded (obs=5, ready=false, stable=0, conditions={})"
+      }
+    }
+  ],
+  "zeroObservations": "PASS",
+  "unchangedDefault45000": "PASS"
+}

@@ -1,0 +1,70 @@
+# PROVENANCE — selective #157 salvage, checkpoint 1
+
+## Authority and boundaries
+
+Current assignment: #160 comments [7468327270](https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7468327270), [7480185602](https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7480185602), corrected oversight [7490735057](https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7490735057). MAX is sole integrator and #166 owner. PROVENANCE selects and validates portable deltas in `arena/19bc778b-deepmoviereview`; no shared-ref writes, PR, merge, CI rerun, deploy or new native runtime implementation. This checkpoint adds reproducible engineering tools, counterexamples and one isolated source-derived diagnostic patch. No product file is changed in this branch by this checkpoint.
+
+Personal BASE `4fc661bfb564318bee37c0df771a5e32c9069dd6`; parent delivery `1acc4ff2ef251110c810038ab772daf22a729164`. Arena session ID not exposed. This file is the current salvage ledger; the older wave report remains historical, not authorization for further independent waves.
+
+## Exact inputs
+
+| Input | SHA |
+|---|---|
+| #157 source | `577108c2418ad8088df4cb356b8bd130f9d48e6c` |
+| #157 archive cutoff | `20b1cf85e4b8ab2f001e3188d40ec70d007e1e51` |
+| #160 candidate | `34daf42a174e0e5bccaf9e90be41262a026207b6` |
+| shared merge-base / main | `4fc661bfb564318bee37c0df771a5e32c9069dd6` |
+| #162 context, not a bulk-transfer source | `b0adb334dfc79f350be429d6d3dc650c30a293e6` |
+
+All inspected via fetched immutable objects; no branch checkout or shared-ref mutation. `inventory.py` inventories **all 231 source entries changed from common base**, including deletions, modes and binary object IDs. **95 entries exactly match #160; 136 require semantic review.** This is a full tree-entry inventory, NOT completed semantic disposition of 136 paths. Source-only path counts cannot establish useful uniqueness; replacement and deletion regressions in the much newer candidate must also be excluded. Candidate/source histories have **356 / 106 exclusive commits**. `git cherry` finds only two patch-id-equivalent source commits (`285c51b…`, `a86c670…`); 104 non-equivalent commits do not imply 104 unique features. Rename detection and possible identical-entry relocations are included, never interpreted as automatic approval.
+
+The cutoff is not current HEAD. The three later commits are separately enumerated in `inventory.json`, including all 19 changed paths. Their existence is not evidence of permission to continue writing after archive instructions. No late push is retroactively authorized here.
+
+## Decisions with new checks
+
+| Package / exact locator | Decision | Proof / limits |
+|---|---|---|
+| `package-lock.json`, `.gitleaks.toml`, `.github/workflows/secret-scan.yml`, `tests/lock-libc.test.mjs`, `tests/brand-name.test.mjs`, `scripts/lib/settled-requests.mjs` | **already integrated, exact tree entry** | Full blob+mode equality with #160, not filename overlap. Narrow Gitleaks config is identical; no new exception required. Source `tests/workflow-security-contract.test.mjs` omits two candidate guards: do not replace the stronger candidate tests. No fresh dependency audit claimed. |
+| `scripts/lib/native-safari.mjs`, error summary only | **validated transfer, SELF-VERIFIED** | `native-diagnostic-only.patch` copies only source's final whitelisted diagnostic summary. Excludes 45→75s timeout increase. Exact candidate patch apply and byte equality to independently constructed expected file checked. A/B covers stable three-sample success, unready, changing, alternating, null input, zero samples and unchanged 45s default. Read counts, elapsed time, structured diagnostics and return values exactly agree; no arbitrary page text leaks into message. Native owner MAX decides acceptance; not a #166 fix. |
+| `scripts/lib/contrast-pixels.mjs:33` | **rejected for transfer** | Real imported helper: source accepts a one-pixel alpha254 image; #160 rejects the same image. Alpha255 positive control passes both. Source compositing onto black is not the strict invariant. Source WebKit green cannot close #165; SPECTRUM owns strict diagnosis. |
+| `scripts/lib/simulator-screenshot.mjs` and caller timeout increase | **rejected as a validity/freshness fix; budget change unresolved** | Both exact helpers accept the same pre-existing nine-byte non-PNG after mocked ETIMEDOUT, report recovered=true and return after one attempt. Confirms a shared older defect, not a source-only regression. No IHDR/IDAT/IEND/CRC/decode/freshness proof. 90s default / 120s caller budgets do not repair validation. Preserve stronger separately supplied screenshot package for independent selection, not blanket replacement. |
+| `ios-fresh-simulator.mjs`: already-shutdown clause | **useful intent, unresolved transfer** | Source proceeds to callback after a mocked already-Shutdown error; candidate aborts. Unknown shutdown error still aborts both. Need narrow state confirmation and ownership contract before transplant; source's full helper is not accepted. Existing SEXTANT screen already identified this useful distinction; this is independently reproduced, not a novelty claim. |
+| Same helper: app shutdown and deletion retries | **rejected as a whole-file transfer** | Successful source path issues app-wide `osascript ... Simulator ... quit`; fallback is unqualified `killall Simulator`. Not scoped to owned UDID/PID. Persistent delete witness issues three 120000ms commands vs candidate's one: **360000 vs 120000ms command budget**; intermediate failures lack receipts. Both paths preserve a terminal error and delete only created UDID in mocks. Warmup failure never calls native action and attempts deletion; this does not prove cleanup on macOS. |
+| `probeWarmupState` | **unresolved, do not transplant whole helper** | Two sequential 15s commands can take up to 30s, despite comment 'Bounded to 15s'. Diagnostic-only probe may be useful after correcting total-budget/receipt contract. No native measurement. |
+| `ios-xctest-gesture.mjs`: detached process-group shutdown | **unresolved** | Clears escalation timer on child close; close is not a proof of absence of surviving owned descendants. No real orphan-process reproduction in this checkpoint. Blanket Simulator kill is not an acceptable substitute. |
+| Same helper: split build/test, sequential baselines, Connection close; native target and capture timeout increases | **unresolved, native owner MAX** | Source native job remains cancelled with failing native step. Need aggregate budget, phase receipts and actual Xcode/native run. Neither source comments nor publisher green demonstrate runtime success. |
+| `evidence-publisher.mjs` | **reject broad retry predicate; narrow transport subset unresolved** | Source adds every TypeError/FetchError alongside transport codes. Terminal readback remains strict; no demonstrated false-green publication. Need explicit transport-cause/status controls, not blanket acceptance or speculative exploit claim. |
+| GM-02 visual/product/assets and remaining audit/witness deltas | **unresolved, preserved by exact inventory** | No binary deletion or overwrite. No source layout rollback or whole-PR transfer. `brand-explorations/*`, hero/master/OG files, replaced Hypnotic media, scripture/hero preferences, article/study/code/CSS and editorial source corrections remain explicit rows. PRISM asset/visual evidence and SEXTANT substantial-package checks required. A hash proves identity, not approved choreography or rights. |
+
+## Exact source CI, not inherited acceptance
+
+Fetched exact commit check runs and run jobs, saved in `source-checks.jsonl` / `source-ci-jobs.jsonl`.
+
+- [CI 47804251272](https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804251272): **11 success / 1 cancelled** required jobs. Native iOS Safari job `146577928423`: 10:52→11:47 UTC, cancelled; native execution step failure. Do not call 12/12 or native PASS.
+- [Secret scan 47804251271](https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/47804251271): Gitleaks success on source SHA. This does not retroactively clear the cutoff's failed scan or every other ref.
+- Source contrast jobs pass with a weaker alpha predicate. That green is not transferable to strict #160.
+- Accessibility evidence publisher checks are success, including ios-gesture. Their success is evidence publication, **not native scenario success**.
+- #160 stays HOLD; no CI dispatched or source/candidate PR updated.
+
+## Reproduction
+
+Fetch the immutable inputs listed above (read-only). From repository root:
+
+```sh
+python3 docs/61-AUDIT-EVIDENCE/independent-2026-12-06/salvage-157/inventory.py > /tmp/inventory.json
+# Compare to committed inventory.json; deterministic repeat was byte-identical.
+mkdir -p /tmp/salvage-source /tmp/salvage-candidate /tmp/salvage-after
+git archive 577108c2418ad8088df4cb356b8bd130f9d48e6c | tar -x -C /tmp/salvage-source
+git archive 34daf42a174e0e5bccaf9e90be41262a026207b6 | tar -x -C /tmp/salvage-candidate
+git archive 34daf42a174e0e5bccaf9e90be41262a026207b6 | tar -x -C /tmp/salvage-after
+```
+
+Use Node24 and dependencies from locked install (actual local screen reused existing node_modules via symlinks, **not a fresh source locked install**). Run `helper-screen.mjs SOURCE CANDIDATE`; apply `native-diagnostic-only.patch` with `git apply --check` then `git apply` inside AFTER; run `diagnostic-screen.mjs CANDIDATE AFTER`. Both scripts print JSON and use assertions/exit status; they do not spawn native commands. The helper-screen fixtures include corrupted/stale bytes intentionally and label acceptance as an integrity defect, not valid evidence.
+
+`node --test tests/ios-gesture.test.mjs` on source and candidate+diagnostic: **26/26 each**. Logs preserved. Cwd was each corresponding archive; `GIT_DIR=/home/user/DeepMovieReview/.git` supplied only the suite's mocked recovery test's `git rev-parse HEAD`; fixture/Swift reads came from the archive. This is a mixed repository-metadata setup, not exact source CI reproduction. An initial missing-dependency run and archive-without-Git run failed environmentally before corrected setup; neither is a product regression. No native/macOS, full npm test, build, visual acceptance or physical-device PASS claimed here.
+
+## Explicit residue / continuation
+
+**Salvage NOT complete; FULL CONTEXT LOAD NOT complete.** Downloaded all 650 #160 issue comments (2,914,535 body characters), #157/#162 comments/reviews and #165–169 discussions. Current owner assignments, recent #157 restrictions and selected handoffs read; all historical bodies have NOT yet been read. See `coordination-coverage.json`, rather than mistaking download for review. Historical comments can be superseded and are not standalone write authority.
+
+Continue the same assignment: read remaining relevant history/reviews and PRISM/SEXTANT evidence; semantically classify every unresolved unique package/hunk, including source changes hidden within shared paths; isolate only justified deltas with negative controls. Native work requiring macOS remains MAX/#166. Do not start another independent feature/audit wave, change another writer's ref, duplicate SPECTRUM or claim the release is ready. The inventory's 136 unresolved rows are intentionally not converted to false rejected/accepted decisions merely to finish the table.
