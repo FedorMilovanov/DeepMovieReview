@@ -70,6 +70,33 @@ node ... pixel-controls.mjs hash-stability <dirA> <dirB>
   попиксельное сравнение. Обратное тоже верно: байт-стабильность одного
   окружения не доказывает отсутствие гонки между сборками.
 
+## Контракт окружения батареи (finding, 2026-12-07)
+
+`scripts/browser-audit.mjs` (562+ проверок) каноничен только при
+`DMR_PREVIEW_CONTENT_ENABLED=true` **и в `npm run build`, и у запущенного
+`next start`**. Механика: `isPreviewContentEnabled()` читается серверным кодом
+в рантайме (env не инлайнится в server-бандл), а `films/[slug]/page.tsx`
+(`dynamicParams = false` + `generateStaticParams`, фильтр по preview) отдаёт
+404 фикстурным slug без флага у СЕРВЕРА; статичные страницы (например `○
+/films`) запекаются со значением флага времени СБОРКИ. Оба значения должны
+совпадать. Публичный flavor (`DMR_PREVIEW_CONTENT_ENABLED=false`) скрывает
+фильтр индекса по дизайну (`films.length > 1` в `film-index-filter.tsx`) —
+6 отказов секции «film index filter» при публичном запуске батареи = неверное
+окружение, не дефект продукта. Рантайм-гейт `dynamicParams` при этом —
+честная архитектура (публичная сборка не должна резолвить fixture-роуты);
+менять её без решения владельца не предлагается, зафиксировано как контракт.
+
+## Результаты батареи и сетки (2026-12-07, точное дерево `5b679ed6`)
+
+- `browser-audit.mjs` при каноничном окружении: **exit 0, 564 PASS, 0 FAIL**
+  (`b10-browser-audit.log`), включая reduced-motion секции аудита.
+- `tools/responsive-motion-grid.mjs`: **56 cells / 0 fail** — 4 страницы
+  (home, films index, film page, methodology) × ширины 320/360/390/719/720/
+  768/1440 (включая границу брейка 719↔720) × default/reduced motion:
+  нет горизонтального переполнения, `data-reduced-motion` соответствует
+  эмулированной настройке в обоих режимах. Evidence:
+  `responsive-motion-grid-evidence/` (verdicts.json + 4 witness-PNG).
+
 ## Ограничения
 
 Одна машина/одна среда; гонка шрифтового растра вероятностна (живой флип в
