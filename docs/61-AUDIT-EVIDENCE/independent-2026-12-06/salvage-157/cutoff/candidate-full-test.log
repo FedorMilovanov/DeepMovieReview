@@ -1,0 +1,306 @@
+npm notice run deep-movie-review@0.1.0 test
+npm notice run node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs tests/workflow-security-contract.test.mjs && node scripts/run-regression-tests.mjs
+Style contract passed: 74 CSS files; composition, size, identity, data boundary and imports checked.
+✔ the retired publication name never returns to shipped source (117.875288ms)
+✖ Node and shell bundle tools preserve source PTS, scan threshold and subtitle identity (5.152223ms)
+✔ subtitle gaps use the union of nested, overlapping, touching and separate SRT cues (202.493592ms)
+✔ a rounded CSV score must be consistent with the recorded strict detection threshold (326.930589ms)
+✔ zero or one detected transition never invents an adjacent interval (80.892566ms)
+✔ runtime per detection differs from the mean of adjacent detection gaps (41.842685ms)
+✔ cue starts are counted in [from,to), not by interval intersection (42.799837ms)
+✔ measurement inputs stay within the rounded runtime and never produce a negative tail (513.900186ms)
+✔ subtitle parsing ignores blanks and declared NOTE blocks but reports malformed cue location (297.696208ms)
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+✔ multipart evidence publishes and reads back a lossless receipt over 1,000 chunks (102.954607ms)
+✔ security evidence uses a distinct check and preserves a failed source verdict (1.241613ms)
+✔ eventually visible Checks annotations are verified without appending duplicates (0.940176ms)
+✔ permanently invisible annotations fail closed after a finite read-back budget (4.781905ms)
+✔ new GitHub checks reconcile a 404 whether the first PATCH committed or not (1.905339ms)
+✔ a transient annotation append is reconciled before any retry, including partial or complete writes (9.382198ms)
+✔ reconciliation covers previous pages and a transient read without duplicating a later batch (10.372935ms)
+✔ ambiguous or persistent annotation errors fail closed and retain the original source verdict (2.779444ms)
+✔ corrupt multipart read-back marks every created check failed (21.276881ms)
+✖ publisher and reader CLIs round-trip multipart evidence through a simulated Checks API (26.380158ms)
+✔ historical iOS diagnostics keep only bounded transport errors from that step (3.276848ms)
+✔ historical app-shell diagnostics identify the step without copying arbitrary logs (0.551183ms)
+✔ optional recovery does not fail when no previous successful CI run exists (39.717482ms)
+✖ historical diagnostic reports only an earlier failed publication, never the current head (4.009864ms)
+✔ interrupted reading diagnostics expose the engine, revision and original failure (35.657349ms)
+✔ publisher errors before check creation are visible in workflow annotations (43.566334ms)
+✔ full CodeQL keeps the database upload permission without enabling conflicting SARIF upload (1.568397ms)
+✔ full CodeQL security gate rejects diff/overlay, missing coverage, diagnostics and findings (10.270835ms)
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+✔ initial Simulator navigation recovery never retries input and never masks other errors (3.308476ms)
+✖ Swift CodeQL gate rejects findings, extraction failures and vacuous reports (4.24584ms)
+✔ SafariDriver evidence retains only validated simulator identity (0.898472ms)
+✔ simctl diagnostics preserve failure without treating command completion as page arrival (0.454919ms)
+✔ menu readiness barrier waits for a fresh observed route without treating it as a passing tap (2.72371ms)
+✔ native readiness barrier rejects stale articles and requires a new FULL document at each stage (2.174304ms)
+✔ four native menus require distinct ordered documents and uninterrupted trusted open/close touches (5.954714ms)
+✔ menu navigation errors are never accepted without the subsequent distinct exact page (0.99744ms)
+✔ native gesture acceptance requires ordered trusted touch, real scroll and a visible rail activation (3.1753ms)
+✔ native spoiler trace requires one completed trusted touch and the exact independent NONE projection (3.719489ms)
+✔ Safari bootstrap observes host-launched foreground and closes only real native onboarding (0.275425ms)
+✔ native scene lookup retains the complete accessible name and emits failure diagnostics (0.399464ms)
+✔ native scene trace requires trusted touches, the real disclosure, visible evidence and NONE projection (3.425551ms)
+✔ native route markers match the XCTest source and must exist in rendered HTML, not scripts (0.733194ms)
+✔ only a narrow, correlated menu cancellation can trigger one independent Simulator rerun (4.329996ms)
+✔ fresh CI Simulator runs the complete callback once, uses another UDID and always deletes it (1.531471ms)
+✔ OS touch diagnostics are bounded, retain cancellation provenance and never infer a cause (1.178463ms)
+✔ touch forensics selects exactly the failed device archive and stays diagnostic-only (1.316642ms)
+✖ historical iOS recovery validates provenance and publishes only a neutral diagnostic (2.925869ms)
+✔ a failed driver allows only one independent gesture on an established booted simulator (0.210886ms)
+✔ XCTest evidence must contain exactly one passed, unskipped test on the chosen iOS Simulator (0.746489ms)
+✔ XCTest exports only the explicitly named screenshots, not arbitrary failure images (0.825127ms)
+✔ loopback observer is valid JavaScript, is passive and requires a fresh token (126.30124ms)
+✔ loopback proxy distinguishes client-aborted navigations from upstream resets (12.640053ms)
+✔ native Simulator screenshot retries only ETIMEDOUT and still requires a valid PNG (0.78308ms)
+✔ native baseline failures retain the URL and nested transport cause without retry (1.762757ms)
+✔ reviewed lint consumers resolve the patched minimatch and no local adapter (13.397504ms)
+✔ reviewed TypeScript project-service glob uses the patched matcher (1209.557846ms)
+✔ current browser, Node and ECMAScript globals remain usable (234.242768ms)
+✔ patched minimatch bounds optimization-level-two expansion (62.525777ms)
+✔ Next, Hooks, TypeScript and accessibility rules remain enabled (334.958715ms)
+✔ JSX accessibility component glob matching uses the real v11 API (16.305187ms)
+✔ local React policy retains deprecated API and direct anonymous wrapper checks (132.276942ms)
+✔ native React and import rules reject representative legacy regressions (47.203998ms)
+✔ both lint engines visit the same project files (10848.992683ms)
+✔ every native libc variant in the lock declares the libc it is built for (2.042212ms)
+✔ no entry carries a libc value outside the declared contract (0.277618ms)
+✔ glibc and musl variants are both described, so the choice is not a coin flip (0.487588ms)
+✔ shared editorial surfaces and frames remain neutral black, not a second blue theme (5.543106ms)
+✔ HTML budgets distinguish UTF-16 units, UTF-8 bytes and estimated gzip bytes (1.163053ms)
+✔ article metadata audit distinguishes preview and published indexable builds (7.336918ms)
+✔ indexability audit checks the actual URL and never borrows another crawler's policy (0.995309ms)
+✔ indexability audit rejects malformed XML, wrong sitemap structure and ambiguous wildcard conflicts (1.784722ms)
+✔ shared style contract accepts another data-only article (149.471577ms)
+✔ composition entries reject appended rules (69.931685ms)
+✔ style imports reject cycles (66.066975ms)
+✔ study entry cannot become a catch-all stylesheet (67.298557ms)
+✔ study parts obey the same force-priority budget (70.236363ms)
+✔ style imports reject missing owners (67.404674ms)
+✔ shared owners cannot grow beyond the line budget (70.040276ms)
+✔ new priority overrides fail closed (69.86701ms)
+✔ film-specific shared styles fail closed (70.162949ms)
+✔ film data cannot ship its own stylesheet (145.39268ms)
+✔ film data cannot import styles (144.676071ms)
+✔ film data cannot choose presentation classes (164.510726ms)
+✔ film data cannot bypass styles with inline declarations (164.124972ms)
+✔ import reader preserves declarations in cascade order (8.338296ms)
+✔ shell entry cannot become a new catch-all stylesheet (65.942801ms)
+✔ vendor twins are accepted before or after the standard declaration (0.867751ms)
+✔ vendor twins cannot come from a neighbouring selector or a comment (0.623826ms)
+✔ migrated components cannot return to legacy tokens (133.274836ms)
+✔ compatibility aliases cannot silently change meaning (65.396708ms)
+✔ compatibility aliases cannot reference missing canonical tokens (70.078416ms)
+✔ compatibility aliases cannot acquire per-component overrides (84.426759ms)
+✔ src/styles/methodology.css: migrated styles reject legacy tokens (124.962545ms)
+✔ src/components/experience/verdict-core.module.css: migrated styles reject legacy tokens (68.958206ms)
+✔ src/styles/home/hero.css: migrated styles reject legacy tokens (116.474808ms)
+✔ new CSS Modules cannot escape canonical token governance (69.155711ms)
+✔ components cannot redefine the legacy compatibility bridge (94.579792ms)
+✔ platform utilities cannot return to legacy tokens (137.566627ms)
+✔ Tailwind bridge emits canonical font and colour utilities without font self-reference (189.793646ms)
+✔ Apple toolchain selection ignores beta/default aliases and rejects incompatible iOS majors (8.280706ms)
+✔ Safari diagnostics are bounded and isolated to the actual driver pid (0.626253ms)
+✔ VoiceOver shortcuts retain native command codes without app activation (72.750249ms)
+✔ host Simulator diagnostics do not get displaced by runtime daemon paths (0.490119ms)
+✔ evidence transport verifies provenance and rejects corruption without hiding audit failures (4.535606ms)
+✔ SafariDriver log PIDs come from the observed launcher tree, not arithmetic (0.542479ms)
+✔ launchd SafariDriver listener ownership is checked independently of parent PID (0.430114ms)
+✔ native navigation has its own bounded deadline, not a generic 30s command timeout (3.974699ms)
+✔ native Safari read-only probes preserve values without injected focus or CSS (12.694131ms)
+✔ native Safari restores CI-only JavaScript preference on close and setup failure (0.86711ms)
+✔ native Safari Apple Events adapter waits for real DOM/fonts and reads geometry (1.669629ms)
+✔ native row capture observes the real phrase during one command without accepting stale speech (2.433117ms)
+✔ native row capture fails closed when the pre-command phrase is unavailable (0.444283ms)
+✔ native row capture preserves command failures and observation errors (0.560823ms)
+✔ late native VoiceOver speech is awaited without replaying navigation (0.373325ms)
+✔ VoiceOver entry and on-demand skip-link description remain distinct, with native focus required (0.728628ms)
+✔ cold Simulator boot diagnostics preserve the bounded final output (0.248898ms)
+✔ native speech timeout never manufactures a semantic pass (0.257327ms)
+✔ NVDA table captions are not mistaken for an active table cell (0.585563ms)
+✔ scene disclosure speech identifies the visible count, scene, role, and collapsed state (0.552003ms)
+✔ VoiceOver chooser may name its selected skip link but not generic page help alone (0.346536ms)
+✔ a typed keystroke echo is not a heading announcement (0.991691ms)
+✔ VoiceOver table help is not a named table announcement (0.275355ms)
+✔ actual screen reader table assertion requires the named row and detected count (0.27427ms)
+✔ scoped rendered contrast bounds skip unrelated page tiles without changing whole-document scope (6.98947ms)
+✔ rendered contrast bounds use every background pixel, not averages or rounding (3.969186ms)
+✔ contrast background isolation preserves color/currentColor paint and restores inline style (1.284372ms)
+✔ contrast coverage does not demand a line box that draws nothing (0.263348ms)
+✔ contrast coverage rejects a disappearing target even after prior measurements (0.152577ms)
+✔ text decoration paint is isolated at its ancestor without changing background paint (1.02556ms)
+✔ Safari XPC diagnostic log requires exact system executable and actual TCP ownership (0.579182ms)
+✔ iOS automation switch is CI-only, verified, exactly restored and idempotent (1.321573ms)
+✔ macOS26 XPC diagnostic identity is still a sealed-system path, not a look-alike (0.214603ms)
+✔ live text ranges refresh on the same node and old versions cannot cover new text (0.368509ms)
+✔ native Safari probes reject arbitrary code and hostile URL data (0.309539ms)
+✔ real VoiceOver CI preflight starts once and waits for actual service output (0.420222ms)
+✔ reader image check waits for intrinsic data and rejects a blank render (7.963596ms)
+✔ iOS spoiler audit requires the exact NONE projection, not just a changed URL (2.335532ms)
+✔ reading layout wraps inset artwork and preserves accessible navigation (1.323919ms)
+✔ unavailable decision alternatives remain readable rather than opacity-disabled (2.698691ms)
+✔ disclosure touch policy is scoped to controls, not article selection (1.543876ms)
+✔ spoiler and scene links do not restrict native touch and zoom (3.034869ms)
+✔ counterevidence retains high-contrast secondary text (1.548088ms)
+✔ native touch waits for a stable hit target without repeating the gesture (0.571161ms)
+✔ native readiness accommodates slow observation but preserves strict bounded failure evidence (0.672518ms)
+✔ quaternary meta text clears AA on the lightest elevated surface (0.463142ms)
+✔ sticky header is opaque so meta text never blends through it (1.76079ms)
+✔ rendered contrast keeps the longest fully exposed band, not header paint (0.337152ms)
+✔ contrast sampling snaps to whole exposed pixel rows (0.179495ms)
+✔ renderer mask fallback never hides an owner's gradient, pseudo-element or descendants (1.11306ms)
+✔ a text-coloured background is a contrast failure, not a lost mask (0.185471ms)
+✔ page-serialised probes never reference module-scope helpers (1.41484ms)
+✔ browser audit exempts only the console log correlated to the requested 404 document (0.190685ms)
+✔ axe CI gate is independent of reader and native observer failures (0.731551ms)
+✔ VoiceOver chooser query types once and captures only after the complete query (0.613621ms)
+✔ reader comparison audit opens the native appendix by keyboard before visible assertions (0.768343ms)
+✔ reader homepage journeys use journal admission rather than obsolete film-lens fixtures (0.443065ms)
+✔ reader time gate rejects frozen duration, missing projections and dishonest scope labels (2.173921ms)
+✔ failed native scene-link context is bounded, read-only and survives serialization (1.85359ms)
+✔ craft table reader gate opens by keyboard and rejects a non-opening disclosure (0.785527ms)
+✔ hidden-interactive diagnostic exempts only explicitly decorative non-control media (0.541076ms)
+✔ cold-anchor diagnostic rejects late drift, missing samples and non-finite geometry (0.548778ms)
+✔ anchor geometry and font diagnostics stay independent without weakening strict acceptance (0.449937ms)
+✔ audit DevTools discovery accepts only an owned loopback browser identity (1.10546ms)
+✔ cold-anchor stress configuration is explicit, bounded and does not relax geometry (0.438673ms)
+✔ a partial scroll into a mandatory snap track survives the measurement and keeps the reader's CSS (1.366613ms)
+✔ a snap track that cannot move hands snapping back at once instead of leaving it disabled (1.739934ms)
+✔ a vertical snap region is measured too, and a plain region is never restyled (1.64988ms)
+✔ the contents list leaves the flow before paint, and only for a scripting reader (1.463397ms)
+✔ a delivered static asset is excused, a missing response is not (0.512239ms)
+✔ scene evidence links are read from the product, and the retry needs them (1.00959ms)
+✔ Paramount card requires the final film URL and visible title, year and runtime (2.120768ms)
+✔ a 200 homepage after redirect is a failure, even if it mentions the film (0.628917ms)
+✔ a valid response passes through the same async verifier used by the CLI (1.518649ms)
+✔ secret scanning is explicitly read-only (1.429035ms)
+✔ every external action is pinned to a full SHA and version comment (0.440865ms)
+✔ Gitleaks container image is pinned by version and immutable linux/amd64 digest (0.165401ms)
+✔ full-history scan runs on main PRs, pushes, schedule and manual dispatch (0.232264ms)
+✔ a red scan names its findings instead of dying silently (0.138913ms)
+✔ the scan reads a config that extends, never replaces, the default rules (0.240035ms)
+ℹ tests 178
+ℹ suites 0
+ℹ pass 173
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19224.376247
+
+✖ failing tests:
+
+test at tests/bundle-tools.test.mjs:24:1
+✖ Node and shell bundle tools preserve source PTS, scan threshold and subtitle identity (5.152223ms)
+  Error: spawnSync ffmpeg ENOENT
+      at Object.spawnSync (node:internal/child_process:1191:20)
+      at spawnSync (node:child_process:996:24)
+      at run (file:///tmp/dmr-caption-contract/tests/bundle-tools.test.mjs:14:18)
+      at ok (file:///tmp/dmr-caption-contract/tests/bundle-tools.test.mjs:19:18)
+      at TestContext.<anonymous> (file:///tmp/dmr-caption-contract/tests/bundle-tools.test.mjs:26:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'spawnSync ffmpeg',
+    path: 'ffmpeg',
+    spawnargs: [ '-version' ]
+  }
+
+test at tests/evidence-transfer.test.mjs:252:1
+✖ publisher and reader CLIs round-trip multipart evidence through a simulated Checks API (26.380158ms)
+  Error: Command failed: git rev-parse HEAD
+  fatal: not a git repository (or any of the parent directories): .git
+
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at checkExecSyncError (node:child_process:1010:11)
+      at execFileSync (node:child_process:1046:15)
+      at TestContext.<anonymous> (file:///tmp/dmr-caption-contract/tests/evidence-transfer.test.mjs:294:25)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12) {
+    status: 128,
+    signal: null,
+    output: [ null, '', 'fatal: not a git repository (or any of the parent directories): .git\n' ],
+    pid: 3128,
+    stdout: '',
+    stderr: 'fatal: not a git repository (or any of the parent directories): .git\n'
+  }
+
+test at tests/evidence-transfer.test.mjs:345:1
+✖ historical diagnostic reports only an earlier failed publication, never the current head (4.009864ms)
+  Error: Command failed: git rev-parse HEAD
+  fatal: not a git repository (or any of the parent directories): .git
+
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at checkExecSyncError (node:child_process:1010:11)
+      at execFileSync (node:child_process:1046:15)
+      at TestContext.<anonymous> (file:///tmp/dmr-caption-contract/tests/evidence-transfer.test.mjs:350:25)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12) {
+    status: 128,
+    signal: null,
+    output: [ null, '', 'fatal: not a git repository (or any of the parent directories): .git\n' ],
+    pid: 3131,
+    stdout: '',
+    stderr: 'fatal: not a git repository (or any of the parent directories): .git\n'
+  }
+
+test at tests/ios-gesture.test.mjs:87:1
+✖ Swift CodeQL gate rejects findings, extraction failures and vacuous reports (4.24584ms)
+  Error: Command failed: git ls-files -- *.swift
+  fatal: not a git repository (or any of the parent directories): .git
+
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at checkExecSyncError (node:child_process:1010:11)
+      at execFileSync (node:child_process:1046:15)
+      at trackedSwiftSources (file:///tmp/dmr-caption-contract/scripts/check-swift-codeql.mjs:12:17)
+      at validateSwiftCodeQL (file:///tmp/dmr-caption-contract/scripts/check-swift-codeql.mjs:17:65)
+      at TestContext.<anonymous> (file:///tmp/dmr-caption-contract/tests/ios-gesture.test.mjs:100:20)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18) {
+    status: 128,
+    signal: null,
+    output: [ null, '', 'fatal: not a git repository (or any of the parent directories): .git\n' ],
+    pid: 3161,
+    stdout: '',
+    stderr: 'fatal: not a git repository (or any of the parent directories): .git\n'
+  }
+
+test at tests/ios-gesture.test.mjs:584:1
+✖ historical iOS recovery validates provenance and publishes only a neutral diagnostic (2.925869ms)
+  Error: Command failed: git rev-parse HEAD
+  fatal: not a git repository (or any of the parent directories): .git
+
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at checkExecSyncError (node:child_process:1010:11)
+      at execFileSync (node:child_process:1046:15)
+      at TestContext.<anonymous> (file:///tmp/dmr-caption-contract/tests/ios-gesture.test.mjs:603:21)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12) {
+    status: 128,
+    signal: null,
+    output: [ null, '', 'fatal: not a git repository (or any of the parent directories): .git\n' ],
+    pid: 3162,
+    stdout: '',
+    stderr: 'fatal: not a git repository (or any of the parent directories): .git\n'
+  }

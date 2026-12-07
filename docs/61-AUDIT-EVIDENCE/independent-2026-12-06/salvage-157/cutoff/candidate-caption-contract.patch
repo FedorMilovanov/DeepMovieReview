@@ -1,0 +1,11 @@
+--- a/tests/style-contract.test.mjs
++++ b/tests/style-contract.test.mjs
+@@ -873,7 +873,7 @@
+   // alt, the guarantee is the mechanism plus the data, not one literal sentence.
+   assert.match(view, /alt=\{accessibleImageAlt\(view\.alt\)\}/);
+   assert.match(readFileSync("src/data/film-illustrations.ts", "utf8"), /не кадр из фильма/);
+-  assert.match(view, /<figcaption>Авторская иллюстрация · \{block.caption\}<\/figcaption>/);
++  assert.doesNotMatch(view, /<figcaption>Авторская иллюстрация/);
+   const outline = readFileSync("src/components/film-article/reading-outline.tsx", "utf8");
+   assert.match(outline, /aria-label="Разделы статьи без JavaScript"/);
+   assert.match(outline, /href=\{`#\$\{id\}`\}/);

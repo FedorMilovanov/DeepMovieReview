@@ -1,0 +1,20 @@
+[
+  {
+    "mutation": "returned-boilerplate",
+    "test": "tests/style-contract.test.mjs",
+    "exitCode": 1,
+    "detected": true
+  },
+  {
+    "mutation": "lost-accessible-alt",
+    "test": "tests/style-contract.test.mjs",
+    "exitCode": 1,
+    "detected": true
+  },
+  {
+    "mutation": "disabled-default-security-rules",
+    "test": "tests/workflow-security-contract.test.mjs",
+    "exitCode": 1,
+    "detected": true
+  }
+]

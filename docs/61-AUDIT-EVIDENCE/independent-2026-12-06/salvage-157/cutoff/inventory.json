@@ -1,0 +1,272 @@
+{
+  "source": "577108c2418ad8088df4cb356b8bd130f9d48e6c",
+  "candidate": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "cutoff": "20b1cf85e4b8ab2f001e3188d40ec70d007e1e51",
+  "changedPaths": 18,
+  "exactCandidateMatches": 7,
+  "rows": [
+    {
+      "path": ".github/workflows/secret-scan.yml",
+      "cutoffBlob": "83324ecf7a0984ff1824b10048ae44e1c5464cfe",
+      "sourceBlob": "215e66d0d1190c7330e90c907404b7a8c0c6c9ff",
+      "candidateBlob": "215e66d0d1190c7330e90c907404b7a8c0c6c9ff",
+      "exactCandidateEquality": true,
+      "hunks": [
+        {
+          "decision": "already integrated",
+          "basis": "Complete Git blob equality with exact candidate; no transfer required"
+        }
+      ]
+    },
+    {
+      "path": ".gitleaks.toml",
+      "cutoffBlob": null,
+      "sourceBlob": "ecb0516b6bbbdeafe1ac2dd805343ea7a0752cdc",
+      "candidateBlob": "ecb0516b6bbbdeafe1ac2dd805343ea7a0752cdc",
+      "exactCandidateEquality": true,
+      "hunks": [
+        {
+          "decision": "already integrated",
+          "basis": "Complete Git blob equality with exact candidate; no transfer required"
+        }
+      ]
+    },
+    {
+      "path": "package-lock.json",
+      "cutoffBlob": "4134ac2d7ddc43abc995321d082b265c5be8ae76",
+      "sourceBlob": "c7e00d10b09d9d1a97522cf4db318856fb2d9543",
+      "candidateBlob": "c7e00d10b09d9d1a97522cf4db318856fb2d9543",
+      "exactCandidateEquality": true,
+      "hunks": [
+        {
+          "decision": "already integrated",
+          "basis": "Complete Git blob equality with exact candidate; no transfer required"
+        }
+      ]
+    },
+    {
+      "path": "package.json",
+      "cutoffBlob": "28e89e0ce946355cb4c4d48cb5ed2c4c025dac33",
+      "sourceBlob": "00cc54edd110fdd1f4a924c55c95647305e2ab5f",
+      "candidateBlob": "b722f1ccb19a4305d71d22a7de4e36630bf2b97e",
+      "exactCandidateEquality": false,
+      "hunks": [
+        {
+          "decision": "already integrated",
+          "basis": "lock-libc and brand-name suite additions already in candidate test command"
+        },
+        {
+          "decision": "validated transfer",
+          "basis": "Add only workflow-security-contract.test.mjs to candidate npm test; six existing candidate guards PASS. Preserve esbuild, scripts and allowScripts; candidate-security-runner.patch"
+        }
+      ]
+    },
+    {
+      "path": "scripts/assistive-audit.mjs",
+      "cutoffBlob": "26e4b96002b7f7e88d48ce34e295ec786744ecb3",
+      "sourceBlob": "20310667df7a03328748109b7b01181357462042",
+      "candidateBlob": "4733d9cb863978b3d7e2754e82be5ead4bc2d3cc",
+      "exactCandidateEquality": false,
+      "hunks": [
+        {
+          "decision": "already integrated",
+          "basis": "Candidate/source full-file diff is only mobile observation speech tolerance; late recovery/phase changes already present"
+        },
+        {
+          "decision": "unresolved",
+          "basis": "Broader observation phrase accepts фраза-подпись; do not transplant without exact product row and actual native speech evidence"
+        }
+      ]
+    },
+    {
+      "path": "scripts/ios-safari-audit.mjs",
+      "cutoffBlob": "731ab55840cdc6e500ea886a0841aa1bebd6c143",
+      "sourceBlob": "87b79cd4c84bf14631fec61e7aebf7b9e05df740",
+      "candidateBlob": "e2848f387a1f4352c2b22386633759bf38c12132",
+      "exactCandidateEquality": false,
+      "hunks": [
+        {
+          "decision": "unresolved",
+          "basis": "Screenshot call 90s to 120s; source native run cancelled; no freshness/valid-PNG repair or demonstrated aggregate native budget"
+        }
+      ]
+    },
+    {
+      "path": "scripts/lib/assistive-commands.mjs",
+      "cutoffBlob": "2596df4f26d835f5790b773fe26b64c18dd4d105",
+      "sourceBlob": "e2fb7f1a92c16095c555bb3bbf405610edd24abd",
+      "candidateBlob": "a0bdbaf4473634ed95f29c44e23f72f928385a33",
+      "exactCandidateEquality": false,
+      "hunks": [
+        {
+          "decision": "already integrated",
+          "basis": "Late isBareKeystrokeEcho helper already present; remaining full-file difference is chooser regex"
+        },
+        {
+          "decision": "unresolved",
+          "basis": "Source accepts vertical splitter as chooser speech; no fresh OS witness justifying transfer"
+        }
+      ]
+    },
+    {
+      "path": "scripts/lib/contrast-pixels.mjs",
+      "cutoffBlob": "619712b60c33a404449f8d33ffd3a9e0ce9f0ed2",
+      "sourceBlob": "c6e89c626831cbc1f27cb82d30f20abe2841042f",
+      "candidateBlob": "fcb44999e2b0dd07abc563495f88cc400fbc04eb",
+      "exactCandidateEquality": false,
+      "hunks": [
+        {
+          "decision": "rejected",
+          "basis": "alpha>=254/black compositing contradict strict candidate invariant; actual helper-screen negative witness already retained"
+        }
+      ]
+    },
+    {
+      "path": "scripts/lib/ios-fresh-simulator.mjs",
+      "cutoffBlob": "174296c4cac4fcef41e54e285e2d3aae6510c90f",
+      "sourceBlob": "3980e5527aa81dd9fa6106135962e07a05ef0e1d",
+      "candidateBlob": "4c69192ce843f037a6435d981f3a75ac1faea6f1",
+      "exactCandidateEquality": false,
+      "hunks": [
+        {
+          "decision": "unresolved",
+          "basis": "Already-Shutdown tolerance is useful in mocks, but needs narrow state/ownership proof; probe adds up to two sequential 15s operations"
+        },
+        {
+          "decision": "rejected",
+          "basis": "Do not transfer app-wide Simulator quit/killall or swallow their failures; preserve candidate device-scoped cleanup"
+        }
+      ]
+    },
+    {
+      "path": "scripts/lib/ios-xctest-gesture.mjs",
+      "cutoffBlob": "2a8a3ee26fb4a8dcba9e5dec31c108b4e255ae98",
+      "sourceBlob": "fe9514d50cbf9c21b6a7462f7ec9efb707bc3dcb",
+      "candidateBlob": "90adaaec6de93d432f03a188f162d141d0afa129",
+      "exactCandidateEquality": false,
+      "hunks": [
+        {
+          "decision": "unresolved",
+          "basis": "Late split build-for-testing 360s plus test-without-building 660s; no native success or aggregate budget/owned-descendant proof. MAX/#166 decides"
+        }
+      ]
+    },
+    {
+      "path": "scripts/lib/native-safari.mjs",
+      "cutoffBlob": "997fc65e65ebb8504be7e36d54a4aaaad3057ad0",
+      "sourceBlob": "a365080b1b977ec47a64d20a35bcb377a1759655",
+      "candidateBlob": "1171bc2def47ecad0b41290f21eee366428d370d",
+      "exactCandidateEquality": false,
+      "hunks": [
+        {
+          "decision": "unresolved",
+          "basis": "Only late delta is 45s to 75s target deadline. Earlier diagnostic-only delta already separately exported, without this increase"
+        }
+      ]
+    },
+    {
+      "path": "scripts/lib/safari-desktop.mjs",
+      "cutoffBlob": "347e7c64575433d5a21ba9fa77905fd3ece344e8",
+      "sourceBlob": "ba4f944417518ee9006bb06e80f056e0876aeb74",
+      "candidateBlob": "ba4f944417518ee9006bb06e80f056e0876aeb74",
+      "exactCandidateEquality": true,
+      "hunks": [
+        {
+          "decision": "already integrated",
+          "basis": "Complete Git blob equality with exact candidate; no transfer required"
+        }
+      ]
+    },
+    {
+      "path": "scripts/lib/settled-requests.mjs",
+      "cutoffBlob": null,
+      "sourceBlob": "edde8e57e1befae0c98eb6213cbaf48a34d44b20",
+      "candidateBlob": "edde8e57e1befae0c98eb6213cbaf48a34d44b20",
+      "exactCandidateEquality": true,
+      "hunks": [
+        {
+          "decision": "already integrated",
+          "basis": "Complete Git blob equality with exact candidate; no transfer required"
+        }
+      ]
+    },
+    {
+      "path": "scripts/reading-quality-audit.mjs",
+      "cutoffBlob": "45e4f6fec6f1c034d2b1709e82aeb23f41e02365",
+      "sourceBlob": "40c08fce0ac492116a5c223925d2206c0b354444",
+      "candidateBlob": "78e80804281f4ffa865fe5b8802d7307bccd33a0",
+      "exactCandidateEquality": false,
+      "hunks": [
+        {
+          "decision": "already integrated",
+          "basis": "Late delivered-static import, response tracking and predicate are present in candidate"
+        },
+        {
+          "decision": "rejected",
+          "basis": "No whole-file replacement: source additionally drains navigation pending sets/changes timeout logic outside late delta; preserve current reader gate and VECTOR ownership"
+        }
+      ]
+    },
+    {
+      "path": "tests/brand-name.test.mjs",
+      "cutoffBlob": null,
+      "sourceBlob": "b7cbb7bbbb9fd13fb1b9f8e0260e972e16b9214f",
+      "candidateBlob": "b7cbb7bbbb9fd13fb1b9f8e0260e972e16b9214f",
+      "exactCandidateEquality": true,
+      "hunks": [
+        {
+          "decision": "already integrated",
+          "basis": "Complete Git blob equality with exact candidate; no transfer required"
+        }
+      ]
+    },
+    {
+      "path": "tests/ios-gesture.test.mjs",
+      "cutoffBlob": "9993d83e7d8a5813c75b574ba8e38cfc2ca08703",
+      "sourceBlob": "f5c545c2a3e4f3fc9a377df3027baa8459d2a448",
+      "candidateBlob": "9993d83e7d8a5813c75b574ba8e38cfc2ca08703",
+      "exactCandidateEquality": false,
+      "hunks": [
+        {
+          "decision": "unresolved",
+          "basis": "Late already-Shutdown mock witness preserved in source and reproduced earlier; do not integrate without selected corresponding helper contract"
+        }
+      ]
+    },
+    {
+      "path": "tests/lock-libc.test.mjs",
+      "cutoffBlob": null,
+      "sourceBlob": "41ef0fc95470ee516db3a51e978246c98773e9a2",
+      "candidateBlob": "41ef0fc95470ee516db3a51e978246c98773e9a2",
+      "exactCandidateEquality": true,
+      "hunks": [
+        {
+          "decision": "already integrated",
+          "basis": "Complete Git blob equality with exact candidate; no transfer required"
+        }
+      ]
+    },
+    {
+      "path": "tests/style-contract.test.mjs",
+      "cutoffBlob": "9436716782defecfca3a17b92a0117d3075bac24",
+      "sourceBlob": "cd3a2cb66a45bc6c2a93da1ecefd6b9f43b3c3fb",
+      "candidateBlob": "5e488debfd6ed730eb968ac630b23827d32a4ad2",
+      "exactCandidateEquality": false,
+      "hunks": [
+        {
+          "decision": "already integrated",
+          "basis": "Late delivered-static and product sceneEvidenceLinks witnesses already in candidate"
+        },
+        {
+          "decision": "rejected",
+          "basis": "Late alpha254 accepted-image expectation and older omissions must not replace strict candidate tests"
+        },
+        {
+          "decision": "validated transfer",
+          "basis": "Earlier A2 expectation only: caption-contract patch reverses the visible boilerplate requirement, retaining accessibleImageAlt/data assertions; 104 style + 6 security PASS, negative controls detect restored caption/lost alt"
+        }
+      ]
+    }
+  ],
+  "limits": "18-path post-cutoff technical disposition, not full 231-entry semantic salvage or permission for late pushes. Unresolved native/AT checks remain MAX-owned; no release acceptance."
+}

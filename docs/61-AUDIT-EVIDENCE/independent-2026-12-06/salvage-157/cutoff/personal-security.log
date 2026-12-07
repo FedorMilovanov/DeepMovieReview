@@ -1,0 +1,12 @@
+✔ secret scanning is explicitly read-only (1.530462ms)
+✔ every external action is pinned to a full SHA and version comment (0.381142ms)
+✔ Gitleaks container image is pinned by version and immutable linux/amd64 digest (0.112527ms)
+✔ full-history scan runs on main PRs, pushes, schedule and manual dispatch (1.119994ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63.069866

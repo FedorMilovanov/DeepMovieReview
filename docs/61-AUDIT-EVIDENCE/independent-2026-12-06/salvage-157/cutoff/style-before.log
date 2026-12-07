@@ -1,0 +1,378 @@
+✔ shared editorial surfaces and frames remain neutral black, not a second blue theme (5.223214ms)
+✔ HTML budgets distinguish UTF-16 units, UTF-8 bytes and estimated gzip bytes (1.185507ms)
+✔ article metadata audit distinguishes preview and published indexable builds (6.930344ms)
+✔ indexability audit checks the actual URL and never borrows another crawler's policy (1.02811ms)
+✔ indexability audit rejects malformed XML, wrong sitemap structure and ambiguous wildcard conflicts (1.635823ms)
+✔ shared style contract accepts another data-only article (169.473156ms)
+✔ composition entries reject appended rules (79.432544ms)
+✔ style imports reject cycles (75.875513ms)
+✔ study entry cannot become a catch-all stylesheet (89.404994ms)
+✔ study parts obey the same force-priority budget (74.880799ms)
+✔ style imports reject missing owners (70.303544ms)
+✔ shared owners cannot grow beyond the line budget (114.430521ms)
+✔ new priority overrides fail closed (99.427315ms)
+✔ film-specific shared styles fail closed (89.942005ms)
+✔ film data cannot ship its own stylesheet (162.617358ms)
+✔ film data cannot import styles (158.958161ms)
+✔ film data cannot choose presentation classes (159.251437ms)
+✔ film data cannot bypass styles with inline declarations (144.304151ms)
+✔ import reader preserves declarations in cascade order (8.420964ms)
+✔ shell entry cannot become a new catch-all stylesheet (71.663737ms)
+✔ vendor twins are accepted before or after the standard declaration (0.745177ms)
+✔ vendor twins cannot come from a neighbouring selector or a comment (0.496157ms)
+✔ migrated components cannot return to legacy tokens (130.366597ms)
+✔ compatibility aliases cannot silently change meaning (69.438333ms)
+✔ compatibility aliases cannot reference missing canonical tokens (79.729875ms)
+✔ compatibility aliases cannot acquire per-component overrides (67.015278ms)
+✔ src/styles/methodology.css: migrated styles reject legacy tokens (139.447514ms)
+✔ src/components/experience/verdict-core.module.css: migrated styles reject legacy tokens (74.948828ms)
+✔ src/styles/home/hero.css: migrated styles reject legacy tokens (151.404272ms)
+✔ new CSS Modules cannot escape canonical token governance (105.482344ms)
+✔ components cannot redefine the legacy compatibility bridge (102.712203ms)
+✔ platform utilities cannot return to legacy tokens (147.773534ms)
+✔ Tailwind bridge emits canonical font and colour utilities without font self-reference (202.380856ms)
+✔ Apple toolchain selection ignores beta/default aliases and rejects incompatible iOS majors (10.115742ms)
+✔ Safari diagnostics are bounded and isolated to the actual driver pid (0.805379ms)
+✔ VoiceOver shortcuts retain native command codes without app activation (75.420045ms)
+✔ host Simulator diagnostics do not get displaced by runtime daemon paths (0.57309ms)
+✔ evidence transport verifies provenance and rejects corruption without hiding audit failures (5.644494ms)
+✔ SafariDriver log PIDs come from the observed launcher tree, not arithmetic (0.654486ms)
+✔ launchd SafariDriver listener ownership is checked independently of parent PID (0.44015ms)
+✔ native navigation has its own bounded deadline, not a generic 30s command timeout (1.695782ms)
+✔ native Safari read-only probes preserve values without injected focus or CSS (2.41413ms)
+✔ native Safari restores CI-only JavaScript preference on close and setup failure (1.308228ms)
+✔ native Safari Apple Events adapter waits for real DOM/fonts and reads geometry (2.52003ms)
+✔ native row capture observes the real phrase during one command without accepting stale speech (11.417861ms)
+✔ native row capture fails closed when the pre-command phrase is unavailable (0.841389ms)
+✔ native row capture preserves command failures and observation errors (7.437159ms)
+✔ late native VoiceOver speech is awaited without replaying navigation (0.554446ms)
+✔ VoiceOver entry and on-demand skip-link description remain distinct, with native focus required (0.884583ms)
+✔ cold Simulator boot diagnostics preserve the bounded final output (0.199046ms)
+✔ native speech timeout never manufactures a semantic pass (0.214964ms)
+✔ NVDA table captions are not mistaken for an active table cell (0.644038ms)
+✔ scene disclosure speech identifies the visible count, scene, role, and collapsed state (0.513297ms)
+✔ VoiceOver chooser may name its selected skip link but not generic page help alone (0.403938ms)
+✔ a typed keystroke echo is not a heading announcement (1.007471ms)
+✔ VoiceOver table help is not a named table announcement (0.303724ms)
+✔ actual screen reader table assertion requires the named row and detected count (0.31502ms)
+✔ scoped rendered contrast bounds skip unrelated page tiles without changing whole-document scope (7.17063ms)
+✔ rendered contrast bounds use every background pixel, not averages or rounding (4.110088ms)
+✔ contrast background isolation preserves color/currentColor paint and restores inline style (1.210042ms)
+✔ contrast coverage does not demand a line box that draws nothing (0.278748ms)
+✔ contrast coverage rejects a disappearing target even after prior measurements (0.16141ms)
+✔ text decoration paint is isolated at its ancestor without changing background paint (1.002719ms)
+✔ Safari XPC diagnostic log requires exact system executable and actual TCP ownership (0.586526ms)
+✔ iOS automation switch is CI-only, verified, exactly restored and idempotent (1.475375ms)
+✔ macOS26 XPC diagnostic identity is still a sealed-system path, not a look-alike (0.204217ms)
+✔ live text ranges refresh on the same node and old versions cannot cover new text (0.298954ms)
+✔ native Safari probes reject arbitrary code and hostile URL data (0.301713ms)
+✔ real VoiceOver CI preflight starts once and waits for actual service output (0.421006ms)
+✔ reader image check waits for intrinsic data and rejects a blank render (8.057278ms)
+✔ iOS spoiler audit requires the exact NONE projection, not just a changed URL (2.401939ms)
+✖ reading layout wraps inset artwork and preserves accessible navigation (2.305541ms)
+✔ unavailable decision alternatives remain readable rather than opacity-disabled (10.638398ms)
+✔ disclosure touch policy is scoped to controls, not article selection (1.508358ms)
+✔ spoiler and scene links do not restrict native touch and zoom (6.174185ms)
+✔ counterevidence retains high-contrast secondary text (1.111184ms)
+✔ native touch waits for a stable hit target without repeating the gesture (4.084236ms)
+✔ native readiness accommodates slow observation but preserves strict bounded failure evidence (0.813363ms)
+✔ quaternary meta text clears AA on the lightest elevated surface (0.538477ms)
+✔ sticky header is opaque so meta text never blends through it (1.733056ms)
+✔ rendered contrast keeps the longest fully exposed band, not header paint (0.428946ms)
+✔ contrast sampling snaps to whole exposed pixel rows (0.217147ms)
+✔ renderer mask fallback never hides an owner's gradient, pseudo-element or descendants (1.404385ms)
+✔ a text-coloured background is a contrast failure, not a lost mask (0.177661ms)
+✔ page-serialised probes never reference module-scope helpers (1.448035ms)
+✔ browser audit exempts only the console log correlated to the requested 404 document (0.25291ms)
+✔ axe CI gate is independent of reader and native observer failures (0.699102ms)
+✔ VoiceOver chooser query types once and captures only after the complete query (0.592902ms)
+✔ reader comparison audit opens the native appendix by keyboard before visible assertions (0.882113ms)
+✔ reader homepage journeys use journal admission rather than obsolete film-lens fixtures (0.404541ms)
+✔ reader time gate rejects frozen duration, missing projections and dishonest scope labels (2.146274ms)
+✔ failed native scene-link context is bounded, read-only and survives serialization (2.367978ms)
+✔ craft table reader gate opens by keyboard and rejects a non-opening disclosure (0.703263ms)
+✔ hidden-interactive diagnostic exempts only explicitly decorative non-control media (0.655313ms)
+✔ cold-anchor diagnostic rejects late drift, missing samples and non-finite geometry (0.563956ms)
+✔ anchor geometry and font diagnostics stay independent without weakening strict acceptance (0.599749ms)
+✔ audit DevTools discovery accepts only an owned loopback browser identity (1.222216ms)
+✔ cold-anchor stress configuration is explicit, bounded and does not relax geometry (0.469667ms)
+✔ a partial scroll into a mandatory snap track survives the measurement and keeps the reader's CSS (1.354312ms)
+✔ a snap track that cannot move hands snapping back at once instead of leaving it disabled (1.934482ms)
+✔ a vertical snap region is measured too, and a plain region is never restyled (1.650637ms)
+✔ the contents list leaves the flow before paint, and only for a scripting reader (1.635922ms)
+✔ a delivered static asset is excused, a missing response is not (0.568994ms)
+✔ scene evidence links are read from the product, and the retry needs them (1.09767ms)
+ℹ tests 104
+ℹ suites 0
+ℹ pass 103
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3317.805434
+
+✖ failing tests:
+
+test at tests/style-contract.test.mjs:864:1
+✖ reading layout wraps inset artwork and preserves accessible navigation (2.305541ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /<figcaption>Авторская иллюстрация · \{block.caption\}<\/figcaption>/. Input:
+
+  'import { Fragment, type ReactNode } from "react";\n' +
+    'import type { ProductionSource } from "@/lib/production-dossier";\n' +
+    'import { EvidenceBasisLine } from "@/components/evidence-basis";\n' +
+    'import { ReadingOutline } from "./reading-outline";\n' +
+    'import { DiveEntry } from "./dive-entry";\n' +
+    'import { StudyEntry } from "@/components/film-study/study-entry";\n' +
+    'import { SessionInvitation, type SessionInvite } from "@/components/film-session/session-invitation";\n' +
+    'import { ArticleTable } from "./article-table";\n' +
+    'import { ArticleContextSources } from "./article-context-sources";\n' +
+    'import { ArticleCorrectionTable } from "./article-correction-table";\n' +
+    'import Link from "next/link";\n' +
+    'import type {\n' +
+    '  ArticleBlock,\n' +
+    '  ArticleSection,\n' +
+    '  ArticleMeasurementRef,\n' +
+    '  EvidenceRecord,\n' +
+    '  FilmArticle,\n' +
+    '  FinalSynthesisModule,\n' +
+    '} from "@/lib/film-package";\n' +
+    'import { Breadcrumbs } from "@/components/breadcrumbs";\n' +
+    'import { illustrationView } from "@/data/film-illustrations";\n' +
+    'import { accessibleImageAlt } from "@/lib/presentation-labels";\n' +
+    'import { ClaimLedgerNote } from "@/components/claim-ledger-note";\n' +
+    'import type { ArticleMeasurementView, ArticleProjection } from "@/lib/film-article";\n' +
+    'import { articleReadingMinutes } from "@/lib/film-article";\n' +
+    'import { withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";\n' +
+    '\n' +
+    'type ArticleViewProps = {\n' +
+    '  article: FilmArticle;\n' +
+    '  /** Route slug of the film this article belongs to. */\n' +
+    '  filmSlug: string;\n' +
+    '  /**\n' +
+    "   * The film's own title, for the middle crumb. The article data carries a\n" +
+    '   * kicker ("Разбор / залоченное издание") and never the film title, so the\n' +
+    '   * page passes it in rather than the trail guessing from prose.\n' +
+    '   */\n' +
+    '  filmTitle: string;\n' +
+    '  projection: ArticleProjection;\n' +
+    '  synthesis?: FinalSynthesisModule;\n' +
+    '  spoilerLevel: SpoilerLevel;\n' +
+    '  /** Renders a measurement from the committed dataset, never from prose. */\n' +
+    '  describeMeasurement: (ref: ArticleMeasurementRef) => ArticleMeasurementView | undefined;\n' +
+    '  /** Master timecode formatter, supplied by the edition that owns the article. */\n' +
+    '  formatTimecode: (seconds: number) => string;\n' +
+    '  /**\n' +
+    "   * Module headings keyed by module id, so a section's analytical links read as\n" +
+    '   * titles rather than as ids. Supplied by the page from the package itself; the\n' +
+    "   * article data never repeats a module's own wording.\n" +
+    '   */\n' +
+    '  moduleHeadings?: Record<string, string>;\n' +
+    '  /**\n' +
+    '   * Evidence records by id, for the blocks that show their own proof. The\n' +
+    '   * article never stores a label or a timecode next to a claim: it stores the\n' +
+    '   * id, and the record decides what the reader sees.\n' +
+    '   */\n' +
+    '  evidenceById?: ReadonlyMap<string, EvidenceRecord>;\n' +
+    '  contextSourcesById?: ReadonlyMap<string, ProductionSource>;\n' +
+    '  /** Cinematic opening image carried down from the journal index. */\n' +
+    '  entryPlate?: ReactNode;\n' +
+    '  /** Optional scene-study invitation placed next to the paragraph that argues it. */\n' +
+    '  sceneStudyEntry?: { href: string; title: string; standfirst: string; anchorBlockId?: string };\n' +
+    '  /** Present only when the film has a validated research session. */\n' +
+    '  sessionInvite?: SessionInvite;\n' +
+    '  bondsInvite?: SessionInvite;\n' +
+    '};\n' +
+    '\n' +
+    '/** Original drawing. Keep visible provenance and the accessible alternative distinct from film stills. */\n' +
+    'function ArticleIllustration({\n' +
+    '  block,\n' +
+    '}: {\n' +
+    '  block: Extract<ArticleBlock, { kind: "illustration" }>;\n' +
+    '}) {\n' +
+    '  const view = illustrationView(block.assetId);\n' +
+    '  if (!view) return null;\n' +
+    '  return (\n' +
+    '    <figure id={block.id} className="articleIllustration" data-layout={block.layout ?? "wide"}>\n' +
+    '      <picture>\n' +
+    '        {view.sources.map((source) => (\n' +
+    '          <source key={source.type} srcSet={source.srcSet} sizes={view.sizes} type={source.type} />\n' +
+    '        ))}\n' +
+    '        <img\n' +
+    '          src={view.src}\n' +
+    '          srcSet={view.srcSet}\n' +
+    '          sizes={view.sizes}\n' +
+    '          alt={accessibleImageAlt(view.alt)}\n' +
+    '          width={view.width}\n' +
+    '          height={view.height}\n' +
+    '          loading="lazy"\n' +
+    '          decoding="async"\n' +
+    '        />\n' +
+    '      </picture>\n' +
+    '    </figure>\n' +
+    '  );\n' +
+    '}\n' +
+    '\n' +
+    'function MeasurementFigure({ view, text }: { view: ArticleMeasurementView; text: string }) {\n' +
+    '  return (\n' +
+    '    <figure className="articleMeasurement" aria-label={view.title}>\n' +
+    '      <div className="articleMeasurementHead">\n' +
+    '        <span className="microLabel">{view.title}</span>\n' +
+    '        <strong>{view.primary}</strong>\n' +
+    '      </div>\n' +
+    '      <div className="articleMeasurementBody">\n' +
+    '        <span>{view.secondary}</span>\n' +
+    '        <span>{view.detail}</span>\n' +
+    '      </div>\n' +
+    '      <figcaption>{text}</figcaption>\n' +
+    '    </figure>\n' +
+    '  );\n' +
+    '}\n' +
+    '\n' +
+    '/**\n' +
+    ' * Two readings of the same second, side by side, with the open question below.\n' +
+    ' *\n' +
+    ' * The panel deliberately has no winner row, no meter and no percentage: what a\n' +
+    ' * comparison of this kind can honestly deliver is the shape of the disagreement\n' +
+    ' * plus the proof each side stands on.\n' +
+    ' */\n' +
+    'function ArticleDuel({\n' +
+    '  block,\n' +
+    '  evidenceById,\n' +
+    '  filmSlug,\n' +
+    '  spoilerLevel,\n' +
+    '  formatTimecode,\n' +
+    '}: {\n' +
+    '  block: Extract<ArticleBlock, { kind: "duel" }>;\n' +
+    '  evidenceById?: ReadonlyMap<string, EvidenceRecord>;\n' +
+    '  filmSlug: string;\n' +
+    '  spoilerLevel: SpoilerLevel;\n' +
+    '  formatTimecode: (seconds: number) => string;\n' +
+    '}) {\n' +
+    '  return (\n' +
+    '    <section id={block.id} className="articleDuel" aria-label={block.label}>\n' +
+    '      <p className="articleDuelLabel">{block.label}</p>\n' +
+    '      <p className="articlePerspectiveHint">Откройте разные перспективы и сравните, что меняется в прочтении сцены.</p>\n' +
+    '      <h3 className="articleDuelQuestion">{block.question}</h3>\n' +
+    '      <div className="articleDuelSides">\n' +
+    '        {block.sides.map((side) => (\n' +
+    '          <details className="articleDuelSide" key={side.id} id={side.id}>\n' +
+    '            <summary>{side.label}</summary>\n' +
+    '            <p>{side.reading}</p>\n' +
+    '            <ul className="articleDuelEvidence" aria-label="Опора этой стороны">\n' +
+    '              {side.evidenceIds.map((id) => {\n' +
+    '                const record = evidenceById?.get(id);\n' +
+    '                if (!record) return null;\n' +
+    '                return (\n' +
+    '                  <li key={id}>\n' +
+    '                    <a href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>\n' +
+    '                      {record.timestampSeconds !== undefined ? (\n' +
+    '                        <span className="articleDuelTime">{formatTimecode(record.timestampSeconds)} · </span>\n' +
+    '                      ) : null}\n' +
+    '                      {record.label}\n' +
+    '                    </a>\n' +
+    '                  </li>\n' +
+    '                );\n' +
+    '              })}\n' +
+    '            </ul>\n' +
+    '          </details>\n' +
+    '        ))}\n' +
+    '      </div>\n' +
+    '      <p className="articleDuelOpen">\n' +
+    '        <span className="microLabel">Остаётся открытым</span>\n' +
+    '        {block.open}\n' +
+    '      </p>\n' +
+    '    </section>\n' +
+    '  );\n' +
+    '}\n' +
+    '\n' +
+    'function ArticleBlockView({\n' +
+    '  block,\n' +
+    '  filmSlug,\n' +
+    '  spoilerLevel,\n' +
+    '  describeMeasurement,\n' +
+    '  evidenceById,\n' +
+    '  contextSourcesById,\n' +
+    '  formatTimecode,\n' +
+    '}: {\n' +
+    '  block: ArticleBlock;\n' +
+    '  filmSlug: string;\n' +
+    '  spoilerLevel: SpoilerLevel;\n' +
+    '  describeMeasurement: ArticleViewProps["describeMeasurement"];\n' +
+    '  evidenceById?: ReadonlyMap<string, EvidenceRecord>;\n' +
+    '  contextSourcesById?: ReadonlyMap<string, ProductionSource>;\n' +
+    '  formatTimecode: (seconds: number) => string;\n' +
+    '  sessionInvite?: SessionInvite;\n' +
+    '  bondsInvite?: SessionInvite;\n' +
+    '}) {\n' +
+    '  switch (block.kind) {\n' +
+    '    case "duel":\n' +
+    '      return <ArticleDuel block={block} evidenceById={evidenceById} filmSlug={filmSlug} spoilerLevel={spoilerLevel} formatTimecode={formatTimecode} />;\n' +
+    '    case "paragraph": {\n' +
+    '      const records = (ids: string[]) => ids.flatMap((id) => {\n' +
+    '        const record = evidenceById?.get(id);\n' +
+    '        return record ? [record] : [];\n' +
+    '      });\n' +
+    '      const supports = records(block.support?.evidenceIds ?? []);\n' +
+    '      const counter = records(block.support?.counterevidenceIds ?? []);\n' +
+    '      return (\n' +
+    '        <>\n' +
+    '          <p id={block.id} data-reading-block className="articleParagraph">{block.text}</p>\n' +
+    '          <ClaimLedgerNote support={block.support} evidenceById={evidenceById} />\n' +
+    '          {supports.length || counter.length ? (\n' +
+    '            <details className="articleSupport">\n' +
+    '              <summary>Сцена и источники</summary>\n' +
+    '              <ul>\n' +
+    '                {[...supports.map(record => ({ record, counter: false })), ...counter.map(record => ({ record, counter: true }))].map(({ record, counter }, index) => (\n' +
+    '                  <li key={index}>\n' +
+    '                    <span>{record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)}</span>\n' +
+    '                    <div>\n' +
+    '                      <a href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>{counter ? "Контрдовод: " : ""}{record.label}</a>\n' +
+    '                      <p>{record.observation}</p>\n' +
+    '                      {record.basis ? <EvidenceBasisLine basis={record.basis} /> : <small>Материал проверки не записан.</small>}\n' +
+    '                      {record.id === "truman-ev-rain" && filmSlug === "the-truman-show" ? <a href="https://github.com/FedorMilovanov/DeepMovieReview/blob/main/docs/72-FILM-001-DIRECT-MASTER-RECHECK.md">Дополнительная сверка оригинала от 4 ноября 2026 года</a> : null}\n' +
+    '                    </div>\n' +
+    '                  </li>\n' +
+    '                ))}\n' +
+    '              </ul>\n' +
+    '            </details>\n' +
+    '          ) : null}\n' +
+    '          <ArticleContextSources ids={block.contextSourceIds} sources={contextSourcesById} />\n' +
+    '        </>\n' +
+    '      );\n' +
+    '    }\n' +
+    '    case "aside":\n' +
+    '      return (\n' +
+    '        <aside id={block.id} className="articleAside" role="note" aria-label={block.label}>\n' +
+    '          <p className="microLabel">{block.label}</p>\n' +
+    '          <p>{block.text}</p>\n' +
+    '        </aside>\n' +
+    '      );\n' +
+    '    case "illustration":\n' +
+    '      return <ArticleIllustration block={block} />;\n' +
+    '    case "subhead":\n' +
+    '      return <h3 id={block.id} className="articleSubhead">{block.text}</h3>;\n' +
+    '    case "pullquote":\n' +
+    '      return (\n' +
+    '        <blockquote id={block.id} className="articlePullquote">\n' +
+    '          <p>{block.text}</p>\n' +
+    '          {block.attribution ? <cite>{block.attribution}</cite> : null}\n' +
+    '        </blockquote>\n' +
+    '      );\n' +
+    '    case "timeline": {\n' +
+    '      function anchorDetail(item: Extract<ArticleBlock, { kind: "timeline" }>["items"][number]) {\n' +
+    '        const record = evidenceById?.get(item.evidence'... 17534 more characters
+
+      at TestContext.<anonymous> (file:///tmp/dmr-caption-contract/tests/style-contract.test.mjs:876:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'import { Fragment, type ReactNode } from "react";\nimport type { ProductionSource } from "@/lib/production-dossier";\nimport { EvidenceBasisLine } from "@/components/evidence-basis";\nimport { ReadingOutline } from "./reading-outline";\nimport { DiveEntry } from "./dive-entry";\nimport { StudyEntry } from "@/components/film-study/study-entry";\nimport { SessionInvitation, type SessionInvite } from "@/components/film-session/session-invitation";\nimport { ArticleTable } from "./article-table";\nimport { ArticleContextSources } from "./article-context-sources";\nimport { ArticleCorrectionTable } from "./article-correction-table";\nimport Link from "next/link";\nimport type {\n  ArticleBlock,\n  ArticleSection,\n  ArticleMeasurementRef,\n  EvidenceRecord,\n  FilmArticle,\n  FinalSynthesisModule,\n} from "@/lib/film-package";\nimport { Breadcrumbs } from "@/components/breadcrumbs";\nimport { illustrationView } from "@/data/film-illustrations";\nimport { accessibleImageAlt } from "@/lib/presentation-labels";\nimport { ClaimLedgerNote } from "@/components/claim-ledger-note";\nimport type { ArticleMeasurementView, ArticleProjection } from "@/lib/film-article";\nimport { articleReadingMinutes } from "@/lib/film-article";\nimport { withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";\n\ntype ArticleViewProps = {\n  article: FilmArticle;\n  /** Route slug of the film this article belongs to. */\n  filmSlug: string;\n  /**\n   * The film\'s own title, for the middle crumb. The article data carries a\n   * kicker ("Разбор / залоченное издание") and never the film title, so the\n   * page passes it in rather than the trail guessing from prose.\n   */\n  filmTitle: string;\n  projection: ArticleProjection;\n  synthesis?: FinalSynthesisModule;\n  spoilerLevel: SpoilerLevel;\n  /** Renders a measurement from the committed dataset, never from prose. */\n  describeMeasurement: (ref: ArticleMeasurementRef) => ArticleMeasurementView | undefined;\n  /** Master timecode formatter, supplied by the edition that owns the article. */\n  formatTimecode: (seconds: number) => string;\n  /**\n   * Module headings keyed by module id, so a section\'s analytical links read as\n   * titles rather than as ids. Supplied by the page from the package itself; the\n   * article data never repeats a module\'s own wording.\n   */\n  moduleHeadings?: Record<string, string>;\n  /**\n   * Evidence records by id, for the blocks that show their own proof. The\n   * article never stores a label or a timecode next to a claim: it stores the\n   * id, and the record decides what the reader sees.\n   */\n  evidenceById?: ReadonlyMap<string, EvidenceRecord>;\n  contextSourcesById?: ReadonlyMap<string, ProductionSource>;\n  /** Cinematic opening image carried down from the journal index. */\n  entryPlate?: ReactNode;\n  /** Optional scene-study invitation placed next to the paragraph that argues it. */\n  sceneStudyEntry?: { href: string; title: string; standfirst: string; anchorBlockId?: string };\n  /** Present only when the film has a validated research session. */\n  sessionInvite?: SessionInvite;\n  bondsInvite?: SessionInvite;\n};\n\n/** Original drawing. Keep visible provenance and the accessible alternative distinct from film stills. */\nfunction ArticleIllustration({\n  block,\n}: {\n  block: Extract<ArticleBlock, { kind: "illustration" }>;\n}) {\n  const view = illustrationView(block.assetId);\n  if (!view) return null;\n  return (\n    <figure id={block.id} className="articleIllustration" data-layout={block.layout ?? "wide"}>\n      <picture>\n        {view.sources.map((source) => (\n          <source key={source.type} srcSet={source.srcSet} sizes={view.sizes} type={source.type} />\n        ))}\n        <img\n          src={view.src}\n          srcSet={view.srcSet}\n          sizes={view.sizes}\n          alt={accessibleImageAlt(view.alt)}\n          width={view.width}\n          height={view.height}\n          loading="lazy"\n          decoding="async"\n        />\n      </picture>\n    </figure>\n  );\n}\n\nfunction MeasurementFigure({ view, text }: { view: ArticleMeasurementView; text: string }) {\n  return (\n    <figure className="articleMeasurement" aria-label={view.title}>\n      <div className="articleMeasurementHead">\n        <span className="microLabel">{view.title}</span>\n        <strong>{view.primary}</strong>\n      </div>\n      <div className="articleMeasurementBody">\n        <span>{view.secondary}</span>\n        <span>{view.detail}</span>\n      </div>\n      <figcaption>{text}</figcaption>\n    </figure>\n  );\n}\n\n/**\n * Two readings of the same second, side by side, with the open question below.\n *\n * The panel deliberately has no winner row, no meter and no percentage: what a\n * comparison of this kind can honestly deliver is the shape of the disagreement\n * plus the proof each side stands on.\n */\nfunction ArticleDuel({\n  block,\n  evidenceById,\n  filmSlug,\n  spoilerLevel,\n  formatTimecode,\n}: {\n  block: Extract<ArticleBlock, { kind: "duel" }>;\n  evidenceById?: ReadonlyMap<string, EvidenceRecord>;\n  filmSlug: string;\n  spoilerLevel: SpoilerLevel;\n  formatTimecode: (seconds: number) => string;\n}) {\n  return (\n    <section id={block.id} className="articleDuel" aria-label={block.label}>\n      <p className="articleDuelLabel">{block.label}</p>\n      <p className="articlePerspectiveHint">Откройте разные перспективы и сравните, что меняется в прочтении сцены.</p>\n      <h3 className="articleDuelQuestion">{block.question}</h3>\n      <div className="articleDuelSides">\n        {block.sides.map((side) => (\n          <details className="articleDuelSide" key={side.id} id={side.id}>\n            <summary>{side.label}</summary>\n            <p>{side.reading}</p>\n            <ul className="articleDuelEvidence" aria-label="Опора этой стороны">\n              {side.evidenceIds.map((id) => {\n                const record = evidenceById?.get(id);\n                if (!record) return null;\n                return (\n                  <li key={id}>\n                    <a href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>\n                      {record.timestampSeconds !== undefined ? (\n                        <span className="articleDuelTime">{formatTimecode(record.timestampSeconds)} · </span>\n                      ) : null}\n                      {record.label}\n                    </a>\n                  </li>\n                );\n              })}\n            </ul>\n          </details>\n        ))}\n      </div>\n      <p className="articleDuelOpen">\n        <span className="microLabel">Остаётся открытым</span>\n        {block.open}\n      </p>\n    </section>\n  );\n}\n\nfunction ArticleBlockView({\n  block,\n  filmSlug,\n  spoilerLevel,\n  describeMeasurement,\n  evidenceById,\n  contextSourcesById,\n  formatTimecode,\n}: {\n  block: ArticleBlock;\n  filmSlug: string;\n  spoilerLevel: SpoilerLevel;\n  describeMeasurement: ArticleViewProps["describeMeasurement"];\n  evidenceById?: ReadonlyMap<string, EvidenceRecord>;\n  contextSourcesById?: ReadonlyMap<string, ProductionSource>;\n  formatTimecode: (seconds: number) => string;\n  sessionInvite?: SessionInvite;\n  bondsInvite?: SessionInvite;\n}) {\n  switch (block.kind) {\n    case "duel":\n      return <ArticleDuel block={block} evidenceById={evidenceById} filmSlug={filmSlug} spoilerLevel={spoilerLevel} formatTimecode={formatTimecode} />;\n    case "paragraph": {\n      const records = (ids: string[]) => ids.flatMap((id) => {\n        const record = evidenceById?.get(id);\n        return record ? [record] : [];\n      });\n      const supports = records(block.support?.evidenceIds ?? []);\n      const counter = records(block.support?.counterevidenceIds ?? []);\n      return (\n        <>\n          <p id={block.id} data-reading-block className="articleParagraph">{block.text}</p>\n          <ClaimLedgerNote support={block.support} evidenceById={evidenceById} />\n          {supports.length || counter.length ? (\n            <details className="articleSupport">\n              <summary>Сцена и источники</summary>\n              <ul>\n                {[...supports.map(record => ({ record, counter: false })), ...counter.map(record => ({ record, counter: true }))].map(({ record, counter }, index) => (\n                  <li key={index}>\n                    <span>{record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)}</span>\n                    <div>\n                      <a href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>{counter ? "Контрдовод: " : ""}{record.label}</a>\n                      <p>{record.observation}</p>\n                      {record.basis ? <EvidenceBasisLine basis={record.basis} /> : <small>Материал проверки не записан.</small>}\n                      {record.id === "truman-ev-rain" && filmSlug === "the-truman-show" ? <a href="https://github.com/FedorMilovanov/DeepMovieReview/blob/main/docs/72-FILM-001-DIRECT-MASTER-RECHECK.md">Дополнительная сверка оригинала от 4 ноября 2026 года</a> : null}\n                    </div>\n                  </li>\n                ))}\n              </ul>\n            </details>\n          ) : null}\n          <ArticleContextSources ids={block.contextSourceIds} sources={contextSourcesById} />\n        </>\n      );\n    }\n    case "aside":\n      return (\n        <aside id={block.id} className="articleAside" role="note" aria-label={block.label}>\n          <p className="microLabel">{block.label}</p>\n          <p>{block.text}</p>\n        </aside>\n      );\n    case "illustration":\n      return <ArticleIllustration block={block} />;\n    case "subhead":\n      return <h3 id={block.id} className="articleSubhead">{block.text}</h3>;\n    case "pullquote":\n      return (\n        <blockquote id={block.id} className="articlePullquote">\n          <p>{block.text}</p>\n          {block.attribution ? <cite>{block.attribution}</cite> : null}\n        </blockquote>\n      );\n    case "timeline": {\n      function anchorDetail(item: Extract<ArticleBlock, { kind: "timeline" }>["items"][number]) {\n        const record = evidenceById?.get(item.evidence'... 17534 more characters,
+    expected: /<figcaption>Авторская иллюстрация · \{block.caption\}<\/figcaption>/,
+    operator: 'match',
+    diff: 'simple'
+  }
