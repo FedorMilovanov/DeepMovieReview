@@ -1,0 +1,72 @@
+# src/lib/dive-opening.ts:15,27 — the two gates, measured on this branch (2026-12-07)
+
+## 1. What the gates are
+getDiveFear and getDiveMemory both begin with the same line:
+  if (!getDiveOpening(filmPackage) || !canRevealSpoiler(spoilerLevel, "MINOR")) return undefined;
+The route (src/app/films/[slug]/dive/page.tsx) calls notFound() when getDiveOpening is undefined, so the first
+clause cannot be reached through the route. The second clause is the rooms' minimum level.
+
+## 2. Four variants through the real gates
+typecheck, lint, npm test (186 Node + 265 regression), preview build, and the rendered HTML of
+/films/the-truman-show/dive?legacy=1 at NONE / MINOR / FULL (scripts stripped, build id normalised, sha256 prefix and length)
+
+variant      typecheck  lint  npm test      build  NONE html               MINOR html              FULL html
+original     0          0     0 failures    0      236b73c5fcea0413 15321  a2476aac7dea1f05 28332  7f7db2f867662ebc 28330
+no-opening   0          0     0 failures    0      identical              identical              identical
+no-level     0          0     0 failures    0      identical              identical              identical
+neither      0          0     0 failures    0      identical              identical              identical
+
+## 3. Why: the canonical records and the registry invariant
+truman-ev-drowning, -ferry, -poster (FEAR) and -album, -fiji (MEMORY) are all MINOR in
+src/data/films/the-truman-show-canonical-evidence.ts, and the per-record filter
+canRevealSpoiler(spoilerLevel, record.spoilerLevel) excludes them at NONE.
+Setting those five records to NONE in that file does not build:
+  Invalid film registry:
+  - the-truman-show: evidence/truman-ev-album: spoiler level "NONE" cannot be lower than scene "truman-sc-no-place-like-home" level "MINOR".
+  - the-truman-show: evidence/truman-ev-fiji: spoiler level "NONE" cannot be lower than scene "truman-sc-lauren-sylvia" level "MINOR".
+  - the-truman-show: evidence/truman-ev-poster: spoiler level "NONE" cannot be lower than scene "truman-sc-travelers-beware" level "MINOR".
+  (src/lib/film-package-integrity.ts:1027)
+
+## 4. Which test can tell the gates from the data
+Compiled with tsconfig.tests.json and run through scripts/test-path-alias.cjs, as the regression runner does:
+
+  import test from "node:test";
+  import assert from "node:assert/strict";
+  import { getDiveFear, getDiveMemory, getDiveOpening } from "@/lib/dive-opening";
+  import { getFilmPackageBySlug } from "@/data/film-registry";
+  import type { FilmPackage } from "@/lib/film-package";
+
+  const real = getFilmPackageBySlug("the-truman-show") as FilmPackage;
+  const ids = ["truman-ev-drowning", "truman-ev-ferry", "truman-ev-poster", "truman-ev-album", "truman-ev-fiji"];
+
+  test("real package: no fear or memory at NONE, both at MINOR", () => {
+    assert.equal(getDiveFear(real, "NONE"), undefined);
+    assert.equal(getDiveMemory(real, "NONE"), undefined);
+    assert.ok(getDiveFear(real, "MINOR"));
+    assert.ok(getDiveMemory(real, "MINOR"));
+  });
+
+  test("synthetic package with the five records at NONE: the rooms stay closed at NONE", () => {
+    const synthetic: FilmPackage = {
+      ...real,
+      evidence: real.evidence?.map(record => ids.includes(record.id) ? { ...record, spoilerLevel: "NONE" as const } : record),
+    };
+    assert.ok(getDiveOpening(synthetic), "the opening does not depend on those five records");
+    assert.equal(getDiveFear(synthetic, "NONE"), undefined);
+    assert.equal(getDiveMemory(synthetic, "NONE"), undefined);
+    assert.ok(getDiveFear(synthetic, "MINOR"));
+    assert.ok(getDiveMemory(synthetic, "MINOR"));
+  });
+
+with the gates:     2/2 pass
+without the gates:  1/2 — the synthetic test fails; getDiveFear(synthetic, "NONE") returns the three observations.
+The real-package test passes in both variants.
+
+## 5. Reading
+- The gates have no observable effect on the real package at any spoiler level, and the registry keeps the
+  records from reaching the state where they would matter without an editorial change to the scenes' levels.
+- A test on the real package documents the behaviour but cannot justify the gates: it is green either way.
+- A test on a synthetic package is the only one that fails when the gates are removed. It pins the rule
+  "these rooms require MINOR whatever the records say".
+- Nothing in src/ was changed for this measurement; the spike test was compiled and run outside the suite
+  and deleted afterwards.
