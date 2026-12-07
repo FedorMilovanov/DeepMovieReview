@@ -6438,6 +6438,15 @@ test("production preview content is available only after an exact opt-in", async
   }
 });
 
+test("film index evaluates the preview gate at request time, not during prerendering", () => {
+  const source = readFileSync("src/app/films/page.tsx", "utf8");
+  assert.match(
+    source,
+    /export const dynamic\s*=\s*["']force-dynamic["']\s*;/,
+    "a build-time static index can expose draft rows when runtime preview access is disabled",
+  );
+});
+
 test("the stills off switch cannot be bypassed by preview content", async () => {
   const previousSwitch = process.env.DMR_FILM_STILLS_ENABLED;
   const previousPreview = process.env.DMR_PREVIEW_CONTENT_ENABLED;
