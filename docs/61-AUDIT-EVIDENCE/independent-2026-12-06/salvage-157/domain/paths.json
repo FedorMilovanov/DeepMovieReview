@@ -1,0 +1,97 @@
+{
+  "candidate": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "source": "577108c2418ad8088df4cb356b8bd130f9d48e6c",
+  "count": 15,
+  "rows": [
+    {
+      "status": "M",
+      "path": "src/lib/content.ts",
+      "candidateBlob": "307cfef2204f32f65a71cb52d227aa047f0f7c4b",
+      "sourceBlob": "cf37560a2b5b972c2f244e73a37afeec87b5066f"
+    },
+    {
+      "status": "D",
+      "path": "src/lib/evidence-audit.ts",
+      "candidateBlob": "2e48c989c077b5be0a8f0f9542079b2997cb250e",
+      "sourceBlob": null
+    },
+    {
+      "status": "M",
+      "path": "src/lib/evidence-reliability.ts",
+      "candidateBlob": "b6e5b8c5d42ed1d86fb492ff99d3e62c94e35ab6",
+      "sourceBlob": "15fd732d34c8d7fd880a86a318db6d8f80a5b4e9"
+    },
+    {
+      "status": "M",
+      "path": "src/lib/evidence-review.ts",
+      "candidateBlob": "cabbc1cbfd142b3ef898b8c30d057a3228a86b63",
+      "sourceBlob": "99749310893b702c2d42c4d14b460290f9c05df7"
+    },
+    {
+      "status": "M",
+      "path": "src/lib/film-package.ts",
+      "candidateBlob": "62a268c8c13eabe896ba603941cbad449e53eb0b",
+      "sourceBlob": "eeb11fa05008364340c0bd8389d6e0518dd3223c"
+    },
+    {
+      "status": "D",
+      "path": "src/lib/film-session.ts",
+      "candidateBlob": "fd60d8303b05f257282cf36f4cd646a0e7e4b545",
+      "sourceBlob": null
+    },
+    {
+      "status": "A",
+      "path": "src/lib/hero-scene.ts",
+      "candidateBlob": null,
+      "sourceBlob": "466a51849646ce1cab979d163814197df37aa33a"
+    },
+    {
+      "status": "M",
+      "path": "src/lib/page-metadata.ts",
+      "candidateBlob": "e09ec61bdd1dc5fe05092a45cdffd780a77fad8a",
+      "sourceBlob": "ffa267e436350790ff2066bdfd45467e67894f07"
+    },
+    {
+      "status": "M",
+      "path": "src/lib/presentation-labels.ts",
+      "candidateBlob": "8296103c1d08169930507c149d8ad57de0faf3b9",
+      "sourceBlob": "8f0cfb80fc7ea4a5751c61030f7d69715125b67c"
+    },
+    {
+      "status": "D",
+      "path": "src/lib/reading-outline-handover.ts",
+      "candidateBlob": "1abf3b200db559e1d751dec3a7696c11fee4c7e3",
+      "sourceBlob": null
+    },
+    {
+      "status": "M",
+      "path": "src/lib/site-indexing.ts",
+      "candidateBlob": "e1418bd8d570710ebd129dc10f83fec44ef3c86a",
+      "sourceBlob": "5befb3b75df92ab1986a550a9b1448f6d3b2355c"
+    },
+    {
+      "status": "M",
+      "path": "src/lib/site-publication-policy.ts",
+      "candidateBlob": "648e9c9923cced07f270dc5d105e7e40d03b406c",
+      "sourceBlob": "e5cd090bbe2c510259223ba08802217fcc664c7f"
+    },
+    {
+      "status": "M",
+      "path": "src/lib/spoilers.ts",
+      "candidateBlob": "cb1e84b9811b07d89a216afb9ca5dac83cf20179",
+      "sourceBlob": "ba4cfc5ab3038327013a84d8c755109eeef6bfb7"
+    },
+    {
+      "status": "D",
+      "path": "src/lib/stated-confidence-reach.ts",
+      "candidateBlob": "0ca92a97a217ea0ad0ac368b5300c317f4c1025f",
+      "sourceBlob": null
+    },
+    {
+      "status": "M",
+      "path": "src/lib/visual-assets.ts",
+      "candidateBlob": "5519e74f1d8d5bcbfca0f93e754a0809c7659633",
+      "sourceBlob": "fc5aafb19c810a3644a62b8734103a8c9fe31e0b"
+    }
+  ]
+}

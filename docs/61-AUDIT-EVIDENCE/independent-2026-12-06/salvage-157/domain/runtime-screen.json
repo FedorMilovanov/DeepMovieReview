@@ -1,0 +1,23 @@
+{
+  "results": {
+    "candidate": {
+      "ref": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+      "seen": 1,
+      "unsigned": 1,
+      "hasAccessibleAltHelper": true,
+      "revealCombinationsPassed": 25,
+      "hasReaderLevelNames": true,
+      "hasUnusedNextLevelHelper": false
+    },
+    "source": {
+      "ref": "577108c2418ad8088df4cb356b8bd130f9d48e6c",
+      "seen": 1,
+      "unsigned": null,
+      "hasAccessibleAltHelper": false,
+      "revealCombinationsPassed": 25,
+      "hasReaderLevelNames": false,
+      "hasUnusedNextLevelHelper": true
+    }
+  },
+  "limits": "Real pure-helper runtime screen only. No browser, product transfer, AT or independent acceptance."
+}

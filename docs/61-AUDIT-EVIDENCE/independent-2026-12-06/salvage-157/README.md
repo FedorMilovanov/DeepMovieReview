@@ -1,4 +1,4 @@
-# PROVENANCE — selective #157 salvage, current ledger (checkpoints 1–3)
+# PROVENANCE — selective #157 salvage, current ledger (checkpoints 1–5)
 
 ## Authority and boundaries
 
@@ -126,3 +126,8 @@ Full candidate npm test is **not green**: first archive run 173/178 because Git 
 `cutoff/inventory.py` regenerates exact 18-path late-tail disposition and asserts seven complete candidate blob matches plus two partial-equivalence claims. Every differing path has explicit hunk decisions; useful native shutdown/timing/AT deltas remain unresolved owner work, not generic wholesale rejection. Alpha254 and app-wide Simulator cleanup remain rejected; current reader gate is preserved. The runner addition and caption expectation are the only newly selected changes. This closes the **18-path post-cutoff disposition**, not full 231-entry semantic salvage. Earlier inventory's 19-path statement was wrong and is corrected here.
 
 Replay order on a disposable exact candidate: captions/candidate-caption-only.patch, cutoff/candidate-caption-contract.patch, cutoff/candidate-security-runner.patch. Security test file already exists there. Run `node --test tests/style-contract.test.mjs tests/workflow-security-contract.test.mjs`; negative-controls.py defaults to /tmp/dmr-caption-contract and uses Node24 via npm. No product integration, browser/hydration/geometry/CLS/AT/native/independent acceptance; **HOLD** remains. MAX sole integrator. No other refs written.
+
+
+## Checkpoint 5 — domain-library review, no product transfer
+
+Reviewed all **15 differing src/lib paths** between exact candidate/source: [domain/README.md](domain/README.md), exact blob inventory in domain/paths.json. Real Node24 imports of exact helpers reproduce source loss of unsigned-review count and accessible-alt helper; candidate alt idempotence/non-generated behavior and both 25-combination spoiler predicates pass. Source nextSpoilerLevel passes five boundary cases but has no consumer; not landed as dead code. Preserve candidate audit/session/handover contracts and provenance; hero preference, OG image and indexing-policy conflict remain deliberate owner decisions, not rejected for filename overlap. Table distinguishes runtime witnesses from static semantic review. No new application changes. Full salvage/context review incomplete; HOLD remains.
