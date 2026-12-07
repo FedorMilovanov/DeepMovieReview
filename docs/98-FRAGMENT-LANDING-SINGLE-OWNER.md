@@ -297,6 +297,29 @@ longer a defect in the product or in the audit. Its history on this PR, in order
    on the isolated retry device. That job's logs and artifacts are not
    downloadable from this sandbox, so the cause of *that* run is not claimed.
 3. **Runs 3 and 4** cancelled it with zero steps and no runner ever assigned.
+4. **Run 5 finally got a runner** (run 47924552060, 16 steps) and proved the
+   barrier was worth adding: it got past the readiness wait, created a real
+   SafariDriver session, built the app, and reached the settle loop. It failed
+   there — and the failure was arithmetic, not flakiness:
+
+   > `SafariDriver POST /session/.../execute/sync: The operation was aborted due to timeout`
+
+   One `execute` is allowed 60 s (`safariRequestTimeout`) while the whole settle
+   loop is bounded to 45 s (`waitForStableNativeTarget`'s default). The loop
+   checked its deadline *before* awaiting a read free to run 15 s past it, so the
+   guard could not prevent the read it was guarding. The abort was thrown inside
+   the `await`, escaped the loop, and discarded every observation collected so
+   far — which is why the annotation carried a bare driver timeout with no settle
+   history to read. Each read is now raced against the remaining budget; an
+   expired read is recorded as expired and never counted toward stability, so
+   nothing is relaxed. Proven both ways: against the pre-fix code the new suite
+   never completes (the unbounded read hangs it out), against the fix it is 4/4
+   in under a second.
+
+   The job also demonstrated its own fallback honestly: after the driver failure
+   it attempted the independent XCUITest, which reported `spawnSync xcrun
+   ETIMEDOUT`, and the annotation states plainly that no cause or current pass is
+   inferred rather than dressing that up as evidence.
 
 A one-line docs commit tested whether the cancellations were a job-start-delay
 effect — if the macOS jobs simply started too late to fit their budget, a run
@@ -319,6 +342,14 @@ not a code failure. That is stated as the plausible reading, not as a diagnosis:
 the job emits no log line at all, and a job that never starts cannot be diagnosed
 from its own output. Everything this branch changed in that job is the readiness
 barrier above; the XCTest timeout in run 2 remains unexplained by this work.
+
+A second job failed in the same run and is **not** attributable to this branch:
+`Actual AT (macos-15)` passed on run 47924552060's predecessor and failed here on
+`structural heading navigation` — VoiceOver reported `Heading not found` and the
+audit asserted the real spoken output rather than accepting the rotor. The two
+commits between those runs touched `docs/` and one test file, with zero changes to
+`src/` or `scripts/`, so this is a real-AT flake in a step this work did not
+modify, and it failed closed. It is left as recorded, not explained away.
 
 Not run here, and therefore not claimed: `assistive-audit` (needs native
 assistive technology), `ios-safari-audit` (needs macOS), CodeQL, and the Firefox
