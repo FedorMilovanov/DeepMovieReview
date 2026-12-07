@@ -1,4 +1,5 @@
 import { ArticleContextSources } from "../src/components/film-article/article-context-sources";
+import { visualAssetManifests } from "../src/data/visual-assets";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ArticleTable } from "../src/components/film-article/article-table";
@@ -25,7 +26,7 @@ const { readStylesheet } = createRequire(`${process.cwd()}/package.json`)(
 ) as { readStylesheet: (path: string) => string };
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { projectFilmComparison, projectFilmModule } from "../src/lib/film-module-projection";
 import { filmStillsServable, publishedFilmStillsEnabled } from "../src/data/site-config";
 import { trumanArticleStills } from "../src/data/films/the-truman-show-stills";
@@ -8481,4 +8482,43 @@ test("routes and presentation read film data only through the registry, never ra
   const registry = readFileSync("src/data/film-registry.ts", "utf8");
   assert.ok(/export\s*\{\s*getProductionDossier\s*\}|export\s+function\s+getProductionDossier|export\s+const\s+getProductionDossier/.test(registry),
     "film-registry.ts must expose getProductionDossier so routes have a sanctioned door to dossiers");
+});
+
+// Media-registry contract: the registry is the product's promise that these
+// files exist and are these bytes. A shipped variant pointing at a missing
+// file is a broken image no gate would notice; a byteSize that drifts from
+// disk means the manifest stopped being evidence. Covers every manifest in
+// the canonical aggregate - home art, share art, production covers, master
+// strips, observatory art - and every file pointer in one (variants, depth
+// maps, segmentation masks). A manifest whose files are intentionally not
+// shipped must declare provenance.sourceKind "fixture"; anything else must
+// resolve on disk.
+test("every registered visual asset variant resolves on disk with its declared byte size", () => {
+  const missing: string[] = [];
+  const sizeMismatch: string[] = [];
+  let checked = 0;
+  for (const manifest of visualAssetManifests) {
+    const pointers = [
+      ...manifest.variants.map((variant) => ({ id: variant.id, src: variant.src, byteSize: variant.byteSize })),
+      ...(manifest.depthMap ? [{ id: manifest.depthMap.id, src: manifest.depthMap.src, byteSize: manifest.depthMap.byteSize }] : []),
+      ...(manifest.masks ?? []).map((mask) => ({ id: mask.id, src: mask.src, byteSize: undefined })),
+    ];
+    for (const pointer of pointers) {
+      checked += 1;
+      const path = `public${pointer.src}`;
+      if (!existsSync(path)) {
+        if (manifest.provenance.sourceKind !== "fixture") {
+          missing.push(`${manifest.id}/${pointer.id} -> ${pointer.src}`);
+        }
+        continue;
+      }
+      if (pointer.byteSize !== undefined && statSync(path).size !== pointer.byteSize) {
+        sizeMismatch.push(`${manifest.id}/${pointer.id} -> ${pointer.src}: declared ${pointer.byteSize}, on disk ${statSync(path).size}`);
+      }
+    }
+  }
+  assert.ok(checked >= 20, `the aggregate registry must list its file pointers, saw ${checked}`);
+  assert.deepEqual(missing, [],
+    "a shipped manifest must point at real files; unshipped placeholder files are only allowed behind sourceKind \"fixture\"");
+  assert.deepEqual(sizeMismatch, [], "a declared byteSize must match the bytes on disk");
 });

@@ -126,7 +126,7 @@ export const trumanMakingCoverAsset: VisualAssetManifest = {
       format: "avif",
       width: 1280,
       height: 720,
-      byteSize: 73318,
+      byteSize: 72908,
     },
     {
       id: "truman-making-display-1280",
@@ -144,7 +144,7 @@ export const trumanMakingCoverAsset: VisualAssetManifest = {
       format: "avif",
       width: 1600,
       height: 900,
-      byteSize: 113918,
+      byteSize: 113481,
     },
     {
       id: "truman-making-master-1600",
