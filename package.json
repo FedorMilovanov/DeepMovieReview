@@ -12,6 +12,7 @@
     "audit:truman-source": "node scripts/verify-truman-paramount.mjs",
     "audit:styles": "node scripts/style-contract.mjs",
     "audit:style-parity": "node scripts/style-fingerprint.mjs",
+    "audit:style-render": "node scripts/style-regression-snapshot.mjs",
     "audit:film001": "node scripts/film001-audit.mjs",
     "audit:evidence": "node scripts/evidence-confidence-report.mjs",
     "audit:homepage": "node scripts/homepage-audit.mjs",
