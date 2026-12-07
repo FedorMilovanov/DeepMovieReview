@@ -656,6 +656,12 @@ test("rendered contrast bounds use every background pixel, not averages or round
   assert.deepEqual(result.worstBackground.rgb, [255, 255, 255]);
   assert.ok(contrast([255, 255, 255, 0.5], [0, 0, 0]) < 6);
   assert.throws(() => rectangleContrast(image, { x: 0, y: 0, width: 2, height: 1 }, [255, 255, 255, 0]));
+  // WebKit subpixel edge: alpha 254 is accepted with safe compositing, alpha < 254 is rejected.
+  const webkitEdgeImage = { width: 1, height: 1, data: Buffer.from([255, 255, 255, 254]) };
+  const edgeResult = rectangleContrast(webkitEdgeImage, { x: 0, y: 0, width: 1, height: 1 }, [0, 0, 0, 1]);
+  assert.ok(edgeResult.minimum > 20);
+  const transparentImage = { width: 1, height: 1, data: Buffer.from([255, 255, 255, 253]) };
+  assert.throws(() => rectangleContrast(transparentImage, { x: 0, y: 0, width: 1, height: 1 }, [0, 0, 0, 1]), /Background PNG must be opaque/);
 });
 
 test("contrast background isolation preserves color/currentColor paint and restores inline style", async () => {
@@ -1289,4 +1295,42 @@ test("cold-anchor stress configuration is explicit, bounded and does not relax g
     assert.throws(() => anchorComparisonSettings(env), /Invalid cold-anchor/);
   }
   assert.equal(anchorSamplesWithinTolerance([{ top: 204, expected: 194, fonts: "loaded" }]), false);
+});
+
+test("a delivered static asset is excused, a missing response is not", async () => {
+  const { isDeliveredStatic } = await import("../scripts/lib/settled-requests.mjs");
+  const request = (type, url) => ({ resourceType: () => type, url: () => url });
+  const chunk = "/_next/static/chunks/148e-abc.js";
+  // 02ae285: the chunk had arrived, Playwright only lost its requestfinished.
+  assert.equal(isDeliveredStatic(request("script", chunk), new Set([chunk])), true);
+  assert.equal(isDeliveredStatic(request("stylesheet", "/_next/static/css/a.css"),
+    new Set(["/_next/static/css/a.css"])), true);
+  // The same chunk WITHOUT a response is a request still in flight.
+  assert.equal(isDeliveredStatic(request("script", chunk), new Set()), false);
+  // Only scripts and stylesheets are excused; a stuck fetch still fails.
+  assert.equal(isDeliveredStatic(request("fetch", "/api/article"), new Set(["/api/article"])), false);
+  assert.equal(isDeliveredStatic(request("document", "/films"), new Set(["/films"])), false);
+  assert.equal(isDeliveredStatic(request("image", "/cover.png"), new Set(["/cover.png"])), false);
+  // A response for a DIFFERENT url excuses nothing.
+  assert.equal(isDeliveredStatic(request("script", chunk), new Set(["/_next/static/chunks/other.js"])), false);
+});
+
+test("scene evidence links are read from the product, and the retry needs them", async () => {
+  const { safariProbe } = await import("../scripts/lib/safari-desktop.mjs");
+  const { runInNewContext } = await import("node:vm");
+  // d5726fa4: VoiceOver answered "Link not found" while the disclosure held the
+  // links. The product check must be able to prove that, read-only.
+  const anchors = [{ getAttribute: () => "#evidence-a" }, { getAttribute: () => "#evidence-b" }];
+  const document = { querySelectorAll: selector => {
+    assert.equal(selector, '#scene-truman-sc-day-10909 .filmSceneSupports a[href^="#evidence-"]');
+    return anchors;
+  } };
+  assert.deepEqual(JSON.parse(runInNewContext(safariProbe("sceneEvidenceLinks"), { document })), ["#evidence-a", "#evidence-b"]);
+  const audit = readFileSync("scripts/assistive-audit.mjs", "utf8");
+  assert.ok(audit.includes("The scene disclosure must expose real evidence links"),
+    "a disclosure without links must fail as a product finding");
+  assert.ok(audit.includes("[/день\\s*10\\s*909/i, /link|ссылк/i]"),
+    "native spoken-link assertion remains as strict as before");
+  assert.ok(audit.includes('"mobile evidence link in scene (repeat)"'),
+    "the repeat is recorded as its own action, not silently merged");
 });

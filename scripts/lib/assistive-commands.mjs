@@ -21,6 +21,15 @@ export const sceneSupportDisclosureCollapsed = /\bcollapsed\b|св[её]рнут
 // selecting web content, entering it, and speaking the real link remain required.
 export const voiceOverChooserSpeech = /item chooser|VoiceOver Menu|On item\s+(?:vertical splitter|Перейти к содержимому\.\s*Page Menu)/i;
 
+// NVDA left in focus mode types the keystroke instead of navigating by the
+// element type: the speech log then holds the bare letter ("h") and never a
+// heading name. That is a lost browse mode, not an article without an h1, so
+// the audit may re-assert document focus once — it may not accept the letter.
+export function isBareKeystrokeEcho(speech) {
+  const text = (Array.isArray(speech) ? speech.join(" ") : String(speech)).replace(/[\s\p{P}\p{S}]/gu, "");
+  return text.length === 1 && /\p{L}/u.test(text);
+}
+
 // A generic VoiceOver table-help hint proves neither the expected caption nor
 // the role. A read-only Describe Item can request the missing announcement.
 export const nativeTableRoleSpeech = /table|таблиц/i;

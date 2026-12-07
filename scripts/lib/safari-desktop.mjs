@@ -20,6 +20,7 @@ const probes = Object.freeze({
   focus: "JSON.stringify((() => { const el = document.activeElement; return el ? {tag: el.tagName, text: (el.textContent || '').trim().slice(0, 80), href: el.getAttribute('href'), className: el.className} : null; })())",
   sceneSupport: "JSON.stringify(document.querySelector('#scene-truman-sc-day-10909 .filmSceneSupports')?.open ?? null)",
   sceneSupportDiagnostics: `JSON.stringify((${sceneSupportSnapshot.toString()})(document))`,
+  sceneEvidenceLinks: "JSON.stringify([...document.querySelectorAll('#scene-truman-sc-day-10909 .filmSceneSupports a[href^=\"#evidence-\"]')].map(a => a.getAttribute('href')))",
   articleDisclosures: "JSON.stringify(Object.fromEntries(['truman-article-craft-windows','truman-article-corrections','film-evidence-appendix'].map(id=>[id,document.getElementById(id)?.open ?? null])))",
 });
 export function safariProbe(name) {
@@ -65,6 +66,7 @@ export async function safariDesktop({ run = nativeRun, ci = process.env.GITHUB_A
       focus: () => read("focus"),
       sceneSupport: () => read("sceneSupport"),
       sceneSupportDiagnostics: () => read("sceneSupportDiagnostics"),
+      sceneEvidenceLinks: () => read("sceneEvidenceLinks"),
       articleDisclosures: () => read("articleDisclosures"),
       async goto(url) {
         await osa('on run argv\ntell application "Safari" to set URL of current tab of window id (item 1 of argv as integer) to item 2 of argv\nend run', windowId, url);

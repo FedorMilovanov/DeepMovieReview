@@ -7,7 +7,7 @@ import { arch, platform, release } from "node:os";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "playwright-core";
 import { nvda, voiceOver, macOSActivate, MacOSApplications } from "@guidepup/guidepup";
-import { firstTableCellSpoken, firstTableHeaderSpoken, libraryDetectionRowSpeech, macKeyboardShortcut, nativeTableRoleSpeech, needsNamedTableRead, needsTableRowRead, observeNativeSpeechDuring, sceneSupportDisclosureCollapsed, sceneSupportDisclosureRole, sceneSupportDisclosureSpeech, settleNativeSpeech, typeVoiceOverQuery, validateVoiceOverSkipLink, voiceOverChooserSpeech, warmVoiceOver } from "./lib/assistive-commands.mjs";
+import { firstTableCellSpoken, firstTableHeaderSpoken, isBareKeystrokeEcho, libraryDetectionRowSpeech, macKeyboardShortcut, nativeTableRoleSpeech, needsNamedTableRead, needsTableRowRead, observeNativeSpeechDuring, sceneSupportDisclosureCollapsed, sceneSupportDisclosureRole, sceneSupportDisclosureSpeech, settleNativeSpeech, typeVoiceOverQuery, validateVoiceOverSkipLink, voiceOverChooserSpeech, warmVoiceOver } from "./lib/assistive-commands.mjs";
 import { safariDesktop } from "./lib/safari-desktop.mjs";
 import { workflowError } from "./lib/audit-report.mjs";
 
@@ -32,8 +32,15 @@ function checkpoint(next, announce = false) {
   writeFileSync(`${directory}/summary.json`, JSON.stringify(report, null, 2));
   if (announce) console.log(`::notice title=Actual AT phase::${name}: ${phase}`);
 }
+// The deadline only stops a scenario that never finishes; it is not an
+// assertion. On this repository the VoiceOver scenario needs almost all of the
+// old eight minutes — 423 s in a passing run (47626315928) against a 480 s
+// deadline — so a slightly slower runner failed at "mobile evidence outcome",
+// the last phase, with a real 481 s (47663388562). Twelve minutes keeps a hard
+// stop and stops charging the job for the runner's variance; every spoken
+// assertion below is unchanged, and the job timeout rises with it.
 const deadline = setTimeout(() => {
-  const message = `${name}: scenario deadline at ${phase}`;
+  const message = `${name}: twelve-minute scenario deadline at ${phase}`;
   report.failures.push(message);
   report.results = [{ browser: name, version: report.browser?.version ?? "not-started", width: 0,
     route: "/films/the-truman-show?spoilers=full", state: "timeout", scope: "actual desktop OS", file: "actual-at.json" }];
@@ -90,6 +97,29 @@ async function action(label, run, expected, { required = true, observeDuring = f
     assert.match(speech.join(" "), pattern, `${label}: actual spoken output`);
   }
   return speech;
+}
+// Opening the Item Chooser is setup, not the assertion. VoiceOver on macOS 15
+// sometimes speaks only the bare item name ("On item Перейти к содержимому",
+// without the page-menu suffix) and the documented phrase never arrives
+// (observed on 662d287, run 47576042975). Dismiss whatever is open, re-open the
+// chooser once and STILL require the full phrase: the retry absorbs the timing
+// flake without accepting a chooser that never opened. Selecting and entering
+// web content, and the skip-link speech, remain mandatory and unchanged.
+async function openItemChooser(label, pattern = voiceOverChooserSpeech) {
+  for (let attempt = 1; ; attempt++) {
+    const speech = await action(attempt > 1 ? `${label} (re-open ${attempt - 1})` : label,
+      () => reader.perform(reader.commanderCommands.ITEM_CHOOSER, navigationOptions), null);
+    const matched = pattern.test(speech.join(" "));
+    report.itemChooser = { label, attempt, matched };
+    checkpoint(`${label}: chooser ${matched ? "announced" : "not announced"} on attempt ${attempt}`);
+    if (matched) return speech;
+    if (attempt >= 2) {
+      throw new Error(`${label}: the actual Item Chooser never spoke its open phrase; last speech ${JSON.stringify(speech.join(" "))}`);
+    }
+    await reader.press("Escape", navigationOptions);
+    await delay(800);
+    await macOSActivate(MacOSApplications.Safari);
+  }
 }
 // Guidepup can retain a delayed generic table-help hint instead of the first
 // caption. Request the current VoiceOver item's description once, read-only,
@@ -200,31 +230,12 @@ async function assertEvidenceDisclosure(id) {
   }
   throw new Error(`The actual article deep link did not reveal ${id}`);
 }
-async function openVoiceOverItemChooser(label, expected = voiceOverChooserSpeech) {
-  const automatic = await action(
-    label,
-    () => reader.perform(reader.commanderCommands.ITEM_CHOOSER, navigationOptions),
-    expected,
-    { required: false, observeDuring: true },
-  );
-  if (expected.test(automatic.join(" "))) return automatic;
-  // Safari 27.2 on an English macOS runner can announce its address-bar
-  // "Page Menu, Translation Available" badge while the Item Chooser is opening,
-  // overwriting the chooser's initial phrase in VoiceOver's single-slot last
-  // phrase buffer even though Item Chooser is open on screen (observed on 9bd677f).
-  // Request a read-only Describe Item once without re-issuing ITEM_CHOOSER (which
-  // is a toggle and would close the open chooser) and still require expected speech.
-  return action(
-    `${label}: VoiceOver Describe Item`,
-    () => perform(reader.keyboardCommands.describeItem, navigationOptions),
-    expected,
-    { observeDuring: true },
-  );
-}
 async function positionAtDocumentStart(prefix, probe) {
   if (mac) {
     await macOSActivate(MacOSApplications.Safari);
-    await openVoiceOverItemChooser(`${prefix} Item Chooser`, /item chooser|VoiceOver Menu|On item\s+(?:vertical splitter|Перейти к содержимому\.\s*Page Menu|Шоу Трумана: человек, который заметил камеру)/i);
+    // The rotor may also announce the article title as the selected item.
+    await openItemChooser(`${prefix} Item Chooser`,
+      /item chooser|VoiceOver Menu|On item\s+(?:Перейти к содержимому\.\s*Page Menu|Шоу Трумана: человек, который заметил камеру)/i);
     await action(`${prefix} web content selection`, () => typeVoiceOverQuery(reader, "web content", navigationOptions), /web content/i, { observeDuring: true });
     await action(`${prefix} web content chosen`, () => reader.press("Enter", navigationOptions), /web content/i);
     await enterVoiceOverWebArea(prefix, probe);
@@ -275,7 +286,7 @@ try {
     await macOSActivate(MacOSApplications.Safari);
     // Initial-only capture can return while Item Chooser is still dismissing;
     // the following interact then lands outside, not inside, the web area.
-    await openVoiceOverItemChooser("VoiceOver Item Chooser", voiceOverChooserSpeech);
+    await openItemChooser("VoiceOver Item Chooser");
     await action("VoiceOver web content selection", () => typeVoiceOverQuery(reader, "web content", navigationOptions), /web content/i, { observeDuring: true });
     await action("VoiceOver web content chosen", () => reader.press("Enter", navigationOptions), /web content/i);
     // With the real page (no injected marker), interact reaches its skip link.
@@ -289,19 +300,34 @@ try {
   await action("structural heading navigation", async () => {
     if (!mac) {
       // NVDA can announce only the host window when Chrome lost foreground focus
-      // after page load. Heading navigation is read-only: re-assert document
-      // focus and repeat once, recording the condition instead of accepting the
-      // window title as a heading.
+      // after page load, and left in focus mode it types the keystroke instead of
+      // navigating ("h", never a heading name). Heading navigation is read-only:
+      // re-assert document focus and repeat once, recording which condition was
+      // seen instead of accepting a window title or a typed letter as a heading.
+      const refocusReasons = [];
       for (let attempt = 1; ; attempt++) {
         await reader.nextHeading(navigationOptions);
         const speech = (await reader.spokenPhraseLog()).join(" ");
-        if (attempt > 1 || !/\bwindow\b/i.test(speech)) {
-          report.headingNavigation = { attempts: attempt, refocused: attempt > 1 };
+        const reason = /\bwindow\b/i.test(speech) ? "window-title"
+          : isBareKeystrokeEcho(speech) ? "bare-keystroke-echo" : null;
+        if (attempt > 1 || !reason) {
+          report.headingNavigation = { attempts: attempt, refocused: refocusReasons.length > 0, refocusReasons };
           return;
         }
+        refocusReasons.push(reason);
+        evidence.actions.push({ label: "heading navigation needed refocus", reason, speech });
+        checkpoint(`heading navigation: refocus after ${reason}`);
         await page.bringToFront();
-        await perform(reader.keyboardCommands.exitFocusMode, { capture: false });
+        // `exitFocusMode` is only Escape — a soft "leave automatic focus mode".
+        // A bare keystroke echo means NVDA really believes it is typing, i.e. it
+        // has no browse document at all (47665857406: two presses, "h   h").
+        // Reload the buffer, then use the real NVDA+Space toggle: a bare echo
+        // cannot come from browse mode, where h navigates headings.
+        await perform(reader.keyboardCommands.refreshBrowseDocument, { capture: false });
+        await delay(150);
+        await perform(reader.keyboardCommands.toggleBetweenBrowseAndFocusMode, { capture: false });
         await reader.press("Control+Home");
+        await delay(400);
       }
     }
     // VoiceOver rotor speech is cumulative. In particular, "No items in
@@ -437,7 +463,7 @@ try {
   // at the measured ~320 CSS-pixel browser UI zoom, not a simulated AT tree.
   if (mac) {
     await macOSActivate(MacOSApplications.Safari);
-    await openVoiceOverItemChooser("mobile VoiceOver Item Chooser", voiceOverChooserSpeech);
+    await openItemChooser("mobile VoiceOver Item Chooser");
     await action("mobile VoiceOver web content selection", () => typeVoiceOverQuery(reader, "web content", navigationOptions), /web content/i, { observeDuring: true });
     await action("mobile VoiceOver web content chosen", () => reader.press("Enter", navigationOptions), /web content/i);
     await enterVoiceOverWebArea("mobile VoiceOver", "mobileFocusProbe");
@@ -454,14 +480,8 @@ try {
     await action("mobile scene column header", () => advanceUntilFirstHeader(/сцена и опоры/i), /сцена и опоры/i);
   }
   await action("mobile first scene row", () => perform(mac ? reader.keyboardCommands.moveDown : reader.keyboardCommands.moveToNextRow, navigationOptions), /пролог/i);
-  const sceneRowPattern = /день\s*10\s*909/i;
-  const sceneSpeech = await action("mobile scene supports row", () => perform(mac ? reader.keyboardCommands.moveDown : reader.keyboardCommands.moveToNextRow, navigationOptions),
-    sceneRowPattern, { required: !mac, observeDuring: mac });
-  if (mac && !sceneRowPattern.test(sceneSpeech.join(" "))) {
-    await action("mobile scene supports row on demand",
-      () => perform(reader.keyboardCommands.readTableRow, navigationOptions),
-      sceneRowPattern, { required: true, observeDuring: true });
-  }
+  await action("mobile scene supports row", () => perform(mac ? reader.keyboardCommands.moveDown : reader.keyboardCommands.moveToNextRow, navigationOptions),
+    /день\s*10\s*909/i, { observeDuring: mac });
   await action("mobile scene supports control", () => advanceUntil(sceneSupportDisclosureSpeech, 24,
     [sceneSupportDisclosureRole, sceneSupportDisclosureCollapsed]),
     [sceneSupportDisclosureSpeech, sceneSupportDisclosureRole, sceneSupportDisclosureCollapsed]);
@@ -470,15 +490,32 @@ try {
   assert.equal(supportState, true, "The real screen reader must open the named scene disclosure");
   // Navigate by the real link command: VoiceOver can otherwise read the
   // summary name one word at a time and falsely stop on its day number.
-  if (mac) await delay(200);
-  await action("mobile evidence link in scene", async () => {
-    await perform(mac ? reader.keyboardCommands.findNextLink : reader.keyboardCommands.moveToNextLink, navigationOptions);
-    const speech = await reader.spokenPhraseLog();
-    if (mac && (!speech?.length || /Link not found/i.test(speech.join(" ")))) {
-      await delay(250);
-      await perform(reader.keyboardCommands.findNextLink, navigationOptions);
+  const evidenceLinkSpeech = [/день\s*10\s*909/i, /link|ссылк/i];
+  if (mac) {
+    // The product assertion comes first and is never retried: the opened scene
+    // disclosure must publish real evidence links.
+    const hrefs = await safari.sceneEvidenceLinks();
+    evidence.actions.push({ label: "mobile evidence links present in the product", hrefs });
+    assert.ok(hrefs.length > 0, "The scene disclosure must expose real evidence links");
+    // VoiceOver standing on the summary inside a table cell may answer
+    // "Link not found" before the revealed list is in its navigation scope
+    // (427298f, d5726fa4). Only with the links proven present may the same
+    // read-only command be repeated once; the final assertion still requires the
+    // real day and the link role, and any other first answer fails as it did.
+    const first = await action("mobile evidence link in scene",
+      () => perform(reader.keyboardCommands.findNextLink, navigationOptions), null);
+    if (!evidenceLinkSpeech.every(pattern => pattern.test(first.join(" ")))) {
+      assert.match(first.join(" "), /link not found|ссылка не найдена/i,
+        `mobile evidence link in scene: unexpected answer ${JSON.stringify(first.join(" "))}`);
+      checkpoint("mobile evidence link in scene: repeating after Link not found");
+      await delay(800);
+      await action("mobile evidence link in scene (repeat)",
+        () => perform(reader.keyboardCommands.findNextLink, navigationOptions), evidenceLinkSpeech);
     }
-  }, [/день\s*10\s*909/i, /link|ссылк/i]);
+  } else {
+    await action("mobile evidence link in scene",
+      () => perform(reader.keyboardCommands.moveToNextLink, navigationOptions), evidenceLinkSpeech);
+  }
   if (mac) {
     // The evidence link sits inside a disclosure list inside a scene table.
     // One VO-Shift-Up may exit only the inner group, leaving the table as the

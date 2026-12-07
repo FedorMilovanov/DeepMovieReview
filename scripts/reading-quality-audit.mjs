@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium, firefox, webkit } from "playwright-core";
+import { isDeliveredStatic } from "./lib/settled-requests.mjs";
 
 const base = (process.env.BASE_URL ?? "http://127.0.0.1:3212").replace(/\/$/, "");
 const name = process.env.READING_BROWSER ?? "chromium";
@@ -111,7 +112,9 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
     else if (aborted) kind = "cancelled-navigation";
     report.requests.push({ kind, url: request.url(), error, prefetch });
   });
+  const responded = new Set();
   page.on("response", response => {
+    responded.add(response.url());
     if (response.status() >= 400 && new URL(response.url()).origin === new URL(base).origin) {
       report.httpErrors.push({ status: response.status(), url: response.url() });
     }
@@ -169,7 +172,8 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
     } catch { return false; }
   };
   const stillLoading = () => [...pending].filter(request =>
-    !isPrefetch(request) && !isDocumentIcon(request) && request.resourceType() !== "image");
+    !isPrefetch(request) && !isDocumentIcon(request) && request.resourceType() !== "image" &&
+    !isDeliveredStatic(request, responded));
   return () => new Promise((resolveQuiet, rejectQuiet) => {
     let quietTimer;
     const deadline = setTimeout(() => {
