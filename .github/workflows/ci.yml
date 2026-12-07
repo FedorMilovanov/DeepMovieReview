@@ -21,7 +21,10 @@ jobs:
     runs-on: ubuntu-24.04
     # Three real reader engines, the full browser audit, and a second
     # public build share this job. Leave time to publish failure evidence too.
-    timeout-minutes: 40
+    # Raised from 40 with the per-engine reading budget: three engines at the
+    # 11m cap plus the build, tests and publication must fit inside this, or a
+    # slow-but-passing runner is killed by the job instead of its own step.
+    timeout-minutes: 50
     permissions:
       contents: read
       actions: read
@@ -441,7 +444,14 @@ jobs:
             echo "::notice title=Reader engine::Completed $engine; checking mobile scene/evidence paths"
             timeout 3m env BASE_URL=http://127.0.0.1:3212 MOBILE_BROWSER="$engine" MOBILE_AUDIT_DIR="browser-audit/mobile-$engine" node scripts/mobile-path-audit.mjs 2>&1 | tee "/tmp/dmr-mobile-$engine.log"
             echo "::notice title=Reading and print::Checking $engine navigation, disclosures and viewport behaviour"
-            timeout 6m env BASE_URL=http://127.0.0.1:3212 READING_BROWSER="$engine" READING_AUDIT_DIR="browser-audit/reading-$engine" node scripts/reading-quality-audit.mjs 2>&1 | tee "/tmp/dmr-reading-$engine.log"
+            # 6m was too tight for a cold three-engine runner: Chromium measures
+            # 148 s for this audit locally, so the cap left barely 2x headroom and
+            # the firefox leg was killed mid-check (exit 124) with no failing check
+            # to point at. 11m is 4.5x the measured Chromium cost, which covers a
+            # slower engine and a cold runner without making a hang unbounded. The
+            # audit now records per-check milliseconds in its report, so an
+            # overrun names the check that was running.
+            timeout 11m env BASE_URL=http://127.0.0.1:3212 READING_BROWSER="$engine" READING_AUDIT_DIR="browser-audit/reading-$engine" node scripts/reading-quality-audit.mjs 2>&1 | tee "/tmp/dmr-reading-$engine.log"
             if [[ "$engine" == "chromium" ]]; then
               echo '::notice title=PDF inspection::Extracting text and rendering paper pages; PNGs require visual review'
               timeout 3m python3 scripts/inspect-reading-pdf.py browser-audit/reading-chromium --prune 2>&1 | tee /tmp/dmr-pdf-inspection.log

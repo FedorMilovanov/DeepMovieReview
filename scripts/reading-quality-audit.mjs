@@ -209,13 +209,18 @@ async function withPage(options, label, run) {
 async function check(label, run) {
   report.inProgress = label;
   save();
+  // Time every check. A per-engine step killed by its outer `timeout` reports a
+  // bare `exit 124` and names nothing; with durations in the report, the check
+  // that was still running when the budget ran out is the one that says so, and
+  // a runner that got slower is visible before it becomes a red step.
+  const startedAt = Date.now();
   try {
     const detail = await run();
-    report.results.push({ label, status: "pass", ...(detail === undefined ? {} : { detail }) });
-    console.log(`PASS ${label}`);
+    report.results.push({ label, status: "pass", ms: Date.now() - startedAt, ...(detail === undefined ? {} : { detail }) });
+    console.log(`PASS ${label} (${Date.now() - startedAt} ms)`);
   } catch (error) {
-    report.failures.push({ label, error: error.stack ?? String(error) });
-    console.error(`FAIL ${label}: ${error.message}`);
+    report.failures.push({ label, ms: Date.now() - startedAt, error: error.stack ?? String(error) });
+    console.error(`FAIL ${label} (${Date.now() - startedAt} ms): ${error.message}`);
   }
   report.inProgress = null;
   save();
