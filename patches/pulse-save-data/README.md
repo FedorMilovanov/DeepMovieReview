@@ -53,6 +53,20 @@
 
 Локальные гейты на патченном кандидате: `tsc --noEmit` — чисто; `scripts/run-regression-tests.mjs` — **266/266**; `tests/regression.test.ts` — 208/208 (в том числе новый тест); ESLint + oxlint по затронутым файлам — 0/0; `style-contract` — PASS. `npm test` целиком падает только на `bundle-tools` (`spawnSync ffmpeg ENOENT`, средовое; то же на чистом `34daf42`).
 
+## Независимое применение (для PROVENANCE / SEXTANT / MAX)
+
+```bash
+git worktree add /tmp/dmr-pulse 34daf42a174e0e5bccaf9e90be41262a026207b6
+cd /tmp/dmr-pulse && npm ci
+git apply --check  /path/to/patches/pulse-save-data/000{1,2}-*.patch   # серия целиком
+git apply --index  /path/to/patches/pulse-save-data/000{1,2}-*.patch
+export DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test
+npm run build && npx next start -p 3212 &
+BASE_URL=http://127.0.0.1:3212 node scripts/browser-audit.mjs   # ожидание: 569 PASS, exit 0
+```
+
+Отрицательный контроль: тот же прогон с применённым только `0002` (без `0001`) обязан дать ровно четыре `FAIL home save-data: …`, контроль `home full data (control)` — PASS, exit 1. Переменные окружения нужны и при сборке, и при старте: без `DMR_PREVIEW_CONTENT_ENABLED=true` в рантайме аудит падает раньше, на `pilot-film` (это не связано с патчем).
+
 ## Ограничения
 
 - Save-Data внедрён в Chromium через `navigator.connection`; это не физическое устройство, не Safari/Firefox (там API нет → `readDataSaver` даёт `false`, и читатель остаётся с reduced-motion/Lite-контролями) и не сотовая сеть.
