@@ -1,0 +1,85 @@
+# arena/43849a52 · block delivery 1 — premium contract remediation + gate repairs
+
+Date: 2026-12-06 · Agent: Arena.ai Agent Mode, session `arena/43849a52-deepmoviereview`
+(git author FedorMilovanov per sandbox config; codename not assigned).
+Baseline: `34daf42a174e0e5bccaf9e90be41262a026207b6` — PR #160 head checkpoint,
+independently verified current 2026-12-06 (`git ls-remote` + `gh api`).
+All work in isolated worktree `.audit/candidate` (detached at the baseline).
+No remote branches other than `arena/43849a52-deepmoviereview` were written.
+
+## What changed (own work unless attributed)
+
+1. **Premium contract regression remediation (62/69 → 66/69, 96/100).**
+   `audit:premium` is orphaned (runs in no CI gate) and the candidate drifted vs
+   main (main scores 69/69 on the same script).
+   - CR11: 8 dead CSS rules removed surgically (5 of them #152 leftovers whose
+     markup left in `d25774b1`/`45ee2415`, 3 `dive*` rules). Root cause of the
+     hidden drift: the check's hand-maintained scan list (`slice(0,6)`) hid 80
+     orphaned selectors (77 of which were FALSE positives rendered by
+     film-study pages). The check now derives its scan from the tree
+     (`src/{app,components,data}`).
+   - CR07: 5 raw `#f2eee6` literals → `var(--ink-1)` (value-identical) in
+     `home/cover-reel.css`.
+   - CR12: new `src/data/site-media.ts` — single-owner media registry
+     (6 records, role/status/provenance; observatory webps `retained` per
+     `docs/59-BRANCHES-AND-IDEAS-AUDIT.md:97` no-delete rule). Header emblem
+     wires through `CAUSTICS_EMBLEM`/`CAUSTICS_HOVER_LOOP` consts. The check
+     now derives its data-file list from the tree.
+   - MO04: **own discovery** — the duration parser misread leading-dot
+     fractions (`.25s` → "25s") and used first-match semantics; fixed to
+     longest-of-line with proper boundaries. True bespoke set = 31 lines
+     {300,350,400,460,500,600,650,700,800,900,1100ms}; 9 new `--duration-*`
+     tokens added to `tokens.css`; 27 lines tokenized value-identically;
+     4 long-choreography lines (900ms bench sweep, 1100ms hero frame, 1.1s
+     frame transform, 1.1s stroke-dashoffset) stay bespoke within the check's
+     own ≤6 tolerance — tokenizing them would breach MO02's ≤800ms token cap.
+     **Named for the design owner: signed 900/1100ms choreography vs the 800ms
+     motion budget.**
+   - Remaining RED (documented, not fixable here): LA08 (article chain `@media`
+     preludes alone carry 10 distinct px values > the ≤8 budget — needs
+     breakpoint consolidation = visual change), LA09 (15→≤6 breakpoints = same
+     redesign), IM03 (PNG ban vs media no-delete rule = owner decision).
+2. **Regression pin updated together with the registry wiring**
+   (`tests/regression.test.ts`): the source-text pin now asserts
+   `poster={CAUSTICS_EMBLEM}` AND the registry declaration — stronger than the
+   old literal pin. Rendered HTML unchanged (verified).
+3. **Reader-regression probe fix (own finding):** the "slow client navigation"
+   probe waited for `input[type=search]`, which renders only when
+   `films.length > 1` (`film-index-filter.tsx:24`) — a one-film production
+   build never shows it (CI preview has 2 films, so CI never saw the bug).
+   The probe now waits on the hydration marker
+   `document.documentElement.dataset.qualityTier`
+   (`experience-quality-provider.tsx:241`). Product itself verified WORKING
+   under slow fetch in both motion modes before the fix. 93/93 after.
+4. **Contrast gate repair (SELECTIVE PORT, attributed):** `contrast-pixels.mjs`
+   asserted opacity INSIDE the pixel loop while callers ran it inside a
+   `.filter()` predicate — one alpha-254 pixel destroyed the whole measurement
+   ("254 !== 255", no coordinates, recovery ladder unreachable, failing frame
+   not retained). Finding MAX's (§17 LVII/LVII-bis), implementation OCTANT R73
+   commit `312c02359120feac47493060beb56a8a5d42225e` on `arena/070bf537`:
+   measure first (alphaDefects as data), judge after the ladder and after the
+   PNG is written; gate NOT relaxed (255 still required); failure now names
+   count/share/alpha values/first coordinate. Ported here with tests (the
+   self-contained W39 test; the R73 D69-test hunk belongs to that line's
+   `style-contract.test.mjs` and does not exist in this line — not ported).
+   **WebKit case remains UNMEASURED** (no WebKit in sandbox); chromium+firefox
+   capture clean.
+
+## Verification (logs in this directory; exact commands in gate-summary.json)
+
+- `npm test` exit 0 (style-contract pass; 173/173 contract; 265/265 domain)
+- `node --test tests/*.test.mjs` 179/179 · `tsc --noEmit` 0 · `next lint` 0/0
+- `next build` 0 · `reader-regression.mjs` 93/93 · `premium-audit.mjs` 66/69
+- Pixel-equivalence of the style refactor proven and the capture-race
+  controlled — see `pixel-equivalence-experiment.json` (a comment-only
+  baseline change reproduces the "diff" exactly).
+
+## Not done / known debt
+
+- LA08/LA09/IM03 + motion-budget conflict: owner/design decisions (above).
+- Env-var naming inconsistency (CHROME_BIN / CHROMIUM_PATH / DMR_CHROMIUM_BIN)
+  across gate scripts: minor defect, documented for a later block.
+- Full browser battery on the final build (canonical-reader, axe, contrast,
+  mobile, session-evidence, outline, homepage) follows in the next block;
+  reader-regression + domain + contract suites above already run on this exact
+  tree.

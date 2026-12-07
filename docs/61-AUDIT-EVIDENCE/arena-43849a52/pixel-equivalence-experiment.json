@@ -1,0 +1,21 @@
+{
+  "experiment": "screenshot pixel-equivalence of the style refactor (base vs fixed) and the capture-race control",
+  "date": "2026-12-06",
+  "method": "tools/shoot2.mjs (scroll-through + img.complete + document.fonts.ready before fullPage screenshot), decoded-pixel compare via tools/pixel-diff.mjs (pngjs); 6 routes x 4 widths (320/390/768/1440) = 24 shots per build",
+  "engine": "Chromium 153.0.0 (@sparticuz/chromium), reducedMotion: reduce, viewport x900",
+  "builds": {
+    "base1": {"tree": "pristine candidate 34daf42a", "method": "v2 (no fonts.ready)", "http_768_hash": "9f9abf920a519214045db3e8080d3b3c"},
+    "base2": {"tree": "pristine candidate 34daf42a (same build, repeat)", "method": "v2", "decoded_identical_vs_base1": "23/24 (making@1440 racy page)"},
+    "base3": {"tree": "pristine candidate 34daf42a (rebuild)", "method": "fonts.ready", "http_768_hash": "matches base1"},
+    "fixed2": {"tree": "candidate + arena-43849a52 style edits", "method": "fonts.ready", "http_768_hash": "1e379c8729cadad5494d48d27bba4871"},
+    "perturb": {"tree": "pristine candidate + ONE trailing CSS comment in home/hero.css (no semantic change)", "method": "fonts.ready", "http_768_hash": "1e379c8729cadad5494d48d27bba4871 (3/3 runs)"}
+  },
+  "results": {
+    "base3_vs_fixed2_decoded": "21/24 identical; residuals: __768 (59237 px), _films_1440 (8 px), _films_320 (4 px)",
+    "base1_vs_base3_decoded": "22/24 identical (same 8 px / 4 px noise) - same source reproduces same render",
+    "live_dom_probe": {"base3": {"spanTextWidth": 297.45, "h1Top": 335.94, "fontSize": "50.688px"}, "fixed": {"spanTextWidth": 297.45, "h1Top": 335.94, "fontSize": "50.688px"}, "verdict": "identical"},
+    "built_css": "hero/observatory rules byte-identical between base3 and fixed bundles (minified compare)",
+    "conclusion": "The __768 hero-copy screenshot difference is a capture-level font/first-paint raster race whose phase is decided by chunk-hash-dependent load order: a comment-only perturbation of the baseline reproduces EXACTLY the fixed build's screenshot hash (1e379c87...). The style edits themselves are value-identical (all durations/colors to same-value tokens) and render pixel-equivalent; any source edit flips this capture, so screenshot-hash gates across builds are unreliable for this hero without fonts.ready AND a stable-load pre-warm."
+  },
+  "screenshots": "not committed (multi-MB full-page captures; reproducible with tools/shoot2.mjs + tools/pixel-diff.mjs; transient captures lived in /tmp/shots-{base1,base2,base3,fixed,fixed2,after,after2})"
+}
