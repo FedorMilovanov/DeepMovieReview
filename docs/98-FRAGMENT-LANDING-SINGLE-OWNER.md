@@ -261,8 +261,8 @@ Three defects in the *checks themselves* came out of it, all fixed:
    Chromium), the job cap to 50m so the stepped budget fits, and the audit now
    records per-check milliseconds so an overrun names what was running.
 
-`Native iOS Safari` still does not pass, and the reason is no longer a defect in
-the product or the audit. Its history on this PR, in order:
+`Native iOS Safari` still does not pass, and on the latest run the reason is no
+longer a defect in the product or in the audit. Its history on this PR, in order:
 
 1. **Run 1** died at a plain HTTP fetch on `/films`. That exposed a genuine race:
    the audit spawns `next start` itself and no step waits for that server. A
@@ -272,27 +272,29 @@ the product or the audit. Its history on this PR, in order:
 2. **Run 2** got past that fetch and died inside XCTest with `SIGTERM`/`timedOut`
    on the isolated retry device. That job's logs and artifacts are not
    downloadable from this sandbox, so the cause of *that* run is not claimed.
-3. **Run 3** cancelled it with zero steps and no runner assigned, together with
-   `Swift CodeQL` — both are `runs-on: macos-26`. The probe below settled why.
+3. **Runs 3 and 4** cancelled it with zero steps and no runner ever assigned.
 
-A one-line docs commit was pushed to test whether the cancellations were a
-job-start-delay effect: if the macOS jobs were simply starting too late to fit
-their budget, a run whose `app-shell` stayed short would let them execute. It was
-reverted immediately in the next commit (`6fbbab9c` → `b4b0247b`), and the answer
-was unambiguous:
+A one-line docs commit tested whether the cancellations were a job-start-delay
+effect — if the macOS jobs simply started too late to fit their budget, a run
+falling inside the same window would fail to start them too. It was reverted
+immediately in the next commit (`6fbbab9c` → `b4b0247b`), and the probe's answer
+was **inconclusive in the useful direction**, because the next full run ran every
+macOS job except one:
 
 | job | runner | result |
 |---|---|---|
-| `Actual AT (macos-15)` | `macos-15` | **12 steps, success** |
-| `Native iOS Safari` | `macos-26` | **0 steps, cancelled** |
-| `Swift CodeQL` | `macos-26` | **0 steps, cancelled** |
+| `Actual AT (macos-15)` | `macos-15` | 12 steps, success |
+| `Swift CodeQL` | `macos-26` | 15 steps, success |
+| `Native iOS Safari` | `macos-26` | 0 steps, cancelled |
 
-`macos-15` ran its real screen-reader pass in the same run that `macos-26` could
-not start in. The `macos-26` jobs never reach a runner, so nothing in this branch
-is exercised by them. That is a runner availability fact about this repository's
-Actions setup, not a pass and not a failure that the code can fix. The XCTest
-timeout in run 2 remains unexplained by this work — it needs that job's logs,
-which the sandbox cannot fetch.
+So `macos-26` runners are available and other jobs use them; only this one is not
+scheduled. Its distinguishing feature is its 75-minute cap, which is the only
+remote thing that separates it from `Swift CodeQL` on the same label — so the
+plausible reading is a scheduling or quota refusal specific to a job that long,
+not a code failure. That is stated as the plausible reading, not as a diagnosis:
+the job emits no log line at all, and a job that never starts cannot be diagnosed
+from its own output. Everything this branch changed in that job is the readiness
+barrier above; the XCTest timeout in run 2 remains unexplained by this work.
 
 Not run here, and therefore not claimed: `assistive-audit` (needs native
 assistive technology), `ios-safari-audit` (needs macOS), CodeQL, and the Firefox
