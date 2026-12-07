@@ -164,6 +164,15 @@ export type ProjectedSceneStudy = {
   standfirst: string;
   analystFrame?: string;
   minimumSpoilerLevel: SpoilerLevel;
+  /**
+   * The level the reader actually arrived with — at or above the gate, since a
+   * gated study never projects. Return links must carry this, not
+   * `minimumSpoilerLevel`: a FULL reader sent back to the article with
+   * `?spoilers=major` loses the choice they made on the way in, and the article
+   * then prints «следующие повороты открываются отдельно» to someone who had
+   * already opened them.
+   */
+  readerLevel: SpoilerLevel;
   positions: StudyPosition[];
   beats: ProjectedStudyBeat[];
   divergenceBeatId: string;
@@ -299,6 +308,7 @@ export function projectSceneStudy(
       standfirst: config.standfirst,
       analystFrame: config.analystFrame,
       minimumSpoilerLevel: config.minimumSpoilerLevel,
+      readerLevel: spoilerLevel,
       positions: config.positions,
       beats,
       divergenceBeatId: config.divergenceBeatId,

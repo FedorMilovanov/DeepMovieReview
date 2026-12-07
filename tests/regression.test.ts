@@ -8176,6 +8176,40 @@ test("no door may pre-authorise a level the study gate is supposed to ask about"
   if (door.state === "rises") assert.equal(door.href, "/s?spoilers=none");
 });
 
+test("a study never sends the reader back below the level they arrived with", () => {
+  // Measured on the published film at 34daf42: the study page at
+  // `?spoilers=ending` and `?spoilers=full` printed
+  //   «Читать главу в статье →»  -> /films/the-truman-show?spoilers=major
+  //   «Абзац в статье →»         -> /films/the-truman-show?spoilers=major#...
+  // because `scene-study.tsx` built both from `study.minimumSpoilerLevel`.
+  // A reader who had opened the ending was walked back to the middle of the
+  // film, and the article then told them the next turns «открываются отдельно».
+  // The gate already proved the reader is at or above it, so the only correct
+  // level for a way back is the one they came in with.
+  const lib = readFileSync("src/lib/scene-study.ts", "utf8");
+  assert.ok(
+    /readerLevel: spoilerLevel/.test(lib),
+    "the projected study must record the level the reader arrived with",
+  );
+  assert.ok(
+    /readerLevel: SpoilerLevel/.test(lib),
+    "the study type must carry that level, so a consumer cannot silently use the gate's",
+  );
+  const component = readFileSync("src/components/film-study/scene-study.tsx", "utf8");
+  assert.ok(
+    /withSpoilerQuery\(study\.articleHref, study\.readerLevel\)/.test(component),
+    "the article return link must carry the reader's level",
+  );
+  assert.ok(
+    /withSpoilerQuery\(study\.evidenceHrefBase, study\.readerLevel\)/.test(component),
+    "the evidence return link must carry the reader's level",
+  );
+  assert.ok(
+    !/withSpoilerQuery\(study\.(articleHref|evidenceHrefBase), study\.minimumSpoilerLevel\)/.test(component),
+    "no way back may be built from the gate's level, which demotes the reader",
+  );
+});
+
 test("scene study configuration stays anchored to the signed article", () => {
   const blockIds = new Set(theTrumanShowArticle.sections.flatMap(s => s.blocks.map(b => b.id)));
   const sectionIds = new Set(theTrumanShowArticle.sections.map(s => s.id));
