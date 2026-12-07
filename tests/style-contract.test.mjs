@@ -685,7 +685,7 @@ test("rendered-contrast CI inspects saved capture artifacts after the audit even
   assert.ok(step.includes("if: always()"), "Diagnostics must run even if the audit fails");
   assert.ok(step.includes("CONTRAST_AUDIT_OUTCOME: ${{ steps.contrast_audit.outcome }}"));
   assert.ok(step.includes("shell: bash"));
-  assert.ok(step.includes("node scripts/inspect-rendered-contrast-capture.mjs a11y-report/paint-pairs"));
+  assert.ok(step.includes("node scripts/inspect-rendered-contrast-capture.mjs a11y-report/paint-pairs | tee a11y-report/capture-inspection.json"));
   assert.ok(step.includes("[[ -d a11y-report/paint-pairs ]]"));
   assert.ok(step.includes('elif [[ "$CONTRAST_AUDIT_OUTCOME" == "success" ]]'));
   assert.ok(step.includes("Contrast audit succeeded without emitting capture artifacts."));

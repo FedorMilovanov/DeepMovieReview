@@ -865,7 +865,7 @@ jobs:
         shell: bash
         run: |
           if [[ -d a11y-report/paint-pairs ]]; then
-            node scripts/inspect-rendered-contrast-capture.mjs a11y-report/paint-pairs
+            node scripts/inspect-rendered-contrast-capture.mjs a11y-report/paint-pairs | tee a11y-report/capture-inspection.json
           elif [[ "$CONTRAST_AUDIT_OUTCOME" == "success" ]]; then
             echo "Contrast audit succeeded without emitting capture artifacts." >&2
             exit 1
