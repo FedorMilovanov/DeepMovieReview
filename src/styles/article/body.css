@@ -249,31 +249,6 @@
   font-style: normal;
 }
 
-/* Canonical moments. Every timecode here is a validated evidence anchor. */
-
-.articleTimeline {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0;
-  border-top: 1px solid var(--stroke-subtle);
-}
-
-.articleTimeline li {
-  display: grid;
-  grid-template-columns: 5rem minmax(0, 1fr);
-  gap: var(--space-3);
-  align-items: baseline;
-  padding-block: var(--space-3);
-  border-bottom: 1px solid var(--stroke-subtle);
-}
-
-.articleTimeline li p {
-  color: var(--ink-2);
-  line-height: 1.5;
-}
-
 .articleTimecode {
   font-family: var(--font-meta);
   font-size: var(--type-meta);
@@ -345,12 +320,6 @@
 }
 
 @media (max-width: 45em) {
-  .articleTimeline li {
-    grid-template-columns: 1fr;
-    gap: var(--space-1);
-  }
-
-
   .articleByline > span + span::before {
     content: none;
     margin: 0;
@@ -409,4 +378,3 @@
  .articleMeasurementBody { color:var(--instrument-ice); letter-spacing:0; text-transform:none; }
  .articleMeasurement figcaption { color:var(--instrument-muted); }
 }
-@media screen and (max-width:45em) { .articleTimeline li { grid-template-columns:minmax(0,1fr); gap:.4rem; } }
