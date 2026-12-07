@@ -1,6 +1,6 @@
 {
-  "fetched_comment_count": 652,
-  "total_body_characters": 2919063,
+  "fetched_comment_count": 655,
+  "total_body_characters": 2925312,
   "full_read_complete": false,
   "read_current_assignment_ids": [
     7466334877,
@@ -60,6 +60,9 @@
   "pr157_review_count": 0,
   "read_new_coordination_ids": [
     7491214217,
-    7491282554
+    7491282554,
+    7491415850,
+    7491488468,
+    7496089326
   ]
 }

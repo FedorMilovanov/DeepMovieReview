@@ -1,0 +1,30 @@
+{
+  "source": "577108c2418ad8088df4cb356b8bd130f9d48e6c",
+  "candidate": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "personalParent": "05349619eeec8161be979515e6c621cbb52e0ac0",
+  "authority": "PR157 comment 7301605379 (A2), current selective salvage assignment 7480185602",
+  "trackedFilesCompared": 650,
+  "onlyChangedCandidatePaths": [
+    "src/components/film-article/article-view.tsx",
+    "src/components/film-study/scene-study.tsx"
+  ],
+  "patchSha256": "b30ada079d28c3a5c5a277f98b616f7dfa9b082b6a6ee1c3924a74707333e21e",
+  "checks": {
+    "illustrationRenders": 13,
+    "studyStates": 10,
+    "spoilerProjections": 10,
+    "negativeControlsDetected": 3,
+    "candidateDomainPass": 265,
+    "candidateLockedInstall": "PASS; audit 0 vulnerabilities at install",
+    "candidateLint": "PASS",
+    "candidateTypecheck": "PASS",
+    "candidatePreviewBuild": "PASS"
+  },
+  "limits": [
+    "SELF-VERIFIED; no independent SEXTANT acceptance",
+    "SSR exercises real components, registry/projections/provider defaults; ArticleIllustration export instrumented only in disposable sibling file",
+    "SceneStudy each real beat moved to first position to exercise initial SSR state, not interaction/hydration",
+    "No screenshot, browser geometry/CLS, keyboard/touch, actual screenreader or visual-art acceptance; these remain required before integration approval",
+    "Personal application has no scene-study surface and already hides article caption; do not copy source whole file or add absent architecture"
+  ]
+}

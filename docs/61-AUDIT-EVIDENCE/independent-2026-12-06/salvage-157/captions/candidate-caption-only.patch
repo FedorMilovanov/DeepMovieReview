@@ -1,0 +1,29 @@
+--- a/src/components/film-article/article-view.tsx
++++ b/src/components/film-article/article-view.tsx
+@@ -89,7 +89,6 @@
+           decoding="async"
+         />
+       </picture>
+-      <figcaption>Авторская иллюстрация · {block.caption}</figcaption>
+     </figure>
+   );
+ }
+--- a/src/components/film-study/scene-study.tsx
++++ b/src/components/film-study/scene-study.tsx
+@@ -127,14 +127,11 @@
+             <figcaption className="studyStageCaption">
+               {stageIsStill && beat.still ? (
+                 <>
+-                  <span>Кадр фильма · {beat.still.caption}</span>
++                  <span>{beat.still.caption}</span>
+                   <small>{beat.still.credit} Отметка {beat.still.samplingKind === "grid" ? "сетки" : "выборки"} приблизительна.</small>
+                 </>
+               ) : (
+-                <>
+-                  <span>Авторская иллюстрация · не кадр фильма</span>
+-                  <small>Рисунок сопровождает сцену; таймкод ниже относится к канонической опоре.</small>
+-                </>
++                <small>Рисунок сопровождает сцену; таймкод ниже относится к канонической опоре.</small>
+               )}
+             </figcaption>
+           </figure>

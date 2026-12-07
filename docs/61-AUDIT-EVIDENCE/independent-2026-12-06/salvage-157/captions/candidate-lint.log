@@ -1,0 +1,4 @@
+npm notice run deep-movie-review@0.1.0 lint
+npm notice run eslint . --max-warnings=0 && oxlint --config .oxlintrc.json --deny-warnings .
+Found 0 warnings and 0 errors.
+Finished in 223ms on 268 files with 16 rules using 2 threads.

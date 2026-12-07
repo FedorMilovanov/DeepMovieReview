@@ -1,0 +1,23 @@
+[
+  {
+    "control": "unchanged-baseline",
+    "exitCode": 1,
+    "detected": true,
+    "reason": "regular expression",
+    "method": "real baseline without approved removal"
+  },
+  {
+    "control": "lost-accessible-alt",
+    "exitCode": 1,
+    "detected": true,
+    "reason": "regular expression",
+    "method": "real compiled component mutation"
+  },
+  {
+    "control": "lost-still-credit",
+    "exitCode": 1,
+    "detected": true,
+    "reason": "no unrelated markup/media/credit/link/identity change allowed",
+    "method": "real compiled component mutation"
+  }
+]

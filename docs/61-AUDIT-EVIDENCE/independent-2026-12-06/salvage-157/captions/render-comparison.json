@@ -1,0 +1,373 @@
+{
+  "kind": "real-component-SSR-not-browser-visual-acceptance",
+  "results": [
+    {
+      "kind": "illustrations",
+      "slug": "the-truman-show",
+      "id": "truman-article-illu-grater",
+      "caption": "Карикатура: она играет для зала, которого в комнате нет, — и не оборачивается. Рисунок, не кадр из фильма.",
+      "beforeSha256": "3cd0d4c0473d5d3520d10a90c2ed0d83a061daa1c3e1cbc692b797c6c8eb1bed",
+      "afterSha256": "d691005a7c226027af9a689cfc8de1e76e15eb1d4bbdedb8143bb6fc4879e8ed",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-grater-800.jpg\" srcSet=\"/art/truman-caric-grater-800.jpg 800w, /art/truman-caric-grater-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" alt=\"Иллюстрация ИИ, не кадр из фильма. Ночная кухня: женщина у стола в белой блузе с красным узором держит перед собой металлическую тёрку и смотрит прямо на зрителя с безупречной рекламной улыбкой; за её спиной мужчина в клетчатом пиджаке и жёлтом жилете кричит и поднимает указательный палец, и она не оборачивается. На столе тарелка с едой, над ними одна лампа.\" width=\"800\" height=\"533\" loading=\"lazy\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "illustrations",
+      "slug": "the-truman-show",
+      "id": "truman-article-illu-trophy",
+      "caption": "Карикатура: человек, который построил город, держит его жителя под стеклом — трофей в витрине, а не человек в мире. Рисунок, не кадр из фильма.",
+      "beforeSha256": "c27134de895dd2450f27441ac2e9fcc03403b2f1e42e5d3e2cdf1a6d4b0285ed",
+      "afterSha256": "1ac6fc28a754bcfa91be742a8013dd3b0a2c9d00589b067912caaf9543d4f678",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-trophy-800.jpg\" srcSet=\"/art/truman-caric-trophy-800.jpg 800w, /art/truman-caric-trophy-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" alt=\"Иллюстрация ИИ, не кадр из фильма. Тёмная комната: пожилой человек в круглых очках и кепке смотрит сверху вниз с холодной довольной улыбкой; рядом на деревянном постаменте стоит стеклянная колба-витрина, снизу подсвеченная тёплым светом, и внутри неё — сувенирная фигурка улыбающегося мужчины с тёмной чёлкой, в клетчатом пиджаке и жёлтом жилете, который приветственно машет рукой.\" width=\"800\" height=\"533\" loading=\"lazy\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "illustrations",
+      "slug": "the-truman-show",
+      "id": "truman-article-illu-sky",
+      "caption": "Карикатура: горизонт — это окрашенная поверхность, и у неё есть рабочее место. Стремянка, валик, ведро; человек в лодке просто оказался меньше работы. Рисунок, не кадр из фильма.",
+      "beforeSha256": "71a7c6d3d4d3e2434afe8c1e05842abd0cddbb7da46043a82ec7f8e9ac98ff15",
+      "afterSha256": "51724338227df2fed6a266aefb54e1664b08dadda396a5e02fba628b04b513a8",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-sky-800.jpg\" srcSet=\"/art/truman-caric-sky-800.jpg 800w, /art/truman-caric-sky-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" alt=\"Иллюстрация ИИ, не кадр из фильма. Ночное небо: слева высокая деревянная стремянка, на её верхней ступени маляр в белом комбинезоне и кепке спокойно катает валиком синюю краску по небу, как по стене. Там, где валик прошёл, небо ровное и синее со швом на краю; сразу за швом — незакрашенная чернота с настоящими звёздами. Внизу справа крошечная лодка с одним человеком, который поднял голову и смотрит вверх на маляра. На стремянке висит ведро.\" width=\"800\" height=\"533\" loading=\"lazy\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "illustrations",
+      "slug": "the-truman-show",
+      "id": "truman-article-illu-canvas",
+      "caption": "Карикатура: он бьётся не в предел мироздания, а в натянутый холст — за холстом складной стул и термос. Рисунок, не кадр из фильма.",
+      "beforeSha256": "02b8c2ea83f1c75c15c3019692c5ad23b450b5a503a9ba57040b8fd1173d2d87",
+      "afterSha256": "5abf6f1fb34f1fb8eb1bbeab699cc969c5206b09fe6d487fe423078156136a6a",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-canvas-800.jpg\" srcSet=\"/art/truman-caric-canvas-800.jpg 800w, /art/truman-caric-canvas-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" alt=\"Иллюстрация ИИ, не кадр из фильма. Маленькая парусная лодка с одним человеком изо всех сил упирается носом в огромный нарисованный холст, натянутый на весь кадр: на холсте — спокойный океан и ровный горизонт, и ткань морщится вокруг носа лодки, а от точки удара расходятся тонкие трещины. За холстом, в узком клине справа, где ткань отвернулась: тёмный сценический пол, складной стул с термосом и моток каната.\" width=\"800\" height=\"533\" loading=\"lazy\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "illustrations",
+      "slug": "the-truman-show",
+      "id": "truman-article-illu-storm",
+      "caption": "Карикатура: шторм — это шланг и ветродуй. В павильоне нет ни одного злого человека, и именно это страшнее всего. Рисунок, не кадр из фильма.",
+      "beforeSha256": "99a99b92d7264f82e028cada3b466b15e0cba5b5c8cf949924e5495bfd1692ca",
+      "afterSha256": "c374a8bbd3fb1918e157afd68f9e9573d9d9a7736c45ef5b0fd7670510a3c337",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-storm-800.jpg\" srcSet=\"/art/truman-caric-storm-800.jpg 800w, /art/truman-caric-storm-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" alt=\"Иллюстрация ИИ, не кадр из фильма. Съёмочный павильон ночью: на задней стене натянут задник с нарисованным штормовым морем; перед ним неглубокий бассейн с тёмной водой, в нём маленькая парусная лодка с одним человеком, вцепившимся в мачту. Слева на низкой стремянке рабочий в комбинезоне и резиновых сапогах направляет на лодку пожарный шланг — струя и есть шторм. Справа второй рабочий в наушниках крутит ручку большой ветродуйной машины. На полу сухой бетон, приклеенный скотчем кабель, за ветродувом складной стул с чашкой кофе.\" width=\"800\" height=\"533\" loading=\"lazy\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "illustrations",
+      "slug": "the-truman-show",
+      "id": "truman-article-illu-tag",
+      "caption": "Карикатура: бирку поправляет не он. Человека оценивают по тому, что ему дали — дом, уют, безопасность, — а он стоит ровно и не возражает, потому что не знает, что попал в каталог. Рисунок, не кадр из фильма.",
+      "beforeSha256": "e6f9ddf76c00c0f5545be59c0b1dba3be5fcedc3d0fd462f4071276340d392e4",
+      "afterSha256": "bae774248eaf717924bf03306ff0283714c99a0cfb6ba845844393ed29f24429",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-tag-800.jpg\" srcSet=\"/art/truman-caric-tag-800.jpg 800w, /art/truman-caric-tag-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" alt=\"Иллюстрация ИИ, не кадр из фильма. Мужчина в сером костюме стоит на низкой деревянной аукционной подставке в пустой охристой комнате, руки опущены; на шее у него на бечёвке висит большая картонная бирка с единственной пиктограммой — домом. Крупная ухоженная рука в белой манжете входит справа и двумя пальцами придерживает бирку, поправляя её, как поправляют выставочный образец. Лицо мужчины спокойно и ничего не выражает.\" width=\"800\" height=\"533\" loading=\"lazy\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "illustrations",
+      "slug": "the-truman-show",
+      "id": "truman-article-illu-born",
+      "caption": "Карикатура: кювез, устроенный как телевизор, и камера, стоящая ближе родни. Рисунок, не кадр из фильма.",
+      "beforeSha256": "64f02dd15c00c96142ecb0eac11ea44809aa5bf1ee5a514faff47b435fc970b4",
+      "afterSha256": "1261099ffef0353088459dfea01783ad071c9361955485ce9e4ba9ded49386ae",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-born-800.jpg\" srcSet=\"/art/truman-caric-born-800.jpg 800w, /art/truman-caric-born-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" alt=\"Иллюстрация ИИ, не кадр из фильма. Ночная родовая палата: детский кювез устроен как старый телевизор — выпуклое стекло, ручки настройки и решётка динамика на боку, под ним колёсики каталки; внутри тепло светится и спит новорождённый. У изголовья студийная камера на высоком штативе, объектив у самого стекла, горит красный глазок. Справа медсестра в форме и колпаке отводит рукой занавеску, отвернувшись. На стене круглые часы, у окна пустое кресло и лунный свет.\" width=\"800\" height=\"533\" loading=\"lazy\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "illustrations",
+      "slug": "the-truman-show",
+      "id": "truman-article-illu-friend",
+      "caption": "Карикатура: рука на плече и карточка за спиной — вопрос о дружбе и роли. Рисунок, не кадр из фильма.",
+      "beforeSha256": "b7c430841b006a5ea12bd71ca3f3ab48be4fbd4e33313f1214b571df71a94fce",
+      "afterSha256": "5edf81734c133309113469a081c153adc5d5b2f24d17843e875aab9e45594800",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-friend-800.jpg\" srcSet=\"/art/truman-caric-friend-800.jpg 800w, /art/truman-caric-friend-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" alt=\"Иллюстрация ИИ, не кадр из фильма. Ночной деревянный мостик над тёмной водой, двое мужчин у перил. Ближний, в плотном кардигане, с искренним обеспокоенным лицом положил руку на плечо другу, а вторая его рука за спиной держит маленькую карточку с тремя пустыми линейками; от карточки вдоль руки к уху тянется тонкий светлый проводок. Второй мужчина в тёмном пальто смотрит в воду, не поворачиваясь. Над ними один фонарь, отражение в воде, туман.\" width=\"800\" height=\"533\" loading=\"lazy\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "illustrations",
+      "slug": "the-truman-show",
+      "id": "truman-article-illu-shadows",
+      "caption": "Иллюстрация: как выглядит серая зона. Трое обычных людей в тёплой комнате, и тени, которые больше людей и говорят то, что вежливость скрывает, — ценник, марионетка, клетка. Рисунок, не кадр из фильма.",
+      "beforeSha256": "01a303251eefd2ac982da67e764c59260cdd97b50c7e829d9ba0bc0a6cd5be30",
+      "afterSha256": "5e8ead959a0b9736c1bc210bc169d483e45bdc8cd80c3e78362c3fb453f90037",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-illu-shadows-800.jpg\" srcSet=\"/art/truman-illu-shadows-800.jpg 800w, /art/truman-illu-shadows-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" alt=\"Иллюстрация ИИ, не кадр из фильма. Тёмная гостиная: женщина с продуктами, мужчина с поднятой в приветствии рукой и ребёнок у дивана стоят спиной к зрителю; их тени на стене огромны и изображают ценник, марионетку на крестовине и клетку с птицей; в окне — ночное небо со швом.\" width=\"800\" height=\"533\" loading=\"lazy\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "illustrations",
+      "slug": "the-truman-show",
+      "id": "truman-article-illu-shift",
+      "caption": "Карикатура: смена. Человек ест бутерброд и двигает ползунок молнии — не из злобы, а потому что это его работа. Рисунок, не кадр из фильма.",
+      "beforeSha256": "41d613c9a3fd2db52b73e4b7d5b512b2f00a839324fc172b83bbcb44f67db4e5",
+      "afterSha256": "d58283ff3c86dab0ed519927a7b12b69d448818d6d80a02dd754cfe61073c63c",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-shift-800.jpg\" srcSet=\"/art/truman-caric-shift-800.jpg 800w, /art/truman-caric-shift-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" alt=\"Иллюстрация ИИ, не кадр из фильма. Техническая будка студии ночью: техник в наушниках сидит у пульта с тремя большими ползунками, помеченными только пиктограммами — солнце, облако, молния. Одной рукой он держит бутерброд, другой небрежно загоняет ползунок молнии до упора. За стеклом ночное море, крошечная лодка с одним человеком у мачты, дождь и молния. Будка тёплая и уютная, снаружи шторм.\" width=\"800\" height=\"533\" loading=\"lazy\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "illustrations",
+      "slug": "the-truman-show",
+      "id": "truman-article-illu-row",
+      "caption": "Карикатура: на экране рука над водой, в зале попкорн, и никто не встаёт. Рисунок, не кадр из фильма.",
+      "beforeSha256": "64628315c9bb904789740a3501345a7344b5e403a5a7647b9793c63053d54dd4",
+      "afterSha256": "08f13071b1ffa46837fc62f90c654c8c2de6f40f0d10f3cdf0940aba4b965631",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-row-800.jpg\" srcSet=\"/art/truman-caric-row-800.jpg 800w, /art/truman-caric-row-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" alt=\"Иллюстрация ИИ, не кадр из фильма. Небольшой старый кинозал: ряд из шести зрителей со спины, у каждого ведёрко попкорна; на экране простая чёрно-белая картинка — раскрытая ладонь над спокойной водой. Никто не поднимается. У прохода пустое откинутое кресло, через спинку перекинуто пальто. Луч проектора светится в пыли.\" width=\"800\" height=\"533\" loading=\"lazy\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "illustrations",
+      "slug": "the-truman-show",
+      "id": "truman-article-illu-watching",
+      "caption": "Иллюстрация: «Созерцание вместо помощи». В каждом окне свой экран, на каждом экране одна и та же рука над водой, и ни один человек в доме не встаёт. Рисунок, не кадр из фильма.",
+      "beforeSha256": "49c5050e835755d0c1993110877b13c6ed231a3807d1846c47b2a95a02eb9b2a",
+      "afterSha256": "7cecfa7c5a45c5df0134c21181dd4586c5f0a2f7d72577f49affd79beb6e5015",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-illu-watching-800.jpg\" srcSet=\"/art/truman-illu-watching-800.jpg 800w, /art/truman-illu-watching-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" alt=\"Иллюстрация ИИ, не кадр из фильма. Дом в разрезе ночью: в каждой комнате свой телевизор с одной и той же картинкой — рука человека, уходящего под воду; старуха за кухонным столом, пара в постели с попкорном, мужчина в ванне, дети на лестнице, двое подростков фотографируют экран телефонами; во дворе чемодан и человек, уходящий прочь.\" width=\"800\" height=\"533\" loading=\"lazy\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "illustrations",
+      "slug": "the-truman-show",
+      "id": "truman-article-illu-window",
+      "caption": "Карикатура: восемь человек и один наклон головы. Никто ничего не решал, а наклонились все одинаково — и собака смотрит на людей, а не на экраны. Рисунок, не кадр из фильма.",
+      "beforeSha256": "cc96dec1110c2a99bcfb1d6ec7ed1ab55f38f8af73eff26422480e74d2ffa748",
+      "afterSha256": "ff5f6ddd7b5354e5b90eaf958b2078d2459bc0000752fe20e329961f129f13bf",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-window-800.jpg\" srcSet=\"/art/truman-caric-window-800.jpg 800w, /art/truman-caric-window-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" alt=\"Иллюстрация ИИ, не кадр из фильма. Ночная витрина магазина, вся заставленная телевизорами: на каждом экране одна и та же крошечная фигура на пустой улице. Снаружи, на мокром тротуаре, плечом к плечу стоят восемь человек спиной к зрителю — головы наклонены под одним и тем же углом, дыхание туманит общее пятно стекла. В конце ряда сидит собака и смотрит вверх на людей, а не на экраны. В стекле отражается улица.\" width=\"800\" height=\"533\" loading=\"lazy\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "studies",
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "beat": "kitchen-cocoa",
+      "stillsEnabled": false,
+      "hasStill": false,
+      "beforeSha256": "fb63b563a2299d315b807e61a13beebb7a0dd325958fecaf8b9db7b56a40ef65",
+      "afterSha256": "5891f8c271dec6e7f858dfd298b2a481e8c8733a69281a5e60acdfb597150f42",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-grater-800.jpg\" srcSet=\"/art/truman-caric-grater-800.jpg 800w, /art/truman-caric-grater-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" width=\"800\" height=\"533\" alt=\"Иллюстрация ИИ, не кадр из фильма. Ночная кухня: женщина у стола в белой блузе с красным узором держит перед собой металлическую тёрку и смотрит прямо на зрителя с безупречной рекламной улыбкой; за её спиной мужчина в клетчатом пиджаке и жёлтом жилете кричит и поднимает указательный палец, и она не оборачивается. На столе тарелка с едой, над ними одна лампа.\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "studies",
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "beat": "kitchen-package",
+      "stillsEnabled": false,
+      "hasStill": false,
+      "beforeSha256": "c2ae9212b9cef3c215a3b559558aec7f961c5f2cf285e8ad62200983b48bc758",
+      "afterSha256": "6c7e2a778f966d2ba943c8320f7a178898670dc624e1ef871cb8a36e0d97461a",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-grater-800.jpg\" srcSet=\"/art/truman-caric-grater-800.jpg 800w, /art/truman-caric-grater-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" width=\"800\" height=\"533\" alt=\"Иллюстрация ИИ, не кадр из фильма. Ночная кухня: женщина у стола в белой блузе с красным узором держит перед собой металлическую тёрку и смотрит прямо на зрителя с безупречной рекламной улыбкой; за её спиной мужчина в клетчатом пиджаке и жёлтом жилете кричит и поднимает указательный палец, и она не оборачивается. На столе тарелка с едой, над ними одна лампа.\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "studies",
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "beat": "kitchen-tools",
+      "stillsEnabled": false,
+      "hasStill": false,
+      "beforeSha256": "9ed11ff57e0d934a2c7e116d335b7ef910c23858179bf4beab02cd693b56ad9d",
+      "afterSha256": "3e2329921d4abb661f525c9f92eadf8600fbad2f844e476747d5c5558ddf382c",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-grater-800.jpg\" srcSet=\"/art/truman-caric-grater-800.jpg 800w, /art/truman-caric-grater-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" width=\"800\" height=\"533\" alt=\"Иллюстрация ИИ, не кадр из фильма. Ночная кухня: женщина у стола в белой блузе с красным узором держит перед собой металлическую тёрку и смотрит прямо на зрителя с безупречной рекламной улыбкой; за её спиной мужчина в клетчатом пиджаке и жёлтом жилете кричит и поднимает указательный палец, и она не оборачивается. На столе тарелка с едой, над ними одна лампа.\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "studies",
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "beat": "kitchen-call",
+      "stillsEnabled": false,
+      "hasStill": false,
+      "beforeSha256": "e6c6c663bac16f2a209384f864bbcdaed7e2e66810938fd002f4122f858618e1",
+      "afterSha256": "89535f0250fa844785a1456464c930443b96f303acdabb8a1ff06fa089862dc5",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-grater-800.jpg\" srcSet=\"/art/truman-caric-grater-800.jpg 800w, /art/truman-caric-grater-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" width=\"800\" height=\"533\" alt=\"Иллюстрация ИИ, не кадр из фильма. Ночная кухня: женщина у стола в белой блузе с красным узором держит перед собой металлическую тёрку и смотрит прямо на зрителя с безупречной рекламной улыбкой; за её спиной мужчина в клетчатом пиджаке и жёлтом жилете кричит и поднимает указательный палец, и она не оборачивается. На столе тарелка с едой, над ними одна лампа.\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "studies",
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "beat": "kitchen-held",
+      "stillsEnabled": false,
+      "hasStill": false,
+      "beforeSha256": "e9721d9ec113a170e038091af6b2bfeb78b96a82565bafcefcabc6c2af55486a",
+      "afterSha256": "a4f2da2a464d353f4a568c95b987405746fcd07a540203061e944884ec48aaf2",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-grater-800.jpg\" srcSet=\"/art/truman-caric-grater-800.jpg 800w, /art/truman-caric-grater-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" width=\"800\" height=\"533\" alt=\"Иллюстрация ИИ, не кадр из фильма. Ночная кухня: женщина у стола в белой блузе с красным узором держит перед собой металлическую тёрку и смотрит прямо на зрителя с безупречной рекламной улыбкой; за её спиной мужчина в клетчатом пиджаке и жёлтом жилете кричит и поднимает указательный палец, и она не оборачивается. На столе тарелка с едой, над ними одна лампа.\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "studies",
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "beat": "kitchen-cocoa",
+      "stillsEnabled": true,
+      "hasStill": false,
+      "beforeSha256": "fb63b563a2299d315b807e61a13beebb7a0dd325958fecaf8b9db7b56a40ef65",
+      "afterSha256": "5891f8c271dec6e7f858dfd298b2a481e8c8733a69281a5e60acdfb597150f42",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-grater-800.jpg\" srcSet=\"/art/truman-caric-grater-800.jpg 800w, /art/truman-caric-grater-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" width=\"800\" height=\"533\" alt=\"Иллюстрация ИИ, не кадр из фильма. Ночная кухня: женщина у стола в белой блузе с красным узором держит перед собой металлическую тёрку и смотрит прямо на зрителя с безупречной рекламной улыбкой; за её спиной мужчина в клетчатом пиджаке и жёлтом жилете кричит и поднимает указательный палец, и она не оборачивается. На столе тарелка с едой, над ними одна лампа.\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "studies",
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "beat": "kitchen-package",
+      "stillsEnabled": true,
+      "hasStill": false,
+      "beforeSha256": "c2ae9212b9cef3c215a3b559558aec7f961c5f2cf285e8ad62200983b48bc758",
+      "afterSha256": "6c7e2a778f966d2ba943c8320f7a178898670dc624e1ef871cb8a36e0d97461a",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-grater-800.jpg\" srcSet=\"/art/truman-caric-grater-800.jpg 800w, /art/truman-caric-grater-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" width=\"800\" height=\"533\" alt=\"Иллюстрация ИИ, не кадр из фильма. Ночная кухня: женщина у стола в белой блузе с красным узором держит перед собой металлическую тёрку и смотрит прямо на зрителя с безупречной рекламной улыбкой; за её спиной мужчина в клетчатом пиджаке и жёлтом жилете кричит и поднимает указательный палец, и она не оборачивается. На столе тарелка с едой, над ними одна лампа.\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "studies",
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "beat": "kitchen-tools",
+      "stillsEnabled": true,
+      "hasStill": true,
+      "beforeSha256": "5973470f2d3e01b9281b0a0f48e63bf061033a70ea699ce531f4fe8f03d8f0e4",
+      "afterSha256": "928ec9c0a740f8d008ac229f181e22eee77dd4c4f6c362568d37462c66228351",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/film-stills/truman-meryl-tools-3265.jpg\" width=\"800\" height=\"450\" alt=\"Мэрил держит перед собой несколько кухонных инструментов.\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "studies",
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "beat": "kitchen-call",
+      "stillsEnabled": true,
+      "hasStill": false,
+      "beforeSha256": "e6c6c663bac16f2a209384f864bbcdaed7e2e66810938fd002f4122f858618e1",
+      "afterSha256": "89535f0250fa844785a1456464c930443b96f303acdabb8a1ff06fa089862dc5",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/art/truman-caric-grater-800.jpg\" srcSet=\"/art/truman-caric-grater-800.jpg 800w, /art/truman-caric-grater-1200.jpg 1200w\" sizes=\"(max-width: 820px) 100vw, 760px\" width=\"800\" height=\"533\" alt=\"Иллюстрация ИИ, не кадр из фильма. Ночная кухня: женщина у стола в белой блузе с красным узором держит перед собой металлическую тёрку и смотрит прямо на зрителя с безупречной рекламной улыбкой; за её спиной мужчина в клетчатом пиджаке и жёлтом жилете кричит и поднимает указательный палец, и она не оборачивается. На столе тарелка с едой, над ними одна лампа.\" decoding=\"async\"/>"
+      ]
+    },
+    {
+      "kind": "studies",
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "beat": "kitchen-held",
+      "stillsEnabled": true,
+      "hasStill": true,
+      "beforeSha256": "0fab0fd5c6e7df4803461742cb5ccf327ca417bac5c11a6f250e23f7c15b8581",
+      "afterSha256": "28bec6965892b6f380f0f0eee804d5aa6601d7b1d5e3e2a5f4e1009f6946ca8b",
+      "onlyApprovedRemoval": true,
+      "imageTags": [
+        "<img src=\"/film-stills/truman-kitchen-screen-3275.jpg\" width=\"800\" height=\"450\" alt=\"На телевизионном мониторе Труман удерживает Мэрил руками.\" decoding=\"async\"/>"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "stillsEnabled": false,
+      "level": "NONE",
+      "state": "gated"
+    },
+    {
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "stillsEnabled": false,
+      "level": "MINOR",
+      "state": "gated"
+    },
+    {
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "stillsEnabled": false,
+      "level": "MAJOR",
+      "state": "ready"
+    },
+    {
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "stillsEnabled": false,
+      "level": "ENDING",
+      "state": "ready"
+    },
+    {
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "stillsEnabled": false,
+      "level": "FULL",
+      "state": "ready"
+    },
+    {
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "stillsEnabled": true,
+      "level": "NONE",
+      "state": "gated"
+    },
+    {
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "stillsEnabled": true,
+      "level": "MINOR",
+      "state": "gated"
+    },
+    {
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "stillsEnabled": true,
+      "level": "MAJOR",
+      "state": "ready"
+    },
+    {
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "stillsEnabled": true,
+      "level": "ENDING",
+      "state": "ready"
+    },
+    {
+      "slug": "the-truman-show",
+      "id": "kitchen",
+      "stillsEnabled": true,
+      "level": "FULL",
+      "state": "ready"
+    }
+  ]
+}
