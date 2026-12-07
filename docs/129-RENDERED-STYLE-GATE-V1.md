@@ -223,3 +223,31 @@ because it has one browser and that browser is four years old. Between a gate
 that cannot see the damage and a gate whose damage cannot be seen on the
 available engine, the honest position is to name the gap rather than to claim
 coverage. Both are written down here for that reason.
+
+## Outcome: 1009 lines of dead CSS removed, and the rule for the next one
+
+`scripts/prune-dead-classes.mjs` prunes with postcss rather than a regex: it
+splits selector lists on top-level commas (respecting parentheses, brackets and
+strings), drops only compounds that are *nothing but* dead class names, and
+keeps living siblings. The construct that the July regex destroyed —
+`body:has(.articleShell) :is(.skipLink, .siteHeader)` — survives because it is
+not only dead classes. 169 rules, 29 partial list edits, 19 files, and 1009
+lines gone.
+
+The snapshot proved it: byte-identical across 17,571 nodes at 1280 and again in
+print. Getting that baseline right took three attempts — the first two measured
+a build whose `.next` was stale after `git stash`, which reported 134,680
+differences and read like a catastrophe. A style diff is only as good as the
+build on both sides of it.
+
+**The rule this established, and where it stops.** "Nothing renders differently"
+is necessary but not sufficient. `.articleTimelineBasis` has no element, so the
+parser pruned it, and a regression test failed: the rule pins the basis to the
+evidence column and its `45em` override unpins it on phones, and the bug it
+documents — an implicit grid track squeezing the timecode to five lines at
+390px — is one this repository shipped once. Deleting it would have deleted the
+only written record of why the layout must not regrow that track. Restored.
+
+So a class can be dead and still guard a live one. `.articleTimeline` had no
+such claim — 0 elements on all 16 routes, no test, no descendant that mattered —
+and is gone. Where it was ambiguous, it stayed.
