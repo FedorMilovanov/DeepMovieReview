@@ -138,10 +138,19 @@ branch on `:3312`, Chromium:
 | `investigation-audit` | exit 0 | failed before, passed on candidate |
 | `investigation-acts-audit` | exit 0 | same |
 | `reader-fragment-landing-audit` (new) | **5/5 at 0 px** | candidate: 2/5 |
+| `accessibility-audit` + rendered contrast (Chromium) | **31 scans, 23 rendered assessments, 0 failures** | 5 574 contrast ranges over 10 page/viewport states; worst measured 4.56:1 against the 4.5 threshold |
 
-Not run here, and therefore not claimed: `run-contrast-audit` (needs the
-rendered-contrast matrix), `assistive-audit` (needs native assistive
-technology), `ios-safari-audit` (needs macOS), CodeQL.
+The rendered-contrast harness is worth stating precisely, because its green has
+to be earned rather than assumed: it calibrates before it judges. On this run its
+own controls behaved — synthetic high-contrast fixtures passed, the 1.16:1
+negative fixtures failed exactly as designed, and the harness re-measured
+below-threshold bounds with the glyphs masked. So "0 failures" is a measurement,
+not a skipped step. This also **refutes**, for Film 001 as built, the earlier
+review claim that the gold captions over photography sat at 1.16–3.49:1.
+
+Not run here, and therefore not claimed: `assistive-audit` (needs native
+assistive technology), `ios-safari-audit` (needs macOS), CodeQL, and the Firefox
+and WebKit legs of the contrast matrix (Chromium only was available on this host).
 
 ## What is not claimed
 
