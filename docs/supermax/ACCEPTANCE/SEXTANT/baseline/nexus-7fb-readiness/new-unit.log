@@ -1,0 +1,15 @@
+✔ native iOS job: the cap covers its own retry path (3.227869ms)
+✔ native iOS job: a timeout is never treated as the retry trigger (0.394817ms)
+✔ native iOS gesture: readiness is asserted before every baseline fetch (0.659628ms)
+✔ native iOS job: the readiness wait is inside the declared budget (0.365716ms)
+✔ native readiness: a fetch that precedes the barrier fails on a booting server (804.930369ms)
+✔ native readiness: the barrier first, then the same fetch, reaches a booting server (833.266141ms)
+✔ native readiness: a server that answers 503 is never ready (8.230921ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1897.149866

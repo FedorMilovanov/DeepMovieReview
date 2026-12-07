@@ -1,0 +1,26 @@
+// Recompute the authored budget test's extraction; no timeouts are executed.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+const root = resolve(process.env.REPO_ROOT);
+const read = file => readFileSync(join(root, file), 'utf8');
+const audit = read('scripts/ios-safari-audit.mjs');
+const fresh = read('scripts/lib/ios-fresh-simulator.mjs');
+const xctest = read('scripts/lib/ios-xctest-gesture.mjs');
+const workflow = read('.github/workflows/ci.yml');
+const primary = Number(/report\.bootTiming = \{ timeoutMs: (\d+) \}/.exec(audit)[1]) / 1000;
+const isolated = Number(/simctl", "bootstatus"[\s\S]{0,200}?timeout: (\d+)/.exec(fresh)[1]) / 1000;
+const xcode = Number(/const timeoutMs = (\d+);/.exec(xctest)[1]) / 1000;
+const grace = Number(/deadlineMs \+ (\d+)/.exec(xctest)[1]) / 1000;
+const raw = [...audit.matchAll(/timeout: (\d+)\b/g)].map(m => Number(m[1]));
+const selectedByAuthoredTest = raw.map(ms => ms / 1000).filter(seconds => seconds >= 1000 && seconds <= 600000);
+const other = selectedByAuthoredTest.reduce((a, b) => a + b, 0);
+const perAttempt = primary + xcode + grace + other;
+const estimatedMinutes = Math.ceil((perAttempt * 2 + 900) / 60);
+const job = /native-ios:[\s\S]*?\n  rendered-contrast:/.exec(workflow)?.[0];
+const capMinutes = Number(/timeout-minutes: (\d+)/.exec(job)[1]);
+const declaredScreenshotMs = Number(/file, timeout: (\d+) \}\);/.exec(audit)[1]);
+assert.equal(primary, isolated);
+assert.ok(raw.includes(declaredScreenshotMs));
+const data = { root, capMinutes, primaryBootSeconds: primary, isolatedBootSeconds: isolated, xcodeSeconds: xcode, killGraceSeconds: grace, sourceTimeoutsMs: raw, selectedByAuthoredTestSeconds: selectedByAuthoredTest, otherSeconds: other, perAttemptSeconds: perAttempt, estimatedMinutes, declaredScreenshotMs, warning: 'This mirrors the test, not a validated end-to-end worst-case. Raw lexical sums may include mutually exclusive branches and exclude other helper/implicit timeouts.' };
+console.log(JSON.stringify(data, null, 2));

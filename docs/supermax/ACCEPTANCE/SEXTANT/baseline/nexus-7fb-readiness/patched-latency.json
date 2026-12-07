@@ -1,0 +1,43 @@
+{
+  "modulePath": "/tmp/sextant75/patched/scripts/lib/ios-xctest-gesture.mjs",
+  "node": "v24.23.0",
+  "results": [
+    {
+      "delayMs": 25,
+      "accepted": true,
+      "requests": 1,
+      "elapsedMs": 46,
+      "error": null,
+      "events": [
+        {
+          "path": "/",
+          "event": "request"
+        }
+      ]
+    },
+    {
+      "delayMs": 700,
+      "accepted": false,
+      "requests": 2,
+      "elapsedMs": 1003,
+      "error": {
+        "message": "Native server never became ready at http://127.0.0.1:44925",
+        "cause": "TimeoutError"
+      },
+      "events": [
+        {
+          "path": "/",
+          "event": "request"
+        },
+        {
+          "path": "/",
+          "event": "client-aborted"
+        },
+        {
+          "path": "/",
+          "event": "request"
+        }
+      ]
+    }
+  ]
+}

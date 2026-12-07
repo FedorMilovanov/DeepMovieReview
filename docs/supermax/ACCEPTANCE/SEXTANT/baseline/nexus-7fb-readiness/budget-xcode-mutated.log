@@ -1,0 +1,27 @@
+✖ native iOS job: the cap covers its own retry path (3.8786ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.757723
+
+✖ failing tests:
+
+test at tests/ci-ios-budget.test.mjs:44:1
+✖ native iOS job: the cap covers its own retry path (3.8786ms)
+  AssertionError [ERR_ASSERTION]: native-ios cap is 75 min but its declared worst case is 92 min (2285 s per attempt x 2 attempts + 900 s overhead)
+      at TestContext.<anonymous> (file:///tmp/sextant75/mutated-xcode/tests/ci-ios-budget.test.mjs:58:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

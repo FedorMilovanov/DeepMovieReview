@@ -1,0 +1,32 @@
+{
+  "modulePath": "/tmp/sextant75/old/scripts/lib/ios-xctest-gesture.mjs",
+  "node": "v24.23.0",
+  "results": [
+    {
+      "delayMs": 25,
+      "accepted": true,
+      "requests": 1,
+      "elapsedMs": 53,
+      "error": null,
+      "events": [
+        {
+          "path": "/",
+          "event": "request"
+        }
+      ]
+    },
+    {
+      "delayMs": 700,
+      "accepted": true,
+      "requests": 1,
+      "elapsedMs": 709,
+      "error": null,
+      "events": [
+        {
+          "path": "/",
+          "event": "request"
+        }
+      ]
+    }
+  ]
+}

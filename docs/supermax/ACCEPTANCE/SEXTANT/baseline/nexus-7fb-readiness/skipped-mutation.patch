@@ -1,0 +1,13 @@
+diff --git a/tmp/sextant75/new/scripts/lib/ios-xctest-gesture.mjs b/tmp/sextant75/mutated-skipped/scripts/lib/ios-xctest-gesture.mjs
+index a7ea5b7..d250bd1 100644
+--- a/tmp/sextant75/new/scripts/lib/ios-xctest-gesture.mjs
++++ b/tmp/sextant75/mutated-skipped/scripts/lib/ios-xctest-gesture.mjs
+@@ -248,7 +248,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
+     // code and against a full source tree. tests/ci-ios-budget.test.mjs pins the
+     // order so it cannot drift back.
+     report.phase = "waiting for the production server this audit spawned";
+-    await waitForNativeServer("http://127.0.0.1:3213");
++    if (false) await waitForNativeServer("http://127.0.0.1:3213");
+     // These are fresh responses from the same build, not hard-coded section
+     // counts. The native FULL document and the reached NONE document must each
+     // match their respective baseline exactly.

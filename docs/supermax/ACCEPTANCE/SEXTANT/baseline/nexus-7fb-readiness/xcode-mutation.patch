@@ -1,0 +1,13 @@
+diff --git a/tmp/sextant75/new/scripts/lib/ios-xctest-gesture.mjs b/tmp/sextant75/mutated-xcode/scripts/lib/ios-xctest-gesture.mjs
+index a7ea5b7..8506ede 100644
+--- a/tmp/sextant75/new/scripts/lib/ios-xctest-gesture.mjs
++++ b/tmp/sextant75/mutated-xcode/scripts/lib/ios-xctest-gesture.mjs
+@@ -332,7 +332,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
+     // The hosted runner needed more than eight minutes to start XCTest,
+     // execute its assertions and finish failure teardown on e07dd23. Allow
+     // eleven bounded minutes; this does not retry any input or relax the gate.
+-    const timeoutMs = 660000;
++    const timeoutMs = 1800000;
+     report.xcodebuild = { args, timeoutMs };
+     // Xcode strips TEST_RUNNER_ before exposing this loopback-only URL to the
+     // XCTest process; it is not passed to the site or printed into the receipt.

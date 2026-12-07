@@ -1,0 +1,32 @@
+{
+  "root": "/tmp/sextant75/new",
+  "capMinutes": 75,
+  "primaryBootSeconds": 480,
+  "isolatedBootSeconds": 480,
+  "xcodeSeconds": 660,
+  "killGraceSeconds": 5,
+  "sourceTimeoutsMs": [
+    45000,
+    10000,
+    30000,
+    30000,
+    30000,
+    30000,
+    30000,
+    30000,
+    120000,
+    30000,
+    15000,
+    20000,
+    15000,
+    15000,
+    30000,
+    30000
+  ],
+  "selectedByAuthoredTestSeconds": [],
+  "otherSeconds": 0,
+  "perAttemptSeconds": 1145,
+  "estimatedMinutes": 54,
+  "declaredScreenshotMs": 45000,
+  "warning": "This mirrors the test, not a validated end-to-end worst-case. Raw lexical sums may include mutually exclusive branches and exclude other helper/implicit timeouts."
+}
