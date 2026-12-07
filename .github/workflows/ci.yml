@@ -857,6 +857,15 @@ jobs:
       - run: npm run build
       - name: Assess configured contrast states (film page comparison and scoped navigation)
         run: node scripts/run-contrast-audit.mjs
+      - name: Inspect saved rendered-contrast captures
+        if: always()
+        shell: bash
+        run: |
+          if [[ -d a11y-report/paint-pairs ]]; then
+            node scripts/inspect-rendered-contrast-capture.mjs a11y-report/paint-pairs
+          else
+            echo "No rendered-contrast capture directory was emitted."
+          fi
       - name: Publish measured bounds without relabeling incomplete as pass
         if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
         env:

@@ -667,6 +667,25 @@ test("rendered contrast saves the exact PNG pair and pixel geometry for a failed
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
 
+test("rendered-contrast CI inspects saved capture artifacts after the audit even on failure", () => {
+  const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
+  const lines = workflow.split(String.fromCharCode(10));
+  const start = lines.indexOf("  rendered-contrast:");
+  assert.notEqual(start, -1, "The rendered-contrast job must exist");
+  const end = lines.findIndex((line, index) => index > start && /^  [a-z][a-z0-9-]*:$/.test(line));
+  const job = lines.slice(start, end < 0 ? undefined : end);
+  const audit = job.findIndex(line => line.trim() === "run: node scripts/run-contrast-audit.mjs");
+  const inspection = job.findIndex(line => line.trim() === "- name: Inspect saved rendered-contrast captures");
+  assert.ok(audit >= 0 && inspection > audit, "Inspect the captures produced by the audit");
+  const nextStep = job.findIndex((line, index) => index > inspection && line.startsWith("      - "));
+  const step = job.slice(inspection, nextStep < 0 ? undefined : nextStep).join(String.fromCharCode(10));
+  assert.ok(step.includes("if: always()"), "Diagnostics must run even if the audit fails");
+  assert.ok(step.includes("shell: bash"));
+  assert.ok(step.includes("node scripts/inspect-rendered-contrast-capture.mjs a11y-report/paint-pairs"));
+  assert.ok(step.includes("[[ -d a11y-report/paint-pairs ]]"));
+  assert.ok(step.includes("No rendered-contrast capture directory was emitted"));
+});
+
 test("contrast capture CLI summarizes nested artifact directories and fails on any invalid manifest", async () => {
   const { PNG } = await import("pngjs");
   const { writeContrastCapture } = await import("../scripts/lib/rendered-contrast.mjs");
