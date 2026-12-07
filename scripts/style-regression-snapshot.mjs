@@ -20,8 +20,8 @@
  *
  * `--compare` exits non-zero and prints the elements whose style moved.
  */
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname } from "node:path";
+import { mkdir, readFile, realpath, writeFile } from "node:fs/promises";
+import { basename, dirname, join, resolve } from "node:path";
 import { chromium } from "playwright-core";
 
 const PROPS = [
@@ -43,25 +43,72 @@ const DEFAULT_ROUTES = [
   "/making",
 ];
 
-function arg(name, fallback = null) {
-  const i = process.argv.indexOf(`--${name}`);
-  return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : fallback;
+const KNOWN_FLAGS = new Set(["base", "out", "compare", "widths", "media", "routes"]);
+
+/**
+ * Parse `--name value` pairs strictly. A duplicate flag, a bare flag with no
+ * value, an unknown flag, or a stray positional argument is a usage error, not
+ * something to guess past: this script writes files and exits non-zero, and a
+ * silently ignored flag is how a run that checked nothing reports success.
+ */
+function parseArgs(argv) {
+  const values = {};
+  for (let i = 0; i < argv.length; i++) {
+    const token = argv[i];
+    const flag = token.startsWith("--") ? token.slice(2) : null;
+    if (!flag) throw new UsageError(`unexpected positional argument "${token}"`);
+    if (!KNOWN_FLAGS.has(flag)) throw new UsageError(`unknown flag "--${flag}"`);
+    if (flag in values) throw new UsageError(`duplicate flag "--${flag}"`);
+    const value = argv[i + 1];
+    if (value === undefined || value.startsWith("--")) throw new UsageError(`flag "--${flag}" needs a value`);
+    values[flag] = value;
+    i++;
+  }
+  return values;
 }
 
-const base = arg("base", process.env.BASE_URL ?? "http://127.0.0.1:3100");
-const out = arg("out");
-const compare = arg("compare");
-const widths = (arg("widths", "390,1280") ?? "390,1280").split(",").map(Number);
-const mediaTypes = (arg("media", "screen") ?? "screen").split(",");
-const routes = arg("routes") ? arg("routes").split(",") : DEFAULT_ROUTES;
+class UsageError extends Error {}
 
-// Playwright's own Chromium is the default; CHROME_BIN overrides it. Both this
-// sandbox and CI have the bundled browser, so an explicit path that only exists
-// on one machine must not be the fallback.
-const browser = await chromium.launch({
-  ...(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}),
-  args: ["--no-sandbox"],
-});
+// Playwright's own Chromium is the default; CHROME_BIN overrides it.
+
+let flags;
+try {
+  flags = parseArgs(process.argv.slice(2));
+} catch (error) {
+  if (!(error instanceof UsageError)) throw error;
+  console.error(`style-render: ${error.message}`);
+  console.error("usage: --base URL [--out FILE] [--compare FILE] [--widths 390,1280] [--media screen,print] [--routes /a,/b]");
+  process.exit(2);
+}
+
+const base = flags.base ?? process.env.BASE_URL ?? "http://127.0.0.1:3100";
+const out = flags.out ?? null;
+const compare = flags.compare ?? null;
+const widths = (flags.widths ?? "390,1280").split(",").map(Number);
+const mediaTypes = (flags.media ?? "screen").split(",");
+const routes = flags.routes ? flags.routes.split(",") : DEFAULT_ROUTES;
+
+if (widths.some((w) => !Number.isFinite(w) || w <= 0)) {
+  console.error("style-render: --widths must be positive integers");
+  process.exit(2);
+}
+if (!out && !compare) {
+  console.error("style-render: nothing to do — pass --out to record a baseline or --compare to check one");
+  process.exit(2);
+}
+
+/** Launch only when a snapshot is actually needed. Every usage error above must
+ *  exit without starting a browser — a rejected invocation that still spawns
+ *  Chromium can look like a run that did something. */
+async function launchBrowser() {
+  // Playwright's own Chromium is the default; CHROME_BIN overrides it. Both this
+  // sandbox and CI have the bundled browser, so an explicit path that only
+  // exists on one machine must not be the fallback.
+  return chromium.launch({
+    ...(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}),
+    args: ["--no-sandbox"],
+  });
+}
 
 /** Stable identity for an element: tag + class list + DOM path, so the same
  *  node compares against itself across runs even if siblings change count. */
@@ -91,6 +138,7 @@ const COLLECT = (props) => {
 };
 
 async function snapshot() {
+  const browser = await launchBrowser();
   const data = {};
   for (const media of mediaTypes) {
     for (const width of widths) {
@@ -121,20 +169,62 @@ async function snapshot() {
       await context.close();
     }
   }
+  await browser.close();
   return data;
+}
+
+/**
+ * Collapse a path to one identity: resolve symlinks and relative segments so
+ * that `--out base.json --compare ./base.json`, or a symlinked alias of the same
+ * file, cannot slip past a naive string comparison. A path that does not exist
+ * yet resolves through its (possibly symlinked) parent directory.
+ */
+async function pathIdentity(target) {
+  const absolute = resolve(target);
+  let probe = absolute;
+  const tail = [];
+  for (;;) {
+    try {
+      const real = await realpath(probe);
+      return join(real, ...tail.reverse());
+    } catch {
+      const parent = dirname(probe);
+      if (parent === probe) return absolute;
+      tail.push(basename(probe));
+      probe = parent;
+    }
+  }
+}
+
+// Refuse before rendering anything: writing one path and reading it back would
+// compare the current snapshot against itself and report a clean run.
+if (out && compare && (await pathIdentity(out)) === (await pathIdentity(compare))) {
+  console.error("style-render: --out and --compare name the same file; the baseline would be overwritten by the run that checks it");
+  process.exit(2);
+}
+
+// Read the baseline before the browser starts. On any failure after this point,
+// the recorded bytes are still on disk untouched.
+let before = null;
+if (compare) {
+  try {
+    before = JSON.parse(await readFile(compare, "utf8"));
+  } catch (error) {
+    console.error(`style-render: cannot read baseline "${compare}": ${error.code ?? error.message}`);
+    process.exit(2);
+  }
 }
 
 const current = await snapshot();
 
 if (out) {
-  await mkdir(dirname(out), { recursive: true });
-  await writeFile(out, JSON.stringify(current, null, 1));
+  await mkdir(dirname(resolve(out)), { recursive: true });
+  await writeFile(resolve(out), JSON.stringify(current, null, 1));
   const nodes = Object.values(current).reduce((n, r) => n + Object.keys(r).length, 0);
   console.log(`style snapshot: ${Object.keys(current).length} route/width pairs, ${nodes} rendered nodes -> ${out}`);
 }
 
 if (compare) {
-  const before = JSON.parse(await readFile(compare, "utf8"));
   const diffs = [];
   for (const key of new Set([...Object.keys(before), ...Object.keys(current)])) {
     const a = before[key];
@@ -157,8 +247,5 @@ if (compare) {
     for (const d of diffs.slice(0, 60)) console.error("  " + d);
     if (diffs.length > 60) console.error(`  … ${diffs.length - 60} more`);
   }
-  await browser.close();
   process.exit(diffs.length === 0 ? 0 : 1);
 }
-
-await browser.close();

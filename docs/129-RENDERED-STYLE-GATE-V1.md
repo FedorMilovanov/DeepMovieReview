@@ -279,3 +279,44 @@ mostly decorative loops.
 None of the three is fixed here. What changed is that the number now has an
 explanation attached, so whoever picks it up knows it is two files for LA08
 rather than a rewrite of the reader.
+
+## P0 in this tool, confirmed and fixed
+
+SUPER MAX reported it from an independent read of the source, and it was real:
+`--out` was written **before** `--compare` was read. Pointing both at one path
+therefore overwrote the baseline with the current snapshot and compared it
+against itself — "style regression: none" every time, for any change. I
+reproduced exactly that: a mutated stylesheet, same path on both flags, clean
+exit.
+
+The fix, matching what the oversight asked for:
+
+- **Reject simultaneous modes before anything happens.** The snapshot function
+  is now the only caller of `chromium.launch()`, so every usage error exits 2
+  without starting a browser or touching the filesystem.
+- **Read the baseline before rendering.** If it is missing or malformed the run
+  exits 2 and no output file is written; the recorded bytes are never at risk
+  from a run that fails.
+- **Compare paths by identity, not by string.** `resolve` + `realpath` on the
+  deepest existing ancestor, so `base.json` vs `./base.json` vs a symlinked
+  alias all collapse to one file.
+- **Reject duplicate, unknown, valueless and positional arguments**, plus an
+  invocation that neither records nor compares — previously `--out` alone with a
+  typo in the flag silently recorded nothing and reported success.
+
+Tests, in `tests/style-render-cli.test.mjs`, registered in `npm test` (175 → 185
+assertions): same-file, different-spelling, symlink alias, missing baseline
+(with a check that no output is written), invalid baseline, duplicate/unknown/
+valueless/positional args, nothing-to-do, non-positive widths, and two positive
+controls — a matching baseline exits 0 and reports none, and `--out` records a
+readable baseline. All ten run against a stub browser, so they need no Chromium
+and no server.
+
+**What I could not settle, and will not claim.** While trying to prove the tool
+catches a real regression I mutated `.articleDuelSide`'s padding and the gate
+stayed green. The mutation never reached the served CSS — Turbopack served a
+cached transform twice even after a rebuild, which this branch has hit before.
+So the question "does the property list cover grid-item padding" is **open**, not
+answered: the observation was an artefact of the build, not evidence about the
+tool's coverage. That needs the mutation re-run against a verified-clean build
+before anyone relies on the list being complete.
