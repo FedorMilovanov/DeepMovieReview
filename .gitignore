@@ -63,3 +63,6 @@ at-report/
 
 # Generated review captures are CI artifacts, not source assets
 /assets/previews/
+
+# Isolated audit worktree (arena session working copy)
+.audit/
