@@ -60,3 +60,20 @@ Environment rebuild (registry.npmjs.org is the only needed host):
 `@sparticuz/chromium` ESM `executablePath()` + `bin/al2023.tar.brotli` libs
 under `LD_LIBRARY_PATH`; ffmpeg via `imageio-ffmpeg` (venv) and ffprobe via
 `@ffprobe-installer`, symlinked into `/home/user/bin`.
+
+## Сброс №2 (2026-12-07, в течение хода) и восстановление
+
+Симптомы: `/home/user/node24`, `/home/user/bin`, `/tmp/*`, `node_modules`
+утеряны; `git` ref'ы отмотаны на `4fc661b` (branch base), доставленный контент
+выгружен немодифицированным WIP'ом (256 путей в статусе).
+
+Сверка: все **695/695** файлов `93b6a6d2` байт-идентичны рабочему дереву
+(0 расхождений, 0 потерь); единственный новый файл — кандидат
+`fingerprint-candidate-1.json.gz` (текущий ход).
+
+Восстановление (протокол №1): удалены 214 sha-verified дубликатов →
+`git stash push` (архив WIP = `stash@{0}`) → `git merge --ff-only 93b6a6d2` →
+HEAD `93b6a6d2`, дерево чисто. Потери: прежний `stash@{0}` (архив эпохи
+`a804aa9d`) утерян сбросом — был избыточен (содержимое == `a804aa9d`,
+предку HEAD). Окружение пересобрано повторно: node@24.23.0, `npm ci`
+(0 vulnerabilities), Chromium 158.0.8127.0 + al2023-библиотеки.
