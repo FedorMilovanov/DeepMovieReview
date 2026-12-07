@@ -1,6 +1,6 @@
 # 115. Гейты читателя и provenance: что сломано в кандидате #160 и что исправлено
 
-> Статус: аудит и исправления в ветке `arena/9b33a47f-deepmoviereview` (BASE `4fc661bf`, кандидат `34daf42a`, коммит `32934484`). Всё ниже — локальные измерения в песочнице. Это не результат CI и не утверждение о production.
+> Статус: аудит и исправления в ветке `arena/9b33a47f-deepmoviereview` (BASE `4fc661bf`, кандидат `34daf42a`; коммиты `32934484` (исправления), `e0a049a6` (доказательства), `26cc5fbf` (кадр #165)). Всё ниже — локальные измерения в песочнице. Это не результат CI и не утверждение о production.
 
 ## 0. Окружение и границы
 
@@ -71,28 +71,44 @@ Node 24.23.0, npm 11.21.3, ffmpeg 7.0.2-static (колесо PyPI `imageio-ffmpe
 
 `tests/workflow-security-contract.test.mjs` (6 тестов, workflow secret-scan) не исполнялся ни `npm test`, ни workflow. Он добавлен в `npm test`; новый `tests/test-inventory.test.mjs` падает, если любой Node-, TypeScript- или Python-тест из `tests/` не исполняется `npm test`, раннером регрессий или workflow. Удаление строки из `package.json` даёт 2 падения.
 
-## 6. Гейты на дереве `32934484`
+## 6. #165: кадр, на котором упал гейт, не сохранялся
+
+**Симптом.** Job «contrast webkit» в CI упал с `Background PNG must be opaque 254 !== 255` (#165). В отчёте остались только числа.
+
+**Причина.** `scripts/lib/rendered-contrast.mjs` записывал PNG только после того, как прошли проверка «маска не пропустила глифы», проверка непрозрачности и проверка масштаба. Любое исключение на этом пути — включая ту самую непрозрачность — теряло и оригинал, и фон. Единственный кадр, который объяснял падение, был единственным несохранённым.
+
+**Решение.** Оригинал, фон и проверочные кадры пишутся в момент съёмки. При эскалации фона файл перезаписывается более новым кадром; хэши в отчёте по-прежнему описывают измеренный кадр. Имена файлов не изменились.
+
+**Проверка.**
+
+- `tests/style-contract.test.mjs`: фейковая страница, у которой второй снимок содержит один пиксель с alpha 254 внутри измеряемой строки. Гейт по-прежнему падает с той же проверкой, и оба кадра плитки остаются на диске; чистый проход разрешается. Тот же тест на модуле до правки падает: каталог пуст.
+- `docs/115-AUDIT-EVIDENCE/rendered-contrast-evidence.mjs` — то же на реальном Chromium.
+- Реальный прогон после правки: 31 скан, 23 оценки, 0 падений, 1369 PNG с теми же именами.
+
+**Границы.** Само поведение WebKit в этой песочнице не воспроизводится: в 1369 PNG Chromium-прохода нет ни одного непрозрачного пикселя. #165 остаётся открытым; закрыта только потеря доказательства.
+
+## 7. Гейты на дереве `32934484`
 
 | гейт | результат |
 |---|---|
 | `npm run typecheck` | exit 0 |
-| `npm run lint` | 0 warnings, 0 errors (276 файлов) |
-| `npm test` | 184 Node + 265 регрессионных, 0 падений |
+| `npm run lint` | 0 warnings, 0 errors (277 файлов) |
+| `npm test` | 185 Node + 265 регрессионных, 0 падений |
 | `npm audit` / `--omit=dev` | 0 уязвимостей |
 | preview-сборка | 27/27 страниц |
 | публичная сборка + CI-шаг «Public surface access smoke test» | 23/23 страницы; exit 0, состояние `published` |
 | Chromium-аудиты | investigation 28 с; acts 71 с; canonical-reader 91/91 (106 с); gate-mutations 6/6; reader-regression 93/93; mobile-path 16/16; reading-quality 33/33, 0 page errors; axe 31 скан, 0 падений; rendered contrast 31 скан / 23 оценки, 0 падений |
 
-Полные выводы: `docs/115-AUDIT-EVIDENCE/gates-32934484.txt`, `docs/115-AUDIT-EVIDENCE/audit-suites.txt`.
+Полные выводы: `docs/115-AUDIT-EVIDENCE/gates-32934484.txt`, `docs/115-AUDIT-EVIDENCE/audit-suites.txt`. Файл `gates-32934484.txt` записан на дереве `32934484` (276 файлов, 184 теста); после `26cc5fbf` — 277 файлов и 185 тестов.
 
-## 7. Прежние выводы
+## 8. Прежние выводы
 
 - **Подтверждено:** обрезание контрольной суммы на экране (829.9 px при 768 — то же число, что в `e71e126`); тест-сирота; прощение по подстроке хоста; адресный `responded` и отсутствующий `update()`.
 - **Опровергнуто:** «print provenance guard не поглощён». На этой голове печатная половина `e71e126` защищать нечего: `src/styles/article/reading-apparatus.css` убирает приложение с бумаги, полный дайджест не попадает ни на одну из 77 страниц A4. Все именованные ссылки разрешаются (44/44 при FULL); пустой остаётся только ссылка на `#film-evidence-appendix` (`docs/115-AUDIT-EVIDENCE/print-citations.txt`).
 - **Найдена причина:** «Canonical-reader: pass, но недетерминирован в песочнице… 1 падение / 1 проход на неизменном коде» (`docs/supermax/ACCEPTANCE-MATRIX.md`, строка 80) — причина в сэмплировании гейта, а не в продукте.
 - **Опровергнуто:** «`bundle-tools` локально не выполним (нет ffmpeg ≥ 5.1)» (там же, строки 60 и 85) — ffmpeg 7.0.2 берётся из колеса PyPI, набор проходит 8/8.
 
-## 8. Открытые вопросы владельцу (не менялось)
+## 9. Открытые вопросы владельцу (не менялось)
 
 - **Досье на бумаге.** Печатать ли приложение — решение владельца. Таблица paper-apparatus (РЕД.99, `2b04d314`, 230 строк) есть только на ветке `origin/arena/dcd061ab-deepmoviereview`.
 - **#161.** При FULL: 10 386 узлов, приложение 8 093, карта доказательств 5 529 — столько же, сколько VERNIER измерил на `9bd677f`.
@@ -100,7 +116,7 @@ Node 24.23.0, npm 11.21.3, ffmpeg 7.0.2-static (колесо PyPI `imageio-ffmpe
 - **`docs/supermax/ACCEPTANCE-MATRIX.md`.** Два раздела `## 2a` и два `## 2b`; холодный deep-link записан и как снятый, и как «известный дефект под карантином», с устаревшим путём src/lib/reader-initial-anchor.ts. Документ общий, не редактировался.
 - **CSP.** `script-src`/`style-src` содержат `'unsafe-inline'`; удаление требует nonce или hash и влияет на статический рендеринг.
 
-## 9. Воспроизведение
+## 10. Воспроизведение
 
 ```bash
 source /home/user/tools/env.sh
@@ -115,11 +131,12 @@ for i in 1 2 3; do node -e "while(true){}" & done   # нагрузка
 node scripts/canonical-reader-audit.mjs http://127.0.0.1:3212
 ```
 
-## 10. Файлы доказательств
+## 11. Файлы доказательств
 
 В каталоге `docs/115-AUDIT-EVIDENCE/`:
 
 - `provenance-wrap.mjs`, `provenance-tail.mjs` — измерение РЕД.110; выводы `provenance-wrap-34daf42a.txt`, `provenance-wrap-32934484.txt`, `provenance-tail-ab.txt`, снимки `provenance-768-before.png` и `provenance-768-after.png`;
 - `cold-anchor-audit-timing.mjs`, `cold-anchor-10x.mjs` — холодный deep-link; выводы `cold-anchor-timing-quiet.txt`, `cold-anchor-timing-load.txt`, `cold-anchor-timing-quiet-first-run.txt`, `cold-anchor-timing-load-first-run.txt`, `cold-anchor-10x-700ms.txt`;
 - `print-citations.mjs`, `print-citations-pdf.py` — бумага и DOM; вывод `print-citations.txt`;
+- `rendered-contrast-evidence.mjs` — #165; вывод `rendered-contrast-evidence.txt`;
 - `gates-32934484.txt`, `audit-suites.txt` — гейты и три прогона аудитов.
