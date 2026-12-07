@@ -1,0 +1,156 @@
+{
+  "base": "http://127.0.0.1:3220",
+  "generatedAt": "2026-12-07T01:57:50.217Z",
+  "results": [
+    {
+      "name": "capture home-1440",
+      "ok": true,
+      "detail": "1440x900 overflowOK=true"
+    },
+    {
+      "name": "capture home-390",
+      "ok": true,
+      "detail": "390x844 overflowOK=true"
+    },
+    {
+      "name": "capture film-entry-1440",
+      "ok": true,
+      "detail": "1440x900 overflowOK=true"
+    },
+    {
+      "name": "capture film-entry-390",
+      "ok": true,
+      "detail": "390x844 overflowOK=true"
+    },
+    {
+      "name": "capture study-after-1440",
+      "ok": true,
+      "detail": "1440x900 overflowOK=true"
+    },
+    {
+      "name": "capture study-after-390",
+      "ok": true,
+      "detail": "390x844 overflowOK=true"
+    },
+    {
+      "name": "capture study-counter-1440",
+      "ok": true,
+      "detail": "1440x900 overflowOK=true"
+    },
+    {
+      "name": "back-nav restores #films",
+      "ok": true,
+      "detail": "films=1 cards=1 article=0"
+    },
+    {
+      "name": "NONE kitchen has no MAJOR text",
+      "ok": true,
+      "detail": "gate only"
+    },
+    {
+      "name": "study tap targets >=24px 320",
+      "ok": true,
+      "detail": "320@1 major"
+    },
+    {
+      "name": "study tap targets >=24px 640@2",
+      "ok": true,
+      "detail": "640@2 major"
+    },
+    {
+      "name": "study tap targets >=24px 320-gate",
+      "ok": true,
+      "detail": "320@1 none"
+    },
+    {
+      "name": "approximate timecode states its limit while basis stays closed",
+      "ok": true,
+      "detail": "approximate=3 exact=2 mismatched=0 basisOpened=0"
+    },
+    {
+      "name": "verified support raises no unrecorded-check address",
+      "ok": true,
+      "detail": "addresses=0"
+    },
+    {
+      "name": "live statement carries the timecode and follows the beat",
+      "ok": true,
+      "detail": "atomic=true timecode=true prose=true nested=0 changed=true"
+    },
+    {
+      "name": "publication name stays visible at 390px",
+      "ok": true,
+      "detail": "text=\"CAUSTICS Beyond the frame\" 98x25 display=grid"
+    },
+    {
+      "name": "publication name stays visible at 320px",
+      "ok": true,
+      "detail": "text=\"CAUSTICS Beyond the frame\" 94x23 display=grid"
+    },
+    {
+      "name": "scrolled header is full-bleed at 1440px",
+      "ok": true,
+      "detail": "gapL=0 gapR=0 width=1440"
+    },
+    {
+      "name": "scrolled header is full-bleed at 390px",
+      "ok": true,
+      "detail": "gapL=0 gapR=0 width=390"
+    },
+    {
+      "name": "a failed emblem video leaves the idle face visible",
+      "ok": true,
+      "detail": "src=null playing=false idleHidden=false idleWidth=40"
+    },
+    {
+      "name": "РЕД.49 Depth is the only start cover (no Arch, no switch)",
+      "ok": true,
+      "detail": "arch=0 switch=0 scene=depth depthCopies=2"
+    },
+    {
+      "name": "РЕД.49 headline carries no trailing period",
+      "ok": true,
+      "detail": "headline=\"Look beyondthe frame\""
+    },
+    {
+      "name": "РЕД.54 biblical view: position, not excuses — no verse, no defensive caveats",
+      "ok": true,
+      "detail": "monument=0 aside=true verseElements=0"
+    },
+    {
+      "name": "РЕД.54 judgment chain shows the order: observation first, synthesis last",
+      "ok": true,
+      "detail": "steps=Наблюдение→Тезис→Доказательства→Контрдоказательства→Уверенность→Норма→Синтез href=/methodology"
+    },
+    {
+      "name": "РЕД.55 method block reveals safely: chain + position fully present under reduced-motion",
+      "ok": true,
+      "detail": "chain={\"opacity\":\"1\",\"animation\":\"none\"} aside={\"opacity\":\"1\",\"animation\":\"none\"}"
+    },
+    {
+      "name": "РЕД.56 reel states honest availability: published «Опубликовано», draft «В разработке»",
+      "ok": true,
+      "detail": "flavor=preview [{\"state\":\"published\",\"text\":\"Опубликовано\"},{\"state\":\"draft\",\"text\":\"В разработке\"}]"
+    },
+    {
+      "name": "РЕД.49 six lenses keep the epic black-and-white board",
+      "ok": true,
+      "detail": "cards=6 color=rgb(244, 240, 233) gap=1px"
+    },
+    {
+      "name": "РЕД.49 article voice keeps the editorial serif",
+      "ok": true,
+      "detail": "font=Georgia, \"Times New Roman\", serif"
+    },
+    {
+      "name": "РЕД.49 Arch opens the methodology page",
+      "ok": true,
+      "detail": "src=/covers/gemini-locked-off-poster.webp"
+    },
+    {
+      "name": "РЕД.54 methodology: position once + three questions + editor scope frame, no caveats",
+      "ok": true,
+      "detail": "blocks=1 questions=3 position=true scope=true noCaveats=true"
+    }
+  ]
+}

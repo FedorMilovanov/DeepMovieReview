@@ -1,16 +1,6 @@
 import { readFileSync } from "node:fs";
-import { readStylesheet } from "/home/user/DeepMovieReview/.audit/candidate/scripts/lib/style-sources.mjs";
 process.chdir("/home/user/DeepMovieReview/.audit/candidate");
 // Rebuild the chain with file tracking via import order from film-article.css
-const importChain = [];
-const walk = (path) => {
-  const text = readFileSync(path, "utf8");
-  for (const m of text.matchAll(/@import\s+"(\.[^"]+)";/g)) {
-    walk(require("node:path").resolve(require("node:path").dirname(path), m[1]));
-  }
-  importChain.push(path);
-};
-// simpler: use readStylesheet but also collect px lines per file
 const files = [];
 const collect = (path) => {
   const abs = path.startsWith("/") ? path : process.cwd() + "/" + path;
