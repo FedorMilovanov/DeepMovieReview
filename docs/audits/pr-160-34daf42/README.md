@@ -107,11 +107,27 @@ Candidate-only проба задержала загрузку JS на `1 200 ms`
 | `article` | 119 | Было 115; четыре добавленных ID: `truman-article-method-1`, `truman-article-method-2`, `truman-article-machine-5`, `truman-article-duel-promise-ethics` (нет удалённых; test inventory и отчёт дают 115 → 119). |
 | `modules` | 59 | Без изменения: 15 relationship events, 15 decision facts/goods, 12 character profiles, 9 story beats, 4 autopsy anchors и 4 прочих module-level citation rows (то, что `docs/73` называет «scattering of module summaries»). |
 | `scenes` | 24 | Было 6: исходные шесть spotlight readings плюс ещё по шесть для трёх сцен — `paranoia`, `mococoa`, `final-act` (`src/data/films/the-truman-show-canonical.ts:140–225, 263`). Итого +18. |
-| `investigation` | 32 | Это package-wide evidence-bearing act/counterpoint/mechanic rows, которые теперь входят в canonical `FilmPackage` (`the-truman-show-canonical.ts:15, 288`) и показываются на reader-reachable DIVE route. Старый census их не включал. |
+| `investigation` | 32 | Это package-wide citation-bearing act/counterpoint/mechanic nodes, добавленные в canonical `FilmPackage` (`the-truman-show-canonical.ts:15, 288`). DIVE visibility не равна этому полному числу; уточнение ниже. |
 | `comparison` | 14 | Без изменения. |
 | **Всего** | **248** | Старые 194 + 4 article + 18 scene + 32 investigation = **248**. |
 
-Итак, расхождение **194 → 248 (ровно +54)** объясняется добавленными данными и сменой области пакета, а не ошибкой текущего total. Это **устаревшая документация candidate**, не новый дефект отчёта. `docs/73` также приводит старые уровневые article counts 4/18/49/103/115; текущие 6/21/53/107/119 отличаются ровно четырьмя названными регионами. Эти числа не включают чтения рядом с прозой: ошибка `articleReadingsRendered = 0` рассмотрена отдельно выше.
+Итак, расхождение **194 → 248 (ровно +54)** объясняется добавленными данными и сменой области пакета, а не ошибкой арифметики текущего total. Это **устаревшая документация candidate**, не новый дефект отчёта. `docs/73` также приводит старые уровневые article counts 4/18/49/103/115; текущие 6/21/53/107/119 отличаются ровно четырьмя названными регионами. Эти числа не включают чтения рядом с прозой: ошибка `articleReadingsRendered = 0` рассмотрена отдельно выше.
+
+### DIVE: пакетная цитата не равна видимой карточке
+
+Число **32** — результат рекурсивного обхода всего `FilmPackage`; это не число отдельных читательских цитат на любом одном spoiler level. На точной голове сопоставил эти строки с `projectFilmInvestigation` и `visibleActs`:
+
+| Уровень | Доступно актов | Citation-bearing nodes в доступных актах | В том числе: act-pool rows + вложенные rows |
+|---|---:|---:|---:|
+| NONE | 1 | 9 | 1 + 8 |
+| MINOR | 2 | 15 | 2 + 13 |
+| MAJOR | 3 | 18 | 3 + 15 |
+| ENDING | 5 | 29 | 5 + 24 |
+| FULL | 6 | 32 | 6 + 26 |
+
+В каждом из шести корневых `investigation.acts[i]` находится общий `evidenceIds`-пул акта. Projection превращает его в `act.evidence` (`src/lib/film-investigation.ts:1142–1145`), а `FilmQuestEngine` использует эти карточки как lookup для `evidence(ids)` (`src/components/investigation/film-quest-engine.tsx:114–140`); сам пул отдельным списком в DOM не выводится. Вложенные механики и контрдоводы вызывают `evidence(...)` из своих disclosure/controls (там же `:382, 431, 486`; `src/components/investigation/act-mechanic.tsx:75, 118, 154, 217, 448, 467`). Навигация между доступными актами находится в отдельном `<details>` (`film-quest-engine.tsx:217–247`), а в основном содержимом показан выбранный акт. Поэтому 32 — **package-wide citation-bearing nodes**, не 32 одновременно видимых controls и не 32 самостоятельных тезиса. Мы не вычитаем шесть pool-строк без отдельного определения метрики.
+
+Это **ограничение области/названия метрики**, а не доказанная ошибка суммы. Соответственно, package-wide `0 uncited` не доказывает видимость каждой ссылки на каждом уровне. Для `truman-ev-ferry` видимость проверена отдельно: в MINOR `craft-fear` он вложен в environment factor, который сам рендерит `evidence(factor.evidenceIds)`, поэтому это не только pool-reference.
 
 Расхождение по `truman-ev-ferry` удалось проверить по поверхности. В `src/data/films/the-truman-show-investigation.ts:370–377` он входит в evidence act `craft-fear` уровня MINOR, а в `:567–570` — в фактор `factor-water-fear`. Точная проекция `projectFilmInvestigationForSlug("the-truman-show", "MINOR", { requestedActSlug: "craft-fear" })` возвращает карточку «Трап парома», `00:07:39`, с basis `frames / seen`. `/films/[slug]/dive` передаёт её в `FilmQuestEngine` (`src/app/films/[slug]/dive/page.tsx:67–76`); evidence id становится кнопкой, а `EvidencePanel` показывает наблюдение и основание. Статья содержит явную ссылку «Начать погружение →» (`src/components/film-article/article-view.tsx:461–463, 492`); маршрут `noindex`, но остаётся доступным читателю. Следовательно, `truman-ev-ferry` действительно используется на опубликованной интерактивной DIVE-поверхности, и `--strict` с 0 uncited здесь не является подтверждённым false negative. Старое утверждение `docs/73` «cited by nobody» не соответствует текущему reader-reachable DIVE use; для будущей документации следует явно разграничить статью/досье и DIVE, а сам PR-кандидат в рамках аудита не редактировался.
 

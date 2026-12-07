@@ -101,9 +101,25 @@
     "investigationRows": {
       "count": 32,
       "packageFieldSource": "src/data/films/the-truman-show-canonical.ts:15,288",
-      "readerSurface": "/films/the-truman-show/dive"
+      "readerSurface": "/films/the-truman-show/dive",
+      "packageRowsByActIndex": [9, 6, 3, 6, 5, 3],
+      "projectedCumulativeRowsBySpoilerLevel": {
+        "NONE": { "visibleActs": 1, "citationRows": 9, "actEvidencePools": 1, "nestedRows": 8 },
+        "MINOR": { "visibleActs": 2, "citationRows": 15, "actEvidencePools": 2, "nestedRows": 13 },
+        "MAJOR": { "visibleActs": 3, "citationRows": 18, "actEvidencePools": 3, "nestedRows": 15 },
+        "ENDING": { "visibleActs": 5, "citationRows": 29, "actEvidencePools": 5, "nestedRows": 24 },
+        "FULL": { "visibleActs": 6, "citationRows": 32, "actEvidencePools": 6, "nestedRows": 26 }
+      },
+      "actEvidencePoolsAreRenderedAsStandaloneCitationLists": false,
+      "poolProjectionSource": "src/lib/film-investigation.ts:1142-1145",
+      "poolUseSource": "src/components/investigation/film-quest-engine.tsx:114-140",
+      "nestedEvidenceRenderCallSites": [
+        "src/components/investigation/film-quest-engine.tsx:382,431,486",
+        "src/components/investigation/act-mechanic.tsx:75,118,154,217,448,467"
+      ],
+      "interpretation": "32 is a package-wide citation-bearing-node count. Six act-root evidenceIds lists are lookup pools, not standalone DOM citation lists; 26 nested nodes are used by evidence-rendering call sites. Per-level figures count citation-bearing data attached to projected acts, not all controls simultaneously visible in the DOM."
     },
-    "currentScopeInterpretation": "The 194 documented census matches the older projection. The candidate package adds four article regions, three six-lens scene readings, and 32 evidence-bearing investigation rows; 248 is reconciled by +4 +18 +32, so the 194 documentation is stale rather than the current total being an audit-count error."
+    "currentScopeInterpretation": "The 194 documented census matches the older projection. The candidate package adds four article regions, three six-lens scene readings, and 32 evidence-bearing investigation rows; 248 is reconciled by +4 +18 +32, so the 194 documentation is stale rather than the current total being an audit-count error. The 32 investigation rows are package-wide data nodes, not a per-level count of independently visible claims."
   },
   "editorialContract": {
     "source": "https://github.com/FedorMilovanov/DeepMovieReview/issues/152#issuecomment-7258619791",
