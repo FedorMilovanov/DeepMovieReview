@@ -138,7 +138,7 @@ branch on `:3312`, Chromium:
 | `investigation-audit` | exit 0 | failed before, passed on candidate |
 | `investigation-acts-audit` | exit 0 | same |
 | `reader-fragment-landing-audit` (new) | **5/5 at 0 px** | candidate: 2/5 |
-| `accessibility-audit` + rendered contrast (Chromium) | **31 scans, 23 rendered assessments, 0 failures** | 5 574 contrast ranges over 10 page/viewport states; worst measured 4.56:1 against the 4.5 threshold |
+| `accessibility-audit` + rendered contrast (Chromium) | **10/10 route×width PASS, 31 scans, 23 rendered assessments, 0 failures** | 5 574 contrast ranges over 10 page/viewport states; worst measured 4.56:1 against the 4.5 threshold; 39/39 calibration cases behaved as designed |
 | `spoiler-leak-matrix` (new) | **819 checks, 0 leaks** | 63 registry-derived probes × 7 routes × 5 levels, rendered text **and** streamed RSC payload; control 63/63 present at FULL; mutation (always-reveal) → **350 leaks, exit 1** |
 | `premium-audit` (was never run by any workflow) | **66/69**, exit 1 | 3 remaining are deliberate, same on `main`: 44 spacing values, 15 breakpoints, hand-set durations |
 
