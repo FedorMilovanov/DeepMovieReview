@@ -119,23 +119,89 @@ is the opposite: the dead selector here is not clutter, it is a lost fix. Which
 is the general argument against deleting dead CSS wholesale — some of it is
 dead because the markup drifted away from it, and the drift is the bug.
 
-## Not fixed, on purpose
+## Correction: "touch-target failure" was the wrong claim
 
-The 135 short links are a real touch-target failure and it is not fixed here.
-The fix is either to restore `articleSupportSingle` in the markup or to apply
-the 44px rule to `.articleSupport a` — and both change the height of a
-disclosure that appears 98 times on one page and sit inside the print layout
-that this session has already broken once. That is a visual change a reviewer
-should approve, not a side effect of an audit. The finding is filed with exact
-counts and the exact dead selector so the fix is mechanical when someone takes
-it.
+The first version of this document called the 135 short links a touch-target
+failure. Measuring against the actual standard rather than against a 44px
+instinct says otherwise.
 
-Also not fixed: the eight dead classes from the withdrawn sweep, now measured
-properly rather than by regex — **112 class selectors** in `src/styles` match no
-element in `src`. Most are from lab routes and older reader iterations. None is
-harmful, some may be lost intent like `articleSupportSingle`, and telling which
-is which requires reading each rule against its history. `audit:premium` will
-report the eight it knows about; that is the honest state.
+WCAG 2.5.8 (Target Size, AA) asks for 24×24 CSS px **or** sufficient spacing:
+the 24px target circle must not intersect another target's circle. Measured
+against all 815 interactive targets on the rendered page, the 135 links produce
+**zero spacing violations**; the nearest neighbouring target to a support link
+is 811px away. So they passed AA. The 83 undersized targets outside
+`.articleSupport` split into 58 inline prose links (exempt as inline), 16
+`.articleTimelineBasisLabel` links and 10 radio inputs — and the radios turned
+out to be 13×13 with visible `<label>` boxes of 157×62 and 301×86, which is a
+correct pattern, not a defect. None of it was a violation.
+
+What the links actually were: **inconsistent with the project's own 44px
+standard**, which `min-height:44px` applies to interactive elements in 18 other
+places. That is a weaker claim than an accessibility failure and it is the true
+one. Writing the stronger claim first was the same mistake as the dead-class
+regex — acting on a shape that looked right instead of measuring.
+
+## The 44px intent, restored (what changed and what it cost)
+
+`.articleSupportSingle` rendered an inline "Опора · 12:34 · …" paragraph for the
+one-support case until `bd44d7e1` folded that case into the list. The rule
+stayed; the class did not. So the fix is not to resurrect the class but to apply
+the intent to the links that inherited the job:
+
+```css
+.articleSupportSingle a,
+.articleSupport li a { min-height:44px; display:inline-block; padding-block:.6rem; }
+```
+
+Three attempts, and the first two were wrong in ways only measurement caught:
+
+- **`display:inline-flex`** (the original rule's value) shrink-wraps and
+  disables wrapping. The label "Прожектор «Сириус»" broke onto three lines at
+  144px wide instead of one. Visible improvement, checkable in one probe, and I
+  nearly shipped it. `inline-block` keeps the flow and the wrap.
+- **`padding-block:.35rem`** produced 55px rows: 44px of content plus padding,
+  because `min-height` is a content-box minimum when the global reset is not in
+  effect.
+- That reset *is* `box-sizing: border-box`, and it lives inside `@layer base`.
+  Chrome 92, the only engine here, has no `@layer`, so the whole layer is
+  dropped and **every box on the page is content-box**. The 63px I measured was
+  the engine's model, not the stylesheet's. Emulating the modern reset before
+  measuring gives 44–57px, which is the intended result. This is the third time
+  in this session that a measurement on this engine needed a stated caveat
+  before it meant anything.
+
+Result, verified at 320/390/768/1280: 124 links, every one ≥44px, zero
+horizontal overflow, no row taller than one wrapped line. The evidence-link
+journey still works end to end — 257×63 box, `:focus-visible` outline 2px,
+click lands on the record with height 400.
+
+## Also repaired here
+
+The `git checkout HEAD~1 -- src/styles/` that withdrew the bad sweep was too
+broad: it also reverted the one good stylesheet change in that commit, CR07's
+`#f2eee6` → `var(--ink-1)` in `cover-reel.css`. Restored, same value, and
+`premium` went 93 → 94. The lesson is narrow and worth keeping: a directory-wide
+revert takes the good with the bad, and the audit that was passing will not tell
+you — it only tells you what is still wrong.
+
+## Still not fixed
+
+The eight dead classes remain, now measured rather than guessed: **112 class
+selectors** in `src/styles` match no element. `articleSupportSingle` was one of
+them and it carried a real fix; the rest may too. That is the argument for
+reading each against its history instead of deleting a list. `audit:premium`
+reports the eight it knows about and scores 94/100.
+
+## Using it here is not using it in production
+
+On this engine the snapshot is trustworthy for *comparisons* — same engine on
+both sides cancels the engine's quirks — but its absolute numbers are not the
+production ones. `@layer` is the concrete case: the global `border-box` reset
+lives in one, Chrome 92 drops the layer, and every measured box is therefore
+padded outside its own height. The snapshot did not need to care while it was
+only diffing two runs, and it must care the moment someone reads a number off it
+and calls that number a defect. Emulate the modern reset before believing any
+absolute measurement, and say which model you measured in.
 
 ## How to use it
 

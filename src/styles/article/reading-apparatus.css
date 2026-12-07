@@ -277,7 +277,17 @@
  .articleSupport li:first-child { border-top:0; }
  .articleSupport li > span { color:var(--instrument-gold); letter-spacing:.02em; }
  .articleSupport a,.articleSupportSingle a,.articleContextSources a { color:var(--instrument-ice); }
- .articleSupportSingle a { min-height:44px; display:inline-flex; align-items:center; }
+ /* The 44px intent here outlived the class it was written for: markup rendered
+    `.articleSupportSingle` for the one-support case until bd44d7e1 folded that
+    case into the list below, and the rule stayed behind with nothing to match.
+    The links it was meant to enlarge are the ones carrying a claim to its
+    evidence — 124 of them on the FULL reader, measuring 14-16px tall since.
+    Apply the intent to them rather than delete the rule that encodes it.
+    `inline-block`, not the original `inline-flex`: flex shrink-wraps, which
+    broke a one-line label onto three lines at 144px wide. Rows land at 44-57px
+    under the global border-box reset. */
+.articleSupportSingle a,
+.articleSupport li a { min-height:44px; display:inline-block; padding-block:.6rem; }
  .articleVerdictContext,.filmReadingAppendix { border:1px solid var(--instrument-line); border-radius:6px; background:var(--instrument-base); }
  .articleVerdictContext > summary,.filmReadingAppendix > summary { padding:.85rem 1rem; }
  .articleVerdictContext[open] > summary,.filmReadingAppendix[open] > summary { border-bottom:1px solid var(--instrument-line); color:var(--instrument-gold); }
