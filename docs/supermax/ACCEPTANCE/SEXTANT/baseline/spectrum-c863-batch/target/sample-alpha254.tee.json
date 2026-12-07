@@ -1,0 +1,51 @@
+{
+  "schema": "dmr-rendered-contrast-batch-inspection/v1",
+  "directory": "/tmp/sextant72/results-target/sample-alpha254",
+  "errors": [],
+  "captures": [
+    {
+      "manifest": "case-capture.json",
+      "scan": "synthetic",
+      "browser": "synthetic",
+      "browserVersion": "none",
+      "tile": 0,
+      "phase": "foreground-mask",
+      "status": "foreground-leak-check-complete",
+      "captureError": null,
+      "leakedBoxIds": [],
+      "backgroundNonOpaquePixels": 1,
+      "sampledRanges": 1,
+      "sampledNonOpaquePixels": 1,
+      "isolationPassed": true,
+      "captureIntegrityPassed": false,
+      "anomalousRangeCount": 1,
+      "anomalousRanges": [
+        {
+          "id": 1,
+          "line": 0,
+          "sample": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          },
+          "nonOpaquePixels": 1,
+          "minimumAlpha": 254,
+          "firstNonOpaque": {
+            "x": 0,
+            "y": 0,
+            "alpha": 254
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "inspected": 1,
+    "passed": 0,
+    "failed": 1,
+    "backgroundNonOpaquePixels": 1,
+    "sampledNonOpaquePixels": 1
+  }
+}

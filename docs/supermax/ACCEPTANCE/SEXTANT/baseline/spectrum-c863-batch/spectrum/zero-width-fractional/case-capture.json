@@ -1,0 +1,40 @@
+{
+  "schema": "dmr-rendered-contrast-capture/v1",
+  "scan": "synthetic",
+  "browser": "synthetic",
+  "browserVersion": "none",
+  "tile": 0,
+  "phase": "foreground-mask",
+  "status": "foreground-leak-check-complete",
+  "viewport": {
+    "width": 2,
+    "height": 2
+  },
+  "original": {
+    "file": "original.png",
+    "sha256": "9955c34363fc1d0385eb3ccd1ca7d66e6bf82beeb3bb0f389a2a3e888c951dfe"
+  },
+  "background": {
+    "file": "background.png",
+    "sha256": "cd1b5f0fd0b31682460d0eeb8ec12b96b5b65977fd11a9a4bdd9fedbfea72af1"
+  },
+  "leakedBoxIds": [],
+  "boxes": [
+    {
+      "id": 1,
+      "line": 0,
+      "sample": {
+        "x": 0.2,
+        "y": 1,
+        "width": 0,
+        "height": 1
+      },
+      "foreground": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ]
+}

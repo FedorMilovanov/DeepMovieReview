@@ -1,0 +1,6 @@
+Error: No *-capture.json manifests found in /tmp/sextant72/results-previous/empty-directory
+    at inspectDirectory (file:///tmp/sextant72/previous/scripts/inspect-rendered-contrast-capture.mjs:22:32)
+    at file:///tmp/sextant72/previous/scripts/inspect-rendered-contrast-capture.mjs:76:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)

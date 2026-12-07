@@ -1,0 +1,632 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 675a441..f1513a3 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -856,7 +856,22 @@ jobs:
+         run: npx playwright-core install --with-deps ${{ matrix.browser }}
+       - run: npm run build
+       - name: Assess configured contrast states (film page comparison and scoped navigation)
++        id: contrast_audit
+         run: node scripts/run-contrast-audit.mjs
++      - name: Inspect saved rendered-contrast captures
++        if: always()
++        env:
++          CONTRAST_AUDIT_OUTCOME: ${{ steps.contrast_audit.outcome }}
++        shell: bash
++        run: |
++          if [[ -d a11y-report/paint-pairs ]]; then
++            node scripts/inspect-rendered-contrast-capture.mjs a11y-report/paint-pairs | tee a11y-report/capture-inspection.json
++          elif [[ "$CONTRAST_AUDIT_OUTCOME" == "success" ]]; then
++            echo "Contrast audit succeeded without emitting capture artifacts." >&2
++            exit 1
++          else
++            echo "No rendered-contrast capture directory was emitted."
++          fi
+       - name: Publish measured bounds without relabeling incomplete as pass
+         if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+         env:
+diff --git a/scripts/inspect-rendered-contrast-capture.mjs b/scripts/inspect-rendered-contrast-capture.mjs
+new file mode 100644
+index 0000000..c2c7b3c
+--- /dev/null
++++ b/scripts/inspect-rendered-contrast-capture.mjs
+@@ -0,0 +1,92 @@
++#!/usr/bin/env node
++import { readdirSync, statSync } from "node:fs";
++import { join, relative, resolve } from "node:path";
++import { inspectContrastCapture } from "./lib/contrast-capture-inspection.mjs";
++
++function findCaptureManifests(directory) {
++  const skipped = new Set([".git", ".next", "node_modules"]);
++  const directories = [directory], manifests = [];
++  while (directories.length) {
++    const current = directories.pop();
++    for (const entry of readdirSync(current, { withFileTypes: true })) {
++      const path = join(current, entry.name);
++      if (entry.isDirectory() && !skipped.has(entry.name)) directories.push(path);
++      else if (entry.isFile() && entry.name.endsWith("-capture.json")) manifests.push(path);
++    }
++  }
++  return manifests.sort();
++}
++
++function inspectDirectory(directory) {
++  const manifests = findCaptureManifests(directory);
++  const errors = manifests.length ? [] : [{
++    code: "no-capture-manifests",
++    message: `No *-capture.json manifests found in ${directory}`,
++  }];
++  const captures = manifests.map(path => {
++    const manifest = relative(directory, path);
++    try {
++      const report = inspectContrastCapture(path);
++      const anomalousRanges = report.sampledRanges.filter(range => range.nonOpaquePixels > 0);
++      return {
++        manifest,
++        scan: report.scan,
++        browser: report.browser,
++        browserVersion: report.browserVersion,
++        tile: report.tile,
++        phase: report.phase,
++        status: report.status,
++        captureError: report.captureError,
++        leakedBoxIds: report.leakedBoxIds,
++        backgroundNonOpaquePixels: report.background.alpha.nonOpaquePixels,
++        sampledRanges: report.sampledRanges.length,
++        sampledNonOpaquePixels: report.sampledNonOpaquePixels,
++        isolationPassed: report.isolationPassed,
++        captureIntegrityPassed: report.captureIntegrityPassed,
++        anomalousRangeCount: anomalousRanges.length,
++        anomalousRanges: anomalousRanges.slice(0, 20)
++          .map(({ id, line, sample, nonOpaquePixels, minimumAlpha, firstNonOpaque }) =>
++            ({ id, line, sample, nonOpaquePixels, minimumAlpha, firstNonOpaque })),
++      };
++    } catch (error) {
++      return { manifest, captureIntegrityPassed: false, error: error.message };
++    }
++  });
++  const passed = captures.filter(capture => capture.captureIntegrityPassed).length;
++  return {
++    schema: "dmr-rendered-contrast-batch-inspection/v1",
++    directory,
++    errors,
++    captures,
++    summary: {
++      total: captures.length,
++      inspected: captures.filter(capture => !capture.error).length,
++      passed,
++      failed: captures.length - passed,
++      backgroundNonOpaquePixels: captures.reduce((sum, capture) => sum + (capture.backgroundNonOpaquePixels ?? 0), 0),
++      sampledNonOpaquePixels: captures.reduce((sum, capture) => sum + (capture.sampledNonOpaquePixels ?? 0), 0),
++    },
++  };
++}
++
++const [inputPath, ...extra] = process.argv.slice(2);
++if (!inputPath || extra.length) {
++  console.error("Usage: node scripts/inspect-rendered-contrast-capture.mjs <capture-manifest.json | artifact-directory>");
++  process.exitCode = 2;
++} else {
++  try {
++    const path = resolve(inputPath);
++    const report = statSync(path).isDirectory()
++      ? inspectDirectory(path)
++      : inspectContrastCapture(path);
++    console.log(JSON.stringify(report, null, 2));
++    // Capture-integrity output is intentionally separate from a contrast verdict.
++    const passed = "summary" in report
++      ? report.summary.failed === 0 && report.errors.length === 0
++      : report.captureIntegrityPassed;
++    if (!passed) process.exitCode = 1;
++  } catch (error) {
++    console.error(error.stack ?? error);
++    process.exitCode = 1;
++  }
++}
+diff --git a/scripts/lib/contrast-calibration.mjs b/scripts/lib/contrast-calibration.mjs
+index a848cfe..92b2971 100644
+--- a/scripts/lib/contrast-calibration.mjs
++++ b/scripts/lib/contrast-calibration.mjs
+@@ -1,6 +1,7 @@
+ // Synthetic harness checks, deliberately separate from real product assessments.
+ import assert from "node:assert/strict";
+-import { writeFileSync } from "node:fs";
++import { readFileSync, writeFileSync } from "node:fs";
++import { PNG } from "pngjs";
+ import { renderedContrast } from "./rendered-contrast.mjs";
+ 
+ export async function calibrateRenderedContrast(browser, directory, name) {
+@@ -8,6 +9,7 @@ export async function calibrateRenderedContrast(browser, directory, name) {
+     { name: "bounded-distant-high-contrast", html: '<div style="height:150000px"></div><p id="target" style="color:white;background:black">Target far below the fold</p><div style="height:150000px"></div>', pass: true, bounded: true },
+     { name: "bounded-distant-gradient", html: '<div style="height:150000px"></div><p id="target" style="color:white;background-image:linear-gradient(#eee,#eee)">Target far below the fold must fail</p><div style="height:150000px"></div>', pass: false, bounded: true },
+     { name: "white-black", html: '<p id="target" style="color:white;background:black">Known text</p>', pass: true },
++    { name: "non-opaque-capture-preserves-diagnostics", html: '<p id="target" style="color:white;background:black">Capture must survive a failed opacity assertion</p>', expectedError: /Background PNG must be opaque/, alphaCapture: 2, warmup: false },
+     { name: "horizontal-high-contrast", html: '<div id="viewport" style="width:160px;overflow-x:auto"><div style="width:560px"><span id="target" style="display:inline-block;margin-left:360px;white-space:nowrap;color:white;background:black">Scrollable target</span></div></div>', pass: true, mustMeasure: true, mustMove: 1 },
+     { name: "horizontal-low-contrast", html: '<div id="viewport" style="width:160px;overflow-x:auto"><div style="width:560px"><span id="target" style="display:inline-block;margin-left:360px;white-space:nowrap;color:white;background:#eee">Scrollable target</span></div></div>', pass: false, mustMeasure: true, mustMove: 1, mustFailContrast: true },
+     { name: "horizontal-nested", html: '<div id="outer" style="width:210px;overflow-x:auto"><div style="width:650px"><div id="viewport" style="margin-left:250px;width:160px;overflow-x:auto"><div style="width:560px"><span id="target" style="display:inline-block;margin-left:360px;white-space:nowrap;color:white;background:black">Nested target</span></div></div></div></div>', pass: true, mustMeasure: true, mustMove: 2 },
+@@ -58,20 +60,50 @@ export async function calibrateRenderedContrast(browser, directory, name) {
+       await page.setContent(`<html><body style="margin:0;background:black;color:white;font:16px/22px sans-serif">${fixture.html}</body></html>`);
+       if (fixture.initialScroll) await page.locator("#viewport").evaluate((element, offset) => { element.scrollLeft = offset; }, fixture.initialScroll);
+       if (fixture.initialVerticalScroll) await page.locator(fixture.verticalSelector ?? "#viewport").evaluate((element, offset) => { element.scrollTop = offset; }, fixture.initialVerticalScroll);
+-      if (fixture.shiftOnCapture) {
+-        // Synthetic driver behaviour: one screenshot moves the viewport after
+-        // capture. This tests the harness, not any real browser's implementation.
++      if (fixture.shiftOnCapture || fixture.alphaCapture) {
++        // Synthetic driver behaviour: mutate a captured frame to exercise the
++        // diagnostic/error path, not any real browser's implementation.
+         const capture = page.screenshot.bind(page);
+         let count = 0;
+         page.screenshot = async (...args) => {
+           const bytes = await capture(...args);
+-          if (++count === fixture.shiftOnCapture) await page.evaluate(() => scrollTo({ top: scrollY - 34, behavior: "instant" }));
++          count++;
++          if (count === fixture.shiftOnCapture) await page.evaluate(() => scrollTo({ top: scrollY - 34, behavior: "instant" }));
++          if (count === fixture.alphaCapture) {
++            const image = PNG.sync.read(bytes);
++            for (let offset = 3; offset < image.data.length; offset += 4) image.data[offset] = 254;
++            return PNG.sync.write(image);
++          }
+           return bytes;
+         };
+       }
+-      const assessment = await renderedContrast(page, [{ target: ["#target"] }], `${directory}/calibration-pairs`, `${name}-${fixture.name}`, {
+-        restrictToTargetBounds: fixture.bounded, ...(fixture.warmup === undefined ? {} : { warmupFirstCapture: fixture.warmup }),
+-      });
++      const auditDirectory = `${directory}/calibration-pairs`;
++      const scanId = `${name}-${fixture.name}`;
++      const options = {
++        restrictToTargetBounds: fixture.bounded,
++        ...(fixture.warmup === undefined ? {} : { warmupFirstCapture: fixture.warmup }),
++      };
++      if (fixture.expectedError) {
++        let error;
++        try { await renderedContrast(page, [{ target: ["#target"] }], auditDirectory, scanId, options); }
++        catch (caught) { error = caught; }
++        assert.ok(error, `${name}: ${fixture.name} must reject the injected capture`);
++        assert.match(error.message, fixture.expectedError);
++        const pairName = `${scanId}-0`;
++        const capture = JSON.parse(readFileSync(`${auditDirectory}/${pairName}-capture.json`, "utf8"));
++        assert.equal(capture.status, "background-validation-error");
++        assert.equal(capture.phase, "foreground-mask");
++        assert.equal(capture.error.name, "AssertionError");
++        assert.ok(capture.boxes.some(box => box.sample?.width > 0 && box.sample?.height > 0), "the failed pixels need coordinates");
++        assert.equal(PNG.sync.read(readFileSync(`${auditDirectory}/${pairName}-background.png`)).data[3], 254,
++          "the exact non-opaque frame must survive the assertion");
++        assert.ok(readFileSync(`${auditDirectory}/${pairName}-original.png`).length > 0, "the paired original frame must survive too");
++        receipt.actions.push({ label: `Synthetic harness only: ${fixture.name}`, expectedError: String(fixture.expectedError),
++          error: { name: error.name, message: error.message }, capture });
++        writeFileSync(file, JSON.stringify(receipt, null, 2));
++        continue;
++      }
++      const assessment = await renderedContrast(page, [{ target: ["#target"] }], auditDirectory, scanId, options);
+       receipt.actions.push({ label: `Synthetic harness only: ${fixture.name}`, expectedPass: fixture.pass, assessment });
+       writeFileSync(file, JSON.stringify(receipt, null, 2));
+       assert.equal(assessment.pass, fixture.pass, `${name}: calibration ${fixture.name}`);
+diff --git a/scripts/lib/contrast-capture-inspection.mjs b/scripts/lib/contrast-capture-inspection.mjs
+new file mode 100644
+index 0000000..5ec652c
+--- /dev/null
++++ b/scripts/lib/contrast-capture-inspection.mjs
+@@ -0,0 +1,109 @@
++import { createHash } from "node:crypto";
++import { lstatSync, readFileSync } from "node:fs";
++import { basename, dirname, join, resolve } from "node:path";
++import { PNG } from "pngjs";
++
++const digest = bytes => createHash("sha256").update(bytes).digest("hex");
++
++function frameDescriptor(directory, label, descriptor, expected) {
++  if (!descriptor || typeof descriptor.file !== "string" ||
++    !descriptor.file || basename(descriptor.file) !== descriptor.file || [".", ".."].includes(descriptor.file)) {
++    throw new TypeError(`${label} frame must name a plain file inside the manifest directory`);
++  }
++  if (typeof descriptor.sha256 !== "string" || !/^[a-f\d]{64}$/i.test(descriptor.sha256)) {
++    throw new TypeError(`${label} frame must include a SHA-256 digest`);
++  }
++  const path = join(directory, descriptor.file);
++  const stat = lstatSync(path);
++  if (!stat.isFile() || stat.isSymbolicLink()) throw new TypeError(`${label} frame is not a regular file`);
++  const bytes = readFileSync(path);
++  const sha256 = digest(bytes);
++  if (sha256 !== descriptor.sha256) throw new Error(`${label} frame SHA-256 mismatch: expected ${descriptor.sha256}, got ${sha256}`);
++  let image;
++  try { image = PNG.sync.read(bytes); }
++  catch (error) { throw new Error(`${label} frame is not a readable PNG: ${error.message}`, { cause: error }); }
++  if (image.width !== expected.width || image.height !== expected.height) {
++    throw new Error(`${label} frame dimensions ${image.width}x${image.height} do not match manifest viewport ${expected.width}x${expected.height}`);
++  }
++  return { file: descriptor.file, sha256, width: image.width, height: image.height, alpha: summarizeAlpha(image), image };
++}
++
++function summarizeAlpha(image) {
++  let nonOpaquePixels = 0, minimumAlpha = 255, firstNonOpaque = null;
++  for (let pixel = 0; pixel < image.width * image.height; pixel++) {
++    const alpha = image.data[pixel * 4 + 3];
++    if (alpha === 255) continue;
++    nonOpaquePixels++;
++    minimumAlpha = Math.min(minimumAlpha, alpha);
++    if (!firstNonOpaque) firstNonOpaque = { x: pixel % image.width, y: Math.floor(pixel / image.width), alpha };
++  }
++  return { pixels: image.width * image.height, nonOpaquePixels, minimumAlpha: nonOpaquePixels ? minimumAlpha : null, firstNonOpaque };
++}
++
++function summarizeSample(image, box) {
++  const sample = box.sample;
++  if (!sample || ![sample.x, sample.y, sample.width, sample.height].every(Number.isFinite) ||
++    sample.width < 0 || sample.height < 0) throw new TypeError(`Box ${box.id}:${box.line} has no valid sample rectangle`);
++  const left = Math.max(0, Math.floor(sample.x)), top = Math.max(0, Math.floor(sample.y));
++  const right = Math.min(image.width, Math.ceil(sample.x + sample.width));
++  const bottom = Math.min(image.height, Math.ceil(sample.y + sample.height));
++  let checkedPixels = 0, nonOpaquePixels = 0, minimumAlpha = 255, firstNonOpaque = null;
++  for (let y = top; y < bottom; y++) for (let x = left; x < right; x++) {
++    const alpha = image.data[(y * image.width + x) * 4 + 3];
++    checkedPixels++;
++    if (alpha === 255) continue;
++    nonOpaquePixels++;
++    minimumAlpha = Math.min(minimumAlpha, alpha);
++    if (!firstNonOpaque) firstNonOpaque = { x, y, alpha };
++  }
++  return {
++    id: box.id,
++    line: box.line,
++    sample,
++    checkedPixels,
++    nonOpaquePixels,
++    minimumAlpha: nonOpaquePixels ? minimumAlpha : null,
++    firstNonOpaque,
++  };
++}
++
++// Verify artifact provenance and identify alpha anomalies in the exact text
++// ranges. This reports capture integrity only; it never issues a WCAG verdict.
++export function inspectContrastCapture(manifestPath) {
++  const path = resolve(manifestPath);
++  const manifest = JSON.parse(readFileSync(path, "utf8"));
++  if (manifest?.schema !== "dmr-rendered-contrast-capture/v1") throw new TypeError("Unsupported rendered-contrast capture manifest");
++  const viewport = manifest.viewport;
++  if (!viewport || !Number.isSafeInteger(viewport.width) || viewport.width < 1 ||
++    !Number.isSafeInteger(viewport.height) || viewport.height < 1) throw new TypeError("Manifest viewport must contain positive integer dimensions");
++  if (!Array.isArray(manifest.boxes)) throw new TypeError("Manifest boxes must be an array");
++  const directory = dirname(path);
++  const original = frameDescriptor(directory, "Original", manifest.original, viewport);
++  const background = frameDescriptor(directory, "Background", manifest.background, viewport);
++  const sampledRanges = manifest.boxes.map(box => summarizeSample(background.image, box));
++  const sampledNonOpaquePixels = sampledRanges.reduce((sum, range) => sum + range.nonOpaquePixels, 0);
++  const leakedBoxIds = Array.isArray(manifest.leakedBoxIds) ? manifest.leakedBoxIds : null;
++  const captureError = manifest.error ?? null;
++  const isolationPassed = manifest.status === "foreground-leak-check-complete" && leakedBoxIds?.length === 0 && captureError === null;
++  const sampledPixelsOpaque = sampledRanges.every(range => range.nonOpaquePixels === 0);
++  const summarizeFrame = ({ file, sha256, width, height, alpha }) => ({ file, sha256, width, height, alpha });
++  return {
++    schema: "dmr-rendered-contrast-inspection/v1",
++    manifest: basename(path),
++    scan: manifest.scan,
++    browser: manifest.browser,
++    browserVersion: manifest.browserVersion,
++    tile: manifest.tile,
++    phase: manifest.phase,
++    status: manifest.status,
++    captureError,
++    leakedBoxIds,
++    original: summarizeFrame(original),
++    background: summarizeFrame(background),
++    sampledRanges,
++    sampledNonOpaquePixels,
++    sampledPixelsOpaque,
++    isolationPassed,
++    captureIntegrityPassed: sampledPixelsOpaque && isolationPassed,
++  };
++}
+diff --git a/scripts/lib/rendered-contrast.mjs b/scripts/lib/rendered-contrast.mjs
+index 23bd208..9babee5 100644
+--- a/scripts/lib/rendered-contrast.mjs
++++ b/scripts/lib/rendered-contrast.mjs
+@@ -11,6 +11,28 @@ export function restrictContrastToTargets(scope, comparisonOnly = false) {
+   return comparisonOnly || scope !== "document";
+ }
+ 
++// Keep the exact pixels and geometry that reached validation. A malformed or
++// non-opaque renderer capture is diagnostic evidence, never a contrast verdict;
++// save it before decoding so an assertion cannot erase the only useful frames.
++export function writeContrastCapture(directory, name, original, background, details = {}) {
++  const hash = bytes => createHash("sha256").update(bytes).digest("hex");
++  const files = {
++    original: `${name}-original.png`,
++    background: `${name}-background.png`,
++    capture: `${name}-capture.json`,
++  };
++  const originalSha256 = hash(original), backgroundSha256 = hash(background);
++  writeFileSync(`${directory}/${files.original}`, original);
++  writeFileSync(`${directory}/${files.background}`, background);
++  writeFileSync(`${directory}/${files.capture}`, JSON.stringify({
++    schema: "dmr-rendered-contrast-capture/v1",
++    ...details,
++    original: { file: files.original, sha256: originalSha256 },
++    background: { file: files.background, sha256: backgroundSha256 },
++  }, null, 2));
++  return { ...files, originalSha256, backgroundSha256 };
++}
++
+ // Mask text foreground paint only. Changing CSS color would also change currentColor
+ // backgrounds/borders/icons and could manufacture an apparently better bound.
+ export function maskTextPaint(s) {
+@@ -409,7 +431,11 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+         await page.evaluate(({ s, boxes }) => {
+           s.currentBoxes = boxes; s.visibleIds = new Set(boxes.map(box => box.id));
+         }, { s: state, boxes: snapshot.boxes });
++        const name = `${id}-${tile}`;
+         const original = await page.screenshot();
++        // Preserve the first frame immediately; a later mask/compositor failure
++        // must not strand the original capture only in memory.
++        writeFileSync(`${directory}/${name}-original.png`, original);
+         const movedAfterOriginal = await page.evaluate(changedTextGeometry, state);
+         captureTrace.push({ tile, phase: "original", scroll: await page.evaluate(() => scrollY), moved: movedAfterOriginal.length });
+         if (movedAfterOriginal.length) {
+@@ -420,7 +446,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+         }
+         // A reveal animation can start after the settle probe and repaint the
+         // page. Observe two frames before masking; do not force styles.
+-        let background;
++        let background, backgroundCapture;
+         // Two native frames settle a same-tick repaint without polling every
+         // running animation on the page: an infinite ambient animation would
+         // otherwise burn the job's whole budget.
+@@ -461,11 +487,52 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+           // place) and capture again. Both facts are recorded, never papered over.
+           const leaked = (image, boxes) => boxes.filter(box => !box.issue && !box.backgroundExplainable &&
+             rectangleContrast(image, box.sample, box.foreground).minimum < 1.05).map(box => box.id);
+-          if (leaked(PNG.sync.read(background), snapshot.boxes).length) {
++          const diagnosticBoxes = snapshot.boxes.map(({ id: boxId, line, rect, sample, foreground, threshold, issue, backgroundExplainable }) => ({
++            id: boxId,
++            line,
++            rect,
++            sample,
++            foreground,
++            threshold,
++            issue: issue ?? null,
++            backgroundExplainable,
++          }));
++          const checkBackground = (bytes, phase) => {
++            const browser = page.context().browser();
++            const details = status => ({
++              scan: id,
++              browser: browser?.browserType().name() ?? "unknown",
++              browserVersion: browser?.version() ?? "unknown",
++              tile,
++              phase,
++              status,
++              scroll: snapshot.scroll,
++              viewport: { width: snapshot.width, height: snapshot.height },
++              boxes: diagnosticBoxes,
++            });
++            // Write before PNG decoding and pixel validation. If either throws,
++            // replace only the manifest status and rethrow the original failure.
++            writeContrastCapture(directory, name, original, bytes, details("validation-pending"));
++            try {
++              const leakedIds = leaked(PNG.sync.read(bytes), snapshot.boxes);
++              backgroundCapture = writeContrastCapture(directory, name, original, bytes, {
++                ...details("foreground-leak-check-complete"), leakedBoxIds: leakedIds,
++              });
++              return leakedIds;
++            } catch (error) {
++              backgroundCapture = writeContrastCapture(directory, name, original, bytes, {
++                ...details("background-validation-error"),
++                error: { name: error.name ?? "Error", message: String(error.message ?? error) },
++              });
++              throw error;
++            }
++          };
++          let leakedIds = checkBackground(background, "foreground-mask");
++          if (leakedIds.length) {
+             await page.evaluate(hardMaskTextPaint, state);
+             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+             background = await page.screenshot();
+-            let still = leaked(PNG.sync.read(background), snapshot.boxes);
++            let still = checkBackground(background, "hard-mask");
+             if (still.length) {
+               // WebKit can serve a cached composite of a fixed layer. Nudging the
+               // scroll by one pixel and restoring it forces a real recomposite
+@@ -474,7 +541,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+                 scrollTo({ top: y, behavior: "instant" }); });
+               await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+               background = await page.screenshot();
+-              still = leaked(PNG.sync.read(background), snapshot.boxes);
++              still = checkBackground(background, "scroll-recompose");
+             }
+             const protectedIds = await page.evaluate(s => s.protectedMaskIds, state);
+             maskEscalations.push({ tile, escalated: snapshot.boxes.map(box => box.id), protectedIds, unresolved: still });
+@@ -493,11 +560,9 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
+         }
+         const image = PNG.sync.read(background);
+         if (image.width !== snapshot.width || image.height !== snapshot.height) throw new Error("Pixel/viewport scale mismatch; do not emulate DPR as contrast evidence");
+-        const name = `${id}-${tile}`;
+-        writeFileSync(`${directory}/${name}-original.png`, original);
+-        writeFileSync(`${directory}/${name}-background.png`, background);
+-        const hash = bytes => createHash("sha256").update(bytes).digest("hex");
+-        frames.push({ tile, scroll: snapshot.scroll, original: `${name}-original.png`, originalSha256: hash(original), background: `${name}-background.png`, backgroundSha256: hash(background) });
++        // The exact pair and a geometry manifest were already flushed before
++        // validation. Keep their hashes and manifest path in successful reports.
++        frames.push({ tile, scroll: snapshot.scroll, ...backgroundCapture });
+         // Bounds are computed before they are recorded so that every below-threshold
+         // box can be verified against a capture with only its own glyph paint
+         // removed. A real failure keeps failing there; a compositor leak does not.
+diff --git a/tests/style-contract.test.mjs b/tests/style-contract.test.mjs
+index 2bbb115..f68c54c 100644
+--- a/tests/style-contract.test.mjs
++++ b/tests/style-contract.test.mjs
+@@ -617,6 +617,175 @@ test("rendered contrast bounds use every background pixel, not averages or round
+   assert.throws(() => rectangleContrast(image, { x: 0, y: 0, width: 2, height: 1 }, [255, 255, 255, 0]));
+ });
+ 
++test("rendered contrast saves the exact PNG pair and pixel geometry for a failed capture", async () => {
++  const { PNG } = await import("pngjs");
++  const { inspectContrastCapture } = await import("../scripts/lib/contrast-capture-inspection.mjs");
++  const { writeContrastCapture } = await import("../scripts/lib/rendered-contrast.mjs");
++  const directory = mkdtempSync(join(tmpdir(), "dmr-contrast-capture-"));
++  const frame = alphas => {
++    const image = new PNG({ width: 2, height: 1 });
++    image.data.set([12, 34, 56, alphas[0], 78, 90, 12, alphas[1]]);
++    return PNG.sync.write(image);
++  };
++  const original = frame([255, 255]), background = frame([254, 255]);
++  try {
++    const files = writeContrastCapture(directory, "webkit-390-0-page-0", original, background, {
++      scan: "webkit-390-0-page",
++      browser: "webkit",
++      tile: 0,
++      phase: "foreground-mask",
++      status: "background-validation-error",
++      error: { name: "AssertionError", message: "Background PNG must be opaque" },
++      viewport: { width: 2, height: 1 },
++      boxes: [{ id: 7, line: 1, sample: { x: 0, y: 0, width: 2, height: 1 }, foreground: [255, 255, 255, 1] }],
++    });
++    assert.deepEqual(readFileSync(join(directory, files.original)), original);
++    assert.equal(PNG.sync.read(readFileSync(join(directory, files.background))).data[3], 254);
++    const manifest = JSON.parse(readFileSync(join(directory, files.capture), "utf8"));
++    assert.equal(manifest.schema, "dmr-rendered-contrast-capture/v1");
++    assert.equal(manifest.status, "background-validation-error");
++    assert.deepEqual(manifest.error, { name: "AssertionError", message: "Background PNG must be opaque" });
++    assert.deepEqual(manifest.boxes[0].sample, { x: 0, y: 0, width: 2, height: 1 });
++    assert.equal(manifest.original.sha256, files.originalSha256);
++    assert.equal(manifest.background.sha256, files.backgroundSha256);
++    const inspection = inspectContrastCapture(join(directory, files.capture));
++    assert.deepEqual(inspection.captureError, { name: "AssertionError", message: "Background PNG must be opaque" });
++    assert.equal(inspection.leakedBoxIds, null, "a failed capture does not claim completed isolation");
++    assert.equal(inspection.background.alpha.nonOpaquePixels, 1);
++    assert.deepEqual(inspection.background.alpha.firstNonOpaque, { x: 0, y: 0, alpha: 254 });
++    assert.equal(inspection.sampledRanges[0].nonOpaquePixels, 1);
++    assert.deepEqual(inspection.sampledRanges[0].firstNonOpaque, { x: 0, y: 0, alpha: 254 });
++    assert.equal(inspection.captureIntegrityPassed, false, "an opacity error is not a contrast pass");
++    assert.throws(() => {
++      writeFileSync(join(directory, files.capture), JSON.stringify({ ...manifest,
++        background: { ...manifest.background, file: "../outside.png" } }));
++      inspectContrastCapture(join(directory, files.capture));
++    }, /plain file inside the manifest directory/);
++    assert.throws(() => {
++      writeFileSync(join(directory, files.capture), JSON.stringify(manifest));
++      writeFileSync(join(directory, files.background), original);
++      inspectContrastCapture(join(directory, files.capture));
++    }, /Background frame SHA-256 mismatch/);
++  } finally { rmSync(directory, { recursive: true, force: true }); }
++});
++
++test("rendered-contrast CI inspects saved capture artifacts after the audit even on failure", () => {
++  const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
++  const lines = workflow.split(String.fromCharCode(10));
++  const start = lines.indexOf("  rendered-contrast:");
++  assert.notEqual(start, -1, "The rendered-contrast job must exist");
++  const end = lines.findIndex((line, index) => index > start && /^  [a-z][a-z0-9-]*:$/.test(line));
++  const job = lines.slice(start, end < 0 ? undefined : end);
++  const audit = job.findIndex(line => line.trim() === "run: node scripts/run-contrast-audit.mjs");
++  assert.ok(job.slice(0, audit).some(line => line.trim() === "id: contrast_audit"));
++  const inspection = job.findIndex(line => line.trim() === "- name: Inspect saved rendered-contrast captures");
++  assert.ok(audit >= 0 && inspection > audit, "Inspect the captures produced by the audit");
++  const nextStep = job.findIndex((line, index) => index > inspection && line.startsWith("      - "));
++  const step = job.slice(inspection, nextStep < 0 ? undefined : nextStep).join(String.fromCharCode(10));
++  assert.ok(step.includes("if: always()"), "Diagnostics must run even if the audit fails");
++  assert.ok(step.includes("CONTRAST_AUDIT_OUTCOME: ${{ steps.contrast_audit.outcome }}"));
++  assert.ok(step.includes("shell: bash"));
++  assert.ok(step.includes("node scripts/inspect-rendered-contrast-capture.mjs a11y-report/paint-pairs | tee a11y-report/capture-inspection.json"));
++  assert.ok(step.includes("[[ -d a11y-report/paint-pairs ]]"));
++  assert.ok(step.includes('elif [[ "$CONTRAST_AUDIT_OUTCOME" == "success" ]]'));
++  assert.ok(step.includes("Contrast audit succeeded without emitting capture artifacts."));
++  assert.ok(step.includes("No rendered-contrast capture directory was emitted."));
++  assert.ok(step.includes("exit 1"));
++});
++
++test("contrast capture CLI summarizes nested artifact directories and fails on any invalid manifest", async () => {
++  const { PNG } = await import("pngjs");
++  const { writeContrastCapture } = await import("../scripts/lib/rendered-contrast.mjs");
++  const root = mkdtempSync(join(tmpdir(), "dmr-contrast-batch-"));
++  const goodPairs = join(root, "good", "a11y-report", "paint-pairs");
++  const mixedPairs = join(root, "mixed", "a11y-report", "paint-pairs");
++  mkdirSync(goodPairs, { recursive: true });
++  mkdirSync(mixedPairs, { recursive: true });
++  const frame = alpha => {
++    const image = new PNG({ width: 2, height: 1 });
++    image.data.set([12, 34, 56, 255, 78, 90, 12, alpha]);
++    return PNG.sync.write(image);
++  };
++  const original = frame(255), opaque = frame(255), damaged = frame(254);
++  const details = (scan, status, error) => ({
++    scan,
++    browser: "webkit",
++    browserVersion: "27.2",
++    tile: 0,
++    phase: "foreground-mask",
++    status,
++    ...(error ? { error: { name: "AssertionError", message: error } } : {}),
++    viewport: { width: 2, height: 1 },
++    boxes: [{ id: 7, line: 1, sample: { x: 0, y: 0, width: 2, height: 1 }, foreground: [255, 255, 255, 1] }],
++    leakedBoxIds: [],
++  });
++  try {
++    writeContrastCapture(goodPairs, "webkit-valid", original, opaque,
++      details("webkit-valid", "foreground-leak-check-complete"));
++    writeContrastCapture(mixedPairs, "webkit-valid", original, opaque,
++      details("webkit-valid", "foreground-leak-check-complete"));
++    writeContrastCapture(mixedPairs, "webkit-invalid", original, damaged,
++      details("webkit-invalid", "background-validation-error", "Background PNG must be opaque"));
++    const incompleteFiles = writeContrastCapture(mixedPairs, "webkit-incomplete", original, opaque,
++      details("webkit-incomplete", "foreground-leak-check-complete"));
++    const incompletePath = join(mixedPairs, incompleteFiles.capture);
++    const incompleteManifest = JSON.parse(readFileSync(incompletePath, "utf8"));
++    delete incompleteManifest.leakedBoxIds;
++    writeFileSync(incompletePath, JSON.stringify(incompleteManifest));
++    writeContrastCapture(mixedPairs, "webkit-contradictory", original, opaque,
++      details("webkit-contradictory", "foreground-leak-check-complete", "Unexpected stored capture error"));
++    writeFileSync(join(mixedPairs, "webkit-corrupt-capture.json"), "not JSON");
++    writeFileSync(join(root, "mixed", "a11y-report", "summary.json"), "{}");
++
++    const cli = resolve("scripts/inspect-rendered-contrast-capture.mjs");
++    const good = spawnSync(process.execPath, [cli, join(root, "good")], { encoding: "utf8" });
++    assert.equal(good.status, 0, good.stderr);
++    const goodReport = JSON.parse(good.stdout);
++    assert.deepEqual(goodReport.summary, {
++      total: 1, inspected: 1, passed: 1, failed: 0,
++      backgroundNonOpaquePixels: 0, sampledNonOpaquePixels: 0,
++    });
++
++    const emptyRoot = join(root, "empty");
++    mkdirSync(emptyRoot);
++    writeFileSync(join(emptyRoot, "summary.json"), "{}");
++    const empty = spawnSync(process.execPath, [cli, emptyRoot], { encoding: "utf8" });
++    assert.equal(empty.status, 1);
++    const emptyReport = JSON.parse(empty.stdout);
++    assert.deepEqual(emptyReport.errors, [{
++      code: "no-capture-manifests",
++      message: `No *-capture.json manifests found in ${emptyRoot}`,
++    }]);
++    assert.deepEqual(emptyReport.summary, {
++      total: 0, inspected: 0, passed: 0, failed: 0,
++      backgroundNonOpaquePixels: 0, sampledNonOpaquePixels: 0,
++    });
++
++    const mixed = spawnSync(process.execPath, [cli, join(root, "mixed")], { encoding: "utf8" });
++    assert.equal(mixed.status, 1, mixed.stderr);
++    const mixedReport = JSON.parse(mixed.stdout);
++    assert.deepEqual(mixedReport.summary, {
++      total: 5, inspected: 4, passed: 1, failed: 4,
++      backgroundNonOpaquePixels: 1, sampledNonOpaquePixels: 1,
++    });
++    const invalid = mixedReport.captures.find(capture => capture.scan === "webkit-invalid");
++    assert.equal(invalid.captureIntegrityPassed, false);
++    assert.deepEqual(invalid.captureError, { name: "AssertionError", message: "Background PNG must be opaque" });
++    assert.equal(invalid.anomalousRanges[0].firstNonOpaque.alpha, 254);
++    const incomplete = mixedReport.captures.find(capture => capture.scan === "webkit-incomplete");
++    assert.equal(incomplete.captureIntegrityPassed, false);
++    assert.equal(incomplete.isolationPassed, false);
++    assert.equal(incomplete.leakedBoxIds, null);
++    const contradictory = mixedReport.captures.find(capture => capture.scan === "webkit-contradictory");
++    assert.equal(contradictory.captureIntegrityPassed, false);
++    assert.equal(contradictory.isolationPassed, false);
++    assert.deepEqual(contradictory.captureError, { name: "AssertionError", message: "Unexpected stored capture error" });
++    const corrupt = mixedReport.captures.find(capture => capture.manifest.endsWith("webkit-corrupt-capture.json"));
++    assert.equal(corrupt.captureIntegrityPassed, false);
++    assert.match(corrupt.error, /JSON/);
++  } finally { rmSync(root, { recursive: true, force: true }); }
++});
++
+ test("contrast background isolation preserves color/currentColor paint and restores inline style", async () => {
+   const { maskTextPaint, restoreTextPaint } = await import("../scripts/lib/rendered-contrast.mjs");
+   const values = new Map([["color", "rgb(200, 200, 200)"], ["background-color", "currentColor"], ["-webkit-text-fill-color", "rgb(200, 200, 200)"]]);

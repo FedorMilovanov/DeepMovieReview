@@ -1,0 +1,566 @@
+{
+  "root": "/tmp/sextant72/spectrum",
+  "node": "v24.23.0",
+  "results": [
+    {
+      "name": "empty-directory",
+      "status": 1,
+      "signal": null,
+      "json": true,
+      "errors": [
+        {
+          "code": "no-capture-manifests",
+          "message": "No *-capture.json manifests found in /tmp/sextant72/results-spectrum/empty-directory"
+        }
+      ],
+      "summary": {
+        "total": 0,
+        "inspected": 0,
+        "passed": 0,
+        "failed": 0,
+        "backgroundNonOpaquePixels": 0,
+        "sampledNonOpaquePixels": 0
+      },
+      "single": null,
+      "stderrFirstLine": ""
+    },
+    {
+      "name": "opaque-sample-alpha-outside",
+      "status": 0,
+      "signal": null,
+      "json": true,
+      "errors": [],
+      "summary": {
+        "total": 1,
+        "inspected": 1,
+        "passed": 1,
+        "failed": 0,
+        "backgroundNonOpaquePixels": 1,
+        "sampledNonOpaquePixels": 0
+      },
+      "capture": {
+        "manifest": "case-capture.json",
+        "scan": "synthetic",
+        "browser": "synthetic",
+        "browserVersion": "none",
+        "tile": 0,
+        "phase": "foreground-mask",
+        "status": "foreground-leak-check-complete",
+        "captureError": null,
+        "leakedBoxIds": [],
+        "backgroundNonOpaquePixels": 1,
+        "sampledRanges": 1,
+        "sampledNonOpaquePixels": 0,
+        "isolationPassed": true,
+        "captureIntegrityPassed": true,
+        "anomalousRangeCount": 0,
+        "anomalousRanges": []
+      },
+      "single": {
+        "status": 0,
+        "sampledRanges": [
+          {
+            "id": 1,
+            "line": 0,
+            "sample": {
+              "x": 1,
+              "y": 1,
+              "width": 1,
+              "height": 1
+            },
+            "checkedPixels": 1,
+            "nonOpaquePixels": 0,
+            "minimumAlpha": null,
+            "firstNonOpaque": null
+          }
+        ],
+        "captureIntegrityPassed": true
+      },
+      "stderrFirstLine": ""
+    },
+    {
+      "name": "sample-alpha254",
+      "status": 1,
+      "signal": null,
+      "json": true,
+      "errors": [],
+      "summary": {
+        "total": 1,
+        "inspected": 1,
+        "passed": 0,
+        "failed": 1,
+        "backgroundNonOpaquePixels": 1,
+        "sampledNonOpaquePixels": 1
+      },
+      "capture": {
+        "manifest": "case-capture.json",
+        "scan": "synthetic",
+        "browser": "synthetic",
+        "browserVersion": "none",
+        "tile": 0,
+        "phase": "foreground-mask",
+        "status": "foreground-leak-check-complete",
+        "captureError": null,
+        "leakedBoxIds": [],
+        "backgroundNonOpaquePixels": 1,
+        "sampledRanges": 1,
+        "sampledNonOpaquePixels": 1,
+        "isolationPassed": true,
+        "captureIntegrityPassed": false,
+        "anomalousRangeCount": 1,
+        "anomalousRanges": [
+          {
+            "id": 1,
+            "line": 0,
+            "sample": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 1
+            },
+            "nonOpaquePixels": 1,
+            "minimumAlpha": 254,
+            "firstNonOpaque": {
+              "x": 0,
+              "y": 0,
+              "alpha": 254
+            }
+          }
+        ]
+      },
+      "single": {
+        "status": 1,
+        "sampledRanges": [
+          {
+            "id": 1,
+            "line": 0,
+            "sample": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 1
+            },
+            "checkedPixels": 1,
+            "nonOpaquePixels": 1,
+            "minimumAlpha": 254,
+            "firstNonOpaque": {
+              "x": 0,
+              "y": 0,
+              "alpha": 254
+            }
+          }
+        ],
+        "captureIntegrityPassed": false
+      },
+      "stderrFirstLine": ""
+    },
+    {
+      "name": "missing-leak-list",
+      "status": 1,
+      "signal": null,
+      "json": true,
+      "errors": [],
+      "summary": {
+        "total": 1,
+        "inspected": 1,
+        "passed": 0,
+        "failed": 1,
+        "backgroundNonOpaquePixels": 1,
+        "sampledNonOpaquePixels": 0
+      },
+      "capture": {
+        "manifest": "case-capture.json",
+        "scan": "synthetic",
+        "browser": "synthetic",
+        "browserVersion": "none",
+        "tile": 0,
+        "phase": "foreground-mask",
+        "status": "foreground-leak-check-complete",
+        "captureError": null,
+        "leakedBoxIds": null,
+        "backgroundNonOpaquePixels": 1,
+        "sampledRanges": 1,
+        "sampledNonOpaquePixels": 0,
+        "isolationPassed": false,
+        "captureIntegrityPassed": false,
+        "anomalousRangeCount": 0,
+        "anomalousRanges": []
+      },
+      "single": {
+        "status": 1,
+        "sampledRanges": [
+          {
+            "id": 1,
+            "line": 0,
+            "sample": {
+              "x": 1,
+              "y": 1,
+              "width": 1,
+              "height": 1
+            },
+            "checkedPixels": 1,
+            "nonOpaquePixels": 0,
+            "minimumAlpha": null,
+            "firstNonOpaque": null
+          }
+        ],
+        "captureIntegrityPassed": false
+      },
+      "stderrFirstLine": ""
+    },
+    {
+      "name": "malformed-leak-list",
+      "status": 1,
+      "signal": null,
+      "json": true,
+      "errors": [],
+      "summary": {
+        "total": 1,
+        "inspected": 1,
+        "passed": 0,
+        "failed": 1,
+        "backgroundNonOpaquePixels": 1,
+        "sampledNonOpaquePixels": 0
+      },
+      "capture": {
+        "manifest": "case-capture.json",
+        "scan": "synthetic",
+        "browser": "synthetic",
+        "browserVersion": "none",
+        "tile": 0,
+        "phase": "foreground-mask",
+        "status": "foreground-leak-check-complete",
+        "captureError": null,
+        "leakedBoxIds": null,
+        "backgroundNonOpaquePixels": 1,
+        "sampledRanges": 1,
+        "sampledNonOpaquePixels": 0,
+        "isolationPassed": false,
+        "captureIntegrityPassed": false,
+        "anomalousRangeCount": 0,
+        "anomalousRanges": []
+      },
+      "single": {
+        "status": 1,
+        "sampledRanges": [
+          {
+            "id": 1,
+            "line": 0,
+            "sample": {
+              "x": 1,
+              "y": 1,
+              "width": 1,
+              "height": 1
+            },
+            "checkedPixels": 1,
+            "nonOpaquePixels": 0,
+            "minimumAlpha": null,
+            "firstNonOpaque": null
+          }
+        ],
+        "captureIntegrityPassed": false
+      },
+      "stderrFirstLine": ""
+    },
+    {
+      "name": "completed-with-error",
+      "status": 1,
+      "signal": null,
+      "json": true,
+      "errors": [],
+      "summary": {
+        "total": 1,
+        "inspected": 1,
+        "passed": 0,
+        "failed": 1,
+        "backgroundNonOpaquePixels": 1,
+        "sampledNonOpaquePixels": 0
+      },
+      "capture": {
+        "manifest": "case-capture.json",
+        "scan": "synthetic",
+        "browser": "synthetic",
+        "browserVersion": "none",
+        "tile": 0,
+        "phase": "foreground-mask",
+        "status": "foreground-leak-check-complete",
+        "captureError": {
+          "name": "Synthetic",
+          "message": "failed previously"
+        },
+        "leakedBoxIds": [],
+        "backgroundNonOpaquePixels": 1,
+        "sampledRanges": 1,
+        "sampledNonOpaquePixels": 0,
+        "isolationPassed": false,
+        "captureIntegrityPassed": false,
+        "anomalousRangeCount": 0,
+        "anomalousRanges": []
+      },
+      "single": {
+        "status": 1,
+        "sampledRanges": [
+          {
+            "id": 1,
+            "line": 0,
+            "sample": {
+              "x": 1,
+              "y": 1,
+              "width": 1,
+              "height": 1
+            },
+            "checkedPixels": 1,
+            "nonOpaquePixels": 0,
+            "minimumAlpha": null,
+            "firstNonOpaque": null
+          }
+        ],
+        "captureIntegrityPassed": false
+      },
+      "stderrFirstLine": ""
+    },
+    {
+      "name": "bad-hash",
+      "status": 1,
+      "signal": null,
+      "json": true,
+      "errors": [],
+      "summary": {
+        "total": 1,
+        "inspected": 0,
+        "passed": 0,
+        "failed": 1,
+        "backgroundNonOpaquePixels": 0,
+        "sampledNonOpaquePixels": 0
+      },
+      "capture": {
+        "manifest": "case-capture.json",
+        "captureIntegrityPassed": false,
+        "error": "Background frame SHA-256 mismatch: expected 0000000000000000000000000000000000000000000000000000000000000000, got cd1b5f0fd0b31682460d0eeb8ec12b96b5b65977fd11a9a4bdd9fedbfea72af1"
+      },
+      "single": {
+        "status": 1
+      },
+      "stderrFirstLine": ""
+    },
+    {
+      "name": "outside-frame",
+      "status": 0,
+      "signal": null,
+      "json": true,
+      "errors": [],
+      "summary": {
+        "total": 1,
+        "inspected": 1,
+        "passed": 1,
+        "failed": 0,
+        "backgroundNonOpaquePixels": 1,
+        "sampledNonOpaquePixels": 0
+      },
+      "capture": {
+        "manifest": "case-capture.json",
+        "scan": "synthetic",
+        "browser": "synthetic",
+        "browserVersion": "none",
+        "tile": 0,
+        "phase": "foreground-mask",
+        "status": "foreground-leak-check-complete",
+        "captureError": null,
+        "leakedBoxIds": [],
+        "backgroundNonOpaquePixels": 1,
+        "sampledRanges": 1,
+        "sampledNonOpaquePixels": 0,
+        "isolationPassed": true,
+        "captureIntegrityPassed": true,
+        "anomalousRangeCount": 0,
+        "anomalousRanges": []
+      },
+      "single": {
+        "status": 0,
+        "sampledRanges": [
+          {
+            "id": 1,
+            "line": 0,
+            "sample": {
+              "x": 5,
+              "y": 5,
+              "width": 1,
+              "height": 1
+            },
+            "checkedPixels": 0,
+            "nonOpaquePixels": 0,
+            "minimumAlpha": null,
+            "firstNonOpaque": null
+          }
+        ],
+        "captureIntegrityPassed": true
+      },
+      "stderrFirstLine": ""
+    },
+    {
+      "name": "zero-width-integer",
+      "status": 0,
+      "signal": null,
+      "json": true,
+      "errors": [],
+      "summary": {
+        "total": 1,
+        "inspected": 1,
+        "passed": 1,
+        "failed": 0,
+        "backgroundNonOpaquePixels": 1,
+        "sampledNonOpaquePixels": 0
+      },
+      "capture": {
+        "manifest": "case-capture.json",
+        "scan": "synthetic",
+        "browser": "synthetic",
+        "browserVersion": "none",
+        "tile": 0,
+        "phase": "foreground-mask",
+        "status": "foreground-leak-check-complete",
+        "captureError": null,
+        "leakedBoxIds": [],
+        "backgroundNonOpaquePixels": 1,
+        "sampledRanges": 1,
+        "sampledNonOpaquePixels": 0,
+        "isolationPassed": true,
+        "captureIntegrityPassed": true,
+        "anomalousRangeCount": 0,
+        "anomalousRanges": []
+      },
+      "single": {
+        "status": 0,
+        "sampledRanges": [
+          {
+            "id": 1,
+            "line": 0,
+            "sample": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 1
+            },
+            "checkedPixels": 0,
+            "nonOpaquePixels": 0,
+            "minimumAlpha": null,
+            "firstNonOpaque": null
+          }
+        ],
+        "captureIntegrityPassed": true
+      },
+      "stderrFirstLine": ""
+    },
+    {
+      "name": "zero-width-fractional",
+      "status": 0,
+      "signal": null,
+      "json": true,
+      "errors": [],
+      "summary": {
+        "total": 1,
+        "inspected": 1,
+        "passed": 1,
+        "failed": 0,
+        "backgroundNonOpaquePixels": 1,
+        "sampledNonOpaquePixels": 0
+      },
+      "capture": {
+        "manifest": "case-capture.json",
+        "scan": "synthetic",
+        "browser": "synthetic",
+        "browserVersion": "none",
+        "tile": 0,
+        "phase": "foreground-mask",
+        "status": "foreground-leak-check-complete",
+        "captureError": null,
+        "leakedBoxIds": [],
+        "backgroundNonOpaquePixels": 1,
+        "sampledRanges": 1,
+        "sampledNonOpaquePixels": 0,
+        "isolationPassed": true,
+        "captureIntegrityPassed": true,
+        "anomalousRangeCount": 0,
+        "anomalousRanges": []
+      },
+      "single": {
+        "status": 0,
+        "sampledRanges": [
+          {
+            "id": 1,
+            "line": 0,
+            "sample": {
+              "x": 0.2,
+              "y": 1,
+              "width": 0,
+              "height": 1
+            },
+            "checkedPixels": 1,
+            "nonOpaquePixels": 0,
+            "minimumAlpha": null,
+            "firstNonOpaque": null
+          }
+        ],
+        "captureIntegrityPassed": true
+      },
+      "stderrFirstLine": ""
+    },
+    {
+      "name": "empty-boxes",
+      "status": 0,
+      "signal": null,
+      "json": true,
+      "errors": [],
+      "summary": {
+        "total": 1,
+        "inspected": 1,
+        "passed": 1,
+        "failed": 0,
+        "backgroundNonOpaquePixels": 1,
+        "sampledNonOpaquePixels": 0
+      },
+      "capture": {
+        "manifest": "case-capture.json",
+        "scan": "synthetic",
+        "browser": "synthetic",
+        "browserVersion": "none",
+        "tile": 0,
+        "phase": "foreground-mask",
+        "status": "foreground-leak-check-complete",
+        "captureError": null,
+        "leakedBoxIds": [],
+        "backgroundNonOpaquePixels": 1,
+        "sampledRanges": 0,
+        "sampledNonOpaquePixels": 0,
+        "isolationPassed": true,
+        "captureIntegrityPassed": true,
+        "anomalousRangeCount": 0,
+        "anomalousRanges": []
+      },
+      "single": {
+        "status": 0,
+        "sampledRanges": [],
+        "captureIntegrityPassed": true
+      },
+      "stderrFirstLine": ""
+    },
+    {
+      "name": "empty-directory-workflow-pipeline",
+      "status": 1,
+      "signal": null,
+      "stderrFirstLine": ""
+    },
+    {
+      "name": "opaque-sample-alpha-outside-workflow-pipeline",
+      "status": 0,
+      "signal": null,
+      "stderrFirstLine": ""
+    },
+    {
+      "name": "sample-alpha254-workflow-pipeline",
+      "status": 1,
+      "signal": null,
+      "stderrFirstLine": ""
+    }
+  ]
+}
