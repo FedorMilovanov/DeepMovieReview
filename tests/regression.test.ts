@@ -6355,6 +6355,8 @@ test("film-stills kill switch treats an explicit false value case-insensitively"
         params: Promise.resolve({ file: "truman-light-210.jpg" }),
       });
       assert.equal(response.status, 404, `value=${JSON.stringify(value)} must not serve still bytes`);
+      assert.equal(response.headers.get("cache-control"), "private, no-cache, no-store, must-revalidate");
+      assert.equal(response.headers.get("x-robots-tag"), "noindex, nofollow");
       assert.equal(await response.text(), "Not found");
     }
   } finally {
@@ -6387,11 +6389,14 @@ test("film-stills route serves allowed image formats with private no-store heade
       );
     }
 
-    for (const file of ["truman-light-210.svg", "../private.jpg"]) {
+    for (const file of ["truman-light-210.svg", "../private.jpg", "not-a-real-still.jpg"]) {
       const response = await getFilmStill(new Request(`https://example.test/film-stills/${file}`), {
         params: Promise.resolve({ file }),
       });
       assert.equal(response.status, 404, `${file} must not be served`);
+      assert.equal(response.headers.get("cache-control"), "private, no-cache, no-store, must-revalidate");
+      assert.equal(response.headers.get("x-robots-tag"), "noindex, nofollow");
+      assert.equal(await response.text(), "Not found");
     }
   } finally {
     if (previousSwitch === undefined) delete process.env.DMR_FILM_STILLS_ENABLED;
