@@ -365,6 +365,12 @@ jobs:
           # runs the default setting, which is where a citation inside the
           # article body landed 24 268 px past its row.
           node scripts/reader-fragment-landing-audit.mjs http://127.0.0.1:3219
+          # The projection is unit-tested, but what a reader (and a crawler, and a
+          # chat-card preview) receives is the rendered page plus its streamed
+          # payload. Probes come from the registry, and every one must be present
+          # at FULL before the matrix is allowed to call a lower level clean.
+          npx tsx scripts/spoiler-leak-probes.ts the-truman-show > /tmp/dmr-spoiler-probes.json
+          node scripts/spoiler-leak-matrix.mjs http://127.0.0.1:3219
 
       - name: Retain investigation evidence even on failure
         if: always()
@@ -377,6 +383,7 @@ jobs:
             browser-audit/canonical-reader/
             browser-audit/reader-gate-mutations/
             browser-audit/fragment-landing/
+            browser-audit/spoiler-leaks/
           if-no-files-found: warn
           retention-days: 14
 
