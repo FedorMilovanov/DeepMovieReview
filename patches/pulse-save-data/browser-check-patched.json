@@ -1,0 +1,275 @@
+{
+  "probe": "chromium-runtime",
+  "browserVersion": "158.0.8127.0",
+  "candidateUrl": "http://127.0.0.1:3253",
+  "baselineUrl": "http://127.0.0.1:3240",
+  "baselineRevision": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+  "candidateRevision": "e39af442779227f35ef05c5aa13ce406bc73b3e9",
+  "saveData": {
+    "connection": {
+      "saveData": true,
+      "effectiveType": "2g"
+    },
+    "videoRequests": [],
+    "videoResponses": [],
+    "totalResponseBodyBytes": 0,
+    "pendingVideoRequestCount": 0,
+    "failedVideoRequestCount": 0,
+    "note": "Network Information API was injected in Chromium; media requests and responses are browser-captured, not carrier-network measurements."
+  },
+  "readerObserver": {
+    "beforeInput": {
+      "observes": [
+        {
+          "tag": "BODY",
+          "id": "",
+          "options": {
+            "childList": true,
+            "subtree": true
+          }
+        }
+      ],
+      "disconnects": 0,
+      "callbacks": 2,
+      "records": 10
+    },
+    "inputStopBefore": {
+      "added": [
+        "wheel",
+        "touchstart",
+        "pointerdown",
+        "keydown",
+        "hashchange"
+      ],
+      "removed": [],
+      "signature": "()=>{if(!i){for(let e of(i=!0,cancelAnimationFrame(a),t.style.scrollBehavior=r,l))window.removeEventListener(e,s);window.removeEventListener(\"hashchange\",s)}}"
+    },
+    "afterInput": {
+      "observes": [
+        {
+          "tag": "BODY",
+          "id": "",
+          "options": {
+            "childList": true,
+            "subtree": true
+          }
+        }
+      ],
+      "disconnects": 0,
+      "callbacks": 2,
+      "records": 10
+    },
+    "inputStopAfter": {
+      "added": [
+        "wheel",
+        "touchstart",
+        "pointerdown",
+        "keydown",
+        "hashchange"
+      ],
+      "removed": [
+        "wheel",
+        "touchstart",
+        "pointerdown",
+        "keydown",
+        "hashchange"
+      ],
+      "signature": "()=>{if(!i){for(let e of(i=!0,cancelAnimationFrame(a),t.style.scrollBehavior=r,l))window.removeEventListener(e,s);window.removeEventListener(\"hashchange\",s)}}"
+    },
+    "stopInvoked": true,
+    "afterMutation": {
+      "observes": [
+        {
+          "tag": "BODY",
+          "id": "",
+          "options": {
+            "childList": true,
+            "subtree": true
+          }
+        }
+      ],
+      "disconnects": 0,
+      "callbacks": 4,
+      "records": 13
+    },
+    "classification": {
+      "stopInvoked": true,
+      "disconnectOnInput": false,
+      "callbackAfterInput": true,
+      "recordsAfterInput": true,
+      "remainsActiveAfterInput": true
+    },
+    "probeConnected": true
+  },
+  "focusProbe": {
+    "scriptDelayMs": 1200,
+    "initialDeepLink": {
+      "label": "initial-deep-link",
+      "status": 200,
+      "scriptsSeen": 13,
+      "keyboardTabs": 0,
+      "pre": {
+        "readyState": "interactive",
+        "hash": "#truman-article-bonds",
+        "scrollY": 115
+      },
+      "beforeHydration": {
+        "readyState": "interactive",
+        "active": {
+          "tag": "BODY",
+          "id": "",
+          "className": "",
+          "text": "<style>\n            .heroEnter .eyebrow,\n            .heroEnter .heroCopy > *,\n ",
+          "href": null,
+          "focusKey": "[\"BODY\",\"\",\"\",\"<style>\\n            .heroEnter .eyebrow,\\n            .heroEnter .heroCopy > *,\\n \",null]",
+          "focusable": false,
+          "section": null,
+          "rect": {
+            "x": 0,
+            "y": -115,
+            "width": 390,
+            "height": 56036.6875,
+            "top": -115,
+            "right": 390,
+            "bottom": 55921.6875,
+            "left": 0
+          }
+        },
+        "hash": "#truman-article-bonds",
+        "scrollY": 115,
+        "targetTop": 15150.625
+      },
+      "afterHydration": {
+        "readyState": "complete",
+        "experienceMode": "auto",
+        "active": {
+          "tag": "SECTION",
+          "id": "truman-article-bonds",
+          "className": "sectionShell sectionRule articleSection",
+          "text": "04 / СвязиЛюбовь и дружба, в которых нельзя сказать правдуУ брака есть спонсор, ",
+          "href": null,
+          "focusKey": "[\"SECTION\",\"truman-article-bonds\",\"sectionShell sectionRule articleSection\",\"04 / СвязиЛюбовь и дружба, в которых нельзя сказать правдуУ брака есть спонсор, \",null]",
+          "focusable": false,
+          "section": "truman-article-bonds",
+          "rect": {
+            "x": 19.5,
+            "y": 173.625,
+            "width": 351,
+            "height": 9203.921875,
+            "top": 173.625,
+            "right": 370.5,
+            "bottom": 9377.546875,
+            "left": 19.5
+          }
+        },
+        "hash": "#truman-article-bonds",
+        "scrollY": 15058,
+        "targetTop": 173.625,
+        "expectedTop": 173.28,
+        "alignmentErrorPx": 0.34499999999999886
+      }
+    },
+    "afterKeyboardInput": {
+      "label": "keyboard-interruption",
+      "status": 200,
+      "scriptsSeen": 13,
+      "keyboardTabs": 3,
+      "pre": {
+        "readyState": "interactive",
+        "hash": "#truman-article-bonds",
+        "scrollY": 115
+      },
+      "beforeHydration": {
+        "readyState": "interactive",
+        "active": {
+          "tag": "SUMMARY",
+          "id": "",
+          "className": "",
+          "text": "Таймкод и основание",
+          "href": null,
+          "focusKey": "[\"SUMMARY\",\"\",\"\",\"Таймкод и основание\",null]",
+          "focusable": true,
+          "section": "truman-article-bonds",
+          "rect": {
+            "x": 34.09375,
+            "y": 17442.3125,
+            "width": 199.5625,
+            "height": 44,
+            "top": 17442.3125,
+            "right": 233.65625,
+            "bottom": 17486.3125,
+            "left": 34.09375
+          }
+        },
+        "hash": "#truman-article-bonds",
+        "scrollY": 172,
+        "targetTop": 15093.625
+      },
+      "afterHydration": {
+        "readyState": "complete",
+        "experienceMode": "auto",
+        "active": {
+          "tag": "SECTION",
+          "id": "truman-article-bonds",
+          "className": "sectionShell sectionRule articleSection",
+          "text": "04 / СвязиЛюбовь и дружба, в которых нельзя сказать правдуУ брака есть спонсор, ",
+          "href": null,
+          "focusKey": "[\"SECTION\",\"truman-article-bonds\",\"sectionShell sectionRule articleSection\",\"04 / СвязиЛюбовь и дружба, в которых нельзя сказать правдуУ брака есть спонсор, \",null]",
+          "focusable": false,
+          "section": "truman-article-bonds",
+          "rect": {
+            "x": 19.5,
+            "y": 173.625,
+            "width": 351,
+            "height": 9203.921875,
+            "top": 173.625,
+            "right": 370.5,
+            "bottom": 9377.546875,
+            "left": 19.5
+          }
+        },
+        "hash": "#truman-article-bonds",
+        "scrollY": 15058,
+        "targetTop": 173.625,
+        "expectedTop": 173.28,
+        "alignmentErrorPx": 0.34499999999999886
+      }
+    }
+  },
+  "limitations": [
+    "Save-Data is injected in Chromium's Network Information API; actual mobile carrier behavior was not tested.",
+    "The 1.2s script delay is a controlled slow-hydration scenario, not a measurement of a carrier network.",
+    "The candidate-only delayed-script focus probe is not a baseline comparison: the baseline canonical route does not render this article anchor.",
+    "This does not replace WebKit, native iOS Safari, VoiceOver or a physical-device test."
+  ],
+  "runtimeContractChecks": [
+    {
+      "id": "save-data-suppresses-homepage-video",
+      "status": "PASS",
+      "observedVideoRequestCount": 0,
+      "observedVideoBodyBytes": 0,
+      "expectedVideoRequests": 0
+    },
+    {
+      "id": "reader-anchor-stop-disconnects-mutation-observer",
+      "status": "FAIL",
+      "stopInvoked": true,
+      "observerStillActive": true
+    },
+    {
+      "id": "deep-link-initial-focus-and-scroll-land-on-target",
+      "status": "PASS",
+      "activeTargetId": "truman-article-bonds",
+      "alignmentErrorPx": 0.34499999999999886,
+      "tolerancePx": 2
+    },
+    {
+      "id": "pre-hydration-keyboard-focus-is-preserved",
+      "status": "FAIL",
+      "keyboardTabPresses": 3,
+      "beforeFocusKey": "[\"SUMMARY\",\"\",\"\",\"Таймкод и основание\",null]",
+      "afterFocusKey": "[\"SECTION\",\"truman-article-bonds\",\"sectionShell sectionRule articleSection\",\"04 / СвязиЛюбовь и дружба, в которых нельзя сказать правдуУ брака есть спонсор, \",null]",
+      "focusChanged": true
+    }
+  ]
+}

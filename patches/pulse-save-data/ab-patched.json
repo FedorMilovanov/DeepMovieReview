@@ -1,0 +1,694 @@
+{
+  "head": "patched",
+  "results": [
+    {
+      "name": "normal (positive control)",
+      "mp4Requests": 1,
+      "mp4Responses": 1,
+      "mp4Bytes": 1757847,
+      "media": [
+        {
+          "url": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+          "status": 206,
+          "bytes": 1757847,
+          "range": "bytes 0-1757846/1757847"
+        }
+      ],
+      "dom": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "videoSrcs": [
+          {
+            "cls": "brandEmblemVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false,
+            "readyState": 4
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          }
+        ],
+        "posterVisible": true,
+        "reelPosters": 2
+      },
+      "after": null
+    },
+    {
+      "name": "saveData=true effectiveType=2g",
+      "mp4Requests": 0,
+      "mp4Responses": 0,
+      "mp4Bytes": 0,
+      "media": [],
+      "dom": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "videoSrcs": [
+          {
+            "cls": "brandEmblemVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          }
+        ],
+        "posterVisible": true,
+        "reelPosters": 2
+      },
+      "after": null
+    },
+    {
+      "name": "saveData=true effectiveType=4g",
+      "mp4Requests": 0,
+      "mp4Responses": 0,
+      "mp4Bytes": 0,
+      "media": [],
+      "dom": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "videoSrcs": [
+          {
+            "cls": "brandEmblemVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          }
+        ],
+        "posterVisible": true,
+        "reelPosters": 2
+      },
+      "after": null
+    },
+    {
+      "name": "saveData=false effectiveType=slow-2g",
+      "mp4Requests": 0,
+      "mp4Responses": 0,
+      "mp4Bytes": 0,
+      "media": [],
+      "dom": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "videoSrcs": [
+          {
+            "cls": "brandEmblemVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          }
+        ],
+        "posterVisible": true,
+        "reelPosters": 2
+      },
+      "after": null
+    },
+    {
+      "name": "saveData=false effectiveType=4g (API present, positive control)",
+      "mp4Requests": 1,
+      "mp4Responses": 1,
+      "mp4Bytes": 1757847,
+      "media": [
+        {
+          "url": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+          "status": 206,
+          "bytes": 1757847,
+          "range": "bytes 0-1757846/1757847"
+        }
+      ],
+      "dom": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "videoSrcs": [
+          {
+            "cls": "brandEmblemVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false,
+            "readyState": 4
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          }
+        ],
+        "posterVisible": true,
+        "reelPosters": 2
+      },
+      "after": null
+    },
+    {
+      "name": "prefers-reduced-motion",
+      "mp4Requests": 0,
+      "mp4Responses": 0,
+      "mp4Bytes": 0,
+      "media": [],
+      "dom": {
+        "dataSaver": "false",
+        "heroMotion": "off",
+        "videoSrcs": [
+          {
+            "cls": "brandEmblemVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          }
+        ],
+        "posterVisible": true,
+        "reelPosters": 2
+      },
+      "after": null
+    },
+    {
+      "name": "manual Lite mode",
+      "mp4Requests": 0,
+      "mp4Responses": 0,
+      "mp4Bytes": 0,
+      "media": [],
+      "dom": {
+        "dataSaver": "false",
+        "heroMotion": "off",
+        "videoSrcs": [
+          {
+            "cls": "brandEmblemVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          }
+        ],
+        "posterVisible": true,
+        "reelPosters": 2
+      },
+      "after": null
+    },
+    {
+      "name": "manual reduced motion preference",
+      "mp4Requests": 0,
+      "mp4Responses": 0,
+      "mp4Bytes": 0,
+      "media": [],
+      "dom": {
+        "dataSaver": "false",
+        "heroMotion": "off",
+        "videoSrcs": [
+          {
+            "cls": "brandEmblemVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          }
+        ],
+        "posterVisible": true,
+        "reelPosters": 2
+      },
+      "after": null
+    },
+    {
+      "name": "normal, reel scrolled into view (positive control for the cover reel)",
+      "mp4Requests": 3,
+      "mp4Responses": 3,
+      "mp4Bytes": 9207094,
+      "media": [
+        {
+          "url": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+          "status": 206,
+          "bytes": 1757847,
+          "range": "bytes 0-1757846/1757847"
+        },
+        {
+          "url": "/covers/cinematic-nocturnal-light.mp4",
+          "status": 206,
+          "bytes": 2901640,
+          "range": "bytes 0-2901639/2901640"
+        },
+        {
+          "url": "/covers/truman-show-motion.mp4",
+          "status": 206,
+          "bytes": 4547607,
+          "range": "bytes 0-4547606/4547607"
+        }
+      ],
+      "dom": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "videoSrcs": [
+          {
+            "cls": "brandEmblemVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false,
+            "readyState": 4
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": false,
+            "readyState": 4
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": false,
+            "readyState": 4
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": true,
+            "readyState": 0
+          }
+        ],
+        "posterVisible": true,
+        "reelPosters": 2
+      },
+      "after": {
+        "reelVideosWithSrc": 4
+      }
+    },
+    {
+      "name": "saveData=true, reel scrolled into view",
+      "mp4Requests": 0,
+      "mp4Responses": 0,
+      "mp4Bytes": 0,
+      "media": [],
+      "dom": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "videoSrcs": [
+          {
+            "cls": "brandEmblemVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          }
+        ],
+        "posterVisible": true,
+        "reelPosters": 2
+      },
+      "after": {
+        "reelVideosWithSrc": 0
+      }
+    },
+    {
+      "name": "live toggle: normal → saveData change event",
+      "mp4Requests": 1,
+      "mp4Responses": 1,
+      "mp4Bytes": 1757847,
+      "media": [
+        {
+          "url": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+          "status": 206,
+          "bytes": 1757847,
+          "range": "bytes 0-1757846/1757847"
+        }
+      ],
+      "dom": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "videoSrcs": [
+          {
+            "cls": "brandEmblemVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "heroDepthVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          },
+          {
+            "cls": "coverReelVideo",
+            "src": null,
+            "paused": true,
+            "readyState": 0
+          }
+        ],
+        "posterVisible": true,
+        "reelPosters": 2
+      },
+      "after": {
+        "videosWithSrcBefore": 2,
+        "afterToggle": {
+          "withSrc": 0,
+          "dataSaver": "true",
+          "heroMotion": "off"
+        }
+      }
+    }
+  ]
+}
