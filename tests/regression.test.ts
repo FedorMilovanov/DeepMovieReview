@@ -104,7 +104,7 @@ import {
 } from "../src/data/films/the-truman-show-canonical-evidence";
 import { theTrumanShowCanonicalPackage } from "../src/data/films/the-truman-show-canonical";
 import { theTrumanShowArticle } from "../src/data/films/the-truman-show-article";
-import { projectSceneStudy, isStudySynthesisUnlocked, EPISTEMIC_LABELS, type SceneStudyConfig } from "../src/lib/scene-study";
+import { projectSceneStudy, isStudySynthesisUnlocked, sceneStudyDoor, EPISTEMIC_LABELS, type SceneStudyConfig } from "../src/lib/scene-study";
 import { trumanKitchenStudy } from "../src/data/films/the-truman-show-scene-studies";
 import { CoverReel } from "../src/components/home/cover-reel";
 import { formatTimecode } from "../src/lib/timecode";
@@ -8027,6 +8027,153 @@ test("scene study respects the stills rights switch and the discovery rule", () 
   assert.equal(isStudySynthesisUnlocked(study, new Set([`${divergence}:truman`])), false);
   assert.equal(isStudySynthesisUnlocked(study, new Set([`${divergence}:truman`, `${divergence}:viewer`])), true);
   assert.equal(isStudySynthesisUnlocked(study, new Set(["kitchen-held:truman", "kitchen-held:viewer"])), false, "other beats do not unlock the divergence discovery");
+});
+
+test("a door into a scene study is gated by the study, not by the paragraph it hangs on", () => {
+  // The regression this guard exists for: the reading layer used to key the door
+  // on the spoiler level of the article block the study is anchored to, while
+  // the study itself is gated at `minimumSpoilerLevel`. On the published film
+  // both happen to be MAJOR, so the defect was invisible in that one coincidence
+  // and real everywhere else: NONE and MINOR showed the door, the child route
+  // then raised the reader's level without asking, and the page the reader
+  // landed on was a different promise from the spoiler control they had used.
+  const hrefForLevel = (level: Parameters<typeof sceneStudyDoor>[1]) =>
+    `/films/the-truman-show/study/${trumanKitchenStudy.id}?spoilers=${level.toLowerCase()}`;
+
+  // Below the gate the door may only stay if the caller can state the price.
+  for (const level of ["NONE", "MINOR"] as const) {
+    assert.deepEqual(
+      sceneStudyDoor(trumanKitchenStudy, level, { allowRise: false, hrefForLevel }),
+      { state: "hidden" },
+      `without a sentence that names the cost, a ${level} reader gets no door`,
+    );
+    const rising = sceneStudyDoor(trumanKitchenStudy, level, { allowRise: true, hrefForLevel });
+    assert.equal(rising.state, "rises");
+    if (rising.state !== "rises") return;
+    assert.equal(rising.requiredLevel, trumanKitchenStudy.minimumSpoilerLevel);
+    // The href keeps the READER's level. The study route renders an honest gate
+    // page below the threshold; a link pre-loaded with the required level would
+    // skip that page and raise the level on the way in — the silent raise again,
+    // merely moved one surface up. The gate is where the reader pays.
+    assert.ok(
+      rising.href.endsWith(`spoilers=${level.toLowerCase()}`),
+      `a raising door keeps the reader's level so the study's own gate can ask; got ${rising.href}`,
+    );
+    assert.ok(
+      !rising.href.endsWith(`spoilers=${trumanKitchenStudy.minimumSpoilerLevel.toLowerCase()}`),
+      "a raising door must not pre-authorise the level it has not been given",
+    );
+  }
+
+  // At or above the gate the door is free and keeps the reader's own level.
+  for (const level of ["MAJOR", "ENDING", "FULL"] as const) {
+    const door = sceneStudyDoor(trumanKitchenStudy, level, { allowRise: true, hrefForLevel });
+    assert.deepEqual(door, { state: "open", raised: false, href: hrefForLevel(level) });
+  }
+
+  // The reading layer, which really renders this door, must read the same rule.
+  // A source check, because the disagreement lived in a route: nothing in the
+  // data or in the projection could have made it visible.
+  const reading = readFileSync("src/components/film-article/film-article-reading.tsx", "utf8");
+  assert.ok(/sceneStudyDoor\((primaryStudy|study)/.test(reading), "the door must be computed by sceneStudyDoor");
+  // The shape that raised the level silently: the study path handed the reader's
+  // own `spoilerLevel` instead of the level the destination requires.
+  assert.ok(
+    !/\/study\/\$\{primaryStudy\.id\}`,\s*spoilerLevel\b/.test(reading),
+    "the door may not be built straight from the reader's level, which is what raised it silently",
+  );
+  assert.ok(
+    /hrefForLevel/.test(reading) && /spoilerLevel\)/.test(reading),
+    "the door's href must come from sceneStudyDoor's hrefForLevel callback",
+  );
+  assert.ok(
+    /requiredLabel=\{sceneStudyEntry\.raisesTo\}/.test(readFileSync("src/components/film-article/article-view.tsx", "utf8")),
+    "a raising door must print the level it raises to",
+  );
+
+  // And the copy the door prints is the value the gate was computed from.
+  const entry = readFileSync("src/components/film-study/study-entry.tsx", "utf8");
+  assert.ok(/requiredLabel\?: string/.test(entry), "the entry accepts a level notice");
+  assert.ok(
+    /откроется на уровне/.test(entry),
+    "the entry says, before the click, that it raises the level — the spoiler control's promise",
+  );
+});
+
+test("the header door row cannot raise the spoiler level without saying so", () => {
+  // The row under the article header is the first place the door appears, and it
+  // is where the defect was: `?spoilers=none` linked straight to a MAJOR study.
+  // The row therefore has to carry its own sentence on the server, not rely on
+  // the inline entry further down the page or on a client tooltip.
+  const view = readFileSync("src/components/film-article/article-view.tsx", "utf8");
+  assert.ok(/doorLevelNotice\?: string/.test(view), "ArticleView accepts the row's level notice");
+  assert.ok(
+    /\{doorLevelNotice \? \(/.test(view),
+    "the row renders the notice conditionally, so a non-raising row is unchanged",
+  );
+  const notice = /<p className="articleDoorNotice">([\s\S]*?)<\/p>/.exec(view)?.[1] ?? "";
+  assert.ok(notice.length > 0, "the notice exists in the row");
+  assert.match(notice, /откроется на уровне/, "the notice names the level, not a vague warning");
+  assert.match(notice, /ваш выбор/, "the notice states the change is the reader's decision");
+
+  // The sentence is only as good as the value behind it: it has to be the same
+  // gate the study itself uses. A notice computed from anything else is a second
+  // copy of the rule, which is exactly what disagreed before.
+  const reading = readFileSync("src/components/film-article/film-article-reading.tsx", "utf8");
+  assert.ok(
+    /studyRaisesTo\s*=/.test(reading) && /sceneStudyDoor\(/.test(reading),
+    "the notice comes from sceneStudyDoor's own `rises` state",
+  );
+  assert.ok(
+    /doorLevelNotice=\{doorRow\.studyRaisesTo\}/.test(reading),
+    "the row receives the value the gate was computed from, not a literal",
+  );
+
+  // A row that raises nothing must not print the sentence.
+  const doorAt = (level: Parameters<typeof sceneStudyDoor>[1]) =>
+    sceneStudyDoor(trumanKitchenStudy, level, { allowRise: true, hrefForLevel: (l) => `x?l=${l}` });
+  assert.equal(doorAt("MAJOR").state, "open");
+  assert.equal(doorAt("FULL").state, "open");
+  assert.equal(doorAt("NONE").state, "rises");
+  // A row that raises keeps the reader's level in the link, so the link lands on
+  // the study's gate page and the click that raises is the reader's second one.
+  const rising = doorAt("NONE");
+  assert.equal(rising.state, "rises");
+  if (rising.state === "rises") assert.equal(rising.href, "x?l=NONE");
+});
+
+test("no door may pre-authorise a level the study gate is supposed to ask about", () => {
+  // A defect I introduced while fixing the door: `rises` used to send the reader
+  // to `?spoilers=major` on a MAJOR study, on the theory that the link should
+  // name what the destination needs. It does name it — and in doing so it skips
+  // the study route's gate page, which is the only place that asks the reader
+  // to accept the cost. The raise happened on arrival instead of on a click, so
+  // the "rises" state was doing the exact silent raise it was written to stop.
+  // The candidate's own reader-regression journey caught it:
+  //   «MINOR: /films/the-truman-show/study/kitchen?spoilers=major loses the
+  //    reader's choice».
+  // This guard is behavioural, not textual, so it holds for any caller.
+  const config = { minimumSpoilerLevel: "MAJOR" as const };
+  const hrefForLevel = (level: Parameters<typeof sceneStudyDoor>[1]) =>
+    `/s?spoilers=${level.toLowerCase()}`;
+  for (const level of ["NONE", "MINOR"] as const) {
+    const door = sceneStudyDoor(config, level, { allowRise: true, hrefForLevel });
+    assert.equal(door.state, "rises");
+    if (door.state !== "rises") return;
+    const carried = new URL(`https://x${door.href}`).searchParams.get("spoilers");
+    assert.notEqual(
+      carried,
+      config.minimumSpoilerLevel.toLowerCase(),
+      `${level}: the door must not arrive already authorised at ${config.minimumSpoilerLevel}`,
+    );
+    assert.equal(carried, level.toLowerCase(), `${level}: the door carries the reader's own level`);
+  }
+  // The same rule on a second, harsher gate: nothing about it may depend on the
+  // published film's MAJOR/MINOR arithmetic.
+  const ending = { minimumSpoilerLevel: "ENDING" as const };
+  const door = sceneStudyDoor(ending, "NONE", { allowRise: true, hrefForLevel });
+  assert.equal(door.state, "rises");
+  if (door.state === "rises") assert.equal(door.href, "/s?spoilers=none");
 });
 
 test("scene study configuration stays anchored to the signed article", () => {

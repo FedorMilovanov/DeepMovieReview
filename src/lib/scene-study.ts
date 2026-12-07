@@ -311,6 +311,72 @@ export function projectSceneStudy(
   };
 }
 
+/** What a door into a scene study may honestly show the reader right now. */
+export type SceneStudyDoor =
+  | { state: "hidden" }
+  | {
+      state: "open";
+      /** Level the reader is already on; opening the door costs nothing. */
+      raised: false;
+      href: string;
+    }
+  | {
+      state: "rises";
+      /** Opening the door raises the reader's spoiler level, and the copy says so. */
+      raised: true;
+      href: string;
+      requiredLevel: SpoilerLevel;
+    };
+
+/**
+ * The one rule that decides whether a door into a Study may be shown.
+ *
+ * A study is gated: `projectSceneStudy` returns `gated` below
+ * `minimumSpoilerLevel`, so the door and the page it opens have to agree. Two
+ * copies of that rule existed, and they disagreed. The reading layer keyed the
+ * door on the spoiler level of the *article block* the study is anchored to
+ * (`truman-article-bonds`, MAJOR), while the study itself is gated at MAJOR —
+ * so at MAJOR the door looked free, and at NONE and MINOR it appeared to be
+ * free too, because nothing checked at all. The child route then raised the
+ * reader's level silently. Both surfaces described different films for the same
+ * click, and «выбор» the product promises was not a choice the reader made.
+ *
+ * The rule is now one function, read from the study's own gate:
+ *   - the reader's level already meets the gate: `open`, the door keeps the level;
+ *   - the door is still offered above the reader's level but only when the page
+ *     that shows it can also state the price, so the caller declares
+ *     `allowRise`; then `rises` carries the required level for that sentence;
+ *   - otherwise the door is `hidden` — a door nobody can pay for is not a door.
+ *
+ * The `href` always carries the reader's own level, including on a rising door.
+ * That is not a detail: the study route renders an honest gate page below
+ * `minimumSpoilerLevel` — it names the required level and asks for an explicit
+ * click. Handing the required level straight into the link would skip that page
+ * and perform the very unauthorised raise this function exists to prevent, only
+ * with the disclosure printed somewhere else. The gate is the place where the
+ * reader pays; the door may only lead to it and must say what it costs before
+ * the click.
+ */
+export function sceneStudyDoor(
+  config: Pick<SceneStudyConfig, "minimumSpoilerLevel">,
+  current: SpoilerLevel,
+  options: { allowRise: boolean; hrefForLevel: (level: SpoilerLevel) => string },
+): SceneStudyDoor {
+  const open = canRevealSpoiler(current, config.minimumSpoilerLevel);
+  if (open) {
+    return { state: "open", raised: false, href: options.hrefForLevel(current) };
+  }
+  if (options.allowRise) {
+    return {
+      state: "rises",
+      raised: true,
+      href: options.hrefForLevel(current),
+      requiredLevel: config.minimumSpoilerLevel,
+    };
+  }
+  return { state: "hidden" };
+}
+
 /** The discovery is unlocked by reading the divergence beat from two positions. */
 export function isStudySynthesisUnlocked(
   study: Pick<ProjectedSceneStudy, "divergenceBeatId" | "positions">,

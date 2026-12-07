@@ -689,9 +689,17 @@ for (const engine of requested) {
         });
         await check(`${engine} slow client navigation (${motion})`, slowPage, async () => {
           await slowPage.goto(`${base}/films`, { waitUntil: "domcontentloaded" });
+          // Wait for hydration, not for the index filter. The filter is rendered
+          // only when the catalogue holds more than one entry — with a single
+          // published film the page deliberately ships no search box at all
+          // (`reading-quality-audit`: «one published film needs no search»), so
+          // keying this wait on `input[type="search"]` made the check time out on
+          // a correct page. `data-reduced-motion` is written to <html> by the
+          // experience provider in an effect, i.e. only after React has hydrated,
+          // and it is absent from the server HTML, so it is a real signal.
           await slowPage.waitForFunction(() => {
-            const input = document.querySelector('input[type="search"]');
-            return input && !input.disabled;
+            const root = document.documentElement;
+            return root.dataset.reducedMotion !== undefined && root.dataset.qualityTier !== undefined;
           });
           const link = slowPage.locator('a.filmRow[href="/films/the-truman-show"]');
           await link.click({ noWaitAfter: true });

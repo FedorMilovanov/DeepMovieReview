@@ -304,3 +304,14 @@
 @media (forced-colors:active) {
  :is(.articleSupport,.articleVerdictContext,.filmReadingAppendix)[open] > summary { outline:1px solid Highlight; outline-offset:-1px; }
 }
+
+/* The header door row states its price. The sentence sits with the row, not in a
+   tooltip, because the level change happens on the next click and the reader has
+   to be able to read it before deciding. */
+.articleDoorNotice {
+  max-width: 62ch;
+  margin-block-start: var(--space-2);
+  color: var(--ink-3);
+  font-size: var(--type-meta);
+  line-height: 1.45;
+}

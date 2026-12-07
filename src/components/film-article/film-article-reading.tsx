@@ -9,7 +9,8 @@ import { listSceneStudies } from "@/data/scene-studies";
 import { filmStillsServable } from "@/data/site-config";
 import { projectFilmModule } from "@/lib/film-module-projection";
 import { projectArticleSections } from "@/lib/film-article";
-import { canRevealSpoiler, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
+import { sceneStudyDoor } from "@/lib/scene-study";
+import { canRevealSpoiler, spoilerLevelName, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
 import type { FilmPackage } from "@/lib/film-package";
 import type { SessionInvite } from "@/components/film-session/session-invitation";
 
@@ -25,15 +26,37 @@ export function FilmArticleReading({ filmPackage, spoilerLevel, sessionInvite, b
   });
   const finalModule = filmPackage.modules.find(module => module.kind === "final-synthesis");
   const finalProjection = finalModule ? projectFilmModule(finalModule, spoilerLevel) : null;
+  // One rule decides the door, and it is the study's own gate — not the level of
+  // the paragraph the study is anchored to. The article is allowed to state the
+  // price (allowRise), so the door survives at lower levels; the copy it prints
+  // comes from the same value the gate was computed from.
+  //
+  // The price has to be visible where the door is, which is two places: the
+  // inline study entry beside the paragraph, and the micro door row under the
+  // article header. Both read `hasRisingDoor`/`studyRaisesTo` below; a door that
+  // raises the level where the notice cannot be rendered is not shown at all.
   const primaryStudy = listSceneStudies(filmPackage.film.slug)[0];
-  const sceneStudyEntry = primaryStudy
+  const studyDoor = primaryStudy
+    ? sceneStudyDoor(primaryStudy, spoilerLevel, {
+        allowRise: true,
+        hrefForLevel: (level) =>
+          withSpoilerQuery(`/films/${filmPackage.film.slug}/study/${primaryStudy.id}`, level),
+      })
+    : { state: "hidden" as const };
+  const studyRaisesTo = studyDoor.state === "rises" ? spoilerLevelName(studyDoor.requiredLevel) : undefined;
+  const sceneStudyEntry = primaryStudy && studyDoor.state !== "hidden"
     ? {
-        href: withSpoilerQuery(`/films/${filmPackage.film.slug}/study/${primaryStudy.id}`, spoilerLevel),
+        href: studyDoor.href,
         title: primaryStudy.title,
         standfirst: primaryStudy.standfirst,
         anchorBlockId: primaryStudy.articleAnchorBlockId,
+        raisesTo: studyRaisesTo,
       }
     : undefined;
+  const doorRow = {
+    study: sceneStudyEntry,
+    studyRaisesTo,
+  };
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -73,7 +96,8 @@ export function FilmArticleReading({ filmPackage, spoilerLevel, sessionInvite, b
           filmPackage.modules.map((filmModule) => [filmModule.id, filmModule.heading]),
         )}
         entryPlate={<FilmEntryPlate filmPackage={filmPackage} />}
-        sceneStudyEntry={sceneStudyEntry}
+        sceneStudyEntry={doorRow.study}
+        doorLevelNotice={doorRow.studyRaisesTo}
       />
     </>
   );

@@ -4,9 +4,27 @@ import Link from "next/link";
  * Inline entry from the reading layer into a scene study. It appears next to the
  * paragraph that argues the scene, so the invitation to investigate arrives at
  * the moment the reader is already thinking about it. Server-rendered: the link
- * works without scripting and carries the reader's current spoiler level.
+ * works without scripting and carries the reader's own spoiler level — never a
+ * higher one, because the study route's gate page is where a raise is asked for.
+ *
+ * The copy is honest about the price. A study is gated, and when the reader is
+ * below that gate this entry says, before the click, which level the gate will
+ * ask about and that accepting it is the reader's own choice. A door that
+ * arrives pre-authorised is not a quieter door: it is a different promise from
+ * the one the spoiler control makes, and it skips the page that asks.
  */
-export function StudyEntry({ href, title, standfirst }: { href: string; title: string; standfirst: string }) {
+export function StudyEntry({
+  href,
+  title,
+  standfirst,
+  requiredLabel,
+}: {
+  href: string;
+  title: string;
+  standfirst: string;
+  /** Set only when opening this study raises the reader's current spoiler level. */
+  requiredLabel?: string;
+}) {
   return (
     <aside className="studyEntry" aria-labelledby="study-entry-title">
       <div className="studyEntryOrb" aria-hidden="true">
@@ -29,7 +47,9 @@ export function StudyEntry({ href, title, standfirst }: { href: string; title: s
           Открыть двойную экспозицию
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg>
         </Link>
-        <small>≈ 5–8 минут · значительные спойлеры · интерактивное исследование с опорами</small>
+        <small>
+          ≈ 5–8 минут · {requiredLabel ? `откроется на уровне «${requiredLabel}» — это ваш выбор` : "значительные спойлеры"} · интерактивное исследование с опорами
+        </small>
       </div>
     </aside>
   );

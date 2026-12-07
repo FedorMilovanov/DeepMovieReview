@@ -58,7 +58,15 @@ type ArticleViewProps = {
   /** Cinematic opening image carried down from the journal index. */
   entryPlate?: ReactNode;
   /** Optional scene-study invitation placed next to the paragraph that argues it. */
-  sceneStudyEntry?: { href: string; title: string; standfirst: string; anchorBlockId?: string };
+  /** The door to a scene study. `raisesTo` is set only when opening it raises the reader's level. */
+  sceneStudyEntry?: { href: string; title: string; standfirst: string; anchorBlockId?: string; raisesTo?: string };
+  /**
+   * The level the header's door row raises the reader to, when it does.
+   * Rendered as one sentence directly under the row, because the row is the
+   * first place the door appears and the destination raises the level there.
+   * Present only when a door in the row really raises it; absent means none does.
+   */
+  doorLevelNotice?: string;
   /** Present only when the film has a validated research session. */
   sessionInvite?: SessionInvite;
   bondsInvite?: SessionInvite;
@@ -453,6 +461,7 @@ export function ArticleView({
   moduleHeadings,
   entryPlate,
   sceneStudyEntry,
+  doorLevelNotice,
   sessionInvite,
   bondsInvite,
 }: ArticleViewProps) {
@@ -495,6 +504,11 @@ export function ArticleView({
           <Link className="microLabel" href={`/films/${filmSlug}/making`}>Как это снимали →</Link>
           <a className="microLabel" href="#film-evidence-appendix">Сцены и источники ↓</a>
         </div>
+        {doorLevelNotice ? (
+          <p className="articleDoorNotice">
+            Исследование сцены откроется на уровне «{doorLevelNotice}» — это ваш выбор, а не переход по умолчанию.
+          </p>
+        ) : null}
       </header>
 
       <ReadingOutline sections={readingSections} fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")} />
@@ -521,7 +535,7 @@ export function ArticleView({
                   describeMeasurement={describeMeasurement} evidenceById={evidenceById}
                   contextSourcesById={contextSourcesById} formatTimecode={formatTimecode} />
                 {sceneStudyEntry && sceneStudyEntry.anchorBlockId === block.id ? (
-                  <StudyEntry href={sceneStudyEntry.href} title={sceneStudyEntry.title} standfirst={sceneStudyEntry.standfirst} />
+                  <StudyEntry href={sceneStudyEntry.href} title={sceneStudyEntry.title} standfirst={sceneStudyEntry.standfirst} requiredLabel={sceneStudyEntry.raisesTo} />
                 ) : null}
               </Fragment>
             ))}
