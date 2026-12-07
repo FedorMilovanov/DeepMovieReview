@@ -1,3 +1,4 @@
+import { isAbsoluteHttpUrl } from "./url-policy";
 import { findClockReading } from "./clock-reading";
 
 /**
@@ -161,16 +162,6 @@ function isPartialDate(value: string): boolean {
   return isIsoDate(value);
 }
 
-function isHttpsSourceUrl(value: string): boolean {
-  if (!/^https:\/\//.test(value) || /[\s\\]/.test(value)) return false;
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" && Boolean(url.hostname) && !url.username && !url.password;
-  } catch {
-    return false;
-  }
-}
-
 function duplicates(values: string[]): string[] {
   const seen = new Set<string>();
   const found = new Set<string>();
@@ -287,8 +278,8 @@ export function validateProductionDossier(dossier: ProductionDossier): string[] 
     if (isBlank(source.label)) errors.push(`${sourcePath}: label is required.`);
     if (isBlank(source.publisher)) errors.push(`${sourcePath}: publisher is required.`);
     if (isBlank(source.supports)) errors.push(`${sourcePath}: supports is required — say what it backs.`);
-    if (!isHttpsSourceUrl(source.url)) {
-      errors.push(`${sourcePath}: url must be an absolute https URL without whitespace, backslashes or credentials.`);
+    if (!isAbsoluteHttpUrl(source.url, true)) {
+      errors.push(`${sourcePath}: url must be an absolute https URL without whitespace, controls, backslashes or credentials.`);
     }
     if (urls.has(source.url)) {
       errors.push(`${sourcePath}: duplicate url, already listed as "${urls.get(source.url)}".`);

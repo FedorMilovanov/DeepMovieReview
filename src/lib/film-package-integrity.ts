@@ -1,3 +1,4 @@
+import { isSafeSourceHref } from "./url-policy";
 import type {
   ArticleMeasurementRef,
   ArticleMeasurementMetadata,
@@ -49,25 +50,6 @@ function isIsoCalendarDate(value: string | undefined): boolean {
     parsed.getUTCMonth() === month - 1 &&
     parsed.getUTCDate() === day
   );
-}
-
-function isSafeSourceHref(value: string): boolean {
-  const href = value.trim();
-  if (href.includes("\\")) return false;
-  if (href.startsWith("/") && !href.startsWith("//")) return true;
-  if (!/^https?:\/\//i.test(href)) return false;
-
-  try {
-    const url = new URL(href);
-    return (
-      (url.protocol === "https:" || url.protocol === "http:") &&
-      Boolean(url.hostname) &&
-      !url.username &&
-      !url.password
-    );
-  } catch {
-    return false;
-  }
 }
 
 function checkSupport(

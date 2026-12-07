@@ -1,0 +1,49 @@
+{
+  "agent": "PROVENANCE",
+  "branch": "arena/19bc778b-deepmoviereview",
+  "base": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+  "startingHead": "29f6057ff7e6ceda740b6ab03dd6558c4c762b30",
+  "candidateBase": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "node": "24.23.0",
+  "npmLockedInstall": "12.2.3",
+  "targetedTests": {
+    "pass": 8,
+    "fail": 0
+  },
+  "fullNpmTestSummary": [
+    "ℹ tests 143",
+    "ℹ pass 143",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ tests 198",
+    "ℹ pass 198",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0"
+  ],
+  "candidateDomainSummary": [
+    "# tests 294",
+    "# pass 294",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 0"
+  ],
+  "typecheck": "PASS",
+  "lint": "PASS",
+  "cleanPublicBuild": "PASS",
+  "candidatePreviewBuild": "PASS",
+  "publicChromiumSmoke": "PASS",
+  "browserOriginWitness": "PASS; no external network requests",
+  "patch": "incremental after wave2/candidate-34daf42-cumulative.patch; check + application + tested-file equality PASS",
+  "coverageLimit": "SELF-VERIFIED; no production exploit, native/browser matrix or release acceptance claimed",
+  "recovery": "45 owned changed paths byte-equal to published 29f6057; staged only that verified inventory; local fast-forward from BASE, no reset or remote rewrite",
+  "commands": {
+    "personal": "PATH=/tmp/dmr-tools/bin:$PATH npm exec --yes --package=node@24 -- npm test",
+    "domain": "node scripts/run-regression-tests.mjs (cwd /tmp/dmr-candidate)",
+    "typecheck": "npm exec --yes --package=node@24 -- npm run typecheck",
+    "lint": "npm exec --yes --package=node@24 -- npm run lint",
+    "build": "DMR_PREVIEW_CONTENT_ENABLED=false DMR_SITE_INDEXING_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test NEXT_TELEMETRY_DISABLED=1 npm exec --yes --package=node@24 -- npm run build (candidate: preview true)",
+    "browser": "npm exec --yes --package=node@24 -- node /tmp/dmr-url-browser.mjs"
+  }
+}

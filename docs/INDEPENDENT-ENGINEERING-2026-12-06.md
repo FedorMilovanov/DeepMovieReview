@@ -249,3 +249,27 @@ normalized where necessary; failed assertions and substantive output are retaine
 
 Current delivery remains local/self-verified code **published only to the assigned
 personal branch**, not a merged or released product. No release HOLD was removed.
+
+## Continuation: browser-normalized URL authority escape (wave 3)
+
+**Independent new finding, reproduced then fixed.** The existing source and visual-asset guards checked a raw leading slash and rejected literal double slash/backslash, but accepted a slash, an ASCII tab/newline/carriage return, and another slash. WHATWG URL parsing removes those controls before resolving the authority. Consequently a supposedly app-root path could resolve to an external host. The existing production URL validator already rejected whitespace, but did not reject all raw ASCII controls. This is a publication-contract defect, not a claim that current film data exploited it or that CSP was bypassed. Existing restrictive CSP remains unchanged; external images can instead fail to load.
+
+Implementation:
+
+- `src/lib/url-policy.ts` is the single pure policy for literal app-root paths, absolute credential-free HTTP(S) source URLs and HTTPS-only production sources.
+- Validate original input, not a trimmed/repaired copy: reject whitespace, backslashes and ASCII controls before parsing; also verify parsed app origin. Do not percent-decode path data or reject valid encoded/Unicode paths. This deliberately tightens previously tolerated raw whitespace in authored source links; encode spaces instead.
+- Adopted by film-package, production-dossier and visual-asset gates, including variant, depth-map and mask paths. No rendering, data, CSP or acceptance weakening.
+- Eight new contract tests include all ASCII controls, disguised external authorities, URL credentials, HTTPS-only production and supported encoded/Unicode paths.
+
+Evidence in `docs/61-AUDIT-EVIDENCE/independent-2026-12-06/wave3/`:
+
+- Before fix: 195 tests, 193 PASS, **2 FAIL** (source guard and all three asset layers). `before-filtered.txt` keeps exact failing diagnostics and totals, omitting passing subtests.
+- After fix: `npm test` with Node 24 and modern FFmpeg: **143/143 JS + 198/198 domain PASS**. Targeted suite 8/8, typecheck and lint PASS. Clean public production build and 390/1440 public runtime smoke PASS.
+- Original candidate `34daf42a174e0e5bccaf9e90be41262a026207b6` plus wave2 cumulative patch and this incremental change: **294/294 domain tests PASS**, preview production build PASS. Candidate has an extra pre-existing presentation-label import; retained it rather than replacing its whole visual-asset module. First broad patch attempt correctly failed that context; the following historical 286-test run was baseline-only and is **not** counted as patched verification. Selective application then produced the actual 294-test receipt.
+- Chromium **158.0.8127.0** DOM `anchor.href` independently confirmed all three authority escapes and two safe encoded-path controls. All routes aborted; zero external requests. This is a bounded URL-semantics witness, not a repeat of the 91-journey reader/AT matrix or a visual-art acceptance.
+- `candidate-after-wave2.patch` is **incremental**: apply the previously delivered wave2 cumulative patch to original candidate first, then this patch. Pristine selective-file check, application and exact equality to tested candidate files PASS. Do not apply the first historical patch as well.
+- `source-sha256.json` identifies the five tested personal source/test files; `verification.json` records commands/results/identity. Expanded full-test logs were kept transient; compact summaries and the full targeted TAP are preserved here.
+
+Environment recovery before this block: Arena restored the published file payloads but local HEAD metadata was BASE. All 45 published paths were byte-compared against fetched personal HEAD `29f6057ff7e6ceda740b6ab03dd6558c4c762b30` (zero differences), backed up locally, explicitly staged and fast-forwarded to that exact owned commit. No reset, force-push or edits to another branch were used. Node dependencies and browser/media tools were reprovisioned in this sandbox. Recovery backups remain local-only, excluded from publication.
+
+Identity remains **PROVENANCE**, personal branch `arena/19bc778b-deepmoviereview`, BASE `4fc661bfb564318bee37c0df771a5e32c9069dd6`; a separate reliable Arena session ID is not exposed. **SELF-VERIFIED, FULL AUDIT incomplete, release HOLD.** Native WebKit/iOS/AT blockers are not cleared by this block. No main/#160 changes, PR creation, comments, merge or deployment.

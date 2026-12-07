@@ -1,0 +1,102 @@
+Filtered TAP: passing subtests omitted; failure diagnostics and suite totals retained.
+
+# Subtest: source gate rejects browser-normalized authority escapes and raw control characters
+not ok 192 - source gate rejects browser-normalized authority escapes and raw control characters
+  ---
+  duration_ms: 1.981538
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/url-policy-contract.test.js:31:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    all invalid hrefs need a source-specific error
+    + actual - expected
+
+    + [
+    +   '/\t/elsewhere.example.test/a',
+    +   '/\n/elsewhere.example.test/a',
+    +   '/\r/elsewhere.example.test/a',
+    +   '/\x00asset.jpg',
+    +   '/asset\x7F.jpg',
+    +   'https://example.test/\tpath',
+    +   ' https://example.test/path '
+    + ]
+    - []
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '/\t/elsewhere.example.test/a'
+    1: |-
+      /
+      /elsewhere.example.test/a
+    2: '/\r/elsewhere.example.test/a'
+    3: '/\x00asset.jpg'
+    4: '/asset\x7F.jpg'
+    5: 'https://example.test/\tpath'
+    6: ' https://example.test/path '
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/url-policy-contract.test.js:34:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+
+# Subtest: asset variants, depth maps and masks reject normalized external authorities
+not ok 194 - asset variants, depth maps and masks reject normalized external authorities
+  ---
+  duration_ms: 1.012166
+  type: 'test'
+  location: '/home/user/DeepMovieReview/.test-build/tests/url-policy-contract.test.js:41:25'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+    + [
+    +   'variant: "/\\t/elsewhere.example.test/a"',
+    +   'depth: "/\\t/elsewhere.example.test/a"',
+    +   'mask: "/\\t/elsewhere.example.test/a"',
+    +   'variant: "/\\n/elsewhere.example.test/a"',
+    +   'depth: "/\\n/elsewhere.example.test/a"',
+    +   'mask: "/\\n/elsewhere.example.test/a"',
+    +   'variant: "/\\r/elsewhere.example.test/a"',
+    +   'depth: "/\\r/elsewhere.example.test/a"',
+    +   'mask: "/\\r/elsewhere.example.test/a"'
+    + ]
+    - []
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'variant: "/\\t/elsewhere.example.test/a"'
+    1: 'depth: "/\\t/elsewhere.example.test/a"'
+    2: 'mask: "/\\t/elsewhere.example.test/a"'
+    3: 'variant: "/\\n/elsewhere.example.test/a"'
+    4: 'depth: "/\\n/elsewhere.example.test/a"'
+    5: 'mask: "/\\n/elsewhere.example.test/a"'
+    6: 'variant: "/\\r/elsewhere.example.test/a"'
+    7: 'depth: "/\\r/elsewhere.example.test/a"'
+    8: 'mask: "/\\r/elsewhere.example.test/a"'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/DeepMovieReview/.test-build/tests/url-policy-contract.test.js:56:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+
+# tests 195
+# pass 193
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0

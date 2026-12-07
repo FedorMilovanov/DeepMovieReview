@@ -1,0 +1,255 @@
+--- /dev/null
++++ b/src/lib/url-policy.ts
+@@ -0,0 +1,38 @@
++/**
++ * Authoring URLs must mean the same thing to our guards and to the browser.
++ * WHATWG parsing removes tabs/newlines and treats backslashes as separators;
++ * never trim, repair or decode an input before deciding whether it is local.
++ * Percent-encoded path data is left encoded (no double decoding).
++ */
++function hasUnsafeCharacters(value: string): boolean {
++  return /[\s\\]/u.test(value) || Array.from(value).some((character) => {
++    const code = character.codePointAt(0)!;
++    return code < 0x20 || code === 0x7f;
++  });
++}
++
++const APP_ORIGIN = "https://app.invalid";
++
++export function isAppRootPath(value: string): boolean {
++  if (!value.startsWith("/") || value.startsWith("//") || hasUnsafeCharacters(value)) return false;
++  try {
++    return new URL(value, APP_ORIGIN).origin === APP_ORIGIN;
++  } catch {
++    return false;
++  }
++}
++
++export function isAbsoluteHttpUrl(value: string, httpsOnly = false): boolean {
++  if (!/^https?:\/\//i.test(value) || hasUnsafeCharacters(value)) return false;
++  try {
++    const url = new URL(value);
++    return (url.protocol === "https:" || (!httpsOnly && url.protocol === "http:")) &&
++      Boolean(url.hostname) && !url.username && !url.password;
++  } catch {
++    return false;
++  }
++}
++
++export function isSafeSourceHref(value: string): boolean {
++  return isAppRootPath(value) || isAbsoluteHttpUrl(value);
++}
+--- a/src/lib/film-package-integrity.ts
++++ b/src/lib/film-package-integrity.ts
+@@ -1,3 +1,4 @@
++import { isSafeSourceHref } from "./url-policy";
+ import type {
+   ArticleMeasurementRef,
+   ArticleMeasurementMetadata,
+@@ -53,25 +54,6 @@
+     parsed.getUTCMonth() === month - 1 &&
+     parsed.getUTCDate() === day
+   );
+-}
+-
+-function isSafeSourceHref(value: string): boolean {
+-  const href = value.trim();
+-  if (href.includes("\\")) return false;
+-  if (href.startsWith("/") && !href.startsWith("//")) return true;
+-  if (!/^https?:\/\//i.test(href)) return false;
+-
+-  try {
+-    const url = new URL(href);
+-    return (
+-      (url.protocol === "https:" || url.protocol === "http:") &&
+-      Boolean(url.hostname) &&
+-      !url.username &&
+-      !url.password
+-    );
+-  } catch {
+-    return false;
+-  }
+ }
+
+ function checkSupport(
+--- a/src/lib/visual-assets.ts
++++ b/src/lib/visual-assets.ts
+@@ -1,3 +1,4 @@
++import { isAppRootPath } from "./url-policy";
+ import { statesNotAFrame } from "@/lib/presentation-labels";
+ import type { ExperienceTier } from "@/lib/experience-quality";
+
+@@ -138,9 +139,7 @@
+   return Number.isFinite(variant.width) && Number.isFinite(variant.height) && variant.width > 0 && variant.height > 0;
+ }
+
+-function isAppRootAssetPath(src: string): boolean {
+-  return src.startsWith("/") && !src.startsWith("//") && !src.includes("\\");
+-}
++
+
+ function isValidCalendarDate(value: string): boolean {
+   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+@@ -223,7 +222,7 @@
+     if (!variant.id.trim()) errors.push("Variant id is required.");
+     if (assetIds.has(variant.id)) errors.push(`Duplicate asset id: ${variant.id}`);
+     assetIds.add(variant.id);
+-    if (!isAppRootAssetPath(variant.src)) errors.push(`Variant ${variant.id} must use a non-protocol-relative app-root asset path.`);
++    if (!isAppRootPath(variant.src)) errors.push(`Variant ${variant.id} must use a non-protocol-relative app-root asset path.`);
+     if (!hasValidDimensions(variant)) errors.push(`Variant ${variant.id} has invalid dimensions.`);
+     if (validManifestAspectRatio && hasValidDimensions(variant) && !matchesManifestAspectRatio(variant, manifest.aspectRatio)) {
+       errors.push(`Variant ${variant.id} aspect ratio does not match manifest aspectRatio.`);
+@@ -238,7 +237,7 @@
+     if (assetIds.has(depthMap.id)) errors.push(`Duplicate asset id: ${depthMap.id}`);
+     assetIds.add(depthMap.id);
+     if (depthMap.purpose !== "depth-map") errors.push("depthMap must use purpose depth-map.");
+-    if (!isAppRootAssetPath(depthMap.src)) errors.push(`Depth-map ${depthMap.id} must use a non-protocol-relative app-root asset path.`);
++    if (!isAppRootPath(depthMap.src)) errors.push(`Depth-map ${depthMap.id} must use a non-protocol-relative app-root asset path.`);
+     if (!hasValidDimensions(depthMap)) errors.push(`Depth-map ${depthMap.id} has invalid dimensions.`);
+     if (validManifestAspectRatio && hasValidDimensions(depthMap) && !matchesManifestAspectRatio(depthMap, manifest.aspectRatio)) {
+       errors.push(`Depth-map ${depthMap.id} aspect ratio does not match manifest aspectRatio.`);
+@@ -250,7 +249,7 @@
+     if (maskIds.has(mask.id)) errors.push(`Duplicate mask id: ${mask.id}`);
+     maskIds.add(mask.id);
+     if (!mask.label.trim()) errors.push(`Mask ${mask.id} label is required.`);
+-    if (!isAppRootAssetPath(mask.src)) errors.push(`Mask ${mask.id} must use a non-protocol-relative app-root asset path.`);
++    if (!isAppRootPath(mask.src)) errors.push(`Mask ${mask.id} must use a non-protocol-relative app-root asset path.`);
+   }
+
+   for (const anchor of manifest.anchors ?? []) {
+--- a/src/lib/production-dossier.ts
++++ b/src/lib/production-dossier.ts
+@@ -1,3 +1,4 @@
++import { isAbsoluteHttpUrl } from "./url-policy";
+ import { findClockReading } from "./clock-reading";
+
+ /**
+@@ -161,16 +162,6 @@
+   return isIsoDate(value);
+ }
+
+-function isHttpsSourceUrl(value: string): boolean {
+-  if (!/^https:\/\//.test(value) || /[\s\\]/.test(value)) return false;
+-  try {
+-    const url = new URL(value);
+-    return url.protocol === "https:" && Boolean(url.hostname) && !url.username && !url.password;
+-  } catch {
+-    return false;
+-  }
+-}
+-
+ function duplicates(values: string[]): string[] {
+   const seen = new Set<string>();
+   const found = new Set<string>();
+@@ -287,8 +278,8 @@
+     if (isBlank(source.label)) errors.push(`${sourcePath}: label is required.`);
+     if (isBlank(source.publisher)) errors.push(`${sourcePath}: publisher is required.`);
+     if (isBlank(source.supports)) errors.push(`${sourcePath}: supports is required — say what it backs.`);
+-    if (!isHttpsSourceUrl(source.url)) {
+-      errors.push(`${sourcePath}: url must be an absolute https URL without whitespace, backslashes or credentials.`);
++    if (!isAbsoluteHttpUrl(source.url, true)) {
++      errors.push(`${sourcePath}: url must be an absolute https URL without whitespace, controls, backslashes or credentials.`);
+     }
+     if (urls.has(source.url)) {
+       errors.push(`${sourcePath}: duplicate url, already listed as "${urls.get(source.url)}".`);
+--- /dev/null
++++ b/tests/url-policy-contract.test.ts
+@@ -0,0 +1,98 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import type { FilmPackage } from "../src/lib/film-package";
++import { validateFilmPackage } from "../src/lib/film-package-integrity";
++import { validateVisualAssetManifest } from "../src/lib/visual-assets";
++import { fixtureHeroAsset } from "../src/data/visual-assets";
++
++const base = "https://local.example.test";
++const escapedAuthorities = ["/\t/elsewhere.example.test/a", "/\n/elsewhere.example.test/a", "/\r/elsewhere.example.test/a"];
++
++function sourceFixture(href: string): FilmPackage {
++  return {
++    schemaVersion: 1,
++    film: { slug: "url-policy-fixture", title: "Fixture", year: 2026, director: "Fixture", runtime: "—", genre: ["Drama"], premise: "Fixture", thesisQuestion: "Fixture?", status: "fixture" },
++    modules: [{
++      id: "url-sources", kind: "sources-method", heading: "Sources", spoilerLevel: "NONE",
++      methodologyVersion: "fixture", editorialRevision: "fixture", analyzedEdition: "fixture",
++      sources: [{ id: "url-source", label: "Fixture source", kind: "reference", href }],
++    }],
++  };
++}
++
++test("WHATWG normalization changes disguised app-root paths into external authorities", () => {
++  for (const href of escapedAuthorities) {
++    assert.equal(href.startsWith("/"), true);
++    assert.equal(href.startsWith("//"), false);
++    assert.equal(new URL(href, base).origin, "https://elsewhere.example.test");
++  }
++});
++
++test("source gate rejects browser-normalized authority escapes and raw control characters", () => {
++  const invalid = [...escapedAuthorities, "/\u0000asset.jpg", "/asset\u007f.jpg", "https://example.test/\tpath", " https://example.test/path "];
++  const accepted = invalid.filter((href) => !validateFilmPackage(sourceFixture(href)).some((error) => error.includes("url-source: source href")));
++  assert.deepEqual(accepted, [], "all invalid hrefs need a source-specific error");
++});
++
++test("source gate keeps supported local, encoded, Unicode and http(s) URLs", () => {
++  for (const href of ["/methodology", "/a%20b?q=1#section", "/кино", "https://example.test/path?q=1#section", "http://example.test/path"]) {
++    assert.deepEqual(validateFilmPackage(sourceFixture(href)), [], href);
++  }
++});
++
++test("asset variants, depth maps and masks reject normalized external authorities", () => {
++  const accepted: string[] = [];
++  for (const src of escapedAuthorities) {
++    for (const layer of ["variant", "depth", "mask"] as const) {
++      const manifest = structuredClone(fixtureHeroAsset);
++      if (layer === "variant") manifest.variants[0]!.src = src;
++      else if (layer === "depth") manifest.depthMap!.src = src;
++      else manifest.masks![0]!.src = src;
++      if (!validateVisualAssetManifest(manifest).some((error) => error.includes("app-root"))) accepted.push(`${layer}: ${JSON.stringify(src)}`);
++    }
++  }
++  assert.deepEqual(accepted, []);
++});
++
++test("asset layers retain local encoded paths without interpreting their escapes twice", () => {
++  const manifest = structuredClone(fixtureHeroAsset);
++  manifest.variants[0]!.src = "/art/a%20b.avif";
++  manifest.depthMap!.src = "/art/%2Fdepth.webp";
++  manifest.masks![0]!.src = "/art/маска.webp";
++  assert.deepEqual(validateVisualAssetManifest(manifest), []);
++});
++
++import { isAbsoluteHttpUrl, isAppRootPath, isSafeSourceHref } from "../src/lib/url-policy";
++import { validateProductionDossier } from "../src/lib/production-dossier";
++import { theTrumanShowProductionDossier } from "../src/data/films/the-truman-show-production";
++
++test("shared URL policy rejects every raw ASCII control and whitespace without repair", () => {
++  for (const code of [...Array.from({ length: 33 }, (_, index) => index), 127]) {
++    const character = String.fromCodePoint(code);
++    assert.equal(isAppRootPath(`/art/${character}image.webp`), false, `path code ${code}`);
++    assert.equal(isAbsoluteHttpUrl(`https://example.test/${character}path`), false, `absolute code ${code}`);
++  }
++  for (const value of ["//example.test/a", "/\\example.test/a", "javascript:alert(1)", "https://user:pass@example.test/a"]) {
++    assert.equal(isSafeSourceHref(value), false, value);
++  }
++  assert.equal(isAbsoluteHttpUrl("http://example.test/a", true), false);
++  assert.equal(isAbsoluteHttpUrl("HTTPS://example.test/a", true), true);
++});
++
++test("URL policy does not double-decode percent-encoded paths", () => {
++  for (const value of ["/art/%0Aimage.webp", "/%2F/elsewhere.example.test/image.webp", "/art/a%20b.webp", "/art/%5Cimage.webp"]) {
++    assert.equal(isAppRootPath(value), true, value);
++    assert.equal(new URL(value, base).origin, base);
++  }
++});
++
++test("production sources use the same literal URL policy and retain HTTPS-only provenance", () => {
++  for (const url of ["https://example.test/\u0000path", "https://example.test/\u007fpath", "http://example.test/path", "https://example.test/\npath"]) {
++    const dossier = structuredClone(theTrumanShowProductionDossier);
++    dossier.sources[0]!.url = url;
++    assert.ok(validateProductionDossier(dossier).some((error) => error.includes("absolute https URL")), JSON.stringify(url));
++  }
++  const dossier = structuredClone(theTrumanShowProductionDossier);
++  dossier.sources[0]!.url = "https://example.test/источник%20данных";
++  assert.deepEqual(validateProductionDossier(dossier), []);
++});

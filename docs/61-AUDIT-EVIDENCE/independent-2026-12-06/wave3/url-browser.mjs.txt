@@ -1,0 +1,15 @@
+import {createRequire} from 'node:module';import {writeFileSync}from'node:fs';import assert from'node:assert/strict';
+const require=createRequire(process.cwd()+'/package.json');const {chromium}=require('playwright-core');
+const browser=await chromium.launch({executablePath:'/tmp/chromium',args:['--no-sandbox','--disable-dev-shm-usage'],env:{...process.env,LD_LIBRARY_PATH:'/tmp/dmr-chrome-libs/lib:/tmp'}});
+const report={browser:browser.version(),requests:[],rows:[]};
+try {
+ const page=await browser.newPage();
+ await page.route('**/*',route=>route.abort());page.on('request',request=>report.requests.push(request.url()));
+ await page.setContent('<base href="https://local.example.test/"><main>URL normalization witness</main>');
+ const inputs=['/\t/elsewhere.example.test/a','/\n/elsewhere.example.test/a','/\r/elsewhere.example.test/a','/art/a%20b.webp','/%2F/elsewhere.example.test/a'];
+ report.rows=await page.evaluate(inputs=>inputs.map(raw=>{const anchor=document.createElement('a');anchor.setAttribute('href',raw);return {raw,literal:anchor.getAttribute('href'),resolved:anchor.href,origin:new URL(anchor.href).origin};}),inputs);
+ for(const row of report.rows.slice(0,3))assert.equal(row.origin,'https://elsewhere.example.test');
+ for(const row of report.rows.slice(3))assert.equal(row.origin,'https://local.example.test');
+ assert.deepEqual(report.requests,[]);
+ console.log(JSON.stringify(report,null,2));
+}finally{await browser.close();writeFileSync('.audit-local/url-browser.json',JSON.stringify(report,null,2)+'\n');}

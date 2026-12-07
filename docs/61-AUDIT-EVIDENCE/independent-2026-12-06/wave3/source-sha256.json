@@ -1,0 +1,7 @@
+{
+  "src/lib/url-policy.ts": "b74d5affcd12898d6fda07f619a961d848a9303b640d79a3a845f6804b4a32fe",
+  "src/lib/film-package-integrity.ts": "6c23c85fe858602aaba27d2b39a5dd3895796d949267a8db0ad9a3558ad2b8ad",
+  "src/lib/visual-assets.ts": "2a7ab2e04f689e6d1fa988c1ede3e7627bff89716b906f4fd3ff1aa5bb4db0e7",
+  "src/lib/production-dossier.ts": "69fce6b64d3192687016a49bb1da497b88aa84f5b5b5f878b974c97a9cbbce43",
+  "tests/url-policy-contract.test.ts": "29c3a550790361e0679853538b35bd840691dd7d4d41c78dda7fa4267d62d4f9"
+}

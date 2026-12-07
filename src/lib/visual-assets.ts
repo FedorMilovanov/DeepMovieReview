@@ -1,3 +1,4 @@
+import { isAppRootPath } from "./url-policy";
 import type { ExperienceTier } from "@/lib/experience-quality";
 
 export type VisualAssetRole =
@@ -137,9 +138,6 @@ function hasValidDimensions(variant: VisualAssetVariant): boolean {
   return Number.isFinite(variant.width) && Number.isFinite(variant.height) && variant.width > 0 && variant.height > 0;
 }
 
-function isAppRootAssetPath(src: string): boolean {
-  return src.startsWith("/") && !src.startsWith("//") && !src.includes("\\");
-}
 
 function isValidCalendarDate(value: string): boolean {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
@@ -216,7 +214,7 @@ export function validateVisualAssetManifest(manifest: VisualAssetManifest): stri
     if (!variant.id.trim()) errors.push("Variant id is required.");
     if (assetIds.has(variant.id)) errors.push(`Duplicate asset id: ${variant.id}`);
     assetIds.add(variant.id);
-    if (!isAppRootAssetPath(variant.src)) errors.push(`Variant ${variant.id} must use a non-protocol-relative app-root asset path.`);
+    if (!isAppRootPath(variant.src)) errors.push(`Variant ${variant.id} must use a non-protocol-relative app-root asset path.`);
     if (!hasValidDimensions(variant)) errors.push(`Variant ${variant.id} has invalid dimensions.`);
     if (validManifestAspectRatio && hasValidDimensions(variant) && !matchesManifestAspectRatio(variant, manifest.aspectRatio)) {
       errors.push(`Variant ${variant.id} aspect ratio does not match manifest aspectRatio.`);
@@ -231,7 +229,7 @@ export function validateVisualAssetManifest(manifest: VisualAssetManifest): stri
     if (assetIds.has(depthMap.id)) errors.push(`Duplicate asset id: ${depthMap.id}`);
     assetIds.add(depthMap.id);
     if (depthMap.purpose !== "depth-map") errors.push("depthMap must use purpose depth-map.");
-    if (!isAppRootAssetPath(depthMap.src)) errors.push(`Depth-map ${depthMap.id} must use a non-protocol-relative app-root asset path.`);
+    if (!isAppRootPath(depthMap.src)) errors.push(`Depth-map ${depthMap.id} must use a non-protocol-relative app-root asset path.`);
     if (!hasValidDimensions(depthMap)) errors.push(`Depth-map ${depthMap.id} has invalid dimensions.`);
     if (validManifestAspectRatio && hasValidDimensions(depthMap) && !matchesManifestAspectRatio(depthMap, manifest.aspectRatio)) {
       errors.push(`Depth-map ${depthMap.id} aspect ratio does not match manifest aspectRatio.`);
@@ -243,7 +241,7 @@ export function validateVisualAssetManifest(manifest: VisualAssetManifest): stri
     if (maskIds.has(mask.id)) errors.push(`Duplicate mask id: ${mask.id}`);
     maskIds.add(mask.id);
     if (!mask.label.trim()) errors.push(`Mask ${mask.id} label is required.`);
-    if (!isAppRootAssetPath(mask.src)) errors.push(`Mask ${mask.id} must use a non-protocol-relative app-root asset path.`);
+    if (!isAppRootPath(mask.src)) errors.push(`Mask ${mask.id} must use a non-protocol-relative app-root asset path.`);
   }
 
   for (const anchor of manifest.anchors ?? []) {

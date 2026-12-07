@@ -1,0 +1,36 @@
+{
+  "browser": "158.0.8127.0",
+  "requests": [],
+  "rows": [
+    {
+      "raw": "/\t/elsewhere.example.test/a",
+      "literal": "/\t/elsewhere.example.test/a",
+      "resolved": "https://elsewhere.example.test/a",
+      "origin": "https://elsewhere.example.test"
+    },
+    {
+      "raw": "/\n/elsewhere.example.test/a",
+      "literal": "/\n/elsewhere.example.test/a",
+      "resolved": "https://elsewhere.example.test/a",
+      "origin": "https://elsewhere.example.test"
+    },
+    {
+      "raw": "/\r/elsewhere.example.test/a",
+      "literal": "/\r/elsewhere.example.test/a",
+      "resolved": "https://elsewhere.example.test/a",
+      "origin": "https://elsewhere.example.test"
+    },
+    {
+      "raw": "/art/a%20b.webp",
+      "literal": "/art/a%20b.webp",
+      "resolved": "https://local.example.test/art/a%20b.webp",
+      "origin": "https://local.example.test"
+    },
+    {
+      "raw": "/%2F/elsewhere.example.test/a",
+      "literal": "/%2F/elsewhere.example.test/a",
+      "resolved": "https://local.example.test/%2F/elsewhere.example.test/a",
+      "origin": "https://local.example.test"
+    }
+  ]
+}
