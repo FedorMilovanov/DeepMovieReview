@@ -90,3 +90,41 @@ NONE            mod-autopsy=0 mod-final=0 mod-biblical=0
 `src/app/films/[slug]/article/page.tsx:28` делает `permanentRedirect` на
 `/films/${slug}` с сохранением уровня спойлеров. 308 — правильный код для
 постоянного переноса с сохранением метода.
+
+## 7. Reduced-motion переключатель: работает, включая отключение указателя
+
+Проверено A/B на одном и том же кадре (`figure.livingFrame`, appendix открыт,
+кадр в центре экрана), синтетическим `PointerEvent('pointermove', {pointerType:'mouse'})`:
+
+| Режим | `--lf-x` | `--lf-light-x` |
+|---|---|---|
+| `no-preference` | **-5.4px** | 1049.275px |
+| `reduce` | **0px** | 50% |
+
+При `reduce` обработчик вообще не пишет переменные — кадр стоит.
+Тач-события (`pointerType: 'touch'`) игнорируются по коду.
+
+Переключатель в интерфейсе (радио `motion-preference`) ставит
+`html[data-reduced-motion="true"]` и **переживает навигацию и перезагрузку**
+(localStorage): `system → reduced` → после `goto('/films')` и `reload()` остаётся `reduced`.
+
+### Отдельно: чего я НЕ смог доказать
+
+Параллакс не срабатывал от `page.mouse.move()` в Playwright при 19–25 реально
+доставленных `pointermove` на элемент, хотя:
+- `onPointerMove` привязан (`__reactProps.onPointerMove === 'function'`);
+- `tier` = `high`, `reduced` = `false`;
+- синтетический `dispatchEvent` даёт правильные значения.
+
+Причину не установил. Это **не** заявлено как дефект продукта: положительный
+контроль (синтетическое событие) работает, ошибок в консоли нет, а расхождение
+может быть особенностью `page.mouse` в headless Chromium 158. Записано как
+непроверенное.
+
+### Отдельно: у LivingFrame на сайте ровно одно место
+
+`film-stills`-стиллы лежат в `articleSceneStill` (обычный `<img>`), а
+`figure.livingFrame` на всём сайте один — `FilmMediaFrame variant="hero"` внутри
+свёрнутого `#film-evidence-appendix`. Поэтому все проверки «наведения на кадр»
+должны сначала открыть appendix, иначе мышь двигается по пустому месту
+(именно на это ушли три моих первых прогона).
