@@ -129,10 +129,10 @@ branch on `:3312`, Chromium:
 | audit | result | note |
 |---|---|---|
 | `browser-audit` | **564/564 PASS**, exit 0 | |
-| `reader-regression` | **93/93** | |
+| `reader-regression` | **93/93** | was 91/93 at baseline |
 | `canonical-reader-audit` | **91/91** journeys | |
-| `reading-quality-audit` | **33 cases, 0 failures** | 60+ screenshots, PDFs |
-| `mobile-path-audit` | **16/16** | |
+| `reading-quality-audit` | **33 cases, 0 failures** | was 9 failures at baseline; 60+ screenshots, PDFs |
+| `mobile-path-audit` | **16/16** | was 14/16 at baseline |
 | `homepage-audit` | **42/42** | |
 | `reader-gate-mutation-audit` | all negative controls PASS | |
 | `investigation-audit` | exit 0 | failed before, passed on candidate |
@@ -140,6 +140,7 @@ branch on `:3312`, Chromium:
 | `reader-fragment-landing-audit` (new) | **5/5 at 0 px** | candidate: 2/5 |
 | `accessibility-audit` + rendered contrast (Chromium) | **31 scans, 23 rendered assessments, 0 failures** | 5 574 contrast ranges over 10 page/viewport states; worst measured 4.56:1 against the 4.5 threshold |
 | `spoiler-leak-matrix` (new) | **819 checks, 0 leaks** | 63 registry-derived probes × 7 routes × 5 levels, rendered text **and** streamed RSC payload; control 63/63 present at FULL; mutation (always-reveal) → **350 leaks, exit 1** |
+| `premium-audit` (was never run by any workflow) | **66/69**, exit 1 | 3 remaining are deliberate, same on `main`: 44 spacing values, 15 breakpoints, hand-set durations |
 
 The rendered-contrast harness is worth stating precisely, because its green has
 to be earned rather than assumed: it calibrates before it judges. On this run its
@@ -164,6 +165,44 @@ Its own guard was wrong on the first try — the assertion matched the JSON repo
 line rather than the exit condition, so a mutation that removed `unreachable`
 from the verdict still passed. It is tightened and mutation-checked now, which is
 the same failure mode the fragment-landing vocabulary guard had.
+
+Three of those audits had been red *before* this branch and stayed red until the
+gates themselves were repaired: `reading-quality-audit` reported 9 failures,
+`mobile-path-audit` 16/16 → it was 14/16, and `reader-regression` 91/93. All three
+failures reproduced identically at the baseline commit with this branch's changes
+stashed, so none was a regression from this work — but each was a real defect in
+the product or in the check, and each is now fixed and guarded:
+
+- **A deep link naming the disclosure itself did not open it.**
+  `closedDetailsAncestors` walked from `parentElement`, so
+  `#truman-article-craft-windows` and `#truman-article-corrections` — both of
+  which *are* the `<details>` — landed on a collapsed summary with the cited
+  table hidden behind it. The walk now starts at the element. Guarded, with a
+  mutation that reverts it and fails.
+- **A keyboard reader who followed a citation kept focus on the citation.**
+  `handOverFocus` deferred to any non-body focus owner, which includes the anchor
+  that was just activated, so focus stayed at the top of the appendix while the
+  cited row sat 168 px down. A pointer click leaves focus on `body`, which is why
+  the mouse path passed and hid this. Only the control that caused the navigation
+  now gives way.
+- **Focus landed on an anonymous region.** A section's accessible name is its
+  labelled heading, so the hand-over now focuses that heading and falls back to
+  the target. This is what `reading-quality-audit` asserts.
+- **`reader-regression` gated on a control that no longer renders.** Its
+  slow-navigation check waited for the index filter's search input, but
+  `FilmIndexFilter` renders only when the index holds more than one film and this
+  site publishes one, so the wait could only time out. It gates on hydration now,
+  which is what the pending indicator actually needs.
+
+Two of the gates were also reading hand-kept file lists rather than the tree:
+`premium-audit`'s dead-style and orphan-asset checks reported live classes
+(`claimLedger`, `studyGate`, the header emblem) as dead while missing eight that
+genuinely were. Both now scan `src` recursively. With the checks honest, the eight
+dead article classes and four unreachable cover images were removed.
+
+`premium-audit` is itself worth flagging: it is a real gate — it exits 1 on
+failure — and **no workflow runs it**. Its remaining 3 failures are design
+aspirations, not defects, and are identical on `main`.
 
 Not run here, and therefore not claimed: `assistive-audit` (needs native
 assistive technology), `ios-safari-audit` (needs macOS), CodeQL, and the Firefox
