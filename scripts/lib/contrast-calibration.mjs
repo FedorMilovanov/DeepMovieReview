@@ -1,6 +1,7 @@
 // Synthetic harness checks, deliberately separate from real product assessments.
 import assert from "node:assert/strict";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+import { PNG } from "pngjs";
 import { renderedContrast } from "./rendered-contrast.mjs";
 
 export async function calibrateRenderedContrast(browser, directory, name) {
@@ -8,6 +9,7 @@ export async function calibrateRenderedContrast(browser, directory, name) {
     { name: "bounded-distant-high-contrast", html: '<div style="height:150000px"></div><p id="target" style="color:white;background:black">Target far below the fold</p><div style="height:150000px"></div>', pass: true, bounded: true },
     { name: "bounded-distant-gradient", html: '<div style="height:150000px"></div><p id="target" style="color:white;background-image:linear-gradient(#eee,#eee)">Target far below the fold must fail</p><div style="height:150000px"></div>', pass: false, bounded: true },
     { name: "white-black", html: '<p id="target" style="color:white;background:black">Known text</p>', pass: true },
+    { name: "non-opaque-capture-preserves-diagnostics", html: '<p id="target" style="color:white;background:black">Capture must survive a failed opacity assertion</p>', expectedError: /Background PNG must be opaque/, alphaCapture: 2, warmup: false },
     { name: "horizontal-high-contrast", html: '<div id="viewport" style="width:160px;overflow-x:auto"><div style="width:560px"><span id="target" style="display:inline-block;margin-left:360px;white-space:nowrap;color:white;background:black">Scrollable target</span></div></div>', pass: true, mustMeasure: true, mustMove: 1 },
     { name: "horizontal-low-contrast", html: '<div id="viewport" style="width:160px;overflow-x:auto"><div style="width:560px"><span id="target" style="display:inline-block;margin-left:360px;white-space:nowrap;color:white;background:#eee">Scrollable target</span></div></div>', pass: false, mustMeasure: true, mustMove: 1, mustFailContrast: true },
     { name: "horizontal-nested", html: '<div id="outer" style="width:210px;overflow-x:auto"><div style="width:650px"><div id="viewport" style="margin-left:250px;width:160px;overflow-x:auto"><div style="width:560px"><span id="target" style="display:inline-block;margin-left:360px;white-space:nowrap;color:white;background:black">Nested target</span></div></div></div></div>', pass: true, mustMeasure: true, mustMove: 2 },
@@ -58,20 +60,50 @@ export async function calibrateRenderedContrast(browser, directory, name) {
       await page.setContent(`<html><body style="margin:0;background:black;color:white;font:16px/22px sans-serif">${fixture.html}</body></html>`);
       if (fixture.initialScroll) await page.locator("#viewport").evaluate((element, offset) => { element.scrollLeft = offset; }, fixture.initialScroll);
       if (fixture.initialVerticalScroll) await page.locator(fixture.verticalSelector ?? "#viewport").evaluate((element, offset) => { element.scrollTop = offset; }, fixture.initialVerticalScroll);
-      if (fixture.shiftOnCapture) {
-        // Synthetic driver behaviour: one screenshot moves the viewport after
-        // capture. This tests the harness, not any real browser's implementation.
+      if (fixture.shiftOnCapture || fixture.alphaCapture) {
+        // Synthetic driver behaviour: mutate a captured frame to exercise the
+        // diagnostic/error path, not any real browser's implementation.
         const capture = page.screenshot.bind(page);
         let count = 0;
         page.screenshot = async (...args) => {
           const bytes = await capture(...args);
-          if (++count === fixture.shiftOnCapture) await page.evaluate(() => scrollTo({ top: scrollY - 34, behavior: "instant" }));
+          count++;
+          if (count === fixture.shiftOnCapture) await page.evaluate(() => scrollTo({ top: scrollY - 34, behavior: "instant" }));
+          if (count === fixture.alphaCapture) {
+            const image = PNG.sync.read(bytes);
+            for (let offset = 3; offset < image.data.length; offset += 4) image.data[offset] = 254;
+            return PNG.sync.write(image);
+          }
           return bytes;
         };
       }
-      const assessment = await renderedContrast(page, [{ target: ["#target"] }], `${directory}/calibration-pairs`, `${name}-${fixture.name}`, {
-        restrictToTargetBounds: fixture.bounded, ...(fixture.warmup === undefined ? {} : { warmupFirstCapture: fixture.warmup }),
-      });
+      const auditDirectory = `${directory}/calibration-pairs`;
+      const scanId = `${name}-${fixture.name}`;
+      const options = {
+        restrictToTargetBounds: fixture.bounded,
+        ...(fixture.warmup === undefined ? {} : { warmupFirstCapture: fixture.warmup }),
+      };
+      if (fixture.expectedError) {
+        let error;
+        try { await renderedContrast(page, [{ target: ["#target"] }], auditDirectory, scanId, options); }
+        catch (caught) { error = caught; }
+        assert.ok(error, `${name}: ${fixture.name} must reject the injected capture`);
+        assert.match(error.message, fixture.expectedError);
+        const pairName = `${scanId}-0`;
+        const capture = JSON.parse(readFileSync(`${auditDirectory}/${pairName}-capture.json`, "utf8"));
+        assert.equal(capture.status, "background-validation-error");
+        assert.equal(capture.phase, "foreground-mask");
+        assert.equal(capture.error.name, "AssertionError");
+        assert.ok(capture.boxes.some(box => box.sample?.width > 0 && box.sample?.height > 0), "the failed pixels need coordinates");
+        assert.equal(PNG.sync.read(readFileSync(`${auditDirectory}/${pairName}-background.png`)).data[3], 254,
+          "the exact non-opaque frame must survive the assertion");
+        assert.ok(readFileSync(`${auditDirectory}/${pairName}-original.png`).length > 0, "the paired original frame must survive too");
+        receipt.actions.push({ label: `Synthetic harness only: ${fixture.name}`, expectedError: String(fixture.expectedError),
+          error: { name: error.name, message: error.message }, capture });
+        writeFileSync(file, JSON.stringify(receipt, null, 2));
+        continue;
+      }
+      const assessment = await renderedContrast(page, [{ target: ["#target"] }], auditDirectory, scanId, options);
       receipt.actions.push({ label: `Synthetic harness only: ${fixture.name}`, expectedPass: fixture.pass, assessment });
       writeFileSync(file, JSON.stringify(receipt, null, 2));
       assert.equal(assessment.pass, fixture.pass, `${name}: calibration ${fixture.name}`);

@@ -617,6 +617,39 @@ test("rendered contrast bounds use every background pixel, not averages or round
   assert.throws(() => rectangleContrast(image, { x: 0, y: 0, width: 2, height: 1 }, [255, 255, 255, 0]));
 });
 
+test("rendered contrast saves the exact PNG pair and pixel geometry for a failed capture", async () => {
+  const { PNG } = await import("pngjs");
+  const { writeContrastCapture } = await import("../scripts/lib/rendered-contrast.mjs");
+  const directory = mkdtempSync(join(tmpdir(), "dmr-contrast-capture-"));
+  const frame = alpha => {
+    const image = new PNG({ width: 1, height: 1 });
+    image.data.set([12, 34, 56, alpha]);
+    return PNG.sync.write(image);
+  };
+  const original = frame(255), background = frame(254);
+  try {
+    const files = writeContrastCapture(directory, "webkit-390-0-page-0", original, background, {
+      scan: "webkit-390-0-page",
+      browser: "webkit",
+      tile: 0,
+      phase: "foreground-mask",
+      status: "background-validation-error",
+      error: { name: "AssertionError", message: "Background PNG must be opaque" },
+      viewport: { width: 390, height: 900 },
+      boxes: [{ id: 7, line: 1, sample: { x: 10, y: 20, width: 80, height: 18 }, foreground: [255, 255, 255, 1] }],
+    });
+    assert.deepEqual(readFileSync(join(directory, files.original)), original);
+    assert.equal(PNG.sync.read(readFileSync(join(directory, files.background))).data[3], 254);
+    const manifest = JSON.parse(readFileSync(join(directory, files.capture), "utf8"));
+    assert.equal(manifest.schema, "dmr-rendered-contrast-capture/v1");
+    assert.equal(manifest.status, "background-validation-error");
+    assert.deepEqual(manifest.error, { name: "AssertionError", message: "Background PNG must be opaque" });
+    assert.deepEqual(manifest.boxes[0].sample, { x: 10, y: 20, width: 80, height: 18 });
+    assert.equal(manifest.original.sha256, files.originalSha256);
+    assert.equal(manifest.background.sha256, files.backgroundSha256);
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+});
+
 test("contrast background isolation preserves color/currentColor paint and restores inline style", async () => {
   const { maskTextPaint, restoreTextPaint } = await import("../scripts/lib/rendered-contrast.mjs");
   const values = new Map([["color", "rgb(200, 200, 200)"], ["background-color", "currentColor"], ["-webkit-text-fill-color", "rgb(200, 200, 200)"]]);

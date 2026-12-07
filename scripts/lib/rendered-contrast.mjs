@@ -11,6 +11,28 @@ export function restrictContrastToTargets(scope, comparisonOnly = false) {
   return comparisonOnly || scope !== "document";
 }
 
+// Keep the exact pixels and geometry that reached validation. A malformed or
+// non-opaque renderer capture is diagnostic evidence, never a contrast verdict;
+// save it before decoding so an assertion cannot erase the only useful frames.
+export function writeContrastCapture(directory, name, original, background, details = {}) {
+  const hash = bytes => createHash("sha256").update(bytes).digest("hex");
+  const files = {
+    original: `${name}-original.png`,
+    background: `${name}-background.png`,
+    capture: `${name}-capture.json`,
+  };
+  const originalSha256 = hash(original), backgroundSha256 = hash(background);
+  writeFileSync(`${directory}/${files.original}`, original);
+  writeFileSync(`${directory}/${files.background}`, background);
+  writeFileSync(`${directory}/${files.capture}`, JSON.stringify({
+    schema: "dmr-rendered-contrast-capture/v1",
+    ...details,
+    original: { file: files.original, sha256: originalSha256 },
+    background: { file: files.background, sha256: backgroundSha256 },
+  }, null, 2));
+  return { ...files, originalSha256, backgroundSha256 };
+}
+
 // Mask text foreground paint only. Changing CSS color would also change currentColor
 // backgrounds/borders/icons and could manufacture an apparently better bound.
 export function maskTextPaint(s) {
@@ -409,7 +431,11 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
         await page.evaluate(({ s, boxes }) => {
           s.currentBoxes = boxes; s.visibleIds = new Set(boxes.map(box => box.id));
         }, { s: state, boxes: snapshot.boxes });
+        const name = `${id}-${tile}`;
         const original = await page.screenshot();
+        // Preserve the first frame immediately; a later mask/compositor failure
+        // must not strand the original capture only in memory.
+        writeFileSync(`${directory}/${name}-original.png`, original);
         const movedAfterOriginal = await page.evaluate(changedTextGeometry, state);
         captureTrace.push({ tile, phase: "original", scroll: await page.evaluate(() => scrollY), moved: movedAfterOriginal.length });
         if (movedAfterOriginal.length) {
@@ -420,7 +446,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
         }
         // A reveal animation can start after the settle probe and repaint the
         // page. Observe two frames before masking; do not force styles.
-        let background;
+        let background, backgroundCapture;
         // Two native frames settle a same-tick repaint without polling every
         // running animation on the page: an infinite ambient animation would
         // otherwise burn the job's whole budget.
@@ -461,11 +487,52 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
           // place) and capture again. Both facts are recorded, never papered over.
           const leaked = (image, boxes) => boxes.filter(box => !box.issue && !box.backgroundExplainable &&
             rectangleContrast(image, box.sample, box.foreground).minimum < 1.05).map(box => box.id);
-          if (leaked(PNG.sync.read(background), snapshot.boxes).length) {
+          const diagnosticBoxes = snapshot.boxes.map(({ id: boxId, line, rect, sample, foreground, threshold, issue, backgroundExplainable }) => ({
+            id: boxId,
+            line,
+            rect,
+            sample,
+            foreground,
+            threshold,
+            issue: issue ?? null,
+            backgroundExplainable,
+          }));
+          const checkBackground = (bytes, phase) => {
+            const browser = page.context().browser();
+            const details = status => ({
+              scan: id,
+              browser: browser?.browserType().name() ?? "unknown",
+              browserVersion: browser?.version() ?? "unknown",
+              tile,
+              phase,
+              status,
+              scroll: snapshot.scroll,
+              viewport: { width: snapshot.width, height: snapshot.height },
+              boxes: diagnosticBoxes,
+            });
+            // Write before PNG decoding and pixel validation. If either throws,
+            // replace only the manifest status and rethrow the original failure.
+            writeContrastCapture(directory, name, original, bytes, details("validation-pending"));
+            try {
+              const leakedIds = leaked(PNG.sync.read(bytes), snapshot.boxes);
+              backgroundCapture = writeContrastCapture(directory, name, original, bytes, {
+                ...details("foreground-leak-check-complete"), leakedBoxIds: leakedIds,
+              });
+              return leakedIds;
+            } catch (error) {
+              backgroundCapture = writeContrastCapture(directory, name, original, bytes, {
+                ...details("background-validation-error"),
+                error: { name: error.name ?? "Error", message: String(error.message ?? error) },
+              });
+              throw error;
+            }
+          };
+          let leakedIds = checkBackground(background, "foreground-mask");
+          if (leakedIds.length) {
             await page.evaluate(hardMaskTextPaint, state);
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
             background = await page.screenshot();
-            let still = leaked(PNG.sync.read(background), snapshot.boxes);
+            let still = checkBackground(background, "hard-mask");
             if (still.length) {
               // WebKit can serve a cached composite of a fixed layer. Nudging the
               // scroll by one pixel and restoring it forces a real recomposite
@@ -474,7 +541,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
                 scrollTo({ top: y, behavior: "instant" }); });
               await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
               background = await page.screenshot();
-              still = leaked(PNG.sync.read(background), snapshot.boxes);
+              still = checkBackground(background, "scroll-recompose");
             }
             const protectedIds = await page.evaluate(s => s.protectedMaskIds, state);
             maskEscalations.push({ tile, escalated: snapshot.boxes.map(box => box.id), protectedIds, unresolved: still });
@@ -493,11 +560,9 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
         }
         const image = PNG.sync.read(background);
         if (image.width !== snapshot.width || image.height !== snapshot.height) throw new Error("Pixel/viewport scale mismatch; do not emulate DPR as contrast evidence");
-        const name = `${id}-${tile}`;
-        writeFileSync(`${directory}/${name}-original.png`, original);
-        writeFileSync(`${directory}/${name}-background.png`, background);
-        const hash = bytes => createHash("sha256").update(bytes).digest("hex");
-        frames.push({ tile, scroll: snapshot.scroll, original: `${name}-original.png`, originalSha256: hash(original), background: `${name}-background.png`, backgroundSha256: hash(background) });
+        // The exact pair and a geometry manifest were already flushed before
+        // validation. Keep their hashes and manifest path in successful reports.
+        frames.push({ tile, scroll: snapshot.scroll, ...backgroundCapture });
         // Bounds are computed before they are recorded so that every below-threshold
         // box can be verified against a capture with only its own glyph paint
         // removed. A real failure keeps failing there; a compositor leak does not.
