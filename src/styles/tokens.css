@@ -100,7 +100,16 @@
   --ease-quiet: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 160ms;
   --duration-standard: 280ms;
+  --duration-quick: 300ms;
+  --duration-prompt: 350ms;
+  --duration-measured: 400ms;
+  --duration-settle: 460ms;
+  --duration-poise: 500ms;
   --duration-slow: 520ms;
+  --duration-unfold: 600ms;
+  --duration-drift: 650ms;
+  --duration-rise: 700ms;
+  --duration-reveal: 800ms;
 
   /* Focus / selection */
   --focus-color: #f2eee6;

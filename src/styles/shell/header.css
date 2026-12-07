@@ -160,9 +160,9 @@
    The loop transition is encoded in the media, not layered in CSS. The video
    is the base layer; the vector emblem sits above it and cross-fades out while
    the owner's hover film plays, then returns when it pauses. */
-.siteHeader .brandEmblemVideo { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; pointer-events:none; border-radius:50%; opacity:0; transition:opacity .35s ease; }
+.siteHeader .brandEmblemVideo { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; pointer-events:none; border-radius:50%; opacity:0; transition:opacity var(--duration-prompt) ease; }
 .siteHeader .brandEmblemVideo[data-playing] { opacity:1; }
-.siteHeader .brandEmblem { position:absolute; inset:0; width:100%; height:100%; color:#d9c193; pointer-events:none; transition:opacity .35s ease; }
+.siteHeader .brandEmblem { position:absolute; inset:0; width:100%; height:100%; color:#d9c193; pointer-events:none; transition:opacity var(--duration-prompt) ease; }
 .siteHeader .brandEmblem[data-hidden] { opacity:0; }
 .siteHeader .brandEmblemGlint { color:#f5dfb3; opacity:0; transform-box:fill-box; transform-origin:center; }
 .siteHeader .brandEmblem[data-animated] .brandEmblemGlint { opacity:.9; animation:brandEmblemGlint 14s linear infinite; }

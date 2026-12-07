@@ -61,12 +61,6 @@
   color: var(--stroke-strong);
 }
 
-.articleSpoilerBar {
-  width: 100%;
-  padding-block: var(--space-3);
-}
-
-
 .articleOutline {
   display: grid;
   gap: var(--space-2);

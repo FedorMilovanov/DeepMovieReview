@@ -105,11 +105,11 @@ html[data-reduced-motion="true"] .sectionRule {
 }
 
 .heroEnter .eyebrow {
-  animation: dmrHeroRise 700ms var(--ease-quiet) backwards;
+  animation: dmrHeroRise var(--duration-rise) var(--ease-quiet) backwards;
 }
 
 .heroEnter .heroCopy > * {
-  animation: dmrHeroRise 700ms var(--ease-quiet) backwards;
+  animation: dmrHeroRise var(--duration-rise) var(--ease-quiet) backwards;
 }
 
 .heroEnter .heroCopy > :nth-child(1) { animation-delay: 60ms; }
@@ -123,6 +123,6 @@ html[data-reduced-motion="true"] .sectionRule {
 }
 
 .heroEnter .heroScrollCue {
-  animation: dmrHeroRise 700ms var(--ease-quiet) 700ms backwards;
+  animation: dmrHeroRise var(--duration-rise) var(--ease-quiet) var(--duration-rise) backwards;
 }
 

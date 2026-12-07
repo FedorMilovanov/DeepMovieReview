@@ -44,7 +44,7 @@
 .memoryFragment .diveChoice { border-color:var(--instrument-line-strong); background:var(--instrument-panel); }
 .memoryFragment .diveChoice:hover { background:var(--instrument-raised); }
 .memoryFragment .diveChoice[aria-expanded="true"] { border-color:#e1c49b; background:var(--instrument-selected); }
-.memoryStage svg g { transition:opacity .4s ease,transform .6s var(--ease-standard); }
+.memoryStage svg g { transition:opacity var(--duration-measured) ease,transform var(--duration-unfold) var(--ease-standard); }
 @media (max-width:760px) {
   .diveAtlas .diveRoomRail { gap:.35rem; }
   .diveAtlas .diveRoomRail > * { grid-template-columns:1fr; min-height:112px; padding:.5rem .35rem; text-align:center; gap:.2rem; }
