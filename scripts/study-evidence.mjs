@@ -320,7 +320,18 @@ for (const width of [1440, 390]) {
         chainHref: document.querySelector(".methodChainLink")?.getAttribute("href") || "",
         chainPresent: (() => { const c = document.querySelector(".methodChain"); if (!c) return null; const s = getComputedStyle(c); return { opacity: s.opacity, animation: s.animationName }; })(),
         asidePresent: (() => { const a = document.querySelector(".proverbsAside"); if (!a) return null; const s = getComputedStyle(a); return { opacity: s.opacity, animation: s.animationName }; })(),
-        reelAvailability: [...document.querySelectorAll(".coverReelAvailability")].map((el) => ({ state: el.getAttribute("data-state"), text: (el.textContent || "").trim() })),
+        // Collection follows the signed markup contract (domain test "cover
+        // reel states the draft status once, in the right slot", MAX SOLO W9):
+        // the draft card states its status exactly once, in the right-slot
+        // .coverReelStatus element without data-state, while only the published
+        // card carries the left .coverReelAvailability[data-state] badge. The
+        // right slot only ever renders on the unpublished card, so its state is
+        // the draft state by that contract.
+        reelAvailability: [
+          ...[...document.querySelectorAll(".coverReelAvailability")].map((el) => ({ state: el.getAttribute("data-state"), text: (el.textContent || "").trim() })),
+          ...[...document.querySelectorAll(".coverReelStatus")].map((el) => ({ state: "draft", text: (el.textContent || "").trim() })),
+        ],
+        draftMarkerOnPage: document.body.innerText.includes("В разработке"),
       };
     });
     record("РЕД.49 Depth is the only start cover (no Arch, no switch)",
@@ -344,10 +355,31 @@ for (const width of [1440, 390]) {
       !!comp.chainPresent && comp.chainPresent.opacity === "1" && comp.chainPresent.animation === "none" &&
       !!comp.asidePresent && comp.asidePresent.opacity === "1" && comp.asidePresent.animation === "none",
       `chain=${JSON.stringify(comp.chainPresent)} aside=${JSON.stringify(comp.asidePresent)}`);
-    record("РЕД.56 reel states honest availability: published «Опубликовано», draft «В разработке»",
-      comp.reelAvailability.some((a) => a.state === "published" && /Опубликовано/i.test(a.text)) &&
-      comp.reelAvailability.some((a) => a.state === "draft" && /В разработке/i.test(a.text)),
-      JSON.stringify(comp.reelAvailability));
+    // РЕД.56 is flavor-aware: the signed pair (published «Опубликовано» +
+    // draft «В разработке») exists only in preview builds, because the public
+    // build deliberately drops draft cards (src/data/cover-reel.ts — the reel
+    // never prints a draft title into a public build; ci.yml runs this tool
+    // with DMR_PREVIEW_CONTENT_ENABLED=true). Against a public build the old
+    // unconditional pair assertion contradicted that product contract and
+    // failed every time. Every card must still tell its own true status, and
+    // each flavor keeps a negative control for the opposite marker.
+    {
+      const published = comp.reelAvailability.filter((a) => a.state === "published");
+      const drafts = comp.reelAvailability.filter((a) => a.state === "draft");
+      const flavor = process.env.REEL_FLAVOR === "preview" || process.env.REEL_FLAVOR === "public"
+        ? process.env.REEL_FLAVOR
+        : drafts.length ? "preview" : "public";
+      const honest = published.every((a) => /Опубликовано/i.test(a.text)) &&
+        drafts.every((a) => /В разработке/i.test(a.text)) &&
+        comp.reelAvailability.length > 0 &&
+        comp.reelAvailability.every((a) => a.state === "published" || a.state === "draft");
+      const coherent = flavor === "preview"
+        ? published.length === 1 && drafts.length === 1
+        : published.length > 0 && drafts.length === 0 && !comp.draftMarkerOnPage;
+      record("РЕД.56 reel states honest availability: published «Опубликовано», draft «В разработке»",
+        honest && coherent,
+        `flavor=${flavor} ` + JSON.stringify(comp.reelAvailability));
+    }
     record("РЕД.49 six lenses keep the epic black-and-white board",
       comp.lensCards === 6 && comp.lensTitleColor === "rgb(244, 240, 233)" && /Oswald/i.test(comp.lensTitleFont) && comp.gridGap === "1px",
       `cards=${comp.lensCards} color=${comp.lensTitleColor} gap=${comp.gridGap}`);

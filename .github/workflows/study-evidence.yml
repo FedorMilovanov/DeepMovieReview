@@ -30,6 +30,7 @@ jobs:
     timeout-minutes: 20
     env:
       DMR_PREVIEW_CONTENT_ENABLED: "true"
+      REEL_FLAVOR: "preview"
       DMR_SITE_INDEXING_ENABLED: "false"
       DMR_SITE_URL: "https://deepwaters.example.test"
     steps:
