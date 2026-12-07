@@ -1,0 +1,23 @@
+# Gates on the reader-control tree (2026-12-07)
+
+Tree: `arena/9b33a47f-deepmoviereview` at `ea1a73d` plus the uncommitted reader-control package
+(`src/components/reader-initial-anchor.tsx`, `scripts/canonical-reader-audit.mjs`,
+`scripts/reader-control-audit.mjs`, `scripts/run-regression-tests.mjs`, `tests/regression.test.ts`,
+`tests/test-inventory.test.mjs`, this directory's `reader-control.txt` and `reader-control-run.txt`).
+Sandbox measurement; not a CI result.
+
+    npm run typecheck                 exit 0
+    npm run lint                      exit 0   284 files, 16 rules, 0 warnings, 0 errors
+    npm test                          exit 0   186/186 (.mjs) + 265/265 (.ts, directory-discovered runner)
+    npm run build (preview mode)      exit 0   27 pages, BUILD_ID IKflxuiyKh-uqolRjU5qI
+                                               (built after the last src change; 0 src files newer)
+    canonical-reader-audit.mjs        exit 0   91/91 journeys; cold pass asserts reason === "deadline"
+    reader-control-audit.mjs          exit 1   33 runs, 12 not as expected, 0 harness errors,
+                                               0 page errors — red by design while the product rolls
+                                               back early input (docs/115-AUDIT-EVIDENCE/reader-control.txt)
+
+Server for the two audits: `npm run start -- -p 3212`, preview-mode build, started after the build and
+not rebuilt while running.
+
+Inventory mutation check: removing `tests/lock-libc.test.mjs` from the `test` script makes
+`tests/test-inventory.test.mjs` fail with 1 failure naming the orphan; `package.json` restored.

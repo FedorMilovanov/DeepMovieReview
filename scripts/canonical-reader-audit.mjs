@@ -113,6 +113,15 @@ try {
       // although the reader ended exactly on the target.
       await page.waitForFunction(() => document.documentElement.dataset.readerAnchor === "settled", null, { timeout: 15000 })
         .catch(() => { throw new Error(`cold paragraph landing ${width}px: the initial anchor never published a settled landing (data-reader-anchor)`); });
+      // `settled` is a state, not a verdict: read why the hold ended. A cold
+      // landing whose hold ended on reader input, on a changed fragment or on
+      // unmount is not the untouched landing this pass means to measure,
+      // whatever the final geometry says.
+      const signal = await page.evaluate(() => {
+        const data = document.documentElement.dataset;
+        return { state: data.readerAnchor, reason: data.readerAnchorReason ?? null, input: data.readerAnchorInput ?? null, aims: Number(data.readerAnchorAims ?? 0) };
+      });
+      assert.equal(signal.reason, "deadline", `cold paragraph landing ${width}px: the hold ended as ${JSON.stringify(signal)}, not on its deadline`);
       // Measure the settled end state, not a frame in the middle of the approach —
       // a frame sampled mid-approach says nothing about where the reader ends up.
       await page.evaluate(() => new Promise(resolve => {
@@ -147,10 +156,10 @@ try {
         console.warn(
           `cold paragraph landing ${width}px matches known defect ${defect}: ${JSON.stringify(geometry)}`,
         );
-        results.push({ mode: "cold-anchor", width, height, targetId, fontDelayMs, delayedFonts, geometry, knownDefect: defect });
+        results.push({ mode: "cold-anchor", width, height, targetId, fontDelayMs, delayedFonts, geometry, signal, knownDefect: defect });
       } else {
         assert.ok(Math.abs(drift) <= 3, `cold paragraph landing ${width}px: ${JSON.stringify(geometry)}`);
-        results.push({ mode: "cold-anchor", width, height, targetId, fontDelayMs, delayedFonts, geometry });
+        results.push({ mode: "cold-anchor", width, height, targetId, fontDelayMs, delayedFonts, geometry, signal });
       }
       checkpoint();
     } finally { await context.close(); }

@@ -1,0 +1,108 @@
+# Reader control under early input: `settled` does not certify it (2026-12-07)
+
+## 1. What the signal says, and what it cannot
+`data-reader-anchor="settled"` on the root element says that `ReaderInitialAnchor` stopped holding the
+landing line. It does not say whether the reader stayed in control: a hold that ran out its deadline
+after overriding the reader's own scrolling publishes the same end state as one the reader ended, and
+the landing measured after `settled` is exact in both cases. The canonical-reader audit's cold pass
+waits for `settled` and measures the landing, so it cannot see the difference; 91/91 journeys say
+nothing about reader control.
+
+What the signal now publishes with `settled` (VECTOR, `src/components/reader-initial-anchor.tsx`; the
+hold's behaviour is unchanged):
+
+    data-reader-anchor          holding | settled
+    data-reader-anchor-reason   deadline | input | hashchange | unmount
+    data-reader-anchor-input    the event type, when the reason is input
+    data-reader-anchor-aims     number of corrective scrollIntoView calls
+
+`scripts/canonical-reader-audit.mjs` reads the reason in its cold pass and requires `deadline`: the
+pass measures an untouched landing or fails. Sticky user activation
+(`navigator.userActivation.hasBeenActive`) was measured and rejected as a witness of early input: in
+this harness it is already true after a plain navigation, even on a `data:` page with no input.
+
+## 2. The gate
+`scripts/reader-control-audit.mjs` drives the reader's input itself. Chromium 158.0.8127.0,
+playwright-core 1.64.1, reduced motion, 1280x800 (390x844 for touch), 3 rounds per case, fresh context
+per run, 33 runs, 0 harness errors, 0 page errors.
+
+"Control kept" requires all three:
+
+1. no page script scrolls the document after the reader's input — `scrollIntoView`, `scrollTo`,
+   `scrollBy` and the `scrollTop` setter are wrapped before any page script runs;
+2. the page does not end back on the fragment line the reader left;
+3. when the hold existed at the time of the input, the signal ends as `reason="input"` within 100 ms
+   of that input.
+
+Pre-hydration cases hold the Next script requests, wait for the target and for fonts, deliver trusted
+input, then release the scripts. Font-blocked and hold cases wait for `holding` and for
+`document.fonts.status === "loading"`.
+
+## 3. Results
+
+    case                          phase / input                         verdict  expected  rounds
+    no-input                      nothing held, no input               kept     kept      3/3
+    wheel-font-blocked            hold mounted, fonts held, wheel +600  kept     kept      3/3
+    wheel-during-hold             hold running, wheel +600              kept     kept      3/3
+    swipe-during-hold             hold running, CDP swipe 390x844       kept     kept      3/3
+    wheel-before-hydration        scripts held, wheel +600              lost     kept      0/3
+    pagedown-before-hydration     scripts held, PageDown                lost     kept      0/3
+    tab-before-hydration          scripts held, Tab x12                 lost     kept      0/3
+    swipe-before-hydration        scripts held, CDP swipe 390x844       lost     kept      0/3
+    control-no-fragment           no hash, wheel +600                   kept     kept      3/3
+    control-hostile-rollback      after settled, wheel +600, injected scrollIntoView
+                                                                        lost     lost      3/3
+    control-guards-neutralized    fonts held, guards dropped, wheel +600
+                                                                        lost     lost      3/3
+
+After mount the reader is in control, 9 of 9 input runs:
+
+    wheel-font-blocked   settled 1 ms after the input; signal settled/input/wheel, aims 0
+                         scrollY 17990 -> 18590 -> 18433; target -418.3px -> 270.8px (line 182px)
+    wheel-during-hold    settled 0 ms after the input; signal settled/input/wheel, aims 0
+                         scrollY 18522 -> 19122 -> 19122
+    swipe-during-hold    settled 0 ms after the input; signal settled/input/pointerdown, aims 0
+                         scrollY 19539 -> 20135 -> 20138
+
+(The last `scrollY` step in `wheel-font-blocked` is the released font swap changing the layout above
+the reader with scroll anchoring; no page script scrolled.)
+
+Before hydration the reader is rolled back, 12 of 12 input runs. The hold mounts after the input,
+cannot see it, and aims again; the signal ends `settled/deadline` with `aims 1`:
+
+    wheel-before-hydration     scrollY 17612 -> 18212 -> 17612; target -417.7px -> 182.3px (line 182px)
+                               scrollIntoView(p#truman-article-camera-film) after the input
+    pagedown-before-hydration  scrollY 17612 -> 18236 -> 17612; 624px away, back on the line
+    tab-before-hydration       scrollY 17612 -> 20981 -> 17612; 3369px away, back on the line
+                               focus moved from summary to p#truman-article-camera-film.articleParagraph
+    swipe-before-hydration     scrollY 19539 -> 20064 -> 19539; target -351.8px -> 173.2px (line 173.3px)
+
+The focus move in the Tab case is not the anchor's: `src/components/hash-target.tsx:18` focuses the
+fragment target on mount. Two owners act on a cold deep link after hydration — `ReaderInitialAnchor`
+(scroll) and `HashTarget` (focus).
+
+## 4. Negative controls
+- **Hostile rollback.** After `settled` (deadline, exact landing) a script calls `scrollIntoView` on the
+  target. The gate reports the programmatic scroll and the return to the line although the signal says
+  `settled` and the landing is perfect: the signal alone would have passed it.
+- **Guards neutralised.** The anchor's guards are passive, non-capturing window listeners; dropping
+  them turns the passing `wheel-font-blocked` case into a rollback 3/3: the page ends on the fragment
+  line, the signal ends `deadline` with `aims 1` and releases 3.2 s after the input. The pass in
+  section 3 is therefore attributable to the guards, and the detector fires when they are absent.
+- **No fragment.** The same wheel on the URL without a hash moves the document by 600 px and nothing
+  moves it afterwards; no signal is published.
+
+## 5. What this means
+- The signal hid the loss of control before this change: `settled` was identical in the passing and
+  the failing runs. It is now visible in the signal for input that follows the mount (`reason`,
+  `input`, `aims`) and visible through the gate for input that precedes it. The signal cannot attest
+  to input that precedes the hold; only the driven scenarios can.
+- #167 stays **open** on this branch. The issue's closing criterion (10/10 at 700 ms font delay) is
+  met here, but input that precedes hydration is rolled back 12/12, and a Tab reader additionally
+  loses focus.
+- The mechanism — cancelling a hold for input that precedes hydration, and the focus owner — belongs
+  to HashLanding (NEXUS). This gate is the acceptance gate for any HashLanding patch; the signal
+  attributes (`reason`, `input`, `aims`) are its contract and must not change. The gate is not
+  quarantined: it exits 1 while the product rolls back.
+- Canonical-reader audit on the same build: 91/91 journeys, exit 0, with the cold pass now asserting
+  `reason="deadline"`.

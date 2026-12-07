@@ -18,6 +18,13 @@ const MAX_WAIT_MS = 1200;
 /** Sub-pixel rounding and scrollbar geometry are not a miss. */
 const TOLERANCE_PX = 2;
 
+/**
+ * Why the hold ended. `settled` alone cannot tell a gate whether the reader
+ * was still in control: a hold that ran out its deadline after overriding the
+ * reader's own scrolling publishes the same end state as one the reader ended.
+ */
+type ReleaseReason = "deadline" | "input" | "hashchange" | "unmount";
+
 function hashId(): string | null {
   const raw = window.location.hash.slice(1);
   if (!raw) return null;
@@ -56,29 +63,47 @@ export function ReaderInitialAnchor() {
     // landings were measured 234 px short, and the product corrected 390 ms
     // later. `holding` is set before the first aim, `settled` when the hold
     // ends for any reason (deadline, reader input, a new fragment, unmount).
+    // The reason and the number of corrective aims are published with it: a
+    // gate that only sees `settled` cannot tell a landing the reader ended
+    // from one that ran out its deadline. Input that precedes the hold leaves
+    // no trace here; proving reader control needs the input scenarios of
+    // scripts/reader-control-audit.mjs, not the signal alone.
     root.dataset.readerAnchor = "holding";
+    // Every corrective aim is counted, so a gate can tell an untouched landing
+    // from one that moved the page. Sticky user activation was measured and
+    // rejected as an early-input witness: it is already true after a plain
+    // navigation in the audit harness (a data: page with no input at all), so
+    // it cannot stand for "the reader interacted before this hold".
+    root.dataset.readerAnchorAims = "0";
 
     let frame = 0;
     let startedAt = 0;
     let stopped = false;
+    let aims = 0;
 
     const inputEvents = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
 
-    const stop = () => {
+    const stop = (reason: ReleaseReason, input?: string) => {
       if (stopped) return;
       stopped = true;
       cancelAnimationFrame(frame);
       root.style.scrollBehavior = previousBehavior;
       root.dataset.readerAnchor = "settled";
-      for (const type of inputEvents) window.removeEventListener(type, stop);
-      window.removeEventListener("hashchange", stop);
+      root.dataset.readerAnchorReason = reason;
+      if (input) root.dataset.readerAnchorInput = input;
+      else delete root.dataset.readerAnchorInput;
+      for (const type of inputEvents) window.removeEventListener(type, onInput);
+      window.removeEventListener("hashchange", onHashChange);
     };
+
+    const onInput = (event: Event) => stop("input", event.type);
+    const onHashChange = () => stop("hashchange");
 
     const land = () => {
       // A different fragment means the reader navigated again; the spoiler
       // guard may also have cleared a fragment it is forbidden to render.
       if (hashId() !== id) {
-        stop();
+        stop("hashchange");
         return;
       }
       const target = document.getElementById(id);
@@ -91,6 +116,8 @@ export function ReaderInitialAnchor() {
         (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) +
         (parseFloat(getComputedStyle(target).scrollMarginBlockStart) || 0);
       if (Math.abs(target.getBoundingClientRect().top - expected) <= TOLERANCE_PX) return;
+      aims += 1;
+      root.dataset.readerAnchorAims = String(aims);
       target.scrollIntoView({ block: "start", inline: "nearest", behavior: "instant" });
     };
 
@@ -100,7 +127,7 @@ export function ReaderInitialAnchor() {
       // The deadline is measured in frames, not wall clock: a background tab
       // runs no frames, and its first frame back must still land.
       if (performance.now() - startedAt > SETTLE_MS) {
-        stop();
+        stop("deadline");
         return;
       }
       frame = requestAnimationFrame(hold);
@@ -137,15 +164,15 @@ export function ReaderInitialAnchor() {
       frame = requestAnimationFrame(wait);
     };
 
-    for (const type of inputEvents) window.addEventListener(type, stop, { passive: true });
-    window.addEventListener("hashchange", stop);
+    for (const type of inputEvents) window.addEventListener(type, onInput, { passive: true });
+    window.addEventListener("hashchange", onHashChange);
 
     // Fonts change the height of every heading above the target.
     document.fonts.ready.then(start, start);
 
     return () => {
       mutations.disconnect();
-      stop();
+      stop("unmount");
     };
   }, []);
 

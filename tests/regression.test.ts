@@ -7881,6 +7881,20 @@ test("the initial anchor landing is held until the layout settles, and reader in
   assert.ok(source.includes('root.dataset.readerAnchor = "holding"'), "the hold must be announced before the first aim");
   assert.ok(source.includes('root.dataset.readerAnchor = "settled"'), "the end of the hold must be published");
 
+  // The end state names its cause. `settled` alone cannot tell a landing the
+  // reader ended from one that ran out its deadline, so the reason and the
+  // corrective aims are published with it, and the audit reads both.
+  for (const reason of ["deadline", "input", "hashchange", "unmount"]) {
+    assert.ok(source.includes(`"${reason}"`), `${reason} must be published as the release reason`);
+  }
+  assert.ok(source.includes("root.dataset.readerAnchorReason = reason"), "the release reason must be published");
+  assert.ok(source.includes("root.dataset.readerAnchorInput = input"), "the input that ended the hold must be named");
+  assert.ok(source.includes("root.dataset.readerAnchorAims = String(aims)"), "corrective aims must be counted");
+  assert.ok(source.includes('stop("input", event.type)'), "reader input must end the hold as input, not as a deadline");
+  assert.ok(source.includes('stop("deadline")'), "an untouched hold must end on its deadline");
+  assert.ok(readFileSync("scripts/canonical-reader-audit.mjs", "utf8").includes("readerAnchorReason"),
+    "the canonical-reader cold landing must read the release reason, not only `settled`");
+
   // It never rewrites history or steals focus.
   assert.ok(!source.includes("history."));
   assert.ok(!source.includes(".focus("));
