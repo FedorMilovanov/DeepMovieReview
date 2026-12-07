@@ -1,0 +1,70 @@
+# Legacy dive: a keyboard room switch does not land on the room title (2026-12-07)
+
+## 1. The flow
+Page: /films/the-truman-show/dive?legacy=1&spoilers=full (the DIVE pilot, `noindex`).
+The page is reachable from the product: src/components/investigation/film-quest-engine.tsx:600-611 shows the link
+«Разрешить ранние спойлеры и открыть прежние комнаты →» inside the <details> «Следующие комнаты · прежняя версия».
+When the room changes, src/components/film-article/dive-experience.tsx:28-33 focuses the room title with
+`preventScroll` and calls `titleRef.current?.scrollIntoView({ block: "start", behavior: "instant" })`.
+The shell sets `scroll-behavior: smooth` (src/styles/shell/base.css:9), so when the browser moves focus to a
+control that is out of view it scrolls there with an animation. Activating that control while the animation
+runs makes the two scrolls compete.
+
+Reachable landing line for the title: its document offset is 82 px at 390x844 and 128 px at 1440x900, while
+scroll-padding-top (86) + scroll-margin (5.5rem = 88) would ask for 174 px. The browser therefore scrolls to
+scrollY 0; that is the target in every run below.
+
+Probe: docs/115-AUDIT-EVIDENCE/dive-return-race.mjs (finishes the FEAR room, then activates
+"Вернуться в SIRIUS" at its end) and docs/115-AUDIT-EVIDENCE/dive-room-race.mjs (the atlas room buttons).
+`BASE_URL=http://127.0.0.1:3212 node docs/115-AUDIT-EVIDENCE/dive-return-race.mjs <width> <height> <delayMs|control|tab> <runs>`
+Chromium 158.0.8127.0 (headless shell), playwright-core 1.64.1.
+
+## 2. "Вернуться в SIRIUS" — a room switch far below the title
+The button is at document offset 2219 on a 2825 px page at 390x844, and at 1300 on a 1645 px page at 1440x900.
+"missed" = the title is more than 2 px from its landing line after the scroll has settled.
+
+    viewport   activation                                   missed   title off-screen   final scrollY
+    390x844    control: mouse click, button in view         0/10     0/10              0
+    390x844    real Tab keys to the button, Enter at once   15/15    15/15             1294
+    390x844    Enter 0 ms after focus()                     20/20    20/20             1294
+    390x844    Enter 50 ms after focus()                    20/20    0/20              13
+    390x844    Enter 150 ms after focus()                   20/20    20/20             146
+    390x844    Enter 300 ms after focus()                   20/20    0/20              51
+    390x844    Enter 450 ms after focus()                   15/15    0/15              18
+    390x844    Enter 600 ms after focus()                   15/15    0/15              6
+    390x844    Enter 900 ms after focus()                   0/15     0/15              0
+    1440x900   control: mouse click, button in view         0/10     0/10              0
+    1440x900   real Tab keys to the button, Enter at once   15/15    15/15             632
+    1440x900   Enter 0 ms after focus()                     20/20    20/20             632
+    1440x900   Enter 50 ms after focus()                    20/20    0/20              16
+    1440x900   Enter 150 ms after focus()                   20/20    0/20              66
+    1440x900   Enter 300 ms after focus()                   20/20    0/20              11 (x16), 13 (x3), 24 (x1)
+
+In every run the room changed and the title had focus; the page was simply somewhere else.
+- Enter at once: the instant scroll is a no-op (the page is already at the title's line), the focus scroll
+  then runs to its target, clamped to the new page's maximum (1294 = 2138 - 844; 632 = 1532 - 900).
+- Enter 50–600 ms: the instant scroll and the animation compete and the document ends 6–146 px below the line.
+- Enter at 900 ms: the animation has finished and the instant scroll lands exactly.
+The window is therefore the duration of the focus scroll (between 0.6 and 0.9 s for this distance), not a few frames.
+
+## 3. Atlas room buttons — not affected
+From the bottom of a room, tab back to a room button in the atlas and press Enter. The browser's focus scroll
+targets scrollY 0 there (the buttons are at 363–459 px on a 900 px viewport), which is the same position the
+instant scroll wants, so there is nothing to lose.
+
+    keyboard, Enter 0 ms after focus():    0/30 missed; final scrollY 0
+    keyboard, Enter 50 ms after focus():   0/30 missed; final scrollY 0
+    keyboard, Enter 150 ms after focus():  0/30 missed; final scrollY 0
+    keyboard, Enter 300 ms after focus():  0/30 missed; final scrollY 0
+    control: mouse click, button in view:  0/30 missed; final scrollY 0
+
+## 4. Scope
+The affected controls are the room switches that sit far below the title: "Вернуться в SIRIUS" (FEAR, step 3),
+and by the same effect "Продолжить в MEMORY →" (dive-experience.tsx:72) and the SIRIUS finish
+(`finishSirius` -> `setSelected("fear")`); the last two were not driven. The keyboard reader ends with focus
+on a title that can be off-screen. A mouse or touch reader is not affected: the control must be in view to be
+clicked, and nothing is scrolling then.
+
+The files involved are unchanged by this branch (`git diff 34daf42a..HEAD -- src/components/film-article/dive-experience.tsx
+src/components/film-article/fear-journey.tsx src/styles/shell/base.css` is empty), so the behaviour is the
+candidate's, not this branch's. Nothing was changed.

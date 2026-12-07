@@ -1,0 +1,79 @@
+# The 34 px above the verdict: it is the scroll-driven section reveal (2026-12-07)
+
+## 1. The observation (§12)
+After a jump from the top of the article the verdict lands 34 px above its target (top 159.6 instead of 194);
+a cold deep link lands exactly. The verdict's document offset was 46805 near the top and 46771 at the
+bottom, with scrollHeight 48182 in both states.
+
+## 2. What moves
+docs/115-AUDIT-EVIDENCE/verdict-offset-probe.mjs snapshots every element (document offset, height, offsetTop,
+margins, transform, translate, position) at the top, at the bottom, and back at the top. Run:
+
+    section 0 (first visit):        scrollY 0      scrollHeight 48182 verdictTop 46805 header 78px [siteHeader]
+    bottom (first visit):           scrollY 46611  scrollHeight 48182 verdictTop 46771 header 78px [siteHeader]
+    section 0 (after the bottom):   scrollY 1381   scrollHeight 48182 verdictTop 46805 header 78px [siteHeader]
+
+    diff section0 -> bottom: 2644 elements moved
+      -34 px    1962 elements   (first in document order: section#truman-article-method.sectionShell.sectionRule.articleSection @1575.2)
+      -48.4 px    65 elements   (figure.articleIllustration, picture, source, img, figcaption: -34 - 14.4; first figure#truman-article-illu-grater @15133.3)
+      scrollY   611 elements    (fixed/sticky UI: the header, the outline portalled into it)
+    resized (>= 1 px): only the two <i> rails of the outline trigger and one SVG circle of the brand mark, all inside the fixed header
+    layout moved (offsetTop changed by something other than the scroll): no article element
+
+So the article's layout does not change. The rects move, which is a transform on an ancestor. The first
+section below the fold is the first one that differs between the two states, which is where a view-timeline
+entrance would start.
+
+## 3. Which rule moves it
+docs/115-AUDIT-EVIDENCE/reveal-attribution-probe.mjs measures the verdict's document offset at the top and at
+the bottom under four variants and buckets the elements whose document offset differs between the two states.
+1440x900, `/films/the-truman-show?spoilers=full`:
+
+    variant             verdictTop top -> bottom   delta   verdict transform top / bottom          moved elements
+    default             46804.6 -> 46770.6        -34     matrix(1,0,0,1,0,34) / matrix(1,0,0,1,0,0)   -34px x 1949, -48.4px x 65
+    reduce              46770.6 -> 46770.6          0     none / none                                  none
+    no-section-reveal   46770.6 -> 46770.6          0     none / none                                  -14.4px x 65
+    no-figure-in        46804.6 -> 46770.6        -34     matrix(1,0,0,1,0,34) / matrix(1,0,0,1,0,0)   -34px x 2014
+
+- `default`: the verdict carries `dmrSectionReveal` (running at the top, finished at the bottom) and is
+  translated by exactly 34 px while it is below the viewport.
+- `reduce` (`prefers-reduced-motion: reduce`) and `no-section-reveal` (`.sectionRule { animation: none }`):
+  the 34 px are gone, and the 65 figure elements are left with their own 14.4 px.
+- `no-figure-in` (`.articleIllustration { animation: none }`): the verdict still moves 34 px; the figures now
+  move with their section only (1949 + 65 = 2014).
+The remaining buckets are identical in every variant and are not article text: the brand mark's SVG parts and
+the outline trigger's rails inside the fixed header, the hero's `.lfGrain` (about 1 px), and three elements
+that are not in the rendered document (`getComputedStyle` returns nothing).
+
+## 4. The rules
+src/styles/optics/entrance.css:
+
+    @keyframes dmrSectionReveal { from { transform: translateY(34px); } to { transform: translateY(0); } }
+    @supports (animation-timeline: view()) {
+      .sectionRule { animation: dmrSectionReveal both; animation-timeline: view(); animation-range: entry 0% entry 42%; }
+    }
+
+Every article section carries `.sectionRule`, so while a section is below the viewport it sits 34 px low and
+rises to its layout position over the first 42% of its entry. The rule is switched off for print and through
+`html[data-reduced-motion="true"] .sectionRule { animation: none; }`; the attribute is written by
+src/components/experience/experience-quality-provider.tsx:242 from `(prefers-reduced-motion: reduce)`.
+Figures add their own entrance, `article-figure-in` (translateY(0.9rem) = 14.4 px, `entry 4%` -> `cover 24%`,
+inside `@media (prefers-reduced-motion: no-preference)`, src/styles/article/reading.css:45-70).
+
+## 5. What it means for landings
+docs/115-AUDIT-EVIDENCE/reveal-landing-probe.mjs, 1440x900, target line 194 px:
+
+    no-preference  cold deep link   top 193.6  scrollY 46577  transform matrix(1,0,0,1,0,0)  dmrSectionReveal ViewTimeline progress 1
+    no-preference  outline click    top 159.6  scrollY 46611  transform matrix(1,0,0,1,0,0)  dmrSectionReveal ViewTimeline progress 1
+    reduce         cold deep link   top 193.6  scrollY 46577  transform none  animations []
+    reduce         outline click    top 193.6  scrollY 46577  transform none  animations []
+
+- A single-aim jump from afar (the outline's landing, reading-outline.tsx:86) aims at the section while it is
+  still 34 px low, so the section settles 34 px above the nominal line once it is in view.
+- The cold deep link (reader-initial-anchor.tsx) re-aims on every frame of its hold and ends on the nominal
+  line. The canonical-reader audit measures the same landing (91/91 journeys).
+- 159.6 and 193.6 are both above the outline's 252 px reading line, so the outline marks the verdict in both cases.
+
+Nothing was changed. If the owner wants the outline's landing on the nominal line too, the options are to
+re-aim until the scroll settles (as the cold deep link does), or to finish the reveal on the target section
+when it is navigated to.
