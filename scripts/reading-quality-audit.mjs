@@ -1065,11 +1065,17 @@ try {
       withPage({ viewport: { width: 390, height: 844 } }, "outline-modified-click", async (page, context) => {
         await openArticle(page, "NONE");
         await page.locator(".readingOutlineTrigger").click();
-        const hash = await page.locator('.readingOutlinePanel a[href^="#"]').first().getAttribute("href");
+        const panelLink = page.locator('.readingOutlinePanel a[href^="#"]').first();
+        await panelLink.waitFor({ state: "visible" });
+        const hash = await panelLink.getAttribute("href");
         const [newPage] = await Promise.all([
           context.waitForEvent("page"),
-          page.locator('.readingOutlinePanel a[href^="#"]').first().click({ modifiers: ["Control"] }),
+          panelLink.click({ modifiers: ["Control"] }),
         ]);
+        // The popup starts at about:blank; its domcontentloaded can fire before
+        // the projected URL commits, which raced the single url() read below.
+        // Wait for the projected navigation itself; the assertions stay strict.
+        await newPage.waitForURL((url) => url.hash === hash && url.searchParams.get("spoilers") === "NONE", { timeout: 15000 });
         await newPage.waitForLoadState("domcontentloaded");
         const original = new URL(page.url());
         const opened = new URL(newPage.url());
