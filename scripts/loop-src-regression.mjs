@@ -165,10 +165,22 @@ render();
   } catch (e) { record("src swap mid-dissolve: fading-state observed + state re-initialised", false, await diag(e)); }
 
   // Phase 4 — quality off: everything pauses, no data-playing.
+  // The count guard is load-bearing: `[].every(...)` is true, and
+  // `waitForFunction` resolves on the first truthy poll, so "every video is
+  // paused" passed instantly whenever there were NO videos. A mutant that
+  // renders no <video> at all scored PASS here while the other four phases
+  // went red. Require the two copies to exist before claiming they paused.
   try {
     await set({ playing: false });
-    await page.waitForFunction(() => [...document.querySelectorAll("video")].every((v) => v.paused && !v.hasAttribute("data-playing")), null, { timeout: 10000 });
-    record("quality off: both copies paused", true);
+    await page.waitForFunction(() => {
+      const vs = [...document.querySelectorAll("video")];
+      return vs.length === 2 && vs.every((v) => v.paused && !v.hasAttribute("data-playing"));
+    }, null, { timeout: 10000 });
+    const receipt = await page.evaluate(() => [...document.querySelectorAll("video")]
+      .map((v) => ({ paused: v.paused, playing: v.hasAttribute("data-playing") })));
+    assert.ok(receipt.length === 2, `expected 2 video copies, got ${receipt.length}`);
+    record("quality off: both copies paused", true,
+      `copies=${receipt.length} paused=${receipt.filter((r) => r.paused).length}`);
   } catch (e) { record("quality off: both copies paused", false, await diag(e)); }
 
   // Phase 5 — quality on again: front resumes on the SAME source.
