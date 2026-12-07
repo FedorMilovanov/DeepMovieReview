@@ -1,0 +1,88 @@
+✖ transport ECONNRESET reconciles none/partial/all accepted chunks before retry (3.004916ms)
+✖ transport ETIMEDOUT reconciles none/partial/all accepted chunks before retry (0.57394ms)
+✖ transport EAI_AGAIN reconciles none/partial/all accepted chunks before retry (0.286944ms)
+✖ transport annotation reads are bounded and non-transport exceptions never retry (1.578955ms)
+✖ transport reconciliation preserves duplicate, changed, unstable and persistent failure guards (1.503088ms)
+✔ transport retries never replay check creation or final status updates (0.662387ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 1
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 222.97251
+
+✖ failing tests:
+
+test at ../../../tmp/dmr-salvage-160/tests/salvage-transport.test.mjs:407:3
+✖ transport ECONNRESET reconciles none/partial/all accepted chunks before retry (3.004916ms)
+  Error: transport
+      at api (file:///tmp/dmr-salvage-160/tests/salvage-transport.test.mjs:417:27)
+      at appendAnnotations (file:///tmp/dmr-salvage-160/scripts/lib/evidence-publisher.mjs:40:13)
+      at publishEvidence (file:///tmp/dmr-salvage-160/scripts/lib/evidence-publisher.mjs:124:15)
+      at async TestContext.<anonymous> (file:///tmp/dmr-salvage-160/tests/salvage-transport.test.mjs:422:22)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    code: 'ECONNRESET'
+  }
+
+test at ../../../tmp/dmr-salvage-160/tests/salvage-transport.test.mjs:407:3
+✖ transport ETIMEDOUT reconciles none/partial/all accepted chunks before retry (0.57394ms)
+  Error: transport
+      at api (file:///tmp/dmr-salvage-160/tests/salvage-transport.test.mjs:417:27)
+      at appendAnnotations (file:///tmp/dmr-salvage-160/scripts/lib/evidence-publisher.mjs:40:13)
+      at publishEvidence (file:///tmp/dmr-salvage-160/scripts/lib/evidence-publisher.mjs:124:15)
+      at async TestContext.<anonymous> (file:///tmp/dmr-salvage-160/tests/salvage-transport.test.mjs:422:22)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    code: 'ETIMEDOUT'
+  }
+
+test at ../../../tmp/dmr-salvage-160/tests/salvage-transport.test.mjs:407:3
+✖ transport EAI_AGAIN reconciles none/partial/all accepted chunks before retry (0.286944ms)
+  Error: transport
+      at api (file:///tmp/dmr-salvage-160/tests/salvage-transport.test.mjs:417:27)
+      at appendAnnotations (file:///tmp/dmr-salvage-160/scripts/lib/evidence-publisher.mjs:40:13)
+      at publishEvidence (file:///tmp/dmr-salvage-160/scripts/lib/evidence-publisher.mjs:124:15)
+      at async TestContext.<anonymous> (file:///tmp/dmr-salvage-160/tests/salvage-transport.test.mjs:422:22)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    code: 'EAI_AGAIN'
+  }
+
+test at ../../../tmp/dmr-salvage-160/tests/salvage-transport.test.mjs:434:1
+✖ transport annotation reads are bounded and non-transport exceptions never retry (1.578955ms)
+  Error: reset while reading
+      at TestContext.<anonymous> (file:///tmp/dmr-salvage-160/tests/salvage-transport.test.mjs:453:33)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    code: 'ECONNRESET'
+  }
+
+test at ../../../tmp/dmr-salvage-160/tests/salvage-transport.test.mjs:466:1
+✖ transport reconciliation preserves duplicate, changed, unstable and persistent failure guards (1.503088ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Duplicate annotation/. Input:
+
+  'Error: transport reset'
+
+      at async TestContext.<anonymous> (file:///tmp/dmr-salvage-160/tests/salvage-transport.test.mjs:482:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: transport reset
+        at api (file:///tmp/dmr-salvage-160/tests/salvage-transport.test.mjs:473:29)
+        at appendAnnotations (file:///tmp/dmr-salvage-160/scripts/lib/evidence-publisher.mjs:40:13)
+        at publishEvidence (file:///tmp/dmr-salvage-160/scripts/lib/evidence-publisher.mjs:124:15)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///tmp/dmr-salvage-160/tests/salvage-transport.test.mjs:482:5)
+        at async Test.run (node:internal/test_runner/test:1439:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+      [cause]: { code: 'ECONNRESET' }
+    },
+    expected: /Duplicate annotation/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

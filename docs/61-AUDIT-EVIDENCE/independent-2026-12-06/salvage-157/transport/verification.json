@@ -1,0 +1,56 @@
+{
+  "source": "577108c2418ad8088df4cb356b8bd130f9d48e6c",
+  "candidate": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "personalParent": "d2165d8b9aaca2e4f48c471f5681d7dc899cf054",
+  "patchSha256": "2b9bb20aef65c62c476dd070f783a6e80efd231e08cf6bd59462d822c28ad957",
+  "comparisons": [
+    {
+      "path": "scripts/lib/evidence-publisher.mjs",
+      "baselineGitBlob": "ce936260a8f9e4149bf00c0a5cd57e3d51a61269",
+      "afterSha256": "c039c372874de76765ced84b899c0205b2a098fb3d7b2d5a5612c2e71f302c6c",
+      "candidateEqualsPersonal": true
+    },
+    {
+      "path": "tests/evidence-transfer.test.mjs",
+      "baselineGitBlob": "2a285d791ffe81850ebcec3c35f2682b87f4bf9a",
+      "afterSha256": "0cd44be61bd6c25ac7bd93e2aab328bc5bc3d959c43b4b640fbfc2ec6d1e7a11",
+      "candidateEqualsPersonal": true
+    }
+  ],
+  "tests": {
+    "baselineTargeted": {
+      "pass": 1,
+      "fail": 5
+    },
+    "unfilteredSourceTargeted": {
+      "pass": 5,
+      "fail": 1
+    },
+    "adaptedPublisher": {
+      "pass": 22,
+      "fail": 0
+    },
+    "personalFull": {
+      "js": 149,
+      "domain": 284,
+      "fail": 0
+    },
+    "candidateWithBothSalvagePatches": {
+      "js": 178,
+      "domain": 265,
+      "fail": 0
+    },
+    "personalLint": "PASS",
+    "personalTypecheck": "PASS",
+    "candidateCombinedLint": "PASS",
+    "candidateCombinedTypecheck": "PASS"
+  },
+  "limits": [
+    "SELF-VERIFIED; SEXTANT independent screen not yet obtained",
+    "API calls mocked; no GitHub check publication and no real network fault injection",
+    "Existing node_modules reused, not a fresh locked install",
+    "Archive GIT_DIR points at personal checkout for mocked HEAD-based recovery fixtures; no source commit attribution from that metadata",
+    "No build/browser/native/macOS/AT or release acceptance in this checkpoint"
+  ],
+  "formatNote": "Trailing whitespace stripped from patch blank context and failing-test logs; assertions, stack text and verdicts unchanged."
+}

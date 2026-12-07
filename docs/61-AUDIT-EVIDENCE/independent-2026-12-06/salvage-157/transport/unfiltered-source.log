@@ -1,0 +1,33 @@
+✔ transport ECONNRESET reconciles none/partial/all accepted chunks before retry (12.751411ms)
+✔ transport ETIMEDOUT reconciles none/partial/all accepted chunks before retry (1.737701ms)
+✔ transport EAI_AGAIN reconciles none/partial/all accepted chunks before retry (1.414639ms)
+✖ transport annotation reads are bounded and non-transport exceptions never retry (1.909894ms)
+✔ transport reconciliation preserves duplicate, changed, unstable and persistent failure guards (2.77137ms)
+✔ transport retries never replay check creation or final status updates (0.563123ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 227.548084
+
+✖ failing tests:
+
+test at ../../../tmp/dmr-salvage-157/tests/salvage-transport.test.mjs:434:1
+✖ transport annotation reads are bounded and non-transport exceptions never retry (1.909894ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  3 !== 1
+
+      at TestContext.<anonymous> (file:///tmp/dmr-salvage-157/tests/salvage-transport.test.mjs:447:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

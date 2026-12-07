@@ -1,0 +1,30 @@
+✔ multipart evidence publishes and reads back a lossless receipt over 1,000 chunks (102.517156ms)
+✔ security evidence uses a distinct check and preserves a failed source verdict (1.39507ms)
+✔ eventually visible Checks annotations are verified without appending duplicates (3.474944ms)
+✔ permanently invisible annotations fail closed after a finite read-back budget (0.748651ms)
+✔ new GitHub checks reconcile a 404 whether the first PATCH committed or not (1.052375ms)
+✔ a transient annotation append is reconciled before any retry, including partial or complete writes (5.930536ms)
+✔ reconciliation covers previous pages and a transient read without duplicating a later batch (6.621897ms)
+✔ ambiguous or persistent annotation errors fail closed and retain the original source verdict (1.714532ms)
+✔ corrupt multipart read-back marks every created check failed (12.770713ms)
+✔ publisher and reader CLIs round-trip multipart evidence through a simulated Checks API (1138.261433ms)
+✔ historical iOS diagnostics keep only bounded transport errors from that step (5.944394ms)
+✔ historical app-shell diagnostics identify the step without copying arbitrary logs (0.374529ms)
+✔ optional recovery does not fail when no previous successful CI run exists (36.001638ms)
+✔ historical diagnostic reports only an earlier failed publication, never the current head (139.199463ms)
+✔ interrupted reading diagnostics expose the engine, revision and original failure (32.96484ms)
+✔ publisher errors before check creation are visible in workflow annotations (42.522725ms)
+✔ transport ECONNRESET reconciles none/partial/all accepted chunks before retry (1.987208ms)
+✔ transport ETIMEDOUT reconciles none/partial/all accepted chunks before retry (1.22359ms)
+✔ transport EAI_AGAIN reconciles none/partial/all accepted chunks before retry (1.018098ms)
+✔ transport annotation reads are bounded and non-transport exceptions never retry (1.069984ms)
+✔ transport reconciliation preserves duplicate, changed, unstable and persistent failure guards (1.586479ms)
+✔ transport retries never replay check creation or final status updates (0.492343ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1745.479716

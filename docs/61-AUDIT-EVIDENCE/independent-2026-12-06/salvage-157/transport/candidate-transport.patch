@@ -1,0 +1,132 @@
+diff --git a/scripts/lib/evidence-publisher.mjs b/scripts/lib/evidence-publisher.mjs
+index ce93626..486ba86 100644
+--- a/scripts/lib/evidence-publisher.mjs
++++ b/scripts/lib/evidence-publisher.mjs
+@@ -6,8 +6,12 @@ const digest = buffer => createHash("sha256").update(buffer).digest("hex");
+ // Newly created GitHub Checks may briefly return 404 on PATCH/GET before
+ // propagation. Reconcile exact annotations with a bounded read instead of
+ // replaying a possibly accepted PATCH blindly; missing data remains fatal.
+-const transient = error => Number.isInteger(error?.status) &&
+-  (error.status === 404 || (error.status >= 500 && error.status < 600));
++// Selectively salvaged from #157: a fetch TypeError alone says nothing about
++// transport. Require a known transient code, and never override an HTTP denial.
++const transient = error => Number.isInteger(error?.status)
++  ? error.status === 404 || (error.status >= 500 && error.status < 600)
++  : [error?.code, error?.cause?.code].some(code =>
++    ["ECONNRESET", "ETIMEDOUT", "EAI_AGAIN"].includes(code));
+ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+ async function readAnnotations(api, id, maximum, wait) {
+diff --git a/tests/evidence-transfer.test.mjs b/tests/evidence-transfer.test.mjs
+index 2a285d7..96ef212 100644
+--- a/tests/evidence-transfer.test.mjs
++++ b/tests/evidence-transfer.test.mjs
+@@ -401,3 +401,108 @@ test("publisher errors before check creation are visible in workflow annotations
+   assert.ok(error);
+   assert.match(error.stderr, /::error title=Browser audit::Evidence transport \(ios-safari\).*ENOENT/);
+ });
++
++// Selective #157 salvage: transport codes, not arbitrary TypeError/FetchError.
++for (const code of ["ECONNRESET", "ETIMEDOUT", "EAI_AGAIN"]) {
++  test(`transport ${code} reconciles none/partial/all accepted chunks before retry`, async () => {
++    for (const nested of [false, true]) for (const acceptedCount of [0, 2, Infinity]) {
++      const { api: base, checks } = fakeChecks();
++      let appends = 0;
++      const api = async (path, method = "GET", body) => {
++        const rows = body?.output?.annotations;
++        if (method === "PATCH" && rows && ++appends === 1) {
++          const accepted = rows.slice(0, acceptedCount);
++          if (accepted.length) await base(path, method, { ...body, output: { ...body.output, annotations: accepted } });
++          throw nested ? new TypeError("fetch failed", { cause: Object.assign(new Error("socket"), { code }) }) :
++            Object.assign(new Error("transport"), { code });
++        }
++        return base(path, method, body);
++      };
++      const source = Buffer.alloc(12000, 42);
++      const result = await publishEvidence({ bytes: source, revision, head, label: "transport",
++        summary: payload.summary, api, wait: async () => {} });
++      const check = checks.get(result.checks[0].id);
++      assert.equal(check.conclusion, "success");
++      assert.equal(appends, acceptedCount === Infinity ? 1 : 2);
++      assert.equal(check.rows.length, result.manifest.chunks);
++      assert.equal(new Set(check.rows.map(row => row.title)).size, check.rows.length);
++      assert.deepEqual(Buffer.from(check.rows.map(row => row.message).join(""), "base64"), source);
++    }
++  });
++}
++
++test("transport annotation reads are bounded and non-transport exceptions never retry", async () => {
++  const failures = [new TypeError("programming bug"), Object.assign(new Error("not necessarily transport"), { name: "FetchError" }),
++    Object.assign(new Error("permanent DNS"), { code: "ENOTFOUND" }),
++    Object.assign(new Error("permission denied"), { status: 403, cause: { code: "ECONNRESET" } })];
++  for (const error of failures) {
++    const { api: base, checks } = fakeChecks();
++    let appends = 0, waits = 0;
++    const api = async (path, method = "GET", body) => {
++      if (method === "PATCH" && body?.output?.annotations) { appends++; throw error; }
++      return base(path, method, body);
++    };
++    await assert.rejects(publishEvidence({ bytes: Buffer.from("source"), revision, head, label: "transport",
++      summary: payload.summary, api, wait: async () => { waits++; } }), caught => caught === error);
++    assert.equal(appends, 1); assert.equal(waits, 0);
++    assert.equal([...checks.values()][0].conclusion, "failure");
++  }
++  for (const persistent of [false, true]) {
++    const { api: base, checks } = fakeChecks();
++    let reads = 0;
++    const error = Object.assign(new Error("reset while reading"), { code: "ECONNRESET" });
++    const api = async (path, method = "GET", body) => {
++      if (method === "GET" && (++reads === 1 || persistent)) throw error;
++      return base(path, method, body);
++    };
++    const run = () => publishEvidence({ bytes: Buffer.from("source"), revision, head, label: "transport",
++      summary: payload.summary, api, wait: async () => {} });
++    if (persistent) { await assert.rejects(run(), caught => caught === error); assert.equal(reads, 3); }
++    else { await run(); assert.equal(reads, 2); }
++    assert.equal([...checks.values()][0].conclusion, persistent ? "failure" : "success");
++  }
++});
++
++test("transport reconciliation preserves duplicate, changed, unstable and persistent failure guards", async () => {
++  for (const mode of ["duplicate", "changed", "unstable", "persistent"]) {
++    const { api: base, checks } = fakeChecks();
++    let appends = 0, reads = 0, firstRow;
++    const api = async (path, method = "GET", body) => {
++      if (method === "PATCH" && body?.output?.annotations) {
++        appends++; firstRow = body.output.annotations[0];
++        throw Object.assign(new Error("transport reset"), { cause: { code: "ECONNRESET" } });
++      }
++      if (method === "GET") {
++        reads++;
++        if (mode === "duplicate") return [firstRow, firstRow];
++        if (mode === "changed" || (mode === "unstable" && reads === 2)) return [{...firstRow,message:"corrupt"}];
++      }
++      return base(path, method, body);
++    };
++    await assert.rejects(publishEvidence({ bytes: Buffer.alloc(12000,42), revision, head, label: "transport",
++      summary: payload.summary, api, wait: async () => {} }),
++    mode === "duplicate" ? /Duplicate annotation/ : mode === "changed" ? /Unexpected annotation/ :
++      mode === "unstable" ? /changed during reconciliation/ : /transport reset/);
++    assert.equal(appends, mode === "persistent" ? 3 : 1);
++    assert.equal([...checks.values()][0].conclusion, "failure");
++    assert.match([...checks.values()][0].output.text, /native result remains a failure/);
++  }
++});
++
++test("transport retries never replay check creation or final status updates", async () => {
++  for (const phase of ["create", "complete"]) {
++    const { api: base, checks } = fakeChecks();
++    const error = Object.assign(new Error("reset on non-append operation"), { code: "ECONNRESET" });
++    let posts = 0, completes = 0, waits = 0;
++    const api = async (path, method = "GET", body) => {
++      if (method === "POST") { posts++; if (phase === "create") throw error; }
++      if (method === "PATCH" && body?.conclusion === "success") { completes++; throw error; }
++      return base(path, method, body);
++    };
++    await assert.rejects(publishEvidence({ bytes: Buffer.from("source"), revision, head, label: "transport",
++      summary: payload.summary, api, wait: async () => { waits++; } }), caught => caught === error);
++    assert.equal(posts, 1); assert.equal(completes, phase === "complete" ? 1 : 0); assert.equal(waits, 0);
++    if (phase === "complete") assert.equal([...checks.values()][0].conclusion, "failure");
++    else assert.equal(checks.size, 0);
++  }
++});
