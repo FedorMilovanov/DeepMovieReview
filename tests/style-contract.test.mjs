@@ -1575,3 +1575,66 @@ test("W39: one non-opaque pixel no longer destroys the measurement, and the gate
   assert.deepEqual(textPaintLeaked(frame([]), [{ id: "d", sample: { x: 0, y: 0, width: 0, height: 0 }, foreground: fg }]), [],
     "an unsampled rectangle is not evidence of surviving text paint");
 });
+
+// W39 follow-up (SEXTANT screen #165/7491488537): the three capture paths the
+// recovery ladder can meet, named and pinned. Policy they encode: a leak
+// triggers the ladder; an alpha defect is recorded and judged on the FINAL
+// frame; intermediate captures may be superseded, the final frame is strictly
+// alpha=255. This is deliberately NOT "identical per-capture strictness" and
+// NOT "alpha>=254 tolerance on the final frame".
+test("W39 paths: alpha-only defect, opaque-only leak, mixed boxes", async () => {
+  const { rectangleContrast, assertOpaqueBackground, textPaintLeaked } = await import("../scripts/lib/contrast-pixels.mjs");
+  const W = 40, H = 20;
+  const frame = ({ alpha254 = false, leakBand = false } = {}) => {
+    const data = Buffer.alloc(W * H * 4);
+    for (let i = 0; i < W * H; i++) { data[i * 4] = 20; data[i * 4 + 1] = 20; data[i * 4 + 2] = 20; data[i * 4 + 3] = 255; }
+    if (leakBand) for (let x = 0; x < W; x++) { const i = (5 * W + x) * 4; data[i] = 255; data[i + 1] = 255; data[i + 2] = 255; data[i + 3] = 255; }
+    if (alpha254) data[(15 * W + 10) * 4 + 3] = 254;
+    return { width: W, height: H, data };
+  };
+  const fg = [255, 255, 255, 1];
+  // "a" samples the leak band row; "b" samples the row holding the 254 pixel.
+  const boxA = { id: "a", sample: { x: 0, y: 4, width: W, height: 3 }, foreground: fg };
+  const boxB = { id: "b", sample: { x: 0, y: 14, width: W, height: 3 }, foreground: fg };
+
+  // alpha-only: a defective pixel, no paint leak. The defect is recorded, the
+  // leak verdict is withheld (a non-opaque sample cannot prove paint), so the
+  // ladder is NOT triggered by this box alone - and the judge still fails.
+  {
+    const alphaDefective = new Set();
+    const leaked = textPaintLeaked(frame({ alpha254: true }), [boxA, boxB], alphaDefective);
+    assert.deepEqual(leaked, [], "a defective box never votes 'leak' either way");
+    assert.deepEqual(alphaDefective, new Set(["b"]));
+    const measured = rectangleContrast(frame({ alpha254: true }), boxB.sample, fg);
+    assert.throws(() => assertOpaqueBackground(measured, "alpha-only b"), /alpha values 254/);
+  }
+
+  // opaque-only: the paint leaked, the frame is fully opaque. Opacity is not
+  // the leak's business: the judge passes and the ladder is what reacts.
+  {
+    const alphaDefective = new Set();
+    const leaked = textPaintLeaked(frame({ leakBand: true }), [boxA, boxB], alphaDefective);
+    assert.deepEqual(leaked, ["a"], "the clean-but-leaking box names itself");
+    assert.deepEqual(alphaDefective, new Set());
+    const measured = rectangleContrast(frame({ leakBand: true }), boxA.sample, fg);
+    assert.doesNotThrow(() => assertOpaqueBackground(measured, "opaque-only a"), "a leak is repaired by the ladder, not by the opacity gate");
+  }
+
+  // mixed: box a leaks cleanly, box b carries the 254 pixel. Only "a" can
+  // trigger the ladder; "b" rides along as recorded evidence and is judged on
+  // whatever frame survives. Superseding the anomalous capture is allowed;
+  // the final frame must then be strictly opaque.
+  {
+    const alphaDefective = new Set();
+    const anomalous = frame({ alpha254: true, leakBand: true });
+    const leaked = textPaintLeaked(anomalous, [boxA, boxB], alphaDefective);
+    assert.deepEqual(leaked, ["a"], "one clean leak is enough to reach the ladder");
+    assert.deepEqual(alphaDefective, new Set(["b"]), "the defective box is retained as evidence");
+    const measured = rectangleContrast(anomalous, boxB.sample, fg);
+    assert.throws(() => assertOpaqueBackground(measured, "mixed b before repair"), /alpha values 254/);
+    const repaired = frame({});
+    assert.deepEqual(textPaintLeaked(repaired, [boxA, boxB], alphaDefective), [], "the repaired final capture shows no paint");
+    assert.doesNotThrow(() => assertOpaqueBackground(rectangleContrast(repaired, boxB.sample, fg), "mixed b after repair"),
+      "the final frame of a repaired ladder is judged strictly opaque and passes");
+  }
+});

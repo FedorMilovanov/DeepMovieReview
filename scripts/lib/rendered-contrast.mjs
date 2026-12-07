@@ -382,7 +382,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
     return { records, owners, saved: [], textChanges: [], horizontalScroll: new Map(), verticalScroll: new Map(), snapSuspended: new Map(), ctx: canvas.getContext("2d", { willReadFrequently: true }) };
   }, nodes.map(node => node.target));
   const previousScroll = await page.evaluate(() => scrollY);
-  const measurements = new Map(), frames = [], deferred = [], maskEscalations = [], verifications = [], maskValidation = [], geometryWaits = [], screenshotWarmups = [], captureTrace = [], horizontalRevisits = [], verticalRevisits = [];
+  const measurements = new Map(), frames = [], deferred = [], maskEscalations = [], verifications = [], maskValidation = [], geometryWaits = [], screenshotWarmups = [], captureTrace = [], horizontalRevisits = [], verticalRevisits = [], anomalousFrames = [];
   // WebKit's first paired capture has coincided with a scroll-anchor shift;
   // its cause is not established. Warm the actual capture path before taking
   // the geometry snapshot, then independently check every measured frame.
@@ -454,6 +454,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
         // A reveal animation can start after the settle probe and repaint the
         // page. Observe two frames before masking; do not force styles.
         let background;
+        const superseded = [];
         // Two native frames settle a same-tick repaint without polling every
         // running animation on the page: an infinite ambient animation would
         // otherwise burn the job's whole budget.
@@ -499,12 +500,24 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
           // on the final capture, with the failing PNG already on disk.
           const alphaDefective = new Set();
           const leaked = (image, boxes) => textPaintLeaked(image, boxes, alphaDefective);
-          if (leaked(PNG.sync.read(background), snapshot.boxes).length) {
+          // W39 follow-up (SEXTANT screen #165/7491488537): a capture the ladder
+          // supersedes is evidence, not noise. Keep the raw bytes in memory
+          // before each overwrite; the tile's finalization writes them beside
+          // the paired frames, same PNG format and naming family. Retention is
+          // additive and exceptional: only a ladder that actually ran leaves
+          // anomaly files. The product output stays the final opaque frame.
+          const retainSuperseded = (phase, bytes, unresolved) => {
+            superseded.push({ phase, bytes, unresolved: [...unresolved], alphaDefectiveBoxes: [...alphaDefective] });
+          };
+          const firstLeaks = leaked(PNG.sync.read(background), snapshot.boxes);
+          if (firstLeaks.length) {
+            retainSuperseded("before-hard-mask", background, firstLeaks);
             await page.evaluate(hardMaskTextPaint, state);
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
             background = await page.screenshot();
             let still = leaked(PNG.sync.read(background), snapshot.boxes);
             if (still.length) {
+              retainSuperseded("before-recomposite-nudge", background, still);
               // WebKit can serve a cached composite of a fixed layer. Nudging the
               // scroll by one pixel and restoring it forces a real recomposite
               // without touching the product's styles or layout.
@@ -536,7 +549,15 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
         writeFileSync(`${directory}/${name}-original.png`, original);
         writeFileSync(`${directory}/${name}-background.png`, background);
         const hash = bytes => createHash("sha256").update(bytes).digest("hex");
-        frames.push({ tile, scroll: snapshot.scroll, original: `${name}-original.png`, originalSha256: hash(original), background: `${name}-background.png`, backgroundSha256: hash(background) });
+        // Superseded captures land next to the paired frames so an anomaly the
+        // ladder repaired stays inspectable instead of dying in the overwrite.
+        const supersededRefs = superseded.map(entry => {
+          const file = `${name}-anomaly-${entry.phase}.png`;
+          writeFileSync(`${directory}/${file}`, entry.bytes);
+          return { tile, phase: entry.phase, file, sha256: hash(entry.bytes), unresolved: entry.unresolved, alphaDefectiveBoxes: entry.alphaDefectiveBoxes };
+        });
+        anomalousFrames.push(...supersededRefs);
+        frames.push({ tile, scroll: snapshot.scroll, original: `${name}-original.png`, originalSha256: hash(original), background: `${name}-background.png`, backgroundSha256: hash(background), superseded: supersededRefs });
         // R73 / W39: judge opacity HERE — after the recovery ladder has had its
         // chance and after the failing capture is written. Strictness is
         // unchanged; a compositor artefact the ladder can fix is now actually
@@ -759,7 +780,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
     }), { s: state, absent: [...absent] }) : [];
     const failed = ranges.filter(range => !range.pass);
     return { restrictedToTargetBounds: Boolean(extent), method: "finite conservative full text-rectangle background pixel bounds; original foreground; paired original/masked frames; below-threshold bounds re-measured with the measured glyphs hidden", maskEscalations, verifications, coverageRounds, revisits: [...revisitAttempts], horizontalRevisits, verticalRevisits, uncovered, owners: owners.length, targets: owners, ranges, frames, deferred, textChanges,
-      missing, tileLimit, maskValidation, geometryWaits, screenshotWarmups, captureTrace, pass: !missing.length && !failed.length && !tileLimit && ranges.length > 0 };
+      missing, tileLimit, maskValidation, geometryWaits, screenshotWarmups, captureTrace, anomalousFrames, pass: !missing.length && !failed.length && !tileLimit && ranges.length > 0 };
   } finally {
     // Leave the reader's horizontal and vertical positions as we found them.
     await page.evaluate(s => {
