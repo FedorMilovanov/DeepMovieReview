@@ -27,18 +27,55 @@
       },
       "basisFindings": 0
     },
-    "articleSurfaceReportedSupportedBySpoilerLevel": [6, 21, 53, 107, 119],
-    "articleSurfaceReportedUnaccompaniedBySpoilerLevel": [6, 21, 53, 107, 119]
+    "articleSurfaceReportedSupportedBySpoilerLevel": [
+      6,
+      21,
+      53,
+      107,
+      119
+    ],
+    "articleSurfaceReportedUnaccompaniedBySpoilerLevel": [
+      6,
+      21,
+      53,
+      107,
+      119
+    ]
   },
   "articleParagraphRender": {
     "method": "Render the candidate's ClaimLedgerNote for each visible paragraph from projectArticleSections, with the package evidence map; same calculation used by tests/evidence-reliability.test.ts.",
     "isFullPageCount": false,
     "levels": [
-      { "level": "NONE", "supportedArticleRegions": 6, "paragraphReadings": 3, "unaccompaniedInParagraphWalk": 3 },
-      { "level": "MINOR", "supportedArticleRegions": 21, "paragraphReadings": 13, "unaccompaniedInParagraphWalk": 8 },
-      { "level": "MAJOR", "supportedArticleRegions": 53, "paragraphReadings": 27, "unaccompaniedInParagraphWalk": 26 },
-      { "level": "ENDING", "supportedArticleRegions": 107, "paragraphReadings": 59, "unaccompaniedInParagraphWalk": 48 },
-      { "level": "FULL", "supportedArticleRegions": 119, "paragraphReadings": 62, "unaccompaniedInParagraphWalk": 57 }
+      {
+        "level": "NONE",
+        "supportedArticleRegions": 6,
+        "paragraphReadings": 3,
+        "unaccompaniedInParagraphWalk": 3
+      },
+      {
+        "level": "MINOR",
+        "supportedArticleRegions": 21,
+        "paragraphReadings": 13,
+        "unaccompaniedInParagraphWalk": 8
+      },
+      {
+        "level": "MAJOR",
+        "supportedArticleRegions": 53,
+        "paragraphReadings": 27,
+        "unaccompaniedInParagraphWalk": 26
+      },
+      {
+        "level": "ENDING",
+        "supportedArticleRegions": 107,
+        "paragraphReadings": 59,
+        "unaccompaniedInParagraphWalk": 48
+      },
+      {
+        "level": "FULL",
+        "supportedArticleRegions": 119,
+        "paragraphReadings": 62,
+        "unaccompaniedInParagraphWalk": 57
+      }
     ],
     "sampleRenderedMarkup": "<p class=\"claimLedger\" data-derived=\"LOW\">проверки дают: низкая · момент указан приблизительно, не отдельным кадром</p>",
     "interpretation": "The candidate test describes the paragraph walk as a floor because other page components also render notes. Therefore 57 is the paragraph-walk result, not a separately measured total for every route surface. The report's zero is nevertheless disproven by 62 paragraph notes at FULL."
@@ -59,7 +96,13 @@
       "MEDIUM": 62,
       "unreadable": 1
     },
-    "documentArticleCitingRegionsBySpoilerLevel": [4, 18, 49, 103, 115],
+    "documentArticleCitingRegionsBySpoilerLevel": [
+      4,
+      18,
+      49,
+      103,
+      115
+    ],
     "documentArticleReadingsAtFull": 0,
     "currentReportUncitedRecords": [],
     "documentNamedUncitedRecord": "truman-ev-ferry",
@@ -93,7 +136,11 @@
     ],
     "sceneLensExpansion": {
       "existingSceneLensReadings": 6,
-      "addedScenes": ["truman-sc-paranoia", "truman-sc-mococoa", "truman-sc-final-act"],
+      "addedScenes": [
+        "truman-sc-paranoia",
+        "truman-sc-mococoa",
+        "truman-sc-final-act"
+      ],
       "readingsPerAddedScene": 6,
       "addedLensReadings": 18,
       "source": "src/data/films/the-truman-show-canonical.ts:140-225,263"
@@ -102,13 +149,45 @@
       "count": 32,
       "packageFieldSource": "src/data/films/the-truman-show-canonical.ts:15,288",
       "readerSurface": "/films/the-truman-show/dive",
-      "packageRowsByActIndex": [9, 6, 3, 6, 5, 3],
+      "packageRowsByActIndex": [
+        9,
+        6,
+        3,
+        6,
+        5,
+        3
+      ],
       "projectedCumulativeRowsBySpoilerLevel": {
-        "NONE": { "visibleActs": 1, "citationRows": 9, "actEvidencePools": 1, "nestedRows": 8 },
-        "MINOR": { "visibleActs": 2, "citationRows": 15, "actEvidencePools": 2, "nestedRows": 13 },
-        "MAJOR": { "visibleActs": 3, "citationRows": 18, "actEvidencePools": 3, "nestedRows": 15 },
-        "ENDING": { "visibleActs": 5, "citationRows": 29, "actEvidencePools": 5, "nestedRows": 24 },
-        "FULL": { "visibleActs": 6, "citationRows": 32, "actEvidencePools": 6, "nestedRows": 26 }
+        "NONE": {
+          "visibleActs": 1,
+          "citationRows": 9,
+          "actEvidencePools": 1,
+          "nestedRows": 8
+        },
+        "MINOR": {
+          "visibleActs": 2,
+          "citationRows": 15,
+          "actEvidencePools": 2,
+          "nestedRows": 13
+        },
+        "MAJOR": {
+          "visibleActs": 3,
+          "citationRows": 18,
+          "actEvidencePools": 3,
+          "nestedRows": 15
+        },
+        "ENDING": {
+          "visibleActs": 5,
+          "citationRows": 29,
+          "actEvidencePools": 5,
+          "nestedRows": 24
+        },
+        "FULL": {
+          "visibleActs": 6,
+          "citationRows": 32,
+          "actEvidencePools": 6,
+          "nestedRows": 26
+        }
       },
       "actEvidencePoolsAreRenderedAsStandaloneCitationLists": false,
       "poolProjectionSource": "src/lib/film-investigation.ts:1142-1145",
@@ -142,19 +221,47 @@
       "targetTopPxAfter4s": 147.5
     },
     "mechanism": "native fragment → Next.js scrollIntoView on closed appendix → SpoilerDeepLinkGuard opens ancestor <details> and scrollIntoView({block:'start'})",
-    "scope": "one route, one level, one id; keyboard/AT not tested"
+    "scope": "one route, one level, one id; mouse and keyboard in Chromium; screen readers not tested",
+    "keyboard": {
+      "openObservation": "Enter on summary",
+      "tabsToLink": 1,
+      "linkFocusVisible": true,
+      "afterEnter": {
+        "activeElementId": "evidence-truman-ev-routine",
+        "focusVisible": true,
+        "tabindex": "-1",
+        "appendixOpen": true
+      },
+      "nextTabTarget": "first link inside the register row (День 10 909)"
+    }
   },
   "projectedButUnrenderedDiveFields": {
     "sceneContextEvidenceIds": {
       "act": "sirius",
-      "projected": ["truman-ev-interviews", "truman-ev-daycount", "truman-ev-greeting", "truman-ev-routine", "truman-ev-kaiser"],
+      "projected": [
+        "truman-ev-interviews",
+        "truman-ev-daycount",
+        "truman-ev-greeting",
+        "truman-ev-routine",
+        "truman-ev-kaiser"
+      ],
       "allInActPool": true,
       "renderCallSite": null,
       "consequence": "truman-ev-daycount and truman-ev-greeting have no DIVE render path in SIRIUS; they remain cited by article/dossier"
     },
     "pressureAssessments": {
       "act": "craft-fear",
-      "projectedByLevel": { "MINOR": [], "MAJOR": [], "ENDING": ["truman-craft-imitation"], "FULL": ["truman-craft-empathy", "truman-craft-imitation"] },
+      "projectedByLevel": {
+        "MINOR": [],
+        "MAJOR": [],
+        "ENDING": [
+          "truman-craft-imitation"
+        ],
+        "FULL": [
+          "truman-craft-empathy",
+          "truman-craft-imitation"
+        ]
+      },
       "renderCallSite": null,
       "dossierRender": "src/components/film-modules/module-components.tsx:378-387",
       "spoilerLeak": false
@@ -170,7 +277,10 @@
     "actSlug": "craft-fear",
     "actEvidenceIncludesRecord": true,
     "factorId": "factor-water-fear",
-    "factorEvidenceIds": ["truman-ev-drowning", "truman-ev-ferry"],
+    "factorEvidenceIds": [
+      "truman-ev-drowning",
+      "truman-ev-ferry"
+    ],
     "projectedCard": {
       "label": "Трап парома",
       "timecode": "00:07:39",
