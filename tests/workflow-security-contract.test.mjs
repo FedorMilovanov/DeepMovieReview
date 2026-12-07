@@ -6,6 +6,7 @@ import { dirname, resolve } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const workflow = readFileSync(resolve(root, ".github/workflows/secret-scan.yml"), "utf8");
+const gitleaksConfig = readFileSync(resolve(root, ".gitleaks.toml"), "utf8");
 
 test("secret scanning is explicitly read-only", () => {
   const match = workflow.match(/^permissions:\n((?:  [^\n]*\n)+)/m);
@@ -33,8 +34,18 @@ test("full-history scan runs on main PRs, pushes, schedule and manual dispatch",
   assert.match(workflow, /^  workflow_dispatch:/m);
   assert.match(workflow, /fetch-depth: 0/);
   assert.match(workflow, /--all --full-history --sparse/);
+  assert.match(workflow, /--config=\.gitleaks\.toml/);
   assert.match(workflow, /--redact/);
   assert.match(workflow, /--network none/);
+});
+
+test("Gitleaks false-positive suppression is pinned to one archived file, commit, and rule", () => {
+  assert.equal((gitleaksConfig.match(/^\[\[allowlists\]\]$/gm) ?? []).length, 1);
+  assert.match(gitleaksConfig, /^condition = "AND"$/m);
+  assert.ok(gitleaksConfig.includes('commits = ["6b48feafe45628957424826bc30892f76b3abfb3"]'));
+  assert.ok(gitleaksConfig.includes("paths = ['''^\\.capture/gm-02/canonical-finding/provenance-checksum/occurrence-audit\\.json$''']"));
+  assert.ok(gitleaksConfig.includes('targetRules = ["generic-api-key"]'));
+  assert.doesNotMatch(gitleaksConfig, /^\s*(?:regexes|stopwords)\s*=/m);
 });
 
 test("failed scans publish only bounded, sanitized diagnostic metadata", () => {
