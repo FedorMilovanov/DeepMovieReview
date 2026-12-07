@@ -113,21 +113,24 @@ export function HashLanding({ spoilerLevel }: { spoilerLevel?: SpoilerLevel }) {
     };
 
     let focusedFor: string | null = null;
+    // The control that caused the current navigation: the anchor a keyboard
+    // reader activated, or null for an entry/deep link.
+    let activatedFor: Element | null = null;
 
-    const land = (id: string) => {
+    const land = (id: string, activated?: Element | null) => {
       const target = fragmentTarget(document, id);
       if (!target) return false;
       for (const disclosure of closedDetailsAncestors(target)) disclosure.open = true;
       const expected = expectedLandingOffset(target);
       if (Math.abs(target.getBoundingClientRect().top - expected) <= TOLERANCE_PX) {
-        handOverFocus(id, target);
+        handOverFocus(id, target, activated);
         return true;
       }
       // `instant` is the point: a smooth landing computes its destination from
       // the geometry we have just finished repairing, and any growth during the
       // animation invalidates it again.
       target.scrollIntoView({ block: "start", inline: "nearest", behavior: "instant" });
-      handOverFocus(id, target);
+      handOverFocus(id, target, activated);
       return true;
     };
 
@@ -144,13 +147,33 @@ export function HashLanding({ spoilerLevel }: { spoilerLevel?: SpoilerLevel }) {
      * Once per navigation: re-focusing on every held frame would fight a reader
      * who has already tabbed away from the row he asked for.
      */
-    function handOverFocus(id: string, target: HTMLElement) {
+    function handOverFocus(id: string, target: HTMLElement, activated?: Element | null) {
       if (focusedFor === id) return;
       focusedFor = id;
       const active = document.activeElement;
-      if (active && active !== document.body && active !== target) return;
-      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-      target.focus({ preventScroll: true });
+      // The reader who follows a citation with the keyboard is standing on the
+      // anchor he just activated, and that anchor is now behind the scroll. The
+      // first version gave way to any non-body focus owner and so handed focus to
+      // nobody: measured, a keyboard click on the evidence register left focus on
+      // the link at the top of the appendix while the cited row sat 168 px down.
+      // A pointer click leaves focus on body, which is why the mouse path worked
+      // and hid this. Respect a reader who has genuinely tabbed away; only the
+      // control that caused this navigation gives way.
+      const ownsFocus =
+        !active ||
+        active === document.body ||
+        active === target ||
+        active === activated ||
+        (active instanceof Node && activated instanceof Node && activated.contains(active));
+      if (!ownsFocus) return;
+      // A section's accessible name lives on its heading, so a reader who arrives
+      // in it should hear the section title, not an unnamed region. Focus the
+      // labelled heading when there is one; the row itself is the fallback.
+      const labelledBy = target.getAttribute("aria-labelledby");
+      const heading = labelledBy ? document.getElementById(labelledBy) : null;
+      const landingTarget = heading instanceof HTMLElement ? heading : target;
+      if (!landingTarget.hasAttribute("tabindex")) landingTarget.setAttribute("tabindex", "-1");
+      landingTarget.focus({ preventScroll: true });
     }
 
     const hold = () => {
@@ -159,7 +182,7 @@ export function HashLanding({ spoilerLevel }: { spoilerLevel?: SpoilerLevel }) {
         stop();
         return;
       }
-      land(landingId);
+      land(landingId, activatedFor);
       // The deadline is measured in frames, not wall clock: a background tab
       // runs no frames, and its first frame back must still land.
       if (performance.now() - startedAt > SETTLE_MS) {
@@ -174,11 +197,12 @@ export function HashLanding({ spoilerLevel }: { spoilerLevel?: SpoilerLevel }) {
       stop();
     };
 
-    const begin = (id: string) => {
+    const begin = (id: string, activated?: Element | null) => {
       stop();
       stopped = false;
       landingId = id;
       focusedFor = null;
+      activatedFor = activated ?? null;
       for (const type of readerInput) window.addEventListener(type, stop, { passive: true });
 
       // Aiming at a document that is still being rebuilt is what the old
@@ -209,7 +233,7 @@ export function HashLanding({ spoilerLevel }: { spoilerLevel?: SpoilerLevel }) {
 
       // The first landing happens immediately, before the quiet wait: the
       // reader clicked and must arrive now, not in a second.
-      land(id);
+      land(id, activated);
 
       const wait = () => {
         if (stopped || landingId !== id) {
@@ -256,7 +280,7 @@ export function HashLanding({ spoilerLevel }: { spoilerLevel?: SpoilerLevel }) {
       // same document, new fragment, back returns to where he was.
       event.preventDefault();
       window.history.pushState(null, "", `#${anchor.getAttribute("href")!.slice(1)}`);
-      begin(id);
+      begin(id, anchor);
     };
 
     const onHashChange = () => {

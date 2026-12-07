@@ -689,9 +689,15 @@ for (const engine of requested) {
         });
         await check(`${engine} slow client navigation (${motion})`, slowPage, async () => {
           await slowPage.goto(`${base}/films`, { waitUntil: "domcontentloaded" });
+          // Wait for hydration, not for the index filter. The filter renders only
+          // when the index holds more than one film, and this site publishes one,
+          // so gating on its search input made this check depend on catalogue size
+          // and fail with a 30 s timeout that named nothing. Hydration is what the
+          // pending indicator needs: it is client state, so a click before it
+          // attaches never renders "Открываем разбор…" at all.
           await slowPage.waitForFunction(() => {
-            const input = document.querySelector('input[type="search"]');
-            return input && !input.disabled;
+            const row = document.querySelector('a.filmRow[href="/films/the-truman-show"]');
+            return Boolean(row) && Object.keys(row).some((key) => key.startsWith("__react"));
           });
           const link = slowPage.locator('a.filmRow[href="/films/the-truman-show"]');
           await link.click({ noWaitAfter: true });

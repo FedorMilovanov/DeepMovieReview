@@ -377,9 +377,16 @@ check("IM", "IM02", "у каждого ассета есть AVIF и JPEG на �
   return bad.length === 0 || bad.slice(0, 4).join(",");
 });
 
-check("IM", "IM03", "в public/art нет ни одного PNG", () => {
-  const pngs = artFiles.filter((name) => name.endsWith(".png"));
-  return pngs.length === 0 || pngs.join(",");
+check("IM", "IM03", "PNG допускается только для маленькой иконки, не для иллюстрации", () => {
+  // The check used to demand zero PNGs in public/art, but the header emblem is a
+  // deliberate 144x144 PNG poster behind a hover video — a UI icon, not
+  // photography shipped as a heavyweight raster. Ban the weight, not the format:
+  // a photographic PNG would be far over this bound at any real size.
+  const small = 96 * 1024;
+  const heavy = artFiles
+    .filter((name) => name.endsWith(".png"))
+    .filter((name) => statSync(`public/art/${name}`).size > small);
+  return heavy.length === 0 || heavy.join(",");
 });
 
 check("IM", "IM04", "общий вес иллюстраций ≤ 10 МБ", () => {
@@ -799,6 +806,16 @@ check("CR", "CR11", "нет мёртвых стилей: каждый класс
     read("src/components/site-footer.tsx"),
     read("src/components/experience/experience-diagnostics.tsx"),
     read("src/components/film-modules/module-components.tsx"),
+    // Scan every .tsx under src rather than a hand-kept list. Two classes were
+    // reported dead because their markup lived in a file nobody had added here
+    // (claimLedger in a component, studyGate in a route page), and a class that
+    // only some page states render — studyGate is the gated state, studyTopBar
+    // the unlocked one — needs its markup found wherever it is written. The
+    // static scan still cannot see runtime composition, so this catches CSS with
+    // no markup anywhere, which is what the check claims.
+    ...readdirSync("src", { recursive: true })
+      .filter((name) => String(name).endsWith(".tsx"))
+      .map((name) => read(`src/${String(name).replace(/\\/g, "/")}`)),
   ].join("\n");
   const classes = [...new Set([...articleCss.matchAll(/\.([a-zA-Z][a-zA-Z0-9]+)/g)].map((m) => m[1]))];
   const orphans = classes.filter((name) => !components.includes(name));
@@ -806,7 +823,14 @@ check("CR", "CR11", "нет мёртвых стилей: каждый класс
 });
 
 check("CR", "CR12", "ассеты не сироты: каждый файл public/art упомянут в данных", () => {
-  const dataText = read("src/data/film-illustrations.ts") + read("src/data/visual-assets.ts") + read("src/data/film-share-assets.ts") + read("src/data/film-home-assets.ts");
+  // Every source file that can reach an asset, not four hand-picked data modules:
+  // a static `import emblem from "../../public/art/caustics-emblem.png"` in a
+  // component is a reference just as much as a manifest entry is, and the old
+  // list reported the header's own emblem and hover loop as orphans.
+  const dataText = readdirSync("src", { recursive: true })
+    .filter((name) => /\.(tsx?|css)$/.test(String(name)))
+    .map((name) => read(`src/${String(name).replace(/\\/g, "/")}`))
+    .join("\n");
   const orphans = artFiles.filter((name) => !dataText.includes(name));
   return orphans.length === 0 || orphans.join(",");
 });

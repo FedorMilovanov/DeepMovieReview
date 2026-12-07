@@ -45,7 +45,12 @@ export function expectedLandingOffset(element: Element, doc: Document = element.
  */
 export function closedDetailsAncestors(element: Element): HTMLDetailsElement[] {
   const closed: HTMLDetailsElement[] = [];
-  let node = element.parentElement;
+  // The element itself counts. A deep link may name the disclosure rather than
+  // something inside it (`#truman-article-craft-windows` is the <details>), and
+  // walking only ancestors left that fragment closed: measured, both the craft
+  // windows and the corrections table stayed shut on land, so the reader arrived
+  // at a collapsed summary with the cited table hidden behind it.
+  let node: Element | null = element;
   while (node) {
     if (node instanceof node.ownerDocument.defaultView!.HTMLDetailsElement && !node.open) closed.push(node);
     node = node.parentElement;

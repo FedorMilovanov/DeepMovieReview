@@ -112,3 +112,34 @@ test("client-side navigation re-runs the landing, and one vocabulary names the r
     }
   }
 });
+
+test("fragment landing: a deep link that names the disclosure itself opens it", () => {
+  // Walking only ancestors left `#truman-article-craft-windows` closed, because
+  // that fragment names the <details>, not something inside it. Measured before
+  // the fix: both the craft windows and the corrections table stayed shut and
+  // the cited table stayed hidden behind a collapsed summary.
+  const source = readFileSync("src/lib/fragment-landing.ts", "utf8");
+  const fn = source.slice(source.indexOf("export function closedDetailsAncestors"));
+  const body = fn.slice(0, fn.indexOf("\n}\n") + 3);
+  assert.match(body, /let node: Element \| null = element;/, "the walk starts at the element, not its parent");
+  assert.doesNotMatch(body, /element\.parentElement/, "the element itself must be considered");
+});
+
+test("fragment landing: focus goes to the section's labelled heading, which is its name", () => {
+  // A <section aria-labelledby="x-title"> announces itself by that heading. Focus
+  // on the anonymous region tells a screen-reader user nothing about where they
+  // arrived; the gate asserts the heading, and that is also the better behaviour.
+  const source = readFileSync("src/components/hash-landing.tsx", "utf8");
+  const fn = source.slice(source.indexOf("function handOverFocus"));
+  const body = fn.slice(0, fn.indexOf("\n    }\n"));
+  assert.match(body, /aria-labelledby/, "the hand-over reads the labelling relationship");
+  // Must bind the heading to what is focused, not merely mention it: the
+  // labelling lookup stays in the code after the assignment reverts, so a loose
+  // match passed a mutation that focused the anonymous section again.
+  assert.match(
+    body,
+    /const landingTarget = heading instanceof HTMLElement \? heading : target;/,
+    "and focuses that heading, falling back to the target",
+  );
+  assert.match(body, /ownsFocus/, "and still defers when the reader has tabbed away");
+});
