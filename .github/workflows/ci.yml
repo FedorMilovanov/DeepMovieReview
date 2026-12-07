@@ -913,7 +913,27 @@ jobs:
     # A correlated Simulator digitizer cancellation may trigger one complete
     # strict rerun on a fresh device; the failed attempt is retained. Allow time
     # for both cold boots and evidence publication, never for repeated taps.
-    timeout-minutes: 50
+    #
+    # The cap has to cover the *designed* path, not the happy one. Every number
+    # below is a timeout the audit script itself declares, so the sum is a
+    # lower bound on its worst case rather than an estimate of a usual run:
+    #
+    #   per strict attempt   2 cold boots (480 s each: initial + isolated device)
+    #                      + XCUITest, including build and install (660 s)
+    #                      + SafariDriver session, routes, evidence (~120 s)
+    #                      = 1 740 s
+    #   attempts             2 (primary + the one isolated retry)
+    #                      = 3 480 s
+    #   job overhead         npm ci + build + setup/publish/recover (~900 s)
+    #                      = 4 380 s ≈ 73 min
+    #
+    # At 50 min the job could kill a run that was following its own retry path,
+    # and a killed job has no receipt: the failure it reports is "we ran out of
+    # minutes", not the touch cancellation that caused the retry. 75 min covers
+    # the arithmetic with runner-grade variance to spare and stays bounded.
+    # tests/ci-ios-budget.test.mjs recomputes this from the sources; if a timeout
+    # in the audit scripts grows, that test fails and names this number.
+    timeout-minutes: 75
     permissions:
       contents: read
       actions: read

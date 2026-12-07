@@ -1,0 +1,78 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+
+// The native iOS job is the one gate in CI that can only run on a macOS runner,
+// so its budget cannot be discovered by running it — it has to be derived from
+// the timeouts the audit declares. It was 50 minutes while the script's own
+// bounded worst case was over 70: a run that took its designed retry path would
+// be killed, and a killed job reports "ran out of minutes" instead of the touch
+// cancellation that caused the retry. This test keeps the number honest.
+
+// Every bound below is written in milliseconds by the scripts; the job cap is
+// minutes. Converting in one place keeps the comparison honest.
+const msToSeconds = (value) => Number(value) / 1000;
+
+/** Longest budget the audit can spend before publishing evidence. */
+function worstCaseSeconds() {
+  const audit = readFileSync("scripts/ios-safari-audit.mjs", "utf8");
+  const retry = readFileSync("scripts/lib/ios-fresh-simulator.mjs", "utf8");
+  const xctest = readFileSync("scripts/lib/ios-xctest-gesture.mjs", "utf8");
+
+  // Cold boot of the primary device: `simctl bootstatus` bound.
+  const primaryBoot = msToSeconds(/report\.bootTiming = \{ timeoutMs: (\d+) \}/.exec(audit)[1]);
+  // Cold boot of the isolated retry device: same bound, in the retry helper.
+  const retryBoot = msToSeconds(/simctl", "bootstatus"[\s\S]{0,200}?timeout: (\d+)/.exec(retry)[1]);
+  assert.equal(primaryBoot, retryBoot, "both cold boots use one declared bound; update this test with them");
+
+  // The XCUITest deadline plus the SIGKILL grace the runner grants it.
+  const xcodebuild = msToSeconds(/const timeoutMs = (\d+);/.exec(xctest)[1]);
+  const killGrace = msToSeconds(/deadlineMs \+ (\d+)/.exec(xctest)[1]);
+
+  // Everything else the script bounds: driver startup, four native routes,
+  // scene support, evidence capture, screenshot transport.
+  // Only plausible command bounds: `timeout: 1` in a retry loop is not a second.
+  const other = [...audit.matchAll(/timeout: (\d+)\b/g)]
+    .map((match) => msToSeconds(match[1]))
+    .filter((value) => value >= 1000 && value <= 600000)
+    .reduce((sum, value) => sum + value, 0);
+
+  const perAttempt = primaryBoot + xcodebuild + killGrace + other;
+  return { perAttempt, total: perAttempt * 2 };
+}
+
+test("native iOS job: the cap covers its own retry path", () => {
+  const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
+  const job = /native-ios:[\s\S]*?\n  rendered-contrast:/.exec(workflow)?.[0];
+  assert.ok(job, "the native-ios job is still in ci.yml");
+  const capMinutes = Number(/timeout-minutes: (\d+)/.exec(job)[1]);
+
+  const { perAttempt, total } = worstCaseSeconds();
+  // Job-level work the audit does not bound: checkout, npm ci, build, enabling
+  // safaridriver, publication of two evidence trees, bounded history recovery.
+  // Measured locally at 21 s build + 10 s install; 900 s is generous headroom
+  // for a cold macOS runner and keeps the assertion a lower bound, not a guess.
+  const overhead = 900;
+  const neededMinutes = Math.ceil((total + overhead) / 60);
+
+  assert.ok(
+    capMinutes >= neededMinutes,
+    `native-ios cap is ${capMinutes} min but its declared worst case is ${neededMinutes} min ` +
+      `(${perAttempt} s per attempt x 2 attempts + ${overhead} s overhead)`,
+  );
+  // And it must stay bounded: no job may be given a day because a timeout grew.
+  assert.ok(capMinutes <= 120, "the cap must stay bounded, not become unbounded headroom");
+});
+
+test("native iOS job: a timeout is never treated as the retry trigger", () => {
+  // The isolated retry exists for a correlated Simulator digitizer
+  // cancellation, and only for it. If a timed-out xcodebuild could trigger the
+  // retry, raising the cap would be hiding one long attempt behind a second
+  // one instead of covering a real failure — and the retry would double the
+  // very cost the cap has to cover.
+  const retry = readFileSync("scripts/lib/ios-cancellation-retry.mjs", "utf8");
+  // `build?.code !== 65` and `build.timedOut !== false` are the guard: a
+  // timeout is reported by our own timer, which also sets `timedOut`.
+  assert.match(retry, /build\.timedOut !== false/, "a timed-out xcodebuild must not be retryable");
+  assert.match(retry, /build\?\.code !== 65/, "only a genuine test failure (code 65) is retryable");
+});
