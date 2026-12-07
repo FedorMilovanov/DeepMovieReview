@@ -39,7 +39,8 @@ test("full-history scan runs on main PRs, pushes, schedule and manual dispatch",
   assert.match(workflow, /--network none/);
 });
 
-test("Gitleaks false-positive suppression is pinned to one archived file, commit, and rule", () => {
+test("Gitleaks extends default rules and scopes its false-positive suppression narrowly", () => {
+  assert.match(gitleaksConfig, /^\[extend\]\nuseDefault = true$/m);
   assert.equal((gitleaksConfig.match(/^\[\[allowlists\]\]$/gm) ?? []).length, 1);
   assert.match(gitleaksConfig, /^condition = "AND"$/m);
   assert.ok(gitleaksConfig.includes('commits = ["6b48feafe45628957424826bc30892f76b3abfb3"]'));
