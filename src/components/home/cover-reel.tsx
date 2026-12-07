@@ -85,10 +85,16 @@ export function CoverReel({ films, motion }: { films: CoverReelEntry[]; motion: 
     <div className="coverReelHead">
       <h2 className="coverReelKicker"><span aria-hidden="true" />ВЫБОР ФИЛЬМА</h2>
       <div className="coverReelNav">
-        <button type="button" tabIndex={-1} aria-label="Предыдущая обложка" disabled={edges.start} onClick={() => nudge(-1)}>
+        {/* Reachable from the keyboard. At 1280 the reel is 1376 px wide in a
+            1137 px viewport: the last 239 px of the second card — its CTA — are
+            clipped, and with `tabIndex={-1}` the only control that reveals them
+            was a pointer-only affordance. The track keeps `tabIndex={-1}`: it is
+            a scroll container, not a control, and a second tab stop that only
+            scrolls would be a tab stop that does nothing visible. */}
+        <button type="button" aria-label="Предыдущая обложка" disabled={edges.start} onClick={() => nudge(-1)}>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H5m6 5-5-5 5-5" /></svg>
         </button>
-        <button type="button" tabIndex={-1} aria-label="Следующая обложка" disabled={edges.end} onClick={() => nudge(1)}>
+        <button type="button" aria-label="Следующая обложка" disabled={edges.end} onClick={() => nudge(1)}>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg>
         </button>
       </div>

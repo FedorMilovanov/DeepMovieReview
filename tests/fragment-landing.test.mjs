@@ -57,3 +57,24 @@ test("fragment landing: the shell owns the offsets, and one component aims", () 
   assert.match(landing, /scrollBehavior = "auto"/);
   assert.equal(landing.match(/scrollBehavior = previousBehavior/g)?.length, 1);
 });
+
+test("cover reel: a control that reveals clipped content is reachable by keyboard", () => {
+  // At 1280 the reel is 1376 px wide in a 1137 px viewport, so the last 239 px of
+  // the second card — its «Открыть разбор» action — is outside the scroll
+  // container. Both paging buttons carried `tabIndex={-1}`: the only control that
+  // reveals that content was pointer-only. Measured: tabbing from the top of the
+  // home page now stops on «Следующая обложка», Enter scrolls 0 → 239 px and the
+  // second card moves from 168 px past the right edge to 71 px inside it.
+  const source = readFileSync("src/components/home/cover-reel.tsx", "utf8");
+
+  // No button in this component may be removed from the tab order.
+  const buttons = source.match(/<button[^>]*>/g) ?? [];
+  assert.ok(buttons.length >= 2, "the reel still has its two paging controls");
+  for (const button of buttons) {
+    assert.doesNotMatch(button, /tabIndex=\{-1\}/, `paging control must be reachable: ${button.slice(0, 60)}`);
+  }
+  // They must remain labelled: an icon-only control needs a name of its own.
+  for (const label of ["Предыдущая обложка", "Следующая обложка"]) {
+    assert.ok(source.includes(`aria-label="${label}"`), `${label} keeps its accessible name`);
+  }
+});
