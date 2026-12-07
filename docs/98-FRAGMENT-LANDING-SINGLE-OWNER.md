@@ -225,6 +225,50 @@ dead article classes and four unreachable cover images were removed.
 failure — and **no workflow runs it**. Its remaining 3 failures are design
 aspirations, not defects, and are identical on `main`.
 
+### What CI itself found (PR #172)
+
+The first run of this branch's own CI was the most useful audit of all, because it
+ran the legs no sandbox can:
+
+| job | result |
+|---|---|
+| `Accessibility axe (three engines)` | **pass** — Chromium, Firefox and WebKit |
+| `Rendered contrast (chromium / firefox / webkit)` | **pass** on all three |
+| `Actual AT (windows-2022)`, `Actual AT (macos-15)` | **pass** — real screen readers |
+| `Full CodeQL (actions / javascript / python)` | **pass** |
+| `Secret scanning` | **pass** |
+| `app-shell` | **failed**, twice, on two different things — see below |
+| `Native iOS Safari` | **failed** (see below) |
+
+Three defects in the *checks themselves* came out of it, all fixed:
+
+1. **`ios-observer-smoke` watched an event the product deliberately stops
+   emitting.** The probe recorded a citation arrival on `hashchange`; the landing
+   owner calls `preventDefault()` and pushes the URL itself so the browser's
+   default smooth scroll cannot fight the landing. `pushState` fires no
+   `hashchange`. Measured: the tap produced `pushState`, no `hashchange`, the
+   correct hash and focus on the cited row — the page behaved and the oracle was
+   blind. It now observes `hashchange`, `popstate` and patched
+   `pushState`/`replaceState`, and still requires the hash to be the citation.
+2. **WebKit's compositor reports alpha 254** for a pixel behind a transparent
+   text fill where Chromium reports 255, and the harness asserted exactly 255 in
+   its own masked capture. That is a 1/255 quantisation of the same colour, not a
+   hole: the check now accepts `>= 254` and nothing further, verified against
+   `rectangleContrast` directly (alpha 200 and 0 are still rejected).
+3. **The reading audit was killed by a 6-minute cap 2x its measured cost.**
+   Chromium measures 148 s with a 26 s slowest check, and the Firefox leg hit
+   `exit 124` with no failing check to point at. Raised to 11m (4.5x measured
+   Chromium), the job cap to 50m so the stepped budget fits, and the audit now
+   records per-check milliseconds so an overrun names what was running.
+
+`Native iOS Safari` still fails, now further along: the first run died at a plain
+HTTP fetch on `/films`, which exposed a genuine race — the audit spawns
+`next start` itself and no step waits for that server. A bounded readiness
+barrier was added (readiness only: the baseline is not retried, no timeout
+relaxed, a 5xx is not ready). The next run got past that and died in XCTest with
+`SIGTERM`/`timedOut` on the isolated retry device. That job's logs and artifacts
+cannot be downloaded from this sandbox, so the cause is not claimed.
+
 Not run here, and therefore not claimed: `assistive-audit` (needs native
 assistive technology), `ios-safari-audit` (needs macOS), CodeQL, and the Firefox
 and WebKit legs of the contrast matrix (Chromium only was available on this host).
