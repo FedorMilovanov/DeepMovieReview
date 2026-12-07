@@ -110,7 +110,6 @@
 .articleVerdictContext summary:focus-visible { outline: 2px solid var(--focus-color); outline-offset: var(--focus-offset); }
 .articleVerdictContext ul { margin: 0; padding: 0 var(--space-5) var(--space-5); }
 .articleVerdictContext li { padding-block: var(--space-2); line-height: var(--leading-body); }
-.articleAnalysis > section { width: 100%; padding-block: var(--space-5); border: 0; }
 
 /* Paragraph supports stay folded: the proof must be one click away, not in the
    reader's way. */

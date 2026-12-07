@@ -85,7 +85,7 @@
 
   body:has(.articleShell) :is(.skipLink, .siteHeader, .siteFooter, .experienceDiagnostics),
   .articleShell :is(.breadcrumbs, .articleHeaderLinks, .articleOutline, .readingOutline,
-    .articleSpoilerBar, .articleModuleLinks, .articleVerdictCore, .articleTableScrollHint) {
+    .articleModuleLinks, .articleTableScrollHint) {
     display: none;
   }
 
@@ -179,7 +179,6 @@
 
   /* The screen verdict grid allocates space to a decorative WebGL core. On
      paper the six editorial facets instead get the whole measure as text. */
-  .articleShell .articleVerdictBody,
   .articleShell .articleVerdictGrid { display: block; margin: 3mm 0; }
   .articleShell .articleVerdictGrid > div {
     display: grid;
@@ -207,8 +206,6 @@
 
   /* Decision context is important evidence, but its screen cards have fixed
      minimum heights and grids that waste or clip pages when fragmented. */
-  .articleShell .articleAnalysis { padding: 0; }
-  .articleShell .articleAnalysis > section { padding: 3mm 0; }
   .articleShell .filmModule :is(.filmDecisionOptions, .filmKnowledgeGrid, .filmDecisionContext) {
     display: block;
     margin: 3mm 0;

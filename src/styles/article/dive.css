@@ -133,7 +133,6 @@ html:has(.diveDialog[open]) { overflow: hidden; }
 .diveStandalone .diveStageArt { top: 5.2rem; }
 .diveStandalone .diveStageArt { box-shadow: 0 25px 100px #08080888; }
 .diveStandalone button:focus-visible, .diveStandalone a:focus-visible { outline: 2px solid #f1d7a9; outline-offset: 3px; }
-.diveHomeLegend strong { color: var(--accent-restoration); font: .8rem var(--font-meta); letter-spacing: .1em; }
 @media (max-width: 760px) {
   .diveStandaloneHeader { grid-template-columns: 1fr; }
   .diveStandaloneHeader h1 { font-size: 2.2rem; }
