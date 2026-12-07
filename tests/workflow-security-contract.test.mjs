@@ -36,3 +36,11 @@ test("full-history scan runs on main PRs, pushes, schedule and manual dispatch",
   assert.match(workflow, /--redact/);
   assert.match(workflow, /--network none/);
 });
+
+test("failed scans publish only bounded, sanitized diagnostic metadata", () => {
+  assert.match(workflow, /-v "\$RUNNER_TEMP:\/report"/);
+  assert.match(workflow, /--report-format=json/);
+  assert.match(workflow, /--report-path=\/report\/gitleaks-full-history\.json/);
+  assert.match(workflow, /node scripts\/summarize-gitleaks-report\.mjs "\$report"/);
+  assert.doesNotMatch(workflow, /upload-artifact/);
+});
