@@ -1,0 +1,2 @@
+768x1024: 10/10 within 3px; drifts -0.41, -0.41, -0.41, -0.41, -0.41, -0.41, -0.41, -0.41, -0.41, -0.41; fonts delayed per run 6,6,6,6,6,6,6,6,6,6; pageErrors 0
+1280x800: 10/10 within 3px; drifts 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28; fonts delayed per run 6,6,6,6,6,6,6,6,6,6; pageErrors 0

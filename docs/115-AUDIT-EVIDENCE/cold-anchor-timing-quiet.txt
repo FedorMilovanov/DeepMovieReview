@@ -1,0 +1,6 @@
+run 1: audit samples at 1659ms -> top 206.0 (drift -0.0); final at 9s top 206.0 (drift -0.0); load 627ms fonts 734ms hydrated 986ms; scrollIntoView 1309:truman-article-camera-film
+run 2: audit samples at 1300ms -> top 206.0 (drift -0.0); final at 9s top 206.0 (drift -0.0); load 722ms fonts 780ms hydrated 823ms; scrollIntoView none
+run 3: audit samples at 1555ms -> top 206.0 (drift -0.0); final at 9s top 206.0 (drift -0.0); load 652ms fonts 726ms hydrated 764ms; scrollIntoView 1132:truman-article-camera-film
+run 4: audit samples at 1314ms -> top 206.0 (drift -0.0); final at 9s top 206.0 (drift -0.0); load 684ms fonts 827ms hydrated 873ms; scrollIntoView none
+run 5: audit samples at 1735ms -> top 206.0 (drift -0.0); final at 9s top 206.0 (drift -0.0); load 661ms fonts 773ms hydrated 1043ms; scrollIntoView 1374:truman-article-camera-film
+run 6: audit samples at 1341ms -> top 206.0 (drift -0.0); final at 9s top 206.0 (drift -0.0); load 698ms fonts 789ms hydrated 1015ms; scrollIntoView none

@@ -1,0 +1,46 @@
+# Chromium audit suites against next start -p 3212 (preview flags), 2 CPU sandbox
+## baseline 34daf42a (first run; last line of each log)
+investigation-audit: ]
+investigation-acts-audit: ]
+canonical-reader-audit: Canonical reader: 91 level/viewport/mode journeys passed. Native AT not tested.
+reader-gate-mutation-audit: PASS negative control: hidden-context-source
+reader-regression: Reader checks: 93/93 passed; 0 failed. Engines: chromium.
+mobile-path: chromium: 16/16 passed
+reading-quality: }
+axe-chromium: axe: 31 scans; 0 separate rendered assessments; 0 failures. Raw incomplete results retained; see a11y-report/summary.json.
+contrast-chromium: axe: 31 scans; 23 separate rendered assessments; 0 failures. Raw incomplete results retained; see a11y-report/summary.json.
+## after the first fixes, before the anchor signal (canonical-reader failed; contrast was started without A11Y_BROWSERS, so its 2 failures are the absent Firefox/WebKit)
+investigation-audit exit 0 in 28s
+investigation-acts-audit exit 0 in 71s
+canonical-reader-audit exit 1 in 16s
+reader-gate-mutation-audit exit 0 in 4s
+reader-regression exit 0 in 53s
+mobile-path exit 0 in 22s
+reading-quality exit 0 in 135s
+axe-chromium exit 0 in 52s
+contrast-chromium exit 1 in 521s
+ALL DONE
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: cold paragraph landing 1920px: {"top":-632.046875,"expected":206}
+    at file:///home/user/DeepMovieReview/scripts/canonical-reader-audit.mjs:143:16 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+## final 32934484
+investigation-audit exit 0 in 28s
+investigation-acts-audit exit 0 in 71s
+canonical-reader-audit exit 0 in 106s
+reader-gate-mutation-audit exit 0 in 4s
+reader-regression exit 0 in 53s
+mobile-path exit 0 in 22s
+reading-quality exit 0 in 134s
+axe-chromium exit 0 in 51s
+contrast-chromium exit 0 in 520s
+ALL DONE
+canonical-reader-audit: Canonical reader: 91 level/viewport/mode journeys passed. Native AT not tested.
+reader-regression: Reader checks: 93/93 passed; 0 failed. Engines: chromium.
+mobile-path: chromium: 16/16 passed
+axe-chromium: axe: 31 scans; 0 separate rendered assessments; 0 failures. Raw incomplete results retained; see a11y-report/summary.json.
+contrast-chromium: axe: 31 scans; 23 separate rendered assessments; 0 failures. Raw incomplete results retained; see a11y-report/summary.json.

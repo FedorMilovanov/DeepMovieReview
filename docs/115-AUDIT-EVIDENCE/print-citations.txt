@@ -1,0 +1,41 @@
+{
+ "none": {
+  "anchors": 3,
+  "toAppendix": 1,
+  "distinctAppendixTargets": 1,
+  "toOther": 2,
+  "distinctOtherTargets": 1,
+  "nodes": 1150,
+  "appendixNodes": 823,
+  "evidenceMapNodes": 406,
+  "appendixOpen": false,
+  "appendixDisplayInPrint": "none"
+ },
+ "minor": {
+  "anchors": 5,
+  "toAppendix": 1,
+  "distinctAppendixTargets": 1,
+  "toOther": 4,
+  "distinctOtherTargets": 2,
+  "nodes": 2516,
+  "appendixNodes": 1936,
+  "evidenceMapNodes": 1196,
+  "appendixOpen": false,
+  "appendixDisplayInPrint": "none"
+ },
+ "full": {
+  "anchors": 23,
+  "toAppendix": 1,
+  "distinctAppendixTargets": 1,
+  "toOther": 22,
+  "distinctOtherTargets": 11,
+  "nodes": 10386,
+  "appendixNodes": 8093,
+  "evidenceMapNodes": 5529,
+  "appendixOpen": false,
+  "appendixDisplayInPrint": "none"
+ }
+}
+none: pages 5 namedDestLinks 5 resolved 5 uriLinks 11 unresolved {} dests ['/film-evidence-appendix', '/main', '/truman-article-method']
+minor: pages 10 namedDestLinks 10 resolved 10 uriLinks 12 unresolved {} dests ['/article-top', '/film-evidence-appendix', '/main', '/truman-article-machine', '/truman-article-method']
+full: pages 44 namedDestLinks 44 resolved 44 uriLinks 22 unresolved {} dests ['/article-top', '/article-verdict', '/film-evidence-appendix', '/main', '/truman-article-biblical', '/truman-article-bonds', '/truman-article-cast', '/truman-article-craft', '/truman-article-decision', '/truman-article-machine', '/truman-article-method', '/truman-article-morality', '/truman-article-props', '/truman-article-verdict']

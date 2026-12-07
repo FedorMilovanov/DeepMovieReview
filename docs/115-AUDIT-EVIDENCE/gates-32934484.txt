@@ -1,0 +1,14 @@
+# Gates on 32934484 + evidence files (local, 2026-12-07T00:23Z)
+node v24.23.0, npm 11.21.3, ffmpeg version 7.0.2-static https://john, chromium Chromium 158.0.8127.0
+npm run typecheck exit 0
+npm run lint exit 0
+Found 0 warnings and 0 errors.
+Finished in 221ms on 276 files with 16 rules using 2 threads.
+npm test exit 0
+ℹ tests 184 ℹ pass 184 ℹ fail 0 ℹ tests 265 ℹ pass 265 ℹ fail 0 
+Style contract passed: 75 CSS files; composition, size, identity, data boundary and imports checked.
+found 0 vulnerabilities
+found 0 vulnerabilities
+preview build: ✓ Generating static pages using 1 worker (27/27) in 558ms
+public build:  ✓ Generating static pages using 1 worker (23/23) in 525ms
+public smoke: Verified public homepage state: published
