@@ -4,7 +4,7 @@ import tailwind from "@tailwindcss/postcss";
 import { hasUnprefixedDeclaration } from "../scripts/lib/style-compat.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -669,6 +669,204 @@ test("rendered contrast saves the exact PNG pair and pixel geometry for a failed
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
 
+function createRenderedContrastPageFixture(lib, snapshot, frames) {
+  const named = new Map([
+    [lib.snapshotTextPaint, () => snapshot],
+    [lib.changedTextGeometry, () => []],
+    [lib.refreshTextRanges, () => undefined],
+    [lib.maskTextPaint, () => undefined],
+    [lib.restoreTextPaint, () => undefined],
+    [lib.hardMaskTextPaint, () => undefined],
+    [lib.revealVerticalScroll, () => []],
+    [lib.revealHorizontalScroll, () => []],
+  ]);
+  const state = { dispose: async () => {} };
+  let screenshots = 0;
+  const page = {
+    context: () => ({ browser: () => ({ browserType: () => ({ name: () => "chromium" }), version: () => "synthetic-fixture" }) }),
+    waitForTimeout: async () => {},
+    evaluateHandle: async () => state,
+    evaluate: async fn => {
+      if (named.has(fn)) return named.get(fn)();
+      const source = fn.toString();
+      if (source.includes("unmasked")) return { moved: [], unmasked: [] };
+      if (source.includes("measured.includes")) return null;
+      if (source.includes("s.owners")) return [{ target: ["p"], ids: snapshot.boxes.map(box => box.id) }];
+      if (source.includes("s.textChanges")) return [];
+      if (source.includes("s.records.map")) return snapshot.boxes.map(box => ({
+        id: box.id, version: box.version, connected: true, lines: 1, emptyLines: [],
+      }));
+      if (source.includes("scrollY")) return 0;
+      return undefined;
+    },
+    screenshot: async () => {
+      const bytes = frames[Math.min(screenshots, frames.length - 1)];
+      screenshots++;
+      if (bytes instanceof Error) throw bytes;
+      return bytes;
+    },
+  };
+  return { page, get screenshotCount() { return screenshots; } };
+}
+
+test("renderedContrast keeps alpha failures strict across alpha-only, mixed, and opaque-leak paths", async () => {
+  const { PNG } = await import("pngjs");
+  const lib = await import("../scripts/lib/rendered-contrast.mjs");
+  const { inspectContrastCapture } = await import("../scripts/lib/contrast-capture-inspection.mjs");
+  const root = mkdtempSync(join(tmpdir(), "dmr-rendered-contrast-alpha-cases-"));
+  const makeSnapshot = count => ({
+    scroll: 0, width: 100, height: 50, end: true,
+    boxes: Array.from({ length: count }, (_, id) => {
+      const x = id ? 30 : 10;
+      return { id, version: 0, line: 0,
+        rect: { x, y: 10, width: 10, height: 10, right: x + 10, bottom: 20 },
+        rowOrigin: 10, occluded: Array(10).fill(false), foreground: [255, 255, 255, 1],
+        color: "rgb(255, 255, 255)", threshold: 4.5, settling: false, backgroundExplainable: false };
+    }),
+  });
+  const frame = (alphaDefect = false, opaqueLeak = false) => {
+    const image = new PNG({ width: 100, height: 50 });
+    for (let offset = 0; offset < image.data.length; offset += 4) image.data.set([0, 0, 0, 255], offset);
+    if (alphaDefect) image.data[(11 * image.width + 11) * 4 + 3] = 254;
+    if (opaqueLeak) for (let y = 10; y < 20; y++) for (let x = 30; x < 40; x++) {
+      image.data.set([255, 255, 255, 255], (y * image.width + x) * 4);
+    }
+    return PNG.sync.write(image);
+  };
+  try {
+    for (const [name, badFrame] of [["alpha-only", frame(true)], ["mixed", frame(true, true)]]) {
+      const directory = join(root, name);
+      const fixture = createRenderedContrastPageFixture(lib, makeSnapshot(2), [frame(), badFrame]);
+      await assert.rejects(lib.renderedContrast(fixture.page, [{ target: ["p"] }], directory, name),
+        /Background PNG must be opaque/);
+      assert.equal(fixture.screenshotCount, 2, `${name} opacity defects must fail before a recovery screenshot`);
+      const manifestPath = join(directory, `${name}-0-capture.json`);
+      const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+      assert.equal(manifest.status, "background-validation-error");
+      assert.match(manifest.error.message, /254 !== 255/);
+      assert.equal("leakedBoxIds" in manifest, false, "a failed alpha check cannot claim a completed leak-list check");
+      const inspected = inspectContrastCapture(manifestPath);
+      assert.equal(inspected.captureIntegrityPassed, false);
+      assert.equal(inspected.sampledNonOpaquePixels, 1);
+      assert.equal(inspected.sampledRanges[0].firstNonOpaque.alpha, 254);
+      assert.equal(inspected.captureAttempts.length, 0, "a one-shot failure stays at the primary background path");
+      assert.equal(inspected.attemptSampledNonOpaquePixels, 0);
+      if (name === "mixed") {
+        const stored = PNG.sync.read(readFileSync(join(directory, manifest.background.file)));
+        assert.equal(stored.data[(11 * stored.width + 11) * 4 + 3], 254, "the anomalous first box stays on disk");
+        assert.deepEqual([...stored.data.subarray((11 * stored.width + 31) * 4, (11 * stored.width + 31) * 4 + 4)],
+          [255, 255, 255, 255], "the opaque leaking sibling cannot hide the alpha failure");
+      }
+    }
+
+    const directory = join(root, "opaque-leak-recovered");
+    const fixture = createRenderedContrastPageFixture(lib, makeSnapshot(2), [frame(), frame(false, true), frame()]);
+    const result = await lib.renderedContrast(fixture.page, [{ target: ["p"] }], directory, "opaque-leak-recovered");
+    assert.equal(result.pass, true, "an opaque-only leak may use the existing bounded hard-mask recovery");
+    assert.equal(fixture.screenshotCount, 3);
+    const manifestPath = join(directory, "opaque-leak-recovered-0-capture.json");
+    const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+    assert.equal(manifest.status, "foreground-leak-check-complete");
+    assert.deepEqual(manifest.leakedBoxIds, []);
+    const inspected = inspectContrastCapture(manifestPath);
+    assert.equal(inspected.captureIntegrityPassed, true);
+    assert.equal(inspected.captureAttempts.length, 1);
+    assert.deepEqual(inspected.captureAttempts.map(attempt => attempt.leakedBoxIds), [[1]]);
+    const initialLeak = PNG.sync.read(readFileSync(join(directory, inspected.captureAttempts[0].file)));
+    assert.deepEqual([...initialLeak.data.subarray((11 * initialLeak.width + 31) * 4, (11 * initialLeak.width + 31) * 4 + 4)],
+      [255, 255, 255, 255], "the recoverable opaque leak frame survives the later clean capture");
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("renderedContrast archives both verification frames before strict alpha validation", async () => {
+  const { PNG } = await import("pngjs");
+  const lib = await import("../scripts/lib/rendered-contrast.mjs");
+  const { inspectContrastCapture } = await import("../scripts/lib/contrast-capture-inspection.mjs");
+  const root = mkdtempSync(join(tmpdir(), "dmr-rendered-contrast-verification-"));
+  const directory = join(root, "artifact");
+  const snapshot = {
+    scroll: 0, width: 100, height: 50, end: true,
+    boxes: [{ id: 0, version: 0, line: 0,
+      rect: { x: 10, y: 10, width: 10, height: 10, right: 20, bottom: 20 },
+      rowOrigin: 10, occluded: Array(10).fill(false), foreground: [119, 119, 119, 1],
+      color: "rgb(119, 119, 119)", threshold: 4.5, settling: false, backgroundExplainable: false }],
+  };
+  const frame = (color, alphaDefect = false) => {
+    const image = new PNG({ width: 100, height: 50 });
+    for (let offset = 0; offset < image.data.length; offset += 4) image.data.set([color, color, color, 255], offset);
+    if (alphaDefect) image.data[(11 * image.width + 11) * 4 + 3] = 254;
+    return PNG.sync.write(image);
+  };
+  const cli = resolve("scripts/inspect-rendered-contrast-capture.mjs");
+  try {
+    const cleanDirectory = join(root, "clean");
+    const cleanFixture = createRenderedContrastPageFixture(lib, snapshot,
+      [frame(0), frame(255), frame(255), frame(255)]);
+    await lib.renderedContrast(cleanFixture.page, [{ target: ["p"] }], cleanDirectory, "verify-clean");
+    assert.equal(cleanFixture.screenshotCount, 4, "the clean verification path captures the same two raw frames");
+    const cleanManifestPath = join(cleanDirectory, "verify-clean-0-capture.json");
+    const cleanManifest = JSON.parse(readFileSync(cleanManifestPath, "utf8"));
+    assert.equal(cleanManifest.verificationFrames.length, 2, "successful verification frames are linked to the primary manifest");
+    const cleanReport = inspectContrastCapture(cleanManifestPath);
+    assert.equal(cleanReport.captureIntegrityPassed, true);
+    assert.equal(cleanReport.verificationFramesPassed, true);
+    assert.deepEqual(cleanReport.verificationFrames.map(frame => frame.phase), ["verification-0", "verification-1"]);
+    const cleanBatch = spawnSync(process.execPath, [cli, cleanDirectory], { encoding: "utf8" });
+    assert.equal(cleanBatch.status, 0, cleanBatch.stderr);
+    assert.equal(JSON.parse(cleanBatch.stdout).summary.verificationFrames, 2);
+
+    // The first (main) pair is opaque but below threshold, so the real caller
+    // takes two verification screenshots. The first verification has alpha 254;
+    // the later clean frame must not replace or erase it.
+    const fixture = createRenderedContrastPageFixture(lib, snapshot,
+      [frame(0), frame(255), frame(255, true), frame(255)]);
+    await assert.rejects(lib.renderedContrast(fixture.page, [{ target: ["p"] }], directory, "verify-alpha"),
+      /Background PNG must be opaque/);
+    assert.equal(fixture.screenshotCount, 4, "both verification screenshots were captured before validation");
+    const names = readdirSync(directory).sort();
+    assert.ok(names.includes("verify-alpha-0-0-verified.png"));
+    assert.ok(names.includes("verify-alpha-0-1-verified.png"));
+    const failingFrame = PNG.sync.read(readFileSync(join(directory, "verify-alpha-0-0-verified.png")));
+    assert.equal(failingFrame.data[(11 * failingFrame.width + 11) * 4 + 3], 254);
+    const verificationManifestPath = join(directory, "verify-alpha-0-0-verification-capture.json");
+    const verification = JSON.parse(readFileSync(verificationManifestPath, "utf8"));
+    assert.equal(verification.phase, "verification-0");
+    assert.equal(verification.status, "background-validation-error");
+    assert.equal(verification.verificationFrames.length, 2, "both raw verification screenshots receive hashes and stage metadata");
+    const inspected = inspectContrastCapture(verificationManifestPath);
+    assert.equal(inspected.captureUnavailable, false, "an opacity/decode failure follows an available screenshot");
+    assert.equal(inspected.captureIntegrityPassed, false);
+    assert.equal(inspected.sampledNonOpaquePixels, 1);
+    assert.equal(inspected.sampledRanges[0].firstNonOpaque.alpha, 254);
+    assert.equal(inspected.verificationFrames.length, 2);
+    assert.equal(inspected.verificationSampledNonOpaquePixels, 1);
+    assert.deepEqual(inspected.verificationFrames.map(frame => frame.phase), ["verification-0", "verification-1"]);
+    assert.equal(inspected.verificationFrames[0].integrityValidated, false);
+    assert.equal(inspected.verificationFrames[1].integrityValidated, true);
+
+    const report = spawnSync(process.execPath, [cli, directory], { encoding: "utf8" });
+    assert.equal(report.status, 1, report.stderr);
+    assert.deepEqual(JSON.parse(report.stdout).summary, {
+      total: 2, inspected: 2, passed: 1, notApplicable: 0, failed: 1,
+      backgroundNonOpaquePixels: 1, sampledNonOpaquePixels: 1,
+      captureAttempts: 0, attemptBackgroundNonOpaquePixels: 0, attemptSampledNonOpaquePixels: 0,
+      verificationFrames: 2, verificationBackgroundNonOpaquePixels: 1, verificationSampledNonOpaquePixels: 1,
+    });
+
+    const captureErrorDirectory = join(root, "capture-error");
+    const captureErrorFixture = createRenderedContrastPageFixture(lib, snapshot,
+      [frame(0), frame(255), frame(255), new Error("synthetic verification screenshot failure")]);
+    await assert.rejects(lib.renderedContrast(captureErrorFixture.page, [{ target: ["p"] }], captureErrorDirectory, "capture-error"),
+      /synthetic verification screenshot failure/);
+    const captureErrorManifestPath = join(captureErrorDirectory, "capture-error-0-1-verification-capture.json");
+    const captureErrorReport = inspectContrastCapture(captureErrorManifestPath);
+    assert.equal(captureErrorReport.captureUnavailable, true);
+    assert.match(captureErrorReport.captureError.message, /verification screenshot failure/);
+    assert.equal(captureErrorReport.verificationFrames.length, 1, "the earlier raw pass is retained when the next screenshot fails");
+    assert.ok(readdirSync(captureErrorDirectory).includes("capture-error-0-0-verified.png"));
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
 test("rendered-contrast CI inspects saved capture artifacts after the audit even on failure", () => {
   const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
   const lines = workflow.split(String.fromCharCode(10));
@@ -683,14 +881,61 @@ test("rendered-contrast CI inspects saved capture artifacts after the audit even
   const nextStep = job.findIndex((line, index) => index > inspection && line.startsWith("      - "));
   const step = job.slice(inspection, nextStep < 0 ? undefined : nextStep).join(String.fromCharCode(10));
   assert.ok(step.includes("if: always()"), "Diagnostics must run even if the audit fails");
-  assert.ok(step.includes("CONTRAST_AUDIT_OUTCOME: ${{ steps.contrast_audit.outcome }}"));
   assert.ok(step.includes("shell: bash"));
+  assert.ok(step.includes("mkdir -p a11y-report/paint-pairs"), "even an absent capture directory must produce a structured inspection report");
   assert.ok(step.includes("node scripts/inspect-rendered-contrast-capture.mjs a11y-report/paint-pairs | tee a11y-report/capture-inspection.json"));
-  assert.ok(step.includes("[[ -d a11y-report/paint-pairs ]]"));
-  assert.ok(step.includes('elif [[ "$CONTRAST_AUDIT_OUTCOME" == "success" ]]'));
-  assert.ok(step.includes("Contrast audit succeeded without emitting capture artifacts."));
-  assert.ok(step.includes("No rendered-contrast capture directory was emitted."));
-  assert.ok(step.includes("exit 1"));
+  assert.ok(!step.includes("[[ -d a11y-report/paint-pairs ]]"), "missing captures must use the inspector's fail-closed JSON path");
+
+  const publication = job.findIndex(line => line.trim() === "- name: Publish measured bounds without relabeling incomplete as pass");
+  const upload = job.findIndex(line => line.trim() === "- name: Preserve original and background-isolation PNG pairs");
+  assert.ok(publication > inspection && upload > publication, "publication and artifact upload must follow inspection");
+  const stepBlock = index => {
+    const next = job.findIndex((line, lineIndex) => lineIndex > index && line.startsWith("      - "));
+    return job.slice(index, next < 0 ? undefined : next).join(String.fromCharCode(10));
+  };
+  const publicationStep = stepBlock(publication);
+  assert.ok(publicationStep.includes("if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)"),
+    "measured evidence publication must still run after inspection fails for same-repository runs");
+  assert.ok(publicationStep.includes("node scripts/publish-a11y-evidence.mjs a11y-report contrast-${{ matrix.browser }}"));
+  const uploadStep = stepBlock(upload);
+  assert.ok(uploadStep.includes("if: always()"), "artifact upload must still run after evidence publication fails");
+  assert.ok(uploadStep.includes("name: contrast-${{ matrix.browser }}-${{ github.event.pull_request.head.sha || github.sha }}"));
+  assert.ok(uploadStep.includes("path: a11y-report/"), "the upload path must include the inspection report and saved PNG pairs");
+  assert.ok(uploadStep.includes("if-no-files-found: error"), "a missing evidence directory must not look like a successful artifact upload");
+
+  // Exercise the exact inspector shell body when the audit emitted no directory
+  // and no summary. tee must leave structured diagnostics before publication
+  // fails closed; the always-upload step still has a useful file to collect.
+  const runLines = step.split(String.fromCharCode(10));
+  const runHeader = runLines.findIndex(line => line.trim() === "run: |");
+  assert.notEqual(runHeader, -1);
+  const runBody = [];
+  for (const line of runLines.slice(runHeader + 1)) {
+    if (!line.startsWith("          ")) break;
+    runBody.push(line.slice(10));
+  }
+  const shellQuote = value => `'${value.replaceAll("'", "'\\''")}'`;
+  const cli = resolve("scripts/inspect-rendered-contrast-capture.mjs");
+  const workflowShell = runBody.join(String.fromCharCode(10)).replace(
+    "node scripts/inspect-rendered-contrast-capture.mjs",
+    `${shellQuote(process.execPath)} ${shellQuote(cli)}`);
+  const root = mkdtempSync(join(tmpdir(), "dmr-contrast-missing-report-"));
+  try {
+    const inspectionRun = spawnSync("bash", ["-euo", "pipefail", "-c", workflowShell], { cwd: root, encoding: "utf8" });
+    assert.equal(inspectionRun.status, 1, inspectionRun.stderr);
+    const reportPath = join(root, "a11y-report", "capture-inspection.json");
+    const report = JSON.parse(readFileSync(reportPath, "utf8"));
+    assert.equal(report.errors[0].code, "no-capture-manifests");
+
+    const publisher = spawnSync(process.execPath, [resolve("scripts/publish-a11y-evidence.mjs"),
+      "a11y-report", "contrast-webkit"], {
+      cwd: root, encoding: "utf8", env: { ...process.env, GITHUB_ACTIONS: "false" },
+    });
+    assert.equal(publisher.status, 1, "publication must fail closed when summary.json is absent");
+    assert.ok((publisher.stdout + publisher.stderr).includes("ENOENT: no such file or directory, open 'a11y-report/summary.json'"));
+    assert.ok(readFileSync(reportPath, "utf8").includes("no-capture-manifests"),
+      "the inspector artifact remains available after publication fails");
+  } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
 test("contrast capture CLI summarizes nested artifact directories and fails on any invalid manifest", async () => {
@@ -707,7 +952,7 @@ test("contrast capture CLI summarizes nested artifact directories and fails on a
     return PNG.sync.write(image);
   };
   const original = frame(255), opaque = frame(255), damaged = frame(254);
-  const details = (scan, status, error) => ({
+  const details = (scan, status, error, boxes = [{ id: 7, line: 1, sample: { x: 0, y: 0, width: 2, height: 1 }, foreground: [255, 255, 255, 1] }]) => ({
     scan,
     browser: "webkit",
     browserVersion: "27.2",
@@ -716,12 +961,17 @@ test("contrast capture CLI summarizes nested artifact directories and fails on a
     status,
     ...(error ? { error: { name: "AssertionError", message: error } } : {}),
     viewport: { width: 2, height: 1 },
-    boxes: [{ id: 7, line: 1, sample: { x: 0, y: 0, width: 2, height: 1 }, foreground: [255, 255, 255, 1] }],
+    boxes,
     leakedBoxIds: [],
   });
   try {
     writeContrastCapture(goodPairs, "webkit-valid", original, opaque,
       details("webkit-valid", "foreground-leak-check-complete"));
+    const noRangesFiles = writeContrastCapture(goodPairs, "webkit-no-ranges", original, opaque,
+      details("webkit-no-ranges", "foreground-leak-check-complete", null, []));
+    writeContrastCapture(goodPairs, "webkit-alpha-outside-sample", original, damaged,
+      details("webkit-alpha-outside-sample", "foreground-leak-check-complete", null,
+        [{ id: 11, line: 1, sample: { x: 0, y: 0, width: 1, height: 1 }, foreground: [255, 255, 255, 1] }]));
     writeContrastCapture(mixedPairs, "webkit-valid", original, opaque,
       details("webkit-valid", "foreground-leak-check-complete"));
     writeContrastCapture(mixedPairs, "webkit-invalid", original, damaged,
@@ -734,6 +984,15 @@ test("contrast capture CLI summarizes nested artifact directories and fails on a
     writeFileSync(incompletePath, JSON.stringify(incompleteManifest));
     writeContrastCapture(mixedPairs, "webkit-contradictory", original, opaque,
       details("webkit-contradictory", "foreground-leak-check-complete", "Unexpected stored capture error"));
+    writeContrastCapture(mixedPairs, "webkit-zero-width", original, opaque,
+      details("webkit-zero-width", "foreground-leak-check-complete", null,
+        [{ id: 8, line: 1, sample: { x: 0, y: 0, width: 0, height: 1 }, foreground: [255, 255, 255, 1] }]));
+    writeContrastCapture(mixedPairs, "webkit-fractional-zero-width", original, opaque,
+      details("webkit-fractional-zero-width", "foreground-leak-check-complete", null,
+        [{ id: 9, line: 1, sample: { x: 0.2, y: 0, width: 0, height: 1 }, foreground: [255, 255, 255, 1] }]));
+    writeContrastCapture(mixedPairs, "webkit-outside-frame", original, opaque,
+      details("webkit-outside-frame", "foreground-leak-check-complete", null,
+        [{ id: 10, line: 1, sample: { x: 5, y: 0, width: 1, height: 1 }, foreground: [255, 255, 255, 1] }]));
     writeFileSync(join(mixedPairs, "webkit-corrupt-capture.json"), "not JSON");
     writeFileSync(join(root, "mixed", "a11y-report", "summary.json"), "{}");
 
@@ -741,9 +1000,41 @@ test("contrast capture CLI summarizes nested artifact directories and fails on a
     const good = spawnSync(process.execPath, [cli, join(root, "good")], { encoding: "utf8" });
     assert.equal(good.status, 0, good.stderr);
     const goodReport = JSON.parse(good.stdout);
+    assert.equal(goodReport.schema, "dmr-rendered-contrast-batch-inspection/v3");
     assert.deepEqual(goodReport.summary, {
-      total: 1, inspected: 1, passed: 1, failed: 0,
+      total: 3, inspected: 3, passed: 2, notApplicable: 1, failed: 0,
+      backgroundNonOpaquePixels: 1, sampledNonOpaquePixels: 0,
+      captureAttempts: 0, attemptBackgroundNonOpaquePixels: 0, attemptSampledNonOpaquePixels: 0,
+      verificationFrames: 0, verificationBackgroundNonOpaquePixels: 0, verificationSampledNonOpaquePixels: 0,
+    });
+    const outsideSampleAlpha = goodReport.captures.find(capture => capture.scan === "webkit-alpha-outside-sample");
+    assert.equal(outsideSampleAlpha.captureIntegrityPassed, true, "alpha outside the sampled rectangle is reported but is not a sampled opacity failure");
+    assert.equal(outsideSampleAlpha.backgroundNonOpaquePixels, 1);
+    assert.equal(outsideSampleAlpha.sampledNonOpaquePixels, 0);
+    const noRanges = goodReport.captures.find(capture => capture.scan === "webkit-no-ranges");
+    assert.equal(noRanges.samplingStatus, "not-applicable");
+    assert.equal(noRanges.sampledPixelsOpaque, null);
+    assert.equal(noRanges.captureIntegrityPassed, null, "empty filtered tiles are unknown, never a green capture pass");
+    const singleNoRanges = spawnSync(process.execPath, [cli, join(goodPairs, noRangesFiles.capture)], { encoding: "utf8" });
+    assert.equal(singleNoRanges.status, 1, "a standalone capture with no sampled pixels cannot pass");
+    const singleNoRangesReport = JSON.parse(singleNoRanges.stdout);
+    assert.equal(singleNoRangesReport.schema, "dmr-rendered-contrast-inspection/v3");
+    assert.equal(singleNoRangesReport.captureIntegrityPassed, null);
+
+    const noDataRoot = join(root, "no-data");
+    const noDataPairs = join(noDataRoot, "a11y-report", "paint-pairs");
+    mkdirSync(noDataPairs, { recursive: true });
+    writeContrastCapture(noDataPairs, "webkit-only-no-ranges", original, opaque,
+      details("webkit-only-no-ranges", "foreground-leak-check-complete", null, []));
+    const noData = spawnSync(process.execPath, [cli, noDataRoot], { encoding: "utf8" });
+    assert.equal(noData.status, 1, "a batch with no sampled captures cannot pass");
+    const noDataReport = JSON.parse(noData.stdout);
+    assert.equal(noDataReport.errors[0].code, "no-sampled-captures");
+    assert.deepEqual(noDataReport.summary, {
+      total: 1, inspected: 1, passed: 0, notApplicable: 1, failed: 0,
       backgroundNonOpaquePixels: 0, sampledNonOpaquePixels: 0,
+      captureAttempts: 0, attemptBackgroundNonOpaquePixels: 0, attemptSampledNonOpaquePixels: 0,
+      verificationFrames: 0, verificationBackgroundNonOpaquePixels: 0, verificationSampledNonOpaquePixels: 0,
     });
 
     const emptyRoot = join(root, "empty");
@@ -757,16 +1048,54 @@ test("contrast capture CLI summarizes nested artifact directories and fails on a
       message: `No *-capture.json manifests found in ${emptyRoot}`,
     }]);
     assert.deepEqual(emptyReport.summary, {
-      total: 0, inspected: 0, passed: 0, failed: 0,
+      total: 0, inspected: 0, passed: 0, notApplicable: 0, failed: 0,
       backgroundNonOpaquePixels: 0, sampledNonOpaquePixels: 0,
+      captureAttempts: 0, attemptBackgroundNonOpaquePixels: 0, attemptSampledNonOpaquePixels: 0,
+      verificationFrames: 0, verificationBackgroundNonOpaquePixels: 0, verificationSampledNonOpaquePixels: 0,
     });
+
+    // Even if a future retry leaves a clean final pair, an earlier non-opaque
+    // sampled attempt remains a strict failure, not a recoverable PASS.
+    const recoveredPairs = join(root, "recovered", "a11y-report", "paint-pairs");
+    mkdirSync(recoveredPairs, { recursive: true });
+    const { createHash } = await import("node:crypto");
+    const attemptFile = (name, bytes) => {
+      writeFileSync(join(recoveredPairs, name), bytes);
+      return { file: name, sha256: createHash("sha256").update(bytes).digest("hex") };
+    };
+    const earlier = attemptFile("webkit-recovered-attempt-0.png", damaged);
+    const final = attemptFile("webkit-recovered-attempt-1.png", opaque);
+    const recoveredDetails = details("webkit-recovered-alpha", "foreground-leak-check-complete");
+    recoveredDetails.phase = "scroll-recompose";
+    recoveredDetails.captureAttempts = [
+      { ...earlier, phase: "foreground-mask", status: "foreground-leak-check-complete", leakedBoxIds: [7] },
+      { ...final, phase: "scroll-recompose", status: "foreground-leak-check-complete", leakedBoxIds: [] },
+    ];
+    writeContrastCapture(recoveredPairs, "webkit-recovered-alpha", original, opaque, recoveredDetails);
+    const recovered = spawnSync(process.execPath, [cli, join(root, "recovered")], { encoding: "utf8" });
+    assert.equal(recovered.status, 1, "a later opaque retry cannot erase a prior alpha=254 sampled frame");
+    const recoveredReport = JSON.parse(recovered.stdout);
+    assert.deepEqual(recoveredReport.summary, {
+      total: 1, inspected: 1, passed: 0, notApplicable: 0, failed: 1,
+      backgroundNonOpaquePixels: 0, sampledNonOpaquePixels: 0,
+      captureAttempts: 2, attemptBackgroundNonOpaquePixels: 1, attemptSampledNonOpaquePixels: 1,
+      verificationFrames: 0, verificationBackgroundNonOpaquePixels: 0, verificationSampledNonOpaquePixels: 0,
+    });
+    const recoveredCapture = recoveredReport.captures[0];
+    assert.equal(recoveredCapture.isolationPassed, true, "the final leak list is valid and empty");
+    assert.equal(recoveredCapture.captureAttemptsPassed, false, "intermediate sampled opacity is still fail-closed");
+    assert.equal(recoveredCapture.captureIntegrityPassed, false);
+    assert.equal(recoveredCapture.captureAttempts[0].anomalousRanges[0].firstNonOpaque.alpha, 254);
+    assert.equal(recoveredCapture.captureAttempts[1].integrityValidated, true);
 
     const mixed = spawnSync(process.execPath, [cli, join(root, "mixed")], { encoding: "utf8" });
     assert.equal(mixed.status, 1, mixed.stderr);
     const mixedReport = JSON.parse(mixed.stdout);
     assert.deepEqual(mixedReport.summary, {
-      total: 5, inspected: 4, passed: 1, failed: 4,
+      total: 8, inspected: 7, passed: 1, notApplicable: 0, failed: 7,
       backgroundNonOpaquePixels: 1, sampledNonOpaquePixels: 1,
+      captureAttempts: 0, attemptBackgroundNonOpaquePixels: 0, attemptSampledNonOpaquePixels: 0,
+      verificationFrames: 0, verificationBackgroundNonOpaquePixels: 0, verificationSampledNonOpaquePixels: 0,
     });
     const invalid = mixedReport.captures.find(capture => capture.scan === "webkit-invalid");
     assert.equal(invalid.captureIntegrityPassed, false);
@@ -783,6 +1112,18 @@ test("contrast capture CLI summarizes nested artifact directories and fails on a
     const corrupt = mixedReport.captures.find(capture => capture.manifest.endsWith("webkit-corrupt-capture.json"));
     assert.equal(corrupt.captureIntegrityPassed, false);
     assert.match(corrupt.error, /JSON/);
+    for (const [scan, reason] of [
+      ["webkit-zero-width", "zero-area"],
+      ["webkit-fractional-zero-width", "zero-area"],
+      ["webkit-outside-frame", "outside-frame"],
+    ]) {
+      const invalidSample = mixedReport.captures.find(capture => capture.scan === scan);
+      assert.equal(invalidSample.captureIntegrityPassed, false, `${scan} must not become a green no-data capture`);
+      assert.equal(invalidSample.samplingStatus, "invalid");
+      assert.equal(invalidSample.checkedPixels, 0);
+      assert.equal(invalidSample.unmeasuredRanges, 1);
+      assert.deepEqual(invalidSample.samplingIssues.map(issue => issue.reason), [reason]);
+    }
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 

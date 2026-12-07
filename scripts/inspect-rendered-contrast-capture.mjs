@@ -36,25 +36,47 @@ function inspectDirectory(directory) {
         tile: report.tile,
         phase: report.phase,
         status: report.status,
+        captureUnavailable: report.captureUnavailable,
         captureError: report.captureError,
         leakedBoxIds: report.leakedBoxIds,
         backgroundNonOpaquePixels: report.background.alpha.nonOpaquePixels,
         sampledRanges: report.sampledRanges.length,
+        checkedPixels: report.sampledRanges.reduce((sum, range) => sum + range.checkedPixels, 0),
+        unmeasuredRanges: report.samplingIssues.length,
+        samplingStatus: report.samplingStatus,
+        samplingIssues: report.samplingIssues.slice(0, 20),
         sampledNonOpaquePixels: report.sampledNonOpaquePixels,
+        sampledPixelsOpaque: report.sampledPixelsOpaque,
         isolationPassed: report.isolationPassed,
         captureIntegrityPassed: report.captureIntegrityPassed,
         anomalousRangeCount: anomalousRanges.length,
         anomalousRanges: anomalousRanges.slice(0, 20)
           .map(({ id, line, sample, nonOpaquePixels, minimumAlpha, firstNonOpaque }) =>
             ({ id, line, sample, nonOpaquePixels, minimumAlpha, firstNonOpaque })),
+        captureAttemptsPassed: report.captureAttemptsPassed,
+        captureAttemptCount: report.captureAttempts.length,
+        attemptBackgroundNonOpaquePixels: report.attemptBackgroundNonOpaquePixels,
+        attemptSampledNonOpaquePixels: report.attemptSampledNonOpaquePixels,
+        captureAttempts: report.captureAttempts,
+        verificationFramesPassed: report.verificationFramesPassed,
+        verificationFrameCount: report.verificationFrames.length,
+        verificationBackgroundNonOpaquePixels: report.verificationBackgroundNonOpaquePixels,
+        verificationSampledNonOpaquePixels: report.verificationSampledNonOpaquePixels,
+        verificationFrames: report.verificationFrames,
       };
     } catch (error) {
       return { manifest, captureIntegrityPassed: false, error: error.message };
     }
   });
-  const passed = captures.filter(capture => capture.captureIntegrityPassed).length;
+  const passed = captures.filter(capture => capture.captureIntegrityPassed === true).length;
+  const notApplicable = captures.filter(capture => capture.captureIntegrityPassed === null).length;
+  const failed = captures.filter(capture => capture.captureIntegrityPassed !== true && capture.captureIntegrityPassed !== null).length;
+  if (captures.length > 0 && passed === 0 && failed === 0) errors.push({
+    code: "no-sampled-captures",
+    message: `No capture in ${directory} contains a non-empty sampled range`,
+  });
   return {
-    schema: "dmr-rendered-contrast-batch-inspection/v1",
+    schema: "dmr-rendered-contrast-batch-inspection/v3",
     directory,
     errors,
     captures,
@@ -62,9 +84,16 @@ function inspectDirectory(directory) {
       total: captures.length,
       inspected: captures.filter(capture => !capture.error).length,
       passed,
-      failed: captures.length - passed,
+      notApplicable,
+      failed,
       backgroundNonOpaquePixels: captures.reduce((sum, capture) => sum + (capture.backgroundNonOpaquePixels ?? 0), 0),
       sampledNonOpaquePixels: captures.reduce((sum, capture) => sum + (capture.sampledNonOpaquePixels ?? 0), 0),
+      captureAttempts: captures.reduce((sum, capture) => sum + (capture.captureAttemptCount ?? 0), 0),
+      attemptBackgroundNonOpaquePixels: captures.reduce((sum, capture) => sum + (capture.attemptBackgroundNonOpaquePixels ?? 0), 0),
+      attemptSampledNonOpaquePixels: captures.reduce((sum, capture) => sum + (capture.attemptSampledNonOpaquePixels ?? 0), 0),
+      verificationFrames: captures.reduce((sum, capture) => sum + (capture.verificationFrameCount ?? 0), 0),
+      verificationBackgroundNonOpaquePixels: captures.reduce((sum, capture) => sum + (capture.verificationBackgroundNonOpaquePixels ?? 0), 0),
+      verificationSampledNonOpaquePixels: captures.reduce((sum, capture) => sum + (capture.verificationSampledNonOpaquePixels ?? 0), 0),
     },
   };
 }
@@ -82,8 +111,8 @@ if (!inputPath || extra.length) {
     console.log(JSON.stringify(report, null, 2));
     // Capture-integrity output is intentionally separate from a contrast verdict.
     const passed = "summary" in report
-      ? report.summary.failed === 0 && report.errors.length === 0
-      : report.captureIntegrityPassed;
+      ? report.summary.failed === 0 && report.summary.passed > 0 && report.errors.length === 0
+      : report.captureIntegrityPassed === true;
     if (!passed) process.exitCode = 1;
   } catch (error) {
     console.error(error.stack ?? error);

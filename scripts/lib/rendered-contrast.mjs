@@ -1,7 +1,7 @@
 // A finite rendered-background bound, not an axe-incomplete waiver or WCAG certificate.
 import { PNG } from "pngjs";
 import { createHash } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { rectangleContrast } from "./contrast-pixels.mjs";
 
 // Scoped axe scans only need tiles intersecting their own live text ranges.
@@ -497,8 +497,26 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
             issue: issue ?? null,
             backgroundExplainable,
           }));
+          const captureAttempts = [];
+          let previousCaptureAttempt = null;
           const checkBackground = (bytes, phase) => {
             const browser = page.context().browser();
+            if (previousCaptureAttempt) {
+              const index = captureAttempts.length;
+              const file = `${name}-attempt-${index}.png`;
+              // Preserve the previous raw frame immediately before the primary
+              // pair is replaced by this attempt; ordinary one-shot captures
+              // keep only their existing background PNG.
+              writeFileSync(`${directory}/${file}`, previousCaptureAttempt.bytes);
+              previousCaptureAttempt.descriptor.file = file;
+              captureAttempts.push({ ...previousCaptureAttempt.descriptor });
+            }
+            const attempt = {
+              file: `${name}-background.png`,
+              sha256: createHash("sha256").update(bytes).digest("hex"),
+              phase,
+              status: "validation-pending",
+            };
             const details = status => ({
               scan: id,
               browser: browser?.browserType().name() ?? "unknown",
@@ -509,20 +527,25 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
               scroll: snapshot.scroll,
               viewport: { width: snapshot.width, height: snapshot.height },
               boxes: diagnosticBoxes,
+              captureAttempts: captureAttempts.map(item => ({ ...item })),
             });
             // Write before PNG decoding and pixel validation. If either throws,
             // replace only the manifest status and rethrow the original failure.
             writeContrastCapture(directory, name, original, bytes, details("validation-pending"));
             try {
               const leakedIds = leaked(PNG.sync.read(bytes), snapshot.boxes);
+              attempt.status = "foreground-leak-check-complete";
+              attempt.leakedBoxIds = leakedIds;
               backgroundCapture = writeContrastCapture(directory, name, original, bytes, {
                 ...details("foreground-leak-check-complete"), leakedBoxIds: leakedIds,
               });
+              previousCaptureAttempt = { descriptor: attempt, bytes };
               return leakedIds;
             } catch (error) {
+              attempt.status = "background-validation-error";
+              attempt.error = { name: error.name ?? "Error", message: String(error.message ?? error) };
               backgroundCapture = writeContrastCapture(directory, name, original, bytes, {
-                ...details("background-validation-error"),
-                error: { name: error.name ?? "Error", message: String(error.message ?? error) },
+                ...details("background-validation-error"), error: attempt.error,
               });
               throw error;
             }
@@ -577,6 +600,32 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
           const ids = [...new Set(suspects.map(box => box.id))];
           const before = suspects.map(box => ({ id: box.id, line: box.line, minimum: bounds.get(box).minimum }));
           const captures = [];
+          const verificationBoxes = suspects.map(({ id: boxId, line, rect, sample, foreground, threshold }) => ({
+            id: boxId, line, rect, sample, foreground, threshold,
+          }));
+          const verificationFrameDescriptors = () => captures.map((frame, pass) => ({
+            file: `${name}-${pass}-verified.png`,
+            sha256: createHash("sha256").update(frame).digest("hex"),
+            phase: `verification-${pass}`,
+          }));
+          const recordVerificationFailure = (index, bytes, error, captureUnavailable = false) => {
+            const browser = page.context().browser();
+            writeContrastCapture(directory, `${name}-${index}-verification`, original, bytes, {
+              scan: id,
+              browser: browser?.browserType().name() ?? "unknown",
+              browserVersion: browser?.version() ?? "unknown",
+              tile,
+              phase: captureUnavailable ? `verification-${index}-capture-error` : `verification-${index}`,
+              status: "background-validation-error",
+              error: { name: error.name ?? "Error", message: String(error.message ?? error) },
+              ...(captureUnavailable ? { captureUnavailable: true } : {}),
+              viewport: { width: snapshot.width, height: snapshot.height },
+              boxes: verificationBoxes,
+              verificationFrames: verificationFrameDescriptors(),
+            });
+          };
+          let currentVerificationPass = 0;
+          let verificationCaptureUnavailable = false;
           try {
             // Reuse the same conservative mask as the first capture. Hide only
             // owners proven not to paint their own background/pseudo-elements;
@@ -589,13 +638,21 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
             await page.evaluate(maskTextPaint, state);
             await page.evaluate(hardMaskTextPaint, state);
             for (const pass of [0, 1]) {
+              currentVerificationPass = pass;
               // A promoted layer can keep the previous frame even after a transparent
               // fill. The second pass nudges the scroll by one pixel and restores it,
               // which forces a real recomposite without touching styles or layout.
               if (pass === 1) await page.evaluate(() => { const y = scrollY; scrollTo({ top: y + 1, behavior: "instant" });
                 scrollTo({ top: y, behavior: "instant" }); });
               await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-              captures.push(await page.screenshot());
+              let verified;
+              try { verified = await page.screenshot(); }
+              catch (error) {
+                verificationCaptureUnavailable = true;
+                throw error;
+              }
+              writeFileSync(`${directory}/${name}-${captures.length}-verified.png`, verified);
+              captures.push(verified);
               const moved = await page.evaluate(changedTextGeometry, state);
               captureTrace.push({ tile, phase: `verification-${pass}`, scroll: await page.evaluate(() => scrollY), moved: moved.length });
               if (moved.length) {
@@ -605,6 +662,11 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
                 }
               }
             }
+          } catch (error) {
+            const frameCaptured = captures.length > currentVerificationPass;
+            recordVerificationFailure(currentVerificationPass, captures.at(-1) ?? background, error,
+              verificationCaptureUnavailable && !frameCaptured);
+            throw error;
           } finally {
             await page.evaluate(restoreTextPaint, state);
             await page.evaluate(s => {
@@ -612,13 +674,29 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
               delete s.beforeVerificationVisibleIds;
             }, state);
           }
-          const read = (bytes, name) => {
+          const read = bytes => {
             const png = PNG.sync.read(bytes);
             if (png.width !== snapshot.width || png.height !== snapshot.height) throw new Error("Pixel/viewport scale mismatch in a verification capture");
-            writeFileSync(`${directory}/${name}-verified.png`, bytes);
             return new Map(suspects.map(box => [box, rectangleContrast(png, box.sample, box.foreground)]));
           };
-          const passes = captures.map((bytes, index) => read(bytes, `${name}-${index}`));
+          const passes = [];
+          for (const [index, bytes] of captures.entries()) {
+            try { passes.push(read(bytes)); }
+            catch (error) {
+              // Keep a manifest for the exact verification frame that failed.
+              // The raw files for both passes were saved at screenshot time, and
+              // opacity assertions below remain fail-closed at alpha === 255.
+              recordVerificationFailure(index, bytes, error);
+              throw error;
+            }
+          }
+          // Link every validated verification frame to the primary capture so
+          // clean runs are inspectable too; failures already have their own
+          // fail-closed sidecar written before the original error is rethrown.
+          const primaryManifestPath = `${directory}/${backgroundCapture.capture}`;
+          const primaryManifest = JSON.parse(readFileSync(primaryManifestPath, "utf8"));
+          primaryManifest.verificationFrames = verificationFrameDescriptors();
+          writeFileSync(primaryManifestPath, JSON.stringify(primaryManifest, null, 2));
           // Keep the highest of the two: a capture that still contains the glyphs can
           // only measure lower than the same capture without them.
           const applied = [];
