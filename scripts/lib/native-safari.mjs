@@ -57,7 +57,9 @@ export async function waitForStableNativeTarget(read, { timeout = 45000, now = D
     if (stable >= 2) return target;
     await pause();
   }
-  const error = new Error("Native target did not settle or remained occluded");
+  const lastDiag = recent.at(-1);
+  const diagSummary = lastDiag ? ` (obs=${observations}, ready=${lastDiag.ready}, stable=${lastDiag.stableMatches}, conditions=${JSON.stringify(lastDiag.conditions)})` : "";
+  const error = new Error(`Native target did not settle or remained occluded${diagSummary}`);
   error.nativeTargetDiagnostics = { timeoutMs: timeout, elapsedMs: Math.max(0, now() - started), observations, recent };
   throw error;
 }
