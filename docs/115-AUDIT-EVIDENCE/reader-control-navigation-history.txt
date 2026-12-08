@@ -1,0 +1,113 @@
+Reader control under the reader's own navigation, history and focus
+(extension of scripts/reader-control-audit.mjs; the #167 assignment 7509598404)
+
+Branch: arena/9b33a47f-deepmoviereview (VECTOR). Product build of this branch: be35e98 (the gate
+script itself is the working-tree version measured here). Read-only for every other ref.
+2026-12-08, 15:20-15:37 UTC. Chromium 158.0.8127.0 (headless), playwright-core 1.64.1, Node 24.19.0.
+Gate: 21 cases, 3 rounds per case, reduced motion, 1280x800 and 390x844 touch.
+Servers: this branch on 3216, the final reconciled tree 6526f11d on 3215 (production builds).
+
+1. Verdicts - identical on both builds
+  case                          phase / input               expected  this branch   6526f11d
+  no-input                      none                        kept      kept 3/3     kept 3/3
+  wheel-font-blocked            font-blocked / wheel        kept      kept 3/3     kept 3/3
+  navigation-font-blocked       font-blocked / wheel        kept      kept 3/3     kept 3/3
+  wheel-during-hold             hold / wheel                kept      kept 3/3     kept 3/3
+  swipe-during-hold             hold / swipe                kept      kept 3/3     kept 3/3
+  tab-during-hold               hold / tab                  kept      kept 3/3     kept 3/3
+  pagedown-during-hold          hold / pagedown             kept      kept 3/3     kept 3/3
+  hashchange-during-hold        hold / hashchange           kept      kept 3/3     kept 3/3
+  wheel-before-hydration        pre-hydration / wheel       kept      lost 0/3     lost 0/3
+  hashchange-before-hydration   pre-hydration / hashchange  kept      kept 3/3     kept 3/3
+  pagedown-before-hydration     pre-hydration / pagedown    kept      lost 0/3     lost 0/3
+  tab-before-hydration          pre-hydration / tab         kept      lost 0/3     lost 0/3
+  swipe-before-hydration        pre-hydration / swipe       kept      lost 0/3     lost 0/3
+  control-no-fragment           plain / wheel               kept      kept 3/3     kept 3/3
+  control-hostile-rollback      settled / wheel             lost      lost 3/3     lost 3/3
+  control-guards-neutralized    font-blocked / wheel        lost      lost 3/3     lost 3/3
+  history-back                  history                     kept      lost 0/3     lost 0/3
+  reload                        history                     kept      lost 0/3     lost 0/3
+  history-back-same-document    history-same-document       kept      kept 3/3     kept 3/3
+  control-history-no-anchor     history                     kept      kept 3/3     kept 3/3
+  control-history-hostile       history                     lost      lost 3/3     lost 3/3
+  63 runs each, 18 not as expected, 0 harness errors, 0 runs with page errors; exit 1 on both.
+  The twelve earlier cases keep the verdicts of reader-control-candidate-160.txt.
+
+2. Navigation and focus during the hold - kept
+  hashchange-during-hold  location.hash = "truman-article-method" while the hold is active:
+    scrollY 17612 -> 1287 -> 1287; the new line at 182.5px (line 182px), the line the hold was
+    for 16507px away; no script scroll after the navigation; settled 0ms after the hashchange.
+    This branch publishes settled/hashchange, aims 0.
+  hashchange-before-hydration  the same navigation with the page's scripts held (13 deferred
+    requests): scrollY 17612 -> 1287 -> 1287. The hold mounts after hydration on the fragment
+    the reader chose (holding at ~2.2s, settled at ~5.0s), settled/deadline, aims 0; no script
+    scroll after the navigation.
+  tab-during-hold  12 presses: scrollY 17612 -> 20981 -> 20981; focus stays on summary.
+    "Подробнее в аналитическом досье"; settled/input/keydown, aims 0.
+  pagedown-during-hold  scrollY 17612 -> 18236 -> 18236; settled/input/keydown, aims 1.
+  The same inputs before hydration are lost 0/3 on both builds (wheel 600px, PageDown 624px,
+  Tab 3369px, swipe 605-660px), settled/deadline with aims 1 on this branch.
+
+3. History - a second loss of reader control, with no input in the document at all
+  history-back  The reader leaves the landing line by wheel (17612 -> 18212, 600px past it),
+    opens /films, and returns with Back. The document is a fresh load (navigation type
+    back_forward, pageshow persisted=false); the browser restores 18212 (sampled 0.42-0.57s
+    after the navigation starts, before the hold acts); the anchor's
+    scrollIntoView(p#truman-article-camera-film) at 0.76-0.95s takes it back to 17612
+    (target 182.3px on the 182px line). This branch publishes settled/deadline, aims 1;
+    6526f11d publishes no signal. Lost 3/3 on both builds.
+  reload  The same with navigation type reload. Lost 3/3 on both builds.
+  Mixed geometry  In the runs where the first document had the narrowed reading column
+    (564.48px), the restored document was either at the same offset (19122, target 1509.7px
+    above the viewport) or at the same place relative to the line (18184, 571.7px past against
+    600.2px); the override followed in both. The detector accepts the same offset, the same
+    place within 50px, or the bottom of a document that cannot reach the reader's offset.
+  history-back-same-document (contrast)  The reader leaves the line, changes the fragment and
+    returns with Back inside the same document. Chromium re-runs the fragment navigation
+    instead of restoring (17612 / 18522, line 0.3 / -0.2px); no page script scrolls after the
+    popstate; kept 3/3 on both. The reader's place is lost there by the browser, not by the page.
+  Controls  control-history-no-anchor (no fragment: Back restores 600, no script scroll) kept
+    3/3; control-history-hostile (the same, then window.scrollTo(0, 300) after the restoration)
+    lost 3/3 on both.
+
+4. A hole in the detector, found by the new control and closed
+  In Chromium window.scrollTo, window.scrollBy and window.scroll are own properties of the
+  global object and are not the functions on Window.prototype. The instrument wrapped only the
+  prototype, so a page script calling window.scrollTo(0, y) was not logged; the first run of
+  control-history-hostile was reported "kept" for that reason. The instrument now wraps the own
+  properties as well, and Element.prototype.scrollIntoViewIfNeeded. Every report lists what was
+  wrapped: scrollIntoView, scrollIntoViewIfNeeded, element.scrollTo, element.scrollBy,
+  window.scrollTo, window.scrollBy, window.scroll, scrollTop.
+  Effect on the evidence already published: none of the measured scrolls changes. The anchor
+  lands with Element.scrollIntoView, which was always logged, and the earlier hostile control
+  used scrollIntoView. What changes is the detector's falsifiability for window-level scrolls.
+
+5. The final reconciled tree 6526f11d, measured rather than inferred
+  With the twelve-case gate (before this extension): 36 runs, 12 not as expected, 0 harness
+  errors, 0 runs with page errors. The tree's own scripts/canonical-reader-audit.mjs (the
+  candidate's blob 54477ab1): 91 of 91 journeys passed, 0 errors, 0 known defects, and not one
+  mention of readerAnchor in its report. The tree's own reader gate is green while early input
+  is rolled back 12/12 and the restored position is overridden 6/6.
+
+6. Not established
+  - bfcache: pageshow.persisted was false in every run. A bfcache restore does not re-run the
+    effect, so the outcome would differ; not measured in this harness.
+  - Engines and devices: headless Chromium only; the fragment change is location.hash, not a
+    trusted click (at 1280x800 all ten in-page links to other sections have zero size at the
+    landing line).
+  - Whether the product should leave a restored position alone is the owner's decision. The
+    navigation type is readable in the effect (performance.getEntriesByType("navigation")[0].type
+    is "back_forward" or "reload"); nothing in the product was changed.
+  - Observer cleanup after stop() is not covered by this gate (SEXTANT's probe is).
+  - The narrowed reading column appeared in 11 of 63 runs on this branch and 10 of 63 on
+    6526f11d; this gate says nothing about its rate (audit doc section 15).
+  - #167 is not closed.
+
+7. Reproduction
+  READER_CONTROL_ROUNDS=3 READER_CONTROL_REPORT=/tmp/rc-full-3216.json \
+    node scripts/reader-control-audit.mjs http://127.0.0.1:3216
+  READER_CONTROL_ROUNDS=3 READER_CONTROL_REPORT=/tmp/rc-full-3215.json \
+    node scripts/reader-control-audit.mjs http://127.0.0.1:3215
+  Raw outputs: /tmp/rc-full-3216.txt, /tmp/rc-full-3215.txt, /tmp/rc-full-3216.json,
+  /tmp/rc-full-3215.json, /tmp/rc-final.txt (12 cases on 6526f11d), /tmp/canonical-final.log
+  (ephemeral).

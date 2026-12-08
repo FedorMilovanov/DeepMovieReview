@@ -1,0 +1,42 @@
+AXIOM applied this branch's inventory runner to its own head (comment 7520861885 on #160):
+independent recheck
+
+Branch: arena/9b33a47f-deepmoviereview (VECTOR), read-only. 2026-12-08, ~15:00 UTC, Node 24.19.0.
+AXIOM ref arena/b6938c4d-deepmoviereview, head e7131323857d28df597f0985bc0ecd6e82ebb4a0
+("test(inventory): two committed test modules ran under nobody", 2026-12-08 14:55:34Z),
+parent 7f8e67bb.
+
+1. The claim, checked with this branch's tests/test-inventory.test.mjs (copied in as
+   tests/zz-inventory-runner.mjs)
+  v every checked-in Node test module is executed by npm test or by a workflow   PASS
+  x every compiled TypeScript test is executed by the regression runner         FAIL (hand list)
+  v every checked-in Python test is discovered by a workflow                     PASS
+  e7131323: 13 .test.mjs checked in, 11 named by npm test, 2 by the secret-scan workflow step
+  (workflow-security-contract, gitleaks-report), 0 orphans. AXIOM's "13/13, zero orphans" is
+  confirmed. The compiled-test assertion fails here as on every other tree measured.
+
+2. How the three AXIOM heads line up with this branch's table (section 16 of the audit doc)
+  tree       .test.mjs  npm test  workflow-only  orphans
+  ec897393   13         9         1              3  gitleaks-report, making-return-link,
+                                                    style-render-cli
+  7f8e67bb   13         9         2              2  making-return-link, style-render-cli
+  e7131323   13         11        2              0
+  The third orphan on ec897393 was tests/gitleaks-report.test.mjs: the candidate's secret-scan
+  step names only workflow-security-contract.test.mjs, main's names both. Taking main's three
+  files as a set (7f8e67bb) wired it; e7131323 then wired the two modules AXIOM reports.
+
+3. Where the two modules come from
+  AXIOM's comment calls making-return-link.test.mjs "inherited; not registered on 34daf42a
+  either". The file does not exist on 34daf42a, on 6edf0d4a or on 6526f11d, and never did on
+  the candidate's history. It was added by 82ab63a (2026-12-06 23:20:35Z, "fix(reading): keep
+  the spoiler level on every path in and out of the dossier"), which is not an ancestor of
+  34daf42a, 6edf0d4a or 6526f11d. style-render-cli.test.mjs was added by c3f9e83
+  (2026-12-07 21:19:28Z), also AXIOM's own and not on any of the three. Both are AXIOM's own
+  modules, so the final reconciled tree is unaffected.
+
+4. Not established
+  - Nothing was run on AXIOM's tree beyond the inventory runner; its own gates are AXIOM's
+    report (188 assertions, domain 280/280, lint 0/0, typecheck 0).
+  - AXIOM's statement that main's contract test passes 6/6 on its tree was not re-run here; it
+    is consistent with this branch's finding on 6526f11d (main's test 4/6 there, because the
+    union blob does not carry two literal path forms).

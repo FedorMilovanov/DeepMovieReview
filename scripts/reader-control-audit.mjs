@@ -22,6 +22,17 @@
  * neutralised. Both must be reported as a loss of control. A third control
  * runs the same input on a URL without a fragment, where no anchor exists.
  *
+ * The reader's own navigation and history are driven as well. A fragment
+ * change during the hold, and one before hydration, must end the hold at once
+ * and never bring the page back to the line the reader left; Tab and PageDown
+ * during the hold must be answered like any other input. A return by Back or
+ * reload is different in kind: the browser restores the position the reader
+ * had, and the hold of the fresh document cannot tell that position from a
+ * mis-landing. Re-landing the fragment on top of it takes the reader's place
+ * away with no input at all, so the restored position is sampled before the
+ * hold can act. The same return on a URL without a fragment, with and without
+ * a hostile scroll owner, keeps that detector falsifiable.
+ *
  * `navigation-font-blocked` is the scenario behind the source-level race
  * hypothesis on the HashLanding candidate (stop() does not disconnect the
  * local observer; the deferred fonts callback writes the shared frame without
@@ -36,7 +47,8 @@
  * inline `scroll-behavior`, and the release reason is reported as unavailable
  * instead of being guessed.
  *
- * This gate is red while the product overrides input that precedes hydration.
+ * This gate is red while the product overrides input that precedes hydration
+ * and while it re-lands a fragment over a position the browser restored.
  * That is the honest state: it is not quarantined.
  *
  * Usage: node scripts/reader-control-audit.mjs [BASE_URL]
@@ -59,24 +71,42 @@ const plainLink = `${base}/films/the-truman-show?spoilers=full`;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 /** Runs before any page script: every programmatic scroll and every input is logged. */
-const instrument = () => {
-  const log = (window.__rc = { scrolls: [], inputs: [], signal: [] });
+const instrument = (targetId) => {
+  const log = (window.__rc = { scrolls: [], inputs: [], signal: [], wrapped: [] });
   const describe = element => (element === window || element === document.documentElement || element === document.body || element === document.scrollingElement
     ? "document"
     : `${element.tagName.toLowerCase()}${element.id ? `#${element.id}` : ""}`);
+  // How far the fragment target is from its landing line at this moment:
+  // negative means the reader is past the line.
+  const lineDistance = () => {
+    const target = document.getElementById(targetId);
+    if (!target) return null;
+    const expected =
+      (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) +
+      (parseFloat(getComputedStyle(target).scrollMarginBlockStart) || 0);
+    return Math.round((target.getBoundingClientRect().top - expected) * 10) / 10;
+  };
   const wrap = (owner, name, label) => {
     const original = owner[name];
     if (typeof original !== "function") return;
     owner[name] = function (...args) {
-      log.scrolls.push({ now: performance.now(), api: label, target: describe(this), y: window.scrollY });
+      log.scrolls.push({ now: performance.now(), api: label, target: describe(this), y: window.scrollY, line: lineDistance() });
       return original.apply(this, args);
     };
+    log.wrapped.push(label);
   };
   wrap(Element.prototype, "scrollIntoView", "scrollIntoView");
+  wrap(Element.prototype, "scrollIntoViewIfNeeded", "scrollIntoViewIfNeeded");
   wrap(Element.prototype, "scrollTo", "element.scrollTo");
   wrap(Element.prototype, "scrollBy", "element.scrollBy");
-  wrap(Window.prototype, "scrollTo", "window.scrollTo");
-  wrap(Window.prototype, "scrollBy", "window.scrollBy");
+  // `window.scrollTo` is an own property of the global object in Chromium and
+  // is not the function on `Window.prototype`: wrapping the prototype alone
+  // misses `window.scrollTo(0, y)`. Measured, not assumed; the negative
+  // control `control-history-hostile` scrolls through that path.
+  for (const name of ["scrollTo", "scrollBy", "scroll"]) {
+    if (Object.getOwnPropertyDescriptor(window, name)?.value) wrap(window, name, `window.${name}`);
+    else wrap(Window.prototype, name, `window.${name}`);
+  }
   const scrollTop = Object.getOwnPropertyDescriptor(Element.prototype, "scrollTop");
   if (scrollTop?.set) {
     Object.defineProperty(Element.prototype, "scrollTop", {
@@ -84,14 +114,16 @@ const instrument = () => {
       enumerable: scrollTop.enumerable,
       get: scrollTop.get,
       set(value) {
-        log.scrolls.push({ now: performance.now(), api: "scrollTop", target: describe(this), y: window.scrollY });
+        log.scrolls.push({ now: performance.now(), api: "scrollTop", target: describe(this), y: window.scrollY, line: lineDistance() });
         return scrollTop.set.call(this, value);
       },
     });
+    log.wrapped.push("scrollTop");
   }
-  for (const type of ["wheel", "keydown", "touchstart", "pointerdown"]) {
+  for (const type of ["wheel", "keydown", "touchstart", "pointerdown", "hashchange", "popstate", "pageshow"]) {
     window.addEventListener(type, event => log.inputs.push({
       type, now: performance.now(), trusted: event.isTrusted, deltaY: event.deltaY ?? null, key: event.key ?? null, y: window.scrollY,
+      persisted: event.persisted ?? null,
     }), { capture: true, passive: true });
   }
   // Is a landing being held right now?
@@ -147,13 +179,23 @@ const cases = [
   { name: "navigation-font-blocked", phase: "font-blocked", input: "wheel", expect: "kept", navigateTo: "truman-article-camera-show" },
   { name: "wheel-during-hold", phase: "hold", input: "wheel", expect: "kept" },
   { name: "swipe-during-hold", phase: "hold", input: "swipe", expect: "kept", viewport: [390, 844], touch: true },
+  { name: "tab-during-hold", phase: "hold", input: "tab", expect: "kept" },
+  { name: "pagedown-during-hold", phase: "hold", input: "pagedown", expect: "kept" },
+  { name: "hashchange-during-hold", phase: "hold", input: "hashchange", expect: "kept", navigateTo: "truman-article-method" },
   { name: "wheel-before-hydration", phase: "pre-hydration", input: "wheel", expect: "kept" },
+  { name: "hashchange-before-hydration", phase: "pre-hydration", input: "hashchange", expect: "kept", navigateTo: "truman-article-method" },
   { name: "pagedown-before-hydration", phase: "pre-hydration", input: "pagedown", expect: "kept" },
   { name: "tab-before-hydration", phase: "pre-hydration", input: "tab", expect: "kept" },
   { name: "swipe-before-hydration", phase: "pre-hydration", input: "swipe", expect: "kept", viewport: [390, 844], touch: true },
   { name: "control-no-fragment", phase: "plain", input: "wheel", expect: "kept", url: plainLink },
   { name: "control-hostile-rollback", phase: "settled", input: "wheel", expect: "lost", hostile: true },
   { name: "control-guards-neutralized", phase: "font-blocked", input: "wheel", expect: "lost", neutralize: true },
+  // History: the reader leaves the landing line, leaves the document, and returns.
+  { name: "history-back", phase: "history", input: null, expect: "kept", leaveTo: `${base}/films` },
+  { name: "reload", phase: "history", input: null, expect: "kept", reload: true },
+  { name: "history-back-same-document", phase: "history-same-document", input: null, expect: "kept", navigateTo: "truman-article-method" },
+  { name: "control-history-no-anchor", phase: "history", input: null, expect: "kept", url: plainLink, leaveTo: `${base}/films` },
+  { name: "control-history-hostile", phase: "history", input: null, expect: "lost", url: plainLink, leaveTo: `${base}/films`, hostile: true },
 ];
 
 const snapshot = (page, id = targetId, other = null) => page.evaluate(([primary, secondary]) => {
@@ -178,6 +220,8 @@ const snapshot = (page, id = targetId, other = null) => page.evaluate(([primary,
   // Recording it keeps a final scroll position readable.
   const readingColumn = document.querySelector(".articleBody");
   return {
+    now: performance.now(),
+    nav: performance.getEntriesByType("navigation")[0]?.type ?? null,
     y: Math.round(window.scrollY * 10) / 10,
     readingMeasure: readingColumn ? getComputedStyle(readingColumn).maxWidth : null,
     ...measure(primary),
@@ -192,6 +236,7 @@ const snapshot = (page, id = targetId, other = null) => page.evaluate(([primary,
     scrolls: window.__rc.scrolls,
     inputs: window.__rc.inputs,
     signalLog: window.__rc.signal,
+    wrapped: window.__rc.wrapped,
     dropped: window.__dropped ?? [],
   };
 }, [id, other]);
@@ -208,16 +253,17 @@ async function swipe(cdp, x, from, to) {
 async function runCase(browser, spec) {
   const [width, height] = spec.viewport ?? [1280, 800];
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce", ...(spec.touch ? { hasTouch: true, isMobile: true } : {}) });
-  await context.addInitScript(instrument);
+  await context.addInitScript(instrument, targetId);
   if (spec.neutralize) await context.addInitScript(neutralizeGuards);
   let releaseJs, releaseFonts;
+  let history = null;
   const jsGate = new Promise(resolve => { releaseJs = resolve; });
   const fontGate = new Promise(resolve => { releaseFonts = resolve; });
   let heldJs = 0, heldFonts = 0;
   if (spec.phase === "pre-hydration") {
     await context.route("**/_next/static/**/*.js*", async route => { heldJs++; await jsGate; try { await route.continue(); } catch {} });
   }
-  if (["font-blocked", "hold", "settled"].includes(spec.phase)) {
+  if (["font-blocked", "hold", "settled", "history", "history-same-document"].includes(spec.phase)) {
     await context.route("**/*.woff2", async route => { heldFonts++; await fontGate; try { await route.continue(); } catch {} });
   }
   const page = await context.newPage();
@@ -242,7 +288,7 @@ async function runCase(browser, spec) {
       await page.waitForFunction(() => window.__rc.holdState() === "holding", null, { timeout: 20000 });
       await page.waitForFunction(() => document.fonts.status === "loading", null, { timeout: 10000 });
       assert.ok(heldFonts > 0, "no deferred font requests");
-    } else {
+    } else if (spec.phase === "hold" || spec.phase === "settled") {
       await page.waitForFunction(() => window.__rc.holdState() === "holding", null, { timeout: 20000 });
       await page.waitForFunction(() => document.fonts.status === "loading", null, { timeout: 10000 });
       assert.ok(heldFonts > 0, "no deferred font requests");
@@ -252,11 +298,68 @@ async function runCase(browser, spec) {
       if (spec.phase === "settled") {
         await page.waitForFunction(() => window.__rc.holdState() === "settled", null, { timeout: 15000 });
       }
+    } else if (spec.phase.startsWith("history")) {
+      if (spec.url) {
+        // No fragment: there is no hold to wait for.
+        releaseFonts();
+        await page.waitForLoadState("load");
+        await page.evaluate(() => document.fonts.ready);
+        await sleep(1500);
+      } else {
+        await page.waitForFunction(() => window.__rc.holdState() === "holding", null, { timeout: 20000 });
+        await page.waitForFunction(() => document.fonts.status === "loading", null, { timeout: 10000 });
+        assert.ok(heldFonts > 0, "no deferred font requests");
+        releaseFonts();
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForFunction(() => window.__rc.holdState() === "settled", null, { timeout: 15000 });
+        await sleep(600);
+      }
+      // The reader leaves the landing line and the document, then returns.
+      await page.mouse.move(Math.floor(width / 2), Math.floor(height / 2));
+      await page.mouse.wheel(0, 600);
+      await sleep(700);
+      history = { left: await snapshot(page, targetId), samples: [], navigation: "" };
+      if (spec.phase === "history-same-document") {
+        await page.evaluate(id => { window.location.hash = id; }, spec.navigateTo);
+        await sleep(600);
+        await page.goBack();
+        history.navigation = "Back to the previous fragment";
+      } else if (spec.reload) {
+        await page.reload({ waitUntil: "domcontentloaded" });
+        history.navigation = "a reload";
+      } else {
+        await page.goto(spec.leaveTo, { waitUntil: "load" });
+        await sleep(300);
+        await page.goBack({ waitUntil: "domcontentloaded" });
+        history.navigation = `Back from ${spec.leaveTo}`;
+      }
+      // Did the browser put the reader back where they were? Sample before
+      // the hold of the fresh document can act.
+      for (let poll = 0; poll < 40; poll++) {
+        const sample = await page.evaluate(([id]) => {
+          const target = document.getElementById(id);
+          const expected = target
+            ? (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(target).scrollMarginBlockStart) || 0)
+            : null;
+          return {
+            now: performance.now(), y: window.scrollY,
+            max: document.documentElement.scrollHeight - window.innerHeight,
+            line: target ? Math.round((target.getBoundingClientRect().top - expected) * 10) / 10 : null,
+          };
+        }, [targetId]);
+        history.samples.push(sample);
+        if (Math.abs(sample.y - history.left.y) <= 2) break;
+        await sleep(50);
+      }
+      if (!spec.url) {
+        await page.waitForFunction(() => window.__rc.holdState() === "settled", null, { timeout: 15000 }).catch(() => {});
+      }
+      await sleep(600);
     }
 
     let lineId = targetId;
-    const otherLineId = spec.navigateTo ? targetId : null;
-    if (spec.navigateTo) {
+    const otherLineId = spec.navigateTo && !spec.phase.startsWith("history") ? targetId : null;
+    if (spec.navigateTo && spec.input !== "hashchange" && !spec.phase.startsWith("history")) {
       // A second landing while the first font promise is still pending. This
       // is a same-document navigation, not a trusted click: no in-page link is
       // in view at the landing line, and both builds route a fragment change
@@ -273,6 +376,10 @@ async function runCase(browser, spec) {
         last = y;
       }
       lineId = spec.navigateTo;
+    } else if (spec.input === "hashchange") {
+      // The fragment change is the reader's input; the line it leads to is
+      // the reader's line, and the one the hold was for is the line left.
+      lineId = spec.navigateTo;
     }
     const before = await snapshot(page, lineId, otherLineId);
     let afterInput = null;
@@ -288,10 +395,16 @@ async function runCase(browser, spec) {
         for (let press = 0; press < 12; press++) await page.keyboard.press("Tab");
       } else if (spec.input === "swipe") {
         await swipe(cdp, Math.floor(width / 2), Math.floor(height * 0.7), Math.floor(height * 0.3));
+      } else if (spec.input === "hashchange") {
+        // A same-document fragment change. No in-page link to another section
+        // is in view at the landing line; both builds route a fragment change
+        // through the same `hashchange` owner.
+        await page.evaluate(id => { window.location.hash = id; }, spec.navigateTo);
       }
       await sleep(450);
       afterInput = await snapshot(page, lineId, otherLineId);
-      const trusted = afterInput.inputs.filter(event => event.trusted);
+      const relevant = spec.input === "hashchange" ? ["hashchange"] : ["wheel", "keydown", "touchstart", "pointerdown"];
+      const trusted = afterInput.inputs.filter(event => event.trusted && relevant.includes(event.type));
       inputAt = trusted.length ? trusted.at(-1).now : null;
       assert.ok(trusted.length > 0, `no trusted ${spec.input} event reached the page`);
     }
@@ -303,21 +416,70 @@ async function runCase(browser, spec) {
       releaseFonts();
       await page.evaluate(() => document.fonts.ready);
     }
-    if (spec.phase !== "plain") {
+    if (!["plain", "history", "history-same-document"].includes(spec.phase)) {
       await page.waitForFunction(() => window.__rc.holdState() === "settled", null, { timeout: 15000 }).catch(() => {});
+      await sleep(600);
     }
-    await sleep(600);
     if (spec.hostile) {
-      // A scroll owner that ignores the reader: it lands the fragment again
-      // after the signal has already published `settled`.
-      await page.evaluate(id => document.getElementById(id).scrollIntoView({ block: "start", behavior: "instant" }), targetId);
+      if (history) {
+        // A scroll owner that moves the reader after the browser restored them.
+        await page.evaluate(y => window.scrollTo(0, y), history.left.y - 300);
+      } else {
+        // A scroll owner that ignores the reader: it lands the fragment again
+        // after the signal has already published `settled`.
+        await page.evaluate(id => document.getElementById(id).scrollIntoView({ block: "start", behavior: "instant" }), targetId);
+      }
       await sleep(600);
     }
     const final = await snapshot(page, lineId, otherLineId);
 
     const problems = [];
     const notes = [];
-    if (!spec.input) {
+    if (history) {
+      const left = history.left;
+      const leftDistance = left.top === null ? null : Math.abs(left.top - left.expected);
+      const pageshow = spec.phase === "history" ? final.inputs.find(event => event.type === "pageshow") : null;
+      // The position the reader had is restored when the document is seen at
+      // it: sampled, or read from a script scroll that started from it. Same
+      // offset, or the same place relative to the fragment line when the two
+      // documents do not share a layout (measured 28.5px apart in runs where
+      // the first document had the narrowed reading column). A document that
+      // cannot reach the reader's offset restores its bottom.
+      const evidence = [];
+      const leftLine = left.top === null ? null : left.top - left.expected;
+      const max = history.samples.at(-1)?.max ?? null;
+      const atReader = (y, line) =>
+        Math.abs(y - left.y) <= 2 ||
+        (line !== null && line !== undefined && leftLine !== null && Math.abs(line - leftLine) <= 50) ||
+        (max !== null && left.y > max - 2 && y >= max - 2);
+      for (const sample of history.samples) if (atReader(sample.y, sample.line)) evidence.push({ now: sample.now });
+      for (const entry of final.scrolls) if (atReader(entry.y, entry.line)) evidence.push({ now: entry.now });
+      if (evidence.length === 0 && atReader(final.y, final.top === null ? null : final.top - final.expected)) evidence.push({ now: final.now });
+      const restored = evidence.length > 0;
+      const restoredAt = restored ? Math.min(...evidence.map(item => item.now)) : null;
+      const backAt = spec.phase === "history-same-document" ? final.inputs.filter(event => event.type === "popstate").at(-1)?.now ?? null : null;
+      const scriptScrolls = spec.phase === "history-same-document"
+        ? final.scrolls.filter(entry => backAt !== null && entry.now > backAt)
+        : restored ? final.scrolls.filter(entry => entry.now >= restoredAt) : [];
+      if (restored) {
+        notes.push(`the browser restored the reader's position (${left.y}px) after ${history.navigation}`);
+        if (scriptScrolls.length > 0) {
+          problems.push(`page script scrolled after the browser restored the reader: ${scriptScrolls.map(entry => `${entry.api}(${entry.target})`).join(", ")}`);
+        }
+        const onLine = final.top !== null && Math.abs(final.top - final.expected) <= 2;
+        if (onLine && leftDistance !== null && leftDistance > 50) {
+          problems.push(`the page ended back on the fragment line (${final.top}px) the reader had left (${Math.round(leftDistance)}px away)`);
+        }
+      } else {
+        notes.push(`the browser did not restore the reader's position (${left.y}px) after ${history.navigation}: the document is at ${final.y}px`);
+        if (scriptScrolls.length > 0) {
+          problems.push(`page script scrolled after ${history.navigation}: ${scriptScrolls.map(entry => `${entry.api}(${entry.target})`).join(", ")}`);
+        }
+      }
+      notes.push(`scrollY ${left.y} -> ${final.y}; target ${final.top}px (line ${final.expected}px); reading measure ${final.readingMeasure}`);
+      notes.push(`signal ${final.signal.state}/${final.signal.reason}, aims ${final.signal.aims}; navigation type ${final.nav ?? "same-document"}${pageshow ? `; pageshow persisted=${pageshow.persisted}` : ""}`);
+      if (final.signal.vocabulary !== "dataset") notes.push(`${final.signal.vocabulary ?? "no"} vocabulary: root scroll-behavior is "${final.signal.behavior}" after the run`);
+    } else if (!spec.input) {
       const drift = final.top - final.expected;
       if (Math.abs(drift) > 3) problems.push(`landing drift ${Math.round(drift)}px`);
       if (final.signal.vocabulary === "dataset") {
@@ -330,11 +492,20 @@ async function runCase(browser, spec) {
       const moved = Math.abs(afterInput.y - before.y);
       if (moved < 50 && spec.input !== "tab") problems.push(`the input moved the document only ${Math.round(moved)}px: the measurement is invalid`);
       const afterInputScrolls = final.scrolls.filter(entry => entry.now > inputAt);
-      if (afterInputScrolls.length > 0) {
-        problems.push(`page script scrolled after the input: ${afterInputScrolls.map(entry => `${entry.api}(${entry.target})`).join(", ")}`);
+      // A fragment change is itself a scroll to a line the reader chose: the
+      // hold may re-aim at that line, and at nothing else.
+      const foreignScrolls = spec.input === "hashchange"
+        ? afterInputScrolls.filter(entry => !(entry.api === "scrollIntoView" && entry.target.endsWith(`#${spec.navigateTo}`)))
+        : afterInputScrolls;
+      if (foreignScrolls.length > 0) {
+        problems.push(`page script scrolled after the input: ${foreignScrolls.map(entry => `${entry.api}(${entry.target})`).join(", ")}`);
       }
-      const lines = [{ id: lineId, after: afterInput, final }];
-      if (otherLineId && afterInput.other && final.other) lines.push({ id: otherLineId, after: afterInput.other, final: final.other });
+      if (foreignScrolls.length < afterInputScrolls.length) {
+        notes.push(`the hold re-aimed at the line the reader navigated to (${afterInputScrolls.length - foreignScrolls.length} corrective aim(s))`);
+      }
+      const lines = spec.input === "hashchange"
+        ? (afterInput.other && final.other ? [{ id: otherLineId, after: afterInput.other, final: final.other }] : [])
+        : [{ id: lineId, after: afterInput, final }, ...(otherLineId && afterInput.other && final.other ? [{ id: otherLineId, after: afterInput.other, final: final.other }] : [])];
       for (const line of lines) {
         const leftLine = line.after.top === null ? null : Math.abs(line.after.top - line.after.expected);
         const backOnLine = line.final.top !== null && Math.abs(line.final.top - line.final.expected) <= 2;
@@ -344,9 +515,12 @@ async function runCase(browser, spec) {
       }
       if (holdExistedAtInput) {
         if (final.signal.vocabulary === "dataset") {
-          if (final.signal.reason !== "input") problems.push(`the hold ended as ${final.signal.reason}, not as reader input`);
-          else if (final.signal.input !== spec.input && !(spec.input === "swipe" && ["touchstart", "pointerdown"].includes(final.signal.input))) {
-            problems.push(`the hold names ${final.signal.input} as the input, not ${spec.input}`);
+          const expectedReason = spec.input === "hashchange" ? "hashchange" : "input";
+          if (final.signal.reason !== expectedReason) {
+            problems.push(`the hold ended as ${final.signal.reason}, not as ${expectedReason === "input" ? "reader input" : "the reader's navigation"}`);
+          } else if (expectedReason === "input") {
+            const names = { wheel: ["wheel"], pagedown: ["keydown"], tab: ["keydown"], swipe: ["touchstart", "pointerdown"] }[spec.input] ?? [spec.input];
+            if (!names.includes(final.signal.input)) problems.push(`the hold names ${final.signal.input} as the input, not ${spec.input}`);
           }
         }
         const settled = inputAt === null ? null : final.signalLog.filter(entry => entry.state === "settled" && entry.now > inputAt).at(0);
@@ -368,7 +542,13 @@ async function runCase(browser, spec) {
       if (spec.neutralize) notes.push(`guards dropped: ${final.dropped.join(", ") || "none"}`);
     }
     const verdict = problems.length > 0 ? "lost" : "kept";
-    return { case: spec.name, phase: spec.phase, input: spec.input, width, height, expect: spec.expect, verdict, passed: verdict === spec.expect, vocabulary: final.signal.vocabulary, problems, notes, pageErrors, heldJs, heldFonts };
+    const detail = history ? {
+      left: { y: history.left.y, line: history.left.top === null ? null : Math.round((history.left.top - history.left.expected) * 10) / 10, readingMeasure: history.left.readingMeasure },
+      samples: history.samples,
+      scrolls: final.scrolls.map(entry => ({ now: Math.round(entry.now), api: entry.api, target: entry.target, y: entry.y, line: entry.line })),
+      pageshow: final.inputs.find(event => event.type === "pageshow") ?? null,
+    } : undefined;
+    return { case: spec.name, phase: spec.phase, input: spec.input, width, height, expect: spec.expect, verdict, passed: verdict === spec.expect, vocabulary: final.signal.vocabulary, problems, notes, pageErrors, heldJs, heldFonts, wrapped: final.wrapped, detail };
   } finally {
     releaseJs();
     releaseFonts();
@@ -410,6 +590,7 @@ for (const spec of cases) {
 }
 const failed = results.filter(row => !row.passed);
 const pageErrorRows = results.filter(row => row.pageErrors.length > 0);
+if (results.length > 0) console.log(`Scroll APIs logged: ${results[0].wrapped.join(", ")}`);
 console.log(`\nReader control: ${results.length} runs, ${failed.length} not as expected, ${errors.length} harness errors, ${pageErrorRows.length} runs with page errors. Report: ${reportPath}`);
 if (errors.length > 0) for (const error of errors) console.log(`  harness ${error.case} round ${error.round}: ${error.error}`);
 if (failed.length > 0 || errors.length > 0 || pageErrorRows.length > 0) process.exitCode = 1;
