@@ -1127,6 +1127,60 @@ test("contrast capture CLI summarizes nested artifact directories and fails on a
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
+test("optional anomaly-frame profiler validates rectangles and reports only sampled alpha evidence", async () => {
+  const { PNG } = await import("pngjs");
+  const root = mkdtempSync(join(tmpdir(), "dmr-anomaly-frame-profile-"));
+  const input = join(root, "capture.png");
+  const reportFile = join(root, "profile.json");
+  const cli = resolve("scripts/inspect-anomaly-frame.mjs");
+  const image = new PNG({ width: 4, height: 3 });
+  for (let offset = 0; offset < image.data.length; offset += 4) image.data.set([10, 20, 30, 255], offset);
+  image.data[(1 * image.width + 1) * 4 + 3] = 254;
+  image.data[(1 * image.width + 2) * 4 + 3] = 253;
+  image.data[(2 * image.width + 2) * 4 + 3] = 254;
+  writeFileSync(input, PNG.sync.write(image));
+  const run = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: "utf8" });
+  try {
+    const full = run(input);
+    assert.equal(full.status, 1, "a sampled alpha other than 255 is reported as a strict failure");
+    const profile = JSON.parse(full.stdout);
+    assert.equal(profile.schema, "dmr-anomaly-frame-profile/v1");
+    assert.deepEqual(profile.dimensions, { width: 4, height: 3 });
+    assert.deepEqual(profile.sampleRect, { x: 0, y: 0, width: 4, height: 3 });
+    assert.equal(profile.sampled, 12);
+    assert.equal(profile.defective, 3);
+    assert.deepEqual(profile.alphaHistogram, [{ alpha: 254, count: 2 }, { alpha: 253, count: 1 }]);
+    assert.deepEqual(profile.defectBounds, { x: 1, y: 1, width: 2, height: 2 });
+    assert.deepEqual(profile.hottestRows, [{ y: 1, count: 2 }, { y: 2, count: 1 }]);
+    assert.deepEqual(profile.hottestColumns, [{ x: 2, count: 2 }, { x: 1, count: 1 }]);
+    assert.equal(profile.verdicts.leakVote, "not-assessed-by-this-profiler");
+
+    const interior = run(input, "--rect", "1,1,2,2", "--json", reportFile);
+    assert.equal(interior.status, 1);
+    const interiorProfile = JSON.parse(interior.stdout);
+    assert.deepEqual(interiorProfile.sampleRect, { x: 1, y: 1, width: 2, height: 2 });
+    assert.equal(interiorProfile.sampled, 4);
+    assert.equal(interiorProfile.defective, 3);
+    assert.deepEqual(JSON.parse(readFileSync(reportFile, "utf8")), interiorProfile);
+
+    const cleanRegion = run(input, "--rect", "0,0,1,1");
+    assert.equal(cleanRegion.status, 0, "alpha defects outside a validated region are reported as outside that sample");
+    assert.equal(JSON.parse(cleanRegion.stdout).defective, 0);
+
+    for (const rect of ["-1,1,2,1", "1.5,1,1,1", "3,0,2,1", "1,1,0,1", "0,0,1,0", "oops", "0,0,9007199254740992,1"]) {
+      const invalid = run(input, "--rect", rect);
+      assert.equal(invalid.status, 2, `${rect} must be rejected, not clamped, wrapped or called opaque`);
+      assert.equal(invalid.stdout, "");
+      assert.match(invalid.stderr, /--rect/);
+    }
+    const missingRect = run(input, "--rect");
+    assert.equal(missingRect.status, 2, "bare --rect must not silently switch to a full-frame scan");
+    assert.equal(missingRect.stdout, "");
+    const overwrite = run(input, "--json", input);
+    assert.equal(overwrite.status, 2, "the JSON output cannot overwrite the evidence PNG");
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
 test("contrast background isolation preserves color/currentColor paint and restores inline style", async () => {
   const { maskTextPaint, restoreTextPaint } = await import("../scripts/lib/rendered-contrast.mjs");
   const values = new Map([["color", "rgb(200, 200, 200)"], ["background-color", "currentColor"], ["-webkit-text-fill-color", "rgb(200, 200, 200)"]]);
