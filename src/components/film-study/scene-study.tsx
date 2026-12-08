@@ -92,8 +92,16 @@ export function SceneStudy({ study }: { study: ProjectedSceneStudy }) {
     markVisited(beatId, nextIndex);
   }
 
-  const articleBase = withSpoilerQuery(study.articleHref, study.minimumSpoilerLevel);
-  const evidenceHref = `${withSpoilerQuery(study.evidenceHrefBase, study.minimumSpoilerLevel)}#evidence-${beat.evidenceId}`;
+  // Return links carry the reader's own level. The study's gate decided whether
+  // this page exists at all, so by here the reader is at or above it; repeating
+  // `minimumSpoilerLevel` in a way back would demote a FULL reader to MAJOR and
+  // make the article re-hide chapters they had already opened.
+  // Return to the paragraph the study was offered after, not to the top of the
+  // article. The anchor is validated against the same article at projection
+  // time, so it cannot be a dead link.
+  const articleBase = withSpoilerQuery(study.articleHref, study.readerLevel)
+    + (study.articleAnchorBlockId ? `#${study.articleAnchorBlockId}` : "");
+  const evidenceHref = `${withSpoilerQuery(study.evidenceHrefBase, study.readerLevel)}#evidence-${beat.evidenceId}`;
   const stageIsStill = Boolean(beat.still);
 
   return (
