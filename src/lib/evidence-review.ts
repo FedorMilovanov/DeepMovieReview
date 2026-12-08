@@ -55,7 +55,14 @@ function isBlankText(value: string | undefined): boolean {
  * reader who is told the second when the first is true is being misled.
  */
 export function reviewBasis(entry: LedgerEntryLike | undefined, anchorSeconds?: number): EvidenceReviewBasis | undefined {
-  if (!entry || entry.frames.length === 0) return undefined;
+  if (!entry) return undefined;
+  // A ledger mapping may contain inherited keys; only recorded statuses derive a
+  // basis. `constructor` and `__proto__` are not ledger results, and indexing a
+  // plain object with them returns something that is truthy and meaningless.
+  if (typeof entry.status !== "string" || !Object.hasOwn(MATERIAL, entry.status)) {
+    throw new Error("Review basis: status must name a recorded ledger result.");
+  }
+  if (entry.frames.length === 0) return undefined;
 
   const times = entry.frames
     .map((frame) => frame.frameTimeSeconds)
