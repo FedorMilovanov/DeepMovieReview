@@ -1,0 +1,26 @@
+✔ tests/brand-name.test.mjs (56.898825ms)
+✔ tests/bundle-tools.test.mjs (52.871329ms)
+✔ tests/evidence-transfer.test.mjs (180.440093ms)
+✔ tests/full-codeql.test.mjs (54.149156ms)
+✔ tests/interrupted-reader-diagnostics.test.mjs (53.887866ms)
+✔ tests/ios-gesture.test.mjs (104.13123ms)
+(node:6660) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/dmr-target-12ff/src/lib/evidence-review.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/dmr-target-12ff/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ unknown and inherited ledger statuses reject before observation derivation (1.406102ms)
+✔ tests/lint-toolchain.test.mjs (601.96896ms)
+✔ tests/lock-libc.test.mjs (52.384339ms)
+✔ tests/package-lock-root-contract.test.mjs (65.418582ms)
+✔ tests/study-evidence-toolchain-contract.test.mjs (52.68813ms)
+✔ tests/style-contract.test.mjs (162.156094ms)
+✔ tests/truman-source-link.test.mjs (49.401672ms)
+✔ tests/workflow-security-contract.test.mjs (49.565316ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1650.959086

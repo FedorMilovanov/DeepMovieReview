@@ -1,0 +1,27 @@
+{
+  "base": "12ff898ca7c15ad51c9a462c443e196c5e3e7f48",
+  "paths": [
+    "scripts/lib/native-safari.mjs",
+    "scripts/lib/evidence-publisher.mjs",
+    "tests/evidence-transfer.test.mjs",
+    "package.json",
+    "scripts/report-interrupted-reader.mjs",
+    "tests/interrupted-reader-diagnostics.test.mjs",
+    "src/lib/evidence-review.ts",
+    "tests/ledger-status-contract.test.mjs"
+  ],
+  "sha256": "791facb99a7d02e1c516387782aa4b798aeab474359e38cf62c8a04563f868dd",
+  "freshApplyAndByteEquality": "PASS",
+  "allBaseRunnerTokensAndPackageFieldsPreserved": "PASS",
+  "captionComponentsAndStyleContracts": "byte-identical to base",
+  "focused": "172/172",
+  "domain": "269/269",
+  "lockedInstallLintTypecheck": "PASS",
+  "runnerLedgerSensitivity": "Actual npm test Node-suite tokens executed with name filter: clean pass, guard rollback fail. Not full npm test.",
+  "limits": [
+    "Self-verified donor validation; SEXTANT independent acceptance pending",
+    "No build/browser/SSR/CLS/AT/native/full npm test rerun",
+    "Personal GIT_DIR only for mocked historical fixtures",
+    "No security policy/history rewrite or scanner PASS claim"
+  ]
+}

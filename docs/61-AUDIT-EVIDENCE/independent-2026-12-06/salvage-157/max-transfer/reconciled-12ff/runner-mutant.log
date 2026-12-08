@@ -1,0 +1,45 @@
+✔ tests/brand-name.test.mjs (52.654487ms)
+✔ tests/bundle-tools.test.mjs (54.653051ms)
+✔ tests/evidence-transfer.test.mjs (184.372643ms)
+✔ tests/full-codeql.test.mjs (75.897853ms)
+✔ tests/interrupted-reader-diagnostics.test.mjs (59.126595ms)
+✔ tests/ios-gesture.test.mjs (135.719437ms)
+(node:6783) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/dmr-target-12ff/src/lib/evidence-review.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/dmr-target-12ff/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ unknown and inherited ledger statuses reject before observation derivation (1.565889ms)
+✔ tests/lint-toolchain.test.mjs (657.427995ms)
+✔ tests/lock-libc.test.mjs (65.23152ms)
+✔ tests/package-lock-root-contract.test.mjs (68.846772ms)
+✔ tests/study-evidence-toolchain-contract.test.mjs (56.455923ms)
+✔ tests/style-contract.test.mjs (188.052035ms)
+✔ tests/truman-source-link.test.mjs (53.909963ms)
+✔ tests/workflow-security-contract.test.mjs (56.616328ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1844.561943
+
+✖ failing tests:
+
+test at tests/ledger-status-contract.test.mjs:4:1
+✖ unknown and inherited ledger statuses reject before observation derivation (1.565889ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///tmp/dmr-target-12ff/tests/ledger-status-contract.test.mjs:7:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /status must name a recorded ledger result/,
+    operator: 'throws',
+    diff: 'simple'
+  }
