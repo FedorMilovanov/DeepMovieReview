@@ -1,0 +1,48 @@
+{
+  "mode": "old",
+  "browser": "153.0.8010.0",
+  "before": {
+    "schemaVersion": 1,
+    "filmSlug": "the-truman-show",
+    "acts": {
+      "truman-act-craft-fear": {
+        "actId": "truman-act-craft-fear",
+        "actSlug": "craft-fear",
+        "recordedSpoilerLevel": "FULL",
+        "exploredChannelIds": [],
+        "inspectedLensKeys": [],
+        "classifiedCards": {},
+        "inspectedEvidenceIds": [],
+        "personalNote": "SYNTHETIC B SUCCESS",
+        "updatedAt": "2026-12-08T15:06:53.754Z"
+      }
+    },
+    "updatedAt": "2026-12-08T15:06:53.754Z",
+    "lastActSlug": "craft-fear"
+  },
+  "after": {
+    "schemaVersion": 1,
+    "filmSlug": "the-truman-show",
+    "acts": {
+      "truman-act-sirius": {
+        "actId": "truman-act-sirius",
+        "actSlug": "sirius",
+        "recordedSpoilerLevel": "FULL",
+        "exploredChannelIds": [],
+        "inspectedLensKeys": [],
+        "classifiedCards": {},
+        "inspectedEvidenceIds": [],
+        "personalNote": "SYNTHETIC A RETRY",
+        "updatedAt": "2026-12-08T15:06:53.777Z"
+      }
+    },
+    "updatedAt": "2026-12-08T15:06:53.777Z",
+    "lastActSlug": "sirius"
+  },
+  "bRetained": null,
+  "statuses": [
+    "Не удалось сохранить на устройстве. Прогресс доступен в этой вкладке.",
+    "Можно оставить вопрос открытым — завершение не требует правильного ответа."
+  ],
+  "revisedReloadAndFreshSave": "not-run"
+}

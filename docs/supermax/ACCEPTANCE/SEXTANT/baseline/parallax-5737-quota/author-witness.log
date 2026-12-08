@@ -1,0 +1,6 @@
+PASS: FULL and NONE notes coexist and survive reload
+PASS: ambiguous legacy hidden below FULL, restored at FULL, never silently deleted
+PASS: sequential writes from two tabs to different acts survive
+PASS: corrupt storage is not overwritten by edits
+PASS: failed writes preserve subsequent in-memory editing with warning
+PASS: quota recovery cannot silently overwrite another tab; pending edit is explicitly volatile

@@ -1,0 +1,48 @@
+{
+  "mode": "revised",
+  "browser": "153.0.8010.0",
+  "before": {
+    "schemaVersion": 1,
+    "filmSlug": "the-truman-show",
+    "acts": {
+      "truman-act-craft-fear": {
+        "actId": "truman-act-craft-fear",
+        "actSlug": "craft-fear",
+        "recordedSpoilerLevel": "FULL",
+        "exploredChannelIds": [],
+        "inspectedLensKeys": [],
+        "classifiedCards": {},
+        "inspectedEvidenceIds": [],
+        "personalNote": "SYNTHETIC B SUCCESS",
+        "updatedAt": "2026-12-08T15:07:23.016Z"
+      }
+    },
+    "updatedAt": "2026-12-08T15:07:23.016Z",
+    "lastActSlug": "craft-fear"
+  },
+  "after": {
+    "schemaVersion": 1,
+    "filmSlug": "the-truman-show",
+    "acts": {
+      "truman-act-craft-fear": {
+        "actId": "truman-act-craft-fear",
+        "actSlug": "craft-fear",
+        "recordedSpoilerLevel": "FULL",
+        "exploredChannelIds": [],
+        "inspectedLensKeys": [],
+        "classifiedCards": {},
+        "inspectedEvidenceIds": [],
+        "personalNote": "SYNTHETIC B SUCCESS",
+        "updatedAt": "2026-12-08T15:07:23.016Z"
+      }
+    },
+    "updatedAt": "2026-12-08T15:07:23.016Z",
+    "lastActSlug": "craft-fear"
+  },
+  "bRetained": "SYNTHETIC B SUCCESS",
+  "statuses": [
+    "Изменения остаются только в этой вкладке и при переходе или обновлении будут потеряны; исходные данные не перезаписаны.",
+    "Можно оставить вопрос открытым — завершение не требует правильного ответа."
+  ],
+  "revisedReloadAndFreshSave": "pass"
+}

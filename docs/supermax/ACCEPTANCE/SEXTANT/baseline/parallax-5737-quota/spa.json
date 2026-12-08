@@ -1,0 +1,30 @@
+{
+  "mode": "patch",
+  "browser": "153.0.8010.0",
+  "rows": [
+    {
+      "name": "SPA FULL to NONE with stored FULL note",
+      "result": "PASS"
+    },
+    {
+      "name": "all five levels separate after reload",
+      "result": "PASS"
+    },
+    {
+      "name": "legacy hidden below FULL and preserved after FULL edit",
+      "result": "PASS"
+    },
+    {
+      "name": "corrupt NONE is never overwritten; FULL remains editable",
+      "result": "PASS"
+    },
+    {
+      "name": "failed FULL write then SPA NONE update cannot import note",
+      "result": "PASS"
+    },
+    {
+      "name": "delete-all removes five levels and legacy but not unrelated key",
+      "result": "PASS"
+    }
+  ]
+}
