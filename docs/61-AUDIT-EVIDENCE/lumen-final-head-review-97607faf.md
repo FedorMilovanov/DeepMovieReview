@@ -147,3 +147,27 @@ $ node --test tests/brand-name.test.mjs tests/does-not-exist.test.mjs      # Nod
 `writeEvidence` и вызов на чистом пути остаются кандидатскими. Замена файла целиком откатила бы и ремонт watchdog,
 и калибровку. Split дополняет калибровку: убирает дублирующий WCAG-скан из трёх contrast-job'ов — именно там
 20-секундный бюджет срабатывал на `8b4bf819`.
+
+## 8. LOGOS anchor на кандидате: мёртвая функция и дверь без цены
+
+`9722d0d` добавил в `src/lib/scene-study.ts` экспорт `sceneStudyDoor` (строка 378) — «единственное правило, которое решает,
+показывать ли дверь в исследование». На `97607faf` у него **нет ни одного вызывающего**:
+
+```
+$ git grep -n sceneStudyDoor 97607faf -- src tests scripts
+97607faf:src/lib/scene-study.ts:378:export function sceneStudyDoor(
+```
+
+На ref LOGOS функцию вызывает `src/components/film-article/film-article-reading.tsx` (импорт на строке 12, вызов на строке 40,
+`allowRise: true`, плюс `raisesTo` и `doorRow`). Портабельный патч `logos-study-return-anchor-45284b9.patch` содержит только
+`scene-study.tsx` и `scene-study.ts` — call site в него не входит, поэтому на кандидате:
+
+- правило, которое комментарий функции объявляет «теперь одной функцией», не действует: reading layer по-прежнему строит
+  `sceneStudyEntry` безусловно (строки 30–35) и без `raisesTo`;
+- на NONE/MINOR статья предлагает исследование, не называя цену; цену называет страница-порог после клика
+  (`study/[studyId]/page.tsx`, ветка `projection.state === "gated"`), то есть молчаливого повышения нет — это пробел
+  раскрытия, а не нарушение целостности спойлеров;
+- гейта `tests/study-return-anchor.test.mjs` в дереве нет; даже с патчем гейтов LOGOS (7/7 на чистом дереве) мёртвая функция
+  и дверь без цены остаются непроверенными — оба гейта проверяют возвратные ссылки и лестницу, не дверь.
+
+Строка 4 матрицы §14.1 («FIXED») верна для проекции якоря и не покрывает это.
