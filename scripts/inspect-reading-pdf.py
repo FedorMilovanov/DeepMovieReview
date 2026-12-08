@@ -86,6 +86,50 @@ def main():
     manifest = json.loads((directory / "pdf-manifest.json").read_text(encoding="utf-8"))
     if manifest.get("browser") != "chromium" or len(manifest.get("files", [])) != 17:
         raise RuntimeError("Expected the completed Chromium 8-variant matrix plus 9 spoiler/no-JS PDFs")
+    # SEXTANT showed (candidate NEXUS-F9B, reproduced here) that every downstream
+    # check is keyed off the manifest entry, not the file: duplicate NONE/JS in
+    # place of FULL/noJS, swapped FULL/noJS<->NONE/JS bodies, and swapped JS/noJS
+    # flags all exited 0, because nothing tied a FILENAME to its recorded
+    # level/theme/background/opened/javascript. Validate that binding before any
+    # text assertion runs, so a mismatched or duplicated matrix cannot reach the
+    # assertions that would otherwise pass together with it.
+    expected_names = {f"{theme}-{'backgrounds' if background else 'no-backgrounds'}-{'open' if opened else 'closed'}.pdf"
+                      for theme in ("dark", "light") for background in (False, True) for opened in (False, True)}
+    expected_names |= {f"level-{level.lower()}-{'js' if javascript else 'nojs'}.pdf"
+                       for level in ("NONE", "MINOR", "MAJOR", "ENDING", "FULL") for javascript in (True, False)
+                       if not (level == "FULL" and javascript)}
+    names = [entry["file"] for entry in manifest["files"]]
+    duplicates = sorted({name for name in names if names.count(name) > 1})
+    if duplicates:
+        raise RuntimeError(f"Duplicate PDF filenames in the manifest: {duplicates}")
+    if set(names) != expected_names:
+        missing = sorted(expected_names - set(names))
+        unexpected = sorted(set(names) - expected_names)
+        raise RuntimeError(f"The manifest is not the exact 17-name matrix: missing={missing} unexpected={unexpected}")
+    for entry in manifest["files"]:
+        file = entry["file"]
+        level = entry["level"]
+        javascript = entry["javascript"]
+        if file.startswith("level-"):
+            want_level = file[len("level-"):].rsplit("-", 1)[0].upper()
+            want_javascript = file.endswith("-js.pdf")
+            if level != want_level:
+                raise RuntimeError(f"{file}: filename says level {want_level}, manifest records {level}")
+            if javascript != want_javascript:
+                raise RuntimeError(f"{file}: filename says javascript={want_javascript}, manifest records {javascript}")
+        else:
+            theme = file.split("-", 1)[0]
+            rest = file[len(theme) + 1:-len(".pdf")]
+            want_background = rest.startswith("backgrounds-")
+            want_opened = rest.endswith("-open")
+            if entry.get("theme") != theme:
+                raise RuntimeError(f"{file}: filename says theme {theme}, manifest records {entry.get('theme')!r}")
+            if entry.get("background") is not want_background:
+                raise RuntimeError(f"{file}: filename says background={want_background}, manifest records {entry.get('background')!r}")
+            if entry.get("opened") is not want_opened:
+                raise RuntimeError(f"{file}: filename says opened={want_opened}, manifest records {entry.get('opened')!r}")
+            if level != "FULL" or javascript is not True:
+                raise RuntimeError(f"{file}: the 8-variant matrix is FULL with JavaScript, manifest records {level}/{javascript}")
     required = [
         "Фильм насыщен сценами страха и психологического давления",
         "Античность, гностицизм и платоновская пещера",
