@@ -86,6 +86,75 @@ test("a route cannot be proof of the gate when its absence never depends on the 
   );
 });
 
+/**
+ * The general rule, stated so it applies to any inventory rather than to the six
+ * rows measured above: an `absent` expectation is admissible only beside a
+ * measured `on`-side observation that the same route is non-absent.
+ *
+ * This is what MAX accepted as rule (3). Written as a predicate over route rows
+ * so another owner can apply it to their own audit without re-deriving it.
+ */
+export type GateRoute = {
+  route: string;
+  /** What the audit asserts with the preview flag off. */
+  off: "content" | "absent" | `visible:${string}`;
+  /** What it asserts with the flag on. */
+  on: "content" | "absent" | `visible:${string}`;
+};
+
+/**
+ * A row proves something about the gate only if the two modes differ where the
+ * flag can matter. `absent`/`absent` is admissible *only* when the route was
+ * separately observed non-absent with the flag open — otherwise the assertion
+ * cannot fail and the row is decoration.
+ */
+export function inadmissibleRows(
+  rows: GateRoute[],
+  measured: (route: string) => "observed-absent" | "observed-present" | "unmeasured",
+): string[] {
+  const bad: string[] = [];
+  for (const row of rows) {
+    if (row.off !== "absent" || row.on !== "absent") continue;
+    if (measured(row.route) !== "observed-present") {
+      bad.push(`${row.route}: absent in both modes and no measured on-side presence`);
+    }
+  }
+  return bad;
+}
+
+test("an absent/absent row is only evidence when the flag was seen to matter", () => {
+  const rows: GateRoute[] = [
+    { route: "/films/x/making", off: "absent", on: "absent" },
+    { route: "/films/y", off: "absent", on: "visible:Y" },
+    { route: "/films/z/about", off: "absent", on: "absent" },
+  ];
+
+  // The real inventory: the six measured rows are structurally dead, so they are
+  // inadmissible as they stand.
+  assert.deepEqual(
+    inadmissibleRows(rows, () => "unmeasured"),
+    [
+      "/films/x/making: absent in both modes and no measured on-side presence",
+      "/films/z/about: absent in both modes and no measured on-side presence",
+    ],
+    "an unmeasured absent/absent row cannot fail, so it is not evidence",
+  );
+
+  // Positive control: once a row has been observed present with the flag open,
+  // the same row is admissible.
+  assert.deepEqual(
+    inadmissibleRows(rows, (route) => (route === "/films/x/making" ? "observed-present" : "unmeasured")),
+    ["/films/z/about: absent in both modes and no measured on-side presence"],
+    "a measured on-side presence makes the row meaningful",
+  );
+
+  // Rows whose modes already differ are evidence by construction.
+  assert.deepEqual(
+    inadmissibleRows([{ route: "/films/y", off: "absent", on: "visible:Y" }], () => "unmeasured"),
+    [],
+  );
+});
+
 test("the gate is evaluated after the dossier check, which is what makes it inert", () => {
   const making = readFileSync(MAKING_PAGE, "utf8");
   const body = making.slice(making.indexOf("export default async function"));
