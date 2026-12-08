@@ -4,6 +4,35 @@
 import { existsSync, readFileSync } from "node:fs";
 import { workflowError } from "./lib/audit-report.mjs";
 
+// Bound the emitted workflow command, not the unescaped JavaScript string.
+// Count UTF-8 bytes and retain complete code points/escape tokens at both ends.
+function boundedWorkflowError(message) {
+  const maximum = 4096;
+  const encoded = workflowError(message);
+  if (Buffer.byteLength(encoded, "utf8") <= maximum) return encoded;
+  const prefix = workflowError("");
+  const encode = value => workflowError(value).slice(prefix.length);
+  const marker = encode("\n… diagnostic truncated …\n");
+  const available = maximum - Buffer.byteLength(prefix + marker, "utf8");
+  const points = Array.from(message);
+  let head = "", tail = "", headBytes = 0, tailBytes = 0, left = 0;
+  for (; left < points.length; left++) {
+    const token = encode(points[left]);
+    const bytes = Buffer.byteLength(token, "utf8");
+    if (headBytes + bytes > Math.floor(available / 2)) break;
+    head += token;
+    headBytes += bytes;
+  }
+  for (let right = points.length - 1; right >= left; right--) {
+    const token = encode(points[right]);
+    const bytes = Buffer.byteLength(token, "utf8");
+    if (tailBytes + bytes > available - headBytes) break;
+    tail = token + tail;
+    tailBytes += bytes;
+  }
+  return prefix + head + marker + tail;
+}
+
 const engines = ["chromium", "firefox", "webkit"];
 const paths = [
   // Report reading failures first: Actions limits annotations per step, and
@@ -43,9 +72,6 @@ for (const path of paths) {
         checks: report.results?.length, recent: report.results?.slice(-3), failures: report.failures ?? report.errors }, null, 2);
     } catch { /* keep the incomplete bytes as diagnostic evidence */ }
   }
-  // GitHub truncates an individual annotation around 4096 characters. Leave
-  // room for its prefix so both identity/first failure and the tail survive.
-  const excerpt = body.length <= 3400 ? body : `${body.slice(0, 1650)}\n… diagnostic truncated …\n${body.slice(-1650)}`;
-  console.log(workflowError(`Interrupted audit diagnostic: ${path} (bounded to 3400 characters)\n${excerpt}`));
+  console.log(boundedWorkflowError(`Interrupted audit diagnostic: ${path} (bounded to 4096 escaped UTF-8 bytes)\n${body}`));
 }
-if (!found) console.log(workflowError("Browser audit failed before any audit or server log was available."));
+if (!found) console.log(boundedWorkflowError("Browser audit failed before any audit or server log was available."));

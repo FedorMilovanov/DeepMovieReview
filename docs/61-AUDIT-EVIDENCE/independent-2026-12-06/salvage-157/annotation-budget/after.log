@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: canonical checkpoint preserves errors, identity and recent rows
+ok 1 - canonical checkpoint preserves errors, identity and recent rows
+  ---
+  duration_ms: 44.230326
+  type: 'test'
+  ...
+# Subtest: investigation array reports do not collapse to empty objects
+ok 2 - investigation array reports do not collapse to empty objects
+  ---
+  duration_ms: 78.443585
+  type: 'test'
+  ...
+# Subtest: explicit failures take precedence over auxiliary errors
+ok 3 - explicit failures take precedence over auxiliary errors
+  ---
+  duration_ms: 37.509521
+  type: 'test'
+  ...
+# Subtest: incomplete JSON remains bounded and command-escaped
+ok 4 - incomplete JSON remains bounded and command-escaped
+  ---
+  duration_ms: 43.102934
+  type: 'test'
+  ...
+# Subtest: escaped UTF-8 annotation budget includes prefix for percent
+ok 5 - escaped UTF-8 annotation budget includes prefix for percent
+  ---
+  duration_ms: 38.720776
+  type: 'test'
+  ...
+# Subtest: escaped UTF-8 annotation budget includes prefix for CRLF
+ok 6 - escaped UTF-8 annotation budget includes prefix for CRLF
+  ---
+  duration_ms: 37.589504
+  type: 'test'
+  ...
+# Subtest: escaped UTF-8 annotation budget includes prefix for unicode
+ok 7 - escaped UTF-8 annotation budget includes prefix for unicode
+  ---
+  duration_ms: 44.41045
+  type: 'test'
+  ...
+# Subtest: escaped UTF-8 annotation budget includes prefix for mixed
+ok 8 - escaped UTF-8 annotation budget includes prefix for mixed
+  ---
+  duration_ms: 47.258422
+  type: 'test'
+  ...
+# Subtest: short escaped Unicode diagnostic is preserved without truncation
+ok 9 - short escaped Unicode diagnostic is preserved without truncation
+  ---
+  duration_ms: 35.594561
+  type: 'test'
+  ...
+# Subtest: malformed raw log stays within escaped byte budget: "%"
+ok 10 - malformed raw log stays within escaped byte budget: "%"
+  ---
+  duration_ms: 36.805621
+  type: 'test'
+  ...
+# Subtest: malformed raw log stays within escaped byte budget: "\\r\\n"
+ok 11 - malformed raw log stays within escaped byte budget: "\\r\\n"
+  ---
+  duration_ms: 39.115135
+  type: 'test'
+  ...
+# Subtest: malformed raw log stays within escaped byte budget: "Кадр🎬"
+ok 12 - malformed raw log stays within escaped byte budget: "Кадр🎬"
+  ---
+  duration_ms: 50.638767
+  type: 'test'
+  ...
+# Subtest: malformed raw log stays within escaped byte budget: "%\\r\\nКадр🎬"
+ok 13 - malformed raw log stays within escaped byte budget: "%\\r\\nКадр🎬"
+  ---
+  duration_ms: 59.986227
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 664.402574

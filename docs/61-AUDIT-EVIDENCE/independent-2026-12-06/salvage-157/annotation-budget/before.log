@@ -1,0 +1,216 @@
+TAP version 13
+# Subtest: canonical checkpoint preserves errors, identity and recent rows
+ok 1 - canonical checkpoint preserves errors, identity and recent rows
+  ---
+  duration_ms: 66.704569
+  type: 'test'
+  ...
+# Subtest: investigation array reports do not collapse to empty objects
+ok 2 - investigation array reports do not collapse to empty objects
+  ---
+  duration_ms: 68.175614
+  type: 'test'
+  ...
+# Subtest: explicit failures take precedence over auxiliary errors
+ok 3 - explicit failures take precedence over auxiliary errors
+  ---
+  duration_ms: 33.498861
+  type: 'test'
+  ...
+# Subtest: incomplete JSON remains bounded and command-escaped
+ok 4 - incomplete JSON remains bounded and command-escaped
+  ---
+  duration_ms: 36.815775
+  type: 'test'
+  ...
+# Subtest: escaped UTF-8 annotation budget includes prefix for percent
+not ok 5 - escaped UTF-8 annotation budget includes prefix for percent
+  ---
+  duration_ms: 94.626205
+  type: 'test'
+  location: '/home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:57:3'
+  failureType: 'testCodeFailure'
+  error: 'encoded bytes: 9999'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:59:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: escaped UTF-8 annotation budget includes prefix for CRLF
+ok 6 - escaped UTF-8 annotation budget includes prefix for CRLF
+  ---
+  duration_ms: 37.694397
+  type: 'test'
+  ...
+# Subtest: escaped UTF-8 annotation budget includes prefix for unicode
+not ok 7 - escaped UTF-8 annotation budget includes prefix for unicode
+  ---
+  duration_ms: 75.38047
+  type: 'test'
+  location: '/home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:57:3'
+  failureType: 'testCodeFailure'
+  error: 'encoded bytes: 6737'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:59:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: escaped UTF-8 annotation budget includes prefix for mixed
+not ok 8 - escaped UTF-8 annotation budget includes prefix for mixed
+  ---
+  duration_ms: 39.740107
+  type: 'test'
+  location: '/home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:57:3'
+  failureType: 'testCodeFailure'
+  error: 'encoded bytes: 5847'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:59:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: short escaped Unicode diagnostic is preserved without truncation
+ok 9 - short escaped Unicode diagnostic is preserved without truncation
+  ---
+  duration_ms: 35.784844
+  type: 'test'
+  ...
+# Subtest: malformed raw log stays within escaped byte budget: "%"
+not ok 10 - malformed raw log stays within escaped byte budget: "%"
+  ---
+  duration_ms: 49.986307
+  type: 'test'
+  location: '/home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:76:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      assert.ok(Buffer.byteLength(line, "utf8") <= 4096)
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:78:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: malformed raw log stays within escaped byte budget: "\\r\\n"
+not ok 11 - malformed raw log stays within escaped byte budget: "\\r\\n"
+  ---
+  duration_ms: 75.401692
+  type: 'test'
+  location: '/home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:76:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      assert.ok(Buffer.byteLength(line, "utf8") <= 4096)
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:78:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: malformed raw log stays within escaped byte budget: "Кадр🎬"
+not ok 12 - malformed raw log stays within escaped byte budget: "Кадр🎬"
+  ---
+  duration_ms: 36.051229
+  type: 'test'
+  location: '/home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:76:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      assert.ok(Buffer.byteLength(line, "utf8") <= 4096)
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:78:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: malformed raw log stays within escaped byte budget: "%\\r\\nКадр🎬"
+not ok 13 - malformed raw log stays within escaped byte budget: "%\\r\\nКадр🎬"
+  ---
+  duration_ms: 35.73051
+  type: 'test'
+  location: '/home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:76:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      assert.ok(Buffer.byteLength(line, "utf8") <= 4096)
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:78:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 6
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 754.880628

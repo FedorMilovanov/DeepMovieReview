@@ -49,6 +49,37 @@ test("incomplete JSON remains bounded and command-escaped", () => {
   assert.ok(line.includes("100%25%0D%0A::warning::injected"));
   assert.ok(line.endsWith("TAIL"));
   assert.ok(line.includes("diagnostic truncated"));
-  assert.ok(line.length < 3900);
+  assert.ok(Buffer.byteLength(line, "utf8") <= 4096);
   assert.ok(!line.includes("\r"));
 });
+
+for (const [label, value] of [["percent", "%"], ["CRLF", "\r\n"], ["unicode", "Кадр🎬"], ["mixed", "%\r\nКадр🎬"]]) {
+  test(`escaped UTF-8 annotation budget includes prefix for ${label}`, () => {
+    const line = run("browser-audit/canonical-reader/report.json", JSON.stringify({ errors: ["BEGIN" + value.repeat(6000) + "END"] }));
+    assert.ok(Buffer.byteLength(line, "utf8") <= 4096, `encoded bytes: ${Buffer.byteLength(line, "utf8")}`);
+    assert.ok(line.includes("BEGIN"));
+    assert.ok(line.includes("END"));
+    assert.ok(line.includes("diagnostic truncated"));
+    assert.ok(!line.includes("\ufffd"));
+    assert.ok(!line.includes("\r"));
+    assert.ok(!line.includes("\n"));
+  });
+}
+
+test("short escaped Unicode diagnostic is preserved without truncation", () => {
+  const line = run("browser-audit/canonical-reader/report.json", JSON.stringify({ errors: ["Кадр 🎬 100%"] }));
+  assert.ok(line.includes("Кадр 🎬 100%25"));
+  assert.ok(!line.includes("diagnostic truncated"));
+});
+
+for (const value of ["%", "\r\n", "Кадр🎬", "%\r\nКадр🎬"]) {
+  test(`malformed raw log stays within escaped byte budget: ${JSON.stringify(value)}`, () => {
+    const line = run("browser-audit/canonical-reader/report.json", "BEGIN" + value.repeat(6000) + "END");
+    assert.ok(Buffer.byteLength(line, "utf8") <= 4096);
+    assert.ok(line.includes("BEGIN"));
+    assert.ok(line.endsWith("END"));
+    assert.ok(!line.includes("\ufffd"));
+    assert.ok(!line.includes("\r"));
+    assert.ok(!line.includes("\n"));
+  });
+}

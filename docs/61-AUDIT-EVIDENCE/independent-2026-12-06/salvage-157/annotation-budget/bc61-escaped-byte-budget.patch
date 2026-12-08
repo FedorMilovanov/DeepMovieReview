@@ -1,0 +1,91 @@
+--- a/scripts/report-interrupted-reader.mjs
++++ b/scripts/report-interrupted-reader.mjs
+@@ -3,6 +3,35 @@
+ // never changes or substitutes for the failing audit.
+ import { existsSync, readFileSync } from "node:fs";
+ import { workflowError } from "./lib/audit-report.mjs";
++
++// Bound the emitted workflow command, not the unescaped JavaScript string.
++// Count UTF-8 bytes and retain complete code points/escape tokens at both ends.
++function boundedWorkflowError(message) {
++  const maximum = 4096;
++  const encoded = workflowError(message);
++  if (Buffer.byteLength(encoded, "utf8") <= maximum) return encoded;
++  const prefix = workflowError("");
++  const encode = value => workflowError(value).slice(prefix.length);
++  const marker = encode("\n… diagnostic truncated …\n");
++  const available = maximum - Buffer.byteLength(prefix + marker, "utf8");
++  const points = Array.from(message);
++  let head = "", tail = "", headBytes = 0, tailBytes = 0, left = 0;
++  for (; left < points.length; left++) {
++    const token = encode(points[left]);
++    const bytes = Buffer.byteLength(token, "utf8");
++    if (headBytes + bytes > Math.floor(available / 2)) break;
++    head += token;
++    headBytes += bytes;
++  }
++  for (let right = points.length - 1; right >= left; right--) {
++    const token = encode(points[right]);
++    const bytes = Buffer.byteLength(token, "utf8");
++    if (tailBytes + bytes > available - headBytes) break;
++    tail = token + tail;
++    tailBytes += bytes;
++  }
++  return prefix + head + marker + tail;
++}
+
+ const engines = ["chromium", "firefox", "webkit"];
+ const paths = [
+@@ -43,9 +72,6 @@
+         checks: report.results?.length, recent: report.results?.slice(-3), failures: report.failures ?? report.errors }, null, 2);
+     } catch { /* keep the incomplete bytes as diagnostic evidence */ }
+   }
+-  // GitHub truncates an individual annotation around 4096 characters. Leave
+-  // room for its prefix so both identity/first failure and the tail survive.
+-  const excerpt = body.length <= 3400 ? body : `${body.slice(0, 1650)}\n… diagnostic truncated …\n${body.slice(-1650)}`;
+-  console.log(workflowError(`Interrupted audit diagnostic: ${path} (bounded to 3400 characters)\n${excerpt}`));
++  console.log(boundedWorkflowError(`Interrupted audit diagnostic: ${path} (bounded to 4096 escaped UTF-8 bytes)\n${body}`));
+ }
+-if (!found) console.log(workflowError("Browser audit failed before any audit or server log was available."));
++if (!found) console.log(boundedWorkflowError("Browser audit failed before any audit or server log was available."));
+--- a/tests/interrupted-reader-diagnostics.test.mjs
++++ b/tests/interrupted-reader-diagnostics.test.mjs
+@@ -49,6 +49,37 @@
+   assert.ok(line.includes("100%25%0D%0A::warning::injected"));
+   assert.ok(line.endsWith("TAIL"));
+   assert.ok(line.includes("diagnostic truncated"));
+-  assert.ok(line.length < 3900);
++  assert.ok(Buffer.byteLength(line, "utf8") <= 4096);
+   assert.ok(!line.includes("\r"));
+ });
++
++for (const [label, value] of [["percent", "%"], ["CRLF", "\r\n"], ["unicode", "Кадр🎬"], ["mixed", "%\r\nКадр🎬"]]) {
++  test(`escaped UTF-8 annotation budget includes prefix for ${label}`, () => {
++    const line = run("browser-audit/canonical-reader/report.json", JSON.stringify({ errors: ["BEGIN" + value.repeat(6000) + "END"] }));
++    assert.ok(Buffer.byteLength(line, "utf8") <= 4096, `encoded bytes: ${Buffer.byteLength(line, "utf8")}`);
++    assert.ok(line.includes("BEGIN"));
++    assert.ok(line.includes("END"));
++    assert.ok(line.includes("diagnostic truncated"));
++    assert.ok(!line.includes("\ufffd"));
++    assert.ok(!line.includes("\r"));
++    assert.ok(!line.includes("\n"));
++  });
++}
++
++test("short escaped Unicode diagnostic is preserved without truncation", () => {
++  const line = run("browser-audit/canonical-reader/report.json", JSON.stringify({ errors: ["Кадр 🎬 100%"] }));
++  assert.ok(line.includes("Кадр 🎬 100%25"));
++  assert.ok(!line.includes("diagnostic truncated"));
++});
++
++for (const value of ["%", "\r\n", "Кадр🎬", "%\r\nКадр🎬"]) {
++  test(`malformed raw log stays within escaped byte budget: ${JSON.stringify(value)}`, () => {
++    const line = run("browser-audit/canonical-reader/report.json", "BEGIN" + value.repeat(6000) + "END");
++    assert.ok(Buffer.byteLength(line, "utf8") <= 4096);
++    assert.ok(line.includes("BEGIN"));
++    assert.ok(line.endsWith("END"));
++    assert.ok(!line.includes("\ufffd"));
++    assert.ok(!line.includes("\r"));
++    assert.ok(!line.includes("\n"));
++  });
++}
