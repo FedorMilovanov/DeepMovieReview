@@ -5,11 +5,11 @@
 - SPECTRUM source: `arena/8481a690-deepmoviereview`, base `4fc661bfb564318bee37c0df771a5e32c9069dd6`.
 - Code snapshot: `044fe71c313b08947da1bd064a3ac353198115cd`.
 - Original #160 candidate checked: `34daf42a174e0e5bccaf9e90be41262a026207b6`.
-- Current MAX integration head observed read-only: `6526f11db8fbbffee32853c97d9093eb64c0c360`.
+- MAX integration heads screened read-only: `6526f11db8fbbffee32853c97d9093eb64c0c360`, then current `12ff898ca7c15ad51c9a462c443e196c5e3e7f48`.
 - Compressed patch: [`spectrum-strict-capture-34daf42a.patch.gz`](./spectrum-strict-capture-34daf42a.patch.gz), 16,897 bytes, SHA-256 `783df13b7d67332bb94915ee2ce54a5b3fe58bbae7e46ee68183274fac58109b`.
 - Decompressed patch: 77,161 bytes, SHA-256 `2b5e0f44268a2b574950d11fd82cc1e50c7fc998be69d778fb0172464368591e`.
 
-This is a **portable delta for MAX**, not an integration commit and not permission for SPECTRUM to write to #160 or MAX’s ref. The path-only patch passed `git apply --check` on disposable copies of both exact #160 heads above. The current `6526f11` tree still does not contain `scripts/lib/contrast-capture-inspection.mjs` or `scripts/inspect-rendered-contrast-capture.mjs`; its WebKit CI pass did not exercise this strict inspector/preservation package. MAX retains authority to decide/reconcile its adoption on the integration head.
+This is a **portable delta for MAX**, not an integration commit and not permission for SPECTRUM to write to #160 or MAX’s ref. The path-only patch passed `git apply --check` on disposable copies of original candidate `34daf42a`, prior integration head `6526f11`, and current `12ff898`. Current `12ff898` still lacks `scripts/lib/contrast-capture-inspection.mjs` and `scripts/inspect-rendered-contrast-capture.mjs`; the `6526f11` WebKit PASS did not exercise this strict inspector/preservation package. The intervening `12ff898` commit is a toolchain-test intake with no contrast-capture delta. Its PR CI/secret-scan runs are queued and merge state is `BLOCKED` at last read. MAX retains authority to decide/reconcile this patch on the integration head.
 
 ## Included paths
 
@@ -24,7 +24,7 @@ The package writes the original/background PNG pair and manifest before decode/p
 
 ## Portability check
 
-Generated as a path-scoped diff from common base `4fc661b` to `044fe71`. `git apply --check` passed against disposable archives of both original candidate `34daf42a` and current integration head `6526f11`. Applied only to the temporary copy of exact head `6526f11`, the following five focused tests passed (5/5):
+Generated as a path-scoped diff from common base `4fc661b` to `044fe71`. `git apply --check` passed against disposable archives of `34daf42a`, `6526f11`, and current exact integration head `12ff898`. Applied only to the temporary copy of exact head `12ff898`, the following five focused tests passed (5/5):
 
 1. failed capture preserves its exact PNG pair and pixel geometry;
 2. alpha remains strict across alpha-only, mixed, and opaque-leak paths;
@@ -32,13 +32,13 @@ Generated as a path-scoped diff from common base `4fc661b` to `044fe71`. `git ap
 4. CI inspects saved captures after audit failure;
 5. nested capture CLI fails on invalid manifests.
 
-Tests ran under Node 24 with the existing local `node_modules` linked into the disposable copy; no `npm ci`, full test/lint/build suite, or full suite on the assembled candidate was performed. This does not mean the patch is present in PR #160 or that its WebKit job ran with it: the exact `6526f11` tree lacks this inspector delta. It proves scoped applicability and these focused controls only, not integration acceptance or a WebKit cause.
+Tests ran under Node 24 with the existing local `node_modules` linked into the disposable copy; no `npm ci`, full test/lint/build suite, or full suite on the assembled candidate was performed. This does not mean the patch is present in PR #160 or that any WebKit job ran with it: both `6526f11` and `12ff898` lack this inspector delta, and the latter head's CI is queued. It proves scoped applicability and these focused controls only, not integration acceptance or a WebKit cause.
 
 ## WebKit evidence blocker
 
 The latest read-only Actions receipt still identifies PR #160 candidate SHA `34daf42a174e0e5bccaf9e90be41262a026207b6`, run `47696132753`, job `146229416807`, annotation `webkit-390-0 /` → `Background PNG must be opaque`, `254 !== 255`. Its WebKit artifact remains listed and unexpired as ID `16007337856` (148,754,034 bytes); the main WebKit PASS control is a different revision/run, artifact `16127363414` (94,167,462 bytes), so it is not a paired capture. The GitHub API exposes only metadata for these artifacts here. Their ZIP delivery redirects to `productionresultssa13.blob.core.windows.net`, outside this sandbox's outbound allowlist; an earlier download attempt was blocked. Per instruction, I did not retry it.
 
-Since that earlier failure, MAX advanced #160 to integration head `6526f11db8fbbffee32853c97d9093eb64c0c360`. Its distinct WebKit job [147298625554](https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/48014034892/job/147298625554) **passed** in run `48014034892`; artifact metadata lists `16148394244` (152,077,522 bytes). This is useful actual-engine PASS evidence for that newer revision, not the missing failing frame or a paired rerun. The new head lacks the SPECTRUM inspector/capture package, so this run did not exercise it. The PR CI run `48014034892` is on attempt 2: `app-shell` and WebKit are green, its first Native iOS attempt failed, and the current Native iOS retry is still in progress. A separate Gitleaks run `48096590780` on this same head failed. The aggregate integration is not green. Neither the different-revision WebKit PASS nor those separate checks establish why `34daf42a` had an alpha-254 pixel.
+Since that earlier failure, MAX advanced #160 to integration head `6526f11db8fbbffee32853c97d9093eb64c0c360`. Its distinct WebKit job [147298625554](https://github.com/FedorMilovanov/DeepMovieReview/actions/runs/48014034892/job/147298625554) **passed** in run `48014034892`; artifact metadata lists `16148394244` (152,077,522 bytes). This is useful actual-engine PASS evidence for `6526f11`, not the missing failing frame or a paired rerun. That head lacks the SPECTRUM inspector/capture package, so the pass did not exercise it. After the PR advanced to `12ff898`, CI run `48014034892` attempt 2 was cancelled, including Native iOS retry job `147570332001`; the separate Gitleaks run `48096590780` failed on `6526f11`. For current head `12ff898`, CI `48107577122`, secret scan `48107576977`, and dynamic PR run `48107565525` were queued; PR merge state was `BLOCKED` at last read. These status checks are not a WebKit failure diagnosis. Neither the different-revision PASS nor them establish why `34daf42a` had an alpha-254 pixel.
 
 There is a second, independent evidence gap: on the failing candidate code path, the opacity assertion throws before the failed frame's later PNG writes. The existing failure receipt therefore has no actual failed PNG/manifest to inspect. This branch's preservation patch is designed to capture the bytes before asserting, but has not been integrated or run in WebKit. A real diagnosis needs an authorized holder to provide the actual failed PNG plus context/manifest and a same-route/viewport main control through an approved transfer, or MAX to arrange an actual WebKit run with the strict preservation patch on the authorized integration head. No Chromium/synthetic output substitutes for that evidence.
 
