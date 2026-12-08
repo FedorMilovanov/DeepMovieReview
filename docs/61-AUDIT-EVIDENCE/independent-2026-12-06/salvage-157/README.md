@@ -1,4 +1,6 @@
-# PROVENANCE — selective #157 salvage, current ledger (checkpoints 1–7)
+# PROVENANCE — selective #157 salvage
+
+**Current delivery decision: [HANDOFF.md](HANDOFF.md). Selected nine-file package ready for scoped acceptance/integration; no further detector expansion. Historical checkpoints below retain exact evidence and limits.**
 
 ## Authority and boundaries
 

@@ -1,0 +1,12 @@
+{
+  "main": {
+    "applyCheckExit": 1,
+    "stderr": "error: patch failed: tests/style-contract.test.mjs:873\nerror: tests/style-contract.test.mjs: patch does not apply\nerror: patch failed: package.json:8\nerror: package.json: patch does not apply\nerror: patch failed: src/components/film-article/article-view.tsx:89\nerror: src/components/film-article/article-view.tsx: patch does not apply\nerror: src/components/film-study/scene-study.tsx: No such file or directory\n"
+  },
+  "candidate": {
+    "applyCheckExit": 0,
+    "stderr": ""
+  },
+  "candidateSha": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "mainSha": "6edf0d4a2052202238e9779010a1452893c24b39"
+}
