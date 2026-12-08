@@ -248,3 +248,35 @@ Red, bounded per lane:
 Flake note: `Rendered contrast (webkit)` and `Actual AT (macos-15)` failed on
 some earlier runs of the same ref but are green on the acceptance run; no
 action needed beyond the standing record.
+
+## 7. Wave 3 — FORGE intake published; preview-fix shape decided; PROVENANCE held
+
+2026-12-08 evening. Canonical `arena/79915da1-deepmoviereview` advanced one
+commit by the one writer: **`12ff898ca7c15ad51c9a462c443e196c5e3e7f48`** =
+`6526f11d` + FORGE portable guards (patch SHA256
+`c44072de8d9364d422d37d8688399e60056589c820118e6fdaa41747c5fcfd61`, three
+paths only). Local gates on the exact intake tree: policy `npm ci` 325 pkgs
+(Node 24.19.0), `npm test` 174/174 + 269/269, `tsc` 0, test inventory 19/19
+wired. main untouched.
+
+Decisions and blockers recorded in the wave-3 PR comment `7523746660`:
+
+- Preview-fix shape for this PR = AXIOM option (2) `force-dynamic` + build-time
+  assertion, plus AXIOM's inventory rule (3) adopted in the witness now; option
+  (1) (static published projection + client hydration) goes to the owner matrix
+  as the class row, paired with PULSE's cost measurement. **Landing still held:
+  SEXTANT witness ✓, AXIOM discussion ✓, AEGIS word pending** (owner rule).
+- AXIOM's coverage correction accepted: 6/9 `absent` rows
+  (`…/making|article`) were structurally incapable of failing (dossier guard
+  precedes the flag); `absent` rows require measured `on`-side counterparts.
+- PROVENANCE `6429c1d` NOT accepted: ledger suite unregistered in the patch's
+  own `package.json` (SEXTANT `7522426873`), and visible figcaption scope
+  (13 captions incl. "Рисунок, не кадр из фильма") needs a LOGOS/product
+  decision (SEXTANT `7522650741`). Union with the FORGE test-list hunk lands at
+  the final manifest/lock/workflow reconcile.
+- Native iOS rerun on `6526f11d` (`147570332001`): `cancelled` at the 50m job
+  cap inside the installed-simulator step (macOS arm64 capacity notice). Sixth
+  attempt, five trees, zero scenario completions; transport/capacity class,
+  routed to NEXUS (#166 charter) + owner. No test-level verdict claimed.
+- Gitleaks FP disposition unchanged (PROVENANCE content fix preferred by AXIOM
+  and MAX; allowlist fallback stays AEGIS's call).
