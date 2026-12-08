@@ -61,3 +61,39 @@ Net: -4 executing tests, +2 text assertions, reported green. I also called the p
 `tests/test-inventory.test.mjs` now makes that class detectable: registered paths must
 have sources, handler gate suites must be registered, and registered handler suites
 must exist — both directions, on the actual tree.
+
+## D6 — the indexing switch is frozen on the integration head (measured)
+
+`docs/123-AXIOM/D6-indexing-evaluation.patch` — 471 lines, three files, applies
+clean to `34daf42a` (verified on an archive of the exact head).
+
+On `34daf42a`, `src/app/layout.tsx` reads `const indexingEnabled =
+siteIndexingEnabled()` **at module scope**, and `/`, `/films`, `/methodology`,
+`/robots.txt` and `/sitemap.xml` are all prerendered. One build, two runtimes:
+
+| | run with switch ON | run with switch OFF |
+|---|---|---|
+| `/robots.txt` | `Disallow: /` | `Disallow: /` |
+| `/sitemap.xml` | 0 URLs | 0 URLs |
+| `/` | noindex | noindex |
+| `/methodology` | noindex | noindex |
+
+Identical bytes. The runtime environment has no effect at all: the crawl answer
+is whatever the build machine had. A deployment that enables indexing at runtime
+stays closed; a build made with it on cannot be closed at runtime.
+
+My branch (`086fbb59`, fast-forward onto `34daf42a`) is the opposite in both
+directions — measured on one build: ON → `Allow: /`, 5 sitemap URLs,
+`/methodology` `index, follow`, `/` and `/films` unmarked; OFF → `Disallow: /`,
+0 URLs, every page noindex.
+
+**Hand-off to MAX:** D6 is the only patch of mine that changes `/methodology`;
+it must land with or after the layout change (`85e8bd80`), because the guard
+reports `/` and `/films` as violations on a tree where they are still static.
+The `package.json` build hook (`node scripts/assert-static-indexing-routes.mjs
+&&`) is one line for MAX to add — intentionally not in the patch, and
+`tests/static-indexing-routes.test.mjs` needs the same one-token registration in
+the `test` script, beside `tests/static-preview-assertion.test.mjs`.
+
+My branch does carry a `package.json` edit (two additive lines). Saying so
+plainly because D5 v1 was caught doing exactly that and hiding it.
