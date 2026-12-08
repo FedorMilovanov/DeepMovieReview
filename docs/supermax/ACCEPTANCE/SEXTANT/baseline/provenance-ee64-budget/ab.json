@@ -1,0 +1,71 @@
+{
+  "node": "v24.23.0",
+  "limitBytes": 4096,
+  "hostedDeliveryMeasured": false,
+  "rows": [
+    {
+      "label": "percent-json",
+      "variant": "base",
+      "bytes": 9999,
+      "characters": 9995,
+      "headAndTail": true,
+      "marker": true
+    },
+    {
+      "label": "percent-json",
+      "variant": "patch",
+      "bytes": 4095,
+      "characters": 4091,
+      "headAndTail": true,
+      "marker": true
+    },
+    {
+      "label": "unicode-json",
+      "variant": "base",
+      "bytes": 6738,
+      "characters": 3471,
+      "headAndTail": true,
+      "marker": true
+    },
+    {
+      "label": "unicode-json",
+      "variant": "patch",
+      "bytes": 4094,
+      "characters": 2154,
+      "headAndTail": true,
+      "marker": true
+    },
+    {
+      "label": "mixed-raw",
+      "variant": "base",
+      "bytes": 8404,
+      "characters": 6753,
+      "headAndTail": true,
+      "marker": true
+    },
+    {
+      "label": "mixed-raw",
+      "variant": "patch",
+      "bytes": 4096,
+      "characters": 3309,
+      "headAndTail": true,
+      "marker": true
+    },
+    {
+      "label": "small-json",
+      "variant": "base",
+      "bytes": 189,
+      "characters": 186,
+      "headAndTail": true,
+      "marker": false
+    },
+    {
+      "label": "small-json",
+      "variant": "patch",
+      "bytes": 198,
+      "characters": 195,
+      "headAndTail": true,
+      "marker": false
+    }
+  ]
+}

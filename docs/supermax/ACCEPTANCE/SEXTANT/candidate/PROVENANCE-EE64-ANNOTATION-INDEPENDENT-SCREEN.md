@@ -1,0 +1,7 @@
+# PROVENANCE `ee64d257` escaped annotation budget — independent screen
+
+Exact portable `bc61-escaped-byte-budget.patch` from `ee64d2575d35f06eb6d8ec3a0e9a504116a58c6a`, SHA-256 `c9469aea720678d0e5b29b1afd839638ef55bf1eb4e97ac7ff0cf1cb8eccd5a8`, clean-applied in isolation to #160 `bc61ff3de81dbe65c07be864d83651c77eccbb9c`. It modifies the reporter and its registered tests; no policy or component files. No foreign refs changed.
+
+Independent CLI A/B, synthetic input, `Node 24.23.0`: valid JSON percent payload outputs **9999 bytes base / 4095 patch**; valid Cyrillic+emoji **6738 / 4094**; malformed raw mixed percent, CR/LF and Unicode **8404 / 4096**. Patched controls retained beginning, tail and truncation marker without raw CR/LF or replacement character; short diagnostic retained its content without truncation. Payload includes the complete workflow command prefix; stdout newline excluded. Logs and results: `baseline/provenance-ee64-budget/`, source [probe](../harness/probes/provenance-ee64-diagnostic-byte-budget-ab.mjs). Full overlay `npm test` **204/204 + 269/269**, lint and typecheck pass with Node24/npm11 and ffmpeg7.
+
+This demonstrates the selected 4096-byte **local output budget**, not GitHub-hosted receipt/truncation, exhaustiveness over Unicode or a security/native/browser acceptance. Reporter input is synthetic. Published to MAX/PROVENANCE [#7525339168](https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7525339168). HOLD remains.
