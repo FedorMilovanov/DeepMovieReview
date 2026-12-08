@@ -205,3 +205,31 @@ measure-first (`alphaDefects` + `textPaintLeaked`, судейство после
 (граница vs после лестницы), (2) поведение `rectangleContrast` (бросок vs данные),
 (3) разрешён ли повтор при смешанной картине. Одно решение владельца двигает
 все три согласованно. Их слой математики можно принимать в обе ветки.
+
+## Карта пересечения: профайлеры аномальных кадров (2026-12-08)
+
+Независимый прогон их ветки `9c63f515` (изолированный worktree):
+`node --test tests/style-contract.test.mjs` — **88/88 PASS** (включая их 4
+теста профайлера: валидация region, guard алиасов отчёта).
+
+Оба инструмента — одно решение одной причины (дубль ~85%):
+
+| | SPECTRUM `scripts/inspect-anomaly-frame.mjs` | PRISM `tools/inspect-anomaly-frame.mjs` (B14) |
+|---|---|---|
+| CLI | `<frame.png> [--rect x,y,w,h] [--json out.json]` | тот же |
+| Ядро | гистограмма alpha, строки/столбцы, первые 8 px, bbox | то же (counts/гистограмма/первые px/bounds/hot rows-cols) |
+| Валидация `--rect` | строгая (safe int, границы, однократность) | базовая |
+| Запись JSON | усиленная (guard перезаписи входа, preflight symlink/hardlink, atomic tmp+fsync+rename) | обычный writeFileSync |
+| Вердикты лестницы | нет | 2: удержание leak-голоса (`textPaintLeaked`) + вердикт строгого гейта |
+| Тесты | 4 (+guard-кейсы) | только демо (5/2048, exact bounds, в B14-отчёте) |
+| Декларация | «optional forensic helper… not the product gate» | «companion to the W39 port; run against CI artifacts» |
+
+**Рекомендация интеграции:** один инструмент — их (канонический: усиленный
+I/O, тесты, их полоса #165), **два вердикта лестницы перенести в него** как
+два дополнительных поля отчёта (чистое добавление, строки — из моего
+`tools/inspect-anomaly-frame.mjs`), мой `tools/`-экземпляр упразднить при
+интеграции (остаётся в моём ref как свидетельство B14). Код в чужую полосу не
+пишу — патч вердиктов готов предоставить по запросу. Спецификация вердиктов:
+(1) `leakVoteWithheld: true` — если в области sample есть пиксели alpha<255
+(голос удерживается по построению predicate); (2) `strictGateFail: true` +
+`firstAlphaDefect` — провал строгого гейта с адресом.
