@@ -1,0 +1,20 @@
+{"path":"/","status":200,"location":null,"sha256":"ea5f13d663c76f4d540901afcff3f5ed41d7cd2fe2e4de35ea79d042e2421bda","publishedInMarkup":true,"draftTitleInMarkup":false,"draftSlugInMarkup":false,"draftTitleInFlight":false,"draftSlugInFlight":false,"scriptCount":14}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: dynamic-on / title
+
+false !== true
+
+    at file:///home/user/DeepMovieReview/docs/supermax/ACCEPTANCE/SEXTANT/harness/probes/preview-runtime-http-independent.mjs:20:10
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.23.0

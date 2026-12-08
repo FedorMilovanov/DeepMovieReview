@@ -1,0 +1,5 @@
+{"test":"clean","expect":"off","actual":{"ok":true,"findings":[]},"expected":true}
+{"test":"home-leak","expect":"off","actual":{"ok":false,"findings":["/: 200 response carries preview marker \"Форсаж\""]},"expected":false}
+{"test":"home-500","expect":"off","actual":{"ok":true,"findings":[]},"expected":true}
+{"test":"home-redirect","expect":"off","actual":{"ok":true,"findings":[]},"expected":true}
+{"test":"preview-on-home-500","expect":"on","actual":{"ok":true,"findings":[]},"expected":true}
