@@ -1,76 +1,70 @@
 # PR #160 integration counterexperiment
 
-**Evidence snapshot (UTC, 2026-12-08).** This is an isolated integration audit and regression witness, not an integration or release approval.
+**Evidence snapshot (UTC, 2026-12-08; refreshed after the alternate ref advanced).** Isolated integration audit and regression witnesses only—not integration or release approval.
 
 ## Exact refs, ownership and release gate
 
 - Current `main`: `6edf0d4a2052202238e9779010a1452893c24b39`, the merge commit for accepted PR #173.
-- PR #160 base: `4fc661bfb564318bee37c0df771a5e32c9069dd6`; exact candidate head: `34daf42a174e0e5bccaf9e90be41262a026207b6`.
-- Relative to that base, main has one commit and the candidate has 356. #160 is open, but GitHub reports `mergeable=false` / `DIRTY`.
-- The #160 head's observed checks include `app-shell`, Gitleaks, CodeQL, axe, actual AT, Chromium and Firefox contrast as successes; `Native iOS Safari` and `Rendered contrast (webkit)` are failures on run `47696132753`. Those failures and the merge conflicts are release gates, not evidence of a green exact head.
-- Alternate integration commit `85959ef62961147756540c9d1a037d14485e2c35` has parents `b21d44841166cf883ad270c4eb38525fc33669dd` and main `6edf0d4...`; #160 head is an ancestor of its first parent. This confirms it is a real candidate-plus-main reconciliation, but does not certify it.
-- The active assigned checkout for this audit was `arena/4a50c615-deepmoviereview`, based at `6edf0d4...`; it is not the #160 head or an integration-owner ref. At the initial ownership check, this assigned branch had no GitHub ref or PR. No foreign branch or main ref was changed.
+- PR #160 remains open on base `4fc661bfb564318bee37c0df771a5e32c9069dd6` and exact head `34daf42a174e0e5bccaf9e90be41262a026207b6`; GitHub reports `mergeable=false` / `DIRTY`. The PR head did not move during this audit.
+- Relative to that base, main has one commit and the #160 candidate has 356. Checks observed at the exact #160 head include `app-shell`, Gitleaks, CodeQL, axe, actual AT, Chromium and Firefox contrast as successes; `Native iOS Safari` and `Rendered contrast (webkit)` are failures on run `47696132753`. Historical evidence is not a green exact-head release gate.
+- The alternate integration ref `arena/b6938c4d-deepmoviereview` advanced from `85959ef62961147756540c9d1a037d14485e2c35` to `ec897393c02fbe7a9ce1a42fb2a2de7835130e3f`. The new tip is a child of `85959ef...` and has both main and #160 as ancestors. The #160 PR head itself is still `34daf42...`.
+- The active assigned checkout is `arena/4a50c615-deepmoviereview`, based on `6edf0d4...`; it is not the #160 head or an integration-owner ref. This work did not change main or the #160/alternate refs.
 
-## Two integration routes
+## Direct merge versus selective reconciliation
 
-### A. Direct three-way merge
+### Direct three-way merge
 
-`git merge-tree --write-tree origin/main origin/arena/79915da1-deepmoviereview` produced tree `9fdaf8e05a82b54012c20f7e761be31169ada701`. It has four unresolved semantic conflicts:
+`git merge-tree --write-tree origin/main origin/arena/79915da1-deepmoviereview` produced `9fdaf8e05a82b54012c20f7e761be31169ada701` with four unresolved semantic conflicts:
 
 1. `.github/workflows/secret-scan.yml`
 2. `.gitleaks.toml`
 3. `tests/lint-toolchain.test.mjs`
 4. `tests/workflow-security-contract.test.mjs`
 
-The auto-merged `package.json` / `package-lock.json` pair in that tree is internally consistent and keeps the candidate's `tests/lock-libc.test.mjs` and `tests/brand-name.test.mjs` in the `test` script. This is a useful direct-merge package control, not a complete merge: the tree still contains conflict markers and was not built or run as a whole.
+The auto-merged `package.json` / `package-lock.json` pair is internally consistent and retains candidate `tests/lock-libc.test.mjs` and `tests/brand-name.test.mjs` in `npm test`. It is a useful package-pair control, not a valid whole integration: the tree still has conflict markers and was not built or run as a complete application.
 
-### B. Selective reconciliation
+### Selective reconciliation prototype
 
-Retain main's accepted #173 preview/security/dependency work and resolve each overlap by contract rather than choosing one side wholesale:
+Retain main's accepted #173 preview/security/dependency contracts and resolve overlapping files by behavior, not by `--ours`/`--theirs`:
 
-- Keep main's commit-scoped Gitleaks false-positive exception, read-only workflow and bounded/sanitized JSON diagnostic summarizer, together with `tests/gitleaks-report.test.mjs` and main's stricter workflow contract. The candidate's allowlist is path-scoped without a commit restriction; the alternate merge retains that broader policy.
-- Keep the coherent dependency pair from the direct auto-merge (or regenerate the lock with the selected manifest and a compatible npm), and retain both candidate tests for libc metadata and the brand contract. The alternate merge dropped both tests from `npm test` and its root manifest/lock disagree.
-- For `tests/lint-toolchain.test.mjs`, keep main's locked `@typescript-eslint/typescript-estree` 8.72.2 value while carrying the candidate's stronger minimatch test: successful bounded patterns **and** a rejected over-budget pattern. This personal-ref contribution implements that narrow combination and adds a root manifest/lock regression witness.
+- Keep main's commit-scoped Gitleaks exception, read-only workflow, bounded/sanitized JSON report summarizer, and `tests/gitleaks-report.test.mjs` contract. Candidate/alternate scanning uses a broader path-only exception; the main strict contract fails against that policy.
+- Keep a coherent package/lock pair, restore candidate libc and brand tests to the `test` script, and do not mistake a passing `lock-libc` test for whole-lock coherence.
+- In `tests/lint-toolchain.test.mjs`, preserve main's locked `@typescript-eslint/typescript-estree` 8.72.2 while carrying the candidate's stronger minimatch positive and negative controls. This assigned-ref contribution implements that narrow combination and adds two focused integration contracts.
 
-The selective scratch tree used below is a conflict-contract prototype only; it does not select or validate the candidate's full product/UI transfer.
+The selective scratch tree was a conflict-contract prototype only; no candidate product/UI transfer was selected or validated.
 
-## Cross-layer risk: manifest/lock disagreement versus libc metadata
+## Package-lock counterexample: historical defect and verified repair
 
-Two hypotheses could explain the alternate merge's install risk:
+The competing hypotheses for the earlier alternate tip `85959ef...` were (1) missing native `libc` metadata, or (2) a package manifest combined with a lock generated for different root dependency versions. The distinguishing checks identified (2): `85959ef` had all 36 `libc` entries and passed the candidate `lock-libc` test, but its root manifest and lock disagreed on `motion` (14.9.0 / 14.9.1), `@next/eslint-plugin-next` (16.4.3 / 16.4.5), `typescript-eslint` (8.72.2 / 8.72.1), and lock-only root `esbuild` 0.25.10.
 
-1. **Native-libc metadata loss.** The known npm 10/11 failure mode is loss of `libc` fields, which can make platform-specific optional packages ambiguous on musl.
-2. **Root manifest/lock drift.** The integration may combine `package.json` from one dependency resolution with a lock generated from another; npm `ci` should reject the root ranges and transitive versions before installation.
+With Node `v24.23.0` and npm `10.9.8`, metadata-only `npm ci --dry-run --ignore-scripts --no-audit --no-fund` passed on the candidate and direct auto-merged package pairs (440 packages planned) and failed with `EUSAGE` on `85959ef`. A real `npm ci --ignore-scripts` on isolated `85959ef` files failed with the same `EUSAGE`. A selective scratch pair from the direct merge result, with main's security files and the adapted lint test, installed 327 packages with `npm ci --ignore-scripts`; its focused contract suite passed 23/23. Lifecycle scripts were disabled in these installs.
 
-The distinguishing checks support hypothesis 2 for this alternate merge. The candidate, direct auto-merged pair and alternate lock each retain 36 `libc` entries; the candidate's `lock-libc` test passes on all three. But the alternate root manifest and lock disagree on `motion` (14.9.0 / 14.9.1), `@next/eslint-plugin-next` (16.4.3 / 16.4.5), `typescript-eslint` (8.72.2 / 8.72.1), and lock-only root `esbuild` 0.25.10. The other two package pairs have no root mismatch.
+**The `85959ef` mismatch is no longer present at the current alternate tip.** I independently checked `ec897393...`: root manifest/lock declarations match, its test script again invokes both candidate gates, and the lock has 36 libc fields. The new `tests/package-lock-root-contract.test.mjs` passes on `ec897393...` and distinguishes the old mismatch (it fails on an extracted `85959ef` pair). Do not report the old `EUSAGE` as a current defect on `ec897`.
 
-With Node `v24.23.0` and npm `10.9.8`, the metadata-only command on isolated files was:
+## Current cross-layer risk at `ec897393`: the evidence workflow cannot load its bundler
 
-```sh
-npm ci --dry-run --ignore-scripts --no-audit --no-fund
-```
+Two hypotheses for the loop-source regression harness were: (1) `esbuild` is still available transitively after clean install, or (2) the checked-in harness imports an undeclared direct dependency and cannot start.
 
-| Package pair | Result | Interpretation |
-|---|---:|---|
-| Candidate `34daf42...` | exit 0; 440 packages planned | Healthy positive control |
-| Auto-merged pair from tree `9fdaf8e...` | exit 0; 440 packages planned | Direct-merge package/lock control |
-| Alternate merge `85959ef...` | exit 1, `EUSAGE` | Real root manifest/lock defect |
+The distinguishing experiment confirmed (2):
 
-I also created a selective scratch tree from the direct merge result's files, resolving security conflicts to main's versions and using the adapted lint contract from this branch. On that exact package pair, `npm ci --ignore-scripts --no-audit --no-fund` exited 0 (`327` packages added). On isolated files from the alternate merge, the same **real** `npm ci --ignore-scripts` exited 1 with `EUSAGE` and the dependency mismatches above. Lifecycle scripts were disabled in both installs.
+- `scripts/loop-src-regression.mjs` imports `build` from `esbuild`.
+- `.github/workflows/study-evidence.yml` invokes that script. The workflow is marked pre-integration-only; its push trigger names another branch, but it also supports manual dispatch.
+- At `ec897393...`, neither `package.json`, the lock root, nor the lock package tree declares/includes `esbuild`.
+- On an isolated copy of the `ec897` manifest/lock, Node 24.23.0 + npm 10.9.8 `npm ci --ignore-scripts --no-audit --no-fund` installed 325 packages; executing the checked-in harness entrypoint against that installed tree failed immediately with `ERR_MODULE_NOT_FOUND: Cannot find package 'esbuild'`.
 
-The durable regression witness is `tests/package-lock-root-contract.test.mjs`, included in this ref's `npm test`. It passes on main, candidate and the coherent direct package pair; it fails on the alternate pair and names the root mismatch. The failure is a real negative control for the test, not just a static assertion that its source contains expected text. To exercise it against an extracted pair without editing that pair:
-
-```sh
-DMR_PACKAGE_ROOT=/path/to/extracted-tree node --test tests/package-lock-root-contract.test.mjs
-```
-
-The selected scratch contract suite passed **23/23**, including the merged lint test, the new root-lock test, candidate libc/brand tests, and main's Gitleaks workflow/report tests. The current assigned branch's focused lint and root-lock tests passed **10/10**. The attempted full `npm test` on this checkout reached **143/144** tests; the only failure was `tests/bundle-tools.test.mjs` spawning unavailable `ffmpeg` (`ENOENT`), so the chained domain regression runner was not reached. This is an environment limit, not a pass.
+`tests/study-evidence-toolchain-contract.test.mjs` is the accompanying regression witness: the candidate is its positive control, and `ec897` is its negative control. This is a branch-local CI/evidence harness defect, not a demonstrated user-facing movie-review defect. The integrator should either restore an exact direct `esbuild` dependency plus the intended fail-closed lifecycle policy if the probe is retained, or remove the pre-integration-only workflow/harness at merge as its header requires.
 
 ## Security-contract distinction
 
-Main's workflow/config with main's contract test passed **6/6**. The alternate workflow/config passed its own candidate-shaped contract **6/6**, but failed **3/6** checks when evaluated against main's stricter contract. This demonstrates a policy difference, not that the scanner found or missed a live credential. The selective scratch test set using main's security files passed all six main contract checks plus the four report-sanitizer tests. No Gitleaks binary/container scan was run here; do not widen the exception to make the conflicting check green.
+At current `ec897`, the candidate-shaped workflow/config test passes 6/6. Applying main's stricter workflow contract to those files fails 3/6; main's own workflow/config/contract passes 6/6. This is a static policy difference, not proof of a live credential or scanner finding. No Gitleaks binary/container scan was run. Keep main's narrower exception unless an independently tested alternative preserves its commit, path, rule and reporting safeguards.
 
-## Limits and next owner action
+## Checks and limits
 
-Not demonstrated: an install with lifecycle scripts enabled, full `npm test`/domain regression, lint, typecheck, production build/smoke, browser/visual review, a live Gitleaks scan, or exact-head iOS/WebKit recovery. The selective `npm ci --ignore-scripts` validates package installation only; historical checks and the alternate merge are not release approval.
+- Assigned-ref focused lint-toolchain and both integration contracts passed 11/11. The harness contract passed on the candidate fixture and failed on `ec897` because the direct `esbuild` declaration is absent.
+- Selective scratch on the direct package pair: `npm ci --ignore-scripts` passed (327 packages); focused lint, loop-harness, lock-libc, brand, root-lock, workflow-security and Gitleaks-report tests passed 24/24.
+- The latest full `npm test` attempt on the assigned checkout reached 144/145 tests; the sole failure was `tests/bundle-tools.test.mjs` spawning unavailable `ffmpeg` (`ENOENT`), so the chained domain regression runner was not reached. This is not a full-suite pass.
+- Not demonstrated: install with lifecycle scripts enabled on the final integration head, full domain regression, full lint/typecheck/build, production smoke, browser/visual review, a live Gitleaks scan, or current exact-head iOS/WebKit recovery. No product/editorial/spoiler behavior was changed or verified here.
 
-The #160 integrator should refresh `main`, review the four conflict resolutions, preserve both sides' accepted tests and security contracts, regenerate/validate the package lock, and run all required gates at the resulting exact head. Keep the existing iOS Safari and WebKit failures open until current exact-head evidence diagnoses them; do not infer they are harmless infrastructure from older annotations.
+## Next owner action
+
+Refresh the final candidate and integration refs. Resolve the four direct-merge conflicts while preserving main's security/reporting contract and the candidate's accepted tests. On the current alternate tree, either remove the pre-integration-only study workflow or restore and clean-install its direct bundler dependency before invoking it. Then run the locked install with the repository's real lifecycle policy, full tests/domain regression, lint, typecheck, production build/smoke, and the required browser/AT gates on the resulting exact head. Keep the existing iOS Safari and WebKit failures open until current exact-head evidence diagnoses them.
