@@ -15,16 +15,20 @@ import type { CoverReelEntry } from "@/data/cover-reel";
 // the owner's film supplies all the motion through the seamless crossfade loop.
 export function ObservatoryHero({artwork,films}:{artwork:ObservatoryArtwork;films:CoverReelEntry[]}) {
   const hydrated=useHydrated();
-  const {reducedMotion,experienceMode,documentVisible,forcedColors}=useExperienceQuality();
+  // One owner for optional video: the experience provider folds reduced
+  // motion, Lite, forced colors, visibility AND Save-Data / 2g into
+  // `ambientMedia`. The hero never re-derives that decision locally.
+  const {ambientMedia,documentVisible}=useExperienceQuality();
   // Start off-screen until the IntersectionObserver confirms visibility: this
   // also lets the experience provider settle reduced-motion before any loop is
   // allowed to fetch a frame, so a reduce reader never downloads video bytes.
   const [visible,setVisible]=useState(false);
   const root=useRef<HTMLElement>(null);
-  // Motion is governed by the reader's system preference and the site-wide
-  // quality widget (lite stops it) — no per-hero pause button is needed.
-  const canMove=hydrated&&!reducedMotion&&experienceMode!=="lite"&&!forcedColors;
-  const motion=canMove;
+  // Motion is governed by the reader's system preference, the site-wide
+  // quality widget (lite stops it) and the connection — no per-hero pause
+  // button is needed. `ambientMedia` is false until the provider has read
+  // the connection, so no bytes move in the hydration gap.
+  const motion=hydrated&&ambientMedia;
   const inView=visible&&documentVisible;
   useEffect(()=>{
     if(!root.current||typeof IntersectionObserver==="undefined")return;

@@ -20,11 +20,13 @@ export function SiteHeader() {
   const observatory = pathname === "/";
   const navLinks = NAV_LINKS;
   const hydrated = useHydrated();
-  const { reducedMotion, forcedColors, experienceMode, documentVisible } = useExperienceQuality();
+  const { ambientMedia } = useExperienceQuality();
   const emblemVideoRef = useRef<HTMLVideoElement>(null);
   const emblemSession = useRef({ generation: 0 });
   const emblemFailed = useRef(false);
-  const emblemAllowed = hydrated && !reducedMotion && !forcedColors && experienceMode !== "lite" && documentVisible;
+  // Save-Data / 2g now lives in the provider's single decision, together with
+  // reduced motion, forced colors, Lite and visibility.
+  const emblemAllowed = hydrated && ambientMedia;
 
   // One persistent video surface: poster = decoded first frame. Pausing
   // leaves the actual decoded frame on screen, with no image substitution.
@@ -156,8 +158,6 @@ export function SiteHeader() {
       <Link className="brand" href="/" aria-label="CAUSTICS Beyond the frame — на главную"
         onPointerEnter={event => {
           if (event.pointerType !== "mouse" || !emblemAllowed || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-          const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-          if (connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType ?? "")) return;
           const video = emblemVideoRef.current;
           if (!video || emblemFailed.current) return;
           const session = ++emblemSession.current.generation;

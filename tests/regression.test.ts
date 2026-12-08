@@ -69,7 +69,7 @@ import {
   resolveSiteOrigin,
 } from "../src/lib/site-publication-policy";
 import { validateVisualAssetManifest } from "../src/lib/visual-assets";
-import { downgradeTier, lowerOfTier, selectInitialTier } from "../src/lib/experience-quality";
+import { ambientMediaAllowed, downgradeTier, lowerOfTier, readDataSaver, selectInitialTier } from "../src/lib/experience-quality";
 import { continueIntervalBenchmark, intervalP95, validInterval } from "../src/lib/interval-benchmark";
 import { canRevealSpoiler, filterBySpoilerLevel, parseSpoilerLevel, withSpoilerQuery } from "../src/lib/spoilers";
 import { filterFilmIndex, filmIndexStatusLabel, projectFilmIndex } from "../src/lib/film-index";
@@ -8459,4 +8459,29 @@ test("a session invitation prints the clock of the session it opens, not one typ
   // And the two definitions really are different sessions, so a single clock is
   // not being printed twice by accident.
   assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
+});
+
+test("ambient media has one owner: Save-Data and constrained links keep every optional loop on the poster", () => {
+  // The decision must fail closed until the connection has actually been read.
+  const open = { reducedMotion: false, forcedColors: false, documentVisible: true, experienceMode: "auto" as const };
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: null }), false, "unmeasured connection must not attach video");
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false }), true, "positive control: an ordinary reader keeps the motion");
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: true }), false, "Save-Data wins over every other allowance");
+
+  // Every existing constraint still wins on its own; Save-Data adds to them, never replaces them.
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, reducedMotion: true }), false);
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, forcedColors: true }), false);
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, experienceMode: "lite" }), false);
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, documentVisible: false }), false);
+
+  // Network Information API reading: explicit Save-Data, or a link too slow for optional video.
+  assert.equal(readDataSaver(undefined), false, "browsers without the API are not constrained by default");
+  assert.equal(readDataSaver(null), false);
+  assert.equal(readDataSaver({}), false);
+  assert.equal(readDataSaver({ saveData: true }), true);
+  assert.equal(readDataSaver({ saveData: false, effectiveType: "4g" }), false);
+  assert.equal(readDataSaver({ saveData: false, effectiveType: "3g" }), false, "3g is not treated as data saving: the reader keeps their controls");
+  assert.equal(readDataSaver({ effectiveType: "2g" }), true);
+  assert.equal(readDataSaver({ effectiveType: "slow-2g" }), true);
+  assert.equal(readDataSaver({ saveData: true, effectiveType: "4g" }), true, "an explicit Save-Data request on a fast link still wins");
 });
