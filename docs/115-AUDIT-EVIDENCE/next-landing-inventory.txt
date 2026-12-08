@@ -31,3 +31,38 @@ Node 24.19.0, npm 11.17.0.
 3. When the canonical head moves, re-run section 6 of reconciled-tree-inventory.txt on the
    exact new SHA; the expectation is the Node-module assertion passing and the compiled
    assertion failing until the runner discovers tests by directory.
+
+4. PROVENANCE's selected-plus-ledger patch on 6526f11d leaves one module unregistered
+  PROVENANCE ref arena/19bc778b-deepmoviereview = 6429c1d (2026-12-08 14:56:42Z); file
+  docs/61-AUDIT-EVIDENCE/independent-2026-12-06/salvage-157/max-transfer/reconciled-6526/selected-plus-ledger.patch,
+  321 lines, sha256 b31f45d784ae8ae5bd874f38d236cd5344bba86fce0691a4ee2938056108f489, 11 paths
+  (native-safari.mjs, evidence-publisher.mjs, evidence-transfer.test.mjs, style-contract.test.mjs,
+  package.json, report-interrupted-reader.mjs, interrupted-reader-diagnostics.test.mjs,
+  article-view.tsx, scene-study.tsx, evidence-review.ts, ledger-status-contract.test.mjs).
+  On a fresh git archive of 6526f11d: git apply --check clean, applied.
+  x every checked-in Node test module is executed by npm test or by a workflow   FAIL
+  x every compiled TypeScript test is executed by the regression runner         FAIL (hand list)
+  v every checked-in Python test is discovered by a workflow                     PASS
+  13 .test.mjs checked in, 11 named by npm test, 1 by the secret-scan step, 1 orphan:
+  tests/ledger-status-contract.test.mjs. The patch's package.json hunk adds
+  interrupted-reader-diagnostics.test.mjs and workflow-security-contract.test.mjs to npm test
+  and names no ledger suite. Run by hand the orphan passes (3/3), and so does
+  interrupted-reader-diagnostics (4/4): a passing test nobody runs.
+  SEXTANT reported the same omission on 6526f11d (comments 7522426873 and 7522650741); this
+  is the independent confirmation with the inventory runner. It is an inventory omission,
+  not a verdict on the ledger fix itself.
+
+5. Composition with FORGE, and what the union has to name
+  FORGE's patch is the same bytes as in section 2 (sha256
+  c44072de8d9364d422d37d8688399e60056589c820118e6fdaa41747c5fcfd61 on its head 645dbb0 and at
+  b898dd5).
+  FORGE after PROVENANCE: git apply --check fails at package.json:8 (exit 1).
+  PROVENANCE after FORGE: git apply --check fails at package.json:8 (exit 1).
+  Both patches replace the same npm test line; neither order composes as it stands.
+  Union overlay (the PROVENANCE overlay, FORGE's two test files, and one test line that names
+  interrupted-reader-diagnostics, ledger-status-contract, package-lock-root-contract and
+  study-evidence-toolchain-contract):
+  v Node-module assertion PASS. 15 .test.mjs checked in, 14 named by npm test, 1 by the
+  secret-scan step, 0 orphans; the four new suites pass by hand (3/3, 4/4, 1/1, 1/1).
+  The union is a scratch construction made here to measure the inventory. It is not a patch,
+  and nothing was written outside this branch.
