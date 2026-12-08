@@ -429,3 +429,42 @@ Two adjacent conclusions, stated so they are not over-read:
   correctness fixes to an optional tool, not a claim that it detects more than
   the existing browser audit;
 - the collector is still not expanded to chase counterexamples, per the oversight.
+
+## A real browser, and the first product behaviour it could actually test
+
+Four separate "defects" this session dissolved into Chrome 92's missing features,
+and one genuine product behaviour — Save-Data suppressing optional media — could
+not be tested at all on it. That is a bad trade, so the tooling now carries a
+current browser.
+
+`scripts/lib/real-chromium.sh` provisions **Chromium 158.0.8127.0**
+(`@sparticuz/chromium`) on first use. Two things it records so the next person
+does not rediscover them: the brotli payload is a **bare ELF, not a tar** (tar
+refuses it), and the binary needs the bundled **AL2023** libraries because the
+system NSS is 3.22 and the binary wants newer symbols.
+
+`scripts/save-data-check.mjs` then proves the ambient-media contract against a
+running build, with a positive control:
+
+| condition | media requests | dataSaver |
+|---|---|---|
+| Save-Data on | **0** | true |
+| Save-Data off | **1** (`kling-hypnotic-motion.mp4`) | false |
+| 2g, no flag | **0** | true |
+
+The middle row is the point. Without it, "zero requests" is equally consistent
+with correct suppression and with a page that never ran. The script fails the run
+if the page did not hydrate, rather than recording a pass for the wrong reason.
+
+**Why the connection is stubbed rather than emulated.** `CDP
+Network.emulateNetworkConditions{saveData}` does not reach `navigator.connection`
+in either 92 or 158 — the page sees `saveData:false, effectiveType:"4g"` no
+matter what the network layer is told. Emulating it there would have tested
+nothing while looking rigorous. The stub replaces the browser API the product
+reads, never the product's decision.
+
+**Two operational traps, both hit here.** A stale `next-server` holding :3100
+made every JS chunk return **500 text/plain**; the app then never hydrated, and
+"0 media requests" looked like a passing Save-Data result. The new server had
+failed with `EADDRINUSE` while the old one kept serving a mismatched build. Any
+silent zero in this environment should be read as "did the page even run?" first.
