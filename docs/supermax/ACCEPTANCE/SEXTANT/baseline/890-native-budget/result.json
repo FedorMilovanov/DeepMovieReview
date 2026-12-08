@@ -1,0 +1,39 @@
+{
+  "scope": "synthetic helper only; no real Safari/Simulator",
+  "cases": [
+    {
+      "name": "stable observations inside deadline",
+      "result": "returned",
+      "elapsedMs": 18200,
+      "reads": 3
+    },
+    {
+      "name": "third stable observation returns after deadline",
+      "result": "returned",
+      "elapsedMs": 48200,
+      "reads": 3
+    },
+    {
+      "name": "slow not-ready observation crosses deadline",
+      "result": "rejects after read and pause",
+      "elapsedMs": 60100,
+      "reads": 1
+    },
+    {
+      "name": "transport error",
+      "result": "original error propagated without nativeTargetDiagnostics",
+      "elapsedMs": 60000
+    },
+    {
+      "name": "real timer, 150ms read vs 30ms helper timeout",
+      "first": {
+        "outcome": "still pending at 75ms"
+      },
+      "final": {
+        "outcome": "rejected",
+        "elapsedMs": 252,
+        "reportedElapsedMs": 252
+      }
+    }
+  ]
+}
