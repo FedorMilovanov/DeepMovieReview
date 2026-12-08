@@ -28,6 +28,26 @@ export function SiteHeader() {
   // reduced motion, forced colors, Lite and visibility.
   const emblemAllowed = hydrated && ambientMedia;
 
+  function endEmblemHover() {
+    emblemSession.current.generation++;
+    emblemVideoRef.current?.pause();
+  }
+
+  const [emblemPlaying, setEmblemPlaying] = useState(false);
+
+  // Revoking permission (Save-Data toggled, Lite, reduced motion, tab hidden)
+  // must stop the bytes, not only the picture: a paused <video> keeps its
+  // in-flight request alive and the browser goes on buffering the clip. Only
+  // detaching the source aborts that request. The next permitted hover
+  // re-attaches it, so this is not the failure path (`emblemFailed` stays).
+  function detachEmblemSource(video: HTMLVideoElement) {
+    video.pause();
+    if (!video.getAttribute("src")) return;
+    video.removeAttribute("src");
+    video.load();
+    setEmblemPlaying(false);
+  }
+
   // One persistent video surface: poster = decoded first frame. Pausing
   // leaves the actual decoded frame on screen, with no image substitution.
   useEffect(() => {
@@ -35,17 +55,10 @@ export function SiteHeader() {
     const session = emblemSession.current;
     if (!emblemAllowed) {
       emblemSession.current.generation++;
-      video?.pause();
+      if (video) detachEmblemSource(video);
     }
     return () => { session.generation++; video?.pause(); };
   }, [emblemAllowed, pathname]);
-
-  function endEmblemHover() {
-    emblemSession.current.generation++;
-    emblemVideoRef.current?.pause();
-  }
-
-  const [emblemPlaying, setEmblemPlaying] = useState(false);
 
   function restoreEmblemPoster(video: HTMLVideoElement) {
     emblemFailed.current = true;

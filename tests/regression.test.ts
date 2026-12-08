@@ -8553,3 +8553,20 @@ test("no route declares more than one robots directive", () => {
   // second one was the source of the double tag.
   assert.doesNotMatch(readFileSync("src/app/not-found.tsx", "utf8"), /robots\s*:/);
 });
+
+test("revoking ambient media detaches the emblem source: a paused video still downloads", () => {
+  // SEXTANT live-revocation case: the header is hovered, the clip is in flight,
+  // then Save-Data is toggled on. pause() alone keeps the request open and the
+  // bytes keep arriving; only removing the source and re-running the load
+  // algorithm aborts it. The failure path already did this; the permission path
+  // must too, without marking failure, so a later permitted hover re-attaches.
+  const header = readFileSync("src/components/site-header.tsx", "utf8");
+  const detach = /function detachEmblemSource\(video: HTMLVideoElement\) \{([\s\S]*?)\n  \}/.exec(header)?.[1] ?? "";
+  assert.ok(detach, "the header owns a detach routine for revoked permission");
+  assert.match(detach, /video\.removeAttribute\("src"\)/, "revocation removes the source");
+  assert.match(detach, /video\.load\(\)/, "revocation re-runs the load algorithm so the in-flight request is aborted");
+  assert.ok(!/emblemFailed\.current = true/.test(detach), "revocation is not a failure: the next permitted hover may re-attach");
+  const revoke = /if \(!emblemAllowed\) \{([\s\S]*?)\n    \}/.exec(header)?.[1] ?? "";
+  assert.match(revoke, /detachEmblemSource\(video\)/, "the permission effect detaches instead of only pausing");
+  assert.ok(!/^\s*video\?\.pause\(\);\s*$/m.test(revoke), "a bare pause() is exactly the regression: bytes keep flowing");
+});

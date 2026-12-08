@@ -570,3 +570,31 @@ display font and 1.16 leading is a thesis line by design, and 112-character line
 inside a metadata list are byte counts and SHA-256 digests. Recording this because
 "measure first" only helps if the measurement is then read against what the
 element is for.
+
+## Revoking permission must stop the bytes, not the picture
+
+Applies PULSE 0003 and verifies SEXTANT's live-revocation case independently
+rather than accepting the report. The header emblem is hovered, its clip is in
+flight, then permission is revoked (Save-Data, Lite, reduced motion, hidden
+tab). `pause()` keeps the in-flight request alive and the browser keeps
+buffering — 45 221 bytes arrived after the toggle in my own measurement, matching
+SEXTANT's figure. Only removing the source and re-running the load algorithm
+aborts it.
+
+The permission effect now calls `detachEmblemSource` instead of a bare
+`pause()`, and deliberately does **not** set `emblemFailed`, so a later permitted
+hover re-attaches the clip. Measured on Chromium 158:
+
+| moment | dataSaver | `<video src>` | paused |
+|---|---|---|---|
+| hover, playing | false | true | false |
+| Save-Data on | **true** | **false** | **true** |
+| permission restored, hover | false | **true** | **false** |
+
+**One methodological trap worth recording.** My first attempt "reproduced"
+SEXTANT's defect — the clip kept playing at 45 221 bytes after the toggle — but
+the fault was mine: the stub replaced `navigator.connection` without dispatching
+`change`, so the provider never learned. A dead stub looks exactly like a live
+bug. The second run used an `EventTarget` and dispatched a real `change`; that is
+the run above. When a stub is involved, the question is not "did it fail?" but
+"could it have succeeded?".
