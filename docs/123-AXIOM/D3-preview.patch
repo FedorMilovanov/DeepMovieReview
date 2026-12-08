@@ -1,19 +1,5 @@
-From 2d4081338ef4a85d59860ec63ce0ed26e79a9bd4 Mon Sep 17 00:00:00 2001
-From: a <a@b>
-Date: Tue, 8 Dec 2026 17:30:35 +0000
-Subject: [PATCH] delta
-
----
- package.json                             |   4 +-
- scripts/assert-static-preview-routes.mjs | 140 +++++++++++++++++++++++
- src/app/page.tsx                         |  13 +++
- tests/static-preview-assertion.test.mjs  | 131 +++++++++++++++++++++
- 4 files changed, 286 insertions(+), 2 deletions(-)
- create mode 100644 scripts/assert-static-preview-routes.mjs
- create mode 100644 tests/static-preview-assertion.test.mjs
-
 diff --git a/package.json b/package.json
-index d94d10e..e4d1955 100644
+index c0833da..393e161 100644
 --- a/package.json
 +++ b/package.json
 @@ -4,11 +4,11 @@
@@ -25,8 +11,8 @@ index d94d10e..e4d1955 100644
      "start": "next start",
      "lint": "eslint . --max-warnings=0 && oxlint --config .oxlintrc.json --deny-warnings .",
      "typecheck": "tsc --noEmit",
--    "test": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/package-lock-root-contract.test.mjs tests/study-evidence-toolchain-contract.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs && node scripts/run-regression-tests.mjs",
-+    "test": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/package-lock-root-contract.test.mjs tests/study-evidence-toolchain-contract.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs tests/static-preview-assertion.test.mjs && node scripts/run-regression-tests.mjs",
+-    "test": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/package-lock-root-contract.test.mjs tests/study-evidence-toolchain-contract.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs tests/interrupted-reader-diagnostics.test.mjs tests/workflow-security-contract.test.mjs tests/ledger-status-contract.test.mjs && node scripts/run-regression-tests.mjs",
++    "test": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/package-lock-root-contract.test.mjs tests/study-evidence-toolchain-contract.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs tests/interrupted-reader-diagnostics.test.mjs tests/workflow-security-contract.test.mjs tests/ledger-status-contract.test.mjs tests/static-preview-assertion.test.mjs && node scripts/run-regression-tests.mjs",
      "audit:truman-source": "node scripts/verify-truman-paramount.mjs",
      "audit:styles": "node scripts/style-contract.mjs",
      "audit:style-parity": "node scripts/style-fingerprint.mjs",
@@ -337,6 +323,3 @@ index 0000000..bc4a8ec
 +    assert.equal(failed, false, "the fix landed, so the assertion should now pass");
 +  }
 +});
--- 
-2.39.5
-

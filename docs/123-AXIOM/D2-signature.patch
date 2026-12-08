@@ -1,0 +1,375 @@
+diff --git a/src/lib/evidence-audit.ts b/src/lib/evidence-audit.ts
+index 2e48c98..e279ad7 100644
+--- a/src/lib/evidence-audit.ts
++++ b/src/lib/evidence-audit.ts
+@@ -297,7 +297,11 @@ export type BasisFindingCode =
+   /** `seen` on something that is not a picture, or `subtitle` on something that is. */
+   | "outcome-material-mismatch"
+   /** An approximate time with no recorded reason for the approximation. */
+-  | "approximate-without-note";
++  | "approximate-without-note"
++  /** A signature that is present but not readable as one: blank name, bad date. */
++  | "signature-malformed"
++  /** The record says a reviewer/date is missing while the field is populated. */
++  | "unrecorded-contradicted";
+ 
+ export type BasisFinding = {
+   recordId: string;
+@@ -307,6 +311,28 @@ export type BasisFinding = {
+ 
+ const PICTURE_MATERIALS = new Set(["frames", "clip-frames"]);
+ 
++/** A name or date that is only whitespace is not a record. */
++function isBlank(value: string | undefined): boolean {
++  return value === undefined || value.trim().length === 0;
++}
++
++/**
++ * The same calendar rule the article byline enforces, kept local so this module
++ * does not import the article validator for two lines. A signature that says
++ * `2026-02-30` names a date that does not exist.
++ */
++function isIsoCalendarDate(value: string): boolean {
++  const normalized = value.trim();
++  if (!/^\d{4}-\d{2}-\d{2}$/.test(normalized)) return false;
++  const [year, month, day] = normalized.split("-").map(Number);
++  const parsed = new Date(Date.UTC(year!, month! - 1, day!));
++  return (
++    parsed.getUTCFullYear() === year &&
++    parsed.getUTCMonth() === month! - 1 &&
++    parsed.getUTCDate() === day
++  );
++}
++
+ /**
+  * The register read against itself.
+  *
+@@ -396,6 +422,48 @@ export function auditEvidenceBasis(records: readonly EvidenceRecord[]): BasisFin
+     if (basis.windowApproximate && !basis.note) {
+       report(record.id, "approximate-without-note", "approximate time with no recorded reason");
+     }
++
++    // A signature the register claims to carry has to survive being read.
++    // `unrecorded` is now derived from the data rather than fixed, so a record
++    // may legitimately arrive with a reviewer and a date; when it does, they are
++    // held to the same standard as every other field here. A blank name or a
++    // date that is not a calendar date is not a signature, and reporting it as
++    // `unsigned` would be the confusion this audit exists to prevent.
++    if (basis.reviewedBy !== undefined && basis.reviewedBy.trim() === "") {
++      report(record.id, "signature-malformed", "reviewedBy is blank");
++    }
++    if (basis.reviewedAt !== undefined && !isIsoCalendarDate(basis.reviewedAt)) {
++      report(record.id, "signature-malformed", `reviewedAt = ${JSON.stringify(basis.reviewedAt)}`);
++    }
++    // A signature dated before the observation it signs is not a signature; it
++    // is a second event the ledger never explained. Only checked when the ledger
++    // records observation dates, which today it does not — the check exists so
++    // that the first ledger that does record them cannot slip past.
++    if (basis.reviewedAt && isIsoCalendarDate(basis.reviewedAt) && basis.observedAt) {
++      if (basis.reviewedAt < basis.observedAt) {
++        report(
++          record.id,
++          "signature-malformed",
++          `reviewedAt ${basis.reviewedAt} precedes observedAt ${basis.observedAt}`,
++        );
++      }
++    }
++    const claimsMissingReviewer = basis.unrecorded?.includes("reviewer") ?? false;
++    if (claimsMissingReviewer && !isBlank(basis.reviewedBy)) {
++      report(
++        record.id,
++        "unrecorded-contradicted",
++        `unrecorded says reviewer is missing, reviewedBy = ${JSON.stringify(basis.reviewedBy)}`,
++      );
++    }
++    const claimsMissingDate = basis.unrecorded?.includes("date") ?? false;
++    if (claimsMissingDate && !isBlank(basis.reviewedAt)) {
++      report(
++        record.id,
++        "unrecorded-contradicted",
++        `unrecorded says date is missing, reviewedAt = ${JSON.stringify(basis.reviewedAt)}`,
++      );
++    }
+   }
+ 
+   return findings;
+diff --git a/src/lib/evidence-review.ts b/src/lib/evidence-review.ts
+index 41c4bae..7227bbb 100644
+--- a/src/lib/evidence-review.ts
++++ b/src/lib/evidence-review.ts
+@@ -10,6 +10,17 @@ import type { EvidenceReviewBasis } from "./film-package";
+ export type LedgerEntryLike = {
+   status: "VISUAL_CONFIRMED" | "TRANSCRIPT_CONFIRMED" | "PENDING_LOCAL_REVIEW" | "CONTRADICTED";
+   frames: { frameTimeSeconds: number }[];
++  /**
++   * Who performed the check, when the ledger actually records it. Optional
++   * because today's ledger records nobody — but a *required* field would be a
++   * lie about that data, and an *absent* one would make `unrecorded` a constant
++   * that a future ledger with a signature could never clear.
++   */
++  reviewedBy?: string;
++  /** When the check happened, ISO calendar date, when the ledger records it. */
++  reviewedAt?: string;
++  /** When the observation was dated, when the ledger dates observations. */
++  observedAt?: string;
+ };
+ 
+ const MATERIAL: Record<LedgerEntryLike["status"], EvidenceReviewBasis["material"]> = {
+@@ -28,6 +39,11 @@ const OUTCOME: Record<LedgerEntryLike["status"], EvidenceReviewBasis["outcome"]>
+ 
+ const TIMED = new Set<EvidenceReviewBasis["material"]>(["frames", "clip-frames", "subtitle-track"]);
+ 
++/** A recorded name or date that is only whitespace is not a record. */
++function isBlankText(value: string | undefined): boolean {
++  return value === undefined || value.trim() === "";
++}
++
+ /**
+  * Derive the review basis from a ledger entry.
+  *
+@@ -40,7 +56,9 @@ const TIMED = new Set<EvidenceReviewBasis["material"]>(["frames", "clip-frames",
+  */
+ export function reviewBasis(entry: LedgerEntryLike | undefined, anchorSeconds?: number): EvidenceReviewBasis | undefined {
+   if (!entry) return undefined;
+-  // A ledger mapping may contain inherited keys; only recorded statuses derive a basis.
++  // A ledger mapping may contain inherited keys; only recorded statuses derive a
++  // basis. `constructor` and `__proto__` are not ledger results, and indexing a
++  // plain object with them returns something that is truthy and meaningless.
+   if (typeof entry.status !== "string" || !Object.hasOwn(MATERIAL, entry.status)) {
+     throw new Error("Review basis: status must name a recorded ledger result.");
+   }
+@@ -75,9 +93,30 @@ export function reviewBasis(entry: LedgerEntryLike | undefined, anchorSeconds?:
+   }
+   // `window` spans the first and last observation; it is not a stretch of film
+   // somebody watched continuously, and the UI labels it as the observations it is.
+-  // The ledger has never recorded who reviewed a record or when. Saying so is
+-  // cheaper than implying a signature the data does not carry.
+-  basis.unrecorded = ["reviewer", "date"];
++  //
++  // `unrecorded` is derived, never assumed. It used to be the constant
++  // ["reviewer", "date"], which is correct about today's ledger and a trap for
++  // tomorrow's: a ledger that starts recording a signature would keep telling the
++  // reader it signs nothing, and no test would notice, because the string was not
++  // read from any data. Reading the fields is what lets the notice disappear when
++  // — and only when — the record earns it.
++  const missing: ("reviewer" | "date")[] = [];
++  if (isBlankText(entry.reviewedBy)) missing.push("reviewer");
++  if (isBlankText(entry.reviewedAt)) missing.push("date");
++  // An empty list is a meaningful value here, not an omission: it says the
++  // ledger was read and nothing was missing. Leaving the field undefined would
++  // collapse "signed" into "not checked", which is the three-state confusion the
++  // reliability layer already had to be taught apart.
++  basis.unrecorded = missing;
++
++  // The fields the check just read have to survive the trip. Reading a name to
++  // decide the notice, then dropping it, produces a basis that says "signed"
++  // while carrying no signature — and every downstream reader (the confidence
++  // grade included) then has nothing to inspect. `auditEvidenceBasis` can only
++  // catch a malformed signature if the signature reaches it.
++  if (!isBlankText(entry.reviewedBy)) basis.reviewedBy = entry.reviewedBy!.trim();
++  if (!isBlankText(entry.reviewedAt)) basis.reviewedAt = entry.reviewedAt!.trim();
++  if (!isBlankText(entry.observedAt)) basis.observedAt = entry.observedAt!.trim();
+   return basis;
+ }
+ 
+diff --git a/src/lib/film-package.ts b/src/lib/film-package.ts
+index 9a0ee0c..d908013 100644
+--- a/src/lib/film-package.ts
++++ b/src/lib/film-package.ts
+@@ -73,10 +73,27 @@ export type EvidenceReviewBasis = {
+    */
+   outcome: "seen" | "subtitle" | "refused" | "pending";
+   /**
+-   * Fields the ledger does not record. Reported, not guessed: an empty list means
+-   * the basis is complete, and a non-empty one is shown to the reader as-is.
++   * Fields the ledger does not record. Derived from the fields below, not
++   * assumed: an absent list means the basis is complete, and whatever is listed
++   * is shown to the reader as-is. The derivation is what lets this notice
++   * disappear when a ledger starts signing its records.
+    */
+   unrecorded?: ("reviewer" | "date")[];
++  /**
++   * Who performed the check, when the ledger records a name. Today's film-001
++   * ledger records nobody, which is why `unrecorded` lists the reviewer — but a
++   * type that cannot express a signature would make that notice permanent.
++   */
++  reviewedBy?: string;
++  /** When the check happened (ISO calendar date), when the ledger records it. */
++  reviewedAt?: string;
++  /**
++   * When the observation itself was dated, if the ledger dates observations.
++   * Today it does not; a signature earlier than the thing it signs is a
++   * contradiction rather than a detail, and this is the field that lets the
++   * auditor say so instead of trusting the ordering.
++   */
++  observedAt?: string;
+   /**
+    * Research record this one was split from. The check was performed once, on the
+    * compound record. A parent window describes only the observed endpoints, not
+@@ -697,6 +714,21 @@ export type ArticleCorrectionRow = {
+   /** What kind of thing the row claims is absent. */
+   absenceOf?: "picture" | "sound";
+   absenceBasis?: "master-audit" | "frame-sweep" | "audio-audit" | "running-time";
++  /**
++   * Where the absence was established, for the two bases that can name a
++   * committed record: `measurement` for a dataset entry that covers the span,
++   * `master-audit-record` for an audit recorded against the locked edition.
++   *
++   * This is deliberately not required for `frame-sweep` and `audio-audit`: the
++   * ledger does not register sweeps as addressable records, and demanding a
++   * reference nobody can produce would either stop the build on honest rows or
++   * teach people to cite the wrong thing. The validator states which bases are
++   * resolvable and which are only declared — it does not let a declaration read
++   * as a proof.
++   */
++  absenceSource?:
++    | { kind: "measurement"; measurement: ArticleMeasurementRef }
++    | { kind: "master-audit-record"; recordId: string };
+ };
+ 
+ export type ArticleDuelSide = {
+diff --git a/tests/evidence-reliability.test.ts b/tests/evidence-reliability.test.ts
+index 0156032..c5aeb30 100644
+--- a/tests/evidence-reliability.test.ts
++++ b/tests/evidence-reliability.test.ts
+@@ -10,6 +10,8 @@ import {
+   type EvidenceInformationLevel,
+   type EvidenceSourceClass,
+ } from "../src/lib/evidence-reliability";
++import { reviewBasis } from "../src/lib/evidence-review";
++import { auditEvidenceBasis } from "../src/lib/evidence-audit";
+ import { tallyReviewBasis } from "../src/lib/evidence-review";
+ import { ClaimLedgerNote } from "../src/components/claim-ledger-note";
+ import { FilmEvidenceMap } from "../src/components/film-modules/evidence-map";
+@@ -1752,3 +1754,131 @@ test("the line the stylesheet pays for is a line the box can actually take", ()
+     "the reading no longer claims a line of its own — neither margin, nor measure, nor display",
+   );
+ });
++
++test("the unrecorded notice is derived from the record, not fixed to it", () => {
++  const frames = [{ frameTimeSeconds: 100 }, { frameTimeSeconds: 140 }];
++
++  // Today's ledger: nobody and no date. The notice is right, and now it is earned.
++  const unsigned = reviewBasis({ status: "VISUAL_CONFIRMED", frames });
++  assert.deepEqual(unsigned?.unrecorded, ["reviewer", "date"]);
++
++  // A record that names its reviewer loses exactly that half of the notice.
++  const signed = reviewBasis({ status: "VISUAL_CONFIRMED", frames, reviewedBy: "Редакция" });
++  assert.deepEqual(signed?.unrecorded, ["date"], "a named reviewer is no longer missing");
++
++  // A complete signature drops the notice entirely — the state the old constant
++  // made unreachable.
++  const complete = reviewBasis({
++    status: "VISUAL_CONFIRMED",
++    frames,
++    reviewedBy: "Редакция",
++    reviewedAt: "2026-12-06",
++  });
++  assert.deepEqual(complete?.unrecorded, [], "a signed record may not call itself unrecorded");
++
++  // Whitespace is not a name. A field that is only spaces must not buy silence.
++  const blank = reviewBasis({ status: "VISUAL_CONFIRMED", frames, reviewedBy: "   " });
++  assert.deepEqual(blank?.unrecorded, ["reviewer", "date"], "blank text is not a signature");
++
++  // ...and the graded consequence follows the data rather than the constant.
++  assert.equal(deriveConfidence(unsigned!), "MEDIUM");
++  assert.equal(deriveConfidence(complete!), "HIGH");
++});
++
++test("a recorded signature is read, and a malformed one is reported", () => {
++  // `seen` is only coherent on picture material; the audit says so, and this
++  // fixture must satisfy the audit before it can test the signature rules.
++  const base = { observations: 2, outcome: "seen" as const, material: "frames" as const };
++  const record = (basisOverride: Record<string, unknown>) =>
++    ({ id: "r", basis: { ...base, ...basisOverride } }) as never;
++
++  const codes = (b: Record<string, unknown>) =>
++    auditEvidenceBasis([record(b)]).map((f) => f.code);
++
++  // Positive control: a well-formed signature is silent.
++  assert.deepEqual(codes({ unrecorded: [], reviewedBy: "Редакция", reviewedAt: "2026-12-06" }), []);
++
++  // A blank name is not a signature, and saying so beats grading it.
++  assert.ok(codes({ unrecorded: ["reviewer"], reviewedBy: "  " }).includes("signature-malformed"));
++
++  // 2026-02-30 is a date that does not exist; the byline rule is the same one.
++  assert.ok(codes({ unrecorded: [], reviewedBy: "Редакция", reviewedAt: "2026-02-30" }).includes("signature-malformed"));
++
++  // The notice and the data must not disagree about the same field.
++  assert.ok(
++    codes({ unrecorded: ["reviewer"], reviewedBy: "Редакция" }).includes("unrecorded-contradicted"),
++    "claiming the reviewer is missing while naming one is a contradiction, not a detail",
++  );
++});
++
++test("a signature survives producer -> confidence -> audit", () => {
++  const frames = [{ frameTimeSeconds: 100 }];
++  const produced = (entry: Record<string, unknown>) =>
++    reviewBasis({ status: "VISUAL_CONFIRMED", frames, ...entry })!;
++
++  // Valid signature: carried, graded HIGH, and the auditor finds nothing.
++  const valid = produced({ reviewedBy: "Редакция", reviewedAt: "2026-12-06" });
++  assert.equal(valid.reviewedBy, "Редакция", "the producer must copy the name it read");
++  assert.equal(valid.reviewedAt, "2026-12-06", "and the date");
++  assert.deepEqual(valid.unrecorded, []);
++  assert.equal(deriveConfidence(valid), "HIGH");
++  const record = (basis: unknown) => ({ id: "r", basis }) as never;
++  assert.deepEqual(auditEvidenceBasis([record(valid)]), []);
++
++  // Impossible date: it must reach the auditor, or the auditor is decoration.
++  const impossible = produced({ reviewedBy: "Редакция", reviewedAt: "2026-02-30" });
++  assert.equal(impossible.reviewedAt, "2026-02-30", "a wrong date is still what the ledger said");
++  assert.ok(
++    auditEvidenceBasis([record(impossible)]).some((f) => f.code === "signature-malformed"),
++    "the auditor can only reject 2026-02-30 if the producer hands it over",
++  );
++
++  // Partial: a name with no date loses exactly the date half.
++  const partial = produced({ reviewedBy: "Редакция" });
++  assert.equal(partial.reviewedBy, "Редакция");
++  assert.equal(partial.reviewedAt, undefined);
++  assert.deepEqual(partial.unrecorded, ["date"]);
++  assert.equal(deriveConfidence(partial), "MEDIUM");
++
++  // Missing: today's real ledger. Still unsigned, and nothing is invented.
++  const missing = produced({});
++  assert.equal(missing.reviewedBy, undefined);
++  assert.equal(missing.reviewedAt, undefined);
++  assert.deepEqual(missing.unrecorded, ["reviewer", "date"]);
++  assert.equal(deriveConfidence(missing), "MEDIUM");
++
++  // Blank text is not a signature and must not be promoted into one by the copy.
++  const blank = produced({ reviewedBy: "   ", reviewedAt: "" });
++  assert.equal(blank.reviewedBy, undefined, "whitespace must not become a recorded name");
++  assert.deepEqual(blank.unrecorded, ["reviewer", "date"]);
++});
++
++test("a signature dated before the observation it signs is refused", () => {
++  const record = (basis: Record<string, unknown>) =>
++    ({
++      id: "r",
++      basis: { observations: 1, outcome: "seen", material: "frames", unrecorded: [], ...basis },
++    }) as never;
++
++  // Signing a check before the check happened is not a signature.
++  assert.ok(
++    auditEvidenceBasis([record({ reviewedBy: "Редакция", reviewedAt: "2026-12-01", observedAt: "2026-12-06" })])
++      .some((f) => f.code === "signature-malformed"),
++    "an endorsement dated before its observation has the order backwards",
++  );
++
++  // Same day and after are both fine: a reviewer may sign the day they looked.
++  assert.deepEqual(
++    auditEvidenceBasis([record({ reviewedBy: "Редакция", reviewedAt: "2026-12-06", observedAt: "2026-12-06" })]),
++    [],
++  );
++  assert.deepEqual(
++    auditEvidenceBasis([record({ reviewedBy: "Редакция", reviewedAt: "2026-12-07", observedAt: "2026-12-06" })]),
++    [],
++  );
++  // Absent observedAt: nothing to compare, so nothing is claimed.
++  assert.deepEqual(
++    auditEvidenceBasis([record({ reviewedBy: "Редакция", reviewedAt: "2026-12-01" })]),
++    [],
++  );
++});
