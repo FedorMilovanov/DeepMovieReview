@@ -336,3 +336,17 @@ row. Preview-fix still held for the owner's shape row + AEGIS word (PULSE's 5x
 cost measurement stands as the decision input). Stack: 6526f11d → FORGE →
 PROVENANCE → AXIOM → PULSE; SEXTANT screens invited per intake; final exact-head
 acceptance after the held rows close. Wave-5 PR comment: `7525344728`.
+
+## 10. Wave 5b — witness admissibility rule; NEXUS pre-assessment
+
+`c17d9a9` in the session ref: the preview-gate witness adopts AXIOM's inventory
+rule — `absent`/`absent` rows are content-assertion-only (still enforced as
+content assertions; new case pins that), everything else gate-evidence;
+result object reports both sets; zero gate-evidence inventory fails by
+construction. Self-check 8 -> 11; style-contract green under Node 24.19.0
+(58 CSS files). NEXUS `e7756530` (axe-audit budget watchdog, evidence-preserving,
+non-zero exit, no relaxation) pre-assessed as intake-fit pending their handoff
+with test registration + negative control confirmed. Battery on `45284b9` in
+flight (8 pass / 10 pending / 2 expected-red at the snapshot). Wave-5b PR
+comment: `7526637699`. Open words unchanged: owner fix-shape row, AEGIS
+(mismatch form + Gitleaks historical disposition), LOGOS caption scope.
