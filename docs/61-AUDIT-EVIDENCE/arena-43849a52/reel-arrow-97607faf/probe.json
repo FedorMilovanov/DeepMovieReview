@@ -1,0 +1,36 @@
+{
+  "390": {
+    "before": {
+      "cards": 2,
+      "scrollWidth": 639,
+      "clientWidth": 346,
+      "nextDisabled": false,
+      "prevDisabled": true
+    },
+    "clickScrolled": 293,
+    "afterResize": {
+      "cards": 2,
+      "scrollWidth": 639,
+      "clientWidth": 346,
+      "nextDisabled": true,
+      "prevDisabled": false
+    }
+  },
+  "1440": {
+    "before": {
+      "cards": 2,
+      "scrollWidth": 1376,
+      "clientWidth": 1279,
+      "nextDisabled": false,
+      "prevDisabled": true
+    },
+    "clickScrolled": 97,
+    "afterResize": {
+      "cards": 2,
+      "scrollWidth": 1376,
+      "clientWidth": 1279,
+      "nextDisabled": true,
+      "prevDisabled": false
+    }
+  }
+}

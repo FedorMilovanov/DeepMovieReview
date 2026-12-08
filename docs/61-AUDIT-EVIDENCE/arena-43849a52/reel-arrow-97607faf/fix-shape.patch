@@ -1,0 +1,9 @@
+--- a/src/components/home/cover-reel.tsx
++++ b/src/components/home/cover-reel.tsx
+@@
+   useEffect(() => {
+     updateEdges();
+     window.addEventListener("resize", updateEdges);
+     return () => window.removeEventListener("resize", updateEdges);
+-  }, [updateEdges]);
++  }, [updateEdges, allFilms.length]);
