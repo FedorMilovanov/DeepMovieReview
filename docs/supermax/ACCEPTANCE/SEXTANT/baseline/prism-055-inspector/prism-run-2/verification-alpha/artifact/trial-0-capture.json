@@ -1,0 +1,67 @@
+{
+  "schema": "dmr-rendered-contrast-capture/v1",
+  "scan": "trial",
+  "browser": "chromium",
+  "browserVersion": "158.0.8127.0",
+  "tile": 0,
+  "phase": "foreground-mask",
+  "status": "foreground-leak-check-complete",
+  "scroll": 0,
+  "viewport": {
+    "width": 390,
+    "height": 240
+  },
+  "boxes": [
+    {
+      "id": 0,
+      "line": 0,
+      "rect": {
+        "x": 0,
+        "y": 3,
+        "width": 191.875,
+        "height": 24,
+        "top": 3,
+        "right": 191.875,
+        "bottom": 27,
+        "left": 0
+      },
+      "sample": {
+        "x": 0,
+        "y": 3,
+        "width": 191.875,
+        "height": 24
+      },
+      "foreground": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "threshold": 4.5,
+      "issue": null,
+      "backgroundExplainable": false
+    }
+  ],
+  "captureAttempts": [],
+  "leakedBoxIds": [],
+  "original": {
+    "file": "trial-0-original.png",
+    "sha256": "56c1d26d3fdc49bf1a680f97cdcd3455acb0526e23484d7712528df096bebf63"
+  },
+  "background": {
+    "file": "trial-0-background.png",
+    "sha256": "03c504c2975d4de9bc2f68069d0a00d6e0897eee836b7dab440425078bf560df"
+  },
+  "verificationFrames": [
+    {
+      "file": "trial-0-0-verified.png",
+      "sha256": "8c5a10c7e3cfcd9fb46538f8d86418233e3e75d2f1b209e09e90a496318cd3db",
+      "phase": "verification-0"
+    },
+    {
+      "file": "trial-0-1-verified.png",
+      "sha256": "8250c615d1613db8caa5bd68b3a5828cfa35a6737322aa64210ad7e4aee4895a",
+      "phase": "verification-1"
+    }
+  ]
+}

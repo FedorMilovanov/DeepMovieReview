@@ -1,0 +1,81 @@
+{
+  "schema": "dmr-rendered-contrast-batch-inspection/v3",
+  "directory": "/tmp/sextant84/prism-run-1/opaque-leak/artifact",
+  "errors": [],
+  "captures": [
+    {
+      "manifest": "trial-0-capture.json",
+      "scan": "trial",
+      "browser": "chromium",
+      "browserVersion": "158.0.8127.0",
+      "tile": 0,
+      "phase": "hard-mask",
+      "status": "foreground-leak-check-complete",
+      "captureUnavailable": false,
+      "captureError": null,
+      "leakedBoxIds": [],
+      "backgroundNonOpaquePixels": 0,
+      "sampledRanges": 1,
+      "checkedPixels": 4608,
+      "unmeasuredRanges": 0,
+      "samplingStatus": "measured",
+      "samplingIssues": [],
+      "sampledNonOpaquePixels": 0,
+      "sampledPixelsOpaque": true,
+      "isolationPassed": true,
+      "captureIntegrityPassed": true,
+      "anomalousRangeCount": 0,
+      "anomalousRanges": [],
+      "captureAttemptsPassed": true,
+      "captureAttemptCount": 1,
+      "attemptBackgroundNonOpaquePixels": 0,
+      "attemptSampledNonOpaquePixels": 0,
+      "captureAttempts": [
+        {
+          "file": "trial-0-attempt-0.png",
+          "sha256": "1bb64750b7f35aba1e69749bc246ec65e6990fae4e34f168ded7fc5fefc2821d",
+          "phase": "foreground-mask",
+          "status": "foreground-leak-check-complete",
+          "captureError": null,
+          "leakedBoxIds": [
+            0
+          ],
+          "backgroundAlpha": {
+            "pixels": 93600,
+            "nonOpaquePixels": 0,
+            "minimumAlpha": null,
+            "firstNonOpaque": null
+          },
+          "sampledRangeCount": 1,
+          "checkedPixels": 4608,
+          "sampledNonOpaquePixels": 0,
+          "sampledPixelsOpaque": true,
+          "samplingStatus": "measured",
+          "samplingIssues": [],
+          "anomalousRanges": [],
+          "integrityValidated": true
+        }
+      ],
+      "verificationFramesPassed": true,
+      "verificationFrameCount": 0,
+      "verificationBackgroundNonOpaquePixels": 0,
+      "verificationSampledNonOpaquePixels": 0,
+      "verificationFrames": []
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "inspected": 1,
+    "passed": 1,
+    "notApplicable": 0,
+    "failed": 0,
+    "backgroundNonOpaquePixels": 0,
+    "sampledNonOpaquePixels": 0,
+    "captureAttempts": 1,
+    "attemptBackgroundNonOpaquePixels": 0,
+    "attemptSampledNonOpaquePixels": 0,
+    "verificationFrames": 0,
+    "verificationBackgroundNonOpaquePixels": 0,
+    "verificationSampledNonOpaquePixels": 0
+  }
+}

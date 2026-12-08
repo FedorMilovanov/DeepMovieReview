@@ -1,0 +1,26 @@
+[
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/FedorMilovanov/DeepMovieReview/blob/34daf42a174e0e5bccaf9e90be41262a026207b6/.github",
+    "start_line": 35,
+    "start_column": null,
+    "end_line": 35,
+    "end_column": null,
+    "annotation_level": "failure",
+    "title": "",
+    "message": "Process completed with exit code 1.",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/FedorMilovanov/DeepMovieReview/blob/34daf42a174e0e5bccaf9e90be41262a026207b6/.github",
+    "start_line": 19,
+    "start_column": null,
+    "end_line": 19,
+    "end_column": null,
+    "annotation_level": "failure",
+    "title": "Browser audit",
+    "message": "webkit-390-0 /: AssertionError [ERR_ASSERTION]: Background PNG must be opaque\n\n254 !== 255\n\n    at rectangleContrast (file:///home/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/contrast-pixels.mjs:33:12)\n    at file:///home/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/rendered-contrast.mjs:496:13\n    at Array.filter (<anonymous>)\n    at leaked (file:///home/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/rendered-contrast.mjs:495:50)\n    at renderedContrast (file:///home/runner/work/DeepMovieReview/DeepMovieReview/scripts/lib/rendered-contrast.mjs:497:15)\n    at async scan (file:///home/runner/work/DeepMovieReview/DeepMovieReview/scripts/accessibility-audit.mjs:103:36)\n    at async file:///home/runner/work/DeepMovieReview/DeepMovieReview/scripts/accessibility-audit.mjs:112:11",
+    "raw_details": ""
+  }
+]

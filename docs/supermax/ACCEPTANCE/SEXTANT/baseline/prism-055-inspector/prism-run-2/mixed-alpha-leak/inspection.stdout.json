@@ -1,0 +1,104 @@
+{
+  "schema": "dmr-rendered-contrast-batch-inspection/v3",
+  "directory": "/tmp/sextant84/prism-run-2/mixed-alpha-leak/artifact",
+  "errors": [],
+  "captures": [
+    {
+      "manifest": "trial-0-capture.json",
+      "scan": "trial",
+      "browser": "chromium",
+      "browserVersion": "158.0.8127.0",
+      "tile": 0,
+      "phase": "hard-mask",
+      "status": "foreground-leak-check-complete",
+      "captureUnavailable": false,
+      "captureError": null,
+      "leakedBoxIds": [],
+      "backgroundNonOpaquePixels": 0,
+      "sampledRanges": 2,
+      "checkedPixels": 10008,
+      "unmeasuredRanges": 0,
+      "samplingStatus": "measured",
+      "samplingIssues": [],
+      "sampledNonOpaquePixels": 0,
+      "sampledPixelsOpaque": true,
+      "isolationPassed": true,
+      "captureIntegrityPassed": true,
+      "anomalousRangeCount": 0,
+      "anomalousRanges": [],
+      "captureAttemptsPassed": true,
+      "captureAttemptCount": 1,
+      "attemptBackgroundNonOpaquePixels": 1,
+      "attemptSampledNonOpaquePixels": 1,
+      "captureAttempts": [
+        {
+          "file": "trial-0-attempt-0.png",
+          "sha256": "6073c24a1b27afa97d81f65b22659f2e471eda6613896f5198efc6911fb7828f",
+          "phase": "foreground-mask",
+          "status": "foreground-leak-check-complete",
+          "captureError": null,
+          "leakedBoxIds": [
+            1
+          ],
+          "backgroundAlpha": {
+            "pixels": 93600,
+            "nonOpaquePixels": 1,
+            "minimumAlpha": 254,
+            "firstNonOpaque": {
+              "x": 95,
+              "y": 15,
+              "alpha": 254
+            }
+          },
+          "sampledRangeCount": 2,
+          "checkedPixels": 10008,
+          "sampledNonOpaquePixels": 1,
+          "sampledPixelsOpaque": false,
+          "samplingStatus": "measured",
+          "samplingIssues": [],
+          "anomalousRanges": [
+            {
+              "id": 0,
+              "line": 0,
+              "sample": {
+                "x": 0,
+                "y": 3,
+                "width": 191.875,
+                "height": 24
+              },
+              "checkedPixels": 4608,
+              "nonOpaquePixels": 1,
+              "minimumAlpha": 254,
+              "firstNonOpaque": {
+                "x": 95,
+                "y": 15,
+                "alpha": 254
+              }
+            }
+          ],
+          "integrityValidated": true
+        }
+      ],
+      "verificationFramesPassed": true,
+      "verificationFrameCount": 0,
+      "verificationBackgroundNonOpaquePixels": 0,
+      "verificationSampledNonOpaquePixels": 0,
+      "verificationFrames": []
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "inspected": 1,
+    "passed": 1,
+    "notApplicable": 0,
+    "failed": 0,
+    "backgroundNonOpaquePixels": 0,
+    "sampledNonOpaquePixels": 0,
+    "captureAttempts": 1,
+    "attemptBackgroundNonOpaquePixels": 1,
+    "attemptSampledNonOpaquePixels": 1,
+    "verificationFrames": 0,
+    "verificationBackgroundNonOpaquePixels": 0,
+    "verificationSampledNonOpaquePixels": 0
+  }
+}
