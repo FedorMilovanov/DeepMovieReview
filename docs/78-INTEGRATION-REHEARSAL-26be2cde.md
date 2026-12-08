@@ -376,3 +376,19 @@ first since it changes `/` composition mechanics; the showcase delta follows
 as the next discrete intake atop the post-fix head. Research may proceed in
 parallel in PRISM's own visual contour; only landing is sequenced. HOLD
 unchanged.
+
+## 13. Wave 6 — AXIOM D1+D2 intaken (`a97a53a`); D3 into the decision package
+
+Canonical advances `45284b9` -> `99356d1` (D1 claim-v2, SHA256 `5ff384d9…`) ->
+`a97a53a` (D2 signature round-trip + status guard, SHA256 `37884b1a…`); both
+byte-verified against AXIOM `6bdad32`, gates on the stack 195/195 + 280/280
+(274+2+4), tsc 0, lint 0. Identical `film-package.ts` hunks in D1/D2 folded
+into D1 (D2 applied with that file excluded). D1 supersedes the v1 accepted as
+`4bbc9d2` (SEXTANT caught type-vs-value and row-word running-time). D2 fixes
+the lossy reviewBasis (impossible-date pass-through) and adopts the
+Object.hasOwn status guard. D3 (SHA256 `b45c4ce9…`, shape (2)+(b), red-before-
+green on `/`, transitive import-graph reach after their false-PASS lesson) is
+NOT intaken — recorded as concrete owner-choice material; the (b) assertion is
+shape-agnostic and recommended whichever shape is chosen. PULSE post-
+integration browser audit on the landed tree: 569/569 (`06f4184`). Wave-6 PR
+comment `7527285379`.
