@@ -1,0 +1,256 @@
+npm notice run deep-movie-review@0.1.0 test
+npm notice run node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs tests/interrupted-reader-diagnostics.test.mjs tests/workflow-security-contract.test.mjs tests/ledger-status-contract.test.mjs && node scripts/run-regression-tests.mjs
+Style contract passed: 74 CSS files; composition, size, identity, data boundary and imports checked.
+✔ the retired publication name never returns to shipped source (110.842205ms)
+✖ Node and shell bundle tools preserve source PTS, scan threshold and subtitle identity (223.004663ms)
+✔ subtitle gaps use the union of nested, overlapping, touching and separate SRT cues (245.707001ms)
+✔ a rounded CSV score must be consistent with the recorded strict detection threshold (365.796652ms)
+✔ zero or one detected transition never invents an adjacent interval (106.131572ms)
+✔ runtime per detection differs from the mean of adjacent detection gaps (74.692856ms)
+✔ cue starts are counted in [from,to), not by interval intersection (68.957586ms)
+✔ measurement inputs stay within the rounded runtime and never produce a negative tail (623.753405ms)
+✔ subtitle parsing ignores blanks and declared NOTE blocks but reports malformed cue location (340.344225ms)
+✔ multipart evidence publishes and reads back a lossless receipt over 1,000 chunks (113.071925ms)
+✔ security evidence uses a distinct check and preserves a failed source verdict (1.634032ms)
+✔ eventually visible Checks annotations are verified without appending duplicates (3.764093ms)
+✔ permanently invisible annotations fail closed after a finite read-back budget (0.682235ms)
+✔ new GitHub checks reconcile a 404 whether the first PATCH committed or not (1.122579ms)
+✔ a transient annotation append is reconciled before any retry, including partial or complete writes (5.988197ms)
+✔ reconciliation covers previous pages and a transient read without duplicating a later batch (7.801109ms)
+✔ ambiguous or persistent annotation errors fail closed and retain the original source verdict (2.338849ms)
+✔ corrupt multipart read-back marks every created check failed (16.05368ms)
+✔ publisher and reader CLIs round-trip multipart evidence through a simulated Checks API (1200.492148ms)
+✔ historical iOS diagnostics keep only bounded transport errors from that step (3.205307ms)
+✔ historical app-shell diagnostics identify the step without copying arbitrary logs (0.388486ms)
+✔ optional recovery does not fail when no previous successful CI run exists (36.187382ms)
+✔ historical diagnostic reports only an earlier failed publication, never the current head (152.061303ms)
+✔ interrupted reading diagnostics expose the engine, revision and original failure (36.540026ms)
+✔ publisher errors before check creation are visible in workflow annotations (42.963762ms)
+✔ transport ECONNRESET reconciles none/partial/all accepted chunks before retry (2.173846ms)
+✔ transport ETIMEDOUT reconciles none/partial/all accepted chunks before retry (1.441545ms)
+✔ transport EAI_AGAIN reconciles none/partial/all accepted chunks before retry (1.09801ms)
+✔ transport annotation reads are bounded and non-transport exceptions never retry (1.087971ms)
+✔ transport reconciliation preserves duplicate, changed, unstable and persistent failure guards (1.657681ms)
+✔ transport retries never replay check creation or final status updates (0.474364ms)
+✔ full CodeQL keeps the database upload permission without enabling conflicting SARIF upload (1.483151ms)
+✔ full CodeQL security gate rejects diff/overlay, missing coverage, diagnostics and findings (9.618687ms)
+✔ canonical checkpoint preserves errors, identity and recent rows (42.121617ms)
+✔ investigation array reports do not collapse to empty objects (74.373547ms)
+✔ explicit failures take precedence over auxiliary errors (34.688268ms)
+✔ incomplete JSON remains bounded and command-escaped (38.389567ms)
+✔ initial Simulator navigation recovery never retries input and never masks other errors (3.404784ms)
+✔ Swift CodeQL gate rejects findings, extraction failures and vacuous reports (66.321177ms)
+✔ SafariDriver evidence retains only validated simulator identity (0.962739ms)
+✔ simctl diagnostics preserve failure without treating command completion as page arrival (0.486367ms)
+✔ menu readiness barrier waits for a fresh observed route without treating it as a passing tap (3.310221ms)
+✔ native readiness barrier rejects stale articles and requires a new FULL document at each stage (1.656132ms)
+✔ four native menus require distinct ordered documents and uninterrupted trusted open/close touches (4.279125ms)
+✔ menu navigation errors are never accepted without the subsequent distinct exact page (0.689024ms)
+✔ native gesture acceptance requires ordered trusted touch, real scroll and a visible rail activation (3.132465ms)
+✔ native spoiler trace requires one completed trusted touch and the exact independent NONE projection (4.796917ms)
+✔ Safari bootstrap observes host-launched foreground and closes only real native onboarding (0.309341ms)
+✔ native scene lookup retains the complete accessible name and emits failure diagnostics (0.357726ms)
+✔ native scene trace requires trusted touches, the real disclosure, visible evidence and NONE projection (3.647024ms)
+✔ native route markers match the XCTest source and must exist in rendered HTML, not scripts (0.830892ms)
+✔ only a narrow, correlated menu cancellation can trigger one independent Simulator rerun (4.30789ms)
+✔ fresh CI Simulator runs the complete callback once, uses another UDID and always deletes it (1.567594ms)
+✔ OS touch diagnostics are bounded, retain cancellation provenance and never infer a cause (1.122903ms)
+✔ touch forensics selects exactly the failed device archive and stays diagnostic-only (1.358958ms)
+✔ historical iOS recovery validates provenance and publishes only a neutral diagnostic (413.046617ms)
+✔ a failed driver allows only one independent gesture on an established booted simulator (0.238504ms)
+✔ XCTest evidence must contain exactly one passed, unskipped test on the chosen iOS Simulator (0.830971ms)
+✔ XCTest exports only the explicitly named screenshots, not arbitrary failure images (0.869305ms)
+✔ loopback observer is valid JavaScript, is passive and requires a fresh token (132.572274ms)
+✔ loopback proxy distinguishes client-aborted navigations from upstream resets (14.359315ms)
+✔ native Simulator screenshot retries only ETIMEDOUT and still requires a valid PNG (0.835434ms)
+✔ native baseline failures retain the URL and nested transport cause without retry (1.840794ms)
+(node:3482) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/dmr-ledger-registration/src/lib/evidence-review.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/dmr-ledger-registration/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ unknown and inherited ledger statuses reject before observation derivation (1.344828ms)
+✔ all four recorded ledger statuses preserve distinct material and outcome (0.311834ms)
+✔ valid ledger basis retains unsigned metadata rather than inventing a signature (0.578298ms)
+✔ reviewed lint consumers resolve the patched minimatch and no local adapter (7.396332ms)
+✔ reviewed TypeScript project-service glob uses the patched matcher (1363.39879ms)
+✔ current browser, Node and ECMAScript globals remain usable (247.524542ms)
+✔ patched minimatch bounds optimization-level-two expansion (79.070447ms)
+✔ Next, Hooks, TypeScript and accessibility rules remain enabled (385.424864ms)
+✔ JSX accessibility component glob matching uses the real v11 API (16.019092ms)
+✔ local React policy retains deprecated API and direct anonymous wrapper checks (160.581049ms)
+✔ native React and import rules reject representative legacy regressions (55.943967ms)
+✔ both lint engines visit the same project files (12489.173878ms)
+✔ every native libc variant in the lock declares the libc it is built for (2.520661ms)
+✔ no entry carries a libc value outside the declared contract (0.420599ms)
+✔ glibc and musl variants are both described, so the choice is not a coin flip (0.672747ms)
+✔ shared editorial surfaces and frames remain neutral black, not a second blue theme (5.558557ms)
+✔ HTML budgets distinguish UTF-16 units, UTF-8 bytes and estimated gzip bytes (1.195089ms)
+✔ article metadata audit distinguishes preview and published indexable builds (7.457902ms)
+✔ indexability audit checks the actual URL and never borrows another crawler's policy (1.100637ms)
+✔ indexability audit rejects malformed XML, wrong sitemap structure and ambiguous wildcard conflicts (1.796819ms)
+✔ shared style contract accepts another data-only article (224.618575ms)
+✔ composition entries reject appended rules (99.686746ms)
+✔ style imports reject cycles (83.211538ms)
+✔ study entry cannot become a catch-all stylesheet (88.449807ms)
+✔ study parts obey the same force-priority budget (97.829359ms)
+✔ style imports reject missing owners (71.949674ms)
+✔ shared owners cannot grow beyond the line budget (73.594041ms)
+✔ new priority overrides fail closed (69.917498ms)
+✔ film-specific shared styles fail closed (68.847692ms)
+✔ film data cannot ship its own stylesheet (151.584152ms)
+✔ film data cannot import styles (138.844221ms)
+✔ film data cannot choose presentation classes (146.650077ms)
+✔ film data cannot bypass styles with inline declarations (151.177944ms)
+✔ import reader preserves declarations in cascade order (9.147703ms)
+✔ shell entry cannot become a new catch-all stylesheet (70.024165ms)
+✔ vendor twins are accepted before or after the standard declaration (1.092186ms)
+✔ vendor twins cannot come from a neighbouring selector or a comment (0.478437ms)
+✔ migrated components cannot return to legacy tokens (177.024514ms)
+✔ compatibility aliases cannot silently change meaning (66.263287ms)
+✔ compatibility aliases cannot reference missing canonical tokens (63.825755ms)
+✔ compatibility aliases cannot acquire per-component overrides (65.326672ms)
+✔ src/styles/methodology.css: migrated styles reject legacy tokens (128.76453ms)
+✔ src/components/experience/verdict-core.module.css: migrated styles reject legacy tokens (91.865098ms)
+✔ src/styles/home/hero.css: migrated styles reject legacy tokens (148.113473ms)
+✔ new CSS Modules cannot escape canonical token governance (89.29427ms)
+✔ components cannot redefine the legacy compatibility bridge (96.140693ms)
+✔ platform utilities cannot return to legacy tokens (145.029159ms)
+✔ Tailwind bridge emits canonical font and colour utilities without font self-reference (199.526228ms)
+✔ Apple toolchain selection ignores beta/default aliases and rejects incompatible iOS majors (9.016212ms)
+✔ Safari diagnostics are bounded and isolated to the actual driver pid (0.73195ms)
+✔ VoiceOver shortcuts retain native command codes without app activation (75.479863ms)
+✔ host Simulator diagnostics do not get displaced by runtime daemon paths (0.464312ms)
+✔ evidence transport verifies provenance and rejects corruption without hiding audit failures (5.036358ms)
+✔ SafariDriver log PIDs come from the observed launcher tree, not arithmetic (0.661777ms)
+✔ launchd SafariDriver listener ownership is checked independently of parent PID (0.459297ms)
+✔ native navigation has its own bounded deadline, not a generic 30s command timeout (2.002093ms)
+✔ native Safari read-only probes preserve values without injected focus or CSS (2.467079ms)
+✔ native Safari restores CI-only JavaScript preference on close and setup failure (0.929389ms)
+✔ native Safari Apple Events adapter waits for real DOM/fonts and reads geometry (1.944612ms)
+✔ native row capture observes the real phrase during one command without accepting stale speech (6.824852ms)
+✔ native row capture fails closed when the pre-command phrase is unavailable (1.178225ms)
+✔ native row capture preserves command failures and observation errors (0.910756ms)
+✔ late native VoiceOver speech is awaited without replaying navigation (0.486929ms)
+✔ VoiceOver entry and on-demand skip-link description remain distinct, with native focus required (0.826578ms)
+✔ cold Simulator boot diagnostics preserve the bounded final output (0.305343ms)
+✔ native speech timeout never manufactures a semantic pass (0.256953ms)
+✔ NVDA table captions are not mistaken for an active table cell (0.65495ms)
+✔ scene disclosure speech identifies the visible count, scene, role, and collapsed state (0.57502ms)
+✔ VoiceOver chooser may name its selected skip link but not generic page help alone (0.413115ms)
+✔ a typed keystroke echo is not a heading announcement (1.166408ms)
+✔ VoiceOver table help is not a named table announcement (0.269793ms)
+✔ actual screen reader table assertion requires the named row and detected count (2.743397ms)
+✔ scoped rendered contrast bounds skip unrelated page tiles without changing whole-document scope (9.845556ms)
+✔ rendered contrast bounds use every background pixel, not averages or rounding (4.826563ms)
+✔ contrast background isolation preserves color/currentColor paint and restores inline style (1.394131ms)
+✔ contrast coverage does not demand a line box that draws nothing (0.327643ms)
+✔ contrast coverage rejects a disappearing target even after prior measurements (0.177197ms)
+✔ text decoration paint is isolated at its ancestor without changing background paint (1.281354ms)
+✔ Safari XPC diagnostic log requires exact system executable and actual TCP ownership (0.753836ms)
+✔ iOS automation switch is CI-only, verified, exactly restored and idempotent (1.59835ms)
+✔ macOS26 XPC diagnostic identity is still a sealed-system path, not a look-alike (0.288845ms)
+✔ live text ranges refresh on the same node and old versions cannot cover new text (0.370101ms)
+✔ native Safari probes reject arbitrary code and hostile URL data (0.405385ms)
+✔ real VoiceOver CI preflight starts once and waits for actual service output (0.495545ms)
+✔ reader image check waits for intrinsic data and rejects a blank render (9.484468ms)
+✔ iOS spoiler audit requires the exact NONE projection, not just a changed URL (2.723848ms)
+✔ reading layout wraps inset artwork and preserves accessible navigation (1.590519ms)
+✔ unavailable decision alternatives remain readable rather than opacity-disabled (3.941855ms)
+✔ disclosure touch policy is scoped to controls, not article selection (10.631467ms)
+✔ spoiler and scene links do not restrict native touch and zoom (2.806264ms)
+✔ counterevidence retains high-contrast secondary text (1.707994ms)
+✔ native touch waits for a stable hit target without repeating the gesture (0.762513ms)
+✔ native readiness accommodates slow observation but preserves strict bounded failure evidence (0.707414ms)
+✔ quaternary meta text clears AA on the lightest elevated surface (0.47311ms)
+✔ sticky header is opaque so meta text never blends through it (2.037875ms)
+✔ rendered contrast keeps the longest fully exposed band, not header paint (0.271461ms)
+✔ contrast sampling snaps to whole exposed pixel rows (0.183236ms)
+✔ renderer mask fallback never hides an owner's gradient, pseudo-element or descendants (1.274675ms)
+✔ a text-coloured background is a contrast failure, not a lost mask (0.244822ms)
+✔ page-serialised probes never reference module-scope helpers (1.343152ms)
+✔ browser audit exempts only the console log correlated to the requested 404 document (0.224472ms)
+✔ axe CI gate is independent of reader and native observer failures (0.697279ms)
+✔ VoiceOver chooser query types once and captures only after the complete query (0.605696ms)
+✔ reader comparison audit opens the native appendix by keyboard before visible assertions (0.907147ms)
+✔ reader homepage journeys use journal admission rather than obsolete film-lens fixtures (0.387145ms)
+✔ reader time gate rejects frozen duration, missing projections and dishonest scope labels (2.137051ms)
+✔ failed native scene-link context is bounded, read-only and survives serialization (1.881438ms)
+✔ craft table reader gate opens by keyboard and rejects a non-opening disclosure (0.703217ms)
+✔ hidden-interactive diagnostic exempts only explicitly decorative non-control media (0.589713ms)
+✔ cold-anchor diagnostic rejects late drift, missing samples and non-finite geometry (0.50855ms)
+✔ anchor geometry and font diagnostics stay independent without weakening strict acceptance (0.463759ms)
+✔ audit DevTools discovery accepts only an owned loopback browser identity (1.198358ms)
+✔ cold-anchor stress configuration is explicit, bounded and does not relax geometry (0.408127ms)
+✔ a partial scroll into a mandatory snap track survives the measurement and keeps the reader's CSS (1.315972ms)
+✔ a snap track that cannot move hands snapping back at once instead of leaving it disabled (1.758717ms)
+✔ a vertical snap region is measured too, and a plain region is never restyled (1.588127ms)
+✔ the contents list leaves the flow before paint, and only for a scripting reader (1.3426ms)
+✔ a delivered static asset is excused, a missing response is not (0.515142ms)
+✔ scene evidence links are read from the product, and the retry needs them (1.054537ms)
+✔ Paramount card requires the final film URL and visible title, year and runtime (2.153043ms)
+✔ a 200 homepage after redirect is a failure, even if it mentions the film (0.662497ms)
+✔ a valid response passes through the same async verifier used by the CLI (1.546131ms)
+✔ secret scanning is explicitly read-only (1.570659ms)
+✔ every external action is pinned to a full SHA and version comment (1.161686ms)
+✔ Gitleaks container image is pinned by version and immutable linux/amd64 digest (0.109748ms)
+✔ full-history scan runs on main PRs, pushes, schedule and manual dispatch (0.241322ms)
+✔ a red scan names its findings instead of dying silently (0.170974ms)
+✔ the scan reads a config that extends, never replaces, the default rules (0.155489ms)
+✔ Gitleaks extends default rules and scopes its false-positive suppression narrowly (0.197697ms)
+✔ failed scans publish only bounded, sanitized diagnostic metadata (0.135921ms)
+ℹ tests 193
+ℹ suites 0
+ℹ pass 192
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24301.415948
+
+✖ failing tests:
+
+test at tests/bundle-tools.test.mjs:24:1
+✖ Node and shell bundle tools preserve source PTS, scan threshold and subtitle identity (223.004663ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /frame_timestamp_status: complete/. Input:
+
+  'Film 001 evidence bundle\n' +
+    'generated_at_utc: 2026-12-08T16:28:16Z\n' +
+    'elapsed_seconds: 0\n' +
+    'generator: make-evidence-bundle.mjs\n' +
+    'input_path: /tmp/dmr-bundle-test-o407SK/sample.mkv\n' +
+    'input_basename: sample.mkv\n' +
+    'input_bytes: 1991\n' +
+    'input_sha256: SKIPPED\n' +
+    'identity_vs_recorded_master: UNVERIFIED\n' +
+    'duration_seconds: 6.000\n' +
+    'chapters: 0\n' +
+    'subtitle_map: 0:s:1\n' +
+    'subtitle_extraction_status: complete\n' +
+    'scene_scan_status: complete\n' +
+    'frame_timestamp_status: incomplete\n' +
+    'grid_step_seconds: 2\n' +
+    'sheet_step_seconds: 1\n' +
+    'sheet_tile: 2x2\n' +
+    'sheet_chunk_seconds: 4\n' +
+    'frame_width: 64\n' +
+    'thumb_width: 32\n' +
+    'scene_threshold: 0.32\n' +
+    'ffmpeg: ffmpeg version N-47683-g0e8eb07980-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2018 the FFmpeg developers\n' +
+    'ffprobe: ffprobe version N-66595-gc2b38619c0-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2007-2023 the FFmpeg developers\n' +
+    '\n' +
+    'timestamp_convention: selected decoded presentation PTS after ffmpeg input-start normalization; not raw container PTS\n' +
+    'mapping_stills: 05-frame-times.csv records actual selected PTS, not a nominal grid\n' +
+    'mapping_sheets: 06-sheet-times.csv records actual selected PTS per row-major tile\n'
+
+      at TestContext.<anonymous> (file:///tmp/dmr-ledger-registration/tests/bundle-tools.test.mjs:49:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Film 001 evidence bundle\ngenerated_at_utc: 2026-12-08T16:28:16Z\nelapsed_seconds: 0\ngenerator: make-evidence-bundle.mjs\ninput_path: /tmp/dmr-bundle-test-o407SK/sample.mkv\ninput_basename: sample.mkv\ninput_bytes: 1991\ninput_sha256: SKIPPED\nidentity_vs_recorded_master: UNVERIFIED\nduration_seconds: 6.000\nchapters: 0\nsubtitle_map: 0:s:1\nsubtitle_extraction_status: complete\nscene_scan_status: complete\nframe_timestamp_status: incomplete\ngrid_step_seconds: 2\nsheet_step_seconds: 1\nsheet_tile: 2x2\nsheet_chunk_seconds: 4\nframe_width: 64\nthumb_width: 32\nscene_threshold: 0.32\nffmpeg: ffmpeg version N-47683-g0e8eb07980-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2018 the FFmpeg developers\nffprobe: ffprobe version N-66595-gc2b38619c0-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2007-2023 the FFmpeg developers\n\ntimestamp_convention: selected decoded presentation PTS after ffmpeg input-start normalization; not raw container PTS\nmapping_stills: 05-frame-times.csv records actual selected PTS, not a nominal grid\nmapping_sheets: 06-sheet-times.csv records actual selected PTS per row-major tile\n',
+    expected: /frame_timestamp_status: complete/,
+    operator: 'match',
+    diff: 'simple'
+  }

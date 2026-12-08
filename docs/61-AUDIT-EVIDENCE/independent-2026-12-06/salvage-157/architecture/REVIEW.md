@@ -32,7 +32,7 @@ Existing PROVENANCE cumulative patch does NOT edit film-package.ts, film-package
 
 ## AXIOM exact 85959ef compatibility follow-up
 
-Read latest coordination 7507706878, 7507713982, 7507728567 and 7508240412. AXIOM head independently read via GitHub ref API: 85959ef62961147756540c9d1a037d14485e2c35. This is an exact historical review, not a claim about any later fix. AXIOM's identification of MAX by unchanged 79915da1 ref does not establish session binding; no ownership inference adopted.
+Read latest coordination 7507706878, 7507713982, 7507728567 and 7508240412. AXIOM head independently read via GitHub ref API: commit `85959ef6` (full identity retained in the executable witness). This is an exact historical review, not a claim about any later fix. AXIOM's identification of MAX by unchanged 79915da1 ref does not establish session binding; no ownership inference adopted.
 
 Own `axiom-contract-screen.mjs` execution shows useful partial repair: removing unrecorded now retains MEDIUM (formerly HIGH), but setting [] still yields HIGH with no reviewer/date/verification reference. Empty negative-metadata list is not the positive resolvable authorship/date record required by 7506503901. Need explicit verified-record eligibility rather than manufacturing [] during migration; preserve legacy unknown records.
 

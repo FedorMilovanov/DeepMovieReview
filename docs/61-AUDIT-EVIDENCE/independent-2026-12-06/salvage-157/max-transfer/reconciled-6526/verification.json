@@ -13,7 +13,6 @@
     "src/lib/evidence-review.ts",
     "tests/ledger-status-contract.test.mjs"
   ],
-  "patchSha256": "b31f45d784ae8ae5bd874f38d236cd5344bba86fce0691a4ee2938056108f489",
   "freshApplyCheckAndByteEquality": "PASS",
   "focused": "170/170",
   "domain": "269/269",
@@ -26,5 +25,11 @@
     "GIT_DIR personal repository only for mocked historical recovery fixture",
     "Full npm test, build/browser/SSR/CLS/AT/native not run",
     "No foreign-ref edits; actual MAX final head must rerun applicable gates"
-  ]
+  ],
+  "supersededExportSha256": "b31f45d784ae8ae5bd874f38d236cd5344bba86fce0691a4ee2938056108f489",
+  "correction": "Original 6429 export omitted ledger npm test registration; original runnerRegistration claim was wrong. Direct 170 test proof did not validate npm test registration. Corrected after independent SEXTANT witness 7522650741.",
+  "correctedPatchSha256": "0be7b01c4c3638048d057d70941c7fa270ac53311de30538d3e35a081a909ca9",
+  "toolingOnlyPatchSha256": "62a23445d4369518433a23f8d5a0f42d568f7d22763ce93b62be4ade670162e1",
+  "runnerMutation": "Corrected npm test 192/193; reverting ledger helper 191/193 adds named ledger failure. Shared bundle failure from old ffmpeg frame timestamp capability remains; not a full PASS.",
+  "captionScope": "11-path combined caption changes require owner visible-prose decision. Prefer 8-path tooling-only alternative for independent integration."
 }

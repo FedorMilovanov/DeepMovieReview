@@ -1,0 +1,281 @@
+--- a/scripts/lib/native-safari.mjs
++++ b/scripts/lib/native-safari.mjs
+@@ -57,7 +57,9 @@
+     if (stable >= 2) return target;
+     await pause();
+   }
+-  const error = new Error("Native target did not settle or remained occluded");
++  const lastDiag = recent.at(-1);
++  const diagSummary = lastDiag ? ` (obs=${observations}, ready=${lastDiag.ready}, stable=${lastDiag.stableMatches}, conditions=${JSON.stringify(lastDiag.conditions)})` : "";
++  const error = new Error(`Native target did not settle or remained occluded${diagSummary}`);
+   error.nativeTargetDiagnostics = { timeoutMs: timeout, elapsedMs: Math.max(0, now() - started), observations, recent };
+   throw error;
+ }
+--- a/scripts/lib/evidence-publisher.mjs
++++ b/scripts/lib/evidence-publisher.mjs
+@@ -6,8 +6,12 @@
+ // Newly created GitHub Checks may briefly return 404 on PATCH/GET before
+ // propagation. Reconcile exact annotations with a bounded read instead of
+ // replaying a possibly accepted PATCH blindly; missing data remains fatal.
+-const transient = error => Number.isInteger(error?.status) &&
+-  (error.status === 404 || (error.status >= 500 && error.status < 600));
++// Selectively salvaged from #157: a fetch TypeError alone says nothing about
++// transport. Require a known transient code, and never override an HTTP denial.
++const transient = error => Number.isInteger(error?.status)
++  ? error.status === 404 || (error.status >= 500 && error.status < 600)
++  : [error?.code, error?.cause?.code].some(code =>
++    ["ECONNRESET", "ETIMEDOUT", "EAI_AGAIN"].includes(code));
+ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+ async function readAnnotations(api, id, maximum, wait) {
+--- a/tests/evidence-transfer.test.mjs
++++ b/tests/evidence-transfer.test.mjs
+@@ -401,3 +401,108 @@
+   assert.ok(error);
+   assert.match(error.stderr, /::error title=Browser audit::Evidence transport \(ios-safari\).*ENOENT/);
+ });
++
++// Selective #157 salvage: transport codes, not arbitrary TypeError/FetchError.
++for (const code of ["ECONNRESET", "ETIMEDOUT", "EAI_AGAIN"]) {
++  test(`transport ${code} reconciles none/partial/all accepted chunks before retry`, async () => {
++    for (const nested of [false, true]) for (const acceptedCount of [0, 2, Infinity]) {
++      const { api: base, checks } = fakeChecks();
++      let appends = 0;
++      const api = async (path, method = "GET", body) => {
++        const rows = body?.output?.annotations;
++        if (method === "PATCH" && rows && ++appends === 1) {
++          const accepted = rows.slice(0, acceptedCount);
++          if (accepted.length) await base(path, method, { ...body, output: { ...body.output, annotations: accepted } });
++          throw nested ? new TypeError("fetch failed", { cause: Object.assign(new Error("socket"), { code }) }) :
++            Object.assign(new Error("transport"), { code });
++        }
++        return base(path, method, body);
++      };
++      const source = Buffer.alloc(12000, 42);
++      const result = await publishEvidence({ bytes: source, revision, head, label: "transport",
++        summary: payload.summary, api, wait: async () => {} });
++      const check = checks.get(result.checks[0].id);
++      assert.equal(check.conclusion, "success");
++      assert.equal(appends, acceptedCount === Infinity ? 1 : 2);
++      assert.equal(check.rows.length, result.manifest.chunks);
++      assert.equal(new Set(check.rows.map(row => row.title)).size, check.rows.length);
++      assert.deepEqual(Buffer.from(check.rows.map(row => row.message).join(""), "base64"), source);
++    }
++  });
++}
++
++test("transport annotation reads are bounded and non-transport exceptions never retry", async () => {
++  const failures = [new TypeError("programming bug"), Object.assign(new Error("not necessarily transport"), { name: "FetchError" }),
++    Object.assign(new Error("permanent DNS"), { code: "ENOTFOUND" }),
++    Object.assign(new Error("permission denied"), { status: 403, cause: { code: "ECONNRESET" } })];
++  for (const error of failures) {
++    const { api: base, checks } = fakeChecks();
++    let appends = 0, waits = 0;
++    const api = async (path, method = "GET", body) => {
++      if (method === "PATCH" && body?.output?.annotations) { appends++; throw error; }
++      return base(path, method, body);
++    };
++    await assert.rejects(publishEvidence({ bytes: Buffer.from("source"), revision, head, label: "transport",
++      summary: payload.summary, api, wait: async () => { waits++; } }), caught => caught === error);
++    assert.equal(appends, 1); assert.equal(waits, 0);
++    assert.equal([...checks.values()][0].conclusion, "failure");
++  }
++  for (const persistent of [false, true]) {
++    const { api: base, checks } = fakeChecks();
++    let reads = 0;
++    const error = Object.assign(new Error("reset while reading"), { code: "ECONNRESET" });
++    const api = async (path, method = "GET", body) => {
++      if (method === "GET" && (++reads === 1 || persistent)) throw error;
++      return base(path, method, body);
++    };
++    const run = () => publishEvidence({ bytes: Buffer.from("source"), revision, head, label: "transport",
++      summary: payload.summary, api, wait: async () => {} });
++    if (persistent) { await assert.rejects(run(), caught => caught === error); assert.equal(reads, 3); }
++    else { await run(); assert.equal(reads, 2); }
++    assert.equal([...checks.values()][0].conclusion, persistent ? "failure" : "success");
++  }
++});
++
++test("transport reconciliation preserves duplicate, changed, unstable and persistent failure guards", async () => {
++  for (const mode of ["duplicate", "changed", "unstable", "persistent"]) {
++    const { api: base, checks } = fakeChecks();
++    let appends = 0, reads = 0, firstRow;
++    const api = async (path, method = "GET", body) => {
++      if (method === "PATCH" && body?.output?.annotations) {
++        appends++; firstRow = body.output.annotations[0];
++        throw Object.assign(new Error("transport reset"), { cause: { code: "ECONNRESET" } });
++      }
++      if (method === "GET") {
++        reads++;
++        if (mode === "duplicate") return [firstRow, firstRow];
++        if (mode === "changed" || (mode === "unstable" && reads === 2)) return [{...firstRow,message:"corrupt"}];
++      }
++      return base(path, method, body);
++    };
++    await assert.rejects(publishEvidence({ bytes: Buffer.alloc(12000,42), revision, head, label: "transport",
++      summary: payload.summary, api, wait: async () => {} }),
++    mode === "duplicate" ? /Duplicate annotation/ : mode === "changed" ? /Unexpected annotation/ :
++      mode === "unstable" ? /changed during reconciliation/ : /transport reset/);
++    assert.equal(appends, mode === "persistent" ? 3 : 1);
++    assert.equal([...checks.values()][0].conclusion, "failure");
++    assert.match([...checks.values()][0].output.text, /native result remains a failure/);
++  }
++});
++
++test("transport retries never replay check creation or final status updates", async () => {
++  for (const phase of ["create", "complete"]) {
++    const { api: base, checks } = fakeChecks();
++    const error = Object.assign(new Error("reset on non-append operation"), { code: "ECONNRESET" });
++    let posts = 0, completes = 0, waits = 0;
++    const api = async (path, method = "GET", body) => {
++      if (method === "POST") { posts++; if (phase === "create") throw error; }
++      if (method === "PATCH" && body?.conclusion === "success") { completes++; throw error; }
++      return base(path, method, body);
++    };
++    await assert.rejects(publishEvidence({ bytes: Buffer.from("source"), revision, head, label: "transport",
++      summary: payload.summary, api, wait: async () => { waits++; } }), caught => caught === error);
++    assert.equal(posts, 1); assert.equal(completes, phase === "complete" ? 1 : 0); assert.equal(waits, 0);
++    if (phase === "complete") assert.equal([...checks.values()][0].conclusion, "failure");
++    else assert.equal(checks.size, 0);
++  }
++});
+--- a/package.json
++++ b/package.json
+@@ -8,7 +8,7 @@
+     "start": "next start",
+     "lint": "eslint . --max-warnings=0 && oxlint --config .oxlintrc.json --deny-warnings .",
+     "typecheck": "tsc --noEmit",
+-    "test": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs && node scripts/run-regression-tests.mjs",
++    "test": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs tests/interrupted-reader-diagnostics.test.mjs tests/workflow-security-contract.test.mjs tests/ledger-status-contract.test.mjs && node scripts/run-regression-tests.mjs",
+     "audit:truman-source": "node scripts/verify-truman-paramount.mjs",
+     "audit:styles": "node scripts/style-contract.mjs",
+     "audit:style-parity": "node scripts/style-fingerprint.mjs",
+--- a/scripts/report-interrupted-reader.mjs
++++ b/scripts/report-interrupted-reader.mjs
+@@ -19,6 +19,12 @@
+     `/tmp/dmr-mobile-${engine}.log`,
+     `browser-audit/mobile-${engine}/summary.json`,
+   ]),
++  "/tmp/dmr-investigation.log",
++  "browser-audit/canonical-reader/report.json",
++  "browser-audit/reader-gate-mutations/report.json",
++  "browser-audit/investigation/report.json",
++  "browser-audit/investigation-acts/report.json",
++  "/tmp/dmr-investigation-next.log",
+   "/tmp/dmr-browser-audit.log",
+   "/tmp/dmr-axe-audit.log",
+   "/tmp/deep-movie-review-browser-next.log",
+@@ -31,8 +37,10 @@
+   if (path.endsWith(".json")) {
+     try {
+       const report = JSON.parse(body);
+-      body = JSON.stringify({ revision: report.revision, browser: report.browser, completed: report.completed, inProgress: report.inProgress,
+-        checks: report.results?.length, recent: report.results?.slice(-3), failures: report.failures }, null, 2);
++      // Investigation audits persist arrays, not checkpoint objects. Preserve
++      // their count and last rows instead of reducing a valid report to {}.
++      body = JSON.stringify(Array.isArray(report) ? { checks: report.length, recent: report.slice(-3) } : { revision: report.revision, browser: report.browser, completed: report.completed, inProgress: report.inProgress,
++        checks: report.results?.length, recent: report.results?.slice(-3), failures: report.failures ?? report.errors }, null, 2);
+     } catch { /* keep the incomplete bytes as diagnostic evidence */ }
+   }
+   // GitHub truncates an individual annotation around 4096 characters. Leave
+--- /dev/null
++++ b/tests/interrupted-reader-diagnostics.test.mjs
+@@ -0,0 +1,54 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { execFileSync } from "node:child_process";
++import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { dirname, join, resolve } from "node:path";
++import { fileURLToPath } from "node:url";
++
++// Override only for A/B against immutable archived scripts; never affects product.
++const script = process.env.DMR_DIAGNOSTIC_SCRIPT ?? resolve(dirname(fileURLToPath(import.meta.url)), "../scripts/report-interrupted-reader.mjs");
++function run(path, body) {
++  const cwd = mkdtempSync(join(tmpdir(), "dmr-diagnostic-test-"));
++  try {
++    const file = join(cwd, path);
++    mkdirSync(dirname(file), { recursive: true });
++    writeFileSync(file, body);
++    const stdout = execFileSync(process.execPath, [script], { cwd, encoding: "utf8", timeout: 10000 });
++    const line = stdout.split("\n").find(line => line.includes(`diagnostic: ${path} `));
++    assert.ok(line, `Missing diagnostic for ${path}`);
++    assert.ok(line.startsWith("::error title=Browser audit::"));
++    return line;
++  } finally { rmSync(cwd, { recursive: true, force: true }); }
++}
++
++test("canonical checkpoint preserves errors, identity and recent rows", () => {
++  const line = run("browser-audit/canonical-reader/report.json", JSON.stringify({ revision: "exact-sha", completed: false,
++    inProgress: "blocked-script", results: [0, 1, 2, 3], errors: ["actual failure"] }));
++  for (const part of ['"revision": "exact-sha"', '"completed": false', '"inProgress": "blocked-script"', '"checks": 4', '"actual failure"']) assert.ok(line.includes(part), part);
++  assert.match(line, /"recent": \[%0A {4}1,/);
++});
++
++test("investigation array reports do not collapse to empty objects", () => {
++  for (const path of ["browser-audit/investigation/report.json", "browser-audit/investigation-acts/report.json"]) {
++    const line = run(path, JSON.stringify([{ id: "old" }, { id: "one" }, { id: "two" }, { id: "three" }]));
++    assert.ok(line.includes('"checks": 4'));
++    for (const id of ["one", "two", "three"]) assert.ok(line.includes(`"${id}"`));
++    assert.ok(!line.includes('"old"'));
++  }
++});
++
++test("explicit failures take precedence over auxiliary errors", () => {
++  const line = run("browser-audit/reader-gate-mutations/report.json", JSON.stringify({ failures: ["primary"], errors: ["secondary"] }));
++  assert.ok(line.includes("primary"));
++  assert.ok(!line.includes("secondary"));
++});
++
++test("incomplete JSON remains bounded and command-escaped", () => {
++  const line = run("browser-audit/canonical-reader/report.json", '{"HEAD":"100%\r\n::warning::injected",' + "x".repeat(5000) + "TAIL");
++  assert.ok(line.includes("100%25%0D%0A::warning::injected"));
++  assert.ok(line.endsWith("TAIL"));
++  assert.ok(line.includes("diagnostic truncated"));
++  assert.ok(line.length < 3900);
++  assert.ok(!line.includes("\r"));
++});
+--- a/src/lib/evidence-review.ts
++++ b/src/lib/evidence-review.ts
+@@ -39,7 +39,12 @@
+  * reader who is told the second when the first is true is being misled.
+  */
+ export function reviewBasis(entry: LedgerEntryLike | undefined, anchorSeconds?: number): EvidenceReviewBasis | undefined {
+-  if (!entry || entry.frames.length === 0) return undefined;
++  if (!entry) return undefined;
++  // A ledger mapping may contain inherited keys; only recorded statuses derive a basis.
++  if (typeof entry.status !== "string" || !Object.hasOwn(MATERIAL, entry.status)) {
++    throw new Error("Review basis: status must name a recorded ledger result.");
++  }
++  if (entry.frames.length === 0) return undefined;
+
+   const times = entry.frames
+     .map((frame) => frame.frameTimeSeconds)
+--- /dev/null
++++ b/tests/ledger-status-contract.test.mjs
+@@ -0,0 +1,25 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { reviewBasis } from '../src/lib/evidence-review.ts';
++test('unknown and inherited ledger statuses reject before observation derivation', () => {
++  for (const status of ['UNREVIEWED', 'visual_confirmed', 'constructor', '__proto__', 'toString', undefined, null, { toString: () => 'VISUAL_CONFIRMED' }]) {
++    for (const frames of [[], [{ frameTimeSeconds: 10 }]]) {
++      assert.throws(() => reviewBasis({ status, frames }, 10), /status must name a recorded ledger result/);
++    }
++  }
++});
++test('all four recorded ledger statuses preserve distinct material and outcome', () => {
++  for (const [status, material, outcome] of [
++    ['VISUAL_CONFIRMED', 'frames', 'seen'], ['TRANSCRIPT_CONFIRMED', 'subtitle-track', 'subtitle'],
++    ['PENDING_LOCAL_REVIEW', 'frames', 'pending'], ['CONTRADICTED', 'frames', 'refused'],
++  ]) {
++    const basis = reviewBasis({ status, frames: [{ frameTimeSeconds: 10 }] }, 10);
++    assert.equal(basis.material, material); assert.equal(basis.outcome, outcome);
++    assert.equal(reviewBasis({ status, frames: [] }, 10), undefined);
++  }
++  assert.equal(reviewBasis(undefined), undefined);
++});
++test('valid ledger basis retains unsigned metadata rather than inventing a signature', () => {
++  const basis = reviewBasis({ status: 'VISUAL_CONFIRMED', frames: [{ frameTimeSeconds: 10 }] }, 10);
++  assert.deepEqual(basis.unrecorded, ['reviewer', 'date']);
++});
