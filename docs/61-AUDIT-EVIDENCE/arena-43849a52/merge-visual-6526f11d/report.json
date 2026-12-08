@@ -1,0 +1,98 @@
+{
+  "base": {
+    "home": {
+      "mobile": {
+        "errors": [],
+        "title": "CAUSTICS — За гранью увиденного — Анализ кино"
+      },
+      "desktop": {
+        "errors": [],
+        "title": "CAUSTICS — За гранью увиденного — Анализ кино"
+      }
+    },
+    "truman": {
+      "mobile": {
+        "errors": [],
+        "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS"
+      },
+      "desktop": {
+        "errors": [],
+        "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS"
+      }
+    },
+    "article": {
+      "mobile": {
+        "errors": [],
+        "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS"
+      },
+      "desktop": {
+        "errors": [],
+        "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS"
+      }
+    }
+  },
+  "cand": {
+    "home": {
+      "mobile": {
+        "errors": [],
+        "title": "CAUSTICS — За гранью увиденного — Анализ кино"
+      },
+      "desktop": {
+        "errors": [],
+        "title": "CAUSTICS — За гранью увиденного — Анализ кино"
+      }
+    },
+    "truman": {
+      "mobile": {
+        "errors": [],
+        "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS"
+      },
+      "desktop": {
+        "errors": [],
+        "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS"
+      }
+    },
+    "article": {
+      "mobile": {
+        "errors": [],
+        "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS"
+      },
+      "desktop": {
+        "errors": [],
+        "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS"
+      }
+    }
+  },
+  "cand2": {
+    "home": {
+      "mobile": {
+        "errors": [],
+        "title": "CAUSTICS — За гранью увиденного — Анализ кино"
+      },
+      "desktop": {
+        "errors": [],
+        "title": "CAUSTICS — За гранью увиденного — Анализ кино"
+      }
+    },
+    "truman": {
+      "mobile": {
+        "errors": [],
+        "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS"
+      },
+      "desktop": {
+        "errors": [],
+        "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS"
+      }
+    },
+    "article": {
+      "mobile": {
+        "errors": [],
+        "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS"
+      },
+      "desktop": {
+        "errors": [],
+        "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS"
+      }
+    }
+  }
+}
