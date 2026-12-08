@@ -1,0 +1,118 @@
+Exact head a97a53a: fourth head of the day, the same reader gate, the hosted audit step, and a
+measured return-landing defect (scene study and DIVE return to the end of the article)
+(read-only for every ref except this branch, 2026-12-08 21:06-21:50 UTC; the sandbox was reset
+between rounds and the toolchain was rebuilt: Node 24.19.0, npm 11.17.0, Chromium 158.0.8127.0
+headless, playwright-core 1.64.1, ffmpeg 9.0.2 / ffprobe 4.0.2 - the versions used before)
+
+Branch: arena/9b33a47f-deepmoviereview (VECTOR), head 894e7af. Canonical head:
+arena/79915da1-deepmoviereview = a97a53ade7fc445fca4d8206b660c6141e7850c0 ("fix(claims): intake AXIOM
+signature round-trip + ledger status guard (D2)", 2026-12-08 18:42:03Z), parent 99356d1 ("feat(claims):
+intake AXIOM claim-v2 - the absence rule verifies the value, not the type (D1)", 18:42:03Z), parent
+45284b9. Servers: a97a53a on 3214, 45284b9 on 3215, this branch (BASE product) on 3216.
+
+1. What moved since 45284b9
+  Six paths, 429 insertions, 9 deletions: src/lib/evidence-audit.ts (+70), src/lib/evidence-review.ts
+  (+47), src/lib/film-article-integrity.ts (+62), src/lib/film-package.ts (+36),
+  tests/evidence-reliability.test.ts (+130), tests/regression.test.ts (+93). package.json unchanged.
+  Reader lane byte-identical to 45284b9: reader-initial-anchor.tsx a73de6b1, hash-target.tsx d79f2621,
+  site-header.tsx baed491c, canonical-reader-audit.mjs 54477ab1, reading-outline.tsx d61abd40,
+  reading-outline-handover.ts 1abf3b20. scripts/reader-control-audit.mjs is still absent on the head.
+
+2. Inventory and runner on the exact head
+  15 .test.mjs checked in, 14 named by npm test, 1 by the secret-scan step
+  (tests/gitleaks-report.test.mjs), 0 orphans; 6 .test.ts executed by the regression runner
+  (docs-numbering, evidence-audit, evidence-reliability, investigation-contract, regression,
+  spoiler-contract); 21 in all.
+  Tree: git archive of a97a53a with the real commit as HEAD; git status clean, 656 tracked files.
+  npm ci: 325 packages, exit 0.   npm test: 195/195 + 280/280, exit 0.   lint: 0/0 (274 files).
+  Build with the preview flags: exit 0.
+  Portable gate delta (reader-control-gate-bc61ff3.patch, sha256
+  5bd8b0ccba0a2f5605f39870530d6a02275b815ded9bf7af2532a2d24cc94c41): git apply exit 0 in the head
+  tree; lint with the delta 0/0 (275 files).
+
+3. The article document
+  /films/the-truman-show?spoilers=full is 2330726 bytes on a97a53a and on 45284b9; the visible text is
+  identical (sha256 of the whitespace-normalised text d0ba0936091d4198, the same value as on 45284b9
+  and bc61ff3); the same 13 script srcs; one differing 1 KB block, the build ID.
+
+4. Reader gate on the exact head (port 3214, delta applied)
+  24 cases x 3 rounds: 72 runs, 18 not as expected - the same six cases as on this branch, 6526f11d,
+  bc61ff3 and 45284b9 - 0 harness errors, 0 runs with page errors; exit 1.
+  Page scroll calls: 3 corrective (tab-during-hold, hashchange-during-hold, history-back-same-document),
+  27 overriding. residual early input 12, restored position overridden 9, other script scroll after
+  input 6, corrected geometry only 3; 42 runs with no page scroll.
+  Request identity: the page named the request in 0 of 72 runs.
+  observer-cleanup: leaked 3/3 - one page observer on body, {childList, subtree}, created
+  896 / 937 / 1036 ms, hold settled 3744 / 3805 / 3867 ms, deliveries 4, never disconnected;
+  control-observer-disconnected clean 3/3; control-observer-leaking leaked 3/3.
+  Reading measure 564.48px in 20 of the 63 runs that measure it (45284b9: 4 of 63; bc61ff3: 9 of 63).
+
+5. The head's own canonical reader audit (scripts/canonical-reader-audit.mjs, blob 54477ab1)
+  run  port  result
+  1    3214  pass 91/91 (96 s)
+  2    3215  pass 91/91 (97 s)
+  3    3214  pass 91/91 (100 s)
+  4    3215  pass 91/91 (102 s)
+  a97a53a: 0 failed / 4 passed.   45284b9: 0 failed / 2 passed in this round (1 of 4 in the round of
+  reconciled-head-45284b9.txt). DMR_COLD_ANCHOR_DEFECT was not set.
+  With all four heads the script has now failed 8 times in 23 runs; every failure is the cold-anchor
+  check at a 300 ms font delay with negative drift (section 25 of the audit).
+
+  Cold landings measured on their own (cold-anchor-10x.mjs at 700 ms, cold-anchor-10x-delay.mjs at
+  300 ms; 10 per viewport):
+    700 ms  a97a53a  768x1024 10/10 (-0.41)        1280x800 10/10 (+0.28)
+    300 ms  a97a53a  768x1024  9/10 (one -629.41)  1280x800 10/10
+    300 ms  45284b9  768x1024  8/10 (two -629.41)  1280x800 10/10
+  The race of section 25 on this head: cold-anchor-trace.mjs, 768x1024, 300 ms, 30 rounds without
+  preceding journeys: 6 of 30 failed at the audit's measurement (drift -159.41), each measured 0-52 ms
+  before the hold's first scrollIntoView; three seconds later all 30 were at -0.41; 0 page errors.
+
+6. The audit is a hosted step (read-only readback, 21:20Z)
+  .github/workflows/ci.yml of the head, job app-shell, step 19 "Investigation and canonical-reader
+  production evidence": runs scripts/investigation-audit.mjs, investigation-acts-audit.mjs,
+  canonical-reader-audit.mjs and reader-gate-mutation-audit.mjs against http://127.0.0.1:3219 under
+  set -euo pipefail. The job environment has DMR_SITE_INDEXING_ENABLED, DMR_PREVIEW_CONTENT_ENABLED and
+  DMR_SITE_URL only; DMR_COLD_ANCHOR_DEFECT is not set anywhere in the head's workflows.
+  Step result by head (GitHub API):
+    6526f11d  app-shell job 147570338973  success   07:53:42Z -> 07:56:47Z
+    a97a53a   app-shell job 147718786371  success   19:49:27Z -> 19:52:36Z
+    45284b9   app-shell job cancelled when the head moved (18:20:59Z -> 18:42:56Z)
+    4bbc9d2   no check-runs;  bc61ff3 and 12ff898c: every check-run cancelled
+  The step's log text is not reachable from this sandbox (the log host is outside the allowed hosts),
+  so only the conclusion and the duration were read back. The race of section 25 has not been observed
+  in a hosted run: two completed runs, both green.
+
+7. Return from the scene study and from the DIVE room lands at the end of the article
+  Measured with real clicks in fresh contexts (return-landing-probe.mjs and card-entry-probe.mjs): the
+  article opened at ?spoilers=full, a real click on the forward link, a real click on the return link,
+  the scroll position three and a half seconds later.
+    head a97a53a (3214)
+      scene study -> "Читать главу в статье →"   1280x800  5/5 at the bottom (scrollY 21538 = max)
+                                                  390x844   3/3 at the bottom (scrollY 24446 = max)
+      DIVE -> first link to the article           1280x800  5/5 at the bottom (scrollY 46665 = max)
+      home -> film card                           1280x800  5/5 at the top; 390x844 3/3 at the top
+    this branch, BASE product 4fc661bf (3216)
+      scene study  1280x800 3/3 at the bottom;  DIVE 3/3 at the bottom;  home -> film card 3/3 at the top
+  0 page errors in every run. The scene-study return link is /films/the-truman-show?spoilers=major:
+  no fragment, and the study's minimum level (MAJOR) instead of the reader's (FULL). The DIVE return
+  link is /films/the-truman-show?spoilers=full: no fragment, level kept.
+  What scrolls: right after the navigation scrollY is 0; 2.8-3.5 s later the framework's route-change
+  handler calls scrollIntoView on the children of the page fragment. The stack of every call on the
+  article after the return is cB.scrollIntoView (React's fragment instance, chunk 2qwy2m6rn-eon.js)
+  <- disableSmoothScrollDuringRouteTransition (Next 16.4.5, chunk 1ua2kfq9s-me6.js); the targets are
+  film-evidence-appendix, ARTICLE, SCRIPT and reading-outline-handover, the last of which sits at the
+  end of the article. The reader ends on the last section (article-verdict after DIVE, articleReveal
+  after the study). The product's ReaderInitialAnchor does not act: the URL has no fragment.
+  With element.click() instead of a real click the outcome varied (home -> card once at the bottom,
+  the study return once at the top and once at the bottom, the DIVE return once at the bottom); the
+  real-click runs above are the measurement.
+  This is the defect LOGOS reported for the scene study in #160 comment 7527328437 (no fragment,
+  minimumSpoilerLevel); their patch is not on the head, and I did not apply or test it. The DIVE
+  return link was not part of that report.
+  Not investigated: why the same four scrollIntoView calls on the home -> card entry leave the reader
+  at the top.
+
+8. Not established
+  - The step's hosted log text; the head's own audit in hosted CI beyond the two green steps.
+  - Whether the head's owners change the audit's window or the return links: their decision.
+  - #167 is not closed by this; a 91/91 run is not a closure.
