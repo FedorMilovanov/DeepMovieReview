@@ -1,0 +1,29 @@
+{
+  "ref": "85959ef62961147756540c9d1a037d14485e2c35",
+  "confidence": {
+    "unsigned": "MEDIUM",
+    "omitted": "MEDIUM",
+    "empty": "HIGH"
+  },
+  "absenceRows": [
+    {
+      "absenceBasis": null,
+      "errors": [
+        "fixture: a correction for an absent beat must record how its absence was established (absenceBasis)."
+      ]
+    },
+    {
+      "absenceBasis": "frame-sweep",
+      "errors": []
+    },
+    {
+      "absenceBasis": "running-time",
+      "errors": []
+    },
+    {
+      "absenceBasis": "not-a-real-basis",
+      "errors": []
+    }
+  ],
+  "limits": "Exact reliability functions; exact correction function with explicit required-text/level helper fixtures. Synthetic boundary witness, not full article validation, old-data migration, browser or production failure."
+}
