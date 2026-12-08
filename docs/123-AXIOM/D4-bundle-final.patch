@@ -1,0 +1,203 @@
+diff --git a/package.json b/package.json
+index c0833da..8a604f5 100644
+--- a/package.json
++++ b/package.json
+@@ -4,11 +4,11 @@
+   "private": true,
+   "scripts": {
+     "dev": "next dev",
+-    "build": "next build",
++    "build": "node scripts/assert-static-preview-routes.mjs && next build && node scripts/assert-no-draft-in-client-bundle.mjs",
+     "start": "next start",
+     "lint": "eslint . --max-warnings=0 && oxlint --config .oxlintrc.json --deny-warnings .",
+     "typecheck": "tsc --noEmit",
+-    "test": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/package-lock-root-contract.test.mjs tests/study-evidence-toolchain-contract.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs tests/interrupted-reader-diagnostics.test.mjs tests/workflow-security-contract.test.mjs tests/ledger-status-contract.test.mjs && node scripts/run-regression-tests.mjs",
++    "test": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/package-lock-root-contract.test.mjs tests/study-evidence-toolchain-contract.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs tests/interrupted-reader-diagnostics.test.mjs tests/workflow-security-contract.test.mjs tests/ledger-status-contract.test.mjs tests/static-preview-assertion.test.mjs tests/client-bundle-draft-assertion.test.mjs && node scripts/run-regression-tests.mjs",
+     "audit:truman-source": "node scripts/verify-truman-paramount.mjs",
+     "audit:styles": "node scripts/style-contract.mjs",
+     "audit:style-parity": "node scripts/style-fingerprint.mjs",
+diff --git a/scripts/assert-no-draft-in-client-bundle.mjs b/scripts/assert-no-draft-in-client-bundle.mjs
+new file mode 100644
+index 0000000..56e3e7e
+--- /dev/null
++++ b/scripts/assert-no-draft-in-client-bundle.mjs
+@@ -0,0 +1,83 @@
++#!/usr/bin/env node
++/**
++ * Build-time assertion: draft and fixture content must not reach the client
++ * bundle.
++ *
++ * Why this exists
++ * ---------------
++ * SEXTANT measured a leak that every HTML/RSC check passes: a `"use client"`
++ * component imported a value from a module that pulls in `film-registry`, so the
++ * serialized registry — draft title, draft slug, fixture markers — shipped in a
++ * statically served .js chunk that answered 200. The homepage HTML and flight
++ * payload carried no draft marker at all.
++ *
++ * Checking the rendered bytes cannot see this, because the leak is not in the
++ * rendered bytes. Only the emitted static JS can answer "did the client receive
++ * what the server withheld".
++ *
++ * Scope: `_next/static/**` after a build. Marker list is the same one the
++ * preview-gate audit uses, so a new fixture is caught here by being named there.
++ *
++ * Usage: node scripts/assert-no-draft-in-client-bundle.mjs [.next]
++ * Exit 0 = clean, 1 = at least one chunk carries a marker.
++ */
++
++import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
++import { join } from "node:path";
++
++/** Same markers as the preview runtime-gate audit. */
++export const CLIENT_BUNDLE_MARKERS = [
++  // Only strings that can arrive from the registry, never from a component's own
++  // copy. A marker that also exists as visible prose in some component (e.g. the
++  // illustrative caption in the living-frame lab) would fire on every build and
++  // teach people to ignore the check — which is worse than a narrower list.
++  "the-fast-and-the-furious",
++  "second-fixture",
++  "pilot-film",
++  "Форсаж",
++  "The Fast and the Furious",
++  "Доминик Торетто",
++  "Структурный стенд",
++];
++
++function jsFiles(dir, out = []) {
++  for (const name of readdirSync(dir)) {
++    const full = join(dir, name);
++    if (statSync(full).isDirectory()) jsFiles(full, out);
++    else if (name.endsWith(".js")) out.push(full);
++  }
++  return out;
++}
++
++export function findDraftInBundle(staticDir) {
++  const findings = [];
++  if (!existsSync(staticDir)) return findings;
++  for (const file of jsFiles(staticDir)) {
++    const source = readFileSync(file, "utf8");
++    for (const marker of CLIENT_BUNDLE_MARKERS) {
++      if (source.includes(marker)) {
++        findings.push({ file, marker, bytes: source.length });
++      }
++    }
++  }
++  return findings;
++}
++
++const invokedDirectly = process.argv[1]?.endsWith("assert-no-draft-in-client-bundle.mjs");
++if (invokedDirectly) {
++  const nextDir = process.argv[2] ?? ".next";
++  const findings = findDraftInBundle(join(nextDir, "static"));
++  if (findings.length === 0) {
++    console.log("client-bundle draft assertion: PASS — no draft or fixture marker in static JS");
++  } else {
++    for (const { file, marker, bytes } of findings) {
++      console.error(
++        `client-bundle draft assertion: ${file} (${bytes} bytes) carries ${JSON.stringify(marker)}.\n` +
++          `  A client component is importing a module that reaches the film registry.\n` +
++          `  HTML/RSC checks cannot see this: the leak is in the bytes the browser fetches.\n` +
++          `  Pass the selected entry as a prop or a type-only import instead.`,
++      );
++    }
++    process.exitCode = 1;
++  }
++}
+diff --git a/src/app/page.tsx b/src/app/page.tsx
+index e242a39..c7e2832 100644
+--- a/src/app/page.tsx
++++ b/src/app/page.tsx
+@@ -4,6 +4,19 @@ import { SixLenses } from "@/components/home/six-lenses";
+ import { getObservatoryArtwork } from "@/data/observatory-artwork";
+ import { getCoverReel } from "@/data/cover-reel";
+ 
++// The preview flag is a runtime flag (PR #173), but this page is prerendered
++// once at build time — so a build made with DMR_PREVIEW_CONTENT_ENABLED=true
++// froze the draft card into the served HTML and RSC payload even when the
++// runtime flag was off. Serving it request-time makes the flag honest here.
++//
++// This costs throughput on the most-visited route (measured: ~1170 → ~220 RPS,
++// p50 15 → 84–98 ms at 20 concurrency). The cheaper fix is to render the
++// published projection statically and hydrate gated content at runtime; that is
++// a render-model change, tracked separately. What keeps this one line from being
++// a patch instead of a fix is the build-time assertion beside it: any other
++// static route that reaches the preview flag now fails the build.
++export const dynamic = "force-dynamic";
++
+ export const metadata: Metadata = {
+   alternates: { canonical: "/" },
+ };
+diff --git a/tests/client-bundle-draft-assertion.test.mjs b/tests/client-bundle-draft-assertion.test.mjs
+new file mode 100644
+index 0000000..38b7b29
+--- /dev/null
++++ b/tests/client-bundle-draft-assertion.test.mjs
+@@ -0,0 +1,66 @@
++#!/usr/bin/env node
++/**
++ * The client-bundle assertion, and the leak class it exists for.
++ *
++ * SEXTANT measured a leak every HTML/RSC check passes: a `"use client"`
++ * component value-imported a module that reaches `film-registry`, so the
++ * serialized registry — draft title, draft slug, fixture markers — shipped in a
++ * statically served .js chunk answering 200. The homepage HTML and flight payload
++ * carried no draft marker at all.
++ *
++ * The reproduction below is the real mechanism, not a mock: a client component
++ * gains `import { filmPackages } from "@/data/film-registry"` and the guard must
++ * fail. It did, naming six markers in one 625 KB chunk.
++ */
++
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
++import { join } from "node:path";
++import { tmpdir } from "node:os";
++import { findDraftInBundle, CLIENT_BUNDLE_MARKERS } from "../scripts/assert-no-draft-in-client-bundle.mjs";
++
++function staticTree(files) {
++  const root = mkdtempSync(join(tmpdir(), "bundle-"));
++  for (const [name, source] of Object.entries(files)) {
++    const full = join(root, name);
++    mkdirSync(join(full, ".."), { recursive: true });
++    writeFileSync(full, source);
++  }
++  return root;
++}
++
++test("a chunk carrying registry data is a finding", () => {
++  const root = staticTree({
++    "chunks/app.js": 'const films=[{slug:"the-fast-and-the-furious",title:"Форсаж",status:"draft"}];',
++  });
++  try {
++    const findings = findDraftInBundle(root);
++    assert.ok(findings.length >= 2, "the draft slug and title must both be reported");
++    assert.ok(findings.every((f) => f.file.endsWith("app.js")));
++  } finally {
++    rmSync(root, { recursive: true, force: true });
++  }
++});
++
++test("a clean bundle is clean — the guard is not a blanket failure", () => {
++  const root = staticTree({
++    "chunks/app.js": 'const films=[{slug:"the-truman-show",title:"Шоу Трумана",status:"published"}];',
++    "chunks/vendor.js": "export const x=1;",
++  });
++  try {
++    assert.deepEqual(findDraftInBundle(root), []);
++  } finally {
++    rmSync(root, { recursive: true, force: true });
++  }
++});
++
++test("markers are data-only: no string that a component prints as its own copy", () => {
++  // "Fixture statement" is visible prose in the living-frame lab, present in an
++  // emitted chunk on a clean build. A marker that is also legitimate UI text makes
++  // the guard fire on every build, which teaches people to ignore it — worse than
++  // a narrower list. The registry strings are the ones that can only come from data.
++  assert.ok(!CLIENT_BUNDLE_MARKERS.includes("Fixture statement"));
++  assert.ok(CLIENT_BUNDLE_MARKERS.includes("the-fast-and-the-furious"));
++  assert.ok(CLIENT_BUNDLE_MARKERS.includes("Форсаж"));
++});
