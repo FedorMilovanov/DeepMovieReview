@@ -112,6 +112,6 @@ BASE_URL=http://127.0.0.1:3212 node scripts/browser-audit.mjs   # ожидани
 
 Exact Git head `45284b9d…` (series landed by MAX as a discrete commit, union with AXIOM in `tests/regression.test.ts`).
 Fresh policy install, preview production build, `scripts/run-regression-tests.mjs` **274/274**, browser-audit
-**569 PASS / 0 FAIL, exit 0** (`browser-audit-landed-45284b9.json`): 5 Save-Data checks PASS, reduced-motion
+**569 PASS / 0 FAIL, exit 0** (`browser-audit-landed-45284b9.json`): 4 `home save-data:` checks PASS, reduced-motion
 profile PASS, default/poster profile PASS (hero still plate, no `<video src>` under Save-Data, 0 `.mp4` requests with reel in view).
 Fonts `0001` `--check` clean on this head.
