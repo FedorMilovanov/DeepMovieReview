@@ -86,10 +86,23 @@ const renderModuleView = (item: FilmModule, ctx?: FilmModuleRenderContext): stri
   }
 };
 
+/**
+ * A *complete* basis: every field the ledger records is present.
+ *
+ * `unrecorded: []` rather than omitting the field, and that distinction is the
+ * point. The suite used to omit it, which meant these tests asserted that an
+ * ABSENT field earns full confidence — the same "absence of evidence is evidence"
+ * reading that `evidenceReliability` had. The tests below say "with nothing
+ * unrecorded reaches the top of the scale" in their comments while passing an
+ * object where nothing was recorded *about* whether anything was unrecorded.
+ * Tests that want an unknown field now have to ask for `unrecorded: undefined`
+ * explicitly, and there is a test for that case.
+ */
 const basis = (overrides: Partial<EvidenceReviewBasis> = {}): EvidenceReviewBasis => ({
   material: "frames",
   observations: 1,
   outcome: "seen",
+  unrecorded: [],
   ...overrides,
 });
 
@@ -1831,4 +1844,32 @@ test("a supported module prints its reading, and the modules that held support w
   // ruling refuses; `confidenceLabels` is what prints a stated grade.
   assert.doesNotMatch(autopsyHtml, /Достоверность/,
     "the autopsy does not print a stated grade the anchoring reading contradicts");
+});
+
+test("an unstated unrecorded field is unknown, not signed", () => {
+  // The three states of `unrecorded`, which the code used to read as two:
+  //   []          -> complete; the ledger says who and when
+  //   [something] -> a step down, never the floor
+  //   undefined   -> the ledger does not say. NOT "signed".
+  //
+  // The old code was `basis.unrecorded?.length ? penalty : recorded`, so a field
+  // nobody set earned full confidence: absence of evidence about the check was
+  // treated as evidence it was signed. Every basis built by reviewBasis() sets
+  // the list, so real data never showed it — which is exactly why it needed a
+  // test rather than a review.
+  const unknown = basis({ outcome: "seen", unrecorded: undefined });
+  assert.equal(evidenceReliability(unknown)?.information, 2, "an unknown signature is not a full result");
+  assert.equal(deriveConfidence(unknown), "MEDIUM");
+  assert.notEqual(deriveConfidence(unknown), "HIGH", "unknown must never read as signed");
+
+  // Positive control: the complete record still reaches the top, or the fix
+  // would have just made everything worse.
+  assert.equal(deriveConfidence(basis({ outcome: "seen", unrecorded: [] })), "HIGH");
+  // And unknown is not the same as "something is missing" — both cost a step,
+  // but only one of them is known.
+  assert.equal(
+    deriveConfidence(basis({ outcome: "seen", unrecorded: ["reviewer"] })),
+    deriveConfidence(unknown),
+    "unknown and partially recorded sit on the same rung; the difference is in what is reported, not the grade",
+  );
 });

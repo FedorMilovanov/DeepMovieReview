@@ -598,3 +598,50 @@ the fault was mine: the stub replaced `navigator.connection` without dispatching
 bug. The second run used an `EventTarget` and dispatched a real `change`; that is
 the run above. When a stub is involved, the question is not "did it fail?" but
 "could it have succeeded?".
+
+## Three places where absence of evidence read as evidence
+
+One bounded package, as assigned: the claim layer treated "nothing recorded" as
+"nothing wrong" in three related spots. All three confirmed in source before any
+change, and none of them changes a single published value — which is exactly why
+they survived: the data always fills the fields, so the hole was only reachable
+by writing new data.
+
+**1. `evidenceReliability` — an unstated field earned full confidence.**
+The code was `basis.unrecorded?.length ? penalty : recorded`, so a basis that
+never mentioned signatures scored as if it were signed. `film-package.ts`
+documents an *empty list* as "complete"; an *absent* field is a different
+sentence — "the ledger does not say". Three states read as two:
+
+| `unrecorded` | meaning | information |
+|---|---|---|
+| `[]` | recorded who and when | full |
+| `["reviewer"]` | partly missing | one step down |
+| `undefined` | not stated | one step down — **not full** |
+
+`buildReviewBasis()` always sets the list, and all 18 hand-written bases set it
+too, so no real record moved. A test now pins the distinction, with the positive
+control that `[]` still reaches the top.
+
+**2. `checkCorrectionRow` — an assertion cited itself.**
+`absentFromMaster` was counted among the row's "cited" grounds, so a row could
+say "this beat is absent" and be accepted on the strength of that same sentence.
+It now needs `absenceBasis` (`master-audit` / `frame-sweep` / `running-time`):
+how the absence was established. `absentFromMaster` appears **zero** times in the
+data, so nothing published changes; the hole was reachable only by writing a new
+row.
+
+**3. A corrections block supported its section by existing.**
+`if (block.kind === "timeline" || block.kind === "corrections") supported = true`
+made a section whose only content was "this beat is absent" count as
+evidence-supported. A correction now supports its section only when a row records
+evidence, a measurement, or an absence basis. A timeline still does.
+
+**Mutation-checked, all three.** Restoring each defect individually fails its
+test; restoring the file passes 275/275. The third one initially had **no** test —
+the mutation passed silently, which is how I found out it was uncovered.
+
+**The evidence audit's own reading, before and after: 43 of 44 claims overstated,
+zero change.** The ledger signs nothing, so the recomputation the audit describes
+(30 MEDIUM / 23 LOW, no HIGH) is already what the data does. The fix closes the
+door for data that is *not* built that way.

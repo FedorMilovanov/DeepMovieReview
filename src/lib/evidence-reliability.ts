@@ -144,8 +144,22 @@ export function evidenceReliability(basis?: EvidenceReviewBasis): EvidenceReliab
   const approximate = basis.windowApproximate === true;
   const recorded = INFORMATION_BY_OUTCOME[basis.outcome];
   if (recorded === null) return { source, information: null, approximate };
-  const signed = basis.unrecorded?.length ? UNSIGNED_INFORMATION[recorded] : recorded;
-  return { source, information: approximate ? 3 : signed, approximate };
+  // `unrecorded` has three states, and they are not two:
+  //   []          — the ledger recorded who and when; the basis is complete
+  //                 (film-package.ts documents an empty list as "complete")
+  //   ["reviewer"] — something is missing; it costs one step
+  //   undefined   — the ledger did not say. Not the same as "signed".
+  //
+  // This used to read `basis.unrecorded?.length ? penalty : recorded`, so an
+  // absent field earned full confidence: absence of evidence about the check
+  // was treated as evidence the check was signed. Every basis built by
+  // buildReviewBasis() sets the list explicitly, which is why the fault never
+  // surfaced on real data — and would have gone on being invisible while a
+  // hand-written or differently-built basis silently scored HIGH.
+  const unrecorded = basis.unrecorded;
+  const signed = Array.isArray(unrecorded) && unrecorded.length === 0;
+  const information = approximate ? 3 : signed ? recorded : UNSIGNED_INFORMATION[recorded];
+  return { source, information, approximate };
 }
 
 /**

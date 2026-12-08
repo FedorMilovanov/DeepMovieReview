@@ -678,8 +678,15 @@ export type ArticleCorrectionRow = {
   /**
    * True only for a correction whose point is that the beat does not exist.
    * Such a row must not cite evidence for something it claims is absent.
+   *
+   * The assertion needs its own record: how the absence was established. One of
+   * `master-audit` (the ledger's own account of the master, sampled across the
+   * relevant span), `frame-sweep` (a systematic pass over the range), or
+   * `running-time` (the beat does not fit the measured duration). Without it the
+   * row asserts an absence that nothing stands behind.
    */
   absentFromMaster?: boolean;
+  absenceBasis?: "master-audit" | "frame-sweep" | "running-time";
 };
 
 export type ArticleDuelSide = {

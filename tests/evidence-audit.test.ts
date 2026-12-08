@@ -7,10 +7,15 @@ import type { SpoilerLevel } from "../src/lib/spoilers";
 import { trumanCanonicalEvidenceSummary } from "../src/data/films/the-truman-show-canonical-evidence";
 import type { EvidenceRecord, EvidenceReviewBasis, FilmPackage } from "../src/lib/film-package";
 
+// A complete basis: `unrecorded: []` says "the ledger records who and when".
+// Omitting the field means "the ledger does not say", which must not earn the
+// same confidence — see evidence-reliability.ts. These fixtures are describing
+// a complete record, so they have to say so.
 const basis = (overrides: Partial<EvidenceReviewBasis> = {}): EvidenceReviewBasis => ({
   material: "frames",
   outcome: "seen",
   observations: 1,
+  unrecorded: [],
   ...overrides,
 });
 
