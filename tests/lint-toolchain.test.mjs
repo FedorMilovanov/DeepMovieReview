@@ -23,9 +23,14 @@ const runOxlint = args => spawnSync(process.execPath, [oxlint, "--config", join(
 // The v11 override is deliberately narrow in its consumers, not a general
 // promise that old minimatch APIs or every glob behave identically.
 test("reviewed lint consumers resolve the patched minimatch and no local adapter", () => {
+  // The two producers of the minimatch dependency must resolve in the lock, but
+  // their own versions are read from the manifest: pinning them here is how this
+  // contract went stale when typescript-eslint moved 8.72.1 -> 8.72.2 (canonical
+  // a97a53a). A literal copy of a version that some other file owns is a second
+  // source of truth, and the failure it produces names the wrong cause.
   const reviewed = {
     "node_modules/@eslint/config-array": "0.23.5",
-    "node_modules/@typescript-eslint/typescript-estree": "8.72.1",
+    "node_modules/@typescript-eslint/typescript-estree": manifest.devDependencies["typescript-eslint"],
     "node_modules/eslint": "10.14.0",
     "node_modules/eslint-plugin-jsx-a11y-x": "0.2.0",
   };
