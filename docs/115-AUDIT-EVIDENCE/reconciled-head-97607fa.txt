@@ -1,0 +1,155 @@
+Exact head 97607fa: fifth head of the day, the same reader gate, the scene-study return fixed, the DIVE
+return still at the end of the article, and a hosted failure of the audit step whose cause cannot be read
+from this sandbox
+(read-only for every ref except this branch, 2026-12-08 21:50-22:25 UTC; Node 24.19.0, npm 11.17.0,
+Chromium 158.0.8127.0 headless, playwright-core 1.64.1, ffmpeg 9.0.2 / ffprobe 4.0.2 - the versions
+used before)
+
+Branch: arena/9b33a47f-deepmoviereview (VECTOR), head f2e7b12 while measuring. Canonical head:
+arena/79915da1-deepmoviereview = 97607faf8a1f3b79becb2bae8a16a221c2fc496d ("fix(a11y): recalibrate the
+route/audit budgets to hosted measurements", 2026-12-08 21:49:38Z). Servers: 97607fa on 3214, a97a53a
+on 3215.
+
+1. What moved since a97a53a
+  Eight commits: 9722d0d (20:54:35Z, study-return anchor), 36fdebc (gitleaks suppression), 914d869 (axe
+  audit reliability and CI failure isolation), 1af7809 (static preview-flag assertion), a350877 (preview
+  shape 1), ac18984 (runtime-gate witness), 8b4bf81 (docs 116), 97607fa (route budget 20 s -> 60 s, audit
+  budget 15 -> 45 min).
+  24 paths: .github/workflows/ci.yml, .gitleaks.toml, docs/115-PREVIEW-RUNTIME-GATE-AUDIT.md (new),
+  docs/116-INTEGRATION-REHEARSAL-26be2cde.md (new), docs/17-HOMEPAGE-RD-BACKLOG.md, package.json,
+  scripts/accessibility-audit.mjs, scripts/assert-static-preview-routes.mjs (new),
+  scripts/lib/ios-xctest-gesture.mjs, scripts/preview-runtime-gate-audit.mjs (new),
+  scripts/run-regression-tests.mjs, src/app/api/preview-cover-reel/route.ts (new),
+  src/components/film-study/scene-study.tsx, src/components/home/cover-reel.tsx, src/data/cover-reel.ts,
+  src/lib/scene-study.ts, six new tests, tests/workflow-security-contract.test.mjs, tsconfig.tests.json.
+  Reader lane byte-identical to a97a53a: reader-initial-anchor.tsx a73de6b1, hash-target.tsx d79f2621,
+  site-header.tsx baed491c, canonical-reader-audit.mjs 54477ab1. scripts/reader-control-audit.mjs is
+  still absent on the head. The study return changed: scene-study.tsx 432fdadb, lib/scene-study.ts
+  6ab4d34a.
+
+2. Inventory and runner on the exact head
+  20 .test.mjs checked in, 19 named by npm test, 1 by the secret-scan step
+  (tests/gitleaks-report.test.mjs), 0 orphans; 7 .test.ts executed by the regression runner
+  (docs-numbering, evidence-audit, evidence-reliability, investigation-contract, preview-cover-reel-gate,
+  regression, spoiler-contract); 27 in all. New since a97a53a: app-shell-engine-failure-isolation,
+  axe-audit-budget, native-xctest-timeout-evidence, preview-runtime-gate-audit, static-preview-assertion
+  (.test.mjs) and preview-cover-reel-gate (.test.ts).
+  Tree: git archive of 97607fa with the real commit as HEAD; git status clean, 667 tracked files.
+  npm ci: 325 packages, exit 0.   npm test: 223/223 + 284/284, exit 0.   lint: 0/0 (283 files).
+  Build with the preview flags: exit 0.
+  Portable gate delta (reader-control-gate-bc61ff3.patch, sha256
+  5bd8b0ccba0a2f5605f39870530d6a02275b815ded9bf7af2532a2d24cc94c41): git apply exit 0 in the head
+  tree; lint with the delta 0/0 (284 files).
+
+3. The article document
+  /films/the-truman-show?spoilers=full is 2330726 bytes on 97607fa and on a97a53a; the visible text is
+  identical (the extraction used in the earlier rounds: sha256 d0ba0936091d4198; a second extraction by
+  regular expressions gives the same 337501 characters for both dumps, sha256 b74be2fda5745a20); the
+  same 13 script srcs; one differing 1 KB block at offset 703488, the build ID (file sha256 d930fc7d...
+  against 0e9f008a...).
+
+4. Reader gate on the exact head (port 3214, delta applied)
+  24 cases x 3 rounds: 72 runs, 18 not as expected - the same six cases as on this branch, 6526f11d,
+  bc61ff3, 45284b9 and a97a53a - 0 harness errors, 0 runs with page errors; exit 1.
+  Page scroll calls: 3 corrective (hashchange-during-hold twice, history-back-same-document),
+  27 overriding. residual early input 12, restored position overridden 9, other script scroll after
+  input 6, corrected geometry only 3; 42 runs with no page scroll.
+  Request identity: the page named the request in 0 of 72 runs.
+  observer-cleanup: leaked 3/3 - one page observer on body, {childList, subtree}, created
+  1153 / 1043 / 928 ms, hold settled 4013 / 3887 / 3767 ms, deliveries 4, never disconnected;
+  control-observer-disconnected clean 3/3; control-observer-leaking leaked 3/3.
+  Reading measure 564.48px in 16 of the 63 runs that measure it, 720px in 47 (a97a53a: 20 of 63).
+
+5. The head's own canonical reader audit (scripts/canonical-reader-audit.mjs, blob 54477ab1)
+  run  port  result
+  1    3214  pass 91/91 (94 s)
+  2    3215  pass 91/91 (93 s)
+  3    3214  pass 91/91 (91 s)
+  4    3215  pass 91/91 (93 s)
+  5    3214  pass 91/91 (98 s)
+  6    3214  FAIL after 22 s: cold paragraph landing 1920px: {"top":-632.046875,"expected":206}
+  7    3214  pass 91/91 (99 s)
+  8    3214  pass 91/91 (92 s)
+  97607fa: 1 failed / 7 passed on 3214, 0 failed / 2 passed on 3215. DMR_COLD_ANCHOR_DEFECT was not set.
+  Run 6 is the first failure of the script on this head. It is a cold landing with negative drift
+  (-838.05) at 1920x1080, the seventh viewport of the 300 ms pass by its position in the script and by
+  the time of the failure (the message does not carry the delay): the signature of the race of section
+  25 of the audit. That run was not traced.
+  With all the heads measured in this session the script has now failed 9 times in 33 runs (8 in 23
+  before this round); every failure is a cold landing at a 300 ms font delay with negative drift.
+
+  Cold landings measured on their own (cold-anchor-10x.mjs at 700 ms, cold-anchor-10x-delay.mjs at
+  300 ms; 10 per viewport):
+    700 ms  97607fa  768x1024 10/10 (-0.41)   1280x800 10/10 (+0.28)
+    300 ms  97607fa  768x1024 10/10 (-0.41)   1280x800 10/10 (+0.28)
+    300 ms  a97a53a  768x1024 10/10 (-0.41)   1280x800 10/10 (+0.28)
+  (the round before: a97a53a 768x1024 9/10 with one -629.41, 45284b9 768x1024 8/10 with two -629.41.)
+  The race of section 25 at the failed viewport on this head (cold-anchor-trace.mjs, 1920x1080, 300 ms,
+  30 rounds each): without preceding journeys 3 of 30 failed at the audit's measurement (drift -234.05,
+  that is top -28.05 at 206), each measured 0-1 ms before the hold's first scrollIntoView; with the
+  audit's seven history journeys first, 5 of 30 failed at the measurement, 1-43 ms before the first aim.
+  Three seconds later all 60 were at -0.05; 0 page errors; 6 delayed fonts per run. The value of run 6
+  (-632.05) did not recur: the geometry before the first aim differs between runs (section 25: -159.41
+  and -423.41 at 768).
+
+6. The audit step in hosted CI (read-only readback, 22:20Z)
+  .github/workflows/ci.yml of the head, job app-shell, step 19 "Investigation and canonical-reader
+  production evidence": starts the production server on port 3219 and runs, under set -euo pipefail,
+  scripts/investigation-audit.mjs, investigation-acts-audit.mjs, canonical-reader-audit.mjs and
+  reader-gate-mutation-audit.mjs against it. The job environment has DMR_SITE_INDEXING_ENABLED,
+  DMR_PREVIEW_CONTENT_ENABLED and DMR_SITE_URL only; DMR_COLD_ANCHOR_DEFECT is not set anywhere.
+  The same four commands on the exact head locally (3214, the same three variables):
+    investigation-audit         exit 0 (35 s): 7 width journeys and 4 mode results passed, 0 errors,
+                                0 axe findings
+    investigation-acts-audit    exit 0 (83 s): 50 entries, 0 axe findings, the 7 "battle" entries
+                                passed their three checks
+    canonical-reader-audit      section 5: 9 of 10 runs passed
+    reader-gate-mutation-audit  exit 0 (6 s): 6 PASS, 0 FAIL
+  Step result by head (GitHub API):
+    8b4bf81  app-shell job 147827351883  failure  21:38:57Z -> 21:49:03Z
+             step 19 success 21:41:06 -> 21:44:27 (201 s); step 21 "Browser visual and reader audit"
+             failure 21:44:30 -> 21:48:35
+    97607fa  app-shell job 147843824461  failure  21:53:00Z -> 21:58:02Z
+             step 19 failure 21:55:32 -> 21:57:51 (139 s); steps 21-23 skipped
+  Other check-runs of 97607fa at 22:19:52Z: Gitleaks full-history scan success, Actual AT (windows-2022)
+  success, Analyze (javascript-typescript) success, CodeQL neutral; still queued: Accessibility axe
+  (three engines), Rendered contrast (chromium, webkit, firefox), Native iOS Safari, Actual AT
+  (macos-15), Swift CodeQL, Full CodeQL (javascript, python, actions), Analyze (python).
+  On 8b4bf81: Accessibility axe (three engines) failure, Rendered contrast (chromium, webkit, firefox)
+  failure, Native iOS Safari cancelled; Actual AT (windows-2022, macos-15), Gitleaks and Swift CodeQL
+  success.
+  The only annotation of the failed step on 97607fa is ".github:427 Process completed with exit code 1."
+  The step's log and its two artifacts (investigation-97607faf... 16221169688, 5014507 bytes;
+  browser-audit-97607faf... 16221284731, 5015487 bytes) are served from a blob host this sandbox cannot
+  reach (the same Get error as for job 147718786371), so the cause is not established. What can be said:
+  the step took 139 s where the same step on 8b4bf81 took 201 s, and the only one of its four commands
+  that failed locally is canonical-reader-audit, once in ten runs, at a 300 ms cold landing. That is
+  consistent with the race of section 25; it is not proof.
+
+7. Return from the scene study: fixed on this head. Return from the DIVE room: still at the end
+  Measured with real clicks in fresh contexts (return-landing-probe.mjs and card-entry-probe.mjs): the
+  article opened at ?spoilers=full, a real click on the forward link, a real click on the return link,
+  the scroll position three and a half seconds later.
+    head 97607fa (3214)
+      scene study -> "Читать главу в статье →"   1280x800  5/5 on the chapter (scrollY 16555 of 46665,
+                                                             chapter top 182px in the viewport)
+                                                  390x844   3/3 on the chapter (scrollY 18248 of 54981,
+                                                             chapter top 173px)
+      DIVE -> first link to the article           1280x800  5/5 at the bottom (scrollY 46665 = max)
+      home -> film card                           1280x800  3/3 at the top;  from /films 3/3 at the top
+    head a97a53a (3215), same session
+      scene study 1280x800 2/2 at the bottom (21538 = max);  DIVE 2/2 at the bottom (46665 = max)
+  0 page errors in every run.
+  The scene-study return link on 97607fa is /films/the-truman-show?spoilers=full#truman-article-duel-kitchen
+  (commit 9722d0d: withSpoilerQuery(study.articleHref, study.readerLevel) plus '#' and
+  articleAnchorBlockId; src/lib/scene-study.ts now carries readerLevel and articleAnchorBlockId). On
+  a97a53a it was /films/the-truman-show?spoilers=major: no fragment, the study's minimum level.
+  The DIVE return link is unchanged: /films/the-truman-show?spoilers=full, no fragment
+  (src/app/films/[slug]/dive/page.tsx:98).
+  Not investigated: why card entry stays at the top while a return without a fragment goes to the bottom.
+
+8. Not established
+  - The cause of the hosted step-19 failure on 97607fa; whether it is the cold-landing race of section 25.
+  - The check-runs of 97607fa that were still queued at 22:20Z.
+  - Whether the head's owners change the audit's window or the DIVE return link: their decision.
+  - #167 is not closed by this; a 91/91 run is not a closure.
