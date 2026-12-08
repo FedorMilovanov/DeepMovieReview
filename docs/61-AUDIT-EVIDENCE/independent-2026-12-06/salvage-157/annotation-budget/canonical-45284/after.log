@@ -1,0 +1,21 @@
+✔ canonical checkpoint preserves errors, identity and recent rows (47.493082ms)
+✔ investigation array reports do not collapse to empty objects (79.258884ms)
+✔ explicit failures take precedence over auxiliary errors (38.909016ms)
+✔ incomplete JSON remains bounded and command-escaped (44.184167ms)
+✔ escaped UTF-8 annotation budget includes prefix for percent (45.9063ms)
+✔ escaped UTF-8 annotation budget includes prefix for CRLF (42.773106ms)
+✔ escaped UTF-8 annotation budget includes prefix for unicode (45.869586ms)
+✔ escaped UTF-8 annotation budget includes prefix for mixed (48.069618ms)
+✔ short escaped Unicode diagnostic is preserved without truncation (37.315338ms)
+✔ malformed raw log stays within escaped byte budget: "%" (39.189199ms)
+✔ malformed raw log stays within escaped byte budget: "\r\n" (39.54903ms)
+✔ malformed raw log stays within escaped byte budget: "Кадр🎬" (42.542519ms)
+✔ malformed raw log stays within escaped byte budget: "%\r\nКадр🎬" (47.870179ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 678.506787

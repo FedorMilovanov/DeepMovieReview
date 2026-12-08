@@ -1,0 +1,26 @@
+{
+  "candidate": "45284b9d2539fff0a3e2b5881707955b6de258e4",
+  "unchanged": [
+    {
+      "path": "package.json",
+      "sha256": "1a75cc393dc3054f0668c6665efe5d61edddb72756b23abb7795d11316faeaf7",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/run-regression-tests.mjs",
+      "sha256": "d2a594e1c832749b3be945f74e02929f3310cc09543a8a21060fc9de59a27c66",
+      "unchanged": true
+    },
+    {
+      "path": "tests/regression.test.ts",
+      "sha256": "e094c5becf201bbbb1ce38ea8a266f04f859ec6ecec9872d10f33fdb5521eec7",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/lib/audit-report.mjs",
+      "sha256": "195d5bc7610250672ee6e45db838e2bd554ca24a440a05fe4fa7673ec94803ae",
+      "unchanged": true
+    }
+  ],
+  "patchedTwoFilesEqualOwnedTestedImplementation": true
+}

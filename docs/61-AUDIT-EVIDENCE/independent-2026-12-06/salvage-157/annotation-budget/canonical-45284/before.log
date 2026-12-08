@@ -1,0 +1,161 @@
+✔ canonical checkpoint preserves errors, identity and recent rows (41.564752ms)
+✔ investigation array reports do not collapse to empty objects (80.867723ms)
+✔ explicit failures take precedence over auxiliary errors (39.803678ms)
+✔ incomplete JSON remains bounded and command-escaped (38.065812ms)
+✖ escaped UTF-8 annotation budget includes prefix for percent (38.591778ms)
+✔ escaped UTF-8 annotation budget includes prefix for CRLF (42.179177ms)
+✖ escaped UTF-8 annotation budget includes prefix for unicode (40.709474ms)
+✖ escaped UTF-8 annotation budget includes prefix for mixed (40.790879ms)
+✔ short escaped Unicode diagnostic is preserved without truncation (36.724901ms)
+✖ malformed raw log stays within escaped byte budget: "%" (42.088233ms)
+✖ malformed raw log stays within escaped byte budget: "\r\n" (42.507703ms)
+✖ malformed raw log stays within escaped byte budget: "Кадр🎬" (44.517178ms)
+✖ malformed raw log stays within escaped byte budget: "%\r\nКадр🎬" (53.178238ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 6
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 663.781641
+
+✖ failing tests:
+
+test at tests/interrupted-reader-diagnostics.test.mjs:57:3
+✖ escaped UTF-8 annotation budget includes prefix for percent (38.591778ms)
+  AssertionError [ERR_ASSERTION]: encoded bytes: 9999
+      at TestContext.<anonymous> (file://<replay>/tests/interrupted-reader-diagnostics.test.mjs:59:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/interrupted-reader-diagnostics.test.mjs:57:3
+✖ escaped UTF-8 annotation budget includes prefix for unicode (40.709474ms)
+  AssertionError [ERR_ASSERTION]: encoded bytes: 6737
+      at TestContext.<anonymous> (file://<replay>/tests/interrupted-reader-diagnostics.test.mjs:59:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/interrupted-reader-diagnostics.test.mjs:57:3
+✖ escaped UTF-8 annotation budget includes prefix for mixed (40.790879ms)
+  AssertionError [ERR_ASSERTION]: encoded bytes: 5847
+      at TestContext.<anonymous> (file://<replay>/tests/interrupted-reader-diagnostics.test.mjs:59:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/interrupted-reader-diagnostics.test.mjs:76:3
+✖ malformed raw log stays within escaped byte budget: "%" (42.088233ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(Buffer.byteLength(line, "utf8") <= 4096)
+
+      at TestContext.<anonymous> (file://<replay>/tests/interrupted-reader-diagnostics.test.mjs:78:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/interrupted-reader-diagnostics.test.mjs:76:3
+✖ malformed raw log stays within escaped byte budget: "\r\n" (42.507703ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(Buffer.byteLength(line, "utf8") <= 4096)
+
+      at TestContext.<anonymous> (file://<replay>/tests/interrupted-reader-diagnostics.test.mjs:78:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/interrupted-reader-diagnostics.test.mjs:76:3
+✖ malformed raw log stays within escaped byte budget: "Кадр🎬" (44.517178ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(Buffer.byteLength(line, "utf8") <= 4096)
+
+      at TestContext.<anonymous> (file://<replay>/tests/interrupted-reader-diagnostics.test.mjs:78:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/interrupted-reader-diagnostics.test.mjs:76:3
+✖ malformed raw log stays within escaped byte budget: "%\r\nКадр🎬" (53.178238ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(Buffer.byteLength(line, "utf8") <= 4096)
+
+      at TestContext.<anonymous> (file://<replay>/tests/interrupted-reader-diagnostics.test.mjs:78:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
