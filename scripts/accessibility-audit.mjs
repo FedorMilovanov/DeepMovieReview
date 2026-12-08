@@ -50,6 +50,19 @@ const CONTEXT_BUDGET_MS = 150000;
 // and exits non-zero. Exiting is not passing — the job stays red — but the next
 // run will say which engine, width and route was in flight.
 const AUDIT_BUDGET_MS = Number(process.env.A11Y_BUDGET_MS ?? 15 * 60 * 1000);
+// A route may not exceed this. 30 routes x this must stay under AUDIT_BUDGET_MS,
+// hence 20 s: a normal route finishes in seconds, and a hang is reported as a
+// failure on that route rather than ending the audit.
+const ROUTE_BUDGET_MS = Number(process.env.A11Y_ROUTE_BUDGET_MS ?? 20000);
+
+/** Reject if `work` outlives its budget. The work keeps running and is abandoned. */
+function withRouteBudget(label, work, budgetMs) {
+  let timer;
+  const expiry = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label}: route exceeded its ${budgetMs} ms budget`)), budgetMs);
+  });
+  return Promise.race([work(), expiry]).finally(() => clearTimeout(timer));
+}
 const auditStarted = Date.now();
 let currentEngine = null, currentTarget = null;
 
@@ -111,7 +124,16 @@ for (const name of selected) {
         const errors = [];
         const failuresBefore = report.failures.length;
         page.on("pageerror", error => errors.push(error.message));
+        // Each route is bounded as a unit. Measured on 48136086616 and
+        // 48123150060: the audit hung on `/films/the-truman-show/making` at 390px
+        // in BOTH webkit and chromium, and /making is the one route that runs the
+        // 390px menu block — where waitForFunction waits for a frame that a busy
+        // page may never deliver. page.evaluate and waitForFunction ignore
+        // setDefaultTimeout, so without this a single route can consume the whole
+        // budget. Timing out here turns a silent hang into a named failure and the
+        // audit continues to the remaining routes.
         try {
+          await withRouteBudget(`${id} ${route}`, async () => {
           const response = await page.goto(base + route, { timeout: NAVIGATION_TIMEOUT_MS });
           assert.ok(response?.ok(), `${route}: HTTP ${response?.status()}`);
           assert.ok(Date.now() - contextStarted < CONTEXT_BUDGET_MS,
@@ -416,6 +438,7 @@ for (const name of selected) {
             await scan("spoilers-none");
           }
           assert.deepEqual(errors, [], "no runtime errors");
+          }, ROUTE_BUDGET_MS);
           console.log(`${report.failures.length === failuresBefore ? "PASS" : "FAIL"} ${id} ${route}`);
         } catch (error) {
           failure(`${id} ${route}: ${error.stack ?? error}`);

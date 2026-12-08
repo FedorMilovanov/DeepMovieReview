@@ -71,3 +71,29 @@ test("the watchdog is cleared on the clean path so it cannot delay a success", (
   const source = readFileSync(AUDIT, "utf8");
   assert.match(source, /clearTimeout\(watchdog\)/, "a finished audit must not wait for its watchdog");
 });
+
+test("a single hung route is bounded, so the audit continues instead of dying", () => {
+  // Measured on 48136086616 and 48123150060: the hang is on
+  // `/films/the-truman-show/making` at 390px, in BOTH webkit and chromium. /making
+  // is the one route that runs the 390px menu block, where waitForFunction waits
+  // for a frame a busy page may never deliver — and waitForFunction, like
+  // page.evaluate, ignores setDefaultTimeout.
+  const source = readFileSync(AUDIT, "utf8");
+  assert.match(source, /const ROUTE_BUDGET_MS = Number\(process\.env\.A11Y_ROUTE_BUDGET_MS/, "the route budget must be overridable");
+  assert.match(source, /withRouteBudget\(`\$\{id\} \$\{route\}`/, "each route must be bounded by name");
+  assert.match(source, /\}, ROUTE_BUDGET_MS\);/, "the route budget must be applied to the route body");
+  // The per-route catch already exists; a bounded route therefore reports a
+  // failure and continues rather than aborting the whole auditor.
+  assert.match(source, /catch \(error\) \{\s*\n\s*failure\(`\$\{id\} \$\{route\}/,
+    "a bounded route must record a failure on that route");
+});
+
+test("the route budget cannot itself overrun the audit budget", () => {
+  const source = readFileSync(AUDIT, "utf8");
+  const route = Number(/const ROUTE_BUDGET_MS = Number\(process\.env\.A11Y_ROUTE_BUDGET_MS \?\? (\d+)\)/.exec(source)[1]);
+  const audit = Number(/const AUDIT_BUDGET_MS = Number\(process\.env\.A11Y_BUDGET_MS \?\? (\d+) \* 60 \* 1000\)/.exec(source)[1]) * 60000;
+  // 3 engines x 2 widths x 5 routes, plus the extra scan states on two routes.
+  const routeCount = 3 * 2 * 5;
+  assert.ok(route * routeCount < audit,
+    `${routeCount} routes x ${route} ms exceeds the ${audit} ms audit budget`);
+});
