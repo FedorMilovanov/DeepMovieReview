@@ -171,3 +171,71 @@ Keep both test sets; unify only these assertions to the 3.2 implementation:
    joins the final manifest/lock/workflow reconcile. Re-run gates after each.
 4. Deployment readback against the published tree remains the last lane of
    MOVIE-INTEGRATION.
+
+## 6. Hosted acceptance on `6526f11d` — first full read (2026-12-08)
+
+Battery on the exact published head (runs `48014034892` CI / `48014030526`
+PR #160 / `48014034807` Secret scanning): **32 checks green, 3 red.**
+
+Green: app-shell (23m, includes `npm test`), Accessibility axe (three engines),
+Actual AT (windows-2022 + macos-15), Rendered contrast (chromium/firefox/webkit),
+CodeQL (actions/javascript/python) + Full CodeQL ×3 + Swift CodeQL (native test
+harness), Analyze (actions/javascript-typescript/python), Accessibility evidence
+×13, Security evidence ×4.
+
+Red, bounded per lane:
+
+1. **Gitleaks full-history — measured false positive in a foreign live branch,
+   candidate history clean.** The failure-driven naming step reports exactly one
+   finding: `rule=generic-api-key file=docs/61-AUDIT-EVIDENCE/independent-2026-12-06/salvage-157/architecture/REVIEW.md line=35 commit=04320a223ef2`.
+   The flagged token is a single 40-hex string in prose: the git commit SHA of
+   the merge `85959ef6…` ("reconcile main (#173 security) into the integration
+   candidate"), cited via "GitHub ref API" in the same sentence (the section
+   heading names it "AXIOM exact 85959ef"). A cited commit SHA is not a
+   credential. The introducing commit `04320a223ef2` ("audit: test AXIOM
+   signature and absence-basis contract gaps", 2026-12-08T06:30Z) is reachable
+   from exactly one live ref: `arena/19bc778b-deepmoviereview` (PROVENANCE's
+   lane). The scan surface `--all --full-history --sparse` is pinned by
+   `tests/workflow-security-contract.test.mjs` and is not weakened here; the
+   candidate's own 356-commit history introduces no findings (the only other
+   measured FP, `occurrence-audit.json` @ `6b48feaf`, is suppressed by the
+   pinned allowlist exactly as designed). The red is therefore cross-branch
+   coupling to a foreign live branch, not a property of `6526f11d`. Remedies
+   without weakening, either suffices:
+   - **PROVENANCE** (owner of the doc and the branch): shorten the SHA citation
+     to 8 hex in the doc and drop `04320a223ef2` from the branch lineage
+     (rewrite), after which the finding leaves every `--all` surface;
+   - **AEGIS** (security policy writer): a second `[[allowlists]]` entry pinned
+     by commit+path+rule in the exact byte convention of the `6b48feaf` entry,
+     with the synchronized `workflow-security-contract.test.mjs` update (the
+     test pins exactly one allowlist entry today). Proposed entry:
+     `commits = ["04320a223ef25da48f48c3c276a0f2d3c4f948d5"]`,
+     `paths = ['''^docs/61-AUDIT-EVIDENCE/independent-2026-12-06/salvage-157/architecture/REVIEW\\.md$''']`,
+     `targetRules = ["generic-api-key"]`, `condition = "AND"`.
+   While `arena/19bc778b` carries the commit, a Gitleaks re-run is
+   deterministically red and is not issued for show.
+
+2. **Native iOS Safari — hosted-transport failure class across many trees, not
+   attributed to the candidate.** The job failed in every CI run of the
+   integration ref observed 2026-12-03 → 2026-12-08 (`f195391b`, `94259887`,
+   `d5726fa4`, `34daf42a`, `6526f11d`) with distinct transport-class
+   signatures each time: XCUITest SIGTERM timeout at
+   `ios-xctest-gesture.mjs:298`, `spawnSync xcrun ETIMEDOUT` at
+   `simulator-automation.mjs:8`, and `AggregateError: Fresh Simulator test and
+   cleanup both failed` at `ios-fresh-simulator.mjs:71` (this run). Signature
+   variance plus timeout/transport shape across five different trees, with the
+   iOS script surface byte-identical to the arena parent `34daf42a` (which
+   fails the same job), does not indicate candidate causation — and a red run
+   alone never proves the tree clean, so nothing further is claimed. The
+   workflow's own historical-transport machinery noted "No matching completed
+   prior iOS transport failure found; no historical result claimed". One
+   re-run of the failed job on `6526f11d` is queued as a single data point
+   (job `147570332001`); lane routing for the native-transport lane is the
+   owner's call.
+
+3. **Vercel — deploy build rate limit** (check URL is the upgrade-to-pro
+   rate-limit page). Not a tree defect; deployment is HOLD-gated anyway.
+
+Flake note: `Rendered contrast (webkit)` and `Actual AT (macos-15)` failed on
+some earlier runs of the same ref but are green on the acceptance run; no
+action needed beyond the standing record.
