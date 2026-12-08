@@ -189,6 +189,13 @@ export type ProjectedSceneStudy = {
   };
   articleHref: string;
   evidenceHrefBase: string;
+  /**
+   * The block the reading layer offered this study after. The way back to the
+   * article has to land there, not at the top: a reader who came from a
+   * paragraph and is returned to the beginning loses their place and their
+   * context, which is the one thing a study is supposed to preserve.
+   */
+  articleAnchorBlockId?: string;
 };
 
 export type SceneStudyProjection =
@@ -317,6 +324,7 @@ export function projectSceneStudy(
       illustration: config.illustrationAssetId ? context.resolveIllustration?.(config.illustrationAssetId) : undefined,
       articleHref: context.articleHref,
       evidenceHrefBase: context.evidenceHrefBase,
+      articleAnchorBlockId: config.articleAnchorBlockId,
     },
   };
 }

@@ -730,3 +730,56 @@ the caption must say the picture is not a frame of the film`).
 
 Мутант, воспроизводящий спорную правку (снять `figcaption` у иллюстрации и
 метку у кадра) → **FAIL 2/4**. Реальный код → **4/4**.
+
+---
+
+# 15. Возврат из исследования вёл в начало статьи
+
+## Дефект в моей полосе (round trip reader → study → article)
+
+`config.articleAnchorBlockId` существовал и **валидировался** против статьи того
+же пакета, но в проекцию не передавался. Шапка исследования собирала ссылку
+только из `articleHref`:
+
+```js
+const articleBase = withSpoilerQuery(study.articleHref, study.readerLevel);
+<Link href={articleBase}>Читать главу в статье →</Link>
+```
+
+Читатель приходил в исследование из конкретного абзаца статьи, а возвращался в
+**самое начало**. Контекст, ради сохранения которого исследование и
+существует, терялся.
+
+## Замер на production-сборке
+
+| | до | после |
+|---|---|---|
+| «Читать главу в статье →» | `/films/the-truman-show?spoilers=full` | `/films/the-truman-show?spoilers=full#truman-article-duel-kitchen` |
+| «Абзац в статье →» (по биту) | `…?spoilers=full#truman-article-bonds-marriage` | без изменений |
+
+«Абзац в статье» и раньше вёл с якорем — он собирался из `beat.articleBlockId`
+в другом месте. Отличие показывало, что механизм якорей в компоненте уже есть,
+и шапка просто его не использовала.
+
+## Правка
+
+Якорь добавлен в `ProjectedSceneStudy` и в проекцию; возврат дополняется
+фрагментом только когда якорь настроен:
+
+```diff
+-  const articleBase = withSpoilerQuery(study.articleHref, study.readerLevel);
++  const articleBase = withSpoilerQuery(study.articleHref, study.readerLevel)
++    + (study.articleAnchorBlockId ? `#${study.articleAnchorBlockId}` : "");
+```
+
+Якорь не может стать мёртвой ссылкой: `projectSceneStudy` возвращает
+`missing`, если блока нет в статье этого фильма (правило, зафиксированное в
+§13). Уровень спойлера по-прежнему берётся из `readerLevel`, а не из
+`minimumSpoilerLevel` — иначе FULL-читателя вернуло бы на MAJOR.
+
+## Гейт
+
+`tests/study-return-anchor.test.mjs` (4 проверки): проекция несёт якорь;
+возврат дополняется фрагментом; якорь валидируется до использования;
+негативный контроль на прежнюю форму. Мутант (убрать фрагмент из возврата) →
+**FAIL 1/4**, реальный код → **4/4**.
