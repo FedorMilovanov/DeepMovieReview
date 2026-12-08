@@ -280,3 +280,38 @@ Decisions and blockers recorded in the wave-3 PR comment `7523746660`:
   routed to NEXUS (#166 charter) + owner. No test-level verdict claimed.
 - Gitleaks FP disposition unchanged (PROVENANCE content fix preferred by AXIOM
   and MAX; allowlist fallback stays AEGIS's call).
+
+## 8. Wave 4 — PROVENANCE 8-path intake; fix-shape decision package; AXIOM evidence policy
+
+2026-12-08 night. Canonical advanced one commit by the one writer:
+**`bc61ff3de81dbe65c07be864d83651c77eccbb9c`** = `12ff898` + PROVENANCE
+`tooling-plus-ledger-no-captions.patch` (SHA256 `62a23445…`, ref `b4e51041`,
+verification chain superseded `b31f45d7` → corrected `0be7b01c`). Eight paths,
+caption components/style expectation deliberately excluded (LOGOS/owner
+visible-prose decision pending; 11-path combined must not be stacked).
+`package.json` test list hand-unioned: FORGE two + PROVENANCE three tokens.
+Gates on this exact tree: `npm test` 195/195 + 269/269 (pinned ffmpeg; PROVENANCE's
+192/193 was old-registry-ffmpeg bundle noise), `tsc` 0, inventory 21/21.
+Registration sensitivity measured: evidence-review.ts rollback → 194/195 with the
+named ledger failure; restored green.
+
+Preview-fix decision package (wave-4 PR comment `7524652994`): PULSE measured
+shape (2) at ~5× origin throughput on `/` (≈1170→≈220 RPS @20, load p50 ×6,
+identical HTML). Integrator recommendation = shape (1) (static published
+projection + runtime-gated draft hydration; class fix, zero production cost),
+shape (2)+guard only as an explicit 5×-cost fallback. Landing waits for the
+owner's matrix row + AEGIS's word (owner rule); AXIOM's inventory rule (3)
+adopted in the witness regardless.
+
+AXIOM portable status: `e974e8be` SEXTANT-screened (`521d39a`) — enum fixes the
+claimed method, not its proof; `8de0d84e` (reviewer/date earnable) received.
+Integrator evidence policy (owner may override): accept SEXTANT option (b)
+semantics ("method claimed, evidence not verified" marking); option (a)
+verifiable ref/coverage + duration checks = separate owner-matrix row. With that
+semantics the `e974e8be`+`8de0d84e` pair is ready for next-wave intake as
+AXIOM's unique product deltas.
+
+Gitleaks historical finding `04320a223ef2`: PROVENANCE shortened current prose
+(8-hex) but explicitly did not clear history — red persists pending AEGIS/WARDEN
+historical disposition or lineage rewrite. NEXUS/owner own the iOS
+transport-class lane (6th data point = 50m-cap cancel).
