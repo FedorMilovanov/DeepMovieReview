@@ -47,6 +47,7 @@
     "@typescript/native": "npm:typescript@7.0.2",
     "@xmldom/xmldom": "0.9.12",
     "axe-core": "4.14.0",
+    "esbuild": "0.25.10",
     "eslint": "10.14.0",
     "eslint-plugin-jsx-a11y-x": "0.2.0",
     "eslint-plugin-react-hooks": "7.1.1",

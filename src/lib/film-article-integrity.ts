@@ -295,6 +295,28 @@ export function checkCorrectionRow(
       errors.push(
         `${path}: a correction for an absent beat must record how its absence was established (absenceBasis).`,
       );
+    } else {
+      // A picture sweep is not evidence about sound. `frame-sweep` watches the
+      // image and never hears the track, so it cannot establish that a line,
+      // a cue or a noise is missing — an off-screen voice leaves every frame
+      // untouched. This was accepted as proof of a silent beat before the
+      // modality was named, which is the same defect as citing an assertion
+      // to support itself, one level down.
+      if (!row.absenceOf) {
+        errors.push(
+          `${path}: an absent beat must say what is missing (absenceOf: "picture" | "sound").`,
+        );
+      }
+      if (row.absenceOf === "sound" && row.absenceBasis === "frame-sweep") {
+        errors.push(
+          `${path}: a frame sweep cannot establish that sound is absent — it never examines the track.`,
+        );
+      }
+      if (row.absenceOf === "picture" && row.absenceBasis === "audio-audit") {
+        errors.push(
+          `${path}: an audio audit cannot establish that a picture is absent.`,
+        );
+      }
     }
   } else if (cited.length === 0) {
     errors.push(`${path}: a correction must cite evidence or a measurement.`);

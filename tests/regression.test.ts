@@ -8697,14 +8697,49 @@ test("an absent beat is an assertion that must say how the absence was establish
     "declaring a beat absent without recording how it was established must fail",
   );
   assert.deepEqual(
-    run({ absentFromMaster: true, absenceBasis: "frame-sweep" }),
+    run({ absentFromMaster: true, absenceBasis: "frame-sweep", absenceOf: "picture" }),
     [],
-    "positive control: a recorded basis satisfies the check",
+    "positive control: a recorded basis and modality satisfy the check",
   );
   assert.ok(
     run({ absentFromMaster: true, absenceBasis: "frame-sweep", measurement: { pointer: "x", value: 1 } }).length > 0,
     "an absent beat still cannot also cite evidence or a measurement",
   );
+});
+
+test("a frame sweep cannot prove that sound is absent", () => {
+  // Watching pictures is not listening. An off-screen voice, a cue or a
+  // voice-over leaves every frame untouched, so a picture sweep is silent
+  // evidence about sound — the same defect as citing an assertion to support
+  // itself, one level down.
+  const context = { evidenceById: new Map(), realFilm: true } as never;
+  const run = (row: Record<string, unknown>): string[] => {
+    const errors: string[] = [];
+    const base = {
+      id: "a",
+      commonClaim: "c",
+      onScreen: "o",
+      contentSpoilerLevel: "NONE" as const,
+      absentFromMaster: true,
+    };
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (checkCorrectionRow as any)({ ...base, ...row }, "/row", "FULL" as never, context, errors);
+    return errors;
+  };
+
+  assert.ok(
+    run({ absenceOf: "sound", absenceBasis: "frame-sweep" }).some((e) => /never examines the track/.test(e)),
+    "a frame sweep offered as proof of silence must be refused",
+  );
+  assert.ok(
+    run({ absenceBasis: "frame-sweep" }).some((e) => /absenceOf/.test(e)),
+    "an absent beat must say which modality it is about",
+  );
+  // Positive controls, so the rule does not simply reject every absence.
+  assert.deepEqual(run({ absenceOf: "picture", absenceBasis: "frame-sweep" }), [], "a picture sweep proves a picture absence");
+  assert.deepEqual(run({ absenceOf: "sound", absenceBasis: "audio-audit" }), [], "an audio audit proves a sound absence");
+  assert.deepEqual(run({ absenceOf: "sound", absenceBasis: "master-audit" }), [], "a master audit covers both");
+  assert.deepEqual(run({ absenceOf: "sound", absenceBasis: "running-time" }), [], "duration arithmetic is modality-independent");
 });
 
 test("a corrections block of bare absences does not make its section supported", () => {

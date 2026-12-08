@@ -680,13 +680,23 @@ export type ArticleCorrectionRow = {
    * Such a row must not cite evidence for something it claims is absent.
    *
    * The assertion needs its own record: how the absence was established. One of
-   * `master-audit` (the ledger's own account of the master, sampled across the
-   * relevant span), `frame-sweep` (a systematic pass over the range), or
-   * `running-time` (the beat does not fit the measured duration). Without it the
-   * row asserts an absence that nothing stands behind.
+   * How the absence was established, and — necessarily — in which modality:
+   *
+   *   `master-audit`  a recorded account of the master covering the span
+   *   `frame-sweep`   a systematic pass over the *picture*
+   *   `audio-audit`   a systematic pass over the *sound*
+   *   `running-time`  the beat does not fit the measured duration
+   *
+   * The modality is the point. A frame sweep cannot establish that a line of
+   * dialogue is absent: it watches pictures and never hears the track. Music,
+   * a voice-over or an off-screen line leave the frames unchanged, so
+   * `frame-sweep` is not evidence about sound and must not be accepted as it.
+   * `absentFromMaster` therefore also has to say *what* is claimed missing.
    */
   absentFromMaster?: boolean;
-  absenceBasis?: "master-audit" | "frame-sweep" | "running-time";
+  /** What kind of thing the row claims is absent. */
+  absenceOf?: "picture" | "sound";
+  absenceBasis?: "master-audit" | "frame-sweep" | "audio-audit" | "running-time";
 };
 
 export type ArticleDuelSide = {
