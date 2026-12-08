@@ -1,0 +1,30 @@
+{
+  "candidate": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "source": "577108c2418ad8088df4cb356b8bd130f9d48e6c",
+  "paths": [
+    {
+      "path": "scripts/accessibility-audit.mjs",
+      "candidateBlob": "c82b79257f778a8457baecdb6ee01cd4167a031b",
+      "sourceBlob": "91e11da67e9a81154cfae8f8e4053a3692fcea9f",
+      "reviewedDiffHunks": 8
+    },
+    {
+      "path": "scripts/browser-audit.mjs",
+      "candidateBlob": "cc3134a2ba7e39753496ac656833f22cdb308453",
+      "sourceBlob": "36729ee5cfe799cb8877028146274b4a7044946a",
+      "reviewedDiffHunks": 12
+    },
+    {
+      "path": "scripts/mobile-path-audit.mjs",
+      "candidateBlob": "c0c6e539d900ff5bf533e703823a07b6dd67a7ad",
+      "sourceBlob": "6f8492b28b2ead3770380570a4956b96fc76fb17",
+      "reviewedDiffHunks": 7
+    },
+    {
+      "path": "scripts/study-evidence.mjs",
+      "candidateBlob": "d6c77adb95b76a4c1e30bb6f75f3cf8b15a18b55",
+      "sourceBlob": "2bfc5e485e84d8d8250764c8ee6b491069d6b38b",
+      "reviewedDiffHunks": 4
+    }
+  ]
+}

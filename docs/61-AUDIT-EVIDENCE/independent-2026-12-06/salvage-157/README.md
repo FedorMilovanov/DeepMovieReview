@@ -1,4 +1,4 @@
-# PROVENANCE — selective #157 salvage, current ledger (checkpoints 1–6)
+# PROVENANCE — selective #157 salvage, current ledger (checkpoints 1–7)
 
 ## Authority and boundaries
 
@@ -138,3 +138,8 @@ Reviewed all **15 differing src/lib paths** between exact candidate/source: [dom
 [diagnostics/README.md](diagnostics/README.md) records nine more tooling-path decisions. Implemented/exported source's useful diagnostic-path and errors-fallback delta, correcting its JSON-array projection loss. Real CLI A/B baseline 0/4, source 3/4, adapted 4/4; retained source failure specifically detects lost investigation rows. Personal related 30/30 + domain 284/284, fresh locked install/lint/typecheck PASS. No audit verdict changes.
 
 **diagnostics/candidate-selected-cumulative.patch** is now the coherent alternative to stacking individual salvage patches: exact candidate plus selected native diagnostic message, transport, captions+contract, security suite registration and reporter adaptation, nine paths total. Fresh apply/check and byte equality PASS; fresh locked candidate install, selected 162/162 tests, lint/typecheck PASS. Package runner union resolved explicitly. No pre-salvage waves added. Full npm test not rerun and ffmpeg limitation remains; candidate iOS fixtures use personal Git metadata only, not native hardware. Publisher timeout source deltas remain unresolved, PDF old-kicker rollback rejected, logging-only deltas not represented as new coverage. HOLD/full-salvage/context limits unchanged; MAX alone integrates.
+
+
+## Checkpoint 7 — four browser-audit replacements screened
+
+[browser-screen/README.md](browser-screen/README.md) records all hunks of accessibility-audit, browser-audit, mobile-path-audit and study-evidence. Exact Git-fragment synthetic execution demonstrates missing-index-text acceptance (source 7/8 vs candidate 2/8), no-table completion despite preserved correction links (candidate rejects), and broader post-axe rendered-contrast skips (source 9/16 vs candidate 0/16). These are audit contract witnesses, not actual product/browser regressions. No new code transfer: preserve candidate journal/disclosure/table/settled-motion/print/reachability and later editorial checks. Route/selector/owner design deltas remain deliberate unresolved choices where noted. Last checkpoint's cumulative patch unchanged. Remaining reader/product/asset and context work is still incomplete; HOLD/MAX-only integration unchanged.

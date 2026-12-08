@@ -1,0 +1,316 @@
+{
+  "results": {
+    "candidate": {
+      "ref": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+      "contrastRows": [
+        {
+          "route": "/",
+          "state": "page",
+          "comparisonPresent": false,
+          "outcome": "normal-targets"
+        },
+        {
+          "route": "/",
+          "state": "page",
+          "comparisonPresent": true,
+          "outcome": "normal-targets"
+        },
+        {
+          "route": "/",
+          "state": "appendix-open",
+          "comparisonPresent": false,
+          "outcome": "normal-targets"
+        },
+        {
+          "route": "/",
+          "state": "appendix-open",
+          "comparisonPresent": true,
+          "outcome": "normal-targets"
+        },
+        {
+          "route": "/films/the-truman-show?spoilers=ENDING",
+          "state": "page",
+          "comparisonPresent": false,
+          "outcome": "normal-targets"
+        },
+        {
+          "route": "/films/the-truman-show?spoilers=ENDING",
+          "state": "page",
+          "comparisonPresent": true,
+          "outcome": "normal-targets"
+        },
+        {
+          "route": "/films/the-truman-show?spoilers=ENDING",
+          "state": "appendix-open",
+          "comparisonPresent": false,
+          "outcome": "comparison-only"
+        },
+        {
+          "route": "/films/the-truman-show?spoilers=ENDING",
+          "state": "appendix-open",
+          "comparisonPresent": true,
+          "outcome": "comparison-only"
+        },
+        {
+          "route": "/films/the-truman-show/article?spoilers=full",
+          "state": "page",
+          "comparisonPresent": false,
+          "outcome": "normal-targets"
+        },
+        {
+          "route": "/films/the-truman-show/article?spoilers=full",
+          "state": "page",
+          "comparisonPresent": true,
+          "outcome": "normal-targets"
+        },
+        {
+          "route": "/films/the-truman-show/article?spoilers=full",
+          "state": "appendix-open",
+          "comparisonPresent": false,
+          "outcome": "normal-targets"
+        },
+        {
+          "route": "/films/the-truman-show/article?spoilers=full",
+          "state": "appendix-open",
+          "comparisonPresent": true,
+          "outcome": "normal-targets"
+        },
+        {
+          "route": "/films/the-truman-show/making",
+          "state": "page",
+          "comparisonPresent": false,
+          "outcome": "normal-targets"
+        },
+        {
+          "route": "/films/the-truman-show/making",
+          "state": "page",
+          "comparisonPresent": true,
+          "outcome": "normal-targets"
+        },
+        {
+          "route": "/films/the-truman-show/making",
+          "state": "appendix-open",
+          "comparisonPresent": false,
+          "outcome": "normal-targets"
+        },
+        {
+          "route": "/films/the-truman-show/making",
+          "state": "appendix-open",
+          "comparisonPresent": true,
+          "outcome": "normal-targets"
+        }
+      ],
+      "mediaRows": [
+        {
+          "media": false,
+          "title": false,
+          "status": false,
+          "passes": false
+        },
+        {
+          "media": false,
+          "title": false,
+          "status": true,
+          "passes": false
+        },
+        {
+          "media": false,
+          "title": true,
+          "status": false,
+          "passes": false
+        },
+        {
+          "media": false,
+          "title": true,
+          "status": true,
+          "passes": true
+        },
+        {
+          "media": true,
+          "title": false,
+          "status": false,
+          "passes": false
+        },
+        {
+          "media": true,
+          "title": false,
+          "status": true,
+          "passes": false
+        },
+        {
+          "media": true,
+          "title": true,
+          "status": false,
+          "passes": false
+        },
+        {
+          "media": true,
+          "title": true,
+          "status": true,
+          "passes": true
+        }
+      ],
+      "zeroTables": {
+        "passes": false,
+        "assertions": 3,
+        "rejection": "measurement and correction tables must both exist"
+      }
+    },
+    "source": {
+      "ref": "577108c2418ad8088df4cb356b8bd130f9d48e6c",
+      "contrastRows": [
+        {
+          "route": "/",
+          "state": "page",
+          "comparisonPresent": false,
+          "outcome": "normal-targets"
+        },
+        {
+          "route": "/",
+          "state": "page",
+          "comparisonPresent": true,
+          "outcome": "normal-targets"
+        },
+        {
+          "route": "/",
+          "state": "appendix-open",
+          "comparisonPresent": false,
+          "outcome": "normal-targets"
+        },
+        {
+          "route": "/",
+          "state": "appendix-open",
+          "comparisonPresent": true,
+          "outcome": "normal-targets"
+        },
+        {
+          "route": "/films/the-truman-show?spoilers=ENDING",
+          "state": "page",
+          "comparisonPresent": false,
+          "outcome": "skipped-after-axe"
+        },
+        {
+          "route": "/films/the-truman-show?spoilers=ENDING",
+          "state": "page",
+          "comparisonPresent": true,
+          "outcome": "skipped-after-axe"
+        },
+        {
+          "route": "/films/the-truman-show?spoilers=ENDING",
+          "state": "appendix-open",
+          "comparisonPresent": false,
+          "outcome": "skipped-after-axe"
+        },
+        {
+          "route": "/films/the-truman-show?spoilers=ENDING",
+          "state": "appendix-open",
+          "comparisonPresent": true,
+          "outcome": "comparison-only"
+        },
+        {
+          "route": "/films/the-truman-show/article?spoilers=full",
+          "state": "page",
+          "comparisonPresent": false,
+          "outcome": "skipped-after-axe"
+        },
+        {
+          "route": "/films/the-truman-show/article?spoilers=full",
+          "state": "page",
+          "comparisonPresent": true,
+          "outcome": "skipped-after-axe"
+        },
+        {
+          "route": "/films/the-truman-show/article?spoilers=full",
+          "state": "appendix-open",
+          "comparisonPresent": false,
+          "outcome": "skipped-after-axe"
+        },
+        {
+          "route": "/films/the-truman-show/article?spoilers=full",
+          "state": "appendix-open",
+          "comparisonPresent": true,
+          "outcome": "comparison-only"
+        },
+        {
+          "route": "/films/the-truman-show/making",
+          "state": "page",
+          "comparisonPresent": false,
+          "outcome": "skipped-after-axe"
+        },
+        {
+          "route": "/films/the-truman-show/making",
+          "state": "page",
+          "comparisonPresent": true,
+          "outcome": "skipped-after-axe"
+        },
+        {
+          "route": "/films/the-truman-show/making",
+          "state": "appendix-open",
+          "comparisonPresent": false,
+          "outcome": "skipped-after-axe"
+        },
+        {
+          "route": "/films/the-truman-show/making",
+          "state": "appendix-open",
+          "comparisonPresent": true,
+          "outcome": "comparison-only"
+        }
+      ],
+      "mediaRows": [
+        {
+          "media": false,
+          "title": false,
+          "status": false,
+          "passes": true
+        },
+        {
+          "media": false,
+          "title": false,
+          "status": true,
+          "passes": true
+        },
+        {
+          "media": false,
+          "title": true,
+          "status": false,
+          "passes": true
+        },
+        {
+          "media": false,
+          "title": true,
+          "status": true,
+          "passes": true
+        },
+        {
+          "media": true,
+          "title": false,
+          "status": false,
+          "passes": false
+        },
+        {
+          "media": true,
+          "title": false,
+          "status": true,
+          "passes": true
+        },
+        {
+          "media": true,
+          "title": true,
+          "status": false,
+          "passes": true
+        },
+        {
+          "media": true,
+          "title": true,
+          "status": true,
+          "passes": true
+        }
+      ],
+      "zeroTables": {
+        "passes": true,
+        "assertions": 4
+      }
+    }
+  },
+  "limits": "Exact-fragment execution with explicit synthetic page/DOM fixtures. No browser, rendered contrast, input activation, product regression or independent acceptance claim."
+}
