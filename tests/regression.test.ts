@@ -8519,7 +8519,13 @@ test("an absent beat is an assertion that must say how the absence was establish
   // "this is not in the master" was accepted on the strength of itself. Nothing
   // in the data uses the flag today, which means the hole was reachable only by
   // writing a new row — the worst kind of hole to leave open.
-  const context = { evidenceById: new Map(), realFilm: true } as never;
+  // A locked edition with a measured runtime, because a `running-time` claim is
+  // resolvable against it and the validator says so when it is missing.
+  const context = {
+    evidenceById: new Map(),
+    realFilm: true,
+    edition: { state: "MASTER_IDENTIFIED", measuredRuntimeSeconds: 6177.792 },
+  } as never;
   const run = (row: Record<string, unknown>): string[] => {
     const errors: string[] = [];
     const base = {
@@ -8553,7 +8559,11 @@ test("a frame sweep cannot prove that sound is absent", () => {
   // voice-over leaves every frame untouched, so a picture sweep is silent
   // evidence about sound — the same defect as citing an assertion to support
   // itself, one level down.
-  const context = { evidenceById: new Map(), realFilm: true } as never;
+  const context = {
+    evidenceById: new Map(),
+    realFilm: true,
+    edition: { state: "MASTER_IDENTIFIED", measuredRuntimeSeconds: 6177.792 },
+  } as never;
   const run = (row: Record<string, unknown>): string[] => {
     const errors: string[] = [];
     const base = {
@@ -8652,4 +8662,83 @@ test("revoking ambient media detaches the emblem source: a paused video still do
   const revoke = /if \(!emblemAllowed\) \{([\s\S]*?)\n    \}/.exec(header)?.[1] ?? "";
   assert.match(revoke, /detachEmblemSource\(video\)/, "the permission effect detaches instead of only pausing");
   assert.ok(!/^\s*video\?\.pause\(\);\s*$/m.test(revoke), "a bare pause() is exactly the regression: bytes keep flowing");
+});
+
+test("the absence vocabulary is checked at runtime, not only by the type", () => {
+  // SEXTANT's synthetic boundary screen: `absenceBasis: "unicorn"` and
+  // `absenceOf: "silence"` passed every runtime check, because the validator
+  // trusted the TypeScript union. A union is a promise about the callers the
+  // compiler saw; a fixture, a JSON import or an older producer makes no such
+  // promise, and this validator is the last place that can notice.
+  const context = {
+    evidenceById: new Map(),
+    realFilm: true,
+    edition: { state: "MASTER_IDENTIFIED", measuredRuntimeSeconds: 6177.792 },
+  } as never;
+  const run = (row: Record<string, unknown>): string[] => {
+    const errors: string[] = [];
+    const base = { id: "a", commonClaim: "c", onScreen: "o", contentSpoilerLevel: "NONE" as const, absentFromMaster: true };
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (checkCorrectionRow as any)({ ...base, ...row }, "/row", "FULL" as never, context, errors);
+    return errors;
+  };
+
+  assert.ok(
+    run({ absenceBasis: "unicorn", absenceOf: "picture" }).some((e) => /not a known basis/.test(e)),
+    "an invented basis must be refused even though the type forbids it",
+  );
+  assert.ok(
+    run({ absenceBasis: "frame-sweep", absenceOf: "silence" }).some((e) => /not a known modality/.test(e)),
+    "an invented modality must be refused",
+  );
+  // Positive control: the real vocabulary still passes.
+  assert.deepEqual(run({ absenceBasis: "frame-sweep", absenceOf: "picture" }), []);
+});
+
+test("a running-time absence is resolved against the measured runtime, not taken on its word", () => {
+  // `running-time` is the one basis the tree can check for itself: the locked
+  // edition carries a measured runtime, so "this beat does not fit" is
+  // arithmetic. Two ways for it to be wrong are testable here.
+  const context = (runtime?: number, resolve?: (ref: unknown) => unknown) =>
+    ({
+      evidenceById: new Map(),
+      realFilm: true,
+      edition: runtime === undefined ? undefined : { state: "MASTER_IDENTIFIED", measuredRuntimeSeconds: runtime },
+      resolveMeasurement: resolve,
+    }) as never;
+  const run = (ctx: never, row: Record<string, unknown>): string[] => {
+    const errors: string[] = [];
+    const base = { id: "a", commonClaim: "c", onScreen: "o", contentSpoilerLevel: "NONE" as const, absentFromMaster: true, absenceOf: "sound", absenceBasis: "running-time" };
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (checkCorrectionRow as any)({ ...base, ...row }, "/row", "FULL" as never, ctx, errors);
+    return errors;
+  };
+
+  // No measured runtime: the claim cannot be checked at all, and saying so beats
+  // accepting it.
+  assert.ok(
+    run(context(), {}).some((e) => /needs a locked edition with a measured runtime/.test(e)),
+    "an unresolvable running-time claim must not pass as resolved",
+  );
+
+  // A span inside the film cannot be absent for running-time reasons.
+  assert.ok(
+    run(
+      context(6177.792, () => ({ spoilerLevel: "NONE", context: { kind: "span", from: 1200, to: 1260 } })),
+      { absenceSource: { kind: "measurement", measurement: { table: "runtime", id: "x" } } },
+    ).some((e) => /inside the measured runtime/.test(e)),
+    "a beat inside the runtime is not absent from it",
+  );
+
+  // Positive control: a span genuinely beyond the runtime passes, and so does a
+  // plain declaration with a locked edition present.
+  assert.deepEqual(
+    run(
+      context(6177.792, () => ({ spoilerLevel: "NONE", context: { kind: "span", from: 6300, to: 6360 } })),
+      { absenceSource: { kind: "measurement", measurement: { table: "runtime", id: "x" } } },
+    ),
+    [],
+    "a beat beyond the measured runtime is what the basis is for",
+  );
+  assert.deepEqual(run(context(6177.792), {}), [], "with a locked edition the declaration is checkable and passes");
 });

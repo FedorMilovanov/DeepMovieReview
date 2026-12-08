@@ -73,10 +73,27 @@ export type EvidenceReviewBasis = {
    */
   outcome: "seen" | "subtitle" | "refused" | "pending";
   /**
-   * Fields the ledger does not record. Reported, not guessed: an empty list means
-   * the basis is complete, and a non-empty one is shown to the reader as-is.
+   * Fields the ledger does not record. Derived from the fields below, not
+   * assumed: an absent list means the basis is complete, and whatever is listed
+   * is shown to the reader as-is. The derivation is what lets this notice
+   * disappear when a ledger starts signing its records.
    */
   unrecorded?: ("reviewer" | "date")[];
+  /**
+   * Who performed the check, when the ledger records a name. Today's film-001
+   * ledger records nobody, which is why `unrecorded` lists the reviewer — but a
+   * type that cannot express a signature would make that notice permanent.
+   */
+  reviewedBy?: string;
+  /** When the check happened (ISO calendar date), when the ledger records it. */
+  reviewedAt?: string;
+  /**
+   * When the observation itself was dated, if the ledger dates observations.
+   * Today it does not; a signature earlier than the thing it signs is a
+   * contradiction rather than a detail, and this is the field that lets the
+   * auditor say so instead of trusting the ordering.
+   */
+  observedAt?: string;
   /**
    * Research record this one was split from. The check was performed once, on the
    * compound record. A parent window describes only the observed endpoints, not
@@ -697,6 +714,21 @@ export type ArticleCorrectionRow = {
   /** What kind of thing the row claims is absent. */
   absenceOf?: "picture" | "sound";
   absenceBasis?: "master-audit" | "frame-sweep" | "audio-audit" | "running-time";
+  /**
+   * Where the absence was established, for the two bases that can name a
+   * committed record: `measurement` for a dataset entry that covers the span,
+   * `master-audit-record` for an audit recorded against the locked edition.
+   *
+   * This is deliberately not required for `frame-sweep` and `audio-audit`: the
+   * ledger does not register sweeps as addressable records, and demanding a
+   * reference nobody can produce would either stop the build on honest rows or
+   * teach people to cite the wrong thing. The validator states which bases are
+   * resolvable and which are only declared — it does not let a declaration read
+   * as a proof.
+   */
+  absenceSource?:
+    | { kind: "measurement"; measurement: ArticleMeasurementRef }
+    | { kind: "master-audit-record"; recordId: string };
 };
 
 export type ArticleDuelSide = {
