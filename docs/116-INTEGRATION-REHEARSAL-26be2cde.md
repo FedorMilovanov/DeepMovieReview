@@ -416,6 +416,10 @@ describe held or awaiting states.
 | 8 | XCUITest ceiling guessed; xcodebuild failures opaque (NEXUS) | `914d8695` whole-minute ceiling (15 min) + bounded failure tail | FIXED |
 | 9 | Preview CI-cancel mechanism: long jobs died at caps without evidence (the class behind #5 and the iOS 50m caps) | `914d8695` (axe) — the axe class is fixed; the native class is environmental, see 14.2 | PARTIAL by scope |
 
+### 14.1b Late entry — reel nav edges after hydration (SEXTANT 7532251178; PULSE portable)
+
+| 10 | Shape-(1) regression: with runtime ON the hydrated draft card appends and the track overflows, but «Следующая обложка» stays disabled — `updateEdges()` never re-runs for the async append (SEXTANT screen of `8b4bf819`, reproduced 2/2 viewports; a synthetic `resize` re-enables it) | `84bc37c9` PULSE portable (edges recompute on list-length change + ResizeObserver on the track; 1 new browser-audit gate, red-before-green measured, 570/570) | FIXED |
+
 ### 14.2 Parked items (scoped, not defects of this candidate)
 
 - **PRISM editorial showcase** (owner-approved exploration): preserved in

@@ -87,11 +87,22 @@ export function CoverReel({ films, motion }: { films: CoverReelEntry[]; motion: 
       end: track.scrollLeft >= track.scrollWidth - track.clientWidth - 4,
     });
   }, []);
+  // The edges depend on the track's content, not only on the viewport: the
+  // draft layer arrives after hydration and widens the track without any
+  // resize/scroll event, which left "Следующая обложка" disabled over an
+  // overflowing reel (SEXTANT, #160). Recompute whenever the card list changes
+  // and whenever the track itself is resized (fonts, images, orientation).
   useEffect(() => {
     updateEdges();
     window.addEventListener("resize", updateEdges);
-    return () => window.removeEventListener("resize", updateEdges);
-  }, [updateEdges]);
+    const track = trackRef.current;
+    const observer = typeof ResizeObserver === "function" && track ? new ResizeObserver(updateEdges) : null;
+    observer?.observe(track as HTMLUListElement);
+    return () => {
+      window.removeEventListener("resize", updateEdges);
+      observer?.disconnect();
+    };
+  }, [updateEdges, allFilms.length]);
   function nudge(direction: -1 | 1) {
     const track = trackRef.current;
     if (!track) return;

@@ -733,6 +733,17 @@ try {
   assertCheck("home save-data: zero .mp4 requests with the reel in view", saveDataRequests.length === 0, saveDataRequests);
   await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: saveDataScript.identifier });
 
+  // Hydrated draft layer (shape-(1) preview fix): the reel's nav edges must be
+  // recomputed when cards arrive after hydration. With two cards on a 1280px
+  // track the reel overflows, so "next" must be enabled without any resize or
+  // scroll event; a disabled arrow over an overflowing track is the regression.
+  const reelEdges = JSON.parse(await evaluate(
+    "JSON.stringify((() => {const t=document.querySelector('.coverReelTrack');const n=document.querySelector('.coverReelNav button[aria-label=\"Следующая обложка\"]');" +
+      "return {cards:t?t.querySelectorAll('li').length:0,clientWidth:t?.clientWidth,scrollWidth:t?.scrollWidth,nextDisabled:n?n.disabled:null};})())"
+  ));
+  const reelOverflows = reelEdges.cards >= 2 && reelEdges.scrollWidth > reelEdges.clientWidth + 4;
+  assertCheck("home cover reel: next arrow is enabled once the hydrated track overflows", !reelOverflows || reelEdges.nextDisabled === false, reelEdges);
+
   // Positive control: the same homepage without Save-Data still attaches the
   // hero loop, otherwise the zero above would also hold for a dead feature.
   ambientMediaScenario = "full-data";
