@@ -1,0 +1,99 @@
+{
+  "browser": "153.0.8010.0",
+  "script": "/tmp/sextant890/exact/scripts/browser-audit.mjs",
+  "predicate": {
+    "overflow": "reelEdges.cards >= 2 && reelEdges.scrollWidth > reelEdges.clientWidth + 4",
+    "assertion": "!reelOverflows || reelEdges.nextDisabled === false"
+  },
+  "scope": "exact predicate only; DOM controls include intercepted synthetic API; not full audit",
+  "rows": [
+    {
+      "width": 390,
+      "api": "actual-runtime-on",
+      "edges": {
+        "cards": 2,
+        "clientWidth": 346,
+        "scrollWidth": 639,
+        "nextDisabled": true
+      },
+      "predicatePass": false
+    },
+    {
+      "width": 390,
+      "api": "intercepted-empty",
+      "edges": {
+        "cards": 1,
+        "clientWidth": 346,
+        "scrollWidth": 346,
+        "nextDisabled": true
+      },
+      "predicatePass": true
+    },
+    {
+      "width": 1440,
+      "api": "actual-runtime-on",
+      "edges": {
+        "cards": 2,
+        "clientWidth": 1279,
+        "scrollWidth": 1376,
+        "nextDisabled": true
+      },
+      "predicatePass": false
+    },
+    {
+      "width": 1440,
+      "api": "intercepted-empty",
+      "edges": {
+        "cards": 1,
+        "clientWidth": 1279,
+        "scrollWidth": 1279,
+        "nextDisabled": true
+      },
+      "predicatePass": true
+    }
+  ],
+  "controls": [
+    {
+      "name": "overflow-and-disabled",
+      "edges": {
+        "cards": 2,
+        "clientWidth": 346,
+        "scrollWidth": 639,
+        "nextDisabled": true
+      },
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "overflow-and-enabled",
+      "edges": {
+        "cards": 2,
+        "clientWidth": 346,
+        "scrollWidth": 639,
+        "nextDisabled": false
+      },
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "missing-reel",
+      "edges": {
+        "cards": 0,
+        "nextDisabled": null
+      },
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "two-cards-no-overflow",
+      "edges": {
+        "cards": 2,
+        "clientWidth": 1000,
+        "scrollWidth": 1000,
+        "nextDisabled": true
+      },
+      "expected": true,
+      "actual": true
+    }
+  ]
+}
