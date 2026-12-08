@@ -1,0 +1,1 @@
+{"label":"static","cold_ms":64.3,"status":200,"bytes":40265,"cache":"HIT","warm_seq_median_ms":2.13,"warm_seq_p95_ms":7.79,"load":{"conc":20,"seconds":10,"requests":11676,"rps":1167.6,"errors":0,"p50_ms":14.8,"p95_ms":32.7,"p99_ms":46.7}}
