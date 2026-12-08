@@ -408,6 +408,35 @@ against the script's declared bounds. The declared worst case is
 so the retry path itself is still unexercised by a real run; the cap rests on the
 arithmetic, not on having seen it spent.
 
+### A claim in this PR was false, and checking it found a checker bug
+
+Earlier in this work I wrote that `premium-audit`'s three remaining failures were
+"intentional and identical on `main`". That was asserted, not measured. Measured
+against a worktree of `main` at `4fc661bf` with the same `node_modules`:
+
+| tree | checks | score |
+|---|---|---|
+| `main` `4fc661bf` | 69/69 | 100/100 |
+| this branch | 66/69 | 96/100 |
+
+All three failures are this branch's. LA08 went from 5 to 44 unique px, LA09 from
+6 to 15 breakpoints, MO04 from 6 to 37 bespoke durations — all in files that do
+not exist on `main`.
+
+MO04's own scan was also wrong: `\b(\d*\.?\d+)(m?s)\b` puts the word boundary
+between the dot and the digit in `.35s`, so the capture began after the dot and
+the duration was multiplied by 100. The audit reported 25 s and 35 s animations
+in `cover-reel.css` that are `.25s` and `.35s`. Latent on `main` only because its
+six offenders happen to be written `NNNms`; it fired as soon as CSS using leading
+dots arrived. Fixed with a lookbehind and pinned by a test.
+
+16 of my hand-typed durations were moved onto `--duration-*` where a token was
+within 20% of the authored value. Eight were left as written — `.4s`, `.7s`,
+`.8s`, `900ms` are 26–42% from the nearest token, and snapping them would retime
+designed motion to satisfy a linter. MO04 still fails at 15 (7 of them `main`'s
+own optics); LA08 and LA09 are untouched. The score is still 66/69. It is now
+correct.
+
 Not run here, and therefore not claimed: `assistive-audit` (needs native
 assistive technology), `ios-safari-audit` (needs macOS), CodeQL, and the Firefox
 and WebKit legs of the contrast matrix (Chromium only was available on this host).
