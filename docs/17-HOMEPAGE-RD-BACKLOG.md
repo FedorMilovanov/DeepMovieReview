@@ -483,3 +483,33 @@ The original package contained:
 - R&D-07 Scene Autopsy static version.
 
 This package proves the homepage's identity while minimizing technology lock-in.
+
+## Preserved research input (2026-12-08): the Editorial Film Showcase
+
+Owner-approved exploration (PR #160 `7523117794`): bring back an aesthetically
+strong FilmHero-like spread **below** the cinematic intro and the live covers —
+as a universal multi-film showcase, not a hardcoded Truman block. PRISM source
+follow-up (`7523828597`) mapped the reuse traps of the old FilmHero
+(main `6edf0d4a` L621–664); preserve them with the idea:
+
+1. the old FilmHero rendered `h1#hero-title` — already occupied by
+   ObservatoryHero; the lower spread needs its own `h2`/id/label;
+2. `featuredFilmPackage.article` was a module-level flagship check — derive CTA
+   availability from the selected validated package, and rebuild links on
+   switch (no stale article/scene links);
+3. `LivingFrame priority` was for an above-fold hero — do not carry eager
+   priority into the lower spread; distinguish generic platform illustration
+   alt/caption from film art and use approved focal points;
+4. `film-home-assets.ts` holds only Truman — a missing-art test is essential;
+5. CoverReel cards are direct `Link`s — never nest buttons in links or silently
+   replace direct navigation with selection (explicit controls or variant B);
+6. the `#films` anchor exists only when `films.length` — a registry-driven
+   showcase must keep a valid CTA/focus destination with zero video assets;
+7. D03 depth: `CoverReelEntry.teaser` stays out of the compact reel; editorial
+   depth is a separate block and the contract updates only explicitly.
+
+Intake discipline when it matures: portable patch against the exact head,
+claims/limits, trap-tests registered in the test list, SEXTANT screen — one
+discrete intake, single writer, no parallel PR. Sequencing note: the preview
+fix has landed (docs/116 §14), so the showcase authors against the post-delivery
+composition of `/`.

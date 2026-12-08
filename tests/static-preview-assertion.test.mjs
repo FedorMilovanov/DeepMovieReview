@@ -40,7 +40,7 @@ test("a static page that reaches the preview flag is a violation", () => {
       "src/app/page.tsx",
       'import { isPreviewContentEnabled } from "@/data/site-config";\nexport default function P() { return isPreviewContentEnabled() ? 1 : 0; }\n',
     );
-    const violations = findStaticPreviewReads([page]);
+    const violations = findStaticPreviewReads([page], tree.root);
     assert.equal(violations.length, 1, "a direct read must be caught");
     assert.equal(violations[0].route, "/");
   } finally {
@@ -64,7 +64,7 @@ test("the reach is transitive — the shape the real leak had", () => {
       'import { getCoverReel } from "@/data/cover-reel";\nexport default function P() { return getCoverReel().length; }\n',
     );
     assert.equal(
-      findStaticPreviewReads([page]).length,
+      findStaticPreviewReads([page], tree.root).length,
       1,
       "a read two import hops away still freezes the build value into the page",
     );
@@ -89,7 +89,7 @@ test("force-dynamic, revalidate = 0 and dynamic segments are not violations", ()
       'import { isPreviewContentEnabled } from "@/data/site-config";\nexport default function P() { return isPreviewContentEnabled() ? 1 : 0; }\n',
     );
     assert.deepEqual(
-      findStaticPreviewReads([forced, revalidated, dynamicSegment]),
+      findStaticPreviewReads([forced, revalidated, dynamicSegment], tree.root),
       [],
       "each of these is request-rendered, so the runtime flag is honoured",
     );
