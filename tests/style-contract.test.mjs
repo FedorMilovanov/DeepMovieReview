@@ -617,19 +617,90 @@ test("rendered contrast bounds use every background pixel, not averages or round
   assert.throws(() => rectangleContrast(image, { x: 0, y: 0, width: 2, height: 1 }, [255, 255, 255, 0]));
 });
 
-test("rendered contrast conservatively composites near-opaque pixels and rejects transparent ones", async () => {
+test("rendered contrast requires opaque captures unless the non-opaque diagnostic is requested", async () => {
   const { rectangleContrast } = await import("../scripts/lib/contrast-pixels.mjs");
+  const rect = { x: 0, y: 0, width: 1, height: 1 };
+  const foreground = [245, 245, 245, 1];
   const opaque = { width: 1, height: 1, data: Buffer.from([12, 12, 12, 255]) };
   const nearOpaque = { width: 1, height: 1, data: Buffer.from([12, 12, 12, 254]) };
   const transparent = { width: 1, height: 1, data: Buffer.from([12, 12, 12, 0]) };
-  const opaqueMin = rectangleContrast(opaque, { x: 0, y: 0, width: 1, height: 1 }, [245, 245, 245, 1]).minimum;
-  const nearOpaqueMin = rectangleContrast(nearOpaque, { x: 0, y: 0, width: 1, height: 1 }, [245, 245, 245, 1]).minimum;
-  assert.ok(nearOpaqueMin > 1 && nearOpaqueMin < opaqueMin);
-  // Counterexample: when L(fg) lies inside [L(onBlack), L(onWhite)], endpoints
-  // overestimate contrast (~4.545), whereas an interior substrate yields 1.0.
-  const interior = { width: 1, height: 1, data: Buffer.from([117, 117, 117, 1]) };
-  assert.equal(rectangleContrast(interior, { x: 0, y: 0, width: 1, height: 1 }, [117, 117, 117, 1]).minimum, 1);
-  assert.throws(() => rectangleContrast(transparent, { x: 0, y: 0, width: 1, height: 1 }, [245, 245, 245, 1]), /transparent/);
+  // Production invariant: a background capture must be opaque in every pixel.
+  assert.throws(() => rectangleContrast(nearOpaque, rect, foreground), /opaque/);
+  assert.throws(() => rectangleContrast(transparent, rect, foreground), /opaque/);
+  assert.throws(() => rectangleContrast(transparent, rect, foreground, { allowNonOpaque: true }), /transparent/);
+  const opaqueResult = rectangleContrast(opaque, rect, foreground);
+  assert.equal(opaqueResult.nonOpaquePixels, 0);
+  assert.equal(opaqueResult.exact, true);
+  // Opt-in diagnostic: the exact infimum over every substrate, with a witness.
+  const diagnostic = rectangleContrast(nearOpaque, rect, foreground, { allowNonOpaque: true });
+  assert.equal(diagnostic.nonOpaquePixels, 1);
+  assert.equal(diagnostic.exact, true);
+  assert.ok(diagnostic.minimum > 1 && diagnostic.minimum < opaqueResult.minimum);
+  assert.ok(Math.abs(diagnostic.worstBackground.ratio - diagnostic.minimum) < 1e-9);
+  for (const value of diagnostic.worstBackground.rgb) {
+    assert.ok(value >= 12 * 254 / 255 - 1e-9 && value <= 12 * 254 / 255 + 1 + 1e-9);
+  }
+  assert.ok(diagnostic.worstBackground.substrate.every(value => value >= -1e-9 && value <= 255 + 1e-9));
+});
+
+test("non-opaque contrast infimum is exact for interior substrates and general foreground alpha", async () => {
+  const { nonOpaqueContrastInfimum, contrast } = await import("../scripts/lib/contrast-pixels.mjs");
+  const within = (value, lo, hi) => value >= lo - 1e-9 && value <= hi + 1e-9;
+  // 1. Black/white endpoints overestimate: 4.545 / 4.586, the real infimum is 1.0.
+  const grey = [117, 117, 117, 1];
+  assert.equal(contrast(grey, [117 / 255, 117 / 255, 117 / 255]), 4.54510879887697);
+  assert.equal(contrast(grey, [117 / 255 + 254, 117 / 255 + 254, 117 / 255 + 254]), 4.586362586350927);
+  assert.equal(contrast(grey, [117, 117, 117]), 1);
+  const interior = nonOpaqueContrastInfimum(grey, [117, 117, 117], 1);
+  assert.equal(interior.bound, 1);
+  assert.ok(Math.abs(interior.ratio - 1) < 1e-9);
+  assert.ok(interior.substrate.every(value => value >= -1e-9 && value <= 255 + 1e-9));
+  // 2. Foreground alpha in (0,1): the endpoint bound reported 1.1677 for this
+  //    pixel, the true infimum over substrates is 1.0.
+  const translucentText = [24, 162, 217, 0.625];
+  const reported = nonOpaqueContrastInfimum(translucentText, [228, 27, 215], 185);
+  assert.equal(reported.bound, 1);
+  assert.ok(Math.abs(reported.ratio - 1) < 1e-9);
+  const substrate = [185, 117, 5];
+  const composite = [228, 27, 215].map((value, i) => value * 185 / 255 + substrate[i] * 70 / 255);
+  assert.equal(contrast(translucentText, composite), 1.020266153760801);
+  // 3. The witness must be attainable: opaque red text over a 254/255 grey can
+  //    only composite to channels in [126.502, 127.502], never to red itself.
+  const red = nonOpaqueContrastInfimum([255, 0, 0, 1], [127, 127, 127], 254);
+  assert.equal(red.bound, 1);
+  assert.ok(Math.abs(red.ratio - 1) < 1e-9);
+  for (const value of red.composite) assert.ok(within(value, 127 * 254 / 255, 127 * 254 / 255 + 1));
+  // 4. Near-opaque pixels stay close to the opaque ratio and never exceed it.
+  for (const [foreground, pixel] of [
+    [[245, 245, 245, 1], [12, 12, 12]], [[255, 255, 255, 1], [0, 0, 0]], [[255, 255, 255, 1], [127, 127, 127]],
+    [[0, 0, 0, 1], [255, 255, 255]], [[18, 52, 86, 1], [240, 240, 240]], [[200, 30, 30, 0.8], [250, 250, 250]],
+  ]) {
+    const opaque = contrast(foreground, pixel);
+    const bound = nonOpaqueContrastInfimum(foreground, pixel, 254).bound;
+    assert.ok(bound <= opaque && opaque - bound < 0.2);
+  }
+  // 5. Brute force over a substrate grid: the bound never exceeds a sampled
+  //    ratio, the witness is attainable, and the two always agree.
+  let seed = 20261208;
+  const next = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+  for (let n = 0; n < 40; n++) {
+    const foreground = [Math.floor(next() * 256), Math.floor(next() * 256), Math.floor(next() * 256), next() < 0.5 ? 1 : 0.05 + next() * 0.95];
+    const pixel = [Math.floor(next() * 256), Math.floor(next() * 256), Math.floor(next() * 256)];
+    for (const alpha of [1, 64, 128, 254]) {
+      const result = nonOpaqueContrastInfimum(foreground, pixel, alpha);
+      const ap = alpha / 255;
+      let sampled = Infinity;
+      for (let r = 0; r <= 255; r += 21) for (let g = 0; g <= 255; g += 21) for (let b = 0; b <= 255; b += 21) {
+        sampled = Math.min(sampled, contrast(foreground, pixel.map((value, i) => value * ap + [r, g, b][i] * (1 - ap))));
+      }
+      assert.ok(result.bound <= sampled + 1e-9);
+      assert.ok(result.ratio >= result.bound - 1e-9);
+      assert.equal(result.exact, true);
+      if (result.bound === 1) assert.ok(Math.abs(result.ratio - 1) < 1e-9);
+      result.composite.forEach((value, i) => assert.ok(within(value, pixel[i] * ap, pixel[i] * ap + 255 * (1 - ap))));
+      assert.ok(result.substrate.every(value => within(value, 0, 255)));
+    }
+  }
 });
 
 test("contrast background isolation preserves color/currentColor paint and restores inline style", async () => {
