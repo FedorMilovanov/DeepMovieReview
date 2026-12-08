@@ -6396,6 +6396,108 @@ test("Homepage projection keeps the spoiler budget instead of filling the page",
   }
 });
 
+test("film-stills kill switch treats an explicit false value case-insensitively", async () => {
+  const previousSwitch = process.env.DMR_FILM_STILLS_ENABLED;
+  try {
+    for (const value of ["false", "FALSE", "False", " false ", "\tFaLsE\n"]) {
+      process.env.DMR_FILM_STILLS_ENABLED = value;
+      assert.equal(filmStillsServable(), false, `value=${JSON.stringify(value)} must disable stills`);
+      const response = await getFilmStill(new Request("https://example.test/film-stills/truman-light-210.jpg"), {
+        params: Promise.resolve({ file: "truman-light-210.jpg" }),
+      });
+      assert.equal(response.status, 404, `value=${JSON.stringify(value)} must not serve still bytes`);
+      assert.equal(response.headers.get("cache-control"), "private, no-cache, no-store, must-revalidate");
+      assert.equal(response.headers.get("x-robots-tag"), "noindex, nofollow");
+      assert.equal(await response.text(), "Not found");
+    }
+  } finally {
+    if (previousSwitch === undefined) delete process.env.DMR_FILM_STILLS_ENABLED;
+    else process.env.DMR_FILM_STILLS_ENABLED = previousSwitch;
+  }
+});
+
+test("film-stills route serves allowed image formats with private no-store headers", async () => {
+  const previousSwitch = process.env.DMR_FILM_STILLS_ENABLED;
+  try {
+    delete process.env.DMR_FILM_STILLS_ENABLED;
+    assert.equal(filmStillsServable(), true);
+
+    for (const [file, contentType] of [
+      ["truman-light-210.jpg", "image/jpeg"],
+      ["truman-light-210.avif", "image/avif"],
+    ] as const) {
+      const response = await getFilmStill(new Request(`https://example.test/film-stills/${file}`), {
+        params: Promise.resolve({ file }),
+      });
+      assert.equal(response.status, 200, `${file} should be served when the switch is enabled`);
+      assert.equal(response.headers.get("content-type"), contentType);
+      assert.equal(response.headers.get("cache-control"), "private, no-cache, no-store, must-revalidate");
+      assert.equal(response.headers.get("x-robots-tag"), "noindex, nofollow");
+      assert.deepEqual(
+        Buffer.from(await response.arrayBuffer()),
+        readFileSync(`assets/film-stills/${file}`),
+        `${file} response must match the local, validated asset`,
+      );
+    }
+
+    for (const file of ["truman-light-210.svg", "../private.jpg", "not-a-real-still.jpg"]) {
+      const response = await getFilmStill(new Request(`https://example.test/film-stills/${file}`), {
+        params: Promise.resolve({ file }),
+      });
+      assert.equal(response.status, 404, `${file} must not be served`);
+      assert.equal(response.headers.get("cache-control"), "private, no-cache, no-store, must-revalidate");
+      assert.equal(response.headers.get("x-robots-tag"), "noindex, nofollow");
+      assert.equal(await response.text(), "Not found");
+    }
+  } finally {
+    if (previousSwitch === undefined) delete process.env.DMR_FILM_STILLS_ENABLED;
+    else process.env.DMR_FILM_STILLS_ENABLED = previousSwitch;
+  }
+});
+
+test("production preview content is available only after an exact opt-in", async () => {
+  const previousNodeEnv = process.env.NODE_ENV;
+  const previousPreview = process.env.DMR_PREVIEW_CONTENT_ENABLED;
+  const { isPreviewContentEnabled } = await import("../src/data/site-config.js");
+  const setNodeEnv = (value: string | undefined) => {
+    const updated = value === undefined
+      ? Reflect.deleteProperty(process.env, "NODE_ENV")
+      : Reflect.set(process.env, "NODE_ENV", value);
+    assert.equal(updated, true, "test must be able to set and restore NODE_ENV");
+  };
+  try {
+    setNodeEnv("production");
+    for (const value of [undefined, "", "false", "TRUE", " true "]) {
+      if (value === undefined) delete process.env.DMR_PREVIEW_CONTENT_ENABLED;
+      else process.env.DMR_PREVIEW_CONTENT_ENABLED = value;
+      assert.equal(
+        isPreviewContentEnabled(),
+        false,
+        `production preview override ${JSON.stringify(value)} must fail closed`,
+      );
+    }
+    process.env.DMR_PREVIEW_CONTENT_ENABLED = "true";
+    assert.equal(isPreviewContentEnabled(), true, "production preview requires an explicit true");
+
+    setNodeEnv("development");
+    process.env.DMR_PREVIEW_CONTENT_ENABLED = "false";
+    assert.equal(isPreviewContentEnabled(), true, "local development remains available without production opt-in");
+  } finally {
+    setNodeEnv(previousNodeEnv);
+    if (previousPreview === undefined) delete process.env.DMR_PREVIEW_CONTENT_ENABLED;
+    else process.env.DMR_PREVIEW_CONTENT_ENABLED = previousPreview;
+  }
+});
+
+test("film index evaluates the preview gate at request time, not during prerendering", () => {
+  const source = readFileSync("src/app/films/page.tsx", "utf8");
+  assert.match(
+    source,
+    /export const dynamic\s*=\s*["']force-dynamic["']\s*;/,
+    "a build-time static index can expose draft rows when runtime preview access is disabled",
+  );
+});
+
 test("the stills off switch cannot be bypassed by preview content", async () => {
   const previousSwitch = process.env.DMR_FILM_STILLS_ENABLED;
   const previousPreview = process.env.DMR_PREVIEW_CONTENT_ENABLED;

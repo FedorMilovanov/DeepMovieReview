@@ -25,7 +25,7 @@ const runOxlint = args => spawnSync(process.execPath, [oxlint, "--config", join(
 test("reviewed lint consumers resolve the patched minimatch and no local adapter", () => {
   const reviewed = {
     "node_modules/@eslint/config-array": "0.23.5",
-    "node_modules/@typescript-eslint/typescript-estree": "8.72.1",
+    "node_modules/@typescript-eslint/typescript-estree": "8.72.2",
     "node_modules/eslint": "10.14.0",
     "node_modules/eslint-plugin-jsx-a11y-x": "0.2.0",
   };
