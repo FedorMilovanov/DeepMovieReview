@@ -105,3 +105,27 @@ Published HEAD `d3bfbf59e030face9b12ca9d6793695b61e04ef6` (= remote = local).
   contract; art-activos/IM03/LA08 owner-gated; verification tools listed).
 - Constraints held: choreography / PNG retention / breakpoint budget untouched;
   LA08/09/IM03 remain honestly blocked; no new PR/branch; own ref only.
+
+## Block 11 — media-registry gate, reconciliation, live retention (2026-12-07/08)
+
+Published HEAD `c92f48d541ecab016960cd206ac09bdb4d819f2d` base for this block;
+further evidence commit follows with this entry.
+- `c92f48d5` — media-registry disk-integrity contract test (all file pointers
+  of the canonical aggregate; sourceKind "fixture" is the only exemption).
+  Caught real drift: 783219fe swapped two truman-making AVIFs without the
+  manifest (73318/113918 vs disk 72908/113481 since v1). Data fixed to the
+  shipped bytes; mutation kills exactly the new test. 268/268 + 177/177.
+- #165 `7500054157` — concrete PRISM<->SPECTRUM reconciliation: the one
+  semantic fork is the mixed path (PRISM retries on the clean leak, SPECTRUM
+  `044fe71` throws before retry; both screens cited), mechanical map table,
+  composition recommendation (their capture-record layer + my
+  measure/judge layer). Awaiting owner/SPECTRUM policy word.
+- Live retention verification: run-contrast-audit exit 0 on `c92f48d5`;
+  calibration ladder run preserved both superseded frames (retention-witness/
+  16 KB). New tool `tools/inspect-anomaly-frame.mjs` profiles alpha-defect
+  captures; the real webkit-390-0 CI frame (run 47696132753, artifact
+  16007337856, expires 2026-12-13) is NOT downloadable from this sandbox
+  (artifact storage outside egress allowlist) — one-command recipe shipped
+  in NOTE-165 for whoever holds the bundle.
+- Sandbox resets #4/#5 recovered by protocol (696/696 sha-verified each);
+  env rebuilt each turn (node24, npm ci, ffmpeg n9.0.2, Chromium 158).

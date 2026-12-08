@@ -1,0 +1,116 @@
+{
+  "file": "/tmp/demo-anomaly.png",
+  "dimensions": [
+    64,
+    32
+  ],
+  "sampleRect": {
+    "x": 0,
+    "y": 0,
+    "width": 64,
+    "height": 32
+  },
+  "sampled": 2048,
+  "defective": 5,
+  "share": 0.00244140625,
+  "alphaValues": [
+    {
+      "alpha": 254,
+      "count": 4
+    },
+    {
+      "alpha": 253,
+      "count": 1
+    }
+  ],
+  "firstPixels": [
+    {
+      "x": 40,
+      "y": 10,
+      "alpha": 254,
+      "rgb": [
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "x": 41,
+      "y": 10,
+      "alpha": 254,
+      "rgb": [
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "x": 42,
+      "y": 10,
+      "alpha": 254,
+      "rgb": [
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "x": 43,
+      "y": 10,
+      "alpha": 254,
+      "rgb": [
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "x": 41,
+      "y": 11,
+      "alpha": 253,
+      "rgb": [
+        20,
+        20,
+        20
+      ]
+    }
+  ],
+  "defectBounds": {
+    "x": 40,
+    "y": 10,
+    "width": 4,
+    "height": 2
+  },
+  "hottestRows": [
+    {
+      "row": 10,
+      "count": 4
+    },
+    {
+      "row": 11,
+      "count": 1
+    }
+  ],
+  "hottestCols": [
+    {
+      "col": 41,
+      "count": 2
+    },
+    {
+      "col": 40,
+      "count": 1
+    },
+    {
+      "col": 42,
+      "count": 1
+    },
+    {
+      "col": 43,
+      "count": 1
+    }
+  ],
+  "verdicts": {
+    "strictOpaqueGate": "fail: 5 non-opaque pixel(s) of 2048",
+    "ladderLeakVote": "withheld for a defective sample (measure-first): a clean-but-leaking box alone can trigger the ladder"
+  }
+}
