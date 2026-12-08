@@ -80,6 +80,27 @@ export const GATED_INVENTORY = [
   { route: "/films/pilot-film/article", kind: { off: "absent", on: "absent" } },
 ];
 
+/**
+ * Inventory admissibility rule (AXIOM, adopted in wave 4/5):
+ * an "absent" expectation is admissible as GATE EVIDENCE only next to a
+ * measured on-side observation that the same route is non-absent with the
+ * flag open. A route that is "absent" in BOTH modes is still enforced as a
+ * content assertion (unexpected content fails the audit) but can never
+ * witness flag causality — the dossier guard fires before the flag is read,
+ * so the row is structurally incapable of failing on the flag. Such rows are
+ * reported as content-assertion-only and do not count toward gate-evidence
+ * coverage; an audit whose inventory has zero gate-evidence rows fails by
+ * construction, because it would be blind to the flag it claims to guard.
+ */
+export function classifyRow(kind) {
+  if (kind.off === "absent" && kind.on === "absent") return "content-assertion-only";
+  return "gate-evidence";
+}
+
+export function classifyInventory(inventory = GATED_INVENTORY) {
+  return inventory.map(({ route, kind }) => ({ route, role: classifyRow(kind) }));
+}
+
 async function fetchPage(baseUrl, route) {
   const response = await fetch(new URL(route, baseUrl), {
     redirect: "manual",
@@ -109,14 +130,19 @@ function isSemanticNotFound({ status, body }) {
 /**
  * @param {string} baseUrl server under audit
  * @param {"off"|"on"} expect which side of the gate the server must show
- * @returns {Promise<{ok: boolean, findings: string[]}>}
+ * @param {Array} inventory rows to audit (default GATED_INVENTORY)
+ * @returns {Promise<{ok: boolean, findings: string[], gateEvidence: string[], contentOnly: string[]}>}
  */
-export async function auditPreviewGate(baseUrl, expect) {
+export async function auditPreviewGate(baseUrl, expect, inventory = GATED_INVENTORY) {
   if (expect !== "off" && expect !== "on") {
     throw new Error(`unknown --expect value: ${expect}`);
   }
   const findings = [];
-  for (const { route, kind } of GATED_INVENTORY) {
+  const gateEvidence = [];
+  const contentOnly = [];
+  for (const { route, kind } of inventory) {
+    const role = classifyRow(kind);
+    (role === "gate-evidence" ? gateEvidence : contentOnly).push(route);
     const expectation = kind[expect];
     const page = await fetchPage(baseUrl, route);
     const { status, body } = page;
@@ -160,7 +186,12 @@ export async function auditPreviewGate(baseUrl, expect) {
       findings.push(`${route}: preview marker ${JSON.stringify(marker)} missing while preview content is expected — the audit would be blind to leaks`);
     }
   }
-  return { ok: findings.length === 0, findings };
+  if (gateEvidence.length === 0) {
+    findings.push(
+      "inventory has no admissible gate-evidence route: every row is absent in both modes and cannot witness the flag (an absent row needs a measured on-side non-absent counterpart)",
+    );
+  }
+  return { ok: findings.length === 0, findings, gateEvidence, contentOnly };
 }
 
 const invokedPath = process.argv[1] ? pathToFileURL(resolve(process.argv[1])).href : "";
@@ -172,9 +203,12 @@ if (invokedPath === import.meta.url) {
     console.error("usage: node scripts/preview-runtime-gate-audit.mjs <base-url> --expect=off|on");
     process.exit(1);
   }
-  const { ok, findings } = await auditPreviewGate(baseUrl, expect);
+  const { ok, findings, gateEvidence, contentOnly } = await auditPreviewGate(baseUrl, expect);
   if (ok) {
-    console.log(`preview runtime-gate audit (${expect}): PASS — ${GATED_INVENTORY.length} routes checked`);
+    console.log(
+      `preview runtime-gate audit (${expect}): PASS — ${GATED_INVENTORY.length} routes checked ` +
+        `(${gateEvidence.length} gate-evidence, ${contentOnly.length} content-assertion-only)`,
+    );
   } else {
     for (const finding of findings) console.error(`preview runtime-gate audit: ${finding}`);
     console.error(`preview runtime-gate audit (${expect}): FAIL — ${findings.length} finding(s)`);

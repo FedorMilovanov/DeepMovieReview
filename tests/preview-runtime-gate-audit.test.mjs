@@ -2,7 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { once } from "node:events";
-import { auditPreviewGate, NOT_FOUND_MARKER, PUBLISHED_ANCHOR } from "../scripts/preview-runtime-gate-audit.mjs";
+import {
+  auditPreviewGate,
+  classifyInventory,
+  classifyRow,
+  NOT_FOUND_MARKER,
+  PUBLISHED_ANCHOR,
+} from "../scripts/preview-runtime-gate-audit.mjs";
 
 /**
  * The audit must distinguish a leaky artifact from a clean one — and a status
@@ -61,7 +67,7 @@ test("a frozen draft card on the homepage fails the opt-out audit by name", asyn
 
 test("a clean artifact passes the opt-out audit", async () => {
   const result = await audit({}, "off");
-  assert.deepEqual(result, { ok: true, findings: [] });
+  assert.deepEqual({ ok: result.ok, findings: result.findings }, { ok: true, findings: [] });
 });
 
 test("an empty or wrong index cannot masquerade as a clean one", async () => {
@@ -87,7 +93,7 @@ test("a streamed not-found (200 + canonical boundary) counts as absent; the slug
     { "/films/pilot-film": { status: 200, body: SLUG_ECHO_404 } },
     "off",
   );
-  assert.deepEqual(result, { ok: true, findings: [] });
+  assert.deepEqual({ ok: result.ok, findings: result.findings }, { ok: true, findings: [] });
 });
 
 test("a bare 200 without the not-found boundary fails an absent route even when marker-free", async () => {
@@ -109,7 +115,7 @@ test("the visibility positive control passes only when draft content is really v
     },
     "on",
   );
-  assert.deepEqual(visible, { ok: true, findings: [] });
+  assert.deepEqual({ ok: visible.ok, findings: visible.findings }, { ok: true, findings: [] });
 
   const blind = await audit(
     {
@@ -120,4 +126,60 @@ test("the visibility positive control passes only when draft content is really v
   );
   assert.equal(blind.ok, false, "an audit that sees nothing must fail the expect=on control");
   assert.ok(blind.findings.some((f) => f.includes("blind")), JSON.stringify(blind.findings));
+});
+
+test("an absent/absent row is a content assertion, not gate evidence (AXIOM admissibility rule)", () => {
+  assert.equal(classifyRow({ off: "absent", on: "absent" }), "content-assertion-only");
+  assert.equal(classifyRow({ off: "absent", on: "visible:Форсаж" }), "gate-evidence");
+  assert.equal(classifyRow({ off: "content", on: "content" }), "gate-evidence");
+  assert.equal(classifyRow({ off: "content", on: "visible:Форсаж" }), "gate-evidence");
+  const roles = classifyInventory();
+  assert.deepEqual(
+    roles.filter((r) => r.role === "content-assertion-only").map((r) => r.route),
+    [
+      "/films/the-fast-and-the-furious/making",
+      "/films/the-fast-and-the-furious/article",
+      "/films/pilot-film/making",
+      "/films/pilot-film/article",
+    ],
+  );
+  assert.equal(roles.filter((r) => r.role === "gate-evidence").length, 5);
+});
+
+test("content on a making route fails even though the row cannot witness the flag", async () => {
+  const result = await audit(
+    {
+      "/films/pilot-film/making": {
+        status: 200,
+        body: "<html><body><h1>Pilot Film</h1><p>Производство</p></body></html>",
+      },
+    },
+    "off",
+  );
+  assert.equal(result.ok, false);
+  assert.ok(
+    result.findings.some((f) => f.startsWith("/films/pilot-film/making:") && f.includes("semantic not-found")),
+    JSON.stringify(result.findings),
+  );
+  assert.ok(result.contentOnly.includes("/films/pilot-film/making"));
+  assert.equal(result.gateEvidence.length, 5);
+});
+
+test("an inventory with zero gate-evidence rows fails: it cannot witness the flag", async () => {
+  const result = await withServer({}, "off", (baseUrl, mode) =>
+    auditPreviewGate(baseUrl, mode, [
+      { route: "/films/pilot-film/making", kind: { off: "absent", on: "absent" } },
+    ]),
+  );
+  assert.equal(result.ok, false);
+  assert.ok(
+    result.findings.some((f) => f.includes("no admissible gate-evidence route")),
+    JSON.stringify(result.findings),
+  );
+  const positive = await withServer({}, "off", (baseUrl, mode) =>
+    auditPreviewGate(baseUrl, mode, [
+      { route: "/films/the-fast-and-the-furious", kind: { off: "absent", on: "visible:Форсаж" } },
+    ]),
+  );
+  assert.equal(positive.ok, true, JSON.stringify(positive.findings));
 });
