@@ -1,22 +1,30 @@
 #!/usr/bin/env node
 /**
- * Preview runtime-gate audit: the preview flag is a runtime flag (PR #173 made
- * /films honor it at request time), so a preview-built artifact served with
- * DMR_PREVIEW_CONTENT_ENABLED=false must project no fixture/draft content on
- * any route — including statically prerendered ones, where the build-time flag
- * would otherwise freeze draft rows into the served HTML/RSC payload.
+ * Preview runtime-gate audit (v2). The preview flag is a runtime flag (PR #173
+ * made /films honor it at request time), so a preview-built artifact served with
+ * DMR_PREVIEW_CONTENT_ENABLED=false must project no fixture/draft content on any
+ * route — including statically prerendered ones, where the build-time flag would
+ * otherwise freeze draft rows into the served HTML/RSC payload.
  *
  * Usage:
  *   node scripts/preview-runtime-gate-audit.mjs <base-url> --expect=off
  *   node scripts/preview-runtime-gate-audit.mjs <base-url> --expect=on
  *
- * --expect=off  asserts public serving: every 200 response in the inventory is
- *               free of preview markers, and the film index still shows the
- *               published anchor (so an empty or soft-404 page cannot pass).
- * --expect=on   asserts preview serving: the film index and the Film 002 draft
- *               route visibly carry the draft marker. This is the visibility
- *               positive control — it fails if the audit itself cannot see
- *               draft content, so a green --expect=off is never blind luck.
+ * Every route carries an explicit expectation; a status can never turn into a
+ * PASS by disappearing:
+ *   - 3xx and 5xx always FAIL (a redirect or an error page excuses nothing);
+ *   - "content" routes must answer 200 with their identity anchor;
+ *   - "absent" routes must be a semantic not-found: HTTP 404, or the streamed
+ *     Next.js case of HTTP 200 carrying the canonical not-found boundary
+ *     ("404 / Не найдено") — a bare 200 without that boundary FAILs;
+ *   - absent-route bodies may echo the requested slug (router state) but must
+ *     carry no fixture/draft title marker.
+ *
+ * --expect=off  asserts public serving: content routes are marker-free,
+ *               preview-gated routes are semantically absent.
+ * --expect=on   asserts preview serving: the film index and each fixture/draft
+ *               route visibly carry their marker — the visibility positive
+ *               control, so a green --expect=off is never blind luck.
  *
  * Exit code 0 = all assertions hold; 1 = at least one finding (named per route).
  */
@@ -24,38 +32,52 @@
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 
-/** Strings that only fixture/draft/preview content may ever print. */
-export const PREVIEW_MARKERS = [
+/**
+ * Strings only fixture/draft/preview content may print. Title markers are
+ * checked on every body (including not-found pages); slug markers are checked
+ * only on content routes, because a not-found page echoes the requested path.
+ */
+export const TITLE_MARKERS = [
   "Форсаж",
   "The Fast and the Furious",
-  "the-fast-and-the-furious",
   "Доминик Торетто",
   "Структурный стенд",
   "Pilot Film",
+  "Second Fixture",
   "Character A",
   "Character B",
   "Fixture statement",
   "исследовательский черновик",
-  "second-fixture",
 ];
 
-/** Present on the public film index only through published content. */
+export const SLUG_MARKERS = ["the-fast-and-the-furious", "pilot-film", "second-fixture"];
+
+/** The canonical app not-found boundary (`src/app/not-found.tsx`). */
+export const NOT_FOUND_MARKER = "404 / Не найдено";
+
+/** Present on the public pages only through published content. */
 export const PUBLISHED_ANCHOR = "Шоу Трумана";
 
 /**
- * Every surface that the preview gate can hide. A route added together with a
- * new preview-gated dataset belongs here; the audit is inventory-driven.
+ * Inventory with explicit per-mode expectations:
+ *   content  — 200 + identity anchor; in off-mode additionally marker-free.
+ *   visible  — 200 + required marker (the visibility positive control).
+ *   absent   — semantic not-found in this mode.
+ * A route added together with a new preview-gated dataset belongs here.
  */
 export const GATED_INVENTORY = [
-  "/",
-  "/films",
-  "/films/pilot-film",
-  "/films/second-fixture",
-  "/films/the-fast-and-the-furious",
-  "/films/pilot-film/making",
-  "/films/pilot-film/article",
-  "/films/the-fast-and-the-furious/making",
-  "/films/the-fast-and-the-furious/article",
+  { route: "/", kind: { off: "content", on: "content" } },
+  { route: "/films", kind: { off: "content", on: "visible:Форсаж" } },
+  {
+    route: "/films/the-fast-and-the-furious",
+    kind: { off: "absent", on: "visible:Форсаж" },
+  },
+  { route: "/films/pilot-film", kind: { off: "absent", on: "visible:Pilot Film" } },
+  { route: "/films/second-fixture", kind: { off: "absent", on: "visible:Second Fixture" } },
+  { route: "/films/the-fast-and-the-furious/making", kind: { off: "absent", on: "absent" } },
+  { route: "/films/the-fast-and-the-furious/article", kind: { off: "absent", on: "absent" } },
+  { route: "/films/pilot-film/making", kind: { off: "absent", on: "absent" } },
+  { route: "/films/pilot-film/article", kind: { off: "absent", on: "absent" } },
 ];
 
 async function fetchPage(baseUrl, route) {
@@ -67,47 +89,78 @@ async function fetchPage(baseUrl, route) {
   return { status: response.status, body };
 }
 
+function markerFindings(route, body, { slugs }) {
+  const found = [];
+  for (const marker of TITLE_MARKERS) {
+    if (body.includes(marker)) found.push(`${route}: body carries preview marker ${JSON.stringify(marker)}`);
+  }
+  if (slugs) {
+    for (const marker of SLUG_MARKERS) {
+      if (body.includes(marker)) found.push(`${route}: body carries preview slug marker ${JSON.stringify(marker)}`);
+    }
+  }
+  return found;
+}
+
+function isSemanticNotFound({ status, body }) {
+  return status === 404 || (status === 200 && body.includes(NOT_FOUND_MARKER));
+}
+
 /**
  * @param {string} baseUrl server under audit
  * @param {"off"|"on"} expect which side of the gate the server must show
  * @returns {Promise<{ok: boolean, findings: string[]}>}
  */
 export async function auditPreviewGate(baseUrl, expect) {
+  if (expect !== "off" && expect !== "on") {
+    throw new Error(`unknown --expect value: ${expect}`);
+  }
   const findings = [];
-  const pages = new Map();
-  for (const route of GATED_INVENTORY) {
-    pages.set(route, await fetchPage(baseUrl, route));
-  }
+  for (const { route, kind } of GATED_INVENTORY) {
+    const expectation = kind[expect];
+    const page = await fetchPage(baseUrl, route);
+    const { status, body } = page;
 
-  if (expect === "off") {
-    for (const [route, { status, body }] of pages) {
-      if (status !== 200) continue;
-      for (const marker of PREVIEW_MARKERS) {
-        if (body.includes(marker)) {
-          findings.push(`${route}: 200 response carries preview marker ${JSON.stringify(marker)}`);
-        }
+    if (status >= 300 && status < 400) {
+      findings.push(`${route}: expected ${expectation}, got redirect ${status} — a redirect excuses nothing`);
+      continue;
+    }
+    if (status >= 500) {
+      findings.push(`${route}: expected ${expectation}, got server error ${status}`);
+      continue;
+    }
+
+    if (expectation === "absent") {
+      if (!isSemanticNotFound(page)) {
+        findings.push(`${route}: expected semantic not-found (${NOT_FOUND_MARKER} or HTTP 404), got ${status} without the boundary`);
       }
+      findings.push(...markerFindings(route, body, { slugs: false }));
+      continue;
     }
-    const index = pages.get("/films");
-    if (!index || index.status !== 200 || !index.body.includes(PUBLISHED_ANCHOR)) {
-      findings.push(`/films: published anchor ${JSON.stringify(PUBLISHED_ANCHOR)} missing — the audit cannot distinguish a clean index from an empty page`);
-    }
-    return { ok: findings.length === 0, findings };
-  }
 
-  if (expect === "on") {
-    const index = pages.get("/films");
-    if (!index || index.status !== 200 || !index.body.includes("Форсаж")) {
-      findings.push(`/films: preview marker "Форсаж" missing while preview content is expected — the audit would be blind to leaks`);
+    if (expectation === "content") {
+      if (status !== 200) {
+        findings.push(`${route}: expected 200 content, got ${status}`);
+        continue;
+      }
+      if (!body.includes(PUBLISHED_ANCHOR)) {
+        findings.push(`${route}: identity anchor ${JSON.stringify(PUBLISHED_ANCHOR)} missing — an empty or wrong page cannot pass`);
+      }
+      if (expect === "off") findings.push(...markerFindings(route, body, { slugs: true }));
+      continue;
     }
-    const draft = pages.get("/films/the-fast-and-the-furious");
-    if (!draft || draft.status !== 200 || !draft.body.includes("Форсаж")) {
-      findings.push(`/films/the-fast-and-the-furious: draft route must visibly carry its title while preview content is expected`);
-    }
-    return { ok: findings.length === 0, findings };
-  }
 
-  throw new Error(`unknown --expect value: ${expect}`);
+    // visible:<marker>
+    const marker = expectation.slice("visible:".length);
+    if (status !== 200) {
+      findings.push(`${route}: expected 200 with ${JSON.stringify(marker)} while preview content is expected, got ${status} — the audit would be blind to leaks`);
+      continue;
+    }
+    if (!body.includes(marker)) {
+      findings.push(`${route}: preview marker ${JSON.stringify(marker)} missing while preview content is expected — the audit would be blind to leaks`);
+    }
+  }
+  return { ok: findings.length === 0, findings };
 }
 
 const invokedPath = process.argv[1] ? pathToFileURL(resolve(process.argv[1])).href : "";
