@@ -31,13 +31,20 @@ test("an absence row is marked as a claim, not a checked result", () => {
 });
 
 test("the absence marker is emitted only for absence rows", () => {
-  assert.ok(
-    /\{row\.absentFromMaster\s*\?/.test(table),
-    "the marker must be conditional on absentFromMaster",
+  // SEXTANT cd53a366: matching `{row.absentFromMaster ?` and `: null}` separately
+  // also matched the INVERTED component
+  //     {row.absentFromMaster ? null : (<small …>)}
+  // which prints the notice on cited rows and on no absence row. The operator
+  // and its branches must be read together, in one expression.
+  assert.match(
+    table,
+    /\{row\.absentFromMaster\s*\?\s*\(?\s*<small className="articleTableAbsence"/,
+    "the marker must be the ABSENT branch of absentFromMaster, not its negation",
   );
-  assert.ok(
-    /:\s*null\}/.test(table),
-    "a normal correction must not receive the absence marker",
+  assert.doesNotMatch(
+    table,
+    /\{row\.absentFromMaster\s*\?\s*null\s*:/,
+    "the inverted form prints the notice on cited corrections",
   );
 });
 

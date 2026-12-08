@@ -235,7 +235,6 @@ check("COMPAT", "C03", ":has() вне @supports только там, где эф
     const out = [];
     const stack = [];
     let buf = "";
-    let preludeStart = 0;
     for (let i = 0; i < css.length; i += 1) {
       const ch = css[i];
       if (ch === "{") {
