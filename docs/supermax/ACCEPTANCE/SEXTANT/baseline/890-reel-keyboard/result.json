@@ -1,0 +1,555 @@
+{
+  "browser": "153.0.8010.0",
+  "scope": "exact 890, runtime preview ON, Chromium headless reduced motion; mutation control is not a product fix; no AT/native",
+  "rows": [
+    {
+      "width": 390,
+      "run": 1,
+      "initial": {
+        "cards": 2,
+        "clientWidth": 346,
+        "scrollWidth": 639,
+        "scrollLeft": 0,
+        "nextTabIndex": -1,
+        "nextDisabled": false,
+        "previousTabIndex": -1,
+        "trackTabIndex": -1
+      },
+      "naturalTabTrace": [
+        {
+          "tag": "A",
+          "cls": "skipLink",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "brand",
+          "label": "CAUSTICS Beyond the frame — на главную"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "menuButton",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "buttonPrimary observatoryCta",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "observatoryRead",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "coverReelLink filmRow",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "sixLensesLink",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "methodChainLink",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "BODY",
+          "cls": "",
+          "label": null
+        }
+      ],
+      "keyboardArrowRight": {
+        "scrollLeft": 226,
+        "focusClass": "coverReelLink filmRow"
+      },
+      "keyboardArrowLeftReturned": true,
+      "mutatedTabIndexControl": {
+        "landed": true,
+        "space": {
+          "scrollLeft": 293,
+          "previousDisabled": false,
+          "nextDisabled": true
+        }
+      }
+    },
+    {
+      "width": 390,
+      "run": 2,
+      "initial": {
+        "cards": 2,
+        "clientWidth": 346,
+        "scrollWidth": 639,
+        "scrollLeft": 0,
+        "nextTabIndex": -1,
+        "nextDisabled": false,
+        "previousTabIndex": -1,
+        "trackTabIndex": -1
+      },
+      "naturalTabTrace": [
+        {
+          "tag": "A",
+          "cls": "skipLink",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "brand",
+          "label": "CAUSTICS Beyond the frame — на главную"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "menuButton",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "buttonPrimary observatoryCta",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "observatoryRead",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "coverReelLink filmRow",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "sixLensesLink",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "methodChainLink",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "BODY",
+          "cls": "",
+          "label": null
+        }
+      ],
+      "keyboardArrowRight": {
+        "scrollLeft": 201,
+        "focusClass": "coverReelLink filmRow"
+      },
+      "keyboardArrowLeftReturned": true,
+      "mutatedTabIndexControl": {
+        "landed": true,
+        "space": {
+          "scrollLeft": 293,
+          "previousDisabled": false,
+          "nextDisabled": true
+        }
+      }
+    },
+    {
+      "width": 390,
+      "run": 3,
+      "initial": {
+        "cards": 2,
+        "clientWidth": 346,
+        "scrollWidth": 639,
+        "scrollLeft": 0,
+        "nextTabIndex": -1,
+        "nextDisabled": false,
+        "previousTabIndex": -1,
+        "trackTabIndex": -1
+      },
+      "naturalTabTrace": [
+        {
+          "tag": "A",
+          "cls": "skipLink",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "brand",
+          "label": "CAUSTICS Beyond the frame — на главную"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "menuButton",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "buttonPrimary observatoryCta",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "observatoryRead",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "coverReelLink filmRow",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "sixLensesLink",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "methodChainLink",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "BODY",
+          "cls": "",
+          "label": null
+        }
+      ],
+      "keyboardArrowRight": {
+        "scrollLeft": 258,
+        "focusClass": "coverReelLink filmRow"
+      },
+      "keyboardArrowLeftReturned": true,
+      "mutatedTabIndexControl": {
+        "landed": true,
+        "space": {
+          "scrollLeft": 293,
+          "previousDisabled": false,
+          "nextDisabled": true
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "run": 1,
+      "initial": {
+        "cards": 2,
+        "clientWidth": 1279,
+        "scrollWidth": 1376,
+        "scrollLeft": 0,
+        "nextTabIndex": -1,
+        "nextDisabled": false,
+        "previousTabIndex": -1,
+        "trackTabIndex": -1
+      },
+      "naturalTabTrace": [
+        {
+          "tag": "A",
+          "cls": "skipLink",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "brand",
+          "label": "CAUSTICS Beyond the frame — на главную"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "buttonPrimary observatoryCta",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "observatoryRead",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "coverReelLink filmRow",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "sixLensesLink",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "methodChainLink",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "BODY",
+          "cls": "",
+          "label": null
+        }
+      ],
+      "keyboardArrowRight": {
+        "scrollLeft": 97,
+        "focusClass": "coverReelLink filmRow"
+      },
+      "keyboardArrowLeftReturned": true,
+      "mutatedTabIndexControl": {
+        "landed": true,
+        "space": {
+          "scrollLeft": 97,
+          "previousDisabled": false,
+          "nextDisabled": true
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "run": 2,
+      "initial": {
+        "cards": 2,
+        "clientWidth": 1279,
+        "scrollWidth": 1376,
+        "scrollLeft": 0,
+        "nextTabIndex": -1,
+        "nextDisabled": false,
+        "previousTabIndex": -1,
+        "trackTabIndex": -1
+      },
+      "naturalTabTrace": [
+        {
+          "tag": "A",
+          "cls": "skipLink",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "brand",
+          "label": "CAUSTICS Beyond the frame — на главную"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "buttonPrimary observatoryCta",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "observatoryRead",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "coverReelLink filmRow",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "sixLensesLink",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "methodChainLink",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "BODY",
+          "cls": "",
+          "label": null
+        }
+      ],
+      "keyboardArrowRight": {
+        "scrollLeft": 97,
+        "focusClass": "coverReelLink filmRow"
+      },
+      "keyboardArrowLeftReturned": true,
+      "mutatedTabIndexControl": {
+        "landed": true,
+        "space": {
+          "scrollLeft": 97,
+          "previousDisabled": false,
+          "nextDisabled": true
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "run": 3,
+      "initial": {
+        "cards": 2,
+        "clientWidth": 1279,
+        "scrollWidth": 1376,
+        "scrollLeft": 0,
+        "nextTabIndex": -1,
+        "nextDisabled": false,
+        "previousTabIndex": -1,
+        "trackTabIndex": -1
+      },
+      "naturalTabTrace": [
+        {
+          "tag": "A",
+          "cls": "skipLink",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "brand",
+          "label": "CAUSTICS Beyond the frame — на главную"
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "buttonPrimary observatoryCta",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "observatoryRead",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "coverReelLink filmRow",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "sixLensesLink",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "methodChainLink",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "label": null
+        },
+        {
+          "tag": "BODY",
+          "cls": "",
+          "label": null
+        }
+      ],
+      "keyboardArrowRight": {
+        "scrollLeft": 90,
+        "focusClass": "coverReelLink filmRow"
+      },
+      "keyboardArrowLeftReturned": true,
+      "mutatedTabIndexControl": {
+        "landed": true,
+        "space": {
+          "scrollLeft": 97,
+          "previousDisabled": false,
+          "nextDisabled": true
+        }
+      }
+    }
+  ]
+}
