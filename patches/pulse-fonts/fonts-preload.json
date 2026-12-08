@@ -1,0 +1,1797 @@
+[
+ {
+  "label": "preload",
+  "route": "/",
+  "width": 390,
+  "delay": 0,
+  "run": 0,
+  "loadMs": 252,
+  "cls": 0,
+  "lcp": 216,
+  "shifts": [],
+  "fontsReady": 45,
+  "fontsStatus": "loaded",
+  "loadEvent": 249,
+  "domContentLoaded": 105,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 38,
+    "end": 57,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 38,
+    "end": 97,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 38,
+    "end": 102,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 38,
+    "end": 105,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 38,
+    "end": 106,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 38,
+    "end": 109,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2",
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/",
+  "width": 390,
+  "delay": 0,
+  "run": 1,
+  "loadMs": 212,
+  "cls": 0,
+  "lcp": 156,
+  "shifts": [],
+  "fontsReady": 22,
+  "fontsStatus": "loaded",
+  "loadEvent": 210,
+  "domContentLoaded": 63,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 14,
+    "end": 50,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 14,
+    "end": 60,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 15,
+    "end": 61,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 15,
+    "end": 65,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 15,
+    "end": 67,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 15,
+    "end": 71,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2",
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/",
+  "width": 390,
+  "delay": 0,
+  "run": 2,
+  "loadMs": 193,
+  "cls": 0,
+  "lcp": 160,
+  "shifts": [],
+  "fontsReady": 20,
+  "fontsStatus": "loaded",
+  "loadEvent": 191,
+  "domContentLoaded": 61,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 13,
+    "end": 26,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 14,
+    "end": 50,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 15,
+    "end": 54,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 15,
+    "end": 56,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 15,
+    "end": 56,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 16,
+    "end": 64,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2",
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/",
+  "width": 390,
+  "delay": 300,
+  "run": 0,
+  "loadMs": 347,
+  "cls": 0.0002,
+  "lcp": 208,
+  "shifts": [
+   {
+    "t": 355,
+    "v": 0.0002
+   }
+  ],
+  "fontsReady": 20,
+  "fontsStatus": "loaded",
+  "loadEvent": 342,
+  "domContentLoaded": 53,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 14,
+    "end": 327,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 14,
+    "end": 328,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 15,
+    "end": 328,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 15,
+    "end": 328,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 15,
+    "end": 330,
+    "initiator": "link",
+    "size": 12408
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 15,
+    "end": 328,
+    "initiator": "link",
+    "size": 40704
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2",
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/",
+  "width": 390,
+  "delay": 300,
+  "run": 1,
+  "loadMs": 353,
+  "cls": 0.0002,
+  "lcp": 244,
+  "shifts": [
+   {
+    "t": 360,
+    "v": 0.0002
+   }
+  ],
+  "fontsReady": 22,
+  "fontsStatus": "loaded",
+  "loadEvent": 349,
+  "domContentLoaded": 62,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 16,
+    "end": 333,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 16,
+    "end": 337,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 16,
+    "end": 337,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 16,
+    "end": 337,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 16,
+    "end": 341,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 16,
+    "end": 345,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2",
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/",
+  "width": 390,
+  "delay": 300,
+  "run": 2,
+  "loadMs": 353,
+  "cls": 0.0002,
+  "lcp": 224,
+  "shifts": [
+   {
+    "t": 362,
+    "v": 0.0002
+   }
+  ],
+  "fontsReady": 19,
+  "fontsStatus": "loaded",
+  "loadEvent": 350,
+  "domContentLoaded": 41,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 12,
+    "end": 339,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 13,
+    "end": 339,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 13,
+    "end": 341,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 13,
+    "end": 341,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 13,
+    "end": 341,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 13,
+    "end": 341,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2",
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/",
+  "width": 1440,
+  "delay": 0,
+  "run": 0,
+  "loadMs": 262,
+  "cls": 0,
+  "lcp": 220,
+  "shifts": [],
+  "fontsReady": 24,
+  "fontsStatus": "loaded",
+  "loadEvent": 260,
+  "domContentLoaded": 78,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 17,
+    "end": 44,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 18,
+    "end": 49,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 18,
+    "end": 49,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 18,
+    "end": 49,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 18,
+    "end": 67,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 19,
+    "end": 67,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2",
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/",
+  "width": 1440,
+  "delay": 0,
+  "run": 1,
+  "loadMs": 222,
+  "cls": 0,
+  "lcp": 180,
+  "shifts": [],
+  "fontsReady": 20,
+  "fontsStatus": "loaded",
+  "loadEvent": 221,
+  "domContentLoaded": 64,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 15,
+    "end": 33,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 16,
+    "end": 39,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 16,
+    "end": 40,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 16,
+    "end": 41,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 16,
+    "end": 48,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 16,
+    "end": 50,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2",
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/",
+  "width": 1440,
+  "delay": 0,
+  "run": 2,
+  "loadMs": 222,
+  "cls": 0,
+  "lcp": 180,
+  "shifts": [],
+  "fontsReady": 22,
+  "fontsStatus": "loaded",
+  "loadEvent": 220,
+  "domContentLoaded": 65,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 16,
+    "end": 34,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 16,
+    "end": 48,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 16,
+    "end": 48,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 17,
+    "end": 44,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 17,
+    "end": 54,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 17,
+    "end": 54,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2",
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/",
+  "width": 1440,
+  "delay": 300,
+  "run": 0,
+  "loadMs": 355,
+  "cls": 0.0001,
+  "lcp": 360,
+  "shifts": [
+   {
+    "t": 372,
+    "v": 0.0001
+   }
+  ],
+  "fontsReady": 19,
+  "fontsStatus": "loaded",
+  "loadEvent": 353,
+  "domContentLoaded": 65,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 14,
+    "end": 328,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 14,
+    "end": 329,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 14,
+    "end": 332,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 14,
+    "end": 335,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 14,
+    "end": 335,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 14,
+    "end": 336,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2",
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/",
+  "width": 1440,
+  "delay": 300,
+  "run": 1,
+  "loadMs": 402,
+  "cls": 0.0001,
+  "lcp": 288,
+  "shifts": [
+   {
+    "t": 411,
+    "v": 0.0001
+   }
+  ],
+  "fontsReady": 22,
+  "fontsStatus": "loaded",
+  "loadEvent": 400,
+  "domContentLoaded": 78,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 14,
+    "end": 330,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 14,
+    "end": 332,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 15,
+    "end": 333,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 15,
+    "end": 334,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 15,
+    "end": 340,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 15,
+    "end": 343,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2",
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/",
+  "width": 1440,
+  "delay": 300,
+  "run": 2,
+  "loadMs": 450,
+  "cls": 0.0001,
+  "lcp": 280,
+  "shifts": [
+   {
+    "t": 402,
+    "v": 0.0001
+   }
+  ],
+  "fontsReady": 24,
+  "fontsStatus": "loaded",
+  "loadEvent": 448,
+  "domContentLoaded": 60,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 16,
+    "end": 329,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 17,
+    "end": 331,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 17,
+    "end": 333,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 17,
+    "end": 341,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 17,
+    "end": 344,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 18,
+    "end": 344,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2",
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "delay": 0,
+  "run": 0,
+  "loadMs": 454,
+  "cls": 0,
+  "lcp": 436,
+  "shifts": [],
+  "fontsReady": 162,
+  "fontsStatus": "loaded",
+  "loadEvent": 452,
+  "domContentLoaded": 229,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 151,
+    "end": 174,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 152,
+    "end": 177,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 152,
+    "end": 180,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 153,
+    "end": 182,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 153,
+    "end": 209,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 154,
+    "end": 242,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "delay": 0,
+  "run": 1,
+  "loadMs": 295,
+  "cls": 0,
+  "lcp": 272,
+  "shifts": [],
+  "fontsReady": 59,
+  "fontsStatus": "loaded",
+  "loadEvent": 293,
+  "domContentLoaded": 286,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 50,
+    "end": 73,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 50,
+    "end": 74,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 50,
+    "end": 79,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 50,
+    "end": 81,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 51,
+    "end": 85,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 51,
+    "end": 98,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "delay": 0,
+  "run": 2,
+  "loadMs": 293,
+  "cls": 0,
+  "lcp": 256,
+  "shifts": [],
+  "fontsReady": 64,
+  "fontsStatus": "loaded",
+  "loadEvent": 290,
+  "domContentLoaded": 228,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 54,
+    "end": 79,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 55,
+    "end": 81,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 56,
+    "end": 83,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 56,
+    "end": 83,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 56,
+    "end": 105,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 56,
+    "end": 105,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "delay": 300,
+  "run": 0,
+  "loadMs": 381,
+  "cls": 0.0147,
+  "lcp": 276,
+  "shifts": [
+   {
+    "t": 374,
+    "v": 0.0137
+   },
+   {
+    "t": 404,
+    "v": 0.001
+   }
+  ],
+  "fontsReady": 50,
+  "fontsStatus": "loaded",
+  "loadEvent": 378,
+  "domContentLoaded": 100,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 41,
+    "end": 359,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 42,
+    "end": 359,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 42,
+    "end": 361,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 43,
+    "end": 364,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 43,
+    "end": 368,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 43,
+    "end": 371,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "delay": 300,
+  "run": 1,
+  "loadMs": 389,
+  "cls": 0.0161,
+  "lcp": 312,
+  "shifts": [
+   {
+    "t": 396,
+    "v": 0.0161
+   }
+  ],
+  "fontsReady": 46,
+  "fontsStatus": "loaded",
+  "loadEvent": 387,
+  "domContentLoaded": 133,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 34,
+    "end": 351,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 37,
+    "end": 364,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 37,
+    "end": 370,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 37,
+    "end": 370,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 37,
+    "end": 370,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 38,
+    "end": 375,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "delay": 300,
+  "run": 2,
+  "loadMs": 378,
+  "cls": 0.0156,
+  "lcp": 268,
+  "shifts": [
+   {
+    "t": 384,
+    "v": 0.0156
+   }
+  ],
+  "fontsReady": 54,
+  "fontsStatus": "loaded",
+  "loadEvent": 375,
+  "domContentLoaded": 97,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 47,
+    "end": 365,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 47,
+    "end": 367,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 47,
+    "end": 367,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 47,
+    "end": 367,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 47,
+    "end": 367,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 47,
+    "end": 368,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "delay": 0,
+  "run": 0,
+  "loadMs": 305,
+  "cls": 0.0007,
+  "lcp": 296,
+  "shifts": [
+   {
+    "t": 340,
+    "v": 0.0007
+   }
+  ],
+  "fontsReady": 42,
+  "fontsStatus": "loaded",
+  "loadEvent": 303,
+  "domContentLoaded": 236,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 34,
+    "end": 56,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 34,
+    "end": 61,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 34,
+    "end": 62,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 34,
+    "end": 62,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 34,
+    "end": 71,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 34,
+    "end": 101,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "delay": 0,
+  "run": 1,
+  "loadMs": 281,
+  "cls": 0.0007,
+  "lcp": 248,
+  "shifts": [
+   {
+    "t": 324,
+    "v": 0.0007
+   }
+  ],
+  "fontsReady": 29,
+  "fontsStatus": "loaded",
+  "loadEvent": 276,
+  "domContentLoaded": 115,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 25,
+    "end": 38,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 25,
+    "end": 96,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 25,
+    "end": 99,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 26,
+    "end": 103,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 26,
+    "end": 103,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 26,
+    "end": 109,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "delay": 0,
+  "run": 2,
+  "loadMs": 335,
+  "cls": 0.0007,
+  "lcp": 288,
+  "shifts": [
+   {
+    "t": 378,
+    "v": 0.0007
+   }
+  ],
+  "fontsReady": 53,
+  "fontsStatus": "loaded",
+  "loadEvent": 334,
+  "domContentLoaded": 280,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 40,
+    "end": 68,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 41,
+    "end": 82,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 41,
+    "end": 93,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 41,
+    "end": 98,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 41,
+    "end": 107,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 41,
+    "end": 107,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "delay": 300,
+  "run": 0,
+  "loadMs": 384,
+  "cls": 0.0143,
+  "lcp": 332,
+  "shifts": [
+   {
+    "t": 391,
+    "v": 0.0136
+   },
+   {
+    "t": 416,
+    "v": 0.0007
+   }
+  ],
+  "fontsReady": 74,
+  "fontsStatus": "loaded",
+  "loadEvent": 382,
+  "domContentLoaded": 124,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 47,
+    "end": 370,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 48,
+    "end": 370,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 48,
+    "end": 371,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 48,
+    "end": 371,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 48,
+    "end": 371,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 48,
+    "end": 371,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "delay": 300,
+  "run": 1,
+  "loadMs": 373,
+  "cls": 0.0146,
+  "lcp": 296,
+  "shifts": [
+   {
+    "t": 345,
+    "v": 0.0008
+   },
+   {
+    "t": 388,
+    "v": 0.0138
+   }
+  ],
+  "fontsReady": 44,
+  "fontsStatus": "loaded",
+  "loadEvent": 369,
+  "domContentLoaded": 91,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 35,
+    "end": 354,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 35,
+    "end": 359,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 35,
+    "end": 359,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 35,
+    "end": 359,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 35,
+    "end": 359,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 35,
+    "end": 363,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "preload",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "delay": 300,
+  "run": 2,
+  "loadMs": 405,
+  "cls": 0.0143,
+  "lcp": 384,
+  "shifts": [
+   {
+    "t": 401,
+    "v": 0.0136
+   },
+   {
+    "t": 465,
+    "v": 0.0007
+   }
+  ],
+  "fontsReady": 49,
+  "fontsStatus": "loaded",
+  "loadEvent": 403,
+  "domContentLoaded": 139,
+  "fonts": [
+   {
+    "name": "inter-latin.woff2",
+    "start": 38,
+    "end": 359,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic.woff2",
+    "start": 39,
+    "end": 363,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin.woff2",
+    "start": 39,
+    "end": 366,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic.woff2",
+    "start": 39,
+    "end": 369,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin.woff2",
+    "start": 40,
+    "end": 372,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic.woff2",
+    "start": 40,
+    "end": 375,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/fonts/inter-latin.woff2",
+   "/fonts/inter-cyrillic.woff2",
+   "/fonts/oswald-latin.woff2",
+   "/fonts/oswald-cyrillic.woff2",
+   "/fonts/jetbrains-mono-latin.woff2",
+   "/fonts/jetbrains-mono-cyrillic.woff2"
+  ],
+  "loadedFaces": 6
+ }
+]
