@@ -1,0 +1,88 @@
+{
+  "browser": "153.0.8010.0",
+  "scope": "diagnostic one-line scratch reproduction, not canonical; no native or AT",
+  "rows": [
+    {
+      "width": 390,
+      "run": 1,
+      "start": {
+        "clientWidth": 346,
+        "scrollWidth": 639,
+        "scrollLeft": 0
+      },
+      "afterNext": 293,
+      "returnedToStart": true
+    },
+    {
+      "width": 390,
+      "run": 2,
+      "start": {
+        "clientWidth": 346,
+        "scrollWidth": 639,
+        "scrollLeft": 0
+      },
+      "afterNext": 293,
+      "returnedToStart": true
+    },
+    {
+      "width": 390,
+      "run": 3,
+      "start": {
+        "clientWidth": 346,
+        "scrollWidth": 639,
+        "scrollLeft": 0
+      },
+      "afterNext": 293,
+      "returnedToStart": true
+    },
+    {
+      "width": 1440,
+      "run": 1,
+      "start": {
+        "clientWidth": 1279,
+        "scrollWidth": 1376,
+        "scrollLeft": 0
+      },
+      "afterNext": 97,
+      "returnedToStart": true
+    },
+    {
+      "width": 1440,
+      "run": 2,
+      "start": {
+        "clientWidth": 1279,
+        "scrollWidth": 1376,
+        "scrollLeft": 0
+      },
+      "afterNext": 97,
+      "returnedToStart": true
+    },
+    {
+      "width": 1440,
+      "run": 3,
+      "start": {
+        "clientWidth": 1279,
+        "scrollWidth": 1376,
+        "scrollLeft": 0
+      },
+      "afterNext": 97,
+      "returnedToStart": true
+    },
+    {
+      "width": 390,
+      "runtime": "off",
+      "titles": [
+        "Шоу Трумана"
+      ],
+      "nextDisabled": true
+    },
+    {
+      "width": 1440,
+      "runtime": "off",
+      "titles": [
+        "Шоу Трумана"
+      ],
+      "nextDisabled": true
+    }
+  ]
+}
