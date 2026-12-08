@@ -12,7 +12,8 @@ const repo = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const refs = {
   main: "6edf0d4a2052202238e9779010a1452893c24b39",
   candidate: "34daf42a174e0e5bccaf9e90be41262a026207b6",
-  axiom: "85959ef62961147756540c9d1a037d14485e2c35",
+  axiomInitial: "85959ef62961147756540c9d1a037d14485e2c35",
+  axiomCurrent: "ec897393c02fbe7a9ce1a42fb2a2de7835130e3f",
 };
 const conflicted = [
   ".github/workflows/secret-scan.yml",
@@ -138,40 +139,55 @@ try {
   // its two explicit guards. Do not infer that the unresolved tree is releasable.
   const mainPackage = packageAt(refs.main);
   const candidatePackage = packageAt(refs.candidate);
-  const axiomPackage = packageAt(refs.axiom);
+  const axiomInitialPackage = packageAt(refs.axiomInitial);
+  const axiomCurrentPackage = packageAt(refs.axiomCurrent);
   const mainLock = lockAt(refs.main);
   const candidateLock = lockAt(refs.candidate);
-  const axiomLock = lockAt(refs.axiom);
+  const axiomInitialLock = lockAt(refs.axiomInitial);
+  const axiomCurrentLock = lockAt(refs.axiomCurrent);
   const autoPackage = jsonBlob(tree, "package.json");
   const autoLock = jsonBlob(tree, "package-lock.json");
   rootFromPair(mainPackage, mainLock, "main");
   rootFromPair(candidatePackage, candidateLock, "#160");
   rootFromPair(autoPackage, autoLock, "automatic direct merge");
+  rootFromPair(axiomCurrentPackage, axiomCurrentLock, "current AXIOM ec897393");
 
   for (const name of ["lock-libc", "brand-name"]) {
     assert.ok(hasTestInvocation(candidatePackage, name), `#160 stopped invoking ${name}`);
     assert.ok(hasTestInvocation(autoPackage, name), `automatic merge dropped ${name}`);
-    assert.ok(!hasTestInvocation(axiomPackage, name), `expected AXIOM to omit ${name}`);
+    assert.ok(!hasTestInvocation(axiomInitialPackage, name), `expected 85959ef to omit ${name}`);
+    assert.ok(hasTestInvocation(axiomCurrentPackage, name), `ec897393 did not restore ${name}`);
     const path = `tests/${name}.test.mjs`;
-    assert.equal(blob(refs.candidate, path), blob(refs.axiom, path), `${path} changed in AXIOM`);
+    assert.equal(blob(refs.candidate, path), blob(refs.axiomCurrent, path), `${path} differs from #160 at ec897393`);
   }
 
-  const mismatches = dependencyMismatches(axiomPackage, axiomLock);
+  const initialMismatches = dependencyMismatches(axiomInitialPackage, axiomInitialLock);
   const expectedMismatch = [
     { section: "dependencies", name: "motion", manifest: "14.9.0", lock: "14.9.1" },
     { section: "devDependencies", name: "@next/eslint-plugin-next", manifest: "16.4.3", lock: "16.4.5" },
     { section: "devDependencies", name: "typescript-eslint", manifest: "8.72.2", lock: "8.72.1" },
     { section: "devDependencies", name: "esbuild", manifest: null, lock: "0.25.10" },
   ].sort((a, b) => `${a.section}/${a.name}`.localeCompare(`${b.section}/${b.name}`));
-  assert.deepEqual(mismatches, expectedMismatch, "AXIOM manifest/lock drift changed");
+  assert.deepEqual(initialMismatches, expectedMismatch, "historical 85959ef manifest/lock drift changed");
+
+  const currentDependencies = { ...axiomCurrentPackage.dependencies, ...axiomCurrentPackage.devDependencies };
+  assert.equal(currentDependencies.esbuild, undefined, "ec897393 unexpectedly declares esbuild");
+  assert.equal(axiomCurrentLock.packages["node_modules/esbuild"], undefined,
+    "ec897393 unexpectedly locks esbuild");
+  assert.match(blob(refs.axiomCurrent, "scripts/loop-src-regression.mjs"),
+    /import\s+\{\s*build\s*\}\s+from\s+["']esbuild["']/,
+    "the loop regression harness no longer imports esbuild");
+  assert.match(blob(refs.axiomCurrent, ".github/workflows/study-evidence.yml"),
+    /node scripts\/loop-src-regression\.mjs/,
+    "the study-evidence workflow no longer invokes the loop regression harness");
 
   // Exercise exact source snapshots in temporary directories. Main's six-area
-  // workflow contract plus three diagnostic tests pass. AXIOM's own reduced
-  // contract passes its workflow, while main's contract distinguishes the gaps.
+  // workflow contract plus three diagnostic tests pass. Current AXIOM's own
+  // reduced contract passes its workflow, while main's contract still rejects it.
   const mainDir = join(temp, "main");
   const axiomDir = join(temp, "axiom");
   snapshot(refs.main, securityFiles, mainDir);
-  snapshot(refs.axiom, securityFiles, axiomDir);
+  snapshot(refs.axiomCurrent, securityFiles, axiomDir);
   const mainRun = runNode(mainDir, ["--test", ...tests]);
   assert.equal(mainRun.status, 0, `main security contracts failed:\n${mainRun.output}`);
   assert.equal(passedCount(mainRun.output), 9);
@@ -197,7 +213,7 @@ try {
   const widerPath = String.raw`paths = ['''\.capture/gm-02/.*/occurrence-audit\.json$''']`;
   assert.ok(mainConfig.includes(commitLine), "main's exact commit pin is missing");
   assert.ok(mainConfig.includes(exactPath), "main's exact occurrence path is missing");
-  assert.ok(blob(refs.axiom, ".gitleaks.toml").includes(widerPath), "AXIOM path witness changed");
+  assert.ok(blob(refs.axiomCurrent, ".gitleaks.toml").includes(widerPath), "current AXIOM path witness changed");
 
   const relaxedCases = [
     ["commit-unpinned", mainConfig.replace(commitLine, "")],
@@ -214,13 +230,13 @@ try {
     ]);
   }
 
-  // Run the actual candidate libc guard on AXIOM's current lock; then remove one
-  // expected field in a temp copy and require the guard to name that binding.
+  // Run the actual candidate libc guard on ec897393's current lock; then remove
+  // one expected field in a temp copy and require the guard to name that binding.
   const libcDirectory = join(temp, "libc");
   mkdirSync(join(libcDirectory, "tests"), { recursive: true });
   writeFileSync(join(libcDirectory, "tests/lock-libc.test.mjs"),
     blob(refs.candidate, "tests/lock-libc.test.mjs"));
-  const libcLock = structuredClone(axiomLock);
+  const libcLock = structuredClone(axiomCurrentLock);
   writeFileSync(join(libcDirectory, "package-lock.json"), JSON.stringify(libcLock));
   const libcPositive = runNode(libcDirectory, ["--test", "tests/lock-libc.test.mjs"]);
   assert.equal(libcPositive.status, 0, `current libc guard failed:\n${libcPositive.output}`);
@@ -256,21 +272,24 @@ try {
       assert.equal(existsSync(join(directory, "node_modules")), false, `${name} dry-run created node_modules`);
       return { status: result.status, output: `${result.stdout ?? ""}\n${result.stderr ?? ""}` };
     };
-    const axiomNpm = npmCheck("axiom", axiomPackage, axiomLock);
-    assert.equal(axiomNpm.status, 1, `npm ci unexpectedly accepted AXIOM's manifest/lock:\n${axiomNpm.output}`);
-    assert.match(axiomNpm.output, /Invalid: lock file|Missing: .* from lock file/i);
+    const initialNpm = npmCheck("axiom-859", axiomInitialPackage, axiomInitialLock);
+    assert.equal(initialNpm.status, 1, `npm ci unexpectedly accepted 85959ef's manifest/lock:\n${initialNpm.output}`);
+    assert.match(initialNpm.output, /Invalid: lock file|Missing: .* from lock file/i);
+    const currentNpm = npmCheck("axiom-ec897", axiomCurrentPackage, axiomCurrentLock);
+    assert.equal(currentNpm.status, 0, `npm ci dry-run rejected ec897393's package pair:\n${currentNpm.output}`);
     const directNpm = npmCheck("direct-merge", autoPackage, autoLock);
     assert.equal(directNpm.status, 0, `npm ci dry-run rejected the auto-merged package pair:\n${directNpm.output}`);
-    console.log("Optional npm check: AXIOM npm ci dry-run fails manifest/lock validation; direct auto-merge passes; no node_modules or lifecycle scripts.");
+    console.log("Optional npm check: 85959ef fails lock validation; ec897393 and direct auto-merge pass; no node_modules or lifecycle scripts.");
   }
 
-  console.log(`Sources: main ${refs.main}; #160 ${refs.candidate}; AXIOM ${refs.axiom}`);
+  console.log(`Sources: main ${refs.main}; #160 ${refs.candidate}; AXIOM history ${refs.axiomInitial}; observed AXIOM tip ${refs.axiomCurrent}.`);
   console.log(`Direct merge: expected unresolved conflicts in ${conflictPaths.join(", ")}.`);
-  console.log("Package pair: main, #160 and auto-merged manifest/lock roots are consistent; AXIOM has 4 direct mismatches.");
-  console.log("Test inventory: direct merge retains lock-libc + brand-name; AXIOM's npm test omits both.");
-  console.log("Security contracts: main 9/9; AXIOM self-contract 6/6; main contract rejects AXIOM on 3 checks.");
+  console.log("Package roots: main, #160, direct merge and ec897393 are consistent; historical 85959ef has 4 direct mismatches.");
+  console.log("Test inventory: direct merge and ec897393 invoke lock-libc + brand-name; 85959ef omitted both.");
+  console.log("Current script gap: ec897393 omits esbuild from manifest/lock although its study-evidence workflow runs a harness importing it.");
+  console.log("Security contracts: main 9/9; ec897393 self-contract 6/6; main contract rejects ec897393 on 3 checks.");
   console.log("Negative controls: removing the commit pin or widening the path fails the main contract independently.");
-  console.log("Libc control: actual guard 3/3 on current lock; removing one libc field fails and names the binding.");
+  console.log("Libc control: ec897393 actual guard 3/3; removing one field fails and names the binding.");
   console.log("No checkout/ref was changed. git merge-tree may have written unreachable Git objects; temp snapshots were removed.");
 } finally {
   rmSync(temp, { recursive: true, force: true });
