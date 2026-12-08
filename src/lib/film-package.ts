@@ -73,10 +73,20 @@ export type EvidenceReviewBasis = {
    */
   outcome: "seen" | "subtitle" | "refused" | "pending";
   /**
-   * Fields the ledger does not record. Reported, not guessed: an empty list means
-   * the basis is complete, and a non-empty one is shown to the reader as-is.
+   * Fields the ledger does not record. Derived from the fields below, not
+   * assumed: an absent list means the basis is complete, and whatever is listed
+   * is shown to the reader as-is. The derivation is what lets this notice
+   * disappear when a ledger starts signing its records.
    */
   unrecorded?: ("reviewer" | "date")[];
+  /**
+   * Who performed the check, when the ledger records a name. Today's film-001
+   * ledger records nobody, which is why `unrecorded` lists the reviewer — but a
+   * type that cannot express a signature would make that notice permanent.
+   */
+  reviewedBy?: string;
+  /** When the check happened (ISO calendar date), when the ledger records it. */
+  reviewedAt?: string;
   /**
    * Research record this one was split from. The check was performed once, on the
    * compound record. A parent window describes only the observed endpoints, not

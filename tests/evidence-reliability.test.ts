@@ -10,6 +10,8 @@ import {
   type EvidenceInformationLevel,
   type EvidenceSourceClass,
 } from "../src/lib/evidence-reliability";
+import { reviewBasis } from "../src/lib/evidence-review";
+import { auditEvidenceBasis } from "../src/lib/evidence-audit";
 import { tallyReviewBasis } from "../src/lib/evidence-review";
 import { ClaimLedgerNote } from "../src/components/claim-ledger-note";
 import { FilmEvidenceMap } from "../src/components/film-modules/evidence-map";
@@ -1871,5 +1873,67 @@ test("an unstated unrecorded field is unknown, not signed", () => {
     deriveConfidence(basis({ outcome: "seen", unrecorded: ["reviewer"] })),
     deriveConfidence(unknown),
     "unknown and partially recorded sit on the same rung; the difference is in what is reported, not the grade",
+  );
+});
+
+/**
+ * `unrecorded` used to be the literal ["reviewer", "date"] that reviewBasis()
+ * assigned to every basis. That was true of today's ledger and false as an
+ * invariant: the register could never stop claiming it was unsigned, because the
+ * claim was not read from any field. These tests hold the derivation instead.
+ */
+test("the unrecorded notice is derived from the record, not fixed to it", () => {
+  const frames = [{ frameTimeSeconds: 100 }, { frameTimeSeconds: 140 }];
+
+  // Today's ledger: nobody and no date. The notice is right, and now it is earned.
+  const unsigned = reviewBasis({ status: "VISUAL_CONFIRMED", frames });
+  assert.deepEqual(unsigned?.unrecorded, ["reviewer", "date"]);
+
+  // A record that names its reviewer loses exactly that half of the notice.
+  const signed = reviewBasis({ status: "VISUAL_CONFIRMED", frames, reviewedBy: "Редакция" });
+  assert.deepEqual(signed?.unrecorded, ["date"], "a named reviewer is no longer missing");
+
+  // A complete signature drops the notice entirely — the state the old constant
+  // made unreachable.
+  const complete = reviewBasis({
+    status: "VISUAL_CONFIRMED",
+    frames,
+    reviewedBy: "Редакция",
+    reviewedAt: "2026-12-06",
+  });
+  assert.deepEqual(complete?.unrecorded, [], "a signed record may not call itself unrecorded");
+
+  // Whitespace is not a name. A field that is only spaces must not buy silence.
+  const blank = reviewBasis({ status: "VISUAL_CONFIRMED", frames, reviewedBy: "   " });
+  assert.deepEqual(blank?.unrecorded, ["reviewer", "date"], "blank text is not a signature");
+
+  // ...and the graded consequence follows the data rather than the constant.
+  assert.equal(deriveConfidence(unsigned!), "MEDIUM");
+  assert.equal(deriveConfidence(complete!), "HIGH");
+});
+
+test("a recorded signature is read, and a malformed one is reported", () => {
+  // `seen` is only coherent on picture material; the audit says so, and this
+  // fixture must satisfy the audit before it can test the signature rules.
+  const base = { observations: 2, outcome: "seen" as const, material: "frames" as const };
+  const record = (basisOverride: Record<string, unknown>) =>
+    ({ id: "r", basis: { ...base, ...basisOverride } }) as never;
+
+  const codes = (b: Record<string, unknown>) =>
+    auditEvidenceBasis([record(b)]).map((f) => f.code);
+
+  // Positive control: a well-formed signature is silent.
+  assert.deepEqual(codes({ unrecorded: [], reviewedBy: "Редакция", reviewedAt: "2026-12-06" }), []);
+
+  // A blank name is not a signature, and saying so beats grading it.
+  assert.ok(codes({ unrecorded: ["reviewer"], reviewedBy: "  " }).includes("signature-malformed"));
+
+  // 2026-02-30 is a date that does not exist; the byline rule is the same one.
+  assert.ok(codes({ unrecorded: [], reviewedBy: "Редакция", reviewedAt: "2026-02-30" }).includes("signature-malformed"));
+
+  // The notice and the data must not disagree about the same field.
+  assert.ok(
+    codes({ unrecorded: ["reviewer"], reviewedBy: "Редакция" }).includes("unrecorded-contradicted"),
+    "claiming the reviewer is missing while naming one is a contradiction, not a detail",
   );
 });

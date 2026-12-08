@@ -297,7 +297,11 @@ export type BasisFindingCode =
   /** `seen` on something that is not a picture, or `subtitle` on something that is. */
   | "outcome-material-mismatch"
   /** An approximate time with no recorded reason for the approximation. */
-  | "approximate-without-note";
+  | "approximate-without-note"
+  /** A signature that is present but not readable as one: blank name, bad date. */
+  | "signature-malformed"
+  /** The record says a reviewer/date is missing while the field is populated. */
+  | "unrecorded-contradicted";
 
 export type BasisFinding = {
   recordId: string;
@@ -306,6 +310,28 @@ export type BasisFinding = {
 };
 
 const PICTURE_MATERIALS = new Set(["frames", "clip-frames"]);
+
+/** A name or date that is only whitespace is not a record. */
+function isBlank(value: string | undefined): boolean {
+  return value === undefined || value.trim().length === 0;
+}
+
+/**
+ * The same calendar rule the article byline enforces, kept local so this module
+ * does not import the article validator for two lines. A signature that says
+ * `2026-02-30` names a date that does not exist.
+ */
+function isIsoCalendarDate(value: string): boolean {
+  const normalized = value.trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(normalized)) return false;
+  const [year, month, day] = normalized.split("-").map(Number);
+  const parsed = new Date(Date.UTC(year!, month! - 1, day!));
+  return (
+    parsed.getUTCFullYear() === year &&
+    parsed.getUTCMonth() === month! - 1 &&
+    parsed.getUTCDate() === day
+  );
+}
 
 /**
  * The register read against itself.
@@ -395,6 +421,35 @@ export function auditEvidenceBasis(records: readonly EvidenceRecord[]): BasisFin
 
     if (basis.windowApproximate && !basis.note) {
       report(record.id, "approximate-without-note", "approximate time with no recorded reason");
+    }
+
+    // A signature the register claims to carry has to survive being read.
+    // `unrecorded` is now derived from the data rather than fixed, so a record
+    // may legitimately arrive with a reviewer and a date; when it does, they are
+    // held to the same standard as every other field here. A blank name or a
+    // date that is not a calendar date is not a signature, and reporting it as
+    // `unsigned` would be the confusion this audit exists to prevent.
+    if (basis.reviewedBy !== undefined && basis.reviewedBy.trim() === "") {
+      report(record.id, "signature-malformed", "reviewedBy is blank");
+    }
+    if (basis.reviewedAt !== undefined && !isIsoCalendarDate(basis.reviewedAt)) {
+      report(record.id, "signature-malformed", `reviewedAt = ${JSON.stringify(basis.reviewedAt)}`);
+    }
+    const claimsMissingReviewer = basis.unrecorded?.includes("reviewer") ?? false;
+    if (claimsMissingReviewer && !isBlank(basis.reviewedBy)) {
+      report(
+        record.id,
+        "unrecorded-contradicted",
+        `unrecorded says reviewer is missing, reviewedBy = ${JSON.stringify(basis.reviewedBy)}`,
+      );
+    }
+    const claimsMissingDate = basis.unrecorded?.includes("date") ?? false;
+    if (claimsMissingDate && !isBlank(basis.reviewedAt)) {
+      report(
+        record.id,
+        "unrecorded-contradicted",
+        `unrecorded says date is missing, reviewedAt = ${JSON.stringify(basis.reviewedAt)}`,
+      );
     }
   }
 

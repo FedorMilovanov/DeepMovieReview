@@ -10,6 +10,15 @@ import type { EvidenceReviewBasis } from "./film-package";
 export type LedgerEntryLike = {
   status: "VISUAL_CONFIRMED" | "TRANSCRIPT_CONFIRMED" | "PENDING_LOCAL_REVIEW" | "CONTRADICTED";
   frames: { frameTimeSeconds: number }[];
+  /**
+   * Who performed the check, when the ledger actually records it. Optional
+   * because today's ledger records nobody — but a *required* field would be a
+   * lie about that data, and an *absent* one would make `unrecorded` a constant
+   * that a future ledger with a signature could never clear.
+   */
+  reviewedBy?: string;
+  /** When the check happened, ISO calendar date, when the ledger records it. */
+  reviewedAt?: string;
 };
 
 const MATERIAL: Record<LedgerEntryLike["status"], EvidenceReviewBasis["material"]> = {
@@ -27,6 +36,11 @@ const OUTCOME: Record<LedgerEntryLike["status"], EvidenceReviewBasis["outcome"]>
 };
 
 const TIMED = new Set<EvidenceReviewBasis["material"]>(["frames", "clip-frames", "subtitle-track"]);
+
+/** A recorded name or date that is only whitespace is not a record. */
+function isBlankText(value: string | undefined): boolean {
+  return value === undefined || value.trim() === "";
+}
 
 /**
  * Derive the review basis from a ledger entry.
@@ -70,9 +84,21 @@ export function reviewBasis(entry: LedgerEntryLike | undefined, anchorSeconds?: 
   }
   // `window` spans the first and last observation; it is not a stretch of film
   // somebody watched continuously, and the UI labels it as the observations it is.
-  // The ledger has never recorded who reviewed a record or when. Saying so is
-  // cheaper than implying a signature the data does not carry.
-  basis.unrecorded = ["reviewer", "date"];
+  //
+  // `unrecorded` is derived, never assumed. It used to be the constant
+  // ["reviewer", "date"], which is correct about today's ledger and a trap for
+  // tomorrow's: a ledger that starts recording a signature would keep telling the
+  // reader it signs nothing, and no test would notice, because the string was not
+  // read from any data. Reading the fields is what lets the notice disappear when
+  // — and only when — the record earns it.
+  const missing: ("reviewer" | "date")[] = [];
+  if (isBlankText(entry.reviewedBy)) missing.push("reviewer");
+  if (isBlankText(entry.reviewedAt)) missing.push("date");
+  // An empty list is a meaningful value here, not an omission: it says the
+  // ledger was read and nothing was missing. Leaving the field undefined would
+  // collapse "signed" into "not checked", which is the three-state confusion the
+  // reliability layer already had to be taught apart.
+  basis.unrecorded = missing;
   return basis;
 }
 
