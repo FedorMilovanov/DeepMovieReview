@@ -379,7 +379,14 @@ try {
 } catch (error) {
   // These are bounded, boolean/timing-only samples from the failed passive
   // readiness wait; they do not turn the earlier failure into a passing scan.
-  if (error?.nativeTargetDiagnostics) report.failedNativeTargetReadiness = error.nativeTargetDiagnostics;
+  if (error?.nativeTargetDiagnostics) {
+    report.failedNativeTargetReadiness = error.nativeTargetDiagnostics;
+    // Printed, not only written: CI 48003401775 stored this object and showed
+    // the annotation a bare "did not settle", and the artifact holding it is not
+    // reachable from a restricted sandbox. It is bounded, boolean/geometry/timing
+    // only — the same payload the report already keeps — so print it.
+    console.error(workflowError(`iOS Safari settle diagnostics: ${JSON.stringify(report.failedNativeTargetReadiness)}`));
+  }
   // Session creation can fail before a WebDriver object exists. Preserve the
   // actual Simulator screen and bounded RWI logs instead of diagnosing a blank
   // browser or fabricating a product failure from the host's timeout alone.

@@ -22,7 +22,16 @@ export function safariRequestTimeout(path) {
 // budget must allow three observations rather than mistaking slow transport for
 // unstable layout. Readiness and three identical consecutive samples are still
 // mandatory; this does not replay a gesture or relax the hit-test.
-export async function waitForStableNativeTarget(read, { timeout = 45000, now = Date.now, pause = () => delay(100) } = {}) {
+//
+// The budget is derived from the per-read allowance instead of being a second,
+// unrelated number. Three identical samples are mandatory, so the worst case is
+// three full reads: a 45 s budget could never accommodate three 60 s reads, and
+// CI run 48003401775 failed with the target still reporting "did not settle"
+// after the loop had been unable to observe it enough times to try. The budget
+// is now exactly what the contract requires, and no larger.
+export const SETTLE_SAMPLES = 3;
+export const SETTLE_BUDGET_MS = SETTLE_SAMPLES * safariRequestTimeout("/execute/sync");
+export async function waitForStableNativeTarget(read, { timeout = SETTLE_BUDGET_MS, now = Date.now, pause = () => delay(100) } = {}) {
   const started = now(), deadline = started + timeout;
   const recent = [];
   let previous, stable = 0, observations = 0, expiredReads = 0;
@@ -98,8 +107,25 @@ export async function waitForStableNativeTarget(read, { timeout = 45000, now = D
     if (stable >= 2) return target;
     await pause();
   }
-  const error = new Error("Native target did not settle or remained occluded");
-  error.nativeTargetDiagnostics = diagnostics();
+  // The message must carry the reason. The audit already collected this object
+  // and wrote it to summary.json, but on CI 48003401775 the annotation read only
+  // "did not settle or remained occluded" — and the artifact holding the rest is
+  // not always reachable. Observations, the last unmet conditions and the elapsed
+  // time are bounded and text-free, so state them in the message too.
+  const detail = diagnostics();
+  const last = detail.recent.at(-1);
+  const unmet = last && last.conditions
+    ? Object.entries(last.conditions).filter(([, ok]) => !ok).map(([name]) => name)
+    : [];
+  const summary = [
+    `observations=${detail.observations}`,
+    `expiredReads=${detail.expiredReads}`,
+    `elapsedMs=${detail.elapsedMs}/${detail.timeoutMs}`,
+    ...(unmet.length ? [`unmet=${unmet.join(",")}`] : []),
+    ...(last?.geometry?.innerWidth !== undefined ? [`innerWidth=${last.geometry.innerWidth}`] : []),
+  ].join(" ");
+  const error = new Error(`Native target did not settle or remained occluded (${summary})`);
+  error.nativeTargetDiagnostics = detail;
   throw error;
 }
 

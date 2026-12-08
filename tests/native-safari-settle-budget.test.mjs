@@ -34,7 +34,11 @@ test("a read that outlives the settle budget is bounded by it, not left to abort
   await assert.rejects(
     waitForStableNativeTarget(read, { timeout: 150 }),
     (error) => {
-      assert.equal(error.message, "Native target did not settle or remained occluded");
+      // The message now carries a bounded summary of the same diagnostics. It
+      // used to be this exact string and nothing else, which is what CI
+      // 48003401775 showed the annotation — a bare "did not settle" with the
+      // collected object unreachable. The prefix stays; the suffix is evidence.
+      assert.match(error.message, /^Native target did not settle or remained occluded \(observations=\d+ expiredReads=\d+ elapsedMs=\d+\/\d+\)$/);
       const d = error.nativeTargetDiagnostics;
       assert.equal(d.observations, 0, "an expired read is not counted as a sample");
       assert.equal(d.expiredReads, 1, "the expired read is recorded");
