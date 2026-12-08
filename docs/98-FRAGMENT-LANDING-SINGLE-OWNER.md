@@ -316,6 +316,19 @@ longer a defect in the product or in the audit. Its history on this PR, in order
    never completes (the unbounded read hangs it out), against the fix it is 4/4
    in under a second.
 
+   Two further defects were then found in that fix itself, both by measuring it
+   instead of trusting the green suite:
+   - **The ref'd timer was unref'd first**, and a process whose only pending work
+     was the budget exited on `unsettled top-level await` (exit 13) recording no
+     failure at all — strictly worse than the original bug, because it fails
+     without evidence. Measured outside `node:test`, which had kept the process
+     alive and hidden it.
+   - **Then the ref'd timer was never cleared**, so every *successful* read left
+     it alive for up to the remaining budget — up to 45 s of dead time per
+     settled target in an audit that runs under a watchdog. The timer now exists
+     only while a read is outstanding, and a child-process test proves the
+     process can exit on its own.
+
    The job also demonstrated its own fallback honestly: after the driver failure
    it attempted the independent XCUITest, which reported `spawnSync xcrun
    ETIMEDOUT`, and the annotation states plainly that no cause or current pass is
