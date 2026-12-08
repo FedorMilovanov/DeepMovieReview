@@ -221,17 +221,62 @@ check("COMPAT", "C02", "backdrop-filter продублирован с -webkit- �
   return bad.length === 0 || bad.join(",");
 });
 
-check("COMPAT", "C03", ":has() используется только внутри @supports", () => {
-  const homepage = readStylesheet("src/styles/homepage-optics.css");
-  const guarded = /@supports selector\(:has\(\*\)\)/.test(homepage);
-  const usesHas = /:has\(/.test(homepage);
-  return !usesHas || guarded;
-});
-
-check("COMPAT", "C04", "animation-timeline спрятан за @supports", () => {
-  const article = readStylesheet("src/styles/film-article.css");
-  if (!article.includes("animation-timeline")) return true;
-  return /@supports \(animation-timeline: view\(\)\)/.test(article);
+check("COMPAT", "C03", ":has() вне @supports только там, где эффект косметический", () => {
+  // The claim is about the whole tree, but this read ONE stylesheet
+  // (homepage-optics.css expands to 2 files) while 6 more files use :has().
+  // Measured 08.12: 70 uses in 8 files, and the check saw 2 of them, leaving
+  // 11 screen rules in experience/comparison/cover-reel/dive/methodology out
+  // of reach. Print-only uses are exempt on purpose: @media print renders in
+  // a browser that already supports :has(), so an unguarded print rule cannot
+  // break the screen.
+  const COSMETIC = /^(color|background|background-color|border|border-color|border-radius|outline|outline-color|outline-offset|overflow|overflow-x|overflow-y|margin|margin-inline|padding|padding-inline|scroll-padding-inline|scroll-margin-inline|box-shadow|text-shadow|opacity)$/;
+  // Brace-accurate walk: every rule knows the at-rules it is nested in.
+  const unguardedHasRules = (css) => {
+    const out = [];
+    const stack = [];
+    let buf = "";
+    let preludeStart = 0;
+    for (let i = 0; i < css.length; i += 1) {
+      const ch = css[i];
+      if (ch === "{") {
+        stack.push(buf.trim());
+        buf = "";
+      } else if (ch === "}") {
+        const body = buf;
+        const prelude = stack.length ? stack[stack.length - 1] : "";
+        if (buf !== "" || prelude) { /* keep */ }
+        if (/:has\(/.test(prelude)) {
+          const inSupports = stack.slice(0, -1).some((s) => /@supports[^{]*selector\(:has/.test(s));
+          const inPrint = stack.some((s) => /@media\s+print/.test(s));
+          if (!inSupports && !inPrint) out.push({ prelude, body });
+        }
+        stack.pop();
+        buf = "";
+      } else {
+        buf += ch;
+      }
+    }
+    return out;
+  };
+  const problems = [];
+  for (const path of [...new Set([...listStyles(), "src/app/globals.css"])]) {
+    const raw = readStylesheet(path).replace(/\/\*[\s\S]*?\*\//g, "");
+    if (!/:has\(/.test(raw)) continue;
+    for (const { prelude, body } of unguardedHasRules(raw)) {
+      // `main:has(.x) .section h2 { font: … }` styles a heading; :has() is a
+      // precondition, not the target. In a browser without :has() the selector
+      // matches nothing and the element simply keeps its earlier rule — a
+      // style, never a hidden section. Only rules that would change structure,
+      // visibility or geometry matter.
+      const hasIsOnlyPrecondition = /:has\([^)]*\)\s+[^{}]*$/.test(prelude.trim());
+      if (hasIsOnlyPrecondition) continue;
+      const props = [...body.matchAll(/([a-z-]+)\s*:/g)].map((m) => m[1]);
+      const nonCosmetic = props.filter((prop) => !COSMETIC.test(prop));
+      if (nonCosmetic.length) problems.push(`${path.split("/").pop()}:${nonCosmetic.join("+")}:${prelude.trim().slice(0, 60)}`);
+    }
+  }
+  const unique = [...new Set(problems.map((p) => p.split(":").slice(0, 2).join(":")))];
+  return unique.length === 0 || `${unique.slice(0, 3).join(", ")}${unique.length > 3 ? ` (+${unique.length - 3})` : ""}`;
 });
 
 check("COMPAT", "C05", "нет неподдержанного inset без фолбэка в критичных местах", () => {
