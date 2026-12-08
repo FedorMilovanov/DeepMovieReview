@@ -1,0 +1,50 @@
+--- a/scripts/inspect-reading-pdf.py
++++ b/scripts/inspect-reading-pdf.py
+@@ -77,6 +77,39 @@
+     return sum(pixel < 235 for pixel in pixels) / max(1, len(pixels))
+ 
+ 
++def validate_pdf_inventory(manifest):
++    # A record is only evidence for the scenario named by its file when all
++    # producer-declared dimensions match that name, once and only once.
++    expected = {}
++    for theme in ("dark", "light"):
++        for background in (False, True):
++            for opened in (False, True):
++                name = f"{theme}-{'backgrounds' if background else 'no-backgrounds'}-{'open' if opened else 'closed'}.pdf"
++                expected[name] = ("FULL", True, theme, background, opened)
++    for level in ("NONE", "MINOR", "MAJOR", "ENDING", "FULL"):
++        for javascript in (True, False):
++            if level == "FULL" and javascript:
++                continue
++            name = f"level-{level.lower()}-{'js' if javascript else 'nojs'}.pdf"
++            expected[name] = (level, javascript, "dark", False, False)
++    entries = manifest.get("files")
++    if not isinstance(entries, list) or len(entries) != len(expected):
++        raise ValueError("Expected exactly 17 unique Chromium PDF scenarios")
++    seen = set()
++    for entry in entries:
++        name = entry.get("file") if isinstance(entry, dict) else None
++        if name not in expected or name in seen:
++            raise ValueError(f"Unknown or duplicate PDF scenario: {name}")
++        seen.add(name)
++        level, javascript, theme, background, opened = expected[name]
++        if (entry.get("level") != level or type(entry.get("javascript")) is not bool or entry["javascript"] != javascript
++                or entry.get("theme") != theme or type(entry.get("background")) is not bool or entry["background"] != background
++                or type(entry.get("opened")) is not bool or entry["opened"] != opened):
++            raise ValueError(f"PDF scenario metadata does not match filename: {name}")
++    if seen != set(expected):
++        raise ValueError(f"Missing PDF scenarios: {sorted(set(expected) - seen)}")
++
++
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("directory", type=Path, help="Directory containing pdf-manifest.json and the PDFs")
+@@ -86,6 +119,7 @@
+     manifest = json.loads((directory / "pdf-manifest.json").read_text(encoding="utf-8"))
+     if manifest.get("browser") != "chromium" or len(manifest.get("files", [])) != 17:
+         raise RuntimeError("Expected the completed Chromium 8-variant matrix plus 9 spoiler/no-JS PDFs")
++    validate_pdf_inventory(manifest)
+     required = [
+         "Фильм насыщен сценами страха и психологического давления",
+         "Античность, гностицизм и платоновская пещера",
