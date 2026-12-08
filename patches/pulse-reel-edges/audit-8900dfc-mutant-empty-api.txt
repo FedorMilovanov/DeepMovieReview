@@ -1,0 +1,6 @@
+PASS home cover reel: the draft API answers per request with no-store
+FAIL home cover reel: the draft API lists the draft layer while the gate is open
+FAIL home cover reel: the hydrated draft card is in the DOM and the track overflows
+PASS home cover reel: next arrow is enabled once the hydrated track overflows
+home cover reel: the draft API lists the draft layer while the gate is open
+home cover reel: the hydrated draft card is in the DOM and the track overflows

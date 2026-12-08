@@ -1,0 +1,41 @@
+diff --git a/scripts/browser-audit.mjs b/scripts/browser-audit.mjs
+index ee118ac..1ab55db 100644
+--- a/scripts/browser-audit.mjs
++++ b/scripts/browser-audit.mjs
+@@ -737,11 +737,36 @@ try {
+   // recomputed when cards arrive after hydration. With two cards on a 1280px
+   // track the reel overflows, so "next" must be enabled without any resize or
+   // scroll event; a disabled arrow over an overflowing track is the regression.
++  //
++  // The implication alone is blind when the draft layer never arrives (SEXTANT
++  // 7534194885: an empty API answer leaves one card and the check passes
++  // vacuously). So the draft layer is a measured precondition, keyed on the
++  // runtime flag this process was started with: with the gate open the API
++  // must answer a non-empty list and the second card must be in the DOM; with
++  // it closed the API must answer an empty list and exactly one card may exist.
++  const previewGateOpen = process.env.DMR_PREVIEW_CONTENT_ENABLED === "true";
++  const reelApi = JSON.parse(await evaluate(
++    "fetch('/api/preview-cover-reel',{cache:'no-store'}).then(async (r) => JSON.stringify({status:r.status,cacheControl:r.headers.get('cache-control'),entries:(await r.json()).entries?.length ?? -1})).catch((e) => JSON.stringify({error:String(e)}))",
++  ));
++  assertCheck("home cover reel: the draft API answers per request with no-store", reelApi.status === 200 && /no-store/.test(reelApi.cacheControl ?? ""), reelApi);
++  assertCheck(
++    previewGateOpen ? "home cover reel: the draft API lists the draft layer while the gate is open" : "home cover reel: the draft API is empty while the gate is closed",
++    previewGateOpen ? reelApi.entries > 0 : reelApi.entries === 0,
++    { previewGateOpen, ...reelApi },
++  );
++  if (previewGateOpen) {
++    await waitForExpression("document.querySelectorAll('.coverReelTrack li').length >= 2", 60).catch(() => false);
++  }
+   const reelEdges = JSON.parse(await evaluate(
+     "JSON.stringify((() => {const t=document.querySelector('.coverReelTrack');const n=document.querySelector('.coverReelNav button[aria-label=\"Следующая обложка\"]');" +
+       "return {cards:t?t.querySelectorAll('li').length:0,clientWidth:t?.clientWidth,scrollWidth:t?.scrollWidth,nextDisabled:n?n.disabled:null};})())"
+   ));
+   const reelOverflows = reelEdges.cards >= 2 && reelEdges.scrollWidth > reelEdges.clientWidth + 4;
++  assertCheck(
++    previewGateOpen ? "home cover reel: the hydrated draft card is in the DOM and the track overflows" : "home cover reel: only the published card is in the DOM while the gate is closed",
++    previewGateOpen ? reelOverflows : reelEdges.cards === 1,
++    { previewGateOpen, ...reelEdges },
++  );
+   assertCheck("home cover reel: next arrow is enabled once the hydrated track overflows", !reelOverflows || reelEdges.nextDisabled === false, reelEdges);
+ 
+   // Positive control: the same homepage without Save-Data still attaches the

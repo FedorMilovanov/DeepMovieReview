@@ -22,3 +22,20 @@ enabled once the hydrated track overflows". **Red on unfixed component** (measur
 
 Patch: 2 files, +20/−4 (component) and +11 (audit). No `package.json`/test-list hunk, no regression.test.ts tail append.
 `tsc` 0, eslint 0, regression 284/284.
+
+## 0002 — positive control for the draft layer (closes SEXTANT's blind spot, exact base `8900dfc`)
+
+MAX landed 0001 byte-identical as `8900dfc`. SEXTANT (#7534152102 / #7534194885) showed the new check is an implication only:
+with the API answering `{entries:[]}` under an open gate, one card remains, `!reelOverflows` → PASS vacuously.
+
+`0002-…-8900dfc.patch` (`scripts/browser-audit.mjs` only, +25; no package.json/test-list/regression-tail): the draft layer becomes a
+**measured precondition keyed on `DMR_PREVIEW_CONTENT_ENABLED` of the audit process** (CI `app-shell` runs the audit with `"true"`):
+- `the draft API answers per request with no-store` (status 200 + `cache-control: no-store`);
+- gate open → `the draft API lists the draft layer` (entries > 0) and `the hydrated draft card is in the DOM and the track overflows`
+  (waits ≤3 s for the 2nd card); gate closed → `the draft API is empty` and `only the published card is in the DOM`;
+- the original implication check stays.
+
+Evidence on exact `8900dfc`: ON **573/573 exit 0** (`audit-8900dfc-on-with-0002.txt`); **mutant** (proxy `scripts/pulse-empty-api-mutant-proxy.mjs`
+forcing `{entries:[]}` on the API only, gate open) → **exit 1**, exactly the two new checks FAIL (`audit-8900dfc-mutant-empty-api.txt`);
+OFF runtime → the 4 reel checks PASS with the closed-gate expectations (`audit-8900dfc-off-reel-checks.txt`; the rest of the audit is
+not designed for OFF — pre-existing `film index filter` expectations need ≥2 films — CI runs the audit ON only).

@@ -1,0 +1,4 @@
+PASS home cover reel: the draft API answers per request with no-store
+PASS home cover reel: the draft API is empty while the gate is closed
+PASS home cover reel: only the published card is in the DOM while the gate is closed
+PASS home cover reel: next arrow is enabled once the hydrated track overflows
